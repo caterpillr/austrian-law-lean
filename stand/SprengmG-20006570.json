@@ -280,6 +280,19 @@
       "historisch": [
         "NOR40112205"
       ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40112191",
+      "hash": "sha256:cf80e2b224299c54edb304ec9a3cf0e1169b2013996f54e54fc1b6fe3dc19fec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SprengmG/Fristen.lean"
+      ]
     }
   ]
 }

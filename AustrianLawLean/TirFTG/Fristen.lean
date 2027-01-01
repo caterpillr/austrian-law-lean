@@ -3,7 +3,7 @@ import AustrianLawLean.Foerdertransparenz.Fristen
 /-!
 # Tiroler Fördertransparenzgesetz (Tir FTG): Veröffentlichung, Zusammenrechnung, Leistungsmitteilung und Löschung
 
-Fassung: Gesetzesnummer 20000530, RIS, in Kraft am 2. Januar 2027; § 1 (`LTI40052611`), § 3 (`LTI40047720`), § 5 (`LTI40053004`), § 11 (`LTI40053010`), § 12 (`LTI40053011`), § 13 (`LTI40053012`), § 15 (`LTI40053014`), § 18 (`LTI40053002`). Der Text wurde am 1. Januar 2027 vollständig gelesen; die Vorfassungen (§ 3 von 2013, 2019 und 2022) nicht. Das Modell gilt deshalb nur für die heute geltende Fassung. Die Fristenbausteine (Ende, Jahrestag, Verschiebung nach § 33 Abs 2 AVG, Vollständigkeit am 1. März) stehen im gemeinsamen Modul `Foerdertransparenz.Fristen`. § 3 gilt seit 1. Juli 2022.
+Fassung: Gesetzesnummer 20000530, RIS, geltende Fassung am 1. Jänner 2027; § 1 (`LTI40052611`), § 3 (`LTI40047720`), § 5 (`LTI40053004`), § 11 (`LTI40053010`), § 12 (`LTI40053011`), § 13 (`LTI40053012`), § 15 (`LTI40053014`), § 18 (`LTI40053002`). Der Text wurde am 1. Januar 2027 vollständig gelesen; die Vorfassungen (§ 3 von 2013, 2019 und 2022) nicht. Das Modell gilt deshalb nur für die heute geltende Fassung. Die Fristenbausteine (Ende, Jahrestag, Verschiebung nach § 33 Abs 2 AVG, Vollständigkeit am 1. März) stehen im gemeinsamen Modul `Foerdertransparenz.Fristen`. § 3 gilt seit 1. Juli 2022.
 
 Wortlaut, auf den sich die Sätze stützen:
 * § 3 Abs 1 lit c: „gleichartige Förderungen, die einer natürlichen oder juristischen Person oder einer Personengemeinschaft mit dem gleichen
@@ -22,7 +22,7 @@ Wortlaut, auf den sich die Sätze stützen:
 
 Dieses Modul hat keinen eigenen Geltungsbeginn; die Pflicht zur Leistungsmitteilung beginnt nach § 18 Abs 5 am 28. Februar 2026 bzw.
 28. August 2026 (`pflichtStichtag`). Die Fassung LGBl. Nr. 61/2025, auf die § 18 Abs 5 verweist, und ihr Inkrafttreten stehen im gelesenen
-Text nicht; das Modell nimmt an, dass sie am 2. Januar 2027 gilt (RIS). Die Geltung der Pflicht vor dem Beginn ist nicht geregelt; das Modell antwortet dort `offen`.
+Text nicht; das Modell nimmt an, dass sie am 1. Jänner 2027 gilt (RIS). Die Geltung der Pflicht vor dem Beginn ist nicht geregelt; das Modell antwortet dort `offen`.
 
 ## Annahmen
 
@@ -69,9 +69,8 @@ Keine belegten Spannungen.
   die Zählweise der Monatsfrist ist im Gesetz nicht geregelt.
 * § 14 (Transparenzportalabfrage vor der Gewährung): Pflicht ohne Frist außer „spätestens vor Gewährung“.
 * § 15 Abs 1, 3 bis 5 (Datenkategorien, Datensicherheit, Ergänzungsregister): keine Frist.
-* § 16 (Registerabfrage), § 17 (Verweisungen auf die Bundesgesetze in der genannten Fassung), § 18 Abs 4 Satz 2 (Ausnahme für
-  Förderungen nach der alten lit a, die vor dem Inkrafttreten von LGBl. Nr. 63/2022 zugesichert wurden): nicht modelliert; Satz 1 ist
-  als `paragraf3Anwendbar` geführt. Für Auszahlungen nach dem 1. Jänner 2022 rechnet das Modell mit der heutigen Fassung; die Fassungen
+* § 16 (Registerabfrage), § 17 (Verweisungen auf die Bundesgesetze in der genannten Fassung). § 18 Abs 4 steht in
+  `paragraf3Anwendbar`; die Ausnahme nach Satz 2 ist eine eigene Eingabe. Für Auszahlungen nach dem 1. Jänner 2022 rechnet das Modell mit der heutigen Fassung; die Fassungen
   dazwischen sind nicht gelesen.
 * § 18 Abs 2 und 3 (frühere Übergangsbestimmungen für 2013 und 2021): keine offene Frist.
 
@@ -147,12 +146,14 @@ def mitteilungRechtzeitigTirol (g : Kategorie) (ereignis meldung : Datum) (ausge
     | .nein => some (mitteilungRechtzeitig ereignis meldung unverzueglich)
     | .ja | .offen => some .offen
 
-/-- § 18 Abs 4: § 3 in der Fassung LGBl. Nr. 63/2022 gilt für Förderungen, „die nach dem 1. Jänner 2022 ausbezahlt werden“. Für frühere
-    Auszahlungen ist die ältere Fassung nicht gelesen: `offen`.
+/-- § 18 Abs 4: § 3 in der Fassung LGBl. Nr. 63/2022 gilt für Förderungen, „die nach dem 1. Jänner 2022 ausbezahlt werden“; davon
+    ausgenommen sind Förderungen nach § 3 Abs 2 lit a der Fassung LGBl. Nr. 144/2018, die vor dem Inkrafttreten von LGBl. Nr. 63/2022
+    zugesichert wurden (Eingabe altzusage). Für frühere Auszahlungen und für die Ausnahme ist die ältere Fassung nicht gelesen: `offen`.
 
-@key 20000530/p18@LTI40053002/abs4/satz1 -/
-def paragraf3Anwendbar (auszahlung : Datum) : Wertung :=
-  if Datum.lt ⟨2022, 1, 1⟩ auszahlung then .ja else .offen
+@key 20000530/p18@LTI40053002/abs4/satz1
+@key 20000530/p18@LTI40053002/abs4/satz2 -/
+def paragraf3Anwendbar (auszahlung : Datum) (altzusage : Wertung) : Wertung :=
+  if Datum.lt ⟨2022, 1, 1⟩ auszahlung then (match altzusage with | .nein => .ja | _ => .offen) else .offen
 
 /-- Das Ende der Aktualisierung „spätestens bis zum Ende des Folgemonats der Auszahlung“ (§ 3 Abs 1 Satz 2): der letzte Tag des Monats nach dem
     Monat der Auszahlung. Fällt er auf einen freien Tag, ist das Ende `offen` (gemeinsames Modul).
@@ -167,10 +168,10 @@ def folgemonatEnde (auszahlung : Datum) : Ende :=
     (`offen` bleibt `offen`) und das Ende des Folgemonats.
 
 @key 20000530/p3@LTI40047720/abs1/satz2 -/
-def aktualisierungFrist (auszahlung : Datum) (beziffert : Wertung) : Option (Wertung × Ende) :=
+def aktualisierungFrist (auszahlung : Datum) (altzusage beziffert : Wertung) : Option (Wertung × Ende) :=
   match beziffert with
   | .nein => none
-  | w => some (Wertung.und w (paragraf3Anwendbar auszahlung), folgemonatEnde auszahlung)
+  | w => some (Wertung.und w (paragraf3Anwendbar auszahlung altzusage), folgemonatEnde auszahlung)
 
 /-- Zweijahreszeitraum für die Zusammenrechnung (Lesart, siehe Annahmen): `ja`, wenn die spätere Auszahlung vor dem Jahrestag der früheren liegt;
     `offen` am Jahrestag; sonst `nein`. `frueh` ist der frühere Tag. -/
@@ -184,10 +185,10 @@ def imZweijahreszeitraum (frueh spaet : Datum) : Wertung :=
     Förderungsgegenstand“ an dieselbe Person (Empfänger, Personengemeinschaft); ohne sie nein. Die Zählung ab der früheren Zahlung ist eine Lesart. Die Reihenfolge der beiden Tage spielt keine Rolle.
 
 @key 20000530/p3@LTI40047720/abs1/satz3 -/
-def zusammenzaehlen (gleichartig : Wertung) (a b : Datum) : Wertung :=
+def zusammenzaehlen (gleichartig altzusage : Wertung) (a b : Datum) : Wertung :=
   Wertung.und gleichartig
-    (if a.toTag ≤ b.toTag then Wertung.und (paragraf3Anwendbar a) (imZweijahreszeitraum a b)
-     else Wertung.und (paragraf3Anwendbar b) (imZweijahreszeitraum b a))
+    (if a.toTag ≤ b.toTag then Wertung.und (paragraf3Anwendbar a altzusage) (imZweijahreszeitraum a b)
+     else Wertung.und (paragraf3Anwendbar b altzusage) (imZweijahreszeitraum b a))
 
 /-- Nicht zu veröffentlichen (§ 3 Abs 3 lit a bis c): ein Ausschluss, wenn einer der drei Gründe vorliegt.
 
@@ -200,23 +201,25 @@ def veroeffentlichungAusgeschlossen (besondereDaten beruflichesFortkommen gering
 
 @key 20000530/p3@LTI40047720/abs2
 @key 20000530/p1@LTI40052611/abs2 -/
-def veroeffentlichungPflicht (auszahlung : Datum) (ausgeschlossen hinderungsgrund : Wertung) : Wertung :=
-  Wertung.und (paragraf3Anwendbar auszahlung) (Wertung.und (Wertung.nicht ausgeschlossen) (Wertung.nicht hinderungsgrund))
+def veroeffentlichungPflicht (auszahlung : Datum) (altzusage ausgeschlossen hinderungsgrund : Wertung) : Wertung :=
+  Wertung.und (paragraf3Anwendbar auszahlung altzusage) (Wertung.und (Wertung.nicht ausgeschlossen) (Wertung.nicht hinderungsgrund))
 
 /-- Zugänglichkeit: zwei Jahre ab der Veröffentlichung (§ 3 Abs 4 Satz 1). `ja` vor dem Jahrestag, `offen` am Jahrestag (bzw. im Bereich des
-    verschobenen Endes), `nein` nach dem spätesten Ende und vor der Veröffentlichung; `offen` für eine Veröffentlichung vor 2022.
+    verschobenen Endes), `nein` nach dem spätesten Ende und vor der Veröffentlichung; `offen`, wenn § 3 nach § 18 Abs 4 nicht
+    sicher anzuwenden ist oder die Veröffentlichung vor der Auszahlung läge (unmöglich).
 
 @key 20000530/p3@LTI40047720/abs4/satz1 -/
-def zugaenglichPflicht (veroeffentlicht heute : Datum) : Wertung :=
-  if veroeffentlicht.lt ⟨2022, 1, 1⟩ then .offen
+def zugaenglichPflicht (auszahlung : Datum) (altzusage : Wertung) (veroeffentlicht heute : Datum) : Wertung :=
+  if paragraf3Anwendbar auszahlung altzusage ≠ .ja ∨ veroeffentlicht.lt auszahlung then .offen
   else if heute.lt veroeffentlicht then .nein
   else aufbewahrungPflicht veroeffentlicht heute 2 .nein
 
 /-- Löschung der Informationen nach § 3 Abs 4 Satz 2: „nach dem Ablauf von weiteren fünf Jahren“, also sieben Jahre ab der Veröffentlichung.
 
 @key 20000530/p3@LTI40047720/abs4 -/
-def loeschungVeroeffentlichung (veroeffentlicht heute : Datum) : Wertung :=
-  loeschpflichtFaellig veroeffentlicht heute 7 .nein
+def loeschungVeroeffentlichung (auszahlung : Datum) (altzusage : Wertung) (veroeffentlicht heute : Datum) : Wertung :=
+  if paragraf3Anwendbar auszahlung altzusage ≠ .ja ∨ veroeffentlicht.lt auszahlung then .offen
+  else loeschpflichtFaellig veroeffentlicht heute 7 .nein
 
 /-- Vollständigkeitserklärung über die Leistungsangebote für das Kalenderjahr `jahr` (§ 12 Abs 3): bis spätestens 1. März des Folgejahres.
     Der Text nennt kein erstes Jahr; das Modell rechnet jedes Jahr und sagt damit nichts über frühere Fassungen. (Die Mitteilungen
@@ -261,27 +264,30 @@ example : mitteilungRechtzeitigTirol .hoheitlich ⟨2026, 3, 2⟩ ⟨2026, 3, 16
     das Ende liegt zwischen diesem Tag und dem Montag 1. Februar 2027. -/
 example : folgemonatEnde ⟨2026, 3, 10⟩ = Ende.am (AVG.Fristen.tagNr 2026 4 30) := by decide +kernel
 example : folgemonatEnde ⟨2026, 12, 5⟩ = Ende.offen (AVG.Fristen.tagNr 2027 1 31) (AVG.Fristen.tagNr 2027 2 1) := by decide +kernel
-example : aktualisierungFrist ⟨2026, 3, 10⟩ .nein = none := by decide +kernel
-example : aktualisierungFrist ⟨2026, 3, 10⟩ .offen = some (.offen, folgemonatEnde ⟨2026, 3, 10⟩) := by decide +kernel
+example : aktualisierungFrist ⟨2026, 3, 10⟩ .nein .nein = none := by decide +kernel
+example : aktualisierungFrist ⟨2026, 3, 10⟩ .nein .offen = some (.offen, folgemonatEnde ⟨2026, 3, 10⟩) := by decide +kernel
 example : mitteilungRechtzeitigTirol .hoheitlich ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ .nein .nein .nein .ja .ja = some .offen := by decide +kernel
 
 /-- Zwei Auszahlungen an dieselbe Person mit gleichem Gegenstand, 31. Mai 2028 und 1. Juni 2026: innerhalb von zwei Jahren, also zusammenzurechnen;
     am zweiten Jahrestag ist es offen, danach nicht mehr. -/
-example : zusammenzaehlen .ja ⟨2026, 6, 1⟩ ⟨2028, 5, 31⟩ = .ja := by decide +kernel
-example : zusammenzaehlen .ja ⟨2028, 5, 31⟩ ⟨2026, 6, 1⟩ = .ja := by decide +kernel
-example : zusammenzaehlen .ja ⟨2026, 6, 1⟩ ⟨2028, 6, 1⟩ = .offen := by decide +kernel
-example : zusammenzaehlen .ja ⟨2026, 6, 1⟩ ⟨2028, 6, 2⟩ = .nein := by decide +kernel
-example : zusammenzaehlen .nein ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ = .nein := by decide +kernel
-example : zusammenzaehlen .ja ⟨2022, 1, 1⟩ ⟨2022, 6, 1⟩ = .offen := by decide +kernel
-example : zusammenzaehlen .ja ⟨2022, 1, 2⟩ ⟨2022, 6, 1⟩ = .ja := by decide +kernel
-example : zusammenzaehlen .ja ⟨1999, 6, 1⟩ ⟨2000, 6, 1⟩ = .offen := by decide +kernel
-example : paragraf3Anwendbar ⟨2022, 1, 1⟩ = .offen ∧ paragraf3Anwendbar ⟨2022, 1, 2⟩ = .ja := by decide +kernel
+example : zusammenzaehlen .ja .nein ⟨2026, 6, 1⟩ ⟨2028, 5, 31⟩ = .ja := by decide +kernel
+example : zusammenzaehlen .ja .nein ⟨2028, 5, 31⟩ ⟨2026, 6, 1⟩ = .ja := by decide +kernel
+example : zusammenzaehlen .ja .nein ⟨2028, 6, 2⟩ ⟨2026, 6, 1⟩ = .nein := by decide +kernel
+example : zusammenzaehlen .ja .ja ⟨2028, 5, 31⟩ ⟨2026, 6, 1⟩ = .offen := by decide +kernel
+example : zusammenzaehlen .ja .nein ⟨2026, 6, 1⟩ ⟨2028, 6, 1⟩ = .offen := by decide +kernel
+example : zusammenzaehlen .ja .nein ⟨2026, 6, 1⟩ ⟨2028, 6, 2⟩ = .nein := by decide +kernel
+example : zusammenzaehlen .nein .nein ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ = .nein := by decide +kernel
+example : zusammenzaehlen .ja .nein ⟨2022, 1, 1⟩ ⟨2022, 6, 1⟩ = .offen := by decide +kernel
+example : zusammenzaehlen .ja .nein ⟨2022, 1, 2⟩ ⟨2022, 6, 1⟩ = .ja := by decide +kernel
+example : zusammenzaehlen .ja .nein ⟨1999, 6, 1⟩ ⟨2000, 6, 1⟩ = .offen := by decide +kernel
+example : paragraf3Anwendbar ⟨2022, 1, 1⟩ .nein = .offen ∧ paragraf3Anwendbar ⟨2022, 1, 2⟩ .nein = .ja ∧
+    paragraf3Anwendbar ⟨2026, 1, 2⟩ .ja = .offen ∧ paragraf3Anwendbar ⟨2026, 1, 2⟩ .offen = .offen := by decide +kernel
 
 /-- Veröffentlicht werden nur Förderungen ohne Ausschluss und ohne Hinderungsgrund; jeder der vier Gründe schließt aus. -/
-example : veroeffentlichungPflicht ⟨2026, 3, 2⟩ .nein .nein = .ja := by decide +kernel
-example : veroeffentlichungPflicht ⟨2026, 3, 2⟩ .ja .nein = .nein := by decide +kernel
-example : veroeffentlichungPflicht ⟨2026, 3, 2⟩ .nein .ja = .nein := by decide +kernel
-example : veroeffentlichungPflicht ⟨2021, 3, 2⟩ .nein .nein = .offen := by decide +kernel
+example : veroeffentlichungPflicht ⟨2026, 3, 2⟩ .nein .nein .nein = .ja := by decide +kernel
+example : veroeffentlichungPflicht ⟨2026, 3, 2⟩ .nein .ja .nein = .nein := by decide +kernel
+example : veroeffentlichungPflicht ⟨2026, 3, 2⟩ .nein .nein .ja = .nein := by decide +kernel
+example : veroeffentlichungPflicht ⟨2021, 3, 2⟩ .nein .nein .nein = .offen := by decide +kernel
 example : veroeffentlichungAusgeschlossen .ja .nein .nein .nein = .ja := by decide +kernel
 example : veroeffentlichungAusgeschlossen .nein .ja .nein .nein = .ja := by decide +kernel
 example : veroeffentlichungAusgeschlossen .nein .nein .ja .nein = .ja := by decide +kernel
@@ -289,16 +295,28 @@ example : veroeffentlichungAusgeschlossen .nein .nein .nein .ja = .ja := by deci
 example : veroeffentlichungAusgeschlossen .nein .nein .nein .nein = .nein := by decide +kernel
 example : veroeffentlichungAusgeschlossen .nein .nein .nein .offen = .offen := by decide +kernel
 
+/-- § 18 Abs 4: Für eine Auszahlung vor 2022 oder eine alte Zusage sagt das Modell weder „zugänglich“ noch „zu löschen“; eine
+    Veröffentlichung vor der Auszahlung ist unmöglich. -/
+example : loeschungVeroeffentlichung ⟨2015, 5, 1⟩ .nein ⟨2015, 6, 1⟩ ⟨2026, 1, 1⟩ = .offen := by decide +kernel
+example : loeschungVeroeffentlichung ⟨2026, 3, 2⟩ .ja ⟨2026, 6, 1⟩ ⟨2034, 1, 1⟩ = .offen := by decide +kernel
+example : zugaenglichPflicht ⟨2015, 5, 1⟩ .nein ⟨2015, 6, 1⟩ ⟨2015, 7, 1⟩ = .offen := by decide +kernel
+example : zugaenglichPflicht ⟨2026, 3, 2⟩ .offen ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ = .offen := by decide +kernel
+example : zugaenglichPflicht ⟨2026, 3, 2⟩ .nein ⟨2026, 3, 1⟩ ⟨2026, 7, 1⟩ = .offen := by decide +kernel
+
+/-- Zwei Auszahlungen mit gleichem Gegenstand im Abstand von knapp zwei Jahren zählen zusammen, ab dem Tag danach nicht mehr. -/
+theorem tirftg_zusammenrechnung_zwei_jahre : zusammenzaehlen .ja .nein ⟨2026, 6, 1⟩ ⟨2028, 5, 31⟩ = .ja ∧
+    zusammenzaehlen .ja .nein ⟨2026, 6, 1⟩ ⟨2028, 6, 2⟩ = .nein := by decide +kernel
+
 /-- Vor der Veröffentlichung besteht keine Pflicht zur Zugänglichkeit, ab dem Tag selbst schon. -/
-example : zugaenglichPflicht ⟨2026, 6, 1⟩ ⟨2026, 5, 31⟩ = .nein := by decide +kernel
-example : zugaenglichPflicht ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ = .ja := by decide +kernel
+example : zugaenglichPflicht ⟨2026, 3, 2⟩ .nein ⟨2026, 6, 1⟩ ⟨2026, 5, 31⟩ = .nein := by decide +kernel
+example : zugaenglichPflicht ⟨2026, 3, 2⟩ .nein ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ = .ja := by decide +kernel
 
 /-- Zugänglich bis 31. Mai 2028, nicht mehr ab 2. Juni 2028; gelöscht wird sieben Jahre nach der Veröffentlichung. -/
-example : zugaenglichPflicht ⟨2026, 6, 1⟩ ⟨2028, 5, 31⟩ = .ja := by decide +kernel
-example : zugaenglichPflicht ⟨2026, 6, 1⟩ ⟨2028, 6, 2⟩ = .nein := by decide +kernel
-example : loeschungVeroeffentlichung ⟨2026, 6, 1⟩ ⟨2033, 5, 31⟩ = .nein := by decide +kernel
-example : loeschungVeroeffentlichung ⟨2026, 6, 1⟩ ⟨2033, 6, 2⟩ = .ja := by decide +kernel
-example : loeschungVeroeffentlichung ⟨2026, 6, 1⟩ ⟨2033, 6, 1⟩ = .offen := by decide +kernel
+example : zugaenglichPflicht ⟨2026, 3, 2⟩ .nein ⟨2026, 6, 1⟩ ⟨2028, 5, 31⟩ = .ja := by decide +kernel
+example : zugaenglichPflicht ⟨2026, 3, 2⟩ .nein ⟨2026, 6, 1⟩ ⟨2028, 6, 2⟩ = .nein := by decide +kernel
+example : loeschungVeroeffentlichung ⟨2026, 3, 2⟩ .nein ⟨2026, 6, 1⟩ ⟨2033, 5, 31⟩ = .nein := by decide +kernel
+example : loeschungVeroeffentlichung ⟨2026, 3, 2⟩ .nein ⟨2026, 6, 1⟩ ⟨2033, 6, 2⟩ = .ja := by decide +kernel
+example : loeschungVeroeffentlichung ⟨2026, 3, 2⟩ .nein ⟨2026, 6, 1⟩ ⟨2033, 6, 1⟩ = .offen := by decide +kernel
 
 /-- Die Vollständigkeitserklärung für 2025 ist am 1. März 2026 fällig, einem Sonntag: es endet zwischen dem 1. und dem 2. März 2026. -/
 example : vollstaendigkeitTirol 2025 = Ende.offen (AVG.Fristen.tagNr 2026 3 1) (AVG.Fristen.tagNr 2026 3 2) := by decide +kernel
@@ -329,7 +347,6 @@ example : loeschungNachAbwicklung ⟨2016, 6, 1⟩ ⟨2026, 6, 2⟩ .ja = .nein 
 @nicht-modelliert 20000530/p18/abs1: Inkrafttreten am 1. Jänner 2013 (Übergang, im Jahr 2027 ohne Wirkung).
 @nicht-modelliert 20000530/p18/abs2: Erste Veröffentlichung 2014 für 2013 (abgeschlossener Übergang).
 @nicht-modelliert 20000530/p18/abs3: Übermittlung für 2021 bis 31. Juli 2022 (abgeschlossener Übergang).
-@nicht-modelliert 20000530/p18/abs4/satz2: Ausnahme für vor LGBl. Nr. 63/2022 zugesicherte Förderungen; Altfassung nicht gelesen.
 -/
 
 end AustrianLawLean.TirFTG.Fristen

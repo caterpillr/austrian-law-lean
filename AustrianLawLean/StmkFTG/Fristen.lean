@@ -3,7 +3,7 @@ import AustrianLawLean.Foerdertransparenz.Fristen
 /-!
 # Steiermärkisches Förderungstransparenzgesetz – StFTG 2025: Leistungsmitteilung, Vollständigkeit, Förderungsbericht und Löschung
 
-Fassung: Gesetzesnummer 20001891, RIS, in Kraft am 2. Januar 2027; § 2 (`LST40034576`), § 3 (`LST40034577`), § 10 (`LST40034584`), § 12 (`LST40034586`), § 13 (`LST40034587`), § 15 (`LST40034589`), § 17 (`LST40034591`). Der Text wurde am 1. Januar 2027 vollständig gelesen; Vorfassungen nicht (§ 16a nennt eine Fassung LGBl. Nr. 68/2025). Die Fristenbausteine (Ende, Jahrestag, Verschiebung nach § 33 Abs 2 AVG, Vollständigkeit am 1. März) stehen im gemeinsamen Modul `Foerdertransparenz.Fristen`.
+Fassung: Gesetzesnummer 20001891, RIS, geltende Fassung am 1. Jänner 2027; § 2 (`LST40034576`), § 3 (`LST40034577`), § 10 (`LST40034584`), § 12 (`LST40034586`), § 13 (`LST40034587`), § 15 (`LST40034589`), § 17 (`LST40034591`). Der Text wurde am 1. Januar 2027 vollständig gelesen; Vorfassungen nicht (§ 16a nennt eine Fassung LGBl. Nr. 68/2025). Die Fristenbausteine (Ende, Jahrestag, Verschiebung nach § 33 Abs 2 AVG, Vollständigkeit am 1. März) stehen im gemeinsamen Modul `Foerdertransparenz.Fristen`.
 
 Wortlaut, auf den sich die Sätze stützen:
 * § 12 Abs 1: „unverzüglich, oder wenn dies unzumutbar ist, spätestens innerhalb von 14 Tagen ab der Gewährung bzw. ab Aus- oder Rückzahlung der Förderung“.
@@ -139,7 +139,7 @@ def vollstaendigkeitStmk (jahr : Nat) : Option (Wertung × Ende) :=
 
 @key 20001891/p13@LST40034587/abs3 -/
 def berichtDauerEingehalten (veroeffentlicht heute : Datum) : Wertung :=
-  hoechstdauerEingehalten veroeffentlicht heute 10
+  if veroeffentlicht.lt inKrafttreten then .offen else hoechstdauerEingehalten veroeffentlicht heute 10
 
 /-- Eine der fünf Ausnahmen des § 13 Abs 4 (Z 1 bis Z 5) liegt vor: Daten nach Art 9 und 10 DSGVO (etwa Gesundheitsdaten), Fortkommen, geringes Einkommen oder Integrität, Geheimhaltung,
     Zahlung nicht an den Begünstigten. Jede Eingabe ist eine Wertung; `ja` bei einer von ihnen. -/
@@ -147,19 +147,21 @@ def berichtsausnahme (z1 z2 z3 z4 z5 : Wertung) : Wertung :=
   Wertung.oder z1 (Wertung.oder z2 (Wertung.oder z3 (Wertung.oder z4 z5)))
 
 /-- Werden Empfänger namentlich im Förderungsbericht genannt (§ 13 Abs 2 Z 1 bis 3)? `nein` für Entschädigungen, die nicht in den Bericht gehören
-    (§ 13 Abs 1); `nein`, wenn eine Ausnahme des § 13 Abs 4 vorliegt; dann steht nur die Summe je Programm. Vorausgesetzt ist, dass das Gesetz nach § 2 gilt (nicht bei Zahlungen des § 2 Abs 2).
+    (§ 13 Abs 1); `nein`, wenn eine Ausnahme des § 13 Abs 4 vorliegt; dann steht nur die Summe je Programm. Vorausgesetzt ist, dass das Gesetz nach § 2 gilt (nicht bei Zahlungen des § 2 Abs 2). Für Berichtsjahre vor 2026 `offen`: 2025 trat das Gesetz erst am 28. August in Kraft,
+    davor galt es nicht (Lesart wie bei der Vollständigkeit).
 
 @key 20001891/p13@LST40034587/abs4
 @key 20001891/p13@LST40034587/abs2 -/
-def namensnennungImBericht (entschaedigung ausnahme : Wertung) : Wertung :=
-  Wertung.und (Wertung.nicht entschaedigung) (Wertung.nicht ausnahme)
+def namensnennungImBericht (berichtsjahr : Nat) (entschaedigung ausnahme : Wertung) : Wertung :=
+  if berichtsjahr < 2026 then .offen else Wertung.und (Wertung.nicht entschaedigung) (Wertung.nicht ausnahme)
 
 /-- Löschung personenbezogener Daten nach § 15 Abs 8: zehn Jahre nach der Beendigung der vollständigen Abwicklung; `ausnahme` ist eine rechtliche
-    Verpflichtung oder ein anhängiges Verfahren (Eingabe).
+    Verpflichtung oder ein anhängiges Verfahren (Eingabe). Für eine vor dem Inkrafttreten abgeschlossene Förderung `offen` (§ 15 Abs 8
+    betrifft Daten, die nach diesem Gesetz verarbeitet werden; Lesart).
 
 @key 20001891/p15@LST40034589/abs8 -/
 def loeschungNachAbwicklung (beendet heute : Datum) (ausnahme : Wertung) : Wertung :=
-  loeschpflichtFaellig beendet heute 10 ausnahme
+  if beendet.lt inKrafttreten then .offen else loeschpflichtFaellig beendet heute 10 ausnahme
 
 /-! ## Beispiele und Gegenbeispiele -/
 
@@ -190,16 +192,19 @@ example : berichtDauerEingehalten ⟨2026, 6, 1⟩ ⟨2036, 5, 31⟩ = .ja := by
 example : berichtDauerEingehalten ⟨2026, 6, 1⟩ ⟨2036, 6, 4⟩ = .nein := by decide +kernel
 
 /-- Eine Ausnahme nach § 13 Abs 4 nimmt die Namen aus dem Bericht; eine unklare Ausnahme lässt die Frage offen. -/
-example : namensnennungImBericht .nein (berichtsausnahme .nein .nein .nein .nein .nein) = .ja := by decide +kernel
-example : namensnennungImBericht .nein (berichtsausnahme .nein .nein .ja .nein .nein) = .nein := by decide +kernel
-example : namensnennungImBericht .nein (berichtsausnahme .nein .nein .nein .nein .offen) = .offen := by decide +kernel
-example : namensnennungImBericht .ja (berichtsausnahme .nein .nein .nein .nein .nein) = .nein := by decide +kernel
+example : namensnennungImBericht 2026 .nein (berichtsausnahme .nein .nein .nein .nein .nein) = .ja := by decide +kernel
+example : namensnennungImBericht 2026 .nein (berichtsausnahme .nein .nein .ja .nein .nein) = .nein := by decide +kernel
+example : namensnennungImBericht 2026 .nein (berichtsausnahme .nein .nein .nein .nein .offen) = .offen := by decide +kernel
+example : namensnennungImBericht 2026 .ja (berichtsausnahme .nein .nein .nein .nein .nein) = .nein := by decide +kernel
 
-/-- Zehn Jahre nach dem 1. Juni 2016 ist der 1. Juni 2026 (Montag): am Tag selbst offen, am Tag danach fällig. -/
-example : loeschungNachAbwicklung ⟨2016, 6, 1⟩ ⟨2026, 5, 31⟩ .nein = .nein := by decide +kernel
-example : loeschungNachAbwicklung ⟨2016, 6, 1⟩ ⟨2026, 6, 1⟩ .nein = .offen := by decide +kernel
-example : loeschungNachAbwicklung ⟨2016, 6, 1⟩ ⟨2026, 6, 2⟩ .nein = .ja := by decide +kernel
-example : loeschungNachAbwicklung ⟨2016, 6, 1⟩ ⟨2026, 6, 2⟩ .ja = .nein := by decide +kernel
+/-- Zehn Jahre nach dem 1. Juni 2026 ist der 1. Juni 2036 (Sonntag): am Tag selbst offen, nach Pfingstmontag, am 4. Juni, fällig. -/
+example : loeschungNachAbwicklung ⟨2026, 6, 1⟩ ⟨2036, 5, 31⟩ .nein = .nein := by decide +kernel
+example : loeschungNachAbwicklung ⟨2026, 6, 1⟩ ⟨2036, 6, 1⟩ .nein = .offen := by decide +kernel
+example : loeschungNachAbwicklung ⟨2026, 6, 1⟩ ⟨2036, 6, 4⟩ .nein = .ja := by decide +kernel
+example : loeschungNachAbwicklung ⟨2026, 6, 1⟩ ⟨2036, 6, 4⟩ .ja = .nein := by decide +kernel
+example : loeschungNachAbwicklung ⟨2016, 6, 1⟩ ⟨2026, 6, 2⟩ .nein = .offen := by decide +kernel
+example : berichtDauerEingehalten ⟨2024, 6, 1⟩ ⟨2025, 6, 1⟩ = .offen := by decide +kernel
+example : namensnennungImBericht 2025 .nein (berichtsausnahme .nein .nein .nein .nein .nein) = .offen := by decide +kernel
 
 /-- Die spätere „jedenfalls“-Frist gilt nur für Z 3; auch in der Privatwirtschaft wird die Pflicht ab dem 28. Februar 2026 sicher. -/
 example : zeitlichePflicht .privatwirtschaft ⟨2026, 2, 27⟩ = .offen := by decide +kernel

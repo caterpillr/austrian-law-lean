@@ -5737,6 +5737,7 @@ import AustrianLawLean.Meldepflichten.SlbgFiakerG
 import AustrianLawLean.Meldepflichten.SlbgTZG
 import AustrianLawLean.Meldepflichten.SlbgWettUG
 import AustrianLawLean.Meldepflichten.SOHAG
+import AustrianLawLean.Meldepflichten.SprengmG
 import AustrianLawLean.Meldepflichten.StHebAG
 import AustrianLawLean.Meldepflichten.StmkBZG
 import AustrianLawLean.Meldepflichten.TirBSFG
@@ -7010,6 +7011,7 @@ import AustrianLawLean.SPG.Wegweisung
 import AustrianLawLean.SPG.Zwang
 import AustrianLawLean.SprengmG.Besitz
 import AustrianLawLean.SprengmG.Fristen
+import AustrianLawLean.SprengmG.Kleinmenge
 import AustrianLawLean.SprengmG.Lager
 import AustrianLawLean.SprengmG.Verantwortliche
 import AustrianLawLean.StabAbgG.Abgabe

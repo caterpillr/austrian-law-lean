@@ -24,10 +24,12 @@ theorem frage_slbg_ohne_ce_2025 :
 open AustrianLawLean.SlbgBauprodG.Strafen in
 /-- **Frage:** Sie haben am 15. März 2024 in Salzburg ein Bauprodukt ohne die erforderliche CE-Kennzeichnung auf dem Markt
 bereitgestellt und den Verstoß noch am selben Tag beendet. Gilt für Sie ein Mindestbetrag?
-**Antwort:** Nein. Für diese Tat gilt der Rahmen bis 50 000 Euro ohne Mindestbetrag. Das neue Recht wäre nur anzuwenden,
-wenn es für Sie günstiger ist, und die neue Mindeststrafe macht es nicht günstiger. Dauert der
-rechtswidrige Zustand aber über den 31. Juli 2025 hinaus an, zählt sein letzter Tag (§ 18 Abs 3), und der Mindestbetrag gilt (§ 18 Abs 2 in der bis 31. Juli 2025
-geltenden Fassung, § 20 Abs 7 Salzburger Bauproduktegesetz). -/
+**Antwort:** Nein. Für diese Tat gilt § 18 Abs 2 in der bis 31. Juli 2025 geltenden Fassung: Geldstrafe bis 50 000 Euro ohne
+Mindestbetrag (§ 20 Abs 7 Salzburger Bauproduktegesetz). Anderes gälte nur, wenn das neue Recht für Sie günstiger wäre, und die
+neue Mindeststrafe macht es nicht günstiger. Dauert der rechtswidrige Zustand aber über den 31. Juli 2025 hinaus an, zählt sein letzter
+Tag, und es gilt der neue Mindestbetrag von 2 500 Euro (§ 18 Abs 3).
+
+Beleg: Fassung mit Mindestbetrag `LSB40029688`, Fassung davor `LSB40025224`. -/
 theorem frage_slbg_alt_ohne_mindest :
     rahmenFuer ⟨2024, 3, 15⟩ .nein = .rahmen ⟨none, 50000⟩ := by
   decide

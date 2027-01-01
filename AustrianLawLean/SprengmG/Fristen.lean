@@ -6,9 +6,10 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Bundesrecht, Sprengmittelgesetz 2010 (Gesetzesnummer `20006570`), geltende Fassung am 30. Dezember 2026.
 Dokumentnummern der geltenden Fassungen:
-§ 6 (`NOR40112190`), § 8 (`NOR40112192`), § 40 (`NOR40112224`), § 42 (`NOR40112226`), alle seit 1. 1. 2010.
+§ 6 (`NOR40112190`), § 7 (`NOR40112191`), § 8 (`NOR40112192`), § 40 (`NOR40112224`), § 42 (`NOR40112226`), alle seit 1. 1. 2010.
 
-Modelliert sind die Fristen und Folgen: die vier Wochen der Erben (§ 6 Abs 3 und 4), der Übergang des Eigentums an
+Modelliert sind die Meldepflichten (unverzügliche Anzeige im Nachlass nach § 6 Abs 1, Meldung von Verlust oder Diebstahl nach § 7,
+Verständigung beim Fund nach § 8 Abs 1), die Fristen und Folgen: die vier Wochen der Erben (§ 6 Abs 3 und 4), der Übergang des Eigentums an
 Fundstücken nach sechs Monaten (§ 8 Abs 2), die vier Wochen nach Entziehung einer Bewilligung (§ 40 Abs 2, § 42 Abs 2) und
 die sechs Monate für den Antrag auf Entschädigung (§ 6 Abs 5, § 42 Abs 3).
 
@@ -47,6 +48,9 @@ Rechtssatz.
 
 ## Befunde
 
+* **Nachlass (`erbfall`):** Wer die Mittel in seiner Obhut hat, muss sie unverzüglich der Behörde anzeigen (§ 6 Abs 1), und zwar
+  unabhängig von den vier Wochen der Erben; die unterlassene Anzeige ist mit Geldstrafe bis 3 600 Euro oder Freiheitsstrafe bis
+  sechs Wochen strafbar (§ 44 Abs 1 Z 4). Ohne Anzeige ist der Erbfall nie pflichtgemäß, auch mit rechtzeitigem Antrag.
 * **Erben (`nachTod`, `nachRechtskraft`):** Vier Wochen ab dem Eigentumserwerb, nicht ab dem Tod. Nach einem rechtskräftig
   ab- oder zurückgewiesenen Antrag laufen vier Wochen ab der Rechtskraft, und dann hilft nur noch das Überlassen.
 * **Fund (`eigentumBundNachFund`):** Nach sechs Monaten ohne Ausfolgung an einen Berechtigten gehört der Fund dem Bund.
@@ -55,9 +59,9 @@ Rechtssatz.
 
 ## Nicht modelliert
 
-* § 6 Abs 1 und 2 (unverzügliche Anzeige, Anordnungen zur Sicherung); § 6 Abs 6 steht in `Besitz` (`besitzAusnahme`).
+* § 6 Abs 2 (Anordnungen zur Sicherung); § 6 Abs 6 steht in `Besitz` (`besitzAusnahme`).
 * § 6 Abs 5 Satz 3 und § 42 Abs 3 Satz 2 (Höhe der Entschädigung nach dem Verwertungserlös).
-* § 8 Abs 1 (unverzügliche Verständigung, sichere Lagerung, Vernichtung), § 40 Abs 1 (Voraussetzungen der vorläufigen
+* § 8 Abs 1 Satz 2 und 3 (sichere Lagerung, Vernichtung), § 40 Abs 1 (Voraussetzungen der vorläufigen
   Sicherstellung, Bestätigung), § 42 Abs 1 (wann entzogen wird) und Abs 4 (Verschulden nach § 76 Abs 2 AVG).
 * § 41 (Verfall nach einer Verwaltungsübertretung): `verbleib` setzt voraus, dass nichts für verfallen erklärt ist.
 * Entziehung selbst, Beschwerde und der Zeitpunkt der Rechtskraft: Eingaben.
@@ -65,7 +69,7 @@ Rechtssatz.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 8, 40, 42 Sprengmittelgesetz 2010 (Erben, Fund, Sicherstellung, Entziehung) | `nachTod`, `eigentumBundNachFund`, `verbleib`, `entschaedigungRechtzeitig`
+-- Modultabelle: §§ 6, 7, 8, 40, 42 Sprengmittelgesetz 2010 (Meldepflichten, Erben, Fund, Sicherstellung, Entziehung) | `erbfall`, `nachlassAnzeige`, `verlustMeldung`, `fundVerstaendigung`, `nachTod`, `eigentumBundNachFund`, `verbleib`, `entschaedigungRechtzeitig`
 
 namespace AustrianLawLean.SprengmG.Fristen
 
@@ -114,7 +118,6 @@ def ohneAntragPflicht : Wertung → Folge → Folge
     Sprengmittelschein (`antrag`) oder überlässt die Mittel einem Berechtigten (`ueberlassen`, mit der Wertung, ob der
     Empfänger berechtigt ist).
     @key 20006570/p6/abs3
-    @nicht-modelliert 20006570/p6/abs1: unverzügliche Anzeige durch den Besitzer, keine Rechenregel
     @nicht-modelliert 20006570/p6/abs2: Anordnungen der Behörde zur Sicherung
     @nicht-modelliert 20006570/p6/abs6: Besitz in der Obhut und durch Erben, in `Besitz` als Eingabe `besitzAusnahme` -/
 def nachTod (erwerb : Datum) (antrag : Option Datum) (ueberlassen : Option (Datum × Wertung)) (heute : Datum)
@@ -124,6 +127,65 @@ def nachTod (erwerb : Datum) (antrag : Option Datum) (ueberlassen : Option (Datu
     (match ueberlassen with
      | none => .nein
      | some (am, berechtigt) => Wertung.und (inVierWochen erwerb (some am)) berechtigt))))
+
+/-- Stand einer Pflicht, unverzüglich zu melden. Die Verletzung ist nach § 44 Abs 1 strafbar (Z 4, 7, 8: Geldstrafe bis
+    3 600 Euro oder Freiheitsstrafe bis sechs Wochen). -/
+inductive Meldestand where
+  | erfuellt
+  /-- Pflicht besteht, wurde aber nicht unverzüglich erfüllt. -/
+  | verletzt
+  | keinePflicht
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Gemeinsame Auswertung: `pflicht` (besteht die Pflicht) und `unverzueglich` (wurde unverzüglich gemeldet). -/
+def meldestand (pflicht unverzueglich : Wertung) : Meldestand :=
+  match pflicht, unverzueglich with
+  | .nein, _ => .keinePflicht
+  | _, .ja => .erfuellt
+  | .ja, .nein => .verletzt
+  | _, _ => .offen
+
+/-- § 6 Abs 1: Befinden sich Schieß- und Sprengmittel im Nachlass, muss, wer sie in seiner Obhut hat, dies unverzüglich der
+    Behörde anzeigen, ob Erbe oder nicht.
+    @key 20006570/p6/abs1 -/
+def nachlassAnzeige (imNachlass inObhut unverzueglich : Wertung) : Meldestand :=
+  meldestand (Wertung.und imNachlass inObhut) unverzueglich
+
+/-- § 7: Verlust oder Diebstahl meldet der Besitzer unverzüglich der nächsten Sicherheitsdienststelle.
+    @key 20006570/p7/t1 -/
+def verlustMeldung (besitzer verlorenOderGestohlen unverzueglich : Wertung) : Meldestand :=
+  meldestand (Wertung.und besitzer verlorenOderGestohlen) unverzueglich
+
+/-- § 8 Abs 1 Satz 1: Wer wahrnimmt, dass sich Schieß- und Sprengmittel offenbar in niemandes Gewahrsam befinden, verständigt
+    unverzüglich die nächste Sicherheitsdienststelle.
+    @key 20006570/p8/abs1/satz1
+    @nicht-modelliert 20006570/p8/abs1/satz2: sichere Lagerung durch die Behörde
+    @nicht-modelliert 20006570/p8/abs1/satz3: Vernichtung, wenn eine sichere Lagerung nicht möglich ist -/
+def fundVerstaendigung (wahrgenommen offenbarHerrenlos unverzueglich : Wertung) : Meldestand :=
+  meldestand (Wertung.und wahrgenommen offenbarHerrenlos) unverzueglich
+
+/-- Beide Pflichten im Erbfall: die Anzeige (§ 6 Abs 1) und die Vierwochenfrist (§ 6 Abs 3). -/
+structure Erbfall where
+  anzeige : Meldestand
+  frist : Folge
+  deriving DecidableEq, Repr
+
+/-- § 6 Abs 1 und 3 zusammen. Die Anzeige ist Pflichteingabe. `none`: Eigentumserwerb vor dem 1. 1. 2010.
+    Die übrigen Eingaben wie bei `nachTod`. -/
+def erbfall (imNachlass inObhut unverzueglich : Wertung) (erwerb : Datum) (antrag : Option Datum)
+    (ueberlassen : Option (Datum × Wertung)) (heute : Datum) (besitzOhneAntrag : Wertung) : Option Erbfall :=
+  (nachTod erwerb antrag ueberlassen heute besitzOhneAntrag).map fun f =>
+    ⟨nachlassAnzeige imNachlass inObhut unverzueglich, f⟩
+
+/-- Wurden im Erbfall beide Pflichten erfüllt? Ohne Anzeige nie `ja`. -/
+def Erbfall.pflichtgemaess (e : Erbfall) : Wertung :=
+  match e.anzeige, e.frist with
+  | .verletzt, _ => .nein
+  | _, .sicherstellen => .nein
+  | .erfuellt, .gewahrt => .ja
+  | .keinePflicht, .gewahrt => .ja
+  | _, _ => .offen
 
 /-- § 6 Abs 4 und § 42 Abs 2: binnen vier Wochen ab Rechtskraft (der Ab- oder Zurückweisung bzw. des Entziehungsbescheids)
     an einen Berechtigten überlassen, sonst sicherstellen.
@@ -158,8 +220,7 @@ def entschaedigungRechtzeitig (uebergang antrag : Datum) : Option Wertung :=
     Ausfolgung an einen Berechtigten, wenn sie stattfand. Der Text sagt ‚keinem Berechtigten ausgefolgt werden‘ können:
     `ausfolgbar` fragt, ob eine Ausfolgung möglich gewesen wäre; ist das nicht ausgeschlossen und wurde nicht ausgefolgt,
     ist der Übergang `offen`. Eine Ausfolgung vor der Sicherstellung ist eine unmögliche Eingabe (`offen`).
-    @key 20006570/p8/abs2
-    @nicht-modelliert 20006570/p8/abs1: unverzügliche Verständigung, Lagerung und Vernichtung, keine Rechenregel -/
+    @key 20006570/p8/abs2 -/
 def eigentumBundNachFund (sichergestellt : Datum) (ausgefolgt : Option Datum) (ausfolgbar : Wertung) (tag : Datum) :
     Option Wertung :=
   if sichergestellt.lt inkrafttreten then none
@@ -212,6 +273,30 @@ def verbleib (e : Entziehung) (benannt : Option (Datum × Wertung)) (heute : Dat
       | .offen => .offen
 
 /-! ## Beispiele -/
+
+example : meldestand .ja .ja = .erfuellt ∧ meldestand .ja .nein = .verletzt ∧ meldestand .ja .offen = .offen ∧
+    meldestand .offen .ja = .erfuellt ∧ meldestand .offen .nein = .offen ∧ meldestand .nein .nein = .keinePflicht := by decide
+example : nachlassAnzeige .ja .ja .nein = .verletzt ∧ nachlassAnzeige .ja .nein .nein = .keinePflicht ∧
+    nachlassAnzeige .nein .ja .nein = .keinePflicht := by decide
+example : verlustMeldung .ja .ja .nein = .verletzt ∧ verlustMeldung .nein .ja .nein = .keinePflicht ∧
+    verlustMeldung .ja .nein .nein = .keinePflicht := by decide
+example : fundVerstaendigung .ja .ja .nein = .verletzt ∧ fundVerstaendigung .ja .nein .nein = .keinePflicht ∧
+    fundVerstaendigung .nein .ja .nein = .keinePflicht ∧ fundVerstaendigung .ja .ja .ja = .erfuellt := by decide
+
+/- Erbfall: Antrag rechtzeitig, Anzeige versäumt. -/
+example : (erbfall .ja .ja .nein ⟨2026, 3, 2⟩ (some ⟨2026, 3, 30⟩) none ⟨2026, 5, 1⟩ .nein).map Erbfall.pflichtgemaess =
+    some .nein := by decide +kernel
+example : (erbfall .ja .ja .ja ⟨2026, 3, 2⟩ (some ⟨2026, 3, 30⟩) none ⟨2026, 5, 1⟩ .nein).map Erbfall.pflichtgemaess =
+    some .ja := by decide +kernel
+example : (erbfall .ja .nein .nein ⟨2026, 3, 2⟩ (some ⟨2026, 3, 30⟩) none ⟨2026, 5, 1⟩ .nein).map Erbfall.pflichtgemaess =
+    some .ja := by decide +kernel
+example : (erbfall .ja .ja .ja ⟨2026, 3, 2⟩ none none ⟨2026, 3, 31⟩ .nein).map Erbfall.pflichtgemaess = some .nein := by
+  decide +kernel
+example : (erbfall .ja .ja .ja ⟨2026, 3, 2⟩ none none ⟨2026, 3, 15⟩ .nein).map Erbfall.pflichtgemaess = some .offen := by
+  decide +kernel
+example : (erbfall .ja .ja .offen ⟨2026, 3, 2⟩ (some ⟨2026, 3, 30⟩) none ⟨2026, 5, 1⟩ .nein).map Erbfall.pflichtgemaess =
+    some .offen := by decide +kernel
+example : erbfall .ja .ja .nein ⟨2009, 12, 31⟩ none none ⟨2010, 5, 1⟩ .nein = none := by decide +kernel
 
 /- § 6 Abs 3: Erwerb Montag, 2. 3. 2026, vier Wochen bis Montag, 30. 3. 2026. -/
 example : nachTod ⟨2026, 3, 2⟩ (some ⟨2026, 3, 30⟩) none ⟨2026, 5, 1⟩ .nein = some .gewahrt := by decide +kernel
@@ -276,6 +361,14 @@ example : verbleib (.entzogen ⟨2026, 3, 2⟩) (some (⟨2026, 3, 10⟩, .offen
 example : verbleib (.entzogen ⟨2009, 3, 2⟩) none ⟨2010, 5, 1⟩ = none := by decide +kernel
 
 /-! ## Sätze -/
+
+/-- § 6 Abs 1: Ist die Anzeige im Nachlass versäumt, ist der Erbfall nie pflichtgemäß, wie auch die Vierwochenfrist steht. -/
+theorem sprengm_ohne_anzeige_nicht_pflichtgemaess (f : Folge) :
+    (Erbfall.mk (nachlassAnzeige .ja .ja .nein) f).pflichtgemaess = .nein := by
+  cases f <;> decide
+
+example : (Erbfall.mk (nachlassAnzeige .ja .ja .nein) .gewahrt).pflichtgemaess = .nein :=
+  sprengm_ohne_anzeige_nicht_pflichtgemaess _
 
 /-- § 6 Abs 3: Ein rechtzeitiger Antrag wahrt die Frist, was immer mit der Überlassung ist (Lesart „oder“). -/
 theorem erben_antrag_genuegt (erwerb antrag heute : Datum) (u : Option (Datum × Wertung)) (o : Wertung)

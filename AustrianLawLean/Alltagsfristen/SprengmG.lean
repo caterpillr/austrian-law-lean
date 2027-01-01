@@ -17,7 +17,7 @@ set_option autoImplicit false
 namespace AustrianLawLean.Alltagsfristen.SprengmG
 
 open AustrianLawLean.Alltagsfristen.Uebersicht (Dauer Beginn Frei)
-open AustrianLawLean.SprengmG.Fristen (Folge nachTod nachRechtskraft)
+open AustrianLawLean.SprengmG.Fristen (Folge nachTod nachRechtskraft erbfall Erbfall)
 
 /-- Die Zeilen dieses Gesetzes. -/
 inductive Zeile where
@@ -43,7 +43,9 @@ def frei : Zeile → Frei
 theorem sprengm_erben_frist :
     dauer .erben = .wochen 4 ∧
     nachTod ⟨2026, 3, 2⟩ (some ⟨2026, 3, 30⟩) none ⟨2026, 5, 1⟩ .nein = some Folge.gewahrt ∧
-    nachTod ⟨2026, 3, 2⟩ (some ⟨2026, 3, 31⟩) none ⟨2026, 5, 1⟩ .nein = some Folge.sicherstellen := by
+    nachTod ⟨2026, 3, 2⟩ (some ⟨2026, 3, 31⟩) none ⟨2026, 5, 1⟩ .nein = some Folge.sicherstellen ∧
+    (erbfall .ja .ja .nein ⟨2026, 3, 2⟩ (some ⟨2026, 3, 30⟩) none ⟨2026, 5, 1⟩ .nein).map Erbfall.pflichtgemaess =
+      some .nein := by
   decide +kernel
 
 /-- Rechtskraft am 2. März 2026: die Überlassung am 30. März wahrt die Frist, am 31. März ist sicherzustellen. -/

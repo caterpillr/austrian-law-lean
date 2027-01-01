@@ -88,8 +88,7 @@ def vollendet (geburt tag : Datum) (n : Nat) : Wertung :=
 
 /-- § 14 Abs 1: Voraussetzungen der allgemeinen Herstellerbefugnis einer natürlichen Person. Sind alle erfüllt, ist sie
     auszustellen.
-    @key 20006570/p14/abs1
-    @nicht-modelliert 20006570/p14/abs2: Überprüfung und Entziehung, Zeitpunkt in `ueberpruefungFaellig` -/
+    @key 20006570/p14/abs1 -/
 def herstellerbefugnis (pruefung : Verlaesslichkeit) (wohnsitzInland kenntnisse studiumChemie zweiJahreTaetigkeit : Wertung) : Wertung :=
   Wertung.und (verlaesslichW pruefung)
     (Wertung.und wohnsitzInland
@@ -99,7 +98,6 @@ def herstellerbefugnis (pruefung : Verlaesslichkeit) (wohnsitzInland kenntnisse 
     `fachkundeSprengarbeiten`: Nachweis nach §§ 62 f ASchG; `lehrabschluss`, `htlZeugnis`, `studium`: die Alternativen
     der Z 5 (Waffen- und Munitionshändler oder Büchsenmacher; genannte HTL; Studium oder Fachhochschul-Studiengang); `gesetzeskenntnisse`: Z 4 Halbsatz 2.
     @key 20006570/p20/abs1
-    @nicht-modelliert 20006570/p20/abs2: Überprüfung und Entziehung, Zeitpunkt in `ueberpruefungFaellig`
     @nicht-modelliert 20006570/p20/abs3: Handelsbefugnis juristischer Personen, Verantwortlicher in `verantwortlicherBestellbar` -/
 def handelsbefugnis (geburt tag : Datum) (pruefung : Verlaesslichkeit)
     (wohnsitzInland fachkundeSprengarbeiten gesetzeskenntnisse lehrabschluss htlZeugnis studium zweiJahreTaetigkeit : Wertung) :
@@ -130,12 +128,10 @@ def stellungErfuellt (organ arbeitnehmerImBetrieb : Wertung) (wochenMinuten norm
     @key 20006570/p21/abs3
     @nicht-modelliert 20006570/p16/abs1: Bestellungspflicht und Stellvertreter, Anzeige
     @nicht-modelliert 20006570/p16/abs2: Bescheid der Behörde
-    @nicht-modelliert 20006570/p16/abs5: Überprüfung und Entziehung, Zeitpunkt in `ueberpruefungFaellig`
     @nicht-modelliert 20006570/p16/abs6: Verantwortung als verantwortlicher Beauftragter nach § 9 VStG
     @nicht-modelliert 20006570/p16/abs8: Meldung bei Wegfall einer Voraussetzung, unverzüglich
     @nicht-modelliert 20006570/p21/abs1: Bestellungspflicht und Anzeige
     @nicht-modelliert 20006570/p21/abs2: Bescheid der Behörde
-    @nicht-modelliert 20006570/p21/abs5: Überprüfung und Entziehung, Zeitpunkt in `ueberpruefungFaellig`
     @nicht-modelliert 20006570/p21/abs6: Verantwortung als verantwortlicher Beauftragter nach § 9 VStG
     @nicht-modelliert 20006570/p21/abs8: Meldung bei Wegfall einer Voraussetzung, unverzüglich -/
 def verantwortlicherBestellbar (natuerlichePerson voraussetzungen zustimmung stellung : Wertung) : Wertung :=
@@ -147,7 +143,6 @@ def verantwortlicherBestellbar (natuerlichePerson voraussetzungen zustimmung ste
     @nicht-modelliert 20006570/p26/abs1: wann ein Beauftragter zu bestellen ist
     @nicht-modelliert 20006570/p26/abs2: Aufgaben und Verantwortung
     @nicht-modelliert 20006570/p26/abs4: Bescheid der Behörde
-    @nicht-modelliert 20006570/p26/abs5: Überprüfung und Entziehung, Zeitpunkt in `ueberpruefungFaellig`
     @nicht-modelliert 20006570/p26/abs6: Meldung bei Wegfall einer Voraussetzung, unverzüglich -/
 def beauftragterBestellbar (natuerlichePerson : Wertung) (pruefung : Verlaesslichkeit)
     (fachkunde dauerndOderOrgan : Wertung) (geburt tag : Datum) (zustimmung anordnungsbefugnis : Wertung) : Wertung :=
@@ -185,7 +180,21 @@ def meldungVorAufloesung (aenderung tag : Datum) : Option Wertung :=
     oder letzten Überprüfung fünf Jahre vergangen sind oder Anhaltspunkte gegen die Verlässlichkeit vorliegen? Welche
     Voraussetzungen sie prüft, sagt die jeweilige Vorschrift. Bei Anhaltspunkten `ja`; sonst `none` für einen
     Ausgangstag vor dem 1. 1. 2010.
-    @key 20006570/p26/abs5/satz1 -/
+    @key 20006570/p14/abs2/satz1
+    @key 20006570/p14/abs2/satz2
+    @nicht-modelliert 20006570/p14/abs2/satz3: Entziehung durch die Behörde bei weggefallenen Voraussetzungen
+    @key 20006570/p16/abs5/satz1
+    @key 20006570/p16/abs5/satz2
+    @nicht-modelliert 20006570/p16/abs5/satz3: Entziehung durch die Behörde bei weggefallenen Voraussetzungen
+    @key 20006570/p20/abs2/satz1
+    @key 20006570/p20/abs2/satz2
+    @nicht-modelliert 20006570/p20/abs2/satz3: Entziehung durch die Behörde bei weggefallenen Voraussetzungen
+    @key 20006570/p21/abs5/satz1
+    @key 20006570/p21/abs5/satz2
+    @nicht-modelliert 20006570/p21/abs5/satz3: Entziehung durch die Behörde bei weggefallenen Voraussetzungen
+    @key 20006570/p26/abs5/satz1
+    @key 20006570/p26/abs5/satz2
+    @nicht-modelliert 20006570/p26/abs5/satz3: Entziehung durch die Behörde bei weggefallenen Voraussetzungen -/
 def ueberpruefungFaellig (seit tag : Datum) (anhaltspunkte : Wertung) : Option Wertung :=
   if anhaltspunkte = .ja then some .ja
   else if seit.lt inkrafttreten then none
@@ -312,5 +321,12 @@ theorem zwei_personen_genuegen (n : Nat) (h : 2 ≤ n) (a : Wertung) : bedienung
   simp [bedienungZulaessig, h]
 
 example : bedienungZulaessig 3 .nein = .ja := zwei_personen_genuegen 3 (by decide) _
+
+/-- § 26 Abs 3 Z 4: Wer erst 20 Jahre alt ist, kann nicht Beauftragter für Schieß- und Sprengmittel sein. -/
+theorem sprengm_beauftragter_unter_21_nein :
+    beauftragterBestellbar .ja .verlaesslich .ja .ja ⟨2005, 3, 3⟩ ⟨2026, 3, 2⟩ .ja .ja = .nein := by decide +kernel
+
+/-- § 37 Abs 2: Ohne automatische Abschaltung genügt eine Person allein nicht. -/
+theorem sprengm_mischladegeraet_allein_nein : bedienungZulaessig 1 .nein = .nein := by decide
 
 end AustrianLawLean.SprengmG.Verantwortliche

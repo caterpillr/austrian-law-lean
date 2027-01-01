@@ -68,7 +68,9 @@ open AustrianLawLean.Grundlagen.GrundverkehrFrist (offenBis beruehrt2020 verlaen
 /-- Höchstdauer einer Befristung (Satz 4) und jeder Verlängerung (Satz 5) in Jahren. -/
 def hoechstdauerJahre : Nat := 5
 
-/-- Beginn der Fassung von § 8 (§ 20 Abs 1: in Kraft seit 1. 1. 2015). -/
+/-- Beginn der Fassung von § 8 (§ 20 Abs 1: in Kraft seit 1. 1. 2015).
+    @key 20000919/p20@LSB40029690/abs1/satz1
+    @nicht-modelliert 20000919/p20@LSB40029690/abs1/satz2: Außerkrafttreten des alten Bauproduktegesetzes, ohne eigene Rechtsfolge -/
 def fassungBeginn : AustrianLawLean.Grundlagen.Datum := ⟨2015, 1, 1⟩
 
 /-- Der letzte Tag, den eine Befristung ab dem Stichtag `stichtag` (Tag der Erteilung) höchstens haben darf
@@ -78,7 +80,17 @@ def hoechstesEnde (stichtag : AustrianLawLean.Grundlagen.Datum) : AustrianLawLea
 
 /-- Befristung auf das Ende `ende` bei Erteilung am `stichtag`: `ja`, wenn das Ende nicht nach dem Höchstende liegt; `offen`
     bei einem Tag danach (Zählweise), vor dem 1. 1. 2015 und bei einem Ende vor dem Stichtag (unmögliche Eingabe); sonst
-    `nein`. Beginnt die Frist an einem 29. Februar, sind nur der 28. Februar und der 1. März fünf Jahre später `offen`. -/
+    `nein`. Beginnt die Frist an einem 29. Februar, sind nur der 28. Februar und der 1. März fünf Jahre später `offen`.
+    @key 20000919/p8@LSB40016503/abs4/satz4
+    @nicht-modelliert 20000919/p8@LSB40016503/abs1: Antragsrecht der Hersteller und die fünf Fälle (Z 1 bis 5), in denen eine Zulassung beantragt werden kann
+    @nicht-modelliert 20000919/p8@LSB40016503/abs2: Unterlagen zum Antrag, Probestücke auf Aufforderung, Auswahl der Sachverständigen
+    @nicht-modelliert 20000919/p8@LSB40016503/abs3: Zurückweisung, wenn die Zulassungsstelle feststellt, dass kein Anlass besteht
+    @nicht-modelliert 20000919/p8@LSB40016503/abs4/satz1: Entscheidung mit Bescheid, ohne Frist
+    @nicht-modelliert 20000919/p8@LSB40016503/abs4/satz2: Erteilung bei Vorliegen der Voraussetzungen, Tatfrage
+    @nicht-modelliert 20000919/p8@LSB40016503/abs4/satz3: Vorschreibungen zum Einbau und zur Anwendung
+    @nicht-modelliert 20000919/p8@LSB40016503/abs5: Mindestinhalt der Zulassung
+    @nicht-modelliert 20000919/p8@LSB40016503/abs6: kein Eingriff in Rechte Dritter
+    @nicht-modelliert 20000919/p8@LSB40016503/abs7: jährliche Liste der Zulassungsstelle und Gleichwertigkeit von Zulassungen anderer Länder -/
 def befristungZulaessig (stichtag ende : AustrianLawLean.Grundlagen.Datum) : Wertung :=
   if stichtag.lt fassungBeginn = true then .offen
   else if ende.lt stichtag = true then .offen
@@ -94,7 +106,8 @@ def befristungZulaessig (stichtag ende : AustrianLawLean.Grundlagen.Datum) : Wer
     `ja` bis zum Ablauf; fällt dieser auf einen freien Tag, `offen` bis zum nächsten Werktag; danach `nein`. Für einen Ablauf
     vor dem 1. 1. 2015 `offen`. Lief die Frist (höchstens fünf Jahre vor dem Ablauf beginnend) im Frühjahr 2020, ist ein
     sonst verspäteter Antrag bis zum verlängerten Ende `offen` (COVID-19-VwBG, **Lesart**: wie ein verfahrenseinleitender
-    Antrag). -/
+    Antrag).
+    @key 20000919/p8@LSB40016503/abs4/satz5 -/
 def verlaengerungAntragRechtzeitig (ablauf antrag : AustrianLawLean.Grundlagen.Datum) : Wertung :=
   if ablauf.lt fassungBeginn = true then .offen
   else

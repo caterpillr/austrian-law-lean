@@ -74,10 +74,16 @@ namespace AustrianLawLean.SlbgBauprodG.Strafen
 open AustrianLawLean.Grundlagen.Wertung
 
 /-- Beginn der Fassung mit Mindeststrafe (§ 20 Abs 7 Fassung LGBl Nr 78/2025, Beginn des auf die Kundmachung folgenden Monats,
-    laut RIS ab 1. 8. 2025). -/
+    laut RIS ab 1. 8. 2025).
+    @key 20000919/p20@LSB40029690/abs7/satz1 -/
 def mindeststrafeBeginn : AustrianLawLean.Grundlagen.Datum := ⟨2025, 8, 1⟩
 
-/-- Beginn der Fassung 2021 (LGBl Nr 62/2021, § 20 Abs 5): ab hier ist der Wortlaut des § 18 gelesen. -/
+/-- Beginn der Fassung 2021 (LGBl Nr 62/2021, § 20 Abs 5): ab hier ist der Wortlaut des § 18 gelesen.
+    @key 20000919/p20@LSB40029690/abs5
+    @nicht-modelliert 20000919/p20@LSB40029690/abs2: Verordnungen ab Kundmachung, Wirksamkeit frühestens 2015; Ermächtigung ohne Frist für Private
+    @nicht-modelliert 20000919/p20@LSB40029690/abs3: 2015 anhängige Verfahren nach altem Recht; abgeschlossener Übergang
+    @nicht-modelliert 20000919/p20@LSB40029690/abs4: alte Zulassungen und Zeugnisse gelten bis zum Ablauf; Dauer steht in ihnen selbst
+    @nicht-modelliert 20000919/p20@LSB40029690/abs6: Inkrafttreten der §§ 2 und 12e bis 12i (LGBl Nr 68/2023), betrifft keine hier gerechnete Bestimmung -/
 def fassung2021Beginn : AustrianLawLean.Grundlagen.Datum := ⟨2021, 8, 1⟩
 
 /-- Strafrahmen in Euro nach § 18 Abs 2. `mindest = none`: kein Mindestbetrag (Fassung bis 31. 7. 2025). -/
@@ -98,7 +104,14 @@ inductive Ergebnis where
 
 /-- Der Rahmen der Geldstrafe für eine Tat am Tag `stichtag`. `neuGuenstiger` ist die Wertung, ob das neue Recht zur Zeit
     des erstinstanzlichen Bescheides für den Täter günstiger ist (§ 20 Abs 7 Satz 2). Ist es günstiger, ist es anzuwenden;
-    sein Rahmen wird hier nicht bestimmt, denn die Mindeststrafe macht das neue Recht nicht günstiger. -/
+    sein Rahmen wird hier nicht bestimmt, denn die Mindeststrafe macht das neue Recht nicht günstiger.
+    @key 20000919/p18@LSB40029688/abs2
+    @key 20000919/p20@LSB40029690/abs7/satz2
+    @nicht-modelliert 20000919/p18@LSB40029688/abs1: ob eine Tat einer Ziffer entspricht, ist Eingabe; die Strafe dafür steht in Abs 2
+    @nicht-modelliert 20000919/p18@LSB40029688/abs3: Dauerdelikt; der letzte Tag des Zustands ist als Stichtag einzugeben
+    @nicht-modelliert 20000919/p18@LSB40029688/abs4: Verfallserklärung, Ermessen der Behörde, nur für bestimmte Ziffern und wenn der Wirtschaftsakteur
+    nicht sicherstellt, dass die Produkte nicht auf dem Markt bereitgestellt werden
+    @nicht-modelliert 20000919/p18@LSB40029688/abs5: Verwendung der Strafgelder durch das Österreichische Institut für Bautechnik, ohne Folge für die Person -/
 def rahmenFuer (stichtag : AustrianLawLean.Grundlagen.Datum) (neuGuenstiger : Wertung) : Ergebnis :=
   if stichtag.lt fassung2021Beginn = true then .nichtModelliert
   else if stichtag.lt mindeststrafeBeginn = false then .rahmen ⟨some 2500, 50000⟩

@@ -38,8 +38,8 @@ Normsuchen im RIS am 1. 1. 2027 zu „SprengmG 2010“ §§ 33, 34 und 35 (Justi
 ## Befunde
 
 * **Lagern ohne Lager (`lagerung`):** Bis zehn Kilogramm braucht es kein bewilligtes Lager, ein Gramm darüber schon. Auch die
-  Kleinmenge ist nicht frei aufzubewahren: § 23 der Sprengmittellagerverordnung verlangt einen geeigneten Raum und ein
-  versperrtes Behältnis (nicht modelliert).
+  Kleinmenge ist nicht frei aufzubewahren: Besitz braucht eine Bewilligung (§ 22), und § 23 der Sprengmittellagerverordnung verlangt
+  einen geeigneten Raum und ein versperrtes Behältnis (`SprengmG.Kleinmenge`).
 * **Lager (`hoechstbelagErlaubt`, `pruefAbstandJahre`):** Die Höchstbelagsmenge muss unter zehn Tonnen bleiben. Bis 500
   Kilogramm wird spätestens alle drei Jahre geprüft, darüber jedes Jahr.
 * **Verzeichnisse (`verzeichnisAufbewahrung`):** Bei Ende der Gewerbeberechtigung sind sie der Behörde zu übergeben, auch
@@ -47,10 +47,8 @@ Normsuchen im RIS am 1. 1. 2027 zu „SprengmG 2010“ §§ 33, 34 und 35 (Justi
 
 ## Nicht modelliert
 
-* Sprengmittellagerverordnung (Gesetzesnummer `20007123`, gelesen am 1. 1. 2027 in der geltenden Fassung): § 23 (Aufbewahrung
-  von Kleinmengen: geeigneter Raum, versperrtes Behältnis, Löschhilfen, Rauchverbot, Zündmittel in der Originalverpackung,
-  Ausnahme für Schießwettbewerbe), die Bauvorschriften für Lager (§§ 3 bis 22) und § 25 (Übergang). `stehtNichtEntgegen`
-  sagt nichts darüber.
+* Sprengmittellagerverordnung (Gesetzesnummer `20007123`): § 23 steht in `SprengmG.Kleinmenge`; die Bauvorschriften für Lager (§§ 3 bis 22) und § 25 (Übergang) sind nicht modelliert.
+  `stehtNichtEntgegen` sagt nichts darüber.
 * Bergbau-Sprengmittellagerungsverordnung (Gesetzesnummer `20007637`): Lagern durch Bergbauberechtigte und Fremdunternehmer
   für Zwecke des MinroG.
 * Die Verordnung nach § 35 Abs 2 und 3 (Bauweise, Behältnisse, Betriebsvorschriften), die Muster der Anlage H,
@@ -255,6 +253,14 @@ example : verzeichnisAufbewahrung ⟨2016, 3, 2⟩ ⟨2017, 1, 1⟩ .offen = som
 example : verzeichnisAufbewahrung ⟨2009, 3, 2⟩ ⟨2017, 1, 1⟩ .nein = none := by decide
 
 /-! ## Sätze -/
+
+/-- § 35 Abs 4: Ein Lager darf zehn Tonnen nicht erreichen; genau zehn Tonnen sind zu viel. -/
+theorem sprengm_hoechstbelag_zehn_tonnen : hoechstbelagErlaubt 10000000 = false ∧ hoechstbelagErlaubt 9999999 = true := by
+  decide
+
+/-- § 35 Abs 5: Bis 500 Kilogramm wird spätestens alle drei Jahre geprüft, darüber jedes Jahr, bei Anhaltspunkten auch früher. -/
+theorem sprengm_pruefung_nach_groesse : pruefAbstandJahre 500000 = 3 ∧ pruefAbstandJahre 500001 = 1 ∧
+    ueberpruefungGeboten ⟨2026, 3, 2⟩ 500000 ⟨2026, 4, 1⟩ .ja = some .ja := by decide +kernel
 
 /-- § 34: Wenn die Menge wächst, wird aus einem Verbot nie wieder eine zulässige Lagerung: Ist eine Menge außerhalb
     bewilligter Lager verboten, ist es jede größere auch. -/
