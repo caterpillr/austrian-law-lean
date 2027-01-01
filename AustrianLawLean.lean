@@ -1689,11 +1689,16 @@ import AustrianLawLean.BKUVG.KvMutterschaft
 import AustrianLawLean.BKUVG.Leistungen
 import AustrianLawLean.BKUVG.Leistungsbeginn
 import AustrianLawLean.BKUVG.Meldungen
+import AustrianLawLean.BKUVG.NachtraeglicheAnerkennung
 import AustrianLawLean.BKUVG.Pflichtversicherung
 import AustrianLawLean.BKUVG.Ruhen
 import AustrianLawLean.BKUVG.Schadenersatz
+import AustrianLawLean.BKUVG.Schlussbestimmungen
 import AustrianLawLean.BKUVG.Sonderrecht
 import AustrianLawLean.BKUVG.TraegerSozialhilfe
+import AustrianLawLean.BKUVG.UebergangAlt
+import AustrianLawLean.BKUVG.UebergangAngehoerige
+import AustrianLawLean.BKUVG.UebergangRenten
 import AustrianLawLean.BKUVG.Unfallbeitraege
 import AustrianLawLean.BKUVG.UvAllgemein
 import AustrianLawLean.BKUVG.UvBemessung
@@ -2889,6 +2894,7 @@ import AustrianLawLean.Fragen.BautechnikOoe
 import AustrianLawLean.Fragen.Bautraeger
 import AustrianLawLean.Fragen.Beamtengehalt
 import AustrianLawLean.Fragen.Beamtenkrankenleistungen
+import AustrianLawLean.Fragen.BeamtenUebergang
 import AustrianLawLean.Fragen.Beamtenversicherung
 import AustrianLawLean.Fragen.Befunde
 import AustrianLawLean.Fragen.Beglaubigung

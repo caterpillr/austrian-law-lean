@@ -207,7 +207,7 @@ def abs9Anwendbar : Verhaeltnis → Bool
   | _ => true
 
 /-- § 56 Abs 1 bis 4 und 6 bis 10: Hat die Person Anspruch als Angehöriger? Fest stehende Mängel gehen vor; dann die Ausschlüsse der Abs 9 (nur Ehegatten und Abs 6 bis 8) und 10; ist ein Ausschluss
-    nicht geklärt, ist das Ergebnis offen.
+    nicht geklärt, ist das Ergebnis offen. Den Übergangsschutz früherer Angehöriger (§§ 174, 217, 221 und Übergangsartikel) rechnet `BKUVG.UebergangAngehoerige.anspruchMitSchutz`.
     @key p56/abs1/satz1
     @key p56/abs2/satz1
     @key p56/abs2/z1
