@@ -916,6 +916,9 @@
       "art": "§",
       "nummer": "82",
       "dokumentnummer": "NOR40283216",
+      "hash": "sha256:d1bb28cb1227962b199e8abffb30be9296b38127c305acfe9a37949cc260940d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GSVG/KvAnspruch.lean"
       ],
@@ -994,6 +997,9 @@
       "art": "§",
       "nummer": "102",
       "dokumentnummer": "NOR40283217",
+      "hash": "sha256:1799456ac5f2439873829fe7f97f0372b29c27700e2af13ec79806ea4d66c091",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GSVG/KvGeld.lean"
       ],
@@ -1007,6 +1013,9 @@
       "art": "§",
       "nummer": "102a",
       "dokumentnummer": "NOR40283218",
+      "hash": "sha256:a6a716d5d14af3361580604ec56f22c05533c1d86e17dc725bf84ef31cb3456e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GSVG/KvGeld.lean"
       ],
@@ -1410,6 +1419,9 @@
       "art": "§",
       "nummer": "76",
       "dokumentnummer": "NOR40283215",
+      "hash": "sha256:9b84c9d072d2f7bbfd22bcffdf3f4455b3c771c4279160498372de17f104d093",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GSVG/Leistungsrecht.lean"
       ],
@@ -2269,7 +2281,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/GSVG/PvAlterspension.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "GSVG",

@@ -112,6 +112,9 @@
       "art": "§",
       "nummer": "10",
       "dokumentnummer": "NOR40282557",
+      "hash": "sha256:4330bde16516e297ae7bdc5406658019050b0d48fc43b842f51741e372569c17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/AlkStG/Steuerschuld.lean"
       ],
@@ -196,6 +199,9 @@
       "art": "§",
       "nummer": "63",
       "dokumentnummer": "NOR40282561",
+      "hash": "sha256:4a9d2fe4c0f42588a89a74378dee08cad23be0cd2f1408a50f1dc520f9b949ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/AlkStG/Steuerschuld.lean"
       ],
@@ -238,6 +244,9 @@
       "art": "§",
       "nummer": "95",
       "dokumentnummer": "NOR40282565",
+      "hash": "sha256:0e3060ce05a39f66c72a369a62c5b26870c0b901866f33be81b5815bf648b1c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/AlkStG/Steuer.lean"
       ],

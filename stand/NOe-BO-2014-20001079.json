@@ -177,6 +177,9 @@
       "art": "§",
       "nummer": "5",
       "dokumentnummer": "LNO40085489",
+      "hash": "sha256:b9990974c8ec75b3d78946c3376cb1d5e5586d51f8c8246cdaf486937aa5b86a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Bauordnung/Baubeginn.lean"
       ],

@@ -37,6 +37,9 @@
       "art": "§",
       "nummer": "21",
       "dokumentnummer": "NOR40283051",
+      "hash": "sha256:d46c628731accb17bdf7525be5ba1af853da240320fcdeeb7ad29f567e8227e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/AlVG/Arbeitslosengeld.lean"
       ],
@@ -125,6 +128,9 @@
       "art": "§",
       "nummer": "81",
       "dokumentnummer": "NOR40283050",
+      "hash": "sha256:21c823b31edf595dc26ff76391485d4924f62af54747c885486ca91bd5212726",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/AlVG/Arbeitslosengeld.lean",
         "AustrianLawLean/AlVG/Weiterbildungsgeld.lean",
@@ -1180,6 +1186,9 @@
       "art": "Art. 7 §",
       "nummer": "79",
       "dokumentnummer": "NOR40283049",
+      "hash": "sha256:d6d7de12069e2daa3233af8e9138a88358545aec059d85cc97b5942f593c58fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/AlVG/Inkrafttreten79.lean"
       ],

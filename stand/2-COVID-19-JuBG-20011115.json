@@ -17,7 +17,8 @@
         "AustrianLawLean/IO/Eigenverwaltung.lean",
         "AustrianLawLean/IO/FristenFruehjahr2020.lean"
       ],
-      "notiz": "Insolvenzfristen: keine Unterbrechung nach § 1 1. COVID-19-JuBG; 120 Tage statt 90; § 7 mit 30. 6. 2021 außer Kraft"
+      "notiz": "Insolvenzfristen: keine Unterbrechung nach § 1 1. COVID-19-JuBG; 120 Tage statt 90; § 7 mit 30. 6. 2021 außer Kraft",
+      "ausser_kraft": "2021-06-29"
     },
     {
       "kurz": "2. COVID-19-JuBG",
@@ -31,7 +32,8 @@
       "dateien": [
         "AustrianLawLean/GBG/RangordnungWirkung.lean"
       ],
-      "notiz": "Rangordnung: §§ 2 und 8 1. COVID-19-JuBG auch für das Gesuch; außer Kraft mit Ablauf 31. 12. 2020"
+      "notiz": "Rangordnung: §§ 2 und 8 1. COVID-19-JuBG auch für das Gesuch; außer Kraft mit Ablauf 31. 12. 2020",
+      "ausser_kraft": "2020-12-31"
     },
     {
       "kurz": "2. COVID-19-JuBG",
@@ -39,6 +41,9 @@
       "art": "§",
       "nummer": "17",
       "dokumentnummer": "NOR40249083",
+      "hash": "sha256:4555e3f7a62193cece842d46fdfa3e7619564c182783fa13ed707a4382bae8a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/IO/Eigenverwaltung.lean",
         "AustrianLawLean/IO/FristenFruehjahr2020.lean"

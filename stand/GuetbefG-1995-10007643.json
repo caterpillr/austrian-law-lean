@@ -64,6 +64,9 @@
       "art": "§",
       "nummer": "5",
       "dokumentnummer": "NOR40282591",
+      "hash": "sha256:6cd8bfdb612d18fdabf5457a76e660543b8b45aa212c01ff7e8423ccb58cd39b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GuetbefG/Gueltigkeitsdauer.lean"
       ],
@@ -133,6 +136,9 @@
       "art": "§",
       "nummer": "28",
       "dokumentnummer": "NOR40282592",
+      "hash": "sha256:fe433f2249520f9a29a49cc302e91b40719bb6978efeae7895be02aea3fb9217",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GuetbefG/Gueltigkeitsdauer.lean"
       ],

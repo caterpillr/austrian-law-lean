@@ -596,6 +596,9 @@
       "art": "§",
       "nummer": "265",
       "dokumentnummer": "NOR40282568",
+      "hash": "sha256:153d31a27c3529b3fa1fad9b5032014252bb3f8136d68f99a5ee66cfa40cbf15",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FinStrG/Geltung.lean",
         "AustrianLawLean/FinStrG/Datentraeger.lean",
@@ -764,10 +767,7 @@
       "gesetzesnummer": "10003898",
       "art": "§",
       "nummer": "30a",
-      "dokumentnummer": "NOR40273558",
-      "hash": "sha256:32d7406ea29550aaa9e6aa024ee5f48b5e9552b9f5a0b1e0253556dcc6660f9b",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-23",
+      "dokumentnummer": "NOR40282567",
       "dateien": [
         "AustrianLawLean/FinStrG/Verfall.lean",
         "AustrianLawLean/FinStrG/Verkuerzungszuschlag.lean"
@@ -776,7 +776,8 @@
         "NOR40123217",
         "NOR40144874",
         "NOR40166767",
-        "NOR40264215"
+        "NOR40264215",
+        "NOR40273558"
       ]
     },
     {

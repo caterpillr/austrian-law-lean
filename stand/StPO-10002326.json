@@ -3281,7 +3281,8 @@
       "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/StPO/KronzeugenRuecktritt.lean"
-      ]
+      ],
+      "ausser_kraft": "2028-12-31"
     },
     {
       "kurz": "StPO",
@@ -3294,7 +3295,8 @@
       "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/StPO/KronzeugenRuecktritt.lean"
-      ]
+      ],
+      "ausser_kraft": "2028-12-31"
     },
     {
       "kurz": "StPO",

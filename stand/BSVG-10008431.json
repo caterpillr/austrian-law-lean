@@ -493,7 +493,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/BSVG/BeitraegeWeitere.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "BSVG",

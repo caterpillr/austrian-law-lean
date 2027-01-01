@@ -17,7 +17,8 @@
         "AustrianLawLean/BStMG/Vignette.lean",
         "AustrianLawLean/Faelle/Vignette.lean"
       ],
-      "notiz": "außer Kraft seit 29. Dezember 2026 (§ 33 Abs 20 BStMG); Preise gelten nach § 12 Abs 6 BStMG weiter"
+      "notiz": "außer Kraft seit 29. Dezember 2026 (§ 33 Abs 20 BStMG); Preise gelten nach § 12 Abs 6 BStMG weiter",
+      "ausser_kraft": "2026-12-28"
     },
     {
       "kurz": "Vignettenpreisverordnung 2025",
@@ -32,7 +33,8 @@
         "AustrianLawLean/BStMG/Vignette.lean",
         "AustrianLawLean/Faelle/Vignette.lean"
       ],
-      "notiz": "außer Kraft seit 29. Dezember 2026 (§ 33 Abs 20 BStMG); Preise gelten nach § 12 Abs 6 BStMG weiter"
+      "notiz": "außer Kraft seit 29. Dezember 2026 (§ 33 Abs 20 BStMG); Preise gelten nach § 12 Abs 6 BStMG weiter",
+      "ausser_kraft": "2026-12-28"
     },
     {
       "kurz": "Vignettenpreisverordnung 2025",
@@ -47,7 +49,8 @@
         "AustrianLawLean/BStMG/Vignette.lean",
         "AustrianLawLean/Faelle/Vignette.lean"
       ],
-      "notiz": "außer Kraft seit 29. Dezember 2026 (§ 33 Abs 20 BStMG); Preise gelten nach § 12 Abs 6 BStMG weiter"
+      "notiz": "außer Kraft seit 29. Dezember 2026 (§ 33 Abs 20 BStMG); Preise gelten nach § 12 Abs 6 BStMG weiter",
+      "ausser_kraft": "2026-12-28"
     },
     {
       "kurz": "Vignettenpreisverordnung 2025",
@@ -62,7 +65,8 @@
         "AustrianLawLean/BStMG/Vignette.lean",
         "AustrianLawLean/Faelle/Vignette.lean"
       ],
-      "notiz": "außer Kraft seit 29. Dezember 2026 (§ 33 Abs 20 BStMG); Preise gelten nach § 12 Abs 6 BStMG weiter"
+      "notiz": "außer Kraft seit 29. Dezember 2026 (§ 33 Abs 20 BStMG); Preise gelten nach § 12 Abs 6 BStMG weiter",
+      "ausser_kraft": "2026-12-28"
     },
     {
       "kurz": "Vignettenpreisverordnung 2025",
@@ -76,7 +80,8 @@
       "dateien": [
         "AustrianLawLean/BStMG/Vignette.lean"
       ],
-      "notiz": "außer Kraft seit 29. Dezember 2026 (§ 33 Abs 20 BStMG); Preise gelten nach § 12 Abs 6 BStMG weiter"
+      "notiz": "außer Kraft seit 29. Dezember 2026 (§ 33 Abs 20 BStMG); Preise gelten nach § 12 Abs 6 BStMG weiter",
+      "ausser_kraft": "2026-12-28"
     }
   ]
 }

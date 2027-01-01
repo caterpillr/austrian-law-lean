@@ -71,7 +71,8 @@
         "AustrianLawLean/OoeSpielV/Aggression.lean",
         "AustrianLawLean/Fragen/Spielapparate.lean",
         "AustrianLawLean/Altersgrenzen/OoeJSchG.lean"
-      ]
+      ],
+      "ausser_kraft": "2028-12-31"
     },
     {
       "kurz": "Oö. JSchG 2001",
@@ -87,7 +88,8 @@
         "AustrianLawLean/OoeJSchG/Gefaehrdung.lean",
         "AustrianLawLean/OoeSpielV/Aggression.lean",
         "AustrianLawLean/Fragen/Spielapparate.lean"
-      ]
+      ],
+      "ausser_kraft": "2028-12-31"
     },
     {
       "kurz": "Oö. JSchG 2001",
@@ -103,7 +105,8 @@
         "AustrianLawLean/OoeJSchG/Gefaehrdung.lean",
         "AustrianLawLean/OoeSpielV/Aggression.lean",
         "AustrianLawLean/Fragen/Spielapparate.lean"
-      ]
+      ],
+      "ausser_kraft": "2028-12-31"
     }
   ],
   "abdeckung": [

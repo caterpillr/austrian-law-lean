@@ -3299,7 +3299,8 @@
       "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/ASVG/BeitraegeFreiwillig76.lean"
-      ]
+      ],
+      "ausser_kraft": "2028-12-31"
     },
     {
       "kurz": "ASVG",
@@ -3312,7 +3313,8 @@
       "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/ASVG/BeitraegeFreiwillig76.lean"
-      ]
+      ],
+      "ausser_kraft": "2028-12-31"
     },
     {
       "kurz": "ASVG",
@@ -4073,7 +4075,8 @@
         "AustrianLawLean/ASVG/Hoeherversicherung248.lean"
       ],
       "befristet": "2026-12-31",
-      "notiz": "tritt mit Ablauf des 31.12.2026 außer Kraft (§ 828 Abs 2); weiter anzuwenden auf Beiträge für Zeiten vor 2027 (§ 828 Abs 3)"
+      "notiz": "tritt mit Ablauf des 31.12.2026 außer Kraft (§ 828 Abs 2); weiter anzuwenden auf Beiträge für Zeiten vor 2027 (§ 828 Abs 3)",
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "ASVG",
@@ -8379,6 +8382,9 @@
       "art": "§",
       "nummer": "31d",
       "dokumentnummer": "NOR40283163",
+      "hash": "sha256:d93b7f9bfc563efc5574dac58908fc814eb4e5b54e50ed46f350e5f39240ec19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/ASVG/Ecard31a.lean"
       ],
@@ -11137,7 +11143,8 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/ASVG/Anwendungsregeln718.lean"
-      ]
+      ],
+      "ausser_kraft": "2027-03-30"
     },
     {
       "kurz": "ASVG",

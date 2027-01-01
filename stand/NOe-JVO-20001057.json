@@ -11,6 +11,9 @@
       "art": "§",
       "nummer": "43",
       "dokumentnummer": "LNO40088703",
+      "hash": "sha256:3264873bf621728214a29d3e4926fb148ce1f92fb66b7af95333fbabad24869e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/LandesAbg/JagdFischerei.lean"
       ],

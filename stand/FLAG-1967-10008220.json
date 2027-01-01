@@ -169,6 +169,9 @@
       "art": "§",
       "nummer": "55",
       "dokumentnummer": "NOR40283075",
+      "hash": "sha256:cc67ce9588dec1958f48b37ed67facc98008e3b88bf9254d6a22e731ba717c7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/BAO/Abgabentermine.lean",

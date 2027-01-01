@@ -10,6 +10,9 @@
       "art": "§",
       "nummer": "5",
       "dokumentnummer": "NOR40280112",
+      "hash": "sha256:aff72c7068df9ffc29601158f4920f80c0b77a1278d610331c3ac557c1a272f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/SBBG/Sozialbetrug.lean"
       ],
@@ -49,6 +52,9 @@
       "art": "§",
       "nummer": "9",
       "dokumentnummer": "NOR40280114",
+      "hash": "sha256:62fd938575e271e1fcecaa6f3f22ec9026bc93b495c762c81c00a7c687f06ba3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/SBBG/Sozialbetrug.lean"
       ],

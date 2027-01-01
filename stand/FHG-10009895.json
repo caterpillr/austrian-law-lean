@@ -61,6 +61,9 @@
       "art": "§",
       "nummer": "12",
       "dokumentnummer": "NOR40282394",
+      "hash": "sha256:13d5f1b51b4461b1770f1552cd936fa6bfd52a30b9dbc9e728c675f5d04072de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FHG/Anerkennung.lean"
       ],
@@ -173,6 +176,9 @@
       "art": "§",
       "nummer": "19",
       "dokumentnummer": "NOR40282395",
+      "hash": "sha256:49e8d81e5ede687535b79ece93b634fed0c7a281e2cb55eeefd8e74431244aab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FHG/Abschluss.lean"
       ],
@@ -243,6 +249,9 @@
       "art": "§",
       "nummer": "6",
       "dokumentnummer": "NOR40282392",
+      "hash": "sha256:b8170f8447a5284f85f918711a5a64197565125ceeb1ec64a37f9917701206a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FHG/Grade.lean"
       ],
@@ -322,6 +331,9 @@
       "art": "§",
       "nummer": "11",
       "dokumentnummer": "NOR40282393",
+      "hash": "sha256:86a6554da1173dec19ceb9520663d312a269ee7b6439200903120496b6399763",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FHG/Aufnahme.lean"
       ],
@@ -352,6 +364,9 @@
       "art": "§",
       "nummer": "27",
       "dokumentnummer": "NOR40282397",
+      "hash": "sha256:1195cae931d68ccd61e58a54d72445a6a955ae96e5fed23449ca5c00c445be84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FHG/Akkreditierung.lean",
         "AustrianLawLean/FHG/Hochschullehrgang.lean",

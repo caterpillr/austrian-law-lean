@@ -98,6 +98,9 @@
       "art": "§",
       "nummer": "25",
       "dokumentnummer": "LTI40056617",
+      "hash": "sha256:3caae6cea5d65f469f234604b0082d3d60f387fa974bc1607bd25ccb0fff80e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/TirNSchG/Baeume.lean"
       ],

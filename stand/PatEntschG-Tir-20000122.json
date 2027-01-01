@@ -40,6 +40,9 @@
       "art": "§",
       "nummer": "3",
       "dokumentnummer": "LTI40056716",
+      "hash": "sha256:fd962509f091cfbb960234fc88b0cf3ca8b496818217cdcbcc11ec5ea73d27cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/TirPatEG/Entschaedigung.lean"
       ],
@@ -54,6 +57,9 @@
       "art": "§",
       "nummer": "9",
       "dokumentnummer": "LTI40056719",
+      "hash": "sha256:223c0e65db25cddb9e5aa99fa52e556a6b491c35bfc5892fca6970c959582fdc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/TirPatEG/Entschaedigung.lean"
       ],
@@ -68,6 +74,9 @@
       "art": "§",
       "nummer": "14",
       "dokumentnummer": "LTI40056721",
+      "hash": "sha256:5466cbc836cdd087806baa0f27ff448efc2aede82926b03effe8676b5e6c16ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/TirPatEG/Entschaedigung.lean"
       ],

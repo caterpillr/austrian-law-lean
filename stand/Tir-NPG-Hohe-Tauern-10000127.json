@@ -53,6 +53,9 @@
       "art": "§",
       "nummer": "3",
       "dokumentnummer": "LTI40056701",
+      "hash": "sha256:9005e3f809b9249fae0058398fc7ad3919ce0048c86b300f46da6727ec4e4408",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Nationalparks/HoheTauernTir.lean"
       ],

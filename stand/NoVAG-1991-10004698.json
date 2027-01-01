@@ -10,6 +10,9 @@
       "art": "§",
       "nummer": "1",
       "dokumentnummer": "NOR40282520",
+      "hash": "sha256:3e7ce55a45011b5151e81fea47efe9bc1a2a3c681b901fc0df2cc4b3b1bcb5da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/NoVAG/Abgabe.lean",
         "AustrianLawLean/Faelle/Autokauf.lean"
@@ -87,6 +90,9 @@
       "art": "§",
       "nummer": "6",
       "dokumentnummer": "NOR40282521",
+      "hash": "sha256:2a0213154b3fce3c77d1b51e4cdb732c2ba30f33b53b47e2e441c39959cb26f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Faelle/Autokauf.lean",
         "AustrianLawLean/NoVAG/Abgabe.lean",
@@ -117,6 +123,9 @@
       "art": "§",
       "nummer": "15",
       "dokumentnummer": "NOR40282524",
+      "hash": "sha256:c5b261d6eaab9baba70b10a24e4d154b270e1217fff1c5c8eb26a52caadb0d5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/NoVAG/Abgabe.lean"
@@ -132,6 +141,9 @@
       "art": "§",
       "nummer": "11",
       "dokumentnummer": "NOR40282522",
+      "hash": "sha256:f152343df96c6d0edffbad473fa24b41e1730b0bee01c84e6020793a39b7e807",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/KFG/DiagrammAutoimport.lean"
       ],

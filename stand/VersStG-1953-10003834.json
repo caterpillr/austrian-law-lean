@@ -137,6 +137,9 @@
       "art": "§",
       "nummer": "12",
       "dokumentnummer": "NOR40282716",
+      "hash": "sha256:4ed5c75d5b1763577aef21d086c898497f740466c028aad7bc31325c27fde120",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/SelbstberechneteAbgaben.lean",
         "AustrianLawLean/VersStG/Kraftraeder.lean"

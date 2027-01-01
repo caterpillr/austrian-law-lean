@@ -24,6 +24,9 @@
       "art": "§",
       "nummer": "2",
       "dokumentnummer": "NOR40282640",
+      "hash": "sha256:0c53bff83261792968b8ce2d10ab82dc2b3a597e09b9b44009b676801d84a003",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/AWG/Abfallbegriff.lean"
       ],
@@ -138,6 +141,9 @@
       "art": "§",
       "nummer": "79",
       "dokumentnummer": "NOR40282661",
+      "hash": "sha256:5781fda264d21f520333a1da5b04c73c2d94826b1b542ce7fb6c726faaf7e3c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/AWG/Strafen.lean",
         "AustrianLawLean/Faelle/Abfall.lean"

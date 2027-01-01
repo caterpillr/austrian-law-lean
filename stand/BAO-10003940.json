@@ -543,6 +543,9 @@
       "art": "§",
       "nummer": "230",
       "dokumentnummer": "NOR40282807",
+      "hash": "sha256:a84596a9420eeab1797a67c875103369369eeb7962eda2b63f3363f075c56cce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
       ],
@@ -1296,7 +1299,8 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/BAO/Anbringen83a.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "BAO",

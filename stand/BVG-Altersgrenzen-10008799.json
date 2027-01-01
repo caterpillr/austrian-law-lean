@@ -29,7 +29,8 @@
         "AustrianLawLean/BVG/Altersgrenzen.lean",
         "AustrianLawLean/Fragen/Gleichheit.lean",
         "AustrianLawLean/NSchG/Sonderruhegeld.lean"
-      ]
+      ],
+      "ausser_kraft": "2033-12-31"
     },
     {
       "kurz": "BVG Altersgrenzen",
@@ -44,7 +45,8 @@
         "AustrianLawLean/BVG/Altersgrenzen.lean",
         "AustrianLawLean/NSchG/Sonderruhegeld.lean"
       ],
-      "notiz": "vorzeitige Alterspension bis 2028; nicht modelliert"
+      "notiz": "vorzeitige Alterspension bis 2028; nicht modelliert",
+      "ausser_kraft": "2028-12-31"
     },
     {
       "kurz": "BVG Altersgrenzen",
@@ -59,7 +61,8 @@
         "AustrianLawLean/BVG/Altersgrenzen.lean",
         "AustrianLawLean/Fragen/Gleichheit.lean",
         "AustrianLawLean/NSchG/Sonderruhegeld.lean"
-      ]
+      ],
+      "ausser_kraft": "2033-12-31"
     },
     {
       "kurz": "BVG Altersgrenzen",

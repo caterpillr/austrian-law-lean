@@ -130,6 +130,9 @@
       "art": "§",
       "nummer": "24",
       "dokumentnummer": "NOR40282417",
+      "hash": "sha256:b0a7f4737f4c68b4ab3ddd6bc5cba070b603bf35b9f7d3834805c764d66a90fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/HGG/Familienunterhalt.lean"
       ],

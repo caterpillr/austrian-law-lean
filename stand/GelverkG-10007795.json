@@ -67,6 +67,9 @@
       "art": "§",
       "nummer": "6",
       "dokumentnummer": "NOR40282638",
+      "hash": "sha256:ad05352631f23b94a8cd7c97f3e8e149d5a24dbaa9b09b4bc744e3abdf4fd57c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GelverkG/Berufszugang.lean"
       ],
@@ -292,6 +295,9 @@
       "art": "§",
       "nummer": "21",
       "dokumentnummer": "NOR40282639",
+      "hash": "sha256:1631041e5548fb3ca0732e351ea3335518d2edaa95cde26950096f5c8e1b6495",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GelverkG/Konzession.lean"
       ],

@@ -10,6 +10,9 @@
       "art": "§",
       "nummer": "1",
       "dokumentnummer": "NOR40282588",
+      "hash": "sha256:ff04a3dea9a479cca04fcdae3d073e8f9d390817b4c7c33a8925a1dcf8d9e7b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/ElAbgG/Abgabe.lean"
       ],
@@ -24,6 +27,9 @@
       "art": "§",
       "nummer": "2",
       "dokumentnummer": "NOR40282589",
+      "hash": "sha256:90db421d88792a30b51187d3d06db845810286c2fb2aff0325baf6998b0f174d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/ElAbgG/Abgabe.lean"
       ],
@@ -38,6 +44,9 @@
       "art": "§",
       "nummer": "3",
       "dokumentnummer": "NOR40282590",
+      "hash": "sha256:884f45deff6662fc9793bb26abed652b74fe76e3d3a2875688513cef06bbb30d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/ElAbgG/Abgabe.lean",
         "AustrianLawLean/Faelle/Energierechnung.lean"

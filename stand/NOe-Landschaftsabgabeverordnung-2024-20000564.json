@@ -11,6 +11,9 @@
       "art": "§",
       "nummer": "1",
       "dokumentnummer": "LNO40088779",
+      "hash": "sha256:3cdd5346c135b4f1cc1aa52d5d4f420df4178c33c19d8a80fdbd614760f74077",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/LandesAbg/Naturabgaben.lean"
       ],
