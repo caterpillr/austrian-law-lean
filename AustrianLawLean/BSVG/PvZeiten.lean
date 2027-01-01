@@ -304,7 +304,10 @@ Abs 7 (`sechstel255`).
 def schulzeitWirksam (fall : Leistungsfall) (zweck : Zweck) (beitraegeEntrichtet : Bool) : Bool :=
   GSVG.PvZeiten.schulzeitWirksam fall zweck beitraegeEntrichtet
 
-/-- § 255 Abs 7 BSVG (Übergang): Sechstel, mit denen die Schulzeiten ohne Beitrag anspruchswirksam bleiben. -/
+/-- § 255 Abs 7 BSVG (Übergang): Sechstel, mit denen die Schulzeiten ohne Beitrag anspruchswirksam bleiben.
+    @key p255/abs7/satz1
+    @key p255/abs7/z1
+    @key p255/abs7/z2 -/
 def sechstel255 (maennlich : Bool) (jahrgang : Nat) : Option Nat :=
   GSVG.UebergangLeistung.sechstel266 maennlich jahrgang
 
