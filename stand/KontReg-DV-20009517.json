@@ -1,0 +1,50 @@
+{
+  "gesetzesnummer": "20009517",
+  "indizes": [
+    "37/02 Kreditwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "KontReg-DV",
+      "gesetzesnummer": "20009517",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40180630",
+      "hash": "sha256:3730d08b3fa4144e6f513ea8a5f139b68a1656e1ed2512670284140d418ed87c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KontRegDV/Datenuebermittlung.lean"
+      ]
+    },
+    {
+      "kurz": "KontReg-DV",
+      "gesetzesnummer": "20009517",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40230743",
+      "hash": "sha256:b4379301739a7391c2b6f6f338c032e340ac4a4b935802eda6a3ef5cc9ad508e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "historisch": [
+        "NOR40180631"
+      ],
+      "dateien": [
+        "AustrianLawLean/KontRegDV/Datenuebermittlung.lean"
+      ]
+    },
+    {
+      "kurz": "KontReg-DV",
+      "gesetzesnummer": "20009517",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40180632",
+      "hash": "sha256:f7f10dfba41e06e921af6f0920c7241f324994d4741688b6a1fe4c864d1d474f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KontRegDV/Auskunft.lean"
+      ]
+    }
+  ]
+}

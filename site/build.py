@@ -2504,6 +2504,7 @@ FRAGEN_GRUPPE = {
     "HeizungSalzburg": 3,  # AustrianLawLean/Fragen/HeizungSalzburg.lean (Salzburger HeizV 2010: Überprüfungen, Meldungen, Brennstoffe)
     "HeizungSalzburgGrenzwerte": 3,  # AustrianLawLean/Fragen/HeizungSalzburgGrenzwerte.lean (Salzburger HeizV 2010: Abgaswerte)
     "SozialhilfeOoe": 2,  # AustrianLawLean/Fragen/SozialhilfeOoe.lean
+    "Kontenregisterverordnung": 7,  # AustrianLawLean/Fragen/Kontenregisterverordnung.lean
     "KontenregisterKonteneinschau": 10**6,  # AustrianLawLean/Fragen/KontenregisterKonteneinschau.lean (Einordnung offen: ans Ende)
     "SozialhilfeNiederoesterreich": 2,  # AustrianLawLean/Fragen/SozialhilfeNiederoesterreich.lean
     "JugendschutzUebersicht": 2,  # AustrianLawLean/Fragen/JugendschutzUebersicht.lean
