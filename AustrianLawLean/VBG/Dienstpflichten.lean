@@ -49,7 +49,7 @@ Abgefragt am 1. Jänner 2027: `ris.py judikatur "VBG §5"` (8 Treffer, gelesen),
 
 ## Mutation
 
-Überlebt sind Musterwerte ohne Einfluss bei Erwerbsmäßigkeit und das Vertauschen der beiden Alternativen beim Urlaub. Die durchgereichten Funktionen zur Telearbeit prüft die Mutation des Moduls `BDG.Zuteilung`.
+Überlebt sind Musterwerte ohne Einfluss bei Erwerbsmäßigkeit und das Vertauschen der beiden Alternativen beim Urlaub. Gleichwertig ist auch `true` statt `false` beim Dienstweg, weil sonstige Anbringen nie unter § 54 Abs 3 BDG fallen. Die durchgereichten Funktionen zur Telearbeit prüft die Mutation des Moduls `BDG.Zuteilung`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
