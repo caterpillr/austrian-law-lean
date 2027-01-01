@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Bundesrecht, Sprengmittelgesetz 2010 (Gesetzesnummer `20006570`), geltende Fassung am 30. Dezember 2026.
 Dokumentnummern der geltenden Fassungen:
-§ 33 (`NOR40175953`, seit 1. 4. 2016), § 34 (`NOR40112218`) und § 35 (`NOR40112219`), diese seit 1. 1. 2010.
+§ 33 (`NOR40175953`) (seit 1. 4. 2016), § 34 (`NOR40112218`) und § 35 (`NOR40112219`), diese seit 1. 1. 2010.
 
 Frühere Fassung, gelesen: § 33 `NOR40112217` (bis 31. 3. 2016); Abs 1 nannte die Bereitstellung nicht, Abs 2, 4 und 5 sind
 gleich.

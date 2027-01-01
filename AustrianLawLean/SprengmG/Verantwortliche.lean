@@ -8,7 +8,7 @@ import AustrianLawLean.SprengmG.Besitz
 Fassung: RIS, Bundesrecht, Sprengmittelgesetz 2010 (Gesetzesnummer `20006570`), geltende Fassung am 30. Dezember 2026.
 Dokumentnummern der geltenden Fassungen:
 § 14 (`NOR40112198`), § 16 (`NOR40112200`), § 20 (`NOR40112204`), § 26 (`NOR40112210`), § 27 (`NOR40112211`) und § 37
-(`NOR40112221`), alle seit 1. 1. 2010; § 21 (`NOR40175949`, seit 1. 4. 2016).
+(`NOR40112221`), alle seit 1. 1. 2010; § 21 (`NOR40175949`) (seit 1. 4. 2016).
 
 Frühere Fassung, gelesen: § 21 `NOR40112205` (bis 31. 3. 2016); Abs 6 nannte § 12h nicht, sonst gleich.
 
