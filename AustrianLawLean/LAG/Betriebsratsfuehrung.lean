@@ -14,7 +14,7 @@ Zitate:
 
 ## Rechtsprechung
 
-Bei gleichem Wortlaut übernimmt das Modell die Rechnung aus `ArbVG.Geschaeftsfuehrung66` samt ihren Lesarten (etwa die Höchstfristen der Konstituierung, RS0051035, die zum ArbVG erging). Rechtsprechung zum LAG wurde nicht abgefragt.
+Bei gleichem Wortlaut übernimmt das Modell die Rechnung aus `ArbVG.Geschaeftsfuehrung66` samt ihren Lesarten (etwa die Höchstfristen der Konstituierung, RS0051035, die zum ArbVG erging). Rechtssätze zu „LAG §N“ (RIS Justiz, abgerufen am 2027-01-01): keine Treffer für §§ 311 bis 317; VwGH und VfGH nicht abgefragt.
 
 ## Spannungen
 

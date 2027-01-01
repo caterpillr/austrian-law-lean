@@ -14,7 +14,9 @@ Zitate:
 
 ## Rechtsprechung
 
-Nicht tragend: Das Modell rechnet den Wortlaut und übernimmt bei gleichem Wortlaut die Rechnung aus den Modulen zum ArbVG. Rechtsprechung zum LAG wurde nicht abgefragt.
+Nicht tragend: Das Modell rechnet den Wortlaut und übernimmt bei gleichem Wortlaut die Rechnung aus den Modulen zum ArbVG. Rechtssätze zu „LAG §N“ (RIS Justiz, abgerufen am 2027-01-01): keine Treffer für §§ 276 bis 281; VwGH und VfGH nicht abgefragt.
+
+Zum Vorläufer: 4 Ob 51/85 (27. Mai 1986) hält fest, dass die dortigen Fragen (Betriebsbegriff, zuständiger Betriebsrat) im Landarbeitsgesetz und im ArbVG gleichlautend geregelt sind, und beurteilt sie nach dem ArbVG. Ein Betrieb braucht danach eine organisatorische Einheit mit einem Mindestmaß an Selbständigkeit; eine gemeinsame Personalverwaltung schadet nicht.
 
 ## Spannungen
 
@@ -23,7 +25,7 @@ Keine eigene.
 ## Vergleich mit dem ArbVG
 
 Gleich (Wortlaut, übernommen aus `ArbVG.Betriebsbegriff33` und `ArbVG.Belegschaft37`): Betriebsbegriff und Bindung des Urteils (§ 34 ArbVG), Klageberechtigte (§ 34 Abs 3), Beendigung der Gleichstellung (§ 35 Abs 2), Benachteiligungsverbot und Anregungen (§ 37), Verbot selbständiger Anordnungen (§ 39 Abs 3), Zutritt (§ 39 Abs 4).
-Abweichend: Gleichstellung ab mehr als zehn dauernd Beschäftigten (§ 35 Abs 1 ArbVG: mehr als 50); keine Arbeitnehmer sind auch Zivildienstleistende (§ 36 Abs 2 ArbVG nennt sie nicht); Heimarbeiter erwähnt § 278 nicht; Anschluss an die Kollektivvertragsfähigkeit nach § 118 Abs 2 LAG statt § 5 ArbVG.
+Abweichend: Gleichstellung ab mehr als zehn dauernd Beschäftigten (§ 35 Abs 1 ArbVG: mehr als 50); keine Arbeitnehmer sind auch Zivildienstleistende (§ 36 Abs 2 ArbVG nennt sie nicht); Heimarbeiter nennt § 278 nicht (§ 36 Abs 1 ArbVG zählt sie ausdrücklich zu den Arbeitnehmern); Anschluss an die Kollektivvertragsfähigkeit nach § 118 Abs 2 LAG statt § 5 ArbVG.
 
 ## Nicht modelliert
 

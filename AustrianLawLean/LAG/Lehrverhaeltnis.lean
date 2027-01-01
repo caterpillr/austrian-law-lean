@@ -16,7 +16,7 @@ Zitate:
 
 ## Rechtsprechung
 
-Nicht tragend: Das Modell rechnet nur den Wortlaut. Entscheidungen zu §§ 266 bis 271 wurden nicht abgefragt.
+Nicht tragend: Das Modell rechnet nur den Wortlaut. Rechtssätze zu „LAG §N“ (RIS Justiz, abgerufen am 2027-01-01): keine Treffer für §§ 266 bis 271; VwGH und VfGH nicht abgefragt.
 
 ## Spannungen
 
@@ -31,6 +31,7 @@ Abweichend: Bis 6 Wochen bei lehrgangsmäßiger Berufsschule (§ 15 Abs 1 BAG) g
 
 * Drei Monate Probezeit beginnen mit dem ersten Lehrtag (mitgezählt); der gleichnamige Tag drei Monate später ist offen.
 * ‚Die Kalenderwoche‘ endet am Sonntag.
+* Heimlehre: § 268 Abs 5 nimmt nur die Schriftform aus. Abschluss vor Antritt und Zustimmung bei Minderjährigen bleiben; § 272 Abs 2 Satz 3 und § 273 Abs 4 nehmen die Zustimmung dagegen ausdrücklich mit aus.
 
 ## Nicht modelliert
 
@@ -167,14 +168,13 @@ inductive Mangel where
   | lehranzeigeFehlt
   deriving DecidableEq, Repr
 
-/-- § 268 Abs 2 und 5: Mängel beim Abschluss. Im Regelfall Schriftform, Abschluss vor Antritt und bei Minderjährigen die Zustimmung; bei der Heimlehre entfällt der schriftliche Vertrag, statt dessen eine schriftliche Lehranzeige.
+/-- § 268 Abs 2 und 5: Mängel beim Abschluss. Im Regelfall Schriftform, Abschluss vor Antritt und bei Minderjährigen die Zustimmung; bei der Heimlehre entfällt nur die Schriftform, dafür braucht es eine schriftliche Lehranzeige. Eltern, die selbst ausbilden, können als gesetzliche Vertretung zustimmen.
     @key 20011524/p268/abs2/satz1
     @key 20011524/p268/abs2/satz2
     @key 20011524/p268/abs5/satz1
     @key 20011524/p268/abs5/satz2 -/
 def lag_abschlussMaengel (heimlehre schriftlich vorAntritt minderjaehrig zustimmung lehranzeige : Bool) : List Mangel :=
-  if heimlehre then (if lehranzeige then [] else [.lehranzeigeFehlt])
-  else (if schriftlich then [] else [.schriftformFehlt]) ++ (if vorAntritt then [] else [.nichtVorAntritt])
+  (if heimlehre then (if lehranzeige then [] else [.lehranzeigeFehlt]) else if schriftlich then [] else [.schriftformFehlt]) ++ (if vorAntritt then [] else [.nichtVorAntritt])
     ++ (if minderjaehrig && !zustimmung then [.zustimmungFehlt] else [])
 
 /-- Stand der Genehmigung. -/
@@ -334,25 +334,18 @@ inductive Beendigung where
   | vorzeitigePruefung
   deriving DecidableEq, Repr
 
-/-- § 271 Abs 1: Wie lautet die Ziffer? Die Aufzählung umfasst elf Fälle.
+/-- § 271 Abs 1: Endet das Lehrverhältnis in diesem Fall ohne eigene Auflösungserklärung eines Teils? Lösung in der Probezeit, aus wichtigem Grund, einvernehmlich, durch Kündigung und der Ausbildungsübertritt brauchen eine Erklärung; die übrigen sechs Fälle nennt das Gesetz ohne eine solche.
     @key 20011524/p271/abs1
     @key 20011524/p271/abs1/z1-11 -/
-def lag_ziffer : Beendigung → Nat
-  | .ablauf => 1
-  | .todEinesTeils => 2
-  | .unmoeglichkeit => 3
-  | .probezeit => 4
-  | .wichtigerGrund => 5
-  | .einvernehmlich => 6
-  | .kuendigung => 7
-  | .ausserordentlich => 8
-  | .aufloesungLehrbetrieb => 9
-  | .verlustAusbildungsrecht => 10
-  | .vorzeitigePruefung => 11
+def lag_endetOhneErklaerung : Beendigung → Bool
+  | .ablauf | .todEinesTeils | .unmoeglichkeit | .aufloesungLehrbetrieb | .verlustAusbildungsrecht | .vorzeitigePruefung => true
+  | .probezeit | .wichtigerGrund | .einvernehmlich | .kuendigung | .ausserordentlich => false
 
-/-- § 271 Abs 1 Z 11: Letzter Tag der Lehrzeit nach vorzeitig bestandener Facharbeiterprüfung: der Sonntag der Kalenderwoche der Prüfung.
+/-- § 271 Abs 1 Z 11: Letzter Tag der Lehrzeit nach vorzeitig bestandener Facharbeiterprüfung: der Sonntag der Kalenderwoche der Prüfung, aber nicht später als das vereinbarte Ende (`regulaeresEnde`, Z 1).
     @key 20011524/p271/abs1/z11 -/
-def lag_lehrzeitEndeNachPruefung (bestanden : Datum) : Datum := bestanden.plusTage (6 - bestanden.wochentag)
+def lag_lehrzeitEndeNachPruefung (bestanden regulaeresEnde : Datum) : Datum :=
+  let sonntag := bestanden.plusTage (6 - bestanden.wochentag)
+  if Datum.lt regulaeresEnde sonntag then regulaeresEnde else sonntag
 
 /-- § 267 Abs 2: Ist ein Zeugnis auszustellen? Nach ordnungsgemäßer Beendigung der Lehrzeit (Ablauf oder Prüfung); nach anderer Beendigung sagt § 267 Abs 2 nichts.
     @key 20011524/p267/abs2 -/
@@ -417,8 +410,9 @@ theorem lag_lehrvertrag_braucht_genehmigung :
 theorem lag_abschluss_maengel :
     lag_abschlussMaengel false false false true false true = [.schriftformFehlt, .nichtVorAntritt, .zustimmungFehlt] ∧
     lag_abschlussMaengel false true true false false false = [] ∧ lag_abschlussMaengel false true true true true false = [] ∧
-    lag_abschlussMaengel true false false true false true = [] ∧
-    lag_abschlussMaengel true false false true false false = [.lehranzeigeFehlt] ∧
+    lag_abschlussMaengel true false true true true true = [] ∧
+    lag_abschlussMaengel true false true false false false = [.lehranzeigeFehlt] ∧
+    lag_abschlussMaengel true false false true false true = [.nichtVorAntritt, .zustimmungFehlt] ∧
     lag_fehlendeAngaben false (lag_pflichtangaben false) = [] ∧
     lag_fehlendeAngaben true (lag_pflichtangaben false) = [.gesetzlicheVertretung] ∧
     (lag_pflichtangaben true).length = 7 ∧ lag_musterEingehalten true false = false ∧
@@ -465,12 +459,13 @@ theorem lag_verstaendigung :
 
 /-- Ende nach bestandener Prüfung am Sonntag der Woche; Zeugnis nach ordnungsgemäßem Ende. -/
 theorem lag_ende_und_zeugnis :
-    lag_lehrzeitEndeNachPruefung ⟨2027, 6, 7⟩ = ⟨2027, 6, 13⟩ ∧ lag_lehrzeitEndeNachPruefung ⟨2027, 6, 13⟩ = ⟨2027, 6, 13⟩ ∧
+    lag_lehrzeitEndeNachPruefung ⟨2027, 6, 7⟩ ⟨2027, 8, 31⟩ = ⟨2027, 6, 13⟩ ∧
+    lag_lehrzeitEndeNachPruefung ⟨2027, 6, 13⟩ ⟨2027, 8, 31⟩ = ⟨2027, 6, 13⟩ ∧
+    lag_lehrzeitEndeNachPruefung ⟨2027, 6, 7⟩ ⟨2027, 6, 10⟩ = ⟨2027, 6, 10⟩ ∧
     lag_zeugnisNachP267 .ablauf = .ja ∧ lag_zeugnisNachP267 .vorzeitigePruefung = .ja ∧
-    lag_zeugnisNachP267 .wichtigerGrund = .offen ∧ lag_ziffer .ablauf = 1 ∧ lag_ziffer .todEinesTeils = 2 ∧
-    lag_ziffer .unmoeglichkeit = 3 ∧ lag_ziffer .probezeit = 4 ∧ lag_ziffer .wichtigerGrund = 5 ∧
-    lag_ziffer .einvernehmlich = 6 ∧ lag_ziffer .kuendigung = 7 ∧ lag_ziffer .ausserordentlich = 8 ∧
-    lag_ziffer .aufloesungLehrbetrieb = 9 ∧ lag_ziffer .verlustAusbildungsrecht = 10 ∧ lag_ziffer .vorzeitigePruefung = 11 := by
+    lag_zeugnisNachP267 .wichtigerGrund = .offen ∧
+    [Beendigung.ablauf, .todEinesTeils, .unmoeglichkeit, .aufloesungLehrbetrieb, .verlustAusbildungsrecht, .vorzeitigePruefung].all lag_endetOhneErklaerung = true ∧
+    [Beendigung.probezeit, .wichtigerGrund, .einvernehmlich, .kuendigung, .ausserordentlich].any lag_endetOhneErklaerung = false := by
   decide +kernel
 
 /-- Alle Pflichtangaben und der erste Tag des Gesetzes. -/

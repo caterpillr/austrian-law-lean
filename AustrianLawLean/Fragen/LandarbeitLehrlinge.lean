@@ -36,7 +36,7 @@ theorem frage_lehre_einvernehmlich :
     LehreEnde.lag_einvernehmlichWirksam false true true true false = .nein ∧
       LehreEnde.lag_einvernehmlichWirksam false true true true true = .ja := by decide
 
-/-- **Frage:** Meine Lehre auf einem Hof in Österreich dauert drei Jahre. Kann ich sie schriftlich im 23. Lehrmonat zum Ende des 24. Lehrmonats beenden, um in eine andere Ausbildung zu wechseln?
+/-- **Frage:** Ich bin 19, meine Lehre auf einem Hof in Österreich dauert drei Jahre. Kann ich sie schriftlich im 23. Lehrmonat zum Ende des 24. Lehrmonats beenden, um in eine andere Ausbildung zu wechseln?
     **Antwort:** Ja. Bei mindestens dreijähriger Lehrzeit ist das Ende des 24. Lehrmonats ein zulässiger Termin, mit einem Monat Frist und in Schriftform (§ 275 Abs 1 LAG). -/
 theorem frage_lehre_uebertritt :
     LehreEnde.lag_uebertrittWirksam { LehreEnde.muster with vonLehrberechtigten := false, terminMonat := 24, erklaerungLehrmonat := 23 } = .ja ∧

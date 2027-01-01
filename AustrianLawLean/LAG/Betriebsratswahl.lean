@@ -17,17 +17,18 @@ Zitate:
 
 ## Rechtsprechung
 
-Die Klagerechte des § 301 rechnet das Modell wie `ArbVG.Wahlanfechtung59`, dessen Lesart auf RS0107223 (Betriebsinhaber nur bei veränderter Struktur der Betriebsverfassung) und RS0133766 (entlassene Arbeitnehmer nicht) beruht; beide ergingen zum gleichlautenden § 59 ArbVG. Rechtsprechung zum LAG wurde nicht abgefragt.
+Die Klagerechte des § 301 rechnet das Modell wie `ArbVG.Wahlanfechtung59`, dessen Lesart auf RS0107223 (Betriebsinhaber nur bei veränderter Struktur der Betriebsverfassung) und RS0133766 (entlassene Arbeitnehmer nicht) beruht; beide ergingen zum gleichlautenden § 59 ArbVG. Rechtssätze zu „LAG §N“ (RIS Justiz, abgerufen am 2027-01-01): keine Treffer für §§ 292 bis 302; VwGH und VfGH nicht abgefragt.
+
+Zum Vorläufer: 4 Ob 5/67 (31. Jänner 1967, Salzburger Landarbeitsordnung) behandelt eine Wahl ohne Wahlvorstand, Wählerliste, schriftlichen Wahlvorschlag und gewahrtes Wahlgeheimnis als absolut nichtig; ein Betriebsrat bestand nicht. Das stützt § 302 (Nichtigkeit neben der befristeten Anfechtung). Nach 4 Ob 51/85 ändert die Aufnahme in die Wählerliste eines anderen Betriebs nichts an der Zugehörigkeit zum eigenen.
 
 ## Spannungen
 
 * **Art:** Wortlaut. **Wortlaut:** § 297 Abs 6 Satz 2 reiht „jede Arbeitnehmerin und jeder Arbeitnehmer des Betriebes die zuständige freiwillige Berufsvereinigung“ ohne Beistrich aneinander. **Modell:** Gelesen wie § 55 Abs 5 ArbVG als Aufzählung: jede Arbeitnehmerin, die Berufsvereinigung und die Interessenvertretung können einberufen.
-* **Art:** Wortlaut. **Wortlaut:** § 298 Abs 3 nennt ‚Karenz‘, § 56 Abs 3 ArbVG ‚Karenzurlaub‘. **Modell:** Dieselben Verhinderungsgründe.
 
 ## Vergleich mit dem ArbVG
 
 Gleich (Wortlaut, übernommen): Zahl der Mitglieder (§ 50), Wahlgrundsätze und d’Hondt (§ 51), aktives Wahlrecht (§ 52), Saisonbetriebe und Externe (§ 53), Wahlvorstand (§ 54 Abs 1, 2, 3 und 5), Aufgaben des Wahlvorstands (§ 55 Abs 2 und 3), Enthebung (§ 55 Abs 5), Briefwahl (§ 56 Abs 3), vereinfachtes Verfahren (§ 58), Anfechtungsberechtigte und Nichtigkeit (§§ 59, 60).
-Abweichend: Heimarbeiter sind nicht von der Wählbarkeit ausgeschlossen, wohl aber die nach § 2 Abs 3 ausgenommenen Familienangehörigen (§ 295 Abs 3); für Wahlvorschläge genügt immer das Doppelte der zu wählenden Mitglieder, ohne Zusatzunterschriften ab 101 Arbeitnehmern, und Unterschriften der Wahlwerber zählen bis zur Zahl der zu wählenden Mitglieder statt bis zur Hälfte (§ 297 Abs 4); kein Rücknahmeverbot; kein einheitlicher Stimmzettel und keine Verzichtsregel (§ 298; § 56 Abs 2 und 4 ArbVG); der Wahlvorstand wird ohne Handerheben-Regel gewählt; keine Mitteilung an das Arbeitsinspektorat (§ 299); Anfechtung beim Arbeits- und Sozialgericht ohne Stimmzettel-Grund (§ 301); Monatsfrist nach dem Europäischen Fristenübereinkommen.
+Abweichend: Heimarbeiter nennt das LAG weder als Arbeitnehmer (§ 36 Abs 1 ArbVG) noch beim Ausschluss von der Wählbarkeit; ausgeschlossen sind die nach § 2 Abs 3 ausgenommenen Familienangehörigen (§ 295 Abs 3); Wahlvorschläge brauchen immer das Doppelte der zu wählenden Mitglieder, das sind ab 101 Arbeitnehmern mehr Unterschriften als nach dem ArbVG (10 statt 9 bei 101, 12 statt 10 bei 201), und Unterschriften der Wahlwerber zählen bis zur Zahl der zu wählenden Mitglieder statt bis zur Hälfte (§ 297 Abs 4); kein Rücknahmeverbot; kein einheitlicher Stimmzettel und keine Verzichtsregel (§ 298; § 56 Abs 2 und 4 ArbVG); der Wahlvorstand wird ohne Handerheben-Regel gewählt; keine Mitteilung an das Arbeitsinspektorat (§ 299); Anfechtung beim Arbeits- und Sozialgericht ohne Stimmzettel-Grund (§ 301); Monatsfrist nach dem Europäischen Fristenübereinkommen.
 
 ## Annahmen
 
@@ -45,7 +46,7 @@ Der Tag, an dem die Anfechtung als eingebracht gilt (bei Aufgabe zur Post der Au
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 292 bis 302 LAG (Betriebsratswahl, Wahlvorschläge, Anfechtung) | `lag_wahlvorschlag_ohne_zusatzunterschriften`, `lag_anfechtung_monatsfrist`
+-- Modultabelle: §§ 292 bis 302 LAG (Betriebsratswahl, Wahlvorschläge, Anfechtung) | `lag_wahlvorschlag_immer_das_doppelte`, `lag_anfechtung_monatsfrist`
 
 namespace AustrianLawLean.LAG.Betriebsratswahl
 
@@ -79,7 +80,7 @@ def lag_aktivWahlberechtigt (w : Waehler) : Wertung := Wahlrecht.aktivWahlberech
     @key 20011524/p294/abs2 -/
 def lag_gruppeGenuegt (getrennteWahl gleicheGruppe : Bool) : Bool := Wahlvorbereitung55.gruppeGenuegt getrennteWahl gleicheGruppe
 
-/-- § 295 Abs 1 bis 5: Ist die Person wählbar? `ausgenommenNachP2Abs3`: Familienangehöriger, den § 2 Abs 3 ausnimmt. Das Feld `heimarbeiter` der Vorlage zählt hier nicht.
+/-- § 295 Abs 1 bis 5: Ist die Person wählbar? `ausgenommenNachP2Abs3`: Familienangehöriger, den § 2 Abs 3 ausnimmt. Bei Heimarbeitern ist ein sonst bejahtes Ergebnis `offen`, weil das LAG sie nicht nennt.
     @key 20011524/p295/abs1
     @key 20011524/p295/abs1/z1-2
     @key 20011524/p295/abs2
@@ -87,7 +88,8 @@ def lag_gruppeGenuegt (getrennteWahl gleicheGruppe : Bool) : Bool := Wahlvorbere
     @key 20011524/p295/abs3/z1-2
     @key 20011524/p295/abs5 -/
 def lag_wahlbar (k : Kandidat) (ausgenommenNachP2Abs3 : Bool) : Wertung :=
-  if ausgenommenNachP2Abs3 then .nein else Wahlrecht.wahlbar { k with heimarbeiter := false }
+  if ausgenommenNachP2Abs3 then .nein
+  else (Wahlrecht.wahlbar { k with heimarbeiter := false }).und (if k.heimarbeiter then .offen else .ja)
 
 /-- § 295 Abs 4: Funktionäre der Berufsvereinigung: ab vier Mandaten, drei Viertel müssen aus dem Betrieb sein, nur ein Betriebsrat.
     @key 20011524/p295/abs4/satz1
@@ -222,18 +224,21 @@ def lag_nichtigkeitsantrag (rechtlichesInteresse : Wertung) (tag : Datum) : Wert
 
 /-! ## Sätze -/
 
-/-- Abweichung: Bei 101 Arbeitnehmern braucht die Land- und Forstwirtschaft 8 Unterschriften, das ArbVG mit Durchführungsverordnung 9. -/
-theorem lag_wahlvorschlag_ohne_zusatzunterschriften :
+/-- Abweichung: Bei 101 Arbeitnehmern braucht ein Wahlvorschlag in der Land- und Forstwirtschaft 10 Unterschriften, nach dem ArbVG mit Wahlordnung 9; bis 100 sind es gleich viele. -/
+theorem lag_wahlvorschlag_immer_das_doppelte :
     lag_unterschriftenNoetig 101 = some 10 ∧ Wahlrecht.unterschriftenNoetig 101 = some 9 ∧
-    lag_unterschriftenNoetig 100 = some 8 ∧ lag_unterschriftenNoetig 201 = some 12 ∧ lag_unterschriftenNoetig 4 = none ∧
+    lag_unterschriftenNoetig 100 = some 8 ∧ Wahlrecht.unterschriftenNoetig 100 = some 8 ∧
+    lag_unterschriftenNoetig 201 = some 12 ∧ Wahlrecht.unterschriftenNoetig 201 = some 10 ∧ lag_unterschriftenNoetig 4 = none ∧
     lag_wahlvorschlagGueltig 20 3 3 = some true ∧ lag_wahlvorschlagGueltig 20 2 9 = some false ∧
     lag_wahlvorschlagGueltig 20 6 0 = some true ∧ lag_wahlvorschlagGueltig 20 5 0 = some false ∧
     Wahlrecht.wahlvorschlagGueltig 20 2 4 = some false ∧ lag_wahlvorschlagGueltig 20 3 9 = some true := by decide
 
-/-- Abweichung: Heimarbeiter bleiben wählbar, ausgenommene Familienangehörige nicht. -/
+/-- Heimarbeiter: im ArbVG nicht wählbar, im LAG offen. Ausgenommene Familienangehörige sind nicht wählbar. -/
 theorem lag_waehlbarkeit :
-    let k : Kandidat := { alterAmTagDerAusschreibung := 18, beschaeftigtSeit := ⟨2026, 1, 1⟩, ausschreibung := ⟨2026, 7, 1⟩, arbeitnehmer := .ja, funktionaerNachAbs4 := .nein, angehoerigerDesBetriebsinhabers := false, angehoerigerEinesOrganmitglieds := false, heimarbeiter := true, neuerrichtetOderSaisonbetrieb := .nein }
-    lag_wahlbar k false = .ja ∧ Wahlrecht.wahlbar k = .nein ∧ lag_wahlbar k true = .nein ∧
+    let k : Kandidat := { alterAmTagDerAusschreibung := 18, beschaeftigtSeit := ⟨2026, 1, 1⟩, ausschreibung := ⟨2026, 7, 1⟩, arbeitnehmer := .ja, funktionaerNachAbs4 := .nein, angehoerigerDesBetriebsinhabers := false, angehoerigerEinesOrganmitglieds := false, heimarbeiter := false, neuerrichtetOderSaisonbetrieb := .nein }
+    lag_wahlbar k false = .ja ∧ lag_wahlbar { k with heimarbeiter := true } false = .offen ∧
+    Wahlrecht.wahlbar { k with heimarbeiter := true } = .nein ∧
+    lag_wahlbar { k with heimarbeiter := true, alterAmTagDerAusschreibung := 17 } false = .nein ∧ lag_wahlbar k true = .nein ∧
     lag_wahlbar { k with alterAmTagDerAusschreibung := 17 } false = .nein ∧ lag_wahlbar { k with beschaeftigtSeit := ⟨2026, 1, 2⟩ } false = .nein ∧
     lag_wahlbar { k with beschaeftigtSeit := ⟨2026, 1, 2⟩, neuerrichtetOderSaisonbetrieb := .ja } false = .ja ∧
     lag_externeZulaessig 4 1 false = true ∧ lag_externeZulaessig 3 1 false = false ∧ lag_externeZulaessig 4 1 true = false ∧

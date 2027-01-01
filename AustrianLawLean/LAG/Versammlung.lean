@@ -16,17 +16,17 @@ Zitate:
 
 ## Rechtsprechung
 
-Nicht tragend: Bei gleichem Wortlaut übernimmt das Modell die Rechnung aus den Modulen zum ArbVG. Rechtsprechung zum LAG wurde nicht abgefragt.
+Nicht tragend: Bei gleichem Wortlaut übernimmt das Modell die Rechnung aus den Modulen zum ArbVG. Rechtssätze zu „LAG §N“ (RIS Justiz, abgerufen am 2027-01-01): keine Treffer für §§ 282 bis 291; VwGH und VfGH nicht abgefragt.
 
 ## Spannungen
 
 * **Art:** Wortlaut. **Wortlaut:** § 282 Abs 1 verlangt „dauernd mindestens fünf stimmberechtigte“ Arbeitnehmer, § 282 Abs 2 bei bäuerlichen Betrieben „weniger als fünf ständige Arbeitnehmerinnen und Arbeitnehmer“, ohne Stimmberechtigung zu nennen. **Modell:** Beide Zahlen sind getrennte Eingaben.
-* **Art:** Wortlaut. **Wortlaut:** § 285 Abs 2 verlangt ‚mehr als ein Drittel‘ der Stimmberechtigten, dann „ein Drittel der Betriebsratsmitglieder“. **Modell:** Wie beim ArbVG genügt bei den Mitgliedern genau ein Drittel.
+* **Art:** Wortlaut. **Wortlaut:** § 283 Abs 3 Satz 2 verlangt „die Anwendung des Angestelltengesetzes, des Gutsangestelltengesetzes sowie des Angestelltenkollektivvertrages“. Ob beide Gesetze zugleich vereinbart sein müssen, sagt der Satz nicht klar. **Modell:** Mit beiden Gesetzen Gruppe der Angestellten; mit nur einem `offen`.
 
 ## Vergleich mit dem ArbVG
 
 Gleich (Wortlaut, übernommen): Organe je Betrieb und Unternehmen (§ 40 Abs 2 bis 4 ArbVG), Aufgaben (§ 42), Mindestzahl, Sondertermin, Teilversammlungen, Vorsitz, Zeit, Ort, Teilnahme (§§ 43, 44, 46 bis 48), Stimmrecht und Beschlüsse (§ 49).
-Abweichend: bäuerliche Betriebe sind unter fünf ständigen Arbeitnehmern ohne Familienarbeitskräfte ausgenommen (§ 282 Abs 2 und 3; im ArbVG keine solche Ausnahme); Heimarbeiter werden nicht eigens ausgeschlossen (§ 40 Abs 1 ArbVG); die Angestelltengruppe setzt bei Vereinbarung auch das Gutsangestelltengesetz voraus (§ 283 Abs 3; § 41 Abs 3 ArbVG nennt es nicht); keine Jugendvertretung und keine Konzernvertretung (§ 40 Abs 4a und 5 ArbVG); die Frist der Einberufung rechnet nach dem Europäischen Fristenübereinkommen statt nach § 169 ArbVG.
+Abweichend: bäuerliche Betriebe sind unter fünf ständigen Arbeitnehmern ohne Familienarbeitskräfte ausgenommen (§ 282 Abs 2 und 3; im ArbVG keine solche Ausnahme); Heimarbeiter nennt das LAG nicht (§ 40 Abs 1 ArbVG zählt sie für die Mindestzahl nicht mit); bei der Vereinbarung von Angestelltenrecht nennt § 283 Abs 3 auch das Gutsangestelltengesetz (§ 41 Abs 3 ArbVG nennt es nicht); keine Jugendvertretung und keine Konzernvertretung (§ 40 Abs 4a und 5 ArbVG); die Frist der Einberufung rechnet nach dem Europäischen Fristenübereinkommen statt nach § 169 ArbVG.
 
 ## Nicht modelliert
 
@@ -87,11 +87,13 @@ def lag_organe (o : Betriebsrat.BrOrganisation) : Option (List OrganBildung40.Or
 def lag_unternehmensOrgane (mehrereBetriebe wirtschaftlicheEinheit zentralVerwaltet : Wertung) : Wertung :=
   OrganBildung40.unternehmensOrgane mehrereBetriebe wirtschaftlicheEinheit zentralVerwaltet
 
-/-- § 283 Abs 3 und 4: Zu welcher Gruppe gehört die Person? Die Vereinbarung muss auch das Gutsangestelltengesetz umfassen.
+/-- § 283 Abs 3 und 4: Zu welcher Gruppe gehört die Person? `angestelltenrechtVereinbart` heißt hier: Kollektivvertrag, Einstufung und wenigstens eines der beiden Gesetze; `beideGesetze`: Angestelltengesetz und Gutsangestelltengesetz. Kommt es auf die Vereinbarung an und ist nur eines vereinbart, ist die Gruppe offen (`none`).
     @key 20011524/p283/abs3
     @key 20011524/p283/abs4 -/
-def lag_gruppe (e : Belegschaft37.Einordnung) (gutsAngestelltengesetzVereinbart : Bool) : Betriebsrat.BrGruppe :=
-  Belegschaft37.gruppe { e with angestelltenrechtVereinbart := e.angestelltenrechtVereinbart && gutsAngestelltengesetzVereinbart }
+def lag_gruppe (e : Belegschaft37.Einordnung) (beideGesetze : Bool) : Option Betriebsrat.BrGruppe :=
+  let mit := Belegschaft37.gruppe e
+  let ohne := Belegschaft37.gruppe { e with angestelltenrechtVereinbart := e.angestelltenrechtVereinbart && beideGesetze }
+  if mit = ohne then some mit else none
 
 /-- § 284: Obliegt die Aufgabe dieser Versammlung?
     @key 20011524/p284/abs1
@@ -209,11 +211,12 @@ theorem lag_organisation_gruppen :
     lag_organisation .offen 9 9 .nein = .offen ∧ (lag_organe .keineOrgane).isSome = true ∧ lag_organe .offen = none ∧
     lag_unternehmensOrgane .ja .ja .ja = .ja ∧ lag_unternehmensOrgane .ja .ja .nein = .nein := by decide
 
-/-- Abweichung: Die Vereinbarung ohne Gutsangestelltengesetz macht nach dem LAG nicht zum Angestellten. -/
+/-- Ist nur eines der beiden Gesetze vereinbart, ist die Gruppe im LAG offen; im ArbVG genügt das Angestelltengesetz. -/
 theorem lag_gutsangestellte :
     let e : Belegschaft37.Einordnung := { gesetzlichAngestellt := false, angestelltenrechtVereinbart := true, unwiderruflich := true, lehrling := false, angestelltenAusbildung := false, gewaehltVon := none }
-    lag_gruppe e true = .angestellter ∧ lag_gruppe e false = .arbeiter ∧ Belegschaft37.gruppe e = .angestellter ∧
-    lag_gruppe { e with gesetzlichAngestellt := true } false = .angestellter ∧ lag_gruppe { e with lehrling := true } true = .arbeiter := by decide
+    lag_gruppe e true = some .angestellter ∧ lag_gruppe e false = none ∧ Belegschaft37.gruppe e = .angestellter ∧
+    lag_gruppe { e with gesetzlichAngestellt := true } false = some .angestellter ∧ lag_gruppe { e with lehrling := true } true = some .arbeiter ∧
+    lag_gruppe { e with unwiderruflich := false } false = some .arbeiter ∧ lag_gruppe { e with gewaehltVon := some .arbeiter } false = some .arbeiter := by decide
 
 /-- Aufgaben, Mindestzahl, Sondertermin, Teilversammlung, Vorsitz, Zeit, Ort und Teilnahme. -/
 theorem lag_versammlung_regeln :

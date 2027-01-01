@@ -15,7 +15,9 @@ Zitate:
 
 ## Rechtsprechung
 
-Die Rechtspersönlichkeit ab zweckgewidmetem Vermögen (RS0132743) und Wohlfahrt zugunsten ehemaliger Arbeitnehmer (RS0114761) ergingen zum gleichlautenden ArbVG und sind über `ArbVG.Betriebsratsfonds73` übernommen. Rechtsprechung zum LAG wurde nicht abgefragt.
+Die Rechtspersönlichkeit ab zweckgewidmetem Vermögen (RS0132743) und Wohlfahrt zugunsten ehemaliger Arbeitnehmer (RS0114761) ergingen zum gleichlautenden ArbVG und sind über `ArbVG.Betriebsratsfonds73` übernommen. Rechtssätze zu „LAG §N“ (RIS Justiz, abgerufen am 2027-01-01): keine Treffer für §§ 318 bis 320; VwGH und VfGH nicht abgefragt.
+
+Zum Vorläufer: 2 Ob 567/55 (5. Oktober 1955, Landarbeitsgesetz): Der Betriebsrat ist parteifähig und hat gegen den Fonds Anspruch auf Ersatz des Geschäftsführungsaufwands, etwa von Prozesskosten; der Anspruch ist pfändbar. Im Modell nicht gerechnet.
 
 ## Spannungen
 
@@ -25,7 +27,7 @@ Die Rechtspersönlichkeit ab zweckgewidmetem Vermögen (RS0132743) und Wohlfahrt
 ## Vergleich mit dem ArbVG
 
 Gleich (Wortlaut, übernommen): Höchstsatz, Beschluss und Einbehalt der Umlage (§ 73 ArbVG), Entstehung, Vertretung und Notfallregelung (§ 74 Abs 1 bis 4), Zusammenlegung, Trennung, Teilung (Abs 8 und 9, 11), Durchführung durch die Interessenvertretung (Abs 13), Prüferzahl, Wahl und Prüfung (§ 75).
-Abweichend: Umlage nicht für eine Konzernvertretung; ohne Organ verwaltet der älteste Prüfer oder die Interessenvertretung höchstens sechs Monate, dann ist aufzulösen (ArbVG: Auflösung erst ohne Betriebsrat binnen eines Jahres, mit Zuständigkeit der Versammlung); spätere Beschlüsse ohne die Alternative der Berücksichtigung Ausgeschiedener; keine Verschmelzung beim Zusammenschluss von Betrieben und kein gemeinsamer Fonds bei getrennten Betriebsräten (§ 74 Abs 8 Satz 2 und Abs 10 ArbVG); Verständigung und Überwachung ohne vorläufige Verwaltung; Überschuss geht auf die Interessenvertretung über; Rechnungsprüfer stets fünf Jahre.
+Abweichend: Umlage nicht für eine Konzernvertretung; ohne Organ verwaltet der älteste Prüfer oder die Interessenvertretung höchstens sechs Monate, dann ist aufzulösen (ArbVG: Auflösung erst ohne Betriebsrat binnen eines Jahres, mit Zuständigkeit der Versammlung); spätere Beschlüsse ohne die Alternative der Berücksichtigung Ausgeschiedener; keine Verschmelzung beim Zusammenschluss von Betrieben und kein gemeinsamer Fonds bei getrennten Betriebsräten (§ 74 Abs 8 Satz 2 und Abs 10 ArbVG); Verständigung und Überwachung ohne vorläufige Verwaltung; Überschuss geht auf die Interessenvertretung über.
 
 ## Nicht modelliert
 
@@ -83,14 +85,14 @@ def lag_fondsVertreter (vorsitzVerhindert : Bool) : String := Betriebsratsfonds7
 def lag_notfallregelungVollstaendig (taetigkeit hoechstdauer organ : Bool) : Bool :=
   Betriebsratsfonds73.arbvgNotfallregelungVollstaendig taetigkeit hoechstdauer organ
 
-/-- § 319 Abs 5 Satz 1: Wer vertritt ohne ordentliches Organ?
+/-- § 319 Abs 5 Satz 1: Wer vertritt ohne ordentliches Organ? Ohne Beschluss nach Abs 4 nur in den ersten sechs Monaten, danach ist aufzulösen (`lag_aufzuloesen`).
     @key 20011524/p319/abs5/satz1 -/
 def lag_interim (beschlussNachAbs4 rechnungsprueferBestellt : Bool) : Interim :=
   if beschlussNachAbs4 then .beschlossenesOrgan
   else if rechnungsprueferBestellt then .aeltesterRechnungspruefer else .interessenvertretung
 
 /-- § 319 Abs 5 und Abs 7 Satz 1: Ist aufzulösen? Bei dauernder Einstellung; ohne Beschluss nach Abs 4, wenn binnen sechs Monaten kein ordentliches Organ da ist.
-    Andere Fälle entscheidet die Funktion nicht (`offen`).
+    Die sechs Monate sind eine Höchstdauer, kein Termin für eine Handlung; ein freier letzter Tag verlängert sie nicht. Andere Fälle entscheidet die Funktion nicht (`offen`).
     @key 20011524/p319/abs5/satz2
     @key 20011524/p319/abs7/satz1 -/
 def lag_aufzuloesen (dauerndEingestellt beschlussNachAbs4 : Bool) (beginnFehlen organWiederDa : Option Datum) (heute : Datum) : Wertung :=
@@ -101,10 +103,8 @@ def lag_aufzuloesen (dauerndEingestellt beschlussNachAbs4 : Bool) (beginnFehlen 
     | some b =>
       let tag := organWiederDa.getD heute
       if Datum.lt tag b then .offen
-      else match Elternkarenz.bisZum (b.plusMonate 6) tag with
-        | .ja => if organWiederDa.isSome then .offen else .nein
-        | .nein => .ja
-        | .offen => .offen
+      else if Datum.le tag (b.plusMonate 6) then (if organWiederDa.isSome then .offen else .nein)
+      else .ja
 
 /-- § 319 Abs 7 Satz 3: Ist ein späterer Beschluss gültig? Mit mindestens einem Jahr Abstand zur Einstellung ja, sonst `offen`.
     @key 20011524/p319/abs7/satz3 -/
@@ -165,7 +165,7 @@ def lag_prueferZahl (arbeitnehmer : Nat) : Nat := Betriebsratsfonds73.arbvgPruef
     @key 20011524/p320/abs1/satz2 -/
 def lag_prueferWaehlbar (betriebsratsmitglied : Bool) : Bool := Betriebsratsfonds73.arbvgPrueferWaehlbar betriebsratsmitglied
 
-/-- § 320 Abs 1 Satz 4 und Abs 3: Gemeinsame Wahl mit dem Betriebsrat nur bei mehr als zwei Mandaten und Beschluss.
+/-- § 320 Abs 3 und 4: Gemeinsame Wahl mit dem Betriebsrat nur bei mehr als zwei Mandaten und Beschluss.
     @key 20011524/p320/abs3
     @key 20011524/p320/abs4/satz1
     @key 20011524/p320/abs4/satz2 -/
@@ -223,9 +223,10 @@ theorem lag_teilung_und_pruefung :
     lag_prueferPeriodeBis ⟨2027, 3, 1⟩ (some ⟨2031, 1, 1⟩) = ⟨2031, 1, 1⟩ ∧
     lag_prueferPeriodeBis ⟨2027, 3, 1⟩ (some ⟨2033, 1, 1⟩) = ⟨2032, 3, 1⟩ := by decide +kernel
 
-/-- Beginn des Fehlens und ein Fristende am Karfreitag. -/
+/-- Beginn des Fehlens; ein Ende am Karfreitag verlängert die Höchstdauer nicht. -/
 theorem lag_grenzen_aufloesung :
     lag_aufzuloesen false false (some ⟨2027, 6, 1⟩) none ⟨2027, 6, 1⟩ = .nein ∧
-    lag_aufzuloesen false false (some ⟨2027, 10, 14⟩) none ⟨2028, 4, 15⟩ = .offen := by decide +kernel
+    lag_aufzuloesen false false (some ⟨2027, 10, 14⟩) none ⟨2028, 4, 14⟩ = .nein ∧
+    lag_aufzuloesen false false (some ⟨2027, 10, 14⟩) none ⟨2028, 4, 15⟩ = .ja := by decide +kernel
 
 end AustrianLawLean.LAG.Betriebsratsfonds

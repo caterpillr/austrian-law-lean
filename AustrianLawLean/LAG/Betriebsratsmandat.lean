@@ -17,7 +17,7 @@ Zitate:
 
 ## Rechtsprechung
 
-Die Partei- und Prozessfähigkeit nach einem Rücktritt rechnet das Modell wie `ArbVG.Wahlanfechtung59` nach RS0124268 zum gleichlautenden § 62a ArbVG. Rechtsprechung zum LAG wurde nicht abgefragt.
+Die Partei- und Prozessfähigkeit nach einem Rücktritt rechnet das Modell wie `ArbVG.Wahlanfechtung59` nach RS0124268 zum gleichlautenden § 62a ArbVG. Rechtssätze zu „LAG §N“ (RIS Justiz, abgerufen am 2027-01-01): keine Treffer für §§ 303 bis 310; VwGH und VfGH nicht abgefragt.
 
 ## Spannungen
 

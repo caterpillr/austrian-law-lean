@@ -16,7 +16,7 @@ open AustrianLawLean.LAG
 
 /-! ## Ob es einen Betriebsrat gibt -/
 
-/-- **Frage:** Auf unserem Bauernhof in Österreich arbeitet die Familie mit, wir wohnen mit den Angestellten zusammen und es gibt keinen Betriebsleiter. Von sechs dauernd Wahlberechtigten sind nur vier ständige Arbeitskräfte ohne Familienarbeitskräfte. Brauchen wir Organe der Arbeitnehmerschaft?
+/-- **Frage:** Auf unserem Bauernhof in Österreich arbeitet die Familie mit, wir wohnen mit den Beschäftigten zusammen und es gibt keinen Betriebsleiter. Von sechs dauernd Wahlberechtigten sind nur vier ständige Arbeitskräfte ohne Familienarbeitskräfte. Brauchen wir Organe der Arbeitnehmerschaft?
     **Antwort:** Nein. Bäuerliche Betriebe sind ausgenommen, wenn sie weniger als fünf ständige Arbeitnehmer ohne die Familienarbeitskräfte nach § 2 Abs 3 beschäftigen (§ 282 Abs 2 LAG). In anderen Betrieben gilt diese Ausnahme nicht. -/
 theorem frage_bauernhof_organe :
     Versammlung.lag_baeuerlich .ja .ja .nein = .ja ∧ Versammlung.lag_organeZuBilden 6 .ja 4 = .nein ∧

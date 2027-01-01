@@ -17,7 +17,7 @@ Zitate:
 
 ## Rechtsprechung
 
-Nicht tragend: Das Modell rechnet nur den Wortlaut. Entscheidungen zu §§ 272 bis 275 wurden nicht abgefragt; Rechtsprechung zu § 15 BAG ist nicht übertragen.
+Nicht tragend: Das Modell rechnet nur den Wortlaut. Rechtssätze zu „LAG §N“ (RIS Justiz, abgerufen am 2027-01-01): keine Treffer für §§ 272 bis 275; VwGH und VfGH nicht abgefragt. Rechtsprechung zu § 15 BAG ist nicht übertragen.
 
 ## Spannungen
 
@@ -26,7 +26,7 @@ Nicht tragend: Das Modell rechnet nur den Wortlaut. Entscheidungen zu §§ 272 b
 ## Vergleich mit dem Berufsausbildungsgesetz
 
 Gleich: Ausbildungsübertritt mit Terminen, Monatsfrist, Mitteilung, Mediation und deren Ende (§ 15a Abs 1 bis 7 BAG); Schriftform und Zustimmung Minderjähriger bei der Auflösung aus wichtigem Grund (§ 15 Abs 2 BAG).
-Abweichend: Haft erst bei mehr als drei Monaten (§ 15 Abs 3 lit a BAG: mehr als ein Monat); das bloße Verlassen des Arbeitsplatzes genügt nicht, nur wiederholtes (§ 15 Abs 3 lit e BAG: unbefugtes Verlassen); Auflösung in der Probezeit ohne Formvorschrift (§ 15 Abs 2 BAG verlangt Schriftform auch dort); die Amtsbestätigung bei einvernehmlicher Auflösung ist nicht auf die Zeit nach der Probezeit beschränkt (§ 15 Abs 5 BAG); Heimlehre ohne Form und Bestätigung; eine Kündigung durch den Lehrling nach § 274, während das BAG den Berufswechsel und den Bedarf der Eltern als Auflösungsgrund führt (§ 15 Abs 4 lit f und g BAG); die Auflösung durch die Lehrberechtigten braucht einen in der Person des Lehrlings liegenden Grund und darf nicht wegen des Bestehens auf Arbeitnehmerschutz oder Ausbildungszielen erfolgen (§ 15a BAG hat keine solche Schranke); der 24. Monat steht bei mindestens drei Jahren offen (BAG: drei, dreieinhalb oder vier Jahre).
+Abweichend: Haft erst bei mehr als drei Monaten (§ 15 Abs 3 lit a BAG: mehr als ein Monat); das bloße Verlassen des Arbeitsplatzes genügt nicht, nur wiederholtes (§ 15 Abs 3 lit e BAG: unbefugtes Verlassen); Auflösung in der Probezeit ohne Formvorschrift (§ 15 Abs 2 BAG verlangt Schriftform auch dort); die Amtsbestätigung bei einvernehmlicher Auflösung ist nicht auf die Zeit nach der Probezeit beschränkt (§ 15 Abs 5 BAG); Heimlehre ohne Form und Bestätigung; eine Kündigung durch den Lehrling nach § 274, während das BAG den Berufswechsel und den Bedarf der Eltern als Auflösungsgrund führt (§ 15 Abs 4 lit f und g BAG); die Auflösung durch die Lehrberechtigten braucht einen in der Person des Lehrlings liegenden Grund und darf nicht wegen des Bestehens auf Arbeitnehmerschutz oder Ausbildungszielen erfolgen (§ 15a BAG hat keine solche Schranke); für die Auflösung durch Minderjährige nach § 275 nennt das LAG keine Zustimmung der gesetzlichen Vertretung (§ 15 Abs 2 BAG verlangt sie auch dort); der 24. Monat steht bei mindestens drei Jahren offen (BAG: drei, dreieinhalb oder vier Jahre).
 
 ## Annahmen
 
@@ -115,7 +115,7 @@ inductive Erklaerende where
   | gesetzlicheVertretung
   deriving DecidableEq, Repr
 
-/-- § 272 Abs 1 Satz 1 und Abs 2: Ist die vorzeitige Auflösung aus wichtigem Grund wirksam? `grund` ist das Ergebnis der Gründeprüfung. Schriftform und, beim minderjährigen Lehrling selbst mit Grund nach Z 2, die Zustimmung der Vertretung; beides nicht bei der Heimlehre.
+/-- § 272 Abs 1 Satz 1 und Abs 2: Ist die vorzeitige Auflösung aus wichtigem Grund wirksam? `grund` ist das Ergebnis der Gründeprüfung. Schriftform und, beim minderjährigen Lehrling selbst mit Grund nach Z 2, die Zustimmung der Vertretung; beides nicht bei der Heimlehre. Besonderer Schutz (etwa Mutterschutz, Betriebsrat) ist nicht geprüft.
     @key 20011524/p272/abs1/satz1
     @key 20011524/p272/abs2/satz1
     @key 20011524/p272/abs2/satz2
@@ -179,6 +179,10 @@ structure Uebertritt where
   mediationBeendet : Bool
   /-- Abs 3 Satz 2: schriftliche Ablehnung des Lehrlings, nicht fristgerecht widerrufen. -/
   ablehnungMediation : Bool
+  /-- Abs 8: Besteht für die Auflösung durch die Lehrberechtigten ein besonderer Kündigungsschutz (Ergebnis von `lag_besondererSchutzGilt`)? -/
+  besondererSchutz : Wertung
+  /-- Der minderjährige Lehrling erklärt die Auflösung ohne Zustimmung der gesetzlichen Vertretung. -/
+  minderjaehrigOhneZustimmung : Bool
   deriving DecidableEq, Repr
 
 /-- Prüfung der Mitteilung und der Mediation wie im BAG-Modell (`BAG.Aufloesung.mediationErfuellt`). -/
@@ -186,7 +190,7 @@ def bagLage (u : Uebertritt) : BAG.Aufloesung.Lage :=
   { art := .ausserordentlich u.terminMonat, vom := .lehrberechtigter, mitteilungLehrmonat := u.mitteilungLehrmonat,
     mediationBeendet := u.mediationBeendet, lehrlingLehntMediationAb := u.ablehnungMediation }
 
-/-- § 275 Abs 1 bis 3: Ist die außerordentliche Auflösung wirksam? Termin, Monatsfrist, Schriftform und keine Teilqualifikation; bei den Lehrberechtigten zusätzlich Grund in der Person, kein Einmahnen als Anlass, Mitteilung und Mediation.
+/-- § 275 Abs 1 bis 3: Ist die außerordentliche Auflösung wirksam? Termin, Monatsfrist, Schriftform und keine Teilqualifikation; bei den Lehrberechtigten zusätzlich Grund in der Person, kein Einmahnen als Anlass, Mitteilung und Mediation; besteht besonderer Schutz nach Abs 8, kommt es auf die Schutzbestimmung an (`offen`). Erklärt ein Minderjähriger ohne Zustimmung, sagt § 275 nichts (`offen`).
     @key 20011524/p275/abs1/satz1
     @key 20011524/p275/abs1/satz2
     @key 20011524/p275/abs1/satz3
@@ -197,9 +201,9 @@ def lag_uebertrittWirksam (u : Uebertritt) : Wertung :=
   let form := u.schriftlich && !u.teilqualifikation && lag_uebertrittTermin u.terminMonat u.lehrzeitMonate
     && BAG.Aufloesung.monatsfristEingehalten u.erklaerungLehrmonat u.terminMonat
   if !form then .nein
-  else if !u.vonLehrberechtigten then .ja
+  else if !u.vonLehrberechtigten then (if u.minderjaehrigOhneZustimmung then .offen else .ja)
   else if !BAG.Aufloesung.mediationErfuellt (bagLage u) u.terminMonat then .nein
-  else u.grundInDerPerson.und u.wegenEinmahnens.nicht
+  else (u.grundInDerPerson.und u.wegenEinmahnens.nicht).und (if u.besondererSchutz = .nein then .ja else .offen)
 
 /-- § 275 Abs 3 Satz 3: Ist der schriftliche Widerruf der Ablehnung rechtzeitig? Innerhalb von 14 Tagen; vor der Ablehnung offen.
     @key 20011524/p275/abs3/satz3 -/
@@ -317,7 +321,8 @@ theorem lag_kuendigung_zum_monatsende :
 def muster : Uebertritt :=
   { vonLehrberechtigten := true, teilqualifikation := false, schriftlich := true, terminMonat := 12, lehrzeitMonate := 36,
     erklaerungLehrmonat := 11, grundInDerPerson := .ja, wegenEinmahnens := .nein, mitteilungLehrmonat := 9,
-    mediationBeendet := true, ablehnungMediation := false }
+    mediationBeendet := true, ablehnungMediation := false, besondererSchutz := .nein,
+    minderjaehrigOhneZustimmung := false }
 
 /-- Die Lehrberechtigten brauchen mehr als der Lehrling: Grund in der Person, Mitteilung und Mediation. -/
 theorem lag_uebertritt_durch_lehrberechtigte :
@@ -331,6 +336,11 @@ theorem lag_uebertritt_durch_lehrberechtigte :
     lag_uebertrittWirksam { muster with schriftlich := false } = .nein ∧
     lag_uebertrittWirksam { muster with teilqualifikation := true } = .nein ∧
     lag_uebertrittWirksam { muster with vonLehrberechtigten := false, grundInDerPerson := .nein, mediationBeendet := false } = .ja ∧
+    lag_uebertrittWirksam { muster with besondererSchutz := .ja } = .offen ∧
+    lag_uebertrittWirksam { muster with besondererSchutz := .ja, grundInDerPerson := .nein } = .nein ∧
+    lag_uebertrittWirksam { muster with vonLehrberechtigten := false, besondererSchutz := .ja } = .ja ∧
+    lag_uebertrittWirksam { muster with vonLehrberechtigten := false, minderjaehrigOhneZustimmung := true } = .offen ∧
+    lag_uebertrittWirksam { muster with minderjaehrigOhneZustimmung := true } = .ja ∧
     lag_uebertrittWirksam { muster with terminMonat := 24, erklaerungLehrmonat := 23, mitteilungLehrmonat := 21 } = .ja ∧
     lag_uebertrittWirksam { muster with terminMonat := 24, lehrzeitMonate := 30, erklaerungLehrmonat := 23, mitteilungLehrmonat := 21 } = .nein ∧
     lag_uebertrittTermin 24 35 = false ∧ lag_uebertrittTermin 24 36 = true ∧ lag_uebertrittTermin 24 54 = true ∧

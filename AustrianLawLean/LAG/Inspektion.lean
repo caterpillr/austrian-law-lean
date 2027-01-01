@@ -15,7 +15,7 @@ Zitate:
 
 ## Rechtsprechung
 
-Nicht tragend: Das Modell rechnet nur den Wortlaut. Entscheidungen zu §§ 256 bis 265 wurden nicht abgefragt.
+Nicht tragend: Das Modell rechnet nur den Wortlaut. Rechtssätze zu „LAG §N“ (RIS Justiz, abgerufen am 2027-01-01): keine Treffer für §§ 256 bis 265; VwGH und VfGH nicht abgefragt.
 
 ## Spannungen
 
@@ -135,14 +135,14 @@ inductive Folge where
   | bereitsAngezeigt
   deriving DecidableEq, Repr
 
-/-- § 260 Abs 1: Nächster Schritt nach der Feststellung. `fristVersaeumt`: die festgelegte oder erstreckte Frist ist ohne Erfüllung abgelaufen. `geringfuegigstesMass`: arbeitsstättenbezogene Vorschrift oder Verfügung mit geringfügigster Abweichung von technischen Maßen.
+/-- § 260 Abs 1: Nächster Schritt nach der Feststellung. `fristVersaeumt`: die festgelegte oder erstreckte Frist ist ohne Erfüllung abgelaufen. `geringfuegigstesMass`: arbeitsstättenbezogene Vorschrift oder Verfügung mit geringfügigster Abweichung von technischen Maßen; Satz 4 schließt nur die Anzeige aus, nicht den Auftrag.
     @key 20011524/p260/abs1/satz1
     @key 20011524/p260/abs1/satz2
     @key 20011524/p260/abs1/satz4 -/
 def lag_naechsterSchritt (geringfuegigstesMass bereitsAngezeigt fristVersaeumt : Bool) : Folge :=
-  if geringfuegigstesMass then .keineAnzeige
-  else if bereitsAngezeigt then .bereitsAngezeigt
-  else if fristVersaeumt then .anzeige else .auftrag
+  if !fristVersaeumt then .auftrag
+  else if geringfuegigstesMass then .keineAnzeige
+  else if bereitsAngezeigt then .bereitsAngezeigt else .anzeige
 
 /-- § 260 Abs 2: Ist bei der Bezirksverwaltungsbehörde eine Verfügung zu beantragen? Wenn Vorkehrungen erforderlich sind und die gesetzlichen Voraussetzungen für eine behördliche Verfügung gegeben sind, außer die Arbeitgeberseite folgt dem Auftrag, Abhilfe zu schaffen.
     @key 20011524/p260/abs2 -/
@@ -222,7 +222,9 @@ theorem lag_unterlagen_vorlegen :
 /-- Erst der Auftrag, bei versäumter Frist die Anzeige; bei geringfügigsten Maßabweichungen keine. -/
 theorem lag_anzeige_nach_auftrag :
     lag_naechsterSchritt false false false = .auftrag ∧ lag_naechsterSchritt false false true = .anzeige ∧
-    lag_naechsterSchritt true false true = .keineAnzeige ∧ lag_naechsterSchritt false true true = .bereitsAngezeigt := by decide
+    lag_naechsterSchritt true false true = .keineAnzeige ∧ lag_naechsterSchritt false true true = .bereitsAngezeigt ∧
+    lag_naechsterSchritt true false false = .auftrag ∧ lag_naechsterSchritt false true false = .auftrag ∧
+    lag_naechsterSchritt true true true = .keineAnzeige := by decide
 
 /-- Verfügungen: Antrag, Sofortverfügung, Stellungnahme und Beschwerde. -/
 theorem lag_verfuegungen :
