@@ -33,7 +33,7 @@ Abgefragt am 29. Dezember 2026 (Justiz, ‚ASVG §292‘: 128 Treffer, die erste
 * **OGH RS0085296** (`ECLI:AT:OGH0002:1988:RS0085296`): Alle nicht in Abs 4 aufgezählten Einkünfte sind zu berücksichtigen.
 * **OGH RS0128972** (`ECLI:AT:OGH0002:2013:RS0128972`): Der Begriff des Abs 3 gilt auch für das Einkommen des Ehegatten.
 * **OGH RS0085274** (`ECLI:AT:OGH0002:1989:RS0085274`): Verluste aus einzelnen Einkunftsarten sind in der Regel einzubeziehen.
-* **OGH RS0085101** (`ECLI:AT:OGH0002:1988:RS0085101`): Vermögen ohne Ertrag zählt nicht; nur tatsächlich bezogene Einkünfte vermindern
+* **OGH RS0085101** (`ECLI:AT:OGH0002:1992:RS0085101`): Vermögen ohne Ertrag zählt nicht; nur tatsächlich bezogene Einkünfte vermindern
   den Anspruch.
 * **OGH RS0085238** (`ECLI:AT:OGH0002:1989:RS0085238`): Ein Verzicht ist nur beachtlich, wenn er in der Unmöglichkeit oder Unzumutbarkeit
   der Erfüllung durch den Verpflichteten begründet ist.
