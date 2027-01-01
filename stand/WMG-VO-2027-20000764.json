@@ -1,0 +1,26 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000764",
+  "indizes": [
+    "60 Gesundheits- und Sozialrecht (S)",
+    "60/10 Angelegenheiten der Sozialhilfe"
+  ],
+  "normen": [
+    {
+      "kurz": "WMG-VO 2027",
+      "land": "Wien",
+      "gesetzesnummer": "20000764",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40018500",
+      "hash": "sha256:bedc92a2875049b98cadf94278c7126970ba29ae645f4670304769c075d83f85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WMG/Mindeststandards.lean",
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Verordnung Mindestsicherung in Wien (WMG-VO 2027); Abs 1, 5, 12, 13"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ import AustrianLawLean.ZDG.Vertretung
 # Fragen: Zivildienst, Geld, Pflichten und Vertrauensperson
 
 Beispielfragen zu Bezügen, Pflichten, Haftung, Beschwerde und Vertrauenspersonen nach dem Zivildienstgesetz. Die Antworten gelten im Modell
-(siehe Dateikopf der Module) und für die am 25. Dezember 2026 geltende Fassung. Keine Rechtsauskunft. Siehe README.
+(siehe Dateikopf der Module) und für die am 25. Dezember 2026 geltende Fassung (Beträge 2027: Stand 1. Jänner 2027). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.ZivildienstBezuege
@@ -16,10 +16,10 @@ open AustrianLawLean.Grundlagen.Fristende (Regel kalender2026)
 /-! ## Geld -/
 
 open ZDG.Bezuege in
-/-- **Frage:** Bekommen Sie im September 2026 im ordentlichen Zivildienst eine Grundvergütung von 625,60 Euro im Monat? **Antwort:**
-    Ja, für einen ganzen Monat. Treten Sie erst ab dem 6. eines Monats an, bekommen Sie für diesen Monat nur einen Teil. -/
-theorem frage_grundverguetung_september :
-    pauschalverguetung .ordentlich ⟨2026, 9, 1⟩ = some 62560 := by
+/-- **Frage:** Bekommen Sie im März 2027 im ordentlichen Zivildienst eine Grundvergütung von 625,60 Euro im Monat? **Antwort:**
+    Ja, für einen ganzen Monat; ab August 2027 steht der Betrag noch nicht fest. Treten Sie erst ab dem 6. eines Monats an, bekommen Sie für diesen Monat nur einen Teil. -/
+theorem frage_grundverguetung_2027 :
+    pauschalverguetung .ordentlich ⟨2027, 3, 1⟩ = some 62560 := by
   decide
 
 open ZDG.Bezuege in
