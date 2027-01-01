@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Kärnten, Weinbau: Antrag auf eine Neuauspflanzung von Reben stellen (nur von 15. Jänner bis 15. Februar) | 1 Monat | 15. Jänner jedes Jahres | nicht sicher, früher handeln | Der Antrag ist zu spät; das nächste Fenster ist im folgenden Jahr | [§ 3 K-WG 2020](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015108/LKT40015108.html) · [Modell](AustrianLawLean/KrntKWG2020/Weinbau.lean) |

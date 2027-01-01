@@ -1,0 +1,80 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000107",
+  "indizes": [
+    "10 Dienst- und Personalvertretungsrecht der Landesbediensteten, Dienstnehmerschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "LPVG Vlbg",
+      "gesetzesnummer": "20000107",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LVB40001539",
+      "hash": "sha256:f79fd5f8148963b755f31303e751d29a9e3ae0a459cdb5b2744b9a4ddf5755ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgPV/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "LPVG Vlbg",
+      "gesetzesnummer": "20000107",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LVB40001543",
+      "hash": "sha256:1e2cad9c4bef8742d889af9c62a90d8ba1decc1ee2ddd81014627f06dcf8d985",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgLPVG/Wahl.lean",
+        "AustrianLawLean/Fragen/PersonalvertretungVorarlberg.lean"
+      ]
+    },
+    {
+      "kurz": "LPVG Vlbg",
+      "gesetzesnummer": "20000107",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LVB40042205",
+      "hash": "sha256:a7af0bf37e745b20b538298622d4e30ddd8025f9a862d8e0bdfaddd065e30cda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgPV/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "LPVG Vlbg",
+      "gesetzesnummer": "20000107",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LVB40001551",
+      "hash": "sha256:c3afc6c18633d79e7b8d857523be33adf522def9811d13be1cbb353650aff6c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgPV/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "LPVG Vlbg",
+      "gesetzesnummer": "20000107",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LVB40001553",
+      "hash": "sha256:db4d2e56ebd80a174f380f1a87678c984ca3e180ba0f0253c609d6763247525c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgPV/Gemeinsam.lean"
+      ]
+    }
+  ]
+}
