@@ -34,18 +34,26 @@ theorem frage_bgld_kraehen_falle_ohne_bescheid :
 /-! ## Kärnten: Alm- und Weideschutz-Gesetz -/
 
 open AustrianLawLean.KrntAWSG in
-/-- **Frage:** Sie haben am 1. Juni auf Ihrer Alm in Kärnten, in einem Almschutzgebiet oder auf einer Weide, einen Riss durch einen
-Wolf festgestellt. Dürfen Sie den Wolf am 15. Juni entnehmen, wenn Sie Jagdkarte und Jagdausübungsrecht haben? **Antwort:** Ja,
-wenn auch die übrigen Voraussetzungen erfüllt sind: weidgerechter Abschuss mit einer Schusswaffe, der Wolf hält sich in der
-Umgebung auf, kein offensichtlicher Grund spricht dagegen, dass er der Schadwolf ist, die Landesregierung ist verständigt, es gibt
-keine Bekanntmachung und keine Verordnung, die die Entnahme beendet (§ 5 Abs 1 Z 2, § 7 Abs 2 K-AWSG). -/
+/-- **Frage:** Sie sind in Kärnten Jagdausübungsberechtigter, Jagdschutzorgan oder haben einen Jagderlaubnisschein. Am 1. Juni 2027 hat
+ein Wolf auf einer Weide oder in einem Almschutzgebiet Nutztiere gerissen. Dürfen Sie den Wolf am 15. Juni abschießen, wenn er die Tiere
+gerade nicht angreift?
+**Antwort:** Nur wenn alles Folgende zutrifft: Die Landesregierung hat die Jägerschaft zu genau diesem Vorfall verständigt (Ihre eigene
+Meldung genügt nicht), und Sie schießen weidgerecht mit einer Schusswaffe. Der Wolf hält sich in dem Jagdgebiet des Vorfalls oder in einem
+Jagdgebiet auf, das zumindest teilweise im Umkreis von zehn Kilometern liegt, und nichts spricht offensichtlich dagegen, dass er der
+Schadwolf ist. Für diesen Vorfall steht keine Bekanntmachung auf der Homepage des Landes, und keine Verordnung hat die Abschüsse beendet.
+Melden Sie den Abschuss sofort der Landesregierung und halten Sie den Wolf 24 Stunden bereit. Im Zweifel schießen Sie nicht, sondern fragen
+bei der Landesregierung; das übrige Jagd- und Artenschutzrecht ist nicht geprüft (§§ 5 bis 8 Kärntner Alm- und Weideschutz-Gesetz). -/
 theorem frage_krnt_awsg_entnahme_frist :
-    innerhalbVierWochen ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ = ja := by decide
+    entnahmeZulaessig ja ja nein (nachSchaden ⟨2027, 6, 1⟩ ⟨2027, 6, 15⟩ ja ja (.aktenvermerk ⟨2027, 6, 2⟩) nein) nein = ja ∧
+    entnahmeZulaessig ja ja nein (nachSchaden ⟨2027, 6, 1⟩ ⟨2027, 6, 15⟩ ja ja .nichtErfolgt nein) nein = nein := by
+  decide +kernel
 
 open AustrianLawLean.KrntAWSG in
-/-- **Frage:** In Kärnten möchten Sie auf einer Weide einen Wolf mit einem Warnschuss vertreiben. Sie haben keine Jagdkarte.
-Ist das erlaubt? **Antwort:** Nein. Der Schuss ist nur Inhabern einer gültigen Jagdkarte vorbehalten; Signale darf jede Person
-setzen (§ 4 Abs 1 K-AWSG). -/
+/-- **Frage:** In Kärnten möchten Sie auf einer Weide einen Wolf mit einem Warnschuss vertreiben. Sie haben keine gültige Kärntner
+Jagdkarte. Ist das erlaubt?
+**Antwort:** Nein. Den Warn- oder Schreckschuss mit einer Schusswaffe dürfen nur Besitzer einer gültigen Kärntner Jagdkarte abgeben. Sie
+dürfen den Wolf aber mit optischen oder akustischen Signalen vertreiben, solange Sie niemanden gefährden; melden Sie das sofort der
+Landesregierung (§ 4 Kärntner Alm- und Weideschutz-Gesetz). -/
 theorem frage_krnt_awsg_warnschuss_ohne_jagdkarte :
     vergraemungErlaubt ja nein (.schuss nein) = nein := rfl
 

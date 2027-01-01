@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
 
@@ -37,6 +38,8 @@ Annahmen (Lesarten, im Modell ausdrücklich):
   (24. Dezember, Karfreitag), ist das Ergebnis `offen` (`Grundlagen.Fristende.rechtzeitigAvgOderArt5`).
 * **§ 9 Abs 1 lit b und c (Stichtag):** Beide Tatbestände gibt es erst seit 31. Dezember 2021 (Fassung `LTI40046984`). Die Pflicht
   nach lit c beruht auf der Kenntlichmachung und der Frist des § 4 Abs 8; ob die Frist versäumt ist, ist eine Eingabe (`versaeumt`).
+* **Strafbarkeit:** Neben dem Tatbestand braucht es Strafmündigkeit (§ 4 Abs 1 VStG: erst ab dem Tag nach dem 14. Geburtstag) und
+  ein Verschulden (§ 5 VStG, Eingabe). Rechtfertigung, Zurechnungsfähigkeit und Verjährung sind nicht geprüft.
 * **§ 9 (Fassungen vor 1. Mai 2017):** Nicht gelesen; das Ergebnis ist dort `offen`, nicht `nein`.
 
 ## Nicht modelliert
@@ -62,6 +65,46 @@ Die Regeln gelten für die Fassung in Kraft am 1. Jänner 2027. Die Nummernreihe
 die Wohnungsregeln nach § 4 Abs 7 und 8 seit 31. Dezember 2021, die Strafobergrenze von 720 Euro seit 1. Mai 2017.
 
 Keine Rechtsauskunft. Siehe README.
+
+## Stellen
+
+* @key 20000171/p4/abs1/satz1
+* @key 20000171/p4/abs1/satz2
+* @nicht-modelliert 20000171/p4/abs1/satz3: Nummer je Gebäudeteil mit eigenem Eingang: nicht gerechnet.
+* @key 20000171/p4/abs1/satz4
+* @nicht-modelliert 20000171/p4/abs2/satz1: Reihenfolge nach der Errichtung: keine Rechnung.
+* @nicht-modelliert 20000171/p4/abs2/satz2: Reihenfolge nach der Errichtung: keine Rechnung.
+* @nicht-modelliert 20000171/p4/abs3/satz1: Ausgangspunkt benannte Verkehrsfläche: wird von `seitenNummer` vorausgesetzt.
+* @key 20000171/p4/abs3/satz2
+* @nicht-modelliert 20000171/p4/abs3/satz3: Plätze und vorbehaltene Nummern: nicht gerechnet; Folge: dort passt `seitenNummer` nicht.
+* @nicht-modelliert 20000171/p4/abs3/satz4: Plätze und vorbehaltene Nummern: nicht gerechnet; Folge: dort passt `seitenNummer` nicht.
+* @nicht-modelliert 20000171/p4/abs4: Anderes System durch Verordnung: Ermessen der Gemeinde.
+* @nicht-modelliert 20000171/p4/abs5/satz1: Ziffern und Buchstabenzusatz: keine Rechnung.
+* @nicht-modelliert 20000171/p4/abs5/satz2: Ziffern und Buchstabenzusatz: keine Rechnung.
+* @nicht-modelliert 20000171/p4/abs6/satz1: Umnummerierung: Ermessen und Erforderlichkeit, nicht gerechnet.
+* @nicht-modelliert 20000171/p4/abs6/satz2: Umnummerierung: Ermessen und Erforderlichkeit, nicht gerechnet.
+* @nicht-modelliert 20000171/p4/abs6/satz3: Umnummerierung: Ermessen und Erforderlichkeit, nicht gerechnet.
+* @nicht-modelliert 20000171/p4/abs7/satz1: Verordnung der Gemeinde: Eingabe `verordnung`; ihr Inhalt (Art, Zeitpunkt) ist nicht gelesen.
+* @nicht-modelliert 20000171/p4/abs7/satz2: Verordnung der Gemeinde: Eingabe `verordnung`; ihr Inhalt (Art, Zeitpunkt) ist nicht gelesen.
+* @key 20000171/p4/abs8/satz1
+* @nicht-modelliert 20000171/p4/abs8/satz2: Planliche Darstellung unverzüglich auf Aufforderung: nicht gerechnet; Folge: dazu gibt es kein Ergebnis.
+* @nicht-modelliert 20000171/p5/abs1: Anbringung, Inhalt und Duldung der Nummernschilder: ohne Frist und Zahl gerechnet.
+* @nicht-modelliert 20000171/p5/abs2/satz1: Anbringung, Inhalt und Duldung der Nummernschilder: ohne Frist und Zahl gerechnet.
+* @nicht-modelliert 20000171/p5/abs2/satz2: Anbringung, Inhalt und Duldung der Nummernschilder: ohne Frist und Zahl gerechnet.
+* @nicht-modelliert 20000171/p5/abs3: Anbringung, Inhalt und Duldung der Nummernschilder: ohne Frist und Zahl gerechnet.
+* @nicht-modelliert 20000171/p5/abs4/satz1: Anbringung, Inhalt und Duldung der Nummernschilder: ohne Frist und Zahl gerechnet.
+* @nicht-modelliert 20000171/p5/abs4/satz2: Anbringung, Inhalt und Duldung der Nummernschilder: ohne Frist und Zahl gerechnet.
+* @nicht-modelliert 20000171/p5/abs4/satz3: Anbringung, Inhalt und Duldung der Nummernschilder: ohne Frist und Zahl gerechnet.
+* @nicht-modelliert 20000171/p5/abs4/satz4: Anbringung, Inhalt und Duldung der Nummernschilder: ohne Frist und Zahl gerechnet.
+* @key 20000171/p5/abs5/satz1
+* @nicht-modelliert 20000171/p5/abs5/satz2: Vorschreibung mit Bescheid: Verfahren, nicht gerechnet.
+* @nicht-modelliert 20000171/p5/abs6: Verordnung über die Gestaltung: Inhalt nicht gelesen.
+* @key 20000171/p9/abs1/satz1
+* @key 20000171/p9/abs1/lita
+* @key 20000171/p9/abs1/litb
+* @key 20000171/p9/abs1/litc
+* @key 20000171/p9/abs1/s1
+* @nicht-modelliert 20000171/p9/abs2: Zufluss der Geldstrafe an die Gemeinde: ändert kein Ergebnis.
 -/
 
 namespace AustrianLawLean.TirolStrassenNum.Nummerierung
@@ -137,10 +180,9 @@ def mitteilungsEnde (kenntlich : Datum) : Ende :=
   endeAvgOderArt5 (kenntlich.plusMonate 1)
 
 /-- § 4 Abs 8 Satz 1: Die Mitteilung ist rechtzeitig (`ja`), wenn sie bis zum Ende nach beiden Verschiebungsregeln kommt, verspätet
-    (`nein`) danach nach beiden, sonst `offen`. Vor 31. Dezember 2021 (keine Pflicht) und für Tage vor 2000 (`Datum.toTag` zählt ab 2000)
-    ist das Ergebnis `offen`. `kenntlich` ist der Tag, an dem der Eigentümer die Bezeichnung angebracht hat. -/
+    (`nein`) danach nach beiden, sonst `offen`. Vor 31. Dezember 2021 (keine Pflicht) ist das Ergebnis `offen`. `kenntlich` ist der Tag, an dem der Eigentümer die Bezeichnung angebracht hat. -/
 def mitteilungRechtzeitig (kenntlich mitteilung : Datum) : Wertung :=
-  if Datum.lt kenntlich wohnungsStichtag || Datum.lt mitteilung ⟨2000, 1, 1⟩ then .offen
+  if Datum.lt kenntlich wohnungsStichtag then .offen
   else rechtzeitigAvgOderArt5 (kenntlich.plusMonate 1) mitteilung
 
 /-- Kenntlichmachung am 15. April 2027: der rechnerische Tag ist Samstag, 15. Mai 2027; über Sonntag und Pfingstmontag verschiebt sich das
@@ -173,17 +215,26 @@ inductive Tat where
   /-- § 9 Abs 1 lit c. -/
   | mitteilungNicht
 
-/-- § 9 Abs 1: Ist der Tatbestand der Tat zum Tatzeitpunkt erfüllt? `verordnung`: die Verordnung nach § 4 Abs 7 ist erlassen (Tatsache;
+/-- § 9 Abs 1: Ist die Person strafbar? Tatbestand zum Tatzeitpunkt, Strafmündigkeit (`geboren`, § 4 Abs 1 VStG) und Verschulden
+    (`verschulden`, § 5 VStG). `verordnung`: die Verordnung nach § 4 Abs 7 ist erlassen (Tatsache;
     ohne sie gibt es weder die Pflicht zur Kenntlichmachung noch die zur Mitteilung).
     `versaeumt`: die Mitteilungsfrist des § 4 Abs 8 ist versäumt (Wertung des Aufrufers). Vor 1. Mai 2017 ist das `offen`. -/
-def strafbar (verordnung : Bool) (versaeumt : Wertung) (tatzeit : Datum) (tat : Tat) : Wertung :=
+def strafbar (verordnung : Bool) (versaeumt : Wertung) (tatzeit : Datum) (tat : Tat) (geboren : Datum) (verschulden : Wertung) :
+    Wertung :=
   if !Datum.le fassungAb2017 tatzeit then .offen
-  else match tat with
+  else if !Datum.vollendetNachAblauf geboren tatzeit 14 then .nein
+  else Wertung.und verschulden (match tat with
     | .straßentafelOderNummernschild => .ja
     | .wohnungNichtKenntlich =>
         if verordnung && Datum.le wohnungsStichtag tatzeit then .ja else .nein
     | .mitteilungNicht =>
-        if Datum.lt tatzeit wohnungsStichtag || !verordnung then .nein else versaeumt
+        if Datum.lt tatzeit wohnungsStichtag || !verordnung then .nein else versaeumt)
+
+/-- Kinder unter 14 Jahren sind nicht strafbar (am 14. Geburtstag noch nicht), und ohne Verschulden auch Erwachsene nicht. -/
+example : strafbar false .nein ⟨2026, 5, 15⟩ .straßentafelOderNummernschild ⟨2012, 5, 15⟩ .ja = .nein ∧
+    strafbar false .nein ⟨2026, 5, 16⟩ .straßentafelOderNummernschild ⟨2012, 5, 15⟩ .ja = .ja ∧
+    strafbar false .nein ⟨2026, 5, 16⟩ .straßentafelOderNummernschild ⟨1980, 1, 1⟩ .nein = .nein ∧
+    strafbar false .nein ⟨2026, 5, 16⟩ .straßentafelOderNummernschild ⟨1980, 1, 1⟩ .offen = .offen := by decide
 
 /-- § 9 Abs 1: „mit einer Geldstrafe bis zu 720,- Euro“, Obergrenze in Cent (seit 1. Mai 2017 unverändert). -/
 def strafObergrenzeCent : Nat := 72000
@@ -195,34 +246,51 @@ example : strafeZulaessig 72000 = true := by decide
 example : strafeZulaessig 72001 = false := by decide
 
 /-- Lit a gilt auch vor dem Stichtag der Wohnungsregeln (Lesart: Fassung ab 2017). -/
-example : strafbar false .nein ⟨2018, 6, 1⟩ .straßentafelOderNummernschild = .ja := by decide
+example : strafbar false .nein ⟨2018, 6, 1⟩ .straßentafelOderNummernschild ⟨1980, 1, 1⟩ .ja = .ja := by decide
 
 /-- Lit b vor dem 31. Dezember 2021: nicht strafbar, auch bei Verordnung (die Fassung 2017 bis 2021 hat keine lit b). -/
-example : strafbar true .nein ⟨2020, 6, 1⟩ .wohnungNichtKenntlich = .nein := by decide
+example : strafbar true .nein ⟨2020, 6, 1⟩ .wohnungNichtKenntlich ⟨1980, 1, 1⟩ .ja = .nein := by decide
 
 /-- Lit b nach dem Stichtag ohne Verordnung: nicht strafbar. -/
-example : strafbar false .nein ⟨2023, 6, 1⟩ .wohnungNichtKenntlich = .nein := by decide
+example : strafbar false .nein ⟨2023, 6, 1⟩ .wohnungNichtKenntlich ⟨1980, 1, 1⟩ .ja = .nein := by decide
 
 /-- Lit b nach dem Stichtag mit Verordnung: strafbar. -/
-example : strafbar true .nein ⟨2023, 6, 1⟩ .wohnungNichtKenntlich = .ja := by decide
+example : strafbar true .nein ⟨2023, 6, 1⟩ .wohnungNichtKenntlich ⟨1980, 1, 1⟩ .ja = .ja := by decide
 
 /-- Lit c nach dem Stichtag: die Versäumnis der Frist ist die Eingabe; ist sie offen, ist es offen. -/
-example : strafbar true .offen ⟨2023, 6, 1⟩ .mitteilungNicht = .offen := by decide
+example : strafbar true .offen ⟨2023, 6, 1⟩ .mitteilungNicht ⟨1980, 1, 1⟩ .ja = .offen := by decide
 
 /-- Lit c ohne Verordnung nach § 4 Abs 7: nicht strafbar. -/
-example : strafbar false .ja ⟨2023, 6, 1⟩ .mitteilungNicht = .nein := by decide
+example : strafbar false .ja ⟨2023, 6, 1⟩ .mitteilungNicht ⟨1980, 1, 1⟩ .ja = .nein := by decide
 
 /-- Vor 1. Mai 2017 ist nichts gelesen: `offen`, nicht `nein`. -/
-example : strafbar true .nein ⟨2010, 6, 1⟩ .wohnungNichtKenntlich = .offen := by decide
+example : strafbar true .nein ⟨2010, 6, 1⟩ .wohnungNichtKenntlich ⟨1980, 1, 1⟩ .ja = .offen := by decide
 
 /-- Grenzfall Stichtag: am 30. Dezember 2021 gibt es lit b noch nicht, am 31. Dezember 2021 schon. -/
-example : strafbar true .nein ⟨2021, 12, 30⟩ .wohnungNichtKenntlich = .nein := by decide
+example : strafbar true .nein ⟨2021, 12, 30⟩ .wohnungNichtKenntlich ⟨1980, 1, 1⟩ .ja = .nein := by decide
 
-example : strafbar true .nein ⟨2021, 12, 31⟩ .wohnungNichtKenntlich = .ja := by decide
+example : strafbar true .nein ⟨2021, 12, 31⟩ .wohnungNichtKenntlich ⟨1980, 1, 1⟩ .ja = .ja := by decide
 
 /-- Grenzfall Fassung: am 30. April 2017 ist nichts gelesen, am 1. Mai 2017 gilt die Fassung `LTI40039733`. -/
-example : strafbar false .nein ⟨2017, 4, 30⟩ .straßentafelOderNummernschild = .offen := by decide
+example : strafbar false .nein ⟨2017, 4, 30⟩ .straßentafelOderNummernschild ⟨1980, 1, 1⟩ .ja = .offen := by decide
 
-example : strafbar false .nein ⟨2017, 5, 1⟩ .straßentafelOderNummernschild = .ja := by decide
+example : strafbar false .nein ⟨2017, 5, 1⟩ .straßentafelOderNummernschild ⟨1980, 1, 1⟩ .ja = .ja := by decide
+
+/-! ## Grenzfälle (Mutationsprüfung)
+
+Gleichwertige Überlebende: keine bekannt.
+-/
+
+/-- Nebengebäude, Monatsfrist und Beginn der Wohnungsregeln. -/
+example : nummerPflicht true .ja = .nein ∧
+    nummerPflicht false .ja = .ja ∧
+    nummerPflicht false .offen = .offen ∧
+    (mitteilungsEnde ⟨2027, 3, 1⟩).rechtzeitig (⟨2027, 4, 1⟩ : Datum).toTag = .ja ∧
+    (mitteilungsEnde ⟨2027, 3, 1⟩).rechtzeitig (⟨2027, 4, 2⟩ : Datum).toTag = .nein ∧
+    mitteilungRechtzeitig ⟨2021, 12, 30⟩ ⟨2022, 1, 3⟩ = .offen ∧
+    mitteilungRechtzeitig ⟨2021, 12, 31⟩ ⟨2022, 1, 3⟩ = .ja ∧
+    strafbar true .ja ⟨2020, 6, 1⟩ .mitteilungNicht ⟨1980, 1, 1⟩ .ja = .nein ∧
+    strafbar true .ja ⟨2021, 12, 31⟩ .mitteilungNicht ⟨1980, 1, 1⟩ .ja = .ja := by
+  decide +kernel
 
 end AustrianLawLean.TirolStrassenNum.Nummerierung

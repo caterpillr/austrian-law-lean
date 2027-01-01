@@ -44,6 +44,40 @@ Eine Suche im RIS nach dem Gesetzestitel (Vwgh, Lvwg, Vfgh) ergab am 31. 12. 202
 * Die Schriftform des Antrags (§ 10 Abs 3) wird vorausgesetzt.
 * § 2, § 3 Abs 1 bis 3, 5 und 6, §§ 4 bis 9 und 11 bis 16: Anbringen, Informations- und Kooperationspflichten ohne Frist in Tagen.
 * § 10 Abs 5 (§§ 68 bis 70 AVG sinngemäß), § 17 Abs 1, 2 und 5, §§ 18 bis 21.
+
+## Stellen
+
+* @nicht-modelliert 20000764/p1/abs1: Anwendungsbereich: vorausgesetzt, nicht geprüft.
+* @nicht-modelliert 20000764/p1/abs2: Erweiterter Personenkreis: für ihn gelten § 10 und § 17 nicht; das Modell fragt nicht danach.
+* @nicht-modelliert 20000764/p3/abs1: Einrichtung und Einbringung beim Ansprechpartner: keine Frist; vorausgesetzt.
+* @nicht-modelliert 20000764/p3/abs2: Verweis auf das AVG für Anbringen; Folgen für Form und Postlauf rechnet das Modell nicht.
+* @nicht-modelliert 20000764/p3/abs3/satz1: Weiterleitung ohne unnötigen Aufschub: keine Zahl; ihre Verletzung ändert kein Ergebnis hier.
+* @nicht-modelliert 20000764/p3/abs3/z1: Weiterleitung ohne unnötigen Aufschub: keine Zahl; ihre Verletzung ändert kein Ergebnis hier.
+* @nicht-modelliert 20000764/p3/abs3/z2: Weiterleitung ohne unnötigen Aufschub: keine Zahl; ihre Verletzung ändert kein Ergebnis hier.
+* @nicht-modelliert 20000764/p3/abs3/s1: Weiterleitung ohne unnötigen Aufschub: keine Zahl; ihre Verletzung ändert kein Ergebnis hier.
+* @nicht-modelliert 20000764/p3/abs4/satz1: Einrichtung und Einbringung beim Ansprechpartner: keine Frist; vorausgesetzt.
+* @nicht-modelliert 20000764/p3/abs4/satz2: Hinweispflicht der Behörde; ihre Verletzung ändert kein Ergebnis hier.
+* @key 20000764/p3/abs4/satz3
+* @nicht-modelliert 20000764/p3/abs5: Andere Anbringen: Weiterleitung auf Gefahr der Person; ihre Frist wird dafür nicht gerechnet.
+* @nicht-modelliert 20000764/p3/abs6: Datenschutzrechtliche Rolle des Ansprechpartners.
+* @key 20000764/p10/abs1
+* @key 20000764/p10/abs2/satz1
+* @key 20000764/p10/abs2/satz2
+* @nicht-modelliert 20000764/p10/abs2/satz3: Begründung und Mitteilung der Verlängerung gehen in die Eingabe `verlaengert` ein; das Modell prüft sie nicht.
+* @nicht-modelliert 20000764/p10/abs3/satz1: Schriftform wird vorausgesetzt; ein nicht schriftlicher Antrag ist nicht gerechnet.
+* @key 20000764/p10/abs3/satz2
+* @nicht-modelliert 20000764/p10/abs4/satz1: Bestätigung der Behörde; ihr Zustelltag ist Eingabe.
+* @nicht-modelliert 20000764/p10/abs4/satz2: Bestätigung wird zugestellt; der Zustelltag ist Eingabe.
+* @key 20000764/p10/abs4/satz3
+* @nicht-modelliert 20000764/p10/abs5: Abänderung und Behebung von Bescheiden sinngemäß: nicht gerechnet.
+* @key 20000764/p13/t1
+* @nicht-modelliert 20000764/p17/abs1: Ersuchen an den Niederlassungsstaat: vorausgesetzt; ein `ja` zur Wartefrist sagt nichts darüber.
+* @nicht-modelliert 20000764/p17/abs2/satz1: Inhalt der Mitteilung: vorausgesetzt; ein `ja` zur Wartefrist sagt nichts darüber.
+* @nicht-modelliert 20000764/p17/abs2/z1: Inhalt der Mitteilung: vorausgesetzt; ein `ja` zur Wartefrist sagt nichts darüber.
+* @nicht-modelliert 20000764/p17/abs2/z2: Inhalt der Mitteilung: vorausgesetzt; ein `ja` zur Wartefrist sagt nichts darüber.
+* @key 20000764/p17/abs3
+* @key 20000764/p17/abs4
+* @nicht-modelliert 20000764/p17/abs5: Prüfpflicht auf Ersuchen eines anderen Staates: keine Zahl.
 -/
 
 -- Modultabelle: § 1 Abs 2, § 3 Abs 4, § 10, § 17 Abs 3 und 4 Salzburger Allgemeines Landesdienstleistungsgesetz | `ansprechpartner_dritter_werktag`

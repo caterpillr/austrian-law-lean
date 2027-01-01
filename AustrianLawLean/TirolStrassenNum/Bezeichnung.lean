@@ -43,6 +43,23 @@ Die Regeln gelten für die Fassung in Kraft am 1. Jänner 2027; § 1 Abs 3 und �
 Bezeichnungen und Nummern, die am 1. Februar 1992 bestanden, gelten nach § 10 als nach diesem Gesetz vorgenommen.
 
 Keine Rechtsauskunft. Siehe README.
+
+## Stellen
+
+* @nicht-modelliert 20000171/p1/abs1/satz1: Benennung durch Verordnung der Gemeinde: Ermessen bzw. Erforderlichkeit; das Modell entscheidet nicht, ob ein Name zu vergeben ist.
+* @nicht-modelliert 20000171/p1/abs1/satz2: Benennung durch Verordnung der Gemeinde: Ermessen bzw. Erforderlichkeit; das Modell entscheidet nicht, ob ein Name zu vergeben ist.
+* @key 20000171/p1/abs2
+* @key 20000171/p1/abs3
+* @nicht-modelliert 20000171/p3/abs1/satz1: Verweis auf § 2 Abs 3: Mitteilung und Duldung ohne Frist.
+* @nicht-modelliert 20000171/p3/abs1/satz2: Schadenersatz und ordentliche Gerichte: nicht gerechnet; Folge: zu Ansprüchen sagt das Modell nichts.
+* @nicht-modelliert 20000171/p3/abs1/satz3: Schadenersatz und ordentliche Gerichte: nicht gerechnet; Folge: zu Ansprüchen sagt das Modell nichts.
+* @key 20000171/p3/abs2/satz1
+* @nicht-modelliert 20000171/p3/abs2/satz2: Entfernung oder Zustimmung durch die Gemeinde und Recht des Straßenverwalters: nicht gerechnet.
+* @nicht-modelliert 20000171/p3/abs2/satz3: Entfernung oder Zustimmung durch die Gemeinde und Recht des Straßenverwalters: nicht gerechnet.
+* @nicht-modelliert 20000171/p3/abs2/satz4: Sinngemäße Geltung für Gebäude und Anlagen und Bescheid im Streit: nicht gerechnet.
+* @nicht-modelliert 20000171/p3/abs2/satz5: Sinngemäße Geltung für Gebäude und Anlagen und Bescheid im Streit: nicht gerechnet.
+* @nicht-modelliert 20000171/p3/abs2/satz6: Sinngemäße Geltung für Gebäude und Anlagen und Bescheid im Streit: nicht gerechnet.
+* @nicht-modelliert 20000171/p3/abs3: Wiederanbringung: Verweis auf § 2 Abs 3, ohne Frist.
 -/
 
 namespace AustrianLawLean.TirolStrassenNum
@@ -68,11 +85,11 @@ def vorlaufTage : Nat := 28
 
 /-- § 3 Abs 2 Satz 1: Die Anzeige ist rechtzeitig (`ja`), wenn der angegebene Arbeitsbeginn mindestens 28 Tage nach dem Tag der Anzeige liegt,
     sonst `nein`. `stichtag` ist der Tag, an dem die Regel gelten soll: vor dem 1. Februar 1992 gilt das Gesetz nicht, dort ist das Ergebnis
-    `offen`. Vor dem 1. Jänner 2000 zählt der Kalender des Modells nicht (`Datum.toTag` zählt ab 2000): auch dort `offen`.
+    `offen`.
     Überschneidet der Zeitraum von der Anzeige bis zum Arbeitsbeginn den Zeitraum 22. März bis 30. April 2020, kann der Vorlauf nach den
     COVID-19-Regeln gehemmt sein (nicht geprüft): `offen`. -/
 def anzeigeFrist (stichtag anzeige arbeitsbeginn : Datum) : Wertung :=
-  if Datum.lt stichtag ⟨1992, 2, 1⟩ || Datum.lt anzeige ⟨2000, 1, 1⟩ || Datum.lt arbeitsbeginn ⟨2000, 1, 1⟩ then .offen
+  if Datum.lt stichtag ⟨1992, 2, 1⟩ then .offen
   else if Datum.le anzeige ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ arbeitsbeginn then .offen
   else if anzeige.toTag + vorlaufTage ≤ arbeitsbeginn.toTag then .ja
   else .nein
@@ -103,5 +120,19 @@ example : anzeigeFrist ⟨2020, 1, 1⟩ ⟨2020, 4, 1⟩ ⟨2020, 5, 20⟩ = .of
 
 /-- Vor 1992 ist nichts gelesen: `offen`, nicht `nein`. -/
 example : anzeigeFrist ⟨1990, 1, 1⟩ ⟨1990, 3, 1⟩ ⟨1990, 3, 29⟩ = .offen := by decide
+
+/-! ## Grenzfälle (Mutationsprüfung)
+
+Gleichwertige Überlebende: keine bekannt.
+-/
+
+/-- Beginn des Gesetzes und Grenzen des Zeitraums der COVID-19-Regeln. -/
+example : anzeigeFrist ⟨1992, 1, 31⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = .offen ∧
+    anzeigeFrist ⟨1992, 2, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = .ja ∧
+    anzeigeFrist ⟨2027, 1, 1⟩ ⟨2020, 4, 30⟩ ⟨2020, 6, 30⟩ = .offen ∧
+    anzeigeFrist ⟨2027, 1, 1⟩ ⟨2020, 5, 1⟩ ⟨2020, 6, 30⟩ = .ja ∧
+    anzeigeFrist ⟨2027, 1, 1⟩ ⟨2020, 2, 1⟩ ⟨2020, 3, 22⟩ = .offen ∧
+    anzeigeFrist ⟨2027, 1, 1⟩ ⟨2020, 2, 1⟩ ⟨2020, 3, 21⟩ = .ja := by
+  decide +kernel
 
 end AustrianLawLean.TirolStrassenNum

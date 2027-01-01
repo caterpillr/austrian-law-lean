@@ -1084,6 +1084,7 @@ import AustrianLawLean.Aufbewahrung.StKBFG
 import AustrianLawLean.Aufbewahrung.StmkPSMG
 import AustrianLawLean.Aufbewahrung.TirTZG
 import AustrianLawLean.Aufbewahrung.Uebersicht
+import AustrianLawLean.Aufbewahrung.WeinGFormularV
 import AustrianLawLean.Aufbewahrung.WHLKG
 import AustrianLawLean.Aufbewahrung.WrPSMG
 import AustrianLawLean.Aufbewahrung.WrTZG
@@ -5438,6 +5439,7 @@ import AustrianLawLean.Meldepflichten.HeizVSbg
 import AustrianLawLean.Meldepflichten.IPPC
 import AustrianLawLean.Meldepflichten.KBQAG
 import AustrianLawLean.Meldepflichten.KHVG
+import AustrianLawLean.Meldepflichten.KrntAWSG
 import AustrianLawLean.Meldepflichten.KrntHeizG
 import AustrianLawLean.Meldepflichten.KrntSeveso
 import AustrianLawLean.Meldepflichten.KrntWegfreiheitG
@@ -5450,6 +5452,7 @@ import AustrianLawLean.Meldepflichten.OoeBQAG
 import AustrianLawLean.Meldepflichten.OoeBZG
 import AustrianLawLean.Meldepflichten.OoeLuftEG
 import AustrianLawLean.Meldepflichten.OoeSFG
+import AustrianLawLean.Meldepflichten.SalzburgHebeanlagen
 import AustrianLawLean.Meldepflichten.SanG
 import AustrianLawLean.Meldepflichten.SbgFischG
 import AustrianLawLean.Meldepflichten.SbgGSG
@@ -5466,6 +5469,7 @@ import AustrianLawLean.Meldepflichten.StmkBZG
 import AustrianLawLean.Meldepflichten.TirBSFG
 import AustrianLawLean.Meldepflichten.TirKJHEV
 import AustrianLawLean.Meldepflichten.TirKKMG
+import AustrianLawLean.Meldepflichten.TirolStrassenNum
 import AustrianLawLean.Meldepflichten.TirTZG
 import AustrianLawLean.Meldepflichten.TKZVO
 import AustrianLawLean.Meldepflichten.Uebersicht
@@ -5474,6 +5478,7 @@ import AustrianLawLean.Meldepflichten.VbgSFG
 import AustrianLawLean.Meldepflichten.VlbgPflSchG
 import AustrianLawLean.Meldepflichten.VOEG
 import AustrianLawLean.Meldepflichten.WeinG
+import AustrianLawLean.Meldepflichten.WeinGFormularV
 import AustrianLawLean.Meldepflichten.WHLKG
 import AustrianLawLean.Meldepflichten.WrTBG
 import AustrianLawLean.Meldepflichten.WrTZG

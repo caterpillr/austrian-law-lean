@@ -79,13 +79,12 @@ des § 5 Abs 1), § 18 (Datenschutz), § 19 (Evaluierung, Bericht), § 20 (Eigen
 @nicht-modelliert 20001357/p6/abs3: Unterrichtung vor der Offenlegung, ohne Frist
 @nicht-modelliert 20001357/p6/abs4: Offenlegung der Meldung innerhalb der Stelle, Verbot
 @nicht-modelliert 20001357/p7: Dokumentation und Aufbewahrung, ohne Frist
-@nicht-modelliert 20001357/p8/z2: Offenlegung nach Gefahr, Abwägung ohne Frist
-@nicht-modelliert 20001357/p8/z3: Offenlegung bei öffentlichem Interesse, Wertung ohne Frist
 @nicht-modelliert 20001357/p9/abs2: Gestaltung des internen Systems, Anreiz
 @nicht-modelliert 20001357/p9/abs3: Gemeinsame interne Stelle der Gemeinden
 @nicht-modelliert 20001357/p9/abs4: Betrauung und Auftragsverarbeiter
 @nicht-modelliert 20001357/p9/abs5: Sicherheit des internen Systems
 @nicht-modelliert 20001357/p9/abs6: Mündliche Meldung, Formen
+@nicht-modelliert 20001357/p10/abs1/satz1: Einleitungssatz der Aufzählung der Pflichten, mit Z 2 und Z 4 gerechnet
 @nicht-modelliert 20001357/p10/abs1/z1: Entgegennahme und Dokumentation
 @nicht-modelliert 20001357/p10/abs1/z3: Folgemaßnahmen
 @nicht-modelliert 20001357/p10/abs2: Nachfragen, ohne Frist
@@ -93,6 +92,7 @@ des § 5 Abs 1), § 18 (Datenschutz), § 19 (Evaluierung, Bericht), § 20 (Eigen
 @nicht-modelliert 20001357/p11: Informationspflicht der internen Stelle
 @nicht-modelliert 20001357/p12: Externe Stelle, Weisungsfreiheit, Vorrang der internen Stelle
 @nicht-modelliert 20001357/p13/abs1: Form der Meldung extern
+@nicht-modelliert 20001357/p13/abs2/satz1: Einleitungssatz der Aufzählung der Pflichten der externen Stelle, mit Z 2 und Z 4 gerechnet
 @nicht-modelliert 20001357/p13/abs2/z1: Entgegennahme und Dokumentation extern
 @nicht-modelliert 20001357/p13/abs2/z3: Folgemaßnahmen und Weiterleitung extern
 @nicht-modelliert 20001357/p13/abs3: Betriebs- und Geschäftsgeheimnisse
@@ -162,34 +162,40 @@ inductive Rechtstraeger where
   | gemeinde (einwohner arbeitnehmer : Nat)
   /-- Ein Gemeindeverband (Z 3), mit Zahl der Arbeitnehmer. -/
   | gemeindeverband (arbeitnehmer : Nat)
-  /-- Ein durch Landesgesetz eingerichteter Selbstverwaltungskörper (Z 4), mit Zahl der Arbeitnehmer. -/
-  | selbstverwaltung (arbeitnehmer : Nat)
-  /-- Sonstige juristische Personen (Z 5), mit Zahl der Arbeitnehmer. -/
-  | sonstige (arbeitnehmer : Nat)
+  /-- Ein Selbstverwaltungskörper (Z 4): `landesgesetz` sagt, ob er durch Landesgesetz eingerichtet ist (Tatsache), mit Zahl der
+      Arbeitnehmer. -/
+  | selbstverwaltung (landesgesetz : Bool) (arbeitnehmer : Nat)
+  /-- Eine sonstige juristische Person (Z 5): `landesrecht` sagt, ob sie durch Landesgesetz eingerichtet ist oder ihr
+      Organisationsrecht durch Landesgesetz geregelt wird (Tatsache), mit Zahl der Arbeitnehmer. Eine gewöhnliche GmbH nach
+      Bundesrecht ist das nicht; für sie kommt das Bundesgesetz in Betracht (nicht geprüft). -/
+  | sonstige (landesrecht : Bool) (arbeitnehmer : Nat)
 
 /-- § 9 Abs 1: Ist der Rechtsträger verpflichtet, ein internes Hinweisgebersystem einzurichten? Gemeinden müssen beide Schwellen erreichen
-    (10 000 Einwohner und 50 Arbeitnehmer), die übrigen Rechtsträger die Zahl der Arbeitnehmer. `nein` nur, wenn eine Schwelle unterschritten ist.
+    (10 000 Einwohner und 50 Arbeitnehmer), die übrigen Rechtsträger die Zahl der Arbeitnehmer; Z 4 und Z 5 außerdem den Bezug zum
+    Landesgesetz. `nein` nur, wenn eine Schwelle unterschritten ist oder der Bezug fehlt (`nein` heißt nur: nicht nach diesem Gesetz).
     Der Zeitpunkt des § 22 Abs 2 ist nicht hier, sondern in `uebergangPrivat`.
     @key 20001357/p9/abs1 -/
 def internePflicht : Rechtstraeger → Wertung
   | .land => .ja
   | .gemeinde e a => if e < 10000 ∨ a < 50 then .nein else .ja
   | .gemeindeverband a => if a < 50 then .nein else .ja
-  | .selbstverwaltung a => if a < 50 then .nein else .ja
-  | .sonstige a => if a < 50 then .nein else .ja
+  | .selbstverwaltung l a => if !l || a < 50 then .nein else .ja
+  | .sonstige l a => if !l || a < 50 then .nein else .ja
 
 /-- Schwellen des § 9 Abs 1: Eine Gemeinde mit 9 999 Einwohnern oder 49 Arbeitnehmern ist frei, 10 000 und 50 nicht. Gemeindeverbände und sonstige
-    Stellen haben nur die Arbeitnehmerschwelle. -/
+    Stellen haben nur die Arbeitnehmerschwelle, Selbstverwaltungskörper und sonstige Personen brauchen den Bezug zum Landesgesetz. -/
 theorem noe_gemeinde_grenze :
     internePflicht (.gemeinde 9999 60) = .nein ∧
     internePflicht (.gemeinde 10000 49) = .nein ∧
     internePflicht (.gemeinde 10000 50) = .ja ∧
     internePflicht (.gemeindeverband 49) = .nein ∧
     internePflicht (.gemeindeverband 50) = .ja ∧
-    internePflicht (.selbstverwaltung 49) = .nein ∧
-    internePflicht (.selbstverwaltung 50) = .ja ∧
-    internePflicht (.sonstige 49) = .nein ∧
-    internePflicht (.sonstige 50) = .ja := by decide +kernel
+    internePflicht (.selbstverwaltung true 49) = .nein ∧
+    internePflicht (.selbstverwaltung true 50) = .ja ∧
+    internePflicht (.selbstverwaltung false 50) = .nein ∧
+    internePflicht (.sonstige true 49) = .nein ∧
+    internePflicht (.sonstige true 50) = .ja ∧
+    internePflicht (.sonstige false 50) = .nein := by decide +kernel
 
 /-! ## Eingang, Bestätigung und Rückmeldung -/
 
@@ -306,39 +312,50 @@ theorem noe_externe_bestaetigung_ende :
     (externeBestaetigungEnde ⟨⟨2026, 3, 2⟩, false, none⟩ false .nein).map (fun e => e.rechtzeitig (⟨2026, 3, 10⟩ : Datum).toTag) = some .nein ∧
     externeBestaetigungEnde ⟨⟨2026, 3, 2⟩, false, none⟩ true .nein = none := by decide +kernel
 
-/-! ## Offenlegung (§ 8 Z 1) -/
+/-! ## Offenlegung (§ 8) -/
 
-/-- § 8: Die Offenlegung ist nach diesem Gesetz geschützt, wenn die Person schutzwürdig ist (`schutzwuerdig`, Einleitung des § 8) und Z 1 gilt:
-    die Frist der Rückmeldung (§ 10 Abs 1 Z 4 oder § 13 Abs 2 Z 4) ist am Tag `tag` abgelaufen, und innerhalb der Frist wurden keine geeigneten
-    Folgemaßnahmen getroffen (`folgemassnahmen`: `ja`, wenn es solche gibt). `nein` heißt nur: nicht nach Z 1; die Z 2 und Z 3 (Vergeltungsgefahr,
-    Gefährdung des öffentlichen Interesses) bleiben offen und sind hier nicht gerechnet. Fehlt die Frist (`none`) oder ist der Tag
-    nicht zählbar, ist das Ergebnis bei Schutzwürdigkeit `offen` (der Text nennt keinen Ablauf) und sonst nicht `ja`.
-    @key 20001357/p8/z1
-    @key 20001357/p8/t1 -/
-def offenlegungNachFrist (schutzwuerdig : Wertung) (ende : Option Ende) (tag : Datum) (folgemassnahmen : Wertung) : Wertung :=
-  match ende with
-  | none => Wertung.und schutzwuerdig .offen
-  | some e =>
-    if !zaehlbar tag then Wertung.und schutzwuerdig .offen
-    else Wertung.und schutzwuerdig (Wertung.und (Wertung.nicht (e.rechtzeitig tag.toTag)) (Wertung.nicht folgemassnahmen))
+/-- § 8 Z 1: Die Person hat vorher intern oder extern gemeldet (`zuvorGemeldet`), und innerhalb der Rückmeldefrist wurden keine
+    geeigneten Folgemaßnahmen getroffen, wobei die Frist am Tag `tag` abgelaufen ist. `folgemassnahmen`: `ja`, wenn es solche gibt.
+    Ohne vorherige Meldung `nein`; ist die Frist nicht bestimmbar (`none`, etwa ohne Bestätigung) oder der Tag nicht zählbar, `offen`.
+    @key 20001357/p8/z1 -/
+def fristOhneFolgemassnahmen (zuvorGemeldet : Bool) (ende : Option Ende) (tag : Datum) (folgemassnahmen : Wertung) : Wertung :=
+  if !zuvorGemeldet then .nein
+  else match ende with
+    | none => .offen
+    | some e =>
+      if !zaehlbar tag then .offen
+      else Wertung.und (Wertung.nicht (e.rechtzeitig tag.toTag)) (Wertung.nicht folgemassnahmen)
 
-/-- Beispiel: Die Rückmeldung ist bis 5. Juni 2026 fällig, es gibt keine geeignete Folgemaßnahme, die Person ist schutzwürdig. Am 8. Juni ist
-    die Offenlegung nach Z 1 geschützt, am 5. Juni noch nicht. Ist die Person nicht schutzwürdig, gibt es keinen Schutz; mit einer Folgemaßnahme
-    ebenso wenig. -/
+/-- § 8: Die Offenlegung ist nach diesem Gesetz geschützt, wenn die Person schutzwürdig ist (`schutzwuerdig`, Einleitung) und einer
+    der drei Fälle gilt: Z 1 (`z1`, siehe `fristOhneFolgemassnahmen`), Z 2 (`vergeltungOderAussichtslos`: hinreichender Grund zur
+    Annahme, dass bei vorheriger externer Meldung Vergeltung droht oder wegen der Umstände wenig Aussicht auf wirksames Vorgehen
+    besteht) oder Z 3 (`oeffentlicheGefahr`: der Verstoß kann eine unmittelbare oder offenkundige Gefährdung des öffentlichen
+    Interesses darstellen). `nein` heißt: nicht nach diesem Gesetz geschützt.
+    @key 20001357/p8/t1
+    @key 20001357/p8/z2
+    @key 20001357/p8/z3 -/
+def offenlegungGeschuetzt (schutzwuerdig z1 vergeltungOderAussichtslos oeffentlicheGefahr : Wertung) : Wertung :=
+  Wertung.und schutzwuerdig (Wertung.oder z1 (Wertung.oder vergeltungOderAussichtslos oeffentlicheGefahr))
+
+/-- Beispiel Z 1: Rückmeldung bis 5. Juni 2026 fällig, keine geeignete Folgemaßnahme. Am 8. Juni ist Z 1 erfüllt, am 5. Juni noch
+    nicht; mit Folgemaßnahme nicht; ohne vorherige Meldung nicht; ohne Frist offen. -/
 theorem noe_offenlegung_nach_frist :
-    offenlegungNachFrist .ja (interneRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 5⟩⟩) ⟨2026, 6, 8⟩ .nein = .ja ∧
-    offenlegungNachFrist .ja (interneRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 5⟩⟩) ⟨2026, 6, 5⟩ .nein = .nein ∧
-    offenlegungNachFrist .ja (interneRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 5⟩⟩) ⟨2026, 6, 8⟩ .ja = .nein ∧
-    offenlegungNachFrist .nein (interneRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 5⟩⟩) ⟨2026, 6, 8⟩ .nein = .nein ∧
-    offenlegungNachFrist .ja none ⟨2026, 6, 8⟩ .nein = .offen := by decide +kernel
+    fristOhneFolgemassnahmen true (interneRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 5⟩⟩) ⟨2026, 6, 8⟩ .nein = .ja ∧
+    fristOhneFolgemassnahmen true (interneRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 5⟩⟩) ⟨2026, 6, 5⟩ .nein = .nein ∧
+    fristOhneFolgemassnahmen true (interneRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 5⟩⟩) ⟨2026, 6, 8⟩ .ja = .nein ∧
+    fristOhneFolgemassnahmen false none ⟨2026, 6, 8⟩ .nein = .nein ∧
+    fristOhneFolgemassnahmen true none ⟨2026, 6, 8⟩ .nein = .offen := by decide +kernel
 
-/-- Ohne Schutzwürdigkeit gibt es auch dann keinen Schutz, wenn keine Frist bestimmbar ist. -/
-theorem noe_offenlegung_ohne_schutzwuerdigkeit (ende : Option Ende) (tag : Datum) (f : Wertung) :
-    offenlegungNachFrist .nein ende tag f = .nein := by
-  unfold offenlegungNachFrist
-  cases ende with
-  | none => rfl
-  | some e => dsimp only; split <;> rfl
+/-- Jeder der drei Fälle reicht allein, eine offene Wertung bleibt offen; ohne Schutzwürdigkeit kein Schutz. -/
+theorem noe_offenlegung_faelle :
+    offenlegungGeschuetzt .ja .ja .nein .nein = .ja ∧ offenlegungGeschuetzt .ja .nein .ja .nein = .ja ∧
+    offenlegungGeschuetzt .ja .nein .nein .ja = .ja ∧ offenlegungGeschuetzt .ja .nein .nein .nein = .nein ∧
+    offenlegungGeschuetzt .ja .nein .offen .nein = .offen ∧ offenlegungGeschuetzt .nein .ja .ja .ja = .nein := by decide +kernel
+
+/-- Ohne Schutzwürdigkeit gibt es in keinem Fall Schutz. -/
+theorem noe_offenlegung_ohne_schutzwuerdigkeit (z1 z2 z3 : Wertung) : offenlegungGeschuetzt .nein z1 z2 z3 = .nein := by
+  unfold offenlegungGeschuetzt
+  cases z1 <;> cases z2 <;> cases z3 <;> rfl
 
 /-! ## Schutz der hinweisgebenden Person (§ 5) -/
 
@@ -421,11 +438,39 @@ theorem noe_vermutung :
 
 /-! ## Strafen (§ 17) -/
 
-/-- § 17: Verwaltungsübertretung, Geldstrafe bis 5 000 Euro (Bezirksverwaltungsbehörde). In Cent.
+/-- § 17: Verwaltungsübertretung, Geldstrafe bis 5 000 Euro (Bezirksverwaltungsbehörde). In Cent. Nur die Obergrenze: Tatbestand,
+    Strafmündigkeit und Verschulden prüft das Modul nicht.
     @key 20001357/p17 -/
 def hoechststrafeCent : Nat := 500000
 
 /-- Ausgewiesen (entfaltet nur die Definition): 5 000 Euro sind 500 000 Cent. -/
 theorem noe_strafe : hoechststrafeCent = 500000 := rfl
+
+/-! ## Grenzfälle (Mutationsprüfung)
+
+Gleichwertige Überlebende: die Grenze 1600 in `zaehlbar` (technische Sperre, weil `Datum.toTag` erst ab 1600 zählt; kein
+Geltungsfall liegt dort) und vertauschte Argumente von `Wertung.und` und `Wertung.oder`.
+-/
+
+/-- Inkrafttreten: am Tag selbst gilt das Gesetz, am Tag davor nicht. -/
+example : eingangGilt ⟨⟨2022, 11, 4⟩, false, none⟩ = true ∧
+    eingangGilt ⟨⟨2022, 11, 3⟩, false, none⟩ = false ∧
+    uebergangPrivat true 10 ⟨1500, 1, 1⟩ = .offen ∧
+    internePflicht .land = .ja ∧
+    fristOhneFolgemassnahmen true (some (fristEnde ⟨2026, 6, 5⟩)) ⟨1500, 1, 1⟩ .nein = .offen ∧
+    (interneRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 2⟩⟩).isSome = true ∧
+    (interneRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 1⟩⟩).isSome = false ∧
+    (externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 2⟩⟩ .nein).isSome = true ∧
+    (externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 1⟩⟩ .nein).isSome = false := by
+  decide +kernel
+
+/-- Rückmeldung der externen Stelle: drei oder sechs Monate. -/
+example : (externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 5⟩⟩ .ja).map (fun e => e.rechtzeitig (⟨2026, 9, 4⟩ : Datum).toTag) = some .ja ∧
+    (externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 5⟩⟩ .ja).map (fun e => e.rechtzeitig (⟨2026, 9, 8⟩ : Datum).toTag) = some .nein ∧
+    (externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 5⟩⟩ .offen).map (fun e => e.rechtzeitig (⟨2026, 6, 5⟩ : Datum).toTag) = some .ja ∧
+    (externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 5⟩⟩ .offen).map (fun e => e.rechtzeitig (⟨2026, 6, 8⟩ : Datum).toTag) = some .offen ∧
+    (externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 5⟩⟩ .offen).map (fun e => e.rechtzeitig (⟨2026, 9, 7⟩ : Datum).toTag) = some .offen ∧
+    (externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 5⟩⟩ .offen).map (fun e => e.rechtzeitig (⟨2026, 9, 8⟩ : Datum).toTag) = some .nein := by
+  decide +kernel
 
 end AustrianLawLean.NOeHSchG.Hinweisgeber

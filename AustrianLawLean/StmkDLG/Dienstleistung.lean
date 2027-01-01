@@ -34,6 +34,32 @@ Eine Suche im RIS nach dem Gesetzestitel (Vwgh, Lvwg, Vfgh) ergab am 31. 12. 202
 * § 11 Abs 1 Z 3 (Angaben der Empfangsbestätigung, darunter vier Wochen für einen Bescheid, sofern die Verwaltungsvorschriften die
   Genehmigungsfiktion vorsehen): Die Frist setzt nicht dieses Gesetz.
 * §§ 12 bis 17, § 18 Abs 2, 3 und 6, §§ 19 bis 23.
+
+## Stellen
+
+* @nicht-modelliert 20000333/p5/abs1/satz1: Einrichtung und Einbringung beim Ansprechpartner: keine Frist; vorausgesetzt.
+* @nicht-modelliert 20000333/p5/abs1/satz2: Einrichtung und Einbringung beim Ansprechpartner: keine Frist; vorausgesetzt.
+* @nicht-modelliert 20000333/p5/abs2: Verweis auf das AVG für Anbringen; Folgen für Form und Postlauf rechnet das Modell nicht.
+* @nicht-modelliert 20000333/p5/abs3/satz1: Weiterleitung ohne unnötigen Aufschub: keine Zahl; ihre Verletzung ändert kein Ergebnis hier.
+* @nicht-modelliert 20000333/p5/abs3/z1: Weiterleitung ohne unnötigen Aufschub: keine Zahl; ihre Verletzung ändert kein Ergebnis hier.
+* @nicht-modelliert 20000333/p5/abs3/z2/satz1: Weiterleitung ohne unnötigen Aufschub: keine Zahl; ihre Verletzung ändert kein Ergebnis hier.
+* @nicht-modelliert 20000333/p5/abs3/z2/satz2: Weiterleitung ohne unnötigen Aufschub: keine Zahl; ihre Verletzung ändert kein Ergebnis hier.
+* @nicht-modelliert 20000333/p5/abs4/satz1: Einrichtung und Einbringung beim Ansprechpartner: keine Frist; vorausgesetzt.
+* @nicht-modelliert 20000333/p5/abs4/satz2: Hinweispflicht der Behörde; ihre Verletzung ändert kein Ergebnis hier.
+* @key 20000333/p5/abs4/satz3
+* @nicht-modelliert 20000333/p5/abs5: Andere Anbringen: Weiterleitung auf Gefahr der Person; ihre Frist wird dafür nicht gerechnet.
+* @nicht-modelliert 20000333/p5/abs6/satz1: Datenschutzrechtliche Rolle des Ansprechpartners.
+* @nicht-modelliert 20000333/p5/abs6/satz2: Datenschutzrechtliche Rolle des Ansprechpartners.
+* @nicht-modelliert 20000333/p5/abs6/satz3: Datenschutzrechtliche Rolle des Ansprechpartners.
+* @key 20000333/p13/t1
+* @key 20000333/p18/abs1
+* @nicht-modelliert 20000333/p18/abs2: Ersuchen an den Niederlassungsstaat: vorausgesetzt; ein `ja` zur Wartefrist sagt nichts darüber.
+* @nicht-modelliert 20000333/p18/abs3/satz1: Inhalt der Mitteilung: vorausgesetzt; ein `ja` zur Wartefrist sagt nichts darüber.
+* @nicht-modelliert 20000333/p18/abs3/z1: Inhalt der Mitteilung: vorausgesetzt; ein `ja` zur Wartefrist sagt nichts darüber.
+* @nicht-modelliert 20000333/p18/abs3/z2: Inhalt der Mitteilung: vorausgesetzt; ein `ja` zur Wartefrist sagt nichts darüber.
+* @key 20000333/p18/abs4
+* @key 20000333/p18/abs5
+* @nicht-modelliert 20000333/p18/abs6: Prüfpflicht auf Ersuchen eines anderen Staates: keine Zahl.
 -/
 
 -- Modultabelle: § 5 Abs 4, § 18 Abs 1, 4 und 5 Steiermärkisches Dienstleistungsgesetz | `stmk_wartefrist_mindestens_15_tage`

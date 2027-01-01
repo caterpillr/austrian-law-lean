@@ -16,19 +16,23 @@ open AustrianLawLean.WeinGFormularV.Formblaetter
 open AustrianLawLean.WeinGKontrollV.Kontrolle
 
 /-- **Frage:** Sie bringen Wein in Behältnissen von je 60 Litern aus Ihrem Weingarten in Ihren Keller in Österreich. Brauchen Sie ein Begleitpapier?
-    **Antwort:** Nein. Ein Begleitpapier verlangt § 2 Abs 1 erst bei Behältnissen über 60 Litern. Bis 60 Liter verlangt die
-    Formularverordnung eine kaufmännische Unterlage wie Rechnung oder Lieferschein, außer in den Fällen, die das Unionsrecht ausnimmt
-    (§ 2 Abs 2 Weingesetz-Formularverordnung). -/
+    **Antwort:** Nach der österreichischen Formularverordnung nein: bis 60 Liter genügt eine Rechnung, ein Lieferschein oder eine andere
+    kaufmännische Unterlage (§ 2 Abs 2). Die Verordnung stützt sich aber auf aufgehobenes EU-Recht. Was das neue EU-Recht dazu
+    verlangt, ist hier nicht geprüft, fragen Sie im Zweifel beim Bundeskellereiinspektor nach. -/
 theorem frage_sechzig_liter_kein_begleitpapier :
-    begleitdokument 60 true true false false = .geschaeftspapier := by
+    begleitdokument 60 true true false false .nein = .geschaeftspapier ∧
+    begleitdokument 60 true true false false .offen = .offen := by
   decide +kernel
 
 /-- **Frage:** Sie liefern Wein in Behältnissen von je 100 Litern von Ihrem Betrieb in Österreich nach Deutschland, ohne dass das Eigentum wechselt. Brauchen Sie eine Transportbescheinigung?
-    **Antwort:** Nein, ein Begleitpapier genügt (§ 2 Abs 1 Z 1 Weingesetz-Formularverordnung). Eine Transportbescheinigung
-    verlangt § 2 Abs 1 nur, wenn die Fahrt in Österreich beginnt und endet; bei einem Eigentümerwechsel verlangt sie § 4 Abs 7 immer. Das gilt nicht, wenn Sie Dokumente nach den EWG-Verordnungen
-    über die Steueraussetzung verwenden (§ 2 Abs 4). -/
+    **Antwort:** Nach der österreichischen Verordnung nein, ein Begleitpapier genügt (§ 2 Abs 1), außer Sie verwenden die
+    EU-Dokumente für die Steueraussetzung (§ 2 Abs 4). Verständigen Sie mindestens drei Tage vor dem Versand den zuständigen
+    Bundeskellereiinspektor. Schicken Sie ihm innerhalb einer Woche ab Versand eine Kopie des Begleitpapiers (§ 4 Abs 4). Die
+    Verordnung stützt sich auf aufgehobenes EU-Recht; was das neue verlangt, ist hier nicht geprüft. -/
 theorem frage_export_begleitpapier :
-    begleitdokument 100 true false false false = .begleitpapier := by
+    begleitdokument 100 true false false false .nein = .begleitpapier ∧
+    begleitdokument 100 true false false false .offen = .offen ∧
+    vorlaufEingehalten ⟨2027, 3, 1⟩ ⟨2027, 3, 4⟩ = true ∧ vorlaufEingehalten ⟨2027, 3, 1⟩ ⟨2027, 3, 3⟩ = false := by
   decide +kernel
 
 /-- **Frage:** Sie haben in Österreich am Samstag, 2. Jänner 2027, Weinbauerzeugnisse als inländischer Empfänger erhalten. Dürfen Sie

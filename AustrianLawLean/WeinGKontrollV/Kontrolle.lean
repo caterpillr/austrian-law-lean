@@ -7,7 +7,9 @@ import AustrianLawLean.WeinGFormularV.Formblaetter
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: Weingesetz-Kontrollverordnung (Gesetzesnummer `20006757`). Zitierte Bestimmungen: § 1 Abs 4 bis 6 in der Fassung
+Fassung: Gesetzesnummer `20006757`, § 1 (`NOR40265223`), § 2 (`NOR40117418`), § 3 (`NOR40117419`), § 4 (`NOR40265224`), § 5 (`NOR40117421`).
+
+Weingesetz-Kontrollverordnung (Gesetzesnummer `20006757`). Zitierte Bestimmungen: § 1 Abs 4 bis 6 in der Fassung
 seit 17. September 2024 (`NOR40265223`) und § 5 Abs 4 (`NOR40117421`, seit 30. April 2010 unverändert).
 
 Zitate (wörtlich aus dem RIS-Text):

@@ -8,8 +8,9 @@ import AustrianLawLean.WeinG.Meldungen
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: Weingesetz-Formularverordnung (Gesetzesnummer `20007648`), in Kraft seit 13. Jänner 2012 (RIS-Fassung vom
-1. Jänner 2027). Zitierte Bestimmungen: § 1 Abs 3 (`NOR40135560`), § 2 (`NOR40135561`), § 3 (`NOR40135562`),
-§ 4 Abs 2 bis 4 und 8 (`NOR40135563`), § 9 (`NOR40135568`).
+1. Jänner 2027): § 1 (`NOR40135560`), § 2 (`NOR40135561`), § 3 (`NOR40135562`), § 4 (`NOR40135563`), § 5 (`NOR40135564`),
+§ 6 (`NOR40135565`), § 7 (`NOR40135566`), § 8 (`NOR40135567`), § 9 (`NOR40135568`), § 10 (`NOR40135569`), § 11 (`NOR40135570`).
+Modelliert sind § 1 Abs 3, §§ 2 und 3, § 4 Abs 2 bis 4 und 8 und § 9.
 
 Zitate (wörtlich aus dem RIS-Text):
 * § 2 Abs 1 Z 1: „von einem Begleitpapier für die Beförderung von Erzeugnissen des Weinbaus, wenn die Beförderung im
@@ -62,8 +63,10 @@ Lesarten (nicht im Gesetz entschieden):
 aufgehoben (CELLAR `32018R0273`, abgerufen 1. Jänner 2027). Deren Art. 9 Abs 1 regelt die Ausnahmen vom Begleitdokument neu; nach
 lit. a ist etwa kein Begleitdokument erforderlich, wenn Weinbauerzeugnisse ohne Eigentümerwechsel zur Weinbereitung, Verarbeitung,
 Lagerung oder Abfüllung vom Weinberg zur Weinbereitungsanlage befördert werden, höchstens 70 Straßenkilometer und nur in einem
-Mitgliedstaat (oder genehmigt). Das Modell rechnet nur nach dem Wortlaut der Formularverordnung und entscheidet nicht, welches
-Dokument daneben das Unionsrecht verlangt.
+Mitgliedstaat (oder genehmigt). Ob das Unionsrecht ein Dokument entfallen lässt oder anderes verlangt, ist nicht geprüft und
+kommt als Wertung `unionsAusnahme` herein: Solange sie offen ist, ist das Dokument `offen`. Nur nach dem Wortlaut der
+Formularverordnung feststeht, was nicht von ihr abhängt: ihre eigenen Ausnahmen (§ 2 Abs 2 und 4) und dass sie für Beförderungen
+ohne Beginn und Ende im Inland kein Dokument nennt.
 
 ## Geltungsbeginn
 
@@ -77,6 +80,8 @@ Verordnung auslegt. Es gibt also keinen Rechtssatz zu den Formblättern.
 
 ## Befunde
 
+* **Welches Dokument nötig ist, ist offen, solange das Unionsrecht nicht geprüft ist** (`unionsrecht_offen`). Die folgenden
+  Regeln sagen, was die Formularverordnung verlangt, wenn das Unionsrecht keine Ausnahme vorsieht.
 * **Nach § 2 Abs 1 verlangt nur eine Beförderung, die im Inland beginnt und endet, die Transportbescheinigung.** Daneben verlangt
   § 4 Abs 7 eine Transportbescheinigung bei jeder Änderung der Eigentumsverhältnisse, auch ohne Transport (nicht modelliert).
   Beginnt oder endet die Beförderung nur im Inland, ist es nach § 2 Abs 1 das Begleitpapier (`transportbescheinigung_nur_wenn_inland_beginnt_und_endet`).
@@ -162,6 +167,8 @@ inductive Begleitdokument where
   | nichtAnzuwenden
   /-- Beginn und Ende liegen beide nicht im Bundesgebiet: der Text nennt kein Dokument. -/
   | nichtGeregelt
+  /-- Ob das Unionsrecht das Dokument entfallen lässt oder anders regelt, ist nicht geprüft. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- @key 20007648/p2/abs1
@@ -170,44 +177,58 @@ inductive Begleitdokument where
     Das Begleitdokument eines Transports mit `liter` Nennvolumen je Behältnis (§ 2 Abs 1 bis 4).
     `beginntImInland` und `endetImInland` sagen, ob die Beförderung im Bundesgebiet beginnt bzw. endet.
     `ausnahmeAbs4` ist der Fall des § 2 Abs 4 (Dokumente nach den EWG-Verordnungen über Steueraussetzung),
-    `ausnahmeArt25b` der des Art. 25 lit. b der Verordnung (EG) Nr. 436/2009 (nur für Abs 2). -/
-def begleitdokument (liter : Nat) (beginntImInland endetImInland ausnahmeAbs4 ausnahmeArt25b : Bool) : Begleitdokument :=
-  if liter ≤ 60 then
-    (if ausnahmeArt25b then .nichtAnzuwenden else .geschaeftspapier)
-  else if ausnahmeAbs4 then .nichtAnzuwenden
-  else if beginntImInland && endetImInland then .transportbescheinigung
-  else if beginntImInland || endetImInland then .begleitpapier
-  else .nichtGeregelt
+    `ausnahmeArt25b` der des Art. 25 lit. b der Verordnung (EG) Nr. 436/2009 (nur für Abs 2). `unionsAusnahme`: Nach dem heute
+    geltenden Unionsrecht (Art. 9 Abs 1 Del. VO (EU) 2018/273) ist kein Begleitdokument erforderlich (`ja`), die
+    Formularverordnung gilt unverändert (`nein`) oder das ist nicht geprüft (`offen`). -/
+def begleitdokument (liter : Nat) (beginntImInland endetImInland ausnahmeAbs4 ausnahmeArt25b : Bool)
+    (unionsAusnahme : Wertung.Wertung) : Begleitdokument :=
+  let national : Begleitdokument :=
+    if liter ≤ 60 then
+      (if ausnahmeArt25b then .nichtAnzuwenden else .geschaeftspapier)
+    else if ausnahmeAbs4 then .nichtAnzuwenden
+    else if beginntImInland && endetImInland then .transportbescheinigung
+    else if beginntImInland || endetImInland then .begleitpapier
+    else .nichtGeregelt
+  match national with
+  | .nichtAnzuwenden => .nichtAnzuwenden
+  | .nichtGeregelt => .nichtGeregelt
+  | d =>
+    match unionsAusnahme with
+    | .ja => .nichtAnzuwenden
+    | .nein => d
+    | .offen => .offen
 
 /-- **Satz (Transportbescheinigung):** Nach § 2 Abs 1 Z 2 (ohne § 4 Abs 7) ergibt sich eine Transportbescheinigung nur, wenn die Beförderung im Bundesgebiet
     sowohl beginnt als auch endet. -/
-theorem transportbescheinigung_nur_wenn_inland_beginnt_und_endet (liter : Nat) (b e a4 a25 : Bool)
-    (h : begleitdokument liter b e a4 a25 = .transportbescheinigung) : b = true ∧ e = true := by
+theorem transportbescheinigung_nur_wenn_inland_beginnt_und_endet (liter : Nat) (b e a4 a25 : Bool) (u : Wertung.Wertung)
+    (h : begleitdokument liter b e a4 a25 u = .transportbescheinigung) : b = true ∧ e = true := by
   unfold begleitdokument at h
-  split at h
-  · split at h <;> simp_all
-  · split at h
-    · simp_all
-    · split at h
-      · simp_all
-      · split at h <;> simp_all
+  by_cases hl : liter ≤ 60 <;> cases b <;> cases e <;> cases a4 <;> cases a25 <;> cases u <;> simp [hl] at h ⊢
 
 /-- **Satz (bis 60 Liter):** Bei Behältnissen bis einschließlich 60 Liter ist ohne die Ausnahme des Art. 25 lit. b das Geschäftspapier
     das Dokument (§ 2 Abs 2); ausgewiesen, der Satz entfaltet nur die Definition. Ein Fall mit mehr als 60 Litern wird hier nicht beurteilt. -/
 theorem geschaeftspapier_bis_60_liter (liter : Nat) (b e a4 : Bool) (h : liter ≤ 60) :
-    begleitdokument liter b e a4 false = .geschaeftspapier := by
+    begleitdokument liter b e a4 false .nein = .geschaeftspapier := by
   simp [begleitdokument, h]
 
 /-- Beispiel (Grenze 60/61 Liter, Inlandsfahrt): 60 Liter ergeben das Geschäftspapier, 61 Liter die Transportbescheinigung. -/
-example : begleitdokument 60 true true false false = .geschaeftspapier ∧
-    begleitdokument 61 true true false false = .transportbescheinigung := by
+example : begleitdokument 60 true true false false .nein = .geschaeftspapier ∧
+    begleitdokument 61 true true false false .nein = .transportbescheinigung := by
   decide +kernel
 
 /-- Beispiel (Ausfuhr und Durchfuhr): 61 Liter, nur Beginn im Inland, ergeben das Begleitpapier; ohne Inlandsbezug bleibt
     der Text stumm (`nichtGeregelt`). -/
-example : begleitdokument 61 true false false false = .begleitpapier ∧
-    begleitdokument 61 false false false false = .nichtGeregelt := by
+example : begleitdokument 61 true false false false .nein = .begleitpapier ∧
+    begleitdokument 61 false true false false .nein = .begleitpapier ∧
+    begleitdokument 61 false false false false .offen = .nichtGeregelt ∧
+    begleitdokument 61 true true true false .offen = .nichtAnzuwenden ∧
+    begleitdokument 60 true true true true .offen = .nichtAnzuwenden := by
   decide +kernel
+
+/-- Das Unionsrecht: Lässt es das Dokument entfallen, braucht es keines; ist es nicht geprüft, ist das Dokument offen. -/
+theorem unionsrecht_offen :
+    begleitdokument 100 true true false false .offen = .offen ∧ begleitdokument 60 true true false false .offen = .offen ∧
+    begleitdokument 100 true false false false .ja = .nichtAnzuwenden := by decide +kernel
 
 /-! ## § 1 Abs 3: Wer erfasst ist -/
 
@@ -372,6 +393,37 @@ def stammdatenAusgang (jahr : Nat) (eingang : Datum) : Ausgang :=
 /-- Beispiel (§ 9): am 15. Dezember 2027 (Mittwoch) rechtzeitig, am 16. Dezember 2027 verspätet. -/
 example : stammdatenAusgang 2027 ⟨2027, 12, 15⟩ = .rechtzeitig ∧
     stammdatenAusgang 2027 ⟨2027, 12, 16⟩ = .verspaetet := by
+  decide +kernel
+
+/-! ## Grenzfälle (Mutationsprüfung)
+
+Gleichwertige Überlebende: Suchweite 5 oder 7 statt 6 Tage beim nächsten Werktag (so viele freie Tage folgen nie aufeinander), Monat
+oder Tag 0 im 1. Jänner und Tag 32 im 31. Juli (dazwischen liegt kein gültiges Datum).
+-/
+
+/-- Anwendungsbereich. -/
+example : erfasstHandel true false false = false ∧
+    erfasstHandel true true false = true ∧
+    erfasstHandel true false true = true ∧
+    imAnwendungsbereich false false 500 false false false = true ∧
+    imAnwendungsbereich false false 499 false false false = false ∧
+    imAnwendungsbereich true false 500 false false false = false ∧
+    imAnwendungsbereich true true 0 false false false = true ∧
+    imAnwendungsbereich false false 0 true true false = true ∧
+    imAnwendungsbereich false false 0 false true false = false ∧
+    imAnwendungsbereich false false 0 true false false = false ∧
+    imAnwendungsbereich false false 0 true false true = true := by
+  decide +kernel
+
+/-- Beginn der Frist und Beginn der Fassung. -/
+example : fristAusgangAb ⟨2027, 6, 1⟩ ⟨2027, 6, 30⟩ ⟨2027, 6, 1⟩ = .rechtzeitig ∧
+    fristAusgangAb ⟨2027, 6, 1⟩ ⟨2027, 6, 30⟩ ⟨2027, 5, 31⟩ = .offen ∧
+    fristAusgangAb ⟨2027, 6, 1⟩ ⟨2027, 6, 30⟩ ⟨2027, 6, 15⟩ = .rechtzeitig ∧
+    traubenDatenblattAusgang fassungBeginn fassungBeginn = .rechtzeitig ∧
+    wochenfristAusgang fassungBeginn fassungBeginn = .rechtzeitig ∧
+    wochenfristEnde ⟨2027, 3, 1⟩ = ⟨2027, 3, 8⟩ ∧
+    weitergabeKopieAusgang 2012 ⟨2012, 7, 31⟩ = .rechtzeitig ∧
+    stammdatenAusgang 2012 ⟨2012, 12, 14⟩ = .rechtzeitig := by
   decide +kernel
 
 end AustrianLawLean.WeinGFormularV.Formblaetter

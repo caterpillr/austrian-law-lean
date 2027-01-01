@@ -41,8 +41,8 @@ theorem frage_geldstrafe_erste_tat :
 
 /-- **Frage:** In Österreich ist ein Verstoß vom 1. März 2020 gegen das Pflanzenschutzgesetz 2018 ein Wiederholungsfall. Darf die Behörde dann
     mehr als 30 000 Euro Geldstrafe verhängen?
-    **Antwort:** Ja. Im Wiederholungsfall reicht der Strafrahmen bis 60 000 Euro; wann ein Wiederholungsfall vorliegt, sagt das Gesetz nicht,
-    und die Verjährung ist damit nicht geprüft (§ 14 Abs 1 Pflanzenschutzgesetz 2018). -/
+    **Antwort:** Ja. Im Wiederholungsfall reicht der Strafrahmen bis 60 000 Euro. Wann ein Wiederholungsfall vorliegt, sagt das Gesetz
+    nicht. Ob die Tat verjährt ist, ist nicht geprüft (§ 14 Abs 1 Pflanzenschutzgesetz 2018). -/
 theorem frage_geldstrafe_wiederholung :
     hoechstbetragCent ⟨2020, 3, 1⟩ .ja = some 6000000 := by
   decide

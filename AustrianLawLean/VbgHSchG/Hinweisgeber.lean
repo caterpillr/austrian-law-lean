@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Lebensalter
 
 /-!
 # Vorarlberger Hinweisgeberschutzgesetz (HSchG): Meldekanäle, Fristen, Schutz und Strafen
@@ -47,7 +48,8 @@ an. Eine Suche nach einzelnen Paragraphen ist nicht erfolgt. Auf keine Entscheid
   Anwendung“ des § 7 kann die Bestätigung einschließen. Das Modul macht das zur Eingabe `lesart` (`vbg_extern_bestaetigung`).
 * **Die Frist des Schadenersatzes ist im Vorarlberger Gesetz enthalten**, im NÖ Gesetz nicht (§ 17 gegen fehlende Frist in NÖ § 15).
   Dienstnehmer können stattdessen binnen eines Monats die Unwirksamkeit der Maßnahme geltend machen (§ 18 Abs 1); die Entschädigung bleibt davon unberührt.
-* **Strafhöhe:** 10 000 Euro (§ 21 Abs 3), doppelt so viel wie in Niederösterreich. Der Versuch ist strafbar (§ 21 Abs 2).
+* **Strafhöhe:** 10 000 Euro (§ 21 Abs 3), doppelt so viel wie in Niederösterreich. Der Versuch ist strafbar (§ 21 Abs 2). Strafbar ist nur, wer strafmündig ist (§ 4 VStG) und schuldhaft handelt (§ 5 VStG);
+  Rechtfertigung und Verjährung sind nicht geprüft.
 * **Landesvolksanwalt:** Für Übertretungen durch ihn oder sie gilt Art 61 Abs 5 der Landesverfassung. Das Modul bildet das nicht ab.
 
 **Annahmen und Lesarten:**
@@ -154,18 +156,21 @@ inductive Rechtstraeger where
   | gemeinde (einwohner dienstnehmer : Nat)
   /-- Ein Gemeindeverband (lit c), mit Zahl der Dienstnehmer. -/
   | gemeindeverband (dienstnehmer : Nat)
-  /-- Sonstige landesgesetzlich eingerichtete juristische Personen (lit d), mit Zahl der Arbeitnehmer. -/
-  | sonstige (arbeitnehmer : Nat)
+  /-- Sonstige juristische Personen (lit d): `landesgesetz` sagt, ob sie landesgesetzlich eingerichtet sind (Tatsache), mit Zahl
+      der Arbeitnehmer. Eine gewöhnliche GmbH nach Bundesrecht ist das nicht; für sie kommt das Bundesgesetz in Betracht
+      (nicht geprüft). -/
+  | sonstige (landesgesetz : Bool) (arbeitnehmer : Nat)
 
 /-- § 4 Abs 1: Ist der Rechtsträger verpflichtet, einen internen Meldekanal einzurichten? Gemeinden sind ausgenommen, wenn sie weniger als 10 000
     Einwohner *oder* weniger als 50 Dienstnehmer haben; Gemeindeverbände und sonstige Stellen nur bei weniger als 50 Dienstnehmern beziehungsweise
-    Arbeitnehmern. `nein` nur bei der Befreiung.
+    Arbeitnehmern. Lit d verlangt außerdem die landesgesetzliche Einrichtung; `nein` heißt bei der Befreiung oder ohne diese nur:
+    nicht nach diesem Gesetz.
     @key 20001698/p4/abs1 -/
 def internePflicht : Rechtstraeger → Wertung
   | .land b => if b then .nein else .ja
   | .gemeinde e d => if e < 10000 ∨ d < 50 then .nein else .ja
   | .gemeindeverband d => if d < 50 then .nein else .ja
-  | .sonstige a => if a < 50 then .nein else .ja
+  | .sonstige l a => if !l || a < 50 then .nein else .ja
 
 /-- Schwellen des § 4 Abs 1: Eine Gemeinde mit 9 999 Einwohnern ist frei, eine mit 10 000 Einwohnern und 50 Dienstnehmern nicht. Organe des Landtages
     sind frei. -/
@@ -175,7 +180,9 @@ theorem vbg_pflicht_grenzen :
     internePflicht (.gemeinde 10000 50) = .ja ∧
     internePflicht (.gemeindeverband 49) = .nein ∧
     internePflicht (.gemeindeverband 50) = .ja ∧
-    internePflicht (.sonstige 49) = .nein ∧
+    internePflicht (.sonstige true 49) = .nein ∧
+    internePflicht (.sonstige true 50) = .ja ∧
+    internePflicht (.sonstige false 50) = .nein ∧
     internePflicht (.land true) = .nein ∧
     internePflicht (.land false) = .ja := by decide +kernel
 
@@ -364,22 +371,52 @@ theorem vbg_vermutung :
 /-! ## Strafen (§ 21) -/
 
 /-- § 21 Abs 1 und 2: Eine Übertretung begeht, wer einen der Tatbestände des Abs 1 erfüllt (`vollendet`); der Versuch ist strafbar (`versucht`).
-    `vollendet`: die Tat ist vollendet; `versucht`: ein Versuch liegt vor. Welche Handlung einen Tatbestand erfüllt, ist nicht modelliert.
+    Dazu braucht es Strafmündigkeit (`geboren`, § 4 Abs 1 VStG) und Verschulden (`verschulden`, § 5 VStG). Welche Handlung einen
+    Tatbestand erfüllt, ist nicht modelliert.
     @key 20001698/p21/abs2 -/
-def strafbar (vollendet versucht : Wertung) : Wertung :=
-  Wertung.oder vollendet versucht
+def strafbar (vollendet versucht : Wertung) (geboren tattag : Datum) (verschulden : Wertung) : Wertung :=
+  if !Datum.vollendetNachAblauf geboren tattag 14 then .nein
+  else Wertung.und verschulden (Wertung.oder vollendet versucht)
 
 /-- § 21 Abs 3: Geldstrafe bis zu 10 000 Euro, von der Bezirkshauptmannschaft, in Cent. Für den Landesvolksanwalt gilt Art 61 Abs 5 der
     Landesverfassung (nicht modelliert).
     @key 20001698/p21/abs3 -/
 def hoechststrafeCent : Nat := 1000000
 
-/-- Der Versuch ist strafbar, auch wenn die Tat nicht vollendet ist; ist weder das eine noch das andere gegeben, ist nichts strafbar.
-    Ausgewiesen (entfaltet nur die Definition): 10 000 Euro sind 1 000 000 Cent. -/
+/-- Der Versuch ist strafbar, auch wenn die Tat nicht vollendet ist; ohne Tat und Versuch, ohne Verschulden und am oder vor dem
+    14. Geburtstag ist nichts strafbar. 10 000 Euro sind 1 000 000 Cent. -/
 theorem vbg_strafbar :
-    strafbar .nein .ja = .ja ∧
-    strafbar .nein .nein = .nein ∧
-    strafbar .offen .nein = .offen ∧
+    strafbar .nein .ja ⟨1980, 1, 1⟩ ⟨2027, 3, 1⟩ .ja = .ja ∧
+    strafbar .nein .nein ⟨1980, 1, 1⟩ ⟨2027, 3, 1⟩ .ja = .nein ∧
+    strafbar .offen .nein ⟨1980, 1, 1⟩ ⟨2027, 3, 1⟩ .ja = .offen ∧
+    strafbar .ja .nein ⟨1980, 1, 1⟩ ⟨2027, 3, 1⟩ .nein = .nein ∧
+    strafbar .ja .nein ⟨2013, 3, 1⟩ ⟨2027, 3, 1⟩ .ja = .nein ∧
+    strafbar .ja .nein ⟨2013, 3, 1⟩ ⟨2027, 3, 2⟩ .ja = .ja ∧
     hoechststrafeCent = 1000000 := by decide +kernel
+
+/-! ## Grenzfälle (Mutationsprüfung)
+
+Gleichwertige Überlebende: die Grenze 1600 in `zaehlbar` (technische Sperre, weil `Datum.toTag` erst ab 1600 zählt; kein
+Geltungsfall liegt dort) und vertauschte Argumente von `Wertung.und` und `Wertung.oder`.
+-/
+
+/-- Inkrafttreten: am Tag selbst gilt das Gesetz, am Tag davor nicht. -/
+example : eingangGilt ⟨⟨2022, 6, 14⟩, false, none⟩ = true ∧
+    eingangGilt ⟨⟨2022, 6, 13⟩, false, none⟩ = false ∧
+    abschnitt2Zeitlich true 10 ⟨1500, 1, 1⟩ = .offen ∧
+    (anspruchEnde ⟨2022, 6, 14⟩).isSome = true ∧
+    (anspruchEnde ⟨2022, 6, 13⟩).isSome = false ∧
+    (unwirksamkeitEnde true ⟨2022, 6, 14⟩).isSome = true ∧
+    (unwirksamkeitEnde true ⟨2022, 6, 13⟩).isSome = false := by
+  decide +kernel
+
+/-- Rückmeldung der externen Stelle: drei oder sechs Monate. -/
+example : (externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, none⟩ .ja).map (fun e => e.rechtzeitig (⟨2026, 9, 2⟩ : Datum).toTag) = some .ja ∧
+    (externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, none⟩ .ja).map (fun e => e.rechtzeitig (⟨2026, 9, 3⟩ : Datum).toTag) = some .nein ∧
+    (externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, none⟩ .offen).map (fun e => e.rechtzeitig (⟨2026, 6, 2⟩ : Datum).toTag) = some .ja ∧
+    (externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, none⟩ .offen).map (fun e => e.rechtzeitig (⟨2026, 6, 3⟩ : Datum).toTag) = some .offen ∧
+    (externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, none⟩ .offen).map (fun e => e.rechtzeitig (⟨2026, 9, 2⟩ : Datum).toTag) = some .offen ∧
+    (externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, none⟩ .offen).map (fun e => e.rechtzeitig (⟨2026, 9, 3⟩ : Datum).toTag) = some .nein := by
+  decide +kernel
 
 end AustrianLawLean.VbgHSchG.Hinweisgeber

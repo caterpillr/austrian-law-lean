@@ -42,19 +42,17 @@ example : anzeigeFrist ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .ne
 
 /-- **Frage:** Sie haben in Tirol ein Straßenschild von einem Haus abgeschraubt, ohne dazu befugt zu sein. Können Sie dafür bestraft
     werden?
-    **Antwort:** Ja, mit bis zu 720 Euro. Befugt ist der Hauseigentümer nur in besonderen Fällen, etwa bei Bauarbeiten (§§ 3, 6 und 9). -/
-example : strafbar false .nein ⟨2027, 1, 15⟩ .straßentafelOderNummernschild = .ja := by decide
+    **Antwort:** Ja, mit bis zu 720 Euro, wenn Sie am Tag der Tat über 14 Jahre alt sind (am 14. Geburtstag selbst noch nicht) und Sie ein
+    Verschulden trifft, also mindestens Fahrlässigkeit (§ 9 des Gesetzes, §§ 4 und 5 Verwaltungsstrafgesetz). -/
+example : strafbar false .nein ⟨2027, 1, 15⟩ .straßentafelOderNummernschild ⟨1990, 1, 1⟩ .ja = .ja := by decide
 
 /-! ## Salzburg: Hebeanlagen -/
 
-/-- **Frage:** Fällt ein Aufzug in einem Salzburger Wohnhaus, der zwischen zwei Ebenen senkrecht fährt, unter das Hebeanlagengesetz?
-    **Antwort:** Ja, wenn er an starren Führungen fährt und keine Ausnahme des § 1 Abs 1 zutrifft. Die Neigung 90° liegt über 15°
-    (§ 2 Z 1). -/
-example : istAufzug true true 900 = true := by decide
-
-/-- **Frage:** Ein Baustellenaufzug in Salzburg ist ausgenommen: Fällt er trotzdem unter das Gesetz?
-    **Antwort:** Nein. Baustellenaufzüge sind nach § 1 Abs 1 Z 2 vom Gesetz ausgenommen. -/
-example : gilt [Ausnahme.baustellenaufzug] = false := rfl
+/-- **Frage:** Fällt ein Personenaufzug in einem Salzburger Wohnhaus, der zwischen zwei Ebenen senkrecht fährt, unter das
+    Hebeanlagengesetz?
+    **Antwort:** Ja, wenn er an starren Führungen fährt und keine Ausnahme des § 1 Abs 1 zutrifft, etwa für Baustellenaufzüge. Senkrecht
+    liegt über der verlangten Neigung von 15° (§§ 1 und 2 Salzburger Hebeanlagengesetz). -/
+example : istAufzug true true 900 .personen = .ja := by decide
 
 /-- **Frage:** Sie haben in Salzburg einen neuen Lift eingebaut, das Prüfzeugnis ist ausgestellt, aber noch keine Abschrift im
     Hebeanlagenbuch. Dürfen Sie den Lift in Betrieb nehmen?
@@ -64,8 +62,10 @@ example : inbetriebnahmeVerboten true false = true := rfl
 
 /-- **Frage:** Sie betreiben in Salzburg einen neu eingebauten Lift und nehmen ihn ohne Prüfzeugnis in Betrieb. Wie hoch kann die
     Geldstrafe sein?
-    **Antwort:** Bis zu 25.000 Euro; ist die Strafe uneinbringlich, droht Ersatzfreiheitsstrafe bis sechs Wochen (§ 13 Abs 1 Z 1 und
-    Abs 2). -/
-example : ohnePruefzeugnisStrafbar true true true true = true ∧ SalzburgHebeanlagen.strafeZulaessig 2500000 = true := by decide
+    **Antwort:** Bis zu 25.000 Euro, wenn Sie über 14 Jahre alt sind und Sie ein Verschulden trifft, also mindestens Fahrlässigkeit. Wird
+    die Strafe nicht bezahlt und ist sie uneinbringlich, drohen bis zu sechs Wochen Ersatzfreiheitsstrafe (§ 13 Abs 1 Z 1 und Abs 2
+    Salzburger Hebeanlagengesetz). -/
+example : ohnePruefzeugnisStrafbar true true true true ⟨1980, 1, 1⟩ ⟨2027, 1, 15⟩ .ja = .ja ∧
+    SalzburgHebeanlagen.strafeZulaessig 2500000 = true := by decide
 
 end AustrianLawLean.Fragen.AltstadtRest

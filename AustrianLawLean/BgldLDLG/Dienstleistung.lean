@@ -30,7 +30,8 @@ Eine Suche im RIS nach dem Gesetzestitel (Vwgh, Lvwg, Vfgh) ergab am 31. 12. 202
   beim Antrag am 1. 3. 2027 (`ansprechpartner_verlaengert_bis_zum_dritten_werktag`).
 
 **Wortlaut des § 16:** Abs 2, 3 und 4 verweisen um einen Absatz versetzt (Abs 2 auf „Abs. 2“ statt auf Abs 1, Abs 3 auf die „in Abs. 3
-genannte“ Mitteilung statt auf die des Abs 2, Abs 4 auf „Abs. 2 bis 4“). Das Modell liest die gemeinten Absätze.
+genannte“ Mitteilung statt auf die des Abs 2, Abs 4 auf „Abs. 2 bis 4“). Das Modell liest die gemeinten Absätze. Der Fehler steht schon
+im Landesgesetzblatt Nr. 81/2011 (`site/fehler/bgld-ldlg-16-verweise-absaetze.md`).
 
 ## Nicht modelliert
 
@@ -38,6 +39,40 @@ genannte“ Mitteilung statt auf die des Abs 2, Abs 4 auf „Abs. 2 bis 4“). D
 * Der Anwendungsbereich (§ 1, Dienstleistung im Sinne der Richtlinie) wird vorausgesetzt, nicht geprüft.
 * § 1, § 2 Abs 1 bis 3, 5 und 6, §§ 3 bis 7 und 9 bis 15: Anbringen, Informations- und Kooperationspflichten ohne Frist in Tagen.
 * § 8 Abs 5 (§§ 68 bis 70 AVG sinngemäß), § 16 Abs 1, 2 und 5, § 17 (Vorwarnung „unverzüglich“), §§ 18 bis 20.
+
+## Stellen
+
+* @nicht-modelliert 20000862/p2/abs1/satz1: Einrichtung und Einbringung beim Ansprechpartner: keine Frist; vorausgesetzt.
+* @nicht-modelliert 20000862/p2/abs1/satz2: Einrichtung und Einbringung beim Ansprechpartner: keine Frist; vorausgesetzt.
+* @nicht-modelliert 20000862/p2/abs2: Verweis auf das AVG für Anbringen; Folgen für Form und Postlauf rechnet das Modell nicht.
+* @nicht-modelliert 20000862/p2/abs3/satz1: Weiterleitung ohne unnötigen Aufschub: keine Zahl; ihre Verletzung ändert kein Ergebnis hier.
+* @nicht-modelliert 20000862/p2/abs3/z1: Weiterleitung ohne unnötigen Aufschub: keine Zahl; ihre Verletzung ändert kein Ergebnis hier.
+* @nicht-modelliert 20000862/p2/abs3/z2/satz1: Weiterleitung ohne unnötigen Aufschub: keine Zahl; ihre Verletzung ändert kein Ergebnis hier.
+* @nicht-modelliert 20000862/p2/abs3/z2/satz2: Weiterleitung ohne unnötigen Aufschub: keine Zahl; ihre Verletzung ändert kein Ergebnis hier.
+* @nicht-modelliert 20000862/p2/abs4/satz1: Einrichtung und Einbringung beim Ansprechpartner: keine Frist; vorausgesetzt.
+* @nicht-modelliert 20000862/p2/abs4/satz2: Hinweispflicht der Behörde; ihre Verletzung ändert kein Ergebnis hier.
+* @key 20000862/p2/abs4/satz3
+* @nicht-modelliert 20000862/p2/abs5: Andere Anbringen: Weiterleitung auf Gefahr der Person; ihre Frist wird dafür nicht gerechnet.
+* @nicht-modelliert 20000862/p2/abs6: Datenschutzrechtliche Rolle des Ansprechpartners.
+* @key 20000862/p8/abs1
+* @key 20000862/p8/abs2/satz1
+* @key 20000862/p8/abs2/satz2
+* @nicht-modelliert 20000862/p8/abs2/satz3: Begründung und Mitteilung der Verlängerung gehen in die Eingabe `verlaengert` ein; das Modell prüft sie nicht.
+* @nicht-modelliert 20000862/p8/abs3/satz1: Schriftform wird vorausgesetzt; ein nicht schriftlicher Antrag ist nicht gerechnet.
+* @key 20000862/p8/abs3/satz2
+* @nicht-modelliert 20000862/p8/abs3/satz3: Hinweispflicht der Behörde; ihre Verletzung ändert kein Ergebnis hier.
+* @nicht-modelliert 20000862/p8/abs4/satz1: Bestätigung der Behörde; ihr Zustelltag ist Eingabe.
+* @nicht-modelliert 20000862/p8/abs4/satz2: Bestätigung wird zugestellt; der Zustelltag ist Eingabe.
+* @key 20000862/p8/abs4/satz3
+* @nicht-modelliert 20000862/p8/abs5: Abänderung und Behebung von Bescheiden sinngemäß: nicht gerechnet.
+* @key 20000862/p12/t1
+* @nicht-modelliert 20000862/p16/abs1: Ersuchen an den Niederlassungsstaat: vorausgesetzt; ein `ja` zur Wartefrist sagt nichts darüber.
+* @nicht-modelliert 20000862/p16/abs2/satz1: Inhalt der Mitteilung: vorausgesetzt; ein `ja` zur Wartefrist sagt nichts darüber.
+* @nicht-modelliert 20000862/p16/abs2/z1: Inhalt der Mitteilung: vorausgesetzt; ein `ja` zur Wartefrist sagt nichts darüber.
+* @nicht-modelliert 20000862/p16/abs2/z2: Inhalt der Mitteilung: vorausgesetzt; ein `ja` zur Wartefrist sagt nichts darüber.
+* @key 20000862/p16/abs3
+* @key 20000862/p16/abs4
+* @nicht-modelliert 20000862/p16/abs5: Prüfpflicht auf Ersuchen eines anderen Staates: keine Zahl.
 -/
 
 -- Modultabelle: § 2 Abs 4, § 8, § 16 Abs 3 und 4 Burgenländisches Landesdienstleistungsgesetz | `ansprechpartner_verlaengert_bis_zum_dritten_werktag`

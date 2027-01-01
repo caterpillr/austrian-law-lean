@@ -68,6 +68,84 @@
       "dateien": [
         "AustrianLawLean/WeinGFormularV/Formblaetter.lean"
       ]
+    },
+    {
+      "kurz": "WeinGFormularV",
+      "gesetzesnummer": "20007648",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40135564",
+      "hash": "sha256:ef2a485e0feafef60e23911fe3095e44e2cc2d5984e629f7f5edf1e4d4be7350",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WeinGFormularV/Formblaetter.lean"
+      ]
+    },
+    {
+      "kurz": "WeinGFormularV",
+      "gesetzesnummer": "20007648",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40135565",
+      "hash": "sha256:9b795ea6b6c527167af0e3442cb2e785c5e98e151170b32541a89730fabe1ba6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WeinGFormularV/Formblaetter.lean"
+      ]
+    },
+    {
+      "kurz": "WeinGFormularV",
+      "gesetzesnummer": "20007648",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40135566",
+      "hash": "sha256:91efdab2f9a035b07976311c87e3c43aa6cb5378fd3042c7017b5ba190b9cb3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WeinGFormularV/Formblaetter.lean"
+      ]
+    },
+    {
+      "kurz": "WeinGFormularV",
+      "gesetzesnummer": "20007648",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40135567",
+      "hash": "sha256:d204b6971fc1563e18a8b764211c4a948c33d4638941668c4edad151234a09bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WeinGFormularV/Formblaetter.lean"
+      ]
+    },
+    {
+      "kurz": "WeinGFormularV",
+      "gesetzesnummer": "20007648",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40135569",
+      "hash": "sha256:680414a87afef74b440d51b0b40a16fb0fafd7399a8d4a30f15fb2594a24e043",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WeinGFormularV/Formblaetter.lean"
+      ]
+    },
+    {
+      "kurz": "WeinGFormularV",
+      "gesetzesnummer": "20007648",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40135570",
+      "hash": "sha256:1e3e60af7cecea65182407895e00caa98cf9edf1d4206b715244095f51163c87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WeinGFormularV/Formblaetter.lean"
+      ]
     }
   ]
 }
