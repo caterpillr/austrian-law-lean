@@ -58,7 +58,7 @@ theorem konzert_privat_aufnehmen :
 
 open UrhG.Lichtbild in
 /-- **Frage:** Eine Fotografin in Österreich hat mein Porträt auf Bestellung gemacht. Gehört mir das Foto?
-    **Antwort:** Nein, das Schutzrecht am Bild hat die Fotografin, bei gewerbsmäßigen Bildern ihr Unternehmen (§ 74 Abs 1 UrhG); vertraglich kann es übertragen werden. Wenn nichts anderes vereinbart ist, dürfen Sie als Abgebildete Person einzelne Vervielfältigungen machen oder machen lassen (§ 75), in einem fotografischen Verfahren nur, wenn Sie solche vom Berechtigten überhaupt nicht oder nur mit unverhältnismäßig großen Schwierigkeiten bekommen. Das Hochladen ins Netz erlaubt § 75 nicht. Daneben kann die Ausnahme für die private Kopie greifen (§ 74 Abs 7 mit § 42); sie ist hier nicht gerechnet. -/
+    **Antwort:** Nein, das Schutzrecht am Bild hat die Fotografin, bei gewerbsmäßigen Bildern ihr Unternehmen (§ 74 Abs 1 UrhG); vertraglich kann es übertragen werden. Wenn nichts anderes vereinbart ist, dürfen Sie als abgebildete Person einzelne Vervielfältigungen machen oder machen lassen (§ 75), in einem fotografischen Verfahren nur, wenn Sie solche vom Berechtigten überhaupt nicht oder nur mit unverhältnismäßig großen Schwierigkeiten bekommen. Das Hochladen ins Netz erlaubt § 75 nicht. Daneben kann die Ausnahme für die private Kopie greifen (§ 74 Abs 7 mit § 42); sie ist hier nicht gerechnet. -/
 theorem portraet_gehoert :
     hersteller false = .aufnehmende ∧ hersteller true = .unternehmensinhaber ∧ lichtbildnisAbzugGreift .abgebildeter false ja ja nein ja ja = ja ∧
     lichtbildnisAbzugGreift .abgebildeter false ja ja nein ja nein = nein ∧ lichtbildnisAbzugGreift .abgebildeter false ja ja nein nein nein = ja := by

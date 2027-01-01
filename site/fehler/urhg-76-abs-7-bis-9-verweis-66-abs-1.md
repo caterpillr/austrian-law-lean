@@ -1,5 +1,5 @@
 ---
-titel: UrhG § 76 Abs 7 bis 9 und § 116 Abs 6 verweisen auf „§ 66 Abs. 1“, den § 66 hat keine Absätze mehr
+titel: UrhG § 76 Abs 7 bis 9 und § 116 Abs 6 verweisen auf „§ 66 Abs. 1“, obwohl § 66 keine Absätze mehr hat
 bestimmung: § 76 Abs 7 bis 9 und § 116 Abs 6 Urheberrechtsgesetz
 art: veralteter Verweis
 issue: keines

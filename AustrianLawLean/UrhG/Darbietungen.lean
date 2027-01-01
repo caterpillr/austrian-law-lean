@@ -216,8 +216,7 @@ theorem darbietung_fristen :
     verwertungsEnde 1970 (some 2020) none = some 2070 := by decide
 
 /-- § 68 Abs 4 mit § 31 Abs 2: Ist seit dem Abschluss genug Zeit vergangen, um einen Vertrag über künftige Leistungen zu kündigen? Bei Darbietungen ein Jahr, bei Urhebern fünf.
-    Am Jahrestag selbst ist es offen.
-    (§ 68 Abs 4 mit § 31 Abs 2) -/
+    Am Jahrestag selbst ist es offen. -/
 def wartezeitNach31Abgelaufen (darbietung : Bool) (abschluss heute : Datum) : Wertung :=
   let ende := abschluss.plusMonate (if darbietung then 12 else 60)
   if ende.lt heute then ja else if heute.lt ende then nein else Wertung.offen

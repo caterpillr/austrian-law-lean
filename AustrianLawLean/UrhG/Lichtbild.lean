@@ -106,10 +106,10 @@ def herstellerRechtBesteht (tag : Datum) (aufnahme : Nat) (veroeffentlicht : Opt
   let s := lichtbildEndeMitUebergang aufnahme veroeffentlicht imEwrGeschuetzt1995
   if tag.lt ⟨1996, 4, 1⟩ || decide (tag.jahr < aufnahme) then Wertung.offen
   else if s.spaetestens < tag.jahr then nein
+  else if gibtGemeinfreiesKunstwerkWieder = ja && !tag.lt ⟨2022, 1, 1⟩ then nein
   else if s.fruehestens < tag.jahr then Wertung.offen
   else match gibtGemeinfreiesKunstwerkWieder with
-    | .nein => ja
-    | .ja => if tag.lt ⟨2022, 1, 1⟩ then ja else nein
+    | .nein | .ja => ja
     | .offen => if tag.lt ⟨2022, 1, 1⟩ then ja else Wertung.offen
 
 /-- **Familienfoto und Gemäldefoto:** Die Aufnehmende ist Herstellerin, beim Studio der Inhaber. Ein Foto eines alten Gemäldes hat seit 2022 kein Herstellerrecht, davor schon; nach Fristende keines. -/
@@ -120,7 +120,9 @@ theorem lichtbild_hersteller :
     herstellerRechtBesteht ⟨2021, 12, 31⟩ 2000 none ja ja = ja ∧ herstellerRechtBesteht ⟨2021, 12, 31⟩ 2000 none ja Wertung.offen = ja ∧ herstellerRechtBesteht ⟨2027, 1, 1⟩ 2000 none ja Wertung.offen = Wertung.offen ∧
     herstellerRechtBesteht ⟨2022, 1, 1⟩ 2000 none ja Wertung.offen = Wertung.offen ∧ herstellerRechtBesteht ⟨2051, 1, 1⟩ 2000 none ja nein = nein ∧ herstellerRechtBesteht ⟨2050, 12, 31⟩ 2000 none ja nein = ja ∧
     herstellerRechtBesteht ⟨2000, 1, 1⟩ 1960 none Wertung.offen nein = Wertung.offen ∧ herstellerRechtBesteht ⟨2011, 1, 1⟩ 1960 none Wertung.offen nein = nein ∧ herstellerRechtBesteht ⟨1996, 4, 1⟩ 1990 none ja nein = ja ∧
-    herstellerRechtBesteht ⟨1996, 3, 31⟩ 1990 none ja nein = Wertung.offen ∧ herstellerRechtBesteht ⟨1999, 1, 1⟩ 2000 none ja nein = Wertung.offen ∧ herstellerRechtBesteht ⟨2000, 1, 1⟩ 2000 none ja nein = ja := by decide
+    herstellerRechtBesteht ⟨1996, 3, 31⟩ 1990 none ja nein = Wertung.offen ∧ herstellerRechtBesteht ⟨1999, 1, 1⟩ 2000 none ja nein = Wertung.offen ∧ herstellerRechtBesteht ⟨2000, 1, 1⟩ 2000 none ja nein = ja ∧
+    herstellerRechtBesteht ⟨2027, 1, 1⟩ 1960 (some 1995) Wertung.offen ja = nein ∧ herstellerRechtBesteht ⟨2027, 1, 1⟩ 1960 (some 1995) Wertung.offen nein = Wertung.offen ∧
+    herstellerRechtBesteht ⟨2021, 12, 31⟩ 1960 (some 1995) Wertung.offen ja = Wertung.offen := by decide
 
 /-- Was auf einer Kopie anzubringen ist. -/
 inductive Hinweis where
