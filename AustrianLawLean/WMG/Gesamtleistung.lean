@@ -114,7 +114,8 @@ erzeugt, steht in `sprung_mietbeihilfe` (fünf Euro mehr Einkommen kosten die ga
   dem Mindeststandard gibt es fünf Euro und die volle Mietbeihilfe, beim Einkommen in Höhe des Mindeststandards nichts (nach dem
   Wortlaut des § 9 Abs 2; das LVwG Wien hat das am 3. April 2026 für ein Einkommen deutlich über dem Mindeststandard so
   entschieden, für ein Einkommen genau in Höhe des Mindeststandards gestützt auf § 4 Abs 1 WWBG und die Erläuterungen dazu, siehe Kopf). Für eine alleinstehende Person 2026
-  mit einer Restmiete über der Obergrenze (Mietbeihilfe 360,31 Euro) sind das 365,31 Euro gegen null (`sprung_alleinstehend_2026`); bei entschiedener Wertung `summeZaehlt` und gleicher
+  mit einer Restmiete über der Obergrenze (Mietbeihilfe 360,31 Euro) sind das 365,31 Euro gegen null (`sprung_alleinstehend_2026`), 2027
+  (Mietbeihilfe 360,47 Euro) 365,47 Euro (`sprung_alleinstehend_2027`); bei entschiedener Wertung `summeZaehlt` und gleicher
   Mietbeihilfe (Annahme 2) sinkt das Gesamteinkommen nie um mehr als die Mietbeihilfe und 4,99 Euro
   (`gesamt_mit_mietbeihilfe_sinkt_hoechstens`).
 * **Offen: unter fünf Euro für den Lebensunterhalt, aber mit Mietbeihilfe darüber (`offen_gdw`):** Liegt das Einkommen weniger
@@ -310,10 +311,20 @@ theorem sprung_mietbeihilfe (ms mb : Nat) (w : Wertung) (h : 500 ≤ ms) :
     360,31 gleich 365,31 Euro, zusammen 1 590,20 Euro; bei 1 229,89 Euro Einkommen nichts, zusammen 1 229,89 Euro. -/
 theorem sprung_alleinstehend_2026 :
     Mietbeihilfe.mietbeihilfe true 70000 1 1 (grundbetrag2026 .alleinstehend)
-      (Mietbeihilfe.obergrenze .alleinstehend) = 36031 ∧
+      (Mietbeihilfe.obergrenze2026 .alleinstehend) = 36031 ∧
     ergebnis (vo2026 .alleinstehend) 122489 36031 .offen = .leistung 500 36031 ∧
     ergebnis (vo2026 .alleinstehend) 122989 36031 .offen = .keineLeistung ∧
     122489 + 500 + 36031 = 159020 := by
+  decide
+
+/-- Beispiel 2027 (WMG-VO 2027): Mindeststandard 1 270,48 Euro, Restmiete 700 Euro über der Obergrenze 678,09 Euro,
+    Mietbeihilfe 678,09 minus 317,62 gleich 360,47 Euro. Bei 1 265,48 Euro Einkommen gibt es 5,00 plus 360,47 gleich 365,47
+    Euro, zusammen 1 630,95 Euro; bei 1 270,48 Euro Einkommen nichts. -/
+theorem sprung_alleinstehend_2027 :
+    Mietbeihilfe.mietbeihilfeAm ⟨2027, 1, 1⟩ true 70000 1 .alleinstehend [.alleinstehend] = some 36047 ∧
+    ergebnis (vo2027 .alleinstehend) 126548 36047 .offen = .leistung 500 36047 ∧
+    ergebnis (vo2027 .alleinstehend) 127048 36047 .offen = .keineLeistung ∧
+    126548 + 500 + 36047 = 163095 := by
   decide
 
 /-- Befund: Mit entschiedener Wertung sinkt das Gesamteinkommen (Einkommen plus Auszahlung) bei steigendem Einkommen nie um
@@ -344,7 +355,7 @@ example :
     gibt es nach jeder Lesart nichts. -/
 theorem fenster_beispiel :
     Mietbeihilfe.mietbeihilfe true 60000 1 1 (grundbetrag2026 .alleinstehend)
-      (Mietbeihilfe.obergrenze .alleinstehend) = 29253 ∧
+      (Mietbeihilfe.obergrenze2026 .alleinstehend) = 29253 ∧
     ergebnis (vo2026 .alleinstehend) 122600 29253 .offen = .offen ∧
     ergebnis (vo2026 .alleinstehend) 122600 29253 .ja = .leistung 389 29253 ∧
     ergebnis (vo2026 .alleinstehend) 122600 29253 .nein = .keineLeistung ∧
@@ -376,7 +387,7 @@ def musterVoraussetzungen : Voraussetzungen :=
     Mietbeihilfe rechnet, `keineLeistung`, während die Zusammenrechnung mit Mietbeihilfe offen ist und mit der Lesart `ja`
     296,42 Euro ergibt. -/
 theorem anspruch_ohne_mietbeihilfe :
-    anspruch musterVoraussetzungen (vo2026 .alleinstehend) 122600 1 0 = .keineLeistung ∧
+    anspruch vermoegensfreibetrag2026 musterVoraussetzungen (vo2026 .alleinstehend) 122600 1 0 = .keineLeistung ∧
     (ergebnis (vo2026 .alleinstehend) 122600 29253 .ja).betrag = some 29642 := by
   decide
 

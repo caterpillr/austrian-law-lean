@@ -60,6 +60,21 @@
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
       "notiz": "Kopf: LGBl. Nr. 72/2025, Kundmachung 28.12.2025, in Kraft 1.1.2026"
+    },
+    {
+      "kurz": "WMG-VO 2026",
+      "land": "Wien",
+      "gesetzesnummer": "20000740",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40017917",
+      "hash": "sha256:1957040c1f33a7029d0175cab93dffb1639233c7e18620fd9b84be1e6f853697",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WMG/Mindeststandards.lean"
+      ],
+      "notiz": "Taschengeld"
     }
   ]
 }

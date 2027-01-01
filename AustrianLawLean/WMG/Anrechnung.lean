@@ -3,9 +3,10 @@ import AustrianLawLean.WMG.Mindeststandards
 /-!
 # Wiener Mindestsicherung: Einkommen, Vermögen, Anspruch (§§ 4, 10, 12 WMG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Wiener Mindestsicherungsgesetz (WMG,
+Fassung: RIS, geltende Fassung am 4. Dezember 2026, für die WMG-VO 2027 am 1. Jänner 2027, CC BY 4.0. Wiener Mindestsicherungsgesetz (WMG,
 Gesetzesnummer 20000246) § 4 (`LWI40012397`), § 10 (`LWI40017624`), § 12 (`LWI40017904`); WMG-VO 2026
-(Gesetzesnummer 20000740) Art. 1 § 3 (`LWI40017916`).
+(Gesetzesnummer 20000740) Art. 1 § 3 (`LWI40017916`); WMG-VO 2027 (LGBl. für Wien Nr. 54/2026, Gesetzesnummer
+20000764) Art. 1 § 3 (`LWI40018502`).
 
 Zitate:
 * **§ 4 Abs 1 WMG:** „Anspruch auf Leistungen der Wiener Mindestsicherung hat, wer 1. zum
@@ -36,6 +37,8 @@ Zitate:
   nach § 8 Abs. 2 Z 1 pro anspruchsberechtigter Person der Bedarfsgemeinschaft (Vermögensfreibetrag)“
 * **WMG-VO 2026 Art. 1 § 3:** „Als Vermögensfreibetrag sind EUR 7.379,34 pro anspruchsberechtigter Person
   der Bedarfsgemeinschaft zu berücksichtigen.“
+* **WMG-VO 2027 Art. 1 § 3:** „Als Vermögensfreibetrag sind EUR 7.622,88 pro anspruchsberechtigter Person
+  der Bedarfsgemeinschaft zu berücksichtigen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -52,20 +55,22 @@ geprüft.
 
 ## Befunde
 
-* **Vermögensfreibetrag sechsfach (`vermoegensfreibetrag_sechsfach`):** Der Betrag der Verordnung
-  (7 379,34 Euro) ist genau das Sechsfache des Mindeststandards nach Z 1 (1 229,89 Euro). Mit 8 000 Euro
-  Ersparnissen liegt eine alleinstehende Person um 620,66 Euro darüber (`acht_tausend_ueber_freibetrag`).
+* **Vermögensfreibetrag sechsfach (`vermoegensfreibetrag_sechsfach`, `vermoegensfreibetrag2027_sechsfach`):** Die
+  Beträge der Verordnungen (7 379,34 Euro 2026, 7 622,88 Euro 2027) sind genau das Sechsfache des Mindeststandards
+  nach Z 1 (1 229,89 und 1 270,48 Euro). Mit 8 000 Euro Ersparnissen liegt eine alleinstehende Person 2026 um 620,66
+  Euro, 2027 um 377,12 Euro darüber (`acht_tausend_ueber_freibetrag`).
 * **Freibetrag je Person (`freibetrag_waechst_mit_personen`):** Er wächst mit der Zahl der
   anspruchsberechtigten Personen der Bedarfsgemeinschaft.
 * **Partnereinkommen (`partner_anrechnung`):** Das Einkommen eines nicht anspruchsberechtigten Partners
-  zählt nur über 70 % des Mindeststandards nach Z 1 (860,92 Euro im Modell; abgerundet, weil das Gesetz
-  nicht rundet), und nie mehr, als es beträgt.
+  zählt nur über 70 % des Mindeststandards nach Z 1 (2026 860,92 Euro, 2027 889,33 Euro; abgerundet, weil das Gesetz
+  nicht rundet; die Verordnung 2027 nennt als Mindeststandard für das Paar kaufmännisch gerundet 889,34 Euro), und nie mehr, als es beträgt.
 * **Ehrlicher Ausgang (`Ausgang`):** Liegt das Vermögen über dem Freibetrag, rechnet das Modell keinen
   Betrag aus, sondern meldet `vermoegenUeberFreibetrag`; das Gesetz sagt nur, das verwertbare Vermögen sei auf die
   Summe der Mindeststandards anzurechnen (§ 12 Abs 1).
 
-**Annahmen:** Die Summe der Mindeststandards, die Zahl der anspruchsberechtigten Personen und die Einkommen
-sind Parameter; die Voraussetzungen des § 4 Abs 1 sind ein Bool je Ziffer.
+**Annahmen:** `anspruch` nimmt Freibetrag, Summe der Mindeststandards, Zahl der anspruchsberechtigten Personen und
+Einkommen als Parameter; `anspruchAm` leitet Freibetrag, Mindeststandards und Zuschläge für den Behindertenpass aus
+dem Tag ab (2026 und 2027). Die Voraussetzungen des § 4 Abs 1 sind ein Bool je Ziffer.
 
 ## Nicht modelliert
 
@@ -79,11 +84,12 @@ sind Parameter; die Voraussetzungen des § 4 Abs 1 sind ein Bool je Ziffer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 10, 12 WMG, WMG-VO 2026 (Einkommen, Vermögensfreibetrag) | `vermoegensfreibetrag_sechsfach`, `partner_anrechnung`, `ohne_voraussetzung_kein_anspruch`
+-- Modultabelle: §§ 4, 10, 12 WMG, WMG-VO 2026 und 2027 (Einkommen, Vermögensfreibetrag) | `vermoegensfreibetrag_sechsfach`, `partner_anrechnung`, `ohne_voraussetzung_kein_anspruch`, `anspruch_jahreswechsel_2027`
 
 namespace AustrianLawLean.WMG.Anrechnung
 
 open Mindeststandards
+open AustrianLawLean.Grundlagen (Datum)
 
 /-- § 4 Abs 1 WMG: Allgemeine Anspruchsvoraussetzungen, eine je Ziffer. -/
 structure Voraussetzungen where
@@ -108,14 +114,27 @@ def vermoegensfreibetrag (mindeststandardZ1 : Nat) : Nat := 6 * mindeststandardZ
 /-- WMG-VO 2026 Art. 1 § 3: Vermögensfreibetrag je Person in Cent (7 379,34 Euro). -/
 def vermoegensfreibetrag2026 : Nat := 737934
 
+/-- WMG-VO 2027 Art. 1 § 3: Vermögensfreibetrag je Person in Cent (7 622,88 Euro). -/
+def vermoegensfreibetrag2027 : Nat := 762288
+
+/-- Vermögensfreibetrag je Person am Tag `am` (2026 und 2027), sonst `none`. -/
+def vermoegensfreibetragAm (am : Datum) : Option Nat :=
+  if am.jahr = 2026 then some vermoegensfreibetrag2026
+  else if am.jahr = 2027 then some vermoegensfreibetrag2027
+  else none
+
 /-- § 12 Abs 3 Z 5 WMG: Freibetrag der Bedarfsgemeinschaft mit `personen` anspruchsberechtigten
-    Personen, in Cent. -/
-def freibetragGesamt (personen : Nat) : Nat := personen * vermoegensfreibetrag2026
+    Personen bei dem Betrag `proPerson` je Person, in Cent. -/
+def freibetragGesamt (proPerson personen : Nat) : Nat := personen * proPerson
 
 /-- § 10 Abs 1 letzter Satz WMG: Einkommen eines nicht anspruchsberechtigten Partners oder Elternteils
     wird nur über 70 % des Mindeststandards nach Z 1 angerechnet (abgerundet auf ganze Cent). -/
 def partnerAnrechnung (mindeststandardZ1 partnereinkommen : Nat) : Nat :=
   partnereinkommen - mindeststandardZ1 * 700 / 1000
+
+/-- § 10 Abs 1 letzter Satz WMG mit dem Mindeststandard nach Z 1 des Tages `am`; außerhalb 2026 und 2027 `none`. -/
+def partnerAnrechnungAm (am : Datum) (partnereinkommen : Nat) : Option Nat :=
+  (mindeststandardAm am .alleinstehend).map (partnerAnrechnung · partnereinkommen)
 
 /-- Ergebnis der Berechnung für eine Bedarfsgemeinschaft. -/
 inductive Ausgang where
@@ -134,22 +153,33 @@ inductive Ausgang where
 /-- § 4 Abs 1 und 2, § 10 Abs 1, § 12 Abs 1 und 3 Z 5 WMG: Anspruch einer Bedarfsgemeinschaft.
     `summeMindeststandards` und `summeEinkommen` sind die Summen über die anspruchsberechtigten Personen,
     `personen` ihre Zahl, `vermoegen` das verwertbare Vermögen (ohne die Ausnahmen des § 12 Abs 3 Z 1 bis
-    4), alles in Cent. -/
-def anspruch (v : Voraussetzungen) (summeMindeststandards summeEinkommen personen vermoegen : Nat) :
-    Ausgang :=
+    4), `proPerson` der Vermögensfreibetrag je Person der anzuwendenden Verordnung, alles in Cent. -/
+def anspruch (proPerson : Nat) (v : Voraussetzungen)
+    (summeMindeststandards summeEinkommen personen vermoegen : Nat) : Ausgang :=
   if !v.alle then .keinAnspruch
-  else if freibetragGesamt personen < vermoegen then
-    .vermoegenUeberFreibetrag (vermoegen - freibetragGesamt personen)
+  else if freibetragGesamt proPerson personen < vermoegen then
+    .vermoegenUeberFreibetrag (vermoegen - freibetragGesamt proPerson personen)
   else if monatsleistung summeMindeststandards summeEinkommen = 0 then .keineLeistung
   else .monatlich (monatsleistung summeMindeststandards summeEinkommen)
 
+/-- Anspruch am Tag `am` für die anspruchsberechtigten Personen `mitglieder`, davon `behindertenpaesse` mit
+    Behindertenpass (§ 8 Abs 5): Mindeststandards, Zuschläge und Freibetrag folgen aus dem Tag. `none`, wenn das Jahr
+    nicht erfasst ist, die Liste leer ist oder mehr Pässe als Personen angegeben sind. -/
+def anspruchAm (am : Datum) (v : Voraussetzungen) (mitglieder : List Konstellation)
+    (behindertenpaesse summeEinkommen vermoegen : Nat) : Option Ausgang :=
+  if mitglieder = [] ∨ mitglieder.length < behindertenpaesse then none
+  else match vermoegensfreibetragAm am, mindeststandardSummeAm am mitglieder, behindertenzuschlagAm am with
+    | some f, some s, some z =>
+        some (anspruch f v (s + behindertenpaesse * z) summeEinkommen mitglieder.length vermoegen)
+    | _, _, _ => none
+
 /-- Beispiele: jeder Ausgang kommt vor. -/
 example :
-    anspruch {} (vo2026 .alleinstehend) 0 1 0 = .monatlich 122989 ∧
-    anspruch {} (vo2026 .alleinstehend) 100000 1 500000 = .monatlich 22989 ∧
-    anspruch {} (vo2026 .alleinstehend) 0 1 800000 = .vermoegenUeberFreibetrag 62066 ∧
-    anspruch {} (vo2026 .alleinstehend) 130000 1 0 = .keineLeistung ∧
-    anspruch { lebensmittelpunktWien := false } (vo2026 .alleinstehend) 0 1 0 = .keinAnspruch := by
+    anspruch vermoegensfreibetrag2026 {} (vo2026 .alleinstehend) 0 1 0 = .monatlich 122989 ∧
+    anspruch vermoegensfreibetrag2026 {} (vo2026 .alleinstehend) 100000 1 500000 = .monatlich 22989 ∧
+    anspruch vermoegensfreibetrag2026 {} (vo2026 .alleinstehend) 0 1 800000 = .vermoegenUeberFreibetrag 62066 ∧
+    anspruch vermoegensfreibetrag2026 {} (vo2026 .alleinstehend) 130000 1 0 = .keineLeistung ∧
+    anspruch vermoegensfreibetrag2026 { lebensmittelpunktWien := false } (vo2026 .alleinstehend) 0 1 0 = .keinAnspruch := by
   decide
 
 /-- Beispiele an den Grenzen (Review PR #883, geschlossene Lücken): Das Vermögen genau in Höhe des Freibetrags
@@ -157,13 +187,13 @@ example :
     für sich fehlt: kein Anspruch; die Anrechnung des Einkommens eines nicht anspruchsberechtigten Partners beginnt erst über
     70 % des Mindeststandards (860,92 Euro bei 1 229,89 Euro; abgerundet auf ganze Cent). -/
 example :
-    anspruch {} (vo2026 .alleinstehend) 0 1 737934 = .monatlich 122989 ∧
-    anspruch {} (vo2026 .alleinstehend) 0 1 737935 = .vermoegenUeberFreibetrag 1 ∧
-    anspruch {} (vo2026 .alleinstehend) 0 2 1475868 = .monatlich 122989 ∧
-    anspruch {} (vo2026 .alleinstehend) 0 2 1475869 = .vermoegenUeberFreibetrag 1 ∧
-    anspruch { personenkreis := false } (vo2026 .alleinstehend) 0 1 0 = .keinAnspruch ∧
-    anspruch { bedarfUngedeckt := false } (vo2026 .alleinstehend) 0 1 0 = .keinAnspruch ∧
-    anspruch { antragUndMitwirkung := false } (vo2026 .alleinstehend) 0 1 0 = .keinAnspruch ∧
+    anspruch vermoegensfreibetrag2026 {} (vo2026 .alleinstehend) 0 1 737934 = .monatlich 122989 ∧
+    anspruch vermoegensfreibetrag2026 {} (vo2026 .alleinstehend) 0 1 737935 = .vermoegenUeberFreibetrag 1 ∧
+    anspruch vermoegensfreibetrag2026 {} (vo2026 .alleinstehend) 0 2 1475868 = .monatlich 122989 ∧
+    anspruch vermoegensfreibetrag2026 {} (vo2026 .alleinstehend) 0 2 1475869 = .vermoegenUeberFreibetrag 1 ∧
+    anspruch vermoegensfreibetrag2026 { personenkreis := false } (vo2026 .alleinstehend) 0 1 0 = .keinAnspruch ∧
+    anspruch vermoegensfreibetrag2026 { bedarfUngedeckt := false } (vo2026 .alleinstehend) 0 1 0 = .keinAnspruch ∧
+    anspruch vermoegensfreibetrag2026 { antragUndMitwirkung := false } (vo2026 .alleinstehend) 0 1 0 = .keinAnspruch ∧
     partnerAnrechnung (vo2026 .alleinstehend) 86092 = 0 ∧
     partnerAnrechnung (vo2026 .alleinstehend) 86093 = 1 ∧
     partnerAnrechnung (vo2026 .alleinstehend) 100000 = 13908 := by
@@ -176,11 +206,36 @@ theorem vermoegensfreibetrag_sechsfach : vermoegensfreibetrag (vo2026 .alleinste
 /-- Befund: Mit 8 000 Euro Ersparnissen liegt eine alleinstehende Person über dem Freibetrag, mit
     7 379,34 Euro nicht. -/
 theorem acht_tausend_ueber_freibetrag :
-    freibetragGesamt 1 < 800000 ∧ ¬ (freibetragGesamt 1 < 737934) := by decide
+    freibetragGesamt vermoegensfreibetrag2026 1 < 800000 ∧ ¬ (freibetragGesamt vermoegensfreibetrag2026 1 < 737934) ∧
+    freibetragGesamt vermoegensfreibetrag2027 1 < 800000 ∧ ¬ (freibetragGesamt vermoegensfreibetrag2027 1 < 762288) := by
+  decide
+
+/-- Befund: Auch der Betrag 2027 ist das Sechsfache des Mindeststandards nach Z 1. -/
+theorem vermoegensfreibetrag2027_sechsfach :
+    vermoegensfreibetrag (vo2027 .alleinstehend) = vermoegensfreibetrag2027 := by
+  decide
+
+/-- Befund: Am 1. Jänner 2027 wechseln Freibetrag, Mindeststandards und Zuschlag; vor 2026 und ab 2028 ist nichts
+    erfasst. 8 000 Euro Ersparnisse liegen an beiden Tagen über dem Freibetrag, um verschiedene Beträge. -/
+theorem anspruch_jahreswechsel_2027 :
+    vermoegensfreibetragAm ⟨2026, 12, 31⟩ = some 737934 ∧ vermoegensfreibetragAm ⟨2027, 1, 1⟩ = some 762288 ∧
+    vermoegensfreibetragAm ⟨2025, 12, 31⟩ = none ∧ vermoegensfreibetragAm ⟨2028, 1, 1⟩ = none ∧
+    anspruchAm ⟨2026, 12, 31⟩ {} [.alleinstehend] 0 0 800000 = some (.vermoegenUeberFreibetrag 62066) ∧
+    anspruchAm ⟨2027, 1, 1⟩ {} [.alleinstehend] 0 0 800000 = some (.vermoegenUeberFreibetrag 37712) ∧
+    anspruchAm ⟨2027, 1, 1⟩ {} [.alleinstehend] 0 100000 762288 = some (.monatlich 27048) ∧
+    anspruchAm ⟨2027, 1, 1⟩ {} [.paar, .paar] 1 0 1524576 = some (.monatlich 200737) ∧
+    anspruchAm ⟨2027, 1, 1⟩ {} [.paar, .paar] 0 0 1524577 = some (.vermoegenUeberFreibetrag 1) ∧
+    anspruchAm ⟨2027, 1, 1⟩ {} [.alleinstehend] 1 0 0 = some (.monatlich 149917) ∧
+    anspruchAm ⟨2027, 1, 1⟩ {} [.alleinstehend] 2 0 0 = none ∧
+    anspruchAm ⟨2027, 1, 1⟩ {} [] 0 0 0 = none ∧
+    anspruchAm ⟨2028, 1, 1⟩ {} [.alleinstehend] 0 0 0 = none ∧
+    partnerAnrechnungAm ⟨2026, 12, 31⟩ 100000 = some 13908 ∧
+    partnerAnrechnungAm ⟨2027, 1, 1⟩ 100000 = some 11067 ∧ partnerAnrechnungAm ⟨2028, 1, 1⟩ 100000 = none := by
+  decide
 
 /-- Befund: Der Freibetrag der Bedarfsgemeinschaft wächst mit der Zahl der anspruchsberechtigten
     Personen. -/
-theorem freibetrag_waechst_mit_personen (n m : Nat) (h : n ≤ m) : freibetragGesamt n ≤ freibetragGesamt m := by
+theorem freibetrag_waechst_mit_personen (p n m : Nat) (h : n ≤ m) : freibetragGesamt p n ≤ freibetragGesamt p m := by
   unfold freibetragGesamt
   exact Nat.mul_le_mul_right _ h
 
@@ -192,8 +247,8 @@ theorem partner_anrechnung (ms e : Nat) :
 
 /-- Befund: Ohne eine der Voraussetzungen des § 4 Abs 1 gibt es keinen Anspruch, gleich wie hoch Bedarf
     und Vermögen sind. -/
-theorem ohne_voraussetzung_kein_anspruch (v : Voraussetzungen) (h : v.alle = false) (a b c d : Nat) :
-    anspruch v a b c d = .keinAnspruch := by
+theorem ohne_voraussetzung_kein_anspruch (v : Voraussetzungen) (h : v.alle = false) (p a b c d : Nat) :
+    anspruch p v a b c d = .keinAnspruch := by
   simp [anspruch, h]
 
 end AustrianLawLean.WMG.Anrechnung
