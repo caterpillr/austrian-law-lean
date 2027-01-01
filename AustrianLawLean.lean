@@ -456,6 +456,7 @@ import AustrianLawLean.Alltagsfristen.BauprodG
 import AustrianLawLean.Alltagsfristen.BDG1
 import AustrianLawLean.Alltagsfristen.BDG2
 import AustrianLawLean.Alltagsfristen.BDG3
+import AustrianLawLean.Alltagsfristen.BDG4
 import AustrianLawLean.Alltagsfristen.BEinstG
 import AustrianLawLean.Alltagsfristen.BgldGemVerbG
 import AustrianLawLean.Alltagsfristen.BgldGrStBG
@@ -1391,6 +1392,11 @@ import AustrianLawLean.BDG.Dienstpflichten
 import AustrianLawLean.BDG.Dienstverhaeltnis
 import AustrianLawLean.BDG.Dienstzeit
 import AustrianLawLean.BDG.Disziplinar
+import AustrianLawLean.BDG.DisziplinarFolgen
+import AustrianLawLean.BDG.DisziplinarOrgane
+import AustrianLawLean.BDG.DisziplinarRuhestand
+import AustrianLawLean.BDG.DisziplinarVerfahren
+import AustrianLawLean.BDG.DisziplinarVerhandlung
 import AustrianLawLean.BDG.Ernennung
 import AustrianLawLean.BDG.Freistellung
 import AustrianLawLean.BDG.Grundausbildung
@@ -5663,6 +5669,7 @@ import AustrianLawLean.Meldepflichten.ASVG16
 import AustrianLawLean.Meldepflichten.Bauen
 import AustrianLawLean.Meldepflichten.BDG2
 import AustrianLawLean.Meldepflichten.BDG3
+import AustrianLawLean.Meldepflichten.BDG4
 import AustrianLawLean.Meldepflichten.BgldBZG
 import AustrianLawLean.Meldepflichten.BgldHKG
 import AustrianLawLean.Meldepflichten.BgldJagdG
