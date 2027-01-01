@@ -7,7 +7,9 @@ import AustrianLawLean.OFG.Tatbestaende
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026. Opferfürsorgegesetz (OFG), BGBl. Nr. 183/1947, Gesetzesnummer 10008113:
 § 11 (`NOR40170130`, seit 1. 7. 2015), § 12a (`NOR40019740`, seit 1. 1. 2002). Die Jahresbeträge stehen in den Anmerkungen
-des RIS zu § 11 und § 12a (zuletzt BGBl. II Nr. 247/2025 ab 1. 1. 2026) und gelten je Kalenderjahr. Quelle aller Zitate:
+des RIS zu § 11 und § 12a (zuletzt BGBl. II Nr. 247/2025 ab 1. 1. 2026) und, für 2027, aus der Verordnung BGBl. II Nr. 409/2026, Art. II
+(kundgemacht am 30. Dezember 2026, im konsolidierten § 11 am 1. Jänner 2027 noch nicht eingearbeitet), und gelten je
+Kalenderjahr. Quelle aller Zitate:
 Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Zitate:
@@ -36,7 +38,7 @@ Zitate:
 § 19 Abs 8 Z 2 OFG setzt § 11 Abs 2 und 5 und § 12a Abs 1 in der Eurofassung mit 1. Jänner 2002 in Kraft. § 19 Abs 10 setzt
 § 11 Abs 6 bis 13 in der Fassung BGBl. I Nr. 86/2005 (mit Aufhebung des früheren Abs 7) mit 1. Juli 2005 in Kraft; § 19
 Abs 18 setzt § 11 Abs 10 in der Fassung BGBl. I Nr. 57/2015 mit 1. Juli 2015 in Kraft. Die Jahresbeträge sind für 2015 bis
-2026 (§ 11) und 2002 bis 2026 (§ 12a) geführt; für andere Jahre gibt die Funktion `none`. Für 2002 bis 2014 nennt die
+2027 (§ 11) und 2002 bis 2027 (§ 12a) geführt; für andere Jahre gibt die Funktion `none`. Für 2002 bis 2014 nennt die
 geltende Fassung des § 11 keine Beträge; sie stehen in früheren Fassungen und sind nicht übernommen.
 
 ## Rechtsprechung
@@ -104,8 +106,8 @@ inductive Gruppe where
   | opferVerheiratet
   deriving DecidableEq, Repr
 
-/-- Unterhaltsrente nach § 11 Abs 5 in Cent je Kalenderjahr, 2015 bis 2026 (Anmerkungen 2 bis 4 des RIS): (lit a, lit b,
-lit c). -/
+/-- Unterhaltsrente nach § 11 Abs 5 in Cent je Kalenderjahr, 2015 bis 2027 (Anmerkungen 2 bis 4 des RIS; 2027 BGBl. II
+Nr. 409/2026): (lit a, lit b, lit c). -/
 def satzJahr : Nat → Option (Nat × Nat × Nat)
   | 2015 => some (113230, 103840, 155360)
   | 2016 => some (114590, 105090, 157220)
@@ -119,6 +121,7 @@ def satzJahr : Nat → Option (Nat × Nat × Nat)
   | 2024 => some (155500, 143320, 215150)
   | 2025 => some (162650, 149910, 225050)
   | 2026 => some (167040, 153960, 231130)
+  | 2027 => some (172720, 159190, 238990)
   | _ => none
 
 /-- § 11 Abs 5 OFG: Satz für die Gruppe im Jahr. -/
@@ -158,7 +161,7 @@ def unterhaltsrenteZehntel (f : Rentenfall) (jahr : Nat) : Option Nat :=
     else if f.gruppe = .opferVerheiratet ∧ f.partnerBeziehtC = true then none
     else some (10 * s - anzurechnenZehntel f)
 
-/-- Zulage nach § 11 Abs 2 OFG in Cent je Monat, 2015 bis 2026 (Anmerkung 1 des RIS). -/
+/-- Zulage nach § 11 Abs 2 OFG in Cent je Monat, 2015 bis 2027 (Anmerkung 1 des RIS; 2027 BGBl. II Nr. 409/2026). -/
 def haftZulageJahr : Nat → Option Nat
   | 2015 => some 4960
   | 2016 => some 5020
@@ -172,6 +175,7 @@ def haftZulageJahr : Nat → Option Nat
   | 2024 => some 6790
   | 2025 => some 7100
   | 2026 => some 7290
+  | 2027 => some 7540
   | _ => none
 
 /-- § 11 Abs 2 dritter Satz OFG: Zulage für Opfer mit Opferrente, die in Haft waren, ab dem Ersten des Monats, in dem sie 65
@@ -205,6 +209,7 @@ def blindenZulage (empfaengerBlindenOderPflegezulage : Bool) (jahr monat : Nat) 
     | 2024 => some 38090
     | 2025 => some 39840
     | 2026 => some 40920
+    | 2027 => some 42310
     | _ => none
 
 /-- § 11 Abs 11 OFG: Jahresbezug aus den zwölf Monatsbeträgen und den Sonderzahlungen im Mai und Oktober. -/
@@ -238,7 +243,8 @@ def abs6 (stichtag : Datum) (v : Verwandtschaft) (geburt : Datum) (erstrecktBis 
         | none => some (Wertung.und .offen (Wertung.und weitere opferBescheinigung))
     | .eltern | .grosselternStiefPflege | .enkelGeschwister => some .nein
 
-/-- Volles Sterbegeld und Anrechnungsdeckel nach § 12a Abs 1 OFG in Cent je Kalenderjahr (Anmerkungen 1 und 2 des RIS; 2005 nach BGBl. II Nr. 504/2004). -/
+/-- Volles Sterbegeld und Anrechnungsdeckel nach § 12a Abs 1 OFG in Cent je Kalenderjahr (Anmerkungen 1 und 2 des RIS; 2005 nach BGBl. II Nr. 504/2004, 2027 nach BGBl. II
+Nr. 409/2026). -/
 def sterbegeldJahr : Nat → Option (Nat × Nat)
   | 2002 => some (97390, 39000)
   | 2003 => some (97880, 39200)
@@ -265,6 +271,7 @@ def sterbegeldJahr : Nat → Option (Nat × Nat)
   | 2024 => some (170160, 68160)
   | 2025 => some (177990, 71300)
   | 2026 => some (182800, 73230)
+  | 2027 => some (189020, 75720)
   | _ => none
 
 /-- § 12a Abs 1 OFG: Voraussetzung. `bescheinigungOderGeld`: Inhaber einer Amtsbescheinigung oder Empfänger
@@ -296,6 +303,16 @@ def restEmpfaenger (ehegatte lebensgefaehrte kinder eltern : Option Bool) : Opti
   | _ :: rest => if rest.any (fun p => p.1 == some true) then none else some .niemand
 
 /-! ## Beispiele, Grenzen und Sätze -/
+
+/-- § 11 Abs 2, 5, 10 und § 12a OFG nach der Verordnung BGBl. II Nr. 409/2026: die Werte 2027 neben denen 2026; für 2028
+sind keine bekannt. -/
+theorem ofg_betraege_2027 :
+    satz .opfer 2026 = some 167040 ∧ satz .hinterbliebene 2026 = some 153960 ∧
+    satz .opferVerheiratet 2026 = some 231130 ∧ satz .opfer 2027 = some 172720 ∧ satz .hinterbliebene 2027 = some 159190 ∧
+    satz .opferVerheiratet 2027 = some 238990 ∧ satz .opfer 2028 = none ∧
+    haftZulageJahr 2027 = some 7540 ∧ haftZulageJahr 2028 = none ∧
+    blindenZulage true 2027 1 = some 42310 ∧ blindenZulage true 2027 13 = none ∧ blindenZulage true 2028 1 = none ∧
+    sterbegeld 0 2027 = some 189020 ∧ sterbegeld 100000 2027 = some 113300 ∧ sterbegeld 0 2028 = none := by decide
 
 /-- Ein Opfer ohne Partner mit 1 000 € Einkommen und Opferrente im Jahr 2026. -/
 def beispielRente : Rentenfall :=

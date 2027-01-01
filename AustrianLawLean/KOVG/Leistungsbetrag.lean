@@ -91,7 +91,6 @@ Keine Rechtsauskunft. Siehe README.
 @nicht-modelliert 10008166/p113j/abs1/z8: Neufestsetzung des Leistungsbetrags nach einer neuen Zuerkennung; Rechenschritt des Entscheidungsträgers ohne eigene Zahl.
 @nicht-modelliert 10008166/p113j/abs1/z9: Versicherungsbeitrag nach §§ 68 und 74; die Krankenversicherung der Versorgungsberechtigten ist nicht formalisiert.
 @nicht-modelliert 10008166/p113j/abs1/z10: Anrechnung bei der Ausgleichszulage nach Sozialversicherungsrecht, das hier nicht formalisiert ist.
-@nicht-modelliert 10008166/p11/abs1: Grundrente und Hundertsätze, siehe `KOVG/Rente.lean`.
 @nicht-modelliert 10008166/p11/abs2: Beträge und Voraussetzungen nach Abs 2 stehen in `KOVG/Rente.lean`; hier nur § 113j.
 @nicht-modelliert 10008166/p113j/abs2: Keine Auswirkung auf andere Sozialentschädigungsgesetze.
 @nicht-modelliert 10008166/p115: Inkrafttretensbestimmungen; Abs 16 ist in `zeitpunkt` und `zeitpunktSterbevierteljahr` verwendet.

@@ -418,7 +418,7 @@ example : einstellung ⟨2026, 1, 31⟩ ⟨2026, 2, 27⟩ false = .keine ∧ ein
 /-! ## § 32: Auszahlung und Übergenuss -/
 
 /-- § 32 Abs 2 und 8: Die Pauschalvergütung für den Monat ist bis zum Ersten des folgenden Monats auszuzahlen (**Lesart**: »jeden
-    Folgenmonats« ist der Monat nach dem Bezugsmonat). Nach § 54 Abs 1 HGG 2001 (über § 32 Abs 2 Satz 2) wird ein Auszahlungstag, der auf
+    Folgenmonats« ist der Monat nach dem Bezugsmonat). Nach § 54 Abs 1 HGG 2001 (`NOR40262484`, über § 32 Abs 2 Satz 2) wird ein Auszahlungstag, der auf
     Samstag, Sonntag oder gesetzlichen Feiertag fällt, auf den vorangehenden Werktag vorgezogen. Ob der Satz „Dies gilt nicht für Beträge,
     die unbar ausgezahlt werden“ auch diese Regel oder nur die für Dienstfreistellungen ausnimmt, ist offen: Das Ergebnis nennt den
     vorgezogenen und den unverschobenen Tag. Für Bezugsmonate bis Juli 2024 `none` (damals bis zum 15.), ebenso im Einsatz nach § 21 Abs 1
