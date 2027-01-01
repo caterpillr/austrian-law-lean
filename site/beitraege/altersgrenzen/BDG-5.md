@@ -1,0 +1,3 @@
+## Ab 30 Jahren
+| 40 | Arbeit | Militärpersonen auf Zeit beim Bundesheer scheiden spätestens aus (eine schon begonnene Kaderanwärterausbildung darf man noch fertig machen). | mit Jahresende | [§ 151 Abs 3 BDG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40206340/NOR40206340.html) · [Modell](AustrianLawLean/BDG/ExekutivMilitaer.lean) |
+| 65 | Geld und Pension | Beamtete Lehrerinnen und Lehrer an Universitäten treten erst zum Ende des Studienjahres in den Ruhestand, nicht schon zum Monatsende. | am 30. September | [§ 163 Beamten-Dienstrechtsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270942/NOR40270942.html) · [Modell](AustrianLawLean/BDG/UniversitaetsLehrer.lean) |

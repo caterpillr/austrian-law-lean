@@ -12,6 +12,7 @@ Personenkreis: Beamtinnen und Beamte des Bundes (§ 1 BDG). Vertragsbedienstete,
 fallen nicht darunter, ebenso wenig Universitätsdozentinnen, -dozenten, -assistentinnen, -assistenten und Lehrpersonen
 nach §§ 171a, 178a und 191 (Übertritt mit Ablauf des Studienjahres; Paket 5). Das Gehalt
 und die Höhe der Pension (Pensionsgesetz 1965, Abschläge, Ruhegenuss) sind nicht Gegenstand dieses Moduls (AP 133).
+An Universitäten endet der Dienststand erst mit dem Studienjahr (§§ 163, 171a, 178a, 191; siehe `BDG.UniversitaetsLehrer`), nicht hier gerechnet.
 
 Zitate:
 * **§ 13 Abs 1 BDG:** „Der Beamte tritt mit Ablauf des Monats, in dem er sein 65. Lebensjahr vollendet, in den Ruhestand

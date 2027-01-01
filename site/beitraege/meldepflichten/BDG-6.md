@@ -1,0 +1,2 @@
+## Arbeit und Krankheit
+| Sie sind Bundeslehrperson (Beamtin oder Beamter) und während der Hauptferien vom Dienst beurlaubt. | Unmittelbar vorgesetzte Dienststelle | Pflicht: die Adresse melden, unter der amtliche Verständigungen Sie am schnellsten erreichen. Leitungen auch für die Weihnachts-, Semester- und Osterferien. | Beamtin oder Beamter | [§ 215 BDG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12103322/NOR12103322.html) · [Modell](AustrianLawLean/BDG/LehrerDienst.lean) |

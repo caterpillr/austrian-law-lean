@@ -1974,6 +1974,2164 @@
       "kurz": "BDG 1979",
       "gesetzesnummer": "10008470",
       "art": "§",
+      "nummer": "136",
+      "dokumentnummer": "NOR12107874",
+      "hash": "sha256:9b50cbed9d25de9d66d87ed85a664db519c950233619fc996da2ad7368e3c650",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Verwaltungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "136a",
+      "dokumentnummer": "NOR40133735",
+      "hash": "sha256:8f5982a13af8ddec29a447c7bf49915bfaa2ca8f62035f2ba53f4a3eab3a6388",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Verwaltungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "136b",
+      "dokumentnummer": "NOR40211998",
+      "hash": "sha256:a5323fb9eb0c9cd38b1582a2ef389efcbc10b2ca67749190acc4ef9b303bbc47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Verwaltungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "137",
+      "dokumentnummer": "NOR40274174",
+      "hash": "sha256:88a79f37451cdf2e0a5f45f13202097c78935d07e8303820e8d2b1af71e7d2c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Verwaltungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "138",
+      "dokumentnummer": "NOR40211986",
+      "hash": "sha256:4eb2b500851464303649ec64bd9c1635e8e5b259ed82c0ac1e771a7c2684810d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Verwaltungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "139",
+      "dokumentnummer": "NOR40265554",
+      "hash": "sha256:8f1498ed679f52495509ba190c95df0203d684761f845188b99c0b008bfbffcf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Verwaltungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "140",
+      "dokumentnummer": "NOR40230019",
+      "hash": "sha256:cb84a48abb28c7931268d5f5defe653914a6cd411174105ea18649282b089fd2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Verwaltungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "141",
+      "dokumentnummer": "NOR40211988",
+      "hash": "sha256:d386237036f05f4c22e79c3ff45baae9496bcc64d62298063f2654a542543ee3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Verwaltungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "141a",
+      "dokumentnummer": "NOR40250372",
+      "hash": "sha256:90d344abc4055413fc6a249f720c8df85734ce87ef4eb9fa8ba2dcf29de6518c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Verwaltungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "141b",
+      "dokumentnummer": "NOR40047307",
+      "hash": "sha256:1192e1652206aed816b200527ca145c765d3816a6e6f9b866867d8595e0b9cae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Verwaltungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "142",
+      "dokumentnummer": "NOR40038984",
+      "hash": "sha256:8c330db914cce8949a40f5353cc7f5f20a9c846ac78ad61eff26c25d9e92e3b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "143",
+      "dokumentnummer": "NOR40274179",
+      "hash": "sha256:3b93799795c97b781415dda2e1ba9698888c5c442dc6a3fce4939987bfced5d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "144",
+      "dokumentnummer": "NOR40034433",
+      "hash": "sha256:374fe7646e3b7ae97bf46008731e15f5934a8ef27ac87511616f6c5c277796bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "145",
+      "dokumentnummer": "NOR40159610",
+      "hash": "sha256:dbeae12216c7ab9213b91ee6c614ceaeb0860acd10beb471b2a33c087465b6ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "145a",
+      "dokumentnummer": "NOR40250373",
+      "hash": "sha256:9042c749accd10f71b5404b68f4089543f5a73093d26b63e392f49eba0aa28e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "145b",
+      "dokumentnummer": "NOR40250374",
+      "hash": "sha256:15134dfd1183ac15f83ef35c99d801134ee48296a01c9e717b36cb1c9f3faeff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "145d",
+      "dokumentnummer": "NOR40145341",
+      "hash": "sha256:21f8bfde6b8751661a5fb55fb19beea4965db06a2e268fcd3300b315d325eb8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "145e",
+      "dokumentnummer": "NOR40114901",
+      "hash": "sha256:27c0a4a79b95b91569c65b58a3a4331020a1d7b77797b8a94c2b38efcfe85255",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "146",
+      "dokumentnummer": "NOR40189190",
+      "hash": "sha256:abd7637b943bcb8d2ddbfc1649c4a2115d64e848debb8c2b964cd385bcafd0b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "147",
+      "dokumentnummer": "NOR40274180",
+      "hash": "sha256:dc1e3847032bd97df8be0407543ac37428e61f1487d0c92dca2ea866c2dfa67d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "148",
+      "dokumentnummer": "NOR40211991",
+      "hash": "sha256:1833329f2aee0c856d26d7b01964bd2ff98a03fdd0227284ba10efd9d70966e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "149",
+      "dokumentnummer": "NOR40265555",
+      "hash": "sha256:cfb32854952e26f43d1a4e03ea3343c988d04da53f47138a654e1a4474ebee4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "150",
+      "dokumentnummer": "NOR12115502",
+      "hash": "sha256:24fe7b5e4d0335dddf3318431d61154e46bf8dcf720d5c13f05efe787ea9d57c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "151",
+      "dokumentnummer": "NOR40206340",
+      "hash": "sha256:c6504f93a4de512f16b8a7ea406cf28b80425e6f3a7183356299fe95d1cd0ecd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "152",
+      "dokumentnummer": "NOR40206341",
+      "hash": "sha256:905217e98f0199ab15902fe6050af1bffb72cd62dfbd85d0bfed3801eb4c2db7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "152b",
+      "dokumentnummer": "NOR40211992",
+      "hash": "sha256:54e686b2bfdd9c5455419cdb6ec4d80a90f9588ff63732af90e67aa15e3562d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "152c",
+      "dokumentnummer": "NOR40250375",
+      "hash": "sha256:179c751e0762ad31d6d0fc82dc15dae853ed9a1fed69d07a07d3370e11e788c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "152d",
+      "dokumentnummer": "NOR40215924",
+      "hash": "sha256:dafaba440473213ace9ee9951ee9afd6b6387b567d1f61bf3c8d196c6a47a41e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/ExekutivMilitaer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "154",
+      "dokumentnummer": "NOR40060965",
+      "hash": "sha256:7c6a1d4096d23b48a44bd8d89514f5c77546fcc6f1c879d4eb149d6cedd610c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "155",
+      "dokumentnummer": "NOR40185510",
+      "hash": "sha256:ec1e6eef43598183b808a7a628d9b87e40b548c878efaca7d7b074b00695bd4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "156",
+      "dokumentnummer": "NOR12117274",
+      "hash": "sha256:b98256a5a45fae9fb797f1d5585e2c4f2531a936ed2edf5cd02e579d221f0eb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "157",
+      "dokumentnummer": "NOR40060967",
+      "hash": "sha256:0578e2ba8c61838b7a32ce1a2781ddc3e27c45793713b16dc38cf20566b88d40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "158",
+      "dokumentnummer": "NOR40060968",
+      "hash": "sha256:3019fed6eeb56c260cd98b042accfef8b986c560dad355437f84f420a39e30f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "159",
+      "dokumentnummer": "NOR40047318",
+      "hash": "sha256:dc3768fd63dd5f1d42f06922238a9fff94d25940e4c5b086eb195d0e578322f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "160",
+      "dokumentnummer": "NOR40201515",
+      "hash": "sha256:f665ebe22c1bef167c8d5e30ed3c48ab84b60fe6987a7c49eaf559b7885fb9dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "160a",
+      "dokumentnummer": "NOR40060969",
+      "hash": "sha256:1563ae172b4cac026792bf9f76e86462f5c0b6035c59f4f3de3fc1f00d147abb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "161",
+      "dokumentnummer": "NOR40274181",
+      "hash": "sha256:37e573ecb153c591740282ebf7d2ace906d12495528bec5b954e149fde344760",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "161a",
+      "dokumentnummer": "NOR40159611",
+      "hash": "sha256:3c6247331c8de3da66db2fe6546def6166ef8c366f4a11edf1df6e8e63a5d016",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "162",
+      "dokumentnummer": "NOR40047323",
+      "hash": "sha256:d39b70d4f5dd1677d4f1fe9d128ec1a3b980ba7328a128e3fe735c1efb9df851",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "163",
+      "dokumentnummer": "NOR40270942",
+      "hash": "sha256:7cc73073fceaa891b754e9d6d5c0349c70c3805715997bf82ff8eb1c72075a86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "164",
+      "dokumentnummer": "NOR40220039",
+      "hash": "sha256:e3f4e87f472e372f2100918de8ed0a0a1842239f647fdc5b3eb2de98c2a0ac47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "165",
+      "dokumentnummer": "NOR40060971",
+      "hash": "sha256:689b4acfe18e5da228827e706a83cb111fb3a8e5fd84157ae5bb795ef395c843",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "166",
+      "dokumentnummer": "NOR40047326",
+      "hash": "sha256:de060a2b350318b2389d802b1326b2bb64c2134f18982606494fc63bc043339f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "167",
+      "dokumentnummer": "NOR40047327",
+      "hash": "sha256:d8dc175592066b0cdf507112d219b4374c45ce685caec04a777b7cbb8a4d68d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "169",
+      "dokumentnummer": "NOR40274185",
+      "hash": "sha256:a2ab7bb233b6f75a0d9bc0de0575597583e9778497017919f1cd802b01d561c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "170",
+      "dokumentnummer": "NOR40178565",
+      "hash": "sha256:23de31fa7e3c3400fe4fd2fe26d9e9614285b5221dfd34205ad0866a357d3385",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "171",
+      "dokumentnummer": "NOR40047330",
+      "hash": "sha256:e56bb6da33519c4159869a6f50edaf15f38b852be87b196759335cb32158438f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "171a",
+      "dokumentnummer": "NOR12117292",
+      "hash": "sha256:99b28f89bc5a5fd3c588e06aac0a40103db26cd293bac91d34d9eb31090584d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "171b",
+      "dokumentnummer": "NOR40220040",
+      "hash": "sha256:b09ad07d7b91d502a52a7685bf7be10909eb23a0343bb5b2d97b42bd0c52743b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "172",
+      "dokumentnummer": "NOR40047331",
+      "hash": "sha256:5fc56b4601b1bfe8aa4e489c716e3629c9a4801305d3d2dc7305a758e089658f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "172a",
+      "dokumentnummer": "NOR40060972",
+      "hash": "sha256:09f1c505f1d2c0403867ef731e5998bda8bf12bb58029d74a4e2de944af36193",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "172b",
+      "dokumentnummer": "NOR12117295",
+      "hash": "sha256:f80e35d678d4b955a9a4262cbb52a8dc9dad4bfa74d1fb8aa1cae5c8f3028a6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "172c",
+      "dokumentnummer": "NOR40047333",
+      "hash": "sha256:69f44106226d4ee042e4c3c9a179d370668b9e19d553a7dae4539336cd373cec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "173",
+      "dokumentnummer": "NOR40145345",
+      "hash": "sha256:8495152f8af493d10a4ce10cc7acac1f6f7e43b5e6312f19602b78910a24b4d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsLehrer.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "174",
+      "dokumentnummer": "NOR40019756",
+      "hash": "sha256:094f98ea275e3ed8f86d7f68ee9472999c3d65aa8869f927a9cd232c9ccaf8bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsAssistenten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "175",
+      "dokumentnummer": "NOR40274182",
+      "hash": "sha256:79a0fd5fb4602328e7521ba773ff14262a8a36b2f24bedf52c2ac554236d97e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsAssistenten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "175a",
+      "dokumentnummer": "NOR40047335",
+      "hash": "sha256:54114720d0ca7896c5c7b6e67472d5d0ddf9cc1c4f7acbb9b39dc4e5f45c98af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsAssistenten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "176",
+      "dokumentnummer": "NOR40274183",
+      "hash": "sha256:e5f9679df0efa98db8275d2c1948682d0761760a512ade7b663259ebe782e0fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsAssistenten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "176a",
+      "dokumentnummer": "NOR40019761",
+      "hash": "sha256:8421f11968ef2120c3743ca050dce7d3d94e252e57731ada2ec33c9ae8bf3577",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsAssistenten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "177",
+      "dokumentnummer": "NOR40145379",
+      "hash": "sha256:8c30e12ced4d3749842390c64ee463b8ff5fd124c502a279334f3c59482f386e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsAssistenten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "178",
+      "dokumentnummer": "NOR40274184",
+      "hash": "sha256:cfb87917cc22b95d908a79bca80ef2661a68ef001573c9fc86b0b15b7f7705d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsAssistenten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "178a",
+      "dokumentnummer": "NOR40159636",
+      "hash": "sha256:d7d5bcf08a18595ddc26c57823cf7e2e72e7294b0d8ab51cee7c4d7ef6bfcbbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsAssistenten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "178b",
+      "dokumentnummer": "NOR40220041",
+      "hash": "sha256:fdc6a6005df26f3be3d45c29edb5ced41500142a4d943d42b7c3c995a29107e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsAssistenten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "179",
+      "dokumentnummer": "NOR40047338",
+      "hash": "sha256:ba521dd7e6c4fd9d4946c0bb96497511e994aba9bdbb753ffb63857ef1ad93ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsAssistenten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "180a",
+      "dokumentnummer": "NOR40060974",
+      "hash": "sha256:e27e59fc02d46fec977b60573bbd21edd7216f311a146154b86233d8a2c39e35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsAssistenten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "180b",
+      "dokumentnummer": "NOR40060975",
+      "hash": "sha256:a25afe0b4425017fad944a86654a7e8e34603cbc6f38cce29a5ecad404df3b5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsAssistenten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "181",
+      "dokumentnummer": "NOR40060976",
+      "hash": "sha256:e3662342cd30289b079c7a9ea57e9b74d97ebca8a4063891f5a126601a31d7b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsAssistenten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "182",
+      "dokumentnummer": "NOR12117309",
+      "hash": "sha256:739ac6c5c5021e8fd891a714d58c554475c8440b1e82c17b420a8fc9b5a882d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsAssistenten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "183",
+      "dokumentnummer": "NOR40047349",
+      "hash": "sha256:9550bc2115619b00b950acd1ef69ddf5e2dcfdedbad41545c9fc04b4fad89398",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsAssistenten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "184",
+      "dokumentnummer": "NOR12117311",
+      "hash": "sha256:4a54c94a212049924245ae1c0a8f9eee45419a6320dc6d566359d1d49a01a2ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsAssistenten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "185",
+      "dokumentnummer": "NOR40019768",
+      "hash": "sha256:35afad91b24b00178d30d4938833d6d590dc8144b09a55d447ceddf1d6fc3234",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsAssistenten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "186",
+      "dokumentnummer": "NOR40047350",
+      "hash": "sha256:a1ef2c7dea920ba6c3cbc1137e8513815d3dee47ec8f825eb7afeff7737320de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsAssistenten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "187",
+      "dokumentnummer": "NOR40137670",
+      "hash": "sha256:cfd9c1ea94c2cb5caab197105317db3ccdf548fbff927039943b764f5c65ed29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsAssistenten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "189",
+      "dokumentnummer": "NOR40019771",
+      "hash": "sha256:740c8ee5889687c0acc8d2fc4277377d971a35f99824bd3cdf62fe508a8bfee7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/UniversitaetsAssistenten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "190",
+      "dokumentnummer": "NOR40047352",
+      "hash": "sha256:1f77a6dba98913463223c26546f461db7a03af449cf77bc42943723501be3635",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "191",
+      "dokumentnummer": "NOR40088953",
+      "hash": "sha256:7a445ee4e1810b2736133cd49918e1c2348cd90a1838af23a368821a0f9d7eb1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "191a",
+      "dokumentnummer": "NOR40220042",
+      "hash": "sha256:271a2a8157e39331928a19c063973a5f8bf0d808d9b04d788056a3b741fd9cfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "192",
+      "dokumentnummer": "NOR40047353",
+      "hash": "sha256:2561899c48267218e4d0fbb8b091d49d918c30e7a1ffecc77fcae3a6f3f51fb1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "193",
+      "dokumentnummer": "NOR40047354",
+      "hash": "sha256:054acf10b5498b2f91fb7cc04302b780f7a3255207c12a97aeeeacda78b61d36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "194",
+      "dokumentnummer": "NOR40274156",
+      "hash": "sha256:eba0df04ba3129d6529453b1f070d1d8f1344bba051898494fe2e8cc63423474",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "195",
+      "dokumentnummer": "NOR12103302",
+      "hash": "sha256:cdca4ff96b62b4fa13c79bba2ba47cc792f593cecb988e2a59b038e6c99e98e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "196",
+      "dokumentnummer": "NOR40047359",
+      "hash": "sha256:e79a9a0cd30ab5b7b7af1794e1a5d43c5c0965479a4b003801dea07c2848ad5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "197",
+      "dokumentnummer": "NOR40060978",
+      "hash": "sha256:d51b3ee1822bba9deaa435c8f1324bcd9eee31a082621d707dde0127635e5275",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "198",
+      "dokumentnummer": "NOR40212017",
+      "hash": "sha256:eecc4c6035d1328817ec511e087fc3f110788ba867823a630ed0533f6296ee5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "198a",
+      "dokumentnummer": "NOR40047362",
+      "hash": "sha256:53840d7b5dc4a7f5a4105e8969e072d6174f254b88733a9811a9269e782b523b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "199",
+      "dokumentnummer": "NOR40047363",
+      "hash": "sha256:3f1c3bb5be19ec117bc43a569e379809818b03e3a5283282679979f1ca42dbc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "200",
+      "dokumentnummer": "NOR40047365",
+      "hash": "sha256:2ae924161ba5f95a914d2cd155f70ad5b7d5c019a247f8d4b2a9a47104e79a9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "200a",
+      "dokumentnummer": "NOR40139779",
+      "hash": "sha256:0443e5d1c8b1d6cb562396c0f5f8e50eb9839beeb865d0d9de0b8cca48d795b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "200b",
+      "dokumentnummer": "NOR40139780",
+      "hash": "sha256:88e14f14b7bdd6a7da0f3bb10e083bea0d1433b91f7afb75566a6fa392aeb77d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "200c",
+      "dokumentnummer": "NOR40139781",
+      "hash": "sha256:7d47c36cb4c86ec826b34bb9de128dfdbee1a25573479988d06ce95e339f9770",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "200d",
+      "dokumentnummer": "NOR40250376",
+      "hash": "sha256:4e57f6354ad5b89d670ca3ec5ab244c3f2f4c61ddad35bd64d90f871ef788e0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "200e",
+      "dokumentnummer": "NOR40220043",
+      "hash": "sha256:32eab6ff264c2dad4a2caf5079683b45bf5997d247a8accab11448add4b92b24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "200f",
+      "dokumentnummer": "NOR40265556",
+      "hash": "sha256:27d3b8fde242b4a3085fe36640287808e6b409d9a75d511bbb1edefcfbb1c0e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "200g",
+      "dokumentnummer": "NOR40139785",
+      "hash": "sha256:0a1fac308ca359a5260530488e3aa459b5117d35f21460b122bd81f0797308bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "200h",
+      "dokumentnummer": "NOR40139786",
+      "hash": "sha256:294fefa01e5d68ac3288a753a9a034f127f524ad2f57c76ce39b58de2f249c14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "200i",
+      "dokumentnummer": "NOR40139787",
+      "hash": "sha256:4c592b7790b74ccda12a50b1f1f90ecf2d66b4f4dee3c744ecab1eb2640a2fd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "200j",
+      "dokumentnummer": "NOR40230026",
+      "hash": "sha256:1eb9eaa62e18aba79de6ceff3c0bdee76fff04c8ad1a8ec7e2cd70269c475fc2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "200k",
+      "dokumentnummer": "NOR40230027",
+      "hash": "sha256:1ce9b429a5bce73055e7f4fe034d99d4803e20e8ed5e0ba27f1da9eb28f73880",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "200l",
+      "dokumentnummer": "NOR40270943",
+      "hash": "sha256:5b9a3496512ae2012ae24236921d79a05e7f9996508ce7b2eabbb70782b39cb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "201",
+      "dokumentnummer": "NOR40159613",
+      "hash": "sha256:33c49d7cf82ec8d24e661efe5a0d72431225a736d01141f8272163cacef5b35f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerBewerbung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "202",
+      "dokumentnummer": "NOR40133743",
+      "hash": "sha256:778de9833e9c951c869594cb01488806ed267e104076c6762b41b617f35bb504",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerBewerbung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "203",
+      "dokumentnummer": "NOR40197742",
+      "hash": "sha256:39d3546d80bce8d0de623572cd5c58dad700a8062a6200b95e24ba94c174c5cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerBewerbung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "203a",
+      "dokumentnummer": "NOR40265557",
+      "hash": "sha256:1e02e811ca21001ab7e445c86d4bf204180839ff91d5ff70173003126dcbb3c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerBewerbung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "203b",
+      "dokumentnummer": "NOR40197721",
+      "hash": "sha256:4cff4574f707d9d1f269689c61aa9f4a883b959d694332c56fbd655a86b5c811",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerBewerbung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "203c",
+      "dokumentnummer": "NOR40274175",
+      "hash": "sha256:2877c46a45f9122792bfa79047082389ee0e86e0066618cf7a3c3245c0a39836",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerBewerbung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "203d",
+      "dokumentnummer": "NOR40197722",
+      "hash": "sha256:0f29d1c17da552d9b5bc36305994ec424e22501789539f2ab3b07f4b29732ef4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerBewerbung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "203e",
+      "dokumentnummer": "NOR12112511",
+      "hash": "sha256:725480f8f45d3a1b4cac48fd4f7d0301efa71c7d500c7483a85949cc40bb7443",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerBewerbung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "203f",
+      "dokumentnummer": "NOR40125341",
+      "hash": "sha256:e3c3172654d2353712afe615b9cef553cf004cdb3b4583e5e6ee71dadfe0222b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerBewerbung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "203h",
+      "dokumentnummer": "NOR40212018",
+      "hash": "sha256:7ac9c51782c76aa1bd8479bb6e21e4980922b6c02682f0096e883355a1251880",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerBewerbung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "203m",
+      "dokumentnummer": "NOR40197724",
+      "hash": "sha256:914c7fe7faa27baf6ebaa7e329edec2cb3d2f7abbdab622de35b5a765dd57d47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerBewerbung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "204",
+      "dokumentnummer": "NOR40202209",
+      "hash": "sha256:8ece390e88e905cbfb86e2def2d534ac561119c7edd2484e952bbbdc17e6109f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerBewerbung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "204a",
+      "dokumentnummer": "NOR40185536",
+      "hash": "sha256:0e301546701dc89b5bd8d46424e56125775fe6e180fa0feb906df7649f91a8ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerBewerbung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "205",
+      "dokumentnummer": "NOR40185537",
+      "hash": "sha256:82f7c7d4dcc20bdcde1dbccce1998eb15d882408e915ca5786d1b8d1ae4e1181",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerBewerbung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "206",
+      "dokumentnummer": "NOR40185538",
+      "hash": "sha256:e349a00f5b701107c07ad4e3f34237df4ee4ebb9905345fc92640f6208155290",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerBewerbung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "222",
+      "dokumentnummer": "NOR40274177",
+      "hash": "sha256:38332a8dfd2b7d9e6250377e703b1a51a29acbad4676495993d8e60e8f18e77b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerBewerbung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "208",
+      "dokumentnummer": "NOR40159614",
+      "hash": "sha256:a5d4dbbb76b3833075cd024c1162f1876adc752f097b354ad8dec2e35de3aef3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "209",
+      "dokumentnummer": "NOR12103316",
+      "hash": "sha256:2a450ecb36ae981e9577d326b99e7bbfcc7a48e260ac5d2b0112ad9bca834ba6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "210",
+      "dokumentnummer": "NOR40072450",
+      "hash": "sha256:e9f2589341a45b512e917b4166d3b786db918dea7bfb9dd88cf6123eee42493e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "211",
+      "dokumentnummer": "NOR12112537",
+      "hash": "sha256:a6914b9d4e6fbd78a99bf6681a274497c0621bbf0398d5bf12bddb2788a11dfb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "212",
+      "dokumentnummer": "NOR40093384",
+      "hash": "sha256:3e2c6bd13e158d02117c5f9fb0057fb404d9fbca56ae7f1c734dab68cfb32350",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "212a",
+      "dokumentnummer": "NOR40246019",
+      "hash": "sha256:29fddad0605c292a40c365138bb2531fc30db49d575d25068c97c7b862863d1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "213",
+      "dokumentnummer": "NOR40274186",
+      "hash": "sha256:4187b0e889aa4f81c90d5a2ca96dab85c317b44d66bd94d18bbb0b628fa2416e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "213a",
+      "dokumentnummer": "NOR40145380",
+      "hash": "sha256:7cc30a80173d60ca5a15302081ac1f9a29f33a6fe4547f42a9744dcab2b39df8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "213b",
+      "dokumentnummer": "NOR40171909",
+      "hash": "sha256:696514900decb25cd495bdb98936358676c03fbb14a40bf4e77b5e2fdc843aea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "213d",
+      "dokumentnummer": "NOR12112929",
+      "hash": "sha256:a179bba6fbc2e9ba812280c0e3bf1eca543ccfd59a2df78903b6c12a88bfaa7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "213e",
+      "dokumentnummer": "NOR40250380",
+      "hash": "sha256:61d070099544aeacaf73e54b807f82a99327cdfb558ddff1731a0b9cab58f1db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "214",
+      "dokumentnummer": "NOR40270945",
+      "hash": "sha256:f97a3eef7eeab3a75a70f80fb2f86e827fd7a5dfebfcdde928093a5c0fe1e2c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "215",
+      "dokumentnummer": "NOR12103322",
+      "hash": "sha256:937656fa23e0652047bd2362b90d76bb341a7a18a7d962edb8bf35e17316b685",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "216",
+      "dokumentnummer": "NOR12103324",
+      "hash": "sha256:4f0cedf535dd5b5522ba27fa79ff5de34ec71561df57e9ca2065a71e0c197882",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "217",
+      "dokumentnummer": "NOR40197735",
+      "hash": "sha256:32b69f35e181a3ffdf33d334f58c99c8c8a1efc6f4731b6ebb678894fa0078b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "219",
+      "dokumentnummer": "NOR40212020",
+      "hash": "sha256:ed196603df96042e89504b1d308bad45a3b3b1a1a6875344dbb0dc022e19cd4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "219a",
+      "dokumentnummer": "NOR12109485",
+      "hash": "sha256:927165d4cbfef21c01b98e860120e8a4f1784551c35caad65d4290dac7dd1034",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "220",
+      "dokumentnummer": "NOR40197736",
+      "hash": "sha256:9320ac422709547570cd2f35246cc1605266eaeeeeba6345685ae8fd402d7ae6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "221",
+      "dokumentnummer": "NOR40230036",
+      "hash": "sha256:614bc5d243d6ca536d590d7ce45fe56ff68e5f40b98fe5744d0efdd416344a9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "223",
+      "dokumentnummer": "NOR40139771",
+      "hash": "sha256:361c13424df7d426d7a08858dde945eaba5c1c041d7f86353df8830cd8a0b0ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "224",
+      "dokumentnummer": "NOR40139793",
+      "hash": "sha256:4e501f7010ce28c28805516d419efe867e937234253faa8949056219ab9222e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerDienst.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "207",
+      "dokumentnummer": "NOR40197725",
+      "hash": "sha256:1be999ec9cfd1c1e160cf7a05174e99b5d081a5060c65d52946d94115189251b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerLeitung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "207a",
+      "dokumentnummer": "NOR40197743",
+      "hash": "sha256:315d35712c7e041c39647af0e749f27a85e855297834c3473820bd12bc61b1c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerLeitung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "207b",
+      "dokumentnummer": "NOR40197727",
+      "hash": "sha256:c688e3b76de5b173cf48ba28608e08180f87f97e159cf444bbdb42fdb21074b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerLeitung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "207c",
+      "dokumentnummer": "NOR40274176",
+      "hash": "sha256:2877c46a45f9122792bfa79047082389ee0e86e0066618cf7a3c3245c0a39836",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerLeitung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "207d",
+      "dokumentnummer": "NOR40265560",
+      "hash": "sha256:dc15bc89429b4f654a3b05b17eaaeb7d67069bc27fc04c2dcc30027d99a5856d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerLeitung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "207e",
+      "dokumentnummer": "NOR40197744",
+      "hash": "sha256:71ffc7c63bfeb4a85e09f2476e56435595d95b21cf91a2445e7c6258db8511fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerLeitung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "207f",
+      "dokumentnummer": "NOR40274187",
+      "hash": "sha256:51aef398f341500d4af25f9a573f6ac482f446a50550aadca92ff09bf04b1483",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerLeitung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "207g",
+      "dokumentnummer": "NOR40197731",
+      "hash": "sha256:7707d34eaa4fd833c8a8e496096f0a4682eef55e5885a2ed7c8046e3a80991ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerLeitung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "207h",
+      "dokumentnummer": "NOR40274188",
+      "hash": "sha256:913e5b58cb329d2a816d49895d03136e6a93a7cf938b89be6b0d9d94bda5a989",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerLeitung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "207i",
+      "dokumentnummer": "NOR40274189",
+      "hash": "sha256:27202ce76a6b29075d9500090a7d1357e54a3f1894f0a4f4d5c6114fece3d5ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerLeitung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "207j",
+      "dokumentnummer": "NOR40274190",
+      "hash": "sha256:acf6c0520a43266339f0aa16b53a384c0b771074616435d0c7b045b109ab43c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerLeitung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "207m",
+      "dokumentnummer": "NOR40197734",
+      "hash": "sha256:b1b008ef77a76832771a2150747a2cc487d9e49235a79002143c50134df8babb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerLeitung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "207n",
+      "dokumentnummer": "NOR40277170",
+      "hash": "sha256:6575e5e810bc0cfe857d8059966726071a9bcf91fe9fdae5c0720c85e995e15f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerLeitung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "207o",
+      "dokumentnummer": "NOR40197747",
+      "hash": "sha256:df42890cf4fdc4aac6488376adb080f0f6aa3cabe4e00a49a58907ec20a9c63b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerLeitung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "207p",
+      "dokumentnummer": "NOR40197748",
+      "hash": "sha256:f81baade7f46ec7c5153c27702692a818c942f3809282f9bce3df85157fcad22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerLeitung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "207q",
+      "dokumentnummer": "NOR40197749",
+      "hash": "sha256:8f7f6f43ca69de252f434a3eb3a08e2643dce0258462f566d4c8f792ea41ae7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/LehrerLeitung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "228",
+      "dokumentnummer": "NOR12116432",
+      "hash": "sha256:7d5a444d58bdd2244bf5a7c5ed763402e1f570b6a3a1034c4a8829b607db0998",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/PostKrankenpflege.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "229",
+      "dokumentnummer": "NOR40265564",
+      "hash": "sha256:068f96039c9fd0be1abfc34b1a26a3514848a18bb256afd36170d6a78ce5d711",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/PostKrankenpflege.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "230",
+      "dokumentnummer": "NOR40185513",
+      "hash": "sha256:d3f71d6cccc99a68dcda2e1e25c3288a3ce53afaadc1a3126de1ef899f4e9097",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/PostKrankenpflege.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "230a",
+      "dokumentnummer": "NOR12116435",
+      "hash": "sha256:8618d0ac73ad185505809860a7dfed70b2375b0e570a23ff62b645012aa024d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/PostKrankenpflege.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "230b",
+      "dokumentnummer": "NOR40093386",
+      "hash": "sha256:9c58940e573c2191c39b005fe4b7eb343d5977636c385b68defd3af47ba40153",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/PostKrankenpflege.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "231",
+      "dokumentnummer": "NOR40215928",
+      "hash": "sha256:f49e3490dbe9f8bcfa091e0ad31defb062a6361971b88e4455cc059bd4e49ff7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/PostKrankenpflege.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "231a",
+      "dokumentnummer": "NOR40274157",
+      "hash": "sha256:77bb35d24fa3d3503557b716ea316284aa84b9c5dd36d717867dcb77e1ebf38f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/PostKrankenpflege.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "231b",
+      "dokumentnummer": "NOR40060979",
+      "hash": "sha256:261f7e2de87413d1040eed79e4a88586a8f45e276d7ee11902916ea5a09f4639",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/PostKrankenpflege.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "231c",
+      "dokumentnummer": "NOR40185514",
+      "hash": "sha256:6589730fb86e7f59a0cb3c2504be1119a1947e119785a92be7f8cdb9f56f62c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/PostKrankenpflege.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "225",
+      "dokumentnummer": "NOR40274191",
+      "hash": "sha256:ee493951a8c0b16b3b8e65146a96cc613c92592106388faf6436b0d0f510965f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Schulaufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "226",
+      "dokumentnummer": "NOR40274192",
+      "hash": "sha256:43c3310a7d2f8b953c747268a479f668424904974065e2df67cfd91017200164",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Schulaufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "227",
+      "dokumentnummer": "NOR40220044",
+      "hash": "sha256:b325b98347e9a897ef2dc79045cd72d3d537d8ed8bb03f5c084124a7c57ebefb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Schulaufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "227a",
+      "dokumentnummer": "NOR40212024",
+      "hash": "sha256:9da837ec807be090cf58303b3e45a76d872d5f687521a665afe5b96dd3ce169e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Schulaufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "227b",
+      "dokumentnummer": "NOR40274193",
+      "hash": "sha256:bcd8f3f64d2ef05534356912916384bcff658f8b4fc37a3b4e0551ab66dd4dfb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Schulaufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
       "nummer": "95",
       "dokumentnummer": "NOR40215897",
       "hash": "sha256:19d5fd47808f22d81ef32bdc5e2538eb1415023da6c2091e11ede22f14ca469c",
