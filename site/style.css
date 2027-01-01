@@ -1,10 +1,12 @@
 /* Schriften liegen auf dem eigenen Server (SIL Open Font License, schriften/OFL.txt): nichts von fremden Servern laden,
-   sonst stimmt der Datenschutzabschnitt im Impressum nicht mehr. */
-@font-face { font-family: "Source Sans 3"; src: url(schriften/source-sans-3.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
-@font-face { font-family: "Source Serif 4"; src: url(schriften/source-serif-4.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
-@font-face { font-family: "Lean Mono Auszug"; src: url(schriften/lean-mono.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Lean Mono Auszug"; src: url(schriften/lean-mono-fett.woff2) format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Source Serif 4"; src: url(schriften/source-serif-4-kursiv.woff2) format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+   sonst stimmt der Datenschutzabschnitt im Impressum nicht mehr. Die ersten zwei bettet site/build.py ein
+   (`schriften_einbetten`), sie sind beim ersten Zeichnen da. Für die übrigen `optional` statt `swap`: Fehlt eine beim ersten Zeichnen,
+   wird sie auf dieser Seite nicht nachträglich getauscht, sonst springt der Text um. */
+@font-face { font-family: "Source Sans 3"; src: url(schriften/source-sans-3.woff2) format("woff2"); font-weight: 200 900; font-display: block; }
+@font-face { font-family: "Source Serif 4"; src: url(schriften/source-serif-4.woff2) format("woff2"); font-weight: 200 900; font-display: block; }
+@font-face { font-family: "Lean Mono Auszug"; src: url(schriften/lean-mono.woff2) format("woff2"); font-weight: 400; font-display: optional; }
+@font-face { font-family: "Lean Mono Auszug"; src: url(schriften/lean-mono-fett.woff2) format("woff2"); font-weight: 700; font-display: optional; }
+@font-face { font-family: "Source Serif 4"; src: url(schriften/source-serif-4-kursiv.woff2) format("woff2"); font-weight: 200 900; font-style: italic; font-display: optional; }
 
 /* Farben, je hell und dunkel. Grün, Rot und Ocker sind den Antworten vorbehalten (ja, nein, offen); der Akzent ist deshalb
    Tintenblau. Ohne Wahl gilt das System; die Wahl im Kopf (web/src/scripts/grund.ts) setzt data-theme über modus.js. */
@@ -46,8 +48,8 @@ header { position: sticky; top: 0; z-index: 20; display: flex; align-items: cent
   padding: 0 1.25rem; background: var(--bg); border-bottom: 1px solid var(--rule); font-family: var(--sans); }
 header .brand { display: flex; align-items: center; gap: .6rem; color: var(--fg); font-weight: 650; font-size: 1.05rem;
   line-height: 1.15; text-decoration: none; }
-/* ⊢ § „beweisbar: Gesetz“; als Maske, damit das Zeichen der Akzentfarbe folgt */
-header .brand::before, .zeichen { content: ""; flex: none; width: 2.15rem; height: 1.82rem; background: var(--accent); mask: url(logo.svg) center / contain no-repeat; }
+/* ⊢ § „beweisbar: Gesetz“; als Maske, damit das Zeichen der Akzentfarbe folgt; eingebettet (wie logo.svg), damit es nicht später erscheint */
+header .brand::before, .zeichen { content: ""; flex: none; width: 2.15rem; height: 1.82rem; background: var(--accent); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 72 458 388'%3E%3Cpath d='M85.5 140.5v250M85.5 265.5h154' fill='none' stroke='%232b3a8c' stroke-width='53' stroke-linecap='round'/%3E%3Cpath d='M385.12 92c-0.38 -0 -1.75 -0 -2.88 0.12c-48.88 2.88 -79.62 36.62 -72.38 79.38c1.88 11.25 7.5 22 16.38 31.5c2.75 2.88 2.62 3.38 -1 6c-21.38 15.12 -30.88 38.75 -25.88 63.62c4.5 22.5 19.12 38.25 49 53.25c3.62 1.88 5.62 2.75 11.62 5.5c1.62 0.88 4.88 2.38 7.12 3.38c2.25 1.12 5 2.5 6.12 2.88c1.12 0.5 3.88 1.88 6.25 3c2.25 1.12 5.62 2.75 7.25 3.5c22.12 10.5 29 16.38 31.12 26.38c3.62 17.12 -13.5 29.88 -35.62 26.62c-12.38 -1.75 -20.88 -8.5 -25.75 -20.25c-1.88 -4.88 -2.38 -5.75 -3.62 -7.5c-7.5 -10.62 -26 -12 -36 -2.75c-10.75 10.12 -10 26.12 2.25 43.5c24.75 35.38 92 41.5 127.88 11.75c28.12 -23.25 30.38 -65.25 5.12 -92.25c-2.75 -2.88 -2.62 -3.38 1.12 -6c21.25 -15.12 30.75 -38.75 25.75 -63.62c-4.5 -22.5 -19.12 -38.25 -49 -53.25c-3.62 -1.88 -5.62 -2.75 -11.5 -5.5c-1.75 -0.88 -5 -2.38 -7.25 -3.38c-2.25 -1.12 -5 -2.5 -6.12 -2.88c-1.12 -0.5 -3.88 -1.88 -6.12 -3c-2.38 -1.12 -5.75 -2.75 -7.38 -3.5c-22.12 -10.5 -29 -16.38 -31.12 -26.5c-3.62 -17 13.5 -29.75 35.62 -26.5c12.38 1.75 20.88 8.5 25.75 20.25c1.88 4.88 2.38 5.75 3.62 7.5c8.12 11.5 28 12 37.75 0.88c8 -9.12 7.75 -21.38 -0.62 -36.38c-11.25 -20.12 -34.38 -33.12 -63.25 -35.62c-2.12 -0.12 -12.62 -0.25 -14.25 -0.12zm-21.25 136.75c0.5 0.12 2.38 1 4 1.75c1.62 0.88 5.5 2.62 8.5 4c38.88 17.88 46.38 22.38 52.12 30.75c8 12 3.75 29.12 -9.38 37.88c-2.5 1.62 -3 1.62 -8.62 -1c-1.62 -0.88 -5.5 -2.62 -8.5 -4c-38.88 -17.88 -46.38 -22.38 -52.12 -30.75c-8 -12 -3.88 -28.88 9.25 -37.88c1.88 -1.12 3 -1.38 4.75 -0.75z' fill='%232b3a8c'/%3E%3C/svg%3E") center / contain no-repeat; }
 .suche { position: relative; margin-left: auto; order: 2; }
 .suche input { width: 13rem; padding: .35rem .7rem; font: .95rem var(--sans); color: var(--fg); background: var(--code-bg);
   border: 1px solid transparent; border-radius: 4px; }
@@ -74,6 +76,9 @@ header .brand::before, .zeichen { content: ""; flex: none; width: 2.15rem; heigh
 .modus button:hover { background: var(--code-bg); color: var(--accent); }
 .modus button[aria-pressed=true] { font-weight: 650; color: var(--accent); }
 .modus button[aria-pressed=true]::after { content: "✓"; }
+:root:not([data-theme=dark]) .modus .mond, [data-theme=dark] .modus .sonne { display: none; }
+/* Ohne JavaScript (modus.js setzt `js`) gibt es weder Suche noch Farbwahl noch Reiter */
+html:not(.js) :is(.suche, .modus, .reiter) { display: none; }
 .menue-knopf { order: 4; padding: .35rem .8rem; font: 600 .95rem var(--sans); color: var(--accent); background: none;
   border: 1px solid var(--accent); border-radius: 4px; }
 
@@ -116,7 +121,7 @@ header .brand::before, .zeichen { content: ""; flex: none; width: 2.15rem; heigh
 }
 /* Auf schmalen Geräten bleibt neben Suche und Menü das Logo als Link zur Startseite. */
 @media (max-width: 28rem) {
-  header:has(.suche) .brand { font-size: 0; gap: 0; }
+  html.js header .brand { font-size: 0; gap: 0; }
   .suche input { width: min(7.5rem, 38vw); }
   .suche ul { position: fixed; top: var(--kopf); right: 1rem; }
 }
@@ -261,6 +266,7 @@ details > summary { cursor: pointer; }
 .toc li { margin: .45rem 0; }
 .toc a { color: var(--muted); text-decoration: none; }
 .toc a:hover { color: var(--accent); text-decoration: underline; }
+@media (max-width: 79.99rem) { html.js:not(.bereit) details.toc > :not(summary) { display: none; } }  /* grund.ts klappt es gleich zu */
 @media (min-width: 80rem) {
   body:has(details.toc) main { max-width: 67rem; padding-right: 17.25rem; }
   body:has(details.toc) footer { max-width: 67rem; }
@@ -314,6 +320,7 @@ details > summary { cursor: pointer; }
 .startzeile button { flex: none; padding: .45rem .8rem; font: 600 .9rem var(--sans); color: var(--bg); background: var(--accent);
   border: 0; border-radius: 4px; cursor: pointer; }
 .startzeile button:hover { text-decoration: underline; }
+html.js .startzeile button[hidden] { display: block; visibility: hidden; }  /* Platz, bis grund.ts den Knopf zeigt */
 .agent-fuss { color: var(--muted); }
 .agent details { margin-top: .5rem; color: var(--muted); }
 .agent summary { cursor: pointer; color: var(--accent); }
@@ -326,8 +333,11 @@ details > summary { cursor: pointer; }
 .abstimmung { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2.5rem; margin: 0; padding: 1.8rem;
   background: var(--code-bg); border-radius: 8px; }
 .abstimmung[hidden] { display: none; }
+/* Bis beispiele.ts bereit ist: nur das erste Beispiel oder das aus der Adresse, damit nicht erst alle vier dastehen */
+html.js #beispiele:not(.bereit, :has(> .abstimmung:target)) > .abstimmung ~ .abstimmung,
+html.js #beispiele:not(.bereit):has(> .abstimmung:target) > .abstimmung:not(:target) { display: none; }
 .abstimmung + .abstimmung { margin-top: 1.5rem; }
-.reiter ~ .abstimmung { margin-top: 0; scroll-margin-top: 3.4rem; border-top-left-radius: 0; }
+html.js .reiter ~ .abstimmung { margin-top: 0; scroll-margin-top: 3.4rem; border-top-left-radius: 0; }
 .abstimmung h2 { margin: 0 0 .7rem; font-size: 1.2rem; }
 .abstimmung blockquote { margin: 0 0 1rem; font-style: italic; }
 .abstimmung cite { display: block; margin-top: .2rem; font: .95rem var(--sans); color: var(--muted); }
@@ -349,6 +359,9 @@ details > summary { cursor: pointer; }
 [data-ergebnis=nein] .beispiel { border-color: var(--nein); } [data-ergebnis=offen] .beispiel { border-color: var(--offen); }
 .beispiel .j { color: var(--ja); } .beispiel .n { color: var(--nein); }
 .sitze svg { display: block; width: 100%; max-width: 25rem; margin: 0 auto; }
+.sitze:empty, .bogen:empty { width: 100%; max-width: 25rem; margin-inline: auto; aspect-ratio: 260 / 136; }  /* Platz, bis der Rechner zeichnet */
+.bogen:empty { aspect-ratio: 224 / 110; }
+.haus:empty { min-height: calc(17.2rem + 52px); }
 .sitze circle { fill: var(--rule); transition: fill .15s; }
 .sitze circle.ja { fill: var(--ja); }
 .sitze circle.nein { fill: var(--nein); }
@@ -695,6 +708,9 @@ table.gesetze small { color: var(--muted); }
 
 /* Sortierbare Tabellen (web/src/scripts/tabelle.ts, `table.sortierbar`): Spaltenkopf als Knopf, Trichter öffnet das Filterfeld */
 table.sortierbar thead th { white-space: nowrap; }
+/* Platz für Pfeil und Trichter, bis tabelle.ts sie einsetzt; sonst ändern sich danach die Spaltenbreiten */
+html.js table.sortierbar thead th:not(:has(.ordnen))::after { content: ""; display: inline-block; width: 1em; height: 1.6rem; margin-left: .2rem; vertical-align: middle; }
+html.js table.sortierbar thead th[data-filter]:not(:has(.ordnen))::after { width: calc(1em + 1.75rem); }
 .sortierbar .ordnen { padding: 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 .sortierbar .ordnen:hover { color: var(--accent); }
 .sortierbar .ordnen::after { content: "↕"; display: inline-block; width: 1em; margin-left: .2rem; text-align: center; color: var(--muted); opacity: .55; font-weight: 400; }
@@ -863,7 +879,9 @@ table.vertraege-thema td:first-child { min-width: 6rem; }
 
 /* Ein Suchfeld für alle Tabellen einer Seite (web/src/scripts/tabellensuche.ts) */
 .tabellensuche { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: flex-end; margin: 1.2rem 0; }
-.tabellensuche:empty { display: none; }
+html:not(.js) .tabellensuche:empty { display: none; }
+.tabellensuche:empty { min-height: 4.85rem; }  /* Platz, bis tabellensuche.ts das Feld einsetzt */
+@media (max-width: 30rem) { .tabellensuche[data-dauer]:empty { min-height: 9.7rem; } }
 .tabellensuche label { display: flex; flex-direction: column; gap: .2rem; font-size: .9rem; color: var(--muted); }
 .tabellensuche label:first-child { flex: 1 1 16rem; }
 .tabellensuche input, .tabellensuche select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--rule);

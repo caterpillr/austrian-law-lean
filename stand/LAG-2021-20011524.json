@@ -462,7 +462,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/LAG/Arbeitszeit.lean"
+        "AustrianLawLean/LAG/Arbeitszeit.lean",
+        "AustrianLawLean/LAG/Uebergang.lean"
       ],
       "notiz": "Vollziehung: Bund und Land (Nr 2: soweit sie dem Land zukommt, die Landesregierung); zitiert für die Rechtsnatur"
     },
@@ -480,7 +481,8 @@
         "AustrianLawLean/LAG/Arbeitszeit.lean",
         "AustrianLawLean/LAG/Kollektivvertrag.lean",
         "AustrianLawLean/LAG/KollektivvertragWirkung.lean",
-        "AustrianLawLean/LAG/Kuendigung.lean"
+        "AustrianLawLean/LAG/Kuendigung.lean",
+        "AustrianLawLean/LAG/Uebergang.lean"
       ],
       "notiz": "Abs 3 (Aufhebung der Landarbeitsordnungen mit 30.6.2021, Rechtsnatur), Abs 22 (§ 107 Abs 2 und 4 rückwirkend ab 1.7.2025, Übergangsrecht), Abs 23 (§ 95 Abs 1 Z 4 lit a und Abs 5 ab 1.1.2028)"
     },
@@ -4917,6 +4919,786 @@
       "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/LAG/Betriebsratsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "370",
+      "dokumentnummer": "NOR40232989",
+      "hash": "sha256:eef49e94b0a4b502daacab484fa18b4afb0af8ff4115e44cbd0534870a73864a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceGeltung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "371",
+      "dokumentnummer": "NOR40232990",
+      "hash": "sha256:84e2c97ea2e28632ccefbdfa39a445c81f41430064b5cf9dd12923d73dfc1b29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceGeltung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "372",
+      "dokumentnummer": "NOR40232991",
+      "hash": "sha256:581520701e303dd7b9494184cc7828cb511aa5fee7e5b21783a76c32615fef87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceGeltung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "373",
+      "dokumentnummer": "NOR40232992",
+      "hash": "sha256:ae6716591fa816a2af37e0a67a231921ed905b5f8cc95ef274b2763cfa596745",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceGeltung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "374",
+      "dokumentnummer": "NOR40232993",
+      "hash": "sha256:a1cc68063a7395111e251b1533a2f564dae26f9740bfca673546029e78608aa9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceGeltung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "375",
+      "dokumentnummer": "NOR40232994",
+      "hash": "sha256:4029c54ff4896226ebeb2f25826143c687b8f2b8c304fd5daa02ac2c052940f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceGeltung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "376",
+      "dokumentnummer": "NOR40232995",
+      "hash": "sha256:5800f739f345d713e90b98b8c891782c899870bcddcd88e653594e49a881e771",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceGeltung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "377",
+      "dokumentnummer": "NOR40232996",
+      "hash": "sha256:26406cf55cd099fb55b4ba3c50b860187c3e4de6051c406c72c7df068bb5f238",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceGeltung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "378",
+      "dokumentnummer": "NOR40232997",
+      "hash": "sha256:b13a0e789375a33667903cd397e518f234d166e3a58203c9a6b328d957b7b8f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceGeltung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "379",
+      "dokumentnummer": "NOR40232998",
+      "hash": "sha256:65d786a4ef97c51139679e3bcf626148fe0195b37a08c9b74513cb41c730c376",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceGeltung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "380",
+      "dokumentnummer": "NOR40232999",
+      "hash": "sha256:2dc6e09d8e48d7cda0d887092f4a8cbe3cd7f3e69f65174d8e4d9398032937ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceGeltung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "381",
+      "dokumentnummer": "NOR40233000",
+      "hash": "sha256:0c510e92f00ab09d7da1829e4bd1c91b7d2d769f5bfe48388b9c94d5706d5516",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceGeltung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "382",
+      "dokumentnummer": "NOR40233001",
+      "hash": "sha256:e040e50a053f474329efcb9a0b1ab44518d92158cb68ecc6a4c6960cf731168f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceVerhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "383",
+      "dokumentnummer": "NOR40233002",
+      "hash": "sha256:2317bea631e37c05aee820624edd99730f624855436bc361700c7e19048658df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceVerhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "384",
+      "dokumentnummer": "NOR40233003",
+      "hash": "sha256:d899f078451c67639243e6f1a5e5867d22b8b6fdbd23e6dc674bd6a699ca4564",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceVerhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "385",
+      "dokumentnummer": "NOR40233004",
+      "hash": "sha256:df9e1126fa2371e4efca914d1dc98110d25d8311d08917580a4d1737fc95d076",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceVerhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "386",
+      "dokumentnummer": "NOR40233005",
+      "hash": "sha256:a0096f93b4308c98083d3932833171487c0fe3cf415b6cf0c6a9727a2651a851",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceVerhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "387",
+      "dokumentnummer": "NOR40233006",
+      "hash": "sha256:394eccad5e9facfed50106d41aff257e7ba05d69d39f476b4973bdb02f71cfa7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceVerhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "388",
+      "dokumentnummer": "NOR40233007",
+      "hash": "sha256:bb917dfd836a6cfc5153e589c3add230f7901bc77bb0782f3a569d60788a0bc3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceVerhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "389",
+      "dokumentnummer": "NOR40233008",
+      "hash": "sha256:1a6805a7c1f67f2fbfe9d07ce400aee38637c40d1325846f7f426359052c6e41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceVerhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "390",
+      "dokumentnummer": "NOR40233009",
+      "hash": "sha256:d4d7a8e3ad8a4050a91992fe0c431860aae02d555e33c821150c8c32bbb0d6bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceVerhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "391",
+      "dokumentnummer": "NOR40233010",
+      "hash": "sha256:a2b397e28d218a975b8af40d5e4f8237b0dc6da199613b9038fe9d60b7653fb9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceVerhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "392",
+      "dokumentnummer": "NOR40233011",
+      "hash": "sha256:08c232ba16744d2ff0687a16cecd092697826eae4fb67a60bd9b3a4ccb009af6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceVerhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "393",
+      "dokumentnummer": "NOR40233012",
+      "hash": "sha256:1c25ead99e1267a68668dc137793d7542418ce41e3335d88ac2f7ff7e78e1816",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceVerhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "394",
+      "dokumentnummer": "NOR40233013",
+      "hash": "sha256:830bd76fb35832c3a3d1387a98a45100fcf8bc3782286aae9aed737641bb9985",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceBetriebsrat.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "395",
+      "dokumentnummer": "NOR40233014",
+      "hash": "sha256:725f0cd12fb0790c28537b902250acd441dfdc4eca68ee78a0606a620f1470b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceBetriebsrat.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "396",
+      "dokumentnummer": "NOR40233015",
+      "hash": "sha256:7f9f7aa45ffc52ad956f9c6e89a690488e832c6c6b4f42206f8b80c69a57d4c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceBetriebsrat.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "397",
+      "dokumentnummer": "NOR40233016",
+      "hash": "sha256:cd482cad13df973aee57966ba0d9bc88323e164b3c3792c3cb4e129ae417ecfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceBetriebsrat.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "398",
+      "dokumentnummer": "NOR40233017",
+      "hash": "sha256:8db34d9e721c263b2e7853e4a359e2bf920954d040c68bb59d6e8394ffb474f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceBetriebsrat.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "399",
+      "dokumentnummer": "NOR40233018",
+      "hash": "sha256:3d9eb215ff7bb3fab8df218b6eb2a5475101f0373beb9ed9cae9c346da6b8f71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceBetriebsrat.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "400",
+      "dokumentnummer": "NOR40233019",
+      "hash": "sha256:69a723c892dd933951340acbdce43882560636d072082ece9f54970876276d8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceBetriebsrat.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "401",
+      "dokumentnummer": "NOR40233020",
+      "hash": "sha256:d8d4f95bd924533960106cee4398e7aeff73857098df24f025b79b8110324c05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceBetriebsrat.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "402",
+      "dokumentnummer": "NOR40233021",
+      "hash": "sha256:c820be5b7761f2f509b7c052155bcea681615f0e9cdb000427b69545f294a939",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceBetriebsrat.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "403",
+      "dokumentnummer": "NOR40233022",
+      "hash": "sha256:4f5d499375434a9072e01725c91f1d262433614ebab4b89325201e360c759f47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceBetriebsrat.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "404",
+      "dokumentnummer": "NOR40233023",
+      "hash": "sha256:88beeaa06fcf3ec0b27b04cc0f75a1b17c614958c9f2a9bfe6be79b3e9909f6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceBetriebsrat.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "405",
+      "dokumentnummer": "NOR40233024",
+      "hash": "sha256:de47af4e3d0f2f9075f1c81080215e98c210da5400713a723b33b3b14782e720",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceBetriebsrat.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "406",
+      "dokumentnummer": "NOR40233025",
+      "hash": "sha256:d2b9b48b882e4907edd1932e9b084eecd0e7e6f65e3ed65cf4f4ea1ef8fa3e87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceMitbestimmung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "407",
+      "dokumentnummer": "NOR40233026",
+      "hash": "sha256:5c3a81fea14f33c5f15a962bf466e8fe6232535d9809e00d697cf5a60b944a82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceMitbestimmung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "408",
+      "dokumentnummer": "NOR40233027",
+      "hash": "sha256:1a429ad7e0ed2b90ed7c3508c75dfd28cc9c92d8d645481efb1f9618141902b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceMitbestimmung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "409",
+      "dokumentnummer": "NOR40233028",
+      "hash": "sha256:2dbdb9e5870b9e9cd3b1609fb1fd81d91fdd81c98f8c1b7819b53301750859e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceMitbestimmung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "410",
+      "dokumentnummer": "NOR40233029",
+      "hash": "sha256:baf7b2cb36db6fee5e270c0e606e9d8549066e671803e287e1abeb05b27709cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceMitbestimmung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "411",
+      "dokumentnummer": "NOR40233030",
+      "hash": "sha256:0b2c49a0f3149a19f6727fe3360743b8f9033ddc1536b0a5de2eec02567226b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceMitbestimmung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "412",
+      "dokumentnummer": "NOR40233031",
+      "hash": "sha256:a37971902c87c12d7a799aa6bc236196bde3dfa69b1cd88027870ca619345288",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceMitbestimmung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "413",
+      "dokumentnummer": "NOR40233032",
+      "hash": "sha256:bc8cbf5490ca1983257d540c52a09a882f33aa1c4fa7bf2189ac2ac8be84af93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceMitbestimmung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "414",
+      "dokumentnummer": "NOR40233033",
+      "hash": "sha256:138294f42ea35628df0768461006be6bfe4b7e6cacffacc8cbc7436266463796",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/SceMitbestimmung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "415",
+      "dokumentnummer": "NOR40233034",
+      "hash": "sha256:c576ad808d520c25eb147a9b43254f63911443e31245b7a7e2ce577fed6222ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitgeberzusammenschluss.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "416",
+      "dokumentnummer": "NOR40233035",
+      "hash": "sha256:e04425989bb2ff9427cefd214f55b9f852bba3387c1682e234d2742d05829314",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitgeberzusammenschluss.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "417",
+      "dokumentnummer": "NOR40233036",
+      "hash": "sha256:8a41e38ed970dfc81c00bce90126e27c9c8c31ea71fa0275406bf268299855f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitgeberzusammenschluss.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "418",
+      "dokumentnummer": "NOR40233037",
+      "hash": "sha256:c8831abdf3423a07ea3c810f47deda2194613efe8b1159b4cd574509147944aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitgeberzusammenschluss.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "419",
+      "dokumentnummer": "NOR40233038",
+      "hash": "sha256:e771aa0d8642e8dd0175ecedc3b5a0ebc3d4fe6817335075c0fec5b9d701a82b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitgeberzusammenschluss.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "420",
+      "dokumentnummer": "NOR40233039",
+      "hash": "sha256:e21fb6a12da760c4bb63acd9f85eb011552dfd655562ea04bd9ec9a6ce0e8488",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitgeberzusammenschluss.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "421",
+      "dokumentnummer": "NOR40233040",
+      "hash": "sha256:5c6bdfaa3eab3e1a1aec0b55948f319e0ae27119dac3bee505e0f96e408324d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Behoerden.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "422",
+      "dokumentnummer": "NOR40233041",
+      "hash": "sha256:6fbbc2830f65da9324abdda6943be72df2dbd39b94d94ac3cc827c64205e957d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Behoerden.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "423",
+      "dokumentnummer": "NOR40233042",
+      "hash": "sha256:ea662df844b4f1d2133f708a637e196b2904924266928ec77515a560e8bfe3dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Behoerden.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "424",
+      "dokumentnummer": "NOR40233043",
+      "hash": "sha256:28e751f4d08be4dd43507dd69e844c688eb44846c12eb20e5c502cd80b97ded3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Behoerden.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "425",
+      "dokumentnummer": "NOR40233044",
+      "hash": "sha256:50b60792f9cad861d2324ff6d0b9dd75df3817fb4e2dc20730299ba0efeeedf8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Behoerden.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "426",
+      "dokumentnummer": "NOR40233045",
+      "hash": "sha256:02c399b5269a432e9c927c4cda4fb1864fb03c2c1bc48c0358b15442379403a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Behoerden.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "427",
+      "dokumentnummer": "NOR40233046",
+      "hash": "sha256:a039ae2fc5a857c9efd62cf801e04c544ee2a98a363f6874541caa1abb5f7252",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Behoerden.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "428",
+      "dokumentnummer": "NOR40261128",
+      "hash": "sha256:fda85e4710f6d1851075ace75121172688d7605011a03557f915a542f4413443",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "431",
+      "dokumentnummer": "NOR40233050",
+      "hash": "sha256:3ab6d3a16c7a26914262d44f0a8f100fc395ebc3a2a3fa8374b4b9e2b9d5b80f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Uebergang.lean"
       ]
     }
   ],

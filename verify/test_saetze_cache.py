@@ -115,6 +115,23 @@ class TestNorZuNor(unittest.TestCase):
         self.assertEqual(saetze.norm_zu_nor("NOR7")["dokumentnummer"], "NOR2")        # erster Treffer
         self.assertIsNone(saetze.norm_zu_nor("NOR7", historisch=False))
 
+    def test_landesdokument_nie_aus_der_bundesfassung(self) -> None:
+        self.assertTrue(saetze.landesdokument("LNO40000001"))
+        self.assertFalse(saetze.landesdokument("NOR40000001"))
+        self.assertFalse(saetze.landesdokument(None))
+        block = [("p1", "<p>(1) Text des Bundesgesetzes.</p>")]
+        for nor, erwartet in (("LSB40000001", False), ("NOR40000001", True)):
+            saetze._STAND = {"normen": [{"dokumentnummer": nor, "gesetzesnummer": "99999999", "art": "§", "nummer": "1", "kurz": "X"}]}
+            with unittest.mock.patch.object(saetze, "gf_bloecke", return_value=block), \
+                    unittest.mock.patch.object(saetze, "_gf", return_value=Path("GF.html")), \
+                    unittest.mock.patch.object(saetze, "_suche", return_value=None):
+                self.assertEqual(saetze.rohtext(nor) is not None, erwartet)
+                if erwartet:
+                    self.assertTrue(saetze.stellen_zu("99999999", "p1")[0])
+                else:
+                    with self.assertRaises(saetze.TextFehlt):
+                        saetze.stellen_zu("99999999", "p1")
+
 
 if __name__ == "__main__":
     unittest.main()
