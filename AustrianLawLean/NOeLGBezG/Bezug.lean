@@ -29,8 +29,9 @@ in der Fassung des LGBl. Nr. 36/2023 gelten seit 1. Jänner 2024 (§ 26 Abs 6), 
 Funktionsausübungen, die ab diesem Tag wirksam werden. Für frühere Stichtage geben `bezugCentStichtag`,
 `nachVerhinderung`, `karenzBezugCent` und `fortzahlungMonateStichtag` `none`. Für Bürgermeister, die unter §§ 22 bis 24
 des NÖ Gemeinde-Bezügegesetzes (Gesetzesnummer 20000131) fallen, gelten Sonderregeln: mit zehn Jahren Amtszeit bis
-30. Juni 1998 dieses Gesetz ohne seinen § 22 (dort § 22 Abs 3 Z 1), nach einer Option die Regeln des älteren Gesetzes
-(dort § 24 Abs 1 bis 8). Wer welche Regel hat, prüfen die Funktionen dieses Moduls nicht.
+30. Juni 1998 dieses Gesetz ohne seinen § 22 (dort § 22 Abs 3 Z 1), nach einer Option für Ruhe- und Versorgungsbezüge
+die Regeln des älteren Gesetzes (dort § 22 Abs 3 Z 2 mit § 24 Abs 1 bis 8); die Bezüge nach diesem Gesetz sind dann nach § 24
+Abs 8 allenfalls verringert. Wer welche Regel hat, prüfen die Funktionen dieses Moduls nicht.
 
 ## Annahmen
 
@@ -54,7 +55,7 @@ des NÖ Gemeinde-Bezügegesetzes (Gesetzesnummer 20000131) fallen, gelten Sonder
 * Der Bürgermeisterbezug sinkt mit der Einwohnerzahl nie (`bezugProzent_monoton`): eine größere Gemeinde hat nie einen kleineren Prozentsatz.
 * Die Sonderzahlung ist bei ungeraden Monatsbeträgen ohne Rundungsregel nicht bestimmt (`sonderzahlung_drei_ungerade`).
 * Die Bezugsfortzahlung ist eine Höchstdauer: drei Monate, je volles Jahr ein Monat mehr, höchstens sechs (§ 17 Abs 3, `fortzahlungMonate_grenzen`). Eine Untergrenze nennt der Text nicht.
-* Während einer Karenzzeit wird nicht auf 80, sondern auf 50 v.H. gekürzt (§ 19 Abs 4b, `karenzBezugCent`).
+* Während einer Karenzzeit wird nicht auf 80, sondern auf 50 v.H. oder weniger gekürzt (§ 19 Abs 4b, `karenzBezugCent`).
 
 ## Rechtsprechung
 
@@ -79,6 +80,8 @@ des NÖ Gemeinde-Bezügegesetzes (Gesetzesnummer 20000131) fallen, gelten Sonder
   Höhe (Beginn und Ende der Karenzzeit).
 * § 6 Abs 5 (Anrechnung früherer gleichartiger Leistungen auf den gesamten Anspruch), § 6 Abs 6.
 * § 16 (Kommissionsgebühr), § 17 Abs 1 (Vorrang des höchsten Bezuges).
+* § 22 Abs 2 mit § 13 Abs 2 Z 1 (freiwillige Pensionsvorsorge): Nach einer solchen Erklärung verringern sich Bezüge und
+  Sonderzahlungen auf zehn Elftel. Alle Beträge dieses Moduls gelten ohne diese Erklärung.
 -/
 
 -- Modultabelle: § 15 Abs 1 und 2, § 19 Abs 4 und 4b, § 17 Abs 2 und 3, § 6 NÖ LBG 1997 | `bezugProzent_monoton`, `sonderzahlung_drei_ungerade`, `fortzahlungMonate_grenzen`
@@ -127,7 +130,8 @@ example : bezugProzent 1000 = 36 ∧ bezugProzent 1001 = 42 ∧ bezugProzent 250
     bezugProzent 20000 = 76 ∧ bezugProzent 20001 = 91 := by
   decide
 
-/-- Bezug des Bürgermeisters in Cent bei dem Ausgangsbetrag `ausgangCent` (§ 15 Abs 1 mit § 2). -/
+/-- Bezug des Bürgermeisters in Cent bei dem Ausgangsbetrag `ausgangCent` (§ 15 Abs 1 mit § 2), ohne Erklärung nach § 22
+    Abs 2 (sonst zehn Elftel, nicht gerechnet). -/
 def bezugCent (ausgangCent einwohner : Nat) : Geld :=
   anteil ausgangCent (bezugProzent einwohner * 100)
 
@@ -199,7 +203,8 @@ example : karenzBezugCent 2027 100000 none = some (.cent 50000) ∧ karenzBezugC
   decide
 
 /-- Eine Stadt mit eigenem Statut setzt den Bezug des Bürgermeisters nach § 14 Abs 1 zwischen 65 und 140 v.H. fest.
-    Innerhalb dieser Spanne `ja`, sonst `nein`. Die Höhe innerhalb der Spanne ist die Entscheidung des Gemeinderates. -/
+    Innerhalb dieser Spanne `ja`, sonst `nein`, für die Fassung ab 1. Jänner
+    2024 (§ 26 Abs 6); ein Stichtag wird hier nicht geprüft. Die Höhe innerhalb der Spanne ist die Entscheidung des Gemeinderates. -/
 def statutProzentFestsetzbar (prozent : Nat) : Wertung :=
   if 65 ≤ prozent ∧ prozent ≤ 140 then .ja else .nein
 
@@ -233,8 +238,9 @@ example : fortzahlungMonateStichtag 2023 2 = none ∧ fortzahlungMonateStichtag 
     abzüglich des Betrags nach § 6 Abs 1a (`abzugCent`). `grundlageCent` ist der monatliche Bezug einschließlich des
     Anteils der Sonderzahlungen („unter anteilmäßiger Berücksichtigung der Sonderzahlungen“, § 6 Abs 1); den Anteil
     rechnet der Aufrufer ein. Voraussetzungen, alle als Wertung: kein Anspruch auf Fortsetzung einer Erwerbstätigkeit (§ 6 Abs 1),
-    rechtzeitiger Antrag (siehe Rechtsprechung), kein Anspruch auf Geldleistungen aus neuer Funktion, sonstiger
-    Erwerbstätigkeit oder Pension (§ 6 Abs 2), kein Ausschluss wegen Verzichts oder unterlassenen Pensionsantrags
+    rechtzeitiger Antrag (siehe Rechtsprechung), kein Anspruch auf Geldleistungen aus einer neuen Funktion nach § 3 Abs 1 oder
+    einer vergleichbaren, aus sonstiger Erwerbstätigkeit oder Pension (§ 6 Abs 2; Bezüge aus Funktionen des 6. Abschnitts, etwa
+    als Gemeinderat, führen nach § 6 Abs 1a Satz 3 nur zum Abzug und gehören in `abzugCent`), kein Ausschluss wegen Verzichts oder unterlassenen Pensionsantrags
     (§ 6 Abs 4). Ist eine Voraussetzung `nein`, gibt es keine Fortzahlung (`nichtAnwendbar`); sonst bleibt eine offene
     Voraussetzung offen. -/
 def fortzahlung (grundlageCent abzugCent : Nat)

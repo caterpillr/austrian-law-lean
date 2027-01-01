@@ -69,6 +69,7 @@ Lebensmonat später vollenden, nennt der Text keinen anderen Lebensmonat; es gil
   Wiedergenesung; Abs 2, 3): Fristen und Voraussetzungen, Eingaben des Aufrufers.
 * § 15 Abs 3 (Ausscheiden wegen Unfähigkeit, eigene Kürzung um 0,35 v.H. je Monat, höchstens 72 Dreihundertzwanzigstel): nicht gerechnet.
 * § 16 (Neuwahl), § 18 (Ermessen: außerordentliche Entschädigung), § 17 Abs 1, 2, 4 bis 5 (Antrag, Anfall, Partnerschaft).
+* § 19 (sinngemäße Anwendung von Bestimmungen des Pensionsgesetzes 1965 auf die laufenden Entschädigungen).
 * § 20 bis § 33 (Gemeindeverband für die Entschädigungen ausgeschiedener Bürgermeister): Organe und Verfahren. § 6 Abs 2 (Abführung)
   und § 29 Abs 2 nur der Betrag.
 * Art. 2 Übergangsrecht (LGBl. Nr. 89/1992, Abs 3): Übergangsrecht für Fälle vor 1984 und 1989; nicht modelliert.
@@ -164,7 +165,9 @@ example : witwenBezugCent 2027 100000 = some (.cent 60000) ∧ halbwaisenBezugCe
 def beitragBuergermeisterCent (summeCent : Nat) : Geld :=
   anteil summeCent 1000
 
-/-- § 29 Abs 1: Beitrag der verbandsangehörigen Gemeinde von 25 v.H. desselben Betrages. -/
+/-- § 29 Abs 1: Beitrag der verbandsangehörigen Gemeinde von 25 v.H. des Amtsbezuges und der Sonderzahlungen. Ein Ruhen des
+    Amtsbezuges bleibt außer Betracht (§ 29 Abs 1 Satz 2): `summeCent` ist der gebührende Betrag ohne Rücksicht darauf, er kann
+    also von der Grundlage des § 6 Abs 1 abweichen. -/
 def beitragGemeindeCent (summeCent : Nat) : Geld :=
   anteil summeCent 2500
 

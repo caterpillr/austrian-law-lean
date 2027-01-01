@@ -45,7 +45,9 @@ Bestimmungen der §§ 10 bis 12 sinngemäß.“
 
 Gerechnet wird der Wortlaut des Gesamttextes 2027. Ältere Fassungen, und ob die Tabelle des § 10 Abs 1a seit einer früheren
 Novelle unverändert ist, sind nicht geprüft; Stichtage vor 2015 geben `none` (`beitragSatzStichtag`, `pensionsBeitrag`).
-§ 11 in der Fassung der 8. Novelle gilt seit 1. Jänner 2011 (§ 26 Abs 4); davor gibt `anrechnungsbetrag` `none`.
+§ 11 in der Fassung der 8. Novelle gilt seit 1. Jänner 2011 (§ 26 Abs 4); davor gibt `anrechnungsbetrag` `none`. Das heißt nicht,
+dass für frühere Monate nichts geschuldet wäre: § 26 Abs 4 Satz 2 verlangt auch für jeden bis 31. Dezember 2010 zurückgelegten
+Monat einen Anrechnungsbetrag (bis 30. Juni 2012, mit Höchstfrist); nicht gerechnet.
 
 ## Befunde
 
@@ -72,6 +74,8 @@ Novelle unverändert ist, sind nicht geprüft; Stichtage vor 2015 geben `none` (
 * § 11 Abs 1 (Anrechnungsbetrag an den Pensionsversicherungsträger, Zuständigkeit), Abs 2 (Pensionsversicherungsanstalt der
   Angestellten, wenn keine andere Pflichtversicherung besteht), Abs 4 (Nachberechnung 2008): Zuständigkeiten und Überweisung,
   kein Betrag.
+* § 22 Abs 2 mit § 13 Abs 2 (freiwillige Pensionsvorsorge des Bürgermeisters; danach Bezüge auf zehn Elftel) und § 26 Abs 4
+  Satz 2 (Anrechnungsbetrag für Monate bis 31. Dezember 2010).
 * § 12 (Anrechnung der Monate als Beitragsmonate): kein Betrag.
 * § 13 (freiwillige Pensionsvorsorge, 10 v.H. und Pensionskasse) und § 24a (Pensionssicherungsbeitrag bei Ruhe- und
   Versorgungsbezügen aus Leistungszusagen): eigene Sätze, nicht in diesem Modul.

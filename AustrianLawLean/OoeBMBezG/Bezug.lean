@@ -70,6 +70,9 @@ der WV LGBl. Nr. 89/1992 früheres Recht, vor 1973 die festen Beträge des § 34
   Monat): Die Bezugszeit „auf diese Funktionsdauer fehlenden Monat“ ist nicht eindeutig; deshalb keine Rechnung (die Lesart
   bleibt offen).
 * § 2 Abs 1 (entfallen) und § 2 Abs 3 Satz 2 (Änderung der Stufe mit der Angelobung): nicht gerechnet. § 3, § 5, § 7 bis § 11 (entfallen bzw. Übergangsrecht ohne eigene Rechnung).
+* § 4 Abs 2 Satz 2 und 3: Für Bürgermeister mit Antragsbezug gilt § 7 mit zwölf statt drei Monaten, und für die laufende
+  Entschädigung sind § 8 und § 9 Abs 1 des Pensionsgesetzes 1965 sinngemäß anzuwenden. `funktionsdauerReicht` und
+  `laufendeProzent` prüfen das nicht.
 * § 12 Abs 4 (Anweisung an die Verlassenschaft bei Tod) und § 12 Abs 5 (kein Verzicht auf die einmalige Entschädigung): nicht gerechnet, weil sie keine Höhe bestimmen.
 * § 34 (Übergangsrecht für ein Ausscheiden vor 1973 mit festen Eurobeträgen und Stichtagen 1975): nicht gerechnet.
 * § 13 Abs 1 Satz 2 und § 13 Abs 2 (Anrechnung früherer einmaliger Entschädigungen bei der Funktionsdauer): Eingabe der
@@ -143,7 +146,9 @@ example : amtsbezugCentStichtag 1997 12 100000 1000 = none ∧ amtsbezugCentStic
 
 /-- § 4 Abs 1: Bürgermeister einer Gemeinde mit mehr als 6.000 Einwohnern, ohne anderen Beruf mit Erwerbsabsicht, bekommen auf
     Antrag 125 v.H. des Gehaltes des Amtsleiters (höchste Dienstklasse, Gehaltsstufe 4). Ist die Gemeinde nicht größer als
-    6.000, gilt die Vorschrift nicht (`nichtAnwendbar`). Die Wertungen sind `antrag` und `keinAnderer`.
+    6.000, gilt die Vorschrift nicht (`nichtAnwendbar`). Die Wertungen sind `antrag` und `keinAnderer`; Funktionen in einer
+    Partei, einer gesetzlichen Interessenvertretung oder Berufsvereinigung und die Verwaltung eigenen Vermögens gelten nicht als
+    Beruf (§ 4 Abs 1 Satz 2).
     **Lesart:** `gehaltAmtsleiterCent` enthält die Zulagen, die 125 v.H. gelten also auch für sie. Der Wortlaut („125% des …
     Gehalts zuzüglich der entsprechenden … Zulagen“) lässt auch zu, die Zulagen unvervielfacht zuzuschlagen; der Satz
     `lesart_zulagen` zeigt den Unterschied an einem Beispiel. -/
@@ -235,7 +240,8 @@ example : laufendeCent 2027 1000000 9 = some .nichtAnwendbar ∧ laufendeCent 20
 /-- § 12 Abs 1 und 3: einmalige Entschädigung nach dem Ausscheiden, wenn die Funktion mindestens sechs Jahre ununterbrochen
     ausgeübt wurde und sich keine laufende Entschädigung ergibt (`keinLaufenderAnspruch`, Wertung). Sechs Jahre bis zu acht
     Jahren: das Vierfache des Amtsbezuges im Monat des Ausscheidens; acht Jahre und mehr: das Sechsfache. `jahre` ist die
-    ununterbrochene Funktionsdauer nach § 13 Abs 3 (`vollerJahreFunktion`). `amtsbezugCent` ist der maßgebende Amtsbezug:
+    ununterbrochene Funktionsdauer nach § 13 Abs 3 (`vollerJahreFunktion`). **Lesart:** Die Rundung des § 13 Abs 3 (ab
+    sechs Monaten ein Jahr) gilt auch für die Mindestdauer von sechs und acht Jahren; der Verweis darauf steht in § 12 Abs 3. `amtsbezugCent` ist der maßgebende Amtsbezug:
     Ein Amtsbezug nach § 4 Abs 1 zählt nach § 4 Abs 3 nur, wenn er bei Ausscheiden und insgesamt mindestens 72 Monate
     bezogen wurde, auf Antrag schon ab 36 Monaten, darunter auf Antrag um 2 v.H. je fehlendem Monat vermindert; sonst der
     Amtsbezug nach § 2 Abs 2. Das fasst § 4 Abs 3 zusammen; die Auswahl, besonders die Zählung der fehlenden Monate, trifft der Aufrufer. -/

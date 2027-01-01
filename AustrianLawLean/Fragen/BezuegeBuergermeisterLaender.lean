@@ -18,7 +18,8 @@ namespace AustrianLawLean.Fragen.BezuegeBuergermeisterLaender
 /-- **Frage (NÖ):** Sie sind Bürgermeister einer niederösterreichischen Gemeinde mit 1.000 Einwohnern. Beträgt Ihr Bezug
     36 v.H. des Ausgangsbetrags, und bekommen Sie in einer Gemeinde mit 1.001 Einwohnern 42 v.H.?
     **Antwort:** Ja. Bis 1.000 Einwohner sind es 36 v.H., von 1.001 bis 2.500 Einwohner 42 v.H. (§ 15 Abs 1 NÖ LBG 1997;
-    die Einwohnerzahl ist die des 30. November, § 15 Abs 2). -/
+    die Einwohnerzahl ist die des 30. November, § 15 Abs 2). Vorausgesetzt ist, dass keine Erklärung zur freiwilligen
+    Pensionsvorsorge abgegeben wurde (§ 22 Abs 2 mit § 13 Abs 2; sonst zehn Elftel). -/
 theorem frage_noe_bezug_stufe :
     AustrianLawLean.NOeLGBezG.Bezug.bezugProzent 1000 = 36 ∧ AustrianLawLean.NOeLGBezG.Bezug.bezugProzent 1001 = 42 := by
   decide
