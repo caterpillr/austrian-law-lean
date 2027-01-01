@@ -106,3 +106,7 @@ Alle neuen Funktionen, Fragen und Befunde gegen die §§ 160 bis 298 und die Üb
 * § 222 Abs 2 (Mitglieder des Europäischen Parlaments) ist eine weiter geltende Sonderregel und war als verbraucht bezeichnet; Begründungen zu § 292 Abs 5 und § 294 berichtigt.
 
 Mutation der drei geänderten Funktionen zu § 263: 37 gültige Mutanten, alle getötet. Nicht nachgelesen: Rechtsprechung, Materialien, die Satzung der BVAEB, Art. 3, 4, 10, 34 und 79 nur teilweise.
+
+## Gate
+
+Volles Gate am 1. Jänner 2027 auf `fd2ec1349`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
