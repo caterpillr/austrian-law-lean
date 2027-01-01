@@ -464,6 +464,7 @@ import AustrianLawLean.Alltagsfristen.BgldRPG
 import AustrianLawLean.Alltagsfristen.BgldRPGPlanung
 import AustrianLawLean.Alltagsfristen.BgldWEG
 import AustrianLawLean.Alltagsfristen.BKUVG1
+import AustrianLawLean.Alltagsfristen.BKUVG3
 import AustrianLawLean.Alltagsfristen.BStatG
 import AustrianLawLean.Alltagsfristen.BStFG
 import AustrianLawLean.Alltagsfristen.BSVG1
@@ -1408,6 +1409,7 @@ import AustrianLawLean.Betraege.BgldJagdG
 import AustrianLawLean.Betraege.BgldKAG
 import AustrianLawLean.Betraege.BgldLBetrG
 import AustrianLawLean.Betraege.BKUVG1
+import AustrianLawLean.Betraege.BKUVG3
 import AustrianLawLean.Betraege.BSVG1
 import AustrianLawLean.Betraege.BSVG2
 import AustrianLawLean.Betraege.BSVG4
@@ -1672,9 +1674,14 @@ import AustrianLawLean.BKUVG.Dienstunfall
 import AustrianLawLean.BKUVG.FreiwilligeVersicherung
 import AustrianLawLean.BKUVG.Hinterbliebenenrente
 import AustrianLawLean.BKUVG.HinterbliebenenrenteAllaussagen
+import AustrianLawLean.BKUVG.KvAnstalt
+import AustrianLawLean.BKUVG.KvBehandlung
+import AustrianLawLean.BKUVG.KvBehelfe
+import AustrianLawLean.BKUVG.KvMutterschaft
 import AustrianLawLean.BKUVG.Leistungen
 import AustrianLawLean.BKUVG.Meldungen
 import AustrianLawLean.BKUVG.Pflichtversicherung
+import AustrianLawLean.BKUVG.Sonderrecht
 import AustrianLawLean.BKUVG.Unfallbeitraege
 import AustrianLawLean.BKUVG.Versehrtenrente
 import AustrianLawLean.BKUVG.Zeitraum
@@ -2856,6 +2863,7 @@ import AustrianLawLean.Fragen.BausparkassenAufsicht
 import AustrianLawLean.Fragen.BautechnikOoe
 import AustrianLawLean.Fragen.Bautraeger
 import AustrianLawLean.Fragen.Beamtengehalt
+import AustrianLawLean.Fragen.Beamtenkrankenleistungen
 import AustrianLawLean.Fragen.Beamtenversicherung
 import AustrianLawLean.Fragen.Befunde
 import AustrianLawLean.Fragen.Beglaubigung
