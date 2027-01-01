@@ -1688,9 +1688,14 @@ import AustrianLawLean.BKUVG.Leistungsbeginn
 import AustrianLawLean.BKUVG.Meldungen
 import AustrianLawLean.BKUVG.Pflichtversicherung
 import AustrianLawLean.BKUVG.Ruhen
+import AustrianLawLean.BKUVG.Schadenersatz
 import AustrianLawLean.BKUVG.Sonderrecht
+import AustrianLawLean.BKUVG.TraegerSozialhilfe
 import AustrianLawLean.BKUVG.Unfallbeitraege
+import AustrianLawLean.BKUVG.VermoegenAufsicht
 import AustrianLawLean.BKUVG.Versehrtenrente
+import AustrianLawLean.BKUVG.VertragspartnerVerfahren
+import AustrianLawLean.BKUVG.Verwaltungskoerper
 import AustrianLawLean.BKUVG.Zeitraum
 import AustrianLawLean.BMSVG.Abfertigung
 import AustrianLawLean.BMSVG.AlteAbfertigung46

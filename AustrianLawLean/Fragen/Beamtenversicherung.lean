@@ -7,13 +7,15 @@ import AustrianLawLean.BKUVG.Kostenerstattung
 import AustrianLawLean.BKUVG.Auszahlung
 import AustrianLawLean.BKUVG.Ruhen
 import AustrianLawLean.BKUVG.Versehrtenrente
+import AustrianLawLean.BKUVG.Schadenersatz
+import AustrianLawLean.BKUVG.VertragspartnerVerfahren
 import AustrianLawLean.NVG.Beitrag
 import AustrianLawLean.NVG.Pension
 
 /-!
 # Fragen: Sozialversicherung der Beamten und der Notare
 
-Beispielfragen an die Module von AP 156 (Beamten-Kranken- und Unfallversicherungsgesetz, B-KUVG; Notarversorgungsgesetz, NVG 2020). Die Antworten gelten im Modell (siehe Dateikopf der Module); der Stand ist der 9. Dezember 2026 (die Abschnitte zu §§ 31 bis 61 B-KUVG und zu Versicherung und Weiterversicherung: 1. Jänner 2027).
+Beispielfragen an die Module von AP 156 (Beamten-Kranken- und Unfallversicherungsgesetz, B-KUVG; Notarversorgungsgesetz, NVG 2020). Die Antworten gelten im Modell (siehe Dateikopf der Module); der Stand ist der 9. Dezember 2026 (die Abschnitte zu §§ 31 bis 61 und §§ 125 bis 129 B-KUVG und zu Versicherung und Weiterversicherung: 1. Jänner 2027).
 Die Eurobeträge des NVG sind die Werte des Gesetzestextes von 2020; die jährlichen Anpassungsfaktoren stehen nicht im RIS und fehlen deshalb. Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -134,5 +136,35 @@ theorem frage_bkuvg_versehrtenrente_ausland :
     auslandRuht .versehrtenrente true false nein nein nein nein = nein ∧ auslandRuht .geld true false nein nein nein nein = ja ∧
     auslandRuht .vorlaeufigeRente true false nein nein nein nein = offen := by
   decide
+
+open BKUVG.Schadenersatz ASVG.Legalzession332 in
+/-- **Frage:** Ein fremder Autofahrer hat mich in Österreich verletzt, und die BVAEB zahlt meine Behandlung. Bleibt mir das Schmerzengeld?
+    **Antwort:** Ja, Schmerzengeld geht nicht auf die BVAEB über. Ihr Anspruch auf Ersatz der Behandlungskosten geht dagegen an die BVAEB, soweit sie leistet. Gegen den Dienstgeber gelten für Vertragsbedienstete und andere Dienstnehmer eigene Regeln. -/
+theorem frage_bkuvg_schmerzengeld :
+    uebergang125 true false .schmerzengeld 500000 200000 0 = some 0 ∧ uebergang125 true false .heilungskosten 500000 200000 0 = some 200000 := by
+  decide
+
+open BKUVG.Schadenersatz ASVG.Legalzession332 in
+/-- **Frage:** Meine Kollegin aus derselben Dienststätte hat mich in Österreich leicht fahrlässig verletzt. Muss sie der BVAEB die Kosten ersetzen?
+    **Antwort:** Nein, ohne Verkehrsmittel gibt es keinen Regress. Bei Vorsatz oder grober Fahrlässigkeit schon. Bei einem Verkehrsunfall haftet sie höchstens bis zur Haftpflichtsumme. -/
+theorem frage_bkuvg_kollegin :
+    regress125 true .leicht false 100000000 = .ausgeschlossen ∧ regress125 true .grob false 100000000 = .keineBeschraenkungNachAbs5 ∧
+    regress125 true .leicht true 100000000 = .bisVersicherungssumme 100000000 := by
+  decide
+
+open BKUVG.VertragspartnerVerfahren Grundlagen.Wertung Grundlagen.Wertung.Wertung in
+/-- **Frage:** Die BVAEB entscheidet in Österreich über meine Versehrtenrente. Muss ich einen Bescheid verlangen?
+    **Antwort:** Nein, über die Versehrtenrente ist jedenfalls ein Bescheid zu erlassen. Bei Unfallheilbehandlung kommt er nur, wenn Sie ihn bei einer Ablehnung verlangen. -/
+theorem frage_bkuvg_bescheid_versehrtenrente :
+    bescheid129 .versehrtenrente ⟨false, false, false⟩ = ja ∧ bescheid129 .unfallheilbehandlung ⟨false, true, false⟩ = nein ∧
+    bescheid129 .unfallheilbehandlung ⟨false, true, true⟩ = ja := by
+  decide
+
+open BKUVG.VertragspartnerVerfahren Grundlagen.Wertung Grundlagen.Wertung.Wertung in
+/-- **Frage:** Ich habe in Österreich am 4. Jänner 2027 einen Bescheid der BVAEB bekommen. Bis wann kann ich klagen?
+    **Antwort:** Bis 1. Februar 2027, die Klagefrist beim Arbeits- und Sozialgericht beträgt vier Wochen. Steht in der Belehrung eine längere Frist, gilt diese. -/
+theorem frage_bkuvg_klagefrist :
+    klage129 ⟨⟨2027, 1, 4⟩, by decide⟩ ⟨2027, 2, 1⟩ none = ja ∧ klage129 ⟨⟨2027, 1, 4⟩, by decide⟩ ⟨2027, 2, 2⟩ none = nein := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.Beamtenversicherung
