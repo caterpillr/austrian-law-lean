@@ -74,7 +74,7 @@ Gesucht am 31. Dezember 2026 im RIS (Norm ‚Slbg LVBG 2000‘ bei VwGH und OGH;
   (§ 9 Abs 8 LB-GG) als Eingaben; ob die neue Verwendung gleichwertig ist, ebenso.
 -/
 
--- Modultabelle: §§ 8, 9, 14a L-VBG 2000 (Aufnahme, Informationen zum Dienstverhältnis, Verwendungsänderung) | `sbgAuf_jung_ohne_schulpflicht`, `sbgAuf_unter18_nur_ausnahme`, `sbgAuf_vorlaeufig`
+-- Modultabelle: §§ 8, 9, 14a L-VBG 2000 (Aufnahme, Informationen zum Dienstverhältnis, Verwendungsänderung) | `sbgAuf_jung_ohne_schulpflicht`, `sbgAuf_unter18_nur_ausnahme`, `sbgAuf_vorlaeufig`, `sbglvbg_alter_bis_juni_2027`
 
 namespace AustrianLawLean.SbgLVBG.Aufnahme
 
@@ -124,11 +124,13 @@ inductive Aufnahme where
 def staatErfuellt (b : Bewerbung) : Bool :=
   if b.verwendungNach16 then b.staatsbuergerschaft else b.staatsbuergerschaft || b.unbeschraenkterArbeitsmarktzugang
 
-/-- § 8 Abs 1 Z 4 und Abs 4: das Mindestalter; in den niedrigen Gruppen 15 Jahre oder erfüllte Schulpflicht.
+/-- § 8 Abs 1 Z 4 und Abs 4: das Mindestalter; in den niedrigen Gruppen 15 Jahre oder erfüllte Schulpflicht. Nach dem 30. 6. 2027
+`offen`.
 @key 20000034/p8/abs1/z4
 @key 20000034/p8/abs4/satz1 -/
 def alterErfuellt (b : Bewerbung) (stichtag : Datum) : Wertung :=
-  if b.niedrigeGruppe then
+  if Datum.lt ⟨2027, 6, 30⟩ stichtag then .offen
+  else if b.niedrigeGruppe then
     if b.schulpflichtErfuellt then .ja else alterErreicht b.geburt 15 stichtag
   else alterErreicht b.geburt 18 stichtag
 
@@ -246,6 +248,13 @@ def unzulaessigNachAbs3 (a : Abberufung) (zuVertreten : Bool) (wesentlicherNacht
 
 /-! ## Sätze -/
 
+/-- Innerhalb der Fassung liegt der Stichtag nicht nach dem 30. Juni 2027. -/
+theorem sbglvbg_aufnahme_vor_juli (ab stichtag : Datum) (h : inFassung ab stichtag = true) :
+    Datum.lt ⟨2027, 6, 30⟩ stichtag = false := by
+  cases hl : Datum.lt ⟨2027, 6, 30⟩ stichtag with
+  | false => rfl
+  | true => simp [inFassung, Datum.le_eq_false_of_lt _ _ hl] at h
+
 /-- Staatsbürgerschaft: Für Verwendungen nach § 16 genügt kein Arbeitsmarktzugang, und die Aufnahme scheidet aus. -/
 theorem sbgAuf_staat (stichtag : Datum) (b : Bewerbung) (h : inFassung ⟨2020, 8, 1⟩ stichtag = true)
     (h16 : b.verwendungNach16 = true) (hs : b.staatsbuergerschaft = false) :
@@ -258,14 +267,14 @@ theorem sbgAuf_jung_ohne_schulpflicht (stichtag : Datum) (b : Bewerbung) (h : in
     (ha : alterErreicht b.geburt 15 stichtag = .nein) :
     aufnahme stichtag b = some .scheidetAus := by
   unfold aufnahme
-  simp [h, alterErfuellt, hg, hs, ha]
+  simp [h, alterErfuellt, sbglvbg_aufnahme_vor_juli _ _ h, hg, hs, ha]
 
 /-- Unter 18 (in den übrigen Gruppen) ist die Aufnahme nur mit Absehen möglich, wenn die Staatsangehörigkeit passt. -/
 theorem sbgAuf_unter18_nur_ausnahme (stichtag : Datum) (b : Bewerbung) (h : inFassung ⟨2020, 8, 1⟩ stichtag = true)
     (hst : staatErfuellt b = true) (hg : b.niedrigeGruppe = false) (ha : alterErreicht b.geburt 18 stichtag = .nein) :
     aufnahme stichtag b = some .nurBeiAusnahme := by
   unfold aufnahme
-  simp [h, hst, alterErfuellt, hg, ha]
+  simp [h, hst, alterErfuellt, sbglvbg_aufnahme_vor_juli _ _ h, hg, ha]
 
 /-- Ein 17-Jähriger in Gruppe b, ein 15-Jähriger und ein 14-Jähriger in Gruppe d, ein am 29. Februar Geborener. -/
 def muster : Bewerbung :=
@@ -351,5 +360,9 @@ example : aufnahme ⟨2027, 1, 1⟩ { muster with verwendungNach16 := true, staa
 
 example : abberufungNachAbs2 ⟨2027, 1, 1⟩ { musterAbberufung with endeVorlaeufigerHoeherer := true } = some .ja :=
   (sbgAuf_vorlaeufig _ _ (by decide) rfl (by decide)).1
+
+/-- Das Mindestalter der Aufnahme wird ab 1. Juli 2027 nicht mehr beantwortet (§ 87 Abs 34). -/
+theorem sbglvbg_alter_bis_juni_2027 :
+    alterErfuellt muster ⟨2027, 6, 30⟩ = .ja ∧ alterErfuellt muster ⟨2027, 7, 1⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.SbgLVBG.Aufnahme

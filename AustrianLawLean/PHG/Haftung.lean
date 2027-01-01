@@ -95,6 +95,9 @@ hat sie der Ministerrat am 9. Dezember 2026 beschlossen, der Nationalrat noch ni
 Produkte, die nach dem 31. März 2027 in Verkehr gebracht oder in Betrieb genommen werden; nach § 20 bleibt das Gesetz von 1988 für frühere
 Produkte anwendbar. Gelesen wurden die §§ 1 bis 2 (Anfang) und 16 bis 21 der Vorlage, nicht die Erläuterungen. Das Modell ändert das nicht.
 
+Nachtrag (1. Jänner 2027): Keine Kundmachung. Alle 156 Einträge des Bundesgesetzblatts seit 1. Dezember 2026 (RIS) sind nach
+Titeln durchgesehen; kein Produkthaftungsgesetz ist darunter. Ob der Nationalrat inzwischen beschlossen hat, ist nicht geprüft.
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu PHG § 1, § 2, § 5 und § 8.

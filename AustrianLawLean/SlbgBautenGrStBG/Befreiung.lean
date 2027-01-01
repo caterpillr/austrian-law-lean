@@ -47,11 +47,11 @@ Keine erfasst.
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit 1. Juli 1998 (§ 7 Abs 1); die Fassung im RIS ist seit diesem Tag unverändert. **Aufgehoben:** Das Gesetz
-wird mit Wirkung ab 1. Jänner 2027 aufgehoben (Gesetz vom 29. April 2026, LGBl. Nr. 69/2026, kundgemacht 16. Juli 2026, § 1).
+Das Gesetz gilt seit 1. Juli 1998 (§ 7 Abs 1); die Fassung im RIS blieb bis zur Aufhebung unverändert. **Aufgehoben:** Das Gesetz
+ist mit Wirkung ab 1. Jänner 2027 aufgehoben (Gesetz vom 29. April 2026, LGBl. Nr. 69/2026, kundgemacht 16. Juli 2026, § 1).
 Grundsteuerbefreiungen, die bis 31. Dezember 2026 gewährt wurden, bleiben unberührt (§ 2 des Aufhebungsgesetzes). Ab 2027 rechnet das
-Modell deshalb nur mit der Eingabe `gewaehrtBis2026`; eine Nachfolgeregelung ist nicht geprüft. Der Fassungsstand 2027 war im RIS nicht
-abrufbar. Ob § 5 (Entzug, Anzeige, Wiedergewährung) für die bis 2026 gewährten Befreiungen weiter gilt, sagt § 2 LGBl. Nr. 69/2026
+Modell deshalb nur mit der Eingabe `gewaehrtBis2026`; eine Nachfolgeregelung ist nicht geprüft. Im RIS steht seit 1. Jänner 2027 das
+Aufhebungsgesetz (Gesetzesnummer `20001609`, §§ 1 und 2, gelesen am 1. Jänner 2027). Ob § 5 (Entzug, Anzeige, Wiedergewährung) für die bis 2026 gewährten Befreiungen weiter gilt, sagt § 2 LGBl. Nr. 69/2026
 (*Bis zum 31. Dezember 2026 auf Grund des im § 1 genannten Gesetzes gewährte Grundsteuerbefreiungen bleiben unberührt.*) nicht.
 Lesart: § 5 gilt für sie weiter; Gegenlesart: er ist mit dem Gesetz aufgehoben. Ein Entzug ab 2027 ist deshalb `offen`
 (`befreitImJahr`, `zweckAenderungAnzeige`).

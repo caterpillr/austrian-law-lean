@@ -18,6 +18,10 @@
       "dateien": [
         "AustrianLawLean/SbgObjG/Auswahlrecht.lean",
         "AustrianLawLean/SbgObjG/Bewerbungsfrist.lean"
+      ],
+      "notiz": "LSB40031329 (ab 2027-07-01, LGBl. 68/2026) in SbgObjG.Auswahlrecht mitgerechnet",
+      "bekannt": [
+        "LSB40031329"
       ]
     },
     {

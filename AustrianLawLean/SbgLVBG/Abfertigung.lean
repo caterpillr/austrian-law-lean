@@ -84,7 +84,7 @@ Voraussetzungen in `AngG.AbfertigungAlt` und `BUAG.Abfertigung` sind ebenso nach
 * Wer die gesetzlichen Erben mit Unterhaltsanspruch sind (Abs 12) und das Ermessen für andere Personen.
 -/
 
--- Modultabelle: § 70 L-VBG 2000 (Abfertigung: Ausschlüsse, Ausnahmen bei Selbstkündigung, Höhe, Sterbekostenbeitrag) | `vielfaches_stufen`, `selbstkuendigung_familie`, `sbg_abfertigung_beispiele`
+-- Modultabelle: § 70 L-VBG 2000 (Abfertigung: Ausschlüsse, Ausnahmen bei Selbstkündigung, Höhe, Sterbekostenbeitrag) | `vielfaches_stufen`, `selbstkuendigung_familie`, `sbg_abfertigung_beispiele`, `sbglvbg_familienfall_bis_juni_2027`
 
 namespace AustrianLawLean.SbgLVBG.Abfertigung
 
@@ -115,12 +115,14 @@ inductive Pensionsfall where
   | gleitpension
 
 /-- § 70 Abs 3 und 4: Die Frist- und Kindvoraussetzungen eines Familienfalls bei Kündigung am `kuendigung`. `offen`: die sechs
-Monate enden an einem freien Tag und die Kündigung liegt zwischen diesem und dem nächsten Werktag. -/
+Monate enden an einem freien Tag und die Kündigung liegt zwischen diesem und dem nächsten Werktag, oder die Kündigung liegt
+nach dem 30. 6. 2027 (das Gesetz gilt dann nicht mehr). -/
 def familienfallErfuellt (f : Familienfall) (kuendigung : Datum) (kindLebtImHaushalt weiteresDienstverhaeltnis : Bool) : Wertung :=
   let binnenSechs (t : Datum) : Wertung :=
     if Datum.lt kuendigung t then .nein
     else AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate t 6) kuendigung
-  if weiteresDienstverhaeltnis then .nein
+  if Datum.lt ⟨2027, 6, 30⟩ kuendigung then .offen
+  else if weiteresDienstverhaeltnis then .nein
   else match f with
   | .ehe t => binnenSechs t
   | .kind t unterZwei => if kindLebtImHaushalt && unterZwei then binnenSechs t else .nein
@@ -290,5 +292,16 @@ theorem sbg_abfertigung_grenzen :
     anspruch ⟨1998, 1, 1⟩ ⟨2025, 6, 30⟩ .tod 300 = some (.sterbekosten 12) ∧
     betrag .keiner 300000 1 = some 0 := by
   decide +kernel
+
+/-- Die Familienfall-Prüfung gibt ab 1. Juli 2027 keine Antwort (§ 87 Abs 34). -/
+theorem sbglvbg_familienfall_bis_juni_2027 :
+    familienfallErfuellt .teilzeit ⟨2027, 6, 30⟩ true false = .ja ∧
+    familienfallErfuellt .teilzeit ⟨2027, 7, 1⟩ true false = .offen := by decide +kernel
+
+/-- Ränder der Familienfälle: Kündigung am Tag der Eheschließung und am Tag davor, Teilzeit ohne Kind. -/
+example :
+    familienfallErfuellt (.ehe ⟨2027, 3, 1⟩) ⟨2027, 3, 1⟩ false false = .ja ∧
+    familienfallErfuellt (.ehe ⟨2027, 3, 1⟩) ⟨2027, 2, 28⟩ false false = .nein ∧
+    familienfallErfuellt .teilzeit ⟨2027, 3, 1⟩ false false = .nein := by decide +kernel
 
 end AustrianLawLean.SbgLVBG.Abfertigung

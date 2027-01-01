@@ -48,9 +48,9 @@ theorem frage_bgld_entzug :
 
 open AustrianLawLean.SlbgBautenGrStBG in
 /-- **Frage:** Sie haben in Salzburg für Ihren Neubau (bezugsfertig 2020, rechtzeitig angezeigt, baubehördlich festgestellt, als
-    Hauptwohnsitz genutzt) eine Grundsteuerbefreiung bis 2032. Das Salzburger Gesetz wird mit 1. Jänner 2027 aufgehoben. Gilt Ihre
+    Hauptwohnsitz genutzt) eine Grundsteuerbefreiung bis 2032. Das Salzburger Gesetz ist seit 1. Jänner 2027 aufgehoben. Gilt Ihre
     Befreiung 2027 noch?
-    **Antwort:** Ja, wenn sie bis 31. Dezember 2026 gewährt ist: Gewährte Befreiungen bleiben unberührt. Ist sie bis dahin nicht gewährt,
+    **Antwort:** Ja, wenn sie bis 31. Dezember 2026 gewährt wurde: Gewährte Befreiungen bleiben unberührt. Wurde sie bis dahin nicht gewährt,
     gibt es 2027 keine Befreiung. Haben Sie noch keinen Bescheid der Gemeinde, fragen Sie dort nach dem Stand (§ 2 des
     Aufhebungsgesetzes LGBl. Nr. 69/2026). -/
 theorem frage_sbg_aufhebung :
