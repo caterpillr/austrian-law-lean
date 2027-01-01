@@ -38,7 +38,7 @@ vollständig abgeschlossen: das ist offen.
 * Die Verklausung und die Beschädigung sind Tatsachen oder Wertungen der Behörde (Eingaben, `Wertung`); das Modell setzt sie nicht.
 * Der Betrag in § 15 Abs 2 gilt als Höchstbetrag („bis“) in Cent, so wie der RIS-Text ihn angibt (726 000 Cent). Die Umrechnung aus
   früheren Beträgen ist nicht geprüft.
-* Die Lagerung ist ein Gegenstand im Sinne des § 4 Abs 1; die Frage, ob Holz aus einer Bringung stammt, ist Eingabe.
+* Die Lagerung ist ein Gegenstand im Sinne des § 4 Abs 1; ob es sich um eine Holzlagerung im Zuge einer Bringung handelt (nur diese ist ausgenommen), ist Eingabe.
 
 ## Lesarten
 

@@ -44,8 +44,9 @@ Suche nach dem Gesetzestitel „Wald- und Weideservituten-Landesgesetz“ in Vwg
 1. § 37 Abs 1 nennt keine Rechtsfolge einer verspäteten Meldung. Das Modell sagt nur, ob die Meldung rechtzeitig war (`ja`,
    `nein`); eine Folge der Verspätung rechnet es nicht. Die Folgen des Anspruchs stehen in § 38: dort erlischt er nur in den
    beiden genannten Fällen.
-2. Ob das Fristende auf einen freien Tag rückt, ist offen (§ 33 Abs 2 AVG oder Art 5 EuFrÜb); die Fristende-Regel gibt dann `offen`
-   zwischen dem rechnerischen und dem verschobenen Tag. Die Meldefrist läuft gegenüber dem Verpflichteten, einer Privatperson, und nicht gegenüber einer Behörde oder einem Gericht.
+2. Fällt das Fristende auf einen Samstag, Sonntag oder Feiertag, gilt die Meldung am nächsten Werktag als rechtzeitig (Lesart:
+   § 903 ABGB, § 33 Abs 2 AVG und Art 5 EuFrÜb rücken dort gleich). `offen` ist nur, wo § 33 Abs 2 AVG und Art 5 EuFrÜb
+   auseinandergehen (Fristende-Regel `rechtzeitigAvgOderArt5`). Die Meldefrist läuft gegenüber dem Verpflichteten, einer Privatperson, und nicht gegenüber einer Behörde oder einem Gericht.
    Die Unterbrechungen der COVID-19-Gesetze vom 22. März bis 30. April 2020 (COVID-19-VwBG, 1. COVID-19-JuBG) betreffen nach unserer
    Lesart nur Fristen vor Behörden und Gerichten. Diese Gesetze sind nicht im Volltext gelesen: ob sie hier greifen, ist offen.
    Das Modell rechnet ohne Unterbrechung; für einen Schaden, dessen Frist in diese Zeit fällt, gilt das Ergebnis nur mit dieser Lesart.
@@ -56,6 +57,7 @@ Suche nach dem Gesetzestitel „Wald- und Weideservituten-Landesgesetz“ in Vwg
 
 ## Nicht modelliert
 
+* § 37 Abs 1 Satz 4 (gleichzeitige Angabe der beanspruchten Holzmenge): Inhalt der Meldung, nicht geprüft.
 * § 37 Abs 2 bis 13 (agrarbehördliche Erhebung, Höchstausmaß der Holzgebühr, Anweisung des Holzes, feuerfester Aufbau): Werte aus
   der Regulierungsurkunde und aus Gutachten.
 * § 37 Abs 4 (Unterlassung von Veränderungen bis zum Abschluss der Erhebungen): keine Frist im Sinne dieses Moduls.
@@ -64,7 +66,7 @@ Suche nach dem Gesetzestitel „Wald- und Weideservituten-Landesgesetz“ in Vwg
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 37, 38 NÖ WWSG (Meldung eines Elementarschadens, vier Wochen, Erlöschen des Anspruchs) | `meldung_heimgut_vier_wochen`, `anspruch_jahresende`, `meldung_nie_nein`
+-- Modultabelle: §§ 37, 38 NÖ WWSG (Meldung eines Elementarschadens, vier Wochen, Erlöschen des Anspruchs) | `meldung_heimgut_vier_wochen`, `anspruch_jahresende`, `meldung_andere_bauten`
 
 namespace AustrianLawLean.NOeWWSG.Elementarholz
 
@@ -154,5 +156,11 @@ theorem wiederhergestellt_erlischt :
 
 /-- Beispiel: Vor dem Geltungsbeginn ist nichts gesagt. -/
 example : meldungRechtzeitig ⟨2014, 12, 31⟩ ⟨true, ⟨2014, 12, 1⟩, ⟨2014, 12, 1⟩, false⟩ ⟨2014, 12, 2⟩ = .offen := by decide
+
+/-- Ereignis am 2. Jänner 2027: die vier Wochen enden rechnerisch am Samstag, 30. Jänner; der Montag, 1. Februar, ist noch
+    rechtzeitig, der Dienstag nicht. -/
+example : meldungRechtzeitig ⟨2027, 1, 2⟩ ⟨true, ⟨2027, 1, 2⟩, ⟨2027, 1, 2⟩, false⟩ ⟨2027, 2, 1⟩ = .ja ∧
+    meldungRechtzeitig ⟨2027, 1, 2⟩ ⟨true, ⟨2027, 1, 2⟩, ⟨2027, 1, 2⟩, false⟩ ⟨2027, 2, 2⟩ = .nein := by
+  decide +kernel
 
 end AustrianLawLean.NOeWWSG.Elementarholz

@@ -70,7 +70,8 @@ Abgefragt am 1. Jänner 2027 (RIS-Norm „ForstG Krnt 1979“, Vwgh 14 Treffer, 
    zusammenhängenden Waldfläche“); es ist `nichtVerboten`. Das stützt sich auf den Wortlaut, der Rechtssatz steht dazu nicht.
 2. Das Mindestausmaß gilt nur für die entstehenden Teilstücke, nicht für das ungeteilte Grundstück (VwGH 81/07/0142).
 3. Bei einer durchschnittlichen Breite unter 40 m gibt § 1 Abs 2 kein Mindestmaß an. Das Ergebnis ist `offen`, nie
-   `nichtVerboten` (der Text schweigt, und die Schranke ist nicht gesetzt).
+   `nichtVerboten` (der Text schweigt, und die Schranke ist nicht gesetzt). Gegenlesart: Ein schmalerer Streifen erreicht das
+   Mindestausmaß nicht, die Teilung wäre verboten.
 4. § 2 Abs 2 sagt „insbesondere“: die Liste ist nicht abschließend. Ist keine Ziffer erfüllt, ist die Voraussetzung `offen`, nicht `nein`.
 5. Eine erfüllte Ziffer des § 2 Abs 2 macht die Voraussetzung des Abs 1 (das erheblich überwiegende Interesse) erfüllt; die
    Bewilligung braucht noch die „besonders begründeten Fälle“ (Eingabe). Das ist eine Lesart des „Voraussetzung … ist gegeben“.

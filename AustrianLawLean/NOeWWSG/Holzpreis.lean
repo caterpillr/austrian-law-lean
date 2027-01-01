@@ -33,9 +33,10 @@ Suche nach dem Gesetzestitel „Wald- und Weideservituten-Landesgesetz“ in Vwg
 ## Lesarten
 
 1. Die Zehnjahresgrenze ist eine notwendige Bedingung („nur … gestellt werden“). Am Jahrestag selbst ist das Ergebnis `offen`,
-   weil die Zählweise nicht geregelt ist; vor dem Jahrestag `nein`; nach dem Jahrestag ist sie erfüllt, die Zulässigkeit aber
-   nicht gesagt.
-2. Bei außerordentlichen Verhältnissen entfällt die Grenze; das Modell sagt dann nur, dass die Grenze nicht entgegensteht.
+   weil die Zählweise nicht geregelt ist; vor dem Jahrestag `nein`; nach dem Jahrestag ist sie erfüllt, und bei geänderten
+   Verhältnissen gibt `preisantragZulaessig` dann `ja` (Lesart). Dass Berechtigte oder Verpflichtete den Antrag stellen, setzt das
+   Modell voraus.
+2. Bei außerordentlichen Verhältnissen entfällt die Grenze; die Grenze steht dann nicht entgegen.
 3. Ohne Änderung der Verhältnisse gibt es keinen Anlass zur Preisänderung: `nein`.
 
 ## Nicht modelliert

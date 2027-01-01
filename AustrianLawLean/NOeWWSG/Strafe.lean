@@ -95,7 +95,7 @@ theorem strafrahmen_vor_2018 :
     strafrahmen ⟨2018, 6, 5⟩ = none ∧ strafrahmen ⟨2018, 6, 6⟩ = some 215000 := by
   decide
 
-/-- Der Höchstbetrag sind 2 150 Euro = 215 000 Cent (beidseitig geprüft mit dem Tag davor). -/
+/-- Der Höchstbetrag sind 2 150 Euro = 215 000 Cent. -/
 theorem strafe_bis_2150 : strafrahmen ⟨2027, 1, 2⟩ = some 215000 := by
   decide
 
