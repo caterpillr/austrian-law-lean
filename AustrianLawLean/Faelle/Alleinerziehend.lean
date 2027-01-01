@@ -87,7 +87,8 @@ def antragstag : Grundlagen.Datum := ⟨2027, 1, 15⟩
 def bedarfsgemeinschaft : List Konstellation := [.alleinstehend, .minderjaehrig]
 
 /-- Teil 1: Wiener Mindestsicherung. 1 270,48 plus 343,03 Euro gleich 1 613,51 Euro; Einkommen 600 Euro
-    (Familienbeihilfe zählt nicht); beide zählen beim Freibetrag mit, 3 000 Euro Ersparnisse liegen darunter;
+    (Familienbeihilfe zählt nicht); der Freibetrag von 7 622,88 Euro zählt einmal, weil nur Selma volljährig und
+    damit anspruchsberechtigt ist (§ 7 Abs 1 WMG), 3 000 Euro Ersparnisse liegen darunter;
     die Monatsleistung beträgt 1 013,51 Euro. -/
 theorem selma_mindestsicherung :
     mindeststandardSummeAm antragstag bedarfsgemeinschaft = some 161351 ∧

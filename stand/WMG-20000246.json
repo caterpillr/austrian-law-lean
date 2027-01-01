@@ -136,8 +136,9 @@
         "LWI40016849"
       ],
       "dateien": [
-        "AustrianLawLean/WMG/Zeitreihe.lean",
-        "AustrianLawLean/Faelle/WMGZeitreihe.lean"
+        "AustrianLawLean/Faelle/WMGZeitreihe.lean",
+        "AustrianLawLean/WMG/Anrechnung.lean",
+        "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
       "notiz": "Abs 2 Z 1 zitiert (Wohngemeinschaft); Fassung LWI40016849 (gilt vom 1.3.2024 bis 31.12.2025) für die Jahre 2024 und 2025; Fassung LWI40012414 (1.2.2018 bis 30.4.2020) für die Wohngemeinschaft ebenso (Issue #173)"
     },

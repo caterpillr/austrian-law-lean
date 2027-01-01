@@ -162,15 +162,22 @@ def anspruch (proPerson : Nat) (v : Voraussetzungen)
   else if monatsleistung summeMindeststandards summeEinkommen = 0 then .keineLeistung
   else .monatlich (monatsleistung summeMindeststandards summeEinkommen)
 
-/-- Anspruch am Tag `am` für die anspruchsberechtigten Personen `mitglieder`, davon `behindertenpaesse` mit
-    Behindertenpass (§ 8 Abs 5): Mindeststandards, Zuschläge und Freibetrag folgen aus dem Tag. `none`, wenn das Jahr
-    nicht erfasst ist, die Liste leer ist oder mehr Pässe als Personen angegeben sind. -/
+/-- Zahl der anspruchsberechtigten Personen für den Freibetrag: nur volljährige (§ 7 Abs 1 WMG, `LWI40017902`); den Bedarf der
+    minderjährigen decken die Mindeststandards, die den volljährigen zuerkannt werden (§ 7 Abs 1 Satz 3). -/
+def anspruchsberechtigteVolljaehrige (mitglieder : List Konstellation) : Nat :=
+  (mitglieder.filter (fun k => k != .minderjaehrig)).length
+
+/-- Anspruch am Tag `am` für die Bedarfsgemeinschaft `mitglieder`, davon `behindertenpaesse` mit Behindertenpass
+    (§ 8 Abs 5): Mindeststandards, Zuschläge und Freibetrag folgen aus dem Tag; der Freibetrag zählt nur je
+    volljähriger Person, `vermoegen` ist das der volljährigen (§ 12 Abs 1). `none`, wenn das Jahr nicht erfasst ist,
+    keine volljährige Person dabei ist oder mehr Pässe als Personen angegeben sind. -/
 def anspruchAm (am : Datum) (v : Voraussetzungen) (mitglieder : List Konstellation)
     (behindertenpaesse summeEinkommen vermoegen : Nat) : Option Ausgang :=
-  if mitglieder = [] ∨ mitglieder.length < behindertenpaesse then none
+  if anspruchsberechtigteVolljaehrige mitglieder = 0 ∨ mitglieder.length < behindertenpaesse then none
   else match vermoegensfreibetragAm am, mindeststandardSummeAm am mitglieder, behindertenzuschlagAm am with
     | some f, some s, some z =>
-        some (anspruch f v (s + behindertenpaesse * z) summeEinkommen mitglieder.length vermoegen)
+        some (anspruch f v (s + behindertenpaesse * z) summeEinkommen
+          (anspruchsberechtigteVolljaehrige mitglieder) vermoegen)
     | _, _, _ => none
 
 /-- Beispiele: jeder Ausgang kommt vor. -/
@@ -227,7 +234,10 @@ theorem anspruch_jahreswechsel_2027 :
     anspruchAm ⟨2027, 1, 1⟩ {} [.paar, .paar] 0 0 1524577 = some (.vermoegenUeberFreibetrag 1) ∧
     anspruchAm ⟨2027, 1, 1⟩ {} [.alleinstehend] 1 0 0 = some (.monatlich 149917) ∧
     anspruchAm ⟨2027, 1, 1⟩ {} [.alleinstehend] 2 0 0 = none ∧
-    anspruchAm ⟨2027, 1, 1⟩ {} [] 0 0 0 = none ∧
+    anspruchAm ⟨2027, 1, 1⟩ {} [] 0 0 0 = none ∧ anspruchAm ⟨2027, 1, 1⟩ {} [.minderjaehrig] 0 0 0 = none ∧
+    anspruchAm ⟨2027, 1, 1⟩ {} [.alleinstehend, .minderjaehrig] 0 0 762288 = some (.monatlich 161351) ∧
+    anspruchAm ⟨2027, 1, 1⟩ {} [.alleinstehend, .minderjaehrig] 0 0 762289 = some (.vermoegenUeberFreibetrag 1) ∧
+    anspruchAm ⟨2027, 1, 1⟩ {} [.alleinstehend, .minderjaehrig] 2 0 0 = some (.monatlich 207089) ∧
     anspruchAm ⟨2028, 1, 1⟩ {} [.alleinstehend] 0 0 0 = none ∧
     partnerAnrechnungAm ⟨2026, 12, 31⟩ 100000 = some 13908 ∧
     partnerAnrechnungAm ⟨2027, 1, 1⟩ 100000 = some 11067 ∧ partnerAnrechnungAm ⟨2028, 1, 1⟩ 100000 = none := by
