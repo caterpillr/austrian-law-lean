@@ -53,6 +53,9 @@ Verordnung (Vwgh, Lvwg, Vfgh) am 31. 12. 2026 ergab ebenfalls keinen Rechtssatz.
 ## Nicht modelliert
 
 * § 1 (Übertragung über FinanzOnline).
+* Anderkonten-Sorgfaltspflichtenverordnung (Gesetzesnummer 20009775, zum FM-GwG): Dort kann bei Anderkonten die Feststellung der
+  Identität des Treugebers durch das Kreditinstitut unterbleiben oder vereinfacht erfolgen (§§ 2 und 3). Das ist eine Sorgfaltspflicht
+  neben der Meldung an das Kontenregister; ob sie die Meldung nach § 3 Abs 3 berührt, sagt keine der beiden Verordnungen.
 * § 2 Abs 1 Satz 1 und 2 (wer Teilnehmer ist, Namhaftmachung eines Dienstleisters) und § 2 Abs 2 (Ablehnung und Ausschluss im
   Einzelfall, Ermessen).
 * § 3 Abs 1 (Inhalt der Datensätze: Verweis auf das KontRegG, BIC, Steuernummer).
