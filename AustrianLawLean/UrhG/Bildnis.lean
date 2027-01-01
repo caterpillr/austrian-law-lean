@@ -82,7 +82,7 @@ structure Verwendung where
   /-- Berechtigte Interessen eines nahen Angehörigen würden verletzt (Parameter). -/
   interessenAngehoerigerVerletzt : Bool := false
   /-- Nur bei Verstorbenen: es gibt einen nach § 77 Abs 2 noch geschützten nahen Angehörigen (`angehoerigerSchutz`). -/
-  geschuetzterAngehoeriger : Bool := false
+  geschuetzterAngehoeriger : Bool
   /-- Der Verstorbene hat die Veröffentlichung gestattet oder angeordnet. -/
   verstorbenerHatGestattetOderAngeordnet : Bool := false
   /-- Der Abgebildete hat zugestimmt und die Zustimmung deckt Zweck und Rahmen (RS0078128). -/
@@ -169,7 +169,7 @@ theorem verbot_setzt_oeffentlichkeit_voraus (v : Verwendung) (h : pruefe v = .ve
 
 /-- Das Foto einer Passantin auf einer Werbetafel, die dadurch bloßgestellt wird. -/
 def werbefoto : Verwendung :=
-  { oeffentlich := true, abgebildeterLebt := true, verfahrensverwendung := nein, interessenAbgebildeterVerletzt := true }
+  { oeffentlich := true, abgebildeterLebt := true, verfahrensverwendung := nein, interessenAbgebildeterVerletzt := true, geschuetzterAngehoeriger := false }
 
 /-- Nicht-Leerheit: jeder Ausgang kommt vor. -/
 example :

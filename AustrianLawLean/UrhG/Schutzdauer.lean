@@ -183,7 +183,7 @@ structure AnonymesWerk where
   /-- Todesjahr des Urhebers, wenn bekannt (sonst ist § 60 nicht berechenbar). -/
   todesjahr : Option Nat := none
   /-- § 116 Abs 10 Satz 3: Der Urheber wurde vor dem 1. Oktober 2015 nach dem früheren § 61c (Urheberregister) im Amtsblatt zur Wiener Zeitung bekanntgemacht. -/
-  imRegisterBekanntgemacht : Bool := false
+  imRegisterBekanntgemacht : Bool
   deriving DecidableEq, Repr
 
 /-- Ergebnis der Fristberechnung. „Unbekannt“ ist nicht „abgelaufen“. -/
@@ -225,23 +225,23 @@ theorem offenbarung_nie_kuerzer_als_ab_schaffung (w : AnonymesWerk) (t o : Nat)
   · simp only [endeNachTod, letztesJahr]; omega
 
 /-- Ohne Veröffentlichung, ohne Offenbarung: siebzig Jahre nach Schaffung. -/
-example : fristende61 { schaffung := 1990 } = .jahr 2060 := by decide
+example : fristende61 { schaffung := 1990, imRegisterBekanntgemacht := false } = .jahr 2060 := by decide
 
 /-- Veröffentlichung 2000 eines 1990 geschaffenen anonymen Werkes: bis 2070. -/
-example : fristende61 { schaffung := 1990, veroeffentlicht := some 2000 } = .jahr 2070 := by decide
+example : fristende61 { schaffung := 1990, imRegisterBekanntgemacht := false, veroeffentlicht := some 2000 } = .jahr 2070 := by decide
 
 /-- Offenbarung 2010, Urheber starb 2005: § 60, bis 2075 (statt 2060). -/
 example :
-    fristende61 { schaffung := 1990, offenbart := some 2010, todesjahr := some 2005 } = .jahr 2075 := by
+    fristende61 { schaffung := 1990, imRegisterBekanntgemacht := false, offenbart := some 2010, todesjahr := some 2005 } = .jahr 2075 := by
   decide
 
 /-- Offenbarung nach Fristablauf (2070 > 2060) ändert nichts. -/
 example :
-    fristende61 { schaffung := 1990, offenbart := some 2070, todesjahr := some 2005 } = .jahr 2060 := by
+    fristende61 { schaffung := 1990, imRegisterBekanntgemacht := false, offenbart := some 2070, todesjahr := some 2005 } = .jahr 2060 := by
   decide
 
 /-- Offenbarung, aber das Todesjahr ist nicht bekannt: das Modell weiß es nicht. -/
-example : fristende61 { schaffung := 1990, offenbart := some 2010 } = .todesjahrFehlt := by decide
+example : fristende61 { schaffung := 1990, imRegisterBekanntgemacht := false, offenbart := some 2010 } = .todesjahrFehlt := by decide
 
 /-- Altes Register (§ 116 Abs 10 Satz 3): Die Bekanntmachung allein führt zu § 60. -/
 example : fristende61 { schaffung := 1990, imRegisterBekanntgemacht := true, todesjahr := some 2005 } = .jahr 2075 := by decide

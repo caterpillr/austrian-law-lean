@@ -68,7 +68,7 @@ open UrhG.Schutzdauer in
 /-- **Frage:** Darf ich in Österreich ein unveröffentlichtes Foto von 1960 verwenden, dessen Fotograf unbekannt ist?
     **Antwort:** Offen. Als einfaches Lichtbild lief die österreichische Frist von dreißig Jahren 1990 ab; nur wenn das Bild am 1. Juli 1995 in einem EWR-Staat geschützt war, dauerte der Schutz bis Ende 2010. Ist es ein Lichtbildwerk mit eigener Gestaltung, endet das Urheberrecht als anonymes Werk mit Ablauf des Jahres 2030, bei rechtzeitig offenbartem Urheber siebzig Jahre nach dessen Tod (§ 61). Die Rechte abgebildeter Personen (§ 78) bleiben davon unberührt. -/
 theorem altes_foto :
-    lichtbildEndeMitUebergang 1960 none Wertung.offen = ⟨1990, 2010⟩ ∧ fristende61 { schaffung := 1960 } = .jahr 2030 := by
+    lichtbildEndeMitUebergang 1960 none Wertung.offen = ⟨1990, 2010⟩ ∧ fristende61 { schaffung := 1960, imRegisterBekanntgemacht := false } = .jahr 2030 := by
   decide
 
 /-! ## Die alte Platte -/

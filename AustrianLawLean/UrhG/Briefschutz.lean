@@ -123,9 +123,9 @@ structure Beteiligter where
   /-- Lebt die Person? -/
   lebt : Bool
   /-- Nur bei Verstorbenen: hat sie die Veröffentlichung gestattet oder angeordnet? -/
-  gestattetOderAngeordnet : Bool := false
+  gestattetOderAngeordnet : Bool
   /-- Nur bei Verstorbenen: gibt es einen nach Abs 2 noch geschützten nahen Angehörigen (`angehoerigerGeschuetzt`)? -/
-  geschuetzterAngehoeriger : Bool := false
+  geschuetzterAngehoeriger : Bool
   /-- Nach Abwägung: würden berechtigte Interessen verletzt (bei Lebenden die eigenen, sonst die eines geschützten Angehörigen)? -/
   interessenVerletzt : Wertung
   deriving DecidableEq, Repr

@@ -33,7 +33,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Wortlaut:** § 71 Abs 1 Satz 1 UrhG: „eine durch Rundfunk gesendete und der Öffentlichkeit zur Verfügung gestellte Darbietung“. Wörtlich genommen müsste beides zutreffen.
 
-**Materialien:** ErläutRV 687 BlgNR XXV. GP, zu § 71 (https://www.parlament.gv.at/dokument/XXV/I/687/fnameorig_423834.html): ‚Abs. 1 … entspricht dem bisherigen § 69 Abs. 2, wird jedoch um die Möglichkeit der privaten Vervielfältigung „öffentlich zur Verfügung gestellter“ Darbietungen … ergänzt‘.
+**Materialien:** ErläutRV 687 BlgNR XXV. GP, zu § 71 (https://www.parlament.gv.at/dokument/XXV/I/687/fnameorig_423834.html): ‚Abs. 1 … entspricht dem bisherigen § 69 Abs. 2, wird jedoch um die Möglichkeit der privaten Vervielfältigung ›öffentlich zur Verfügung gestellter‹ Darbietungen … ergänzt‘.
 
 **Modell:** `privateAufnahmeGreift` liest das „und“ als „oder“: Rundfunk und Abruf sind je eine eigene Quelle.
 
