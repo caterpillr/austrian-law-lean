@@ -468,6 +468,7 @@
 | [`Alltagsfristen/BStatG.lean`](AustrianLawLean/Alltagsfristen/BStatG.lean) | Übersichtsseite Fristen: Bescheid zur statistischen Zuordnung verlangen (§ 21 Abs 4 BStatG) | `bstatg_antrag_vier_wochen` |
 | [`Alltagsfristen/BStFG.lean`](AustrianLawLean/Alltagsfristen/BStFG.lean) | Übersichtsseite Fristen: Rechnung einer Stiftung oder eines Fonds des Bundes (§ 20 BStFG) | `bstfg_rechnung_uebermitteln` |
 | [`Alltagsfristen/BSVG1.lean`](AustrianLawLean/Alltagsfristen/BSVG1.lean) | Übersichtsseite Fristen: Weiterversicherung der Bauern (§§ 8, 9 BSVG) | `bsvg_kv_weiter_sechs_monate`, `bsvg_pv_weiter_sechs_monate` |
+| [`Alltagsfristen/BSVG10.lean`](AustrianLawLean/Alltagsfristen/BSVG10.lean) | Übersichtsseite Fristen: Bescheid nach Aufrechnung (§ 182 Z 6 BSVG) | `bsvg10_fristen_aufrechnung` |
 | [`Alltagsfristen/BSVG2.lean`](AustrianLawLean/Alltagsfristen/BSVG2.lean) | Übersichtsseite Fristen: Option, Mahnung und Rückforderung bei den Bauernbeiträgen (§§ 23, 34, 40 BSVG) | `bsvg2_option_frist`, `bsvg2_mahnung_frist`, `bsvg2_rueckforderung_frist` |
 | [`Alltagsfristen/BSVG3.lean`](AustrianLawLean/Alltagsfristen/BSVG3.lean) | Übersichtsseite Fristen: Antrag und Verfall bei Leistungen der Bauernversicherung (§§ 51, 66 BSVG) | `bsvg3_antrag_frist`, `bsvg3_verfall_frist` |
 | [`Alltagsfristen/BSVG4.lean`](AustrianLawLean/Alltagsfristen/BSVG4.lean) | Übersichtsseite Fristen: Schwangerschaft bei der Bauernversicherung melden (§ 98 BSVG) | `bsvg4_schwangerschaft_frist` |
@@ -1746,6 +1747,7 @@
 | [`BSVG/KvMutterschaft.lean`](AustrianLawLean/BSVG/KvMutterschaft.lean) | §§ 97 bis 99b BSVG, BGBl. I Nr. 147/2026 | `bsvg_mutterschaft_frist`, `bsvg_betriebszuschuss_grenze` |
 | [`BSVG/KvZahnReha.lean`](AustrianLawLean/BSVG/KvZahnReha.lean) | §§ 95 bis 96b, 100 bis 101a BSVG, SVS-Satzung §§ 8, 10, OGH RS0085831, RS0119105 | `bsvg_spange`, `bsvg_reha_zuzahlung_2027` |
 | [`BSVG/Meldung.lean`](AustrianLawLean/BSVG/Meldung.lean) | §§ 16 bis 22 BSVG, VwGH 89/08/0206 | `anmeldung_ein_monat`, `pension_sieben_tage`, `saeumnis_hoechstbeitrag`, `bsvg_strafrahmen_440` |
+| [`BSVG/Mitwirkung.lean`](AustrianLawLean/BSVG/Mitwirkung.lean) | §§ 216 bis 217c BSVG | `bsvg_finanzamt_bescheid`, `bsvg_daten_zweck` |
 | [`BSVG/Pflicht.lean`](AustrianLawLean/BSVG/Pflicht.lean) | §§ 1a bis 2b BSVG, VwGH Ra 2026/08/0087, Ra 2022/08/0125, Ro 2022/08/0008 | `hobby_zaehlt`, `ausbildung_schliesst_aus`, `ehegatten_beide`, `einheitswert_grenzen`, `alter_fuenfzehn` |
 | [`BSVG/PvAlterspension.lean`](AustrianLawLean/BSVG/PvAlterspension.lean) | §§ 121, 125, 130 bis 135a BSVG, OGH RS0085850 | `bsvg_hinzurechnung_ohne_drei_jahre`, `bsvg_ausmass_grenzen` |
 | [`BSVG/PvAusgleichszulage.lean`](AustrianLawLean/BSVG/PvAusgleichszulage.lean) | §§ 140 bis 142 BSVG (Ausgleichszulage: Anspruch, Richtsatz, Nettoeinkommen, Unterhalt, Partner), OGH RS0106543 | `bsvg_az_partner_hbg`, `bsvg_az_anspruch_faelle`, `bsvg_az_richtsaetze` |
@@ -1765,11 +1767,13 @@
 | [`BSVG/PvZeiten.lean`](AustrianLawLean/BSVG/PvZeiten.lean) | §§ 105 bis 109 BSVG, OGH RS0085959, RS0110716 | `bsvg_freiwillig_monat_des_stichtags_unwirksam`, `verfolgung_ohne_drei_jahre` |
 | [`BSVG/Ruhen.lean`](AustrianLawLean/BSVG/Ruhen.lean) | §§ 54 bis 60 BSVG (Ruhen bei Haft, Ausland und Präsenzdienst, Erwerbseinkommen, Zusammentreffen, Änderungen) | `bsvg_ruhen_haft_beispiele`, `bsvg_ausland_nur_unfallversicherung`, `bsvg_zusammentreffen_beispiele` |
 | [`BSVG/TraegerBeziehungen.lean`](AustrianLawLean/BSVG/TraegerBeziehungen.lean) | §§ 163a, 169a bis 171 BSVG (Vertrauensperson, Ersatz zwischen Kranken- und Unfallversicherung, Fristen, Verwaltungshilfe) | `bsvg_traeger_wochen`, `bsvg_traeger_fristen` |
+| [`BSVG/Uebergang1979.lean`](AustrianLawLean/BSVG/Uebergang1979.lean) | §§ 220 bis 242 BSVG, OGH RS0119105 | `bsvg_ausscheiden`, `bsvg_vereinbarung_unwirksam` |
 | [`BSVG/UvBehandlung.lean`](AustrianLawLean/BSVG/UvBehandlung.lean) | §§ 148o bis 149c BSVG, OGH RS0153188, RS0131107 | `bsvg_uv_heilbehandlung_subsidiaer`, `bsvg_uv_uebergangsgeld` |
 | [`BSVG/UvGeld.lean`](AustrianLawLean/BSVG/UvGeld.lean) | §§ 149g, 149h, 149m BSVG, OGH RS0118067, RS0118068 | `bsvg_uv_vg_einmal`, `bsvg_uv_vg_tagsatz` |
 | [`BSVG/UvRente.lean`](AustrianLawLean/BSVG/UvRente.lean) | §§ 148f bis 149l BSVG, OGH RS0088972 | `bsvg_uv_anfall`, `bsvg_uv_vollrente`, `bsvg_uv_wegfall` |
 | [`BSVG/UvTod.lean`](AustrianLawLean/BSVG/UvTod.lean) | §§ 149n bis 149t BSVG | `bsvg_uv_witwenrente`, `bsvg_uv_hoechstausmass` |
 | [`BSVG/UvVersicherungsfall.lean`](AustrianLawLean/BSVG/UvVersicherungsfall.lean) | §§ 148a bis 148e BSVG, OGH RS0143762 | `bsvg_uv_nachbarschaft`, `bsvg_uv_urlaub`, `bsvg_uv_haut` |
+| [`BSVG/Verfahren.lean`](AustrianLawLean/BSVG/Verfahren.lean) | §§ 182 und 182a BSVG, OGH RS0085480 | `bsvg_schwiegerkinder`, `bsvg_bescheid_aufrechnung` |
 | [`BTVG/Gesetzeskopf.lean`](AustrianLawLean/BTVG/Gesetzeskopf.lean) | § 0 BTVG (Kopf: Stammfassung, jüngste Novelle) | `novellen_inkraft` |
 | [`BTVG/Haftung.lean`](AustrianLawLean/BTVG/Haftung.lean) | §§ 14 Abs 2 und 3, 15, 16, 17 BTVG, OGH RS0132451, RS0131556 | `verjaehrung_grenze`, `keine_haftung_eigenstaendig`, `uebergang_mit_einlangen`, `strafrahmen_je_ziffer` |
 | [`BTVG/Ratenplan.lean`](AustrianLawLean/BTVG/Ratenplan.lean) | §§ 1, 4 Abs 4, 7 Abs 4, 9 Abs 4, 10, 14 BTVG, OGH RS0129938, RS0134756, RS0129152, RS0132450 | `rest_zwei_prozent`, `ohne_anmerkung_nichts_faellig`, `b_nie_mehr_als_a`, `zusatzsicherheit_deckt_vorsprung`, `konform_b_dann_konform_a`, `vor_baubeginn_feststehender_mangel`, `rechtsprechung_faellig_heisst_nicht_zahlen` |

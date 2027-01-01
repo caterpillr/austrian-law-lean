@@ -466,6 +466,7 @@ import AustrianLawLean.Alltagsfristen.BgldWEG
 import AustrianLawLean.Alltagsfristen.BStatG
 import AustrianLawLean.Alltagsfristen.BStFG
 import AustrianLawLean.Alltagsfristen.BSVG1
+import AustrianLawLean.Alltagsfristen.BSVG10
 import AustrianLawLean.Alltagsfristen.BSVG2
 import AustrianLawLean.Alltagsfristen.BSVG3
 import AustrianLawLean.Alltagsfristen.BSVG4
@@ -1774,6 +1775,7 @@ import AustrianLawLean.BSVG.KvLeistungen
 import AustrianLawLean.BSVG.KvMutterschaft
 import AustrianLawLean.BSVG.KvZahnReha
 import AustrianLawLean.BSVG.Meldung
+import AustrianLawLean.BSVG.Mitwirkung
 import AustrianLawLean.BSVG.Pflicht
 import AustrianLawLean.BSVG.PvAlterspension
 import AustrianLawLean.BSVG.PvAusgleichszulage
@@ -1793,11 +1795,13 @@ import AustrianLawLean.BSVG.PvWartezeit
 import AustrianLawLean.BSVG.PvZeiten
 import AustrianLawLean.BSVG.Ruhen
 import AustrianLawLean.BSVG.TraegerBeziehungen
+import AustrianLawLean.BSVG.Uebergang1979
 import AustrianLawLean.BSVG.UvBehandlung
 import AustrianLawLean.BSVG.UvGeld
 import AustrianLawLean.BSVG.UvRente
 import AustrianLawLean.BSVG.UvTod
 import AustrianLawLean.BSVG.UvVersicherungsfall
+import AustrianLawLean.BSVG.Verfahren
 import AustrianLawLean.BTVG.Gesetzeskopf
 import AustrianLawLean.BTVG.Haftung
 import AustrianLawLean.BTVG.Ratenplan
@@ -2821,6 +2825,7 @@ import AustrianLawLean.Fragen.Bauernpensionszeiten
 import AustrianLawLean.Fragen.Bauernrehabilitation
 import AustrianLawLean.Fragen.Bauernrueckstaende
 import AustrianLawLean.Fragen.Bauernunfallversicherung
+import AustrianLawLean.Fragen.Bauernverfahren
 import AustrianLawLean.Fragen.Bauernversicherung
 import AustrianLawLean.Fragen.Baulaerm
 import AustrianLawLean.Fragen.Baumschutz
