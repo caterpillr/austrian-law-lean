@@ -1,2 +1,4 @@
 ## Schaden und Verjährung
 | Niederösterreich: nach einem Katastropheneinsatz Entschädigung schriftlich geltend machen | 1 Jahr | Ende der Katastrophe | nicht sicher, früher handeln | Das Gesetz nennt keine Folge; die Frist gilt aber, machen Sie rechtzeitig geltend | [§ 21 NÖ KatHG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40020753/LNO40020753.html) · [Modell](AustrianLawLean/NOeKHG/Entschaedigung.lean) |
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Niederösterreich: Als Betreiber eines Betriebs der oberen Klasse nach dem Seveso-Recht die Informationen für den externen Notfallplan vor der Inbetriebnahme oder vor einer Änderung des Gefahrstoffverzeichnisses liefern | 3 Monate | rückwärts vom Beginn des Betriebs | nicht sicher, früher handeln | Die Lieferung ist verspätet | [§ 8 NÖ KatHG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40020740/LNO40020740.html) · [Modell](AustrianLawLean/NOeKHG/Notfallplaene.lean) |
