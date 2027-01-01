@@ -1,0 +1,79 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000059",
+  "indizes": [
+    "36 Gemeindeabgaben"
+  ],
+  "normen": [
+    {
+      "kurz": "K-GSBG",
+      "gesetzesnummer": "10000059",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40016618",
+      "hash": "sha256:40b1eece76fa32848898d6c8c0b1dc2edcd6e74d1957f9232065d07fa4d49421",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KtnGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "K-GSBG",
+      "gesetzesnummer": "10000059",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40009099",
+      "hash": "sha256:84b4f2edb24b3934cc78019b2bce2955acadf1e43a0253a0cdeeec4f2b9c9033",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KtnGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "K-GSBG",
+      "gesetzesnummer": "10000059",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT12000474",
+      "hash": "sha256:641a6ae4bbef40d6f86c30069f326735287550cd2a9737fb22d38b248baf9737",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KtnGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "K-GSBG",
+      "gesetzesnummer": "10000059",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT12000475",
+      "hash": "sha256:b049a43a86852cedb1bf039c794b86182a2cc75c09ebbea40b3302d2c4678a9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KtnGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "K-GSBG",
+      "gesetzesnummer": "10000059",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40009100",
+      "hash": "sha256:02fb4b0e52389159e82cf88766935aebede2198a22742e3e4f9b4bf067d66012",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KtnGrStBG/Befreiung.lean"
+      ]
+    }
+  ]
+}

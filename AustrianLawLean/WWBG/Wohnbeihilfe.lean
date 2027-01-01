@@ -110,13 +110,15 @@ es im Gesetz). (3) Einkommen im Sinn des § 7 Abs 1 und 2 ist ein Parameter in C
   Fläche anteilig berechnet wird (§ 8 Abs 1 Satz 2 und 3), ist wegen der Verweise auf den maximal
   anrechenbaren Wohnungsaufwand nicht eindeutig; das Modell gibt dafür `flaecheUeberGrenzwert` zurück statt
   einer Zahl.
-* Der Richtwert selbst: Das Modul `RichtWG.Richtwert` hat den letzten im RIS kundgemachten Wiener Richtwert
-  (6,67 Euro je Quadratmeter, BGBl. II Nr. 81/2023). Nach § 5 Abs 2 RichtWG steigt der Richtwert am
-  1. April 2026 um höchstens ein Prozent; nach der Verlautbarung der Statistik Austria sind es seither
-  6,74 Euro (`RichtWG.Richtwert.richtwertAb2026`, nicht im RIS). Die Beispiele rechnen mit dem Richtwert
-  von 2023 (6,67 Euro); für Tage ab 1. April 2026 liegt ihr Ansatz um sieben Cent je Quadratmeter darunter.
-  Der Zuschlag nach § 6 Abs 4 WWBG ändert sich mit dem Richtwert und ist nicht nachgerechnet; `richtwert`
-  bleibt Parameter.
+* Der Richtwert selbst: `richtwert` bleibt Parameter, ein Wert wird nicht nach dem Tag gewählt. § 17 Abs 2 WWBG (ergänzend
+  gelesen, Fassung vom 1. Jänner 2027) wendet Bundesrecht in der Fassung an, die am 1. Jänner 2025 galt; der Verweis auf das
+  RichtWG ist also statisch. Die Beispiele rechnen mit dem letzten im Bundesgesetzblatt kundgemachten Wiener Richtwert (6,67
+  Euro, BGBl. II Nr. 81/2023).
+  **Offen:** Das RichtWG in der Fassung vom 1. Jänner 2025 (§ 5 Abs 2) sah selbst Änderungen am 1. April 2025 und 2026 vor,
+  und § 6 Abs 4 Satz 2 WWBG rechnet mit einem steigenden Richtwert. Eine Änderung 2025 gab es nach dem geltenden RichtWG nicht;
+  seit 1. April 2026 verlautbart die Statistik Österreich 6,74 Euro (`RichtWG.Richtwert.richtwertAb2026`). Ob dieser Wert oder
+  6,67 Euro gilt, sagt der Wortlaut nicht sicher. Der Zuschlag von zwei Euro ändert sich mit dem Richtwert und ist nicht
+  nachgerechnet.
 * Zusätzliche Zuschüsse (§ 8 Abs 3 und 4), Verfügungsverbot (§ 8 Abs 5), Dauer der Gewährung, Wegfall.
 
 Keine Rechtsauskunft. Siehe README.

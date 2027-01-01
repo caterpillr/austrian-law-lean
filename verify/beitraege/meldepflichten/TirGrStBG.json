@@ -1,0 +1,15 @@
+{
+ "modul": "AustrianLawLean/Meldepflichten/TirGrStBG.lean",
+ "zeilen": [
+  {
+   "summe": "babce300cb",
+   "id": "tirAnzeige",
+   "satz": "tirgrstbg_anzeige_sechs_monate",
+   "im_satz": "anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = .ja",
+   "im_text": "binnen sechs Monaten"
+  }
+ ],
+ "saetze": {
+  "tirgrstbg_anzeige_sechs_monate": "AustrianLawLean.TirGrStBG.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = .ja ∧ AustrianLawLean.TirGrStBG.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 9, 2⟩ = .nein"
+ }
+}
