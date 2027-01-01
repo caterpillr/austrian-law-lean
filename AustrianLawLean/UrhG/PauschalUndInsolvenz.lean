@@ -189,8 +189,11 @@ theorem urhg_fuenfzehn_jahre_beispiele :
     Absatz sagt dazu nichts.
     @key 10001848/p32/abs1 -/
 def verlagsWahlrecht (eroeffnung : Datum) (ausschliesslichVervielfaeltigenUndVerbreiten urheberFertig verlegerFertig _werkstueckUebergeben : Wertung) : Option AustrianLawLean.ZPO.Prozessfaehigkeit.Ausgang :=
-  if (Datum.mk 2010 8 1).toTag ≤ eroeffnung.toTag ∧ ausschliesslichVervielfaeltigenUndVerbreiten = ja then
-    some (AustrianLawLean.IO.Vertragserfuellung.wahlrecht .austausch urheberFertig verlegerFertig)
+  if (Datum.mk 2010 8 1).toTag ≤ eroeffnung.toTag then
+    match ausschliesslichVervielfaeltigenUndVerbreiten with
+    | .ja => some (AustrianLawLean.IO.Vertragserfuellung.wahlrecht .austausch urheberFertig verlegerFertig)
+    | .nein => none
+    | .offen => some .offen
   else none
 
 theorem urhg_uebergabe_schliesst_ruecktritt_nicht_aus (t : Datum) (k a b x y : Wertung) : verlagsWahlrecht t k a b x = verlagsWahlrecht t k a b y := rfl
@@ -209,7 +212,7 @@ def ruecktrittUrheber (eroeffnung : Datum) (ausschliesslichVervielfaeltigenUndVe
 
 theorem urhg_insolvenz_beispiele :
     verlagsWahlrecht ⟨2027, 1, 1⟩ ja nein nein ja = some .besteht ∧ verlagsWahlrecht ⟨2010, 7, 31⟩ ja nein nein ja = none ∧ verlagsWahlrecht ⟨2010, 8, 1⟩ ja nein nein ja = some .besteht ∧
-    verlagsWahlrecht ⟨2027, 1, 1⟩ nein nein nein ja = none ∧
+    verlagsWahlrecht ⟨2027, 1, 1⟩ nein nein nein ja = none ∧ verlagsWahlrecht ⟨2027, 1, 1⟩ offen nein nein ja = some .offen ∧
     ruecktrittUrheber ⟨2027, 1, 1⟩ ja nein none ⟨2027, 3, 1⟩ = .besteht ∧ ruecktrittUrheber ⟨2027, 1, 1⟩ ja ja none ⟨2027, 3, 1⟩ = .nichtAusDieser ∧
     ruecktrittUrheber ⟨2027, 1, 1⟩ nein nein none ⟨2027, 3, 1⟩ = .nichtAusDieser ∧ ruecktrittUrheber ⟨2027, 1, 1⟩ ja offen none ⟨2027, 3, 1⟩ = .offen ∧
     ruecktrittUrheber ⟨2027, 1, 1⟩ ja nein (some ⟨2027, 3, 1⟩) ⟨2027, 3, 1⟩ = .besteht ∧ ruecktrittUrheber ⟨2027, 1, 1⟩ ja nein (some ⟨2027, 3, 1⟩) ⟨2027, 3, 2⟩ = .nichtAusDieser ∧
