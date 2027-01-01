@@ -36,9 +36,10 @@ Abfragen „UrhG §101“ bis „UrhG §115“ je 0 Treffer (Justiz, 29. Dezembe
 
 **Lesarten**
 
-* § 109 und § 110 haben im RIS denselben Text (Abs 1 und Abs 2). Beide Schlüssel sind gemeinsam gerechnet.
+* § 109 und § 110 haben im RIS denselben Text (Abs 1 und Abs 2). Beide Schlüssel sind gemeinsam gerechnet (`darbietungsRegelnGelten`, `altAufnahmeNutzungsrecht`).
 * § 106 und Art. 4 der Novelle 2003: Beide lassen Stücke, deren Verbreitung bisher zulässig war, weiter frei verbreiten; `altExemplarFrei` gilt für beide Stichtage.
-* § 104 Satz 2: Wer ‚für sich in Anspruch nimmt‘, behält im Modell das Recht; was er weiter tun muss (etwa Klage), ist nicht gesagt.
+* § 104 Satz 2: Das Geltendmachen binnen Jahresfrist ist nur notwendig, um ein Recht zu behalten; ob der Urheber eines hat, sagt Satz 1 nicht (Rechte beim Hersteller, außer eine Abrede schränkt ein). Rechtzeitiges Geltendmachen ergibt daher `offen`; eine Abrede beschränkt nur, soweit sie reicht (`offen`).
+* § 108 Satz 2 und 3 betreffen nur das vor dem 1. Juli 1936 eingeräumte Recht.
 
 ## Befunde
 
@@ -118,17 +119,16 @@ def neueBefugnisErfasst (verfuegt : Datum) (ausdruecklichErfasst : Wertung) : An
   if !vorInkrafttreten verfuegt then .nichtAusDieser
   else match ausdruecklichErfasst with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen
 
-/-- § 104: Stehen die Verwertungsrechte an einem vor 1936 geschaffenen gewerbsmäßigen Filmwerk dem Filmhersteller zu? `einschraenkendeVereinbarung`: eine Abrede, die seine Rechte beschränkt.
-    `geltendGemacht`: Tag, an dem der Urheber das Recht für sich in Anspruch nahm (binnen einem Jahr, also bis 1. Juli 1937).
+/-- § 104: Stehen die Verwertungsrechte an einem vor 1936 geschaffenen gewerbsmäßigen Filmwerk dem Filmhersteller zu? `einschraenkendeVereinbarung`: eine Abrede, die seine Rechte beschränkt (soweit sie reicht, daher `offen`).
+    `geltendGemacht`: Tag, an dem der Urheber das Recht für sich in Anspruch nahm (binnen einem Jahr, also bis 1. Juli 1937); das wahrt nur ein Recht, das er haben muss, daher `offen`.
     * @key 10001848/p104/t1/satz1
     * @key 10001848/p104/t1/satz2 -/
 def filmherstellerRecht (geschaffen : Datum) (gewerbsmaessig einschraenkendeVereinbarung : Wertung) (geltendGemacht : Option Datum) : Anspruchsfolge :=
   if !vorInkrafttreten geschaffen then .nichtAusDieser
   else match gewerbsmaessig, einschraenkendeVereinbarung with
     | .nein, _ => .nichtAusDieser
-    | _, .ja => .ausgeschlossen
     | .ja, .nein => (match geltendGemacht with
-      | some t => if t.le ⟨1937, 7, 1⟩ then .ausgeschlossen else .besteht
+      | some t => if t.le ⟨1937, 7, 1⟩ then .offen else .besteht
       | none => .besteht)
     | _, _ => .offen
 
@@ -163,13 +163,24 @@ def bearbeiterRechtBestehtNoch (uebertragen : Datum) : Anspruchsfolge := if vorI
 inductive Nutzungsart108 | wiedergabeFuerGehoer | wiedergabeFuerGesichtUndGehoer | oeffentlichMitSchalltraegern | rundfunk
   deriving DecidableEq, Repr
 
-/-- § 108 Satz 2 und 3: Erfasst das alte Recht diese Nutzung? Die Wiedergabe für das Gehör bleibt; die anderen im Zweifel nicht.
+/-- § 108 Satz 2 und 3: Erfasst ein vor 1936 eingeräumtes Recht zur mechanischen Wiedergabe diese Nutzung? `eingeraeumt`: Der Urheber hat dieses Recht einem anderen eingeräumt. Die Wiedergabe für das Gehör bleibt; die anderen im Zweifel nicht.
+    Ab dem 1. Juli 1936 eingeräumte Rechte regelt § 108 nicht.
     * @key 10001848/p108/t1/satz2
     * @key 10001848/p108/t1/satz3 -/
-def mechanischesRechtErfasst (art : Nutzungsart108) (ausdruecklichErfasst : Wertung) : Anspruchsfolge :=
-  match art with
-  | .wiedergabeFuerGehoer => .besteht
-  | _ => match ausdruecklichErfasst with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen
+def mechanischesRechtErfasst (eingeraeumtAm : Datum) (eingeraeumt : Wertung) (art : Nutzungsart108) (ausdruecklichErfasst : Wertung) : Anspruchsfolge :=
+  if !vorInkrafttreten eingeraeumtAm then .nichtAusDieser
+  else match eingeraeumt with
+    | .nein => .nichtAusDieser
+    | .offen => .offen
+    | .ja => match art with
+      | .wiedergabeFuerGehoer => .besteht
+      | _ => match ausdruecklichErfasst with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen
+
+/-- § 109 Abs 1 und § 110 Abs 1: Gelten die §§ 66 bis 72 zugunsten der ausübenden Künstler auch für eine Darbietung vor dem 1. Juli 1936? `besteht`: ja (ob die Schutzfrist noch läuft, rechnet `Darbietungen.verwertungsEnde`;
+    wem die Rechte bei vor Juni 1973 stattgefundenen Darbietungen zustehen, Art 2 Abs 4 der Novelle 1972, nicht). `nichtAusDieser`: jüngere Darbietung.
+    * @key 10001848/p109/abs1
+    * @key 10001848/p110/abs1 -/
+def darbietungsRegelnGelten (stattgefunden : Datum) : Anspruchsfolge := if vorInkrafttreten stattgefunden then .besteht else .nichtAusDieser
 
 /-- § 109 Abs 2 und § 110 Abs 2: Hat die Zustimmung zur Aufnahme einer Darbietung vor 1936 im Zweifel auch das ausschließliche Nutzungsrecht des Aufnahmeherstellers (und die Namensnennung auf dem Träger) bewirkt?
     * @key 10001848/p109/abs2/satz1
@@ -194,8 +205,10 @@ theorem urhg_altwerk_beispiele :
 theorem urhg_altvertrag_1936 :
     neueBefugnisErfasst ⟨1935, 1, 1⟩ nein = .ausgeschlossen ∧ neueBefugnisErfasst ⟨1935, 1, 1⟩ ja = .besteht ∧ neueBefugnisErfasst ⟨1935, 1, 1⟩ offen = .offen ∧
     neueBefugnisErfasst ⟨1936, 7, 1⟩ nein = .nichtAusDieser ∧
-    mechanischesRechtErfasst .wiedergabeFuerGehoer nein = .besteht ∧ mechanischesRechtErfasst .rundfunk nein = .ausgeschlossen ∧
-    mechanischesRechtErfasst .oeffentlichMitSchalltraegern ja = .besteht ∧ mechanischesRechtErfasst .wiedergabeFuerGesichtUndGehoer offen = .offen ∧
+    mechanischesRechtErfasst ⟨1935, 1, 1⟩ ja .wiedergabeFuerGehoer nein = .besteht ∧ mechanischesRechtErfasst ⟨1935, 1, 1⟩ ja .rundfunk nein = .ausgeschlossen ∧
+    mechanischesRechtErfasst ⟨1935, 1, 1⟩ ja .oeffentlichMitSchalltraegern ja = .besteht ∧ mechanischesRechtErfasst ⟨1935, 1, 1⟩ ja .wiedergabeFuerGesichtUndGehoer offen = .offen ∧
+    mechanischesRechtErfasst ⟨1936, 7, 1⟩ ja .rundfunk nein = .nichtAusDieser ∧ mechanischesRechtErfasst ⟨1935, 1, 1⟩ nein .wiedergabeFuerGehoer ja = .nichtAusDieser ∧
+    mechanischesRechtErfasst ⟨1935, 1, 1⟩ offen .wiedergabeFuerGehoer ja = .offen ∧ darbietungsRegelnGelten ⟨1930, 1, 1⟩ = .besteht ∧ darbietungsRegelnGelten ⟨1936, 7, 1⟩ = .nichtAusDieser ∧
     bearbeiterRechtBestehtNoch ⟨1930, 1, 1⟩ = .ausgeschlossen ∧ bearbeiterRechtBestehtNoch ⟨1937, 1, 1⟩ = .nichtAusDieser ∧
     werknutzungImZweifel .sammelwerkEinerBehoerdeOderVereinigung ⟨1930, 1, 1⟩ nein = .herausgeber ∧ werknutzungImZweifel .bestelltesEntgeltlichesPortraet ⟨1930, 1, 1⟩ nein = .besteller ∧
     werknutzungImZweifel .bestelltesEntgeltlichesPortraet ⟨1930, 1, 1⟩ ja = .wieVereinbart ∧ werknutzungImZweifel .bestelltesEntgeltlichesPortraet ⟨1930, 1, 1⟩ offen = .offen ∧
@@ -203,12 +216,12 @@ theorem urhg_altvertrag_1936 :
     altAufnahmeNutzungsrecht ⟨1935, 1, 1⟩ ja nein = .besteht ∧ altAufnahmeNutzungsrecht ⟨1935, 1, 1⟩ ja ja = .ausgeschlossen ∧ altAufnahmeNutzungsrecht ⟨1935, 1, 1⟩ nein nein = .nichtAusDieser ∧
     altAufnahmeNutzungsrecht ⟨1935, 1, 1⟩ offen nein = .offen ∧ altAufnahmeNutzungsrecht ⟨1935, 1, 1⟩ ja offen = .offen ∧ altAufnahmeNutzungsrecht ⟨1936, 7, 1⟩ ja nein = .nichtAusDieser := by decide
 
-/-- **Stummfilm von 1930:** Der Filmhersteller hat die Rechte, außer eine Abrede beschränkt sie oder der Urheber hat bis 1. Juli 1937 für sich Anspruch erhoben. -/
+/-- **Stummfilm von 1930:** Der Filmhersteller hat die Rechte. Beschränkt eine Abrede sie oder hat der Urheber bis 1. Juli 1937 für sich Anspruch erhoben, ist offen, was gilt. -/
 theorem urhg_altfilm_beispiele :
-    filmherstellerRecht ⟨1930, 1, 1⟩ ja nein none = .besteht ∧ filmherstellerRecht ⟨1930, 1, 1⟩ ja ja none = .ausgeschlossen ∧
-    filmherstellerRecht ⟨1930, 1, 1⟩ ja nein (some ⟨1937, 7, 1⟩) = .ausgeschlossen ∧ filmherstellerRecht ⟨1930, 1, 1⟩ ja nein (some ⟨1937, 7, 2⟩) = .besteht ∧
+    filmherstellerRecht ⟨1930, 1, 1⟩ ja nein none = .besteht ∧ filmherstellerRecht ⟨1930, 1, 1⟩ ja ja none = .offen ∧
+    filmherstellerRecht ⟨1930, 1, 1⟩ ja nein (some ⟨1937, 7, 1⟩) = .offen ∧ filmherstellerRecht ⟨1930, 1, 1⟩ ja nein (some ⟨1937, 7, 2⟩) = .besteht ∧
     filmherstellerRecht ⟨1930, 1, 1⟩ nein nein none = .nichtAusDieser ∧ filmherstellerRecht ⟨1930, 1, 1⟩ offen nein none = .offen ∧
-    filmherstellerRecht ⟨1930, 1, 1⟩ ja offen none = .offen ∧ filmherstellerRecht ⟨1936, 7, 1⟩ ja nein none = .nichtAusDieser := by decide
+    filmherstellerRecht ⟨1930, 1, 1⟩ ja offen none = .offen ∧ filmherstellerRecht ⟨1930, 1, 1⟩ offen ja none = .offen ∧ filmherstellerRecht ⟨1936, 7, 1⟩ ja nein none = .nichtAusDieser := by decide
 
 /-- **Antiquariat:** Vor dem Stichtag hergestellte, damals frei verbreitbare Stücke dürfen weiter verbreitet werden; ihre Beschaffenheit richtet sich nach altem Recht. -/
 theorem urhg_altexemplar_beispiele :

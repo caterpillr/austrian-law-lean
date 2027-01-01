@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.MarkSchG.Ansprueche
+import AustrianLawLean.UrhG.Schutzdauer
 
 /-!
 # Übergangsrecht: Fristverlängerungen, alte Lizenzen, wiederaufgelebte Werke, Filme, Vermieten (§ 116 UrhG, Übergangsartikel 1953 bis 2009)
@@ -7,6 +8,9 @@ import AustrianLawLean.MarkSchG.Ansprueche
 Fassung: RIS, Urheberrechtsgesetz (Gesetzesnummer `10001848`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 115 (`NOR40241423`), § 116 (`NOR40258200`), Art 2 (`NOR12160366`), Art 2 (`NOR40041659`), Art 2 (`NOR40074751`),
 Art 2 (`NOR40078178`), Art 2 (`NOR12160191`), Art 2 (`NOR12160193`), Art 2 (`NOR12160194`), Art 2 (`NOR12160286`), Art 3 (`NOR12160192`), Art 4 (`NOR12160367`), Art 4 (`NOR40041660`), Art 4 (`NOR40074752`),
 Art 18 § 1 (`NOR40109645`), Art 18 § 4 (`NOR40109646`).
+
+Nicht im RIS als Übergangsartikel geführt, aber im Bundesgesetzblatt gelesen (kein `@key`): UrhG-Nov 1953 (BGBl. Nr. 106/1953, ausgegeben 19. August 1953; in Kraft mit dem Beitritt zur Brüsseler Fassung der Berner Übereinkunft am 14. Oktober 1953,
+BGBl. Nr. 183/1953), UrhGNov 1972 (BGBl. Nr. 492/1972), UrhG-Nov 1993 (BGBl. Nr. 93/1993) und UrhG-Nov 1996 (BGBl. Nr. 151/1996) Art VII, VIII und IX.
 
 Zitate:
 * **§ 116 Abs 3 UrhG:** „Hat der Urheber (§ 10 Abs. 2 UrhG) vor dem 1. November 2013 ein Werknutzungsrecht begründet, eine Werknutzungsbewilligung erteilt oder über einen gesetzlichen Vergütungsanspruch verfügt, so erstreckt sich diese Verfügung im Zweifel nicht auf den Zeitraum der durch dieses Bundesgesetz bewirkten Verlängerung der Schutzfristen; wer jedoch ein Werknutzungsrecht oder eine Werknutzungsbewilligung gegen Entgelt erworben hat, bleibt gegen Zahlung einer angemessenen Vergütung zur Werknutzung auch während dieser Verlängerung berechtigt.“
@@ -36,8 +40,11 @@ Art. 2 bis 4 und 18 nicht abgefragt. VwGH und VfGH nicht abgefragt.
 
 * § 116 Abs 3 Halbsatz 2 spricht nur von Werknutzungsrecht und Bewilligung „gegen Entgelt“, nicht vom Vergütungsanspruch: Für diesen gibt es die Fortnutzung nicht.
 * § 116 Abs 6: Im Zweifel erfasst die ausschließliche Einräumung an den Hersteller die Verlängerung; umgekehrt Abs 3 für Urheber.
-* Art 2 Abs 2 (1953) deckt sich mit § 103 (`Altwerke.neueBefugnisErfasst` rechnet den Stichtag 1936; hier ist der Tag des Inkrafttretens 1953 als Eingabe `vorInkrafttretenVerfuegt`, weil der Tag nicht gelesen ist).
-* Art 2 Abs 4 (1953): Was die dort genannten Art. I Z 11 und 12 betreffen, ist nicht gelesen.
+* Art 2 Abs 2 (1953) entspricht § 103 mit dem Stichtag 14. Oktober 1953 (`neueBefugnis1953`).
+* Art 2 Abs 4 (1953): Art I Z 11 und 12 sind die neuen §§ 60 und 61 Abs 1 (fünfzig Jahre); der Schutz lebt für schon abgelaufene Werke wieder auf.
+* Art III Abs 1 und 2 (1953) verlängerten die Fristen um sieben Jahre; die Novelle 1972 hat sie aufgehoben. Abs 3 (alte Verfügungen) ist in `verlaengerungsverfuegung` gerechnet.
+* Vergütungsansprüche nennen nur § 116 Abs 3 und Art VIII Abs 3 (1996); für 1953 und 1972 steht `nichtAusDieser`.
+* § 116 Abs 3 Halbsatz 2 nach ausdrücklichem Ausschluss der Verlängerung: ob die Fortnutzung gegen Entgelt abdingbar ist, sagt der Text nicht (`offen`).
 
 ## Befunde
 
@@ -45,7 +52,7 @@ Art. 2 bis 4 und 18 nicht abgefragt. VwGH und VfGH nicht abgefragt.
 
 ## Annahmen
 
-(1) Schutzfristen enden mit Jahresende (§ 64); ‚am Tag noch nicht abgelaufen‘ heißt: das alte Endjahr ist nicht vor dem Jahr des Stichtags. (2) Stichtage 2013 und 1972 aus dem Text; 1953 ist Eingabe.
+(1) Schutzfristen enden mit Jahresende (§ 64); ‚am Tag noch nicht abgelaufen‘ heißt: das alte Endjahr ist nicht vor dem Jahr des Stichtags. (2) Stichtage der Verlängerungen: 14. Oktober 1953, 31. Dezember 1972, 1. April 1996, 1. November 2013.
 
 ## Nicht modelliert
 
@@ -84,16 +91,11 @@ Art. 2 bis 4 und 18 nicht abgefragt. VwGH und VfGH nicht abgefragt.
 * @nicht-modelliert 10001848/art2@NOR40074751/t1: Umsetzungshinweis Richtlinie 2001/84/EG.
 * @nicht-modelliert 10001848/art2@NOR40078178/t1: Umsetzungshinweis Richtlinie 2004/48/EG.
 * @nicht-modelliert 10001848/art2@NOR12160193/abs4: Bei Vorträgen vor Inkrafttreten stehen die Rechte den im § 66 Abs 1 und 2 alter Fassung Genannten zu; die alte Fassung ist nicht gelesen.
-* @nicht-modelliert 10001848/art2@NOR12160193/abs5: Art. I Z 18 der Novelle 1972 nicht auf frühere Sendungen; Inhalt der Ziffer nicht gelesen.
-* @nicht-modelliert 10001848/art2@NOR12160193/abs6: Art. I Z 22 nicht auf frühere Sendungen; Inhalt nicht gelesen.
 * @nicht-modelliert 10001848/art2@NOR12160193/abs7: Aufhebung von Bestimmungen der Novelle 1953.
 * @nicht-modelliert 10001848/art2@NOR12160194/abs1: Übergabe alter Urheberregister an das Justizministerium; Verwaltungsvorgang.
 * @nicht-modelliert 10001848/art2@NOR12160194/abs2: Einsicht in alte Register; Verfahrensregel zu § 61c alter Fassung.
 * @nicht-modelliert 10001848/art2@NOR12160286/abs1: Inkrafttreten 1. März 1993.
 * @nicht-modelliert 10001848/art2@NOR12160286/abs3/satz3: sinngemäße Geltung des § 16a Abs 2, 4 und 5 für den Vergütungsanspruch bis Ende 1994; abgelaufen.
-* @nicht-modelliert 10001848/art2@NOR12160286/abs4: Erstreckung auf entsprechende Geltungen nach Art. 1 Z 8 bis 11; Ziffern nicht gelesen.
-* @nicht-modelliert 10001848/art2@NOR12160286/abs6/satz1: Art. 1 Z 5 bis 7 nicht für vor März 1993 verbreitete Stücke; Inhalt der Ziffern nicht gelesen.
-* @nicht-modelliert 10001848/art2@NOR12160286/abs6/satz2: Gleiches für Art. 1 Z 9 zu § 54 Abs 2.
 * @nicht-modelliert 10001848/art2@NOR12160286/abs7: Vollziehungsklausel.
 * @nicht-modelliert 10001848/art3/t1/satz1: Anmerkung zur Aufhebung von Abs 1 und 2.
 * @nicht-modelliert 10001848/art18p1/t1: Gleichbehandlungsklausel zur Sprache; ohne Rechtsfolge im Urheberrecht.
@@ -102,7 +104,7 @@ Art. 2 bis 4 und 18 nicht abgefragt. VwGH und VfGH nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 116 Abs 3, 4, 6, 10 UrhG, Art 2 (1953, 1972, 1993), Art 3, Art 4 Abs 4 (2006), OGH RS0130318 | `urhg_alte_lizenz_mit_entgelt`, `urhg_label_verlaengerung`, `urhg_wiederaufleben_beispiele`, `urhg_neuschutz_1953`, `urhg_vermietung_alter_stuecke`
+-- Modultabelle: § 116 Abs 3, 4, 6, 10 UrhG, Art 2 (1953, 1972, 1993), Art 3, Art 4 Abs 4 (2006), UrhG-Nov 1996 Art VII bis IX, OGH RS0130318 | `urhg_alte_lizenz_mit_entgelt`, `urhg_label_verlaengerung`, `urhg_wiederaufleben_beispiele`, `urhg_neuschutz_1953`, `urhg_vermietung_alter_stuecke`
 
 namespace AustrianLawLean.UrhG.Uebergang
 
@@ -110,6 +112,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ja nein offen)
 open AustrianLawLean.MarkSchG.Ansprueche (Anspruchsfolge)
+open AustrianLawLean.UrhG.Schutzdauer (Spanne endeAbSchaffung endeLichtbild lichtbildEndeMitUebergang)
 
 /-! ## Gilt die längere Frist für alte Werke? -/
 
@@ -129,72 +132,118 @@ def stichjahr : Verlaengerung → Nat
     * @key 10001848/p116/abs10/satz2 -/
 def neueFristGilt (v : Verlaengerung) (altesEndjahr : Nat) : Bool := decide (stichjahr v ≤ altesEndjahr)
 
-/-! ## Alte Lizenzen und die Verlängerung -/
+/-! ## Alte Verfügungen und die Verlängerung -/
+
+/-- Die Novellen, die Schutzfristen verlängert haben: 1953, 1972, 1996 und 2013 (BGBl. I Nr. 150/2013). -/
+inductive Novelle | n1953 | n1972 | n1996 | n2013
+  deriving DecidableEq, Repr
+
+/-- Tag, vor dem eine Verfügung die Verlängerung im Zweifel nicht erfasst.
+    * @key 10001848/art2@NOR12160193/abs1 -/
+def stichtag : Novelle → Datum
+  | .n1953 => ⟨1953, 10, 14⟩
+  | .n1972 => ⟨1972, 12, 31⟩
+  | .n1996 => ⟨1996, 4, 1⟩
+  | .n2013 => ⟨2013, 11, 1⟩
 
 /-- Wovon wurde vor der Verlängerung verfügt? -/
 inductive Verfuegung | werknutzung (gegenEntgelt : Wertung) | verguetungsanspruch
   deriving DecidableEq, Repr
 
-/-- Was gilt für die Nutzung während der Verlängerung? -/
-inductive Verlaengerungsnutzung | erfasst | gegenVerguetung | nichtErfasst | nichtAusDieser | offen
+/-- Was haben die Parteien über die Verlängerung vereinbart? -/
+inductive Abrede | mitvereinbart | ausgeschlossen | keine | unbekannt
   deriving DecidableEq, Repr
 
-/-- Lag die Verfügung vor dem Stichtag der Verlängerung von 2013? -/
-def vorVerlaengerung2013 (tag : Datum) : Bool := tag.lt ⟨2013, 11, 1⟩
+/-- Was gilt für die Nutzung während der Verlängerung? -/
+inductive Verlaengerungsnutzung | erfasst | gegenVerguetung | nichtErfasst | beimFilmhersteller | nichtAusDieser | offen
+  deriving DecidableEq, Repr
 
-/-- Lag die Verfügung vor dem Stichtag der Verlängerung von 1972 (Art 2 Abs 1: Schutzfristen ab 31. Dezember 1972, Übriges ab 1. Juni 1973)?
-    * @key 10001848/art2@NOR12160193/abs1 -/
-def vorVerlaengerung1972 (tag : Datum) : Bool := tag.lt ⟨1972, 12, 31⟩
+/-- Die Regel ohne Filmausnahme. -/
+def verfuegungOhneFilm (n : Novelle) (v : Verfuegung) (abrede : Abrede) : Verlaengerungsnutzung :=
+  match abrede, v with
+  | .mitvereinbart, _ => .erfasst
+  | .unbekannt, _ => .offen
+  | _, .verguetungsanspruch => if n == .n1953 || n == .n1972 then .nichtAusDieser else .nichtErfasst
+  | .keine, .werknutzung e => (match e with | .ja => .gegenVerguetung | .nein => .nichtErfasst | .offen => .offen)
+  | .ausgeschlossen, .werknutzung e => (match e with | .nein => .nichtErfasst | _ => .offen)
 
-/-- § 116 Abs 3 (auch Art 2 Abs 3 der Novelle 1972 und Art 3 Abs 3 der Novelle 1953): Erstreckt sich eine frühere Verfügung auf die Verlängerung? `vorStichtag`: Sie lag vor dem Inkrafttreten der Verlängerung
-    (`vorVerlaengerung2013`, `vorVerlaengerung1972`). `verlaengerungVereinbart`: Die Parteien haben sie ausdrücklich erfasst. Im Zweifel nicht; wer ein Werknutzungsrecht oder eine Bewilligung gegen Entgelt erworben hat, darf gegen angemessene Vergütung weiternutzen.
+/-- § 116 Abs 3 (2013), Art VIII Abs 3 (1996), Art 2 Abs 3 (1972) und Art 3 Abs 3 (1953): Erstreckt sich eine frühere Verfügung auf die Verlängerung? Im Zweifel nicht; wer ein Werknutzungsrecht oder eine Bewilligung gegen
+    Entgelt erworben hat, darf gegen angemessene Vergütung weiternutzen. Bei gewerbsmäßigen Filmwerken gelten für die Verlängerungen 1972 und 1996 die §§ 38 und 69 in der Fassung 2006 (Art 4 Abs 4 der Novelle 2006): die Rechte liegen
+    beim Filmhersteller (`beimFilmhersteller`).
     * @key 10001848/p116/abs3
     * @key 10001848/art2@NOR12160193/abs3/satz1
     * @key 10001848/art2@NOR12160193/abs3/satz2
     * @key 10001848/art3/abs3/satz1
-    * @key 10001848/art3/abs3/satz2 -/
-def verlaengerungsverfuegung (vorStichtag : Bool) (v : Verfuegung) (verlaengerungVereinbart : Wertung) : Verlaengerungsnutzung :=
-  if !vorStichtag then .nichtAusDieser
-  else match verlaengerungVereinbart with
-    | .ja => .erfasst
-    | .offen => .offen
-    | .nein => match v with
-      | .werknutzung .ja => .gegenVerguetung
-      | .werknutzung .nein => .nichtErfasst
-      | .werknutzung .offen => .offen
-      | .verguetungsanspruch => .nichtErfasst
+    * @key 10001848/art3/abs3/satz2
+    * @key 10001848/art4@NOR40074752/abs4 -/
+def verlaengerungsverfuegung (n : Novelle) (verfuegtAm : Datum) (v : Verfuegung) (abrede : Abrede) (gewerbsmaessigesFilmwerk : Wertung) : Verlaengerungsnutzung :=
+  if !verfuegtAm.lt (stichtag n) then .nichtAusDieser
+  else if n == .n1972 || n == .n1996 then
+    (match gewerbsmaessigesFilmwerk with | .ja => .beimFilmhersteller | .offen => .offen | .nein => verfuegungOhneFilm n v abrede)
+  else verfuegungOhneFilm n v abrede
 
-/-- § 116 Abs 6: Erstreckt sich die frühere Verfügung eines ausübenden Künstlers auf die Verlängerung für Tonträger? Wenn er seine ausschließlichen Rechte dem Hersteller eingeräumt hat, im Zweifel ja
-    (`ausgeschlossenVereinbart`: anders vereinbart); sonst gilt Abs 3 sinngemäß.
+/-- § 116 Abs 6 (2013): Erstreckt sich die frühere Verfügung eines ausübenden Künstlers auf die Verlängerung für Tonträger? Wenn er seine ausschließlichen Rechte dem Hersteller eingeräumt hat, im Zweifel ja;
+    sonst gilt Abs 3 sinngemäß.
     * @key 10001848/p116/abs6/satz1
     * @key 10001848/p116/abs6/satz2 -/
-def darbietungsverfuegung (vorStichtag : Bool) (ausschliesslichDemHersteller : Wertung) (v : Verfuegung) (verlaengerungVereinbart ausgeschlossenVereinbart : Wertung) : Verlaengerungsnutzung :=
-  if !vorStichtag then .nichtAusDieser
+def darbietungsverfuegung (verfuegtAm : Datum) (ausschliesslichDemHersteller : Wertung) (v : Verfuegung) (abrede : Abrede) : Verlaengerungsnutzung :=
+  if !verfuegtAm.lt (stichtag .n2013) then .nichtAusDieser
   else match ausschliesslichDemHersteller with
-    | .ja => (match ausgeschlossenVereinbart with | .ja => .nichtErfasst | .nein => .erfasst | .offen => .offen)
-    | .nein => verlaengerungsverfuegung vorStichtag v verlaengerungVereinbart
+    | .ja => (match abrede with | .ausgeschlossen => .nichtErfasst | .mitvereinbart | .keine => .erfasst | .unbekannt => .offen)
+    | .nein => verfuegungOhneFilm .n2013 v abrede
     | .offen => .offen
+
+/-- Art 4 Abs 4 zweiter Halbsatz der Novelle 2006: Beim gewerbsmäßigen Filmwerk gibt es für die Verlängerungen 1972 und 1996 keine Vergütung nach Art II Abs 3 (1972) oder Art VIII Abs 3 (1996) für Urheber und die in § 69 Abs 1 Genannten.
+    `offen`: Über anderes sagt der Absatz nichts.
+    * @key 10001848/art4@NOR40074752/abs4 -/
+def filmVerlaengerungsverguetung (n : Novelle) (gewerbsmaessigesFilmwerk : Wertung) : Wertung :=
+  match n, gewerbsmaessigesFilmwerk with
+  | .n1972, .ja | .n1996, .ja => nein
+  | _, _ => offen
 
 /-! ## Wiederaufgelebter Schutz: begonnene und vorhandene Stücke -/
 
-/-- § 116 Abs 4 Satz 1: Dürfen Stücke eines wiederaufgelebten Werkes noch vollendet und verbreitet werden? Begonnen oder vorhanden vor dem 1. November 2011.
-    * @key 10001848/p116/abs4/satz1 -/
-def wiederaufgelebtStueckFrei (wiederaufgelebt : Wertung) (begonnenOderVorhandenAm : Datum) : Anspruchsfolge :=
-  match wiederaufgelebt with
-  | .nein => .nichtAusDieser
-  | .offen => .offen
-  | .ja => if begonnenOderVorhandenAm.lt ⟨2011, 11, 1⟩ then .besteht else .nichtAusDieser
+/-- Darf ein Stück eines wiederaufgelebten Werkes noch vollendet und verbreitet werden? § 116 Abs 4 Satz 1 (2013: begonnen oder vorhanden vor dem 1. November 2011), Art VIII Abs 4 der Novelle 1996 (vor dem 1. Juli 1995;
+    gilt nach Art IX Abs 2 auch für nachgelassene Werke) und Art 2 Abs 4 der Novelle 1953 (am Tag der Kundmachung, dem 19. August 1953, begonnen oder vorhanden). Die Novelle 1972 hat keine solche Regel.
+    * @key 10001848/p116/abs4/satz1
+    * @key 10001848/art2@NOR12160191/abs4 -/
+def wiederaufgelebtStueckFrei (n : Novelle) (wiederaufgelebt : Wertung) (begonnenOderVorhandenAm : Datum) : Anspruchsfolge :=
+  match n, wiederaufgelebt with
+  | .n1972, _ => .nichtAusDieser
+  | _, .nein => .nichtAusDieser
+  | _, .offen => .offen
+  | .n1953, .ja => if begonnenOderVorhandenAm.le ⟨1953, 8, 19⟩ then .besteht else .nichtAusDieser
+  | .n1996, .ja => if begonnenOderVorhandenAm.lt ⟨1995, 7, 1⟩ then .besteht else .nichtAusDieser
+  | .n2013, .ja => if begonnenOderVorhandenAm.lt ⟨2011, 11, 1⟩ then .besteht else .nichtAusDieser
 
 /-- § 116 Abs 4 Satz 2: Kann die Inhaberin einer vor November 2013 entgeltlich erworbenen Bewilligung für das verbundene Werk die Nutzung des wiederaufgelebten Werkes zu angemessenen Bedingungen verlangen?
     * @key 10001848/p116/abs4/satz2 -/
 def verbundeneNutzungVerlangbar (entgeltlichErworben : Datum) (verbundenMitGemeinfreiem gegenEntgelt wiederaufgelebt : Wertung) : Anspruchsfolge :=
-  if !vorVerlaengerung2013 entgeltlichErworben then .nichtAusDieser
+  if !entgeltlichErworben.lt (stichtag .n2013) then .nichtAusDieser
   else match und verbundenMitGemeinfreiem (und gegenEntgelt wiederaufgelebt) with | .ja => .besteht | .nein => .nichtAusDieser | .offen => .offen
 
-/-- Art 2 Abs 4 der Novelle 1953: Am Tag der Kundmachung begonnene Vervielfältigungen dürfen vollendet und vorhandene verbreitet werden.
-    * @key 10001848/art2@NOR12160191/abs4 -/
-def stueckFrei1953 (amKundmachungstagBegonnenOderVorhanden : Wertung) : Anspruchsfolge :=
-  match amKundmachungstagBegonnenOderVorhanden with | .ja => .besteht | .nein => .nichtAusDieser | .offen => .offen
+/-! ## UrhG-Novelle 1996: Schutzfristen und nachgelassene Werke (Art VIII und IX, BGBl. Nr. 151/1996) -/
+
+/-- Art VIII Abs 1 und 2: Letztes Schutzjahr für Werke, Vorträge, Lichtbilder und Rundfunksendungen, die vor dem 1. April 1996 entstanden sind. Keine Verkürzung einer laufenden Frist (Abs 1); die längere gilt, wenn die alte am
+    1. Juli 1995 noch lief (sie endet mit Jahresende) oder das Recht an diesem Tag in einem EWR-Staat geschützt war und dort noch lief (Abs 2 Z 1 und 2). Jüngere Gegenstände folgen dem neuen Recht. `entstandenAm`: Entstehung, Vortrag, Aufnahme oder Sendung.
+    Ob der Gegenstand nach dem alten Recht überhaupt geschützt war, prüft die Funktion nicht. -/
+def fristNach1996 (altesEndjahr neuesEndjahr : Nat) (entstandenAm : Datum) (imEwrGeschuetztAm1Juli1995 : Wertung) : Spanne :=
+  let lang := max altesEndjahr neuesEndjahr
+  if !entstandenAm.lt ⟨1996, 4, 1⟩ then ⟨neuesEndjahr, neuesEndjahr⟩
+  else if 1995 ≤ altesEndjahr then ⟨lang, lang⟩
+  else match imEwrGeschuetztAm1Juli1995 with
+    | .ja => ⟨lang, lang⟩
+    | .nein => ⟨altesEndjahr, altesEndjahr⟩
+    | .offen => ⟨altesEndjahr, lang⟩
+
+/-- Art IX Abs 1: Gilt das Gesetz für ein nachgelassenes Werk? Veröffentlicht nach dem 30. Juni 1995 im Sinn des § 76b oder am 1. Juli 1995 in einem EWR-Staat so geschützt. -/
+def nachgelasseneErfasst1996 (veroeffentlichtAm : Datum) (imEwrGeschuetzt1995 : Wertung) : Wertung :=
+  oder (Wertung.ofBool (Datum.lt ⟨1995, 6, 30⟩ veroeffentlichtAm)) imEwrGeschuetzt1995
+
+/-- Art VII: Darf der Mithersteller die Satellitensendung eines Filmwerks nur mit Zustimmung des beeinträchtigten Mitherstellers gestatten? Alle fünf Voraussetzungen. `nichtAusDieser`: diese Regel verlangt keine Zustimmung. -/
+def satellitenZustimmungNoetig (mehrereStaaten einMithersteller_Ewr vertragVor1April1996 senderechtNachGebietenOhneSatellitRegel beeintraechtigtAusschliesslichesRecht : Wertung) : Anspruchsfolge :=
+  match und mehrereStaaten (und einMithersteller_Ewr (und vertragVor1April1996 (und senderechtNachGebietenOhneSatellitRegel beeintraechtigtAusschliesslichesRecht))) with
+  | .ja => .besteht | .nein => .nichtAusDieser | .offen => .offen
 
 /-! ## Kein neuer Schutz durch die Novelle 1953 -/
 
@@ -216,74 +265,116 @@ def bleibtUngeschuetzt1953 (f : Fall1953) : Anspruchsfolge :=
   let w := match f with | .inlandsbegriff w | .lichtbildwerk w | .werkDes2Z3 w => w
   match w with | .ja => .besteht | .nein => .nichtAusDieser | .offen => .offen
 
-/-- Art 2 Abs 2 der Novelle 1953: Erfasst eine frühere Verfügung neu eingeräumte Befugnisse? Im Zweifel nicht. `vorInkrafttretenVerfuegt`: vor dem Inkrafttreten der Novelle.
+/-- Art 2 Abs 2 der Novelle 1953: Erfasst eine vor dem 14. Oktober 1953 getroffene Verfügung neu eingeräumte Befugnisse? Im Zweifel nicht.
     * @key 10001848/art2@NOR12160191/abs2 -/
-def neueBefugnis1953 (vorInkrafttretenVerfuegt ausdruecklichErfasst : Wertung) : Anspruchsfolge :=
-  match vorInkrafttretenVerfuegt, ausdruecklichErfasst with
-  | .nein, _ => .nichtAusDieser
-  | _, .ja => .besteht
-  | .ja, .nein => .ausgeschlossen
-  | _, _ => .offen
+def neueBefugnis1953 (verfuegtAm : Datum) (ausdruecklichErfasst : Wertung) : Anspruchsfolge :=
+  if !verfuegtAm.lt (stichtag .n1953) then .nichtAusDieser
+  else match ausdruecklichErfasst with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen
 
-/-! ## Filme, Vermieten -/
+/-! ## Sendungen vor 1973, Vergütungen 1993, Vermieten -/
 
-/-- Art 4 Abs 4 der Novelle 2006: Steht dem Urheber oder ausübenden Künstler für die Verlängerung von 1972 oder 1996 beim gewerbsmäßigen Filmwerk eine Vergütung nach Art II Abs 3 (1972) oder Art VIII Abs 3 (1996) zu?
-    `nein`: kein Anspruch nach diesen Bestimmungen; für anderes sagt der Absatz nichts.
-    * @key 10001848/art4@NOR40074752/abs4 -/
-def filmVerlaengerungsverguetung (gewerbsmaessigesFilmwerk : Wertung) : Wertung :=
-  match gewerbsmaessigesFilmwerk with | .ja => nein | _ => offen
+/-- Art 2 Abs 5 und 6 der Novelle 1972: Gelten der neue § 76 Abs 3 (Vergütung für Handelsschallträger, Art I Z 18) und die neuen §§ 76a (Rundfunksendungen, Art I Z 22) für eine Sendung oder Wiedergabe an diesem Tag? Nicht für frühere als 1. Juni 1973.
+    * @key 10001848/art2@NOR12160193/abs5
+    * @key 10001848/art2@NOR12160193/abs6 -/
+def sendungsregelnNovelle1972Gelten (vorgangAm : Datum) : Bool := !vorgangAm.lt ⟨1973, 6, 1⟩
 
-/-- Art 2 Abs 2 und 3 der Novelle 1993: Darf ein Werkstück, dessen Verbreitungsrecht vor 1994 erloschen ist, ohne Zustimmung vermietet werden? Bis Ende 1994 ja, gegen Vergütung; ab 1995 gilt § 16a (vorbehalten).
-    `nichtAusDieser`: Das Recht ist nicht vor 1994 erloschen oder die Vermietung lag vor dem 1. Jänner 1994 (§ 16a noch nicht in Kraft).
+/-- Art 2 Abs 6 der Novelle 1993: Die neuen Vergütungsansprüche (§§ 45 Abs 3, 51 Abs 2, 54 Abs 2, Art I Z 5 bis 7) gelten nicht für vor dem 1. März 1993 erstmals verbreitete Werkstücke, auch nicht in der entsprechenden Geltung des § 54 Abs 2
+    (Art I Z 9). `ausgeschlossen`: diese Ansprüche entstehen nicht; `nichtAusDieser`: diese Übergangsregel sperrt nicht.
+    * @key 10001848/art2@NOR12160286/abs6/satz1
+    * @key 10001848/art2@NOR12160286/abs6/satz2 -/
+def verguetung1993Gesperrt (erstmalsVerbreitetAm : Datum) : Anspruchsfolge := if erstmalsVerbreitetAm.lt ⟨1993, 3, 1⟩ then .ausgeschlossen else .nichtAusDieser
+
+/-- Art 2 Abs 2, 3 und 4 der Novelle 1993: Darf ein Werkstück (auch Darbietungen, Lichtbilder, Schallträger und Sendungen, Abs 4), dessen Verbreitungsrecht vor 1994 erloschen ist, ohne Zustimmung vermietet werden? Bis Ende 1994 ja, gegen Vergütung;
+    ab 1995 gilt § 16a (vorbehalten). `nichtAusDieser`: Das Recht ist nicht vor 1994 erloschen oder die Vermietung lag vor dem 1. Jänner 1994 (§ 16a noch nicht in Kraft).
     * @key 10001848/art2@NOR12160286/abs2
     * @key 10001848/art2@NOR12160286/abs3/satz1
-    * @key 10001848/art2@NOR12160286/abs3/satz2 -/
+    * @key 10001848/art2@NOR12160286/abs3/satz2
+    * @key 10001848/art2@NOR12160286/abs4 -/
 def altesStueckVermietbar (erloschenAm vermietetAm : Datum) : Anspruchsfolge :=
   if !erloschenAm.lt ⟨1994, 1, 1⟩ || vermietetAm.lt ⟨1994, 1, 1⟩ then .nichtAusDieser
   else if vermietetAm.le ⟨1994, 12, 31⟩ then .besteht else .ausgeschlossen
 
 /-! ## Beispiele -/
 
-/-- **Verlag mit bezahlter Lizenz von 2010:** Im Zweifel ist die Verlängerung nicht erfasst, aber gegen Vergütung nutzbar; unentgeltlich erworben endet die Nutzung mit der alten Frist. -/
+/-- **Lizenz von 2010, Verlängerung 2013:** Im Zweifel ist die Verlängerung nicht erfasst, aber gegen Vergütung nutzbar; unentgeltlich erworben endet die Nutzung mit der alten Frist. -/
 theorem urhg_alte_lizenz_mit_entgelt :
-    verlaengerungsverfuegung (vorVerlaengerung2013 ⟨2010, 1, 1⟩) (.werknutzung ja) nein = .gegenVerguetung ∧
-    verlaengerungsverfuegung (vorVerlaengerung2013 ⟨2010, 1, 1⟩) (.werknutzung nein) nein = .nichtErfasst ∧
-    verlaengerungsverfuegung (vorVerlaengerung2013 ⟨2010, 1, 1⟩) (.werknutzung offen) nein = .offen ∧
-    verlaengerungsverfuegung true .verguetungsanspruch nein = .nichtErfasst ∧ verlaengerungsverfuegung true (.werknutzung nein) ja = .erfasst ∧
-    verlaengerungsverfuegung true (.werknutzung ja) offen = .offen ∧ verlaengerungsverfuegung (vorVerlaengerung2013 ⟨2013, 10, 31⟩) (.werknutzung ja) nein = .gegenVerguetung ∧
-    verlaengerungsverfuegung (vorVerlaengerung2013 ⟨2013, 11, 1⟩) (.werknutzung ja) nein = .nichtAusDieser ∧
-    vorVerlaengerung1972 ⟨1972, 12, 30⟩ = true ∧ vorVerlaengerung1972 ⟨1972, 12, 31⟩ = false := by decide
+    verlaengerungsverfuegung .n2013 ⟨2010, 1, 1⟩ (.werknutzung ja) .keine nein = .gegenVerguetung ∧
+    verlaengerungsverfuegung .n2013 ⟨2010, 1, 1⟩ (.werknutzung nein) .keine nein = .nichtErfasst ∧
+    verlaengerungsverfuegung .n2013 ⟨2010, 1, 1⟩ (.werknutzung offen) .keine nein = .offen ∧
+    verlaengerungsverfuegung .n2013 ⟨2010, 1, 1⟩ (.werknutzung ja) .ausgeschlossen nein = .offen ∧
+    verlaengerungsverfuegung .n2013 ⟨2010, 1, 1⟩ (.werknutzung nein) .ausgeschlossen nein = .nichtErfasst ∧
+    verlaengerungsverfuegung .n2013 ⟨2010, 1, 1⟩ .verguetungsanspruch .keine nein = .nichtErfasst ∧
+    verlaengerungsverfuegung .n1996 ⟨1990, 1, 1⟩ .verguetungsanspruch .keine nein = .nichtErfasst ∧
+    verlaengerungsverfuegung .n1972 ⟨1970, 1, 1⟩ .verguetungsanspruch .keine nein = .nichtAusDieser ∧
+    verlaengerungsverfuegung .n1953 ⟨1950, 1, 1⟩ .verguetungsanspruch .keine nein = .nichtAusDieser ∧
+    verlaengerungsverfuegung .n2013 ⟨2010, 1, 1⟩ (.werknutzung nein) .mitvereinbart nein = .erfasst ∧
+    verlaengerungsverfuegung .n2013 ⟨2010, 1, 1⟩ (.werknutzung ja) .unbekannt nein = .offen ∧
+    verlaengerungsverfuegung .n2013 ⟨2013, 10, 31⟩ (.werknutzung ja) .keine nein = .gegenVerguetung ∧
+    verlaengerungsverfuegung .n2013 ⟨2013, 11, 1⟩ (.werknutzung ja) .keine nein = .nichtAusDieser ∧
+    verlaengerungsverfuegung .n1996 ⟨1996, 3, 31⟩ (.werknutzung ja) .keine nein = .gegenVerguetung ∧
+    verlaengerungsverfuegung .n1996 ⟨1996, 4, 1⟩ (.werknutzung ja) .keine nein = .nichtAusDieser ∧
+    verlaengerungsverfuegung .n1972 ⟨1972, 12, 30⟩ (.werknutzung ja) .keine nein = .gegenVerguetung ∧
+    verlaengerungsverfuegung .n1972 ⟨1972, 12, 31⟩ (.werknutzung ja) .keine nein = .nichtAusDieser ∧
+    verlaengerungsverfuegung .n1953 ⟨1953, 10, 13⟩ (.werknutzung ja) .keine nein = .gegenVerguetung ∧
+    verlaengerungsverfuegung .n1953 ⟨1953, 10, 14⟩ (.werknutzung ja) .keine nein = .nichtAusDieser ∧
+    verlaengerungsverfuegung .n1996 ⟨1990, 1, 1⟩ (.werknutzung ja) .keine ja = .beimFilmhersteller ∧
+    verlaengerungsverfuegung .n1972 ⟨1970, 1, 1⟩ (.werknutzung ja) .keine offen = .offen ∧
+    verlaengerungsverfuegung .n2013 ⟨2010, 1, 1⟩ (.werknutzung ja) .keine ja = .gegenVerguetung := by decide
 
 /-- **Musikerin und Label:** Wer die ausschließlichen Rechte vor November 2013 dem Hersteller eingeräumt hat, hat im Zweifel auch die zwanzig Jahre Verlängerung eingeräumt. -/
 theorem urhg_label_verlaengerung :
-    darbietungsverfuegung true ja (.werknutzung ja) nein nein = .erfasst ∧ darbietungsverfuegung true ja (.werknutzung ja) nein ja = .nichtErfasst ∧
-    darbietungsverfuegung true ja (.werknutzung ja) nein offen = .offen ∧ darbietungsverfuegung true offen (.werknutzung ja) nein nein = .offen ∧
-    darbietungsverfuegung true nein (.werknutzung ja) nein nein = .gegenVerguetung ∧ darbietungsverfuegung true nein (.werknutzung nein) nein nein = .nichtErfasst ∧
-    darbietungsverfuegung false ja (.werknutzung ja) nein nein = .nichtAusDieser := by decide
+    darbietungsverfuegung ⟨2005, 1, 1⟩ ja (.werknutzung ja) .keine = .erfasst ∧ darbietungsverfuegung ⟨2005, 1, 1⟩ ja (.werknutzung ja) .mitvereinbart = .erfasst ∧
+    darbietungsverfuegung ⟨2005, 1, 1⟩ ja (.werknutzung ja) .ausgeschlossen = .nichtErfasst ∧ darbietungsverfuegung ⟨2005, 1, 1⟩ ja (.werknutzung ja) .unbekannt = .offen ∧
+    darbietungsverfuegung ⟨2005, 1, 1⟩ offen (.werknutzung ja) .keine = .offen ∧ darbietungsverfuegung ⟨2005, 1, 1⟩ nein (.werknutzung ja) .keine = .gegenVerguetung ∧
+    darbietungsverfuegung ⟨2005, 1, 1⟩ nein (.werknutzung nein) .keine = .nichtErfasst ∧ darbietungsverfuegung ⟨2013, 11, 1⟩ ja (.werknutzung ja) .keine = .nichtAusDieser := by decide
+
+/-- **Novelle 1996:** Ein Lichtbild wie in `Schutzdauer` (alte Frist dreißig, neue fünfzig Jahre): lief die alte 1995 noch, gilt die neue; sonst nur mit Schutz im EWR. Eine längere laufende Frist wird nicht verkürzt. -/
+theorem urhg_frist_1996 :
+    fristNach1996 (endeAbSchaffung 30 1960 none) (endeLichtbild 1960 none) ⟨1960, 1, 1⟩ nein = lichtbildEndeMitUebergang 1960 none nein ∧
+    fristNach1996 (endeAbSchaffung 30 1960 none) (endeLichtbild 1960 none) ⟨1960, 1, 1⟩ ja = lichtbildEndeMitUebergang 1960 none ja ∧
+    fristNach1996 (endeAbSchaffung 30 1960 none) (endeLichtbild 1960 none) ⟨1960, 1, 1⟩ offen = lichtbildEndeMitUebergang 1960 none offen ∧
+    fristNach1996 (endeAbSchaffung 30 1965 none) (endeLichtbild 1965 none) ⟨1965, 1, 1⟩ nein = lichtbildEndeMitUebergang 1965 none nein ∧
+    fristNach1996 2010 2000 ⟨1990, 1, 1⟩ nein = ⟨2010, 2010⟩ ∧ fristNach1996 1994 2014 ⟨1964, 1, 1⟩ nein = ⟨1994, 1994⟩ ∧ fristNach1996 1995 2015 ⟨1965, 1, 1⟩ nein = ⟨2015, 2015⟩ ∧
+    fristNach1996 1990 2010 ⟨1996, 4, 1⟩ nein = ⟨2010, 2010⟩ ∧ fristNach1996 1990 2010 ⟨1996, 3, 31⟩ nein = ⟨1990, 1990⟩ ∧ fristNach1996 2000 2000 ⟨1970, 1, 1⟩ nein = ⟨2000, 2000⟩ := by decide
+
+/-- **Nachgelassene Werke und Satellit:** Veröffentlichung ab 1. Juli 1995 oder EWR-Schutz an diesem Tag; die Satellitenzustimmung braucht alle fünf Voraussetzungen. -/
+theorem urhg_nachgelass_und_satellit :
+    nachgelasseneErfasst1996 ⟨1995, 7, 1⟩ nein = ja ∧ nachgelasseneErfasst1996 ⟨1995, 6, 30⟩ nein = nein ∧ nachgelasseneErfasst1996 ⟨1990, 1, 1⟩ ja = ja ∧ nachgelasseneErfasst1996 ⟨1990, 1, 1⟩ offen = offen ∧
+    satellitenZustimmungNoetig ja ja ja ja ja = .besteht ∧ satellitenZustimmungNoetig nein ja ja ja ja = .nichtAusDieser ∧ satellitenZustimmungNoetig ja nein ja ja ja = .nichtAusDieser ∧
+    satellitenZustimmungNoetig ja ja nein ja ja = .nichtAusDieser ∧ satellitenZustimmungNoetig ja ja ja nein ja = .nichtAusDieser ∧ satellitenZustimmungNoetig ja ja ja ja nein = .nichtAusDieser ∧
+    satellitenZustimmungNoetig ja ja ja ja offen = .offen := by decide
+
+/-- **Sendungen vor Juni 1973 und Werkstücke vor März 1993:** Die neuen Regeln wirken nicht zurück. -/
+theorem urhg_stichtage_1972_1993 :
+    sendungsregelnNovelle1972Gelten ⟨1973, 5, 31⟩ = false ∧ sendungsregelnNovelle1972Gelten ⟨1973, 6, 1⟩ = true ∧
+    verguetung1993Gesperrt ⟨1993, 2, 28⟩ = .ausgeschlossen ∧ verguetung1993Gesperrt ⟨1993, 3, 1⟩ = .nichtAusDieser := by decide
 
 /-- **Fristen am Stichtag:** Maßgeblich ist, ob die alte Frist im Stichjahr noch lief. -/
 theorem urhg_neue_frist_grenzen :
     neueFristGilt .werke1972 1972 = true ∧ neueFristGilt .werke1972 1971 = false ∧ neueFristGilt .darbietungUndSchalltraeger2013 2013 = true ∧
     neueFristGilt .darbietungUndSchalltraeger2013 2012 = false ∧ neueFristGilt .berechnung2015 2015 = true ∧ neueFristGilt .berechnung2015 2014 = false := by decide
 
-/-- **Wiederaufgelebtes Werk:** Vor November 2011 begonnene Stücke bleiben frei, spätere nicht; die bezahlte Bewilligung für das verbundene Werk gibt ein Nutzungsverlangen. -/
+/-- **Wiederaufgelebtes Werk:** Vor den Stichtagen begonnene Stücke bleiben frei, spätere nicht; die bezahlte Bewilligung für das verbundene Werk gibt ein Nutzungsverlangen. -/
 theorem urhg_wiederaufleben_beispiele :
-    wiederaufgelebtStueckFrei ja ⟨2011, 10, 31⟩ = .besteht ∧ wiederaufgelebtStueckFrei ja ⟨2011, 11, 1⟩ = .nichtAusDieser ∧ wiederaufgelebtStueckFrei nein ⟨2000, 1, 1⟩ = .nichtAusDieser ∧
-    wiederaufgelebtStueckFrei offen ⟨2000, 1, 1⟩ = .offen ∧
+    wiederaufgelebtStueckFrei .n2013 ja ⟨2011, 10, 31⟩ = .besteht ∧ wiederaufgelebtStueckFrei .n2013 ja ⟨2011, 11, 1⟩ = .nichtAusDieser ∧
+    wiederaufgelebtStueckFrei .n1996 ja ⟨1995, 6, 30⟩ = .besteht ∧ wiederaufgelebtStueckFrei .n1996 ja ⟨1995, 7, 1⟩ = .nichtAusDieser ∧
+    wiederaufgelebtStueckFrei .n1953 ja ⟨1953, 8, 19⟩ = .besteht ∧ wiederaufgelebtStueckFrei .n1953 ja ⟨1953, 8, 20⟩ = .nichtAusDieser ∧
+    wiederaufgelebtStueckFrei .n1972 ja ⟨1960, 1, 1⟩ = .nichtAusDieser ∧ wiederaufgelebtStueckFrei .n2013 nein ⟨2000, 1, 1⟩ = .nichtAusDieser ∧
+    wiederaufgelebtStueckFrei .n2013 offen ⟨2000, 1, 1⟩ = .offen ∧
     verbundeneNutzungVerlangbar ⟨2013, 10, 31⟩ ja ja ja = .besteht ∧ verbundeneNutzungVerlangbar ⟨2013, 11, 1⟩ ja ja ja = .nichtAusDieser ∧
-    verbundeneNutzungVerlangbar ⟨2010, 1, 1⟩ ja nein ja = .nichtAusDieser ∧ verbundeneNutzungVerlangbar ⟨2010, 1, 1⟩ offen ja ja = .offen ∧
-    stueckFrei1953 ja = .besteht ∧ stueckFrei1953 nein = .nichtAusDieser ∧ stueckFrei1953 offen = .offen := by decide
+    verbundeneNutzungVerlangbar ⟨2010, 1, 1⟩ ja nein ja = .nichtAusDieser ∧ verbundeneNutzungVerlangbar ⟨2010, 1, 1⟩ offen ja ja = .offen := by decide
 
 /-- **Novelle 1953:** Wo die Ausnahme greift, bleibt es ohne Schutz. -/
 theorem urhg_neuschutz_1953 :
     bleibtUngeschuetzt1953 (.inlandsbegriff ja) = .besteht ∧ bleibtUngeschuetzt1953 (.lichtbildwerk nein) = .nichtAusDieser ∧ bleibtUngeschuetzt1953 (.werkDes2Z3 offen) = .offen ∧
-    neueBefugnis1953 ja nein = .ausgeschlossen ∧ neueBefugnis1953 ja ja = .besteht ∧ neueBefugnis1953 nein nein = .nichtAusDieser ∧
-    neueBefugnis1953 offen nein = .offen ∧ neueBefugnis1953 ja offen = .offen ∧ neueBefugnis1953 offen ja = .besteht := by decide
+    neueBefugnis1953 ⟨1950, 1, 1⟩ nein = .ausgeschlossen ∧ neueBefugnis1953 ⟨1950, 1, 1⟩ ja = .besteht ∧ neueBefugnis1953 ⟨1950, 1, 1⟩ offen = .offen ∧
+    neueBefugnis1953 ⟨1953, 10, 13⟩ nein = .ausgeschlossen ∧ neueBefugnis1953 ⟨1953, 10, 14⟩ nein = .nichtAusDieser := by decide
 
 /-- **Videothek von 1993:** Ein vor 1994 verkauftes Stück durfte bis Ende 1994 gegen Vergütung vermietet werden, danach nicht ohne Zustimmung; für Filme bleibt die Verlängerungsvergütung aus. -/
 theorem urhg_vermietung_alter_stuecke :
     altesStueckVermietbar ⟨1993, 12, 31⟩ ⟨1994, 1, 1⟩ = .besteht ∧ altesStueckVermietbar ⟨1993, 12, 31⟩ ⟨1994, 12, 31⟩ = .besteht ∧ altesStueckVermietbar ⟨1993, 12, 31⟩ ⟨1995, 1, 1⟩ = .ausgeschlossen ∧
     altesStueckVermietbar ⟨1994, 1, 1⟩ ⟨1994, 6, 1⟩ = .nichtAusDieser ∧ altesStueckVermietbar ⟨1990, 1, 1⟩ ⟨1993, 12, 31⟩ = .nichtAusDieser ∧
-    filmVerlaengerungsverguetung ja = nein ∧ filmVerlaengerungsverguetung nein = offen ∧ filmVerlaengerungsverguetung offen = offen := by decide
+    filmVerlaengerungsverguetung .n1972 ja = nein ∧ filmVerlaengerungsverguetung .n1996 ja = nein ∧ filmVerlaengerungsverguetung .n2013 ja = offen ∧
+    filmVerlaengerungsverguetung .n1996 nein = offen ∧ filmVerlaengerungsverguetung .n1996 offen = offen := by decide
 
 end AustrianLawLean.UrhG.Uebergang
