@@ -1,0 +1,2 @@
+## Haus und Wohnung
+| Sie haben in Tirol Ihre Wohnung oder sonstige Nutzungseinheit mit der Bezeichnung versehen, die die Gemeinde durch Verordnung vorschreibt. | Gemeinde | Pflicht: binnen einem Monat, nachdem die Bezeichnung angebracht ist. | Eigentümerin oder Eigentümer | [§ 4 Abs 8 Bezeichnungs- und Nummerierungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40049604/LTI40049604.html) · [Modell](AustrianLawLean/TirolStrassenNum/Nummerierung.lean) |

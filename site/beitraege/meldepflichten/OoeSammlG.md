@@ -1,0 +1,3 @@
+## Fund, Schenkung, Verlust
+
+| Sie wollen in Oberösterreich von Haus zu Haus oder auf der Straße Geld sammeln und gehören nicht zu den ausgenommenen Stellen. Ein Spendenaufruf nur im Internet fällt nicht darunter. | Behörde nach § 5 (je nach Gebiet der Sammlung) | Pflicht: Bewilligung vor der Sammlung beantragen. | wer die Sammlung veranstaltet | [§ 1](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40022351/LOO40022351.html) und [§ 2 Oö. Sammlungsgesetz 1996](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40022352/LOO40022352.html) · [Modell](AustrianLawLean/OoeSammlG/Sammlung.lean) |

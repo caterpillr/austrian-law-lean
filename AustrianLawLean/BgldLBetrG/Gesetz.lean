@@ -4,10 +4,12 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Burgenländisches Landesbetreuungsgesetz: Zielgruppe, Anspruch, Einschränkung, Kostenersatz
 
-**Stand 1. Jänner 2027:** Das Bgld. LBetreuG ist in den §§ 2, 5a, 11 und 11a geändert (§§ 5a und 11a liefern im RIS keinen
-Text). Die Änderungen sind nicht nachgezogen.
+**Stand 1. Jänner 2027:** LGBl. Nr. 104/2026 gibt dem Gesetz den Titel Burgenländisches Grundversorgungsgesetz und ordnet
+die Paragraphen neu. Die Nummern §§ 2, 5a, 11 und 11a tragen seither anderen oder keinen Text (§ 2 LBG40029967: Sprache;
+§ 11 LBG40029977: Massenfluchtbewegungen; §§ 5a LBG40029971 und 11a LBG40029978 ohne Text im RIS). Die Regeln ab 2027
+rechnet `BgldLBetrG.Grundversorgung2027`; dieses Modul bleibt für die Fassung bis 31. Dezember 2026.
 
-Fassung: RIS, Gesetzesnummer 20000587, Dokumentnummer des Gesetzes LBG30000616, geltende Fassung am 28. Dezember 2026
+Fassung: RIS, Gesetzesnummer 20000587, Dokumentnummer des Gesetzes LBG30000616 (bis 2026), geltende Fassung am 28. Dezember 2026
 (zuletzt geändert durch LGBl. Nr. 58/2025). CC BY 4.0.
 
 Zitate (wörtlich, Auszüge):

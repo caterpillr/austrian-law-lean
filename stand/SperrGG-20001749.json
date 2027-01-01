@@ -1,0 +1,99 @@
+{
+  "gesetzesnummer": "20001749",
+  "indizes": [
+    "43/01 Wehrrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "SperrGG",
+      "gesetzesnummer": "20001749",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40218222",
+      "hash": "sha256:23d29623336acc9b869e7b8623d21201db092546fb9a2fabd04f8a76f182f2c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SperrG/Sperrgebiet.lean"
+      ]
+    },
+    {
+      "kurz": "SperrGG",
+      "gesetzesnummer": "20001749",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40218223",
+      "hash": "sha256:18eaa9d73d9646a54a3d1243e322040223a3057a7e286ca7a8b39b2175978c6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SperrG/Sperrgebiet.lean"
+      ]
+    },
+    {
+      "kurz": "SperrGG",
+      "gesetzesnummer": "20001749",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40155553",
+      "hash": "sha256:439b9a9de86ab0978ca11c2091adb911c09360c3f99853c769c2fa7b35143f59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SperrG/Sperrgebiet.lean"
+      ]
+    },
+    {
+      "kurz": "SperrGG",
+      "gesetzesnummer": "20001749",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40155554",
+      "hash": "sha256:3af3997e7cf03ac8780fa572cfe549ace213b4cdb02b67e3361657101e8d3c59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SperrG/Sperrgebiet.lean"
+      ]
+    },
+    {
+      "kurz": "SperrGG",
+      "gesetzesnummer": "20001749",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40155555",
+      "hash": "sha256:9b64c2c037d9bfdfaf177eb982114315e75bde813e737bb22e7b1bbaebdc77f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SperrG/Sperrgebiet.lean"
+      ]
+    },
+    {
+      "kurz": "SperrGG",
+      "gesetzesnummer": "20001749",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "NOR40218224",
+      "hash": "sha256:4f02cccfc9b1378c5ae4a528d86d39c4fd8e90982ca2c8d272e36769386dad61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SperrG/Sperrgebiet.lean"
+      ]
+    },
+    {
+      "kurz": "SperrGG",
+      "gesetzesnummer": "20001749",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40218225",
+      "hash": "sha256:2b9d37be347501f9212ea12293edd59abf4d45bc14280654cda936000e554e1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SperrG/Sperrgebiet.lean"
+      ]
+    }
+  ]
+}

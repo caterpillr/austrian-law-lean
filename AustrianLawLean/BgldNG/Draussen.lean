@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Datum
 Fassung: RIS, Landesrecht Burgenland, Gesetzesnummer `10000254`, Stand 25. Dezember 2026: § 11 (`LBG40022999`), § 12 (`LBG12006146`), § 27 (`LBG12003957`), §§ 31, 32 (Eingriffe in Naturdenkmale); § 12 in der ab 1. Jänner 2027 geltenden Fassung (`LBG40029906`); § 18 Bgld. Camping- und Mobilheimplatzgesetz (`LBG40009480`, Zeltlager). CC BY 4.0.
 
 Zitate (Wortlaut im RIS):
-* **§ 12 Abs 1:** „In der freien Landschaft (§ 11) ist es verboten, außerhalb von behördlich bewilligten Camping- oder Mobilheimplätzen zu campieren oder Wohnwagen bzw. Wohnmobile abzustellen.“
+* **§ 12 Abs 1 (bis 31. Dezember 2026):** „In der freien Landschaft (§ 11) ist es verboten, außerhalb von behördlich bewilligten Camping- oder Mobilheimplätzen zu campieren oder Wohnwagen bzw. Wohnmobile abzustellen.“
 * **§ 11:** „außerhalb des Ortsgebietes bzw. der Ortschaft und des Ortsrandes oder“
 * **§ 27 Abs 1:** „Zu Naturdenkmalen können durch Bescheid der Behörde erklärt werden:“
 

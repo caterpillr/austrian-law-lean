@@ -109,7 +109,7 @@ SOLL = [
      'bis nach dem Verkauf und bis zum Ende der Steuerfristen',
      'Kauf', 'klug',
      '§ 93 EStG',
-     'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254915/NOR40254915.html',
+     'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282706/NOR40282706.html',
      '',
      '·'),
     ('oldtimer', 'Fahrtenbuch für ein Auto oder Motorrad, das als historisches Fahrzeug (Oldtimer) genehmigt ist',

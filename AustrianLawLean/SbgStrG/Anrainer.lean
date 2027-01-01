@@ -66,7 +66,11 @@ rechnet das Modell nur ab Kenntnis im Jahr 2001 oder später (`none` davor).
 * @nicht-modelliert 10000206/p20@LSB40032325/abs5: Reinigung und Schneeabfuhr in Ortsdurchfahrten
 * @nicht-modelliert 10000206/p20@LSB40032325/abs6: Festlegung der Beträge und Streitfall
 * @nicht-modelliert 10000206/p22@LSB40032327/abs2: Vergütungsanspruch dem Grunde nach; `verguetungBeiBehoerde` nimmt den Nachteil als Eingabe
-* §§ 23 und 24 (Eisenbahnen, Baumpflanzungen): nicht modelliert. § 26 (Anschlüsse) steht in `SbgStrG.Einmuendungen`.
+* §§ 17 bis 19, 23 und 24 (LGBl. Nr. 143/2026): nicht modelliert. § 17 beschreibt betriebliche und bauliche Erhaltung und die
+  Verwaltung, § 18 teilt in Landesstraßen B, I. und II. Ordnung ein (B neu), § 19 regelt Herstellung, Übernahme, Umwandlung und
+  Auflassung durch Landesgesetz oder Verordnung, § 23 die Zustimmung des Landes zu Eisenbahn- und Oberleitungsbusbenützung, § 24
+  die Baumpflanzungen. Keine Funktion rechnet die frühere Fassung dieser Nummern. § 26 (Anschlüsse) steht in
+  `SbgStrG.Einmuendungen`.
 * § 41 (Feststellung der Verkehrsbedeutung), § 44 Abs 2 (Ansprüche im Straferkenntnis).
 -/
 

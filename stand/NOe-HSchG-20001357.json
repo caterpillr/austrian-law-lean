@@ -1,0 +1,317 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001357",
+  "indizes": [
+    "25 Hinweisgeberschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "NOe-HSchG",
+      "gesetzesnummer": "20001357",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40063860",
+      "hash": "sha256:efe2478e624dbe081e7cefb62591ba454f6cb466ebbaf2f440c84e0e5c805faa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-HSchG",
+      "gesetzesnummer": "20001357",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40063861",
+      "hash": "sha256:5b94985f4568950b544053a85d9001e2ba893e68d37967ac5b0ea5d7c269554c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-HSchG",
+      "gesetzesnummer": "20001357",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40063862",
+      "hash": "sha256:ff66591f60cc017463e3cb10b13208717724c7ea0a23d2b0c3a6bf3eb40f2c4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-HSchG",
+      "gesetzesnummer": "20001357",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40063863",
+      "hash": "sha256:685d39b97172f1a4d70e951ac125c07f502686af8ef263da4489a77e3cd1332b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-HSchG",
+      "gesetzesnummer": "20001357",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40063864",
+      "hash": "sha256:ea41c5ace195ddbc991c19a8e484ec3ac3debc8a06a3f0a49d608c309fb20089",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-HSchG",
+      "gesetzesnummer": "20001357",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40063865",
+      "hash": "sha256:682d570473eebb8aabe6d7e0f6014a351df9c5f87da082480c94cf8189c14d79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-HSchG",
+      "gesetzesnummer": "20001357",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LNO40063866",
+      "hash": "sha256:5be42fee80eb658ccf5cd0915315ca0f4805221785657d87a71422dacb037e12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-HSchG",
+      "gesetzesnummer": "20001357",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40063867",
+      "hash": "sha256:8660a7134d2b14b67359dce3fb988a6ea6191ca15949a3dd0d7e69490478a036",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-HSchG",
+      "gesetzesnummer": "20001357",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LNO40063868",
+      "hash": "sha256:458ab684482655ce899c6ede9852411aee8a9f25e64d4db4fac1e08054b5dcd4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-HSchG",
+      "gesetzesnummer": "20001357",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40063869",
+      "hash": "sha256:42c609885e36390332ddb9f94f7b8da6693e125dd54f7f15c5a1bc3741467523",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-HSchG",
+      "gesetzesnummer": "20001357",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LNO40063870",
+      "hash": "sha256:39c367aa9b73d326e31d50706f274e8683a3d4cadacc3404bc0ecb59905bd3d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-HSchG",
+      "gesetzesnummer": "20001357",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40063871",
+      "hash": "sha256:6ef576a4ae48ca8a7627f0e08965ee4d830e274339008eeeb7fb9c56f2a31098",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-HSchG",
+      "gesetzesnummer": "20001357",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LNO40063872",
+      "hash": "sha256:ed2436931fd37553286f3dd30b7a7c9554376540ac412dafe143b2c8d841cbde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-HSchG",
+      "gesetzesnummer": "20001357",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LNO40063873",
+      "hash": "sha256:1bc5daacd0646a94fcd9b544020edb35a1af2137f0ab1769c37e546a3fb98cb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-HSchG",
+      "gesetzesnummer": "20001357",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LNO40063874",
+      "hash": "sha256:139e87ac144c2bdba99d89ea3ed4e0ea8a1e7e4acaac3ce0d94e2969f6139835",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-HSchG",
+      "gesetzesnummer": "20001357",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LNO40063875",
+      "hash": "sha256:5435041cf0b300e2f748357449c27a392fa868beba182d9453784caab7ad7ede",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-HSchG",
+      "gesetzesnummer": "20001357",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LNO40063876",
+      "hash": "sha256:e094913d7851db1194e418caf106c2bebb65c2a49a90c721a435e8d5d84c79f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-HSchG",
+      "gesetzesnummer": "20001357",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LNO40063877",
+      "hash": "sha256:23d9d121615afc08323c23762d9c10bbfc4060e308db6aeab6e508fcdfed962c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-HSchG",
+      "gesetzesnummer": "20001357",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LNO40063878",
+      "hash": "sha256:5b3987b04e9d6df548d9c3e8da25e68bfd19ae87eeb369d432b7c71a2d72e0cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-HSchG",
+      "gesetzesnummer": "20001357",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LNO40063879",
+      "hash": "sha256:7280d743d71b21ab843a75a0795856c3b885192bf84743fde70c49f03a29d916",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-HSchG",
+      "gesetzesnummer": "20001357",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LNO40068127",
+      "hash": "sha256:b3a2a9c876a52daf167346f9d288003dedb483c150a89d462f8cd9806d30135b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-HSchG",
+      "gesetzesnummer": "20001357",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LNO40068128",
+      "hash": "sha256:59491717a46b0832120fc0351b0c7bfad24cebd2cde578c2110a31a5b3090801",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeHSchG/Hinweisgeber.lean"
+      ]
+    }
+  ]
+}

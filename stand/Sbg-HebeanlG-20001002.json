@@ -1,0 +1,79 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001002",
+  "indizes": [
+    "3 Raumordnung und Bauwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. HebeanlG",
+      "gesetzesnummer": "20001002",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40018212",
+      "hash": "sha256:fe7b283c125d79939aba1835d98005b18ecf81818fceeea9f9a31599d03025ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SalzburgHebeanlagen/Hebeanlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. HebeanlG",
+      "gesetzesnummer": "20001002",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40018213",
+      "hash": "sha256:33833e413203121d4ea6d14ad5a41c7a565fb7444677052a29e5b26abab4bf36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SalzburgHebeanlagen/Hebeanlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. HebeanlG",
+      "gesetzesnummer": "20001002",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40018216",
+      "hash": "sha256:6b5bf78af98b148c9a3081b38adc20ad75636c0f02888c0be0a37c058f8c5cd8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SalzburgHebeanlagen/Hebeanlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. HebeanlG",
+      "gesetzesnummer": "20001002",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40018219",
+      "hash": "sha256:a4e5535661ad9712e005887aa83631aeca330852c27aa69c3323cdcc11b1b947",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SalzburgHebeanlagen/Hebeanlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. HebeanlG",
+      "gesetzesnummer": "20001002",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LSB40018224",
+      "hash": "sha256:85d716b5204a99db7b422e953881dcdcc18adf42d345a1d27303161f23371bdf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SalzburgHebeanlagen/Hebeanlagen.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000704",
+  "indizes": [
+    "3 Raumordnung und Bauwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. Kleingartengebietsverordnung",
+      "gesetzesnummer": "20000704",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40012154",
+      "hash": "sha256:68a6c23b442572543b3ce29454e85582c9e187fec62517419d6603bbe73f5a1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgKGV/Bauten.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Kleingartengebietsverordnung",
+      "gesetzesnummer": "20000704",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40012155",
+      "hash": "sha256:854e614d13cdd86b6ab222bf116c70bea5134989c039d9c60cc40a9b4c0e25a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgKGV/Bauten.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Kleingartengebietsverordnung",
+      "gesetzesnummer": "20000704",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40012156",
+      "hash": "sha256:2e64e983eb0f080c1adfaccfcf0a0a5f3982ea7a69f0ae6fd3cacaac60c39179",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgKGV/Bauten.lean"
+      ]
+    }
+  ]
+}

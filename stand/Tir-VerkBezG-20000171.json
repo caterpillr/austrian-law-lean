@@ -1,0 +1,106 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000171",
+  "indizes": [
+    "8245 Gebäudenumerierung, Ortschaftskennzeichnung, Verkehrsflächen"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. VerkBezG",
+      "gesetzesnummer": "20000171",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40004879",
+      "hash": "sha256:2f275182b6df33b718b172ba7c3d36da18e15b9af139c30fcb33baf35353a1ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirolStrassenNum/Bezeichnung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. VerkBezG",
+      "gesetzesnummer": "20000171",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40004881",
+      "hash": "sha256:d4dab9a5f9a046c425f981692eecee7df78a9d53031044b427c67d6a3e7eda48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirolStrassenNum/Bezeichnung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. VerkBezG",
+      "gesetzesnummer": "20000171",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40049604",
+      "hash": "sha256:5115321797e114cae2bf1f9a612e201628bee4ae0c1808513067985101d4369f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirolStrassenNum/Nummerierung.lean"
+      ],
+      "historisch": [
+        "LTI40043285",
+        "LTI40046980"
+      ]
+    },
+    {
+      "kurz": "Tir. VerkBezG",
+      "gesetzesnummer": "20000171",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40049605",
+      "hash": "sha256:29bedd8fc1e8df0e8837a2d589ccc36a5d5f8ed5018ca4fad527515b0a02ad11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirolStrassenNum/Nummerierung.lean"
+      ],
+      "historisch": [
+        "LTI40035418",
+        "LTI40043286",
+        "LTI40046981"
+      ]
+    },
+    {
+      "kurz": "Tir. VerkBezG",
+      "gesetzesnummer": "20000171",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40049606",
+      "hash": "sha256:dfa91b88817313393aef64d5b1f28653dee2df24970c8015318e2f2d9435b5c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirolStrassenNum/Nummerierung.lean"
+      ],
+      "historisch": [
+        "LTI40039733",
+        "LTI40046984"
+      ]
+    },
+    {
+      "kurz": "Tir. VerkBezG",
+      "gesetzesnummer": "20000171",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40004880",
+      "hash": "sha256:98271ea9b6ebfc18ca3013ee1508de8a07e49fb28206378d11cffeef47aa01fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirolStrassenNum/Bezeichnung.lean"
+      ]
+    }
+  ]
+}

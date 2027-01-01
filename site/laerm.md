@@ -28,6 +28,26 @@ Kunst kann in jedem Land ausgenommen sein, wenn ihr Interesse überwiegt (Art 17
   ortsübliche Maß überschreitet und die ortsübliche Benutzung Ihres Grundstücks wesentlich beeinträchtigt
   ([§ 364 Abs 2 ABGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40045307/NOR40045307.html), [Modell](AustrianLawLean/ABGB/Nachbarrecht.lean)).
 
+## Bauarbeiten in Tirol
+
+Diese Zeiten gelten für Arbeiten an einem baurechtlichen Bauvorhaben, wenn Gebäude mit Aufenthaltsräumen in der Nähe sind. Die Tabelle
+zeigt Wohngebäude an Werktagen von Montag bis Freitag.
+
+| Abstand | 6 bis 19 Uhr | 19 bis 22 Uhr | 22 bis 6 Uhr |
+|---|---|---|---|
+| unter 50 m | mit Lärmminderung | nur mit Ausnahmebewilligung | nur mit Ausnahmebewilligung |
+| über 50 bis unter 100 m | frei | mit Lärmminderung | nur mit Ausnahmebewilligung |
+| über 100 bis 200 m | frei | frei | mit Lärmminderung |
+| über 200 m | frei | frei | frei |
+
+* Bei genau 50 oder 100 Metern widersprechen sich die Zeilen zum Teil.
+* Samstags gilt von 6 bis 15 Uhr die erste, von 15 bis 19 Uhr die zweite, sonst bis 22 Uhr die dritte Spalte.
+* Von Samstag oder dem Vortag eines Feiertags ab 22 Uhr, an Sonn- und Feiertagen und bis 6 Uhr am Morgen danach: nur mit Ausnahmebewilligung.
+* Hält sich in den betroffenen Gebäuden nachweislich niemand dauerhaft auf, entfallen diese Beschränkungen.
+* Für Krankenhäuser gelten strengere, für Industrie- und andere Gebäude mildere Werte. Rechtzeitig begonnene Abschlussarbeiten dürfen beendet werden; für Sonn- und Feiertage ist das nicht klar.
+
+[§ 2](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40039208/LTI40039208.html), [§ 3](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40039209/LTI40039209.html), [§ 5](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40039211/LTI40039211.html) Baulärmverordnung 2016 · [Modell](AustrianLawLean/TirBLV/Bauzeiten.lean)
+
 ## Wärmepumpe und Klimaanlage des Nachbarn (Burgenland)
 
 Gemessen wird an der Grundstücksgrenze im Freien zu Ihrem Nachbargrundstück, bei Dauergeräuschen. Liegen die Werte nicht
