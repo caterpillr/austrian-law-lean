@@ -72,12 +72,12 @@ Abgefragt: `ris.py judikatur "LDG 1984 §72" --gericht Vwgh --text` (27 Treffer,
 * Die Fassung für den Monatsbezug nach Abs 2 richtet sich nach dem Tag der Dienstpflichtverletzung (Abs 99 Satz 1: „begangen“), die für die Verjährung nach dem Tag der Kenntnis (Satz 2: „zur Kenntnis gelangen“). Das Modell folgt dem Wortlaut.
   Bei Dauer- oder Fortsetzungsdelikten („bis zum Ablauf des 31. Dezember 2024 begangen“) kann das zweifelhaft sein; nicht modelliert. **Lesart.**
 * Die Hemmung (Abs 2, 2a, 3) ist als Anzahl gehemmter Tage Angabe des Aufrufers (nicht überlappend), wie im BDG.
-* Die Rechnung der Fristen (Tag gleicher Benennung, `Grundlagen.Datum.plusMonate`, `plusJahre`) ist die des BDG-Moduls; `pruefeVerjaehrung` rechnet das Fristende rechnerisch, ohne Verschiebung. `pruefeVerjaehrungMitKalender` verschiebt jedes Fristende, das auf einen Samstag, Sonntag oder Feiertag fällt, auf den nächsten Werktag (Kalender als Parameter).
+* Die Rechnung der Fristen (Tag gleicher Benennung, `Grundlagen.Datum.plusMonate`, `plusJahre`) ist die des BDG-Moduls; `pruefeVerjaehrung` rechnet das Fristende rechnerisch und gibt `offenFristende`, wenn die Handlung zwischen diesem Tag und dem nächsten Werktag liegt. `pruefeVerjaehrungMitKalender` verschiebt jedes Fristende, das auf einen Samstag, Sonntag oder Feiertag fällt, auf den nächsten Werktag (Kalender als Parameter).
   **Issue #271, teilweise (Stand 10. 12. 2026):** Die Verjährung verlangt eine Handlung der Behörde innerhalb der Frist (Disziplinarverfügung erlassen, Anzeige erstattet, Disziplinarverfahren eingeleitet; Abs 1a: Strafe verhängt). Fällt das Fristende auf einen Samstag, Sonntag oder Feiertag, schließt die Frist den nächsten Werktag ein,
   nach § 33 Abs 2 AVG (verfahrensrechtliche Frist) oder, wenn sie materiell-rechtlich ist, nach Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen, BGBl. Nr. 254/1983, das auch für Fristen des Verwaltungsrechts gilt (Wortlaut und Entscheidungen in `LDG.Ruhestand`, § 14 Abs 3).
   Am nächsten kommt VwGH 7. 4. 1995, 95/02/0014 (JWR_1995020014_19950407X01, JWT_1995020014_19950407X00): Eine Kostenvorschreibung ist „nach Ablauf von drei Jahren nach Entfernung des Gegenstandes unzulässig“ (§ 89a Abs 7 StVO); die Frist ist „materiell-rechtlicher Natur“, Art 5 des Übereinkommens gilt, und die am Montag nach dem Samstag des Fristendes erfolgte Zustellung des Bescheides war „noch rechtzeitig“.
   Das ist Analogie (andere Materie, Behördenhandlung innerhalb einer Verjährungsfrist). Zur Verjährung im Disziplinarrecht (§ 94 BDG, § 72 LDG, § 92 BDG alt) fand sich keine Entscheidung zur Verschiebung des Fristendes; ob die Frist des § 72 verfahrensrechtlich oder materiell-rechtlich ist, macht für das Ergebnis nur am 24. Dezember einen Unterschied (nur dort unterscheiden sich die Kalender).
-  Abgefragt (Issue #271, Stand 10. 12. 2026): VwGH Norm „BDG 1979 §94“ (160 Treffer) und „§92“ mit den Suchworten Samstag, Sonntag, Feiertag, Werktag, Fristende, Fristberechnung (0 Treffer), Norm „LDG 1984 §72“ mit Samstag und Sonntag (0), Volltext „Verjährung“ mit Norm „AVG §33 Abs2“ (zwei Treffer, beide VStG), Norm „VStG §31“ und „§32“ mit Samstag, Sonntag, Feiertag (0); Websuche (nur Wegweiser) ohne Treffer zum Disziplinarrecht. **Offen**, welche Regel gilt; das Modell rechnet daher beides (`pruefeVerjaehrung` ohne, `pruefeVerjaehrungMitKalender` mit Verschiebung).
+  Abgefragt (Issue #271, Stand 10. 12. 2026): VwGH Norm „BDG 1979 §94“ (160 Treffer) und „§92“ mit den Suchworten Samstag, Sonntag, Feiertag, Werktag, Fristende, Fristberechnung (0 Treffer), Norm „LDG 1984 §72“ mit Samstag und Sonntag (0), Volltext „Verjährung“ mit Norm „AVG §33 Abs2“ (zwei Treffer, beide VStG), Norm „VStG §31“ und „§32“ mit Samstag, Sonntag, Feiertag (0); Websuche (nur Wegweiser) ohne Treffer zum Disziplinarrecht. **Offen**, welche Regel gilt; das Modell gibt daher in `pruefeVerjaehrung` für die Tage dazwischen `offenFristende` und rechnet in `pruefeVerjaehrungMitKalender` mit Verschiebung.
 
 ## Nicht modelliert
 
@@ -175,7 +175,7 @@ theorem luecke_nur_in_alter_fassung :
     Disziplinarverfügung gebührende Monatsbezug (`none`: es gebührt keiner), `letzter` der letzte gebührende. Für Dienstpflichtverletzungen bis 31. 12. 2024 bleibt es bei der alten Fassung des Abs 2: ohne gebührenden Monatsbezug
     gibt es keinen (`none`). Seit der neuen Fassung gilt dann der letzte gebührende. -/
 def massgeblicherMonatsbezug (begangen : Datum) (aktuell : Option Nat) (letzter : Nat) : Option Nat :=
-  if le begangen ⟨2024, 12, 31⟩ then aktuell else some (BDG.Disziplinar.massgeblicherMonatsbezug aktuell letzter)
+  if le begangen ⟨2024, 12, 31⟩ then aktuell else BDG.Disziplinar.massgeblicherMonatsbezug begangen aktuell letzter
 
 /-- Befund: Bei einer Dienstpflichtverletzung am 31. 12. 2024 und fehlendem Monatsbezug gibt es keinen maßgeblichen (alte Fassung), bei einer am 1. 1. 2025 den letzten gebührenden (neu); gebührt ein Monatsbezug, ist es der aktuelle. -/
 theorem monatsbezug_fassungen :
@@ -208,49 +208,58 @@ theorem verjaehrung_gate (v : BDG.Disziplinar.Verfolgung) (s : Datum) (h : le v.
     pruefeVerjaehrung v s = .alteFassungNichtModelliert := by
   simp [pruefeVerjaehrung, h]
 
-/-- Beispiele (alle Ausgänge). Felder von `BDG.Disziplinar.Verfolgung`: Kenntnis, Ende, Weg, Verfügung oder Anzeige, Einleitung, Zustellung der Einleitung, Hemmungstage, strafrechtliche Verjährung.
-    Kenntnis 1. 3. 2025: sechs Monate enden am 1. 9. 2025 (Verfügung am 1. 9. verjährungsunterbrechend, am 2. 9. nicht, mit einem gehemmten Tag doch); Einleitung bis 1. 3. 2026 (Z 2), nicht am 2. 3. 2026;
-    Strafe bis drei Jahre nach Zustellung der Einleitung (10. 3. 2026): bis 10. 3. 2029, nicht am 11. 3. 2029; Kenntnis am 31. 12. 2024: alte Fassung, am 1. 1. 2025 neue. -/
+set_option maxRecDepth 100000 in
+/-- Beispiele (alle Ausgänge). Felder von `BDG.Disziplinar.Verfolgung`: Kenntnis, Ende, Weg, Verfügung oder Anzeige, Einleitung, Zustellung der Einleitung, Hemmungstage (Abs 2 und 3), Hemmungstage (Abs 2a), strafrechtliche Verjährung.
+    Kenntnis 1. 3. 2025: sechs Monate enden am 1. 9. 2025 (Verfügung am 1. 9. verjährungsunterbrechend, am 2. 9. nicht, mit einem gehemmten Tag doch); Einleitung bis Sonntag, 1. 3. 2026 (Z 2), am Montag, 2. 3. 2026 offen, am 3. 3. 2026 nicht mehr;
+    Strafe bis drei Jahre nach Zustellung der Einleitung (10. 3. 2026): bis Samstag, 10. 3. 2029, am Montag, 12. 3. 2029 offen, am 13. 3. 2029 nicht mehr; Kenntnis am 31. 12. 2024: alte Fassung, am 1. 1. 2025 neue. -/
 theorem verjaehrung_beispiele :
-    pruefeVerjaehrung ⟨⟨2025, 3, 1⟩, ⟨2025, 2, 1⟩, .disziplinarverfuegung, some ⟨2025, 9, 1⟩, none, none, 0, none⟩ ⟨2025, 10, 1⟩ = .neu .verfolgbar ∧
-    pruefeVerjaehrung ⟨⟨2025, 3, 1⟩, ⟨2025, 2, 1⟩, .disziplinarverfuegung, some ⟨2025, 9, 2⟩, none, none, 0, none⟩ ⟨2025, 10, 1⟩ = .neu .verjaehrtZ1SechsMonate ∧
-    pruefeVerjaehrung ⟨⟨2025, 3, 1⟩, ⟨2025, 2, 1⟩, .disziplinarverfuegung, some ⟨2025, 9, 2⟩, none, none, 1, none⟩ ⟨2025, 10, 1⟩ = .neu .verfolgbar ∧
-    pruefeVerjaehrung ⟨⟨2025, 3, 1⟩, ⟨2025, 2, 1⟩, .disziplinarverfahren, some ⟨2025, 8, 1⟩, some ⟨2026, 3, 1⟩, some ⟨2026, 3, 10⟩, 0, none⟩ ⟨2029, 3, 10⟩ = .neu .verfolgbar ∧
-    pruefeVerjaehrung ⟨⟨2025, 3, 1⟩, ⟨2025, 2, 1⟩, .disziplinarverfahren, some ⟨2025, 8, 1⟩, some ⟨2026, 3, 2⟩, some ⟨2026, 3, 10⟩, 0, none⟩ ⟨2029, 3, 10⟩ = .neu .verjaehrtZ2EinJahr ∧
-    pruefeVerjaehrung ⟨⟨2025, 3, 1⟩, ⟨2025, 2, 1⟩, .disziplinarverfahren, some ⟨2025, 8, 1⟩, some ⟨2026, 3, 1⟩, some ⟨2026, 3, 10⟩, 0, none⟩ ⟨2029, 3, 11⟩ = .neu .verjaehrtAbs1a ∧
-    pruefeVerjaehrung ⟨⟨2024, 12, 31⟩, ⟨2024, 12, 1⟩, .disziplinarverfuegung, some ⟨2025, 1, 15⟩, none, none, 0, none⟩ ⟨2025, 2, 1⟩ = .alteFassungNichtModelliert ∧
-    pruefeVerjaehrung ⟨⟨2025, 1, 1⟩, ⟨2024, 12, 1⟩, .disziplinarverfuegung, some ⟨2025, 1, 15⟩, none, none, 0, none⟩ ⟨2025, 2, 1⟩ = .neu .verfolgbar := by
+    pruefeVerjaehrung ⟨⟨2025, 3, 1⟩, ⟨2025, 2, 1⟩, .disziplinarverfuegung, some ⟨2025, 9, 1⟩, none, none, 0, 0, none⟩ ⟨2025, 10, 1⟩ = .neu .verfolgbar ∧
+    pruefeVerjaehrung ⟨⟨2025, 3, 1⟩, ⟨2025, 2, 1⟩, .disziplinarverfuegung, some ⟨2025, 9, 2⟩, none, none, 0, 0, none⟩ ⟨2025, 10, 1⟩ = .neu .verjaehrtZ1SechsMonate ∧
+    pruefeVerjaehrung ⟨⟨2025, 3, 1⟩, ⟨2025, 2, 1⟩, .disziplinarverfuegung, some ⟨2025, 9, 2⟩, none, none, 1, 0, none⟩ ⟨2025, 10, 1⟩ = .neu .verfolgbar ∧
+    pruefeVerjaehrung ⟨⟨2025, 3, 1⟩, ⟨2025, 2, 1⟩, .disziplinarverfahren, some ⟨2025, 8, 1⟩, some ⟨2026, 3, 1⟩, some ⟨2026, 3, 10⟩, 0, 0, none⟩ ⟨2029, 3, 10⟩ = .neu .verfolgbar ∧
+    pruefeVerjaehrung ⟨⟨2025, 3, 1⟩, ⟨2025, 2, 1⟩, .disziplinarverfahren, some ⟨2025, 8, 1⟩, some ⟨2026, 3, 2⟩, some ⟨2026, 3, 10⟩, 0, 0, none⟩ ⟨2029, 3, 10⟩ = .neu .offenFristende ∧
+    pruefeVerjaehrung ⟨⟨2025, 3, 1⟩, ⟨2025, 2, 1⟩, .disziplinarverfahren, some ⟨2025, 8, 1⟩, some ⟨2026, 3, 3⟩, some ⟨2026, 3, 10⟩, 0, 0, none⟩ ⟨2029, 3, 10⟩ = .neu .verjaehrtZ2EinJahr ∧
+    pruefeVerjaehrung ⟨⟨2025, 3, 1⟩, ⟨2025, 2, 1⟩, .disziplinarverfahren, some ⟨2025, 8, 1⟩, some ⟨2026, 3, 1⟩, some ⟨2026, 3, 10⟩, 0, 0, none⟩ ⟨2029, 3, 12⟩ = .neu .offenFristende ∧
+    pruefeVerjaehrung ⟨⟨2025, 3, 1⟩, ⟨2025, 2, 1⟩, .disziplinarverfahren, some ⟨2025, 8, 1⟩, some ⟨2026, 3, 1⟩, some ⟨2026, 3, 10⟩, 0, 0, none⟩ ⟨2029, 3, 13⟩ = .neu .verjaehrtAbs1a ∧
+    pruefeVerjaehrung ⟨⟨2024, 12, 31⟩, ⟨2024, 12, 1⟩, .disziplinarverfuegung, some ⟨2025, 1, 15⟩, none, none, 0, 0, none⟩ ⟨2025, 2, 1⟩ = .alteFassungNichtModelliert ∧
+    pruefeVerjaehrung ⟨⟨2025, 1, 1⟩, ⟨2024, 12, 1⟩, .disziplinarverfuegung, some ⟨2025, 1, 15⟩, none, none, 0, 0, none⟩ ⟨2025, 2, 1⟩ = .neu .verfolgbar := by
   decide
 
 /-- Das Fristende `d` (nach Hemmung) auf den nächsten Werktag des Kalenders `k` verschoben (Issue #271). -/
 def verschoben (k : AVG.Fristen.Kalender) (d : Datum) : Datum := LDG.Ruhestand.fristendeNachKalender k d
+
+/-- Ob eine Handlung bis zum Fristende gesetzt ist (`none`: nicht gesetzt). -/
+def gesetztBis (tag : Option Datum) (ende : Datum) : Bool :=
+  match tag with
+  | some d => d.le ende
+  | none => false
 
 /-- § 72 mit Verschiebung jedes Fristendes (Samstag, Sonntag, Feiertag) auf den nächsten Werktag: sonst wie `pruefeVerjaehrung` (Rechnung des BDG, Hemmung in gehemmten Tagen; das gehemmte Ende wird verschoben).
     Lesart (Issue #271, siehe Kopf). -/
 def pruefeVerjaehrungMitKalender (k : AVG.Fristen.Kalender) (v : BDG.Disziplinar.Verfolgung) (strafentscheidung : Datum) : Verjaehrung :=
   if le v.kenntnis ⟨2024, 12, 31⟩ then .alteFassungNichtModelliert
   else
-    let ende : Datum → Datum := fun d => verschoben k (d.plusTage v.hemmungTage)
+    let ende : Datum → Datum := fun d => verschoben k (d.plusTage (v.hemmungTage + v.hemmungAbs2aTage))
     .neu <|
-      if !BDG.Disziplinar.innerhalb v.verfuegungOderAnzeige (ende (v.kenntnis.plusMonate 6)) then .verjaehrtZ1SechsMonate
+      if !gesetztBis v.verfuegungOderAnzeige (ende (v.kenntnis.plusMonate 6)) then .verjaehrtZ1SechsMonate
       else match v.weg with
         | .disziplinarverfuegung =>
-            if !BDG.Disziplinar.innerhalb v.verfuegungOderAnzeige (ende (v.ende.plusJahre (BDG.Disziplinar.fristJahreZ3 v))) then .verjaehrtZ3DreiJahre
+            if !gesetztBis v.verfuegungOderAnzeige (ende (v.ende.plusJahre (BDG.Disziplinar.fristJahreZ3 v))) then .verjaehrtZ3DreiJahre
             else .verfolgbar
         | .disziplinarverfahren =>
-            if !BDG.Disziplinar.innerhalb v.einleitung (ende (v.kenntnis.plusJahre 1)) then .verjaehrtZ2EinJahr
-            else if !BDG.Disziplinar.innerhalb v.einleitung (ende (v.ende.plusJahre (BDG.Disziplinar.fristJahreZ3 v))) then .verjaehrtZ3DreiJahre
+            if !gesetztBis v.einleitung (ende (v.kenntnis.plusJahre 1)) then .verjaehrtZ2EinJahr
+            else if !gesetztBis v.einleitung (ende (v.ende.plusJahre (BDG.Disziplinar.fristJahreZ3 v))) then .verjaehrtZ3DreiJahre
             else match v.zustellungEinleitung with
-              | some z => if strafentscheidung.le (ende (z.plusJahre 3)) then .verfolgbar else .verjaehrtAbs1a
+              | some z => if strafentscheidung.le (verschoben k ((z.plusJahre 3).plusTage v.hemmungTage)) then .verfolgbar else .verjaehrtAbs1a
               | none => .verfolgbar
 
 set_option maxRecDepth 100000 in
-/-- Beispiel aus Issue #271 (Kalender 2026 und 2027): Kenntnis am 4. 3. 2027, die sechs Monate enden rechnerisch am Samstag, 4. 9. 2027. Disziplinarverfügung am Montag, 6. 9. 2027: mit Verschiebung verfolgbar, ohne (Rechnung des BDG)
-    verjährt (Z 1); am Dienstag, 7. 9. 2027: in beiden verjährt; am Samstag, 4. 9. 2027 selbst: in beiden verfolgbar. -/
+/-- Beispiel aus Issue #271 (Kalender 2026 und 2027): Kenntnis am 4. 3. 2027, die sechs Monate enden rechnerisch am Samstag, 4. 9. 2027. Disziplinarverfügung am Montag, 6. 9. 2027: mit Verschiebung verfolgbar, nach der Rechnung des BDG
+    offen; am Dienstag, 7. 9. 2027: in beiden verjährt; am Samstag, 4. 9. 2027 selbst: in beiden verfolgbar. -/
 theorem verjaehrung_verschiebung :
-    let v := fun (tag : Datum) => (⟨⟨2027, 3, 4⟩, ⟨2027, 2, 1⟩, .disziplinarverfuegung, some tag, none, none, 0, none⟩ : BDG.Disziplinar.Verfolgung)
+    let v := fun (tag : Datum) => (⟨⟨2027, 3, 4⟩, ⟨2027, 2, 1⟩, .disziplinarverfuegung, some tag, none, none, 0, 0, none⟩ : BDG.Disziplinar.Verfolgung)
     pruefeVerjaehrungMitKalender AVG.Fristen.kalender2026 (v ⟨2027, 9, 6⟩) ⟨2027, 10, 1⟩ = .neu .verfolgbar ∧
-    pruefeVerjaehrung (v ⟨2027, 9, 6⟩) ⟨2027, 10, 1⟩ = .neu .verjaehrtZ1SechsMonate ∧
+    pruefeVerjaehrung (v ⟨2027, 9, 6⟩) ⟨2027, 10, 1⟩ = .neu .offenFristende ∧
     pruefeVerjaehrungMitKalender AVG.Fristen.kalender2026 (v ⟨2027, 9, 7⟩) ⟨2027, 10, 1⟩ = .neu .verjaehrtZ1SechsMonate ∧
     pruefeVerjaehrung (v ⟨2027, 9, 7⟩) ⟨2027, 10, 1⟩ = .neu .verjaehrtZ1SechsMonate ∧
     pruefeVerjaehrungMitKalender AVG.Fristen.kalender2026 (v ⟨2027, 9, 4⟩) ⟨2027, 10, 1⟩ = .neu .verfolgbar ∧

@@ -111,11 +111,11 @@ theorem strafen_mira :
 theorem verfuegung_verspaetet :
     LDG.Disziplinar.pruefeVerjaehrung
       { kenntnis := ⟨2027, 1, 15⟩, ende := ⟨2027, 1, 10⟩, weg := .disziplinarverfuegung, verfuegungOderAnzeige := some ⟨2027, 7, 16⟩,
-        einleitung := none, zustellungEinleitung := none, hemmungTage := 0, strafrechtlicheVerjaehrungJahre := none } ⟨2027, 7, 16⟩
+        einleitung := none, zustellungEinleitung := none, hemmungTage := 0, hemmungAbs2aTage := 0, strafrechtlicheVerjaehrungJahre := none } ⟨2027, 7, 16⟩
       = .neu .verjaehrtZ1SechsMonate ∧
     LDG.Disziplinar.pruefeVerjaehrung
       { kenntnis := ⟨2027, 1, 15⟩, ende := ⟨2027, 1, 10⟩, weg := .disziplinarverfuegung, verfuegungOderAnzeige := some ⟨2027, 7, 15⟩,
-        einleitung := none, zustellungEinleitung := none, hemmungTage := 0, strafrechtlicheVerjaehrungJahre := none } ⟨2027, 7, 15⟩
+        einleitung := none, zustellungEinleitung := none, hemmungTage := 0, hemmungAbs2aTage := 0, strafrechtlicheVerjaehrungJahre := none } ⟨2027, 7, 15⟩
       = .neu .verfolgbar := by
   decide
 

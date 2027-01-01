@@ -161,7 +161,8 @@ def lag_einstufungVerstoss (fuehrtZuDiskriminierungGeschlecht fuehrtZuDiskrimini
   Wertung.oder fuehrtZuDiskriminierungGeschlecht fuehrtZuDiskriminierungAndere
 
 /-- § 141 Abs 2 in Verbindung mit § 428 Abs 4: Ist für dieses Berichtsjahr ein Einkommensbericht zu erstellen? `beschaeftigte` ist die dauernde Zahl. Vor 2020 gibt es keinen Bericht nach diesem Gesetz. `letztesBerichtsjahr` ist das Jahr des letzten Berichts (`none`: noch keiner); danach ist der nächste erst für das übernächste Jahr fällig („alle zwei Jahre“).
-    @key 20011524/p141/abs2/satz1 -/
+    @key 20011524/p141/abs2/satz1
+    @key 20011524/p428/abs4/satz1, 20011524/p428/abs4/satz2, 20011524/p428/abs4/satz3, 20011524/p428/abs4/satz4 -/
 def lag_berichtspflicht (beschaeftigte berichtsjahr : Nat) (letztesBerichtsjahr : Option Nat) : Bool :=
   let schwelle := if berichtsjahr = 2020 then 1000 else if berichtsjahr = 2021 then 500 else if berichtsjahr = 2022 then 250 else 150
   decide (2020 ≤ berichtsjahr) && decide (schwelle < beschaeftigte) &&
