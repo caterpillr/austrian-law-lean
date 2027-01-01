@@ -27,8 +27,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltung
 
 § 89a und § 89b Abs 1 bis 6 gelten seit 1. Jänner 2022 bzw. dem Tag nach der Kundmachung (§ 116 Abs 13); bestehende Anbieter hatten § 89b bis 1. April 2022, neue
-binnen drei Monaten umzusetzen; § 89b Abs 7 bis 9 und § 89c seit 1. März 2022. Die Umsetzungsfrist ist nicht gerechnet. Wer Anbieter einer großen Online-Plattform
-ist (§ 18c), ist Eingabe.
+binnen drei Monaten umzusetzen (`umsetzungsfrist89b`, § 116 Abs 13 Satz 3); § 89b Abs 7 bis 9 und § 89c seit 1. März 2022. Wer Anbieter einer großen Online-Plattform
+ist (§ 18c), ist Eingabe. Vor dem 1. Jänner 2022 gab es § 89a nicht; `haftung` antwortet dann `nichtAusDieser`.
 
 ## Rechtsprechung
 
@@ -43,6 +43,12 @@ EU-Recht (Art 17 Richtlinie (EU) 2019/790) ist nicht gelesen.
 Beschwerdeverfahren (Abs 4 Z 1 und 2).
 **Rechtsprechung:** keine verzeichnet.
 **Modell:** `geldstrafeHoechst` rechnet nur die Gründe des Abs 4; für Informationen (Abs 2 Z 3) und Online-Formular (Z 4) antwortet sie offen.
+
+### § 89c Abs 2 Z 4 lit b: Verfahren nach Abs 4 und 5
+**Art:** Wortlaut.
+**Wortlaut:** Lit b ordnet für alle vier Verstöße die Geldstrafe „in einem Verfahren nach Abs. 4 und 5“ an; Abs 4 nennt nur Z 1 und 2.
+**Rechtsprechung:** keine verzeichnet.
+**Modell:** `aufsichtsverfahren` antwortet bei Z 3 und 4 im Fall der lit b offen.
 
 **Annahmen:** Ob eine Nutzung unbefugt ist, alle Anstrengungen unternommen wurden, ein Vorbringen sofort als missbräuchlich zu erkennen ist, die Gefahr dargelegt
 und Vorsorge getroffen ist und eine Stellungnahme offenbar unzureichend ist, sind Wertungen. ‚250 Kilobyte‘ ist in Bytes mit offenem Zwischenraum gerechnet.
@@ -88,7 +94,7 @@ und Vorsorge getroffen ist und eine Stellungnahme offenbar unzureichend ist, sin
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 89a, 89b, 89c UrhG | `haftung_beispiele`, `ausschnitt_beispiele`, `beschwerde_beispiele`, `aufsicht_beispiele`
+-- Modultabelle: §§ 89a, 89b, 89c UrhG | `haftung_beispiele`, `ausschnitt_beispiele`, `umsetzung_beispiele`, `beschwerde_beispiele`, `aufsicht_beispiele`
 
 namespace AustrianLawLean.UrhG.Plattformen
 
@@ -142,8 +148,9 @@ def entlastet (m : Massstab) (n : Nachweise) : Wertung :=
 
 /-- § 89a Abs 1 Satz 2: Haftet der Anbieter einem Geschädigten? Bei unbefugter Sendung oder Zurverfügungstellung und Verschulden, sofern er sich nicht entlastet.
     @key 10001848/p89a/abs1/satz2 -/
-def haftung (unbefugt geschaedigt verschuldet : Wertung) (m : Massstab) (n : Nachweise) : Anspruchsfolge :=
-  match und unbefugt (und geschaedigt verschuldet) with
+def haftung (tag : Datum) (grossePlattform unbefugt geschaedigt verschuldet : Wertung) (m : Massstab) (n : Nachweise) : Anspruchsfolge :=
+  if tag.lt ⟨2022, 1, 1⟩ then .nichtAusDieser else
+  match und grossePlattform (und unbefugt (und geschaedigt verschuldet)) with
   | .nein => .nichtAusDieser
   | g => match entlastet m n with
     | .ja => .ausgeschlossen
@@ -155,6 +162,15 @@ def haftung (unbefugt geschaedigt verschuldet : Wertung) (m : Massstab) (n : Nac
     @key 10001848/p89b/abs1/satz1 -/
 def sperreUnzulaessig (vonNutzernHochgeladen keinVerstoss durchMassnahmeNichtVerfuegbar : Wertung) : Wertung :=
   und vonNutzernHochgeladen (und keinVerstoss durchMassnahmeNichtVerfuegbar)
+
+/-- § 89b Abs 1 Satz 1 zweiter Halbsatz: Maßnahmen dürfen nicht bewirken, dass einzelne Nutzer identifiziert werden, außer im Einklang mit der Richtlinie 2002/58/EG und
+    der DSGVO. `ja`: Die Wirkung ist verboten.
+    @key 10001848/p89b/abs1/satz1 -/
+def identifizierungUnzulaessig (nutzerIdentifiziert imEinklangMitDatenschutzrecht : Wertung) : Wertung := und nutzerIdentifiziert (nicht imEinklangMitDatenschutzrecht)
+
+/-- § 116 Abs 13 Satz 3: Bis wann die Pflichten des § 89b umgesetzt sein mussten: bestehende Anbieter bis 1. April 2022, später hinzutretende innerhalb von drei Monaten
+    ab Aufnahme der Tätigkeit. -/
+def umsetzungsfrist89b (bestandBeimInkrafttreten : Bool) (aufnahme : Datum) : Datum := if bestandBeimInkrafttreten then ⟨2022, 4, 1⟩ else aufnahme.plusMonate 3
 
 /-- Art und Umfang eines Ausschnitts (§ 89b Abs 3 Satz 4). -/
 inductive Ausschnitt where
@@ -178,28 +194,25 @@ def innerhalbDerGrenze : Ausschnitt → Wertung
     @key 10001848/p89b/abs3/satz4 -/
 def kleinerAusschnitt (drittanteilUnterHaelfte : Wertung) (a : Ausschnitt) : Wertung := und drittanteilUnterHaelfte (innerhalbDerGrenze a)
 
-/-- § 89b Abs 3 Satz 1 und 3: Darf gegen den kleinen Ausschnitt automationsunterstützt gesperrt werden? Nur ausnahmsweise, wenn der Rechteinhaber für einen Zeitraum die
-    Gefahr für die Verwertung ausreichend darlegt und anders vorgesorgt ist. Bei größeren Ausschnitten sagt Abs 3 nichts.
+/-- § 89b Abs 3 Satz 1 und 3: Steht Abs 3 einer automationsunterstützten Sperre nicht entgegen? Bei größeren Ausschnitten ja (Abs 3 sagt dazu nichts), bei kleinen nur
+    ausnahmsweise, wenn der Rechteinhaber für einen bestimmten Zeitraum die Gefahr ausreichend darlegt und anders vorgesorgt ist. `ja` heißt nicht, dass die Sperre
+    sonst erlaubt ist (Abs 1).
     @key 10001848/p89b/abs3/satz1
     @key 10001848/p89b/abs3/satz3 -/
-def automatischeSperreZulaessig (klein gefahrDargelegt vorsorgeGetroffen : Wertung) : Anspruchsfolge :=
-  match klein with
-  | .nein => .nichtAusDieser
-  | .offen => .offen
-  | .ja => match und gefahrDargelegt vorsorgeGetroffen with
-    | .ja => .nichtAusDieser
-    | .nein => .ausgeschlossen
-    | .offen => .offen
+def abs3StehtSperreNichtEntgegen (klein gefahrDargelegt fuerBestimmtenZeitraum vorsorgeGetroffen : Wertung) : Wertung :=
+  oder (nicht klein) (und gefahrDargelegt (und fuerBestimmtenZeitraum vorsorgeGetroffen))
 
 /-- § 89b Abs 3 Satz 2: Verlangt der Rechteinhaber mit den nötigen Informationen Maßnahmen gegen die Nutzung eines kleinen Ausschnitts, hat die Plattform die
     Nutzungen zu identifizieren und ihn zu informieren.
     @key 10001848/p89b/abs3/satz2 -/
-def ausschnittMelden (klein begehrt informationBereitgestellt : Wertung) : Anspruchsfolge := folgtWenn (und klein (und begehrt informationBereitgestellt))
+def ausschnittMelden (grossePlattform klein begehrt informationBereitgestellt : Wertung) : Anspruchsfolge :=
+  folgtWenn (und grossePlattform (und klein (und begehrt informationBereitgestellt)))
 
 /-- § 89b Abs 4 Satz 1: Bringt der Nutzer vor oder beim Hochladen vor, die Nutzung sei erlaubt, ist der Inhalt zugänglich zu machen, sofern das Vorbringen nicht sofort
     als missbräuchlich erkennbar ist.
     @key 10001848/p89b/abs4/satz1 -/
-def zugaenglichNachVorbringen (vorgebracht offenkundigMissbraeuchlich : Wertung) : Anspruchsfolge := folgtWenn (und vorgebracht (nicht offenkundigMissbraeuchlich))
+def zugaenglichNachVorbringen (grossePlattform vorgebracht offenkundigMissbraeuchlich : Wertung) : Anspruchsfolge :=
+  folgtWenn (und grossePlattform (und vorgebracht (nicht offenkundigMissbraeuchlich)))
 
 /-- Beschwerdegegner-Reaktion (Abs 6). -/
 inductive Stellungnahme where
@@ -213,9 +226,9 @@ inductive Stellungnahme where
 /-- § 89b Abs 6 Satz 3: Ist der Upload zugänglich zu machen? Nach begründetem Vorbringen, wenn der Beschwerdegegner nicht unverzüglich oder offenbar unzureichend
     Stellung nimmt. Gegen den Nutzer kann er gerichtlich vorgehen.
     @key 10001848/p89b/abs6/satz3 -/
-def zugaenglichNachBeschwerde (begruendetVorgebracht : Wertung) (s : Stellungnahme) : Anspruchsfolge :=
+def zugaenglichNachBeschwerde (grossePlattform begruendetVorgebracht : Wertung) (s : Stellungnahme) : Anspruchsfolge :=
   match s with
-  | .verspaetetOderKeine | .offenbarUnzureichend => folgtWenn begruendetVorgebracht
+  | .verspaetetOderKeine | .offenbarUnzureichend => folgtWenn (und grossePlattform begruendetVorgebracht)
   | .angemessenBegruendet => .nichtAusDieser
   | .nochNichtFaellig => .offen
 
@@ -225,13 +238,39 @@ def zugaenglichNachBeschwerde (begruendetVorgebracht : Wertung) (s : Stellungnah
 def beschwerdeInRegelfrist (einbringung abschluss : Datum) : Wertung :=
   if abschluss.toTag ≤ (einbringung.plusTage 14).toTag then ja else offen
 
-/-- § 89b Abs 7 Satz 3: Die Beschwerdestelle kann erst angerufen werden, wenn man sich an den Anbieter gewandt und keine Antwort erhalten hat oder die Beilegung
-    scheiterte.
+/-- Worum es vor der Beschwerdestelle geht. -/
+inductive Beschwerdegegenstand where
+  /-- Fehlende oder unzulängliche Informationen nach Abs 2, Online-Formular nach Abs 4 oder Beschwerdeverfahren nach Abs 5 (Satz 1). -/
+  | informationenFormularVerfahren
+  /-- Streit über die Anwendung von Maßnahmen nach § 89a Abs 1 (Satz 2). -/
+  | streitUeberMassnahmen
+  | anderes
+  deriving DecidableEq, Repr
+
+/-- Wer die Beschwerdestelle anruft. -/
+inductive Anrufende where
+  | nutzer
+  | nutzerorganisation
+  | rechteinhaber
+  | plattform
+  deriving DecidableEq, Repr
+
+/-- Darf diese Person in dieser Sache anrufen? -/
+def darfAnrufen : Beschwerdegegenstand → Anrufende → Wertung
+  | .informationenFormularVerfahren, .nutzer => ja
+  | .informationenFormularVerfahren, _ => nein
+  | .streitUeberMassnahmen, .plattform => offen
+  | .streitUeberMassnahmen, _ => ja
+  | .anderes, _ => nein
+
+/-- § 89b Abs 7: Kann die Beschwerdestelle angerufen werden? Wegen Informationen, Formular oder Verfahren die Nutzer; bei Streit über Maßnahmen Rechteinhaber, Plattformen,
+    Nutzer und ihre Organisationen. Voraussetzung: Die Person hat sich zuvor an den Anbieter gewandt und keine Antwort erhalten oder keine Beilegung erreicht. Für
+    die Plattform selbst, die sich an sich selbst wenden müsste, offen.
     @key 10001848/p89b/abs7/satz1
     @key 10001848/p89b/abs7/satz2
     @key 10001848/p89b/abs7/satz3 -/
-def beschwerdestelleAnrufbar (anAnbieterGewandt keineAntwortOderKeineBeilegung : Wertung) : Anspruchsfolge :=
-  folgtWenn (und anAnbieterGewandt keineAntwortOderKeineBeilegung)
+def beschwerdestelleAnrufbar (g : Beschwerdegegenstand) (wer : Anrufende) (anAnbieterGewandt keineAntwortOderKeineBeilegung : Wertung) : Anspruchsfolge :=
+  folgtWenn (und (darfAnrufen g wer) (und anAnbieterGewandt keineAntwortOderKeineBeilegung))
 
 /-- Verstoß nach § 89c Abs 2 Z 1 bis 4. -/
 inductive Verstoss where
@@ -256,7 +295,8 @@ inductive Aufsichtsfolge where
   deriving DecidableEq, Repr
 
 /-- § 89c Abs 2: Bei vorläufiger Einschätzung eines Verstoßes (Z 1 bis 4) Aufsichtsverfahren. Gegen einen Anbieter, gegen den schon mehr als einmal ein Bescheid nach lit a
-    erging und der einem solchen nicht entspricht, Geldstrafenverfahren (lit b), sonst Bescheidauftrag (lit a).
+    erging und der einem solchen nicht entspricht, Geldstrafenverfahren (lit b), sonst Bescheidauftrag (lit a). Für Z 3 und 4 ist im Fall der lit b offen, weil das
+    Verfahren nach Abs 4 sie nicht nennt.
     @key 10001848/p89c/abs2/satz1
     @key 10001848/p89c/abs2/z1
     @key 10001848/p89c/abs2/z2
@@ -265,14 +305,14 @@ inductive Aufsichtsfolge where
     @key 10001848/p89c/abs2/s1
     @key 10001848/p89c/abs2/z4/lita
     @key 10001848/p89c/abs2/z4/litb -/
-def aufsichtsverfahren (auffassungEinesVerstosses : Wertung) (bisherigeBescheide : Nat) (bescheidNichtEntsprochen : Wertung) : Aufsichtsfolge :=
+def aufsichtsverfahren (v : Verstoss) (auffassungEinesVerstosses : Wertung) (bisherigeBescheide : Nat) (bescheidNichtEntsprochen : Wertung) : Aufsichtsfolge :=
   match auffassungEinesVerstosses with
   | .nein => .nichtAusDieser
   | .offen => .offen
   | .ja =>
     if 2 ≤ bisherigeBescheide then
       match bescheidNichtEntsprochen with
-      | .ja => .geldstrafenverfahren
+      | .ja => if v = .systematischeSperren ∨ v = .beschwerdeverfahren then .geldstrafenverfahren else .offen
       | .nein => .bescheidAuftrag
       | .offen => .offen
     else .bescheidAuftrag
@@ -306,39 +346,62 @@ theorem massstab_beispiele :
 
 theorem haftung_beispiele :
     erlaubnisEinzuholen ja ja = .besteht ∧ erlaubnisEinzuholen nein ja = .nichtAusDieser ∧ erlaubnisEinzuholen ja nein = .nichtAusDieser ∧
-    haftung ja ja ja .voll alle = .ausgeschlossen ∧ haftung ja ja ja .voll { alle with erlaubnisBemueht := nein } = .besteht ∧
-    haftung ja ja ja .voll { alle with werkeNichtVerfuegbar := nein } = .besteht ∧
-    haftung ja ja ja .voll { alle with unverzueglichGesperrt := nein } = .besteht ∧ haftung ja ja ja .voll { alle with kuenftigVerhindert := nein } = .besteht ∧
-    haftung ja ja ja .klein { alle with werkeNichtVerfuegbar := nein, kuenftigVerhindert := nein } = .ausgeschlossen ∧
-    haftung ja ja ja .kleinMitVerhindern { alle with werkeNichtVerfuegbar := nein } = .ausgeschlossen ∧
-    haftung ja ja ja .kleinMitVerhindern { alle with kuenftigVerhindert := nein } = .besteht ∧
-    haftung ja ja ja .klein { alle with unverzueglichGesperrt := nein } = .besteht ∧ haftung ja ja ja .klein { alle with erlaubnisBemueht := offen } = .offen ∧
-    haftung nein ja ja .voll alle = .nichtAusDieser ∧ haftung ja nein ja .voll alle = .nichtAusDieser ∧ haftung ja ja nein .voll alle = .nichtAusDieser := by decide
+    haftung ⟨2027, 1, 1⟩ ja ja ja ja .voll alle = .ausgeschlossen ∧ haftung ⟨2027, 1, 1⟩ ja ja ja ja .voll { alle with erlaubnisBemueht := nein } = .besteht ∧
+    haftung ⟨2027, 1, 1⟩ ja ja ja ja .voll { alle with werkeNichtVerfuegbar := nein } = .besteht ∧
+    haftung ⟨2027, 1, 1⟩ ja ja ja ja .voll { alle with unverzueglichGesperrt := nein } = .besteht ∧
+    haftung ⟨2027, 1, 1⟩ ja ja ja ja .voll { alle with kuenftigVerhindert := nein } = .besteht ∧
+    haftung ⟨2027, 1, 1⟩ ja ja ja ja .klein { alle with werkeNichtVerfuegbar := nein, kuenftigVerhindert := nein } = .ausgeschlossen ∧
+    haftung ⟨2027, 1, 1⟩ ja ja ja ja .kleinMitVerhindern { alle with werkeNichtVerfuegbar := nein } = .ausgeschlossen ∧
+    haftung ⟨2027, 1, 1⟩ ja ja ja ja .kleinMitVerhindern { alle with kuenftigVerhindert := nein } = .besteht ∧
+    haftung ⟨2027, 1, 1⟩ ja ja ja ja .klein { alle with unverzueglichGesperrt := nein } = .besteht ∧
+    haftung ⟨2027, 1, 1⟩ ja ja ja ja .klein { alle with erlaubnisBemueht := offen } = .offen ∧
+    haftung ⟨2027, 1, 1⟩ nein ja ja ja .voll { alle with erlaubnisBemueht := nein } = .nichtAusDieser ∧
+    haftung ⟨2027, 1, 1⟩ ja nein ja ja .voll alle = .nichtAusDieser ∧ haftung ⟨2027, 1, 1⟩ ja ja nein ja .voll alle = .nichtAusDieser ∧
+    haftung ⟨2027, 1, 1⟩ ja ja ja nein .voll alle = .nichtAusDieser ∧
+    haftung ⟨2022, 1, 1⟩ ja ja ja ja .voll { alle with erlaubnisBemueht := nein } = .besteht ∧
+    haftung ⟨2021, 12, 31⟩ ja ja ja ja .voll { alle with erlaubnisBemueht := nein } = .nichtAusDieser := by decide +kernel
+
+theorem umsetzung_beispiele :
+    umsetzungsfrist89b true ⟨2027, 1, 15⟩ = ⟨2022, 4, 1⟩ ∧ umsetzungsfrist89b false ⟨2027, 1, 15⟩ = ⟨2027, 4, 15⟩ := by decide +kernel
 
 theorem ausschnitt_beispiele :
     innerhalbDerGrenze (.film 15) = ja ∧ innerhalbDerGrenze (.film 16) = nein ∧ innerhalbDerGrenze (.tonspur 15) = ja ∧ innerhalbDerGrenze (.tonspur 16) = nein ∧
     innerhalbDerGrenze (.text 160) = ja ∧ innerhalbDerGrenze (.text 161) = nein ∧ innerhalbDerGrenze (.bild 250000) = ja ∧
     innerhalbDerGrenze (.bild 250001) = offen ∧ innerhalbDerGrenze (.bild 256000) = offen ∧ innerhalbDerGrenze (.bild 256001) = nein ∧
-    kleinerAusschnitt ja (.film 10) = ja ∧ kleinerAusschnitt nein (.film 10) = nein ∧ sperreUnzulaessig ja ja ja = ja ∧ sperreUnzulaessig nein ja ja = nein ∧ sperreUnzulaessig ja nein ja = nein ∧ sperreUnzulaessig ja ja nein = nein ∧
-    automatischeSperreZulaessig ja ja ja = .nichtAusDieser ∧ automatischeSperreZulaessig ja ja nein = .ausgeschlossen ∧
-    automatischeSperreZulaessig ja nein ja = .ausgeschlossen ∧ automatischeSperreZulaessig nein nein nein = .nichtAusDieser ∧
-    automatischeSperreZulaessig offen ja ja = .offen ∧ automatischeSperreZulaessig ja offen ja = .offen ∧
-    ausschnittMelden ja ja ja = .besteht ∧ ausschnittMelden ja ja nein = .nichtAusDieser ∧ ausschnittMelden nein ja ja = .nichtAusDieser := by decide
+    kleinerAusschnitt ja (.film 10) = ja ∧ kleinerAusschnitt nein (.film 10) = nein ∧ sperreUnzulaessig ja ja ja = ja ∧ sperreUnzulaessig nein ja ja = nein ∧
+    sperreUnzulaessig ja nein ja = nein ∧ sperreUnzulaessig ja ja nein = nein ∧ identifizierungUnzulaessig ja nein = ja ∧ identifizierungUnzulaessig ja ja = nein ∧
+    identifizierungUnzulaessig nein nein = nein ∧
+    abs3StehtSperreNichtEntgegen ja ja ja ja = ja ∧ abs3StehtSperreNichtEntgegen ja ja ja nein = nein ∧ abs3StehtSperreNichtEntgegen ja nein ja ja = nein ∧
+    abs3StehtSperreNichtEntgegen ja ja nein ja = nein ∧ abs3StehtSperreNichtEntgegen nein nein nein nein = ja ∧
+    abs3StehtSperreNichtEntgegen offen ja ja ja = ja ∧ abs3StehtSperreNichtEntgegen offen nein ja ja = offen ∧ abs3StehtSperreNichtEntgegen ja offen ja ja = offen ∧
+    ausschnittMelden ja ja ja ja = .besteht ∧ ausschnittMelden ja ja ja nein = .nichtAusDieser ∧ ausschnittMelden ja nein ja ja = .nichtAusDieser ∧
+    ausschnittMelden nein ja ja ja = .nichtAusDieser := by decide
 
 theorem beschwerde_beispiele :
-    zugaenglichNachVorbringen ja nein = .besteht ∧ zugaenglichNachVorbringen ja ja = .nichtAusDieser ∧ zugaenglichNachVorbringen nein nein = .nichtAusDieser ∧
-    zugaenglichNachBeschwerde ja .verspaetetOderKeine = .besteht ∧ zugaenglichNachBeschwerde ja .offenbarUnzureichend = .besteht ∧
-    zugaenglichNachBeschwerde ja .angemessenBegruendet = .nichtAusDieser ∧ zugaenglichNachBeschwerde ja .nochNichtFaellig = .offen ∧
-    zugaenglichNachBeschwerde nein .verspaetetOderKeine = .nichtAusDieser ∧ beschwerdestelleAnrufbar ja ja = .besteht ∧
-    beschwerdestelleAnrufbar nein ja = .nichtAusDieser ∧ beschwerdestelleAnrufbar ja nein = .nichtAusDieser := by decide
+    zugaenglichNachVorbringen ja ja nein = .besteht ∧ zugaenglichNachVorbringen ja ja ja = .nichtAusDieser ∧ zugaenglichNachVorbringen ja nein nein = .nichtAusDieser ∧
+    zugaenglichNachVorbringen nein ja nein = .nichtAusDieser ∧
+    zugaenglichNachBeschwerde ja ja .verspaetetOderKeine = .besteht ∧ zugaenglichNachBeschwerde ja ja .offenbarUnzureichend = .besteht ∧
+    zugaenglichNachBeschwerde ja ja .angemessenBegruendet = .nichtAusDieser ∧ zugaenglichNachBeschwerde ja ja .nochNichtFaellig = .offen ∧
+    zugaenglichNachBeschwerde ja nein .verspaetetOderKeine = .nichtAusDieser ∧ zugaenglichNachBeschwerde nein ja .verspaetetOderKeine = .nichtAusDieser ∧
+    beschwerdestelleAnrufbar .informationenFormularVerfahren .nutzer ja ja = .besteht ∧
+    beschwerdestelleAnrufbar .informationenFormularVerfahren .rechteinhaber ja ja = .nichtAusDieser ∧
+    beschwerdestelleAnrufbar .streitUeberMassnahmen .rechteinhaber ja ja = .besteht ∧
+    beschwerdestelleAnrufbar .streitUeberMassnahmen .nutzerorganisation ja ja = .besteht ∧
+    beschwerdestelleAnrufbar .streitUeberMassnahmen .nutzer ja ja = .besteht ∧ beschwerdestelleAnrufbar .streitUeberMassnahmen .plattform ja ja = .offen ∧
+    beschwerdestelleAnrufbar .anderes .nutzer ja ja = .nichtAusDieser ∧
+    beschwerdestelleAnrufbar .streitUeberMassnahmen .nutzer nein ja = .nichtAusDieser ∧
+    beschwerdestelleAnrufbar .streitUeberMassnahmen .nutzer ja nein = .nichtAusDieser := by decide
 
 theorem beschwerde_regelfrist :
     beschwerdeInRegelfrist ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = ja ∧ beschwerdeInRegelfrist ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = offen := by decide +kernel
 
 theorem aufsicht_beispiele :
-    aufsichtsverfahren ja 0 ja = .bescheidAuftrag ∧ aufsichtsverfahren ja 1 ja = .bescheidAuftrag ∧ aufsichtsverfahren ja 2 ja = .geldstrafenverfahren ∧
-    aufsichtsverfahren ja 2 nein = .bescheidAuftrag ∧ aufsichtsverfahren ja 2 offen = .offen ∧ aufsichtsverfahren nein 2 ja = .nichtAusDieser ∧
-    aufsichtsverfahren offen 0 ja = .offen ∧ bescheidfristZulaessig 28 = true ∧ bescheidfristZulaessig 29 = false ∧
+    aufsichtsverfahren .systematischeSperren ja 0 ja = .bescheidAuftrag ∧ aufsichtsverfahren .systematischeSperren ja 1 ja = .bescheidAuftrag ∧
+    aufsichtsverfahren .systematischeSperren ja 2 ja = .geldstrafenverfahren ∧ aufsichtsverfahren .beschwerdeverfahren ja 2 ja = .geldstrafenverfahren ∧
+    aufsichtsverfahren .informationen ja 2 ja = .offen ∧ aufsichtsverfahren .onlineFormular ja 2 ja = .offen ∧
+    aufsichtsverfahren .informationen ja 1 ja = .bescheidAuftrag ∧ aufsichtsverfahren .systematischeSperren ja 2 nein = .bescheidAuftrag ∧
+    aufsichtsverfahren .systematischeSperren ja 2 offen = .offen ∧ aufsichtsverfahren .systematischeSperren nein 2 ja = .nichtAusDieser ∧
+    aufsichtsverfahren .systematischeSperren offen 0 ja = .offen ∧ bescheidfristZulaessig 28 = true ∧ bescheidfristZulaessig 29 = false ∧
     geldstrafeHoechst .systematischeSperren = some 100000000 ∧ geldstrafeHoechst .beschwerdeverfahren = some 100000000 ∧
     geldstrafeHoechst .informationen = none ∧ geldstrafeHoechst .onlineFormular = none ∧ aufschiebendeWirkungZuerkennbar ja ja = .besteht ∧
     aufschiebendeWirkungZuerkennbar ja nein = .nichtAusDieser ∧ aufschiebendeWirkungZuerkennbar nein ja = .nichtAusDieser := by decide

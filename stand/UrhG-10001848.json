@@ -1174,6 +1174,9 @@
       "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/UrhG/Unterlassung.lean"
+      ],
+      "historisch": [
+        "NOR40078175"
       ]
     },
     {
@@ -1263,6 +1266,118 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/UrhG/Bildnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §20",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Unterlassung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §81",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Unterlassung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §82",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Unterlassung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §84",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Unterlassung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §85",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Durchsetzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §86",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Geldansprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §87",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Geldansprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §87a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Auskunft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §87b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Auskunft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §90",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Durchsetzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §90c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/TechnischeMassnahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §91",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §92",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §93",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Strafen.lean"
       ]
     }
   ]

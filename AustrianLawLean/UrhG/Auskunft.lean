@@ -2,6 +2,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.MarkSchG.Ansprueche
+import AustrianLawLean.UrhG.Geldansprueche
 
 /-!
 # Urheberrecht: Rechnungslegung, Auskunft und Meldepflicht (§§ 87a, 87b, 90a UrhG)
@@ -51,6 +52,13 @@ Abfragen `ris.py judikatur "UrhG §87a" --gericht Justiz` (18 Rechtssätze, alle
 * § 87b Abs 2a zählt auf, was zur Auskunft „soweit angebracht“ gehört; RS0124719 nimmt private Endabnehmer aus. Das Modell folgt beidem: Endabnehmer sind
   nur gewerbliche (Abs 2a Z 1).
 
+### § 87a Abs 1: Rechnungslegung zur Vorbereitung der Beseitigung
+**Art:** Novelle.
+**Wortlaut:** § 87a Abs 1 Satz 1 nennt auch den, der „zur Beseitigung verpflichtet ist“ (seit der Fassung ab 1. Juli 2003; vorher nicht).
+**Rechtsprechung:** RS0109113 (4Ob311/97g, Volltext gelesen, zur Fassung ohne die Beseitigung; 4Ob34/09t) lässt die Rechnungslegung nur zur Vorbereitung der Ansprüche nach
+§§ 86 und 87 zu.
+**Modell:** `rechnungslegung` antwortet bei bloßer Beseitigungspflicht offen.
+
 **Annahmen:** Ob eine Zahlungs- oder Beseitigungspflicht dem Grunde nach besteht, ob eine Auskunft unverhältnismäßig wäre oder gegen eine Verschwiegenheitspflicht
 verstößt, ob jemand gewerbsmäßig handelte und ob eine Begründung die Verdachtstatsachen konkret genug darlegt, sind Wertungen.
 
@@ -75,6 +83,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool ja nein offen)
 open AustrianLawLean.Grundlagen.Fristende (Regel argKalender)
 open AustrianLawLean.MarkSchG.Ansprueche (Anspruchsfolge folgtWenn ausgeschlossenWenn Auskunftsperson Angabe)
+open AustrianLawLean.UrhG.Geldansprueche (Betrag)
 
 /-- Wozu der Beklagte nach dem UrhG verpflichtet ist. -/
 inductive Pflichtgrund where
@@ -88,12 +97,13 @@ inductive Pflichtgrund where
   deriving DecidableEq, Repr
 
 /-- § 87a Abs 1 Satz 1 und 3: Rechnung legen, sie prüfen lassen und über die zur Rechtsverfolgung erforderlichen Umstände Auskunft geben. Nur zur Vorbereitung eines
-    Anspruchs, der dem Grunde nach besteht (RS0124718, RS0109113).
+    Anspruchs, der dem Grunde nach besteht (RS0124718, RS0109113). Bei der Beseitigung allein offen (Spannung).
     @key 10001848/p87a/abs1/satz1
     @key 10001848/p87a/abs1/satz3 -/
 def rechnungslegung (g : Pflichtgrund) (dempGrundeNach : Wertung) : Anspruchsfolge :=
   match g with
   | .nurUnterlassung => .nichtAusDieser
+  | .beseitigung => if dempGrundeNach = nein then .nichtAusDieser else .offen
   | _ => folgtWenn dempGrundeNach
 
 /-- § 87a Abs 1 Satz 2: Die Prüfungskosten trägt der Zahlungspflichtige, wenn sich ein höherer Betrag als aus der Rechnungslegung ergibt.
@@ -150,9 +160,12 @@ def vermittlerAuskunft (istVermittler verletzter schriftlichVerlangt begruendung
     | .nein => .geschuldetGegenKostenersatz
     | _ => .offen
 
-/-- § 87b Abs 4 Satz 1: Auskunft der Vertreter des Kunstmarkts zum Folgerecht.
+/-- § 87b Abs 4: Auskunft der Vertreter des Kunstmarkts zum Folgerecht; `rechtzeitigVerlangt` (`folgerechtAuskunftRechtzeitig`): nach drei Jahren erlischt der Anspruch.
     @key 10001848/p87b/abs4/satz1 -/
-def folgerechtAuskunft (vertreterDesKunstmarktsBeteiligt berechtigt : Wertung) : Anspruchsfolge := folgtWenn (und vertreterDesKunstmarktsBeteiligt berechtigt)
+def folgerechtAuskunft (vertreterDesKunstmarktsBeteiligt berechtigt rechtzeitigVerlangt : Wertung) : Anspruchsfolge :=
+  match rechtzeitigVerlangt with
+  | .nein => .ausgeschlossen
+  | r => folgtWenn (und vertreterDesKunstmarktsBeteiligt (und berechtigt r))
 
 /-- § 87b Abs 4 Satz 2: Wurde binnen drei Jahren nach der Weiterveräußerung verlangt? Am freien Tag der nächste Werktag (§ 903 ABGB mit Art 5 EuFrÜb als Rahmen).
     @key 10001848/p87b/abs4/satz2 -/
@@ -178,17 +191,20 @@ def meldetag (j : Nat) : Nat → Option Datum
   | 4 => some ⟨j + 1, 1, 15⟩
   | _ => none
 
-/-- § 90a Abs 2: Wird gar nicht, unvollständig oder sonst unrichtig gemeldet, kann für den betroffenen Teil der doppelte Vergütungssatz verlangt werden (Cent).
-    `none`: § 90a Abs 2 gibt nichts.
+/-- § 90a Abs 2: Wird gar nicht, unvollständig oder sonst unrichtig gemeldet, kann vom Meldepflichtigen (`meldepflicht`: Ergebnis von `meldepflichtig`) für den betroffenen
+    Teil der doppelte Vergütungssatz verlangt werden (Cent). Steht etwas davon nicht fest, offen.
     @key 10001848/p90a/abs2 -/
-def doppelterSatz (nichtOderUnrichtigGemeldet : Wertung) (verguetungBetroffenerTeilCent : Nat) : Option Nat :=
-  if nichtOderUnrichtigGemeldet = ja then some (2 * verguetungBetroffenerTeilCent) else none
+def doppelterSatz (meldepflicht : Anspruchsfolge) (nichtOderUnrichtigGemeldet : Wertung) (verguetungBetroffenerTeilCent : Nat) : Betrag :=
+  match meldepflicht, nichtOderUnrichtigGemeldet with
+  | .nichtAusDieser, _ | .ausgeschlossen, _ | _, .nein => .nichtAusDieser
+  | .besteht, .ja => .betrag (2 * verguetungBetroffenerTeilCent)
+  | _, _ => .offen
 
 /-! ## Sätze -/
 
 theorem rechnungslegung_beispiele :
     rechnungslegung .entgeltOderVerguetung ja = .besteht ∧ rechnungslegung .schadenersatz ja = .besteht ∧ rechnungslegung .gewinnherausgabe ja = .besteht ∧
-    rechnungslegung .beseitigung ja = .besteht ∧ rechnungslegung .nurUnterlassung ja = .nichtAusDieser ∧ rechnungslegung .schadenersatz nein = .nichtAusDieser ∧
+    rechnungslegung .beseitigung ja = .offen ∧ rechnungslegung .beseitigung nein = .nichtAusDieser ∧ rechnungslegung .nurUnterlassung ja = .nichtAusDieser ∧ rechnungslegung .schadenersatz nein = .nichtAusDieser ∧
     rechnungslegung .schadenersatz offen = .offen ∧ pruefkostenTraegtZahlungspflichtiger 100 101 = .besteht ∧
     pruefkostenTraegtZahlungspflichtiger 100 100 = .nichtAusDieser ∧
     bezugsquelleAngeben ja nein nein = .besteht ∧ bezugsquelleAngeben nein ja nein = .besteht ∧ bezugsquelleAngeben nein nein nein = .nichtAusDieser ∧
@@ -204,8 +220,8 @@ theorem auskunft_beispiele :
     vermittlerAuskunft ja ja ja ja nein = .geschuldetGegenKostenersatz ∧ vermittlerAuskunft ja ja nein ja nein = .nichtAusDieser ∧
     vermittlerAuskunft ja ja ja nein nein = .nichtAusDieser ∧ vermittlerAuskunft nein ja ja ja nein = .nichtAusDieser ∧
     vermittlerAuskunft ja nein ja ja nein = .nichtAusDieser ∧ vermittlerAuskunft ja ja ja offen nein = .offen ∧
-    vermittlerAuskunft ja ja ja ja ja = .offen ∧ vermittlerAuskunft ja ja ja ja offen = .offen ∧ folgerechtAuskunft ja ja = .besteht ∧ folgerechtAuskunft nein ja = .nichtAusDieser ∧
-    folgerechtAuskunft ja nein = .nichtAusDieser ∧ plattformInformiertRechteinhaber ja ja = .besteht ∧ plattformInformiertRechteinhaber ja nein = .nichtAusDieser := by decide
+    vermittlerAuskunft ja ja ja ja ja = .offen ∧ vermittlerAuskunft ja ja ja ja offen = .offen ∧ folgerechtAuskunft ja ja ja = .besteht ∧ folgerechtAuskunft nein ja ja = .nichtAusDieser ∧
+    folgerechtAuskunft ja nein ja = .nichtAusDieser ∧ folgerechtAuskunft ja ja nein = .ausgeschlossen ∧ folgerechtAuskunft ja ja offen = .offen ∧ plattformInformiertRechteinhaber ja ja = .besteht ∧ plattformInformiertRechteinhaber ja nein = .nichtAusDieser := by decide
 
 /-- Bis zum dritten Jahrestag ja, am Tag danach nein (ein Werktag). -/
 theorem folgerecht_frist :
@@ -217,6 +233,7 @@ theorem meldepflicht_beispiele :
     meldepflichtig ja ja ja = .besteht ∧ meldepflichtig nein ja ja = .nichtAusDieser ∧ meldepflichtig ja nein ja = .nichtAusDieser ∧
     meldepflichtig ja ja nein = .nichtAusDieser ∧ meldetag 2027 1 = some ⟨2027, 4, 15⟩ ∧ meldetag 2027 2 = some ⟨2027, 7, 15⟩ ∧
     meldetag 2027 3 = some ⟨2027, 10, 15⟩ ∧ meldetag 2027 4 = some ⟨2028, 1, 15⟩ ∧ meldetag 2027 5 = none ∧ meldetag 2027 0 = none ∧
-    doppelterSatz ja 500 = some 1000 ∧ doppelterSatz nein 500 = none ∧ doppelterSatz offen 500 = none := by decide
+    doppelterSatz .besteht ja 500 = .betrag 1000 ∧ doppelterSatz .besteht nein 500 = .nichtAusDieser ∧ doppelterSatz .besteht offen 500 = .offen ∧
+    doppelterSatz .nichtAusDieser ja 500 = .nichtAusDieser ∧ doppelterSatz .offen ja 500 = .offen := by decide
 
 end AustrianLawLean.UrhG.Auskunft

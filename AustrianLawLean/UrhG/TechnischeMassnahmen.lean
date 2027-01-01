@@ -22,7 +22,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltung
 
 §§ 90b und 90d seit 1. Juli 2003, § 90c in dieser Fassung seit 1. Jänner 2022 (Abs 6 bis 8 in der Fassung 2018 seit 12. Oktober 2018, § 116 Abs 12). Für die
-entsprechende Anwendung der §§ 81, 82, 85, 87, 87a, 88, 89 und 90 gelten die Module zu diesen Bestimmungen.
+entsprechende Anwendung der §§ 81, 82, 85, 87, 87a, 88, 89 und 90 gelten die Module zu diesen Bestimmungen; welche Ansprüche
+die Verweisungen nennen, sagt `verweisungNennt`.
 
 ## Rechtsprechung
 
@@ -32,8 +33,7 @@ entsprechende Anwendung der §§ 81, 82, 85, 87, 87a, 88, 89 und 90 gelten die M
 
 **Wortlaut**
 * § 90c Abs 1 Z 2 nennt Umgehungsmittel, die „hergestellt, eingeführt, verbreitet, verkauft, vermietet und zu kommerziellen Zwecken besessen werden“. Ob jede dieser
-  Handlungen für sich genügt, ist nach dem Wortlaut („und“) nicht sicher; das Modell nimmt jede einzelne Handlung als Eingabe `handlungZ2` und verlangt für den Besitz
-  die kommerziellen Zwecke.
+  Handlungen für sich genügt, ist nach dem Wortlaut („und“) nicht sicher. Lesart: Jede einzelne genügt; beim Besitz nur zu kommerziellen Zwecken.
 
 **Annahmen:** Ob eine Maßnahme wirksam ist, Mittel allein der Umgehung dienen, jemand die Zielrichtung kennen musste oder eine Begünstigung unverzüglich gewährt
 wird, sind Wertungen.
@@ -42,15 +42,12 @@ wird, sind Wertungen.
 
 * @nicht-modelliert 10001848/p90c/abs6/s1: Ein vertraglicher Ausschluss der Pflicht ist unwirksam; `mittelBereitzustellen` hat dafür keine Eingabe.
 * @nicht-modelliert 10001848/p90c/abs8: Zur Erfüllung angewandte Maßnahmen sind selbst geschützt; dafür gilt `massnahmenschutz`.
-* @nicht-modelliert 10001848/p90b/t1/satz2: Verweisung auf §§ 81 ff; die Ansprüche rechnen die dortigen Module.
-* @nicht-modelliert 10001848/p90c/abs4: Verweisung auf §§ 81 ff.
-* @nicht-modelliert 10001848/p90d/abs4: Verweisung auf §§ 81 ff.
 * Die Rechtsfolge des Verstoßes gegen § 91 für diese Fälle: `UrhG.Strafen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 90b, 90c, 90d UrhG | `programmschutz_beispiele`, `massnahmen_beispiele`, `kennzeichnung_beispiele`
+-- Modultabelle: §§ 90b, 90c, 90d UrhG | `programmschutz_beispiele`, `massnahmen_beispiele`, `kennzeichnung_beispiele`, `verweisung_beispiele`
 
 namespace AustrianLawLean.UrhG.TechnischeMassnahmen
 
@@ -90,12 +87,28 @@ def wirksameMassnahme (bestimmtZurVerhinderung stelltSchutzzielSicher : Wertung)
 def umgehungsmittel (beworbenZurUmgehung nurBegrenzterZweckDaneben hauptsaechlichZurUmgehung : Wertung) : Wertung :=
   oder beworbenZurUmgehung (oder nurBegrenzterZweckDaneben hauptsaechlichZurUmgehung)
 
+/-- Die Handlungen des § 90c Abs 1 Z 2. -/
+inductive HandlungZ2 where
+  | herstellen
+  | einfuehren
+  | verbreiten
+  | verkaufen
+  | vermieten
+  | besitzen (zuKommerziellenZwecken : Wertung)
+  | andere
+  deriving DecidableEq, Repr
+
+def HandlungZ2.erfuellt : HandlungZ2 → Wertung
+  | .besitzen k => k
+  | .andere => nein
+  | _ => ja
+
 /-- Wie gegen die Maßnahme vorgegangen wird (§ 90c Abs 1). -/
 inductive Handlung90c where
   /-- Z 1: Umgehung durch eine Person, die weiß oder wissen muss, dass sie dieses Ziel verfolgt. -/
   | umgehen (bekanntOderBekanntSeinMuss : Wertung)
   /-- Z 2: Umgehungsmittel herstellen, einführen, verbreiten, verkaufen, vermieten oder zu kommerziellen Zwecken besitzen. -/
-  | mittelHandel (umgehungsmittel handlungZ2 : Wertung)
+  | mittelHandel (umgehungsmittel : Wertung) (h : HandlungZ2)
   /-- Z 3: Werben für Verkauf oder Vermietung von Umgehungsmitteln. -/
   | werben (umgehungsmittel : Wertung)
   /-- Z 4: Umgehungsdienstleistungen erbringen. -/
@@ -105,7 +118,7 @@ inductive Handlung90c where
 /-- Liegt der Tatbestand einer Ziffer vor? -/
 def Handlung90c.erfuellt : Handlung90c → Wertung
   | .umgehen k => k
-  | .mittelHandel m h => und m h
+  | .mittelHandel m h => und m h.erfuellt
   | .werben m => m
   | .dienstleistung d => d
 
@@ -138,17 +151,19 @@ inductive Beguenstigung where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 90c Abs 6: Muss der Rechtsinhaber die Mittel zur Verfügung stellen? Wenn die Begünstigung eine der vier ist und der Begünstigte rechtmäßig Zugang hat. Für andere
+/-- § 90c Abs 6: Muss der Rechtsinhaber, der eine technische Maßnahme verwendet, die Mittel zur Verfügung stellen? Wenn die Begünstigung eine der vier ist und der
+    Begünstigte rechtmäßig Zugang hat. Für andere
     Nutzungen, etwa die Privatkopie, nennt Abs 6 nichts.
     @key 10001848/p90c/abs6/satz1
     @key 10001848/p90c/abs6/z1
     @key 10001848/p90c/abs6/z2
     @key 10001848/p90c/abs6/z3
     @key 10001848/p90c/abs6/z4 -/
-def mittelBereitzustellen (b : Beguenstigung) (rechtmaessigerZugang nutzungErfuelltSchranke : Wertung) : Anspruchsfolge :=
+def mittelBereitzustellen (b : Beguenstigung) (inhaberEinesAusschliessungsrechts verwendetMassnahme rechtmaessigerZugang nutzungErfuelltSchranke : Wertung) :
+    Anspruchsfolge :=
   match b with
   | .andere => .nichtAusDieser
-  | _ => folgtWenn (und rechtmaessigerZugang nutzungErfuelltSchranke)
+  | _ => folgtWenn (und (und inhaberEinesAusschliessungsrechts verwendetMassnahme) (und rechtmaessigerZugang nutzungErfuelltSchranke))
 
 /-- § 90c Abs 7: Der Begünstigte kann die Mittel verlangen, wenn gegen Abs 6 verstoßen wird.
     @key 10001848/p90c/abs7 -/
@@ -174,8 +189,34 @@ def kennzeichnung (elektronisch verbundenOderMitWiedergabe bezeichnungAlleVomRec
     @key 10001848/p90d/abs1/z1
     @key 10001848/p90d/abs1/z2
     @key 10001848/p90d/abs2 -/
-def kennzeichnungsschutz (kennzeichnungVerwendet entferntGeaendertOderVerwertet unbefugt wissentlich verletzungBekanntOderBekanntSeinMuss : Wertung) : Anspruchsfolge :=
-  folgtWenn (und kennzeichnungVerwendet (und entferntGeaendertOderVerwertet (und unbefugt (und wissentlich verletzungBekanntOderBekanntSeinMuss))))
+def kennzeichnungsschutz (inhaberEinesAusschliessungsrechts kennzeichnungVerwendet entferntGeaendertOderVerwertet unbefugt wissentlich
+    verletzungBekanntOderBekanntSeinMuss : Wertung) : Anspruchsfolge :=
+  folgtWenn (und (und inhaberEinesAusschliessungsrechts kennzeichnungVerwendet)
+    (und entferntGeaendertOderVerwertet (und unbefugt (und wissentlich verletzungBekanntOderBekanntSeinMuss))))
+
+/-- Ansprüche, nach denen bei den §§ 90b bis 90d gefragt werden kann. -/
+inductive Rechtsbehelf where
+  | unterlassung
+  | beseitigung
+  | urteilsveroeffentlichung
+  | schadenersatz
+  | immaterielleEntschaedigung
+  | doppeltesEntgelt
+  | angemessenesEntgelt
+  | gewinnherausgabe
+  | rechnungslegung
+  | auskunftUeberVertriebswege
+  | einstweiligeVerfuegung
+  deriving DecidableEq, Repr
+
+/-- §§ 90b Satz 2, 90c Abs 4, 90d Abs 4: Nennt die Verweisung diesen Anspruch? Genannt sind §§ 81, 82 Abs 2 bis 6, 85, 87 Abs 1 und 2, 87a Abs 1, 88 Abs 2, 89 und 90;
+    Unterlassung und Beseitigung geben schon die §§ 90b bis 90d selbst. Nicht genannt: § 86, § 87 Abs 3 bis 5, § 87b und § 87c.
+    @key 10001848/p90b/t1/satz2
+    @key 10001848/p90c/abs4
+    @key 10001848/p90d/abs4 -/
+def verweisungNennt : Rechtsbehelf → Bool
+  | .unterlassung | .beseitigung | .urteilsveroeffentlichung | .schadenersatz | .immaterielleEntschaedigung | .rechnungslegung => true
+  | .doppeltesEntgelt | .angemessenesEntgelt | .gewinnherausgabe | .auskunftUeberVertriebswege | .einstweiligeVerfuegung => false
 
 /-! ## Sätze -/
 
@@ -188,22 +229,31 @@ theorem massnahmen_beispiele :
     wirksameMassnahme ja ja .keine = nein ∧ wirksameMassnahme nein ja .zugangskontrolle = nein ∧ wirksameMassnahme ja nein .zugangskontrolle = nein ∧
     umgehungsmittel ja nein nein = ja ∧ umgehungsmittel nein ja nein = ja ∧ umgehungsmittel nein nein ja = ja ∧ umgehungsmittel nein nein nein = nein ∧
     massnahmenschutz ja ja nein (.umgehen ja) = .besteht ∧ massnahmenschutz ja ja nein (.umgehen nein) = .nichtAusDieser ∧
-    massnahmenschutz ja ja nein (.mittelHandel ja ja) = .besteht ∧ massnahmenschutz ja ja nein (.mittelHandel ja nein) = .nichtAusDieser ∧
-    massnahmenschutz ja ja nein (.mittelHandel nein ja) = .nichtAusDieser ∧ massnahmenschutz ja ja nein (.werben ja) = .besteht ∧
+    massnahmenschutz ja ja nein (.mittelHandel ja .herstellen) = .besteht ∧ massnahmenschutz ja ja nein (.mittelHandel ja .andere) = .nichtAusDieser ∧
+    massnahmenschutz ja ja nein (.mittelHandel nein .verkaufen) = .nichtAusDieser ∧ massnahmenschutz ja ja nein (.mittelHandel ja (.besitzen ja)) = .besteht ∧
+    massnahmenschutz ja ja nein (.mittelHandel ja (.besitzen nein)) = .nichtAusDieser ∧ massnahmenschutz ja ja nein (.mittelHandel ja .einfuehren) = .besteht ∧
+    massnahmenschutz ja ja nein (.mittelHandel ja .verbreiten) = .besteht ∧ massnahmenschutz ja ja nein (.mittelHandel ja .vermieten) = .besteht ∧ massnahmenschutz ja ja nein (.werben ja) = .besteht ∧
     massnahmenschutz ja ja nein (.dienstleistung ja) = .besteht ∧ massnahmenschutz nein ja nein (.werben ja) = .nichtAusDieser ∧
     massnahmenschutz ja nein nein (.werben ja) = .nichtAusDieser ∧ massnahmenschutz ja ja ja (.werben ja) = .ausgeschlossen ∧
     massnahmenschutz ja ja offen (.werben ja) = .offen ∧ massnahmenschutz ja ja nein (.werben offen) = .offen ∧
-    mittelBereitzustellen .behinderte ja ja = .besteht ∧ mittelBereitzustellen .kulturerbeSammlungen ja ja = .besteht ∧
-    mittelBereitzustellen .unterricht ja ja = .besteht ∧ mittelBereitzustellen .textUndDataMining ja ja = .besteht ∧
-    mittelBereitzustellen .andere ja ja = .nichtAusDieser ∧ mittelBereitzustellen .behinderte nein ja = .nichtAusDieser ∧
-    mittelBereitzustellen .behinderte ja nein = .nichtAusDieser ∧
+    mittelBereitzustellen .behinderte ja ja ja ja = .besteht ∧ mittelBereitzustellen .kulturerbeSammlungen ja ja ja ja = .besteht ∧
+    mittelBereitzustellen .unterricht ja ja ja ja = .besteht ∧ mittelBereitzustellen .textUndDataMining ja ja ja ja = .besteht ∧
+    mittelBereitzustellen .andere ja ja ja ja = .nichtAusDieser ∧ mittelBereitzustellen .behinderte nein ja ja ja = .nichtAusDieser ∧
+    mittelBereitzustellen .behinderte ja nein ja ja = .nichtAusDieser ∧ mittelBereitzustellen .behinderte ja ja nein ja = .nichtAusDieser ∧
+    mittelBereitzustellen .behinderte ja ja ja nein = .nichtAusDieser ∧
     begehrenDesBeguenstigten .besteht ja = .besteht ∧ begehrenDesBeguenstigten .besteht nein = .nichtAusDieser ∧
     begehrenDesBeguenstigten .nichtAusDieser ja = .nichtAusDieser := by decide
 
 theorem kennzeichnung_beispiele :
     kennzeichnung ja ja ja nein = ja ∧ kennzeichnung ja ja nein ja = ja ∧ kennzeichnung ja ja nein nein = nein ∧ kennzeichnung nein ja ja ja = nein ∧
-    kennzeichnung ja nein ja ja = nein ∧ kennzeichnungsschutz ja ja ja ja ja = .besteht ∧ kennzeichnungsschutz ja ja ja nein ja = .nichtAusDieser ∧
-    kennzeichnungsschutz ja ja nein ja ja = .nichtAusDieser ∧ kennzeichnungsschutz ja ja ja ja nein = .nichtAusDieser ∧
-    kennzeichnungsschutz ja nein ja ja ja = .nichtAusDieser ∧ kennzeichnungsschutz nein ja ja ja ja = .nichtAusDieser := by decide
+    kennzeichnung ja nein ja ja = nein ∧ kennzeichnungsschutz ja ja ja ja ja ja = .besteht ∧ kennzeichnungsschutz nein ja ja ja ja ja = .nichtAusDieser ∧ kennzeichnungsschutz ja ja ja ja nein ja = .nichtAusDieser ∧
+    kennzeichnungsschutz ja ja ja nein ja ja = .nichtAusDieser ∧ kennzeichnungsschutz ja ja ja ja ja nein = .nichtAusDieser ∧
+    kennzeichnungsschutz ja ja nein ja ja ja = .nichtAusDieser ∧ kennzeichnungsschutz ja nein ja ja ja ja = .nichtAusDieser := by decide
+
+theorem verweisung_beispiele :
+    verweisungNennt .unterlassung = true ∧ verweisungNennt .beseitigung = true ∧ verweisungNennt .urteilsveroeffentlichung = true ∧
+    verweisungNennt .schadenersatz = true ∧ verweisungNennt .immaterielleEntschaedigung = true ∧ verweisungNennt .rechnungslegung = true ∧
+    verweisungNennt .doppeltesEntgelt = false ∧ verweisungNennt .angemessenesEntgelt = false ∧ verweisungNennt .gewinnherausgabe = false ∧
+    verweisungNennt .auskunftUeberVertriebswege = false ∧ verweisungNennt .einstweiligeVerfuegung = false := by decide
 
 end AustrianLawLean.UrhG.TechnischeMassnahmen

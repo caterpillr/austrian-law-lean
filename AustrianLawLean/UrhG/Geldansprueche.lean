@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.MarkSchG.Ansprueche
 
 /-!
@@ -26,7 +27,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltung
 
-§ 86 in dieser Fassung seit 1. Jänner 2022 (Z 7, die Presseveröffentlichung, ist neu; § 76f erfasst nur Nutzungen nach Inkrafttreten, § 116 Abs 18), § 87 seit
+§ 86 in dieser Fassung seit 1. Jänner 2022 (Z 7, die Presseveröffentlichung, ist neu; § 76f erfasst nur Nutzungen nach Inkrafttreten, § 116 Abs 18: `entgeltGeschuldet`
+rechnet den Nutzungstag), § 87 seit
 1. Oktober 2015, §§ 88 und 89 seit 1936. Die Funktionen rechnen die heutige Fassung; ältere Fassungen sind nicht geprüft. Ob das Schutzrecht noch läuft, rechnen die
 Module zu den Schutzfristen; hier ist es Eingabe. Die Höhe des angemessenen Entgelts, des Schadens und des Gewinns sind Eingaben.
 
@@ -54,6 +56,7 @@ Abfragen `ris.py judikatur "UrhG §86" --gericht Justiz` (23 Rechtssätze) und `
   (mehreren) Täter.«
 * **RS0077345 (OGH):** Der Unternehmer haftet für das Entgelt nach § 86 ohne eigenes Verschulden.
 * **RS0077434 (OGH):** Der herauszugebende Gewinn ist nicht der Umsatz; seine Höhe ist Eingabe.
+* **RS0019890** trägt auch `verwendungsanspruchNach1041`.
 
 ## Spannungen
 
@@ -70,7 +73,9 @@ Abfragen `ris.py judikatur "UrhG §86" --gericht Justiz` (23 Rechtssätze) und `
 **Modell:** `immaterielleEntschaedigung` nimmt diese Schwelle als Eingabe.
 
 **Wortlaut**
-* § 87 Abs 4 Satz 3 nennt nur das Zurverfügungstellungsrecht „(§ 18a)“, das Recht des Urhebers. Ob er für andere Schutzgegenstände gilt, ist offen.
+* § 87 Abs 4 Satz 3 nennt nur das Zurverfügungstellungsrecht „(§ 18a)“. Lesart: Es gilt auch dort, wo das Gesetz § 18a für entsprechend anwendbar erklärt (ausübende
+  Künstler § 68 Abs 4, Lichtbilder § 74 Abs 7, Schallträger § 76 Abs 6, Rundfunksendungen § 76a Abs 5, Presseveröffentlichungen § 76f Abs 5). Für die Datenbank (§ 76d Abs 5
+  nennt § 18a nicht), den Veranstalter (nur mittelbar über § 72 Abs 5) sowie Bildnis, Brief und Titel ist es offen.
 * § 87 Abs 5 nennt Entgelt „oder“ Gewinnherausgabe; ob beide nebeneinander zustehen, ist nicht geregelt und nicht gerechnet.
 
 **Annahmen:** Ob eine Nutzung unbefugt ist, ob sie schuldhaft war, ob Nachteile ohne Vermögensschaden über den Ärger hinausgehen und ob jemand den Eingriff kannte oder
@@ -79,7 +84,7 @@ kennen musste, sind Wertungen.
 ## Nicht modelliert
 
 * Höhe des angemessenen Entgelts (RS0077349: gleichartige, im Voraus eingeholte Bewilligungen), des Schadens und des Gewinns.
-* Der Verwendungsanspruch nach § 1041 ABGB.
+* Höhe des Verwendungsanspruchs nach § 1041 ABGB.
 * Abmahnkosten und Prozesskosten.
 * Rechnungslegung und Auskunft: `UrhG.Auskunft`; Verjährung: `UrhG.Durchsetzung`.
 
@@ -90,6 +95,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.UrhG.Geldansprueche
 
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool ja nein offen)
 open AustrianLawLean.MarkSchG.Ansprueche (Anspruchsfolge folgtWenn ausgeschlossenWenn)
@@ -128,7 +134,8 @@ def entfaelltNach86Abs2 (h : Handlung86) (nurWegenUnzulaessigerTraeger unbekannt
   | .sendungWiedergabeZurVerfuegung => und nurWegenUnzulaessigerTraeger unbekanntOhneVerschulden
 
 /-- § 86 Abs 1 und 2: Schuldet der Benutzer ein angemessenes Entgelt? Ohne Verschulden; nur der Benutzer, nicht Anstifter oder Gehilfen (RS0125548). Das Recht muss
-    noch laufen.
+    noch laufen. Bei einer Presseveröffentlichung nur für Nutzungen ab dem 1. Jänner 2022 (§ 116 Abs 13 und 18); `schutzLaeuft` umfasst dort auch, dass sie nach dem
+    5. Juni 2019 hergestellt wurde.
     @key 10001848/p86/abs1/satz1
     @key 10001848/p86/abs1/z1
     @key 10001848/p86/abs1/z2
@@ -138,9 +145,9 @@ def entfaelltNach86Abs2 (h : Handlung86) (nurWegenUnzulaessigerTraeger unbekannt
     @key 10001848/p86/abs1/z6
     @key 10001848/p86/abs1/z7
     @key 10001848/p86/abs1/s1 -/
-def entgeltGeschuldet (e : Eingriff) (unbefugtBenutzt schutzLaeuft : Wertung) (h : Handlung86) (nurWegenUnzulaessigerTraeger unbekanntOhneVerschulden : Wertung) :
-    Anspruchsfolge :=
-  if !e.inParagraf86 then .nichtAusDieser else
+def entgeltGeschuldet (e : Eingriff) (nutzung : Datum) (unbefugtBenutzt schutzLaeuft : Wertung) (h : Handlung86)
+    (nurWegenUnzulaessigerTraeger unbekanntOhneVerschulden : Wertung) : Anspruchsfolge :=
+  if !e.inParagraf86 || (e == .presseveroeffentlichung && Datum.lt nutzung ⟨2022, 1, 1⟩) then .nichtAusDieser else
   match und unbefugtBenutzt schutzLaeuft with
   | .nein => .nichtAusDieser
   | g => match entfaelltNach86Abs2 h nurWegenUnzulaessigerTraeger unbekanntOhneVerschulden with
@@ -162,21 +169,45 @@ def schadenersatz (zuwiderhandlung schaedigt schuldhaft : Wertung) : Anspruchsfo
 def immaterielleEntschaedigung (zuwiderhandlung schuldhaft ueberAergerHinaus : Wertung) : Anspruchsfolge :=
   folgtWenn (und zuwiderhandlung (und schuldhaft ueberAergerHinaus))
 
-/-- § 87 Abs 3: Steht das Doppelte des Entgelts offen? Nur für die Eingriffe des § 86 (RS0077383, RS0077086) und nur bei Verschulden.
+/-- § 87 Abs 3: Steht das Doppelte des Entgelts offen? Nur, wenn das Entgelt nach § 86 geschuldet ist (`entgelt`: Ergebnis von `entgeltGeschuldet`; RS0077383,
+    RS0077086) und bei Verschulden. Ein Schaden muss nicht nachgewiesen werden (RS0111242).
     @key 10001848/p87/abs3 -/
-def doppeltesEntgelt (e : Eingriff) (zuwiderhandlung schuldhaft : Wertung) : Anspruchsfolge :=
-  if !e.inParagraf86 then .nichtAusDieser else folgtWenn (und zuwiderhandlung schuldhaft)
+def doppeltesEntgelt (entgelt : Anspruchsfolge) (zuwiderhandlung schuldhaft : Wertung) : Anspruchsfolge :=
+  match und zuwiderhandlung schuldhaft, entgelt with
+  | .nein, _ => .nichtAusDieser
+  | _, .nichtAusDieser => .nichtAusDieser
+  | _, .ausgeschlossen => .ausgeschlossen
+  | .ja, .besteht => .besteht
+  | _, _ => .offen
 
-/-- § 87 Abs 3 und 5 mit § 86: Was kann für den Vermögensschaden zusammen mit dem Entgelt verlangt werden (in Cent)? Ohne Verschulden nur das Entgelt. Bei Verschulden
-    mindestens das Doppelte (RS0110105: das Entgelt ist darin enthalten); ein höherer nachgewiesener Schaden geht vor. `nachgewiesen`: der nachgewiesene
-    Vermögensschaden insgesamt. Immaterieller Schaden (Abs 2) kommt eigens dazu.
+/-- Ein Betrag oder sein Fehlen. `nichtAusDieser` heißt: Aus dieser Bestimmung gibt es nichts; `offen`: Auch der Rahmen steht nicht fest. -/
+inductive Betrag where
+  | betrag (cent : Nat)
+  /-- Je nach dem offenen Umstand zwischen `vonCent` und `bisCent`. -/
+  | spanne (vonCent bisCent : Nat)
+  | nichtAusDieser
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 86 mit § 87 Abs 1, 3 und 5: Was kann für Entgelt und Vermögensschaden zusammen verlangt werden (in Cent)? `entgelt`: Ergebnis von `entgeltGeschuldet` (oder
+    `entgeltNachrichtensammler`). Ohne Verschulden nur das Entgelt. Bei Verschulden mit Entgelt mindestens das Doppelte (RS0110105: das Entgelt ist darin enthalten),
+    ein höherer nachgewiesener Schaden geht vor. Ohne Entgelt (Bildnis, Brief, Titel, Nennung) nur der nachgewiesene Schaden nach Abs 1, nichts verdoppelt.
+    Ist das Verschulden offen, ein Rahmen. `nachgewiesen`: der nachgewiesene Vermögensschaden insgesamt. Immaterieller Schaden (Abs 2) kommt eigens dazu; die
+    Gewinnherausgabe (Abs 4) ist nicht enthalten.
     @key 10001848/p87/abs3 -/
-def vermoegensforderung (e : Eingriff) (schuldhaft : Wertung) (entgeltCent nachgewiesenCent : Nat) : Option Nat :=
-  if !e.inParagraf86 then none else
-  match schuldhaft with
-  | .ja => some (max (2 * entgeltCent) nachgewiesenCent)
-  | .nein => some entgeltCent
-  | .offen => none
+def vermoegensforderung (entgelt : Anspruchsfolge) (zuwiderhandlung schuldhaft : Wertung) (entgeltCent nachgewiesenCent : Nat) : Betrag :=
+  match entgelt with
+  | .offen => .offen
+  | .besteht =>
+    match und zuwiderhandlung schuldhaft with
+    | .ja => .betrag (max (2 * entgeltCent) nachgewiesenCent)
+    | .nein => .betrag entgeltCent
+    | .offen => .spanne entgeltCent (max (2 * entgeltCent) nachgewiesenCent)
+  | _ =>
+    match und zuwiderhandlung schuldhaft with
+    | .ja => .betrag nachgewiesenCent
+    | .nein => .nichtAusDieser
+    | .offen => .offen
 
 /-- § 87 Abs 5: Wie viel Vermögensschaden kann neben dem Entgelt oder dem herauszugebenden Gewinn verlangt werden? Nur der Überschuss.
     @key 10001848/p87/abs5 -/
@@ -184,12 +215,19 @@ def schadenNeben (schadenCent entgeltOderGewinnCent : Nat) : Nat := schadenCent 
 
 /-- Was für § 87 Abs 4 verwertet wird. -/
 inductive Gegenstand4 where
+  /-- Werk der Literatur oder Kunst. -/
   | werk
+  /-- Darbietung eines ausübenden Künstlers (§ 68). -/
   | darbietung
+  /-- Darbietung, Recht des Veranstalters (§ 72). -/
+  | veranstalter
   | rundfunksendung
   | lichtbild
   | schalltraeger
-  | anderes
+  | presseveroeffentlichung
+  | datenbank
+  /-- Bildnis, Brief oder Titel. -/
+  | bildnisBriefTitel
   deriving DecidableEq, Repr
 
 /-- Die Verwertungshandlung für § 87 Abs 4. -/
@@ -203,13 +241,17 @@ inductive Verwertung4 where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- Ist die Handlung eine, für die § 87 Abs 4 den Gewinn gibt? Bei anderen Gegenständen als dem Werk ist Satz 3 offen. -/
+/-- Ist die Handlung eine, für die § 87 Abs 4 den Gewinn gibt? Satz 1: Vervielfältigen und Verbreiten eines Werks; Satz 2: Darbietung (§ 68 Abs 1) und Rundfunksendung
+    (§ 76a) auf Bild- oder Schallträgern verwerten, auch durch Vervielfältigen und Verbreiten der Träger, sowie Vervielfältigen und Verbreiten von Lichtbild und
+    Schallträger; Satz 3: Zurverfügungstellen, wo das Gesetz § 18a für anwendbar erklärt (Lesart), sonst offen. -/
 def gewinnfall : Gegenstand4 → Verwertung4 → Wertung
-  | .werk, .vervielfaeltigen | .werk, .verbreiten | .werk, .zurVerfuegungStellen => ja
-  | .darbietung, .aufTraegerVerwerten | .rundfunksendung, .aufTraegerVerwerten => ja
+  | .werk, .vervielfaeltigen | .werk, .verbreiten => ja
+  | .darbietung, .vervielfaeltigen | .darbietung, .verbreiten | .darbietung, .aufTraegerVerwerten => ja
+  | .rundfunksendung, .vervielfaeltigen | .rundfunksendung, .verbreiten | .rundfunksendung, .aufTraegerVerwerten => ja
   | .lichtbild, .vervielfaeltigen | .lichtbild, .verbreiten | .schalltraeger, .vervielfaeltigen | .schalltraeger, .verbreiten => ja
-  | .darbietung, .zurVerfuegungStellen | .rundfunksendung, .zurVerfuegungStellen | .lichtbild, .zurVerfuegungStellen
-  | .schalltraeger, .zurVerfuegungStellen => offen
+  | .werk, .zurVerfuegungStellen | .darbietung, .zurVerfuegungStellen | .rundfunksendung, .zurVerfuegungStellen => ja
+  | .lichtbild, .zurVerfuegungStellen | .schalltraeger, .zurVerfuegungStellen | .presseveroeffentlichung, .zurVerfuegungStellen => ja
+  | .veranstalter, .zurVerfuegungStellen | .datenbank, .zurVerfuegungStellen | .bildnisBriefTitel, .zurVerfuegungStellen => offen
   | _, _ => nein
 
 /-- § 87 Abs 4: Herausgabe des Gewinns bei unbefugtem, schuldhaftem Eingriff.
@@ -219,17 +261,26 @@ def gewinnfall : Gegenstand4 → Verwertung4 → Wertung
 def gewinnherausgabe (g : Gegenstand4) (v : Verwertung4) (unbefugt schuldhaft : Wertung) : Anspruchsfolge :=
   folgtWenn (und (gewinnfall g v) (und unbefugt schuldhaft))
 
+/-- RS0019890: Wer den geldwerten Bekanntheitsgrad einer Person durch unbefugte Verwendung ihres Bildnisses ausnützt, schuldet nach § 1041 ABGB Verwendungsentgelt; das
+    UrhG regelt diesen Fall nicht abschließend. Ohne Ausnützung sagt der Rechtssatz nichts. -/
+def verwendungsanspruchNach1041 (bildnisUnbefugt bekanntheitAusgenuetzt : Wertung) : Anspruchsfolge := folgtWenn (und bildnisUnbefugt bekanntheitAusgenuetzt)
+
 /-- § 88 Abs 1: Bei Eingriffen eines Bediensteten oder Beauftragten im Betrieb trifft das Entgelt den Inhaber, ohne eigenes Verschulden.
     @key 10001848/p88/abs1 -/
 def inhaberSchuldetEntgelt (entgeltBegruendet imBetrieb vonHilfsperson : Wertung) : Anspruchsfolge :=
   folgtWenn (und entgeltBegruendet (und imBetrieb vonHilfsperson))
 
-/-- § 88 Abs 2: Der Inhaber haftet für den Schaden (§ 87 Abs 1 bis 3) und auf Herausgabe des Gewinns (Abs 4), wenn er die Zuwiderhandlung kannte oder kennen musste.
-    Die Bediensteten haften daneben.
-    @key 10001848/p88/abs2/satz1
+/-- § 88 Abs 2 Satz 1: Der Inhaber haftet für den durch die Zuwiderhandlung eines Bediensteten oder Beauftragten im Betrieb verursachten Schaden (§ 87 Abs 1 bis 3),
+    wenn er sie kannte oder kennen musste. Die Bediensteten haften daneben, falls sie ersatzpflichtig sind.
+    @key 10001848/p88/abs2/satz1 -/
+def inhaberHaftetSchaden (zuwiderhandlungImBetrieb vonHilfsperson schadenVerursacht bekannt mussteBekanntSein : Wertung) : Anspruchsfolge :=
+  folgtWenn (und (und zuwiderhandlungImBetrieb (und vonHilfsperson schadenVerursacht)) (oder bekannt mussteBekanntSein))
+
+/-- § 88 Abs 2 Satz 2: „In einem solchen Falle“ trifft den Inhaber auch die Gewinnherausgabe nach § 87 Abs 4; `gewinnfall`: ist die Zuwiderhandlung eine, für die
+    Abs 4 den Gewinn gibt (`gewinnfall`)? `eingriffSchuldhaft`: Abs 4 gibt den Gewinn aus dem schuldhaften Eingriff.
     @key 10001848/p88/abs2/satz2 -/
-def inhaberHaftetNach87 (zuwiderhandlungImBetrieb vonHilfsperson bekannt mussteBekanntSein : Wertung) : Anspruchsfolge :=
-  folgtWenn (und (und zuwiderhandlungImBetrieb vonHilfsperson) (oder bekannt mussteBekanntSein))
+def inhaberSchuldetGewinn (zuwiderhandlungImBetrieb vonHilfsperson gewinnfall eingriffSchuldhaft bekannt mussteBekanntSein : Wertung) : Anspruchsfolge :=
+  folgtWenn (und (und zuwiderhandlungImBetrieb (und vonHilfsperson (und gewinnfall eingriffSchuldhaft))) (oder bekannt mussteBekanntSein))
 
 /-- § 89: Besteht derselbe Anspruch auf Entgelt, Schadenersatz oder Gewinn gegen mehrere, haftet jeder für das Ganze, der Gläubiger bekommt es nur einmal; wie viel kann
     er von einem noch verlangen? `none`: § 89 sagt nichts.
@@ -239,46 +290,71 @@ def vonEinemVerlangbar (selberAnspruchGegenMehrere : Bool) (forderungCent vonAnd
 
 /-! ## Sätze -/
 
+/-- Ein Tag, an dem alle Rechte gelten. -/
+def heute : Datum := ⟨2027, 1, 1⟩
+
 theorem entgelt_beispiele :
-    entgeltGeschuldet .lichtbildOderSchalltraeger ja ja .andere ja ja = .besteht ∧ entgeltGeschuldet .werk ja ja .andere nein nein = .besteht ∧
-    entgeltGeschuldet .darbietungKuenstler ja ja .andere nein nein = .besteht ∧ entgeltGeschuldet .darbietungVeranstalter ja ja .andere nein nein = .besteht ∧
-    entgeltGeschuldet .rundfunksendung ja ja .andere nein nein = .besteht ∧ entgeltGeschuldet .datenbank ja ja .andere nein nein = .besteht ∧
-    entgeltGeschuldet .presseveroeffentlichung ja ja .andere nein nein = .besteht ∧ entgeltGeschuldet .persoenlichkeitOderTitel ja ja .andere nein nein = .nichtAusDieser ∧
-    entgeltGeschuldet .werk nein ja .andere nein nein = .nichtAusDieser ∧ entgeltGeschuldet .werk ja nein .andere nein nein = .nichtAusDieser ∧
-    entgeltGeschuldet .werk offen ja .andere nein nein = .offen ∧
-    entgeltGeschuldet .werk ja ja .sendungWiedergabeZurVerfuegung ja ja = .ausgeschlossen ∧ entgeltGeschuldet .werk ja ja .sendungWiedergabeZurVerfuegung ja nein = .besteht ∧
-    entgeltGeschuldet .werk ja ja .sendungWiedergabeZurVerfuegung nein ja = .besteht ∧ entgeltGeschuldet .werk ja ja .sendungWiedergabeZurVerfuegung offen ja = .offen ∧
-    entgeltNachrichtensammler ja = .besteht ∧ entgeltNachrichtensammler nein = .nichtAusDieser := by decide
+    entgeltGeschuldet .lichtbildOderSchalltraeger heute ja ja .andere ja ja = .besteht ∧ entgeltGeschuldet .werk heute ja ja .andere nein nein = .besteht ∧
+    entgeltGeschuldet .darbietungKuenstler heute ja ja .andere nein nein = .besteht ∧ entgeltGeschuldet .darbietungVeranstalter heute ja ja .andere nein nein = .besteht ∧
+    entgeltGeschuldet .rundfunksendung heute ja ja .andere nein nein = .besteht ∧ entgeltGeschuldet .datenbank heute ja ja .andere nein nein = .besteht ∧
+    entgeltGeschuldet .presseveroeffentlichung ⟨2022, 1, 1⟩ ja ja .andere nein nein = .besteht ∧
+    entgeltGeschuldet .presseveroeffentlichung ⟨2021, 12, 31⟩ ja ja .andere nein nein = .nichtAusDieser ∧
+    entgeltGeschuldet .werk ⟨2021, 12, 31⟩ ja ja .andere nein nein = .besteht ∧
+    entgeltGeschuldet .persoenlichkeitOderTitel heute ja ja .andere nein nein = .nichtAusDieser ∧
+    entgeltGeschuldet .werk heute nein ja .andere nein nein = .nichtAusDieser ∧ entgeltGeschuldet .werk heute ja nein .andere nein nein = .nichtAusDieser ∧
+    entgeltGeschuldet .werk heute offen ja .andere nein nein = .offen ∧
+    entgeltGeschuldet .werk heute ja ja .sendungWiedergabeZurVerfuegung ja ja = .ausgeschlossen ∧
+    entgeltGeschuldet .werk heute ja ja .sendungWiedergabeZurVerfuegung ja nein = .besteht ∧
+    entgeltGeschuldet .werk heute ja ja .sendungWiedergabeZurVerfuegung nein ja = .besteht ∧
+    entgeltGeschuldet .werk heute ja ja .sendungWiedergabeZurVerfuegung offen ja = .offen ∧
+    entgeltNachrichtensammler ja = .besteht ∧ entgeltNachrichtensammler nein = .nichtAusDieser := by decide +kernel
 
 theorem schaden_beispiele :
     schadenersatz ja ja ja = .besteht ∧ schadenersatz ja ja nein = .nichtAusDieser ∧ schadenersatz ja nein ja = .nichtAusDieser ∧ schadenersatz nein ja ja = .nichtAusDieser ∧
     immaterielleEntschaedigung ja ja ja = .besteht ∧ immaterielleEntschaedigung ja ja nein = .nichtAusDieser ∧ immaterielleEntschaedigung ja nein ja = .nichtAusDieser ∧
     immaterielleEntschaedigung nein ja ja = .nichtAusDieser ∧ immaterielleEntschaedigung ja ja offen = .offen ∧
-    doppeltesEntgelt .werk ja ja = .besteht ∧ doppeltesEntgelt .persoenlichkeitOderTitel ja ja = .nichtAusDieser ∧ doppeltesEntgelt .werk ja nein = .nichtAusDieser ∧
-    doppeltesEntgelt .werk nein ja = .nichtAusDieser := by decide
+    doppeltesEntgelt .besteht ja ja = .besteht ∧ doppeltesEntgelt .nichtAusDieser ja ja = .nichtAusDieser ∧ doppeltesEntgelt .ausgeschlossen ja ja = .ausgeschlossen ∧
+    doppeltesEntgelt .besteht ja nein = .nichtAusDieser ∧ doppeltesEntgelt .besteht nein ja = .nichtAusDieser ∧ doppeltesEntgelt .offen ja ja = .offen ∧
+    doppeltesEntgelt .besteht ja offen = .offen := by decide
 
 theorem vermoegensforderung_beispiele :
-    vermoegensforderung .lichtbildOderSchalltraeger ja 10000 0 = some 20000 ∧ vermoegensforderung .lichtbildOderSchalltraeger ja 10000 15000 = some 20000 ∧
-    vermoegensforderung .lichtbildOderSchalltraeger ja 10000 35000 = some 35000 ∧ vermoegensforderung .lichtbildOderSchalltraeger nein 10000 35000 = some 10000 ∧
-    vermoegensforderung .lichtbildOderSchalltraeger offen 10000 0 = none ∧ vermoegensforderung .persoenlichkeitOderTitel ja 10000 0 = none ∧
+    vermoegensforderung .besteht ja ja 10000 0 = .betrag 20000 ∧ vermoegensforderung .besteht ja ja 10000 15000 = .betrag 20000 ∧
+    vermoegensforderung .besteht ja ja 10000 35000 = .betrag 35000 ∧ vermoegensforderung .besteht ja nein 10000 35000 = .betrag 10000 ∧
+    vermoegensforderung .besteht ja offen 10000 0 = .spanne 10000 20000 ∧ vermoegensforderung .besteht ja offen 10000 35000 = .spanne 10000 35000 ∧
+    vermoegensforderung .offen ja ja 10000 0 = .offen ∧
+    vermoegensforderung .nichtAusDieser ja ja 10000 35000 = .betrag 35000 ∧ vermoegensforderung .nichtAusDieser ja nein 10000 35000 = .nichtAusDieser ∧
+    vermoegensforderung .nichtAusDieser ja offen 10000 35000 = .offen ∧ vermoegensforderung .ausgeschlossen nein ja 10000 35000 = .nichtAusDieser ∧
     schadenNeben 15000 10000 = 5000 ∧ schadenNeben 9000 10000 = 0 := by decide
 
 theorem gewinn_beispiele :
     gewinnherausgabe .werk .vervielfaeltigen ja ja = .besteht ∧ gewinnherausgabe .werk .verbreiten ja ja = .besteht ∧
     gewinnherausgabe .werk .zurVerfuegungStellen ja ja = .besteht ∧ gewinnherausgabe .werk .sonstige ja ja = .nichtAusDieser ∧
-    gewinnherausgabe .werk .aufTraegerVerwerten ja ja = .nichtAusDieser ∧ gewinnherausgabe .darbietung .aufTraegerVerwerten ja ja = .besteht ∧
-    gewinnherausgabe .rundfunksendung .aufTraegerVerwerten ja ja = .besteht ∧ gewinnherausgabe .darbietung .vervielfaeltigen ja ja = .nichtAusDieser ∧
+    gewinnherausgabe .werk .aufTraegerVerwerten ja ja = .nichtAusDieser ∧
+    gewinnherausgabe .darbietung .aufTraegerVerwerten ja ja = .besteht ∧ gewinnherausgabe .darbietung .vervielfaeltigen ja ja = .besteht ∧
+    gewinnherausgabe .darbietung .verbreiten ja ja = .besteht ∧ gewinnherausgabe .darbietung .zurVerfuegungStellen ja ja = .besteht ∧
+    gewinnherausgabe .rundfunksendung .aufTraegerVerwerten ja ja = .besteht ∧ gewinnherausgabe .rundfunksendung .vervielfaeltigen ja ja = .besteht ∧
+    gewinnherausgabe .rundfunksendung .verbreiten ja ja = .besteht ∧ gewinnherausgabe .rundfunksendung .zurVerfuegungStellen ja ja = .besteht ∧
     gewinnherausgabe .lichtbild .vervielfaeltigen ja ja = .besteht ∧ gewinnherausgabe .lichtbild .verbreiten ja ja = .besteht ∧
+    gewinnherausgabe .lichtbild .zurVerfuegungStellen ja ja = .besteht ∧ gewinnherausgabe .lichtbild .aufTraegerVerwerten ja ja = .nichtAusDieser ∧
     gewinnherausgabe .schalltraeger .vervielfaeltigen ja ja = .besteht ∧ gewinnherausgabe .schalltraeger .verbreiten ja ja = .besteht ∧
-    gewinnherausgabe .lichtbild .zurVerfuegungStellen ja ja = .offen ∧ gewinnherausgabe .darbietung .zurVerfuegungStellen ja ja = .offen ∧
-    gewinnherausgabe .rundfunksendung .zurVerfuegungStellen ja ja = .offen ∧ gewinnherausgabe .schalltraeger .zurVerfuegungStellen ja ja = .offen ∧
-    gewinnherausgabe .anderes .vervielfaeltigen ja ja = .nichtAusDieser ∧ gewinnherausgabe .werk .vervielfaeltigen ja nein = .nichtAusDieser ∧
-    gewinnherausgabe .werk .vervielfaeltigen nein ja = .nichtAusDieser := by decide
+    gewinnherausgabe .schalltraeger .zurVerfuegungStellen ja ja = .besteht ∧
+    gewinnherausgabe .presseveroeffentlichung .zurVerfuegungStellen ja ja = .besteht ∧
+    gewinnherausgabe .presseveroeffentlichung .vervielfaeltigen ja ja = .nichtAusDieser ∧
+    gewinnherausgabe .veranstalter .zurVerfuegungStellen ja ja = .offen ∧ gewinnherausgabe .datenbank .zurVerfuegungStellen ja ja = .offen ∧
+    gewinnherausgabe .bildnisBriefTitel .zurVerfuegungStellen ja ja = .offen ∧ gewinnherausgabe .datenbank .vervielfaeltigen ja ja = .nichtAusDieser ∧
+    gewinnherausgabe .werk .vervielfaeltigen ja nein = .nichtAusDieser ∧ gewinnherausgabe .werk .vervielfaeltigen nein ja = .nichtAusDieser ∧
+    verwendungsanspruchNach1041 ja ja = .besteht ∧ verwendungsanspruchNach1041 ja nein = .nichtAusDieser ∧
+    verwendungsanspruchNach1041 nein ja = .nichtAusDieser := by decide
 
 theorem unternehmerhaftung_beispiele :
     inhaberSchuldetEntgelt ja ja ja = .besteht ∧ inhaberSchuldetEntgelt ja nein ja = .nichtAusDieser ∧ inhaberSchuldetEntgelt ja ja nein = .nichtAusDieser ∧
-    inhaberSchuldetEntgelt nein ja ja = .nichtAusDieser ∧ inhaberHaftetNach87 ja ja ja nein = .besteht ∧ inhaberHaftetNach87 ja ja nein ja = .besteht ∧
-    inhaberHaftetNach87 ja ja nein nein = .nichtAusDieser ∧ inhaberHaftetNach87 ja nein ja nein = .nichtAusDieser ∧ inhaberHaftetNach87 nein ja ja nein = .nichtAusDieser ∧
-    inhaberHaftetNach87 ja ja offen nein = .offen ∧ vonEinemVerlangbar true 10000 4000 = some 6000 ∧ vonEinemVerlangbar false 10000 4000 = none := by decide
+    inhaberSchuldetEntgelt nein ja ja = .nichtAusDieser ∧ inhaberHaftetSchaden ja ja ja ja nein = .besteht ∧ inhaberHaftetSchaden ja ja ja nein ja = .besteht ∧
+    inhaberHaftetSchaden ja ja ja nein nein = .nichtAusDieser ∧ inhaberHaftetSchaden ja nein ja ja nein = .nichtAusDieser ∧
+    inhaberHaftetSchaden nein ja ja ja nein = .nichtAusDieser ∧ inhaberHaftetSchaden ja ja nein ja nein = .nichtAusDieser ∧
+    inhaberHaftetSchaden ja ja ja offen nein = .offen ∧ inhaberSchuldetGewinn ja ja ja ja ja nein = .besteht ∧ inhaberSchuldetGewinn ja ja nein ja ja nein = .nichtAusDieser ∧
+    inhaberSchuldetGewinn nein ja ja ja ja nein = .nichtAusDieser ∧ inhaberSchuldetGewinn ja nein ja ja ja nein = .nichtAusDieser ∧
+    inhaberSchuldetGewinn ja ja ja nein ja nein = .nichtAusDieser ∧
+    inhaberSchuldetGewinn ja ja ja ja nein nein = .nichtAusDieser ∧ inhaberSchuldetGewinn ja ja ja ja nein ja = .besteht ∧
+    vonEinemVerlangbar true 10000 4000 = some 6000 ∧ vonEinemVerlangbar false 10000 4000 = none := by decide
 
 end AustrianLawLean.UrhG.Geldansprueche

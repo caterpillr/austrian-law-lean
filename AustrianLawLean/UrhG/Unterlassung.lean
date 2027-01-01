@@ -27,7 +27,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltung
 
-§ 81 Abs 1a in dieser Fassung seit 17. Februar 2024 (§ 116 Abs 19); für frühere Klagstage antwortet `klageGegen` beim Vermittler offen. § 82 gilt in der heutigen
+§ 81 Abs 1a in dieser Fassung seit 17. Februar 2024 (§ 116 Abs 19). Die Vorfassung (`NOR40078175`, seit 22. Juni 2006) lautete gleich, nur mit den Haftungsausschlüssen der
+§§ 13 bis 17 ECG; `klageGegen` rechnet sie mit derselben Eingabe. Für Klagstage vor dem 22. Juni 2006 antwortet der Vermittlerfall offen. § 82 gilt in der heutigen
 Fassung seit 1. Juli 2003, §§ 83 und 84 seit 1936. Wer überhaupt geschützt ist (§§ 94 ff), ist nicht gerechnet.
 
 ## Rechtsprechung
@@ -53,6 +54,11 @@ Abfragen `ris.py judikatur "UrhG §81" --gericht Justiz` (94 Rechtssätze, alle 
   gerichtet werden, der bloß die Herstellung oder Verbreitung jener Eingriffsgegenstände durch Auftragserteilung veranlaßt hat.«
 * **RS0077646 (OGH 3Ob383/56 u. a.):** »Der Architekt hat bei einer unbefugten Änderung seines Werkes lediglich den Anspruch auf Ausschilderung.«
 * **RS0077116 (OGH):** Wer den Titelschutz des § 80 in Anspruch nimmt, muss den Titel im Verhältnis zum Verletzer befugt benutzen; nicht gerechnet.
+* **4Ob121/17y (OGH 24. Oktober 2017, Volltext gelesen; Fassung mit ECG-Verweis):** § 81 Abs 1a gibt einen direkten Anspruch gegen den Access-Provider, nicht nur
+  nachrangig nach dem Verletzer. Bei einer Sperrverfügung sind Eigentum und Rechtsdurchsetzung gegen unternehmerische Freiheit und Informationsfreiheit abzuwägen; das ist die
+  Eingabe `sperreUnverhaeltnismaessig`.
+* **RS0077633 (OGH 4Ob101/93 u. a.):** § 20 Abs 1 gibt dem Urheber das ausschließliche Recht, die Urheberbezeichnung zu bestimmen; darauf stützt sich
+  `.urheberpersoenlichkeit`.
 * **RS0120521 (OGH):** Für Rechtsverletzungen auf einer Website haftet, wer sie inhaltlich gestaltet und ihre Abrufbarkeit besorgt; wer Verletzer ist, ist hier Eingabe.
 
 ## Spannungen
@@ -70,8 +76,12 @@ Abfragen `ris.py judikatur "UrhG §81" --gericht Justiz` (94 Rechtssätze, alle 
 **Modell:** `unterlassung` rechnet die Gefahr als Eingabe; die bloße vergangene Verletzung genügt nur, solange die Gefahr nicht widerlegt ist.
 
 **Wortlaut**
+* Ob § 83 Abs 3 beim Bauwerk auch die Gestattung der Wiederherstellung ausschließt, sagt Satz 2 nicht (er nennt Abtragen, Umbauen, Überlassen). Lesart: ausgeschlossen,
+  gestützt auf RS0077646.
+* § 81 Abs 1 Satz 2 erklärt Abs 1a für den Unternehmensinhaber sinngemäß anwendbar. Lesart: Wer im Betrieb verletzt und dabei einen Vermittler benutzt, dessen
+  Vermittler kann nach Abs 1a belangt werden; das ist der Fall `.vermittler`.
 * § 81 und § 82 nennen ein „Ausschließungsrecht“. Ob der Briefschutz (§ 77) ein solches ist, ist aus dem Wortlaut und den gelesenen Rechtssätzen nicht zu entnehmen
-  (`ausschliessungsrecht` antwortet offen). Für den Bildnisschutz (§ 78) sagt es RS0077954, für §§ 79 und 80 setzt § 84 die Ansprüche voraus.
+  (`ausschliessungsrecht` antwortet offen, Lesart; RS0126873 behandelt § 77 als Persönlichkeitsrecht). Für den Bildnisschutz (§ 78) sagt es RS0077954, für §§ 79 und 80 setzt § 84 die Ansprüche voraus.
 
 **Annahmen:** Ob eine Verletzung vorliegt, ob sie droht, ob die Wiederholungsgefahr weggefallen ist, ob ein Haftungsausschluss nach Art 4 bis 6 der Verordnung (EU)
 2022/2065 vorliegt, ob die Abmahnung die Verletzung offenkundig macht, ob ein milderes Mittel bleibt und ob eine Änderung unbefugt war, sind Wertungen.
@@ -99,6 +109,8 @@ open AustrianLawLean.MarkSchG.Ansprueche (Anspruchsfolge folgtWenn ausgeschlosse
 inductive Recht where
   /-- Ein ausschließliches Verwertungsrecht (§§ 14 bis 18a, 68, 72, 74, 76, 76a, 76d, 76f). -/
   | verwertung
+  /-- Urheberschaft, Urheberbezeichnung und Werkschutz (§§ 19 bis 21, entsprechend bei ausübenden Künstlern). -/
+  | urheberpersoenlichkeit
   /-- Das Recht des Lichtbildherstellers auf seine Bezeichnung (RS0077161). -/
   | herstellerbezeichnung
   /-- Bildnisschutz (§ 78). -/
@@ -115,7 +127,7 @@ inductive Recht where
 
 /-- Gehört das Recht zu denen, auf die §§ 81 und 82 (bei §§ 79 und 80 mit § 84) Ansprüche gründen? Brief: offen. -/
 def ausschliessungsrecht : Recht → Wertung
-  | .verwertung | .herstellerbezeichnung | .bildnis | .nachrichten | .titel => ja
+  | .verwertung | .urheberpersoenlichkeit | .herstellerbezeichnung | .bildnis | .nachrichten | .titel => ja
   | .brief => offen
   | .nurVerguetung => nein
 
@@ -134,13 +146,13 @@ inductive Beklagter where
   | unternehmensinhaber (imBetriebDurchHilfsperson : Wertung)
   /-- Wer den Täter bewusst fördert (Gehilfe) oder anstiftet (RS0077265, RS0031329). -/
   | gehilfe (foerdertBewusst : Wertung)
-  /-- Ein Vermittler, dessen Dienste der Verletzer benutzt (Abs 1a). -/
-  | vermittler (diensteBenutzt haftungsausschluss abgemahnt : Wertung)
+  /-- Ein Vermittler, dessen Dienste der Verletzer benutzt (Abs 1a), auch bei Verletzungen im Betrieb eines Unternehmens. -/
+  | vermittler (diensteBenutzt haftungsausschluss abgemahnt sperreUnverhaeltnismaessig : Wertung)
   deriving DecidableEq, Repr
 
 /-- § 81 Abs 1 Satz 2 und Abs 1a: Richtet sich der Anspruch gegen diese Person? `anspruch`: Ergebnis von `unterlassung` gegen den Verletzer. Der Vermittler mit einem
-    Haftungsausschluss nach Art 4 bis 6 der Verordnung (EU) 2022/2065 kann erst nach Abmahnung geklagt werden; ohne Ausschluss braucht es keine. Vor dem 17. Februar
-    2024 antwortet der Vermittlerfall offen.
+    Haftungsausschluss nach Art 4 bis 6 der Verordnung (EU) 2022/2065 (vor dem 17. Februar 2024: §§ 13 bis 17 ECG) kann erst nach Abmahnung geklagt werden; ohne
+    Ausschluss braucht es keine. Bei unverhältnismäßiger Sperre schließt die Abwägung nach 4Ob121/17y den Anspruch aus. Vor dem 22. Juni 2006 ist der Vermittlerfall offen.
     @key 10001848/p81/abs1/satz2
     @key 10001848/p81/abs1a/satz1
     @key 10001848/p81/abs1a/satz2 -/
@@ -154,10 +166,15 @@ def klageGegen (anspruch : Anspruchsfolge) (klage : Datum) : Beklagter → Anspr
     match anspruch with
     | .besteht => folgtWenn b
     | a => a
-  | .vermittler dienste ausschluss abgemahnt =>
-    if Datum.lt klage ⟨2024, 2, 17⟩ then .offen else
+  | .vermittler dienste ausschluss abgemahnt unverhaeltnismaessig =>
     match anspruch with
-    | .besteht => folgtWenn (und dienste (oder (nicht ausschluss) abgemahnt))
+    | .besteht =>
+      if Datum.lt klage ⟨2006, 6, 22⟩ then .offen else
+      match und dienste (oder (nicht ausschluss) abgemahnt), unverhaeltnismaessig with
+      | .nein, _ => .nichtAusDieser
+      | _, .ja => .ausgeschlossen
+      | .ja, .nein => .besteht
+      | _, _ => .offen
     | a => a
 
 /-- § 82 Abs 1: Kann Beseitigung des gesetzwidrigen Zustands verlangt werden? Verlangt ein Ausschließungsrecht, das noch läuft, und einen noch bestehenden Zustand.
@@ -198,27 +215,32 @@ def vernichtung (anspruch : Anspruchsfolge) (s : Eingriffssache) (milderesMittel
 def teileImUrteil (teileUnverletzend : Wertung) (urteilVernichtungOderUnbrauchbarmachung : Bool) : Anspruchsfolge :=
   AustrianLawLean.MarkSchG.Ansprueche.teileImUrteilBezeichnen teileUnverletzend urteilVernichtungOderUnbrauchbarmachung
 
-/-- § 82 Abs 3 Satz 2: Diese Teile sind bei der Vollstreckung auszunehmen, soweit möglich und die Kosten im Voraus bezahlt sind.
+/-- § 82 Abs 3 Satz 2: Bei der Vollstreckung eines Vernichtungsurteils sind diese Teile auszunehmen, soweit möglich und die Kosten im Voraus bezahlt sind.
     @key 10001848/p82/abs3/satz2 -/
-def teileAusnehmen (teileUnverletzend trennungMoeglich : Wertung) (kostenImVorausBezahlt : Bool) : Anspruchsfolge :=
-  AustrianLawLean.MarkSchG.Ansprueche.teileAusnehmen teileUnverletzend trennungMoeglich kostenImVorausBezahlt
+def teileAusnehmen (urteilVernichtungOderUnbrauchbarmachung : Bool) (teileUnverletzend trennungMoeglich : Wertung) (kostenImVorausBezahlt : Bool) : Anspruchsfolge :=
+  if !urteilVernichtungOderUnbrauchbarmachung then .nichtAusDieser
+  else AustrianLawLean.MarkSchG.Ansprueche.teileAusnehmen teileUnverletzend trennungMoeglich kostenImVorausBezahlt
 
 /-- § 82 Abs 3 Satz 3: Vernichtung statt einer unverhältnismäßig teuren Unbrauchbarmachung, wenn der Verpflichtete nicht im Voraus zahlt.
     @key 10001848/p82/abs3/satz3 -/
-def vernichtungStattUnbrauchbarmachung (unverhaeltnismaessigTeuer : Wertung) (kostenImVorausBezahlt : Bool) : Anspruchsfolge :=
-  AustrianLawLean.MarkSchG.Ansprueche.vernichtungStattUnbrauchbarmachung unverhaeltnismaessigTeuer kostenImVorausBezahlt
+def vernichtungStattUnbrauchbarmachung (unbrauchbarmachungAngeordnet : Bool) (unverhaeltnismaessigTeuer : Wertung) (kostenImVorausBezahlt : Bool) : Anspruchsfolge :=
+  if !unbrauchbarmachungAngeordnet then .nichtAusDieser
+  else AustrianLawLean.MarkSchG.Ansprueche.vernichtungStattUnbrauchbarmachung unverhaeltnismaessigTeuer kostenImVorausBezahlt
 
 /-- § 82 Abs 5: Überlassung gegen eine angemessene, die Herstellungskosten nicht übersteigende Entschädigung (Cent) statt der Vernichtung.
     @key 10001848/p82/abs5 -/
 def ueberlassung (vernichtungsanspruch : Anspruchsfolge) (betrag herstellungskosten : Nat) (angemessen : Wertung) : Anspruchsfolge :=
   AustrianLawLean.MarkSchG.Ansprueche.ueberlassungVerlangbar vernichtungsanspruch betrag herstellungskosten angemessen
 
-/-- § 82 Abs 6: Der Anspruch richtet sich gegen den Eigentümer der Gegenstände (gegen einen Vermittler mit § 81 Abs 1a, siehe `klageGegen`), und nur während der Dauer des
-    verletzten Rechts, solange die Gegenstände vorhanden sind. Wer nur den Auftrag gegeben hat, ist nicht Beklagter (RS0077282).
+/-- § 82 Abs 6: Der Beseitigungsanspruch (`anspruch`: Ergebnis von `beseitigung`) richtet sich gegen den Eigentümer der Gegenstände (gegen einen Vermittler mit § 81 Abs 1a,
+    siehe `klageGegen`), und nur während der Dauer des verletzten Rechts, solange die Gegenstände vorhanden sind. Wer nur den Auftrag gegeben hat, ist nicht Beklagter
+    (RS0077282).
     @key 10001848/p82/abs6/satz1
     @key 10001848/p82/abs6/satz2 -/
-def beseitigungGegenEigentuemer (eigentuemer rechtBesteht gegenstaendeVorhanden : Wertung) : Anspruchsfolge :=
-  folgtWenn (und eigentuemer (und rechtBesteht gegenstaendeVorhanden))
+def beseitigungGegenEigentuemer (anspruch : Anspruchsfolge) (eigentuemer rechtBesteht gegenstaendeVorhanden : Wertung) : Anspruchsfolge :=
+  match anspruch with
+  | .besteht => folgtWenn (und eigentuemer (und rechtBesteht gegenstaendeVorhanden))
+  | a => a
 
 /-- Welches Werk der bildenden Künste geändert wurde. -/
 inductive Kunstwerk where
@@ -285,26 +307,31 @@ inductive Fall84 where
   | titel
   deriving DecidableEq, Repr
 
-/-- § 84 Abs 1 und 2: Wer kann bei §§ 79 und 80 Unterlassung und Beseitigung verlangen? Wer in der Liste eines Falls nicht steht, ist über § 84 nicht berechtigt.
+/-- § 84 Abs 1 und 2: Wer ist bei §§ 79 und 80 zur Klage berechtigt? `ja` sagt nur, dass diese Person klagen darf; ob ein Verstoß vorliegt, ist nicht gesagt. Wer in der
+    Liste eines Falls nicht steht, ist über § 84 nicht berechtigt.
     @key 10001848/p84/abs1
     @key 10001848/p84/abs2/satz1
     @key 10001848/p84/abs2/satz2 -/
-def klageberechtigt84 : Fall84 → Klaeger84 → Anspruchsfolge
-  | .nachrichten, .nachrichtensammler => .besteht
-  | .nachrichten, .mitbewerber w => folgtWenn w
-  | .nachrichten, .vereinigung i => folgtWenn i
-  | .nachrichten, _ => .nichtAusDieser
-  | .titel, .vereinigung i => folgtWenn i
-  | .titel, .verwerterDesWerkes b i => folgtWenn (und b i)
-  | .titel, .urheber g => folgtWenn g
-  | .titel, _ => .nichtAusDieser
+def klageberechtigt84 : Fall84 → Klaeger84 → Wertung
+  | .nachrichten, .nachrichtensammler => ja
+  | .nachrichten, .mitbewerber w => w
+  | .nachrichten, .vereinigung i => i
+  | .nachrichten, _ => nein
+  | .titel, .vereinigung i => i
+  | .titel, .verwerterDesWerkes b i => und b i
+  | .titel, .urheber g => g
+  | .titel, _ => nein
 
-/-- § 84 Abs 3: Unterliegt ein Eingriffsgegenstand bei §§ 79, 80 dem Beseitigungsanspruch? Nur, wenn er zur widerrechtlichen Verbreitung bestimmt ist.
+/-- § 84 Abs 3: Unterliegt ein Eingriffsgegenstand bei §§ 79, 80 dem Beseitigungsanspruch (`anspruch`: Ergebnis von `beseitigung`)? Nur, wenn er zur widerrechtlichen
+    Verbreitung bestimmt ist.
     @key 10001848/p84/abs3/satz1 -/
-def gegenstandBeseitigbar84 (zurWiderrechtlichenVerbreitungBestimmt : Wertung) : Anspruchsfolge :=
-  match zurWiderrechtlichenVerbreitungBestimmt with
-  | .nein => .ausgeschlossen
-  | w => folgtWenn w
+def gegenstandBeseitigbar84 (anspruch : Anspruchsfolge) (zurWiderrechtlichenVerbreitungBestimmt : Wertung) : Anspruchsfolge :=
+  match anspruch, zurWiderrechtlichenVerbreitungBestimmt with
+  | .besteht, .ja => .besteht
+  | .besteht, .nein => .ausgeschlossen
+  | .besteht, .offen => .offen
+  | .offen, .nein => .ausgeschlossen
+  | a, _ => a
 
 /-- § 84 Abs 3 Satz 2: Überlassung nach § 82 Abs 5 gibt es in den Fällen der §§ 79 und 80 nicht.
     @key 10001848/p84/abs3/satz2 -/
@@ -321,7 +348,8 @@ theorem unterlassung_beispiele :
     unterlassung .verwertung nein ja nein ja nein = .nichtAusDieser ∧ unterlassung .bildnis ja ja nein nein nein = .besteht ∧
     unterlassung .brief ja ja nein nein nein = .offen ∧ unterlassung .nurVerguetung ja ja nein ja nein = .nichtAusDieser ∧
     unterlassung .titel ja ja nein nein nein = .besteht ∧ unterlassung .nachrichten ja ja nein nein nein = .besteht ∧
-    unterlassung .herstellerbezeichnung ja ja nein nein nein = .besteht ∧ unterlassung .verwertung offen ja nein nein nein = .offen ∧
+    unterlassung .herstellerbezeichnung ja ja nein nein nein = .besteht ∧ unterlassung .urheberpersoenlichkeit ja ja nein nein nein = .besteht ∧
+    unterlassung .verwertung offen ja nein nein nein = .offen ∧
     unterlassung .verwertung ja ja offen nein nein = .offen ∧ unterlassung .verwertung ja ja nein nein ja = .nichtAusDieser ∧
     unterlassung .verwertung ja ja nein nein offen = .offen := by decide
 
@@ -331,10 +359,12 @@ theorem klageGegen_beispiele :
     klageGegen .nichtAusDieser ⟨2027, 1, 1⟩ (.gehilfe ja) = .nichtAusDieser ∧
     klageGegen .besteht ⟨2027, 1, 1⟩ (.unternehmensinhaber ja) = .besteht ∧ klageGegen .besteht ⟨2027, 1, 1⟩ (.unternehmensinhaber nein) = .nichtAusDieser ∧
     klageGegen .nichtAusDieser ⟨2027, 1, 1⟩ (.unternehmensinhaber ja) = .nichtAusDieser ∧
-    klageGegen .besteht ⟨2027, 1, 1⟩ (.vermittler ja nein nein) = .besteht ∧ klageGegen .besteht ⟨2027, 1, 1⟩ (.vermittler ja ja nein) = .nichtAusDieser ∧
-    klageGegen .besteht ⟨2027, 1, 1⟩ (.vermittler ja ja ja) = .besteht ∧ klageGegen .besteht ⟨2027, 1, 1⟩ (.vermittler nein nein ja) = .nichtAusDieser ∧
-    klageGegen .besteht ⟨2027, 1, 1⟩ (.vermittler ja offen nein) = .offen ∧ klageGegen .nichtAusDieser ⟨2027, 1, 1⟩ (.vermittler ja nein ja) = .nichtAusDieser ∧
-    klageGegen .besteht ⟨2024, 2, 16⟩ (.vermittler ja nein ja) = .offen ∧ klageGegen .besteht ⟨2024, 2, 17⟩ (.vermittler ja nein ja) = .besteht := by decide +kernel
+    klageGegen .besteht ⟨2027, 1, 1⟩ (.vermittler ja nein nein nein) = .besteht ∧ klageGegen .besteht ⟨2027, 1, 1⟩ (.vermittler ja ja nein nein) = .nichtAusDieser ∧
+    klageGegen .besteht ⟨2027, 1, 1⟩ (.vermittler ja ja ja nein) = .besteht ∧ klageGegen .besteht ⟨2027, 1, 1⟩ (.vermittler nein nein ja nein) = .nichtAusDieser ∧
+    klageGegen .besteht ⟨2027, 1, 1⟩ (.vermittler ja offen nein nein) = .offen ∧ klageGegen .nichtAusDieser ⟨2027, 1, 1⟩ (.vermittler ja nein ja nein) = .nichtAusDieser ∧
+    klageGegen .besteht ⟨2027, 1, 1⟩ (.vermittler ja nein ja ja) = .ausgeschlossen ∧ klageGegen .besteht ⟨2027, 1, 1⟩ (.vermittler ja nein ja offen) = .offen ∧
+    klageGegen .besteht ⟨2006, 6, 21⟩ (.vermittler ja nein ja nein) = .offen ∧ klageGegen .besteht ⟨2006, 6, 22⟩ (.vermittler ja nein ja nein) = .besteht ∧
+    klageGegen .nichtAusDieser ⟨2000, 1, 1⟩ (.vermittler ja nein ja nein) = .nichtAusDieser := by decide +kernel
 
 theorem beseitigung_beispiele :
     beseitigung .verwertung ja ja = .besteht ∧ beseitigung .verwertung nein ja = .nichtAusDieser ∧ beseitigung .verwertung ja nein = .nichtAusDieser ∧
@@ -347,11 +377,13 @@ theorem beseitigung_beispiele :
     vernichtung .offen (.mittel ja) nein false = .offen ∧ vernichtung .nichtAusDieser (.mittel ja) nein false = .nichtAusDieser := by decide
 
 theorem nebenansprueche_beispiele :
-    teileImUrteil ja true = .besteht ∧ teileImUrteil ja false = .nichtAusDieser ∧ teileAusnehmen ja ja true = .besteht ∧ teileAusnehmen ja ja false = .nichtAusDieser ∧
-    vernichtungStattUnbrauchbarmachung ja false = .besteht ∧ vernichtungStattUnbrauchbarmachung ja true = .nichtAusDieser ∧
+    teileImUrteil ja true = .besteht ∧ teileImUrteil ja false = .nichtAusDieser ∧ teileAusnehmen true ja ja true = .besteht ∧ teileAusnehmen true ja ja false = .nichtAusDieser ∧ teileAusnehmen false ja ja true = .nichtAusDieser ∧
+    vernichtungStattUnbrauchbarmachung true ja false = .besteht ∧ vernichtungStattUnbrauchbarmachung true ja true = .nichtAusDieser ∧
+    vernichtungStattUnbrauchbarmachung false ja false = .nichtAusDieser ∧
     ueberlassung .besteht 1000 1000 ja = .besteht ∧ ueberlassung .besteht 1001 1000 ja = .nichtAusDieser ∧ ueberlassung .nichtAusDieser 1 2 ja = .nichtAusDieser ∧
-    beseitigungGegenEigentuemer ja ja ja = .besteht ∧ beseitigungGegenEigentuemer nein ja ja = .nichtAusDieser ∧
-    beseitigungGegenEigentuemer ja nein ja = .nichtAusDieser ∧ beseitigungGegenEigentuemer ja ja nein = .nichtAusDieser := by decide
+    beseitigungGegenEigentuemer .besteht ja ja ja = .besteht ∧ beseitigungGegenEigentuemer .besteht nein ja ja = .nichtAusDieser ∧
+    beseitigungGegenEigentuemer .besteht ja nein ja = .nichtAusDieser ∧ beseitigungGegenEigentuemer .besteht ja ja nein = .nichtAusDieser ∧
+    beseitigungGegenEigentuemer .nichtAusDieser ja ja ja = .nichtAusDieser ∧ beseitigungGegenEigentuemer .offen ja ja ja = .offen := by decide
 
 theorem werkaenderung_beispiele :
     werkaenderung .urstueck .kennzeichnungOderBezeichnung ja nein ja nein = .besteht ∧
@@ -366,12 +398,14 @@ theorem werkaenderung_beispiele :
     werkaenderung .bauwerk .kennzeichnungOderBezeichnung nein ja nein ja = .nichtAusDieser ∧ werkaenderung .bauwerk .kennzeichnungOderBezeichnung ja ja nein nein = .nichtAusDieser := by decide
 
 theorem klageberechtigt84_beispiele :
-    klageberechtigt84 .nachrichten .nachrichtensammler = .besteht ∧ klageberechtigt84 .nachrichten (.mitbewerber ja) = .besteht ∧
-    klageberechtigt84 .nachrichten (.vereinigung ja) = .besteht ∧ klageberechtigt84 .nachrichten (.urheber ja) = .nichtAusDieser ∧
-    klageberechtigt84 .titel .nachrichtensammler = .nichtAusDieser ∧ klageberechtigt84 .titel (.vereinigung nein) = .nichtAusDieser ∧
-    klageberechtigt84 .titel (.verwerterDesWerkes ja ja) = .besteht ∧ klageberechtigt84 .titel (.verwerterDesWerkes ja nein) = .nichtAusDieser ∧
-    klageberechtigt84 .titel (.urheber ja) = .besteht ∧ klageberechtigt84 .titel (.mitbewerber ja) = .nichtAusDieser ∧
-    gegenstandBeseitigbar84 ja = .besteht ∧ gegenstandBeseitigbar84 nein = .ausgeschlossen ∧ gegenstandBeseitigbar84 offen = .offen ∧
+    klageberechtigt84 .nachrichten .nachrichtensammler = ja ∧ klageberechtigt84 .nachrichten (.mitbewerber ja) = ja ∧
+    klageberechtigt84 .nachrichten (.vereinigung ja) = ja ∧ klageberechtigt84 .nachrichten (.urheber ja) = nein ∧
+    klageberechtigt84 .titel .nachrichtensammler = nein ∧ klageberechtigt84 .titel (.vereinigung nein) = nein ∧
+    klageberechtigt84 .titel (.verwerterDesWerkes ja ja) = ja ∧ klageberechtigt84 .titel (.verwerterDesWerkes ja nein) = nein ∧
+    klageberechtigt84 .titel (.urheber ja) = ja ∧ klageberechtigt84 .titel (.mitbewerber ja) = nein ∧
+    gegenstandBeseitigbar84 .besteht ja = .besteht ∧ gegenstandBeseitigbar84 .besteht nein = .ausgeschlossen ∧ gegenstandBeseitigbar84 .besteht offen = .offen ∧
+    gegenstandBeseitigbar84 .offen nein = .ausgeschlossen ∧ gegenstandBeseitigbar84 .offen ja = .offen ∧
+    gegenstandBeseitigbar84 .nichtAusDieser ja = .nichtAusDieser ∧
     ueberlassung84 .titel .besteht = .ausgeschlossen ∧ ueberlassung84 .nachrichten .besteht = .ausgeschlossen ∧ ueberlassung84 .verwertung .besteht = .besteht := by decide
 
 end AustrianLawLean.UrhG.Unterlassung
