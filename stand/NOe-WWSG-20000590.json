@@ -1,0 +1,121 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000590",
+  "indizes": [
+    "66 Bodenreform"
+  ],
+  "normen": [
+    {
+      "kurz": "NOe WWSG",
+      "gesetzesnummer": "20000590",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40004343",
+      "hash": "sha256:97d64bf7b7f54d840b165bc84a91fd35d8f2a315e88da3ff30c9b3308fec0052",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeWWSG/Teilung.lean"
+      ]
+    },
+    {
+      "kurz": "NOe WWSG",
+      "gesetzesnummer": "20000590",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LNO40004349",
+      "hash": "sha256:4d3baff536f1533ed572040cdd9ea8e9e4258d5a4665974c1118ba1af60d4a84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeWWSG/Holzpreis.lean"
+      ]
+    },
+    {
+      "kurz": "NOe WWSG",
+      "gesetzesnummer": "20000590",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LNO40004359",
+      "hash": "sha256:1ee14ee23511f1f5086430eedf8eed19fa25adb1147c4d0e776a1cb5c2a2e2a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeWWSG/Ablosung.lean"
+      ]
+    },
+    {
+      "kurz": "NOe WWSG",
+      "gesetzesnummer": "20000590",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LNO40004362",
+      "hash": "sha256:9f574a082e6169f30d0843adbb936a91a04490127fe4d0333b18f3cbfcd5259e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeWWSG/Ablosung.lean"
+      ]
+    },
+    {
+      "kurz": "NOe WWSG",
+      "gesetzesnummer": "20000590",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LNO40004366",
+      "hash": "sha256:f90d9cf0cc931c68538fb01b0f72c53a5b54452865d19a47e659033440a56906",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeWWSG/Ablosung.lean"
+      ]
+    },
+    {
+      "kurz": "NOe WWSG",
+      "gesetzesnummer": "20000590",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LNO40004377",
+      "hash": "sha256:e69f4690cdf4efdaf22c998287467c793f3a1db4f9c4ad6b14a432630e5a0e54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeWWSG/Elementarholz.lean"
+      ]
+    },
+    {
+      "kurz": "NOe WWSG",
+      "gesetzesnummer": "20000590",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LNO40004378",
+      "hash": "sha256:3f4914447ae74df9a54cab152600e3c31d9911e26ffda87b8d2c354451793dba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeWWSG/Elementarholz.lean"
+      ]
+    },
+    {
+      "kurz": "NOe WWSG",
+      "gesetzesnummer": "20000590",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LNO40029798",
+      "hash": "sha256:bcad043f7eb1536c2c0fd74c1f71b342409a5647b066cccaa9ec1a061d45a08a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeWWSG/Strafe.lean"
+      ]
+    }
+  ]
+}

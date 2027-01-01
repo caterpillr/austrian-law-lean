@@ -1,0 +1,205 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001529",
+  "indizes": [
+    "3230 Fördertransparenz, Transparenzdatenbank"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld FTG",
+      "gesetzesnummer": "20001529",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40028261",
+      "hash": "sha256:75ae94580cee7e53be68e9377072d929313ae931a755af4e11efea2f41f26d7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld FTG",
+      "gesetzesnummer": "20001529",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40028262",
+      "hash": "sha256:334e70e8370ef60fdb99b2880a5fdf086dd9c5b1637faff0517d1656a870e6dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld FTG",
+      "gesetzesnummer": "20001529",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40028263",
+      "hash": "sha256:f6cb3ddbeb65e456f5ed57c3cbe399fa85383244ae819c92d78b2a52df62dac6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld FTG",
+      "gesetzesnummer": "20001529",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40028264",
+      "hash": "sha256:cee5e82ed82579159e4b2dd7e8c4ce9b8a2771961919665aa3e79bec9b722ea4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld FTG",
+      "gesetzesnummer": "20001529",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG40028265",
+      "hash": "sha256:cebe5b2ea11805b6392c27ac5343779f0ab29c5e02714e534599c92c11f41c7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld FTG",
+      "gesetzesnummer": "20001529",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG40028266",
+      "hash": "sha256:94c702a622f29f714c0ecf5df0b1b023c8a4716f5ce31181fb9484ffa45f6b8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld FTG",
+      "gesetzesnummer": "20001529",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG40028267",
+      "hash": "sha256:c29c85fb3e11ddc1d894fe17be7febe452d6eb333633b498d54892b36ac4d83c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld FTG",
+      "gesetzesnummer": "20001529",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG40028268",
+      "hash": "sha256:9795c04a51700a5ca2e8bba3183638acc11117176c08eeca14e6b684f6e4e632",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld FTG",
+      "gesetzesnummer": "20001529",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG40028269",
+      "hash": "sha256:01f23bba4aa75184b5dbae4f4e646bedf4ceaa0732b175d8e0f06d2675b9bc47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld FTG",
+      "gesetzesnummer": "20001529",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LBG40028270",
+      "hash": "sha256:251bf33eed99e3600d584c0856849efb324c6faaa72a3bc3dad0cbe97b4f6346",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld FTG",
+      "gesetzesnummer": "20001529",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LBG40028271",
+      "hash": "sha256:39c8a28434ca1b65eac1cfca2c032ed1431706cdfa75be50e7c06aa62db775af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld FTG",
+      "gesetzesnummer": "20001529",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LBG40028272",
+      "hash": "sha256:83f42d180afc572eb4d861930727fe4e33b529f43040027233a711f620671b04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld FTG",
+      "gesetzesnummer": "20001529",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LBG40028273",
+      "hash": "sha256:376230f12b2ff4d6dc70d7108a931505d8b0133202513a89be29967884583187",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld FTG",
+      "gesetzesnummer": "20001529",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LBG40028274",
+      "hash": "sha256:77fafc691dac516e81d8ee82a5c865d85ff489d9157884c3a20950ecc848c49d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldFTG/Fristen.lean"
+      ]
+    }
+  ]
+}

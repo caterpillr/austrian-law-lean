@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Niederösterreich, Bürgermeister: die Fortzahlung des Bezugs nach dem Ende der Funktion beantragen (die drei Monate nennt das Landesverwaltungsgericht, nicht das Gesetz) | 3 Monate | Ende der Funktion | nicht sicher, früher handeln | Der Anspruch verfällt nach dem Landesverwaltungsgericht | [§ 6 NÖ LBG 1997](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40000713/LNO40000713.html) · [Modell](AustrianLawLean/NOeLGBezG/Bezug.lean) |
