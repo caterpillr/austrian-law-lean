@@ -3559,6 +3559,7 @@ import AustrianLawLean.Fragen.ServitutenTirVlbg
 import AustrianLawLean.Fragen.Seuchen
 import AustrianLawLean.Fragen.SFBG
 import AustrianLawLean.Fragen.SicherAmArbeitsplatz
+import AustrianLawLean.Fragen.SlbgBauprodG
 import AustrianLawLean.Fragen.Sonderabgaben
 import AustrianLawLean.Fragen.SonntagsarbeitBranchen
 import AustrianLawLean.Fragen.SonntagsarbeitImAlltag
@@ -6635,6 +6636,8 @@ import AustrianLawLean.SKAG.Dienste
 import AustrianLawLean.SKAG.Gebuehren
 import AustrianLawLean.SKAG.Kostenbeitrag
 import AustrianLawLean.SKAG.Patient
+import AustrianLawLean.SlbgBauprodG.Strafen
+import AustrianLawLean.SlbgBauprodG.Zulassung
 import AustrianLawLean.SlbgBautenGrStBG.Befreiung
 import AustrianLawLean.SlbgBJG.Zulassung
 import AustrianLawLean.SlbgFiakerG.Unternehmen
