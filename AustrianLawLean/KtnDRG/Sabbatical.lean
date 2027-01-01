@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.DatumZurueck
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -13,7 +14,12 @@ Fassung: RIS, Gesetzesnummer 20000360, geltende Fassung am 1. Jänner 2027: § 8
 Fassung `LKT40018547` vom 1. Jänner 2024 bis 30. November 2025 nahm die Kinderzulage in Abs 1 nicht aus). Bis 31. Dezember 2023 stand in § 82 ‚entfällt‘ (`LKT40013470`): Für Anträge vor dem 1. Jänner 2024
 liefert das Modell `none`.
 
+Eine Übergangsbestimmung (Anlage 11, `LKT40021134`; seit 1. Jänner 2026) ändert § 82 für Beamte, die nach § 15b ausscheiden und vor dem
+31. März 1966 geboren sind.
+
 ## Quellen
+
+Übergangsbestimmung: „§ 82 des Kärntner Dienstrechtsgesetzes 1994 ist auf Beamte, die durch schriftliche Erklärung nach § 15b aus dem Dienststand ausscheiden und vor dem 31. März 1966 geboren sind, mit der Maßgabe anzuwenden, dass die Rahmenzeit ein Jahr und die Dienstfreistellung sechs Monate betragen.“
 
 § 82 Abs 1: „Der Beamte kann auf Antrag für einen Zeitraum von mindestens sechs und höchstens zwölf Monaten gegen anteilige Bezugskürzung innerhalb einer Rahmenzeit von zwei bis fünf vollen Jahren vom Dienst freigestellt werden, wenn“
 § 82 Abs 2: „Der Antrag ist spätestens drei Monate vor Beginn der beantragten Rahmenzeit zu stellen.“
@@ -25,8 +31,9 @@ liefert das Modell `none`.
 * **Drei Jahre Dienstverhältnis** (Abs 1 Z 2): der Text sagt nicht, ob am Tag des Antrags oder am Beginn der Rahmenzeit. Wo das
   einen Unterschied macht, ist die Antwort `offen`.
 * **Rückwärtsfrist** (Abs 2): Rechtzeitig ist, wer spätestens am Tag drei Monate vor dem Beginn beantragt
-  (`Grundlagen.DatumZurueck.monateZurueck`). Liegt der Antrag bis zu fünf Tage danach, bleibt die Antwort `offen`, weil der Text
-  zu Wochenenden und Feiertagen nichts anordnet; ebenso im ganzen Zielmonat, wenn die Rahmenzeit am Monatsletzten beginnt.
+  (`Grundlagen.DatumZurueck.monateZurueck`). Ist dieser Tag ein Wochenende oder Feiertag, ist die Antwort bis zum nächsten
+  Werktag `offen`, weil der Text dazu nichts anordnet; ebenso im übrigen Zielmonat, wenn die Rahmenzeit am Monatsletzten
+  beginnt. Danach `nein`.
 * **COVID-19:** Die Fristenhemmung vom Frühjahr 2020 betrifft § 82 nicht, er gilt erst wieder seit 2024.
 * **Dienstleistungszeit** vor der Freistellung (Abs 3) ist die Zeit ab dem Beginn der Rahmenzeit: Freistellungsbeginn frühestens
   ein bzw. zwei Jahre danach.
@@ -74,16 +81,19 @@ structure Antrag where
   interessenFrei : Wertung
   /-- Eine Vertretung wird voraussichtlich wahrgenommen werden können (Abs 2). -/
   vertretungGesichert : Wertung
+  geburt : Datum
+  /-- Scheidet durch schriftliche Erklärung nach § 15b (Korridorpension) aus dem Dienststand aus. -/
+  korridorpension : Bool
 
 /-- Der Tag, ab dem § 82 in der heutigen Fassung wieder gilt (`LKT40018560`). -/
 def geltungsbeginn : Datum := ⟨2024, 1, 1⟩
 
-/-- § 82 Abs 2 erster Satz: ob der Antrag spätestens drei Monate vor Beginn der Rahmenzeit gestellt ist. Siehe die
-Lesart im Kopf. @key 20000360/p82/abs2 -/
-def antragRechtzeitig (antragstag rahmenbeginn : Datum) : Wertung :=
-  let letzter := DatumZurueck.monateZurueck rahmenbeginn 3
+/-- § 82 Abs 2 erster Satz: ob der Antrag spätestens `monate` Monate (drei, nach der Übergangsbestimmung einer) vor Beginn
+der Rahmenzeit gestellt ist. Siehe die Lesart im Kopf. @key 20000360/p82/abs2 -/
+def antragRechtzeitig (monate : Nat) (antragstag rahmenbeginn : Datum) : Wertung :=
+  let letzter := DatumZurueck.monateZurueck rahmenbeginn monate
   if Datum.le antragstag letzter then .ja
-  else if Datum.le antragstag (Datum.plusTage letzter 5) then .offen
+  else if Datum.le antragstag (Fristende.fristendeAvg33 letzter) then .offen
   else if rahmenbeginn.tag = Datum.tageImMonat rahmenbeginn.jahr rahmenbeginn.monat ∧ antragstag.jahr = letzter.jahr
       ∧ antragstag.monat = letzter.monat then .offen
   else .nein
@@ -98,6 +108,13 @@ def dreiJahre (a : Antrag) : Wertung :=
 /-- § 82 Abs 3 erster Satz: die Dienstleistungszeit in Jahren vor der Freistellung. -/
 def wartezeitJahre (rahmenJahre : Nat) : Nat := if rahmenJahre ≤ 3 then 1 else 2
 
+/-- Die Übergangsbestimmung zur Korridorpension (Anhang, zu § 82): Beamte, die nach § 15b ausscheiden und vor dem
+31. März 1966 geboren sind. -/
+def uebergangKorridor (a : Antrag) : Bool := a.korridorpension && Datum.lt a.geburt ⟨1966, 3, 31⟩
+
+/-- Der Tag, an dem die Übergangsbestimmung in Kraft tritt. -/
+def uebergangInkraft : Datum := ⟨2026, 1, 1⟩
+
 /-- § 82 Abs 1 und 3: Rahmenzeit von zwei bis fünf vollen Jahren, Freistellung von sechs bis zwölf Monaten, nicht vor der
 Wartezeit und innerhalb der Rahmenzeit. @key 20000360/p82/abs1
 @key 20000360/p82/abs3 -/
@@ -106,15 +123,28 @@ def zeitraumPasst (a : Antrag) : Bool :=
     && Datum.le (Datum.plusJahre a.rahmenbeginn (wartezeitJahre a.rahmenJahre)) a.freiBeginn
     && Datum.le (Datum.plusMonate a.freiBeginn a.freiMonate) (Datum.plusJahre a.rahmenbeginn a.rahmenJahre)
 
-/-- § 82 Abs 1 bis 3: ob die Voraussetzungen erfüllt sind. Ein `ja` gibt keinen Anspruch: Der Beamte ‚kann‘ freigestellt
-werden. Anträge vor dem 1. Jänner 2024: `none`. -/
+/-- Übergangsbestimmung zur Korridorpension: Rahmenzeit ein Jahr, Freistellung sechs Monate, Antritt erst nach sechs
+Monaten Dienstleistungszeit. -/
+def zeitraumPasstKorridor (a : Antrag) : Bool :=
+  decide (a.rahmenJahre = 1) && decide (a.freiMonate = 6) && Datum.le (Datum.plusMonate a.rahmenbeginn 6) a.freiBeginn
+    && Datum.le (Datum.plusMonate a.freiBeginn a.freiMonate) (Datum.plusJahre a.rahmenbeginn 1)
+
+/-- Monate der Antragsfrist: einer für die nach der Übergangsbestimmung vor dem 1. September 1965 Geborenen, sonst drei. -/
+def fristMonate (a : Antrag) : Nat := if uebergangKorridor a && Datum.lt a.geburt ⟨1965, 9, 1⟩ then 1 else 3
+
+/-- § 82 Abs 1 bis 3 samt Übergangsbestimmung: ob die Voraussetzungen erfüllt sind. Ein `ja` gibt keinen Anspruch: Der
+Beamte ‚kann‘ freigestellt werden. Anträge vor dem 1. Jänner 2024: `none`. Für den Personenkreis der Übergangsbestimmung
+gibt es vor ihrem Inkrafttreten (Anträge vor dem 1. Jänner 2026) `none`, weil der Text ihre Wirkung auf solche Anträge nicht
+nennt. -/
 def voraussetzungen (a : Antrag) : Option Wertung :=
   if Datum.lt a.antragstag geltungsbeginn then none
-  else some (Wertung.und (Wertung.ofBool (zeitraumPasst a))
-    (Wertung.und (antragRechtzeitig a.antragstag a.rahmenbeginn)
+  else if uebergangKorridor a && Datum.lt a.antragstag uebergangInkraft then none
+  else some (Wertung.und (Wertung.ofBool (if uebergangKorridor a then zeitraumPasstKorridor a else zeitraumPasst a))
+    (Wertung.und (antragRechtzeitig (fristMonate a) a.antragstag a.rahmenbeginn)
       (Wertung.und (dreiJahre a) (Wertung.und a.interessenFrei a.vertretungGesichert))))
 
-/-- § 82 Abs 6 Z 1 bis 6: Anlässe, mit denen das Sabbatical endet. -/
+/-- § 82 Abs 6 Z 1 bis 6: Anlässe, mit denen das Sabbatical endet. `gaenzlicheFreistellung` steht für gänzliche
+Dienstfreistellung oder Außerdienststellung (Z 2). -/
 inductive Anlass where
   | karenzurlaubOderKarenz
   | fruehkarenz
@@ -167,7 +197,15 @@ theorem bezugsanteil_hoechstens (r f : Nat) (q : Rat) (h : bezugsanteil r f = so
 Freistellung ab 1. Jänner 2029 für zwölf Monate. -/
 def musterAntrag : Antrag :=
   { antragstag := ⟨2026, 10, 1⟩, rahmenbeginn := ⟨2027, 1, 1⟩, dienstbeginn := ⟨2020, 1, 1⟩, rahmenJahre := 5,
-    freiBeginn := ⟨2029, 1, 1⟩, freiMonate := 12, interessenFrei := .ja, vertretungGesichert := .ja }
+    freiBeginn := ⟨2029, 1, 1⟩, freiMonate := 12, interessenFrei := .ja, vertretungGesichert := .ja, geburt := ⟨1980, 1, 1⟩,
+    korridorpension := false }
+
+/-- Muster: geboren 1. Mai 1965, Ausscheiden nach § 15b, Antrag 1. November 2026, Rahmenzeit ein Jahr ab 1. Februar 2027,
+Freistellung sechs Monate ab 1. August 2027. -/
+def musterKorridor : Antrag :=
+  { musterAntrag with
+    antragstag := ⟨2026, 11, 1⟩, rahmenbeginn := ⟨2027, 2, 1⟩, rahmenJahre := 1, freiBeginn := ⟨2027, 8, 1⟩,
+    freiMonate := 6, geburt := ⟨1965, 5, 1⟩, korridorpension := true }
 
 example : voraussetzungen musterAntrag = some .ja := by decide +kernel
 example : voraussetzungen { musterAntrag with freiBeginn := ⟨2028, 12, 31⟩ } = some .nein := by decide +kernel
@@ -180,13 +218,22 @@ example : voraussetzungen { musterAntrag with interessenFrei := .offen } = some 
 example : voraussetzungen { musterAntrag with vertretungGesichert := .nein } = some .nein := by decide +kernel
 example : voraussetzungen { musterAntrag with antragstag := ⟨2023, 12, 31⟩ } = none := by decide +kernel
 
-example : antragRechtzeitig ⟨2026, 10, 1⟩ ⟨2027, 1, 1⟩ = .ja := by decide +kernel
-example : antragRechtzeitig ⟨2026, 10, 2⟩ ⟨2027, 1, 1⟩ = .offen := by decide +kernel
-example : antragRechtzeitig ⟨2026, 10, 6⟩ ⟨2027, 1, 1⟩ = .offen := by decide +kernel
+example : voraussetzungen musterKorridor = some .ja := by decide +kernel
+example : voraussetzungen { musterKorridor with freiBeginn := ⟨2027, 7, 31⟩ } = some .nein := by decide +kernel
+example : voraussetzungen { musterKorridor with rahmenJahre := 5 } = some .nein := by decide +kernel
+example : voraussetzungen { musterKorridor with antragstag := ⟨2027, 1, 1⟩ } = some .ja := by decide +kernel
+example : voraussetzungen { musterKorridor with antragstag := ⟨2027, 1, 5⟩ } = some .nein := by decide +kernel
+example : voraussetzungen { musterKorridor with geburt := ⟨1965, 9, 1⟩ } = some .ja := by decide +kernel
+example : voraussetzungen { musterKorridor with geburt := ⟨1966, 3, 31⟩ } = some .nein := by decide +kernel
+example : voraussetzungen { musterKorridor with antragstag := ⟨2025, 11, 1⟩ } = none := by decide +kernel
+
+example : antragRechtzeitig 3 ⟨2026, 10, 1⟩ ⟨2027, 1, 1⟩ = .ja := by decide +kernel
+example : antragRechtzeitig 3 ⟨2026, 10, 2⟩ ⟨2027, 1, 1⟩ = .nein := by decide +kernel
+example : antragRechtzeitig 3 ⟨2026, 11, 28⟩ ⟨2027, 2, 28⟩ = .ja := by decide +kernel
+example : antragRechtzeitig 3 ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = .offen := by decide +kernel
+example : antragRechtzeitig 3 ⟨2026, 12, 1⟩ ⟨2027, 2, 28⟩ = .nein := by decide +kernel
+example : antragRechtzeitig 1 ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = .ja := by decide +kernel
 example : endet ⟨2023, 12, 31⟩ .suspendierung .ja = none := by decide +kernel
-example : antragRechtzeitig ⟨2026, 10, 7⟩ ⟨2027, 1, 1⟩ = .nein := by decide +kernel
-example : antragRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = .offen := by decide +kernel
-example : antragRechtzeitig ⟨2026, 11, 28⟩ ⟨2027, 2, 28⟩ = .ja := by decide +kernel
 
 example : dreiJahre { musterAntrag with dienstbeginn := ⟨2023, 10, 1⟩ } = .ja := by decide +kernel
 example : dreiJahre { musterAntrag with dienstbeginn := ⟨2023, 12, 1⟩ } = .offen := by decide +kernel

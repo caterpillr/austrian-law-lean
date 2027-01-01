@@ -124,7 +124,8 @@ def gesamtAusmass (jahr : Nat) (vollendet28 : Datum) (klasse grund : Bool) (mde 
 /-- § 71 Abs 1: bei herabgesetzter Wochendienstzeit, Dienstfreistellung, Außerdienststellung, Teilzeit nach
 Elternschutzrecht oder verlängertem Dienstplan ändert sich das Ausmaß (samt § 77) entsprechend dem über das ganze
 Kalenderjahr gemessenen durchschnittlichen Beschäftigungsausmaß `anteil` (1 = volle Wochendienstzeit; § 71 Abs 2).
-Keine Rundung angeordnet. Ein Anteil von null oder weniger: `none`.
+Eine Dienstfreistellung nach dem Landes-Personalvertretungsgesetz ändert nichts (Z 2 lit a): dann ist `anteil` 1. Keine
+Rundung angeordnet. Ein Anteil von null oder weniger: `none`.
 @key 20000360/p71/abs1
 @key 20000360/p71/abs2 -/
 def geaendert (ausmass : Nat) (anteil : Rat) : Option Rat :=
@@ -156,7 +157,7 @@ theorem zwoelftel_nie_weniger (a m h : Nat) (hz : zwoelftel a m = some h) : a * 
   · cases hz
   · cases hz; omega
 
-/-- Aus den Stunden nach § 77 wird nie mehr als 48, und das Gesamtausmaß bleibt bei höchstens 312 Stunden. -/
+/-- Die Erhöhung nach § 77 ist nie mehr als 48 Stunden. -/
 theorem zuschlag_hoechstens (g b : Bool) (m z : Nat) (h : zuschlag g m b = some z) : z ≤ 48 := by
   revert h
   unfold zuschlag
@@ -206,7 +207,7 @@ example : zuschlag true 101 false = none := by decide
 example : gesamtAusmass 2027 ⟨2040, 1, 1⟩ false true 55 false = some 264 := by decide +kernel
 example : geaendert 224 (1/2) = some 112 := by decide +kernel
 example : geaendert 224 0 = none := by decide +kernel
-example : klasse_immer_hoeher 2027 ⟨2050, 1, 1⟩ (by omega) = klasse_immer_hoeher 2027 ⟨2050, 1, 1⟩ (by omega) := rfl
+example : grundAusmass 2027 ⟨2050, 1, 1⟩ true = some 264 := klasse_immer_hoeher 2027 _ (by omega)
 example : zwoelftel 224 12 = some 224 := zwoelftel_voll 224
 
 end AustrianLawLean.KtnDRG.Urlaub

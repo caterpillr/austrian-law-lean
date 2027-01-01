@@ -49,7 +49,7 @@ auf das Alter von zwölf Jahren ohne Aussage).
 * § 80 Abs 4 (Anrechnung aus dem Vertragsdienstverhältnis): in `verbraucht` einzurechnen.
 * § 80 Abs 5 (Antritt von Urlaub ohne Festlegung): in `urlaubOhneFestlegung`.
 * Der Ausfall der Betreuungsperson nach § 23 Abs 2 Z 1 bis 4 K-MEKG 2002 (lit b) ist eine Wertung.
-* Die ‚notwendige‘ Pflege und der Nachweis sind Wertungen.
+* Die ‚notwendige‘ Pflege und die nachweisliche Verhinderung sind Wertungen (`notwendig`, `verhindert`).
 -/
 -- Modultabelle: § 80 K-DRG 1994: Pflegefreistellung | `anspruchStunden_hoechstens`
 
@@ -78,12 +78,12 @@ def naherAngehoeriger : Person → Bool
   | .ehegatte | .geradeLinie | .geschwister | .eigenesKind | .wahlOderPflegekind | .stiefkind | .partner => true
   | .kindDesPartners | .sonstige => false
 
-/-- § 80 Abs 1 lit a: wegen Pflege oder Unterstützung einer erkrankten oder verunglückten Person, wenn sie nahe angehörig
+/-- § 80 Abs 1 lit a (`verhindert`: nachweislich an der Dienstleistung verhindert, Einleitung des Abs 1): wegen Pflege oder Unterstützung einer erkrankten oder verunglückten Person, wenn sie nahe angehörig
 ist oder im gemeinsamen Haushalt lebt. Vor dem 28. Dezember 2022 `none`.
 @key 20000360/p80/abs1 -/
-def anspruchLitA (stichtag : Datum) (p : Person) (imHaushalt : Bool) (notwendig : Wertung) : Option Wertung :=
+def anspruchLitA (stichtag : Datum) (p : Person) (imHaushalt : Bool) (notwendig verhindert : Wertung) : Option Wertung :=
   if Datum.lt stichtag ⟨2022, 12, 28⟩ then none
-  else if naherAngehoeriger p || imHaushalt then some notwendig else some .nein
+  else if naherAngehoeriger p || imHaushalt then some (Wertung.und notwendig verhindert) else some .nein
 
 /-- Ein Kind im Sinn von § 80 Abs 1 lit b und c: eigenes, Wahl-, Pflege-, Stiefkind oder Kind des Partners. -/
 def istKind : Person → Bool
@@ -93,16 +93,18 @@ def istKind : Person → Bool
 /-- § 80 Abs 1 lit b: notwendige Betreuung eines Kindes, weil die ständig betreuende Person ausfällt
 (`ausfall`: Gründe des § 23 Abs 2 Z 1 bis 4 K-MEKG 2002).
 @key 20000360/p80/abs1/litb -/
-def anspruchLitB (stichtag : Datum) (p : Person) (ausfall : Wertung) : Option Wertung :=
+def anspruchLitB (stichtag : Datum) (p : Person) (ausfall verhindert : Wertung) : Option Wertung :=
   if Datum.lt stichtag ⟨2022, 12, 28⟩ then none
-  else if istKind p then some ausfall else some .nein
+  else if istKind p then some (Wertung.und ausfall verhindert) else some .nein
 
 /-- § 80 Abs 1 lit c: Begleitung des erkrankten Kindes bei einem stationären Aufenthalt in einer Heil- und Pflegeanstalt,
 sofern das Kind das zwölfte Lebensjahr noch nicht vollendet hat (am zwölften Geburtstag ist es vollendet).
 @key 20000360/p80/abs1/litc -/
-def anspruchLitC (stichtag geburt : Datum) (p : Person) (stationaer : Bool) : Option Bool :=
+def anspruchLitC (stichtag geburt : Datum) (p : Person) (erkrankt stationaer : Bool) (verhindert : Wertung) :
+    Option Wertung :=
   if Datum.lt stichtag ⟨2022, 12, 28⟩ then none
-  else some (istKind p && stationaer && Datum.lt stichtag (Datum.geburtstag geburt 12))
+  else some (Wertung.und (Wertung.ofBool (istKind p && erkrankt && stationaer && Datum.lt stichtag (Datum.geburtstag geburt 12)))
+    verhindert)
 
 /-- § 80 Abs 2a lit b: das Alter für die weitere Woche. Vor dem zwölften Geburtstag `ja`, ab dem dreizehnten `nein`,
 dazwischen `offen` (siehe Kopf).
@@ -172,17 +174,19 @@ theorem ohne_kind_nichts_weiter (w v : Rat) (hw : ¬ (w < 0 ∨ v < 0)) (h : ¬ 
 
 /-! ## Beispiele an den Grenzen -/
 
-example : anspruchLitA ⟨2027, 1, 4⟩ .geradeLinie false .ja = some .ja := by decide +kernel
-example : anspruchLitA ⟨2027, 1, 4⟩ .kindDesPartners false .ja = some .nein := by decide +kernel
-example : anspruchLitA ⟨2027, 1, 4⟩ .kindDesPartners true .ja = some .ja := by decide +kernel
-example : anspruchLitA ⟨2027, 1, 4⟩ .sonstige true .offen = some .offen := by decide +kernel
-example : anspruchLitA ⟨2022, 12, 27⟩ .geradeLinie false .ja = none := by decide +kernel
-example : anspruchLitA ⟨2022, 12, 28⟩ .geradeLinie false .ja = some .ja := by decide +kernel
-example : anspruchLitB ⟨2027, 1, 4⟩ .stiefkind .ja = some .ja := by decide +kernel
-example : anspruchLitB ⟨2027, 1, 4⟩ .geschwister .ja = some .nein := by decide +kernel
-example : anspruchLitC ⟨2027, 3, 9⟩ ⟨2015, 3, 10⟩ .eigenesKind true = some true := by decide +kernel
-example : anspruchLitC ⟨2027, 3, 10⟩ ⟨2015, 3, 10⟩ .eigenesKind true = some false := by decide +kernel
-example : anspruchLitC ⟨2027, 3, 9⟩ ⟨2015, 3, 10⟩ .eigenesKind false = some false := by decide +kernel
+example : anspruchLitA ⟨2027, 1, 4⟩ .geradeLinie false .ja .ja = some .ja := by decide +kernel
+example : anspruchLitA ⟨2027, 1, 4⟩ .kindDesPartners false .ja .ja = some .nein := by decide +kernel
+example : anspruchLitA ⟨2027, 1, 4⟩ .kindDesPartners true .ja .ja = some .ja := by decide +kernel
+example : anspruchLitA ⟨2027, 1, 4⟩ .sonstige true .offen .ja = some .offen := by decide +kernel
+example : anspruchLitA ⟨2022, 12, 27⟩ .geradeLinie false .ja .ja = none := by decide +kernel
+example : anspruchLitA ⟨2022, 12, 28⟩ .geradeLinie false .ja .ja = some .ja := by decide +kernel
+example : anspruchLitB ⟨2027, 1, 4⟩ .stiefkind .ja .ja = some .ja := by decide +kernel
+example : anspruchLitB ⟨2027, 1, 4⟩ .geschwister .ja .ja = some .nein := by decide +kernel
+example : anspruchLitC ⟨2027, 3, 9⟩ ⟨2015, 3, 10⟩ .eigenesKind true true .ja = some .ja := by decide +kernel
+example : anspruchLitC ⟨2027, 3, 10⟩ ⟨2015, 3, 10⟩ .eigenesKind true true .ja = some .nein := by decide +kernel
+example : anspruchLitC ⟨2027, 3, 9⟩ ⟨2015, 3, 10⟩ .eigenesKind true false .ja = some .nein := by decide +kernel
+example : anspruchLitC ⟨2027, 3, 9⟩ ⟨2015, 3, 10⟩ .eigenesKind false true .ja = some .nein := by decide +kernel
+example : anspruchLitC ⟨2027, 3, 9⟩ ⟨2015, 3, 10⟩ .eigenesKind true true .offen = some .offen := by decide +kernel
 example : alterFuerZweiteWoche ⟨2027, 3, 9⟩ ⟨2015, 3, 10⟩ = .ja := by decide +kernel
 example : alterFuerZweiteWoche ⟨2027, 3, 10⟩ ⟨2015, 3, 10⟩ = .offen := by decide +kernel
 example : alterFuerZweiteWoche ⟨2028, 3, 9⟩ ⟨2015, 3, 10⟩ = .offen := by decide +kernel

@@ -20,7 +20,7 @@ open AustrianLawLean.KtnDRG
 
 /-- **Frage:** Sie sind Beamtin des Landes Kärnten und vollenden am 1. Oktober 2027 das 28. Jahr Ihres Dienstalters. Haben Sie
     schon 2027 die 264 Stunden Urlaub?
-    **Antwort:** Nein. 2027 sind es 224 Stunden, außer Sie gehören zur Dienstklasse VIII oder IX der Allgemeinen Verwaltung; die
+    **Antwort:** Nein. 2027 sind es bei voller Dienstzeit und ohne Erhöhung für Behinderte 224 Stunden, außer Sie gehören zur Dienstklasse VIII oder IX der Allgemeinen Verwaltung; die
     264 Stunden gäbe es schon 2027, wenn die 28 Jahre spätestens am 30. September voll wären (§ 70 Abs 1 und 5 K-DRG 1994). -/
 theorem frage_hoeheres_ausmass :
     Urlaub.grundAusmass 2027 ⟨2027, 10, 1⟩ false = some 224 ∧ Urlaub.grundAusmass 2027 ⟨2027, 9, 30⟩ false = some 264 := by
@@ -30,7 +30,7 @@ theorem frage_hoeheres_ausmass :
     weg?
     **Antwort:** Das ist offen, solange nicht feststeht, ob Sie Ihr Vorgesetzter oder die Dienstbehörde rechtzeitig, klar und
     nachweislich zum Verbrauch angehalten hat. Ohne das verfällt er nicht; mit Krankheit oder dienstlichen Gründen, die den
-    Verbrauch bis Ende 2027 verhindert haben, erst mit Ende 2028 (§ 74 Abs 1 und 2 K-DRG 1994). -/
+    Verbrauch bis Ende 2027 verhindert haben, erst mit Ende 2028, und eine Elternkarenz schiebt den Termin hinaus (§ 74 Abs 1 und 2 K-DRG 1994). -/
 theorem frage_ktnlandesdiensturlaub_verfall :
     Verbrauch.verfallen 2026 .keine 0 .offen ⟨2028, 1, 1⟩ = some .offen ∧
     Verbrauch.verfallen 2026 .keine 0 .nein ⟨2028, 1, 1⟩ = some .nein ∧
@@ -68,14 +68,14 @@ theorem frage_zweite_pflegewoche :
     hat, also bis zum Tag vor dem zwölften Geburtstag. Andere Gründe, etwa die Pflege eines kranken Angehörigen, prüft diese
     Regel nicht (§ 80 Abs 1 K-DRG 1994). -/
 theorem frage_begleitung_spital :
-    Pflegefreistellung.anspruchLitC ⟨2027, 3, 10⟩ ⟨2015, 3, 10⟩ .eigenesKind true = some false ∧
-    Pflegefreistellung.anspruchLitC ⟨2027, 3, 9⟩ ⟨2015, 3, 10⟩ .eigenesKind true = some true := by
+    Pflegefreistellung.anspruchLitC ⟨2027, 3, 10⟩ ⟨2015, 3, 10⟩ .eigenesKind true true .ja = some .nein ∧
+    Pflegefreistellung.anspruchLitC ⟨2027, 3, 9⟩ ⟨2015, 3, 10⟩ .eigenesKind true true .ja = some .ja := by
   decide +kernel
 
 /-- **Frage:** Sie wollen als Kärntner Landesbeamtin ein Sabbatical mit fünfjähriger Rahmenzeit ab 1. Jänner 2027. Dürfen Sie
     die freie Zeit schon 2028 antreten?
     **Antwort:** Nein. Bei vier oder fünf Jahren Rahmenzeit geht das erst nach zwei Jahren Dienst, also ab 1. Jänner 2029
-    (§ 82 Abs 3 K-DRG 1994). -/
+    (§ 82 Abs 3 K-DRG 1994). Anderes gilt, wenn Sie mit Korridorpension ausscheiden und vor dem 31. März 1966 geboren sind. -/
 theorem frage_ktnlandesdiensturlaub_sabbatical :
     Sabbatical.voraussetzungen { Sabbatical.musterAntrag with freiBeginn := ⟨2028, 12, 31⟩ } = some .nein ∧
     Sabbatical.voraussetzungen Sabbatical.musterAntrag = some .ja := by
