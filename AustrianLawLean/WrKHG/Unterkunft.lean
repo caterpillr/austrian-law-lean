@@ -28,8 +28,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfrage am 29. Dezember 2026 beim RIS nach ‚Wiener Katastrophenhilfe- und Krisenmanagementgesetz‘ (Rechtssätze und
-Entscheidungstexte bei VwGH, Landesverwaltungsgerichten, Justiz) ohne Treffer. Das Modul stützt sich auf keine Entscheidung.
+Abfragen am 1. Jänner 2027 beim RIS nach der Norm ‚Wiener Katastrophenhilfe- und Krisenmanagementgesetz‘ bei VwGH, Landesverwaltungsgerichten, VfGH und Justiz: kein Treffer
+(bei VwGH, VfGH und Justiz nur in den Rechtssätzen gesucht). Das Modul stützt sich auf keine Entscheidung.
 
 ## Befunde
 
