@@ -472,6 +472,7 @@
 | [`Alltagsfristen/BSVG3.lean`](AustrianLawLean/Alltagsfristen/BSVG3.lean) | Übersichtsseite Fristen: Antrag und Verfall bei Leistungen der Bauernversicherung (§§ 51, 66 BSVG) | `bsvg3_antrag_frist`, `bsvg3_verfall_frist` |
 | [`Alltagsfristen/BSVG4.lean`](AustrianLawLean/Alltagsfristen/BSVG4.lean) | Übersichtsseite Fristen: Schwangerschaft bei der Bauernversicherung melden (§ 98 BSVG) | `bsvg4_schwangerschaft_frist` |
 | [`Alltagsfristen/BSVG5.lean`](AustrianLawLean/Alltagsfristen/BSVG5.lean) | Übersichtsseite Fristen: Nachkauf und Pensionsbeiträge der Bauern (§§ 106, 107 BSVG) | `bsvg5_fristen_pension` |
+| [`Alltagsfristen/BSVG6.lean`](AustrianLawLean/Alltagsfristen/BSVG6.lean) | Übersichtsseite Fristen: Weitergewährung befristeter BSVG-Pensionen (§§ 124b, 127 BSVG) | `bsvg6_fristen_weitergewaehrung` |
 | [`Alltagsfristen/DHG.lean`](AustrianLawLean/Alltagsfristen/DHG.lean) | Übersichtsseite Fristen: Ansprüche zwischen Dienstgeber und Dienstnehmer binnen sechs Monaten (§ 6 DHG) | `dhg_sechs_monate` |
 | [`Alltagsfristen/DPMG.lean`](AustrianLawLean/Alltagsfristen/DPMG.lean) | Übersichtsseite Fristen: fehlende Angaben nach der zweiten Mahnung nachreichen (§ 20 Abs 3 DPMG) | `dpmg_mahnung_frist` |
 | [`Alltagsfristen/DVG.lean`](AustrianLawLean/Alltagsfristen/DVG.lean) | Übersichtsseite Fristen: Vorstellung gegen ein Dienstrechtsmandat (§ 9 Abs 3 DVG) | `dvg_vorstellung_zwei_wochen` |
@@ -1733,9 +1734,14 @@
 | [`BSVG/KvZahnReha.lean`](AustrianLawLean/BSVG/KvZahnReha.lean) | §§ 95 bis 96b, 100 bis 101a BSVG, SVS-Satzung §§ 8, 10, OGH RS0085831, RS0119105 | `bsvg_spange`, `bsvg_reha_zuzahlung_2027` |
 | [`BSVG/Meldung.lean`](AustrianLawLean/BSVG/Meldung.lean) | §§ 16 bis 22 BSVG, VwGH 89/08/0206 | `anmeldung_ein_monat`, `pension_sieben_tage`, `saeumnis_hoechstbeitrag`, `bsvg_strafrahmen_440` |
 | [`BSVG/Pflicht.lean`](AustrianLawLean/BSVG/Pflicht.lean) | §§ 1a bis 2b BSVG, VwGH Ra 2026/08/0087, Ra 2022/08/0125, Ro 2022/08/0008 | `hobby_zaehlt`, `ausbildung_schliesst_aus`, `ehegatten_beide`, `einheitswert_grenzen`, `alter_fuenfzehn` |
+| [`BSVG/PvAlterspension.lean`](AustrianLawLean/BSVG/PvAlterspension.lean) | §§ 121, 125, 130 bis 135a BSVG, OGH RS0085850 | `bsvg_hinzurechnung_ohne_drei_jahre`, `bsvg_ausmass_grenzen` |
 | [`BSVG/PvBemessung.lean`](AustrianLawLean/BSVG/PvBemessung.lean) | §§ 113, 114, 116 bis 118, 118c BSVG, OGH RS0111597 | `bsvg_grundlage_klassen`, `bsvg_zwei_grundlagen` |
 | [`BSVG/PvErstattung.lean`](AustrianLawLean/BSVG/PvErstattung.lean) | § 118b BSVG | `nur_bsvg_erstattung`, `ohne_bsvg_keine` |
+| [`BSVG/PvErwerbsunfaehigkeit.lean`](AustrianLawLean/BSVG/PvErwerbsunfaehigkeit.lean) | §§ 122 bis 124b BSVG, OGH RS0086458, RS0085925 | `bsvg_kein_betriebsschutz_ab_50`, `bsvg_haertefall_ohne_arbeitslosigkeit` |
+| [`BSVG/PvHinterbliebene.lean`](AustrianLawLean/BSVG/PvHinterbliebene.lean) | §§ 126 bis 129, 137 BSVG, OGH RS0085188 | `bsvg_witwe_befristet`, `bsvg_waisen_kreis` |
+| [`BSVG/PvHinterbliebenenAusmass.lean`](AustrianLawLean/BSVG/PvHinterbliebenenAusmass.lean) | §§ 136, 138, 139a BSVG | `bsvg_waisen_40_60`, `bsvg_witwenpension_beispiele` |
 | [`BSVG/PvKinder.lean`](AustrianLawLean/BSVG/PvKinder.lean) | § 119 BSVG, OGH RS0111128 | `enkel_braucht_alle_drei`, `kind_ueber_27_nur_erwerbsunfaehig` |
+| [`BSVG/PvWanderversicherung.lean`](AustrianLawLean/BSVG/PvWanderversicherung.lean) | § 120 BSVG, OGH RS0085037 | `bsvg_mehrzahl_vor_letzter`, `bsvg_monate_werden_eigene` |
 | [`BSVG/PvWartezeit.lean`](AustrianLawLean/BSVG/PvWartezeit.lean) | §§ 102 bis 104, 110 bis 112 BSVG, OGH RS0084524 | `bsvg_schule_und_kind_offen`, `neutral_nach_uebergabe` |
 | [`BSVG/PvZeiten.lean`](AustrianLawLean/BSVG/PvZeiten.lean) | §§ 105 bis 109 BSVG, OGH RS0085959, RS0110716 | `bsvg_freiwillig_monat_des_stichtags_unwirksam`, `verfolgung_ohne_drei_jahre` |
 | [`BSVG/Ruhen.lean`](AustrianLawLean/BSVG/Ruhen.lean) | §§ 54 bis 60 BSVG (Ruhen bei Haft, Ausland und Präsenzdienst, Erwerbseinkommen, Zusammentreffen, Änderungen) | `bsvg_ruhen_haft_beispiele`, `bsvg_ausland_nur_unfallversicherung`, `bsvg_zusammentreffen_beispiele` |
