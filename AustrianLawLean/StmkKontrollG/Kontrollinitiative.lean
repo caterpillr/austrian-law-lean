@@ -12,16 +12,20 @@ Quelle: RIS, Steiermärkisches Kontrollinitiativegesetz (Gesetzesnummer 20000516
 Fassung: § 1 (`LST40008226`), § 2 (`LST40008227`), § 5 (`LST40008230`). Seit 9. Februar 2012 gilt § 1 in dieser Fassung, seit 29. März 1990 § 2 und § 5.
 
 Ergänzend gelesen: § 3 (`LST40008228`), § 4 (`LST40021352`, seit 1. September 2017).
+
 Zu § 1 Abs 3 gilt die Fassung bis 8. Februar 2012 (`LST40021584`) mit demselben Satz „mindestens 2 v.H.“ fort: die Schwelle
 gilt also seit 1990 unverändert (für Abs 3 im RIS nachgelesen, Abs 1 und 2 wurden 2012 geändert).
 
 **§ 1 Abs 3 und § 2 Abs 2:** Eine Kontrollinitiative liegt vor, wenn sie von „mindestens 2 v.H. der zum Landtag Wahlberechtigten“
 gestellt und unterzeichnet wird.
-**§ 3 Abs 1 und § 4 Abs 2:** Unterzeichnen darf nur, wer zum Landtag wahlberechtigt ist; Mehrfacheintragungen gelten als eine Eintragung.
+**§ 2 Abs 1 und 3:** Der Antrag enthält die Erklärung, das Kontrollobjekt, die Begründung und zwei Wahlberechtigte als Zustellungsbevollmächtigten
+und Stellvertreter; er ist an die Landesregierung zu richten.
+**§ 3 Abs 1 und 2:** Unterzeichnen darf nur, wer zum Landtag wahlberechtigt ist; dem Antrag sind Wahlrechtsbestätigungen anzuschließen.
+**§ 4 Abs 2:** Mehrfacheintragungen gelten als eine Eintragung.
 **§ 5 Abs 1:** Die Landesregierung entscheidet „binnen vier Wochen“ mit Bescheid, ob der Antrag den Voraussetzungen der §§ 1 bis 4 entspricht.
-**§ 5 Abs 4:** Fehlen aus formalen Gründen Unterstützungserklärungen, kann der Antrag „binnen sechs Wochen nochmals eingebracht“ werden.
+**§ 5 Abs 4:** Fehlen aus formalen Gründen nicht genügend Unterstützungserklärungen, können diese „binnen sechs Wochen nochmals eingebracht“ werden.
 
-Rechtsprechung: Keine. Die RIS-Abfrage nach „Kontrollinitiative“ (Vwgh, Lvwg, Vfgh, Justiz) ergab am 2. Jänner 2027 keinen Treffer.
+Rechtsprechung: Keine. Die RIS-Abfrage nach „Kontrollinitiative“ ergab am 2. Jänner 2027 keinen Treffer (Vwgh, Lvwg, Vfgh, Justiz; Justiz nur in den Rechtssätzen).
 
 ## Spannungen
 
@@ -31,13 +35,14 @@ Keine belegte Spannung.
 
 * Die Schwelle ist ohne Rundung erreicht, wenn die Zahl der gültigen Unterstützer mindestens ein Fünfzigstel der Wahlberechtigten beträgt.
   Bei 1 000 Wahlberechtigten genügen 20 Unterstützer, 19 reichen nicht.
-* Wer nur mit Formfehlern einbringt, hat nach § 5 Abs 4 eine zweite Frist. Ob die Frist mit dem Bescheid oder mit einem anderen Tag beginnt,
-  sagt der Text nicht; das Modell rechnet ab dem Tag, den der Aufrufer angibt.
+* Nach § 5 Abs 4 kann ein Antrag mit weiteren Unterstützungen nachgereicht werden, wenn ihm aus formalen Gründen zu wenige
+  Unterstützungserklärungen zugrunde liegen. Andere Mängel fallen nicht darunter. Wann die Frist beginnt, sagt der Text nicht.
 
 ## Annahmen
 
 * Die Zahl der Wahlberechtigten und die Zahl der gültigen Unterstützer (eine Person einmal, § 4 Abs 2; nur Wahlberechtigte, § 3 Abs 1)
   sind Eingaben. Das Modell prüft sie nicht nach.
+* Die Pflichtangaben des Antrags und die Listen (§ 2 Abs 1 und 3, § 3 Abs 2, § 4 Abs 1 und 3) sind Tatsachen, die der Aufrufer angibt.
 * Der Beginn der Entscheidungsfrist (§ 5 Abs 1) ist das Einlangen des Antrags. Der Text nennt keinen Anfang: Lesart.
 * Der Beginn der Nachreichungsfrist (§ 5 Abs 4) ist die Zustellung des Bescheids. Der Text nennt keinen Anfang: Lesart.
 * Ob ein Fristende auf einen freien Tag rückt, bleibt offen, solange nicht feststeht, ob § 33 Abs 2 AVG oder Art 5 EuFrÜb gilt
@@ -45,11 +50,8 @@ Keine belegte Spannung.
 
 ## Nicht modelliert
 
-* § 1 Abs 1 und 2 (Begriff der Kontrollinitiative, Kontrollobjekte nach Art 50 Abs 1 L-VG): Verfassungs- und Begriffsbestimmungen, keine Rechnung.
-* § 2 Abs 3 (Antrag an die Landesregierung), § 3 Abs 2 (Wahlrechtsbestätigung durch die Gemeinde, Glaubhaftmachung): Verfahrensregeln ohne Rechnung.
-* § 4 Abs 1, 3, 4 (Angaben auf den Listen, Nummerierung, Formulare): nur als Pflichtfeld `listen` in `AntragInhalt` erfasst; die einzelnen Angaben
-  prüft das Modell nicht.
-* § 5 Abs 2 und 3 (Verlautbarung, Übermittlung an den Landesrechnungshof „unverzüglich“): keine Zahl, kein Fristende.
+* § 3 Abs 2 Satz 2 bis 4 (Glaubhaftmachung der Identität, Anmerkung in der Wählerevidenz): Verfahrensregeln ohne Rechnung.
+* § 4 Abs 4 (Formulare): keine Voraussetzung des Antrags und keine Frist.
 * § 6 (Bericht, Geheimhaltung von Betriebsgeheimnissen, Ergebnis an den Landtag), § 7 (Abgabenfreiheit), § 8 (Kosten), § 8a (Bezeichnungen),
   § 9 und § 9a (Inkrafttreten und Novellen): kein Rechtsfolgenbezug, den dieses Modul braucht.
 
@@ -59,7 +61,7 @@ Inkrafttreten nach § 9: das Gesetz gilt seit 29. März 1990 (RIS). Die Schwelle
 
 -/
 
--- Modultabelle: §§ 1, 5 Steiermärkisches Kontrollinitiativegesetz: 2 v.H.-Schwelle, Antragsvoraussetzungen, Entscheidungsfrist | `erreicht_iff_fuenfzigstel`, `entspricht_verlangt_schwelle`
+-- Modultabelle: §§ 1 bis 5 Steiermärkisches Kontrollinitiativegesetz: 2 v.H.-Schwelle, Antragsvoraussetzungen, Entscheidungsfrist | `erreicht_iff_fuenfzigstel`, `entspricht_verlangt_schwelle`
 
 namespace AustrianLawLean.StmkKontrollG
 
@@ -68,7 +70,13 @@ open AustrianLawLean.Grundlagen
 /-- Ob die Zahl der gültigen Unterstützer mindestens 2 v.H. der zum Landtag Wahlberechtigten erreicht (§ 1 Abs 3, § 2 Abs 2).
     Kreuzmultiplikation statt Bruch: `2 · w ≤ 100 · s`, ohne Rundung, weil das Gesetz keine vorsieht.
     `wahlberechtigte` zählt alle zum Landtag Wahlberechtigten, `unterstuetzer` jede Person nur einmal (§ 4 Abs 2) und nur, wenn sie
-    wahlberechtigt ist (§ 3 Abs 1). @key 20000516/p1/abs3 -/
+    wahlberechtigt ist (§ 3 Abs 1).
+    @key 20000516/p1/abs3
+    @key 20000516/p2/abs2
+    @key 20000516/p3/abs1
+    @key 20000516/p4/abs2
+    @nicht-modelliert 20000516/p1/abs1: Begriff der Kontrollinitiative (Verfassungsbezug, Art 51 Abs 3 L-VG): keine Rechnung.
+    @nicht-modelliert 20000516/p1/abs2: Kontrollobjekte (Art 50 Abs 1 L-VG, LRH-VG): Zuordnung, keine Frist. -/
 def erreichtZweiProzent (wahlberechtigte unterstuetzer : Nat) : Bool :=
   decide (2 * wahlberechtigte ≤ 100 * unterstuetzer)
 
@@ -89,8 +97,14 @@ example : erreichtZweiProzent 1000 20 = true ∧ erreichtZweiProzent 1000 19 = f
     erreichtZweiProzent 1001 20 = false ∧ erreichtZweiProzent 1001 21 = true := by
   decide
 
-/-- Angaben nach § 2 Abs 1 lit a bis d und nach § 4 Abs 1 und 3 (Tatsachen, Pflichtfelder; kein Standardwert).
-    Lit d verlangt zwei Wahlberechtigte: den Zustellungsbevollmächtigten und seinen Stellvertreter. -/
+/-- Angaben nach § 2 Abs 1 und 3, § 3 Abs 2 und § 4 Abs 1 und 3 (Tatsachen, Pflichtfelder; kein Standardwert).
+    Lit d verlangt zwei Wahlberechtigte: den Zustellungsbevollmächtigten und seinen Stellvertreter.
+    @key 20000516/p2/abs1
+    @key 20000516/p2/abs3
+    @key 20000516/p3/abs2
+    @key 20000516/p4/abs1
+    @key 20000516/p4/abs3
+    @nicht-modelliert 20000516/p4/abs4: kostenlose Formulare der Landesregierung: keine Voraussetzung des Antrags, keine Frist. -/
 structure AntragInhalt where
   /-- § 2 Abs 1 lit a: die Erklärung, dass eine Gebarungskontrolle verlangt wird. -/
   erklaerung : Bool
@@ -102,40 +116,49 @@ structure AntragInhalt where
   zustellungsbevollmaechtigter : Bool
   /-- § 2 Abs 1 lit d: der Stellvertreter. -/
   stellvertreter : Bool
+  /-- § 2 Abs 3: der Antrag ist an die Landesregierung gerichtet. -/
+  adressiert : Bool
+  /-- § 3 Abs 2: die Wahlrechtsbestätigungen sind angeschlossen. -/
+  wahlrechtsbestaetigungen : Bool
   /-- § 4 Abs 1 und 3: Listen mit Unterschrift, Name, Geburtsdatum und Adresse, Erklärung und Kontrollobjekt auf jedem Blatt, Nummerierung. -/
   listen : Bool
 
-/-- Alle Angaben des Antrags liegen vor (§ 2 Abs 1, § 4 Abs 1 und 3). -/
+/-- Alle Angaben des Antrags liegen vor (§ 2 Abs 1 und 3, § 3 Abs 2, § 4 Abs 1 und 3). -/
 def inhaltVollstaendig (a : AntragInhalt) : Bool :=
-  a.erklaerung && a.kontrollobjekt && a.begruendung && a.zustellungsbevollmaechtigter && a.stellvertreter && a.listen
+  a.erklaerung && a.kontrollobjekt && a.begruendung && a.zustellungsbevollmaechtigter && a.stellvertreter
+    && a.adressiert && a.wahlrechtsbestaetigungen && a.listen
 
 /-- Entspricht der Antrag den Voraussetzungen der §§ 1 bis 4 (§ 5 Abs 1)? Das verlangt vollständige Angaben und genug Unterstützer.
     Ob jemand wahlberechtigt ist und ob eine Eintragung doppelt ist, geht in die Zahl `unterstuetzer` ein, nicht hierher. -/
 def entsprichtVoraussetzungen (a : AntragInhalt) (wahlberechtigte unterstuetzer : Nat) : Bool :=
   inhaltVollstaendig a && erreichtZweiProzent wahlberechtigte unterstuetzer
 
-/-- Ein Antrag, der die Schwelle erfüllt, braucht auch die Schwelle: `entsprichtVoraussetzungen` verlangt `erreichtZweiProzent`. -/
+/-- Entspricht der Antrag, ist die Schwelle des § 1 Abs 3 erreicht: `entsprichtVoraussetzungen` verlangt `erreichtZweiProzent`. -/
 theorem entspricht_verlangt_schwelle (a : AntragInhalt) (w s : Nat)
     (h : entsprichtVoraussetzungen a w s = true) : erreichtZweiProzent w s = true := by
   simp only [entsprichtVoraussetzungen, Bool.and_eq_true] at h
   exact h.2
 
-/-- Ohne Blattangaben und Listen (§ 4 Abs 3) entspricht der Antrag nie den Voraussetzungen: das Fehlen einer Pflichtangabe ist kein „nein“ der Schwelle, sondern ein Mangel. -/
+/-- Fehlt die Liste (§ 4 Abs 1 und 3), entspricht der Antrag nicht den Voraussetzungen, unabhängig von der Zahl der Unterstützer. -/
 theorem ohne_listen_kein_antrag (a : AntragInhalt) (w s : Nat) (h : a.listen = false) :
     entsprichtVoraussetzungen a w s = false := by
   simp [entsprichtVoraussetzungen, inhaltVollstaendig, h]
 
 /-- Beispiel: vollständige Angaben, 1 000 Wahlberechtigte, 20 Unterstützer: entspricht. Ohne Stellvertreter nicht. -/
-example : entsprichtVoraussetzungen ⟨true, true, true, true, true, true⟩ 1000 20 = true ∧
-    entsprichtVoraussetzungen ⟨true, true, true, true, false, true⟩ 1000 20 = false := by
+example : entsprichtVoraussetzungen ⟨true, true, true, true, true, true, true, true⟩ 1000 20 = true ∧
+    entsprichtVoraussetzungen ⟨true, true, true, true, false, true, true, true⟩ 1000 20 = false := by
   decide
 
 /-- Frist der Landesregierung, mit Bescheid zu entscheiden (§ 5 Abs 1: „binnen vier Wochen“): vier Wochen nach dem Einlangen des Antrags.
-    Der Text nennt den Anfang nicht (Lesart). Das Ende hängt an der offenen Frage, ob § 33 Abs 2 AVG oder Art 5 EuFrÜb gilt. @key 20000516/p5/abs1 -/
+    Der Text nennt den Anfang nicht (Lesart). Das Ende hängt an der offenen Frage, ob § 33 Abs 2 AVG oder Art 5 EuFrÜb gilt.
+    @key 20000516/p5/abs1
+    @nicht-modelliert 20000516/p5/abs2: Verlautbarung an der Amtstafel und in Presse und Rundfunk: keine Frist.
+    @nicht-modelliert 20000516/p5/abs3: Übermittlung an den Landesrechnungshof „unverzüglich“: keine Zahl, kein Fristende. -/
 def entscheidungsfrist (eingelangt : Datum) : Fristende.Ende :=
   Fristende.endeAvgOderArt5 (Datum.plusTage eingelangt 28)
 
-/-- Ob eine Frist von `beginn` bis `ende` den Zeitraum 22. März bis 30. April 2020 berührt (COVID-19-Gesetze): dann ist das Ende `offen`. -/
+/-- Ob eine Frist von `beginn` bis `ende` den Zeitraum 22. März bis 30. April 2020 berührt (COVID-19-Gesetze).
+    Dann ist das Ende `offen`. -/
 def beruehrtFruehjahr2020 (beginn ende : Datum) : Bool :=
   Datum.le beginn ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende
 
@@ -151,11 +174,11 @@ example : entscheidungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = .ja ∧
   decide
 
 /-- Frist für die ergänzte Einbringung (§ 5 Abs 4: „binnen sechs Wochen nochmals eingebracht“), sechs Wochen nach der Zustellung des Bescheids.
-    Der Text nennt den Anfang nicht (Lesart). @key 20000516/p5/abs4 -/
+    Voraussetzung ist, dass aus formalen Gründen nicht genügend Unterstützungserklärungen vorliegen (Satz 1). Der Text nennt den Anfang nicht (Lesart).
+    @key 20000516/p5/abs4 -/
 def nachreichungsfrist (bescheid : Datum) : Fristende.Ende :=
   Fristende.endeAvgOderArt5 (Datum.plusTage bescheid 42)
 
-/-- Ob die ergänzte Einbringung am Tag `tag` rechtzeitig ist (§ 5 Abs 4). -/
 def nachreichungRechtzeitig (bescheid tag : Datum) : Wertung.Wertung :=
   if Datum.lt bescheid ⟨2000, 1, 1⟩ || Datum.lt tag ⟨2000, 1, 1⟩ || beruehrtFruehjahr2020 bescheid (Datum.plusTage bescheid 42) then .offen
   else (nachreichungsfrist bescheid).rechtzeitig tag.toTag

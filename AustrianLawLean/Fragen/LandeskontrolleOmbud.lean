@@ -43,25 +43,25 @@ theorem frage_lkom_tir_altersgrenze : amtNachAltersgrenze ⟨1960, 3, 2⟩ ⟨20
 
 /-- **Frage:** In Tirol geht eine Sache nur Ihre Nachbarn an, hat aber ein öffentliches Interesse. Muss der Landesvolksanwalt sie prüfen?
     **Antwort:** Ja. Bei einem öffentlichen Interesse ist die Prüfung jedenfalls durchzuführen (§ 3 Abs 1). -/
-theorem frage_lkom_tir_oeffentlich : pruefungPflicht false true = .ja := by
+theorem frage_lkom_tir_oeffentlich : pruefungPflicht ⟨2026, 1, 1⟩ true false .ja = .ja := by
   decide
 
 /-- **Frage:** In Tirol sind Sie weder betroffen, noch besteht ein öffentliches Interesse. Muss der Landesvolksanwalt Ihre Beschwerde prüfen?
-    **Antwort:** Das ist offen. Dann steht die Prüfung in seinem Ermessen (§ 3 Abs 1); das Gesetz nennt dafür kein Kriterium. -/
-theorem frage_lkom_tir_ermessen : pruefungPflicht false false = .offen := by
+    **Antwort:** Nein. Er muss nicht prüfen; es steht in seinem Ermessen (§ 3 Abs 1). -/
+theorem frage_lkom_tir_ermessen : pruefungPflicht ⟨2026, 1, 1⟩ true false .nein = .nein := by
   decide
 
-/-- **Frage:** Der Landesvolksanwalt in Tirol empfiehlt einer Landesstelle am 2. März 2026, einen Missstand abzustellen. Bis wann muss die Stelle
-    reagieren?
-    **Antwort:** Ja, bis 2. Juni 2026: sie entspricht der Empfehlung oder begründet schriftlich, warum nicht (§ 3 Abs 3). Ob der Tag des
-    Zugangs gilt, sagt das Gesetz nicht; das ist eine Lesart. -/
+/-- **Frage:** Der Landesvolksanwalt in Tirol empfiehlt einer Landesstelle am 2. März 2026, einen Missstand abzustellen. Muss die Stelle
+    spätestens bis 2. Juni 2026 reagieren?
+    **Antwort:** Ja, spätestens bis 2. Juni 2026 muss sie der Empfehlung entsprechen oder schriftlich begründen, warum nicht (§ 3 Abs 3).
+    Ob der Tag des Zugangs gilt, sagt das Gesetz nicht; das ist eine Lesart. -/
 theorem frage_lkom_tir_empfehlung : empfehlungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = .ja := by
   decide
 
 /-- **Frage:** Sie sind Landesumweltanwalt im Burgenland und wurden am 15. Jänner 2026 bestellt. Sind Sie am 14. Jänner 2031 noch im Amt?
     **Antwort:** Ja. Die Bestellung gilt für fünf Jahre (Gesetz über die Burgenländische Landesumweltanwaltschaft, § 8 Abs 3). Das Gesetz
     sagt nicht, ob der Jahrestag selbst noch zählt; die Rechnung setzt voraus, dass der Tag vorher das Ende ist. -/
-theorem frage_lkom_bgld_amtszeit : imAmtszeit ⟨2026, 1, 15⟩ ⟨2031, 1, 14⟩ = true := by
+theorem frage_lkom_bgld_amtszeit : amtszeitWertung ⟨2026, 1, 15⟩ ⟨2031, 1, 14⟩ = .ja := by
   decide
 
 /-- **Frage:** Kann die Landesregierung im Burgenland den Landesumweltanwalt abberufen, wenn er seine Amtspflichten grob verletzt?
@@ -69,9 +69,9 @@ theorem frage_lkom_bgld_amtszeit : imAmtszeit ⟨2026, 1, 15⟩ ⟨2031, 1, 14�
 theorem frage_lkom_bgld_abberufung : abberufungMoeglich ⟨2026, 1, 1⟩ .nein .nein .ja = .ja := by
   decide
 
-/-- **Frage:** Der Landesumweltanwalt im Burgenland legt den Bericht für die Jahre 2026 und 2027 am Freitag, 29. Oktober 2027, vor. Ist das rechtzeitig?
-    **Antwort:** Ja. Für die Jahre 2026 und 2027 ist der Bericht bis spätestens 31. Oktober 2028 zu erstatten (§ 9 Abs 1). -/
-theorem frage_lkom_bgld_bericht : berichtRechtzeitig 2027 ⟨2027, 10, 29⟩ = .ja := by
+/-- **Frage:** Der Landesumweltanwalt im Burgenland legt den Bericht für die Jahre 2026 und 2027 am Freitag, 27. Oktober 2028, vor. Ist das rechtzeitig?
+    **Antwort:** Ja. Der Bericht ist bis spätestens 31. Oktober 2028 zu erstatten (§ 9 Abs 1); dass der Bericht alle zwei Jahre kommt, ist eine Lesart. -/
+theorem frage_lkom_bgld_bericht : berichtRechtzeitig 2027 ⟨2028, 10, 27⟩ = .ja := by
   decide
 
 end AustrianLawLean.Fragen.LandeskontrolleOmbud
