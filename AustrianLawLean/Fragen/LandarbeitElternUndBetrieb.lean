@@ -86,9 +86,9 @@ theorem frage_lag_schlechterer_kv :
 /-- **Frage:** Ich leiste als Zeitsoldat schon das zweite Jahr Dienst und meine Stelle auf dem Hof in Österreich besteht weiter. Zahlt der Betrieb ab dem 13. Monat noch in die Vorsorgekasse ein?
     **Antwort:** Nein. Beim Zeitsoldaten endet der Beitrag des Betriebs nach zwölf Monaten (§ 87 Abs 1 LAG). Im ersten Jahr zahlt der Betrieb. -/
 theorem frage_lag_zeitsoldat_beitrag :
-    (Mitarbeitervorsorge.lag_wehrdienstSchuldner (.praesenz 4) 13 true).arbeitgeber = .nein ∧
-    (Mitarbeitervorsorge.lag_wehrdienstSchuldner (.praesenz 4) 13 true).bund = .nein ∧
-    (Mitarbeitervorsorge.lag_wehrdienstSchuldner (.praesenz 4) 12 true).arbeitgeber = .ja := by
+    (Mitarbeitervorsorge.lag_wehrdienstSchuldner (.praesenz .zeitsoldat) 13 true).arbeitgeber = .nein ∧
+    (Mitarbeitervorsorge.lag_wehrdienstSchuldner (.praesenz .zeitsoldat) 13 true).bund = .nein ∧
+    (Mitarbeitervorsorge.lag_wehrdienstSchuldner (.praesenz .zeitsoldat) 12 true).arbeitgeber = .ja := by
   decide
 
 /-- **Frage:** Ich war im Vorjahr schon auf einem Hof in Österreich und fange nach acht Monaten wieder an. Gibt es den Beitrag zur Vorsorgekasse auch im ersten Monat?

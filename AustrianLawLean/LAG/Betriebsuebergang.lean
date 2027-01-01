@@ -123,31 +123,35 @@ theorem lag_ablehnung_grenzen :
 
 /-! ### § 82 Abs 7 bis 9: Widerspruch und Lösung -/
 
+/-- Ist `am` zwischen dem Fristbeginn `ab` und dem `letzter`en Tag? Vor dem Ereignis, ab dem die Frist läuft, ist das Ergebnis `offen`: Zu früheren Erklärungen sagt das Gesetz nichts. -/
+def abBis (ab letzter am : Datum) : Wertung :=
+  if Datum.lt am ab then .offen else Elternkarenz.bisZum letzter am
+
 /-- § 82 Abs 7: Widerspruch, wenn Bestandschutz oder Pensionszusagen nicht übernommen werden, innerhalb von sechs Wochen ab Ablehnung bzw. nach Ablauf
     der gesetzten Äußerungsfrist (`fristbeginn`). Das Arbeitsverhältnis bleibt dann bei der Veräußerin.
 
     @key p82/abs7/satz1, p82/abs7/satz2, p82/abs7/z1, p82/abs7/z2, p82/abs7/s1/satz1, p82/abs7/s1/satz2 -/
 def lag_widerspruchMoeglich (uebernimmtBestandschutz uebernimmtPension : Bool) (fristbeginn widerspruch : Datum) : Wertung :=
-  (Wertung.ofBool (!uebernimmtBestandschutz || !uebernimmtPension)).und (Elternkarenz.bisZum (fristbeginn.plusTage 42) widerspruch)
+  (Wertung.ofBool (!uebernimmtBestandschutz || !uebernimmtPension)).und (abBis fristbeginn (fristbeginn.plusTage 42) widerspruch)
 
 /-- § 82 Abs 8: Lösung unter Einhaltung der Kündigungsfristen bei wesentlicher Verschlechterung, innerhalb von sechs Wochen ab dem Erkennen. Die
     Ansprüche sind die bei Arbeitgeberkündigung.
 
     @key p82/abs8/satz1, p82/abs8/satz2 -/
 def lag_loesungsrecht (wesentlichVerschlechtert : Wertung) (erkannt erklaerung : Datum) : Wertung :=
-  wesentlichVerschlechtert.und (Elternkarenz.bisZum (erkannt.plusTage 42) erklaerung)
+  wesentlichVerschlechtert.und (abBis erkannt (erkannt.plusTage 42) erklaerung)
 
 /-- § 82 Abs 9 Satz 1 und 2: Feststellungsklage oder Verfahren nach § 54 ASGG innerhalb eines Monats ab Kenntnis der Änderungen.
 
     @key p82/abs9/satz1, p82/abs9/satz2 -/
 def lag_feststellungRechtzeitig (kenntnis eingebracht : Datum) : Wertung :=
-  Elternkarenz.bisZum (kenntnis.plusMonate 1) eingebracht
+  abBis kenntnis (kenntnis.plusMonate 1) eingebracht
 
 /-- § 82 Abs 9 Satz 3: Nach dem Urteil, das die wesentliche Verschlechterung feststellt, Lösung innerhalb von sechs Wochen ab Rechtskraft.
 
     @key p82/abs9/satz3 -/
 def lag_loesungNachUrteil (festgestellt : Bool) (rechtskraft erklaerung : Datum) : Wertung :=
-  (Wertung.ofBool festgestellt).und (Elternkarenz.bisZum (rechtskraft.plusTage 42) erklaerung)
+  (Wertung.ofBool festgestellt).und (abBis rechtskraft (rechtskraft.plusTage 42) erklaerung)
 
 /-- Abweichung: Widerspruch nach Ablehnung am 10. März 2027 ist nach LAG bis 21. April rechtzeitig, nach AVRAG nur bis 12. April. -/
 theorem lag_widerspruch_laenger :
@@ -164,6 +168,15 @@ theorem lag_loesung_grenzen :
     lag_feststellungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 4, 12⟩ = .ja ∧ lag_feststellungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 4, 13⟩ = .nein ∧
     lag_loesungNachUrteil true ⟨2027, 3, 10⟩ ⟨2027, 4, 21⟩ = .ja ∧ lag_loesungNachUrteil true ⟨2027, 3, 10⟩ ⟨2027, 4, 22⟩ = .nein ∧
     lag_loesungNachUrteil false ⟨2027, 3, 10⟩ ⟨2027, 3, 11⟩ = .nein := by
+  decide +kernel
+
+/-- Erklärung oder Klage am Tag vor dem Fristbeginn: `offen`; am Tag selbst rechtzeitig. -/
+theorem lag_vor_fristbeginn :
+    lag_widerspruchMoeglich false true ⟨2027, 3, 10⟩ ⟨2027, 3, 9⟩ = .offen ∧ lag_widerspruchMoeglich false true ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .ja ∧
+    lag_widerspruchMoeglich true true ⟨2027, 3, 10⟩ ⟨2027, 3, 9⟩ = .nein ∧
+    lag_loesungsrecht .ja ⟨2027, 3, 10⟩ ⟨2027, 3, 9⟩ = .offen ∧ lag_loesungsrecht .ja ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .ja ∧
+    lag_feststellungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 3, 9⟩ = .offen ∧ lag_feststellungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .ja ∧
+    lag_loesungNachUrteil true ⟨2027, 3, 10⟩ ⟨2027, 3, 9⟩ = .offen ∧ lag_loesungNachUrteil true ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .ja := by
   decide +kernel
 
 /-! ### § 83: Kollektivvertrag -/

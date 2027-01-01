@@ -31,11 +31,14 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-01",
       "dateien": [
+        "AustrianLawLean/BMSVG/BesondereBeitraege7.lean",
+        "AustrianLawLean/LAG/Mitarbeitervorsorge.lean",
         "AustrianLawLean/WG/Wehrpflicht.lean"
       ],
       "notiz": "Seit 1. 1. 2027 gilt NOR40282377 (vorher NOR40155280). Notiz davor: nur Abs 1 zitiert",
       "historisch": [
-        "NOR40155280"
+        "NOR40155280",
+        "NOR40065434"
       ]
     },
     {

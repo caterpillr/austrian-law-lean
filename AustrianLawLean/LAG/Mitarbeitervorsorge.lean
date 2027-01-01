@@ -22,13 +22,17 @@ Abgefragt wurde „LAG §86“ bis „LAG §97“ (Justiz, erste 10 Treffer): ke
 
 ## Vergleich mit dem BMSVG
 
-Beiträge (§ 86), Beiträge ohne Entgelt (§ 87), Auswahl und Wechsel der Kasse (§§ 89 bis 91), Anspruch, Tod, Fälligkeit und Aufschub (§§ 93, 94) entsprechen §§ 6, 7, 9 bis 16 BMSVG und werden mit deren Modulen gerechnet. Abweichend: § 87 Abs 1 und 2 verweist auf die heutige Zählung des § 19 Abs 1 WG 2001 (Zeitsoldat Z 4, Auslandseinsatz Z 8, Bund für Z 5, 7 und 8), § 7 Abs 1 BMSVG auf Z 5, 9 sowie 6, 8 und 9 (`lag_wehrdienst_zaehlung`); Pflegekarenz und Freistellung sind die nach §§ 62, 65 und 66 LAG. § 93 Abs 2 Z 1 nimmt die Teilzeit nach §§ 44, 45 und 51 LAG aus (dort `kuendigungDurchArbeitnehmerTeilzeitMSchGVKG`).
+Beiträge (§ 86), Beiträge ohne Entgelt (§ 87), Auswahl und Wechsel der Kasse (§§ 89 bis 91), Anspruch, Tod, Fälligkeit und Aufschub (§§ 93, 94) entsprechen §§ 6, 7, 9 bis 16 BMSVG und werden mit deren Modulen gerechnet. Abweichend: § 87 Abs 1 und 2 verweist auf die heutige Zählung des § 19 Abs 1 WG 2001 (Zeitsoldat Z 4, Auslandseinsatz Z 8, Bund für Z 5, 7 und 8), § 7 Abs 1 BMSVG auf die bis 2013 (Z 5, 9 sowie 6, 8 und 9); dadurch tauschen Aufschubpräsenzdienst und außerordentliche Übungen die Rolle (`lag_wehrdienst_aufschub`). Pflegekarenz und Freistellung sind die nach §§ 62, 65 und 66 LAG. § 93 Abs 2 Z 1 nimmt die Teilzeit nach §§ 44, 45 und 51 LAG aus (dort `kuendigungDurchArbeitnehmerTeilzeitMSchGVKG`).
 
 ## Spannungen
 
 ### § 87 Abs 1 und 2: Beitrag im dreizehnten Monat des Einsatz- und Übungsdienstes
 **Art:** Wortlaut
 Abs 1 Satz 2 nimmt nur Zeitsoldaten (Z 4), Auslandseinsatz (Z 8) und Ausbildungsdienst aus; Abs 2 gibt für Z 5 und 7 nach zwölf Monaten einen Beitrag durch den Bund „in derselben Höhe“. Ob die Arbeitgeberin daneben weiter zahlt, sagt keine der beiden Stellen; das Modell lässt es offen (`lag_wehrdienstSchuldner`).
+
+### § 87 Abs 2: Außerordentliche Übungen statt Aufschubpräsenzdienst
+**Art:** Wortlaut
+§ 7 Abs 1 BMSVG nennt für den Beitrag des Bundes Z 6, 8 und 9 und meint nach der Zählung bis 2013 (`NOR40065434`) Einsatz, Aufschub der Entlassung und Auslandseinsatz. § 87 Abs 2 nennt jede Ziffer um eins niedriger (der Vorgänger, § 39k Abs 1a LAG 1984, nannte noch Z 6, 8 und 9). Seit 2014 ist der Aufschubpräsenzdienst aber Z 6 und Z 7 sind die außerordentlichen Übungen (`NOR40282377`). Das Modell folgt dem Wortlaut; ob ein Versehen vorliegt, ist nicht belegt (Materialien nicht gelesen).
 
 ## Annahmen und Lesarten
 
@@ -99,7 +103,7 @@ Abs 1 Satz 2 nimmt nur Zeitsoldaten (Z 4), Auslandseinsatz (Z 8) und Ausbildungs
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 86 bis 94, 97 LAG (Betriebliche Mitarbeitervorsorge: Beiträge, Kassenwahl, Anspruch, Auszahlung, freie Dienstverhältnisse) | `lag_wehrdienst_zaehlung`, `lag_ergebnis_grenzen`, `lag_freie_ausnahmen`
+-- Modultabelle: §§ 86 bis 94, 97 LAG (Betriebliche Mitarbeitervorsorge: Beiträge, Kassenwahl, Anspruch, Auszahlung, freie Dienstverhältnisse) | `lag_wehrdienst_dreizehnter_monat`, `lag_wehrdienst_aufschub`, `lag_ergebnis_grenzen`, `lag_freie_ausnahmen`
 
 namespace AustrianLawLean.LAG.Mitarbeitervorsorge
 
@@ -145,8 +149,8 @@ theorem lag_beitrag_beispiele :
 
 /-! ### § 87: Beiträge ohne Entgelt -/
 
-/-- § 87 Abs 1 und 2: Wer den Beitrag im `monat`-ten Monat eines Präsenz- oder Ausbildungsdienstes schuldet, nach den Ziffern des § 19 Abs 1 WG 2001 in
-    heutiger Zählung.
+/-- § 87 Abs 1 und 2: Wer den Beitrag im `monat`-ten Monat eines Präsenz- oder Ausbildungsdienstes schuldet, nach der Art des Dienstes
+    (§ 19 Abs 1 Z 4, 5, 7 und 8 WG 2001).
 
     @key p87/abs1/satz1, p87/abs1/satz2, p87/abs2 -/
 def lag_wehrdienstSchuldner (d : BesondereBeitraege7.Dienst) (monat : Nat) (aufrecht : Bool) : BesondereBeitraege7.Schuldner :=
@@ -154,12 +158,11 @@ def lag_wehrdienstSchuldner (d : BesondereBeitraege7.Dienst) (monat : Nat) (aufr
   else
     match d with
     | .ausbildung => { arbeitgeber := .nein, bund := .nein }
-    | .praesenz z =>
-      if z = 4 then { arbeitgeber := .nein, bund := .nein }
-      else if z = 8 then { arbeitgeber := .nein, bund := if aufrecht then .ja else .offen }
-      else if z = 5 ∨ z = 7 then
-        { arbeitgeber := if aufrecht then .offen else .nein, bund := if aufrecht then .ja else .offen }
-      else { arbeitgeber := Wertung.ofBool aufrecht, bund := .nein }
+    | .praesenz .zeitsoldat => { arbeitgeber := .nein, bund := .nein }
+    | .praesenz .auslandseinsatz => { arbeitgeber := .nein, bund := if aufrecht then .ja else .offen }
+    | .praesenz .einsatz | .praesenz .ausserordentlicheUebungen =>
+      { arbeitgeber := if aufrecht then .offen else .nein, bund := if aufrecht then .ja else .offen }
+    | .praesenz .aufschub | .praesenz .andere => { arbeitgeber := Wertung.ofBool aufrecht, bund := .nein }
 
 /-- § 87 Abs 1 und 3: Beitrag je Dienst aus der fiktiven Grundlage des alten Kinderbetreuungsgeldes, 14,53 Euro je Tag; Abs 3 gilt für Zivil- und
     Auslandsdienst gleich.
@@ -198,18 +201,32 @@ def lag_grundlageNeuesVerbot (v : BesondereBeitraege7.Vorgeschichte) : Besondere
 def lag_kbgBeitragAnspruch (geburt : Datum) (letztes : BesondereBeitraege7.Letztes) (kbgBeginn : Datum) : Wertung :=
   BesondereBeitraege7.kbgBeitragAnspruch geburt letztes kbgBeginn
 
-/-- Abweichung: Im 13. Monat als Zeitsoldat (heute Z 4) schuldet nach § 87 niemand; die Rechnung nach § 7 BMSVG mit derselben Ziffer lässt die Arbeitgeberin
-    schulden, im Auslandseinsatz (Z 8) bleibt die Arbeitgeberfrage dort offen. -/
-theorem lag_wehrdienst_zaehlung :
-    (lag_wehrdienstSchuldner (.praesenz 4) 13 true).arbeitgeber = .nein ∧ (BesondereBeitraege7.wehrdienstSchuldner (.praesenz 4) 13 true).arbeitgeber = .ja ∧
-    (lag_wehrdienstSchuldner (.praesenz 8) 13 true).arbeitgeber = .nein ∧ (BesondereBeitraege7.wehrdienstSchuldner (.praesenz 8) 13 true).arbeitgeber = .offen ∧
-    (lag_wehrdienstSchuldner (.praesenz 4) 12 true).arbeitgeber = .ja := by decide
+/-- Im 13. Monat als Zeitsoldat (Z 4) schuldet nach § 87 niemand, im Auslandseinsatz (Z 8) nur der Bund; im zwölften Monat zahlt noch die Arbeitgeberin. -/
+theorem lag_wehrdienst_dreizehnter_monat :
+    lag_wehrdienstSchuldner (.praesenz .zeitsoldat) 13 true = { arbeitgeber := .nein, bund := .nein } ∧
+    lag_wehrdienstSchuldner (.praesenz .auslandseinsatz) 13 true = { arbeitgeber := .nein, bund := .ja } ∧
+    (lag_wehrdienstSchuldner (.praesenz .zeitsoldat) 12 true).arbeitgeber = .ja := by decide
+
+/-- Abweichung vom BMSVG: Ab dem 13. Monat zahlt der Bund nach § 87 bei außerordentlichen Übungen und nicht beim Aufschubpräsenzdienst, nach § 7 BMSVG
+    umgekehrt; sonst rechnen beide gleich. -/
+theorem lag_wehrdienst_aufschub :
+    (lag_wehrdienstSchuldner (.praesenz .ausserordentlicheUebungen) 13 true).bund = .ja ∧
+    (BesondereBeitraege7.wehrdienstSchuldner (.praesenz .ausserordentlicheUebungen) 13 true).bund = .nein ∧
+    (lag_wehrdienstSchuldner (.praesenz .aufschub) 13 true).bund = .nein ∧
+    (BesondereBeitraege7.wehrdienstSchuldner (.praesenz .aufschub) 13 true).bund = .ja ∧
+    (∀ d monat aufrecht, d ≠ .praesenz .aufschub → d ≠ .praesenz .ausserordentlicheUebungen →
+      lag_wehrdienstSchuldner d monat aufrecht = BesondereBeitraege7.wehrdienstSchuldner d monat aufrecht) := by
+  refine ⟨by decide, by decide, by decide, by decide, ?_⟩
+  intro d monat aufrecht h1 h2
+  cases d with
+  | ausbildung => rfl
+  | praesenz a => cases a <;> first | rfl | exact absurd rfl h1 | exact absurd rfl h2
 
 /-- Beispiele zum dreizehnten Monat und zu den fiktiven Grundlagen: 30 Tage Dienst ergeben 6,66 Euro, 30 Tage Pflegekarenz 12,20 Euro. -/
 theorem lag_ohneEntgelt_beispiele :
-    (lag_wehrdienstSchuldner (.praesenz 5) 13 true).bund = .ja ∧ (lag_wehrdienstSchuldner (.praesenz 7) 13 true).arbeitgeber = .offen ∧
-    (lag_wehrdienstSchuldner (.praesenz 1) 13 true).arbeitgeber = .ja ∧ (lag_wehrdienstSchuldner .ausbildung 13 true).bund = .nein ∧
-    (lag_wehrdienstSchuldner (.praesenz 8) 13 false).bund = .offen ∧ lag_dienstBeitragCent 30 = 666 ∧ lag_pflegeBeitragCent 30 = 1220 ∧
+    (lag_wehrdienstSchuldner (.praesenz .einsatz) 13 true).bund = .ja ∧ (lag_wehrdienstSchuldner (.praesenz .ausserordentlicheUebungen) 13 true).arbeitgeber = .offen ∧
+    (lag_wehrdienstSchuldner (.praesenz .andere) 13 true).arbeitgeber = .ja ∧ (lag_wehrdienstSchuldner .ausbildung 13 true).bund = .nein ∧
+    (lag_wehrdienstSchuldner (.praesenz .auslandseinsatz) 13 false).bund = .offen ∧ lag_dienstBeitragCent 30 = 666 ∧ lag_pflegeBeitragCent 30 = 1220 ∧
     lag_krankengeldBeitrag true 200000 = some 1530 ∧ lag_krankengeldBeitrag false 200000 = none := by
   decide +kernel
 
@@ -447,14 +464,14 @@ theorem lag_freie_ausnahmen :
 
 /-- Weitere Werte zu den Dienstzeiten: Wer den Beitrag im dreizehnten Monat schuldet, und die fiktiven Grundlagen. -/
 theorem lag_wehrdienst_raender :
-    lag_wehrdienstSchuldner (.praesenz 1) 12 true = { arbeitgeber := .ja, bund := .nein } ∧
+    lag_wehrdienstSchuldner (.praesenz .andere) 12 true = { arbeitgeber := .ja, bund := .nein } ∧
     lag_wehrdienstSchuldner .ausbildung 13 true = { arbeitgeber := .nein, bund := .nein } ∧
-    lag_wehrdienstSchuldner (.praesenz 4) 13 true = { arbeitgeber := .nein, bund := .nein } ∧
-    lag_wehrdienstSchuldner (.praesenz 8) 13 true = { arbeitgeber := .nein, bund := .ja } ∧
-    lag_wehrdienstSchuldner (.praesenz 8) 13 false = { arbeitgeber := .nein, bund := .offen } ∧
-    lag_wehrdienstSchuldner (.praesenz 5) 13 false = { arbeitgeber := .nein, bund := .offen } ∧
-    lag_wehrdienstSchuldner (.praesenz 5) 13 true = { arbeitgeber := .offen, bund := .ja } ∧
-    lag_wehrdienstSchuldner (.praesenz 1) 13 true = { arbeitgeber := .ja, bund := .nein } ∧
+    lag_wehrdienstSchuldner (.praesenz .zeitsoldat) 13 true = { arbeitgeber := .nein, bund := .nein } ∧
+    lag_wehrdienstSchuldner (.praesenz .auslandseinsatz) 13 true = { arbeitgeber := .nein, bund := .ja } ∧
+    lag_wehrdienstSchuldner (.praesenz .auslandseinsatz) 13 false = { arbeitgeber := .nein, bund := .offen } ∧
+    lag_wehrdienstSchuldner (.praesenz .einsatz) 13 false = { arbeitgeber := .nein, bund := .offen } ∧
+    lag_wehrdienstSchuldner (.praesenz .einsatz) 13 true = { arbeitgeber := .offen, bund := .ja } ∧
+    lag_wehrdienstSchuldner (.praesenz .andere) 13 true = { arbeitgeber := .ja, bund := .nein } ∧
     lag_wochengeldBasis ⟨2023, 1, 1⟩ true 900000 300000 true = some 400000 ∧
     lag_wochengeldBasis ⟨2023, 1, 1⟩ false 900000 300000 true = none ∧
     lag_wochengeldBasis ⟨2025, 1, 1⟩ false 900000 300000 false = some 300000 ∧
