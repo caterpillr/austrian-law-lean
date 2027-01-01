@@ -2986,6 +2986,7 @@ import AustrianLawLean.Fragen.Gewaltschutz
 import AustrianLawLean.Fragen.Gewebebank
 import AustrianLawLean.Fragen.Gewerbe
 import AustrianLawLean.Fragen.GewerblichAltfaelle
+import AustrianLawLean.Fragen.GewerblichAnpassung
 import AustrianLawLean.Fragen.GewerblichAusgleichszulageReha
 import AustrianLawLean.Fragen.GewerblichBehandlung
 import AustrianLawLean.Fragen.GewerblichBeitraege
@@ -4342,6 +4343,7 @@ import AustrianLawLean.GSpG.OnlineSpielerschutz
 import AustrianLawLean.GSpG.Spielbank
 import AustrianLawLean.GSpG.Spielbankabgabe
 import AustrianLawLean.GSpG.Strafen
+import AustrianLawLean.GSVG.Anpassung
 import AustrianLawLean.GSVG.Ausnahmen
 import AustrianLawLean.GSVG.BeginnEnde
 import AustrianLawLean.GSVG.BeitraegeBesondere
@@ -4383,6 +4385,7 @@ import AustrianLawLean.GSVG.Selbstversicherung
 import AustrianLawLean.GSVG.Sozialhilfeersatz
 import AustrianLawLean.GSVG.TraegerBeziehungen
 import AustrianLawLean.GSVG.UebergangAlter
+import AustrianLawLean.GSVG.UebergangArtikel
 import AustrianLawLean.GSVG.UebergangBeitrag
 import AustrianLawLean.GSVG.UebergangLeistung
 import AustrianLawLean.GSVG.UebergangPension
