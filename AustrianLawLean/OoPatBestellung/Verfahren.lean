@@ -47,6 +47,16 @@ Wertungen (`offen`, wenn nicht entschieden).
 Bewerbungsgesuche selbst (§ 3, Schriftform, Inhalt), die Nichtberücksichtigung (§ 5 Abs 2: formlos), der Ausschluss von Rechtsanspruch und
 Parteistellung (§ 5 Abs 1) und die Frage, wer die Bestellung trifft (Landesregierung nach Auswahl; nicht Gegenstand dieser Verordnung).
 
+@nicht-modelliert 20000312/p1@LOO40005254/t1: Überschrift des Paragraphen ohne Inhalt.
+@nicht-modelliert 20000312/p1@LOO40005254/abs2/satz2: weitere Verlautbarung ist freigestellt.
+@nicht-modelliert 20000312/p1@LOO40005254/abs4: Inhalt der Ausschreibung (die Voraussetzungen des § 2); ob sie enthalten sind, wird nicht geprüft.
+@nicht-modelliert 20000312/p2@LOO40007836/s1: Anmerkung zur Novelle.
+@nicht-modelliert 20000312/p3: Form und Inhalt des Bewerbungsgesuchs (schriftlich, beim Amt der Landesregierung, Nachweise); ein formmangelhaftes Gesuch bewertet die Verordnung nicht.
+@nicht-modelliert 20000312/p4@LOO40009648/t1: Überschrift des Paragraphen ohne Inhalt.
+@nicht-modelliert 20000312/p4@LOO40009648/abs2: Zusammensetzung der Begutachtungskommission; ihre Richtigkeit wird nicht geprüft.
+@nicht-modelliert 20000312/p4@LOO40009648/abs2a: Teilnahmerecht ohne Stimmrecht.
+@nicht-modelliert 20000312/p4@LOO40009648/abs3: Vertraulichkeit.
+
 ## Rechtsprechung
 
 Im RIS ist zu diesem Titel kein Rechtssatz eingetragen (Vwgh, Lvwg, Vfgh; Stand 31. Dezember 2026).
@@ -85,7 +95,8 @@ def fassungStichtag : Datum := ⟨2004, 10, 30⟩
 def fassungVoraussetzungen : Datum := ⟨2007, 7, 26⟩
 
 /-- § 1 Abs 1 Satz 1: Die Funktion ist „jeweils nach Konstituierung der Landesregierung“ auszuschreiben. `ja`: die Ausschreibung liegt
-nach der Konstituierung; `nein`: davor; am selben Tag `offen` (Lesart). Stelle: § 1 Abs 1 Satz 1. -/
+nach der Konstituierung; `nein`: davor; am selben Tag `offen` (Lesart). Stelle: § 1 Abs 1 Satz 1.
+@key 20000312/p1@LOO40005254/abs1/satz1 -/
 def ausschreibungNachKonstituierung (stichtag konstituierung ausschreibung : Datum) : Wertung :=
   if Datum.lt stichtag fassungStichtag then .offen
   else if Datum.lt konstituierung ausschreibung then .ja
@@ -100,20 +111,23 @@ def beruehrt2020 (von bis : Datum) : Bool :=
 
 /-- § 1 Abs 1 Satz 2: Nach Enthebung oder sonstigem Ausscheiden vor Ende der Funktionsdauer ist „innerhalb von vier Wochen nach“ dem
 Ereignis auszuschreiben (28 Tage, Zählweise im Kopf). `ja` bis zum 28. Tag; `nein` nach dem auf den nächsten Werktag verschobenen
-Ende; `offen` dazwischen, am Tag des Ereignisses oder davor und bei einem Zeitraum im Frühjahr 2020. Stelle: § 1 Abs 1 Satz 2. -/
+Ende; `offen` dazwischen, am Tag des Ereignisses oder davor und bei einem Zeitraum im Frühjahr 2020. Stelle: § 1 Abs 1 Satz 2.
+@key 20000312/p1@LOO40005254/abs1/satz2 -/
 def ausschreibungNachEnthebung (stichtag ereignis ausschreibung : Datum) : Wertung :=
   if Datum.lt stichtag fassungStichtag || !(Datum.lt ereignis ausschreibung)
       || beruehrt2020 ereignis (Fristende.fristendeAvg33 (ereignis.plusTage 28)) then .offen
   else Fristende.rechtzeitigMitOderOhneVerschiebung (ereignis.plusTage 28) ausschreibung
 
 /-- § 1 Abs 2: Die Ausschreibung wird „jedenfalls“ in der Amtlichen Linzer Zeitung und in zumindest zwei oberösterreichischen
-Tageszeitungen verlautbart. `ja` heißt: beides ist geschehen. Stelle: § 1 Abs 2 Satz 1. -/
+Tageszeitungen verlautbart. `ja` heißt: beides ist geschehen. Stelle: § 1 Abs 2 Satz 1.
+@key 20000312/p1@LOO40005254/abs2/satz1 -/
 def verlautbarungVollstaendig (linzer : Bool) (tageszeitungen : Nat) : Wertung :=
   Wertung.ofBool (linzer && decide (2 ≤ tageszeitungen))
 
 /-- § 1 Abs 3: Die Bewerbungsfrist muss „mindestens drei Wochen ab dem Tag der Verlautbarung in der Amtlichen Linzer Zeitung“ betragen.
 `ja`: das gesetzte Ende liegt nicht vor dem 21. Tag nach der Verlautbarung; `offen`: erst der nächste Werktag nach dem gesetzten Ende
-erreicht den 21. Tag, oder Frühjahr 2020; `nein`: auch dann zu kurz. Stelle: § 1 Abs 3. -/
+erreicht den 21. Tag, oder Frühjahr 2020; `nein`: auch dann zu kurz. Stelle: § 1 Abs 3.
+@key 20000312/p1@LOO40005254/abs3 -/
 def bewerbungsfristMindestens (stichtag verlautbarung ende : Datum) : Wertung :=
   if Datum.lt stichtag fassungStichtag || beruehrt2020 verlautbarung (Fristende.fristendeAvg33 ende) then .offen
   else if Datum.le (verlautbarung.plusTage 21) ende then .ja
@@ -122,7 +136,8 @@ def bewerbungsfristMindestens (stichtag verlautbarung ende : Datum) : Wertung :=
 
 /-- § 4 Abs 1 Satz 1 („fristgerecht eingelangt“): `ja` bis zum gesetzten Ende; `nein` nach dem verschobenen Ende; `offen` dazwischen,
 im Frühjahr 2020 und nach dem Ende einer Frist, die kürzer als die drei Wochen des § 1 Abs 3 gesetzt ist (was dann gilt, sagt der
-Text nicht). Stelle: § 4 Abs 1 Satz 1 und § 1 Abs 3. -/
+Text nicht). Stelle: § 4 Abs 1 Satz 1 und § 1 Abs 3.
+@key 20000312/p4@LOO40009648/abs1/satz1 -/
 def fristgerecht (stichtag verlautbarung ende eingang : Datum) : Wertung :=
   if Datum.lt stichtag fassungStichtag || beruehrt2020 verlautbarung (Fristende.fristendeAvg33 ende) then .offen
   else if Datum.lt ende (verlautbarung.plusTage 21) && !(Datum.le eingang ende) then .offen
@@ -130,7 +145,8 @@ def fristgerecht (stichtag verlautbarung ende eingang : Datum) : Wertung :=
 
 /-- § 4 Abs 1 Satz 2: Die Begutachtungskommission nimmt Stellung „binnen angemessener Frist, die vier Wochen nicht überschreiten darf“.
 Das Modell prüft nur die Obergrenze (28 Tage ab der Übermittlung, Lesart): `ja` innerhalb, `nein` nach dem verschobenen Ende, `offen`
-dazwischen und im Frühjahr 2020. Ob eine kürzere Frist angemessen ist, sagt der Text nicht. -/
+dazwischen und im Frühjahr 2020. Ob eine kürzere Frist angemessen ist, sagt der Text nicht.
+@key 20000312/p4@LOO40009648/abs1/satz2 -/
 def stellungnahmeObergrenzeEingehalten (stichtag uebermittlung stellungnahme : Datum) : Wertung :=
   if Datum.lt stichtag fassungStichtag
       || beruehrt2020 uebermittlung (Fristende.fristendeAvg33 (uebermittlung.plusTage 28)) then .offen
@@ -139,7 +155,15 @@ def stellungnahmeObergrenzeEingehalten (stichtag uebermittlung stellungnahme : D
 /-- § 2 Z 1 und 2: Die Voraussetzungen. Tatsachen (Pflichtfelder): Staatsbürgerschaft (lit a), Wahlrecht zum Oö. Landtag (lit b) und
 abgeschlossenes Studium der Rechtswissenschaften (Z 2). Fehlt eine davon, ist die Antwort `nein`. Wertungen: persönliche
 Eignung (lit c), Vertrauenswürdigkeit (lit d), Kommunikations- und Konfliktfähigkeit (lit e), ausreichende Berufserfahrung (Z 2).
-Vor dem 26. Juli 2007 `offen`. Stelle: § 2 Z 1 und 2. -/
+Vor dem 26. Juli 2007 `offen`. Stelle: § 2 Z 1 und 2.
+@key 20000312/p2@LOO40007836/t1
+@key 20000312/p2@LOO40007836/z1/satz1
+@key 20000312/p2@LOO40007836/z1/lita
+@key 20000312/p2@LOO40007836/z1/litb
+@key 20000312/p2@LOO40007836/z1/litc
+@key 20000312/p2@LOO40007836/z1/litd
+@key 20000312/p2@LOO40007836/z1/lite
+@key 20000312/p2@LOO40007836/z2 -/
 def voraussetzungen (stichtag : Datum) (staatsbuergerschaft wahlrecht studium : Bool)
     (eignung vertrauenswuerdig kommunikation berufserfahrung : Wertung) : Wertung :=
   if Datum.lt stichtag fassungVoraussetzungen then .offen

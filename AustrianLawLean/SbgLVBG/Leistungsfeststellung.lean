@@ -21,11 +21,17 @@ Zitate:
   der Dienstgebererklärung“; „Innerhalb der Frist kann ein Bericht nach § 21b Abs 1 nicht erstattet und ein Antrag nach § 21d nicht
   gestellt werden.“ **Abs 3**: „binnen vier Wochen an das Landesverwaltungsgericht wenden.“
 
+@nicht-modelliert 20000034/p21d/abs2: Stellungnahme des Vorgesetzten (vier Wochen) und Äußerung (zwei Wochen): Fristen ohne Säumnisfolge im Gesetz; wer sie versäumt, verliert nichts nach dieser Vorschrift.
+@nicht-modelliert 20000034/p21e/abs2/satz1: Bezugsjahr der Feststellung; ihr Gegenstand, nicht Teil der Rechnung.
+@nicht-modelliert 20000034/p21e/abs2/satz3: Berücksichtigung zum folgenden Vorrückungstermin (Kann-Vorschrift).
+@nicht-modelliert 20000034/p21e/abs4: Einstellung des Verfahrens mit Anhörung und Beirat; keine Zahl, die Überprüfung läuft wie Abs 3.
+
 ## Geltungsbeginn
 
 Die §§ 21b, 21d und 21e gelten in den gelesenen Fassungen seit den genannten Tagen. Nach § 87 Abs 34 L-VBG (LGBl. Nr. 68/2026)
-treten die §§ 21a bis 27 mit 1. 7. 2027 in einer neuen, hier nicht gelesenen Fassung in Kraft. Funktionen mit `stichtag` geben
-außerhalb dieser Zeiträume `none`. Fristen, die in die Unterbrechung durch das COVID-19-VwBG (22. 3. bis 30. 4. 2020) reichen,
+treten die §§ 21a bis 27 mit 1. 7. 2027 in einer neuen Fassung in Kraft; sie entfallen nicht. Im RIS (Abruf zum 1. Juli 2027):
+§ 21a beschränkt die §§ 21a bis 21e auf Bedienstete im alten Gehaltssystem; der Antrag bis 31. Oktober steht dann in
+§ 21c, die Entscheidungsfrist, die Wirkung und die vier Wochen beim Landesverwaltungsgericht in § 21d. Die neue Fassung ist nicht modelliert. Funktionen mit `stichtag` geben außerhalb der genannten Zeiträume `none`. Fristen, die in die Unterbrechung durch das COVID-19-VwBG (22. 3. bis 30. 4. 2020) reichen,
 sind nicht gerechnet: `fristLvwg` gibt für Zustellungen vom 22. 2. bis 30. 4. 2020 `none`.
 
 ## Lesarten
@@ -72,7 +78,8 @@ def inFassung (ab stichtag : Datum) : Bool := Datum.le ab stichtag && Datum.le s
 /-- Ist der Tag bis spätestens 31. Oktober seines Jahres? Am freien Tag mit und ohne Verschiebung gerechnet. -/
 def bisOktober (tag : Datum) : Wertung := rechtzeitigMitOderOhneVerschiebung ⟨tag.jahr, 10, 31⟩ tag
 
-/-- § 21b Abs 2: genügend Dienst für einen Bericht. -/
+/-- § 21b Abs 2: genügend Dienst für einen Bericht.
+@key 20000034/p21b/abs2 -/
 def genugDienst (wochen arbeitstage : Nat) : Bool := decide (13 ≤ wochen) || decide (65 ≤ arbeitstage)
 
 /-- Bericht oder Antrag. -/
@@ -89,7 +96,12 @@ structure Anstoss where
   innerhalbWirkung : Wertung
 
 /-- §§ 21b, 21d, 21e Abs 2: Ist am `tag` ein Bericht oder Antrag über das Vorjahr zulässig und rechtzeitig? `ja` heißt: keine der
-genannten Bestimmungen steht entgegen. -/
+genannten Bestimmungen steht entgegen.
+@key 20000034/p21b/abs1
+@key 20000034/p21b/abs3
+@key 20000034/p21d/abs1/satz1
+@key 20000034/p21d/abs1/satz2
+@key 20000034/p21e/abs2/satz5 -/
 def anstossZulaessig (tag : Datum) (a : Anstoss) : Option Wertung :=
   if !inFassung ⟨2017, 11, 1⟩ tag then none
   else
@@ -104,11 +116,15 @@ def anstossZulaessig (tag : Datum) (a : Anstoss) : Option Wertung :=
         else if a.innerhalbWirkung = .offen ∨ rechtzeitig = .offen ∨ befoerderung = .offen then .offen
         else .ja
 
-/-- § 21e Abs 1: Ende der Entscheidungsfrist von drei Monaten ab Einlangen des Berichts oder Antrags. -/
+/-- § 21e Abs 1: Ende der Entscheidungsfrist von drei Monaten ab Einlangen des Berichts oder Antrags.
+@key 20000034/p21e/abs1/satz1
+@key 20000034/p21e/abs1/satz2 -/
 def entscheidungsEnde (einlangen : Datum) : Option Ende :=
   if inFassung ⟨2017, 11, 1⟩ einlangen then some (monatsfrist einlangen 3) else none
 
-/-- § 21e Abs 2: Wirkt die Feststellung am `tag` noch? `abgabe`: Abgabe der Dienstgebererklärung; `karenzTage`: die Hemmung. -/
+/-- § 21e Abs 2: Wirkt die Feststellung am `tag` noch? `abgabe`: Abgabe der Dienstgebererklärung; `karenzTage`: die Hemmung.
+@key 20000034/p21e/abs2/satz2
+@key 20000034/p21e/abs2/satz4 -/
 def wirkung (abgabe : Datum) (karenzTage : Nat) (tag : Datum) : Option Wertung :=
   let ende := Datum.toTag (Datum.plusJahre abgabe 3) + karenzTage
   if !inFassung ⟨2017, 11, 1⟩ tag then none
@@ -119,7 +135,9 @@ def wirkung (abgabe : Datum) (karenzTage : Nat) (tag : Datum) : Option Wertung :
   else if Datum.toTag tag = ende then .offen
   else .nein
 
-/-- § 21e Abs 3: Ende der vierwöchigen Frist zum Landesverwaltungsgericht ab Zustellung; `none` in der COVID-Zeit. -/
+/-- § 21e Abs 3: Ende der vierwöchigen Frist zum Landesverwaltungsgericht ab Zustellung; `none` in der COVID-Zeit.
+@key 20000034/p21e/abs3/satz1
+@key 20000034/p21e/abs3/satz2 -/
 def fristLvwg (zustellung : Datum) : Option Ende :=
   if !inFassung ⟨2017, 11, 1⟩ zustellung then none
   else if Datum.le ⟨2020, 2, 22⟩ zustellung && Datum.le zustellung ⟨2020, 4, 30⟩ then none

@@ -59,6 +59,7 @@ Suche zählt nicht als Beleg dafür, dass es keine Entscheidung gibt.
 
 ## Nicht modelliert
 
+* Eine Verordnung nach § 14 K-SBG 2015: Eine Titelsuche im RIS am 1. Jänner 2027 fand keine; das ist kein Beleg, dass es keine gibt.
 * § 1 Abs 4: Ausschluss der Betriebe nach GewO 1994, AWG 2002 und MinroG (siehe Anwendungsbereich).
 * § 2 Z 1 bis 3: die Mengen der Anlage 5 zur Gewerbeordnung 1994 (Betrieb der unteren oder oberen Klasse) sind Eingabe, nicht Tabelle.
 * § 1 bis § 3, § 9, § 11, § 13 bis § 15 und § 19 Abs 2 bis 4: Zuständigkeit, Informationsaustausch, Genehmigungsverfahren, Untersagung
@@ -89,6 +90,22 @@ Suche zählt nicht als Beleg dafür, dass es keine Entscheidung gibt.
 @nicht-modelliert p12/abs2: Inhalt des Inspektionssystems: keine Zahl.
 @nicht-modelliert p12/abs3: Inhalt des Inspektionsplans (Aufzählung): keine Frist.
 @nicht-modelliert p16/abs1: Tatbestände der Verwaltungsübertretung: keine Frist; die Strafhöhe in Abs 2 ist modelliert.
+@nicht-modelliert p7/abs1/satz2: Aufforderung und Anlass der Überprüfung des Sicherheitsberichts; gerechnet ist nur der Abstand von fünf Jahren.
+@nicht-modelliert p7/abs1/z1: Überprüfung nach einem schweren Unfall: zusätzlich zum Abstand, ohne Frist in Zahlen; nicht gerechnet.
+@nicht-modelliert p7/abs1/z2: Überprüfung auf eigene Initiative oder Aufforderung bei neuen Erkenntnissen: Anlass ohne Zahl.
+@nicht-modelliert p7/abs1/s1: Folge der Anlässe (überprüfen, aktualisieren, der Behörde unverzüglich übermitteln): keine Zahl.
+@nicht-modelliert p10/abs3/satz1: Einleitung: Pflicht des Betreibers der oberen Klasse; gerechnet ist die Wiederholung alle fünf Jahre (Z 1).
+@nicht-modelliert p10/abs4/satz1: Inhalt der Informationen an die Öffentlichkeit.
+@nicht-modelliert p10/abs4/satz2: Reichweite der Informationspflicht (Gebäude und Gebiete).
+@nicht-modelliert p10/abs4/satz4: Reichweite über die Landesgrenze hinaus.
+@nicht-modelliert p12/abs4/satz1: Pflicht der Behörde, ein Inspektionsprogramm zu erstellen; ob etwas anderes festgelegt ist, ist Eingabe.
+@nicht-modelliert p12/abs4/satz3: Kriterien der Risikobewertung.
+@nicht-modelliert p12/abs4/z1: Kriterium der Bewertung.
+@nicht-modelliert p12/abs4/z2: Kriterium der Bewertung.
+@nicht-modelliert p12/abs5/satz1: nicht routinemäßige Inspektion bei Beschwerden und Unfällen so bald wie möglich: keine Zahl.
+@nicht-modelliert p12/abs6/satz1: Niederschrift über die Überprüfung.
+@nicht-modelliert p12/abs6/satz3: Maßnahmen binnen angemessenem Zeitraum: keine Zahl, ein Versäumnis wird nicht bewertet.
+@nicht-modelliert p12/abs6/satz5: Wahrung von Geschäfts- und Betriebsgeheimnissen.
 
 @key p4/abs2
 @key p5/abs2

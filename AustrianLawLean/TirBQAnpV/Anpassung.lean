@@ -13,6 +13,18 @@ Eignungsprüfung (§ 9 Abs 5). Ein Wort über die Zuordnung: § 6 betrifft die B
 
 Fassung: Gesetzesnummer 20000646. Quellen (RIS): § 6 (`LTI40038764`), § 8 (`LTI40038766`), § 9 (`LTI40038767`), jeweils seit 20. 8. 2016.
 
+@nicht-modelliert 20000646/p6/abs2: Meldung an den Bergsportführerverband im Vorhinein, ohne Zahl; ohne Meldung rechnet das Modul nichts anderes.
+@nicht-modelliert 20000646/p6/abs3: Bestätigung durch die Bezirksverwaltungsbehörde.
+@nicht-modelliert 20000646/p8/abs1: Inhalt des Anpassungslehrganges.
+@nicht-modelliert 20000646/p8/abs2: Durchführung im Ausbildungslehrgang.
+@nicht-modelliert 20000646/p8/abs3: Beschränkung der Tätigkeiten im Lehrgang.
+@nicht-modelliert 20000646/p8/abs4: Verweise auf das Tiroler Sozialbetreuungsberufegesetz und die Ausbildungsverordnung, hier nicht gelesen.
+@nicht-modelliert 20000646/p9/abs1: Inhalt der Eignungsprüfung.
+@nicht-modelliert 20000646/p9/abs2: Form der Prüfung.
+@nicht-modelliert 20000646/p9/abs3: Prüfungskommission.
+@nicht-modelliert 20000646/p9/abs4: Verweis auf die Ausbildungsverordnung, nicht gelesen.
+@nicht-modelliert 20000646/p9/abs5/satz2: sinngemäße Anwendung von § 22 Abs 5 und 6 der Ausbildungsverordnung (nicht gelesen).
+
 ## Geltungsbeginn
 
 Der Text gilt seit 20. 8. 2016 unverändert in den modellierten Bestimmungen. Die Funktion `ausuebungInnerhalbHoechstdauerAb`
@@ -64,7 +76,11 @@ inductive Bergberuf where
   | sportkletterlehrer
   deriving DecidableEq, Repr
 
-/-- Die Höchstdauer der Ausübung unter Aufsicht in Wochen (§ 6 Abs 1 lit a: vier, lit b und c: sechs). -/
+/-- Die Höchstdauer der Ausübung unter Aufsicht in Wochen (§ 6 Abs 1 lit a: vier, lit b und c: sechs).
+@key 20000646/p6/abs1/satz1
+@key 20000646/p6/abs1/lita
+@key 20000646/p6/abs1/litb
+@key 20000646/p6/abs1/litc -/
 def hoechstdauerWochen : Bergberuf → Nat
   | .bergwanderfuehrer => 4
   | .schluchtenfuehrer => 6
@@ -90,12 +106,16 @@ inductive Ausgang where
   deriving DecidableEq, Repr
 
 /-- Scheitern nach § 8 Abs 5: Es genügt, dass zumindest a) (nicht genügend nach
-    Ausschöpfen der Wiederholung) oder b) (ein wiederholtes Praktikum nicht bestanden) vorliegt. -/
+    Ausschöpfen der Wiederholung) oder b) (ein wiederholtes Praktikum nicht bestanden) vorliegt.
+@key 20000646/p8/abs5/satz1
+@key 20000646/p8/abs5/lita
+@key 20000646/p8/abs5/litb -/
 def scheitern (nichtGenuegendNachAusschoepfung wiederholtesPraktikumNichtBestanden : Bool) : Bool :=
   nichtGenuegendNachAusschoepfung || wiederholtesPraktikumNichtBestanden
 
 /-- Der nächste Schritt nach einem Anpassungslehrgang der Sozialbetreuung (§ 8 Abs 5). `wiederholungen` ist die Zahl der bisherigen
-    Wiederholungen. Mehr als eine ist nach dem Wortlaut „höchstens einmal“ unmöglich: `none`. -/
+    Wiederholungen. Mehr als eine ist nach dem Wortlaut „höchstens einmal“ unmöglich: `none`.
+@key 20000646/p8/abs5/s1 -/
 def sozialLehrgangNaechsterSchritt (scheiterte : Bool) (wiederholungen : Nat) : Option Ausgang :=
   if 1 < wiederholungen then none
   else if !scheiterte then some .keineWiederholungNoetig
@@ -103,7 +123,8 @@ def sozialLehrgangNaechsterSchritt (scheiterte : Bool) (wiederholungen : Nat) : 
   else some .keineWeitere
 
 /-- Eine weitere Wiederholung der Eignungsprüfung (§ 9 Abs 5: „höchstens zweimal“). `bisher` ist die Zahl der bisherigen
-    Wiederholungen; mehr als zwei sind unmöglich (`none`). -/
+    Wiederholungen; mehr als zwei sind unmöglich (`none`).
+@key 20000646/p9/abs5/satz1 -/
 def eignungWiederholungZulaessig (bisher : Nat) : Option Bool :=
   if 2 < bisher then none else some (decide (bisher < 2))
 

@@ -51,6 +51,16 @@ Annahmen (Lesarten):
     Menschen, auch Tages- oder Nachtbetreuung; nicht die stationären Hospize, die nach dem 7. Abschnitt des Spitalgesetzes in Form
     eines Pflegeheimes betrieben werden). Für andere Einrichtungen gelten die Funktionen nicht.
 
+@nicht-modelliert 20000409/p15/abs2: Unterlagen der Anzeige; ob sie vorliegen und Gewähr bieten, steckt in der Eingabe untersagt und in der vollständigen Anzeige.
+@nicht-modelliert 20000409/p15/abs4/satz2: Fundstelle der Novelle, kein Rechtssatz.
+@nicht-modelliert 20000409/p16/abs2: Unterlagen der Anzeige, wie § 15 Abs 2.
+@nicht-modelliert 20000409/p16/abs4/satz2: Fundstelle der Novelle, kein Rechtssatz.
+@nicht-modelliert 20000409/p19/abs1: Außerkrafttreten alter spitalsrechtlicher Bewilligungen; Folge für Altbestände wird nicht gerechnet.
+@nicht-modelliert 20000409/p19/abs3: Weiterbetrieb im nachgewiesenen Umfang; hängt am Nachweis nach Abs 2, dessen Umfang nicht modelliert ist.
+@nicht-modelliert 20000409/p19/abs4: Anzeige einer erweiterten Nutzung mit eigener Untersagungsfrist (zwei Monate) bei der Bezirkshauptmannschaft; nur für Altbestände, nicht gerechnet.
+@nicht-modelliert 20000409/p19/abs5: Übergang für die Pflegeleitung ohne Frist.
+@nicht-modelliert 20000409/p19/abs6: § 14 gilt für Altbestände nicht; Fundstellen der Novellen.
+
 ## Geltungsbeginn
 
 Die §§ 15 und 16 gelten in dieser Fassung seit dem 1. Jänner 2018 (LGBl. Nr. 78/2017, § 20 Abs 1); am 1. Jänner 2018 anhängige
@@ -108,7 +118,9 @@ open AustrianLawLean.Grundlagen.Fristende (Ende Regel argKalender)
 
 /-! ## Untersagungsfrist (§ 15 Abs 3 Satz 1, § 16 Abs 3 Satz 1) -/
 
-/-- Das Ende der Zweimonatsfrist ab der vollständigen Anzeige (Annahme 1), mit der Regel `r` für freie Tage (Annahme 2). Für Daten ab 2000 (`toTag` zählt ab 2000). -/
+/-- Das Ende der Zweimonatsfrist ab der vollständigen Anzeige (Annahme 1), mit der Regel `r` für freie Tage (Annahme 2). Für Daten ab 2000 (`toTag` zählt ab 2000).
+@key 20000409/p15/abs3/satz1
+@key 20000409/p16/abs3/satz1 -/
 def untersagungsEnde (r : Regel) (vollstaendig : Datum) : Ende :=
   -- Daten ab 2000 (`toTag` zählt ab 2000)
   r.ende (argKalender .offen) (vollstaendig.plusMonate 2).toTag
@@ -164,7 +176,9 @@ theorem untersagung_wochenende_offen :
 /-- Darf mit der Errichtung oder dem Betrieb begonnen werden, am Tag `tag`? Eine Erklärung nach Satz 2 (`erklaertAm`, ihr Tag) erlaubt
     den Beginn ab diesem Tag (`ja`). Ohne Erklärung und innerhalb der Frist ist der vorzeitige Beginn nicht erlaubt (`nein`, Annahme 4).
     Nach Ablauf ohne Untersagung sagt der Text nichts Ausdrückliches (`offen`, Annahme 3). Eine Untersagung (`untersagt`, Annahme 5)
-    schließt den Beginn aus, außer eine Erklärung liegt vor; dann ist es `offen`. -/
+    schließt den Beginn aus, außer eine Erklärung liegt vor; dann ist es `offen`.
+@key 20000409/p15/abs3/satz2
+@key 20000409/p16/abs3/satz2 -/
 def baubeginn (e : Ende) (erklaertAm : Option Nat) (untersagt : Bool) (tag : Nat) : Wertung :=
   let erklaert := erklaertAm.any (fun d => decide (d ≤ tag))
   if untersagt then (if erklaert then .offen else .nein)
@@ -213,7 +227,9 @@ inductive Anlass where
   | richtlinien (wesentlich : Wertung)
   deriving Repr
 
-/-- Anzeige nach § 15 (Errichtung): Abs 1 für die Errichtung und Abs 4 für nicht geringfügige Zu- und Umbauten. -/
+/-- Anzeige nach § 15 (Errichtung): Abs 1 für die Errichtung und Abs 4 für nicht geringfügige Zu- und Umbauten.
+@key 20000409/p15/abs1
+@key 20000409/p15/abs4/satz1 -/
 def pflichtZu15 : Anlass → Wertung
   | .errichtung => .ja
   | .betriebsaufnahme => .nein
@@ -225,7 +241,9 @@ def pflichtZu15 : Anlass → Wertung
 
 /-- Anzeige nach § 16 (Betriebsaufnahme): Abs 1 für den Betrieb und Abs 4 für Zu- und Umbauten, Verpachtung und wesentliche Änderungen
     der Betriebsrichtlinien. Die Errichtung allein löst sie nicht aus. Wer die Anzeige einbringt, ist nicht Teil der Funktion
-    (Abs 4 nennt nur den Anlass). -/
+    (Abs 4 nennt nur den Anlass).
+@key 20000409/p16/abs1
+@key 20000409/p16/abs4/satz1 -/
 def pflichtZu16 : Anlass → Wertung
   | .errichtung => .nein
   | .betriebsaufnahme => .ja
@@ -257,7 +275,8 @@ theorem richtlinien_wesentlich_offen :
 /-- § 19 Abs 2: sechs Monate für die Auflistung der Betriebsrichtlinien und den Nachweis der bisherigen Nutzung. Die Pflicht trifft
     nur den Träger eines beim Inkrafttreten bestehenden Heimes ohne spitalsrechtliche Bewilligung, gegenüber der
     Bezirkshauptmannschaft. Dass die Frist ab dem Inkrafttreten läuft, sagt Abs 2 nicht ausdrücklich (Lesart). Rechnerisches Ende;
-    eine Verschiebung auf den nächsten Werktag ist nicht gerechnet. -/
+    eine Verschiebung auf den nächsten Werktag ist nicht gerechnet.
+@key 20000409/p19/abs2 -/
 def uebergangsfristEnde (inkraft : Datum) : Datum := inkraft.plusMonate 6
 
 /-- **Übergang 2002** (ausgewiesen, reine Rechnung): Nimmt man das Inkrafttreten am 17. April 2002 an (Geltungsdatum des § 0 im RIS;

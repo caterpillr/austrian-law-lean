@@ -632,6 +632,7 @@ import AustrianLawLean.Altersgrenzen.OoeLWKWO
 import AustrianLawLean.Altersgrenzen.OoeVaeKG
 import AustrianLawLean.Altersgrenzen.SanG
 import AustrianLawLean.Altersgrenzen.SbgLTWO
+import AustrianLawLean.Altersgrenzen.SbgLVBG
 import AustrianLawLean.Altersgrenzen.SbgPSMG
 import AustrianLawLean.Altersgrenzen.SlbgWettUG
 import AustrianLawLean.Altersgrenzen.SprengmG
@@ -5389,6 +5390,7 @@ import AustrianLawLean.Meldepflichten.IPPC
 import AustrianLawLean.Meldepflichten.KBQAG
 import AustrianLawLean.Meldepflichten.KHVG
 import AustrianLawLean.Meldepflichten.KrntHeizG
+import AustrianLawLean.Meldepflichten.KrntSeveso
 import AustrianLawLean.Meldepflichten.KrntWegfreiheitG
 import AustrianLawLean.Meldepflichten.KtnBiWG
 import AustrianLawLean.Meldepflichten.KtnChG
@@ -5418,6 +5420,7 @@ import AustrianLawLean.Meldepflichten.TirKKMG
 import AustrianLawLean.Meldepflichten.TirTZG
 import AustrianLawLean.Meldepflichten.TKZVO
 import AustrianLawLean.Meldepflichten.Uebersicht
+import AustrianLawLean.Meldepflichten.VbgPflegeheimG
 import AustrianLawLean.Meldepflichten.VbgSFG
 import AustrianLawLean.Meldepflichten.VlbgPflSchG
 import AustrianLawLean.Meldepflichten.VOEG

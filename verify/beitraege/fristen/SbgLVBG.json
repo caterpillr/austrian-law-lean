@@ -1,1 +1,1 @@
-{"modul": "AustrianLawLean/Alltagsfristen/SbgLVBG.lean", "zeilen": [{"summe": "4b141e6f2d", "id": "leistungsfeststellungGericht"}, {"summe": "2fbf4c029a", "id": "nebengebuehrenwerte"}]}
+{"modul": "AustrianLawLean/Alltagsfristen/SbgLVBG.lean", "zeilen": [{"summe": "d4cdf240f2", "id": "leistungsfeststellungGericht"}, {"summe": "e3ec0fef0b", "id": "nebengebuehrenwerte"}, {"summe": "6a1ab3f9eb", "id": "leistungsfeststellungAntrag"}], "ab_wann": {"jahresende": "Ende des Vorjahres, also bis 31. Oktober"}}

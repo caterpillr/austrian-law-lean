@@ -11,7 +11,10 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.Meldepflichten.SbgLVBG
 
-
+/-- § 21 Abs 1 L-VBG: Wer nicht ohne Verzug anzeigt und nichts Unabwendbares glaubhaft macht, verliert die Bezüge. -/
+theorem sbg_anzeige_ohne_verzug :
+    AustrianLawLean.SbgLVBG.Dienstpflichten.bezuegeBeiAnzeige ⟨2027, 1, 1⟩ .nein .nein = some .nein ∧
+    AustrianLawLean.SbgLVBG.Dienstpflichten.bezuegeBeiAnzeige ⟨2027, 1, 1⟩ .ja .nein = some .ja := by decide
 
 /-- § 21 Abs 2 L-VBG: Ab mehr als drei Arbeitstagen Abwesenheit ist eine ärztliche Bescheinigung vorzulegen. -/
 theorem sbg_bescheinigung_ab_vier_tagen :

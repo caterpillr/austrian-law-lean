@@ -54,15 +54,13 @@ theorem frage_bgld_untersagung_frist :
   decide +kernel
 
 open AustrianLawLean.BgldEUBAG.Vorwarnung in
-/-- **Frage:** Ich habe im Burgenland die Anerkennung meiner Berufsqualifikation beantragt. Am Montag, dem 1. 3. 2027, liegt der
-    Behörde eine rechtskräftige Gerichtsentscheidung vor, dass ich gefälschte Nachweise verwendet habe. Genügt es, wenn sie die
-    anderen EU-Staaten am Donnerstag, dem 4. 3. 2027, benachrichtigt?
-    **Antwort:** Ja, die Frist sind drei Tage nach dem Vorliegen der Entscheidung; am Freitag, dem 5. 3., wäre es zu spät. Ob
-    dafür der Tag zählt, an dem die Entscheidung bei der Behörde einlangt, sagt das Gesetz nicht ausdrücklich
-    (§ 9 Abs 4 Bgld. EU-BA-G). -/
-theorem frage_bgld_faelschung_frist :
-    rechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 4⟩ = some .ja ∧
-    rechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 5⟩ = some .nein := by
-  decide +kernel
+/-- **Frage:** Die Behörde im Burgenland hat andere EU-Staaten gewarnt, dass ich in meinem Beruf nicht arbeiten darf. Wie erfahre ich
+    davon, und was kann ich dagegen tun?
+    **Antwort:** Sie müssen unverzüglich schriftlich informiert werden. Sie können beantragen, dass die Meldung überprüft wird, und
+    zwar bei der Behörde, die gemeldet hat; hat das Landesverwaltungsgericht gemeldet, bei der im Verfahren belangten Behörde. Ist die
+    Meldung rechtswidrig, muss sie richtiggestellt oder zurückgezogen werden (§ 9 Abs 5 Bgld. EU-BA-G). -/
+theorem frage_bgld_ueberpruefung :
+    pruefstelle false = .meldendeBehoerde ∧ pruefstelle true = .belangteBehoerde ∧ berichtigungPflicht .ja = .ja := by
+  decide
 
 end AustrianLawLean.Fragen.DienstleistungBerufe2

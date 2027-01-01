@@ -23,6 +23,18 @@ Zitate:
 * **§ 14a Abs 2**: „ist eine Abberufung ohne Zustimmung des Vertragsbediensteten nur bei Vorliegen eines wichtigen dienstlichen
   Interesses (§ 7b Abs 3 L-BG) zulässig.“ **Abs 4 Z 1**: „die Dauer von drei Monaten nicht übersteigt“.
 
+@nicht-modelliert 20000034/p8/abs1/s1: Absehen von der vollen Handlungsfähigkeit im Einzelfall; ohne sie lautet die Antwort nur „bei Ausnahme“, ob die Behörde absieht, bleibt Ermessen.
+@nicht-modelliert 20000034/p8/abs2/satz2: geringerer Umfang der Deutschkenntnisse; Teil der Eignung (Eingabe geeignet), das Maß ist Beurteilung.
+@nicht-modelliert 20000034/p8/abs5: Ermächtigung zu Strafregisterauskünften; kein Aufnahmehindernis aus diesem Absatz.
+@nicht-modelliert 20000034/p9/abs1: Inhalt der Informationen; gerechnet ist nur ihre Frist (Abs 3), nicht ob alle Punkte enthalten sind.
+@nicht-modelliert 20000034/p9/abs2: Hinweis auf Gesetz und Verordnungen ist eine Form der Information, ohne Fristfolge.
+@nicht-modelliert 20000034/p9/abs4/satz2: Inhalt der Angaben vor der Abreise (Z 1 bis 4); nur die Pflicht (Dauer über vier Wochen) ist gerechnet.
+@nicht-modelliert 20000034/p9/abs4/z1: Inhalt der Angabe.
+@nicht-modelliert 20000034/p9/abs4/z2: Inhalt der Angabe.
+@nicht-modelliert 20000034/p9/abs4/z3: Inhalt der Angabe.
+@nicht-modelliert 20000034/p9/abs4/z4: Inhalt der Angabe.
+@nicht-modelliert 20000034/p9/abs4/s1: Form der Angaben nach Z 2.
+
 ## Geltungsbeginn
 
 §§ 8, 9 und 14a gelten in den gelesenen Fassungen seit dem genannten Tag. Nach § 87 Abs 34 L-VBG (LGBl. Nr. 68/2026) entfallen
@@ -106,17 +118,27 @@ inductive Aufnahme where
   | stehtNichtEntgegen
   deriving DecidableEq, Repr
 
-/-- § 8 Abs 1 Z 1: Staatsangehörigkeit und Arbeitsmarktzugang. Davon ist nicht abzusehen. -/
+/-- § 8 Abs 1 Z 1: Staatsangehörigkeit und Arbeitsmarktzugang. Davon ist nicht abzusehen.
+@key 20000034/p8/abs1/z1/lita
+@key 20000034/p8/abs1/z1/litb -/
 def staatErfuellt (b : Bewerbung) : Bool :=
   if b.verwendungNach16 then b.staatsbuergerschaft else b.staatsbuergerschaft || b.unbeschraenkterArbeitsmarktzugang
 
-/-- § 8 Abs 1 Z 4 und Abs 4: das Mindestalter; in den niedrigen Gruppen 15 Jahre oder erfüllte Schulpflicht. -/
+/-- § 8 Abs 1 Z 4 und Abs 4: das Mindestalter; in den niedrigen Gruppen 15 Jahre oder erfüllte Schulpflicht.
+@key 20000034/p8/abs1/z4
+@key 20000034/p8/abs4/satz1 -/
 def alterErfuellt (b : Bewerbung) (stichtag : Datum) : Wertung :=
   if b.niedrigeGruppe then
     if b.schulpflichtErfuellt then .ja else alterErreicht b.geburt 15 stichtag
   else alterErreicht b.geburt 18 stichtag
 
-/-- § 8 Abs 1, 3 und 4. -/
+/-- § 8 Abs 1, 3 und 4.
+@key 20000034/p8/abs1/satz1
+@key 20000034/p8/abs1/z2
+@key 20000034/p8/abs1/z3
+@key 20000034/p8/abs2/satz1
+@key 20000034/p8/abs3
+@key 20000034/p8/abs4/satz2 -/
 def aufnahme (stichtag : Datum) (b : Bewerbung) : Option Aufnahme :=
   if !inFassung ⟨2020, 8, 1⟩ stichtag then none
   else some <|
@@ -133,7 +155,8 @@ def nurAufVerlangen (beginn : Datum) : Bool := Datum.lt beginn ⟨2022, 8, 1⟩
 
 /-- § 9 Abs 3 Satz 1: Sind die Informationen nach Abs 1 lit a bis e, g, k und l am Tag `tag` noch rechtzeitig? Siebter
 Kalendertag, gezählt vom ersten Arbeitstag. `none` auch für einen Beginn vor dem 8. 7. 2023 (vor dem 1. 8. 2022 nur auf
-Verlangen, § 87 Abs 26; danach galt die nicht gelesene frühere Fassung). -/
+Verlangen, § 87 Abs 26; danach galt die nicht gelesene frühere Fassung).
+@key 20000034/p9/abs3/satz1 -/
 def kerninfoRechtzeitig (stichtag ersterArbeitstag tag : Datum) : Option Wertung :=
   if !inFassung ⟨2023, 7, 8⟩ stichtag || Datum.lt ersterArbeitstag ⟨2023, 7, 8⟩ then none
   else
@@ -144,13 +167,16 @@ def kerninfoRechtzeitig (stichtag ersterArbeitstag tag : Datum) : Option Wertung
       else if Datum.toTag tag ≤ spaet then .offen
       else .nein
 
-/-- § 9 Abs 3 Satz 2: Ende der Monatsfrist ab dem ersten Tag des Dienstverhältnisses. -/
+/-- § 9 Abs 3 Satz 2: Ende der Monatsfrist ab dem ersten Tag des Dienstverhältnisses.
+@key 20000034/p9/abs3/satz2 -/
 def uebrigeInfoEnde (stichtag dienstBeginn : Datum) : Option Ende :=
   if inFassung ⟨2023, 7, 8⟩ stichtag && Datum.le ⟨2023, 7, 8⟩ dienstBeginn then some (monatsfrist dienstBeginn 1) else none
 
 /-- § 9 Abs 4 und 5: Zusätzliche Angaben vor der Abreise, wenn die Dienstleistung in einem anderen Staat länger als vier
 aufeinanderfolgende Wochen (28 Tage) dauert. `none` außerhalb der Fassung und für Entsendungen, die vor dem 8. 7. 2023
-wirksam wurden (vor dem 1. 8. 2022 nur auf Verlangen, § 87 Abs 26 Satz 2; danach frühere Fassung). -/
+wirksam wurden (vor dem 1. 8. 2022 nur auf Verlangen, § 87 Abs 26 Satz 2; danach frühere Fassung).
+@key 20000034/p9/abs4/satz1
+@key 20000034/p9/abs5 -/
 def auslandsangaben (stichtag entsendungWirksam : Datum) (laengsterZeitraumTage : Nat) : Option Bool :=
   if !inFassung ⟨2023, 7, 8⟩ stichtag || Datum.lt entsendungWirksam ⟨2023, 7, 8⟩ then none
   else some (decide (28 < laengsterZeitraumTage))
@@ -176,17 +202,27 @@ structure Abberufung where
   zuordnungsaenderung : Bool
 
 /-- § 14a Abs 4: In diesen Fällen ist Abs 2 nicht anzuwenden. ‚nicht übersteigt‘: Der letzte Tag liegt vor dem Tag,
-der drei Monate nach dem ersten dieselbe Zahl trägt. -/
+der drei Monate nach dem ersten dieselbe Zahl trägt.
+@key 20000034/p14a/abs4/satz1
+@key 20000034/p14a/abs4/z1
+@key 20000034/p14a/abs4/z2 -/
 def abs4Ausgenommen (a : Abberufung) : Bool :=
   (match a.voruebergehend with
     | some (erster, letzter) => Datum.lt letzter (erster.plusMonate 3)
     | none => false) || a.endeVorlaeufigerHoeherer
 
-/-- § 14a Abs 2: Fällt die Abberufung unter eine der Z 1 bis 3? -/
+/-- § 14a Abs 2: Fällt die Abberufung unter eine der Z 1 bis 3?
+@key 20000034/p14a/abs2/satz1
+@key 20000034/p14a/abs2/z1
+@key 20000034/p14a/abs2/z2
+@key 20000034/p14a/abs2/z3 -/
 def abs2Fall (a : Abberufung) : Bool := a.verschlechterungZuErwarten || a.nichtGleichwertig || a.ohneNeueFunktion
 
 /-- § 14a Abs 1, 2 und 4: Darf ohne Zustimmung abberufen werden, soweit es diese Absätze betrifft? `ja` heißt nur, dass diese
-Absätze nicht entgegenstehen; die Interessenabwägung nach Abs 3 bleibt. `none`: keine hoheitliche Verwendung, außerhalb der Fassung. -/
+Absätze nicht entgegenstehen; die Interessenabwägung nach Abs 3 bleibt. `none`: keine hoheitliche Verwendung, außerhalb der Fassung.
+@key 20000034/p14a/abs1
+@key 20000034/p14a/abs2/s1/satz1
+@key 20000034/p14a/abs2/s1/satz2 -/
 def abberufungNachAbs2 (stichtag : Datum) (a : Abberufung) : Option Wertung :=
   if !inFassung ⟨2021, 7, 1⟩ stichtag || !a.hoheitlich then none
   else some <|
@@ -195,12 +231,16 @@ def abberufungNachAbs2 (stichtag : Datum) (a : Abberufung) : Option Wertung :=
     else a.wichtigesInteresse
 
 /-- § 14a Abs 3: Sind die persönlichen, familiären und sozialen Interessen zu berücksichtigen? Nur wenn die Änderung ein
-wichtiges Interesse verlangt und keine vom Bediensteten zu vertretende Zuordnungsänderung (§ 9 Abs 8 Z 3 LB-GG) vorliegt. -/
+wichtiges Interesse verlangt und keine vom Bediensteten zu vertretende Zuordnungsänderung (§ 9 Abs 8 Z 3 LB-GG) vorliegt.
+@key 20000034/p14a/abs3/satz1
+@key 20000034/p14a/abs3/z1
+@key 20000034/p14a/abs3/z2/satz1 -/
 def interessenZuBeruecksichtigen (a : Abberufung) (zuVertreten : Bool) : Bool :=
   a.hoheitlich && !a.zustimmung && abs2Fall a && !abs4Ausgenommen a && !zuVertreten
 
 /-- § 14a Abs 3 letzter Satz: Ist die Verwendungsänderung wegen eines wesentlichen wirtschaftlichen Nachteils unzulässig, weil
-ein anderer geeigneter Bediensteter ohne diesen Nachteil zur Verfügung steht? -/
+ein anderer geeigneter Bediensteter ohne diesen Nachteil zur Verfügung steht?
+@key 20000034/p14a/abs3/z2/satz2 -/
 def unzulaessigNachAbs3 (a : Abberufung) (zuVertreten : Bool) (wesentlicherNachteil andererOhneNachteil : Bool) : Bool :=
   interessenZuBeruecksichtigen a zuVertreten && wesentlicherNachteil && andererOhneNachteil
 

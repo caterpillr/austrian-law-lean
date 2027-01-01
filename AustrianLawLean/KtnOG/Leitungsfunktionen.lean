@@ -72,8 +72,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Suche im RIS am 31. 12. 2026 mit `Krnt ObjektivierungsG` und Paragraph (Vwgh, Vfgh): § 6, § 17, § 18, § 20 und § 23 je 0 Treffer;
-§ 14 drei, § 15 und § 16 mehrere Rechtssätze. Der Verfassungsgerichtshof wies 2020 einen Antrag zu den §§ 15 und 16 ab
-(G 3/2020, zur Fassung LGBl Nr 50/2019; siehe `KtnOG.Objektivierung`). Verwendet:
+§ 14 drei, § 15 und § 16 mehrere Rechtssätze. Der Verfassungsgerichtshof wies 2020 einen Individualantrag zu den §§ 15 und 16 als
+unzulässig zurück (G 3/2020, zur Fassung LGBl Nr 50/2019), ohne über den Inhalt zu entscheiden. Verwendet:
 
 * VwGH 13. 11. 2009, AW 2009/12/0013 (ECLI:AT:VWGH:2009:AW2009120013.A02), Beschluss über die aufschiebende Wirkung: »eine
   zwischenzeitige Ausübung der Funktion und ein damit allenfalls einhergehender Erfahrungsgewinn auch im Rahmen eines allenfalls

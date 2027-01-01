@@ -27,12 +27,30 @@ Zitate:
 * **§ 70b Abs 1**: „die ab dem 1. Jänner 1963 geboren worden sind“; „eine Mindestdauer von einem Jahr“. **Abs 3**: „in der Höhe
   von 1 % der Bemessungsgrundlage“; „gemeinsam mit dem Dienstgeberbeitrag für den 13. Monat“.
 
+@nicht-modelliert 20000034/p42a/abs2: Anpassung des Ersatzbetrags durch Verordnung; der geltende Wert steht in § 4 der Verordnung.
+@nicht-modelliert 20000034/p56/abs1: Neben- und Reisegebühren nach dem L-BG (sinngemäß); deren Beträge sind nicht Teil dieses Moduls.
+@nicht-modelliert 20000034/p56/abs2/satz1: Festhalten der Nebengebührenwerte nach den Beamtenbestimmungen.
+@nicht-modelliert 20000034/p56/abs2/satz2: monatliche Mitteilung; ohne sie läuft keine Frist, das Datum der Bekanntgabe ist Eingabe.
+@nicht-modelliert 20000034/p56/abs3d: Pflegezulage nach Verordnung (nicht gelesen); ihr Betrag wird nicht gerechnet.
+@nicht-modelliert 20000034/p70b/abs1/satz2: Verträge des Landes mit Pensionskasse und Personalvertretung.
+@nicht-modelliert 20000034/p70b/abs1/z1: Vertrag des Landes.
+@nicht-modelliert 20000034/p70b/abs1/z2: Vereinbarung des Landes.
+@nicht-modelliert 20000034/p70b/abs1/z3: Betriebsvereinbarung.
+@nicht-modelliert 20000034/p70b/abs3a: Einschränkung des Beitragssatzes für 2010 und 2011, vor der gelesenen Fassung.
+@nicht-modelliert 20000034/p70b/abs4: freiwillige Dienstnehmerbeiträge; ihre Höhe wählen die Bediensteten.
+@nicht-modelliert 20001601/p3/abs1: Monatsentgelte im Schema I als Tabelle.
+@nicht-modelliert 20001601/p3/abs2: Monatsentgelte im Schema II als Tabelle.
+@nicht-modelliert 20001601/p3/abs4: Sonderentgelte aus Sonderverträgen; betrifft nur Sondervertragsbedienstete.
+@nicht-modelliert 20001601/p6/abs1: Monatsentgelt der Kindergartenpädagoginnen und -pädagogen als Tabelle.
+
 ## Geltungsbeginn
 
 §§ 56, 56a und 70b gelten in den gelesenen Fassungen seit den genannten Tagen und entfallen nach § 87 Abs 34 L-VBG mit 1. 7.
 2027. Die Beträge der Verordnung gelten seit 1. 7. 2026 (§ 11 der Verordnung); für frühere Tage geben die Betragsfunktionen
 `none`, weil die früheren Verordnungen nicht gelesen sind. Eine spätere Erhöhung nach § 63 Abs 1 im Zeitraum bis 30. 6. 2027 ist
-beim Abruf nicht kundgemacht; die Beträge gelten unter diesem Vorbehalt.
+beim Abruf nicht kundgemacht; die Beträge gelten unter diesem Vorbehalt. Das Ende der Dreijahresfrist nach § 56 Abs 2
+(`bestreitungsEnde`) kann nach dem 30. 6. 2027 liegen; ob die Frist dann nach anderen Vorschriften weiterläuft, ist nicht
+geprüft.
 
 ## Lesarten
 
@@ -81,7 +99,8 @@ def inFassung (ab stichtag : Datum) : Bool := Datum.le ab stichtag && Datum.le s
 /-! ## § 56 Abs 2: Anerkennung der Nebengebührenwerte -/
 
 /-- § 41c: Der 8. Abschnitt (mit §§ 56 und 56a) gilt für vor dem 1. 1. 2016 begründete Dienstverhältnisse ohne wirksame Erklärung
-nach § 44 LB-GG. `seit`: Beginn des Dienstverhältnisses zum Land. -/
+nach § 44 LB-GG. `seit`: Beginn des Dienstverhältnisses zum Land.
+@key 20000034/p41c -/
 structure Verhaeltnis where
   seit : Datum
   erklaerungNach44 : Bool
@@ -89,7 +108,8 @@ structure Verhaeltnis where
 def abschnitt8 (v : Verhaeltnis) : Bool := Datum.lt v.seit ⟨2016, 1, 1⟩ && !v.erklaerungNach44
 
 /-- § 56 Abs 2 Satz 3: Ende der Frist, binnen derer die Summe schriftlich bestritten werden kann; `none`: § 56 nicht anwendbar
-oder außerhalb der Fassung. -/
+oder außerhalb der Fassung.
+@key 20000034/p56/abs2/satz3 -/
 def bestreitungsEnde (v : Verhaeltnis) (bekanntgabe : Datum) : Option Ende :=
   if inFassung ⟨2020, 8, 1⟩ bekanntgabe && abschnitt8 v then some (monatsfrist bekanntgabe 36) else none
 
@@ -109,7 +129,9 @@ def zulageBerechtigt : Schema → Bool
   | .anderes => false
 
 /-- § 56 Abs 3 mit § 3 Abs 3 der Verordnung: Höhe in Cent je Monat, Vollbeschäftigte; `some 0`: kein Anspruch. `none`: früher als
-1. 7. 2026, nach dem 30. 6. 2027, Teilbeschäftigung oder § 56 nicht anwendbar (§ 41c). -/
+1. 7. 2026, nach dem 30. 6. 2027, Teilbeschäftigung oder § 56 nicht anwendbar (§ 41c).
+@key 20000034/p56/abs3
+@key 20001601/p3/abs3 -/
 def verwaltungsdienstzulage (v : Verhaeltnis) (stichtag : Datum) (s : Schema) (vollbeschaeftigt : Bool) : Option Nat :=
   if !inFassung ⟨2026, 7, 1⟩ stichtag || !abschnitt8 v || !vollbeschaeftigt then none
   else some (if zulageBerechtigt s then 29520 else 0)
@@ -128,7 +150,8 @@ inductive Arzt where
   deriving DecidableEq, Repr
 
 /-- § 56 Abs 3a: Anspruch auf die Spitalsärztezulage (Beschäftigte der SALK, ohne Führungskräfte und Stellvertreter des ärztlichen
-Direktors). -/
+Direktors).
+@key 20000034/p56/abs3a/satz1 -/
 def spitalsaerztezulage (v : Verhaeltnis) (stichtag : Datum) (arzt salk fuehrungskraft stellvertreterAerztlicherDirektor : Bool) :
     Option Bool :=
   if !inFassung ⟨2020, 8, 1⟩ stichtag || !abschnitt8 v then none
@@ -143,11 +166,14 @@ def satzZ1 : Arzt → Nat
   | _ => 1149
 
 /-- § 56 Abs 3b Z 1 Schlussteil: 9,59 Prozentpunkte für die genannten Kliniken, 20,93 bei Habilitation, außer wenn aus diesem Grund
-schon eine Maßnahme nach § 59 erfolgte. -/
+schon eine Maßnahme nach § 59 erfolgte.
+@key 20000034/p56/abs3b/z1/satz1
+@key 20000034/p56/abs3b/z1/satz2 -/
 def satzZ1Mit (a : Arzt) (klinik habilitation massnahme59 : Bool) : Nat :=
   satzZ1 a + (if klinik then 959 else 0) + (if habilitation && !massnahme59 then 2093 else 0)
 
-/-- § 56 Abs 3b Z 2: zweiter Teilbetrag ab 1. 1. 2018, Hundertstel des Monatsentgelts ohne Zulagen. -/
+/-- § 56 Abs 3b Z 2: zweiter Teilbetrag ab 1. 1. 2018, Hundertstel des Monatsentgelts ohne Zulagen.
+@key 20000034/p56/abs3b/z2 -/
 def satzZ2 : Arzt → Nat
   | .ersterOberarzt => 4779
   | .oberarzt => 4779
@@ -158,7 +184,8 @@ def satzZ2 : Arzt → Nat
   | .basisausbildung => 4565
 
 /-- § 56 Abs 3c: Fachärzteanteil in Prozent des Gehaltes Dienstklasse V Stufe 2; nur Fachärzte (der Aufrufer gibt `facharzt`
-nach dem ÄrzteG an). -/
+nach dem ÄrzteG an).
+@key 20000034/p56/abs3c -/
 def satzFachaerzteanteil (facharzt : Bool) (entlohnungsstufe : Nat) : Nat :=
   if !facharzt then 0 else if entlohnungsstufe ≤ 18 then 6 else 3
 
@@ -175,7 +202,11 @@ def facharztMoeglich : Arzt → Bool → Bool
 
 /-- Feststehender Anteil samt Fachärzteanteil in Cent, ohne Rundung, für Vollbeschäftigte. `entgelt`: Monatsentgelt ohne
 Zulagen in Cent. `none` ohne Anspruch nach Abs 3a (`spitalsaerztezulage`), bei Teilbeschäftigung, bei unmöglicher Angabe
-`facharzt` und vor dem 1. 7. 2026. -/
+`facharzt` und vor dem 1. 7. 2026.
+@key 20000034/p56/abs3a/satz2
+@key 20000034/p56/abs3b/satz1
+@key 20000034/p42a/abs1
+@key 20001601/p4 -/
 def zulageBetrag (v : Verhaeltnis) (stichtag : Datum) (arzt salk fuehrungskraft stellvertreter vollbeschaeftigt : Bool)
     (a : Arzt) (entgelt : Nat) (klinik habilitation massnahme59 facharzt : Bool) (stufe : Nat) : Option Rat :=
   if !inFassung ⟨2026, 7, 1⟩ stichtag || !vollbeschaeftigt || !facharztMoeglich a facharzt ||
@@ -186,7 +217,8 @@ def zulageBetrag (v : Verhaeltnis) (stichtag : Datum) (arzt salk fuehrungskraft 
 /-! ## § 56 Abs 4: Pflegedienstzulage -/
 
 /-- § 56 Abs 4: Gehobener Gesundheits- und Krankenpflegedienst: bis Stufe 10 die niedrigere, ab 11 die höhere. `none` für
-andere Verwendungen. -/
+andere Verwendungen.
+@key 20000034/p56/abs4 -/
 def hoeherePflegedienstzulage (v : Verhaeltnis) (stichtag : Datum) (gehobenePflege : Bool) (entlohnungsstufe : Nat) :
     Option Bool :=
   if !inFassung ⟨2020, 8, 1⟩ stichtag || !abschnitt8 v || !gehobenePflege then none else some (decide (11 ≤ entlohnungsstufe))
@@ -194,32 +226,42 @@ def hoeherePflegedienstzulage (v : Verhaeltnis) (stichtag : Datum) (gehobenePfle
 /-! ## § 56a: Schema kp -/
 
 /-- § 56a Abs 1 mit § 6 Abs 2 der Verordnung: Leitung einer Kinderbetreuungseinrichtung, Cent je Monat; `none` bei null Gruppen,
-außerhalb des Schemas kp, vor dem 1. 7. 2026 und nach dem 30. 6. 2027. -/
+außerhalb des Schemas kp, vor dem 1. 7. 2026 und nach dem 30. 6. 2027.
+@key 20000034/p56a/abs1
+@key 20001601/p6/abs2 -/
 def leitungsZulage (v : Verhaeltnis) (stichtag : Datum) (schemaKp : Bool) (gruppen : Nat) : Option Nat :=
   if !inFassung ⟨2026, 7, 1⟩ stichtag || !abschnitt8 v || !schemaKp || gruppen = 0 then none
   else some (17340 + (gruppen - 1) * 5780)
 
 /-- § 56a Abs 2 mit § 6 Abs 3 der Verordnung: Sonderkindergartenpädagogik, Cent je Monat; `none` ohne diese
-Tätigkeit. -/
+Tätigkeit.
+@key 20000034/p56a/abs2
+@key 20001601/p6/abs3 -/
 def sonderkindergartenZulage (v : Verhaeltnis) (stichtag : Datum) (taetigAlsSonderpaedagogik : Bool) : Option Nat :=
   if inFassung ⟨2026, 7, 1⟩ stichtag && abschnitt8 v && taetigAlsSonderpaedagogik then some 33240 else none
 
 /-! ## § 70b: Pensionskasse -/
 
-/-- § 70b Abs 1 und 2: Ist eine Pensionskassenzusage zu machen? `dienstMonate`: Mindestdauer ein Jahr. -/
+/-- § 70b Abs 1 und 2: Ist eine Pensionskassenzusage zu machen? `dienstMonate`: Mindestdauer ein Jahr.
+@key 20000034/p70b/abs1/satz1
+@key 20000034/p70b/abs2 -/
 def pensionskassenzusage (stichtag geburt : Datum) (dienstMonate : Nat) (ausgenommenNachAbs2 : Bool) : Option Bool :=
   if !inFassung ⟨2024, 7, 1⟩ stichtag then none
   else some (Datum.le ⟨1963, 1, 1⟩ geburt && decide (12 ≤ dienstMonate) && !ausgenommenNachAbs2)
 
-/-- § 70b Abs 3 Satz 2 und 3: Bemessungsgrundlage eines Monats in Cent, die Sonderzahlungen eines Jahres gleich verteilt. -/
+/-- § 70b Abs 3 Satz 2 und 3: Bemessungsgrundlage eines Monats in Cent, die Sonderzahlungen eines Jahres gleich verteilt.
+@key 20000034/p70b/abs3/satz2
+@key 20000034/p70b/abs3/satz3 -/
 def bemessungsgrundlage (monatsentgelt zulagen sonderzahlungenJahr : Nat) : Rat :=
   ((monatsentgelt + zulagen : Nat) : Rat) + (sonderzahlungenJahr : Rat) / 12
 
-/-- § 70b Abs 3 Satz 1: Dienstgeberbeitrag 1 %, ohne Rundung. -/
+/-- § 70b Abs 3 Satz 1: Dienstgeberbeitrag 1 %, ohne Rundung.
+@key 20000034/p70b/abs3/satz1 -/
 def dienstgeberbeitrag (stichtag : Datum) (grundlage : Rat) : Option Rat :=
   if !inFassung ⟨2024, 7, 1⟩ stichtag then none else some (grundlage / 100)
 
-/-- § 70b Abs 3 Satz 4: Die Beiträge der ersten zwölf Monate werden mit dem Beitrag des 13. Monats entrichtet. -/
+/-- § 70b Abs 3 Satz 4: Die Beiträge der ersten zwölf Monate werden mit dem Beitrag des 13. Monats entrichtet.
+@key 20000034/p70b/abs3/satz4 -/
 def faelligImMonat (stichtag : Datum) (dienstmonat : Nat) : Option Nat :=
   if !inFassung ⟨2024, 7, 1⟩ stichtag then none else some (if dienstmonat ≤ 13 then 13 else dienstmonat)
 

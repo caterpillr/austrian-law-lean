@@ -5,7 +5,7 @@ import AustrianLawLean.NOeUmgebungslaerm.Verordnung
 # Fragen: Seveso-Betriebe in Kärnten und Lärmschutz an Straßen in Niederösterreich
 
 Beispielfragen an die Module `KrntSeveso.Pflichten` (Kärntner Seveso-Betriebegesetz 2015) und `NOeUmgebungslaerm.Verordnung`
-(NÖ Umgebungslärmschutzverordnung). Die Antworten gelten im Modell (Fassung am 1. Januar 2027). Keine Rechtsauskunft. Siehe README.
+(NÖ Umgebungslärmschutzverordnung). Die Antworten gelten für die Rechtslage am 1. Jänner 2027. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.UmwelthaftungAnlagen
@@ -38,8 +38,8 @@ theorem frage_kaernten_inspektion_obere :
 /-- **Frage:** Ihr Betrieb in Kärnten, der nicht unter die Gewerbeordnung, das Abfallwirtschaftsgesetz oder das
 Mineralrohstoffgesetz fällt, ist ein Betrieb der unteren Klasse. Die letzte Inspektion war am 1. März 2025, die nächste am 1. März 2027.
 Ist das für die Inspektion nach dem Seveso-Gesetz zulässig, wenn das Inspektionsprogramm nichts anderes festlegt?
-    **Antwort:** Ja. Für die untere Klasse gilt ein Abstand von höchstens drei Jahren (§ 12 Abs 4 Satz 2 K-SBG 2015). Derselbe Abstand bei einem
-    Betrieb der oberen Klasse ist nein: dort gilt ein Jahr. -/
+    **Antwort:** Ja. Für die untere Klasse gilt ein Abstand von höchstens drei Jahren (§ 12 Abs 4 Satz 2 K-SBG 2015). Bei einem
+    Betrieb der oberen Klasse wäre derselbe Abstand zu groß: dort gilt ein Jahr. -/
 theorem frage_kaernten_inspektion_untere :
     inspektionsabstand .nein .untere ⟨2025, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja ∧
     inspektionsabstand .nein .obere ⟨2025, 3, 1⟩ ⟨2027, 3, 1⟩ = .nein := by

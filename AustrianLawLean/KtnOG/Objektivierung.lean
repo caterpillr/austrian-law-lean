@@ -131,7 +131,9 @@ Die Suche nach der Norm kann Entscheidungen übersehen, die den Paragraphen nur 
   Stelle Gereihten) ist nur über den Ausschluss in Abs 2 gerechnet.
 * **„Mindestens 3“ bei Noten (`ueberpruefungBegehrbar`):** § 10 Abs 3 lässt offen, ob der Zahlenwert ab 3,00 oder mindestens die
   Note 3 gemeint ist. Sicher `ja` ist nur der Durchschnitt 3,00; andere Werte sind innerhalb der Frist `offen`.
-* **Verfahrensschritte:** Ob das Verfahren die Verordnung nach § 6 Abs 5 eingehalten hat, ist keine Eingabe dieses Moduls.
+* **Verfahrensschritte:** Ob das Verfahren die Verordnung nach § 6 Abs 5 eingehalten hat, ist keine Eingabe dieses Moduls. Die Kärntner
+  Objektivierungsverordnung (Gesetzesnummer 20000044, gelesen in der Fassung am 1. Jänner 2027) regelt den Ablauf der Verfahren und
+  setzt keine Frist, die eines der Ergebnisse hier ändert.
 
 ## Nicht modelliert
 

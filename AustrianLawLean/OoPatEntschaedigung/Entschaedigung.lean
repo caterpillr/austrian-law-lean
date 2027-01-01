@@ -28,6 +28,7 @@ Mitgliedern nach § 13 Abs 1 Z 2 und 3 und die Ethikkommission nach § 18 Oö. K
 zusammengefasst); die Frage, ob eine Person für eine Sitzung zwei Posten zugleich erhält (der Text sagt es nicht, das Modell rechnet
 jeden Posten einzeln); die Stimmberechtigung ist eine Tatsache (`teilgenommen` = stimmberechtigt teilgenommen bzw. betraut).
 
+
 ## Rechtsprechung
 
 Im RIS ist zu diesem Titel kein Rechtssatz eingetragen (Stand 31. Dezember 2026).
@@ -80,7 +81,12 @@ inductive Ergebnis where
 
 /-- Die Entschädigung für einen Posten. `teilgenommen`: stimmberechtigt teilgenommen (Sitzung, Ethikkommission) bzw. mit der
 Berichterstattung betraut (Berichterstattung); Tatsache. `bezug`: Bezug der Gehaltsstufe 2 der Dienstklasse V in Cent, `none` =
-nicht bekannt. Stelle: § 1 Z 1 bis 4. -/
+nicht bekannt. Stelle: § 1 Z 1 bis 4.
+@key 20000350/p1/t1
+@key 20000350/p1/z1
+@key 20000350/p1/z2
+@key 20000350/p1/z3
+@key 20000350/p1/z4 -/
 def entschaedigung (stichtag : Datum) (posten : Posten) (teilgenommen : Bool) (bezug : Option Nat) : Ergebnis :=
   if Datum.lt stichtag fassungStichtag then .offen
   else if !teilgenommen then .keinAnspruch
