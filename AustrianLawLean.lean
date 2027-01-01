@@ -470,6 +470,7 @@ import AustrianLawLean.Alltagsfristen.BSVG2
 import AustrianLawLean.Alltagsfristen.BSVG3
 import AustrianLawLean.Alltagsfristen.BSVG4
 import AustrianLawLean.Alltagsfristen.BSVG5
+import AustrianLawLean.Alltagsfristen.BSVG6
 import AustrianLawLean.Alltagsfristen.DHG
 import AustrianLawLean.Alltagsfristen.DPMG
 import AustrianLawLean.Alltagsfristen.DVG
@@ -635,6 +636,7 @@ import AustrianLawLean.Altersgrenzen.GSVG1
 import AustrianLawLean.Altersgrenzen.GSVG3
 import AustrianLawLean.Altersgrenzen.KrntSpAG
 import AustrianLawLean.Altersgrenzen.KtnJG
+import AustrianLawLean.Altersgrenzen.LWAG
 import AustrianLawLean.Altersgrenzen.NOeSportG
 import AustrianLawLean.Altersgrenzen.OoeBeamteG
 import AustrianLawLean.Altersgrenzen.OoeJSchG
@@ -1395,6 +1397,7 @@ import AustrianLawLean.Betraege.BSVG1
 import AustrianLawLean.Betraege.BSVG2
 import AustrianLawLean.Betraege.BSVG4
 import AustrianLawLean.Betraege.BSVG5
+import AustrianLawLean.Betraege.BSVG6
 import AustrianLawLean.Betraege.EKHG
 import AustrianLawLean.Betraege.EStG
 import AustrianLawLean.Betraege.EUVollstrAHG
@@ -1416,6 +1419,7 @@ import AustrianLawLean.Betraege.KoGeV
 import AustrianLawLean.Betraege.KtnChG
 import AustrianLawLean.Betraege.KtnWBHG
 import AustrianLawLean.Betraege.KTZG
+import AustrianLawLean.Betraege.LWAG
 import AustrianLawLean.Betraege.MarkSchG
 import AustrianLawLean.Betraege.MusThG
 import AustrianLawLean.Betraege.NoeGemeindeAbgabentarif
@@ -1756,9 +1760,14 @@ import AustrianLawLean.BSVG.KvMutterschaft
 import AustrianLawLean.BSVG.KvZahnReha
 import AustrianLawLean.BSVG.Meldung
 import AustrianLawLean.BSVG.Pflicht
+import AustrianLawLean.BSVG.PvAlterspension
 import AustrianLawLean.BSVG.PvBemessung
 import AustrianLawLean.BSVG.PvErstattung
+import AustrianLawLean.BSVG.PvErwerbsunfaehigkeit
+import AustrianLawLean.BSVG.PvHinterbliebene
+import AustrianLawLean.BSVG.PvHinterbliebenenAusmass
 import AustrianLawLean.BSVG.PvKinder
+import AustrianLawLean.BSVG.PvWanderversicherung
 import AustrianLawLean.BSVG.PvWartezeit
 import AustrianLawLean.BSVG.PvZeiten
 import AustrianLawLean.BSVG.Ruhen
@@ -2778,6 +2787,7 @@ import AustrianLawLean.Fragen.BauenZaunPv
 import AustrianLawLean.Fragen.Bauernbeitraege
 import AustrianLawLean.Fragen.Bauernkrankenversicherung
 import AustrianLawLean.Fragen.Bauernleistungen
+import AustrianLawLean.Fragen.Bauernpensionsleistungen
 import AustrianLawLean.Fragen.Bauernpensionszeiten
 import AustrianLawLean.Fragen.Bauernrueckstaende
 import AustrianLawLean.Fragen.Bauernversicherung
@@ -5400,6 +5410,7 @@ import AustrianLawLean.LPachtG.Kern
 import AustrianLawLean.LTWO.Ausschluss
 import AustrianLawLean.LTWO.Mandate
 import AustrianLawLean.LuftEG.Entschaedigung
+import AustrianLawLean.LWAG.Zuwendungen
 import AustrianLawLean.LWKammer.Landarbeiterkammer
 import AustrianLawLean.LWKammer.Umlage
 import AustrianLawLean.LWKammer.Wahlzahl
@@ -6628,8 +6639,11 @@ import AustrianLawLean.SeilbG.Strafen
 import AustrianLawLean.SFBG.Bussgeld
 import AustrianLawLean.SFBG.Mindestanteile
 import AustrianLawLean.SHGG.Anrechnung
+import AustrianLawLean.SHGG.Bezug2027
 import AustrianLawLean.SHGG.Bezugsberechtigung
 import AustrianLawLean.SHGG.Hoechstsaetze
+import AustrianLawLean.SHGG.Pflichten2027
+import AustrianLawLean.SHGG.Saetze2027
 import AustrianLawLean.SJG.Aufenthalt
 import AustrianLawLean.SJG.Querschnitt
 import AustrianLawLean.SKAG.Aufsicht

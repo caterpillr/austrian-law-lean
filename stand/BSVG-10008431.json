@@ -1672,6 +1672,9 @@
       "art": "§",
       "nummer": "98",
       "dokumentnummer": "NOR40283210",
+      "hash": "sha256:4608e79a9d384bc64cb82ec39c68d2e40211a91e96ae299d27e1b6dee181fb6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BSVG/KvMutterschaft.lean"
       ],
@@ -1686,6 +1689,9 @@
       "art": "§",
       "nummer": "99",
       "dokumentnummer": "NOR40283212",
+      "hash": "sha256:b51cc638cc1b73c691f2733f156ba6a10cd46a9734a28512e6a6ce9096d4de0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BSVG/KvMutterschaft.lean"
       ],
@@ -2027,6 +2033,292 @@
       "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BSVG/PvKinder.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR40125273",
+      "hash": "sha256:7647c9a804cfe5b21ed4039f1b2dca7c940203d435d465a3d630e262f63dfa38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvErwerbsunfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR40275091",
+      "hash": "sha256:8c6e5350804cb269df46b5bbfc1dd7efee11e02c3c76ad2822d8a0233f6d72b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvErwerbsunfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "124",
+      "dokumentnummer": "NOR40178522",
+      "hash": "sha256:ac1819557bb0eb4eac38b45be2da35a31d8442f2c33a0b12671a02d2a0d60961",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvErwerbsunfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "124a",
+      "dokumentnummer": "NOR40066241",
+      "hash": "sha256:f2f77315412f21f19095cbc2e7879493ca5e9d83d6b43fc501a9800b79718087",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvErwerbsunfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "124b",
+      "dokumentnummer": "NOR40006172",
+      "hash": "sha256:a794b36773a9fc48492ebbbee0a867e5ea1b37d7cd06473d0017ac2411500aae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvErwerbsunfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR40043383",
+      "hash": "sha256:2998a0effbf222281a7d48525f96780369cf50a154c761588a3d8f6522fc1638",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvAlterspension.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR40114622",
+      "hash": "sha256:6f8612803affd6bd2cf74c3975c9e9685221a1ea5d25033b28adebf1937ef43c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvAlterspension.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "NOR40125277",
+      "hash": "sha256:c01cedc9112a0260e4f0fd055c149a1912b0cb5faecf14cb88b8772b628de17b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvAlterspension.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "132",
+      "dokumentnummer": "NOR40043386",
+      "hash": "sha256:ed5c7fff78b52fc48abd0c3e976c67ee89b5924ad5bdeab7a59b2081d42b378b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvAlterspension.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "133",
+      "dokumentnummer": "NOR40167818",
+      "hash": "sha256:142b6d8aeec5e58da8f0a60fe8b768013f065adff229cfb2a239986ee0d77a68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvAlterspension.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "134a",
+      "dokumentnummer": "NOR40259161",
+      "hash": "sha256:885b36dbaab162fffc8fc90bf672358aaaf6348c30f96afd57192eb3334056d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvAlterspension.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "NOR40022086",
+      "hash": "sha256:7ca3985a74ad39304ab96a63a3e5f311212e8a64e0d996851dcc9a0c063ed443",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvAlterspension.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "135a",
+      "dokumentnummer": "NOR40264423",
+      "hash": "sha256:a4694f0b165749520f8152c94a2532248139c0e37eff8e32f4fd985babf6306f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvAlterspension.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "126",
+      "dokumentnummer": "NOR40120842",
+      "hash": "sha256:3359f4d030d3e2bbd93451bbdc22e8d57e79ec0f4092b5fa796090d72fde0b77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvHinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "127",
+      "dokumentnummer": "NOR40264434",
+      "hash": "sha256:9887bf4bfc75b250057fd4f1fca45d71c8b86f3e7386cb32e8e750b8f7991ed5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvHinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "NOR40154188",
+      "hash": "sha256:d1dcdd3a44f94ceea6a69bb0d08265672dced7f5558c273719da206db30349f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvHinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "129",
+      "dokumentnummer": "NOR40006177",
+      "hash": "sha256:172b3d5d1f2b82b830bdc4a9479c8cce656c9380e9f6d9866e129495833214f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvHinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "137",
+      "dokumentnummer": "NOR40006187",
+      "hash": "sha256:ab66cd4688a17583809667f70bbc31c6ba2f8cc2c794828e2f2783d1e822df20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvHinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "136",
+      "dokumentnummer": "NOR40154189",
+      "hash": "sha256:e00852ee6a19ec7afc2d07a1b2b571bd7049c369f92850802c9473040469ed14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvHinterbliebenenAusmass.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "138",
+      "dokumentnummer": "NOR40006188",
+      "hash": "sha256:43a2edbea58b04f69b3ae6ff33876a46edcd4ab20eb88c82c8d12f3168613538",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvHinterbliebenenAusmass.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "139a",
+      "dokumentnummer": "NOR40114623",
+      "hash": "sha256:0e67548f7caac45d03fdd0cbdf02452d8ff99dbfa77ca7c2242037af4e31fdc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvHinterbliebenenAusmass.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR40134381",
+      "hash": "sha256:05d52291acb1af05e2c69ae320ea3e777e3fd76e09fd0bcc070523ee6261d2bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvWanderversicherung.lean"
       ]
     }
   ],

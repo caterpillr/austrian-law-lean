@@ -13,7 +13,9 @@ import AustrianLawLean.WWBG.Wohnbeihilfe
 # Sozialhilfe nach Bundesland (Wien und Oberösterreich im Vergleich)
 
 Die Sozialhilfe ist Landessache; der Bund gibt nur die Grundsätze vor (Sozialhilfe-Grundsatzgesetz, Modul
-`SHGG`). Von den neun Ländern sind zwei ausgeführt: **Wien** (Wiener Mindestsicherungsgesetz, Modul `WMG`, dazu
+`SHGG`). Seit 30. Dezember 2026 gelten neue Grundsätze (`SHGG.Saetze2027`, `SHGG.Bezug2027`, `SHGG.Pflichten2027`); bis zu den
+Ausführungsgesetzen der Länder (zwölf Monate) gilt das hier verglichene Landesrecht unverändert. Die Vergleiche dieses Moduls mit dem
+Grundsatzgesetz beziehen sich auf die Fassung davor. Von den neun Ländern sind zwei ausgeführt: **Wien** (Wiener Mindestsicherungsgesetz, Modul `WMG`, dazu
 die Wohnbeihilfe nach dem Wiener Wohnbeihilfegesetz, Modul `WWBG`) und **Oberösterreich** (Oö.
 Sozialhilfe-Ausführungsgesetz, Modul `SOHAG`). Für die übrigen sieben Länder antworten die Funktionen mit
 `none`.
@@ -37,9 +39,9 @@ Dateiköpfe der Module.
   einen Freibetrag bis 35 %; Oberösterreich begrenzt ihn auf 20 % des Basiswerts. Im Wiener Mindestsicherungsgesetz
   steht dazu in § 11 nur die Ausnahme der Sonderzahlungen aus Erwerbstätigkeit; ob und wo Wien einen Prozent-
   Freibetrag regelt, weiß das Modell nicht (`none`).
-* **Wohnbeihilfe und Sozialhilfe (`wohnbeihilfe_neben_mindestsicherung`):** Nach § 2 Abs 5 SHG-G muss der
-  gleichzeitige Bezug von Wohnbeihilfe und der monatlichen Leistung ausgeschlossen sein; Wien tut das in § 3
-  Abs 5 WWBG. Für Oberösterreich (Wohnbeihilfe nach dem Oö. Wohnbauförderungsgesetz 1993) ist das nicht
+* **Wohnbeihilfe und Sozialhilfe (`wohnbeihilfe_neben_mindestsicherung`):** Nach § 2 Abs 5 SHG-G in der Fassung bis
+  29. Dezember 2026 musste der gleichzeitige Bezug von Wohnbeihilfe und der monatlichen Leistung ausgeschlossen sein
+  (seit 30. Dezember 2026 ‚kann‘ das Land ihn ausschließen); Wien tut das in § 3 Abs 5 WWBG. Für Oberösterreich (Wohnbeihilfe nach dem Oö. Wohnbauförderungsgesetz 1993) ist das nicht
   modelliert.
 
 * **Wiens 75-Prozent-Sätze liegen über dem Höchstsatz (`wien_75_ueber_grundsatzhoechstsatz`):** Für

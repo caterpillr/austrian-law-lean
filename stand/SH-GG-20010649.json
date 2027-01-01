@@ -9,41 +9,51 @@
       "gesetzesnummer": "20010649",
       "art": "§",
       "nummer": "2",
-      "dokumentnummer": "NOR40214601",
-      "hash": "sha256:dfe50265112cff3dd60f39b47e79297b8d6b7cfaa2fe779e64120634f27ae15d",
+      "dokumentnummer": "NOR40282941",
+      "hash": "sha256:6379c36e0d54a977c4113b939663f5bce09b592f4eeaa41275cc0ba759678893",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
+        "AustrianLawLean/SHGG/Bezug2027.lean",
         "AustrianLawLean/WWBG/Wohnbeihilfe.lean"
       ],
-      "notiz": "nur Abs 5 Satz 2 zitiert"
+      "historisch": [
+        "NOR40214601"
+      ]
     },
     {
       "kurz": "SH-GG",
       "gesetzesnummer": "20010649",
       "art": "§",
       "nummer": "3",
-      "dokumentnummer": "NOR40214602",
-      "hash": "sha256:163c2c7ca0a9e4ae6d0c985f7783998c7c92060a7371e10128524c13bc25ca72",
+      "dokumentnummer": "NOR40282942",
+      "hash": "sha256:6df809d98780e9043aac2bc361808c7962d513a406c78805a2e5186d0e12cc85",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
-        "AustrianLawLean/SHGG/Anrechnung.lean"
+        "AustrianLawLean/SHGG/Anrechnung.lean",
+        "AustrianLawLean/SHGG/Bezug2027.lean"
       ],
-      "notiz": "Abs 3 und Abs 6 Satz 2 zitiert"
+      "historisch": [
+        "NOR40214602"
+      ]
     },
     {
       "kurz": "SH-GG",
       "gesetzesnummer": "20010649",
       "art": "§",
       "nummer": "4",
-      "dokumentnummer": "NOR40214603",
-      "hash": "sha256:585609850566bc05e71bdb985a5010b3e0e47e70424d63541cc2d41ff64f691d",
+      "dokumentnummer": "NOR40282943",
+      "hash": "sha256:d3127e6fbe032df4c420e8c567ba0721ac8f86d616b17189c0e5cfb4c86e4370",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
-        "AustrianLawLean/SHGG/Bezugsberechtigung.lean",
-        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+        "AustrianLawLean/Faelle/Alleinerziehend.lean",
+        "AustrianLawLean/SHGG/Bezug2027.lean",
+        "AustrianLawLean/SHGG/Bezugsberechtigung.lean"
+      ],
+      "historisch": [
+        "NOR40214603"
       ]
     },
     {
@@ -51,22 +61,23 @@
       "gesetzesnummer": "20010649",
       "art": "§",
       "nummer": "5",
-      "dokumentnummer": "NOR40269821",
-      "hash": "sha256:1aa309c2623b4db9ee4da698aa11f05e9b2c1468c91c28909d36dbba0fb58748",
+      "dokumentnummer": "NOR40282944",
+      "hash": "sha256:887d2997603f120c0ac0b95046654da24061042a3dd41abcf2cb3f8edd7afdcb",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Faelle/Alleinerziehend.lean",
         "AustrianLawLean/Faelle/WMGZeitreihe.lean",
         "AustrianLawLean/SHGG/Hoechstsaetze.lean",
+        "AustrianLawLean/SHGG/Saetze2027.lean",
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "Abs 2 Z 3 laut Anmerkung durch VfGH aufgehoben (BGBl. I Nr. 108/2019)",
       "historisch": [
         "NOR40214604",
         "NOR40219804",
         "NOR40244678",
-        "NOR40260607"
+        "NOR40260607",
+        "NOR40269821"
       ]
     },
     {
@@ -74,29 +85,139 @@
       "gesetzesnummer": "20010649",
       "art": "§",
       "nummer": "7",
-      "dokumentnummer": "NOR40269822",
-      "hash": "sha256:cfb7abbe3931cd3d794bde37b37005488f3401790432c94ce5c4570df78d8b0b",
+      "dokumentnummer": "NOR40282946",
+      "hash": "sha256:f8953dd93d7e54aaf738e2585691c94d3ad7bb79519dacba7c2872e66b197bed",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
+        "AustrianLawLean/Faelle/Alleinerziehend.lean",
         "AustrianLawLean/SHGG/Anrechnung.lean",
-        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+        "AustrianLawLean/SHGG/Pflichten2027.lean"
       ],
-      "notiz": "Abs 1, 3, 4 Satz 1, 6 und 8 zitiert"
+      "historisch": [
+        "NOR40269822"
+      ]
     },
     {
       "kurz": "SH-GG",
       "gesetzesnummer": "20010649",
       "art": "§",
       "nummer": "10",
-      "dokumentnummer": "NOR40269823",
-      "hash": "sha256:2d40c99e95463034f9c559c1c90d3124f01f7b5da6ee8b8851b86922a08d7f0e",
+      "dokumentnummer": "NOR40282949",
+      "hash": "sha256:f6b32fda23f579c715e039f6ee54cbc574d001a9a3bde3261b96b0d54470486f",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
+        "AustrianLawLean/SHGG/Bezug2027.lean",
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "Abs 2 (Inkrafttreten 1.6.2019, sieben Monate für Ausführungsgesetze)"
+      "historisch": [
+        "NOR40269823"
+      ]
+    },
+    {
+      "kurz": "SH-GG",
+      "gesetzesnummer": "20010649",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40282940",
+      "hash": "sha256:6b8661edd032c741ba7a35fa8359d1affaaa021f57e8efc4e1c08c3b115d12f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SHGG/Bezug2027.lean"
+      ]
+    },
+    {
+      "kurz": "SH-GG",
+      "gesetzesnummer": "20010649",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40282947",
+      "hash": "sha256:3e02e0ce02f028d3a0f6b42016275a7f1e966789404a1ce3398b8f7b927fb4b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SHGG/Bezug2027.lean"
+      ]
+    },
+    {
+      "kurz": "SH-GG",
+      "gesetzesnummer": "20010649",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40282950",
+      "hash": "sha256:e7ed274fbfbabb51af5374a5742469e8b748adf93be7d0c093a2fd49c9e6f731",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SHGG/Saetze2027.lean"
+      ]
+    },
+    {
+      "kurz": "SH-GG",
+      "gesetzesnummer": "20010649",
+      "art": "§",
+      "nummer": "5b",
+      "dokumentnummer": "NOR40282951",
+      "hash": "sha256:15a5229f604db17f4f00ece26c1f23dd8de2d096d26fe29675d929f36fa260e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SHGG/Saetze2027.lean"
+      ]
+    },
+    {
+      "kurz": "SH-GG",
+      "gesetzesnummer": "20010649",
+      "art": "§",
+      "nummer": "5c",
+      "dokumentnummer": "NOR40282952",
+      "hash": "sha256:b7ce94498b6c5e3869fbc048a47b87b3dd24fe09eeeceac1be652c445731bc68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SHGG/Saetze2027.lean"
+      ]
+    },
+    {
+      "kurz": "SH-GG",
+      "gesetzesnummer": "20010649",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40282945",
+      "hash": "sha256:66c78bfacaf60e592863c727a15af5ffaa7729948c361d2a35102d742333afc6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SHGG/Pflichten2027.lean"
+      ]
+    },
+    {
+      "kurz": "SH-GG",
+      "gesetzesnummer": "20010649",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "NOR40282953",
+      "hash": "sha256:28ecbb15459c97da8789e9be418460eb9c2daba38c20f0d3a90d2261bc78b9fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SHGG/Pflichten2027.lean"
+      ]
+    },
+    {
+      "kurz": "SH-GG",
+      "gesetzesnummer": "20010649",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40282948",
+      "hash": "sha256:0a3df7dbb978f51beeea4c81bd20e1a743427ca36218391f3d1cf436134bc596",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SHGG/Pflichten2027.lean"
+      ]
     }
   ]
 }
