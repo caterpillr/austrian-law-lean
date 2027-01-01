@@ -68,12 +68,13 @@ def lag_taetigkeitLaeuft (beginn tag : Datum) : Wertung :=
 def lag_fruehererFuehrtWeiter (vorzeitigGeendet : Bool) (erklaert : Datum) (neuKonstituiert : Option Datum) (tag : Datum) : Wertung :=
   Wahlvorbereitung55.fruehererFuehrtWeiter vorzeitigGeendet erklaert neuKonstituiert tag
 
-/-- § 303 Abs 3: Bleibt der Betriebsrat, dessen Wahl ein erstes Urteil aufgehoben hat, im Amt?
+/-- § 303 Abs 3: Bleibt der Betriebsrat, dessen Wahl ein erstes Urteil aufgehoben hat, im Amt? Abs 3 nennt nur die Anfechtung nach § 301 Abs 1
+    (`nachP301Abs1`); nach § 301 Abs 2 (die Wahl war nicht durchzuführen) sagt er nichts (`offen`).
     @key 20011524/p303/abs3/satz1
     @key 20011524/p303/abs3/satz3 -/
-def lag_angefochtenerImAmt (dauerBis : Datum) (ausgang : Wahlvorbereitung55.Anfechtungsausgang) (neuKonstituiert : Option Datum)
+def lag_angefochtenerImAmt (nachP301Abs1 : Bool) (dauerBis : Datum) (ausgang : Wahlvorbereitung55.Anfechtungsausgang) (neuKonstituiert : Option Datum)
     (tag : Datum) : Wertung :=
-  Wahlvorbereitung55.angefochtenerImAmt dauerBis ausgang neuKonstituiert tag
+  if nachP301Abs1 then Wahlvorbereitung55.angefochtenerImAmt dauerBis ausgang neuKonstituiert tag else .offen
 
 /-- § 303 Abs 4: Rechtshandlungen nach Beginn der Dauer bleiben gültig, wenn die Wahl später aufgehoben wird.
     @key 20011524/p303/abs4 -/
@@ -179,8 +180,9 @@ theorem lag_taetigkeitsdauer_fuenf_jahre :
 theorem lag_nach_ungueltigerklaerung :
     lag_fruehererFuehrtWeiter false ⟨2027, 3, 1⟩ none ⟨2027, 6, 1⟩ = .ja ∧ lag_fruehererFuehrtWeiter false ⟨2027, 3, 1⟩ none ⟨2027, 6, 2⟩ = .nein ∧
     lag_fruehererFuehrtWeiter true ⟨2027, 3, 1⟩ none ⟨2027, 4, 1⟩ = .nein ∧
-    lag_angefochtenerImAmt ⟨2032, 1, 1⟩ .nochOffen none ⟨2028, 1, 1⟩ = .ja ∧
-    lag_angefochtenerImAmt ⟨2032, 1, 1⟩ (.stattgegeben ⟨2028, 1, 1⟩) none ⟨2028, 1, 2⟩ = .nein ∧
+    lag_angefochtenerImAmt true ⟨2032, 1, 1⟩ .nochOffen none ⟨2028, 1, 1⟩ = .ja ∧
+    lag_angefochtenerImAmt false ⟨2032, 1, 1⟩ .nochOffen none ⟨2028, 1, 1⟩ = .offen ∧
+    lag_angefochtenerImAmt true ⟨2032, 1, 1⟩ (.stattgegeben ⟨2028, 1, 1⟩) none ⟨2028, 1, 2⟩ = .nein ∧
     lag_handlungGueltig true .ja = .ja ∧ lag_handlungGueltig false .ja = .offen := by decide +kernel
 
 /-- Vorzeitiges Ende und Parteifähigkeit. -/

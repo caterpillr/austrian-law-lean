@@ -49,7 +49,7 @@ theorem frage_landarbeit_umlage_ein_prozent :
     Betriebsratsfonds.lag_umlageZulaessig 2000 200000 = false ∧ Betriebsratsfonds.lag_umlageZulaessig 1000 200000 = true := by decide
 
 /-- **Frage:** Zur Betriebsversammlung über die Umlage in unserem Betrieb in Österreich sind vier von zehn Wahlberechtigten gekommen. Wir haben eine halbe Stunde gewartet. Können wir jetzt beschließen?
-    **Antwort:** Nein. Über die Umlage braucht die Versammlung mindestens die Hälfte der Wahlberechtigten, das Warten ändert daran nichts (§ 291 Abs 3, § 318 Abs 2 LAG). Für sonstige Beschlüsse genügt nach dem Warten jede Anwesenheit. -/
+    **Antwort:** Nein. Über die Umlage braucht die Versammlung mindestens die Hälfte der Wahlberechtigten, das Warten ändert daran nichts (§ 291 Abs 3, § 318 Abs 2 LAG). Für die meisten anderen Beschlüsse genügt nach dem Warten jede Anwesenheit. -/
 theorem frage_umlage_versammlung :
     Versammlung.lag_beschlussfaehig .umlage 4 10 true = .nein ∧ Versammlung.lag_beschlussfaehig .sonstiger 4 10 true = .ja := by decide
 

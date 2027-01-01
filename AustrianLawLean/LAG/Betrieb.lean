@@ -88,7 +88,7 @@ def lag_gleichstellungBeenden (klage : Bool) (voraussetzungenNochGegeben : Wertu
     @key 20011524/p277/abs3/satz2 -/
 def lag_klageGleichstellung (beendigung : Bool) (k : Betriebsbegriff33.Klaeger) : Wertung := Betriebsbegriff33.klage35 beendigung k
 
-/-- § 278: Arbeitnehmer im Sinne der Betriebsverfassung. Die Ausnahmen Z 1 bis 6 wie § 36 Abs 2 ArbVG, dazu Z 7: Zivildienstleistende.
+/-- § 278: Arbeitnehmer im Sinne der Betriebsverfassung. Die Ausnahmen Z 1 bis 6 wie § 36 Abs 2 ArbVG, dazu Z 7: Zivildienstleistende. Ob Heimarbeiter „im Rahmen eines Betriebes“ beschäftigt sind, sagt § 278 nicht; das ist Eingabe (`imBetrieb`).
     @key 20011524/p278/abs1
     @key 20011524/p278/abs2/satz1
     @key 20011524/p278/abs2/z1-7 -/
