@@ -148,7 +148,14 @@ inductive Erfordernis where
     * @key p24/abs3/satz1
     * @key p24/abs3/z1
     * @key p24/abs3/z2/satz1
-    * @key p24/abs3/z2/lita-h
+    * @key p24/abs3/z2/lita
+    * @key p24/abs3/z2/litb
+    * @key p24/abs3/z2/litc
+    * @key p24/abs3/z2/litd
+    * @key p24/abs3/z2/lite
+    * @key p24/abs3/z2/litf
+    * @key p24/abs3/z2/litg
+    * @key p24/abs3/z2/lith
     * @key p24/abs3/s1
     * @key p24/abs5 -/
 def aenderungErfordert (t : Titel) (a : Aenderung) : Erfordernis :=

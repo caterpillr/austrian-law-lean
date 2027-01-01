@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Arzneimittel: Zulassung, Parallelimport, Entscheidungsfrist, Gültigkeit, Erlöschen (§§ 7, 10c, 18, 20, 22 AMG)
 
-Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Arzneimittelgesetz (AMG, Gesetzesnummer 10010441):
+Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`):
 § 7 (`NOR40256794`), § 11 (`NOR40256803`), § 12 (`NOR40071219`), § 10c (`NOR40153261`), § 18 (`NOR40256809`), § 20 (`NOR40256813`), § 22 (`NOR40256815`). Eine Abfrage der
 Paragraphenliste mit Fassungsdatum 1. Juni 2028 liefert für diese fünf (§§ 7, 10c, 18, 20, 22; für §§ 11 und 12 ebenso) Paragraphen dieselben Dokumentnummern; eine kundgemachte
 künftige Fassung gibt es nicht (anders bei §§ 94k und 94l, siehe `AMG.Bevorratung`).

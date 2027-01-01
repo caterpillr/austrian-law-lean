@@ -39,6 +39,7 @@ Nichts übernommen; siehe Bericht zur Abfrage.
 * @nicht-modelliert p26/abs7/satz1: Verordnungsermächtigung zu Klebeetiketten.
 * @nicht-modelliert p26/abs7/satz2: Inhalt der Verordnung.
 * @nicht-modelliert p26/abs1/z2/litd/satz2: Dauer oder Chargenzahl der Chargenfreigabe bei neuen Mitteln legt das Bundesamt durch Bescheid fest (Schlussteil).
+* @nicht-modelliert p27/abs1/satz1: Führung des Registers und Eintragungspflicht der Behörde.
 * @nicht-modelliert p27/abs1/z1-4: Wer in das Register einzutragen ist; Registerführung der Behörde.
 * @nicht-modelliert p27/abs1/s1/satz1: Fortlaufende Nummer.
 * @nicht-modelliert p27/abs1/s1/satz2: Nummer bei Parallelimport.
@@ -177,7 +178,7 @@ inductive Einfuhrgut where
     * @key p26a/abs5 -/
 def einfuhranalyseNoetig (g : Einfuhrgut) (vonAusserhalbEwr geprueftImEwr abkommenMitKontrolle : Bool) : Bool :=
   vonAusserhalbEwr && !geprueftImEwr && !abkommenMitKontrolle &&
-    (match g with | .vergleichspraeparat u => !u | _ => true)
+    (match g with | .vergleichspraeparat u => !u | .zugelassene => true | .bulk => true | .pruefpraeparat => true)
 
 /-! ## § 27 Abs 5 und 6: Veröffentlichung -/
 
