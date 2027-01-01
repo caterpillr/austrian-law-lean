@@ -1,11 +1,16 @@
 import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Bundesbeamte: Übertritt und Versetzung in den Ruhestand (§§ 13, 14, 15b, 15c BDG 1979)
+# Bundesbeamte: Übertritt und Versetzung in den Ruhestand (§§ 13, 14, 14a, 15b, 15c BDG 1979)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Beamten-Dienstrechtsgesetz 1979 (BDG 1979)
-§ 13 (`NOR40185489`), § 14 (`NOR40220666`), § 15b (`NOR40229996`), § 15c (`NOR40269716`, in Kraft seit 1. Jänner 2026), § 243a (`NOR40269718`, Übergang zu § 15c Abs 1).
-Alle fünf lauten in der Fassung vom 2. Jänner 2027 gleich; eine kundgemachte künftige Fassung gibt es nicht. Das Gehalt
+Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Beamten-Dienstrechtsgesetz 1979 (BDG 1979),
+Gesetzesnummer `10008470`: § 13 (`NOR40185489`), § 14 (`NOR40220666`), § 15b (`NOR40229996`), § 15c (`NOR40269716`), § 243a (`NOR40269718`),
+§ 14a (`NOR40133769`).
+§ 15c gilt in dieser Fassung seit 1. Jänner 2026, § 243a ist der Übergang zu § 15c Abs 1. Eine kundgemachte künftige Fassung gibt es nicht.
+Personenkreis: Beamtinnen und Beamte des Bundes (§ 1 BDG). Vertragsbedienstete, Landes- und Gemeindebeamte und Richter
+fallen nicht darunter, ebenso wenig Universitätsdozentinnen, -dozenten, -assistentinnen, -assistenten und Lehrpersonen
+nach §§ 171a, 178a und 191 (Übertritt mit Ablauf des Studienjahres; Paket 5). Das Gehalt
 und die Höhe der Pension (Pensionsgesetz 1965, Abschläge, Ruhegenuss) sind nicht Gegenstand dieses Moduls (AP 133).
 
 Zitate:
@@ -20,6 +25,11 @@ Zitate:
   Wirkungsbereich ihrer oder seiner Dienstbehörde kein mindestens gleichwertiger Arbeitsplatz zugewiesen werden kann, dessen
   Aufgaben sie oder er nach ihrer oder seiner gesundheitlichen Verfassung zu erfüllen imstande ist und der ihr oder ihm mit
   Rücksicht auf ihre oder seine persönlichen, familiären und sozialen Verhältnisse billigerweise zugemutet werden kann.“
+* **§ 14 Abs 7 Satz 1 und 2 BDG:** „Solange über eine zulässige und rechtzeitige Beschwerde gegen eine Versetzung in den
+  Ruhestand nicht entschieden ist, gilt der Beamte als beurlaubt. Die Beurlaubung endet mit dem Antritt einer neuen
+  Verwendung gemäß Abs. 5.“
+* **§ 14a BDG:** „Bei Zusammentreffen von Verfahren nach § 14 und von Verfahren nach den §§ 38 oder 40 Abs. 2 ruht das
+  jeweils später eingeleitete Verfahren bis zum Abschluss des jeweils früher eingeleiteten Verfahrens.“
 * **§ 14 Abs 4 BDG:** „Die Versetzung in den Ruhestand wird mit Ablauf jenes Monats wirksam, in dem sie rechtskräftig wird.“
 * **§ 14 Abs 5 Satz 1 und 2 BDG:** „Die Ruhestandsversetzung tritt nicht ein, wenn der Beamtin oder dem Beamten spätestens mit
   dem Tag vor ihrer Wirksamkeit mit ihrer oder seiner Zustimmung für die Dauer von längstens zwölf Monaten vorübergehend ein
@@ -109,6 +119,8 @@ gibt (sinngemäß, § 15c Abs 2). Das ist eine Lesart ohne Rechtsprechungsfund. 
 (§ 15b Abs 6 Satz 1) rechnet nach Monaten (`erklaerungZuFrueh`: Wirksamkeitsmonat minus Abgabemonat über 12); sie
 lässt also eine Erklärung am Ersten des Monats zu, die nach dem Tag gerechnet (zwölf Monate vor dem Monatsletzten) zu früh wäre.
 
+**Mutation:** Die Sätze zu `folgetag`, `vortag` und `summe_begrenzt` betreffen Hilfsfunktionen und haben keinen brechenden Mutanten. Der Mutant, der in `korridorpension` den 1. Jänner 2026 auf den 2. verschiebt, ändert den Monatsindex nicht. `≤` statt `<` in `ruhestandsverfahrenRuht` ist gleichwertig, weil der Gleichstand vorher abgefangen ist.
+
 ## Nicht modelliert
 
 * Die Höhe von Ruhegenuss und Abschlägen (Pensionsgesetz 1965, AP 133), die Zeiten, die zur ruhegenussfähigen Gesamtdienstzeit zählen
@@ -116,19 +128,21 @@ lässt also eine Erklärung am Ersten des Monats zu, die nach dem Tag gerechnet 
 * Die Wahrung der Anspruchsvoraussetzungen, die zum 60. Lebensjahr oder danach erfüllt waren, bei späterer Ruhestandsversetzung
   (§ 15b Abs 1 Satz 3): Das Modell prüft die Voraussetzungen stets zum Wirksamkeitstermin; die 240-Kalendermonate-Grenze für die
   Schwerarbeitsmonate (Satz 1) ist Teil der Parameter.
-* Den Widerruf der Erklärung nach § 15b Abs 6 Satz 3 und 4 (später nur mit ausdrücklicher Zustimmung der Dienstbehörde;
-  bei (vorläufiger) Suspendierung jederzeit; Satz 2 ist mit `widerrufBisMonat` modelliert) und die Rechtsfolgen des § 14 Abs 5
-  Satz 3 und 4 (Wirksamwerden der Ruhestandsversetzung nach Ende der Zuweisung mit dem Monatsletzten).
-* Die Feststellung der Schwerarbeitsmonate mit Bescheid (§ 15b Abs 3), die Wirkung der Erklärung während einer Suspendierung
-  (§ 15b Abs 5) und die Übergangsrechte für Geburtsjahrgänge vor 1954 (§ 236b) und andere Altersgrenzen älterer Beamtengruppen.
-* Das wichtige dienstliche Interesse (§ 13 Abs 2), die Gutachten der Versicherungsanstalt (§ 14 Abs 3), die Beurlaubung während des
-  Beschwerdeverfahrens (§ 14 Abs 7), der Dienstgeberbeitrag (§ 14 Abs 6), Heeresdisziplinargesetz.
+* Ob das wichtige dienstliche Interesse (§ 13 Abs 2) vorliegt, die Gutachten (§ 14 Abs 3), der Dienstgeberbeitrag
+  (§ 14 Abs 6) und das Heeresdisziplinargesetz.
 * Ob Beamte der Länder und Gemeinden, Richter (RStDG), Lehrer (Sonderregeln) oder Berufssoldaten dieselben Grenzen haben.
+* Die Wege in den Ruhestand nach §§ 236b ff (lange Dienstzeit, Übergang nach Geburtsdatum) stehen in Paket 7; der
+  Übertritt nach Universitätsregeln (§§ 171a, 178a, 191) steht in Paket 5.
+
+@nicht-modelliert p14/abs3: Befund und Gutachten holt die Behörde bei der BVAEB oder Pensionsversicherungsanstalt ein; das Modell nimmt die Beurteilung als Eingabe
+@nicht-modelliert p14/abs6: der Dienstgeberbeitrag entfällt ab der ersten Zuweisung; er betrifft den Bund und ändert nichts an den Rechten des Beamten
+@nicht-modelliert p15b/abs1/satz3: die Wahrung erfüllter Voraussetzungen bei späterer Versetzung rechnet das Modell nicht; wer sie braucht, kann bei später weniger als 120 Schwerarbeitsmonaten in 240 ein falsches Nein erhalten
+@nicht-modelliert p15b/abs2/satz2: was Schwerarbeit ist, regelt eine Verordnung der Bundesregierung; die Tage je Monat sind Eingabe
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 13, 14, 15b, 15c BDG (Ruhestand mit 65, Dienstunfähigkeit, Schwerarbeits- und Korridorpension), VwGH Ra 2023/12/0042, 2010/12/0091, 2011/12/0007 | `folgetag_vortag`, `vollendungstag_vollendet`, `aufschub_zulaessig`, `aufschub_hoechstens_fuenf_jahre`, `folgetag_monatsletzter_tag`, `erster_im_monat_geht_frueher`, `ruhestand_beginnt_am_monatsersten`, `dienstunfaehig_nur_ohne_gleichwertigen_arbeitsplatz`, `kein_ruhestand_bei_suspendierung`, `erklaerung_wirksam_nie_vor_drei_monaten`, `summe_begrenzt`, `korridor_erforderliche_monate_untergrenze`, `korridor_zwei_jahre_vor_65`
+-- Modultabelle: §§ 13, 14, 14a, 15b, 15c BDG (Ruhestand mit 65, Dienstunfähigkeit, Schwerarbeits- und Korridorpension), VwGH Ra 2023/12/0042, 2010/12/0091, 2011/12/0007 | `folgetag_vortag`, `vollendungstag_vollendet`, `aufschub_zulaessig`, `aufschub_hoechstens_fuenf_jahre`, `folgetag_monatsletzter_tag`, `erster_im_monat_geht_frueher`, `ruhestand_beginnt_am_monatsersten`, `dienstunfaehig_nur_ohne_gleichwertigen_arbeitsplatz`, `kein_ruhestand_bei_suspendierung`, `erklaerung_wirksam_nie_vor_drei_monaten`, `summe_begrenzt`, `korridor_erforderliche_monate_untergrenze`, `korridor_zwei_jahre_vor_65`, `bdg_aufschub_braucht_interesse`, `bdg_versetzung_beispiele`, `bdg_nach_zuweisung_beispiele`, `bdg_beurlaubung_waehrend_beschwerde`, `bdg_verfahren_ruht_beispiele`, `bdg_feststellung_beispiele`, `bdg_widerruf_und_suspendierung`, `bdg_korridor_stufen_grenzen`, `bdg_pensionsgrenzen`, `bdg_zaehlweise_grenzen`
 
 namespace AustrianLawLean.BDG.Ruhestand
 
@@ -179,7 +193,8 @@ theorem vollendungstag_vollendet (geb : Datum) (n : Nat) (hg : (geburtstag geb n
 
 /-! ## Übertritt in den Ruhestand (§ 13 BDG) -/
 
-/-- § 13 Abs 1: Das gesetzliche Pensionsalter. -/
+/-- § 13 Abs 1: Das gesetzliche Pensionsalter.
+    @key p13/abs1 -/
 def gesetzlichesPensionsalter : Nat := 65
 
 /-- § 13 Abs 1 BDG: Der letzte Tag im Dienststand ohne Aufschub: der Monatsletzte des Monats, in dem das 65. Lebensjahr vollendet
@@ -204,9 +219,28 @@ inductive Status where
 def status (geb : Datum) (aufschubMonate : Nat) (stichtag : Datum) : Status :=
   if lt (letzterDiensttag geb aufschubMonate) stichtag then .ruhestand else .dienststand
 
-/-- § 13 Abs 2 Satz 2: Zulässigkeit der Aufschübe: jeder höchstens zwölf Monate, zusammen höchstens 60 Monate. -/
+/-- § 13 Abs 2 Satz 2: Die Dauergrenzen der Aufschübe: jeder höchstens zwölf Monate, zusammen höchstens 60 Monate.
+    Das ist notwendig, nicht hinreichend: Der Aufschub braucht auch das wichtige dienstliche Interesse
+    (`aufschubMoeglich`).
+
+    @key p13/abs2/satz2 -/
 def aufschubZulaessig (einzelne : List Nat) : Bool :=
   einzelne.all (· ≤ 12) && decide (einzelne.sum ≤ 60)
+
+/-- § 13 Abs 2: Kommt ein Aufschub in Betracht? Bundesministerin oder Bundesminister „kann“ aufschieben, wenn am
+    Verbleib ein wichtiges dienstliches Interesse besteht (Wertung) und die Dauergrenzen eingehalten sind; ein
+    Anspruch folgt daraus nicht.
+
+    @key p13/abs2/satz1 -/
+def aufschubMoeglich (wichtigesInteresse : Grundlagen.Wertung.Wertung) (einzelne : List Nat) :
+    Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.und wichtigesInteresse (Grundlagen.Wertung.Wertung.ofBool (aufschubZulaessig einzelne))
+
+/-- Beispiele: Ohne Interesse nein, mit offenem Interesse offen, über zwölf Monate je Entscheidung nein. -/
+theorem bdg_aufschub_braucht_interesse :
+    aufschubMoeglich .ja [12] = .ja ∧ aufschubMoeglich .nein [12] = .nein ∧
+    aufschubMoeglich .offen [12] = .offen ∧ aufschubMoeglich .ja [13] = .nein := by
+  decide
 
 /-- Befund: Der Aufschub ist je Entscheidung höchstens zwölf Monate und insgesamt höchstens fünf Jahre zulässig;
     eine Entscheidung über 13 Monate oder sechs Entscheidungen zu zwölf Monaten sind es nicht. -/
@@ -262,7 +296,8 @@ structure Dienstunfaehigkeit where
   gleichwertigerArbeitsplatzZumutbar : Bool
   deriving DecidableEq, Repr
 
-/-- § 14 Abs 1 und 2: dauernd dienstunfähig. -/
+/-- § 14 Abs 1 und 2: dauernd dienstunfähig.
+    @key p14/abs2 -/
 def dienstunfaehig (d : Dienstunfaehigkeit) : Bool :=
   d.dauerndNichtErfuellbar && !d.gleichwertigerArbeitsplatzZumutbar
 
@@ -282,6 +317,8 @@ structure Zuweisung where
   monate : Nat
   /-- Die Beamtin oder der Beamte hat zugestimmt. -/
   zugestimmt : Bool
+  /-- Die Anforderungen des neuen Arbeitsplatzes kann sie oder er erfüllen. -/
+  anforderungenErfuellbar : Bool
   deriving DecidableEq, Repr
 
 /-- Ergebnis der Prüfung einer Ruhestandsversetzung wegen Dienstunfähigkeit. -/
@@ -296,15 +333,20 @@ inductive Ruhestandsversetzung where
   | abgewendetDurchZuweisung
   deriving DecidableEq, Repr
 
-/-- § 14 Abs 4, 5 und 8: Wirkung der Versetzung bei Rechtskraft am Tag `rechtskraft`. Die Zuweisung wendet die Versetzung nur ab,
-    wenn sie spätestens am Tag vor der Wirksamkeit (dem Monatsletzten) erfolgt, zugestimmt ist und höchstens zwölf Monate dauert. -/
+/-- § 14 Abs 1, 4, 5 und 8: Wirkung der Versetzung (von Amts wegen oder auf Antrag) bei Rechtskraft am Tag
+    `rechtskraft`. `suspendiert` meint eine (vorläufige) Suspendierung oder eine Dienstenthebung nach § 40 HDG 2014.
+    Die Zuweisung wendet die Versetzung nur ab, wenn sie spätestens bis zum Monatsletzten erfolgt (Lesart zu „spätestens
+    mit dem Tag vor ihrer Wirksamkeit“), zugestimmt ist, höchstens zwölf Monate dauert und die Anforderungen erfüllbar
+    sind.
+
+    @key p14/abs1, p14/abs4, p14/abs5/satz1, p14/abs5/satz2, p14/abs8 -/
 def versetzungWegenDienstunfaehigkeit (d : Dienstunfaehigkeit) (rechtskraft : Datum) (suspendiert : Bool)
     (z : Option Zuweisung) : Ruhestandsversetzung :=
   if !dienstunfaehig d then .nichtDienstunfaehig
   else if suspendiert then .nichtEingetretenSuspendiert
   else match z with
     | some zw =>
-      if zw.zugestimmt && le zw.am (monatsletzter rechtskraft) && zw.monate ≤ 12 then .abgewendetDurchZuweisung
+      if zw.zugestimmt && zw.anforderungenErfuellbar && le zw.am (monatsletzter rechtskraft) && zw.monate ≤ 12 then .abgewendetDurchZuweisung
       else .wirksamMitAblauf (monatsletzter rechtskraft)
     | none => .wirksamMitAblauf (monatsletzter rechtskraft)
 
@@ -315,20 +357,112 @@ theorem kein_ruhestand_bei_suspendierung (d : Dienstunfaehigkeit) (rk : Datum) (
   simp [versetzungWegenDienstunfaehigkeit, h]
 
 /-- Beispiele (alle vier Ausgänge): Die Rechtskraft am 10. 3. 2027 führt zur Wirkung mit Ablauf des 31. 3. 2027; eine
-    zugestimmte Zuweisung am 20. 3. für zehn Monate wendet sie ab, eine für 13 Monate nicht. -/
-example :
+    zugestimmte Zuweisung am 20. 3. für zehn Monate wendet sie ab, eine für 13 Monate, eine nicht erfüllbare oder eine
+    nicht zugestimmte nicht. -/
+theorem bdg_versetzung_beispiele :
     let d : Dienstunfaehigkeit := ⟨true, false⟩
     versetzungWegenDienstunfaehigkeit d ⟨2027, 3, 10⟩ false none = .wirksamMitAblauf ⟨2027, 3, 31⟩ ∧
     versetzungWegenDienstunfaehigkeit d ⟨2027, 3, 10⟩ true none = .nichtEingetretenSuspendiert ∧
-    versetzungWegenDienstunfaehigkeit d ⟨2027, 3, 10⟩ false (some ⟨⟨2027, 3, 20⟩, 10, true⟩) = .abgewendetDurchZuweisung ∧
-    versetzungWegenDienstunfaehigkeit d ⟨2027, 3, 10⟩ false (some ⟨⟨2027, 3, 20⟩, 13, true⟩) = .wirksamMitAblauf ⟨2027, 3, 31⟩ ∧
-    versetzungWegenDienstunfaehigkeit d ⟨2027, 3, 10⟩ false (some ⟨⟨2027, 4, 1⟩, 6, true⟩) = .wirksamMitAblauf ⟨2027, 3, 31⟩ ∧
+    versetzungWegenDienstunfaehigkeit d ⟨2027, 3, 10⟩ false (some ⟨⟨2027, 3, 20⟩, 10, true, true⟩) = .abgewendetDurchZuweisung ∧
+    versetzungWegenDienstunfaehigkeit d ⟨2027, 3, 10⟩ false (some ⟨⟨2027, 3, 20⟩, 13, true, true⟩) = .wirksamMitAblauf ⟨2027, 3, 31⟩ ∧
+    versetzungWegenDienstunfaehigkeit d ⟨2027, 3, 10⟩ false (some ⟨⟨2027, 4, 1⟩, 6, true, true⟩) = .wirksamMitAblauf ⟨2027, 3, 31⟩ ∧
+    versetzungWegenDienstunfaehigkeit d ⟨2027, 3, 10⟩ false (some ⟨⟨2027, 3, 20⟩, 12, true, true⟩) = .abgewendetDurchZuweisung ∧
+    versetzungWegenDienstunfaehigkeit d ⟨2027, 3, 10⟩ false (some ⟨⟨2027, 3, 31⟩, 10, true, true⟩) = .abgewendetDurchZuweisung ∧
+    versetzungWegenDienstunfaehigkeit d ⟨2027, 3, 10⟩ false (some ⟨⟨2027, 3, 20⟩, 10, false, true⟩) = .wirksamMitAblauf ⟨2027, 3, 31⟩ ∧
+    versetzungWegenDienstunfaehigkeit d ⟨2027, 3, 10⟩ false (some ⟨⟨2027, 3, 20⟩, 10, true, false⟩) = .wirksamMitAblauf ⟨2027, 3, 31⟩ ∧
     versetzungWegenDienstunfaehigkeit ⟨true, true⟩ ⟨2027, 3, 10⟩ false none = .nichtDienstunfaehig := by
+  decide
+
+/-- Wirksamkeit nach dem Ende einer vorübergehenden Verwendung (§ 14 Abs 5 Satz 3, Z 1 bis 3 und Schlussteil). -/
+inductive NachZuweisung where
+  /-- Die Versetzung wird mit Ablauf dieses Monatsletzten wirksam. -/
+  | mitAblauf (tag : Datum)
+  /-- Die Verwendung endete an einem Monatsletzten: ob „mit dem Monatsletzten nach Ablauf“ dieser Tag oder der nächste
+      Monatsletzte ist, ist offen. -/
+  | offenZwischen (frueher spaeter : Datum)
+  /-- Keiner der Fälle der Z 1 bis 3 liegt vor. -/
+  | nichtWirksam
+  deriving DecidableEq, Repr
+
+/-- Der Grund, aus dem die Versetzung nach einer Zuweisung doch wirksam wird (§ 14 Abs 5 Z 1 bis 3). -/
+inductive ZuweisungsEnde where
+  /-- Z 1: Einer weiteren Zuweisung wird nicht zugestimmt. -/
+  | weitereNichtZugestimmt
+  /-- Z 2: Die Verwendung endet ohne weitere Zuweisung oder vorzeitig. -/
+  | beendet
+  /-- Z 3: Der dauernden Zuweisung wird spätestens nach Ablauf des zwölften Monats nicht zugestimmt. -/
+  | dauerhafteNichtZugestimmt
+  /-- Keiner der drei Fälle. -/
+  | keiner
+  deriving DecidableEq, Repr
+
+/-- § 14 Abs 5 Satz 3 und Schlussteil: Wann wird die abgewendete Versetzung doch wirksam? `verwendungsEnde` ist der
+    letzte Tag der jeweiligen vorübergehenden Verwendung. Während einer Suspendierung tritt sie nicht ein (Abs 8).
+
+    @key p14/abs5/satz3, p14/abs5/z1, p14/abs5/z2, p14/abs5/z3, p14/abs5/s1 -/
+def wirksamNachZuweisung (grund : ZuweisungsEnde) (verwendungsEnde : Datum) (suspendiert : Bool) : NachZuweisung :=
+  if suspendiert || grund == .keiner then .nichtWirksam
+  else if verwendungsEnde.tag == tageImMonat verwendungsEnde.jahr verwendungsEnde.monat then
+    .offenZwischen verwendungsEnde (monatsletzter (plusMonate verwendungsEnde 1))
+  else .mitAblauf (monatsletzter verwendungsEnde)
+
+/-- Beispiele: Ende der Verwendung am 15. 5. 2027 führt zum 31. 5. 2027; Ende am 31. 5. 2027 ist offen zwischen 31. 5. und
+    30. 6.; während einer Suspendierung oder ohne Fall der Z 1 bis 3 wird sie nicht wirksam. -/
+theorem bdg_nach_zuweisung_beispiele :
+    wirksamNachZuweisung .beendet ⟨2027, 5, 15⟩ false = .mitAblauf ⟨2027, 5, 31⟩ ∧
+    wirksamNachZuweisung .weitereNichtZugestimmt ⟨2027, 5, 31⟩ false = .offenZwischen ⟨2027, 5, 31⟩ ⟨2027, 6, 30⟩ ∧
+    wirksamNachZuweisung .dauerhafteNichtZugestimmt ⟨2027, 5, 30⟩ false = .mitAblauf ⟨2027, 5, 31⟩ ∧
+    wirksamNachZuweisung .beendet ⟨2027, 5, 15⟩ true = .nichtWirksam ∧
+    wirksamNachZuweisung .keiner ⟨2027, 5, 15⟩ false = .nichtWirksam := by
+  decide
+
+/-- § 14 Abs 7: Gilt die Person als beurlaubt? Solange über eine zulässige und rechtzeitige Beschwerde gegen die
+    Versetzung nicht entschieden ist; die Beurlaubung endet mit dem Antritt einer neuen Verwendung nach Abs 5.
+
+    @key p14/abs7/satz1, p14/abs7/satz2 -/
+def giltAlsBeurlaubt (beschwerdeZulaessigUndRechtzeitig entschieden neueVerwendungAngetreten : Bool) : Bool :=
+  beschwerdeZulaessigUndRechtzeitig && !entschieden && !neueVerwendungAngetreten
+
+/-- Beispiele: Nur bei zulässiger, rechtzeitiger und unerledigter Beschwerde ohne neue Verwendung. -/
+theorem bdg_beurlaubung_waehrend_beschwerde :
+    giltAlsBeurlaubt true false false = true ∧ giltAlsBeurlaubt false false false = false ∧
+    giltAlsBeurlaubt true true false = false ∧ giltAlsBeurlaubt true false true = false := by
   decide
 
 /-! ## Versetzung in den Ruhestand durch Erklärung (§§ 15b, 15c BDG) -/
 
-/-- § 15b Abs 2: Ein Schwerarbeitsmonat ist ein Kalendermonat mit mindestens 15 Tagen Schwerarbeit. -/
+/-- § 14a: Treffen Verfahren nach § 14 und nach den §§ 38 oder 40 Abs 2 zusammen, ruht das später eingeleitete
+    bis zum Abschluss des früher eingeleiteten. `none`, wenn sie am selben Tag eingeleitet wurden (der Text regelt
+    das nicht); Ergebnis `true`: das Ruhestandsverfahren ruht.
+
+    @key p14a/t1 -/
+def ruhestandsverfahrenRuht (ruhestandEingeleitet versetzungEingeleitet : Nat) (versetzungAbgeschlossen : Bool) :
+    Option Bool :=
+  if ruhestandEingeleitet == versetzungEingeleitet then none
+  else some (versetzungEingeleitet < ruhestandEingeleitet && !versetzungAbgeschlossen)
+
+/-- Beispiele (Tagesnummern): Das jüngere Ruhestandsverfahren ruht, solange das ältere offen ist; das ältere ruht
+    nicht; gleichzeitige Einleitung bleibt offen. -/
+theorem bdg_verfahren_ruht_beispiele :
+    ruhestandsverfahrenRuht 20 10 false = some true ∧ ruhestandsverfahrenRuht 20 10 true = some false ∧
+    ruhestandsverfahrenRuht 10 20 false = some false ∧ ruhestandsverfahrenRuht 10 10 false = none := by
+  decide
+
+/-- § 15b Abs 3: Kann die Feststellung der Schwerarbeitsmonate beantragt werden? Beamte des Dienststandes nach
+    Vollendung des 50. Lebensjahres; mit Rechtskraft einer Feststellung ist das Antragsrecht verbraucht.
+
+    @key p15b/abs3/satz1, p15b/abs3/satz2 -/
+def feststellungBeantragbar (dienststand vollendet50 rechtskraeftigFestgestellt : Bool) : Bool :=
+  dienststand && vollendet50 && !rechtskraeftigFestgestellt
+
+/-- Beispiele: Jede der drei Bedingungen ist nötig. -/
+theorem bdg_feststellung_beispiele :
+    feststellungBeantragbar true true false = true ∧ feststellungBeantragbar false true false = false ∧
+    feststellungBeantragbar true false false = false ∧ feststellungBeantragbar true true true = false := by
+  decide
+
+/-- § 15b Abs 2: Ein Schwerarbeitsmonat ist ein Kalendermonat mit mindestens 15 Tagen Schwerarbeit.
+    @key p15b/abs2/satz1 -/
 def istSchwerarbeitsmonat (tageSchwerarbeit : Nat) : Bool := decide (15 ≤ tageSchwerarbeit)
 
 /-- Zahl der Schwerarbeitsmonate in den letzten 240 Kalendermonaten (§ 15b Abs 1): Die Liste enthält die Tage mit
@@ -341,6 +475,16 @@ example :
     schwerarbeitsmonate [14, 15, 31, 0, 15] = 3 ∧
     schwerarbeitsmonate (List.replicate 240 0 ++ [20, 20]) = 0 := by
   decide
+
+/-- Stand einer (vorläufigen) Suspendierung oder Dienstenthebung (§ 15b Abs 5). -/
+inductive Suspendierungsstand where
+  /-- Keine. -/
+  | keine
+  /-- Sie dauert an. -/
+  | andauernd
+  /-- Sie hat in diesem Monat (Monatsindex) geendet. -/
+  | beendet (monat : Nat)
+  deriving DecidableEq, Repr
 
 /-- Ergebnis der Prüfung einer Erklärung nach § 15b oder § 15c. -/
 inductive Fruehpension where
@@ -360,7 +504,9 @@ inductive Fruehpension where
 
 /-- § 15b Abs 4 (und § 15c Abs 2): Der Monat (Monatsindex), mit dessen Ablauf die Versetzung wirksam wird. `abgabe` ist der Monat
     der Abgabe, `gewuenscht` der bestimmte Monat. Frühestens der dritte Monat nach der Abgabe, bei nicht festgestellten
-    Schwerarbeitsmonaten der sechste (`festgestellt = false`). -/
+    Schwerarbeitsmonaten der sechste (`festgestellt = false`).
+
+    @key p15b/abs4/satz1, p15b/abs4/satz2 -/
 def wirksamMonat (abgabe : Nat) (gewuenscht : Option Nat) (festgestellt : Bool) : Nat :=
   let fruehest := abgabe + (if festgestellt then 3 else 6)
   match gewuenscht with
@@ -375,16 +521,49 @@ theorem erklaerung_wirksam_nie_vor_drei_monaten (abgabe : Nat) (g : Option Nat) 
   cases f <;> cases g <;> simp <;> omega
 
 /-- § 15b Abs 6 Satz 2: Letzter Monat (Monatsindex), in dem die Erklärung ohne Zustimmung widerrufen werden kann: einen Monat vor
-    dem Wirksamwerden, drei Monate bei einer ausschreibungspflichtigen Funktion. -/
+    dem Wirksamwerden, drei Monate bei einer ausschreibungspflichtigen Funktion.
+
+    @key p15b/abs6/satz2 -/
 def widerrufBisMonat (wirksam : Nat) (ausschreibungspflichtig : Bool) : Nat :=
   wirksam - (if ausschreibungspflichtig then 3 else 1)
+
+/-- § 15b Abs 5 und Abs 6 Satz 4 mit den Monaten als Index: Während einer (vorläufigen) Suspendierung oder
+    Dienstenthebung kann die Erklärung nicht wirksam werden; frühestens mit Ablauf des Monats, in dem diese endet.
+    `suspendiertBis` ist dieser Monat (`some`), oder es gibt keine Suspendierung (`keine`), oder sie dauert an.
+
+    @key p15b/abs5/satz1, p15b/abs5/satz2 -/
+def wirksamTrotzSuspendierung (wirksam : Nat) (s : Suspendierungsstand) : Option Nat :=
+  match s with
+  | .keine => some wirksam
+  | .andauernd => none
+  | .beendet monat => some (max wirksam monat)
+
+/-- § 15b Abs 6 Satz 1 bis 4: Ist der Widerruf wirksam? Bis zum Monat des Widerrufs (`widerrufMonat`) ohne Zustimmung
+    nur bis `widerrufBisMonat`; später nur mit ausdrücklicher Zustimmung der Dienstbehörde; während einer
+    Suspendierung jederzeit.
+
+    @key p15b/abs6/satz1, p15b/abs6/satz3, p15b/abs6/satz4 -/
+def widerrufWirksam (wirksam widerrufMonat : Nat) (ausschreibungspflichtig zustimmung suspendiert : Bool) : Bool :=
+  suspendiert || zustimmung || decide (widerrufMonat ≤ widerrufBisMonat wirksam ausschreibungspflichtig)
+
+/-- Beispiele (Wirksamkeit Monat 100): ohne Funktion bis Monat 99, mit Funktion bis 97; danach nur mit Zustimmung oder
+    während einer Suspendierung. -/
+theorem bdg_widerruf_und_suspendierung :
+    widerrufWirksam 100 99 false false false = true ∧ widerrufWirksam 100 100 false false false = false ∧
+    widerrufWirksam 100 97 true false false = true ∧ widerrufWirksam 100 98 true false false = false ∧
+    widerrufWirksam 100 100 false true false = true ∧ widerrufWirksam 100 100 true false true = true ∧
+    wirksamTrotzSuspendierung 100 .keine = some 100 ∧ wirksamTrotzSuspendierung 100 .andauernd = none ∧
+    wirksamTrotzSuspendierung 100 (.beendet 104) = some 104 ∧ wirksamTrotzSuspendierung 100 (.beendet 98) = some 100 := by
+  decide
 
 /-- Das früheste Wirksamkeitsmonat nach dem Alter `n`: der Monat der Vollendung des `n`-ten Lebensjahres (Monatsindex). -/
 def fruehestensMonat (geb : Datum) (n : Nat) : Nat := monatsindex (vollendungstag geb n)
 
 /-- § 15b Abs 1 BDG („Schwerarbeitspension“): Prüfung der Erklärung. `gesamtdienstzeit` ist die ruhegenussfähige Gesamtdienstzeit
     nach dem 18. Lebensjahr in Monaten, `schwerarbeit` die Schwerarbeitsmonate in den letzten 240 Kalendermonaten, `abgabe` der
-    Monat der Abgabe (Monatsindex) und `gewuenscht` der bestimmte Monat. -/
+    Monat der Abgabe (Monatsindex) und `gewuenscht` der bestimmte Monat.
+
+    @key p15b/abs1/satz1, p15b/abs1/satz2 -/
 def schwerarbeitspension (geb : Datum) (gesamtdienstzeit schwerarbeit abgabe : Nat) (gewuenscht : Option Nat)
     (festgestellt : Bool) : Fruehpension :=
   let w := wirksamMonat abgabe gewuenscht festgestellt
@@ -395,7 +574,9 @@ def schwerarbeitspension (geb : Datum) (gesamtdienstzeit schwerarbeit abgabe : N
   else .wirksam w
 
 /-- § 243a Z 1 BDG: Das für die Korridorpension erforderliche Lebensalter in Monaten (statt 63 Jahren = 756 Monate): 744 (62 Jahre) bei Geburt vor dem 1. 1. 1964,
-    dann je Vierteljahr zwei Monate mehr (746, 748, 750, 752, 754), ab Geburt am 1. 4. 1965 756. -/
+    dann je Vierteljahr zwei Monate mehr (746, 748, 750, 752, 754), ab Geburt am 1. 4. 1965 756.
+
+    @key p243a/t1, p243a/z1, p243a/s1 -/
 def korridorAlterMonate (geb : Datum) : Nat :=
   if lt geb ⟨1964, 1, 1⟩ then 744
   else if lt geb ⟨1964, 4, 1⟩ then 746
@@ -406,7 +587,9 @@ def korridorAlterMonate (geb : Datum) : Nat :=
   else 756
 
 /-- § 243a Z 2 BDG: Die für die Korridorpension erforderliche ruhegenussfähige Gesamtdienstzeit in Monaten (statt 504): 480 bei Geburt vor dem 1. 1. 1964,
-    dann je Vierteljahr zwei Monate mehr (482 bis 502), ab Geburt am 1. 10. 1966 504. -/
+    dann je Vierteljahr zwei Monate mehr (482 bis 502), ab Geburt am 1. 10. 1966 504.
+
+    @key p243a/z2 -/
 def korridorDienstzeitMonate (geb : Datum) : Nat :=
   if lt geb ⟨1964, 1, 1⟩ then 480
   else if lt geb ⟨1964, 4, 1⟩ then 482
@@ -443,7 +626,9 @@ theorem korridor_stufen_grenzen :
 def fruehestensMonatMonate (geb : Datum) (m : Nat) : Nat := monatsindex (vortag (plusMonate geb m))
 
 /-- § 15c Abs 3 BDG: Die erforderliche Gesamtdienstzeit der Korridorpension in Monaten: der Wert der Tabelle (`korridorDienstzeitMonate`, 504 für Geburten ab 1. 10. 1966)
-    weniger die nicht ruhegenussfähigen Zeiten der Kindererziehung, je Kind höchstens sechs Monate. Die Liste enthält je Kind die Monate. -/
+    weniger die nicht ruhegenussfähigen Zeiten der Kindererziehung, je Kind höchstens sechs Monate. Die Liste enthält je Kind die Monate.
+
+    @key p15c/abs3/satz1, p15c/abs3/satz2 -/
 def korridorErforderlicheMonate (geb : Datum) (kindererziehungJeKind : List Nat) : Nat :=
   korridorDienstzeitMonate geb - (kindererziehungJeKind.map (fun m => min m 6)).sum
 
@@ -466,7 +651,10 @@ theorem korridor_erforderliche_monate_untergrenze (geb : Datum) (l : List Nat) :
   omega
 
 /-- § 15c Abs 1 BDG („Korridorpension“) mit § 243a: Prüfung der Erklärung (Alter und Dienstzeit nach der Tabelle, bei Geburten ab 1. 4. 1965 63 Jahre, ab 1. 10. 1966
-    504 Monate, abzüglich Kindererziehung). Wirksamkeit vor dem 1. 1. 2026: frühere Fassung, nicht modelliert. -/
+    504 Monate, abzüglich Kindererziehung). Wirksamkeit vor dem 1. 1. 2026: frühere Fassung, nicht modelliert.
+    § 15b Abs 4 bis 6 gilt sinngemäß (`wirksamMonat`, `widerrufWirksam`, `wirksamTrotzSuspendierung`).
+
+    @key p15c/abs1, p15c/abs2 -/
 def korridorpension (geb : Datum) (gesamtdienstzeit abgabe : Nat) (gewuenscht : Option Nat)
     (kindererziehungJeKind : List Nat) : Fruehpension :=
   let w := wirksamMonat abgabe gewuenscht true
@@ -520,5 +708,56 @@ example :
     schwerarbeitspension ⟨1966, 5, 15⟩ 504 120 (monatsindex ⟨2025, 11, 1⟩) none true = .alterNochNichtErreicht ∧
     schwerarbeitspension ⟨1966, 5, 15⟩ 504 120 sep (some (monatsindex ⟨2027, 12, 1⟩)) true = .erklaerungZuFrueh := by
   decide
+
+/-- § 243a Z 1 und 2: jede Stufe der Übergangstabelle am letzten Tag davor und am ersten Tag danach. -/
+theorem bdg_korridor_stufen_grenzen :
+    korridorAlterMonate ⟨1963, 12, 31⟩ = 744 ∧ korridorAlterMonate ⟨1964, 1, 1⟩ = 746 ∧
+    korridorDienstzeitMonate ⟨1963, 12, 31⟩ = 480 ∧ korridorDienstzeitMonate ⟨1964, 1, 1⟩ = 482 ∧
+    korridorAlterMonate ⟨1964, 3, 31⟩ = 746 ∧ korridorAlterMonate ⟨1964, 4, 1⟩ = 748 ∧
+    korridorDienstzeitMonate ⟨1964, 3, 31⟩ = 482 ∧ korridorDienstzeitMonate ⟨1964, 4, 1⟩ = 484 ∧
+    korridorAlterMonate ⟨1964, 6, 30⟩ = 748 ∧ korridorAlterMonate ⟨1964, 7, 1⟩ = 750 ∧
+    korridorDienstzeitMonate ⟨1964, 6, 30⟩ = 484 ∧ korridorDienstzeitMonate ⟨1964, 7, 1⟩ = 486 ∧
+    korridorAlterMonate ⟨1964, 9, 30⟩ = 750 ∧ korridorAlterMonate ⟨1964, 10, 1⟩ = 752 ∧
+    korridorDienstzeitMonate ⟨1964, 9, 30⟩ = 486 ∧ korridorDienstzeitMonate ⟨1964, 10, 1⟩ = 488 ∧
+    korridorAlterMonate ⟨1964, 12, 31⟩ = 752 ∧ korridorAlterMonate ⟨1965, 1, 1⟩ = 754 ∧
+    korridorDienstzeitMonate ⟨1964, 12, 31⟩ = 488 ∧ korridorDienstzeitMonate ⟨1965, 1, 1⟩ = 490 ∧
+    korridorAlterMonate ⟨1965, 3, 31⟩ = 754 ∧ korridorAlterMonate ⟨1965, 4, 1⟩ = 756 ∧
+    korridorDienstzeitMonate ⟨1965, 3, 31⟩ = 490 ∧ korridorDienstzeitMonate ⟨1965, 4, 1⟩ = 492 ∧
+    korridorAlterMonate ⟨1965, 6, 30⟩ = 756 ∧ korridorAlterMonate ⟨1965, 7, 1⟩ = 756 ∧
+    korridorDienstzeitMonate ⟨1965, 6, 30⟩ = 492 ∧ korridorDienstzeitMonate ⟨1965, 7, 1⟩ = 494 ∧
+    korridorAlterMonate ⟨1965, 9, 30⟩ = 756 ∧ korridorAlterMonate ⟨1965, 10, 1⟩ = 756 ∧
+    korridorDienstzeitMonate ⟨1965, 9, 30⟩ = 494 ∧ korridorDienstzeitMonate ⟨1965, 10, 1⟩ = 496 ∧
+    korridorAlterMonate ⟨1965, 12, 31⟩ = 756 ∧ korridorAlterMonate ⟨1966, 1, 1⟩ = 756 ∧
+    korridorDienstzeitMonate ⟨1965, 12, 31⟩ = 496 ∧ korridorDienstzeitMonate ⟨1966, 1, 1⟩ = 498 ∧
+    korridorAlterMonate ⟨1966, 3, 31⟩ = 756 ∧ korridorAlterMonate ⟨1966, 4, 1⟩ = 756 ∧
+    korridorDienstzeitMonate ⟨1966, 3, 31⟩ = 498 ∧ korridorDienstzeitMonate ⟨1966, 4, 1⟩ = 500 ∧
+    korridorAlterMonate ⟨1966, 6, 30⟩ = 756 ∧ korridorAlterMonate ⟨1966, 7, 1⟩ = 756 ∧
+    korridorDienstzeitMonate ⟨1966, 6, 30⟩ = 500 ∧ korridorDienstzeitMonate ⟨1966, 7, 1⟩ = 502 ∧
+    korridorAlterMonate ⟨1966, 9, 30⟩ = 756 ∧ korridorAlterMonate ⟨1966, 10, 1⟩ = 756 ∧
+    korridorDienstzeitMonate ⟨1966, 9, 30⟩ = 502 ∧ korridorDienstzeitMonate ⟨1966, 10, 1⟩ = 504 := by
+  decide
+
+/-- Grenzen der Schwerarbeits- und der Korridorpension: genau zwölf Monate vor dem Termin ist noch rechtzeitig, dreizehn
+    nicht; im Monat der Vollendung des 60. Lebensjahres, mit 503 Monaten und 119 Schwerarbeitsmonaten; Wirksamkeit im
+    Dezember 2025 fällt unter die frühere Fassung. -/
+theorem bdg_pensionsgrenzen :
+    let sep := monatsindex ⟨2026, 9, 1⟩
+    schwerarbeitspension ⟨1966, 5, 15⟩ 504 120 sep (some (sep + 12)) true = .wirksam (sep + 12) ∧
+    schwerarbeitspension ⟨1966, 5, 15⟩ 504 120 sep (some (sep + 13)) true = .erklaerungZuFrueh ∧
+    schwerarbeitspension ⟨1966, 5, 15⟩ 504 120 (monatsindex ⟨2026, 2, 1⟩) none true = .wirksam (monatsindex ⟨2026, 5, 1⟩) ∧
+    schwerarbeitspension ⟨1966, 5, 15⟩ 503 120 sep none true = .gesamtdienstzeitFehlt 1 ∧
+    schwerarbeitspension ⟨1966, 5, 15⟩ 504 119 sep none true = .schwerarbeitFehlt 1 ∧
+    korridorpension ⟨1964, 5, 15⟩ 484 (monatsindex ⟨2026, 6, 1⟩) (some (monatsindex ⟨2027, 6, 1⟩)) [] =
+      .wirksam (monatsindex ⟨2027, 6, 1⟩) ∧
+    korridorpension ⟨1964, 5, 15⟩ 484 (monatsindex ⟨2026, 6, 1⟩) (some (monatsindex ⟨2027, 7, 1⟩)) [] = .erklaerungZuFrueh ∧
+    korridorpension ⟨1963, 12, 31⟩ 480 (monatsindex ⟨2025, 9, 1⟩) none [] = .fruehereFassung := by
+  decide
+
+/-- Monatsindex, Gleichstand zweier Verfahren und das Fenster von 240 Kalendermonaten der Schwerarbeit. -/
+theorem bdg_zaehlweise_grenzen :
+    monatsindex ⟨2027, 5, 1⟩ = 24328 ∧
+    ruhestandsverfahrenRuht 100 100 false = none ∧
+    schwerarbeitsmonate (List.replicate 241 15) = 240 := by
+  decide +kernel
 
 end AustrianLawLean.BDG.Ruhestand

@@ -453,6 +453,7 @@ import AustrianLawLean.Alltagsfristen.AVRAG
 import AustrianLawLean.Alltagsfristen.AZHG
 import AustrianLawLean.Alltagsfristen.BAO
 import AustrianLawLean.Alltagsfristen.BauprodG
+import AustrianLawLean.Alltagsfristen.BDG1
 import AustrianLawLean.Alltagsfristen.BEinstG
 import AustrianLawLean.Alltagsfristen.BgldGemVerbG
 import AustrianLawLean.Alltagsfristen.BgldGrStBG
@@ -643,6 +644,7 @@ import AustrianLawLean.Altersgrenzen.ASVG16
 import AustrianLawLean.Altersgrenzen.ASVG18
 import AustrianLawLean.Altersgrenzen.ASVG22
 import AustrianLawLean.Altersgrenzen.BaeckAG
+import AustrianLawLean.Altersgrenzen.BDG1
 import AustrianLawLean.Altersgrenzen.BgldJagdG
 import AustrianLawLean.Altersgrenzen.BgldJFG
 import AustrianLawLean.Altersgrenzen.BKUVG2
@@ -1383,12 +1385,17 @@ import AustrianLawLean.BBPG.Waisen
 import AustrianLawLean.BBPG.Witwen
 import AustrianLawLean.BDG.Aufloesung
 import AustrianLawLean.BDG.Dienstpflichten
+import AustrianLawLean.BDG.Dienstverhaeltnis
 import AustrianLawLean.BDG.Dienstzeit
 import AustrianLawLean.BDG.Disziplinar
 import AustrianLawLean.BDG.Ernennung
+import AustrianLawLean.BDG.Grundausbildung
+import AustrianLawLean.BDG.Laufbahn
+import AustrianLawLean.BDG.Mandatsfreistellung
 import AustrianLawLean.BDG.Ruhestand
 import AustrianLawLean.BDG.Urlaub
 import AustrianLawLean.BDG.Verwendung
+import AustrianLawLean.BDG.Weiterbildung
 import AustrianLawLean.Befunde.Register
 import AustrianLawLean.BEinstG.Beschaeftigungspflicht
 import AustrianLawLean.BEinstG.Beschwerde19
@@ -2884,6 +2891,7 @@ import AustrianLawLean.Fragen.BautechnikOoe
 import AustrianLawLean.Fragen.Bautraeger
 import AustrianLawLean.Fragen.Beamtengehalt
 import AustrianLawLean.Fragen.Beamtenkrankenleistungen
+import AustrianLawLean.Fragen.BeamtenLaufbahn
 import AustrianLawLean.Fragen.Beamtenversicherung
 import AustrianLawLean.Fragen.Befunde
 import AustrianLawLean.Fragen.Beglaubigung
