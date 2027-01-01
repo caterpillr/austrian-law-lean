@@ -1,0 +1,149 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000931",
+  "indizes": [
+    "76 Jagd und Fischerei"
+  ],
+  "normen": [
+    {
+      "kurz": "Krnt AWSG",
+      "gesetzesnummer": "20000931",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40019541",
+      "hash": "sha256:e97d915e8ce1430f69ed05d964abcc26a5ed4be7321fdd6c2c10e2cd57a0f907",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntAWSG/Wolf.lean"
+      ]
+    },
+    {
+      "kurz": "Krnt AWSG",
+      "gesetzesnummer": "20000931",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40019542",
+      "hash": "sha256:300eb88fe77725a15312c00135a8e37136cef43fef896716b99c5239782d172a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntAWSG/Wolf.lean"
+      ]
+    },
+    {
+      "kurz": "Krnt AWSG",
+      "gesetzesnummer": "20000931",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40019543",
+      "hash": "sha256:914f7da2b4d26fbd6b2ee6325da443389399caae299fc91a8a38509e52e5a65b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntAWSG/Wolf.lean"
+      ]
+    },
+    {
+      "kurz": "Krnt AWSG",
+      "gesetzesnummer": "20000931",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40019544",
+      "hash": "sha256:8a73557023a9499b7ddf776a0dff61adb7cd0724db8b55df1d4ebea758b3556b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntAWSG/Wolf.lean"
+      ]
+    },
+    {
+      "kurz": "Krnt AWSG",
+      "gesetzesnummer": "20000931",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40019545",
+      "hash": "sha256:d1cc1af09b00198d90f44c1cd1d1f4c47cdeb3ea820ddaac3429248c5c206894",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntAWSG/Wolf.lean"
+      ]
+    },
+    {
+      "kurz": "Krnt AWSG",
+      "gesetzesnummer": "20000931",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40019546",
+      "hash": "sha256:59445102253ffdda155a17b3d4a3c680f7d7c3f8b678306af6c77c79bb36ec4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntAWSG/Wolf.lean"
+      ]
+    },
+    {
+      "kurz": "Krnt AWSG",
+      "gesetzesnummer": "20000931",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40019548",
+      "hash": "sha256:9e5509c74c8cc33736036758b3a149e0108d2db28755c682ca0aa31260efb3af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntAWSG/Wolf.lean"
+      ]
+    },
+    {
+      "kurz": "Krnt AWSG",
+      "gesetzesnummer": "20000931",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40019539",
+      "hash": "sha256:4edfd65464e40b8a2a9786877a7adf5f9fce8f7842e7e66d1beea9f01003db7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntAWSG/Wolf.lean"
+      ]
+    },
+    {
+      "kurz": "Krnt AWSG",
+      "gesetzesnummer": "20000931",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40019540",
+      "hash": "sha256:2cb443d8270d06f39211feb61d14499b1deebc96c5f3e5ae1d6c79d6ae2912e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntAWSG/Wolf.lean"
+      ]
+    },
+    {
+      "kurz": "Krnt AWSG",
+      "gesetzesnummer": "20000931",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40019547",
+      "hash": "sha256:afca72b2631bbcbd08181b663f53a2c21d08625bfaf3df49d663fb6d73ea784b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntAWSG/Wolf.lean"
+      ]
+    }
+  ]
+}

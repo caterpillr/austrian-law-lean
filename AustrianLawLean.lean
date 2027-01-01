@@ -1505,6 +1505,7 @@ import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
 import AustrianLawLean.BgldKHG.Entschaedigung
 import AustrianLawLean.BgldKHG.Strafen
 import AustrianLawLean.BgldKJHEV.Einrichtungen
+import AustrianLawLean.BgldKraehenG.Erlegung
 import AustrianLawLean.BgldLBetrG.Gesetz
 import AustrianLawLean.BgldLBetrG.Grundversorgung2027
 import AustrianLawLean.BgldLBetrG.Grundversorgungsverordnung
@@ -2853,6 +2854,7 @@ import AustrianLawLean.Fragen.FamilienzeitbonusPersonen
 import AustrianLawLean.Fragen.FamilieUndEhe
 import AustrianLawLean.Fragen.Feiertage
 import AustrianLawLean.Fragen.FeldschutzBoden
+import AustrianLawLean.Fragen.FeldschutzBodenRest
 import AustrianLawLean.Fragen.Feuerpolizei
 import AustrianLawLean.Fragen.FeuerpolizeiHeizung
 import AustrianLawLean.Fragen.Feuerwehr
@@ -4943,6 +4945,7 @@ import AustrianLawLean.Krankenanstalten.Kostenbeitrag
 import AustrianLawLean.Krankenanstalten.Vergleich
 import AustrianLawLean.KrMatG.Bewilligung
 import AustrianLawLean.KrMatG.Strafen
+import AustrianLawLean.KrntAWSG.Wolf
 import AustrianLawLean.KrntBJPG.Zulassung
 import AustrianLawLean.KrntFleischUG.Gesetz
 import AustrianLawLean.KrntFleischUG.Tarif
@@ -6301,6 +6304,7 @@ import AustrianLawLean.SbgKBBG.Gruppen
 import AustrianLawLean.SbgKBBG.Personal
 import AustrianLawLean.SbgKBBG.Tageseltern
 import AustrianLawLean.SbgKJHWV.Wohnformen
+import AustrianLawLean.SbgKlaerschlamm.Verwendung
 import AustrianLawLean.SbgKoSEG.Sitzungsgeld
 import AustrianLawLean.SbgLBG.Anlagen
 import AustrianLawLean.SbgLBG.Bestimmung
