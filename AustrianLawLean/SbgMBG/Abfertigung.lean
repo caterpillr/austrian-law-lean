@@ -62,6 +62,8 @@ Für eine Dauer unter drei Jahren nennt der Tarif des § 201 Abs 2 und des § 20
 * § 202 Abs 10 (Monatsbezug bei Teilzeit): Der maßgebliche Monatsbezug ist Eingabe.
 * § 202 Abs 12 (Vordienstzeiten bei der Stadt in einem anderen Dienstverhältnis): wie Abs 11, Eingabe.
 * Das Alter der Frauen in § 202 Abs 5 (60 Jahre) wird wörtlich übernommen, nicht beurteilt.
+* § 1 Abs 3 (Theaterarbeit, Hausbesorger, Bauarbeiter, Lehrlinge, Praktikanten: das Gesetz gilt nicht) und § 176 (Verjährung der
+  Abfertigung selbst, drei Jahre).
 * § 203 (Betriebliche Mitarbeitervorsorge für ab 2003 begonnene Dienstverhältnisse): nur als Ausgang `mitarbeitervorsorge`.
 * COVID-19-Fristenregeln 2020: Es sind Fristen des Dienstverhältnisses, keine Verfahrensfristen.
 -/
@@ -154,7 +156,7 @@ inductive Beendigung where
 /-- Ein Anlass nach § 202 Abs 3, der eine Kündigung durch die Bedienstete oder den Bediensteten doch abfertigungsberechtigt macht. -/
 inductive Anlass where
   /-- Z 1: Eheschließung oder eingetragene Partnerschaft am Tag `am`. -/
-  | ehe (am : Datum)
+  | ehe (am : Datum) (aufrecht : Bool)
   /-- Z 2: Geburt eines eigenen Kindes am Tag `geburt`. -/
   | geburt (geburt : Datum)
   /-- Z 3: Annahme an Kindes statt am Tag `am`, Kind geboren am `geburt`. -/
@@ -173,7 +175,7 @@ def unterZwei (am geburt : Datum) : Bool := Datum.lt am (Datum.geburtstag geburt
 /-- Liegt die Kündigung vom Tag `k` im Anlass?
 @key 20000806/p202/abs3 -/
 def anlassErfuellt (k : Datum) : Anlass → Wertung
-  | .ehe am => binnenMonaten am 6 k
+  | .ehe am aufrecht => if aufrecht then binnenMonaten am 6 k else .nein
   | .geburt g => binnenMonaten g 6 k
   | .annahme am g => if unterZwei am g then binnenMonaten am 6 k else .nein
   | .pflege am g => if unterZwei am g then binnenMonaten am 6 k else .nein
@@ -266,6 +268,8 @@ structure Fall where
   schonInAnspruchGenommen : Bool
   /-- Beim Ausscheiden besteht ein weiteres Dienstverhältnis zu einer inländischen Gebietskörperschaft (Abs 4 letzter Satz). -/
   weiteresDienstverhaeltnis : Bool
+  /-- Der Anspruch einer anderen Person (Ehegatte, Elternteil im Dienst einer Gebietskörperschaft) geht nach Abs 4 vor (`gehtVor`). -/
+  andererGehtVor : Bool
 
 /-- Der Anspruch aus einer Kündigung durch die Bedienstete oder den Bediensteten: Alter oder Pension (Abs 5, 6) genügt; sonst ein Anlass
 nach Abs 3, den Abs 4 ausschließen kann. -/
@@ -274,7 +278,7 @@ def kuendigungBedienstete (f : Fall) : Anspruch :=
   else match f.anlass with
     | none => .keine
     | some a =>
-      if f.schonInAnspruchGenommen || f.weiteresDienstverhaeltnis then .keine
+      if f.schonInAnspruchGenommen || f.weiteresDienstverhaeltnis || f.andererGehtVor then .keine
       else match anlassErfuellt f.tag a with
         | .ja => .abfertigung
         | .nein => .keine
@@ -304,7 +308,9 @@ def anspruch (f : Fall) : Anspruch :=
     | .austritt g =>
       match g with
       | .ja => .abfertigung
-      | .nein => .keine
+      | .nein =>
+        -- Abs 14 nennt auch den ‚vorzeitigen Austritt‘ gemäß Abs 3, Abs 3 selbst nur die Kündigung: mit erfülltem Anlass offen.
+        if f.anlass.any (fun a => decide (anlassErfuellt f.tag a ≠ .nein)) then .offen else .keine
       | .offen => .offen
     | .einvernehmlich v => if v then .abfertigung else .keine
     | .uebernahmeOderRichteramt => .keine
@@ -314,7 +320,7 @@ def anspruch (f : Fall) : Anspruch :=
 /-- Ein Muster: Dienstbeginn 2000, Kündigung durch die Bedienstete am 1. Februar 2027 ohne weiteren Anlass. -/
 def musterFall : Fall :=
   { beginn := ⟨2000, 1, 1⟩, tag := ⟨2027, 2, 1⟩, beendigung := .kuendigungBedienstete, anlass := none, alter := none,
-    schonInAnspruchGenommen := false, weiteresDienstverhaeltnis := false }
+    schonInAnspruchGenommen := false, weiteresDienstverhaeltnis := false, andererGehtVor := false }
 
 /-- Alle Ausgänge: ohne Anlass nichts; mit Geburt binnen sechs Monaten die Abfertigung; Beginn 2003 die Vorsorge; Ende vor
 September 2012 `nichtGeregelt`; Tod den Sterbekostenbeitrag; Verschulden offen. -/
@@ -325,7 +331,11 @@ example :
     anspruch { musterFall with beginn := ⟨2003, 1, 1⟩ } = .mitarbeitervorsorge ∧
     anspruch { musterFall with tag := ⟨2012, 8, 31⟩ } = .nichtGeregelt ∧
     anspruch { musterFall with beendigung := .entlassung .offen } = .offen ∧
-    anspruch { musterFall with anlass := some (.geburt ⟨2026, 9, 1⟩), weiteresDienstverhaeltnis := true } = .keine := by
+    anspruch { musterFall with anlass := some (.geburt ⟨2026, 9, 1⟩), weiteresDienstverhaeltnis := true } = .keine ∧
+    anspruch { musterFall with anlass := some (.geburt ⟨2026, 9, 1⟩), andererGehtVor := true } = .keine ∧
+    anspruch { musterFall with anlass := some (.ehe ⟨2026, 9, 1⟩ false) } = .keine ∧
+    anspruch { musterFall with anlass := some (.geburt ⟨2026, 9, 1⟩), beendigung := .austritt .nein } = .offen ∧
+    anspruch { musterFall with beendigung := .austritt .nein } = .keine := by
   decide +kernel
 
 /-- Bei einer Kündigung durch die Stadt aus einem nicht ausgeschlossenen Grund, bei unverschuldeter Entlassung, beim begründeten Austritt
@@ -419,16 +429,17 @@ inductive Empfaenger where
   | nichtVorgesehen
   deriving DecidableEq, Repr
 
-/-- `erbenVorhanden`: gesetzliche Erben, zu deren Unterhalt der Erblasser verpflichtet war; `kostenOderPflege`: die Person hat erwiesen die
+/-- `istSolcherErbe`: gesetzlicher Erbe, zu dessen Unterhalt der Erblasser verpflichtet war; `andereSolcheErben`: es gibt (andere) solche
+Erben; `kostenOderPflege`: die Person hat erwiesen die
 Begräbniskosten aus eigenen Mitteln bestritten oder in der letzten Krankheit gepflegt.
 @key 20000806/p202/abs13 -/
-def empfaenger (erbenVorhanden istSolcherErbe kostenOderPflege : Bool) : Empfaenger :=
+def empfaenger (istSolcherErbe andereSolcheErben kostenOderPflege : Bool) : Empfaenger :=
   if istSolcherErbe then .erben
-  else if !erbenVorhanden && kostenOderPflege then .kannGewaehrtWerden
+  else if !andereSolcheErben && kostenOderPflege then .kannGewaehrtWerden
   else .nichtVorgesehen
 
-example : empfaenger true true false = .erben ∧ empfaenger false false true = .kannGewaehrtWerden ∧
-    empfaenger true false true = .nichtVorgesehen := by decide
+example : empfaenger true false false = .erben ∧ empfaenger false false true = .kannGewaehrtWerden ∧
+    empfaenger false true true = .nichtVorgesehen ∧ empfaenger false false false = .nichtVorgesehen := by decide
 
 /-! ## Vordienstzeiten (§ 202 Abs 11) -/
 
@@ -436,8 +447,9 @@ example : empfaenger true true false = .erben ∧ empfaenger false false true = 
 structure Vordienstzeit where
   /-- Dauer in Monaten. -/
   monate : Nat
-  /-- In einem anderen Dienstverhältnis für den Ruhegenuss angerechnet und daraus besteht Anwartschaft oder Anspruch (Z 1). -/
-  ruhegenussAngerechnet : Bool
+  /-- Monate, die in einem anderen Dienstverhältnis für den Ruhegenuss angerechnet wurden, wenn daraus Anwartschaft oder Anspruch besteht
+  (Z 1: ‚soweit‘); sonst 0. -/
+  ruhegenussAngerechnet : Nat
   /-- Das Dienstverhältnis dauert noch an (Z 2 lit a). -/
   dauertAn : Bool
   /-- So beendet, dass ein Abfertigungsanspruch erloschen ist oder (Abs 2 angewandt) erloschen wäre (Z 2 lit b). -/
@@ -453,36 +465,40 @@ structure Vordienstzeit where
 /-- Die zuzurechnenden Monate nach Abs 11; `none`, wenn das Teilausmaß bei teilweiser Rückerstattung nicht in ganzen Monaten aufgeht.
 @key 20000806/p202/abs11 -/
 def zurechnung (v : Vordienstzeit) : Option Nat :=
-  if v.ruhegenussAngerechnet || v.dauertAn || (v.anspruchErloschen && !v.nurZumEintrittBeiDerStadt) then some 0
-  else if v.abfertigungErhalten = 0 || v.abfertigungErhalten ≤ v.rueckerstattet then some v.monate
-  else if v.monate * v.rueckerstattet % v.abfertigungErhalten = 0 then some (v.monate * v.rueckerstattet / v.abfertigungErhalten)
+  let rest := v.monate - v.ruhegenussAngerechnet
+  if v.dauertAn || (v.anspruchErloschen && !v.nurZumEintrittBeiDerStadt) then some 0
+  else if v.abfertigungErhalten = 0 || v.abfertigungErhalten ≤ v.rueckerstattet then some rest
+  else if rest * v.rueckerstattet % v.abfertigungErhalten = 0 then some (rest * v.rueckerstattet / v.abfertigungErhalten)
   else none
 
 /-- Ohne Abfertigung zählt die ganze Zeit; nicht rückerstattet zählt nichts; halb rückerstattet die Hälfte. -/
 example :
-    zurechnung ⟨24, false, false, false, false, 0, 0⟩ = some 24 ∧ zurechnung ⟨24, false, false, false, false, 100, 0⟩ = some 0 ∧
-    zurechnung ⟨24, false, false, false, false, 100, 50⟩ = some 12 ∧ zurechnung ⟨25, false, false, false, false, 100, 50⟩ = none ∧
-    zurechnung ⟨24, false, false, true, false, 0, 0⟩ = some 0 ∧ zurechnung ⟨24, false, false, true, true, 0, 0⟩ = some 24 ∧
-    zurechnung ⟨24, true, false, false, false, 0, 0⟩ = some 0 := by decide
+    zurechnung ⟨24, 0, false, false, false, 0, 0⟩ = some 24 ∧ zurechnung ⟨24, 0, false, false, false, 100, 0⟩ = some 0 ∧
+    zurechnung ⟨24, 0, false, false, false, 100, 50⟩ = some 12 ∧ zurechnung ⟨25, 0, false, false, false, 100, 50⟩ = none ∧
+    zurechnung ⟨24, 0, false, true, false, 0, 0⟩ = some 0 ∧ zurechnung ⟨24, 0, false, true, true, 0, 0⟩ = some 24 ∧
+    zurechnung ⟨24, 24, false, false, false, 0, 0⟩ = some 0 ∧ zurechnung ⟨24, 10, false, false, false, 0, 0⟩ = some 14 := by decide
 
 /-- Eine Rückerstattung verbessert die Zurechnung nie über die Dienstzeit hinaus. -/
 theorem zurechnung_hoechstens (v : Vordienstzeit) (n : Nat) (h : zurechnung v = some n) : n ≤ v.monate := by
-  unfold zurechnung at h
-  split at h
-  · simp only [Option.some.injEq] at h; omega
-  split at h
-  · simp only [Option.some.injEq] at h; omega
-  rename_i h2
-  simp only [Bool.or_eq_true, decide_eq_true_eq, not_or, Nat.not_le] at h2
-  split at h
-  · simp only [Option.some.injEq] at h
-    have h3 : v.monate * v.rueckerstattet ≤ v.monate * v.abfertigungErhalten := Nat.mul_le_mul_left _ (by omega)
-    have h4 := Nat.div_le_div_right (c := v.abfertigungErhalten) h3
-    rw [Nat.mul_div_cancel _ (by omega)] at h4
-    omega
-  · simp at h
+  have key : n ≤ v.monate - v.ruhegenussAngerechnet := by
+    unfold zurechnung at h
+    simp only at h
+    split at h
+    · simp only [Option.some.injEq] at h; omega
+    · split at h
+      · simp only [Option.some.injEq] at h; omega
+      · rename_i h2
+        simp only [Bool.or_eq_true, decide_eq_true_eq, not_or, Nat.not_le] at h2
+        split at h
+        · simp only [Option.some.injEq] at h
+          have h3 := Nat.mul_le_mul_left (v.monate - v.ruhegenussAngerechnet) (Nat.le_of_lt h2.2)
+          have h4 := Nat.div_le_div_right (c := v.abfertigungErhalten) h3
+          rw [Nat.mul_div_cancel _ (by omega)] at h4
+          omega
+        · simp at h
+  omega
 
-example : zurechnung ⟨24, false, false, false, false, 100, 50⟩ = some 12 ∧ (12 : Nat) ≤ 24 := by decide
+example : zurechnung ⟨24, 0, false, false, false, 100, 50⟩ = some 12 ∧ (12 : Nat) ≤ 24 := by decide
 
 /-! ## Beamtinnen und Beamte (§§ 200, 201) -/
 
@@ -501,7 +517,7 @@ inductive Ausscheiden where
 /-- Anlass nach § 200 Abs 3. -/
 inductive BeamtenAnlass where
   /-- Z 1: Eheschließung oder eingetragene Partnerschaft am Tag `am` (zwei Jahre). -/
-  | ehe (am : Datum)
+  | ehe (am : Datum) (aufrecht : Bool)
   /-- Z 2: ein Kind (eigenes, angenommenes oder Pflegekind), geboren am `geburt`, das beim Ausscheiden noch lebt (sechs Jahre ab Geburt). -/
   | kind (geburt : Datum) (lebt : Bool)
   deriving DecidableEq, Repr
@@ -524,6 +540,8 @@ structure BeamtenFall where
   schonInAnspruchGenommen : Bool
   /-- Beim Austritt besteht ein weiteres Dienstverhältnis zu einer inländischen Gebietskörperschaft. -/
   weiteresDienstverhaeltnis : Bool
+  /-- Der Anspruch einer anderen Person geht nach dem Schlussteil des Abs 3 vor (`gehtVor`). -/
+  andererGehtVor : Bool
 
 /-- Erklärung und Wirksamkeit in der Frist von `monate` nach dem Ereignis: beide `ja`, keine `nein`, sonst `offen`. -/
 def beide (ereignis : Datum) (monate : Nat) (f : BeamtenFall) : Wertung :=
@@ -538,9 +556,9 @@ def beamtenAnlassErfuellt (f : BeamtenFall) : Wertung :=
   match f.anlass with
   | none => .nein
   | some a =>
-    if f.schonInAnspruchGenommen || f.weiteresDienstverhaeltnis then .nein
+    if f.schonInAnspruchGenommen || f.weiteresDienstverhaeltnis || f.andererGehtVor then .nein
     else match a with
-      | .ehe am => beide am 24 f
+      | .ehe am aufrecht => if aufrecht then beide am 24 f else .nein
       | .kind g lebt => if lebt then beide g 72 f else .nein
 
 /-- Die Abfertigung dem Grunde nach (§ 200 Abs 1 bis 3): `ja`, `nein` oder `offen`; vor September 2012 `none`.
@@ -559,66 +577,84 @@ def beamtenAnspruch (f : BeamtenFall) : Option Wertung :=
 /-- Ein Muster: freiwilliger Austritt am 10. Februar 2027 mit Wirkung Ende Februar, ohne Anlass. -/
 def musterBeamtenFall : BeamtenFall :=
   { erklaert := ⟨2027, 2, 10⟩, wirksam := ⟨2027, 2, 28⟩, ruhegenuss := false, probezeit := false, art := .austritt,
-    anlass := none, schonInAnspruchGenommen := false, weiteresDienstverhaeltnis := false }
+    anlass := none, schonInAnspruchGenommen := false, weiteresDienstverhaeltnis := false, andererGehtVor := false }
 
 /-- Ohne Anlass nichts; Ehe vor einem Jahr: ja; Erklärung in der Frist, Wirksamkeit danach: offen; Kind sechs Jahre nach der Geburt: nein;
 totes Kind: nein; Disziplinarstrafe nichts; Entlassung wegen Arbeitserfolgs ja. -/
 example :
     beamtenAnspruch musterBeamtenFall = some .nein ∧
-    beamtenAnspruch { musterBeamtenFall with anlass := some (.ehe ⟨2026, 2, 1⟩) } = some .ja ∧
-    beamtenAnspruch { musterBeamtenFall with anlass := some (.ehe ⟨2025, 2, 15⟩) } = some .offen ∧
+    beamtenAnspruch { musterBeamtenFall with anlass := some (.ehe ⟨2026, 2, 1⟩ true) } = some .ja ∧
+    beamtenAnspruch { musterBeamtenFall with anlass := some (.ehe ⟨2025, 2, 15⟩ true) } = some .offen ∧
+    beamtenAnspruch { musterBeamtenFall with anlass := some (.ehe ⟨2026, 2, 1⟩ false) } = some .nein ∧
     beamtenAnspruch { musterBeamtenFall with anlass := some (.kind ⟨2020, 12, 1⟩ true) } = some .nein ∧
     beamtenAnspruch { musterBeamtenFall with anlass := some (.kind ⟨2024, 12, 1⟩ false) } = some .nein ∧
     beamtenAnspruch { musterBeamtenFall with art := .disziplinarEntlassung } = some .nein ∧
     beamtenAnspruch { musterBeamtenFall with art := .sonst } = some .ja ∧
     beamtenAnspruch { musterBeamtenFall with wirksam := ⟨2012, 8, 31⟩ } = none := by decide +kernel
 
-/-- Der Anker ist verschieden: Für eine im März 2027 ausgesprochene Kündigung bzw. Austrittserklärung wegen eines am 1. Jänner 2027
-angenommenen, 2025 geborenen Kindes zählt beim Beamten die Geburt (sechs Jahre), beim Vertragsbediensteten die Annahme (sechs Monate);
-nach der Annahme im Jänner 2023 ist nur noch der Beamte in der Frist. -/
+/-- Der Anker ist verschieden: Für ein am 1. Juni 2022 geborenes, am 5. Jänner 2023 angenommenes Kind und eine Erklärung am 10. Februar 2027
+ist die Beamtin noch in der Frist (sechs Jahre ab der Geburt), der Vertragsbedienstete nicht mehr (sechs Monate ab der Annahme). -/
 theorem kind_anker_verschieden :
     beamtenAnlassErfuellt { musterBeamtenFall with anlass := some (.kind ⟨2022, 6, 1⟩ true) } = .ja ∧
     anlassErfuellt ⟨2027, 2, 10⟩ (.annahme ⟨2023, 1, 5⟩ ⟨2022, 6, 1⟩) = .nein := by decide +kernel
 
 /-- Höhe der Abfertigung nach § 201 Abs 1 als Vielfaches des Monatsbezugs: provisorisch bis drei Jahre das Einfache, darüber das Doppelte;
-definitiv bis fünf Jahre das Neunfache, darüber das 18-Fache. Dienstzeit in Monaten.
+definitiv bis fünf Jahre das Neunfache, darüber das 18-Fache. Dienstzeit in vollendeten Monaten; `mehrTage`: darüber hinaus noch
+mindestens ein Tag.
 @key 20000806/p201/abs1 -/
-def vielfachesBeamte (definitiv : Bool) (monate : Nat) : Nat :=
-  if definitiv then (if monate ≤ 60 then 9 else 18) else (if monate ≤ 36 then 1 else 2)
+def vielfachesBeamte (definitiv : Bool) (monate : Nat) (mehrTage : Bool) : Nat :=
+  let bis (grenze : Nat) : Bool := decide (monate < grenze) || (decide (monate = grenze) && !mehrTage)
+  if definitiv then (if bis 60 then 9 else 18) else (if bis 36 then 1 else 2)
 
 /-- Höhe der Abfertigung in Cent: beim Austritt nach § 200 Abs 3 der Tarif des § 201 Abs 2, sonst § 201 Abs 1; `none` beim Wiederaustritt
 aus einem Ruhestand (Abs 3) und unter drei Jahren im Tarif.
 @key 20000806/p201/abs1
 @key 20000806/p201/abs2
 @nicht-modelliert 20000806/p201/abs3: Wie die Ruhegenüsse aus dem Ruhestand einzurechnen sind, sagt der Text nicht; dann `none`. -/
-def beamtenHoehe (austrittNachAbs3 warImRuhestand definitiv : Bool) (monate monatsbezug : Nat) : Option Nat :=
+def beamtenHoehe (austrittNachAbs3 warImRuhestand definitiv : Bool) (monate : Nat) (mehrTage : Bool) (monatsbezug : Nat) : Option Nat :=
   if austrittNachAbs3 then
     if warImRuhestand then none else (tarif monate).map (· * monatsbezug)
-  else some (vielfachesBeamte definitiv monate * monatsbezug)
+  else some (vielfachesBeamte definitiv monate mehrTage * monatsbezug)
 
 /-- 3 000 € Monatsbezug: provisorisch nach drei Jahren 3 000 €, nach drei Jahren und einem Monat 6 000 €; definitiv nach fünf Jahren
 27 000 €, danach 54 000 €. -/
 example :
-    beamtenHoehe false false false 36 300000 = some 300000 ∧ beamtenHoehe false false false 37 300000 = some 600000 ∧
-    beamtenHoehe false false true 60 300000 = some 2700000 ∧ beamtenHoehe false false true 61 300000 = some 5400000 ∧
-    beamtenHoehe true false true 61 300000 = some 900000 ∧ beamtenHoehe true false true 35 300000 = none ∧
-    beamtenHoehe true true true 61 300000 = none := by decide
+    beamtenHoehe false false false 36 false 300000 = some 300000 ∧ beamtenHoehe false false false 36 true 300000 = some 600000 ∧
+    beamtenHoehe false false true 60 false 300000 = some 2700000 ∧ beamtenHoehe false false true 60 true 300000 = some 5400000 ∧
+    beamtenHoehe true false true 61 false 300000 = some 900000 ∧ beamtenHoehe true false true 35 true 300000 = none ∧
+    beamtenHoehe true true true 61 false 300000 = none := by decide
 
 /-- Ein Austritt nach § 200 Abs 3 bringt nie mehr als die Abfertigung eines definitiven Beamten nach Abs 1 für dieselbe Dienstzeit. -/
-theorem abs3_nie_mehr_als_abs1 (monate bezug h : Nat) (hh : beamtenHoehe true false true monate bezug = some h) :
-    h ≤ vielfachesBeamte true monate * bezug := by
+theorem abs3_nie_mehr_als_abs1 (monate bezug h : Nat) (t : Bool) (hh : beamtenHoehe true false true monate t bezug = some h) :
+    h ≤ vielfachesBeamte true monate t * bezug := by
   simp only [beamtenHoehe, Bool.false_eq_true, ite_true, ite_false, Option.map_eq_some_iff] at hh
   obtain ⟨n, hn, rfl⟩ := hh
-  have : n ≤ vielfachesBeamte true monate := by
+  have h12 : n ≤ 12 := by
     unfold tarif at hn
-    unfold vielfachesBeamte
     repeat' split at hn
     all_goals first
-      | (simp only [Option.some.injEq] at hn; simp only [ite_true]; split <;> omega)
+      | (simp only [Option.some.injEq] at hn; omega)
       | simp at hn
+  have h60 : 60 < monate → vielfachesBeamte true monate t = 18 := by
+    intro hm
+    have h1 : ¬ monate < 60 := by omega
+    have h2 : monate ≠ 60 := by omega
+    simp [vielfachesBeamte, h1, h2]
+  have : n ≤ vielfachesBeamte true monate t := by
+    by_cases hm : 60 < monate
+    · rw [h60 hm]; omega
+    · have h9 : 9 ≤ vielfachesBeamte true monate t := by
+        simp only [vielfachesBeamte, ite_true]; split <;> omega
+      have : n ≤ 3 := by
+        unfold tarif at hn
+        repeat' split at hn
+        all_goals first
+          | (simp only [Option.some.injEq] at hn; omega)
+          | simp at hn
+      omega
   exact Nat.mul_le_mul_right _ this
 
-example : beamtenHoehe true false true 300 300000 = some 3600000 ∧ 3600000 ≤ vielfachesBeamte true 300 * 300000 := by decide
+example : beamtenHoehe true false true 300 false 300000 = some 3600000 ∧ 3600000 ≤ vielfachesBeamte true 300 false * 300000 := by decide
 
 /-! ## Rückerstattung (§ 201 Abs 4 und 5, § 202 Abs 14) -/
 
@@ -636,14 +672,19 @@ example :
   decide
 
 /-- Der Rückzahlungsanspruch gegen Beamtinnen und Beamte verjährt drei Jahre ab der Aufnahme (§ 201 Abs 5); `ja`: am Tag `d` noch nicht
-verjährt. Wie sich Hemmung und Unterbrechung (§ 175 Abs 2, § 176 Abs 4 sinngemäß) auswirken, ist nicht gerechnet.
+verjährt. `unterbrochen`: eine Hemmung oder Unterbrechung (§ 175 Abs 2, § 176 Abs 4 sinngemäß); ist sie nicht ausgeschlossen, kann nach
+Fristablauf nur `offen` gesagt werden.
 @key 20000806/p201/abs5 -/
-def rueckforderungOffen (aufnahme d : Datum) : Wertung :=
+def rueckforderungOffen (aufnahme d : Datum) (unterbrochen : Wertung := .offen) : Wertung :=
   if aufnahme.jahr < 2000 then .offen
-  else (Regel.ende Regel.zivilrecht (argKalender .offen) (Datum.toTag (aufnahme.plusJahre 3))).rechtzeitig (Datum.toTag d)
+  else match (Regel.ende Regel.zivilrecht (argKalender .offen) (Datum.toTag (aufnahme.plusJahre 3))).rechtzeitig (Datum.toTag d) with
+    | .ja => .ja
+    | .nein => if unterbrochen = .nein then .nein else .offen
+    | .offen => .offen
 
 /-- Aufnahme am 1. März 2025: der 1. März 2028 gilt noch (Mittwoch), der 2. März nicht mehr. -/
-example : rueckforderungOffen ⟨2025, 3, 1⟩ ⟨2028, 3, 1⟩ = .ja ∧ rueckforderungOffen ⟨2025, 3, 1⟩ ⟨2028, 3, 2⟩ = .nein := by
+example : rueckforderungOffen ⟨2025, 3, 1⟩ ⟨2028, 3, 1⟩ = .ja ∧ rueckforderungOffen ⟨2025, 3, 1⟩ ⟨2028, 3, 2⟩ .nein = .nein ∧
+    rueckforderungOffen ⟨2025, 3, 1⟩ ⟨2028, 3, 2⟩ = .offen := by
   decide +kernel
 
 end AustrianLawLean.SbgMBG.Abfertigung
