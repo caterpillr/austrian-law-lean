@@ -3436,6 +3436,851 @@
       "dateien": [
         "AustrianLawLean/LAG/Praeventivdienste.lean"
       ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "256",
+      "dokumentnummer": "NOR40232875",
+      "hash": "sha256:9f2ca5490ed471e02b5e3ef815507dfaa56684e1e17d88524aad0ecf469b29e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Inspektion.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "257",
+      "dokumentnummer": "NOR40264618",
+      "hash": "sha256:b87afddd655b4eb4196c3afb847244e2f02ba772f116ce80334f55c2a252c5f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Inspektion.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "258",
+      "dokumentnummer": "NOR40232877",
+      "hash": "sha256:dba85c528c0c3db27d1a1165526733b2eced2e0ed818c7990673cc866f8aa7e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Inspektion.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "259",
+      "dokumentnummer": "NOR40232878",
+      "hash": "sha256:fe8c5efed8a984952d7cf7ef5c43c650dc62d080174162bea6b1ecbe2dc1196c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Inspektion.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "260",
+      "dokumentnummer": "NOR40232879",
+      "hash": "sha256:f41f36a64795bf1ee79b5a9800025c13b8e57d81e9922a93026c6c0e5d6b01a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Inspektion.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "261",
+      "dokumentnummer": "NOR40232880",
+      "hash": "sha256:780b412d599a426ed189e686078e28ab60b1767adda22460c19343f38047e3fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Inspektion.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "262",
+      "dokumentnummer": "NOR40232881",
+      "hash": "sha256:bb8bcdca2fb72d1b8092c244cd1bb916615b74ff28d8ba72fbcc018f9f456fac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Inspektion.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "263",
+      "dokumentnummer": "NOR40232882",
+      "hash": "sha256:631079dba62abef368887fe7c1c455c7e5e055ec9020da1e639e5a71a024b73e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Inspektion.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "264",
+      "dokumentnummer": "NOR40232883",
+      "hash": "sha256:123d0d3f52b0885e80accc4c9a478343fe99384a72b2e5f4a6502946310860a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Inspektion.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "265",
+      "dokumentnummer": "NOR40232884",
+      "hash": "sha256:57686f681b8d8fee431849b62b3dd45c2acebd24500ae9f93d2d0acbc7db53b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Inspektion.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "266",
+      "dokumentnummer": "NOR40232885",
+      "hash": "sha256:b3229669400c39d218c71cacd5767c3595e994eba0fc3b5a436c2427dcfa7ab9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Lehrverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "267",
+      "dokumentnummer": "NOR40232886",
+      "hash": "sha256:6430cdeb2c1cefa65d396fc56bdf429d3bfea15a396deecf8ae39a96eb573f8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Lehrverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "268",
+      "dokumentnummer": "NOR40232887",
+      "hash": "sha256:7e0ea787873df79065764d84aa5462ab5eb7473cd975fb1895d6f3693313bab6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Lehrverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "269",
+      "dokumentnummer": "NOR40232888",
+      "hash": "sha256:d452409e38a0ebec79e48060ba64c5408488a8551ce16cab4e59d79a30a2c1ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Lehrverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "270",
+      "dokumentnummer": "NOR40232889",
+      "hash": "sha256:aa634758a14d6e1db4a91f20e06159e36b9bd1bdee17342eca80a5820a400621",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Lehrverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "271",
+      "dokumentnummer": "NOR40232890",
+      "hash": "sha256:d8f70d0fbd2c5cbbc54f99099c47731ea44d77236f9260411188ed6ecb7e5baa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Lehrverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "272",
+      "dokumentnummer": "NOR40232891",
+      "hash": "sha256:438afe20b623e5f6ce7f6eca89dde8447cbe6b57378b6987e177e163596313b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/LehreEnde.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "273",
+      "dokumentnummer": "NOR40232892",
+      "hash": "sha256:b0b0b85baa57c188a1bc24694bb7e85dca8893a4f1bf59a2632dc45a2debc393",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/LehreEnde.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "274",
+      "dokumentnummer": "NOR40232893",
+      "hash": "sha256:36e90d7611fdc8da597002b5aa530a912d1ab8979d9a59c40d4547364619fb76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/LehreEnde.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "275",
+      "dokumentnummer": "NOR40232894",
+      "hash": "sha256:5713c01b6786b9ef44bd4f0d434452d2c4015fc6675baf8bc12ace880c9a3956",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/LehreEnde.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "276",
+      "dokumentnummer": "NOR40232895",
+      "hash": "sha256:2675361de4f9f83319e032c27173f442128125aa144935a5d7407951147920ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "277",
+      "dokumentnummer": "NOR40232896",
+      "hash": "sha256:8eea3d140d44e5acae2fbc5f068e5d012a4ebc685d18ea013cef744cc43331aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "278",
+      "dokumentnummer": "NOR40232897",
+      "hash": "sha256:c199e18e54bf491bf742caddfe970567ca034d1f3c28d037a664e59ccdd0207f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "279",
+      "dokumentnummer": "NOR40232898",
+      "hash": "sha256:e9399f7395a0a2646ed86a5849a96ad034fbb48a4000314ff2637336c6bcfe4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "280",
+      "dokumentnummer": "NOR40232899",
+      "hash": "sha256:91cd2915a0b29346feef6f38d6265d5605313d8cac573a6fb40b7c6622b8b1ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "281",
+      "dokumentnummer": "NOR40232900",
+      "hash": "sha256:23a9adeadc3f102c1cff87fe7ff657d00ce3636abb6a2cf8542270d0ac67bcd0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "282",
+      "dokumentnummer": "NOR40232901",
+      "hash": "sha256:8228f7088465e6b2c4a23fe8ccab01c43a0452894864bd5304877eb5cbdf3189",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Versammlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "283",
+      "dokumentnummer": "NOR40232902",
+      "hash": "sha256:46bf5e2ca8ddfdba1c2bafce1f500a8fa65c2e3081312f1fdc5355f81d794215",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Versammlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "284",
+      "dokumentnummer": "NOR40232903",
+      "hash": "sha256:98a590b9cb1220a5dca30496d1922b05c9833cf37f59e999d28630256ff75ad2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Versammlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "285",
+      "dokumentnummer": "NOR40232904",
+      "hash": "sha256:98109d3fc039cae40374116df4541cb66fe893453b8c7bc75165ef1560a536a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Versammlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "286",
+      "dokumentnummer": "NOR40232905",
+      "hash": "sha256:f19038a05304341cc2c297da253cd79b89c5621ae2e67a7777de2bf0cce3e5df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Versammlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "287",
+      "dokumentnummer": "NOR40232906",
+      "hash": "sha256:75a871a866853f72e00d7cc1ce1e6f0a4fd9b3da00108024c2f547fc90b16df3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Versammlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "288",
+      "dokumentnummer": "NOR40232907",
+      "hash": "sha256:6c3fb99c2772534f65b5ab9b952e2f7aff3572f091355ac7e90361de95a7eab9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Versammlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "289",
+      "dokumentnummer": "NOR40232908",
+      "hash": "sha256:c0f97054047421b09398d87ff9bfa6e235338ca1d1d1939ae860bf1f036e31d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Versammlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "290",
+      "dokumentnummer": "NOR40232909",
+      "hash": "sha256:65a0524ed5c97866232c48c4a7f8c785d02be32941c4c8adf386e22387cc1a8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Versammlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "291",
+      "dokumentnummer": "NOR40232910",
+      "hash": "sha256:24caf74f8fa65433ef992149eab252193c54d03ad2b5d6bb9c312e1379c27207",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Versammlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "292",
+      "dokumentnummer": "NOR40232911",
+      "hash": "sha256:c4bfafcc47cec5820a73e197b638a6082453e0e5fd9363bdaaa67979aaa2fe27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratswahl.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "293",
+      "dokumentnummer": "NOR40232912",
+      "hash": "sha256:cfa6b7559fdb76affdc2775aeb460b20081f9da734debf2ccf7a51ec4d625f74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratswahl.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "294",
+      "dokumentnummer": "NOR40232913",
+      "hash": "sha256:012f8355b8c695ec9c89e3311fe95925869257300d4ffa900caa567656841e75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratswahl.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "295",
+      "dokumentnummer": "NOR40232914",
+      "hash": "sha256:eb2277695e625e6f8364ebed2fa42d954ed8d4eccc6341fce574746bc61bb05c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratswahl.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "296",
+      "dokumentnummer": "NOR40232915",
+      "hash": "sha256:b591b6393527c359aaadfdb03e0bf634906a458e8026cd74f50b603fe2f0b1a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratswahl.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "297",
+      "dokumentnummer": "NOR40232916",
+      "hash": "sha256:d69260e071ecd937fc2e75eae238178624551fd9add10afbef7f85173d7b7122",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratswahl.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "298",
+      "dokumentnummer": "NOR40232917",
+      "hash": "sha256:8031c18746db26809faa68cebe5f5f54c72d40b59284e44d2b0e4ff7e591ea67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratswahl.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "299",
+      "dokumentnummer": "NOR40232918",
+      "hash": "sha256:92a1d5dc3fe2c3f4bc74736d056139738c2aae45d064a951f1943adb4a0d0a41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratswahl.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "300",
+      "dokumentnummer": "NOR40232919",
+      "hash": "sha256:85b9756aa356583ec4f13ec7202d46013ebca4e5199df7089506ec3e3bdefadc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratswahl.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "301",
+      "dokumentnummer": "NOR40232920",
+      "hash": "sha256:34fb12b18910dfb8cab256de9db9637427218b7b524a840001d1a81b3db2dbb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratswahl.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "302",
+      "dokumentnummer": "NOR40232921",
+      "hash": "sha256:3e12b52b61a034f0f47593f7491db6d7a941895887a8b13a86399e84e48f5b5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratswahl.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "303",
+      "dokumentnummer": "NOR40232922",
+      "hash": "sha256:a007efaa0d7a4f5db82590d8ccb28eafecae16a429e8d0d7822d16ab884ee3a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratsmandat.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "304",
+      "dokumentnummer": "NOR40232923",
+      "hash": "sha256:525b64bfac4ce913683ad108b526ac0204f5448aec9826b57404f9277f180ff6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratsmandat.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "305",
+      "dokumentnummer": "NOR40232924",
+      "hash": "sha256:829366f2278d1f65d845e9964cfbc91315095570149b8aabff80066d5e35dacf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratsmandat.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "306",
+      "dokumentnummer": "NOR40232925",
+      "hash": "sha256:dad57cd7550f080b1c1033d534ca8304f4fb92c98701eef0bb816615b6eeb423",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratsmandat.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "307",
+      "dokumentnummer": "NOR40232926",
+      "hash": "sha256:c1c9f30bd3a5b206ee01f5e4094898920bbaec06e1c56a0a6cd35ed6e8b71a0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratsmandat.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "308",
+      "dokumentnummer": "NOR40232927",
+      "hash": "sha256:8329a91ef144ca5d7f2847b55d7e4c3e1b35a330e6d195e41efb6c319edd7f4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratsmandat.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "309",
+      "dokumentnummer": "NOR40232928",
+      "hash": "sha256:f329bc8a58d6a18db9627fa464e5621217850de638b34d951896b188e1dcb43e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratsmandat.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "310",
+      "dokumentnummer": "NOR40232929",
+      "hash": "sha256:0715cc6374163325395e3629d5999db255c49f974763ffbbe2549effdda61f04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratsmandat.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "311",
+      "dokumentnummer": "NOR40232930",
+      "hash": "sha256:944197f0cf6f5c7ae4a63b374297cac5d7c64586a00f504b3f764e4f031f0e0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratsfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "312",
+      "dokumentnummer": "NOR40232931",
+      "hash": "sha256:6386d34f139940a0a1bfa4a3ff93a5af1d5e16c467c7a46583d33eca85c0fe46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratsfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "313",
+      "dokumentnummer": "NOR40232932",
+      "hash": "sha256:22af4b059ce08f1b4b12e2927c20529f16956a21b3891865c6cb900d362db3a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratsfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "314",
+      "dokumentnummer": "NOR40232933",
+      "hash": "sha256:1cc6ff90da7499a7da675ecb22f7774666a9d9ddcd6ebffdfa3ad2af8bde7dbd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratsfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "315",
+      "dokumentnummer": "NOR40232934",
+      "hash": "sha256:c118863194b3160723da5faf5956d1c768e128cf0cf36c2d98c8af0fe05b723f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratsfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "316",
+      "dokumentnummer": "NOR40232935",
+      "hash": "sha256:2757b2a43fe9c48281bd035fa93ed548e85f13aa0c75b79f0be172c6ca9d2860",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratsfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "317",
+      "dokumentnummer": "NOR40232936",
+      "hash": "sha256:51f25d10eb476d4e7b829382d1268bf172eb2483655dcf3c772fac31cbf91587",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratsfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "318",
+      "dokumentnummer": "NOR40232937",
+      "hash": "sha256:55f1ed907bdb91775064f8bbc4a98d533862960192f4d094089af96efcfab67d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "319",
+      "dokumentnummer": "NOR40232938",
+      "hash": "sha256:a0fbbaf9d5143118b72a7a32ba6c4ff6092c6bf30252e264821adc9c244f0a85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "320",
+      "dokumentnummer": "NOR40232939",
+      "hash": "sha256:57d37ab6c8a3f479f23e3a3a6f106fa3a3dcd7b674bd8da62f736a171042bab0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Betriebsratsfonds.lean"
+      ]
     }
   ],
   "judikatur": [
