@@ -457,6 +457,7 @@ import AustrianLawLean.Alltagsfristen.BDG1
 import AustrianLawLean.Alltagsfristen.BDG2
 import AustrianLawLean.Alltagsfristen.BDG3
 import AustrianLawLean.Alltagsfristen.BDG4
+import AustrianLawLean.Alltagsfristen.BDG6
 import AustrianLawLean.Alltagsfristen.BEinstG
 import AustrianLawLean.Alltagsfristen.BgldGemVerbG
 import AustrianLawLean.Alltagsfristen.BgldGrStBG
@@ -1405,13 +1406,18 @@ import AustrianLawLean.BDG.Grundausbildung
 import AustrianLawLean.BDG.Hochschullehrpersonen
 import AustrianLawLean.BDG.Karenzurlaub
 import AustrianLawLean.BDG.Laufbahn
+import AustrianLawLean.BDG.LehrerBewerbung
+import AustrianLawLean.BDG.LehrerDienst
+import AustrianLawLean.BDG.LehrerLeitung
 import AustrianLawLean.BDG.Leistungsfeststellung
 import AustrianLawLean.BDG.Mandat
 import AustrianLawLean.BDG.Mandatsfreistellung
 import AustrianLawLean.BDG.Meldungen
 import AustrianLawLean.BDG.Nebenpflichten
+import AustrianLawLean.BDG.PostKrankenpflege
 import AustrianLawLean.BDG.Ruhestand
 import AustrianLawLean.BDG.Ruhezeit
+import AustrianLawLean.BDG.Schulaufsicht
 import AustrianLawLean.BDG.Teilzeit
 import AustrianLawLean.BDG.UniversitaetsAssistenten
 import AustrianLawLean.BDG.UniversitaetsLehrer
@@ -2990,6 +2996,7 @@ import AustrianLawLean.Fragen.BundesbahnHinterbliebene
 import AustrianLawLean.Fragen.BundesbahnPensionen
 import AustrianLawLean.Fragen.Bundesgebuehren
 import AustrianLawLean.Fragen.Bundesheer
+import AustrianLawLean.Fragen.Bundeslehrer
 import AustrianLawLean.Fragen.Bundespraesidentenwahl
 import AustrianLawLean.Fragen.Buschenschank
 import AustrianLawLean.Fragen.BuschenschankBetrieb
@@ -5677,6 +5684,7 @@ import AustrianLawLean.Meldepflichten.Bauen
 import AustrianLawLean.Meldepflichten.BDG2
 import AustrianLawLean.Meldepflichten.BDG3
 import AustrianLawLean.Meldepflichten.BDG4
+import AustrianLawLean.Meldepflichten.BDG6
 import AustrianLawLean.Meldepflichten.BgldBZG
 import AustrianLawLean.Meldepflichten.BgldHKG
 import AustrianLawLean.Meldepflichten.BgldJagdG

@@ -2621,6 +2621,7 @@ FRAGEN_GRUPPE = {
     "GaragenTechnik": 6,
     "Verwaltungsvollstreckung": 6,  # AustrianLawLean/Fragen/Verwaltungsvollstreckung.lean (VVG, VEG, KraftlG)
     "AmtshilfeDienstrecht": 6,  # AustrianLawLean/Fragen/AmtshilfeDienstrecht.lean (DVG 1984, EU-VollstrAHG)
+    "Bundeslehrer": 2,  # AustrianLawLean/Fragen/Bundeslehrer.lean (BDG 1979 §§ 207 bis 219)
     "Beamtenurlaub": 2,  # AustrianLawLean/Fragen/Beamtenurlaub.lean (BDG 1979 §§ 67 bis 90)
     "AmtshilfeDienstrecht": 6, "Beamtendienstzeit": 2,  # AustrianLawLean/Fragen/AmtshilfeDienstrecht.lean (DVG 1984, EU-VollstrAHG)
     "Flurverfassung": 2,  # AustrianLawLean/Fragen/Flurverfassung.lean (Landesrecht: Flurverfassung, Zusammenlegung und Agrargemeinschaften)
