@@ -77,6 +77,7 @@ und Suchen nach einzelnen Paragrafen nicht abgefragt.
 @nicht-modelliert 20001096/p3@LSB40032313/abs1/satz2-4: Begriff der Führungskraft (Verweis auf LB-GG); Eingabe.
 @nicht-modelliert 20001096/p3@LSB40032313/abs5: Ausschreibungstext und Anforderungsprofil; ohne Frist und ohne Zahl.
 @nicht-modelliert 20001096/p3@LSB40032313/abs5a: intern vor öffentlich; dieselbe Regel steht in der Verordnung (`SbgObjV.Auswahl.externAusschreibenZulaessig`).
+@nicht-modelliert 20001096/p6: wer bestellt und für wie lange; Abs 5 und 6 kommen nur als Wegfallgründe vor (`Wegfall`).
 @nicht-modelliert 20001096/p3@LSB40032313/abs5b/satz3-4: Fortbestand der Bewerbungen und Wiederholung externer Ausschreibungen.
 @nicht-modelliert 20001096/p3@LSB40032313/abs6: Organisation des Anforderungsprofils.
 @nicht-modelliert 20001096/p8/abs5: Inhalt der Ausschreibung; ohne Frist und ohne Zahl.

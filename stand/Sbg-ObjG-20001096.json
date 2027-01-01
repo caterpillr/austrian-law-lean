@@ -29,6 +29,20 @@
       "gesetzesnummer": "20001096",
       "land": "Salzburg",
       "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40032314",
+      "hash": "sha256:10ffdabdb882335e9d3a66e6ce717cc2c9948579611cdda6f39fb904562a9cce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgObjG/Auswahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg ObjG",
+      "gesetzesnummer": "20001096",
+      "land": "Salzburg",
+      "art": "§",
       "nummer": "7",
       "dokumentnummer": "LSB40025081",
       "hash": "sha256:636791e1caf0fd09707db9a2fd3ea96f791ef55beab17cc8d72f99a0c6925fd1",

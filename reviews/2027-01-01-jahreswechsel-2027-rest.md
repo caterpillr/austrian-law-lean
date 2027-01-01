@@ -74,6 +74,8 @@ bleibt außer Kraft; Lebensversicherung als Ziel erst ab 2028; die Suspendierung
 
 **Geändert:** nur ein Schreibfehler in `SbgLVBG.Karenz` und eine Leerzeile; kein Ergebnis.
 
+Nach der Vorprüfung ergänzt: § 6 S.ObjG (`LSB40032314`) in `stand/` und als nicht modelliert vermerkt.
+
 **Nicht nachgelesen:** die Novelle BGBl. I Nr. 129/2026, die Suche in den Kärntner und Tiroler Landesgesetzblättern, das Salzburger Aufhebungsgesetz.
 
 Keine Rechtsauskunft.
