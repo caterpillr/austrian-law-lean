@@ -405,7 +405,7 @@ def uebergabeAnteil (ganzerBetrieb : Abs8) (anteil ganz : Nat) : Option Abs8 :=
 
 theorem asvg_uebergabe_anteil :
     uebergabeAnteil (.pauschal 10137) 1 1 = some (.pauschal 10137) ∧ uebergabeAnteil (.pauschal 10137) 1 2 = some (.pauschal 5069) ∧
-    uebergabeAnteil (.pauschal 10137) 1 3 = some (.pauschal 3379) ∧ uebergabeAnteil (.pauschal 10137) 2 1 = none ∧
+    uebergabeAnteil (.pauschal 10137) 2 3 = some (.pauschal 6758) ∧ uebergabeAnteil (.pauschal 10137) 2 1 = none ∧
     uebergabeAnteil (.pauschal 10137) 0 0 = none ∧ uebergabeAnteil .unterbleibt 1 2 = some .unterbleibt := by decide
 
 /-- § 292 Abs 8 Z 1 und 2: der Richtsatz, von dem 7,5 vH gerechnet werden. -/
