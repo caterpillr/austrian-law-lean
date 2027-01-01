@@ -15,8 +15,8 @@ namespace AustrianLawLean.Fragen.KulturFoerderung
 open AustrianLawLean.Grundlagen
 
 /-- **Frage (Tirol):** Sie leiten eine Ausstellung in Innsbruck und möchten ein Gemälde aus Italien ausleihen. Kann das Land Tirol dem
-    Leihgeber eine rechtsverbindliche Immunitätszusage geben, wenn Ihr schriftlicher, begründeter Antrag vorliegt und die Ausstellung
-    im öffentlichen Interesse liegt?
+    Leihgeber vor der Einfuhr des Gemäldes eine rechtsverbindliche Immunitätszusage geben, wenn Ihr schriftlicher, begründeter Antrag
+    vorliegt, die Ausstellung im öffentlichen Interesse liegt und sie keine Ausstellung eines Bundesmuseums ist?
     **Antwort:** Ja, das Land darf zusagen, muss es aber nicht; einen Anspruch darauf gibt es nicht (Tiroler Kulturförderungsgesetz 2010,
     § 14b Abs 1 und 3). -/
 theorem frage_kf_tir_immunitaet :
@@ -32,7 +32,7 @@ theorem frage_kf_tir_dauer :
     TirKulturFG.dauerInnerhalbEinesJahres ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = .offen := by
   decide +kernel
 
-/-- **Frage (Vorarlberg):** Ein Museum in Bregenz möchte ein Werk aus Frankreich zeigen. Das Museum hat den Antrag gestellt, aber die
+/-- **Frage (Vorarlberg):** Sie leiten eine Ausstellung in Bregenz und möchten ein Werk aus Frankreich zeigen. Sie haben den Antrag gestellt, aber die
     schriftliche Erklärung mit Nachweisen, dass Ihnen keine Gründe Dritter gegen den Rückgabeanspruch bekannt sind, fehlt. Kann das Land trotzdem zusagen?
     **Antwort:** Nein, ohne diese Erklärung darf das Land nicht zusagen (Kulturförderungsgesetz Vorarlberg, § 12 Abs 1 lit c). -/
 theorem frage_kf_vlbg_erklaerung :
@@ -48,13 +48,13 @@ theorem frage_kf_vlbg_kommission :
 
 /-- **Frage (Oberösterreich):** Das Land Oberösterreich plant ein öffentlich zugängliches Landesgebäude mit 6 Millionen Euro Bauaufwand.
     Muss ein Architektenwettbewerb stattfinden?
-    **Antwort:** Ja, über 5,5 Millionen Euro ist ein Architektenwettbewerb Pflicht. Die Landesregierung kann im besonders begründeten
+    **Antwort:** Ja, außer das Land sieht davon ab: Über 5,5 Millionen Euro ist ein Architektenwettbewerb Pflicht. Die Landesregierung kann im besonders begründeten
     Einzelfall davon absehen (Oö. Kulturförderungsgesetz, § 4a Abs 2). -/
 theorem frage_kf_ooe_wettbewerb :
     OoeKulturFG.wettbewerbPflicht { OoeKulturFG.beispielHochbau with bauaufwandCent := 600000000 } ⟨2026, 12, 30⟩ = .ja := by
   decide +kernel
 
-/-- **Frage (Oberösterreich):** Die Gemeinde baut ein Gemeindezentrum für eine Million Euro und erhält eine halbe Million Euro an
+/-- **Frage (Oberösterreich):** Eine Gemeinde in Oberösterreich baut ein Gemeindezentrum für eine Million Euro und erhält eine halbe Million Euro an
     Landesbeiträgen und Bedarfszuweisungen. Muss sie Kunst am Bau einplanen?
     **Antwort:** Nein, genau die Hälfte reicht nicht; erst mehr als 50 % der Bausumme machen § 4a anwendbar (§ 4a Abs 4 Satz 2). -/
 theorem frage_kf_ooe_gemeinde :
@@ -62,8 +62,8 @@ theorem frage_kf_ooe_gemeinde :
   decide +kernel
 
 /-- **Frage (Oberösterreich):** Ein Kulturverein in Linz hat eine Landesförderung als Darlehen beantragt und ist abgelehnt worden. Kann
-    er sich dagegen wehren?
-    **Antwort:** Nein, nach dem Oö. Kulturförderungsgesetz ist die Ablehnung einer solchen finanziellen Förderung nicht anfechtbar (§ 5
+    er die Ablehnung nach dem Oö. Kulturförderungsgesetz anfechten?
+    **Antwort:** Nein, die Ablehnung einer solchen finanziellen Förderung ist nach diesem Gesetz nicht anfechtbar (§ 5
     Abs 7 und 8). Ob die Verfassung dennoch einen Rechtsbehelf gibt, ist nicht geprüft. -/
 theorem frage_kf_ooe_ablehnung :
     OoeKulturFG.ablehnungImGesetzAnfechtbar .z11 ⟨2026, 12, 30⟩ = .nein := by

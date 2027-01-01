@@ -44,7 +44,7 @@ Lesarten (der Wortlaut entscheidet sie nicht; ein Beispiel zeigt sie):
 
 ## Geltungsbeginn
 
-`gilt_ab_kunst` (§ 4a, seit 2000-07-26), `gilt_ab_amt` (§ 9, seit 2011-08-05) und `gilt_ab_ablehnung` (§ 5, seit 2011-08-05).
+`gilt_ab_kunst` (§ 4a, seit 2000-07-26; der Eurobetrag von Abs 2 erst ab `gilt_ab_euro`, 2002-01-01), `gilt_ab_amt` (§ 9, seit 2011-08-05) und `gilt_ab_ablehnung` (§ 5, seit 2011-08-05).
 Vor dem Stichtag gibt die Funktion `none` bzw. `offen`.
 
 ## Nicht modelliert
@@ -58,8 +58,7 @@ Vor dem Stichtag gibt die Funktion `none` bzw. `offen`.
 * § 7 Abs 1 bis 5 (Landeskulturbeirat, Fachbeiräte, Zusammensetzung: neun und mindestens neun, höchstens 18 weitere Mitglieder,
   Drittel der Kulturschaffenden): Organisation; § 7 Abs 6 (Sitzungsentschädigung durch Verordnung): ohne Betrag.
 * § 8 (Aufgaben des Beirates), § 10 (Organisation, Wahlen, Beiratsausschuss), § 11 (Geschäftsgang: Einberufung binnen zwei Wochen,
-  Beschlussfähigkeit bei der Hälfte, Zweidrittelmehrheit für die Geschäftsordnung): Verfahren; die Fristen sind in der
-  Geschäftsordnung des Beirates oder der Sitzungsfolge, nicht im Gesetz mit einer Rechtsfolge verbunden.
+  Beschlussfähigkeit bei der Hälfte, Zweidrittelmehrheit für die Geschäftsordnung): nicht modelliert, rechenbar.
 * § 9 Abs 1, 3 und 4 (Ausschreibung, Zustimmung und Kundmachung der Bestellung, Nachbesetzung bis zum Ende der Periode): Verfahren.
 * § 12 (Inkrafttreten 1. Januar 1988): der Stichtag der älteren Fassungen; vor dem Stichtag der jeweiligen Fassung gibt das Modell
   `none`/`offen`.
@@ -77,7 +76,8 @@ Vor dem Stichtag gibt die Funktion `none` bzw. `offen`.
   Landesregierung kann im besonders begründeten Einzelfall absehen (`wettbewerbPflicht`; genau 5,5 Millionen Euro sind nicht „über“).
 * Für Gemeinden greift § 4a nur, wenn Landesbeiträge und Bedarfszuweisungen mehr als die Hälfte der Bausumme ausmachen; genau die
   Hälfte reicht nicht (`abs4Anwendbar`).
-* Ein Mitglied des Landeskulturbeirates wird höchstens zweimal bestellt: die Erstbestellung und eine Wiederbestellung, ohne Rücksicht auf Pausen (Lesart; `wiederbestellungZulaessig`).
+* Ein Mitglied des Landeskulturbeirates kann nur für eine Funktionsperiode unmittelbar wiederbestellt werden; nach einer Pause beschränkt
+  § 9 Abs 2 die neuerliche Bestellung nicht (`wiederbestellungZulaessig`).
 * Eine Ablehnung einer Geldförderung nach § 4 Z 11 ist nach dem Gesetz nicht anfechtbar (`ablehnungImGesetzAnfechtbar`); ob die
   Verfassung dennoch einen Rechtsbehelf gibt, ist nicht geprüft.
 -/
@@ -88,6 +88,9 @@ open AustrianLawLean.Grundlagen
 
 /-- Stichtag § 4a (Fassung seit 2000-07-26, LGBl. Nr. 58/2000). -/
 def gilt_ab_kunst : Datum := ⟨2000, 7, 26⟩
+
+/-- Ab diesem Tag ist der Euro-Betrag von § 4a Abs 2 anwendbar (Euro-Bargeld; die Fassung von 2000/2001 ist nicht geprüft). -/
+def gilt_ab_euro : Datum := ⟨2002, 1, 1⟩
 
 /-- Stichtag § 9 (Fassung seit 2011-08-05, LGBl. Nr. 69/2011). -/
 def gilt_ab_amt : Datum := ⟨2011, 8, 5⟩
@@ -131,12 +134,12 @@ structure Hochbau where
 
 /-- § 4a Abs 2 und Abs 4: Architektenwettbewerb. `ja`: Pflicht (Bauaufwand über 5,5 Millionen Euro, das sind 550.000.000 Cent,
     kein reiner nicht öffentlicher Zweckbau, Träger erfasst). `nein`: keine Pflicht, oder die Landesregierung hat im Einzelfall
-    abgesehen. `offen`: die Entscheidung über das Absehen ist offen. Vor dem Stichtag `offen`.
+    abgesehen. `offen`: die Entscheidung über das Absehen ist offen. Vor dem 1. Jänner 2002 `offen` (Eurobetrag).
     @key p4a/abs2
     @key p4a/abs4
     @nicht-modelliert p4a/abs3: Tiefbauten: ästhetische Gestaltung, Soll-Vorschrift ohne Zahl -/
 def wettbewerbPflicht (h : Hochbau) (stichtag : Datum) : Wertung.Wertung :=
-  if Datum.lt stichtag gilt_ab_kunst then .offen
+  if Datum.lt stichtag gilt_ab_euro then .offen
   else if !abs4Anwendbar h.traeger h.bauaufwandCent then .nein
   else if h.zweckbauOhneOeffentlichkeit then .nein
   else if decide (550000000 < h.bauaufwandCent) then Wertung.Wertung.nicht h.absehen
@@ -151,9 +154,9 @@ def kunstAnteilErreicht (aufwendungenCent : Nat) (bausummenCent : List Nat) (sti
   if Datum.lt stichtag gilt_ab_kunst then none
   else some (decide (3 * bausummenCent.sum ≤ 200 * aufwendungenCent))
 
-/-- § 9 Abs 2: Wiederbestellung nur einmal für die unmittelbar folgende Funktionsperiode. `perioden` ist die Zahl der bisherigen
-    Funktionsperioden eines Mitglieds (Erstbestellung zählt als eine). Eine weitere Bestellung ist zulässig, solange weniger als zwei
-    Perioden hinter dem Mitglied liegen. Lesart: `perioden` zählt alle Perioden, auch wenn Pausen dazwischen liegen; „unmittelbar folgende“ ist dazu nicht eindeutig. `none` vor dem Stichtag 2011-08-05.
+/-- § 9 Abs 2: Wiederbestellung für die unmittelbar folgende Funktionsperiode nur einmal. `perioden` ist die Zahl der unmittelbar
+    aufeinanderfolgenden Funktionsperioden bis jetzt (nach einer Pause 0): Die Beschränkung trifft nach dem Wortlaut nur den Anschluss
+    ohne Pause. `none` vor dem Stichtag 2011-08-05.
     @key p9/abs2
     @nicht-modelliert p9/abs1: Ausschreibung und Einladung: Verfahren
     @nicht-modelliert p9/abs3: Zustimmung und Kundmachung der Bestellung: Verfahren
@@ -199,7 +202,8 @@ example : wettbewerbPflicht { beispielHochbau with bauaufwandCent := 550000001, 
 example : wettbewerbPflicht { beispielHochbau with bauaufwandCent := 550000001, absehen := .offen } ⟨2026, 12, 30⟩ = .offen := by decide +kernel
 example : wettbewerbPflicht { beispielHochbau with bauaufwandCent := 550000001, zweckbauOhneOeffentlichkeit := true } ⟨2026, 12, 30⟩ = .nein := by decide +kernel
 example : wettbewerbPflicht { beispielHochbau with bauaufwandCent := 550000001, traeger := .sonstige } ⟨2026, 12, 30⟩ = .nein := by decide +kernel
-example : wettbewerbPflicht { beispielHochbau with bauaufwandCent := 550000001 } ⟨2000, 7, 25⟩ = .offen := by decide +kernel
+example : wettbewerbPflicht { beispielHochbau with bauaufwandCent := 550000001 } ⟨2001, 12, 31⟩ = .offen := by decide +kernel
+example : wettbewerbPflicht { beispielHochbau with bauaufwandCent := 550000001 } ⟨2002, 1, 1⟩ = .ja := by decide +kernel
 
 example : abs4Anwendbar (.rechtstraeger 50) 0 = true := by decide +kernel
 example : abs4Anwendbar (.rechtstraeger 49) 0 = false := by decide +kernel
@@ -224,7 +228,7 @@ example : ablehnungImGesetzAnfechtbar .z11 ⟨2011, 8, 4⟩ = .offen := by decid
 
 /-- **Satz (Kein Architektenwettbewerb unter der Schwelle):** Ein Bauaufwand bis 5,5 Millionen Euro und ein Landesvorhaben ohne Ausnahme
     erzeugen keine Pflicht nach Abs 2, sobald der Stichtag erreicht ist. -/
-theorem oo_wettbewerb_unter_schwelle (h : Hochbau) (s : Datum) (hs : Datum.lt s gilt_ab_kunst = false)
+theorem oo_wettbewerb_unter_schwelle (h : Hochbau) (s : Datum) (hs : Datum.lt s gilt_ab_euro = false)
     (hb : h.bauaufwandCent ≤ 550000000) :
     wettbewerbPflicht { h with traeger := .land, zweckbauOhneOeffentlichkeit := false } s = .nein := by
   unfold wettbewerbPflicht

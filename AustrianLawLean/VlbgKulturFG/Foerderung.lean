@@ -35,13 +35,16 @@ Lesarten (der Wortlaut entscheidet sie nicht; ein Beispiel zeigt sie):
   ist keine Stimme (anders als in § 12 Abs 4 des Tiroler Gesetzes). Bei Gleichstand ist der Antrag nicht beschlossen.
 * **Mitglieder:** Die Hälfte in § 10 Abs 7 und die zwei Drittel in § 10 Abs 4 zählen alle Mitglieder des Gremiums, den Vorsitz eingeschlossen.
 * **Zwei Drittel:** „zwei Drittel der Mitglieder“ wird als mindestens zwei Drittel gelesen (`3 * verlangt ≥ 2 * mitglieder`).
+* **Jahresfrist:** § 12 Abs 3 sagt „längstens jedoch für ein Jahr“ und nennt den Beginn nicht (das Tiroler Gesetz: ab der Einfuhr). Bis vor
+  dem Jahrestag der Zusage `ja`, bis zum Jahrestag der Einfuhr `offen`, danach `nein`.
+* **Zusage zu spät:** „vor der Einfuhr“: nach dem Tag der Einfuhr `nein`, am Tag selbst `offen`.
 * **Übergang:** § 13 Abs 5 zählt die Perioden nach altem Recht als eigene Eingabe; die Maßgabe „höchstens noch eine weitere“ wird so gelesen,
   dass danach keine weitere Bestellung mehr möglich ist.
 
 ## Geltungsbeginn
 
 `gilt_ab_immunitaet` (§ 12, seit 2019-04-03), `gilt_ab_beirat` (§ 10, seit 2022-01-01) und `gilt_ab_amtszeit` (§ 8 Abs 5 mit § 13 Abs 5,
-seit 2019-04-03 in dieser Fassung). Vor dem jeweiligen Stichtag gibt die Funktion `none` bzw. `offen`.
+seit 2019-04-03 in dieser Fassung; § 8 Abs 5 selbst gilt seit 2009-08-01, erst § 13 Abs 5 in der gelesenen Fassung seit 2019). Vor dem jeweiligen Stichtag gibt die Funktion `none` bzw. `offen`.
 
 ## Nicht modelliert
 
@@ -49,7 +52,7 @@ seit 2019-04-03 in dieser Fassung). Vor dem jeweiligen Stichtag gibt die Funktio
   (mehrjährige Förderung) ist keine Frist.
 * § 7 Abs 2 und 3 (Zusammensetzung der Beiräte, Zahl der Mitglieder): Organisation; die Zahl der Beiratsmitglieder ist kein Ausschluss.
 * § 8 Abs 1 bis 4 (Kunstkommissionen, Zahl von vier bis sieben Mitgliedern, drei Jahre): Organisation.
-* § 9 (sonstige Kommissionen): Verordnung ohne Zahl.
+* § 9 (sonstige Kommissionen): Bestellung durch Verordnung; § 9 Abs 3 erklärt auch § 8 Abs 5 für sinngemäß anwendbar (`bestellungZulaessig` gilt dafür entsprechend, nicht eigens modelliert).
 * § 10 Abs 1, 2, 3, 5, 6 und 8 (Vorsitz, Abberufung, Sachverständige, Geschäftsordnung): Verfahren; § 10 Abs 7 Satz 3 und 4 (Stimmrecht
   des Vorsitzes und der berichtenden Person, Befangenheit nach § 7 AVG) sind eine Stimmfrage, die die Eingabe „Stimmen“ schon enthält.
 * § 11 (Kulturbericht, Trennung nach Geschlecht): Berichtspflicht ohne Frist.
@@ -66,9 +69,9 @@ seit 2019-04-03 in dieser Fassung). Vor dem jeweiligen Stichtag gibt die Funktio
 ## Befunde
 
 * Die Immunitätszusage ist eine Befugnis („kann“); das Modell sagt `ja` nur, dass die Landesregierung zusagen darf (`beispielImmunitaet`).
-* Anders als in Tirol schließt Vorarlberg Bundesmuseen nicht aus: Dort entscheidet das Merkmal des Antrags und das öffentliche Interesse.
-* Bei gleicher Stimmenlage entscheidet die Stimmenthaltung: Drei Ja und zwei Nein mit einer Enthaltung sind in Vorarlberg beschlossen
-  (`beschluss 3 2`), in Tirol nicht, weil dort eine Enthaltung als Ablehnung zählt.
+* Anders als Tirol nennt Vorarlberg keinen Ausschluss für Bundesmuseen.
+* Enthaltungen zählen verschieden: Drei Ja, zwei Nein und eine Enthaltung sind in Vorarlberg beschlossen (`beschluss 3 2`), in Tirol
+  nicht, weil dort eine Enthaltung als Ablehnung zählt.
 * Bei der Amtszeit greift die Höchstzahl zwei nur für Personen ohne Perioden nach altem Recht; mit einer solchen Periode ist nach einer
   Bestellung Schluss (`bestellungZulaessig`).
 
@@ -108,29 +111,31 @@ structure Immunitaet where
   /-- § 12 Abs 3: Gebrauch der Worte „rechtsverbindliche Immunitätszusage“. -/
   worte : Bool
 
+/-- § 12 Abs 3 Satz 1: „vor der Einfuhr“. `ja`, wenn die Zusage vor dem Tag der Einfuhr erteilt wird, `nein` danach; am Einfuhrtag
+    selbst `offen`.
+    @key p12/abs3 -/
+def zusageZeitig (i : Immunitaet) : Wertung.Wertung :=
+  if Datum.lt i.zusageTag i.einfuhr then .ja
+  else if Datum.lt i.einfuhr i.zusageTag then .nein
+  else .offen
+
 /-- § 12 Abs 1 und 2: Darf die Landesregierung zusagen? `ja`: Befugnis (das Wort „kann“), nicht Pflicht. `nein`: ein Merkmal fehlt.
     `offen`: das öffentliche Interesse ist offen. Anders als das Tiroler Gesetz nennt Vorarlberg keinen Ausschluss für Bundesmuseen.
-    Vor dem Stichtag des Tages der Zusage `offen`.
+    Nach dem Tag der Einfuhr `nein`, am Tag selbst `offen` (`zusageZeitig`). Vor dem Stichtag des Tages der Zusage `offen`.
     @key p12/abs1
     @key p12/abs2 -/
 def zusageMoeglich (i : Immunitaet) : Wertung.Wertung :=
   if Datum.lt i.zusageTag gilt_ab_immunitaet then .offen
-  else if i.auslaendischesKulturgut && i.antragDerLeitung && i.erklaerungMitNachweisen then i.oeffentlichesInteresse
+  else if i.auslaendischesKulturgut && i.antragDerLeitung && i.erklaerungMitNachweisen then
+    Wertung.Wertung.und i.oeffentlichesInteresse (zusageZeitig i)
   else .nein
 
-/-- § 12 Abs 3 Satz 1: „vor der Einfuhr“. `ja`, wenn die Zusage vor dem Tag der Einfuhr erteilt wird; am Einfuhrtag und danach `offen`
-    (das Gesetz nennt für eine spätere Zusage keine Folge).
+/-- § 12 Abs 3 Satz 1: „längstens jedoch für ein Jahr“, ohne genannten Beginn (Lesart im Kopf): `ja` bis zum Tag vor dem Jahrestag der
+    Zusage, bis zum Jahrestag der Einfuhr `offen`, danach `nein`.
     @key p12/abs3 -/
-def zusageZeitig (i : Immunitaet) : Wertung.Wertung :=
-  if Datum.lt i.zusageTag i.einfuhr then .ja else .offen
-
-/-- § 12 Abs 3 Satz 1: „längstens jedoch für ein Jahr“. Zählweise (Annahme): bis zum Tag vor dem Jahrestag der Einfuhr `ja`,
-    am Jahrestag `offen`, danach `nein`.
-    @key p12/abs3 -/
-def dauerInnerhalbEinesJahres (einfuhr ende : Datum) : Wertung.Wertung :=
-  let j := Datum.plusJahre einfuhr 1
-  if Datum.le ende (Datum.vortag j) then .ja
-  else if Datum.le ende j then .offen
+def dauerInnerhalbEinesJahres (zusageTag einfuhr ende : Datum) : Wertung.Wertung :=
+  if Datum.le ende (Datum.vortag (Datum.plusJahre zusageTag 1)) then .ja
+  else if Datum.le ende (Datum.plusJahre einfuhr 1) then .offen
   else .nein
 
 /-- § 12 Abs 3 Satz 1: „mit Bescheid und unter Gebrauch der Worte“. Nur `true`, wenn beides vorliegt; das Gesetz nennt für das Fehlen
@@ -177,8 +182,8 @@ def einberufungVerlangt (stichtag : Datum) (grundAngegeben : Bool) (verlangt mit
     @nicht-modelliert p8/abs2: Kunst im öffentlichen Raum: Organisation
     @nicht-modelliert p8/abs3: Beratung und jährliche Information: Verfahren
     @nicht-modelliert p8/abs4: Zusammensetzung und drei Jahre: Organisation, die Zahl ist keine Rechtsfolge
-    @nicht-modelliert p13/abs1: Fortgeltung der Kulturbeiräte bis zur Neubestellung: abgelaufen
-    @nicht-modelliert p13/abs2: Erstmalige Bestellung des Beirats für sonstige kulturelle Angelegenheiten: Übergang, abgelaufen
+    @nicht-modelliert p13/abs1: Inkrafttreten: steht im Geltungsbeginn
+    @nicht-modelliert p13/abs2: Außerkrafttreten des früheren Gesetzes: ohne laufende Rechnung
     @nicht-modelliert p13/abs3: Übergang: ohne laufende Rechnung
     @nicht-modelliert p13/abs4: Bestehen der Kulturbeiräte bis zur ersten Periode: Übergang
     @nicht-modelliert p13/abs6: Förderrichtlinien ab Kundmachung: Übergang -/
@@ -204,10 +209,13 @@ example : zusageMoeglich { beispielImmunitaet with zusageTag := ⟨2019, 4, 3⟩
 
 example : zusageZeitig beispielImmunitaet = .ja := by decide +kernel
 example : zusageZeitig { beispielImmunitaet with zusageTag := ⟨2027, 3, 1⟩ } = .offen := by decide +kernel
+example : zusageZeitig { beispielImmunitaet with zusageTag := ⟨2027, 3, 2⟩ } = .nein := by decide +kernel
+example : zusageMoeglich { beispielImmunitaet with zusageTag := ⟨2027, 3, 2⟩ } = .nein := by decide +kernel
 
-example : dauerInnerhalbEinesJahres ⟨2027, 3, 1⟩ ⟨2028, 2, 29⟩ = .ja := by decide +kernel
-example : dauerInnerhalbEinesJahres ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = .offen := by decide +kernel
-example : dauerInnerhalbEinesJahres ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ = .nein := by decide +kernel
+example : dauerInnerhalbEinesJahres ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 31⟩ = .ja := by decide +kernel
+example : dauerInnerhalbEinesJahres ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 2, 1⟩ = .offen := by decide +kernel
+example : dauerInnerhalbEinesJahres ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = .offen := by decide +kernel
+example : dauerInnerhalbEinesJahres ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ = .nein := by decide +kernel
 
 example : formFestgestellt true true = true := rfl
 example : formFestgestellt true false = false := rfl
