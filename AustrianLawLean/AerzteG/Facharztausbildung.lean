@@ -22,6 +22,23 @@ Zitate:
 * **§ 8 Abs 1 Satz 1** (Auszug): „eine Dauer von zumindest dreiundsechzig Monaten, sofern die Verordnung gemäß § 24
   Abs. 1 nicht anderes bestimmt.“
 
+## Verordnung nach § 24 Abs 1: Ausbildungsordnung 2015 (ÄAO 2015)
+
+RIS, Gesetzesnummer 20009186, Fassung am 1. Jänner 2027, CC BY 4.0: § 5a (`NOR40267413`), § 6 (`NOR40280333`), § 36
+(`NOR40280335`), § 38c (`NOR40280368`) und die Anlagen 1 bis 32, je Abschnitt B (Mindestdauer).
+
+* **Gesamtdauer nach der Basisausbildung** (§ 8 Abs 1 ÄrzteG, Summe der Grund- und Schwerpunktausbildung der Anlagen):
+  meist 63 Monate (36 und 27; Chirurgie 15 und 48; Innere Medizin und Klinische Immunologie, Anlagen 12 und 15, 27 und 36);
+  Mund-, Kiefer- und Gesichtschirurgie 39 (15 und 24, Anlage 20, `NOR40280355`); Anatomie 72 (45 und 27, Anlage 3,
+  `NOR40170873`); Allgemeinmedizin und Familienmedizin 51 (33 und 18, Anlage 1, `NOR40280337`), in der Übergangszeit weniger
+  (§ 257 ÄrzteG).
+* **Befreiung von der Basisausbildung** (§ 6a Abs 6 ÄrzteG): Nur die Anlage 3 (Anatomie) sieht keine Basisausbildung vor;
+  alle anderen Anlagen 1 bis 32 nennen 6 Monate. § 36 der Verordnung nimmt außerdem Personen aus, die schon für
+  Allgemeinmedizin oder ein Sonderfach berechtigt sind und eine weitere Ausbildung beginnen.
+* § 5a Abs 1 der Verordnung nennt insgesamt 72 Monate (Mund-, Kiefer- und Gesichtschirurgie 48, Allgemeinmedizin 60).
+  Diese Zahlen passen zu 9 Monaten Basisausbildung; seit der Fassung ab 1. August 2026 sind es 6 Monate, und diese Fassung
+  gilt nach § 38c für die Personen des § 254b Abs 2 ÄrzteG. Die frühere Fassung der Anlagen ist nicht gelesen.
+
 ## Rechtsprechung
 
 Justiz (Rechtssätze, 1. Jänner 2027; auch unter „ÄrzteG §N“ gesucht, dort nur Treffer zu älteren Ärztegesetzen mit anderer
@@ -43,20 +60,14 @@ Nicht verwertet: die vier Rechtssätze zu § 7 (2004/10/0100, Hausapotheke nur f
 Monate dauert; dann sind es 39 bis 48 Monate, und Satz 1 wurde nicht angepasst. **Modell:** Lesart: § 257 geht als
 besondere Übergangsregel dem Gesamtmaß vor (`ausbildungAllgemeinmedizin`).
 
-### Sonderfächer: die Mindestteile ergeben nicht 63 Monate
-
-**Art:** Wortlaut. **Wortlaut:** § 8 Abs 1 verlangt insgesamt zumindest 63 Monate, die Teile aber nur zumindest 27 und
-27 (oder 15 und 27 bei chirurgischen Fächern). Wie sich die übrigen Monate verteilen, sagt das Gesetz nicht; die
-Verordnung nach § 24 Abs 1 ist nicht gelesen. **Modell:** Alle drei Mindestmaße müssen erreicht sein
-(`ausbildungSonderfach`).
-
 ## Annahmen
 
 * Die Dauer wird in Monaten eingegeben; ob eine Ausbildungsstätte oder Lehrpraxis anerkannt ist, ist Eingabe.
-* Eine Regel der Verordnung nach § 24 Abs 1 über die Gesamtdauer (§ 8 Abs 1) oder die Dauer in Lehrpraxen ist Eingabe
-  (`verordnungMindestMonate`) oder lässt das Ergebnis offen.
+* Die Mindestmonate der Anlage für das Sonderfach sind Eingabe (`anlage`); ohne sie ist ein Ergebnis, das das Gesetz
+  zulässt, offen. Eine Regel der Verordnung über die Dauer in Lehrpraxen lässt das Ergebnis offen.
+* Die Befreiung nach § 36 der Verordnung (schon Berechtigte) wird wie die Befreiung eines Fachs eingegeben.
 * Für Mund-, Kiefer- und Gesichtschirurgie nimmt § 8 Abs 1 Z 2 die Ausbildung vom Mindestmaß der Schwerpunktausbildung
-  aus; was dann für sie gilt, sagt das Gesetz nicht. Unter 27 Monaten Schwerpunktausbildung ist das Ergebnis daher offen.
+  aus; ihre Dauer steht in Anlage 20 der Verordnung (24 Monate).
 * Übertritt nach § 260 Z 2: § 257 knüpft die verkürzte Dauer an einen Beginn der Basisausbildung ab 1. Juni 2026. Für einen
   früheren Beginn ist die Dauer offen, 18 Monate genügen jedenfalls.
 
@@ -123,17 +134,19 @@ def ausbildungAllgemeinmedizin (beginnBasis : Datum) (uebertritt basisAbsolviert
 
 /-- @key 10011138/p8/abs1
     § 8 Abs 1 mit § 6a Abs 6: Ausbildung in einem anderen Sonderfach: Basisausbildung (außer die Verordnung befreit das
-    Fach), Grundausbildung mindestens 27 Monate (chirurgisch 15), Schwerpunktausbildung mindestens 27 Monate, insgesamt
-    mindestens 63 Monate, wenn die Verordnung nichts anderes bestimmt, und Prüfung. Für Mund-, Kiefer- und
-    Gesichtschirurgie (`mkg`) gelten die 27 Monate Schwerpunkt nicht; weniger ist dort offen. -/
+    Fach, etwa Anatomie), Grundausbildung mindestens 27 Monate (chirurgisch 15), Schwerpunktausbildung mindestens 27 Monate
+    (nicht für Mund-, Kiefer- und Gesichtschirurgie, `mkg`) und Prüfung. Die Mindestmonate des Fachs stehen in der Anlage der
+    Ausbildungsordnung (`anlage`: Grund- und Schwerpunktausbildung). Ohne sie ist ein dem Gesetz genügender Verlauf offen,
+    weniger als 63 Monate zusammen außerhalb von `mkg` genügt in keinem Fach. -/
 def ausbildungSonderfach (chirurgisch mkg : Bool) (fachVonBasisBefreit basisAbsolviert : Bool) (grund schwerpunkt : Nat)
-    (verordnungMindestMonate : Option Nat) (pruefungBestanden : Bool) : Wertung :=
+    (anlage : Option (Nat × Nat)) (pruefungBestanden : Bool) : Wertung :=
   let grundMin := if chirurgisch then 15 else 27
-  let gesamt := verordnungMindestMonate.getD 63
+  let schwerpunktMin := if mkg then 0 else 27
   let basis := !Basisausbildung.basisausbildungVerlangt false fachVonBasisBefreit || basisAbsolviert
-  if !(basis && decide (grundMin ≤ grund) && decide (gesamt ≤ grund + schwerpunkt) && pruefungBestanden) then .nein
-  else if 27 ≤ schwerpunkt then .ja
-  else if mkg then .offen else .nein
+  if !(basis && decide (grundMin ≤ grund) && decide (schwerpunktMin ≤ schwerpunkt) && pruefungBestanden) then .nein
+  else match anlage with
+    | some (g, s) => Wertung.ofBool (decide (g ≤ grund) && decide (s ≤ schwerpunkt))
+    | none => if !mkg && decide (grund + schwerpunkt < 63) then .nein else .offen
 
 /-- Die Teile der Facharztausbildung Allgemeinmedizin, nach denen sich der Ort richtet. -/
 inductive Teil7 where
@@ -277,18 +290,20 @@ theorem aerzteg_allgemeinmedizin_uebergangsdauer :
 /-- Im Sonderfach genügen die Mindestteile allein nicht: 27 und 27 Monate sind weniger als 63. -/
 theorem aerzteg_sonderfach_alle_drei_masse :
     ausbildungSonderfach false false false true 27 27 none true = .nein ∧
-    ausbildungSonderfach false false false true 27 36 none true = .ja ∧
+    ausbildungSonderfach false false false true 27 36 none true = .offen ∧
+    ausbildungSonderfach false false false true 27 36 (some (27, 36)) true = .ja ∧
+    ausbildungSonderfach false false false true 27 36 (some (36, 27)) true = .nein ∧
+    ausbildungSonderfach false false false true 36 27 (some (36, 27)) true = .ja ∧
     ausbildungSonderfach false false false true 26 40 none true = .nein ∧
     ausbildungSonderfach false false false true 40 26 none true = .nein ∧
-    ausbildungSonderfach true false false true 15 48 none true = .ja ∧
+    ausbildungSonderfach true false false true 15 48 (some (15, 48)) true = .ja ∧
     ausbildungSonderfach true false false true 14 60 none true = .nein ∧
     ausbildungSonderfach true true false true 40 26 none true = .offen ∧
-    ausbildungSonderfach true true false true 36 27 none true = .ja ∧
-    ausbildungSonderfach true true false true 40 22 none true = .nein ∧
-    ausbildungSonderfach false false false true 27 27 (some 54) true = .ja ∧
-    ausbildungSonderfach false false false false 36 36 none true = .nein ∧
-    ausbildungSonderfach false false true false 36 36 none true = .ja ∧
-    ausbildungSonderfach false false false true 36 36 none false = .nein := by
+    ausbildungSonderfach true true false true 15 24 (some (15, 24)) true = .ja ∧
+    ausbildungSonderfach true true false true 15 23 (some (15, 24)) true = .nein ∧
+    ausbildungSonderfach false false false false 36 36 (some (36, 27)) true = .nein ∧
+    ausbildungSonderfach false false true false 45 27 (some (45, 27)) true = .ja ∧
+    ausbildungSonderfach false false false true 36 36 (some (36, 27)) false = .nein := by
   decide
 
 /-- Beispiel: alle Voraussetzungen erfüllt, zwei Abteilungen, 60 Betten. -/
