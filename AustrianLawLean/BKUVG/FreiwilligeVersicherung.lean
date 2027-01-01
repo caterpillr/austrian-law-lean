@@ -169,9 +169,9 @@ def antragsfristEnde (zustellung : Datum) (hemmungBis : Option Datum) : Datum :=
   | some e => (if zustellung.lt e then e else zustellung).plusMonate 6
   | none => zustellung.plusMonate 6
 
-/-- § 7b Abs 3 Schlussteil Satz 2: Bei Tod oder Eheende beginnt die Frist am Tag danach.
+/-- § 7b Abs 3 Schlussteil Satz 2: Bei Tod oder Eheende beginnt die Frist am Tag danach. Dieser Tag ist schon ihr erster Tag, sie endet daher sechs Monate nach dem Ereignistag.
     @key p7b/abs3/s1/satz2 -/
-def antragsfristEndeFortsetzung (ereignis : Datum) : Datum := ereignis.folgetag.plusMonate 6
+def antragsfristEndeFortsetzung (ereignis : Datum) : Datum := ereignis.plusMonate 6
 
 /-- § 7b Abs 5: Nachholen nach abgelehnter Bescheinigung für Pensionswerber: Pension binnen sechs Monaten nach Ausscheiden beantragt; Frist sechs Monate ab Ablehnung.
     @key p7b/abs5/satz1 -/
@@ -316,7 +316,7 @@ theorem bkuvg_weiter_vorversicherung :
 /-- Beispiele zu den Fristen und Endtagen der Weiterversicherung. -/
 theorem bkuvg_weiter_fristen :
     antragsfristEnde ⟨2027, 1, 20⟩ none = ⟨2027, 7, 20⟩ ∧ antragsfristEnde ⟨2027, 1, 20⟩ (some ⟨2027, 3, 10⟩) = ⟨2027, 9, 10⟩ ∧
-    antragsfristEndeFortsetzung ⟨2027, 1, 20⟩ = ⟨2027, 7, 21⟩ ∧
+    antragsfristEndeFortsetzung ⟨2027, 1, 20⟩ = ⟨2027, 7, 20⟩ ∧
     weiterBeginn ⟨2027, 1, 31⟩ false ⟨2027, 3, 3⟩ none = ⟨2027, 2, 1⟩ ∧ weiterBeginn ⟨2027, 1, 31⟩ true ⟨2027, 3, 3⟩ none = ⟨2027, 3, 4⟩ ∧
     weiterBeginn ⟨2027, 1, 31⟩ false ⟨2027, 3, 3⟩ (some ⟨2027, 9, 30⟩) = ⟨2027, 10, 1⟩ ∧
     endeAustritt ⟨2027, 4, 7⟩ = ⟨2027, 4, 30⟩ ∧ endeRueckstand ⟨2027, 3, 1⟩ ⟨2027, 1, 10⟩ = ⟨2027, 3, 31⟩ ∧

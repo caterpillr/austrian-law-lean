@@ -313,7 +313,7 @@ theorem bkuvg_tabelle_zeitraum :
       some ⟨2027, 3, 10⟩, some ⟨2027, 3, 10⟩, some ⟨2027, 3, 10⟩, none, some ⟨2027, 3, 10⟩, some ⟨2027, 3, 31⟩, some ⟨2027, 3, 10⟩, some ⟨2027, 3, 10⟩,
       some ⟨2027, 3, 10⟩, some ⟨2027, 3, 10⟩, none, some ⟨2027, 3, 10⟩, some ⟨2027, 3, 31⟩, some ⟨2027, 3, 10⟩, some ⟨2027, 3, 31⟩, some ⟨2027, 3, 10⟩] := by decide +kernel
 
-/-- Vertragsbedienstete nach Z 2 enden in der Unfallversicherung wie Z 1; der Antrag auf Aufrechterhaltung hat sechs Wochen. -/
+/-- Dienstnehmer nach Z 2 (Fonds, Stiftungen, Anstalten) enden in der Unfallversicherung wie Z 1; der Antrag auf Aufrechterhaltung hat sechs Wochen. -/
 theorem bkuvg_zeitraum_grenzen :
     endeUnfall { beispielEnde with nr := .z 2 } (some ⟨2027, 4, 30⟩) = some ⟨2027, 4, 30⟩ ∧
     endeVersicherung { beispielEnde with nr := .z 9, ruhebezugAbFolgemonat := true } = some ⟨2027, 5, 31⟩ ∧

@@ -32,6 +32,7 @@ Abgefragt: `ris.py judikatur` zu `"B-KUVG §1"` beim Obersten Gerichtshof und be
 * § 1 Abs 1 Z 36 selbst verlangt keinen Wohnsitz im Inland, § 1 Abs 4a setzt ihn aber voraus (ein Auslandswohnsitz wird nur bei Zusammenhang mit Anschlussstrecken gleichgesetzt). Für Z 36 mit sonstigem Auslandswohnsitz bleibt das Ergebnis offen.
 * § 2 Abs 1 Z 2 verweist auf „§ 1 Z 1 bis 23“; gemeint ist § 1 Abs 1.
 * § 2 Abs 1 Z 5, §§ 5, 6 und 13 nennen weiter § 1 Abs 1 Z 16, die seit BGBl. I Nr. 14/2026 aufgehoben ist (ohne Rechtsfolge).
+* § 3 Z 1, 5 und 6 nimmt Bezieher von Sonderwochengeld, Kinderbetreuungsgeld und Familienzeitbonus ohne Einschränkung aus. Anders als in § 2 Abs 1 („jeweils nur hinsichtlich der, von den folgenden Ausnahmetatbeständen umfassten Tätigkeiten“) fehlt ein Bezug auf die Tätigkeit. Wer daneben ein Dienstverhältnis hat, für den bleibt das Ergebnis offen.
 * § 3 Z 3 nennt § 1 Abs 1 Z 33 unter den Geldleistungen, Z 33 beschreibt aber Beschäftigte und keine Leistung. Siehe die Fehlerseite der Webseite.
 
 ## Befunde
@@ -267,12 +268,16 @@ def kvAusgenommen (grenze : Nat) (nr : Nr) (a : Ausnahmefall) : Wertung :=
 def geldleistungsKreis : List Nr :=
   [.z 7, .z 12, .z14b, .z 18, .z 29, .z 30, .z34c, .z 36]
 
-/-- § 3: Ist die Person von der Unfallversicherung ausgenommen?
+/-- § 3 Z 1, 5 und 6: Diese Ziffern des § 1 Abs 1 (Kinderbetreuungsgeld, Familienzeitbonus, Sonderwochengeld) bestehen nur aus dem Bezug der Leistung. -/
+def leistungsbezugsKreis : List Nr := [.z 20, .z 24, .z 40]
+
+/-- § 3: Ist die Person von der Unfallversicherung ausgenommen? Bezieht jemand eine Leistung der Z 1, 5 oder 6 neben einem Dienstverhältnis oder einer Funktion
+    (`nr` ist also nicht Z 20, 24 oder 40), bleibt offen, ob die Ausnahme auch diese Tätigkeit erfasst (siehe Wortlautfragen).
     @key p3/z1 @key p3/z2 @key p3/z3 @key p3/z4 @key p3/z5 @key p3/z6 @nicht-modelliert p3/t1/satz1: Einleitung -/
 def uvAusgenommen (nr : Nr) (a : Ausnahmefall) : Wertung :=
   oder (if a.unfallfuersorgeAnspruch then a.gleichwertigUv else nein)
-    (ofBool (a.sonderwochengeld || geldleistungsKreis.contains nr || a.zivildienst || a.emeritierung || a.kinderbetreuungsgeld ||
-      a.familienzeitbonus))
+    (oder (ofBool (geldleistungsKreis.contains nr || leistungsbezugsKreis.contains nr || a.zivildienst || a.emeritierung))
+      (if a.sonderwochengeld || a.kinderbetreuungsgeld || a.familienzeitbonus then offen else nein))
 
 /-- § 1 Abs 1 mit § 2: Besteht Krankenversicherung nach diesem Gesetz?
     @key p1/abs1/satz1 -/
@@ -427,16 +432,20 @@ theorem bkuvg_ausnahmen_kv :
     krankenversichert 55110 beispielPerson { beispielAusnahme with zivildienst := true } = nein ∧
     gleichwertig true false offen = ja ∧ gleichwertig false true offen = ja ∧ gleichwertig false false nein = nein := by decide
 
-/-- Beispiele zu § 3: Jede Ausnahme wirkt für sich. -/
+/-- Beispiele zu § 3: Jede Ausnahme wirkt für sich; ein Leistungsbezug neben dem Dienstverhältnis lässt das Ergebnis offen. -/
 theorem bkuvg_ausnahmen_uv :
     unfallversichert beispielPerson beispielAusnahme = ja ∧
-    unfallversichert beispielPerson { beispielAusnahme with sonderwochengeld := true } = nein ∧
+    unfallversichert beispielPerson { beispielAusnahme with sonderwochengeld := true } = offen ∧
     unfallversichert beispielPerson { beispielAusnahme with unfallfuersorgeAnspruch := true, gleichwertigUv := ja } = nein ∧
     unfallversichert beispielPerson { beispielAusnahme with unfallfuersorgeAnspruch := true } = offen ∧
     unfallversichert beispielPerson { beispielAusnahme with zivildienst := true } = nein ∧
     unfallversichert beispielPerson { beispielAusnahme with emeritierung := true } = nein ∧
-    unfallversichert beispielPerson { beispielAusnahme with kinderbetreuungsgeld := true } = nein ∧
-    unfallversichert beispielPerson { beispielAusnahme with familienzeitbonus := true } = nein ∧
+    unfallversichert beispielPerson { beispielAusnahme with kinderbetreuungsgeld := true } = offen ∧
+    unfallversichert beispielPerson { beispielAusnahme with familienzeitbonus := true } = offen ∧
+    unfallversichert { beispielPerson with nr := .z 20, bvaebZustaendig := true } beispielAusnahme = nein ∧
+    unfallversichert { beispielPerson with nr := .z 24, bvaebZustaendig := true } beispielAusnahme = nein ∧
+    unfallversichert { beispielPerson with nr := .z 40, bvaebZustaendig := true } beispielAusnahme = nein ∧
+    krankenversichert 55110 { beispielPerson with nr := .z 20, bvaebZustaendig := true } beispielAusnahme = ja ∧
     unfallversichert { beispielPerson with nr := .z14b } beispielAusnahme = nein ∧
     unfallversichert { beispielPerson with nr := .z34c } beispielAusnahme = nein ∧
     unfallversichert { beispielPerson with nr := .z 33 } beispielAusnahme = ja := by decide

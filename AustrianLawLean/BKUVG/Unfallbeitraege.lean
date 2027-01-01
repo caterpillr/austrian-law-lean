@@ -92,11 +92,12 @@ inductive UvGrundlagenart where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 26 Abs 1. Für Lehrlinge und freie Dienstnehmer gilt § 26e.
+/-- § 26 Abs 1. Z 3 nennt von § 1 Abs 1 Z 10 nur lit a; für Gemeindevertreter und Ortsvorsteher (lit b, `gemeindevertretung`) gilt der Jahresbeitrag nach § 26a Abs 2. Für Lehrlinge und freie Dienstnehmer gilt § 26e.
     @key p26/abs1/satz1 @key p26/abs1/z1 @key p26/abs1/z2 @key p26/abs1/z3 @key p26/abs1/z4 @key p26/abs1/z5 @key p26/abs1/z6 -/
-def uvGrundlagenart (nr : Nr) : UvGrundlagenart :=
+def uvGrundlagenart (nr : Nr) (gemeindevertretung : Bool) : UvGrundlagenart :=
   if ([.z 1, .z 2, .z 4, .z 5, .z14a] : List Nr).contains nr then .bezug
   else if nr == .z 3 then .theaterbezuege
+  else if nr == .z 10 && gemeindevertretung then .nichtGeregelt
   else if ([.z 8, .z 9, .z 10, .z 11, .z 16] : List Nr).contains nr then .entschaedigung
   else if (betriebsKreis ++ ([.z 17, .z 21, .z 22, .z 39] : List Nr)).contains nr then .entgelt49
   else if nr == .z 19 then .ausbildungsbeitrag
@@ -245,9 +246,10 @@ theorem bkuvg_uv_satz_deckel :
 
 /-- Beispiele zur Grundlage der Unfallversicherung. -/
 theorem bkuvg_uv_grundlagen :
-    uvGrundlagenart (.z 1) = .bezug ∧ uvGrundlagenart (.z 3) = .theaterbezuege ∧ uvGrundlagenart (.z 8) = .entschaedigung ∧
-    uvGrundlagenart (.z 17) = .entgelt49 ∧ uvGrundlagenart (.z 25) = .entgelt49 ∧ uvGrundlagenart (.z 19) = .ausbildungsbeitrag ∧
-    uvGrundlagenart (.z 23) = .lehrbeauftragtenbeitrag ∧ uvGrundlagenart (.z 6) = .nichtGeregelt ∧ uvGrundlagenart (.z 7) = .nichtGeregelt ∧
+    uvGrundlagenart (.z 1) false = .bezug ∧ uvGrundlagenart (.z 3) false = .theaterbezuege ∧ uvGrundlagenart (.z 8) false = .entschaedigung ∧
+    uvGrundlagenart (.z 17) false = .entgelt49 ∧ uvGrundlagenart (.z 25) false = .entgelt49 ∧ uvGrundlagenart (.z 19) false = .ausbildungsbeitrag ∧
+    uvGrundlagenart (.z 23) false = .lehrbeauftragtenbeitrag ∧ uvGrundlagenart (.z 6) false = .nichtGeregelt ∧ uvGrundlagenart (.z 7) false = .nichtGeregelt ∧
+    uvGrundlagenart (.z 10) true = .nichtGeregelt ∧ uvGrundlagenart (.z 10) false = .entschaedigung ∧ uvGrundlagenart (.z 8) true = .entschaedigung ∧
     zaehltUv .gehalt = true ∧ zaehltUv .haushaltsUndKinderzulage = false ∧ zaehltUv .nebentaetigkeit = false ∧
     sonderzahlungenUv (.z 25) = true ∧ sonderzahlungenUv (.z 1) = false ∧ grundlageKarenzUv 300000 34 = 310200 ∧ uvBeitragRuhtPraesenz true false = true ∧ uvBeitragRuhtPraesenz true true = false ∧
     umlagebasis 100 20 = 120 ∧ ruecklageImRahmen 5 100 = true ∧ ruecklageImRahmen 4 100 = false ∧ ruecklageImRahmen 25 100 = true ∧
@@ -266,7 +268,7 @@ theorem bkuvg_unterstuetzungsfonds :
 
 /-- Tabelle je Ziffer: Grundlage der Unfallversicherung und Zuschüsse. -/
 theorem bkuvg_tabelle_unfall :
-    musterNr.map uvGrundlagenart =
+    musterNr.map (uvGrundlagenart · false) =
       [AustrianLawLean.BKUVG.Unfallbeitraege.UvGrundlagenart.bezug, AustrianLawLean.BKUVG.Unfallbeitraege.UvGrundlagenart.bezug,
       AustrianLawLean.BKUVG.Unfallbeitraege.UvGrundlagenart.theaterbezuege, AustrianLawLean.BKUVG.Unfallbeitraege.UvGrundlagenart.bezug,
       AustrianLawLean.BKUVG.Unfallbeitraege.UvGrundlagenart.bezug, AustrianLawLean.BKUVG.Unfallbeitraege.UvGrundlagenart.nichtGeregelt,

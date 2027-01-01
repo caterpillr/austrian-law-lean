@@ -110,3 +110,28 @@ Nicht ergänzt: `beitragsbedarf` und `uvBeitragTraeger` (keine Alltagsfrist und 
 * Kein Gate, kein Vollbau.
 * Die Satzung der BVAEB 2027 (Hundertsatz nach § 26a Abs 1) wurde nicht gefunden; er ist Parameter.
 * Materialien zu den Wortlautfragen wurden nicht gelesen.
+
+## Endkontrolle
+
+**Gelesen:** alle sieben Module, die Fragen, die Übersichtszeilen und die Fehlerseite zu § 3 Z 3.
+
+**Am Normtext verglichen:** §§ 1 bis 30b B-KUVG Satz für Satz, besonders die Ziffernlisten; die Beträge 2027 an BGBl. II Nr. 386/2026 (§§ 7, 8);
+§ 3 Z 3 und § 1 Abs 1 Z 33 an BGBl. I Nr. 100/2018.
+
+**Bestätigt:** Ziffernlisten der §§ 1, 2, 5, 6, 13, 14, 20, 22, 25, 26, 26d, 27c, 30a; Beitragssätze und Aufteilung; 7 410,00 Euro, 24,74 Euro,
+30,22 Euro und 37,80 Euro; der Verweis auf Z 33 stand schon in der Novelle 2018.
+
+**Geändert (vorher falsches oder zu sicheres Ergebnis):**
+* § 3 Z 1, 5 und 6: Wer nach § 1 Abs 1 Z 20, 24 oder 40 versichert ist, ist nun ohne weitere Eingabe von der Unfallversicherung ausgenommen. Bei einem
+  Leistungsbezug neben einem Dienstverhältnis ist das Ergebnis `offen` statt „nicht unfallversichert“ (neue Wortlautfrage im Modulkopf).
+* § 7b Abs 3: Die Antragsfrist endet sechs Monate nach dem Ereignistag, nicht einen Tag später.
+* § 22b Abs 2 Satz 5: Bei einer ASVG-Pension neben einer Hinterbliebenenpension ist die Pensionsversicherungsanstalt zuständig, nicht die BVAEB.
+* § 23 Abs 3: `schuldetAuslandsrenteSelbst` statt einer Funktion, die den Dienstgeber als Träger nannte; gerechnet nach § 22b Abs 4 und 5.
+* § 26 Abs 1 Z 3: Gemeindevertreter und Ortsvorsteher (Z 10 lit b) haben keine Grundlage nach § 26, sondern den Jahresbeitrag.
+* Text: Z 2 des § 1 Abs 1 meint Dienstnehmer von Fonds, Stiftungen und Anstalten, nicht Vertragsbedienstete.
+
+**Mutation der geänderten Funktionen:** 87 Mutanten, davon 85 gültig; 84 getötet. Für den einen überlebenden kam ein Beispiel dazu (ein Cent Restbetrag), das ihn ausschließt; danach nicht neu gemessen.
+
+**Nicht nachgelesen:** Rechtssätze, Materialien, die verwiesenen Bestimmungen des ASVG, die Satzung der BVAEB.
+
+Keine Rechtsauskunft.

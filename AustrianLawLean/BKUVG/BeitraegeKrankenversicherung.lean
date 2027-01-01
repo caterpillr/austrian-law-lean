@@ -312,14 +312,14 @@ inductive Stelle where
   | hoehereLeistung
   deriving DecidableEq, Repr
 
-/-- § 22b Abs 2 Satz 3 und 5.
+/-- § 22b Abs 2 Satz 3 und 5: Bei einer Pension nach dem ASVG ist die Pensionsversicherungsanstalt zuständig, auch neben einer Hinterbliebenenpension
+    („die Versicherungsanstalt bzw. die Pensionsversicherungsanstalt“); bei einem Ruhegenuss die Versicherungsanstalt.
     @key p22b/abs2/satz3 @key p22b/abs2/satz5
     @nicht-modelliert p22b/abs2/satz1: Ermittlungspflicht der Anstalt
     @nicht-modelliert p22b/abs2/satz2: Feststellung und Mitteilung an die auszahlende Stelle
     @nicht-modelliert p22b/abs2/satz4: Bescheid auf Antrag nach §§ 409 ff ASVG, Verfahrensverweis -/
-def zustaendig (asvgPensionMitHinterbliebenenpension eigenpensionAndereVersicherung pensionsbezieherAsvg : Bool) : Stelle :=
-  if eigenpensionAndereVersicherung then .hoehereLeistung
-  else if asvgPensionMitHinterbliebenenpension then .bvaeb
+def zustaendig (ruhegenussMitEigenpensionAndererVersicherung pensionsbezieherAsvg : Bool) : Stelle :=
+  if ruhegenussMitEigenpensionAndererVersicherung then .hoehereLeistung
   else if pensionsbezieherAsvg then .pva
   else .bvaeb
 
@@ -353,9 +353,11 @@ def faelligPauschal (vorschreibung : Datum) : Datum := vorschreibung.plusTage 14
     @nicht-modelliert p23/abs1/satz5: Dasselbe für Zuschläge und Gebühren -/
 def verzugszinsen (faelligAm eingezahlt : Datum) : Wertung := nicht (rechtzeitigMitOderOhneVerschiebung faelligAm eingezahlt)
 
-/-- § 23 Abs 3: Bezieher ausländischer Renten schulden den Restbetrag selbst.
+/-- § 23 Abs 3: Ob Bezieher ausländischer Renten Beiträge selbst schulden und einzahlen: ohne inländische Pension den ganzen Beitrag (§ 22b Abs 5),
+    sonst nur den Restbetrag nach § 22b Abs 4; im Übrigen behält die auszahlende Stelle ein (§ 22b Abs 3).
     @key p23/abs3 -/
-def schuldnerAuslandsrente (restbetragNachAbs4oder5 : Bool) : Traeger := if restbetragNachAbs4oder5 then .versicherter else .dienstgeber
+def schuldetAuslandsrenteSelbst (hatInlandspension : Bool) (beitrag pension : Nat) (e : ASVG.BeitraegeFreiwillig76.Erfassung) : Bool :=
+  !hatInlandspension || decide (0 < (restbetrag beitrag pension e).getD 0)
 
 /-- § 24 Satz 1 bis 3: Wer trägt einen nicht einbringlichen Versichertenanteil, wer führt ihn ab?
     @key p24/t1/satz1 @key p24/t1/satz2 @key p24/t1/satz3 -/
@@ -428,10 +430,13 @@ theorem bkuvg_karenz_beitraege :
 /-- Beispiele zur ausländischen Rente. -/
 theorem bkuvg_auslandsrente :
     auslandsrentePflicht .verordnung883 true = true ∧ auslandsrentePflicht .keine true = false ∧
-    auslandsrentePflicht .abkommenMitKv false = false ∧ zustaendig true false true = .bvaeb ∧ zustaendig false true true = .hoehereLeistung ∧
-    zustaendig false false true = .pva ∧ zustaendig false false false = .bvaeb ∧ restbetrag 500 300 .verordnung883 = some 200 ∧
+    auslandsrentePflicht .abkommenMitKv false = false ∧ zustaendig true true = .hoehereLeistung ∧ zustaendig true false = .hoehereLeistung ∧
+    zustaendig false true = .pva ∧ zustaendig false false = .bvaeb ∧ restbetrag 500 300 .verordnung883 = some 200 ∧
     restbetrag 500 300 .verordnung1408 = none ∧ vorschreibungAbstand false 12 = true ∧ vorschreibungAbstand false 13 = false ∧
-    vorschreibungAbstand true 1 = false ∧ schuldnerAuslandsrente true = .versicherter ∧ schuldnerAuslandsrente false = .dienstgeber := by decide +kernel
+    vorschreibungAbstand true 1 = false ∧ schuldetAuslandsrenteSelbst false 500 0 .verordnung883 = true ∧
+    schuldetAuslandsrenteSelbst true 500 300 .verordnung883 = true ∧ schuldetAuslandsrenteSelbst true 501 500 .verordnung883 = true ∧
+    schuldetAuslandsrenteSelbst true 500 500 .verordnung883 = false ∧
+    schuldetAuslandsrenteSelbst true 500 300 .verordnung1408 = false := by decide +kernel
 
 /-- Befund: Beiträge bis zum 15., Sonder- und Pauschalbeiträge binnen 14 Tagen; der 15. Mai 2027 ist ein Samstag und der 17. Mai Pfingstmontag, Zinsen sind bis 18. Mai offen. -/
 theorem bkuvg_faelligkeit_15 :
