@@ -2112,6 +2112,7 @@ FRAGEN_GRUPPE = {
     "FamilieJugendRest": 2,  # AustrianLawLean/Fragen/FamilieJugendRest.lean (Wien, Burgenland, Vorarlberg)
     "SaatgutDuenger": 5,  # AustrianLawLean/Fragen/SaatgutDuenger.lean (Sortenzulassung, Strafen, Düngemittelzulassung, Meldung)
     "WeinStufen": 5,  # AustrianLawLean/Fragen/WeinStufen.lean (Qualitätsstufen, Prüfnummer, Lese, Strafen)
+    "WeinVerordnungen": 5,  # AustrianLawLean/Fragen/WeinVerordnungen.lean (Formblätter, Begleitpapier, Fristen, Brennwert, Einspruch)
     "OoeEnergieeffizienz": 5,  # AustrianLawLean/Fragen/OoeEnergieeffizienz.lean (Oö. EEffG: öffentliche Einrichtungen)
     "Gesundheitsfonds": 1,  # AustrianLawLean/Fragen/Gesundheitsfonds.lean (Beschlussregeln Steiermark, Oberösterreich)
     "Bauprodukte": 7,  # AustrianLawLean/Fragen/Bauprodukte.lean (Strafen Wien und Vorarlberg)

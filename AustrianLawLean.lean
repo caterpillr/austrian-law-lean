@@ -3708,6 +3708,7 @@ import AustrianLawLean.Fragen.Wegzug
 import AustrianLawLean.Fragen.Wehrpflicht
 import AustrianLawLean.Fragen.Wein
 import AustrianLawLean.Fragen.WeinStufen
+import AustrianLawLean.Fragen.WeinVerordnungen
 import AustrianLawLean.Fragen.Weiterbildung
 import AustrianLawLean.Fragen.WeiterverwendungSteiermark
 import AustrianLawLean.Fragen.Wertpapiere
@@ -8452,6 +8453,8 @@ import AustrianLawLean.WeinG.Meldungen
 import AustrianLawLean.WeinG.Pruefnummer
 import AustrianLawLean.WeinG.Qualitaetsstufen
 import AustrianLawLean.WeinG.Strafen
+import AustrianLawLean.WeinGFormularV.Formblaetter
+import AustrianLawLean.WeinGKontrollV.Kontrolle
 import AustrianLawLean.WerbeAbgG.Abgabe
 import AustrianLawLean.WettbG.Anmeldegebuehr
 import AustrianLawLean.WettbG.Ermittlung

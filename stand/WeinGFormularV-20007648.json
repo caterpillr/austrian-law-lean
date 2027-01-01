@@ -1,0 +1,73 @@
+{
+  "gesetzesnummer": "20007648",
+  "indizes": [
+    "80/03 Weinrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "WeinGFormularV",
+      "gesetzesnummer": "20007648",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40135560",
+      "hash": "sha256:381625d34e518c90dc2b27598d97a99e285d92bd484ae10eb8c9f4331c3b6a9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WeinGFormularV/Formblaetter.lean"
+      ]
+    },
+    {
+      "kurz": "WeinGFormularV",
+      "gesetzesnummer": "20007648",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40135561",
+      "hash": "sha256:e4fd5b666ada4e7818c1f52ae610e24ace92ef5cc513e149d4cecdd6df09c4f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WeinGFormularV/Formblaetter.lean"
+      ]
+    },
+    {
+      "kurz": "WeinGFormularV",
+      "gesetzesnummer": "20007648",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40135562",
+      "hash": "sha256:ebfb70adb51c01d7ff416d0e4b374972588cafcd478732dec14c520536e013f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WeinGFormularV/Formblaetter.lean"
+      ]
+    },
+    {
+      "kurz": "WeinGFormularV",
+      "gesetzesnummer": "20007648",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40135563",
+      "hash": "sha256:1489fce71bdf1d6e2b560c5b43f389d8594872433224ba0053564385c6cacf35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WeinGFormularV/Formblaetter.lean"
+      ]
+    },
+    {
+      "kurz": "WeinGFormularV",
+      "gesetzesnummer": "20007648",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40135568",
+      "hash": "sha256:5e38e70228dcc6e9d9fbcad0f14ad755e3d7d66453aff306521a1c573bd892e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WeinGFormularV/Formblaetter.lean"
+      ]
+    }
+  ]
+}
