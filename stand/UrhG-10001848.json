@@ -612,6 +612,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/UrhG/Computerprogramme.lean",
         "AustrianLawLean/UrhG/Nutzung.lean"
       ]
     },
@@ -625,6 +626,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/UrhG/Datenbankwerke.lean",
         "AustrianLawLean/UrhG/Nutzung.lean"
       ]
     },
@@ -1567,6 +1569,448 @@
       ],
       "historisch": [
         "NOR40074742"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40041612",
+      "hash": "sha256:bbb86eac3abc843d663ff04b9ab0598d1b005fc024578a0dc955589245ab98d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Lizenzen.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "24a",
+      "dokumentnummer": "NOR40241397",
+      "hash": "sha256:64b8e4e0d15750b8908114e63f02aa3ffdc433a23a69879f05bbb34be0db8d24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Lizenzen.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "24b",
+      "dokumentnummer": "NOR40241398",
+      "hash": "sha256:f120f23ec055b782795ffbd2f00d975449b85e9dd6168a73849ce05268d8bee2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Lizenzen.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "24c",
+      "dokumentnummer": "NOR40241399",
+      "hash": "sha256:6ebc60f8946b6e1d978e7bbcb2ddac0248dcea5daa5ff47e8f06f33a3044777e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Lizenzen.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR12024426",
+      "hash": "sha256:8cb2d7e37c4b7d27547b99b464cfd0ebfee2d69933eca1e7023040bdc005e564",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Lizenzen.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR12024427",
+      "hash": "sha256:536ecdd5851e7963ce879a3451d41239e0d5a920993c8664f53eb4d8f95e5d87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Werknutzungsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR12024428",
+      "hash": "sha256:637994f5a136229eb523a638a3435c7afb0cdbc8e2e49631ca3a1a6508ac9627",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Werknutzungsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR12024429",
+      "hash": "sha256:c80b355ecd0aab78d41833bfb5ac68d46333145d252375863edd0b03bdb2f255",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Werknutzungsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR12024430",
+      "hash": "sha256:5f420174aec64e16b9a77c827bf421b49ce742fe1f76bd075c30e08f4328fcda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Werknutzungsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR12024431",
+      "hash": "sha256:8cd7591e6128420ed729bd3993f32ba0c06442e2837f1162cbcf17aaef6000ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Werknutzungsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR12024432",
+      "hash": "sha256:fe6f375ad6452cbe9916e375fe0b4932c4b03b3c606b2782dfcc688952614a9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/PauschalUndInsolvenz.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "31a",
+      "dokumentnummer": "NOR40241400",
+      "hash": "sha256:e1df643ca852170426b027199c4a991752559c6d2c225dbaba47e484d6fe5558",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/PauschalUndInsolvenz.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40120142",
+      "hash": "sha256:02d5a197cb3f9b8dbeb8a24f8ab016f5ad62bfde60f8f5c655561c638c64905c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/PauschalUndInsolvenz.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR12024434",
+      "hash": "sha256:3e699b565ee76916b9a514163e532ff6ce602bfdfcd4769a61c338a0b9330950",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Auslegungsregeln.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR12024435",
+      "hash": "sha256:1d056943859b1ea6f4189fed47e0202c85ed239258de03f2c9b8b37b34b0b557",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Auslegungsregeln.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR12024436",
+      "hash": "sha256:def7ba526ebc4c8044541436805303e4d023fcb4cbd1a0d1644f9333c95a4f00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Auslegungsregeln.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR12024437",
+      "hash": "sha256:b5553dedd4f4b7cdc19aae0479f71be2be6957f10f8fa5b33878c0827d41d8b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Auslegungsregeln.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR12024438",
+      "hash": "sha256:f1c2e2a1fc8bc09f5c5a40c293f6fb6a57c82ec72653aafe5604d737b96d543a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Auslegungsregeln.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "37a",
+      "dokumentnummer": "NOR40173343",
+      "hash": "sha256:53d7d5c087dc5f62e117f4dc36d4c037c5744dd974ea5e33a540bc920e170944",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Auslegungsregeln.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "37b",
+      "dokumentnummer": "NOR40241401",
+      "hash": "sha256:08967f929203258a6ef244aee5dfd93e6c05bca234c1b5d0e65ebd4e4965e204",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/FaireVerguetung.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "37c",
+      "dokumentnummer": "NOR40241402",
+      "hash": "sha256:7acbf3e8e92cb05cc69f3d74601ac7f7dec10442ae44f853d43b406af462bd32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/FaireVerguetung.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "37d",
+      "dokumentnummer": "NOR40241403",
+      "hash": "sha256:71798c2fe97b4ff447dcbee31baadb311481bcb4a0e4498853a06ef9c76fa8cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/FaireVerguetung.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "37e",
+      "dokumentnummer": "NOR40241404",
+      "hash": "sha256:9ef37d3134bd4608040bff4702d2301d6d30fac01c2b6f62e815bf61f035aaee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/FaireVerguetung.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "37f",
+      "dokumentnummer": "NOR40241405",
+      "hash": "sha256:1c067754fed0b0afd2dd2b7352172d5202dcbcfb84a85a744c8d43dd5c2bc232",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/FaireVerguetung.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "37g",
+      "dokumentnummer": "NOR40241406",
+      "hash": "sha256:d837325bc19eff89622da0b2a70787e93c28fee1f92db8e2ab047f5a85b3a031",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/FaireVerguetung.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40173315",
+      "hash": "sha256:ea1d997b2e94e3e42c28a01d9e56805457708962218cb6c004083a80e70e94ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Filmwerke.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR12038397",
+      "hash": "sha256:408f444a9883e32e734e999e2f1a1c4e33118d1b57d82a837c4590979f391711",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Filmwerke.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40241391",
+      "hash": "sha256:43c17d313d21a42369119b9e85666a1f5528f6313faca76b817cd43046694bfa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Filmwerke.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "40a",
+      "dokumentnummer": "NOR12036604",
+      "hash": "sha256:3a9f1bb5c70d48cd8dadf623c87bec15bcebd87496898d8707a7447b000bc117",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Computerprogramme.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "40b",
+      "dokumentnummer": "NOR12036605",
+      "hash": "sha256:411829a4eb2ca359d4fb8aec8ce3a0e6bbbea0496ef555a944d8de1ae5c6cf05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Computerprogramme.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "40c",
+      "dokumentnummer": "NOR12036606",
+      "hash": "sha256:064190348da6251b41bd140e105c51306ff589f303b0f2bda8e954404b3cdac4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Computerprogramme.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "40e",
+      "dokumentnummer": "NOR12036608",
+      "hash": "sha256:5bc5dfefabc1c12525dc85c565ca51451a3ed1aa287c85b6bf32fc7b2864be26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Computerprogramme.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "40f",
+      "dokumentnummer": "NOR12040040",
+      "hash": "sha256:b79624f97f7fde11914bba654ce6bab896b8d756892d3ff2aa8cc63ee3a75710",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Datenbankwerke.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "40g",
+      "dokumentnummer": "NOR12040044",
+      "hash": "sha256:4b287581100589bc444eed05634415f7778aa48209699ee10328b3aa27eb6388",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/UrhG/Datenbankwerke.lean"
       ]
     }
   ],
