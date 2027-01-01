@@ -1726,7 +1726,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-01",
       "dateien": [
-        "AustrianLawLean/BKUVG/KvBehandlung.lean"
+        "AustrianLawLean/BKUVG/KvBehandlung.lean",
+        "AustrianLawLean/BKUVG/Verwaltungskoerper.lean"
       ]
     },
     {
@@ -1753,6 +1754,669 @@
       "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BKUVG/Sonderrecht.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "NOR12095604",
+      "hash": "sha256:7f70f5a3bfd8d5fcaa9df5627702c8e5eebd04f2d00a1cb691a41b385da29f13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/TraegerSozialhilfe.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "118a",
+      "dokumentnummer": "NOR40178557",
+      "hash": "sha256:9076e4827777135861479ad61bb813f81c23ec322e57a9dfc1f464c7cf7917cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/TraegerSozialhilfe.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "118b",
+      "dokumentnummer": "NOR40146687",
+      "hash": "sha256:3bf673b445e9e7d76c9a21489a80f50334b14450984c84c155f51e2983e31ba2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/TraegerSozialhilfe.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR40211597",
+      "hash": "sha256:92d7bd8890a106c3d26159a81c8f78c99c5cecfc92d48e29144c06c7d623725a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/TraegerSozialhilfe.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "119a",
+      "dokumentnummer": "NOR40146688",
+      "hash": "sha256:b97f197557bd8420c7ee38b1fea5424703c3d9507b801fa18aca939568d923c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/TraegerSozialhilfe.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR12095607",
+      "hash": "sha256:437095c76709f379d2eae094647cd1a10a7a40087bd62aa08cbf5e44024ab60e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/TraegerSozialhilfe.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR40256500",
+      "hash": "sha256:7b1c13508340050ec53804b20a2e152995b97d3d6cb5ffa52e809ba8618382f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/TraegerSozialhilfe.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR12095609",
+      "hash": "sha256:ed36cc4b788ba8632756418862e1fbd04ff1bc7a61d274ab76239be1ee6f91da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/TraegerSozialhilfe.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR12095610",
+      "hash": "sha256:48769f5f51f2cdfe9e6762f7aa75503c6f0b335a4463fa19871e08dd99be2b5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/TraegerSozialhilfe.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "124",
+      "dokumentnummer": "NOR12095611",
+      "hash": "sha256:68b1a78759ec535af9a86f409a30010999a618efebf02ff343737e3f9a32a5f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/TraegerSozialhilfe.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR40062266",
+      "hash": "sha256:cf8e64d9351a351a7fc61d274d6e57dd9a5cd0db2d7b8e5d7227618794f2838f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "126",
+      "dokumentnummer": "NOR12095613",
+      "hash": "sha256:a78999f91005f07961f35b41bf6ce0125e38d132441c55fd373fa119a639e521",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "127",
+      "dokumentnummer": "NOR12095614",
+      "hash": "sha256:9cff3669add3226ccc2b035f5aacde7177e7081296d5367bb6c90aff283b7215",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "127a",
+      "dokumentnummer": "NOR40211640",
+      "hash": "sha256:514e9f0692f617aa0cde4f17523aff5e57b0098fe8e6c0ae6ea4d90af6f2ffd9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "NOR40211598",
+      "hash": "sha256:8e5fd4b17d53fda914804ecb4c4f8b73fbe4d1815f7130281395f1eaea319ac5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/VertragspartnerVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "129",
+      "dokumentnummer": "NOR40154147",
+      "hash": "sha256:2a28edf84da61990d8a4c78cbd96292cdb0ec3a574cedaf881e919ef55ad8028",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/VertragspartnerVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "159a",
+      "dokumentnummer": "NOR40203962",
+      "hash": "sha256:774a92936db4592357d3f6d09ee10f4b06502f4d44128f0a83d478936417dd62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/VertragspartnerVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "159b",
+      "dokumentnummer": "NOR40211627",
+      "hash": "sha256:1d46aca81c016abb81e56e9561724a6c351cad8921cc0e5db7f12af824fe5538",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/VertragspartnerVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "159d",
+      "dokumentnummer": "NOR40027233",
+      "hash": "sha256:3e15c1bcd1ea281a07270bb70b03bfd0aa18714a04f56a11a51f9fd442180515",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/VertragspartnerVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "159e",
+      "dokumentnummer": "NOR40211628",
+      "hash": "sha256:275b2ceb5778b74b32dab47f61a7ce62986bddbe07ac739ec2ae94e8b9249042",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/VertragspartnerVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "159f",
+      "dokumentnummer": "NOR40123309",
+      "hash": "sha256:26cce53ea5b78d5b3d014e5b3cfc82e930d45d1e4b64d17dc7d0875ad811e763",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/VertragspartnerVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "159g",
+      "dokumentnummer": "NOR40161893",
+      "hash": "sha256:c10f59994c27273f460a4801a03c26dcb6be14698d318a99ceedae9c5cafb073",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/VertragspartnerVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "NOR40211599",
+      "hash": "sha256:a1581b00dac3d153dec71d6b5dd265ef650d3a3f5f7c9b8c6ceb38a83a5917a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Verwaltungskoerper.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "131",
+      "dokumentnummer": "NOR40211600",
+      "hash": "sha256:63af4d398a400cd972c982a9f78c9ba0b552f9d9889c0490245510659a488d34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Verwaltungskoerper.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "132",
+      "dokumentnummer": "NOR40247783",
+      "hash": "sha256:de6ab9cc859827bb83277332dfe8ebc69ae426cc16c6074d0a0fea7cfb2319a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Verwaltungskoerper.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "133",
+      "dokumentnummer": "NOR40269490",
+      "hash": "sha256:a6bde27fb6f5afcc6fc34e74df611677cc9365feedd2f43c8932e49a50091d3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Verwaltungskoerper.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "134",
+      "dokumentnummer": "NOR40211603",
+      "hash": "sha256:12b7c099cd25314b3e9a9132d3a88adbdcce8e8ce7b1e79e4cada7358112f322",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Verwaltungskoerper.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "NOR40247784",
+      "hash": "sha256:8fbd7c02c8c97e2d22fd661d49cf3a9adc2542fa3cbfc7f7474bc4485fdabeb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Verwaltungskoerper.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "136",
+      "dokumentnummer": "NOR40276458",
+      "hash": "sha256:3e2294c54061541fd4725123466548b7f1855d672a2d7e5f1756f42fcba182d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Verwaltungskoerper.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "137",
+      "dokumentnummer": "NOR40211606",
+      "hash": "sha256:2f49d80560c0837ea0d5928b0030de80fd2268a5c9febb3bdefc2001ea30b175",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Verwaltungskoerper.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "138",
+      "dokumentnummer": "NOR40223610",
+      "hash": "sha256:7284e53e4286c75847aa0169da7cc7620bae5af4ad9ff5ea074508a8218079ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Verwaltungskoerper.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "139",
+      "dokumentnummer": "NOR40264454",
+      "hash": "sha256:049f30a38d665af6c104a175e4118f329f448d8229e8b3d54dab6542f0c1859a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Verwaltungskoerper.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "140",
+      "dokumentnummer": "NOR40264455",
+      "hash": "sha256:9289c622954c66be5d4a80ea93c837d059f6e213dce61a90d32ada3e5ca60624",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Verwaltungskoerper.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "141",
+      "dokumentnummer": "NOR40211610",
+      "hash": "sha256:ba4247eaea2974fc7e3218966b2edf8cd3337de33cc394d0337ee4d8481d459f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Verwaltungskoerper.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "142",
+      "dokumentnummer": "NOR40211611",
+      "hash": "sha256:add209430ea9009838320d8a586c933ac169993819c7557f4de4bd5643ce2c6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Verwaltungskoerper.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "143",
+      "dokumentnummer": "NOR40211612",
+      "hash": "sha256:efb6c03d4c79181ce14057004acef313ef160b2cf8516166fcaf8eaedafa9e7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Verwaltungskoerper.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "144",
+      "dokumentnummer": "NOR40275118",
+      "hash": "sha256:ccbec24cbdaf7901e99873314222b47cfaf67a49b9f88f9d6f59a1de8de62924",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Verwaltungskoerper.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "145",
+      "dokumentnummer": "NOR40211614",
+      "hash": "sha256:c1435bd39d001e9143faa19e230337289df1518802415f8b32b4382e650d2189",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Verwaltungskoerper.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "150",
+      "dokumentnummer": "NOR40211615",
+      "hash": "sha256:b9d42bbd2249d4c370a4454b95bba695c8aea16d08645ce467c9b67ec8733da3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/VermoegenAufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "151",
+      "dokumentnummer": "NOR40261482",
+      "hash": "sha256:b458148a52b279446861018ce17fdab18f7541429412a81a40da0e63faf8d2de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/VermoegenAufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "151a",
+      "dokumentnummer": "NOR40243382",
+      "hash": "sha256:dfeccabc321096208482dc2bcba81cf2701b297a33b97be0fb4a420e46188017",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/VermoegenAufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "152",
+      "dokumentnummer": "NOR40211617",
+      "hash": "sha256:301c78954e54ee9e254c242c4702b2b1d9b481a363e27d5904cfc332119c57d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/VermoegenAufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "153",
+      "dokumentnummer": "NOR40264456",
+      "hash": "sha256:6837557e4b8ace4fb9a234da6d984ae0cbf0ade8f9b48488ab00924c544a589d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/VermoegenAufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "153a",
+      "dokumentnummer": "NOR40211619",
+      "hash": "sha256:798a570377b35fe924094645a058295c92f79ca5d6b2180f95c0432b96a7d4cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/VermoegenAufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "154",
+      "dokumentnummer": "NOR40264457",
+      "hash": "sha256:cfcee9aeff4baaa64fb3fddc3fa52abe032d7b6a086a0b073c5a526984513c33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/VermoegenAufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "155",
+      "dokumentnummer": "NOR40261483",
+      "hash": "sha256:7f66bf1f817efa10aebb42fc9bbeb6860500d7d8f74c2071606f512d413c5fb9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/VermoegenAufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "156",
+      "dokumentnummer": "NOR40211622",
+      "hash": "sha256:65933d8cc253b59d75ed63b096d04ad5fe8af05c06b1ce76c958b364def8a442",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/VermoegenAufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "157",
+      "dokumentnummer": "NOR40211623",
+      "hash": "sha256:2e9b7b114518dd69775e9a5551b353ddf306f1e37281449dd1a22a42242995e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/VermoegenAufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "157a",
+      "dokumentnummer": "NOR40211624",
+      "hash": "sha256:bbe99caca44b4b5294a4c58d11efd619dd4f064ee40cadcdbbad398dd148b2d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/VermoegenAufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "158",
+      "dokumentnummer": "NOR40211625",
+      "hash": "sha256:47fa655e25c1977485e7cd0f02fc1588695186875df9efc5be3a808c802d12a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/VermoegenAufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "159",
+      "dokumentnummer": "NOR40211626",
+      "hash": "sha256:3933074d79204804d00dc3530d376c1ae204f8a9589501e9c6b0147deaf8bb76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/VermoegenAufsicht.lean"
       ]
     },
     {
