@@ -238,6 +238,7 @@ example :
     praxisDarfTaetigSein true false true = false ∧ praxisDarfTaetigSein true true false = false ∧
     anzeigeAnInteressenvertretung .oegkVertrag true = .ja ∧ anzeigeAnInteressenvertretung .oegkVertrag false = .nein ∧
     anzeigeAnInteressenvertretung .verordnet true = .offen ∧
+    anzeigeAnInteressenvertretung .nurPrivat true = .offen ∧
     honorarNichtig .nurPrivat true false = .ja ∧ honorarNichtig .nurPrivat false false = .nein ∧
     honorarNichtig .zulassungNoetig true true = .ja ∧ honorarNichtig .zulassungNoetig true false = .nein ∧
     honorarNichtig .oegkVertrag true true = .ja ∧ honorarNichtig .verordnet true true = .offen ∧

@@ -214,4 +214,9 @@ example :
     eignungspruefungBis ⟨2027, 3, 2⟩ false true = none := by
   decide +kernel
 
+/-- Am Tag der vollständigen Meldung selbst ist Unterrichtung oder Entscheidung rechtzeitig. -/
+example :
+    unterrichtungRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 2⟩ = .ja ∧ nachpruefungRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 2⟩ = .ja := by
+  decide +kernel
+
 end AustrianLawLean.AerzteG.Dienstleistung

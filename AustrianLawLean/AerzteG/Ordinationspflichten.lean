@@ -26,6 +26,10 @@ Zitate:
   der Werbung mit dem Standesansehen unvereinbar ist.
 * **OGH RS0130682** (4Ob254/15d und andere): »Eine Verletzung standesrechtlicher Werberegeln ist nur dann unlauter, wenn
   sie auf einer unvertretbaren Rechtsansicht beruht.«
+* **OGH RS0124011** (4Ob139/08g, zu § 57): »Dass es dem Arzt, dem eine Hausapotheke nicht bewilligt wurde, verboten
+  wäre, Arzneimittel vorrätig zu halten, die er zur Erfüllung eines Behandlungsvertrags benötigt und in einer Apotheke
+  erworben hat, ist §57 ÄrzteG nicht zu entnehmen.« Passt zu `notfallvorratPflicht`: die Pflicht nennt nur den
+  Erste-Hilfe-Vorrat.
 * **VwGH Ra 2023/09/0140** (2024-09-03): »Ein für eine bestimmte Person ausgestelltes ärztliches Gutachten, mit dem das
   Risiko einer konkreten Impfung für eine individuelle Patientin beurteilt werden soll, ist von § 55 ÄrzteG 1998
   umfasst«.

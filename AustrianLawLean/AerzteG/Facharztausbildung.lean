@@ -299,6 +299,7 @@ theorem aerzteg_sonderfach_alle_drei_masse :
     ausbildungSonderfach true false false true 15 48 (some (15, 48)) true = .ja ∧
     ausbildungSonderfach true false false true 14 60 none true = .nein ∧
     ausbildungSonderfach true true false true 40 26 none true = .offen ∧
+    ausbildungSonderfach true true false true 15 0 none true = .offen ∧
     ausbildungSonderfach true true false true 15 24 (some (15, 24)) true = .ja ∧
     ausbildungSonderfach true true false true 15 23 (some (15, 24)) true = .nein ∧
     ausbildungSonderfach false false false false 36 36 (some (36, 27)) true = .nein ∧

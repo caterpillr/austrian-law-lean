@@ -105,8 +105,8 @@ theorem frage_aerzteg_nachfolger_verwendung :
     übergeben die Erben sie an das Amt der Landesregierung oder eine von ihm benannte Stelle (§ 51 Abs 5). Sie können eine erste Kopie
     gratis verlangen (§ 51 Abs 1). -/
 theorem frage_aerzteg_praxisschluss :
-    Aufzeichnungen.verwahrer false false false false = .bisheriger ∧
-    Aufzeichnungen.verwahrer false false false true = .amtDerLandesregierung := by
+    Aufzeichnungen.verwahrer false false false = .bisheriger ∧
+    Aufzeichnungen.verwahrer false false true = .amtDerLandesregierung := by
   decide
 
 /-! ## Haftpflichtversicherung -/

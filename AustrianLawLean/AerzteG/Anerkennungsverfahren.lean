@@ -233,7 +233,9 @@ example :
     nachweisBeiVorlageGueltig ⟨2027, 1, 4⟩ ⟨2027, 4, 4⟩ = .ja ∧ nachweisBeiVorlageGueltig ⟨2027, 1, 4⟩ ⟨2027, 4, 5⟩ = .nein ∧
     bestaetigungRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 4, 2⟩ = .ja ∧ bestaetigungRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 4, 3⟩ = .nein ∧
     bestaetigungRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 4, 5⟩ = .offen ∧ bestaetigungRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 2⟩ = .ja ∧ bestaetigungRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = .offen ∧
-    imiWarnungBis ⟨2027, 3, 2⟩ = ⟨2027, 3, 5⟩ := by
+    imiWarnungBis ⟨2027, 3, 2⟩ = ⟨2027, 3, 5⟩ ∧
+    neueNachweiseErforderlich ⟨2027, 3, 2⟩ ⟨2027, 3, 2⟩ = .nein ∧
+    einstellungZulaessig ⟨2027, 3, 2⟩ ⟨2027, 3, 2⟩ false = .nein := by
   decide +kernel
 
 end AustrianLawLean.AerzteG.Anerkennungsverfahren

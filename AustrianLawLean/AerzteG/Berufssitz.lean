@@ -137,7 +137,8 @@ theorem aerzteg_ein_vollzeitaequivalent_in_der_ordination :
     anstellungZulaessig false 0 20 3 false false = false ∧ anstellungZulaessig true 120 80 4 false false = true ∧
     anstellungZulaessig true 120 81 4 false false = false ∧ anstellungZulaessig true 60 60 4 false false = true ∧
     anstellungZulaessig true 60 61 4 false false = false ∧ anstellungZulaessig false 0 100 9 true true = true ∧
-    anstellungZulaessig false 0 100 9 true false = false ∧ anstellungZulaessig false 0 100 9 false true = false := by
+    anstellungZulaessig false 0 100 9 true false = false ∧ anstellungZulaessig false 0 100 9 false true = false ∧
+    anstellungZulaessig true 80 41 3 false false = true ∧ anstellungZulaessig true 80 40 3 false false = false := by
   decide
 
 example :

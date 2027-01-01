@@ -87,12 +87,11 @@ inductive Verwahrer where
 
 /-- @key 10011138/p51/abs4/satz1, 10011138/p51/abs4/satz3, 10011138/p51/abs4/satz4, 10011138/p51/abs5/satz1
     § 51 Abs 4 und 5: Wer übernimmt die Dokumentation? Nach dem Tod eines Inhabers oder Wohnsitzarztes ohne Nachfolger geht
-    sie über den Erben an das Amt. -/
-def verwahrer (kassenNachfolger ordinationsNachfolger wohnsitzarzt verstorben : Bool) : Verwahrer :=
+    sie über den Erben an das Amt. Lebt der Wohnsitzarzt, bewahrt er selbst auf wie der bisherige Inhaber (Abs 4 Satz 4). -/
+def verwahrer (kassenNachfolger ordinationsNachfolger verstorben : Bool) : Verwahrer :=
   if kassenNachfolger then .kassenNachfolger
   else if ordinationsNachfolger then .ordinationsNachfolger
   else if verstorben then .amtDerLandesregierung
-  else if wohnsitzarzt then .bisheriger
   else .bisheriger
 
 /-- @key 10011138/p51/abs4/satz2
@@ -116,14 +115,13 @@ theorem aerzteg_preisinformation_nur_ohne_direktverrechnung :
 
 /-- Kassennachfolger vor Ordinationsnachfolger. -/
 theorem aerzteg_dokumentation_geht_an_kassennachfolger :
-    verwahrer true true false false = .kassenNachfolger ∧ verwahrer false true false true = .ordinationsNachfolger ∧
-    verwahrer true false false true = .kassenNachfolger := by
+    verwahrer true true false = .kassenNachfolger ∧ verwahrer false true true = .ordinationsNachfolger ∧
+    verwahrer true false true = .kassenNachfolger := by
   decide
 
 /-- Ohne Nachfolger bewahrt der bisherige Inhaber selbst; nach dem Tod geht die Dokumentation an das Amt. -/
 theorem aerzteg_kein_nachfolger_bleibt_beim_inhaber :
-    verwahrer false false false false = .bisheriger ∧ verwahrer false false true false = .bisheriger ∧
-    verwahrer false false false true = .amtDerLandesregierung ∧ verwahrer false false true true = .amtDerLandesregierung := by
+    verwahrer false false false = .bisheriger ∧ verwahrer false false true = .amtDerLandesregierung := by
   decide
 
 example :

@@ -210,4 +210,9 @@ example :
     uebernimmtBehandlung true true false true = .offen ∧ uebernimmtBehandlung false false false true = .offen := by
   decide +kernel
 
+/-- Die ELGA-Pflicht des Wohnsitzarztes gilt ab dem 1. Jänner 2026. -/
+example :
+    elgaPflicht ⟨2025, 12, 31⟩ (.wohnsitz true) = .offen ∧ elgaPflicht ⟨2026, 1, 1⟩ (.wohnsitz true) = .ja := by
+  decide +kernel
+
 end AustrianLawLean.AerzteG.Behandlungspflichten

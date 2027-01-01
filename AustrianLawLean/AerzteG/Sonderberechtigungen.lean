@@ -348,7 +348,8 @@ theorem aerzteg_professor_fiktion_nach_drei_monaten :
     professorStand ⟨2027, 3, 2⟩ ⟨2027, 7, 1⟩ (some ⟨2027, 5, 1⟩) = .entschieden ∧
     professorStand ⟨2027, 3, 2⟩ ⟨2027, 5, 1⟩ (some ⟨2027, 5, 1⟩) = .entschieden ∧
     professorStand ⟨2027, 3, 2⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 5, 1⟩) = .nurUniversitaet ∧
-    professorStand ⟨2027, 3, 2⟩ ⟨2027, 7, 1⟩ (some ⟨2027, 6, 20⟩) = .fiktivErteilt := by
+    professorStand ⟨2027, 3, 2⟩ ⟨2027, 7, 1⟩ (some ⟨2027, 6, 20⟩) = .fiktivErteilt ∧
+    professorStand ⟨2027, 3, 5⟩ ⟨2027, 7, 1⟩ (some ⟨2027, 6, 7⟩) = .offen := by
   decide +kernel
 
 /-- Neue Studienbewilligung frühestens fünf Jahre nach Ablauf der früheren; Verlängerung nur im Rahmen der drei
