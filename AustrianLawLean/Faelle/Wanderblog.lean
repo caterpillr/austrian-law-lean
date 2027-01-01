@@ -119,8 +119,8 @@ theorem rezension_zitat_wanderfuehrer :
 
 /-- Teil 3: Pauls Foto: verboten (§ 78 Abs 1), außer er hätte zugestimmt. -/
 theorem pauls_foto :
-    Bildnis.pruefe { oeffentlich := true, abgebildeterLebt := true, interessenAbgebildeterVerletzt := true } = .verboten ∧
-    Bildnis.pruefe { oeffentlich := true, abgebildeterLebt := true, interessenAbgebildeterVerletzt := true, zustimmungDeckt := true } = .zugestimmt := by
+    Bildnis.pruefe { oeffentlich := true, abgebildeterLebt := true, verfahrensverwendung := .nein, interessenAbgebildeterVerletzt := true } = .verboten ∧
+    Bildnis.pruefe { oeffentlich := true, abgebildeterLebt := true, verfahrensverwendung := .nein, interessenAbgebildeterVerletzt := true, zustimmungDeckt := true } = .zugestimmt := by
   decide
 
 /-- Lenas Angaben im Impressum: Name und E-Mail. -/

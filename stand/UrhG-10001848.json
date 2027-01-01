@@ -149,6 +149,9 @@
         "AustrianLawLean/Fragen/Urheberrecht.lean",
         "AustrianLawLean/UrhG/Lichtbild.lean",
         "AustrianLawLean/UrhG/Schutzdauer.lean"
+      ],
+      "historisch": [
+        "NOR40204807"
       ]
     },
     {

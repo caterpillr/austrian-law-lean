@@ -86,9 +86,9 @@ open UrhG.Bildnis in
     ob das so ist, ist eine Wertung, hier angenommen: ja). Hätte ich zugestimmt und deckt die Zustimmung
     Zweck und Rahmen, ist es nicht verboten (OGH RS0078128). -/
 theorem foto_auf_website :
-    pruefe { oeffentlich := true, abgebildeterLebt := true, interessenAbgebildeterVerletzt := true }
+    pruefe { oeffentlich := true, abgebildeterLebt := true, verfahrensverwendung := .nein, interessenAbgebildeterVerletzt := true }
       = .verboten ∧
-    pruefe { oeffentlich := true, abgebildeterLebt := true, interessenAbgebildeterVerletzt := true, zustimmungDeckt := true } = .zugestimmt := by
+    pruefe { oeffentlich := true, abgebildeterLebt := true, verfahrensverwendung := .nein, interessenAbgebildeterVerletzt := true, zustimmungDeckt := true } = .zugestimmt := by
   decide
 
 /-! ## Impressum und Gegendarstellung -/

@@ -11,7 +11,7 @@ Fassung: RIS, Urheberrechtsgesetz (Gesetzesnummer `10001848`), geltende Fassung 
 * **Berichte, Wissenschaft, Unterricht, Zitat:** im gerechtfertigten Umfang, mit Quelle.
 * **Veranstalter:** darf in einen anderen Raum des Hauses übertragen.
 
-* **Geltung:** Heutige Fassung, seit 1. Jänner 2022 (§ 116 Abs 13); ältere Fälle sind nicht geprüft.
+* **Geltung:** Heutige Fassung, seit 1. Jänner 2022 (§ 116 Abs 13); ältere Fälle sind nicht geprüft. Wer überhaupt geschützt ist (§§ 97 bis 99c), ist nicht gerechnet.
 
 Zitate:
 * **§ 71 Abs 1 UrhG:** „Jede natürliche Person darf eine durch Rundfunk gesendete und der Öffentlichkeit zur Verfügung gestellte Darbietung sowie die mit Hilfe eines
@@ -25,6 +25,17 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 `ris.py judikatur "UrhG §71"` (Justiz): ein Treffer, RS0077017 (Fälligkeit eines Pauschalhonorars, hier nicht gerechnet).
+
+## Spannungen
+
+### Privatkopie: „gesendete und … zur Verfügung gestellte“ Darbietung
+**Art:** Materialien
+
+**Wortlaut:** § 71 Abs 1 Satz 1 UrhG: „eine durch Rundfunk gesendete und der Öffentlichkeit zur Verfügung gestellte Darbietung“. Wörtlich genommen müsste beides zutreffen.
+
+**Materialien:** ErläutRV 687 BlgNR XXV. GP, zu § 71 (https://www.parlament.gv.at/dokument/XXV/I/687/fnameorig_423834.html): ‚Abs. 1 … entspricht dem bisherigen § 69 Abs. 2, wird jedoch um die Möglichkeit der privaten Vervielfältigung „öffentlich zur Verfügung gestellter“ Darbietungen … ergänzt‘.
+
+**Modell:** `privateAufnahmeGreift` liest das „und“ als „oder“: Rundfunk und Abruf sind je eine eigene Quelle.
 
 ## Zweifel
 

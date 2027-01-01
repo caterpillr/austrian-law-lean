@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.UrhG.Schutzdauer
 
 /-!
@@ -7,11 +8,13 @@ import AustrianLawLean.UrhG.Schutzdauer
 Fassung: RIS, Urheberrechtsgesetz (Gesetzesnummer `10001848`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 76c (`NOR12040041`), § 76d (`NOR40241419`), § 76e (`NOR12040047`).
 
 * **Schutz:** Wer wesentlich in Beschaffung, Überprüfung oder Darstellung investiert, hat das Recht an wesentlichen Teilen.
-* **Frei:** privat bei nicht elektronisch einzeln zugänglichen Datenbanken, Wissenschaft und Unterricht ohne Erwerbszweck mit Quelle.
+* **Frei:** privat bei nicht elektronisch einzeln zugänglichen Datenbanken, Wissenschaft und Unterricht ohne Erwerbszweck mit Quelle; daneben gelten nach § 76d Abs 5 unter anderem § 41, § 42 Abs 7, §§ 42d, 42g und 42h (Text- und
+  Data-Mining), § 56f und § 57 Abs 3a (hier nicht gerechnet).
 * **Dauer:** 15 Jahre; ein wesentlicher Umbau beginnt neu.
 * **Vertrag:** Er darf harmlose Nutzung unwesentlicher Teile nicht verbieten.
 
-* **Geltung:** Heutige Fassung; § 76d seit 1. Jänner 2022, §§ 76c und 76e seit 1. Jänner 1998. Die Übergangsregel für vor 1998 hergestellte Datenbanken (Frist ab 1. Jänner 1998) ist wegen Ablaufs ohne Bedeutung.
+* **Geltung:** Heutige Fassung; § 76d seit 1. Jänner 2022, §§ 76c und 76e seit 1. Jänner 1998. Datenbanken, deren Herstellung zwischen 1. Jänner 1983 und 31. Dezember 1997 abgeschlossen war, sind mit Frist ab 1. Jänner 1998 geschützt; ältere nicht. Wer überhaupt geschützt ist (§§ 97 bis 99c), ist nicht
+  gerechnet.
 
 Zitate:
 * **§ 76c Abs 1 UrhG:** „Eine Datenbank (§ 40f Abs. 1) genießt den Schutz nach diesem Abschnitt, wenn für die Beschaffung, Überprüfung oder Darstellung ihres Inhalts eine nach Art oder Umfang wesentliche
@@ -52,6 +55,7 @@ namespace AustrianLawLean.UrhG.Datenbank
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.UrhG.Schutzdauer (endeAbSchaffung)
+open AustrianLawLean.Grundlagen (Datum)
 
 /-- § 76c Abs 1: Genießt die Datenbank Schutz? Datenbank (§ 40f Abs 1) mit nach Art oder Umfang wesentlicher Investition in Beschaffung, Überprüfung oder Darstellung; das Erzeugen der Daten zählt nicht (RS0122224).
     * @key 10001848/p76c/abs1 -/
@@ -72,16 +76,20 @@ inductive Handlung where
   | verleihen
   deriving DecidableEq, Repr
 
-/-- § 76d Abs 1 und 2: Ist die Handlung dem Hersteller vorbehalten? Für die ganze Datenbank oder einen wesentlichen Teil; wiederholt und systematisch auch mit unwesentlichen Teilen, wenn es der normalen
-    Verwertung entgegensteht oder unzumutbar beeinträchtigt (nur die Handlungen des Satzes 2, nicht das Zurverfügungstellen). Verleihen ist nicht vorbehalten (Abs 2).
+/-- § 76d Abs 1, 2 und 5: Ist die Handlung dem Hersteller vorbehalten? `schutzLaeuft`: die Datenbank ist noch geschützt (`datenbankEnde`). Für die ganze Datenbank oder einen wesentlichen Teil; wiederholt und systematisch auch
+    mit unwesentlichen Teilen, wenn es der normalen Verwertung entgegensteht oder unzumutbar beeinträchtigt (Satz 2 nennt das Zurverfügungstellen nicht: dort ist ohne wesentlichen Teil `nein`, wenn auch die Wiederholung nicht
+    in Betracht kommt, sonst `offen`). Verleihen ist nicht vorbehalten (Abs 2), das Verbreiten nicht mehr bei erschöpften Stücken (`erschoepft`, Abs 5 mit § 16 Abs 3). `ja` heißt: vorbehalten, soweit keine freie Nutzung
+    greift (`wesentlicherTeilFrei`).
     * @key 10001848/p76d/abs1/satz1
     * @key 10001848/p76d/abs1/satz2
     * @key 10001848/p76d/abs2 -/
-def herstellerVorbehalt (h : Handlung) (wesentlich wiederholtUndSystematisch stoertNormaleVerwertungOderUnzumutbar : Wertung) : Wertung :=
-  match h with
-  | .verleihen => nein
-  | .zurVerfuegungStellen => match wesentlich with | .nein => Wertung.offen | w => w
-  | _ => oder wesentlich (und wiederholtUndSystematisch stoertNormaleVerwertungOderUnzumutbar)
+def herstellerVorbehalt (h : Handlung) (wesentlich wiederholtUndSystematisch stoertNormaleVerwertungOderUnzumutbar erschoepft schutzLaeuft : Wertung) : Wertung :=
+  let wiederholt := und wiederholtUndSystematisch stoertNormaleVerwertungOderUnzumutbar
+  und schutzLaeuft (match h with
+    | .verleihen => nein
+    | .zurVerfuegungStellen => oder wesentlich (match wiederholt with | .nein => nein | _ => Wertung.offen)
+    | .verbreiten => und erschoepft.nicht (oder wesentlich wiederholt)
+    | _ => oder wesentlich wiederholt)
 
 /-- Zweck der Vervielfältigung eines wesentlichen Teils. -/
 inductive Zweck where
@@ -101,31 +109,43 @@ def wesentlicherTeilFrei (z : Zweck) (veroeffentlicht einzelnElektronischZugaeng
     | .wissenschaftOderUnterricht => und (und umfangGerechtfertigt ohneErwerbszweck) quelleAngegeben
     | .anderes => nein)
 
-/-- § 76d Abs 4: letztes Jahr des Schutzes: 15 Jahre nach Abschluss der Herstellung oder, wenn vorher veröffentlicht, nach der Veröffentlichung.
+/-- § 76d Abs 4 mit der Übergangsregel: letztes Jahr des Schutzes: 15 Jahre nach Abschluss der Herstellung oder, wenn vorher veröffentlicht, nach der Veröffentlichung. Bei Herstellung 1983 bis 1997 zählt die Frist ab 1. Jänner
+    1998. `none`: vor 1983 hergestellt (kein Schutz) oder Veröffentlichung vor der Herstellung.
     * @key 10001848/p76d/abs4/satz1 -/
-def datenbankEnde (herstellung : Nat) (veroeffentlicht : Option Nat) : Nat := endeAbSchaffung 15 herstellung veroeffentlicht
+def datenbankEnde (herstellung : Nat) (veroeffentlicht : Option Nat) : Option Nat :=
+  if herstellung < 1983 || (match veroeffentlicht with | some v => decide (v < herstellung) | none => false) then none
+  else if herstellung ≤ 1997 then some (endeAbSchaffung 15 1997 (veroeffentlicht.filter (1997 < ·)))
+  else some (endeAbSchaffung 15 herstellung veroeffentlicht)
 
-/-- § 76e: Ist die Klausel, unwesentliche Teile nicht zu nutzen, insoweit unwirksam? Wenn der Nutzer rechtmäßig, die Datenbank veröffentlicht ist und die Handlung weder stört noch unzumutbar beeinträchtigt.
-    `nein` heißt nur: § 76e macht sie nicht unwirksam.
+/-- § 76e: Ist die Klausel, unwesentliche Teile nicht zu nutzen, insoweit unwirksam? Vertrag ab 1. Jänner 1998, geschützte und veröffentlichte Datenbank, rechtmäßiger Benutzer, und die Handlung stört weder noch beeinträchtigt sie
+    unzumutbar. `nein` heißt nur: § 76e macht sie nicht unwirksam.
     * @key 10001848/p76e/t1 -/
-def klauselUnwirksam (rechtmaessigerNutzer veroeffentlicht unwesentlicheTeile stoertNormaleVerwertung beeintraechtigtUnzumutbar : Wertung) : Wertung :=
-  und (und (und rechtmaessigerNutzer veroeffentlicht) unwesentlicheTeile) (oder stoertNormaleVerwertung beeintraechtigtUnzumutbar).nicht
+def klauselUnwirksam (vertragstag : Datum) (geschuetzt rechtmaessigerNutzer veroeffentlicht unwesentlicheTeile stoertNormaleVerwertung beeintraechtigtUnzumutbar : Wertung) : Wertung :=
+  if vertragstag.lt ⟨1998, 1, 1⟩ then nein
+  else und (und (und (und geschuetzt rechtmaessigerNutzer) veroeffentlicht) unwesentlicheTeile) (oder stoertNormaleVerwertung beeintraechtigtUnzumutbar).nicht
 
 /-- **Investition und Umbau:** Nur das Sammeln zählt; eine wesentlich umgebaute Datenbank ist neu. -/
 theorem datenbank_schutz :
     datenbankGeschuetzt ja ja = ja ∧ datenbankGeschuetzt ja nein = nein ∧ datenbankGeschuetzt nein ja = nein ∧
     alsNeueDatenbank ja ja = ja ∧ alsNeueDatenbank ja nein = nein ∧ alsNeueDatenbank nein ja = nein ∧
-    datenbankEnde 2000 none = 2015 ∧ datenbankEnde 2000 (some 2010) = 2025 ∧ datenbankEnde 2000 (some 2016) = 2015 := by decide
+    datenbankEnde 2000 none = some 2015 ∧ datenbankEnde 2000 (some 2010) = some 2025 ∧ datenbankEnde 2000 (some 2016) = some 2015 ∧ datenbankEnde 1990 none = some 2012 ∧ datenbankEnde 1990 (some 1995) = some 2012 ∧
+    datenbankEnde 1990 (some 2005) = some 2020 ∧ datenbankEnde 1983 none = some 2012 ∧ datenbankEnde 1982 none = none ∧ datenbankEnde 1997 none = some 2012 ∧ datenbankEnde 1998 none = some 2013 ∧
+    datenbankEnde 2000 (some 1999) = none ∧
+    datenbankEnde 2000 (some 2000) = some 2015 ∧ datenbankEnde 1990 (some 1998) = some 2013 := by decide
 
 /-- **Nutzung:** Der private Ausdruck aus einer Online-Datenbank ist nicht frei; die Klausel über harmlose Einzelabfragen ist unwirksam. -/
 theorem datenbank_nutzung :
-    herstellerVorbehalt .vervielfaeltigen ja nein nein = ja ∧ herstellerVorbehalt .vervielfaeltigen nein ja ja = ja ∧ herstellerVorbehalt .vervielfaeltigen nein ja nein = nein ∧
-    herstellerVorbehalt .verleihen ja ja ja = nein ∧ herstellerVorbehalt .zurVerfuegungStellen ja nein nein = ja ∧ herstellerVorbehalt .zurVerfuegungStellen nein ja ja = Wertung.offen ∧
-    herstellerVorbehalt .senden nein nein ja = nein ∧
+    herstellerVorbehalt .vervielfaeltigen ja nein nein nein ja = ja ∧ herstellerVorbehalt .vervielfaeltigen nein ja ja nein ja = ja ∧ herstellerVorbehalt .vervielfaeltigen nein ja nein nein ja = nein ∧
+    herstellerVorbehalt .verleihen ja ja ja nein ja = nein ∧ herstellerVorbehalt .zurVerfuegungStellen ja nein nein nein ja = ja ∧ herstellerVorbehalt .zurVerfuegungStellen nein ja ja nein ja = Wertung.offen ∧
+    herstellerVorbehalt .zurVerfuegungStellen nein nein ja nein ja = nein ∧ herstellerVorbehalt .senden nein nein ja nein ja = nein ∧
+    herstellerVorbehalt .verbreiten ja nein nein ja ja = nein ∧ herstellerVorbehalt .verbreiten ja nein nein nein ja = ja ∧ herstellerVorbehalt .verbreiten ja nein nein Wertung.offen ja = Wertung.offen ∧
+    herstellerVorbehalt .vervielfaeltigen ja nein nein ja ja = ja ∧ herstellerVorbehalt .vervielfaeltigen ja nein nein nein nein = nein ∧ herstellerVorbehalt .vervielfaeltigen ja nein nein nein Wertung.offen = Wertung.offen ∧
     wesentlicherTeilFrei .privat ja ja nein nein nein = nein ∧ wesentlicherTeilFrei .privat ja nein nein nein nein = ja ∧ wesentlicherTeilFrei .privat nein nein nein nein nein = nein ∧
     wesentlicherTeilFrei .wissenschaftOderUnterricht ja ja ja ja ja = ja ∧ wesentlicherTeilFrei .wissenschaftOderUnterricht ja ja ja ja nein = nein ∧ wesentlicherTeilFrei .wissenschaftOderUnterricht ja ja nein ja ja = nein ∧
     wesentlicherTeilFrei .anderes ja nein ja ja ja = nein ∧
-    klauselUnwirksam ja ja ja nein nein = ja ∧ klauselUnwirksam ja ja ja ja nein = nein ∧ klauselUnwirksam ja ja ja nein ja = nein ∧ klauselUnwirksam nein ja ja nein nein = nein ∧
-    klauselUnwirksam ja nein ja nein nein = nein ∧ klauselUnwirksam ja ja nein nein nein = nein := by decide
+    klauselUnwirksam ⟨2027, 1, 1⟩ ja ja ja ja nein nein = ja ∧ klauselUnwirksam ⟨2027, 1, 1⟩ ja ja ja ja ja nein = nein ∧ klauselUnwirksam ⟨2027, 1, 1⟩ ja ja ja ja nein ja = nein ∧
+    klauselUnwirksam ⟨2027, 1, 1⟩ ja nein ja ja nein nein = nein ∧ klauselUnwirksam ⟨2027, 1, 1⟩ ja ja nein ja nein nein = nein ∧ klauselUnwirksam ⟨2027, 1, 1⟩ ja ja ja nein nein nein = nein ∧
+    klauselUnwirksam ⟨2027, 1, 1⟩ nein ja ja ja nein nein = nein ∧ klauselUnwirksam ⟨2027, 1, 1⟩ Wertung.offen ja ja ja nein nein = Wertung.offen ∧
+    klauselUnwirksam ⟨1998, 1, 1⟩ ja ja ja ja nein nein = ja ∧ klauselUnwirksam ⟨1997, 12, 31⟩ ja ja ja ja nein nein = nein := by decide
 
 end AustrianLawLean.UrhG.Datenbank

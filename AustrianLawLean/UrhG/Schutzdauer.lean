@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, Urheberrechtsgesetz (Gesetzesnummer `10001848`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 60 (`NOR40173325`), § 61
 (`NOR40173326`), § 62 (`NOR12038413`), § 63 (`NOR12038414`), § 64 (`NOR12024470`), § 65 (`NOR12024471`), § 74 (`NOR40241416`), § 76b (`NOR12038423`).
 
-Ergänzend gelesen: § 116 Abs 1, 2, 5, 9 und 10. Nach § 116 Abs 2 gilt § 60 Abs 2 (Werkverbindung, Fassung BGBl. I Nr. 150/2013), wenn zumindest eines der verbundenen Werke am
+Ergänzend gelesen: Art VIII Abs 2 UrhG-Novelle 1996 (BGBl Nr 151) und § 74 Abs 6 in der Fassung der Novelle 1972 (dreißig Jahre); § 116 Abs 1, 2, 5, 9 und 10. Nach § 116 Abs 2 gilt § 60 Abs 2 (Werkverbindung, Fassung BGBl. I Nr. 150/2013), wenn zumindest eines der verbundenen Werke am
 1. November 2013 in zumindest einem EWR-Mitgliedstaat noch geschützt war.
 
 Zitate:
@@ -91,19 +91,21 @@ errechneten Fristende ist.
 
 ## Nicht modelliert
 
-* Werke aus der Zeit vor den Fristverlängerungen (Übergangsrecht 1953, 1972, 1996) außer beim Filmwerk und bei der Werkverbindung; verwandte Schutzrechte außer
+* Werke aus der Zeit vor den Fristverlängerungen (Übergangsrecht 1953, 1972, 1996) außer beim Filmwerk, beim Lichtbild (Novelle 1996) und bei der Werkverbindung; verwandte Schutzrechte außer
   § 74 Abs 6 und § 76b stehen in eigenen Modulen.
 * Wann ein Pseudonym keinen Zweifel an der Identität lässt (§ 61 Abs 2, Parameter
   `pseudonymLaesstKeinenZweifel`), Berechtigung zur Offenbarung (§ 61 Abs 3).
 * Tagesgenaue Fristen: Schutzfristen enden nach dem Gesetz zum Jahresende; Tag und Monat kennt das
   Modell nicht.
 
+* **Wer geschützt ist** (Staatsangehörigkeit, Erscheinungsort; §§ 97 bis 99c) ist nicht gerechnet; die Fristen gelten nur, soweit Schutz besteht.
+
 Mutation: die drei überlebenden Mutanten vertauschen die Summanden in `letztesJahr` und sind gleichwertig.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 60 bis 65, 74 Abs 6, 76b UrhG, OGH RS0105338, RS0117413 | `lied_gemeinsam`, `film_ende`, `nachgelassene_werke`, `geschuetzt_gdw`, `miturheber_dazu_nie_kuerzer`, `veroeffentlichung_nie_kuerzer`, `spaete_veroeffentlichung_wirkungslos`, `offenbarung_nie_kuerzer_als_ab_schaffung`, `lichtbild_kuerzer_als_werk`, `werk_urheber_gestorben_1950`
+-- Modultabelle: §§ 60 bis 65, 74 Abs 6, 76b UrhG, OGH RS0105338, RS0117413 | `lied_gemeinsam`, `film_ende`, `nachgelassene_werke`, `geschuetzt_gdw`, `miturheber_dazu_nie_kuerzer`, `veroeffentlichung_nie_kuerzer`, `spaete_veroeffentlichung_wirkungslos`, `offenbarung_nie_kuerzer_als_ab_schaffung`, `lichtbild_kuerzer_als_werk`, `werk_urheber_gestorben_1950`, `lichtbild_uebergang`
 
 namespace AustrianLawLean.UrhG.Schutzdauer
 
@@ -180,6 +182,8 @@ structure AnonymesWerk where
   pseudonymLaesstKeinenZweifel : Bool := false
   /-- Todesjahr des Urhebers, wenn bekannt (sonst ist § 60 nicht berechenbar). -/
   todesjahr : Option Nat := none
+  /-- § 116 Abs 10 Satz 3: Der Urheber wurde vor dem 1. Oktober 2015 nach dem früheren § 61c (Urheberregister) im Amtsblatt zur Wiener Zeitung bekanntgemacht. -/
+  imRegisterBekanntgemacht : Bool := false
   deriving DecidableEq, Repr
 
 /-- Ergebnis der Fristberechnung. „Unbekannt“ ist nicht „abgelaufen“. -/
@@ -192,13 +196,13 @@ inductive Fristende where
 
 /-- § 61 UrhG: Fristende eines anonymen oder pseudonymen Werkes. Wird die Identität innerhalb der
     Frist des Abs 1 offenbart oder lässt das Pseudonym keinen Zweifel, gilt § 60 (siebzig Jahre nach
-    dem Tod). Wer offenbaren darf (Abs 3), rechnet `offenbarungsBerechtigt`.
+    dem Tod). Ebenso, wenn der Urheber vor dem 1. Oktober 2015 im Register bekanntgemacht war (§ 116 Abs 10 Satz 3). Wer offenbaren darf (Abs 3), rechnet `offenbarungsBerechtigt`.
     * @key 10001848/p61/abs1/satz1
     * @key 10001848/p61/abs1/satz2
     * @key 10001848/p61/abs2 -/
 def fristende61 (w : AnonymesWerk) : Fristende :=
   let abs1 := endeAbSchaffung dauerWerk w.schaffung w.veroeffentlicht
-  let identitaet := w.pseudonymLaesstKeinenZweifel ||
+  let identitaet := w.imRegisterBekanntgemacht || w.pseudonymLaesstKeinenZweifel ||
     (match w.offenbart with
      | some o => decide (o ≤ abs1)
      | none => false)
@@ -213,11 +217,11 @@ def fristende61 (w : AnonymesWerk) : Fristende :=
     (Schaffung + 70). -/
 theorem offenbarung_nie_kuerzer_als_ab_schaffung (w : AnonymesWerk) (t o : Nat)
     (hw : w.todesjahr = some t) (ho : w.offenbart = some o) (ht : w.schaffung ≤ t)
-    (hv : w.veroeffentlicht = none) (hp : w.pseudonymLaesstKeinenZweifel = false)
+    (hv : w.veroeffentlicht = none) (hp : w.pseudonymLaesstKeinenZweifel = false) (hr : w.imRegisterBekanntgemacht = false)
     (hin : o ≤ w.schaffung + dauerWerk) :
     ∃ j, fristende61 w = .jahr j ∧ w.schaffung + dauerWerk ≤ j := by
   refine ⟨endeNachTod t, ?_, ?_⟩
-  · simp [fristende61, hw, ho, hv, hp, endeAbSchaffung, letztesJahr, hin]
+  · simp [fristende61, hw, ho, hv, hp, hr, endeAbSchaffung, letztesJahr, hin]
   · simp only [endeNachTod, letztesJahr]; omega
 
 /-- Ohne Veröffentlichung, ohne Offenbarung: siebzig Jahre nach Schaffung. -/
@@ -239,11 +243,46 @@ example :
 /-- Offenbarung, aber das Todesjahr ist nicht bekannt: das Modell weiß es nicht. -/
 example : fristende61 { schaffung := 1990, offenbart := some 2010 } = .todesjahrFehlt := by decide
 
-/-- § 74 Abs 6 UrhG: Fristende eines Lichtbildes (fünfzig Jahre).
+/-- Altes Register (§ 116 Abs 10 Satz 3): Die Bekanntmachung allein führt zu § 60. -/
+example : fristende61 { schaffung := 1990, imRegisterBekanntgemacht := true, todesjahr := some 2005 } = .jahr 2075 := by decide
+
+/-- § 74 Abs 6 UrhG in der heutigen Fassung: Fristende eines Lichtbildes (fünfzig Jahre). Für vor dem 1. April 1996 aufgenommene Bilder ist das nur der späteste Wert;
+    die Übergangsregel rechnet `lichtbildEndeMitUebergang`.
     * @key 10001848/p74/abs6/satz1
     * @key 10001848/p74/abs6/satz2 -/
 def endeLichtbild (aufnahme : Nat) (veroeffentlicht : Option Nat) : Nat :=
   endeAbSchaffung dauerLichtbild aufnahme veroeffentlicht
+
+/-- Frühestes und spätestes letztes Schutzjahr, wenn zwei Lesarten oder eine unbekannte Vorfrage verschiedene Enden ergeben. -/
+structure Spanne where
+  fruehestens : Nat
+  spaetestens : Nat
+  deriving DecidableEq, Repr
+
+open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung in
+/-- Läuft ein Schutz mit diesem Ende im Jahr `jahr` noch? Bis zum frühesten Ende ja, nach dem spätesten nein, dazwischen offen. -/
+def Spanne.laeuft (s : Spanne) (jahr : Nat) : Wertung := if jahr ≤ s.fruehestens then ja else if jahr ≤ s.spaetestens then Wertung.offen else nein
+
+open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung in
+/-- § 74 Abs 6 mit Art VIII Abs 2 UrhG-Novelle 1996 (BGBl Nr 151): Vor der Novelle dauerte der Schutz dreißig Jahre (§ 74 Abs 6 in der Fassung der Novelle 1972). Die Verlängerung auf fünfzig Jahre
+    gilt für vor dem 1. April 1996 aufgenommene Bilder nur, wenn die alte Frist am 1. Juli 1995 noch lief oder das Bild an diesem Tag in einem EWR-Staat geschützt war (`imEwrGeschuetzt1995`).
+    Noch ältere, kürzere Fristen sind nicht gerechnet; für Aufnahmen vor 1973 ist das Ergebnis daher ein spätester Wert. -/
+def lichtbildEndeMitUebergang (aufnahme : Nat) (veroeffentlicht : Option Nat) (imEwrGeschuetzt1995 : Wertung) : Spanne :=
+  let neu := endeLichtbild aufnahme veroeffentlicht
+  let alt := endeAbSchaffung 30 aufnahme veroeffentlicht
+  if 1995 ≤ alt then ⟨neu, neu⟩
+  else match imEwrGeschuetzt1995 with
+    | .ja => ⟨neu, neu⟩
+    | .nein => ⟨alt, alt⟩
+    | .offen => ⟨alt, neu⟩
+
+open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung in
+/-- **Foto von 1960:** Die alte Frist endete 1990; nur mit EWR-Schutz am 1. Juli 1995 läuft es bis 2010. Eine Aufnahme von 1965 war am 1. Juli 1995 noch geschützt. -/
+theorem lichtbild_uebergang :
+    lichtbildEndeMitUebergang 1960 none nein = ⟨1990, 1990⟩ ∧ lichtbildEndeMitUebergang 1960 none ja = ⟨2010, 2010⟩ ∧ lichtbildEndeMitUebergang 1960 none Wertung.offen = ⟨1990, 2010⟩ ∧
+    lichtbildEndeMitUebergang 1964 none nein = ⟨1994, 1994⟩ ∧ lichtbildEndeMitUebergang 1965 none nein = ⟨2015, 2015⟩ ∧ lichtbildEndeMitUebergang 1960 (some 1985) nein = ⟨2035, 2035⟩ ∧
+    lichtbildEndeMitUebergang 1960 (some 1995) nein = ⟨1990, 1990⟩ ∧ (⟨1990, 2010⟩ : Spanne).laeuft 1990 = ja ∧ (⟨1990, 2010⟩ : Spanne).laeuft 1991 = Wertung.offen ∧
+    (⟨1990, 2010⟩ : Spanne).laeuft 2010 = Wertung.offen ∧ (⟨1990, 2010⟩ : Spanne).laeuft 2011 = nein := by decide
 
 /-- Das Lichtbild einer Aufnahme von 1970 ohne Veröffentlichung ist bis Ende 2020 geschützt, im
     Jahr 2021 nicht mehr. -/
@@ -307,7 +346,8 @@ theorem lied_gemeinsam :
     werkverbindungEnde [1970] [1990] Wertung.offen ja = .offen := by decide
 
 /-- § 62 UrhG: Das Filmwerk endet siebzig Jahre nach dem Tod des letzten von Hauptregie, Drehbuch, Dialogen und eigens geschaffener Filmmusik. Bei Filmen
-    vor dem 1. April 1996 gilt das nur, wenn sie am 1. Juli 1995 noch geschützt waren (RS0117413); sonst bleibt es offen. `none` heißt: keine dieser Personen genannt.
+    vor dem 1. April 1996 gilt das nur, wenn sie am 1. Juli 1995 noch geschützt waren (RS0117413); sonst bleibt es offen. `none` heißt: keine dieser Personen genannt oder, bei einem Film vor dem
+    1. April 1996, die Vorfrage nicht bejaht.
     * @key 10001848/p62/t1 -/
 def filmwerkEnde (todesjahre : List Nat) (entstandenVorApril1996 : Bool) (amJuli1995Geschuetzt : Wertung) : Option Nat :=
   if todesjahre.isEmpty then none

@@ -8,7 +8,7 @@ Fassung: RIS, Urheberrechtsgesetz (Gesetzesnummer `10001848`), geltende Fassung 
 * **Nachrichten (§ 79):** Einfache Berichte aus entgeltlichen Zeitungskorrespondenzen dürfen Zeitungen erst zwölf Stunden nach der ersten erlaubten Veröffentlichung wiedergeben.
 * **Titel (§ 80):** Titel, sonstige Bezeichnung oder Ausstattung eines Werkes dürfen im geschäftlichen Verkehr nicht für ein anderes Werk verwechslungsfähig verwendet werden.
 
-* **Geltung:** Heutige Fassung (§ 79 seit 1. Juli 1982); ältere Fälle sind nicht geprüft.
+* **Geltung:** Heutige Fassung (§ 79 seit 1. Juli 1982); ältere Fälle sind nicht geprüft. Wer überhaupt geschützt ist (§§ 97 bis 99c), ist nicht gerechnet.
 
 Zitate:
 * **§ 79 Abs 1 UrhG:** „Presseberichte der im § 44 Abs. 3 bezeichneten Art, die in Zeitungskorrespondenzen oder anderen der entgeltlichen Vermittlung von Nachrichten an Zeitungen oder
@@ -36,8 +36,9 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ### Unterscheidungskraft des Titels
 **Art:** Einschränkung
 **Wortlaut:** Das Verbot nennt Titel und Bezeichnung ohne weitere Voraussetzung.
-**Rechtsprechung:** RS0077217 verlangt Unterscheidungskraft; gattungsmäßige Bezeichnungen sind nicht geschützt.
-**Modell:** `titelVerboten` rechnet die Unterscheidungskraft als Eingabe; ohne sie greift das Verbot nicht. Für die Ausstattung ist sie nicht verlangt, weil kein Rechtssatz dazu gelesen ist.
+**Rechtsprechung:** RS0077217 verlangt Unterscheidungskraft; gattungsmäßige Bezeichnungen sind nicht geschützt. Fehlt sie von Haus aus, kann sie durch Verkehrsgeltung ersetzt werden (RS0077066, „Fernsehwoche“; 4 Ob 1031/95 zu
+beschreibenden Zeichen, dort zu § 9 Abs 1 UWG ausgesprochen).
+**Modell:** `titelVerboten` rechnet Unterscheidungskraft oder Verkehrsgeltung als Eingaben; ohne beides greift das Verbot nicht. Für die Ausstattung ist sie nicht verlangt, weil kein Rechtssatz dazu gelesen ist.
 
 ## Befunde
 
@@ -75,17 +76,18 @@ inductive Gegenstand where
   | aeussereAusstattung
   deriving DecidableEq, Repr
 
-/-- § 80 Abs 1 und 2: Ist die Verwendung für ein anderes Werk verboten? Im geschäftlichen Verkehr, für ein anderes Werk, verwechslungsfähig; beim Titel zusätzlich Unterscheidungskraft (Rechtsprechung).
+/-- § 80 Abs 1 und 2: Ist die Verwendung für ein anderes Werk verboten? Im geschäftlichen Verkehr, für ein anderes Werk, verwechslungsfähig; beim Titel zusätzlich Unterscheidungskraft oder ersatzweise Verkehrsgeltung (Rechtsprechung).
     Auf den Urheberrechtsschutz des Werkes kommt es nicht an (Abs 2), deshalb ist er keine Eingabe.
     * @key 10001848/p80/abs1
     * @key 10001848/p80/abs2 -/
-def titelVerboten (g : Gegenstand) (imGeschaeftlichenVerkehr fuerAnderesWerk verwechslungsfaehig unterscheidungskraeftig : Wertung) : Wertung :=
-  und (und imGeschaeftlichenVerkehr fuerAnderesWerk) (und verwechslungsfaehig (match g with | .titelOderBezeichnung => unterscheidungskraeftig | .aeussereAusstattung => ja))
+def titelVerboten (g : Gegenstand) (imGeschaeftlichenVerkehr fuerAnderesWerk verwechslungsfaehig unterscheidungskraeftig verkehrsgeltung : Wertung) : Wertung :=
+  und (und imGeschaeftlichenVerkehr fuerAnderesWerk) (und verwechslungsfaehig (match g with | .titelOderBezeichnung => oder unterscheidungskraeftig verkehrsgeltung | .aeussereAusstattung => ja))
 
 /-- **Titel:** Verwechslungsfähig und unterscheidungskräftig im Geschäftsverkehr: verboten; eine Gattungsbezeichnung ist als Titel nicht geschützt. -/
 theorem titelschutz_faelle :
-    titelVerboten .titelOderBezeichnung ja ja ja ja = ja ∧ titelVerboten .titelOderBezeichnung ja ja ja nein = nein ∧ titelVerboten .aeussereAusstattung ja ja ja nein = ja ∧
-    titelVerboten .titelOderBezeichnung nein ja ja ja = nein ∧ titelVerboten .titelOderBezeichnung ja nein ja ja = nein ∧ titelVerboten .titelOderBezeichnung ja ja nein ja = nein ∧
-    titelVerboten .titelOderBezeichnung ja ja Wertung.offen ja = Wertung.offen := by decide
+    titelVerboten .titelOderBezeichnung ja ja ja ja nein = ja ∧ titelVerboten .titelOderBezeichnung ja ja ja nein nein = nein ∧ titelVerboten .titelOderBezeichnung ja ja ja nein ja = ja ∧
+    titelVerboten .titelOderBezeichnung ja ja ja nein Wertung.offen = Wertung.offen ∧ titelVerboten .aeussereAusstattung ja ja ja nein nein = ja ∧
+    titelVerboten .titelOderBezeichnung nein ja ja ja ja = nein ∧ titelVerboten .titelOderBezeichnung ja nein ja ja ja = nein ∧ titelVerboten .titelOderBezeichnung ja ja nein ja ja = nein ∧
+    titelVerboten .titelOderBezeichnung ja ja Wertung.offen ja ja = Wertung.offen := by decide
 
 end AustrianLawLean.UrhG.NachrichtenUndTitel

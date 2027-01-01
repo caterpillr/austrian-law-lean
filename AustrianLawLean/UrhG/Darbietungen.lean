@@ -9,7 +9,7 @@ import AustrianLawLean.UrhG.Vervielfaeltigung
 Fassung: RIS, Urheberrechtsgesetz (Gesetzesnummer `10001848`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 66 (`NOR40173327`), § 67 (`NOR40173328`),
 § 68 (`NOR40241413`), § 69 (`NOR40241414`), § 70 (`NOR40173331`).
 
-Ergänzend gelesen: § 116 Abs 5 und Abs 9, § 67 in der Fassung vom 1. Jänner 2013 (`NOR12038416`, historisch) und § 31.
+Ergänzend gelesen: § 116 Abs 5, Abs 9 und Abs 16, § 16 Abs 3, Art IV Abs 2 UrhG-Novelle 2005 (BGBl I Nr 22/2006, Übergang zu § 69 Abs 1), § 67 in der Fassung vom 1. Jänner 2013 (`NOR12038416`, historisch) und § 31.
 
 * **Ausübende (§ 66):** Wer ein Werk vorträgt, aufführt oder künstlerisch mitwirkt, auch wenn das Werk selbst nicht geschützt ist.
 * **Geistige Interessen (§ 67):** Nennung, Schutz vor rufschädigender Wiedergabe; enden nicht vor dem Tod.
@@ -18,7 +18,8 @@ Ergänzend gelesen: § 116 Abs 5 und Abs 9, § 67 in der Fassung vom 1. Jänner 
 * **Ensembles (§ 70):** Ein gemeinsamer Vertreter.
 
 * **Geltung:** Heutige Fassung; §§ 68 und 69 in dieser Fassung seit 1. Jänner 2022, §§ 66, 67 und 70 seit 1. Oktober 2015. Die Fristen werden ab dem Jahr der Darbietung mit den
-  Übergangsregeln des § 116 Abs 5 gerechnet; ältere Fassungen sind sonst nicht geprüft.
+  Übergangsregeln des § 116 Abs 5 gerechnet; ältere Fassungen sind sonst nicht geprüft. Wer überhaupt geschützt ist (Staatsangehörigkeit, Ort der Darbietung; §§ 97 bis 99c), ist nicht gerechnet; freie
+  Nutzungen stehen in `UrhG.DarbietungenFrei`.
 
 Zitate:
 * **§ 66 UrhG:** „Ausübender Künstler im Sinn dieses Bundesgesetzes ist, wer ein Werk vorträgt, aufführt, auf eine andere Weise darbietet oder an einer solchen
@@ -39,7 +40,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfragen `ris.py judikatur "UrhG §66"` bis `§72` (Justiz, je erste zehn Treffer; alle Treffer gezeigt): §§ 68 und 72 ohne Treffer. Gelesen nur als Rechtssatz:
+Abfragen `ris.py judikatur "UrhG §66"` bis `§72` (Justiz, je erste zehn Treffer; alle Treffer gezeigt): §§ 68 und 72 ohne Rechtssatztreffer (zu § 72 findet die Volltextsuche 4 Ob 141/21w, siehe `UrhG.VeranstalterUndSendung`). Gelesen nur als Rechtssatz:
 * **RS0125546:** »Das Kündigungsrecht des Urhebers oder Leistungsschutzberechtigten nach § 31 Abs 2 UrhG (gegebenenfalls iVm § 67 Abs 2 UrhG) kann nicht dadurch
   umgangen werden, dass dem Werknutzungsberechtigten für den Fall der Kündigung eine Option zur Verlängerung des Vertrags eingeräumt wird.« Die Verweisung betrifft
   die frühere Nummerierung; heute steht die Regel in § 68 Abs 4.
@@ -52,13 +53,16 @@ Abfragen `ris.py judikatur "UrhG §66"` bis `§72` (Justiz, je erste zehn Treffe
   bisheriges Recht ist § 67 Abs 1 in der Fassung 2013 gerechnet: „Die Verwertungsrechte … erlöschen fünfzig Jahre nach dem Vortrag oder der Aufführung, wenn aber vor dem Ablauf dieser Frist ein Bild- oder Schallträger … veröffentlicht wird, fünfzig Jahre nach der Veröffentlichung.“ Als Veröffentlichung zählt hier das Erscheinen oder die öffentliche Wiedergabe.
 * **§ 31 Abs 2 bei Darbietungen (§ 68 Abs 4):** An die Stelle der „Frist von fünf Jahren“ tritt ein Jahr; gerechnet ist die Wartezeit seit Vertragsabschluss. Ob auch die Schwelle „fünf Jahre übersteigend“
   für die Bindung sinkt, ist eine offene Wortlautfrage und nicht gerechnet.
+* **„Vor dem Ablauf derselben Frist“ (§ 68 Abs 3 Satz 2):** Gelesen als fünfzig Jahre ab Darbietung. Die andere Lesart (die nach Satz 1 schon verlängerte Frist) ergäbe mehr, wenn ein Film 2015 eine Darbietung von 1970
+  zeigt (Ende 2065) und erst 2040 ein Schallträger erscheint: Dann liefe der Schutz bis 2110.
 * **Erscheinen vor Darbietung:** Ein Ereignisjahr vor dem Jahr der Darbietung ist unmöglich und ergibt keine Frist.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10001848/p68/abs4: Verweisliste; daraus gerechnet sind § 31 Abs 2 (`wartezeitNach31Abgelaufen`), §§ 24c und 31a (`regeln24cUnd31aAnwendbar`) und die Erschöpfung nach § 16 Abs 3 (`kuenstlerVorbehalt`).
 * @nicht-modelliert 10001848/p68/abs3/satz3: Berechnung nach § 64 ist in der Fristfunktion enthalten (Jahresende).
 
-Mutation: die drei überlebenden Mutanten vertauschen die Summanden in `letztesJahr` und sind gleichwertig.
+Mutation: die überlebenden Mutanten vertauschen die Argumente von `letztesJahr` und sind gleichwertig.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -100,11 +104,11 @@ def nennung (r : Rolle) : Nennung :=
   | .einzeln => .eigenerNameNachWahl
   | .ensemblemitglied => .nameDesEnsembles
 
-/-- § 67 Abs 2: Ist diese Nutzung der Darbietung verboten? Zugänglichmachen oder Vervielfältigung zur Verbreitung, geändert oder so mangelhaft, dass der künstlerische Ruf leiden kann.
-    `nein` heißt nur: § 67 Abs 2 verbietet es nicht.
+/-- § 67 Abs 2: Ist diese Nutzung der Darbietung verboten? Die Rechte bestehen noch (`persoenlichkeitsrechtBesteht`), Zugänglichmachen oder Vervielfältigung zur Verbreitung, geändert oder so mangelhaft, dass der
+    künstlerische Ruf leiden kann. `nein` heißt nur: § 67 Abs 2 verbietet es nicht.
     * @key 10001848/p67/abs2 -/
-def rufschadenVerboten (zugaenglichmachenOderVerbreitungskopie geaendertOderMangelhaft rufgefaehrdend : Wertung) : Wertung :=
-  allesErfuellt [zugaenglichmachenOderVerbreitungskopie, geaendertOderMangelhaft, rufgefaehrdend]
+def rufschadenVerboten (rechtBesteht zugaenglichmachenOderVerbreitungskopie geaendertOderMangelhaft rufgefaehrdend : Wertung) : Wertung :=
+  allesErfuellt [rechtBesteht, zugaenglichmachenOderVerbreitungskopie, geaendertOderMangelhaft, rufgefaehrdend]
 
 /-- § 67 Abs 3: Bestehen die Rechte aus Abs 1 und 2 im Jahr `jahr` noch? Bis zum Tod jedenfalls; danach bis zum Erlöschen der Verwertungsrechte (`verwertungsEnde`, letztes Jahr).
     Bei mehreren zählt der Tod des zuletzt Verstorbenen: `mindestensEinerLebt`.
@@ -118,17 +122,25 @@ def persoenlichkeitsrechtBesteht (mindestensEinerLebt : Bool) (jahr verwertungsE
 theorem geistige_interessen :
     persoenlichkeitsrechtBesteht true 2100 2040 = true ∧ persoenlichkeitsrechtBesteht false 2040 2040 = true ∧
     persoenlichkeitsrechtBesteht false 2041 2040 = false ∧ nennung .einzeln = .eigenerNameNachWahl ∧ nennung .ensemblemitglied = .nameDesEnsembles ∧
-    rufschadenVerboten ja ja ja = ja ∧ rufschadenVerboten ja nein ja = nein ∧ rufschadenVerboten nein ja ja = nein ∧ rufschadenVerboten ja ja Wertung.offen = Wertung.offen ∧
+    rufschadenVerboten ja ja ja ja = ja ∧ rufschadenVerboten ja ja nein ja = nein ∧ rufschadenVerboten ja nein ja ja = nein ∧ rufschadenVerboten ja ja ja Wertung.offen = Wertung.offen ∧ rufschadenVerboten nein ja ja ja = nein ∧
     istAusuebenderKuenstler ja ja = ja ∧ istAusuebenderKuenstler nein ja = nein ∧ istAusuebenderKuenstler ja nein = nein := by decide
 
 /-- Art der Nutzung einer Darbietung, um die es geht. -/
 inductive Nutzung where
-  /-- Festhalten auf Bild- oder Schallträger, Vervielfältigen, Verbreiten, Zur-Verfügung-Stellen (§ 68 Abs 1 Z 1). -/
-  | festhaltenOderAbrufbar
+  /-- Auf einem Bild- oder Schallträger festhalten (§ 68 Abs 1 Z 1). -/
+  | festhalten
+  /-- Den Träger vervielfältigen (§ 68 Abs 1 Z 1). -/
+  | vervielfaeltigen
+  /-- Den Träger verbreiten (§ 68 Abs 1 Z 1). -/
+  | verbreiten
+  /-- Zum Abruf zur Verfügung stellen (§ 68 Abs 1 Z 1). -/
+  | zurVerfuegungStellen
   /-- Rundfunksendung (§ 68 Abs 1 Z 2). -/
   | sendung
   /-- Öffentliche Wiedergabe durch Lautsprecher oder Technik außerhalb des Ortes (§ 68 Abs 1 Z 3). -/
   | wiedergabeAusserhalbDesOrtes
+  /-- Öffentliche Wiedergabe am Ort der Darbietung (nur § 68 Abs 2). -/
+  | wiedergabeAmOrt
   deriving DecidableEq, Repr
 
 /-- Der Träger, mit dem gesendet oder wiedergegeben wird. -/
@@ -141,29 +153,35 @@ inductive Traeger where
   | ohneEinwilligung
   deriving DecidableEq, Repr
 
-/-- § 68 Abs 1 und 2: Braucht diese Nutzung die Einwilligung des ausübenden Künstlers? Aufnehmen und abrufbar machen stets. Gesendet oder außerhalb des Saales wiedergegeben wird nicht vorbehalten,
-    wenn ein rechtmäßiger Träger dient (bei der Wiedergabe auch eine zulässige Sendung); ein unrechtmäßiger Träger darf nicht benutzt werden (Abs 2). `nein` heißt nur: dieses Verbotsrecht besteht nicht,
-    andere Rechte (Urheber, Veranstalter) bleiben.
+/-- § 68 Abs 1 und 2: Ist diese Nutzung dem ausübenden Künstler vorbehalten? `schutzLaeuft`: die Verwertungsrechte bestehen noch (`verwertungsEnde`). `erschoepft`: das Stück wurde mit Einwilligung durch Eigentumsübertragung
+    im EWR in Verkehr gebracht (§ 16 Abs 3, nicht für das Vermieten). Aufnehmen, Vervielfältigen und abrufbar Machen sind stets vorbehalten. Gesendet oder außerhalb des Saales wiedergegeben wird nicht vorbehalten, wenn ein
+    rechtmäßiger Träger dient (bei der Wiedergabe auch eine zulässige Sendung); ein unrechtmäßiger Träger darf zu keiner Wiedergabe benutzt werden, auch nicht am Ort (Abs 2). `ja` heißt: vorbehalten, soweit keine freie
+    Werknutzung greift (`UrhG.DarbietungenFrei`; Rechte einer gewerbsmäßigen Filmdarbietung stehen dem Filmhersteller zu). `nein` heißt nur: dieses Verbotsrecht besteht nicht, andere Rechte bleiben.
     * @key 10001848/p68/abs1/satz1
     * @key 10001848/p68/abs1/z1
     * @key 10001848/p68/abs1/z2
     * @key 10001848/p68/abs1/z3
     * @key 10001848/p68/abs2 -/
-def einwilligungNoetig (n : Nutzung) (t : Traeger) (zulaessigeRundfunksendung : Bool) : Bool :=
-  match n, t with
-  | .festhaltenOderAbrufbar, _ => true
-  | _, .ohneEinwilligung => true
-  | .sendung, .mitEinwilligung => false
-  | .sendung, .keiner => true
-  | .wiedergabeAusserhalbDesOrtes, .mitEinwilligung => false
-  | .wiedergabeAusserhalbDesOrtes, .keiner => !zulaessigeRundfunksendung
+def kuenstlerVorbehalt (n : Nutzung) (t : Traeger) (zulaessigeRundfunksendung : Bool) (erschoepft schutzLaeuft : Wertung) : Wertung :=
+  und schutzLaeuft (match n, t with
+    | .verbreiten, _ => erschoepft.nicht
+    | .festhalten, _ | .vervielfaeltigen, _ | .zurVerfuegungStellen, _ => ja
+    | _, .ohneEinwilligung => ja
+    | .sendung, .mitEinwilligung => nein
+    | .sendung, .keiner => ja
+    | .wiedergabeAmOrt, _ => nein
+    | .wiedergabeAusserhalbDesOrtes, .mitEinwilligung => nein
+    | .wiedergabeAusserhalbDesOrtes, .keiner => ofBool (!zulaessigeRundfunksendung))
 
-/-- **Mitschnitt und Lautsprecher:** Aufnehmen braucht die Einwilligung; mit erlaubter CD ist Senden frei; Live in einen Nebenraum eines anderen Ortes ist vorbehalten, mit zulässiger Sendung nicht. -/
+/-- **Mitschnitt und Lautsprecher:** Aufnehmen ist vorbehalten; mit erlaubter CD ist Senden frei; eine Raubkopie darf nirgends laufen; der gekaufte Träger darf weiterverkauft werden; nach dem Schutzende ist nichts vorbehalten. -/
 theorem verwertungsrechte_beispiele :
-    einwilligungNoetig .festhaltenOderAbrufbar .keiner true = true ∧ einwilligungNoetig .sendung .mitEinwilligung false = false ∧
-    einwilligungNoetig .sendung .keiner false = true ∧ einwilligungNoetig .sendung .ohneEinwilligung false = true ∧
-    einwilligungNoetig .wiedergabeAusserhalbDesOrtes .keiner false = true ∧ einwilligungNoetig .wiedergabeAusserhalbDesOrtes .keiner true = false ∧
-    einwilligungNoetig .wiedergabeAusserhalbDesOrtes .mitEinwilligung false = false ∧ einwilligungNoetig .wiedergabeAusserhalbDesOrtes .ohneEinwilligung true = true := by decide
+    kuenstlerVorbehalt .festhalten .keiner true nein ja = ja ∧ kuenstlerVorbehalt .vervielfaeltigen .mitEinwilligung true ja ja = ja ∧ kuenstlerVorbehalt .zurVerfuegungStellen .mitEinwilligung true ja ja = ja ∧
+    kuenstlerVorbehalt .verbreiten .mitEinwilligung false ja ja = nein ∧ kuenstlerVorbehalt .verbreiten .mitEinwilligung false nein ja = ja ∧ kuenstlerVorbehalt .verbreiten .mitEinwilligung false Wertung.offen ja = Wertung.offen ∧
+    kuenstlerVorbehalt .sendung .mitEinwilligung false nein ja = nein ∧ kuenstlerVorbehalt .sendung .keiner false nein ja = ja ∧ kuenstlerVorbehalt .sendung .ohneEinwilligung false nein ja = ja ∧
+    kuenstlerVorbehalt .wiedergabeAusserhalbDesOrtes .keiner false nein ja = ja ∧ kuenstlerVorbehalt .wiedergabeAusserhalbDesOrtes .keiner true nein ja = nein ∧
+    kuenstlerVorbehalt .wiedergabeAusserhalbDesOrtes .mitEinwilligung false nein ja = nein ∧ kuenstlerVorbehalt .wiedergabeAusserhalbDesOrtes .ohneEinwilligung true nein ja = ja ∧
+    kuenstlerVorbehalt .wiedergabeAmOrt .ohneEinwilligung true nein ja = ja ∧ kuenstlerVorbehalt .wiedergabeAmOrt .keiner false nein ja = nein ∧
+    kuenstlerVorbehalt .festhalten .keiner true nein nein = nein ∧ kuenstlerVorbehalt .festhalten .keiner true nein Wertung.offen = Wertung.offen := by decide
 
 /-- § 68 Abs 3 mit § 116 Abs 5: letztes Jahr der Verwertungsrechte. `ereignis`: erstes Erscheinen oder erste öffentliche Wiedergabe irgendeiner Aufzeichnung; `tontraeger`: erstes Erscheinen
     oder erste öffentliche Wiedergabe auf einem Schallträger. Ohne Erscheinen oder Wiedergabe binnen fünfzig Jahren: Darbietungsjahr + 50. Sonst ab dem Ereignis fünfzig, beim Schallträger siebzig Jahre;
@@ -199,7 +217,7 @@ theorem darbietung_fristen :
 
 /-- § 68 Abs 4 mit § 31 Abs 2: Ist seit dem Abschluss genug Zeit vergangen, um einen Vertrag über künftige Leistungen zu kündigen? Bei Darbietungen ein Jahr, bei Urhebern fünf.
     Am Jahrestag selbst ist es offen.
-    * @key 10001848/p68/abs4 -/
+    (§ 68 Abs 4 mit § 31 Abs 2) -/
 def wartezeitNach31Abgelaufen (darbietung : Bool) (abschluss heute : Datum) : Wertung :=
   let ende := abschluss.plusMonate (if darbietung then 12 else 60)
   if ende.lt heute then ja else if heute.lt ende then nein else Wertung.offen
@@ -211,22 +229,25 @@ inductive Inhaber where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 69 Abs 1 Satz 1.
+/-- § 69 Abs 1 Satz 1. `drehbeginnNach2005`: die Aufnahme des Films begann nach dem 31. Dezember 2005 (Übergang der Novelle BGBl I Nr 22/2006); für ältere Filme ist das Ergebnis `offen`.
     * @key 10001848/p69/abs1/satz1 -/
-def verwertungsrechtsInhaber (zumZweckGewerbsmaessigenFilms kenntnisDesZwecks : Wertung) : Inhaber :=
-  match und zumZweckGewerbsmaessigenFilms kenntnisDesZwecks with
-  | .ja => .filmhersteller
-  | .nein => .kuenstler
-  | .offen => .offen
+def verwertungsrechtsInhaber (drehbeginnNach2005 zumZweckGewerbsmaessigenFilms kenntnisDesZwecks : Wertung) : Inhaber :=
+  match drehbeginnNach2005 with
+  | .ja => match und zumZweckGewerbsmaessigenFilms kenntnisDesZwecks with
+    | .ja => .filmhersteller
+    | .nein => .kuenstler
+    | .offen => .offen
+  | _ => .offen
 
 /-- § 69 Abs 1 Satz 2: Anteil der ausübenden Künstler an den gesetzlichen Vergütungsansprüchen aus der Filmdarbietung in Prozent: die Hälfte, soweit der Anspruch nicht unverzichtbar ist.
     Für unverzichtbare Ansprüche sagt der Satz nichts (`none`).
     * @key 10001848/p69/abs1/satz2 -/
 def filmVerguetungKuenstlerProzent (unverzichtbar : Bool) : Option Nat := if unverzichtbar then none else some 50
 
-/-- § 69 Abs 2: Gelten die §§ 24c und 31a für diese Darbietung? Für Darbietungen für ein Filmwerk nicht; sonst verweist § 68 Abs 4 auf sie nur teilweise, daher `offen`.
+/-- § 69 Abs 2 mit § 68 Abs 4 und § 116 Abs 16 Satz 1: Gelten die §§ 24c und 31a für den Vertrag über diese Darbietung? Für Darbietungen für ein Filmwerk nicht. Sonst verweist § 68 Abs 4 auf beide; sie gelten für Verträge,
+    die ab dem Inkrafttreten der Novelle BGBl I Nr 244/2021 (1. Jänner 2022) geschlossen werden. `ja` heißt: entsprechend anwendbar.
     * @key 10001848/p69/abs2 -/
-def regeln24cUnd31aAnwendbar (filmdarbietung : Bool) : Wertung := if filmdarbietung then nein else Wertung.offen
+def regeln24cUnd31aAnwendbar (filmdarbietung : Bool) (vertragstag : Datum) : Wertung := ofBool (!filmdarbietung && !vertragstag.lt ⟨2022, 1, 1⟩)
 
 /-- § 70 Abs 1: Können die Rechte nur durch einen gemeinsamen Vertreter wahrgenommen werden? Bei Darbietungen unter einheitlicher Leitung für bloß in Chor, Orchester oder ähnlich Mitwirkende.
     * @key 10001848/p70/abs1 -/
@@ -246,8 +267,10 @@ def bestellungDurchGericht (vertreterVorhanden interesseGlaubhaft : Wertung) : W
 
 /-- **Film und Orchester:** Schauspielerinnen verlieren die Verwertungsrechte an den Hersteller; im Chor handelt ein Vertreter, gewählt mit der Mehrheit ohne Enthaltungen. -/
 theorem film_und_ensemble :
-    verwertungsrechtsInhaber ja ja = .filmhersteller ∧ verwertungsrechtsInhaber ja nein = .kuenstler ∧ verwertungsrechtsInhaber nein ja = .kuenstler ∧ verwertungsrechtsInhaber ja Wertung.offen = .offen ∧
-    filmVerguetungKuenstlerProzent false = some 50 ∧ filmVerguetungKuenstlerProzent true = none ∧ regeln24cUnd31aAnwendbar true = nein ∧ regeln24cUnd31aAnwendbar false = Wertung.offen ∧
+    verwertungsrechtsInhaber ja ja ja = .filmhersteller ∧ verwertungsrechtsInhaber ja ja nein = .kuenstler ∧ verwertungsrechtsInhaber ja nein ja = .kuenstler ∧ verwertungsrechtsInhaber ja ja Wertung.offen = .offen ∧
+    verwertungsrechtsInhaber nein ja ja = .offen ∧ verwertungsrechtsInhaber Wertung.offen ja ja = .offen ∧
+    filmVerguetungKuenstlerProzent false = some 50 ∧ filmVerguetungKuenstlerProzent true = none ∧ regeln24cUnd31aAnwendbar true ⟨2027, 1, 1⟩ = nein ∧ regeln24cUnd31aAnwendbar false ⟨2022, 1, 1⟩ = ja ∧
+    regeln24cUnd31aAnwendbar false ⟨2021, 12, 31⟩ = nein ∧
     wartezeitNach31Abgelaufen true ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ = ja ∧ wartezeitNach31Abgelaufen true ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = Wertung.offen ∧ wartezeitNach31Abgelaufen true ⟨2026, 3, 2⟩ ⟨2027, 3, 1⟩ = nein ∧
     wartezeitNach31Abgelaufen false ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ = nein ∧ wartezeitNach31Abgelaufen false ⟨2026, 3, 2⟩ ⟨2031, 3, 3⟩ = ja ∧ wartezeitNach31Abgelaufen false ⟨2026, 3, 2⟩ ⟨2031, 2, 15⟩ = nein ∧
     nurGemeinsamerVertreter ja .ensemblemitglied = ja ∧ nurGemeinsamerVertreter ja .einzeln = nein ∧ nurGemeinsamerVertreter nein .ensemblemitglied = nein ∧

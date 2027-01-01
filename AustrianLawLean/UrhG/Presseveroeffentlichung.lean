@@ -14,7 +14,7 @@ Ergänzend gelesen: § 116 Abs 13 und Abs 18.
 * **Nicht:** private Nutzer, Links, einzelne Wörter und sehr kurze Auszüge, nicht gegen Urheber oder Lizenznehmer und nicht für gemeinfreie Inhalte.
 * **Dauer:** zwei Jahre nach der Veröffentlichung.
 
-* **Geltung:** Für nach dem 5. Juni 2019 hergestellte Veröffentlichungen und Nutzungen ab 1. Jänner 2022 (§ 116 Abs 18).
+* **Geltung:** Für nach dem 5. Juni 2019 hergestellte Veröffentlichungen und Nutzungen ab 1. Jänner 2022 (§ 116 Abs 18). Wer überhaupt geschützt ist (§§ 97 bis 99c), ist nicht gerechnet.
 
 Zitate:
 * **§ 76f Abs 1 UrhG:** „Wer als Diensteanbieter auf seine Initiative sowie unter seiner redaktionellen Verantwortung und Aufsicht eine Presseveröffentlichung in analoger oder digitaler Form herstellt,
@@ -90,25 +90,28 @@ def berufungAusgeschlossen (nachteilFuerUrheber berechtigterAndererNutzer schutz
 def presseEnde (veroeffentlichung : Nat) : Nat := letztesJahr veroeffentlichung 2
 
 /-- § 76f Abs 1 und 5: Braucht diese Online-Nutzung eine Erlaubnis des Herstellers der Presseveröffentlichung? `hergestellt`/`genutzt`: Tag der Herstellung und der Nutzung; die Frist rechnet `jahr`
-    gegen `presseEnde`. `privatOderNichtKommerziellEinzelnerNutzer`: Abs 5 Satz 1. `andereFreieNutzung`: eine freie Werknutzung der Vervielfältigung oder Zurverfügungstellung greift (Satz 3).
+    gegen `presseEnde`. `istPresseveroeffentlichung`: Ergebnis der gleichnamigen Funktion (Abs 2). `genutzt` vor `hergestellt` ist unmöglich (`offen`). `privatOderNichtKommerziellEinzelnerNutzer`: Abs 5 Satz 1. `andereFreieNutzung`: eine freie Werknutzung der Vervielfältigung oder Zurverfügungstellung greift (Satz 3).
     * @key 10001848/p76f/abs1
     * @key 10001848/p76f/abs5/satz1
     * @key 10001848/p76f/abs5/satz2
     * @key 10001848/p76f/abs5/satz3 -/
-def erlaubnisNoetig (hergestellt genutzt : Datum) (veroeffentlichungsjahr : Nat) (diensteanbieterMitRedaktion onlineNutzungInDienst privatOderNichtKommerziellEinzelnerNutzer : Wertung) (h : Handlung)
+def erlaubnisNoetig (hergestellt genutzt : Datum) (veroeffentlichungsjahr : Nat) (istPresseveroeffentlichung diensteanbieterMitRedaktion onlineNutzungInDienst privatOderNichtKommerziellEinzelnerNutzer : Wertung) (h : Handlung)
     (ausgeschlossenNachAbs4 andereFreieNutzung : Wertung) : Wertung :=
-  if !(⟨2019, 6, 5⟩ : Datum).lt hergestellt || genutzt.lt ⟨2022, 1, 1⟩ || decide (presseEnde veroeffentlichungsjahr < genutzt.jahr) then nein
-  else allesErfuellt [diensteanbieterMitRedaktion, onlineNutzungInDienst, privatOderNichtKommerziellEinzelnerNutzer.nicht, (freiAlsKleinteil h).nicht, ausgeschlossenNachAbs4.nicht, andereFreieNutzung.nicht]
+  if genutzt.lt hergestellt then Wertung.offen
+  else if !(⟨2019, 6, 5⟩ : Datum).lt hergestellt || genutzt.lt ⟨2022, 1, 1⟩ || decide (presseEnde veroeffentlichungsjahr < genutzt.jahr) then nein
+  else allesErfuellt [istPresseveroeffentlichung, diensteanbieterMitRedaktion, onlineNutzungInDienst, privatOderNichtKommerziellEinzelnerNutzer.nicht, (freiAlsKleinteil h).nicht, ausgeschlossenNachAbs4.nicht, andereFreieNutzung.nicht]
 
 /-- **Link und Zeitungsartikel:** Ein Verlag von 2026 braucht für die Übernahme durch einen Dienst eine Erlaubnis, nicht für den Link, nicht privat, nicht nach Ende 2028, nicht für Altes. -/
 theorem presseveroeffentlichung_faelle :
-    erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ 2026 ja ja nein .groessererTeil nein nein = ja ∧ erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ 2026 ja ja nein .hyperlink nein nein = nein ∧
-    erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ 2026 ja ja nein .einzelneWoerter nein nein = nein ∧ erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ 2026 ja ja nein (.kurzerAuszug Wertung.offen) nein nein = Wertung.offen ∧
-    erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ 2026 ja ja ja .groessererTeil nein nein = nein ∧ erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2028, 12, 31⟩ 2026 ja ja nein .groessererTeil nein nein = ja ∧
-    erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2029, 1, 1⟩ 2026 ja ja nein .groessererTeil nein nein = nein ∧ erlaubnisNoetig ⟨2019, 6, 5⟩ ⟨2022, 1, 1⟩ 2021 ja ja nein .groessererTeil nein nein = nein ∧
-    erlaubnisNoetig ⟨2019, 6, 6⟩ ⟨2022, 1, 1⟩ 2021 ja ja nein .groessererTeil nein nein = ja ∧ erlaubnisNoetig ⟨2019, 6, 6⟩ ⟨2021, 12, 31⟩ 2021 ja ja nein .groessererTeil nein nein = nein ∧
-    erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ 2026 ja ja nein .groessererTeil ja nein = nein ∧ erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ 2026 ja ja nein .groessererTeil nein ja = nein ∧
-    erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ 2026 nein ja nein .groessererTeil nein nein = nein ∧ erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ 2026 ja nein nein .groessererTeil nein nein = nein ∧
+    erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ 2026 ja ja ja nein .groessererTeil nein nein = ja ∧ erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ 2026 ja ja ja nein .hyperlink nein nein = nein ∧
+    erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ 2026 ja ja ja nein .einzelneWoerter nein nein = nein ∧ erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ 2026 ja ja ja nein (.kurzerAuszug Wertung.offen) nein nein = Wertung.offen ∧
+    erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ 2026 ja ja ja ja .groessererTeil nein nein = nein ∧ erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2028, 12, 31⟩ 2026 ja ja ja nein .groessererTeil nein nein = ja ∧
+    erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2029, 1, 1⟩ 2026 ja ja ja nein .groessererTeil nein nein = nein ∧ erlaubnisNoetig ⟨2019, 6, 5⟩ ⟨2022, 1, 1⟩ 2021 ja ja ja nein .groessererTeil nein nein = nein ∧
+    erlaubnisNoetig ⟨2019, 6, 6⟩ ⟨2022, 1, 1⟩ 2021 ja ja ja nein .groessererTeil nein nein = ja ∧ erlaubnisNoetig ⟨2019, 6, 6⟩ ⟨2021, 12, 31⟩ 2021 ja ja ja nein .groessererTeil nein nein = nein ∧
+    erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ 2026 ja ja ja nein .groessererTeil ja nein = nein ∧ erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ 2026 ja ja ja nein .groessererTeil nein ja = nein ∧
+    erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ 2026 ja nein ja nein .groessererTeil nein nein = nein ∧ erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ 2026 ja ja nein nein .groessererTeil nein nein = nein ∧
+    erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ 2026 nein ja ja nein .groessererTeil nein nein = nein ∧ erlaubnisNoetig ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ 2026 Wertung.offen ja ja nein .groessererTeil nein nein = Wertung.offen ∧
+    erlaubnisNoetig ⟨2027, 1, 2⟩ ⟨2027, 1, 1⟩ 2027 ja ja ja nein .groessererTeil nein nein = Wertung.offen ∧
     istPresseveroeffentlichung ja ja ja nein = ja ∧ istPresseveroeffentlichung ja ja ja ja = nein ∧ istPresseveroeffentlichung nein ja ja nein = nein ∧
     berufungAusgeschlossen ja nein nein = ja ∧ berufungAusgeschlossen nein ja nein = ja ∧ berufungAusgeschlossen nein nein ja = ja ∧ berufungAusgeschlossen nein nein nein = nein := by decide +kernel
 
