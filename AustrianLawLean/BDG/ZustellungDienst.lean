@@ -56,7 +56,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.BDG.ZustellungDienst
 
-/-- § 275 Satz 1: Gilt der Abschnitt für diese Person? `dienstOderRechtsverhaeltnis` meint ein Dienst- oder Rechtsverhältnis nach
+/-- § 275: Hat diese Stelle oder Person an der elektronischen Zustellung im Dienst teilzunehmen (Satz 2: nach Maßgabe der
+    technischen Voraussetzungen)? `dienstOderRechtsverhaeltnis` meint ein Dienst- oder Rechtsverhältnis nach
     § 280 Abs 1 Z 1 bis 6, `behoerdeOderPersonalstelle` eine Dienstbehörde oder Personalstelle des Bundes.
 
     @key p275/t1/satz1, p275/t1/satz2 -/

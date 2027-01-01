@@ -17,7 +17,9 @@ open AustrianLawLean.BDG
 /-! ## Ruhestand -/
 
 /-- **Frage:** Ich bin Bundesbeamter in Österreich, im Juni 1965 geboren und habe 42 beitragsgedeckte Dienstjahre. Kann ich schon mit 62 in den Ruhestand gehen?
-    **Antwort:** Ja, mit schriftlicher Erklärung, frühestens mit Ablauf des Monats, in dem Sie 62 werden (§ 236d Abs 1 BDG). Ein Monat weniger als 504 genügt nicht. Welche Zeiten zählen, regelt Abs 2. -/
+    **Antwort:** Ja, mit schriftlicher Erklärung, frühestens mit Ablauf des Monats, in dem Sie 62 werden (§ 236d Abs 1 BDG). Ein Monat weniger als 504 genügt nicht. Welche Zeiten zählen,
+    regelt Abs 2. Geben Sie die Erklärung rechtzeitig ab: Sie wirkt frühestens mit Ablauf des dritten Monats danach und darf höchstens ein
+    Jahr vorher abgegeben werden (§ 15b Abs 4 BDG, sinngemäß). -/
 theorem bdg_frage_langzeit_mit_62 :
     Langzeitruhestand.langzeitRuhestand ⟨1965, 6, 15⟩ ⟨504, 0, 0, 0, 0, 0, 0, 0⟩ (Ruhestand.monatsindex ⟨2027, 3, 1⟩) none =
       .wirksam (Ruhestand.monatsindex ⟨2027, 6, 1⟩) ∧
@@ -25,7 +27,7 @@ theorem bdg_frage_langzeit_mit_62 :
       .dienstzeitFehlt 1 := by decide
 
 /-- **Frage:** Ich bin 1953 geboren, war Bundesbeamter in Österreich und habe früher für Studienzeiten besondere Pensionsbeiträge nachgekauft. Bekomme ich das Geld zurück?
-    **Antwort:** Ja, auf Antrag, wenn es Beiträge für Schul- oder Studienzeiten nach der alten Fassung vor 2011 waren (§ 236b Abs 7 BDG). Eine Frist nennt das Gesetz nicht. Der Betrag wird aufgewertet. -/
+    **Antwort:** Ja, auf Antrag, wenn es Beiträge für Schul- oder Studienzeiten nach § 236b in der alten Fassung vor 2011 waren (§ 236b Abs 7 BDG). Eine Frist nennt das Gesetz nicht. Der Betrag wird aufgewertet. -/
 theorem bdg_frage_rueckerstattung_studienzeiten :
     Langzeitruhestand.rueckerstattung 1953 true true = .aufAntrag ∧
     Langzeitruhestand.rueckerstattung 1953 true false = .nochKeinAntrag := by decide

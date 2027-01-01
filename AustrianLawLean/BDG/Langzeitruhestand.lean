@@ -51,7 +51,7 @@ Rechtssätze des VwGH zu § 236b (RIS, CC BY 4.0; von 59 Treffern die neuesten g
   Feststellung von Schwerarbeitsmonaten (sinngemäß, **Lesart**).
 * Die Zwölf-Monats-Grenze der Erklärung rechnet wie in `BDG.Ruhestand` nach Monaten.
 
-**Mutation:** Zwei Mutanten von `rueckerstattung` (`< 1954` zu `≤ 1954` oder `< 1955`) sind gleichwertig, weil der Jahrgang 1954 vorher abgefangen ist. `bdg_jahrgang_1953_im_ruhestand` bricht bei keinem Mutanten dieses Moduls: Er prüft `BDG.Ruhestand`. Alle übrigen Mutanten sind getötet.
+**Mutation:** `bdg_jahrgang_1953_im_ruhestand` bricht bei keinem Mutanten dieses Moduls: Er prüft `BDG.Ruhestand`. Alle übrigen Mutanten sind getötet.
 
 ## Nicht modelliert
 
@@ -94,9 +94,9 @@ structure Zeiten where
   beitragsfreieKarenz : Nat
   /-- Z 5: Zeiten mit Anspruch auf Wochengeld. -/
   wochengeld : Nat
-  /-- Z 6: nachgekaufte Zeiten, ohne Schul- und Studienzeiten und ohne Zeiten vor dem 18. Lebensjahr. -/
+  /-- Z 6, zweiter Fall: nach § 104 Abs 1 PG 1965 (Fassung 30. Dezember 2010) nachgekaufte Zeiten, ohne Schul- und Studienzeiten und ohne Zeiten vor dem 18. Lebensjahr. -/
   nachgekauft : Nat
-  /-- Abs 3 Satz 5: nachgezahlte entfertigte Zeiten, die als Ruhegenussvordienstzeit anzurechnen gewesen wären. -/
+  /-- Z 6, erster Fall, mit Abs 3 Satz 5: nachgezahlte entfertigte Zeiten, die als Ruhegenussvordienstzeit anzurechnen gewesen wären. -/
   entfertigtAnrechenbar : Nat
   deriving DecidableEq, Repr
 
@@ -163,27 +163,24 @@ def nachzahlung (dienststand antrag : Bool) (monatsbetrag monate resttage faktor
 inductive Rueckerstattung where
   /-- Geburtsjahrgang 1954: ohne Antrag. -/
   | vonAmtsWegen
-  /-- Vor 1954 geboren: auf Antrag im beantragten Ausmaß. -/
+  /-- Alle anderen Jahrgänge: auf Antrag im beantragten Ausmaß. -/
   | aufAntrag
   /-- Kein Antrag gestellt: kein Anlass. -/
   | nochKeinAntrag
   /-- Nichts entrichtet. -/
   | keine
-  /-- Jahrgänge ab 1955 nennen beide Absätze nicht. -/
-  | offen
   deriving DecidableEq, Repr
 
-/-- § 236b Abs 7 Satz 1 und § 236d Abs 5 Satz 1: Rückerstattung, ohne Frist im Text.
+/-- § 236b Abs 7 Satz 1 und § 236d Abs 5 Satz 1: Rückerstattung besonderer Pensionsbeiträge für Schul- und Studienzeiten nach § 236b Abs 3
+    bis 5a alter Fassung (`beitraegeEntrichtet`), ohne Frist im Text. § 236b Abs 7 nennt keinen Geburtsjahrgang und verlangt einen Antrag;
+    § 236d Abs 5 nennt nur den Jahrgang 1954 und verlangt keinen.
 
     @key p236b/abs7/satz1, p236d/abs5/satz1 -/
 def rueckerstattung (geburtsjahr : Nat) (beitraegeEntrichtet antrag : Bool) : Rueckerstattung :=
   if !beitraegeEntrichtet then .keine
   else if geburtsjahr == 1954 then .vonAmtsWegen
-  else if geburtsjahr < 1954 then (if antrag then .aufAntrag else .nochKeinAntrag)
-  else .offen
-
-/-- § 236b Abs 7: Von Amts wegen nur der Jahrgang 1954; ab 1955 sagt der Satz nichts. -/
-example : rueckerstattung 1954 true false = .vonAmtsWegen ∧ rueckerstattung 1955 true true = .offen := by decide
+  else if antrag then .aufAntrag
+  else .nochKeinAntrag
 
 /-- § 236a Abs 2: Wiederaufnahme aus dem Ruhestand nach § 14 Abs 1 Z 2 (bis Ende 1995) oder § 207 (bis 31. August 1996).
     `altfall` besagt, dass der Ruhestand so eingetreten ist; sonst sagt die Bestimmung nichts (`.offen`). § 16 Abs 2 und 3 gelten.
@@ -224,7 +221,7 @@ theorem bdg_kindererziehung_hoechstens_sechzig :
 /-- Rückerstattung je Jahrgang. -/
 theorem bdg_rueckerstattung_jahrgaenge :
     rueckerstattung 1954 true false = .vonAmtsWegen ∧ rueckerstattung 1953 true true = .aufAntrag ∧
-    rueckerstattung 1953 true false = .nochKeinAntrag ∧ rueckerstattung 1955 true true = .offen ∧
+    rueckerstattung 1953 true false = .nochKeinAntrag ∧ rueckerstattung 1955 true true = .aufAntrag ∧
     rueckerstattung 1954 false true = .keine := by
   decide
 

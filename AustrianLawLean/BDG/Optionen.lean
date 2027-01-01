@@ -61,6 +61,8 @@ Zu diesen Paragrafen wurde in diesem Paket keine Rechtsprechung abgefragt.
 @nicht-modelliert p269/abs10: Ausbildungen gelten als erfüllt; Anrechnung nach Anlage 1, Paket 8
 @nicht-modelliert p269/abs11: Zuordnungstabelle bei höherwertiger Verwendung; im RIS-Text nicht eindeutig lesbar
 @nicht-modelliert p269/abs13: Ende eines Sondervertrags mit der Überleitung; Einzelfälle, Vertragsrecht
+@nicht-modelliert p250/t1/satz2: Einreihung in die Verwendungsgruppe, deren Ernennungserfordernisse nach der Anlage 1 erfüllt sind (Paket 8)
+@nicht-modelliert p268/abs2/satz1: seit 1998 keine ständige Betrauung mit zeitlich begrenzten Funktionen für Berufsoffiziere; betrifft nur die Besetzung der Funktion
 @nicht-modelliert p268/abs3: Grundausbildung und Generalstabsausbildung nach Bedarf, Organisation
 @nicht-modelliert p268/abs4: Ausbildungserfordernis setzt der Bundesminister fest
 @nicht-modelliert p253/abs2: Befristungsverbot in den alten Besoldungsgruppen, betrifft nur die Besetzung der Funktion
@@ -181,7 +183,7 @@ def wirksamPost (angehoerig uebrige : Bool) (abgabe : Datum) (erfuelltAm : Datum
 /-- § 250: Überleitung in die Besoldungsgruppe der Beamten des Krankenpflegedienstes: Wer die Erfordernisse des § 231a (allenfalls
     mit § 231b) erfüllt, mit dem Monatsersten nach der Abgabe.
 
-    @key p250/t1/satz1, p250/t1/satz2, p250/t1/satz3 -/
+    @key p250/t1/satz1, p250/t1/satz3 -/
 def wirksamKrankenpflege (dienststand erfordernisse231a : Bool) (abgabe : Datum) : Option Datum :=
   if dienststand && erfordernisse231a then some (folgenderMonatserster abgabe) else none
 
@@ -264,10 +266,10 @@ def ernennungAlt (g : AlteGruppe) (wirkung : Datum) (gehoertAn : Bool) : Option 
 example : ernennungAlt .offiziere ⟨1997, 12, 31⟩ false = none ∧ ernennungAlt .offiziere ⟨1998, 1, 1⟩ false = some false := by
   decide
 
-/-- § 268 Abs 2: Ist die ständige Betrauung eines Berufsoffiziers mit einer befristeten Funktion nach dem 31. Dezember 1997 zulässig?
-    Nein; wer schon vorher unbefristet betraut war, unterliegt den Befristungsbestimmungen nicht, solange er Berufsoffizier ist.
+/-- § 268 Abs 2 Satz 2: Gelten die Bestimmungen über die Befristung? Nicht für einen Berufsoffizier, der mit der Funktion schon bis zum
+    31. Dezember 1997 unbefristet betraut war, solange er Berufsoffizier ist und sie ausübt.
 
-    @key p268/abs2/satz1, p268/abs2/satz2 -/
+    @key p268/abs2/satz2 -/
 def befristungsRegelnGelten (berufsoffizier vorherUnbefristetBetraut : Bool) : Bool :=
   !(berufsoffizier && vorherUnbefristetBetraut)
 
