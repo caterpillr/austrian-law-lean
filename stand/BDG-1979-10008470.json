@@ -8,6 +8,19 @@
       "kurz": "BDG 1979",
       "gesetzesnummer": "10008470",
       "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "NOR40154470",
+      "hash": "sha256:a9019ff8dbe401052a1d2b18923a53682043ae756b1397569e6791ad95986fe9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Zuteilung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
       "nummer": "4",
       "dokumentnummer": "NOR40185488",
       "hash": "sha256:f1da45cdc1d4f7bd8346a86d9c2275d7bd8f251618b577c30f94254b45389dda",
@@ -1053,6 +1066,500 @@
       "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BDG/UrlaubVerbrauch.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40030911",
+      "hash": "sha256:209c7433a457e23726e769b44dbd011990f8fbb8f90f1eddc9b68cb675caa9ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Zuteilung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "36a",
+      "dokumentnummer": "NOR40270939",
+      "hash": "sha256:d4e1b0f8d52beb2ed513cb240fd4c28fa7cb52ca99898fa1e96cb99c8cdfd29f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Zuteilung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40274163",
+      "hash": "sha256:4934739095083cdff7ace522143af28e7fe8f74d5403b0681ff3ed46f76fd6da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Zuteilung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "38a",
+      "dokumentnummer": "NOR40088935",
+      "hash": "sha256:4dc30f5cdffce0d3bf1afd9fe886e3914771df91cada13a1c18747901902e7c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Zuteilung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR12098848",
+      "hash": "sha256:34e3ebedf79a33b4c6ad739d1150ecd77388918b763c79f0f5d4f3a77aaf3f3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Zuteilung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "39a",
+      "dokumentnummer": "NOR40250338",
+      "hash": "sha256:dc5cc516922662689f4436fdbf1fcf7e54527bd0a60feb3b8b33b11fc833351f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Zuteilung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "39b",
+      "dokumentnummer": "NOR40241064",
+      "hash": "sha256:63745d13c652e9f4693c9ebbdb2233fa075253048f1061890df422178ef5195d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Zuteilung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40133716",
+      "hash": "sha256:eda59f803dc5d8ba69e6c087d0bfe8e8efa153ad083434ed0b6ec9cb5a97486d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Zuteilung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "42a",
+      "dokumentnummer": "NOR12108699",
+      "hash": "sha256:0d2c89f7f732a3f10abc4828d293384b597be272c76100c1f219ff83b0212b19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Zuteilung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "47a",
+      "dokumentnummer": "NOR40093367",
+      "hash": "sha256:e4a57e655028c08716b91dd63f849f4bb6dab2145740650b8531d56cbfc3f427",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Ruhezeit.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "48c",
+      "dokumentnummer": "NOR12112453",
+      "hash": "sha256:89e116432da209e1f68644c4f9da813076c71825858cb54dd9f2cdf58deab7d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Ruhezeit.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "48d",
+      "dokumentnummer": "NOR12112454",
+      "hash": "sha256:d6a40d3b0a2fd5ef5f3dfb466a193f24f68af935160c67dfd59e11d41c421cb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Ruhezeit.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "48e",
+      "dokumentnummer": "NOR12112455",
+      "hash": "sha256:52b58d8a1987ac1ab974a4d06a63eba8f7bd2dedb819e479dad81cbd9988f023",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Ruhezeit.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "48f",
+      "dokumentnummer": "NOR40274167",
+      "hash": "sha256:f7b98ad26e7b74dd3ceb2c9c479d41e46e9ef3347c42a51abeca0c64586d567f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Ruhezeit.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "50a",
+      "dokumentnummer": "NOR40042881",
+      "hash": "sha256:ff112ee3cbf8d21a2eea45a7da6bfb15271d6883dca05bc84ecf1051dfc6ef95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Teilzeit.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "50b",
+      "dokumentnummer": "NOR40250342",
+      "hash": "sha256:e8df2c64e04757759dd4968e5f3ed17fa4aad5fb9dcc3095fae8267256cc26a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Teilzeit.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "50c",
+      "dokumentnummer": "NOR40274168",
+      "hash": "sha256:5370a489ffe527370971ee6591aaaf6b904a6ec283edeb803f833b03c777a009",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Teilzeit.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "50d",
+      "dokumentnummer": "NOR40159591",
+      "hash": "sha256:c27cd8f1054435c9bebd73c9455aa93f29297299c305ff103ce15df2511876f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Teilzeit.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "50e",
+      "dokumentnummer": "NOR40250343",
+      "hash": "sha256:098395bd08a8a81258dc8b71476c64f85bd35fa31d05131dc5e42763c757e3af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Teilzeit.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "50f",
+      "dokumentnummer": "NOR40211983",
+      "hash": "sha256:6acd34b878aee527e8d07e76128aa27d34146d62ca8b36be41be8dc505307845",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Teilzeit.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "50g",
+      "dokumentnummer": "NOR40274170",
+      "hash": "sha256:7e402a5e1131dc65756367bfafc2862595c2e0ec89966ee2c6dcac551e920034",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Teilzeit.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR12098860",
+      "hash": "sha256:5cae5a361bff4d3bcd051d63b8599ba0b4a9f2c47bf746b293408e6826694f39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Meldungen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40078365",
+      "hash": "sha256:0dba260740dca1f0068ef6acb819bb55bbb36294430153845b587ab9e7208efd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Meldungen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40265548",
+      "hash": "sha256:ada4a1d16d4e01ee51507da2d08026b905be4e6868c8f19618037f6226c4838c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Meldungen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "53a",
+      "dokumentnummer": "NOR40265549",
+      "hash": "sha256:44f557fdb0cc76de7c285e5a596107ae6bd69a22cc82e33f11212835a957fccc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Meldungen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40251033",
+      "hash": "sha256:9915753e07d80c93aee3e556452f9456213ac16286503048c4489027d69462bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Meldungen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR12098864",
+      "hash": "sha256:61ae9d3d41278a9e4509258f15131ffb67e1393bea47f09844baf0c167a910f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Meldungen.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "43a",
+      "dokumentnummer": "NOR40114900",
+      "hash": "sha256:dd454f92e3fab8f629fa649c15bb0d4792658494a5018f02df9324fd08e9a2b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Nebenpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40220037",
+      "hash": "sha256:eace223bd8381f7b2efc76bde9327d15143450cb76c5991d24e682396fad71e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Nebenpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "45a",
+      "dokumentnummer": "NOR40274166",
+      "hash": "sha256:261d89646495409d22e34dba10451f4be19cf29ceecb1edef6b5dae1401e307e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Nebenpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "45b",
+      "dokumentnummer": "NOR12107865",
+      "hash": "sha256:d2befd0b1ac58e50ca1cde86d6506893ed3ad6dddaf8e2f6e22ad9564adf3c0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Nebenpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40251034",
+      "hash": "sha256:693e69ddd506e7f9a830c30c98eaa1e28e8bd4fa064d2735ce426f8b0a7437d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Nebenpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR12098867",
+      "hash": "sha256:8c497fcfc02a21c2b3911db8be267a36c313a9e0831494eac5211084f8b94a11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Nebenpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40250344",
+      "hash": "sha256:d24a8662b111cbd79c57586008c4259fb0c2499aca01367ddf3647725cbbef81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Nebenpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40230001",
+      "hash": "sha256:4400ed044cadb148cf6dd371b9ffad6e557ce5b22e0e6fa0a22e983e609112f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Nebenpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40265550",
+      "hash": "sha256:be5547f7d96157376bf9f1edf32fdbf6755c811543f3ebe20410c2ceb51c28df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Nebenpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40030920",
+      "hash": "sha256:065ba65a7e6cfadbce8579c197789edc5f5340308aa1c8c7b01ab4e97ee8ece9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Nebenpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40133720",
+      "hash": "sha256:5ed6a863693e29e56488a6ba081c82169f790f7b7ec855cbd03d4079e52b950d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Nebenpflichten.lean"
       ]
     }
   ],

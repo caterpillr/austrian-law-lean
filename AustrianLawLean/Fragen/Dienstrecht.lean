@@ -27,7 +27,7 @@ theorem frage_nachhilfe_melden :
     pruefeNebenbeschaeftigung
       { blossesInnehaben := false, behindertDienst := false, vermutungBefangenheit := false, gefaehrdetInteressen := false,
         erwerbsmaessig := true, organEinerGewinngerichtetenPerson := false, herabgesetztOderKarenz := false,
-        widerstreitetGrundDerMassnahme := false } = .meldepflichtig := by
+        widerstreitetGrundDerMassnahme := false, nebentaetigkeit := false } = .meldepflichtig := by
   decide
 
 open BDG.Dienstpflichten in
