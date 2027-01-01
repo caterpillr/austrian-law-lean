@@ -61,7 +61,7 @@ Nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Anlage 1 Z 1 bis 7 BDG (Ausbildung, Praxis und Grundausbildung in A 1 bis A 7, Ersatz) | `bdg_anlage_a1_beispiele`, `bdg_anlage_a2_beispiele`, `bdg_anlage_a3_beispiele`, `bdg_anlage_a4_bis_7_beispiele`, `bdg_anlage_rechtsstudium_beispiele`, `bdg_anlage_verwaltung_wortlaut`
+-- Modultabelle: Anlage 1 Z 1 bis 7 BDG (Ausbildung, Praxis und Grundausbildung in A 1 bis A 7, Ersatz) | `bdg_anlage_a1_beispiele`, `bdg_anlage_a2_beispiele`, `bdg_anlage_a3_beispiele`, `bdg_anlage_a4_bis_7_beispiele`, `bdg_anlage_rechtsstudium_beispiele`, `bdg_anlage_verwaltung_wortlaut`, `bdg_anlage_pflichtgebiete`
 
 namespace AustrianLawLean.BDG.Anlage1Verwaltung
 
@@ -711,5 +711,9 @@ theorem bdg_anlage_verwaltung_wortlaut :
         .m .arbeitsplatzDerGruppeImLehrberuf]] := by
   repeat' apply And.intro
   all_goals rfl
+
+/-- Z 1.19 Abs 2: sechs Wissensgebiete sind immer Pflicht; die sonstigen (Z 6) nur „erforderlichenfalls“. -/
+theorem bdg_anlage_pflichtgebiete :
+    pflichtGebiete = [.buergerlich, .straf, .verfassungVerwaltung, .unternehmenArbeitSteuer, .europaVoelker, .grundlagen] := by rfl
 
 end AustrianLawLean.BDG.Anlage1Verwaltung

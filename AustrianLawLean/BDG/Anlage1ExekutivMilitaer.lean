@@ -54,7 +54,7 @@ Nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Anlage 1 Z 8 bis 17c, 55 bis 59 BDG (Exekutiv-, Militär- und Wachdienst) | `bdg_anlage_exekutive_beispiele`, `bdg_anlage_militaer_beispiele`, `bdg_anlage_definitiv_militaer_beispiele`, `bdg_anlage_wache_beispiele`, `bdg_anlage_exekutivmilitaer_wortlaut`
+-- Modultabelle: Anlage 1 Z 8 bis 17c, 55 bis 59 BDG (Exekutiv-, Militär- und Wachdienst) | `bdg_anlage_exekutive_beispiele`, `bdg_anlage_militaer_beispiele`, `bdg_anlage_definitiv_militaer_beispiele`, `bdg_anlage_wache_beispiele`, `bdg_anlage_exekutivmilitaer_wortlaut`, `bdg_anlage_ausland_grenzen`
 
 namespace AustrianLawLean.BDG.Anlage1ExekutivMilitaer
 
@@ -510,5 +510,12 @@ theorem bdg_anlage_exekutivmilitaer_wortlaut :
     zulassungDienstfuehrend = [[.zeit .exekutivPraktisch 36]] := by
   repeat' apply And.intro
   all_goals rfl
+
+/-- Grenzfälle zu Z 12.19 und 59.3. -/
+theorem bdg_anlage_ausland_grenzen :
+    ausland ⟨0, false, 0, 5, 0, .nein⟩ = .nein ∧ ausland ⟨0, false, 30, 2, 0, .nein⟩ = .offen ∧
+    ausland ⟨5, false, 0, 0, 0, .nein⟩ = .nein ∧ ausland ⟨2, true, 0, 0, 0, .nein⟩ = .nein ∧
+    ausland ⟨3, true, 0, 0, 0, .nein⟩ = .ja ∧ ausland ⟨0, false, 59, 0, 35, .nein⟩ = .nein ∧
+    h2Musik 6 = h2Musik 7 ∧ h2Musik 6 ≠ h2Musik 5 ∧ h2Musik 7 ≠ h2Musik 8 := by decide
 
 end AustrianLawLean.BDG.Anlage1ExekutivMilitaer

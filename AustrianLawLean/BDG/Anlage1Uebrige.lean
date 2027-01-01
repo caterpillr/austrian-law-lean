@@ -66,7 +66,7 @@ Prüfung eine Person abgelegt hat, ist hier keine Eingabe
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Anlage 1 Z 30 bis 54 und Anlage 2 BDG (Post und Fernmelde, Krankenpflege, alte Gruppen) mit der Gesamtübersicht | `bdg_anlage_pt_beispiele`, `bdg_anlage_k_beispiele`, `bdg_anlage_alt_beispiele`, `bdg_anlage_definitiv_alt_beispiele`, `bdg_anlage_gesamt_beispiele`, `bdg_anlage_uebrige_wortlaut`
+-- Modultabelle: Anlage 1 Z 30 bis 54 und Anlage 2 BDG (Post und Fernmelde, Krankenpflege, alte Gruppen) mit der Gesamtübersicht | `bdg_anlage_pt_beispiele`, `bdg_anlage_k_beispiele`, `bdg_anlage_alt_beispiele`, `bdg_anlage_definitiv_alt_beispiele`, `bdg_anlage_gesamt_beispiele`, `bdg_anlage_uebrige_wortlaut`, `bdg_anlage_tabelle_zuordnung`
 
 namespace AustrianLawLean.BDG.Anlage1Uebrige
 
@@ -717,6 +717,76 @@ theorem bdg_anlage_uebrige_wortlaut :
       [(.allgemein, [[.m .anlernFaehigkeit, .m .dauerndeVerwendung]])] ∧
     alle.filterMap (fun s => (p5 s).map (fun e => (s, e))) =
       [(.allgemein, [[.eignung]])] := by
+  repeat' apply And.intro
+  all_goals rfl
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 2000000 in
+/-- Die Gesamtübersicht führt jede Verwendungsgruppe auf ihre eigene Tabelle. -/
+theorem bdg_anlage_tabelle_zuordnung :
+    alle.map (tabelle .a1) = alle.map Anlage1Verwaltung.a1 ∧
+    alle.map (tabelle .a2) = alle.map (Anlage1Verwaltung.a2Mit .a2) ∧
+    alle.map (tabelle .a3) = alle.map (Anlage1Verwaltung.a3Mit .a3) ∧
+    alle.map (tabelle .a4) = alle.map Anlage1Verwaltung.a4 ∧
+    alle.map (tabelle .a5) = alle.map (Anlage1Verwaltung.a5Mit .a5) ∧
+    alle.map (tabelle .a6) = alle.map Anlage1Verwaltung.a6 ∧
+    alle.map (tabelle .a7) = alle.map Anlage1Verwaltung.a7 ∧
+    alle.map (tabelle .e1) = alle.map Anlage1ExekutivMilitaer.e1 ∧
+    alle.map (tabelle .e2a) = alle.map (fun s => some (Anlage1ExekutivMilitaer.e2aMit s)) ∧
+    alle.map (tabelle .e2b) = alle.map (fun _ => some (Anlage1ExekutivMilitaer.e2b false)) ∧
+    alle.map (tabelle .e2c) = alle.map (fun _ => some (Anlage1ExekutivMilitaer.e2c false)) ∧
+    alle.map (tabelle .mbo1) = alle.map Anlage1ExekutivMilitaer.mbo1 ∧
+    alle.map (tabelle .mzo1) = alle.map Anlage1ExekutivMilitaer.mbo1 ∧
+    alle.map (tabelle .mbo2) = alle.map Anlage1ExekutivMilitaer.mbo2 ∧
+    alle.map (tabelle .mzo2) = alle.map Anlage1ExekutivMilitaer.mbo2 ∧
+    alle.map (tabelle .mbuo) = alle.map Anlage1ExekutivMilitaer.mbuo ∧
+    alle.map (tabelle .mzo3) = alle.map Anlage1ExekutivMilitaer.mzo3 ∧
+    alle.map (tabelle .mzuo) = alle.map Anlage1ExekutivMilitaer.mzuo ∧
+    alle.map (tabelle .mzch) = alle.map Anlage1ExekutivMilitaer.mzch ∧
+    alle.map (tabelle .univProf) = alle.map Anlage1LehrDienst.univProf ∧
+    alle.map (tabelle .univDoz) = alle.map Anlage1LehrDienst.univDoz ∧
+    alle.map (tabelle .univAss) = alle.map Anlage1LehrDienst.univAss ∧
+    alle.map (tabelle .univLehrer) = alle.map Anlage1LehrDienst.univLehrer ∧
+    alle.map (tabelle .ph1) = alle.map Anlage1LehrDienst.ph1 ∧
+    alle.map (tabelle .ph2) = alle.map Anlage1LehrDienst.ph2 ∧
+    alle.map (tabelle .ph3) = alle.map Anlage1LehrDienst.ph3 ∧
+    alle.map (tabelle .l1) = alle.map Anlage1LehrDienst.l1 ∧
+    alle.map (tabelle .l2a2) = alle.map Anlage1LehrDienst.l2a2 ∧
+    alle.map (tabelle .l2a1) = alle.map Anlage1LehrDienst.l2a1 ∧
+    alle.map (tabelle .l2b1) = alle.map Anlage1LehrDienst.l2b1 ∧
+    alle.map (tabelle .l3) = alle.map Anlage1LehrDienst.l3 ∧
+    alle.map (tabelle .sqm) = alle.map (fun _ => some (Anlage1LehrDienst.sqm false)) ∧
+    alle.map (tabelle .fi1) = alle.map (fun _ => some (Anlage1LehrDienst.fi1 false)) ∧
+    alle.map (tabelle .fi2) = alle.map (fun _ => some (Anlage1LehrDienst.fi2 false)) ∧
+    alle.map (tabelle .pt1) = alle.map pt1 ∧
+    alle.map (tabelle .pt2) = alle.map pt2 ∧
+    alle.map (tabelle .pt3) = alle.map pt3 ∧
+    alle.map (tabelle .pt4) = alle.map pt4 ∧
+    alle.map (tabelle .pt5) = alle.map pt5 ∧
+    alle.map (tabelle .pt6) = alle.map pt6 ∧
+    alle.map (tabelle .pt7) = alle.map pt7 ∧
+    alle.map (tabelle .pt8) = alle.map pt8 ∧
+    alle.map (tabelle .pt9) = alle.map pt9 ∧
+    alle.map (tabelle .k1) = alle.map k1 ∧
+    alle.map (tabelle .k2) = alle.map k2 ∧
+    alle.map (tabelle .k3) = alle.map k3 ∧
+    alle.map (tabelle .k4) = alle.map k4 ∧
+    alle.map (tabelle .k5) = alle.map k5 ∧
+    alle.map (tabelle .k6) = alle.map k6 ∧
+    alle.map (tabelle .allgA) = alle.map allgA ∧
+    alle.map (tabelle .allgB) = alle.map allgB ∧
+    alle.map (tabelle .allgC) = alle.map allgC ∧
+    alle.map (tabelle .allgD) = alle.map allgD ∧
+    alle.map (tabelle .allgE) = alle.map allgE ∧
+    alle.map (tabelle .p1) = alle.map p1 ∧
+    alle.map (tabelle .p2) = alle.map p2 ∧
+    alle.map (tabelle .p3) = alle.map p3 ∧
+    alle.map (tabelle .p4) = alle.map p4 ∧
+    alle.map (tabelle .p5) = alle.map p5 ∧
+    alle.map (tabelle .w1) = alle.map Anlage1ExekutivMilitaer.w1 ∧
+    alle.map (tabelle .w2) = alle.map Anlage1ExekutivMilitaer.w2 ∧
+    alle.map (tabelle .h1) = alle.map Anlage1ExekutivMilitaer.h1 ∧
+    alle.map (tabelle .h2) = alle.map Anlage1ExekutivMilitaer.h2 := by
   repeat' apply And.intro
   all_goals rfl
 
