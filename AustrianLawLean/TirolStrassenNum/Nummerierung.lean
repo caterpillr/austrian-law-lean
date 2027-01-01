@@ -12,7 +12,7 @@ RIS, Landesrecht Tirol), Fassung in Kraft am 1. Jänner 2027. Dokumentnummern de
 Fassung: § 4 (`LTI40049604`), § 5 (`LTI40049605`), § 9 (`LTI40049606`), seit 17. November 2023. Früher: § 4 `LTI40046980` (31. Dezember 2021 bis
 16. November 2023) und `LTI40043285` (1. Jänner 2020 bis 30. Dezember 2021, ohne Abs 7 und 8); § 9 `LTI40046984` (31. Dezember 2021 bis
 16. November 2023) und `LTI40039733` (1. Mai 2017 bis 30. Dezember 2021, ohne lit b und c). In der Fassung 2021 bis 2023 (`LTI40046980`) erfassten § 4 Abs 7 und 8 nur
-Wohnungen, und Abs 8 hatte keinen zweiten Satz; „sonstige Nutzungseinheiten“ und die Aufforderung der Gemeinde (§ 9 Abs 1 lit c, zweiter
+Wohnungen, und Abs 8 hatte keinen zweiten Satz; ‚sonstige Nutzungseinheiten‘ und die Aufforderung der Gemeinde (§ 9 Abs 1 lit c, zweiter
 Teil) gibt es erst seit 17. November 2023.
 
 Zitate (wörtlich, gekürzt):
