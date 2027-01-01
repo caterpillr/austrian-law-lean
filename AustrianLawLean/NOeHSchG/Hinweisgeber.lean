@@ -48,7 +48,7 @@ und Vfgh ergab ebenfalls nichts. Eine Suche nach einzelnen Paragraphen ist damit
   (§ 13 Abs 2 Z 2) gibt es Verzicht und Gefährdung der Identität als Ausnahmen (`noe_externe_bestaetigung`).
 * **Anonyme Meldungen:** § 5 Abs 2 macht den Schutz nach dem 4. Abschnitt davon abhängig, dass die Identität ohne Zutun bekannt wird.
   Für die Fristen der §§ 10 und 13 sagt der Text nichts; das Modul gibt dafür `none` (`noe_anonym`).
-* **Kein Anspruch nach Frist:** Anders als Vorarlberg (§ 17) nennt das NÖ Gesetz für den Schadenersatz bei Vergeltung keine Frist (§ 15).
+* **Keine Anspruchsfrist in NÖ:** Anders als Vorarlberg (§ 17) nennt das NÖ Gesetz für den Schadenersatz bei Vergeltung keine Frist (§ 15).
   Das Modul führt dafür keine Frist ein.
 
 **Annahmen und Lesarten:**
@@ -64,7 +64,7 @@ und Vfgh ergab ebenfalls nichts. Eine Suche nach einzelnen Paragraphen ist damit
 § 1 (Zweck), § 2 (Begriffe), § 3 (Persönlicher Geltungsbereich, außer den Eingaben `beruflich` und § 5), § 4 (Sachlicher Geltungsbereich, Unionsrecht
 und die Ausnahmen des Abs 5), § 6 Abs 1 und 3 bis 4 (Vertraulichkeit, Unterrichtung, Offenlegung in der Stelle), § 7 (Dokumentation), § 9 Abs 2 bis 6
 (Gestaltung des Systems, Betrieb, Mündlichkeit), § 10 Abs 1 Z 1 und 3, Abs 2 und 3 (Folgemaßnahmen, Nachfragen, Zurückweisung), § 11 (Information),
-§ 12 (Externe Stelle, Vorrang der internen Stelle), § 13 Abs 1 bis 3 und 4 bis 8 außer Z 2 und Z 4 (Verfahren, Zurückweisung, Weiterleitung),
+§ 12 (Externe Stelle, Vorrang der internen Stelle), § 13 Abs 1, Abs 2 Z 1 und Z 3, Abs 3 bis 8 (Verfahren, Zurückweisung, Weiterleitung; ohne die Fristen),
 § 14 (Veröffentlichung), § 15 Abs 2 (Katalog der Vergeltungsmaßnahmen, Schadenersatz, ohne Frist), § 16 Abs 2 (Haftung: es gilt dann die Schutzwürdigkeit
 des § 5 Abs 1), § 18 (Datenschutz), § 19 (Evaluierung, Bericht), § 20 (Eigener Wirkungsbereich der Gemeinden), § 21 (Umsetzungshinweis).
 
@@ -112,7 +112,6 @@ des § 5 Abs 1), § 18 (Datenschutz), § 19 (Evaluierung, Bericht), § 20 (Eigen
 @nicht-modelliert 20001357/p18: Verarbeitung personenbezogener Daten
 @nicht-modelliert 20001357/p19: Evaluierung, Statistik, Berichtspflicht
 @nicht-modelliert 20001357/p20: Eigener Wirkungsbereich
-@nicht-modelliert 20001357/p21: Umsetzungshinweis
 @nicht-modelliert 20001357/p22/abs3: Inkrafttreten § 21
 
 Keine Rechtsauskunft. Siehe README.
@@ -209,12 +208,13 @@ def eingangGilt (m : Meldung) : Bool :=
   !m.anonym && zaehlbar m.einlangen && !(m.einlangen.toTag < inkrafttreten.toTag)
 
 /-- § 10 Abs 1 Z 2: Die interne Stelle bestätigt das Einlangen binnen sieben Tagen nach Eingang. Ausnahmen kennt die Vorschrift nicht.
-    `none`: anonym oder nicht zählbar.
+    `none`: anonym oder nicht zählbar. Vorausgesetzt ist, dass die Stelle nach § 9 verpflichtet ist (`internePflicht`) und § 22 Abs 2 nicht entgegensteht
+    (`uebergangPrivat`); die Frist rechnet das Modul nicht gegen diese Voraussetzungen.
     @key 20001357/p10/abs1/z2 -/
 def interneBestaetigungEnde (m : Meldung) : Option Ende :=
   if eingangGilt m then some (fristEnde (m.einlangen.plusTage 7)) else none
 
-/-- § 10 Abs 1 Z 4: Rückmeldung spätestens drei Monate ab der Bestätigung des Eingangs. Fehlt die Bestätigung, nennt der Text keinen Beginn:
+/-- § 10 Abs 1 Z 4 (Voraussetzung wie bei Z 2, siehe `interneBestaetigungEnde`): Rückmeldung spätestens drei Monate ab der Bestätigung des Eingangs. Fehlt die Bestätigung, nennt der Text keinen Beginn:
     `none` (nicht geregelt). Eine Bestätigung vor dem Eingang ist unmöglich: ebenfalls `none`.
     @key 20001357/p10/abs1/z4 -/
 def interneRueckmeldungEnde (m : Meldung) : Option Ende :=
@@ -238,7 +238,7 @@ theorem noe_rueckmeldung_wochenende :
     (interneRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 6⟩⟩).map (fun e => e.rechtzeitig (⟨2026, 6, 9⟩ : Datum).toTag) = some .nein := by
   decide +kernel
 
-/-- § 10 Abs 1 Z 2: Bestätigung am Montag, 2. März 2026, bis Montag, 9. März 2026. Am 10. März zu spät. -/
+/-- § 10 Abs 1 Z 2: Eingang am Montag, 2. März 2026; Bestätigung bis Montag, 9. März 2026. Am 10. März zu spät. -/
 theorem noe_intern_bestaetigung :
     (interneBestaetigungEnde ⟨⟨2026, 3, 2⟩, false, none⟩).map (fun e => e.rechtzeitig (⟨2026, 3, 9⟩ : Datum).toTag) = some .ja ∧
     (interneBestaetigungEnde ⟨⟨2026, 3, 2⟩, false, none⟩).map (fun e => e.rechtzeitig (⟨2026, 3, 10⟩ : Datum).toTag) = some .nein := by
@@ -258,7 +258,8 @@ theorem noe_anonym :
 def externeBestaetigungPflicht (m : Meldung) (verzicht : Bool) (identitaetGefaehrdet : Wertung) : Option Wertung :=
   if eingangGilt m then some (Wertung.und (Wertung.ofBool (!verzicht)) (Wertung.nicht identitaetGefaehrdet)) else none
 
-/-- Ende der sieben Tage, wenn zu bestätigen ist (ein `offen` zählt mit). -/
+/-- Ende der sieben Tage, wenn zu bestätigen ist (ein `offen` zählt mit; das Ende ist dann nur vorläufig). Es ist nur die Höchstfrist: „unverzüglich“
+    prüft das Modell nicht. -/
 def externeBestaetigungEnde (m : Meldung) (verzicht : Bool) (identitaetGefaehrdet : Wertung) : Option Ende :=
   match externeBestaetigungPflicht m verzicht identitaetGefaehrdet with
   | some .ja | some .offen => some (fristEnde (m.einlangen.plusTage 7))
@@ -286,7 +287,7 @@ theorem noe_externe_rueckmeldung :
     (externeRueckmeldungEnde ⟨⟨2026, 2, 2⟩, false, some ⟨2026, 3, 2⟩⟩ .ja).map (fun e => e.rechtzeitig (⟨2026, 9, 2⟩ : Datum).toTag) = some .ja ∧
     (externeRueckmeldungEnde ⟨⟨2026, 2, 2⟩, false, none⟩ .nein) = none := by decide +kernel
 
-/-- Extern: Eingang am 2. März 2026, Bestätigung am 3. März. Verzicht oder Gefahr für die Identität heben die Bestätigung auf; ist die Gefahr offen,
+/-- Extern: Eingang am 2. März 2026. Verzicht oder Gefahr für die Identität heben die Bestätigung auf; ist die Gefahr offen,
     bleibt auch die Pflicht offen. -/
 theorem noe_externe_bestaetigung :
     externeBestaetigungPflicht ⟨⟨2026, 3, 2⟩, false, none⟩ false .nein = some .ja ∧
@@ -297,25 +298,32 @@ theorem noe_externe_bestaetigung :
 
 /-! ## Offenlegung (§ 8 Z 1) -/
 
-/-- § 8 Z 1: Offenlegung ist geschützt, wenn die Frist der Rückmeldung (§ 10 Abs 1 Z 4 oder § 13 Abs 2 Z 4) an dem Tag `tag` abgelaufen ist und
-    keine geeigneten Folgemaßnahmen getroffen wurden (`folgemassnahmen`: `ja`, wenn welche getroffen sind). Fehlt die Frist (`none`), ist das offen:
-    der Text nennt dann keinen Ablauf. Das Ergebnis ist `ja` nur, wenn die Frist verstrichen und keine Folgemaßnahme getroffen ist.
+/-- § 8: Die Offenlegung ist nach diesem Gesetz geschützt, wenn die Person schutzwürdig ist (`schutzwuerdig`, Einleitung des § 8) und Z 1 gilt:
+    die Frist der Rückmeldung (§ 10 Abs 1 Z 4 oder § 13 Abs 2 Z 4) ist am Tag `tag` abgelaufen, und innerhalb der Frist wurden keine geeigneten
+    Folgemaßnahmen getroffen (`folgemassnahmen`: `ja`, wenn es solche gibt). `nein` heißt nur: nicht nach Z 1; die Z 2 und Z 3 (Vergeltungsgefahr,
+    Gefährdung des öffentlichen Interesses) bleiben offen und sind hier nicht gerechnet. Fehlt die Frist (`none`), ist das Ergebnis `offen`: der Text
+    nennt dann keinen Ablauf.
     @key 20001357/p8/z1 -/
-def offenlegungNachFrist (ende : Option Ende) (tag : Datum) (folgemassnahmen : Wertung) : Wertung :=
+def offenlegungNachFrist (schutzwuerdig : Wertung) (ende : Option Ende) (tag : Datum) (folgemassnahmen : Wertung) : Wertung :=
   match ende with
   | none => .offen
-  | some e => if !zaehlbar tag then .offen else Wertung.und (Wertung.nicht (e.rechtzeitig tag.toTag)) (Wertung.nicht folgemassnahmen)
+  | some e =>
+    if !zaehlbar tag then .offen
+    else Wertung.und schutzwuerdig (Wertung.und (Wertung.nicht (e.rechtzeitig tag.toTag)) (Wertung.nicht folgemassnahmen))
 
-/-- Beispiel: Die Rückmeldung ist bis 5. Juni 2026 fällig, es gibt keine Folgemaßnahme. Am 8. Juni darf offengelegt werden, am 5. Juni noch nicht. -/
+/-- Beispiel: Die Rückmeldung ist bis 5. Juni 2026 fällig, es gibt keine geeignete Folgemaßnahme, die Person ist schutzwürdig. Am 8. Juni ist
+    die Offenlegung nach Z 1 geschützt, am 5. Juni noch nicht. Ist die Person nicht schutzwürdig, gibt es keinen Schutz; mit einer Folgemaßnahme
+    ebenso wenig. -/
 theorem noe_offenlegung_nach_frist :
-    offenlegungNachFrist (interneRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 5⟩⟩) ⟨2026, 6, 8⟩ .nein = .ja ∧
-    offenlegungNachFrist (interneRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 5⟩⟩) ⟨2026, 6, 5⟩ .nein = .nein ∧
-    offenlegungNachFrist (interneRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 5⟩⟩) ⟨2026, 6, 8⟩ .ja = .nein ∧
-    offenlegungNachFrist none ⟨2026, 6, 8⟩ .nein = .offen := by decide +kernel
+    offenlegungNachFrist .ja (interneRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 5⟩⟩) ⟨2026, 6, 8⟩ .nein = .ja ∧
+    offenlegungNachFrist .ja (interneRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 5⟩⟩) ⟨2026, 6, 5⟩ .nein = .nein ∧
+    offenlegungNachFrist .ja (interneRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 5⟩⟩) ⟨2026, 6, 8⟩ .ja = .nein ∧
+    offenlegungNachFrist .nein (interneRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 5⟩⟩) ⟨2026, 6, 8⟩ .nein = .nein ∧
+    offenlegungNachFrist .ja none ⟨2026, 6, 8⟩ .nein = .offen := by decide +kernel
 
 /-! ## Schutz der hinweisgebenden Person (§ 5) -/
 
-/-- § 5 Abs 1 und 2: Schutz nach dem 4. Abschnitt hat, wer beruflich informiert ist (`beruflich`, § 3), zum Zeitpunkt der Meldung hinreichenden
+/-- § 5 Abs 1 und 2: Schutz nach dem 4. Abschnitt hat, wer beruflich informiert ist (`beruflich`, § 3), zum Zeitpunkt der Meldung oder Offenlegung hinreichenden
     Grund zur Annahme hat, dass die Informationen wahr sind (`wahrAnzunehmen`), und der Verstoß in den Geltungsbereich fällt (`geltungAnzunehmen`).
     Bei anonymen Meldungen gilt das Gesetz nur, wenn die Identität ohne Zutun bekannt wird (§ 5 Abs 2: „nur insoweit … wenn“): fehlt das, ist es `nein`.
     @key 20001357/p5/abs1
@@ -335,22 +343,30 @@ theorem noe_schutz :
 
 /-! ## Offenlegung der Identität (§ 6 Abs 2) -/
 
-/-- § 6 Abs 2: Die Identität darf nur offengelegt werden, wenn die Offenlegung im Verfahren notwendig ist (`notwendig`) und im Hinblick auf die Rechte
-    der betroffenen Person (`verhaeltnismaessigRechte`) und auf die Gefährdung der hinweisgebenden Person (`verhaeltnismaessigGefaehrdung`)
-    verhältnismäßig ist. „Nur dann … wenn“ nennt eine notwendige Bedingung: Ist alles erfüllt, bleibt es trotzdem `offen`, weil § 6 Abs 3 und das
-    Ermessen der Behörde der Text nicht entscheidet.
+/-- § 6 Abs 1: Die Identität darf anderen nur mit ausdrücklicher Zustimmung der hinweisgebenden Person offengelegt werden (`zustimmung`; `ja`
+    heißt: ausdrücklich erteilt). Ohne Zustimmung gilt die Ausnahme des § 6 Abs 2: Die Identität darf nur offengelegt werden, wenn die Offenlegung
+    im Verfahren notwendig ist (`notwendig`) und im Hinblick auf die Rechte der betroffenen Person (`verhaeltnismaessigRechte`) und auf die
+    Gefährdung der hinweisgebenden Person (`verhaeltnismaessigGefaehrdung`) verhältnismäßig ist. Bei Zustimmung gibt es `ja`. Ohne Zustimmung nennt
+    § 6 Abs 2 eine notwendige Bedingung: Fehlt sie, ist es `nein`; ist sie erfüllt, bleibt es `offen`, weil § 6 Abs 3 und das Ermessen der
+    Behörde der Text nicht entscheidet.
+    @key 20001357/p6/abs1
     @key 20001357/p6/abs2 -/
-def identitaetOffenlegbar (notwendig verhaeltnismaessigRechte verhaeltnismaessigGefaehrdung : Wertung) : Wertung :=
-  match Wertung.und notwendig (Wertung.und verhaeltnismaessigRechte verhaeltnismaessigGefaehrdung) with
-  | .nein => .nein
-  | _ => .offen
+def identitaetOffenlegbar (zustimmung notwendig verhaeltnismaessigRechte verhaeltnismaessigGefaehrdung : Wertung) : Wertung :=
+  match zustimmung with
+  | .ja => .ja
+  | _ =>
+    match Wertung.und notwendig (Wertung.und verhaeltnismaessigRechte verhaeltnismaessigGefaehrdung) with
+    | .nein => .nein
+    | _ => .offen
 
-/-- Ein Grund fehlt: `nein`. Alle erfüllt: trotzdem `offen`, nie `ja`. -/
+/-- Ohne Zustimmung: ein fehlender Grund ergibt `nein`, alle erfüllt ergibt `offen`, nie `ja`. Mit ausdrücklicher Zustimmung: `ja`, auch wenn die
+    Gründe des § 6 Abs 2 fehlen. -/
 theorem noe_identitaet_offenlegbar :
-    identitaetOffenlegbar .nein .ja .ja = .nein ∧
-    identitaetOffenlegbar .ja .nein .ja = .nein ∧
-    identitaetOffenlegbar .ja .ja .ja = .offen ∧
-    identitaetOffenlegbar .ja .ja .offen = .offen := by decide +kernel
+    identitaetOffenlegbar .nein .nein .ja .ja = .nein ∧
+    identitaetOffenlegbar .nein .ja .nein .ja = .nein ∧
+    identitaetOffenlegbar .nein .ja .ja .ja = .offen ∧
+    identitaetOffenlegbar .nein .ja .ja .offen = .offen ∧
+    identitaetOffenlegbar .ja .nein .nein .nein = .ja := by decide +kernel
 
 /-! ## Vergeltung und Beweislast (§ 15, § 16) -/
 
@@ -377,7 +393,7 @@ theorem noe_vermutung :
 
 /-! ## Strafen (§ 17) -/
 
-/-- § 17: Verwaltungsübertretung, Geldstrafe bis 5 000 Euro (Bezirksverwaltungsbehörde). In Cent. Eine Wiederholung ändert den Betrag nicht.
+/-- § 17: Verwaltungsübertretung, Geldstrafe bis 5 000 Euro (Bezirksverwaltungsbehörde). In Cent.
     @key 20001357/p17 -/
 def hoechststrafeCent : Nat := 500000
 
