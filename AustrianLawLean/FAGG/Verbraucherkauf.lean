@@ -61,6 +61,23 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Verbrauchergewährleistung an und verbietet auch Umgehungen über einschränkende
   Leistungsbeschreibungen.
 
+* **LG Feldkirch RFE0100031** (`ECLI:AT:LG00929:2015:RFE0100031`, zweite Instanz): Bei Maßanfertigungen (§ 18 Abs 1 Z 3) sei der Rücktritt zulässig, solange mit dem Anfertigen noch nicht begonnen wurde. Der EuGH hat zur Richtlinie 2011/83 anders
+  entschieden (C-529/19, CELEX `62019CJ0529`, 21. Oktober 2020): Die Ausnahme gilt nach dem Urteil, ob der Unternehmer mit der Herstellung begonnen hat oder nicht. `ausnahmeGreift` folgt dem Wortlaut und dem EuGH.
+
+## Spannungen
+
+### § 18 Abs 1 Z 3: Maßanfertigung vor Beginn der Fertigung
+
+* **Art:** Gerichte.
+* **Wortlaut:** „Waren, die nach Kundenspezifikationen angefertigt werden“.
+* **Rechtsprechung:** LG Feldkirch RFE0100031 lässt den Rücktritt vor Beginn der Fertigung zu; EuGH C-529/19 verneint das.
+* **Modell:** Folgt dem Wortlaut und dem EuGH.
+
+## Annahmen
+
+* § 18 Abs 4 nimmt nur Z 1 lit a zurück, und die lit a gilt bei Zahlungspflicht. Die Funktion unterscheidet bei vollständig erbrachten Dienstleistungen nicht, ob gezahlt werden muss; bei einer unentgeltlichen Dienstleistung gegen Daten an der Haustür
+  mit Druck antwortet sie deshalb zu weit (Recht bejaht).
+
 ## Befunde
 
 * **Recht auf Reparatur (VGG § 10 Abs 2a, 2026) verlängert Gewährleistung von 24 auf 36 Monate
@@ -96,6 +113,24 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * Allgemeine Rücktrittsrechte nach § 3 KSchG, Rücktrittsknopf-Detailtechnik und gerichtliche
   Fristenberechnung nach Kalendertagen (§ 902 ABGB).
 * Schadenersatz statt Gewährleistung (§ 933a ABGB); der Händlerregress (§ 933b ABGB) steht in `VGG.Rueckgriff`.
+
+## Nicht modelliert
+
+Gewährleistung wird hier nur in Teilaussagen gerechnet; vollständig in `VGG.Frist`, `VGG.Behelfe` und `VGG.Zwingend`.
+
+@nicht-modelliert 10001622/p933/abs2: Verjährung, rechnet das ABGB-Modul zur Verjährung.
+@nicht-modelliert 10001622/p933/abs3: Verjährung, rechnet das ABGB-Modul zur Verjährung.
+@nicht-modelliert 10001622/p933/abs4: Verjährung, rechnet das ABGB-Modul zur Verjährung.
+@nicht-modelliert 10002462/p9/t1: Die Unwirksamkeit geht in die AGB-Prüfung nur als Eingabe ein.
+@nicht-modelliert 20011654/p3/t1: Zwingendes Recht, rechnet `VGG.Zwingend`.
+@nicht-modelliert 20011654/p10/abs2: Beginn und Dauer im Einzelnen, rechnet `VGG.Frist`.
+@nicht-modelliert 20011654/p10/abs3: Verjährungsfrist, rechnet `VGG.Frist`.
+@nicht-modelliert 20011654/p11/abs2: Vermutung bei digitalen Leistungen, rechnet `VGG.Frist`.
+@nicht-modelliert 20011654/p12/abs1: Abhilfen, rechnet `VGG.Behelfe`.
+@nicht-modelliert 20011654/p12/abs2: Abhilfen, rechnet `VGG.Behelfe`.
+@nicht-modelliert 20011654/p12/abs3: Abhilfen, rechnet `VGG.Behelfe`.
+@nicht-modelliert 20011654/p12/abs4: Abhilfen, rechnet `VGG.Behelfe`.
+@nicht-modelliert 20011654/p12/abs5: Abhilfen, rechnet `VGG.Behelfe`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -155,7 +190,12 @@ inductive RuecktrittsAusnahme where
 /-- § 18 Abs 4: Kippt ein unerbetener Besuch in der Wohnung oder ein Ausflug einen Teil der Ausnahmen? Lesart: Beim Ausflug braucht es kein ‚unerbeten‘ (Wortlaut „eines unerbetenen Besuchs …
     in der Wohnung … oder auf einem Ausflug“; RL 2019/2161 zur Änderung von Art 16 RL 2011/83 nennt die Ausflüge neben den unerbetenen Besuchen ohne dieses Beiwort);
     die Gegenlesart bezieht ‚unerbeten‘ auch auf den Ausflug. Er hat stattgefunden trotz erkennbaren Widerspruchs (Z 1),
-    zwischen 20 und 7 Uhr oder an Sonn- oder Feiertag (Z 2), mit Zahlung von mehr als 250 € am Tag des Abschlusses im Beisein des Unternehmers (Z 3) oder gegen die GewO (Z 4). -/
+    zwischen 20 und 7 Uhr oder an Sonn- oder Feiertag (Z 2), mit Zahlung von mehr als 250 € am Tag des Abschlusses im Beisein des Unternehmers (Z 3) oder gegen die GewO (Z 4).
+    * @key 20008847/p18/abs4/satz1
+    * @key 20008847/p18/abs4/z1
+    * @key 20008847/p18/abs4/z2
+    * @key 20008847/p18/abs4/z3
+    * @key 20008847/p18/abs4/z4 -/
 def unterDruck (unerbetenOderAusflug trotzWiderspruch nachtOderFeiertag : Bool) (sofortZahlungCent : Nat) (gegenGewO : Bool) : Bool :=
   unerbetenOderAusflug && (trotzWiderspruch || nachtOderFeiertag || decide (25000 < sofortZahlungCent) || gegenGewO)
 
@@ -175,7 +215,27 @@ structure FernabsatzKauf where
   deriving DecidableEq, Repr
 
 /-- Greift eine wirksame Ausnahme vom Rücktrittsrecht nach § 18 Abs 1 bis 4 FAGG? § 18 Abs 4 nimmt bei unerbetenem Besuch unter Druck (`unterDruck`, nur bei außerhalb von
-    Geschäftsräumen geschlossenen Verträgen) die Ausnahmen Z 1 lit a, Z 2, Z 3 und Z 5 zurück, sonst keine. -/
+    Geschäftsräumen geschlossenen Verträgen) die Ausnahmen Z 1 lit a, Z 2, Z 3 und Z 5 zurück, sonst keine.
+    * @key 20008847/p18/abs1/satz1
+    * @key 20008847/p18/abs1/z1/satz1
+    * @key 20008847/p18/abs1/z1/lita
+    * @key 20008847/p18/abs1/z1/litb
+    * @key 20008847/p18/abs1/z2
+    * @key 20008847/p18/abs1/z3
+    * @key 20008847/p18/abs1/z4
+    * @key 20008847/p18/abs1/z5
+    * @key 20008847/p18/abs1/z6
+    * @key 20008847/p18/abs1/z7
+    * @key 20008847/p18/abs1/z8
+    * @key 20008847/p18/abs1/z9
+    * @key 20008847/p18/abs1/z10
+    * @key 20008847/p18/abs1/z11/satz1
+    * @key 20008847/p18/abs1/z11/lita
+    * @key 20008847/p18/abs1/z11/litb
+    * @key 20008847/p18/abs1/z11/litc
+    * @key 20008847/p18/abs2/satz1
+    * @key 20008847/p18/abs2/satz2
+    * @key 20008847/p18/abs3 -/
 def ausnahmeGreift (k : FernabsatzKauf) : Bool :=
   let druckAusschluss := k.ort == .ausserhalbGeschaeftsraeume && k.unerbetenerBesuchUnterDruck
   match k.ausnahme with
@@ -214,28 +274,37 @@ def ruecktrittsfristTage (k : FernabsatzKauf) (beginn : Grundlagen.Datum) : Nat 
 /-- Muss der Verbraucher die Rücksendekosten tragen (§ 15 Abs 2 FAGG)?
     Die Kosten entfallen nur, wenn der Unternehmer sie übernimmt oder die Unterrichtung über die
     Kostentragungspflicht (§ 4 Abs 1 Z 9) unterlassen hat — nicht allein wegen fehlender
-    Rücktrittsbelehrung (§ 4 Abs 1 Z 8). -/
+    Rücktrittsbelehrung (§ 4 Abs 1 Z 8).
+    * @key 20008847/p15/abs2 -/
 def verbraucherTraegtRuecksendekosten (k : FernabsatzKauf) (unternehmerUebernimmt : Bool) : Bool :=
   !unternehmerUebernimmt && k.ueberRuecksendekostenBelehrt
 
-/-- Kann der Verbraucher überhaupt für einen Wertverlust der Ware haften (§ 15 Abs 4 FAGG)? -/
+/-- Kann der Verbraucher überhaupt für einen Wertverlust der Ware haften (§ 15 Abs 4 FAGG)?
+    * @key 20008847/p15/abs4/satz1
+    * @key 20008847/p15/abs4/satz2 -/
 def wertersatzMoeglich (k : FernabsatzKauf) (ueberPruefungHinausGenutzt : Bool) : Bool :=
   k.ueberRuecktrittsrechtBelehrt && ueberPruefungHinausGenutzt
 
 /-- § 14 Abs 1, § 15 Abs 1: letzter rechnerischer Tag, an dem die Ware abzusenden (ab Abgabe der Erklärung) und das Geld zurückzuzahlen ist (ab Zugang der Erklärung): 14 Tage.
-    Die Verschiebung an freien Tagen ist nicht gerechnet. -/
+    Die Verschiebung an freien Tagen ist nicht gerechnet.
+    * @key 20008847/p14/abs1/satz1
+    * @key 20008847/p15/abs1/satz1 -/
 def rueckabwicklungEnde (tag : Nat) : Nat := tag + 14
 
-/-- § 15 Abs 1: Muss der Verbraucher die Ware zurückstellen? Nicht, wenn der Unternehmer angeboten hat, sie abzuholen; die Frist ist gewahrt, wenn sie bis zum Ende abgesendet wird. -/
+/-- § 15 Abs 1: Muss der Verbraucher die Ware zurückstellen? Nicht, wenn der Unternehmer angeboten hat, sie abzuholen; die Frist ist gewahrt, wenn sie bis zum Ende abgesendet wird.
+    * @key 20008847/p15/abs1/satz1
+    * @key 20008847/p15/abs1/satz2 -/
 def rueckstellungGewahrt (abholungAngeboten : Bool) (erklaerung absendung : Nat) : Bool :=
   abholungAngeboten || decide (absendung ≤ rueckabwicklungEnde erklaerung)
 
 /-- § 14 Abs 3: Der Unternehmer darf die Rückzahlung beim Warenkauf zurückhalten, bis er die Ware hat oder einen Nachweis der Rücksendung;
-    nicht, wenn er angeboten hat, die Ware selbst abzuholen. -/
+    nicht, wenn er angeboten hat, die Ware selbst abzuholen.
+    * @key 20008847/p14/abs3 -/
 def rueckzahlungZurueckhaltbar (abholungAngeboten wareZurueck nachweisRuecksendung : Bool) : Bool :=
   !abholungAngeboten && !wareZurueck && !nachweisRuecksendung
 
-/-- § 15 Abs 3: Muss der Unternehmer die Ware selbst abholen? Nur außerhalb von Geschäftsräumen, wenn sie beim Vertragsschluss in die Wohnung geliefert wurde und üblicherweise nicht per Post versandt wird. -/
+/-- § 15 Abs 3: Muss der Unternehmer die Ware selbst abholen? Nur außerhalb von Geschäftsräumen, wenn sie beim Vertragsschluss in die Wohnung geliefert wurde und üblicherweise nicht per Post versandt wird.
+    * @key 20008847/p15/abs3 -/
 def abholpflicht (ort : AbschlussOrt) (inDieWohnungGeliefert nichtPostueblich : Bool) : Bool :=
   ort == .ausserhalbGeschaeftsraeume && inDieWohnungGeliefert && nichtPostueblich
 
@@ -348,7 +417,10 @@ inductive Kaufgegenstand where
     `einmalVerbessert`: Gab es im Verbraucherkauf bereits eine Verbesserung nach § 12 Abs 2 VGG
     (§ 10 Abs 2a VGG, Fassung 2026: einmalige Verlängerung um 12 Monate)? Die Verlängerung gilt nur für Verträge nach dem
     30. September 2026 (§ 29 Abs 4 VGG); die Funktion kennt kein Vertragsdatum und rechnet immer die neue Fassung
-    (mit Datum und beiden Fassungen: `VGG.Frist.fristMonate`). -/
+    (mit Datum und beiden Fassungen: `VGG.Frist.fristMonate`).
+    * @key 20011654/p10/abs1
+    * @key 20011654/p10/abs2a
+    * @key 10001622/p933/abs1 -/
 def gewaehrleistungsfristMonate (verbrauchergeschaeft : Bool) (g : Kaufgegenstand)
     (einmalVerbessert : Bool) : Nat :=
   let basis :=
@@ -361,14 +433,16 @@ def gewaehrleistungsfristMonate (verbrauchergeschaeft : Bool) (g : Kaufgegenstan
     basis
 
 /-- Vermutungsfrist (Beweislastumkehr) in Monaten: 12 Monate im Verbraucherkauf (§ 11 Abs 1 VGG)
-    vs. 6 Monate im Privat- und B2B-Kauf (§ 924 ABGB). -/
+    vs. 6 Monate im Privat- und B2B-Kauf (§ 924 ABGB).
+    * @key 20011654/p11/abs1 -/
 def vermutungsfristMonate (verbrauchergeschaeft : Bool) (g : Kaufgegenstand) : Nat :=
   if verbrauchergeschaeft && g != .unbeweglicheSache then 12 else 6
 
 /-- Ist eine vertragliche Verkürzung der Gewährleistungsfrist auf 1 Jahr (12 Monate) im
     Verbraucherkauf zulässig (§ 10 Abs 4 VGG, § 3 VGG, § 9 KSchG)?
     Nur bei gebrauchten Waren, nur wenn *im Einzelnen ausgehandelt* (nie per AGB!), und bei Kfz
-    zusätzlich nur, wenn mehr als 12 Monate seit Erstzulassung verstrichen sind. -/
+    zusätzlich nur, wenn mehr als 12 Monate seit Erstzulassung verstrichen sind.
+    * @key 20011654/p10/abs4 -/
 def verkuerzungAuf1JahrZulaessig (g : Kaufgegenstand) (imEinzelnenAusgehandelt : Bool) : Bool :=
   if !imEinzelnenAusgehandelt then false
   else match g with
@@ -412,7 +486,8 @@ structure AbhilfeAblauf where
   deriving DecidableEq, Repr
 
 /-- Erfüllt der Unternehmer im konkreten Mangelfall seine Informationspflicht nach § 12 Abs 2a VGG?
-    Vor Mängelanzeige entsteht diese Pflicht noch nicht. -/
+    Vor Mängelanzeige entsteht diese Pflicht noch nicht.
+    * @key 20011654/p12/abs2a -/
 def abhilfeInformationspflichtErfuellt (a : AbhilfeAblauf) : Bool :=
   !a.mangelAngezeigt ||
   (a.vorAbhilfeUeberWahlrechtInformiert && a.vorAbhilfeUeberVerlaengerungInformiert)
