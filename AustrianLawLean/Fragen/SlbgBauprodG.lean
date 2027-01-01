@@ -14,8 +14,8 @@ namespace AustrianLawLean.Fragen.SlbgBauprodG
 open AustrianLawLean.SlbgBauprodG.Strafen in
 /-- **Frage:** Sie bringen in Salzburg am 15. September 2025 ein Bauprodukt ohne die erforderliche CE-Kennzeichnung auf dem Markt
 bereit. Welche Geldstrafe droht Ihnen?
-**Antwort:** Mindestens 2 500 Euro und höchstens 50 000 Euro (§ 18 Abs 1 Z 5 und Abs 2 Salzburger Bauproduktegesetz). Überwiegen
-Milderungsgründe deutlich, kann die Behörde bis auf 1 250 Euro gehen (§ 20 VStG). -/
+**Antwort:** Mindestens 2 500 Euro und höchstens 50 000 Euro (§ 18 Abs 1 Z 5 und Abs 2 Salzburger Bauproduktegesetz). Überwiegen die
+Milderungsgründe beträchtlich oder sind Sie jugendlich, kann die Behörde bis auf 1 250 Euro gehen (§ 20 VStG). -/
 theorem frage_slbg_ohne_ce_2025 :
     rahmenFuer ⟨2025, 9, 15⟩ .nein = .rahmen ⟨some 2500, 50000⟩ := by
   decide
@@ -23,11 +23,11 @@ theorem frage_slbg_ohne_ce_2025 :
 open AustrianLawLean.SlbgBauprodG.Strafen in
 /-- **Frage:** Sie haben am 15. März 2024 in Salzburg ein solches Bauprodukt auf dem Markt bereitgestellt. Gilt für Sie ein
 Mindestbetrag?
-**Antwort:** Nein, wenn das neue Recht für Sie nicht günstiger ist: dann gilt der Rahmen bis 50 000 Euro ohne Mindestbetrag (§ 18
-Abs 2 in der bis 31. Juli 2025 geltenden Fassung, § 20 Abs 7 Salzburger Bauproduktegesetz). Ob das neue Recht zur Zeit des
-erstinstanzlichen Bescheides günstiger ist, ist offen; dann ist auch der Rahmen offen. -/
+**Antwort:** Nein. Für diese Tat gilt der Rahmen bis 50 000 Euro ohne Mindestbetrag. Das neue Recht wäre nur anzuwenden,
+wenn es für Sie günstiger ist, und die neue Mindeststrafe macht es nicht günstiger (§ 18 Abs 2 in der bis 31. Juli 2025
+geltenden Fassung, § 20 Abs 7 Salzburger Bauproduktegesetz). -/
 theorem frage_slbg_alt_ohne_mindest :
-    rahmenFuer ⟨2024, 3, 15⟩ .nein = .rahmen ⟨none, 50000⟩ ∧ rahmenFuer ⟨2024, 3, 15⟩ .offen = .offen := by
+    rahmenFuer ⟨2024, 3, 15⟩ .nein = .rahmen ⟨none, 50000⟩ := by
   decide
 
 open AustrianLawLean.SlbgBauprodG.Zulassung in
@@ -45,6 +45,6 @@ open AustrianLawLean.SlbgBauprodG.Zulassung in
 (§ 8 Abs 4 Satz 5 Salzburger Bauproduktegesetz). -/
 theorem frage_slbg_zulassung_verlaengerung :
     verlaengerungAntragRechtzeitig ⟨2031, 12, 31⟩ ⟨2032, 1, 10⟩ = .nein := by
-  decide
+  decide +kernel
 
 end AustrianLawLean.Fragen.SlbgBauprodG

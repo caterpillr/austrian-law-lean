@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -17,11 +18,13 @@ Wortlaut § 8 Abs 4 (Auszug, Fassung `LSB40016503`; Sätze nach Zählung des Abs
 Annahmen (Lesarten):
 * Zählweise: fünf Kalenderjahre ab dem Tag des Beginns. Der letzte Tag, den die Befristung höchstens haben darf, ist der Tag vor
   dem gleichen Datum nach fünf Jahren. Der Text nennt keine Zählweise. Fällt das Ende auf den Tag danach, ist das Ergebnis `offen`
-  (die Frist könnte auch mit diesem Tag enden). Für einen Beginn am 29. Februar fehlt das gleiche Datum in den Folgejahren:
-  `offen`.
-* „vor Ablauf der Frist“: ein Antrag am letzten Tag der Frist zählt noch als rechtzeitig. Ein Antrag danach ist verspätet,
-  wenn der letzte Tag auf einen Werktag fällt; fällt er auf Samstag oder Sonntag, ist das Ergebnis `offen`, weil eine
-  Verschiebung des Fristendes nicht geregelt ist (siehe Nicht modelliert).
+  (die Frist könnte auch mit diesem Tag enden). Für einen Beginn am 29. Februar fehlt das gleiche Datum fünf Jahre später:
+  Ein Ende am 28. Februar oder 1. März dieses Jahres ist `offen`, ein früheres zulässig, ein späteres nicht.
+* „vor Ablauf der Frist“: ein Antrag am letzten Tag der Frist zählt als rechtzeitig. Fällt dieser Tag auf einen Samstag,
+  Sonntag, Feiertag, den Karfreitag oder den 24. Dezember, sagt der Text nicht, ob das Ende nach § 33 Abs 2 AVG auf den
+  nächsten Werktag rückt: Ein Antrag bis zu diesem Werktag ist `offen`, ein späterer verspätet
+  (`Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung`). `antrag` ist der Tag, den der Aufrufer angibt (Tag des
+  Einlangens oder, wo der Postlauf nicht zählt, der Postaufgabe).
 * Die Verlängerung beginnt am Tag nach dem Ablauf der bisherigen Frist (Lesart, der Text sagt nur „um jeweils höchstens fünf
   Jahre“).
 * Eingaben, bei denen das Ende vor dem Stichtag liegt, sind unmöglich: `offen`.
@@ -36,8 +39,9 @@ Regeln oben folgen allein dem Wortlaut (und sind deshalb keine Rechtsprechungss�
 
 * Eine Befristung über fünf Jahre hinaus ist nicht zulässig (`befristung_sieben_jahre_nein`). Die Grenze liegt beim Tag vor dem
   gleichen Datum nach fünf Jahren, das ist eine Zählweise (Annahme); einen Tag danach ist es `offen` (`befristung_grenze_beispiel`).
-* Eine Verlängerung braucht den Antrag vor dem Ablauf; ein Antrag danach ist verspätet, außer der Ablauf fällt auf ein Wochenende
-  (`verlaengerung_verspaetet_nein`, `verlaengerung_wochenende_offen`).
+* Eine Verlängerung braucht den Antrag vor dem Ablauf; ein Antrag danach ist verspätet (`verlaengerung_verspaetet_nein`). Fällt
+  der Ablauf auf einen freien Tag, bleibt der Antrag bis zum nächsten Werktag `offen` (`verlaengerung_wochenende_offen`,
+  `verlaengerung_feiertag_offen`).
 
 ## Geltungsbeginn
 
@@ -50,10 +54,6 @@ frühere Bautechnische Zulassung gilt, ist hier nicht geprüft.
 
 * Die Voraussetzungen der Erteilung (§ 8 Abs 1 bis 3 und Abs 4 Sätze 1 und 2), die Vorschreibungen (§ 8 Abs 4 Satz 3), Inhalt
   (Abs 5), Wirkung gegenüber Dritten (Abs 6) und die jährliche Liste (Abs 7).
-* Feiertage: ein Ablauf auf einen Feiertag, der kein Samstag und Sonntag ist, wird hier wie ein Werktag behandelt; eine
-  Verschiebung des Fristendes (§ 33 AVG, § 903 ABGB) ist nicht geprüft. Das ist eine offene Stelle.
-* Die Zustellung oder das Einlangen des Antrags (Postaufgabe oder Einlangen) ist nicht geregelt: `antrag` ist der Tag, den der
-  Aufrufer angibt.
 * Eine Zulassung aus einem anderen Bundesland nach der Länder-Vereinbarung gilt als gleichwertig (§ 8 Abs 7 Satz 2); dieses Modul
   gilt nur für Zulassungen dieses Gesetzes.
 -/
@@ -75,31 +75,35 @@ def hoechstesEnde (stichtag : AustrianLawLean.Grundlagen.Datum) : AustrianLawLea
   vortag (plusJahre stichtag hoechstdauerJahre)
 
 /-- Befristung auf das Ende `ende` bei Erteilung am `stichtag`: `ja`, wenn das Ende nicht nach dem Höchstende liegt; `offen`
-    bei einem Tag danach (Zählweise), vor dem 1. 1. 2015, bei einem Stichtag am 29. Februar und bei einem Ende vor dem
-    Stichtag (unmögliche Eingabe); sonst `nein`. -/
+    bei einem Tag danach (Zählweise), vor dem 1. 1. 2015 und bei einem Ende vor dem Stichtag (unmögliche Eingabe); sonst
+    `nein`. Beginnt die Frist an einem 29. Februar, sind nur der 28. Februar und der 1. März fünf Jahre später `offen`. -/
 def befristungZulaessig (stichtag ende : AustrianLawLean.Grundlagen.Datum) : Wertung :=
   if stichtag.lt fassungBeginn = true then .offen
   else if ende.lt stichtag = true then .offen
-  else if stichtag.monat = 2 ∧ stichtag.tag = 29 then .offen
+  else if stichtag.monat = 2 ∧ stichtag.tag = 29 then
+    if le ende ⟨stichtag.jahr + hoechstdauerJahre, 2, 27⟩ then .ja
+    else if le ende ⟨stichtag.jahr + hoechstdauerJahre, 3, 1⟩ then .offen
+    else .nein
   else if le ende (hoechstesEnde stichtag) then .ja
   else if le ende (folgetag (hoechstesEnde stichtag)) then .offen
   else .nein
 
 /-- Verlängerung: der Antrag (`antrag`) wird vor dem Ablauf der bisherigen Frist (letzter Tag `ablauf`) eingebracht.
-    `ja`, wenn er am Ablauf oder früher liegt. Nach dem Ablauf: `offen`, wenn der Ablauf auf Samstag oder Sonntag fällt
-    (Verschiebung ungeregelt), sonst `nein`. -/
+    `ja` bis zum Ablauf; fällt dieser auf einen freien Tag, `offen` bis zum nächsten Werktag; danach `nein`. Für einen Ablauf
+    vor dem 1. 1. 2015 `offen`. -/
 def verlaengerungAntragRechtzeitig (ablauf antrag : AustrianLawLean.Grundlagen.Datum) : Wertung :=
-  if le antrag ablauf then .ja
-  else if 5 ≤ wochentag ablauf then .offen
-  else .nein
+  if ablauf.lt fassungBeginn = true then .offen
+  else AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung ablauf antrag
 
-/-- Eine Verlängerung nach Ablauf `ablauf`, rechtzeitig beantragt (`antrag`), bis zum Ende `neuesEnde`: die
-    Verlängerung beginnt am Tag nach dem Ablauf (Lesart) und darf höchstens fünf Jahre dauern. -/
+/-- Eine Verlängerung nach Ablauf `ablauf`, beantragt am `antrag`, bis zum Ende `neuesEnde`: die Verlängerung beginnt am
+    Tag nach dem Ablauf (Lesart) und darf höchstens fünf Jahre dauern. Ein verspäteter Antrag oder eine zu lange Dauer ergeben
+    `nein`, auch wenn das jeweils andere offen ist. -/
 def verlaengerungZulaessig (ablauf antrag neuesEnde : AustrianLawLean.Grundlagen.Datum) : Wertung :=
-  match verlaengerungAntragRechtzeitig ablauf antrag with
-  | .ja => befristungZulaessig (folgetag ablauf) neuesEnde
-  | .nein => .nein
-  | .offen => .offen
+  match verlaengerungAntragRechtzeitig ablauf antrag, befristungZulaessig (folgetag ablauf) neuesEnde with
+  | .nein, _ => .nein
+  | _, .nein => .nein
+  | .ja, dauer => dauer
+  | .offen, _ => .offen
 
 /-! ## Sätze und Beispiele -/
 
@@ -118,8 +122,11 @@ theorem befristung_sieben_jahre_nein :
     befristungZulaessig ⟨2027, 1, 1⟩ ⟨2033, 12, 31⟩ = .nein := by
   decide
 
-/-- Beispiel: Ein Beginn am 29. Februar ist `offen`: die Zählweise für den Jahrestag ist nicht geregelt. -/
-theorem befristung_schaltjahr_offen : befristungZulaessig ⟨2028, 2, 29⟩ ⟨2033, 2, 28⟩ = .offen := by
+/-- Beispiel: Bei einem Beginn am 29. Februar 2028 sind nur der 28. Februar und der 1. März 2033 `offen` (die Zählweise für
+    den fehlenden Jahrestag ist nicht geregelt). -/
+theorem befristung_schaltjahr_offen :
+    befristungZulaessig ⟨2028, 2, 29⟩ ⟨2033, 2, 27⟩ = .ja ∧ befristungZulaessig ⟨2028, 2, 29⟩ ⟨2033, 2, 28⟩ = .offen ∧
+    befristungZulaessig ⟨2028, 2, 29⟩ ⟨2033, 3, 1⟩ = .offen ∧ befristungZulaessig ⟨2028, 2, 29⟩ ⟨2033, 3, 2⟩ = .nein := by
   decide
 
 /-- Beispiel: Eine Erteilung vor dem 1. 1. 2015 ist `offen`, auch wenn die Dauer über fünf Jahre nicht hinausginge. -/
@@ -134,21 +141,35 @@ theorem befristung_ende_vor_stichtag_offen : befristungZulaessig ⟨2027, 1, 1�
 theorem verlaengerung_antrag_grenze :
     verlaengerungAntragRechtzeitig ⟨2031, 12, 31⟩ ⟨2031, 12, 31⟩ = .ja ∧
     verlaengerungAntragRechtzeitig ⟨2031, 12, 31⟩ ⟨2032, 1, 1⟩ = .nein := by
-  decide
+  decide +kernel
 
-/-- Beispiel: Fällt der Ablauf auf einen Samstag (31. 12. 2033), ist ein Antrag am 2. 1. 2034 `offen`, nicht `nein`. -/
-theorem verlaengerung_wochenende_offen : verlaengerungAntragRechtzeitig ⟨2033, 12, 31⟩ ⟨2034, 1, 2⟩ = .offen := by
-  decide
+/-- Beispiel: Fällt der Ablauf auf einen Samstag (31. 12. 2033), ist ein Antrag am Montag, 2. 1. 2034, `offen`, einer am
+    3. 1. 2034 verspätet. -/
+theorem verlaengerung_wochenende_offen :
+    verlaengerungAntragRechtzeitig ⟨2033, 12, 31⟩ ⟨2034, 1, 2⟩ = .offen ∧
+    verlaengerungAntragRechtzeitig ⟨2033, 12, 31⟩ ⟨2034, 1, 3⟩ = .nein := by
+  decide +kernel
+
+/-- Beispiel: Läuft die Frist am 24. 12. 2031 ab, ist ein Antrag am Montag, 29. 12., `offen`, einer am 30. 12. verspätet. -/
+theorem verlaengerung_feiertag_offen :
+    verlaengerungAntragRechtzeitig ⟨2031, 12, 24⟩ ⟨2031, 12, 29⟩ = .offen ∧
+    verlaengerungAntragRechtzeitig ⟨2031, 12, 24⟩ ⟨2031, 12, 30⟩ = .nein := by
+  decide +kernel
+
+/-- Beispiel: Eine zu lange Verlängerung ist auch dann unzulässig, wenn die Rechtzeitigkeit des Antrags offen ist. -/
+theorem verlaengerung_zu_lang_nein :
+    verlaengerungZulaessig ⟨2033, 12, 31⟩ ⟨2034, 1, 2⟩ ⟨2045, 12, 31⟩ = .nein := by
+  decide +kernel
 
 /-- Beispiel: Eine rechtzeitig beantragte Verlängerung ab dem 1. 1. 2032 bis 31. 12. 2036 ist zulässig; bis 31. 12. 2037 nicht. -/
 theorem verlaengerung_fuenf_jahre :
     verlaengerungZulaessig ⟨2031, 12, 31⟩ ⟨2031, 12, 1⟩ ⟨2036, 12, 31⟩ = .ja ∧
     verlaengerungZulaessig ⟨2031, 12, 31⟩ ⟨2031, 12, 1⟩ ⟨2037, 12, 31⟩ = .nein := by
-  decide
+  decide +kernel
 
 /-- Beispiel: Eine verspätete Verlängerung ist nicht zulässig, auch wenn die neue Dauer fünf Jahre nicht übersteigt. -/
 theorem verlaengerung_verspaetet_nein :
     verlaengerungZulaessig ⟨2031, 12, 31⟩ ⟨2032, 1, 2⟩ ⟨2036, 12, 31⟩ = .nein := by
-  decide
+  decide +kernel
 
 end AustrianLawLean.SlbgBauprodG.Zulassung

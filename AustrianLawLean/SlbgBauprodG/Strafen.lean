@@ -36,6 +36,10 @@ Die Fassung mit Mindeststrafe gilt seit 1. 8. 2025 (§ 20 Abs 7, Fassung LGBl Nr
 gilt die Fassung ohne Mindeststrafe (§ 20 Abs 5, LGBl Nr 62/2021). Vor dem 1. 8. 2021 ist der Wortlaut des § 18 nicht gelesen:
 `nichtModelliert`.
 
+Ist das neue Recht für den Täter günstiger, ist es anzuwenden. Günstiger kann es nur am Tatbestand sein (eine Mindeststrafe bei
+gleicher Obergrenze macht es nicht günstiger); welchen Rahmen es dann gibt und ob die Tat noch erfasst ist, bestimmt dieses
+Modul nicht (`neuesRechtMassgeblich`).
+
 ## Rechtsprechung
 
 Abfragen im RIS am 1. 1. 2027: Zum Gesetz (Titel „Bauproduktegesetz“) kein Rechtssatz bei VwGH und LVwG (je 0 Treffer). Zur
@@ -45,8 +49,8 @@ ungünstiger macht, ist auf dieses Gesetz übertragen **Analogie**.
 
 ## Befunde
 
-* Die Mindeststrafe 2 500 Euro gilt für den 1. 8. 2025 und die Tage danach (`am_1_8_2025_mindest_2500`); für Taten vor dem
-  1. 8. 2025 bleibt es ohne Mindestbetrag, wenn das neue Recht nicht günstiger ist (`vor_mindeststrafe_kein_mindest`,
+* Die Mindeststrafe 2 500 Euro gilt für den 1. 8. 2025 und die Tage danach (`am_1_8_2025_mindest_2500`); für Taten vom 1. 8. 2021
+  bis 31. 7. 2025 bleibt es ohne Mindestbetrag, wenn das neue Recht nicht günstiger ist (`vor_mindeststrafe_kein_mindest`,
   `altes_recht_ohne_mindest_beispiel`).
 * Die Untergrenze ist die Hälfte des Mindestbetrags, wenn die Milderung des § 20 VStG greift: 125 000 Cent, also 1 250 Euro
   (`untergrenze_beispiel`).
@@ -59,6 +63,8 @@ ungünstiger macht, ist auf dieses Gesetz übertragen **Analogie**.
 * Die Ersatzfreiheitsstrafe (bis sechs Wochen, Abs 2) ist nur im Wortlaut genannt.
 * Die Milderung des § 20 VStG hat zwei Voraussetzungen (beträchtliches Überwiegen der Milderungsgründe; Jugendlicher). Das Modell
   nimmt sie als eine einzige Wertung `milderung`; getrennte Eingaben sind offen.
+* Absehen von der Strafe oder Ermahnung (§ 45 VStG, hier nicht am Text geprüft): `untergrenzeMitMilderung` sagt nur etwas
+  über die Unterschreitung nach § 20 VStG und ist keine absolute Untergrenze.
 * Verjährung (VStG § 31), Strafbemessung innerhalb des Rahmens (VStG § 19), Zuständigkeit (Bezirksverwaltungsbehörde).
 * Die Fassung vor 1. 8. 2021 ist nicht gelesen.
 -/
@@ -86,16 +92,18 @@ inductive Ergebnis where
   | rahmen (r : Strafrahmen)
   | nichtModelliert
   | offen
+  /-- Das günstigere neue Recht ist anzuwenden; seinen Rahmen und ob die Tat noch erfasst ist, bestimmt das Modell nicht. -/
+  | neuesRechtMassgeblich
   deriving DecidableEq, Repr
 
 /-- Der Rahmen der Geldstrafe für eine Tat am Tag `stichtag`. `neuGuenstiger` ist die Wertung, ob das neue Recht zur Zeit
-    des erstinstanzlichen Bescheides für den Täter günstiger ist (§ 20 Abs 7 Satz 2). Ist es günstiger, gilt sein Rahmen;
-    dass eine Mindeststrafe für den Täter günstiger sei, folgt daraus nicht (siehe das Beispiel unten). -/
+    des erstinstanzlichen Bescheides für den Täter günstiger ist (§ 20 Abs 7 Satz 2). Ist es günstiger, ist es anzuwenden;
+    sein Rahmen wird hier nicht bestimmt, denn die Mindeststrafe macht das neue Recht nicht günstiger. -/
 def rahmenFuer (stichtag : AustrianLawLean.Grundlagen.Datum) (neuGuenstiger : Wertung) : Ergebnis :=
   if stichtag.lt fassung2021Beginn = true then .nichtModelliert
   else if stichtag.lt mindeststrafeBeginn = false then .rahmen ⟨some 2500, 50000⟩
   else match neuGuenstiger with
-    | .ja => .rahmen ⟨some 2500, 50000⟩
+    | .ja => .neuesRechtMassgeblich
     | .nein => .rahmen ⟨none, 50000⟩
     | .offen => .offen
 
@@ -130,11 +138,10 @@ theorem altes_recht_ohne_mindest_beispiel :
     rahmenFuer ⟨2024, 3, 15⟩ .nein = .rahmen ⟨none, 50000⟩ := by
   decide
 
-/-- Beispiel (kein Regelfall): Wäre das neue Recht günstiger, gälte sein Rahmen mit Mindeststrafe. Eine Mindeststrafe bei gleicher
-    Obergrenze macht das neue Recht nicht günstiger; eine Günstigkeit kann nur am Tatbestand liegen (etwa an einer engeren
-    Ziffer). -/
+/-- Beispiel (kein Regelfall): Ist das neue Recht günstiger (etwa wegen einer engeren Ziffer), gibt das Modell weder den alten
+    Rahmen noch die neue Mindeststrafe aus. -/
 theorem altes_recht_neu_guenstiger_beispiel :
-    rahmenFuer ⟨2024, 3, 15⟩ .ja = .rahmen ⟨some 2500, 50000⟩ := by
+    rahmenFuer ⟨2024, 3, 15⟩ .ja = .neuesRechtMassgeblich := by
   decide
 
 /-- Ist die Günstigkeit offen, bleibt der Rahmen für eine Tat vor dem 1. 8. 2025 offen, nicht „ohne Mindestbetrag“. -/
