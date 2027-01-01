@@ -118,7 +118,6 @@ fällt dabei aus der Garantie (Lesart, `mindestNachWechselCent`). Für freie Die
 
 ## Nicht modelliert
 
-
 * @nicht-modelliert p16/abs1/satz2: Verkürzung der Fälligkeit bei Abfuhr nach § 27 Abs 8.
 * @nicht-modelliert p14/abs3: Aufschub der Verfügung bis zu einem späteren Anspruch; das
   Grundmodul gibt dafür die Weiterveranlagung, gerechnet wird der spätere Anspruch nicht mit.

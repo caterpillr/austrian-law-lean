@@ -61,3 +61,19 @@ Bau der geänderten Module und direkten Nutzer mit `--wfail`, `stellen.py --stre
 `verify/`. Mutation der geänderten Funktionen: ein gleichwertiger Überlebender (`zuletztErschienen`, Gleichstand zweier gleicher Tage).
 Hinweise der Vorprüfung: doppelte Satznamen und fehlende Übersichtslinks betreffen bestehende Sätze und Funktionen, nicht dieses Paket.
 Kein Gate, kein Vollbau, kein Link-Check der Webseite.
+
+## Endkontrolle
+
+**Gelesen:** der ganze Diff und dieser Bericht.
+
+**Am Normtext verglichen:** § 3 S.ObjG in beiden Fassungen (`LSB40032313`, `LSB40031329`), § 6 Abs 4 bis 6 (`LSB40032314`), § 17 Abs 7 und 8 in
+LGBl. Nr. 68/2026 und 134/2026, § 87 Abs 34 L-VBG in LGBl. Nr. 68/2026, § 17 Abs 1 BMSVG ab 2028 (`NOR40280896`), BGBl. III Nr. 100/2024 (Belarus).
+
+**Bestätigt:** Fachgruppenleitung ab 1. Juli 2027 öffentlich ausgeschrieben; der neue Wegfallgrund in § 3 Abs 8 Z 2 lit b; der letzte Satz des Abs 8
+bleibt außer Kraft; Lebensversicherung als Ziel erst ab 2028; die Suspendierung für Belarus endete mit 31. Dezember 2026.
+
+**Geändert:** nur ein Schreibfehler in `SbgLVBG.Karenz` und eine Leerzeile; kein Ergebnis.
+
+**Nicht nachgelesen:** die Novelle BGBl. I Nr. 129/2026, die Suche in den Kärntner und Tiroler Landesgesetzblättern, das Salzburger Aufhebungsgesetz.
+
+Keine Rechtsauskunft.

@@ -246,7 +246,7 @@ def anspruchAngehoerige (stichtag : Datum) (angesucht angehoeriger ganzeArbeitsk
     else .nein
 
 /-- § 38 Abs 4: Meldung des Wegfalls binnen zwei Wochen. Lesart: Endet die Frist an einem freien Tag, ist zwischen diesem und dem
-nächsten Werktag offen. Fällt der Wegfall nach den 30. 6. 2027, `offen`. -/
+nächsten Werktag offen. Liegt der Wegfall nach dem 30. 6. 2027, `offen`. -/
 def meldungRechtzeitig (wegfall meldung : Datum) : Wertung :=
   if Datum.lt ⟨2027, 6, 30⟩ wegfall then .offen
   else AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage wegfall 14) meldung
