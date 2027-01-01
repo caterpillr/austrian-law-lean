@@ -346,7 +346,9 @@ import AustrianLawLean.ADBG.Pflichten
 import AustrianLawLean.ADBG.Uebergang
 import AustrianLawLean.ADBG.Verfahren
 import AustrianLawLean.Aenderungen
+import AustrianLawLean.AerzteG.Aerzteliste
 import AustrianLawLean.AerzteG.Anerkennung
+import AustrianLawLean.AerzteG.Anerkennungsverfahren
 import AustrianLawLean.AerzteG.Anrechnung
 import AustrianLawLean.AerzteG.Ausbildungsqualitaet
 import AustrianLawLean.AerzteG.Ausbildungsstaetten
@@ -354,11 +356,15 @@ import AustrianLawLean.AerzteG.Ausbildungsverfahren
 import AustrianLawLean.AerzteG.Basisausbildung
 import AustrianLawLean.AerzteG.Berufsausuebung
 import AustrianLawLean.AerzteG.Berufsberechtigung
+import AustrianLawLean.AerzteG.Berufsbezeichnungen
 import AustrianLawLean.AerzteG.Berufspflichten
+import AustrianLawLean.AerzteG.Dienstleistung
 import AustrianLawLean.AerzteG.Dokumentation
 import AustrianLawLean.AerzteG.Facharztausbildung
 import AustrianLawLean.AerzteG.Heilbehandlung
 import AustrianLawLean.AerzteG.Lehrpraxen
+import AustrianLawLean.AerzteG.Notarzt
+import AustrianLawLean.AerzteG.Sonderberechtigungen
 import AustrianLawLean.AerzteG.Verjaehrungshemmung
 import AustrianLawLean.AerzteG.Verschwiegenheit
 import AustrianLawLean.AesthOpG.Altersgrenze
