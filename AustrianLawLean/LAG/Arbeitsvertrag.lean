@@ -1,4 +1,5 @@
 import AustrianLawLean.AVRAG.Dienstzettel
+import AustrianLawLean.AngG.Aufloesung19
 import AustrianLawLean.LAG.Kuendigung
 import AustrianLawLean.Grundlagen.Wertung
 
@@ -75,7 +76,7 @@ inductive Pflicht where
   deriving DecidableEq, Repr
 
 /-- § 6 Abs 1 und 4: Muss ein Dienstschein ausgehändigt werden? `vertragsschluss` entscheidet, ob die Fassung 2024 gilt. Entfällt bei schriftlichem Vertrag mit allen Angaben, oder bei Gelegenheitsarbeit höchstens zwei Monate
-    (`gelegenheitsarbeitMonate`). Auslandsangaben in anderen Unterlagen: `offen` (Spannungen).
+    (`dauerMonate`, angefangene Monate zählen voll). Auslandsangaben in anderen Unterlagen: `offen` (Spannungen).
     @key 20011524/p6/abs4 -/
 def dienstscheinPflicht (vertragsschluss : Datum) (vertragMitAllenAngaben : Bool) (gelegenheitsarbeit : Bool) (dauerMonate : Nat)
     (auslandsangabenInAnderenUnterlagen : Bool) : Pflicht :=
@@ -110,9 +111,11 @@ def verweisungZulaessig (a : Angabe) (istGrundlohnAngabe : Bool) : Bool :=
 
 /-- § 6 Abs 6: Muss eine Änderung mitgeteilt werden und wurde sie rechtzeitig mitgeteilt? Keine Mitteilung, wenn die Änderung aus einer Änderung gesetzlicher Bestimmungen oder kollektiver Normen folgt, **auf die nach Abs 5 verwiesen wurde**.
     Sonst unverzüglich, spätestens am Tag des Wirksamwerdens, schriftlich; anders als § 2 Abs 6 AVRAG gibt es keine Ausnahme für den Grundlohn oder die Vorrückung.
+    Für vor dem 28. März 2024 geschlossene Verträge `offen` (§ 430 Abs 11).
     @key 20011524/p6/abs6 -/
-def aenderungOrdnungsgemaess (ausGesetzOderNorm daraufVerwiesen : Bool) (schriftlich : Bool) (unverzueglich : Wertung) (mitgeteilt wirksam : Datum) : Wertung :=
-  if ausGesetzOderNorm && daraufVerwiesen then .ja
+def aenderungOrdnungsgemaess (vertragsschluss : Datum) (ausGesetzOderNorm daraufVerwiesen : Bool) (schriftlich : Bool) (unverzueglich : Wertung) (mitgeteilt wirksam : Datum) : Wertung :=
+  if Datum.lt vertragsschluss ⟨2024, 3, 28⟩ then .offen
+  else if ausGesetzOderNorm && daraufVerwiesen then .ja
   else .und (.ofBool (schriftlich && Datum.le mitgeteilt wirksam)) unverzueglich
 
 /-- § 6a Satz 1 bis 3: Strafrahmen in Cent: 100 bis 436 Euro; bei mehr als fünf Betroffenen oder einschlägiger rechtskräftiger Bestrafung innerhalb der letzten drei Jahre 500 bis 2 000 Euro. Es bleibt eine Übertretung, wie viele auch betroffen sind.
@@ -125,11 +128,11 @@ def strafrahmenCent (tag : Datum) (betroffene : Nat) (bestraftInDreiJahren : Boo
   else if decide (5 < betroffene) || bestraftInDreiJahren then some (50000, 200000)
   else some (10000, 43600)
 
-/-- § 6a Satz 4: Die Behörde hat von der Geldstrafe abzusehen, wenn nach Einleitung des Verfahrens der Dienstschein nachweislich ausgehändigt ist **und** das Verschulden gering ist.
+/-- § 6a Satz 4: Die Behörde hat von der Geldstrafe abzusehen, wenn sie im eingeleiteten Verfahren feststellt, dass der Dienstschein inzwischen nachweislich ausgehändigt ist (auch wenn das schon vor der Einleitung war) **und** das Verschulden gering ist.
     @key 20011524/p6a/t1/satz4 -/
-def strafeEntfaellt (tag : Datum) (nachEinleitung nachweislichAusgehaendigt : Bool) (verschuldenGering : Wertung) : Wertung :=
+def strafeEntfaellt (tag : Datum) (inzwischenNachweislichAusgehaendigt : Bool) (verschuldenGering : Wertung) : Wertung :=
   if Datum.lt tag ⟨2024, 7, 20⟩ then .offen
-  else .und (.ofBool (nachEinleitung && nachweislichAusgehaendigt)) verschuldenGering
+  else .und (.ofBool inzwischenNachweislichAusgehaendigt) verschuldenGering
 
 /-- Stand eines Arbeitsverhältnisses nach Ablauf einer Befristung. -/
 inductive NachAblauf where
@@ -151,10 +154,10 @@ def benachteiligungUnzulaessig (schlechterBehandelt sachlicherGrund : Wertung) :
 def informationGenuegt (einzeln allgemeineBekanntgabe geeigneteStelle leichtZugaenglich : Bool) : Bool :=
   einzeln || (allgemeineBekanntgabe && geeigneteStelle && leichtZugaenglich)
 
-/-- § 10 Abs 1: Ist die vereinbarte Dauer der Probezeit (ab `beginn`, letzter Tag `ende`) zulässig? Bis zum Vortag des gleichnamigen Tages im Folgemonat ja; der gleichnamige Tag ist `offen` (Lesart); später nein.
+/-- § 10 Abs 1: Ist die vereinbarte Dauer der Probezeit (ab `beginn`, letzter Tag `ende`) zulässig? Bis zum Vortag des gleichnamigen Tages im Folgemonat ja (`AngG.Aufloesung19.monateLetzterTag`; fehlt dieser Tag, bis zum Monatsletzten); der gleichnamige Tag ist `offen` (Lesart; das Modell zu § 19 Abs 2 AngG sagt dort nein); später nein.
     @key 20011524/p10/abs1 -/
 def probezeitZulaessig (beginn ende : Datum) : Wertung :=
-  if Datum.lt ende (beginn.plusMonate 1) then .ja else if ende == beginn.plusMonate 1 then .offen else .nein
+  if Datum.le ende (AngG.Aufloesung19.monateLetzterTag beginn 1) then .ja else if ende == beginn.plusMonate 1 then .offen else .nein
 
 /-- § 10 Abs 1: Kann das Probearbeitsverhältnis am `tag` jederzeit gelöst werden (beide Teile)? Nur innerhalb der Probezeit und des ersten Monats; Tage vor `beginn` ergeben `offen`.
     @key 20011524/p10/abs1 -/
@@ -222,14 +225,14 @@ theorem lag_strafrahmen_grenzen :
     strafrahmenCent ⟨2027, 1, 1⟩ 5 false = some (10000, 43600) ∧ strafrahmenCent ⟨2027, 1, 1⟩ 6 false = some (50000, 200000) ∧
     strafrahmenCent ⟨2027, 1, 1⟩ 1 true = some (50000, 200000) ∧ strafrahmenCent ⟨2024, 7, 19⟩ 1 false = none ∧
     strafrahmenCent ⟨2024, 7, 20⟩ 1 false = some (10000, 43600) ∧
-    strafeEntfaellt ⟨2027, 1, 1⟩ true true .ja = .ja ∧ strafeEntfaellt ⟨2027, 1, 1⟩ true true .nein = .nein ∧ strafeEntfaellt ⟨2027, 1, 1⟩ true false .ja = .nein ∧
-    strafeEntfaellt ⟨2027, 1, 1⟩ false true .ja = .nein ∧ strafeEntfaellt ⟨2027, 1, 1⟩ true true .offen = .offen ∧
-    strafeEntfaellt ⟨2024, 7, 19⟩ true true .ja = .offen ∧ strafeEntfaellt ⟨2024, 7, 20⟩ true true .ja = .ja := by decide
+    strafeEntfaellt ⟨2027, 1, 1⟩ true .ja = .ja ∧ strafeEntfaellt ⟨2027, 1, 1⟩ true .nein = .nein ∧ strafeEntfaellt ⟨2027, 1, 1⟩ false .ja = .nein ∧
+    strafeEntfaellt ⟨2027, 1, 1⟩ true .offen = .offen ∧
+    strafeEntfaellt ⟨2024, 7, 19⟩ true .ja = .offen ∧ strafeEntfaellt ⟨2024, 7, 20⟩ true .ja = .ja := by decide
 
 /-- Befund (§ 10): Beginn 1. März 2027: Probe bis 31. März zulässig, bis 1. April offen, bis 2. April unzulässig; jederzeit lösbar bis zum letzten Tag. -/
 theorem lag_probemonat_grenzen :
     probezeitZulaessig ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = .ja ∧ probezeitZulaessig ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .offen ∧
-    probezeitZulaessig ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = .nein ∧
+    probezeitZulaessig ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = .nein ∧ probezeitZulaessig ⟨2027, 1, 31⟩ ⟨2027, 2, 28⟩ = .ja ∧ probezeitZulaessig ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ = .nein ∧
     probeLoesbar ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 31⟩ = .ja ∧ probeLoesbar ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 4, 1⟩ = .nein ∧
     probeLoesbar ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 2, 28⟩ = .offen ∧ probeLoesbar ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 1⟩ = .ja ∧
     probeLoesbar ⟨2027, 3, 1⟩ ⟨2027, 5, 1⟩ ⟨2027, 4, 2⟩ = .nein ∧
@@ -255,10 +258,12 @@ theorem lag_vertrag_beispiele :
     verweisungZulaessig (.abs2 7) false = false ∧ verweisungZulaessig (.abs3 2) false = true ∧ verweisungZulaessig (.abs3 3) false = false ∧
     verweisungZulaessig (.abs2 6) false = true ∧ verweisungZulaessig (.abs2 10) false = true ∧ verweisungZulaessig (.abs2 11) false = true ∧
     verweisungZulaessig (.abs2 14) false = true ∧ verweisungZulaessig (.abs2 15) false = true ∧ verweisungZulaessig (.abs3 4) false = true ∧
-    aenderungOrdnungsgemaess true true false .nein ⟨2027, 1, 2⟩ ⟨2027, 1, 1⟩ = .ja ∧
-    aenderungOrdnungsgemaess true false true .ja ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ = .ja ∧
-    aenderungOrdnungsgemaess true false false .ja ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ = .nein ∧
-    aenderungOrdnungsgemaess false true true .ja ⟨2027, 1, 2⟩ ⟨2027, 1, 1⟩ = .nein ∧
+    aenderungOrdnungsgemaess ⟨2024, 3, 27⟩ true true false .nein ⟨2027, 1, 2⟩ ⟨2027, 1, 1⟩ = .offen ∧
+    aenderungOrdnungsgemaess ⟨2024, 3, 28⟩ true true false .nein ⟨2027, 1, 2⟩ ⟨2027, 1, 1⟩ = .ja ∧
+    aenderungOrdnungsgemaess ⟨2027, 1, 1⟩ true true false .nein ⟨2027, 1, 2⟩ ⟨2027, 1, 1⟩ = .ja ∧
+    aenderungOrdnungsgemaess ⟨2027, 1, 1⟩ true false true .ja ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ = .ja ∧
+    aenderungOrdnungsgemaess ⟨2027, 1, 1⟩ true false false .ja ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ = .nein ∧
+    aenderungOrdnungsgemaess ⟨2027, 1, 1⟩ false true true .ja ⟨2027, 1, 2⟩ ⟨2027, 1, 1⟩ = .nein ∧
     nachBefristung true = .unbefristet ∧ nachBefristung false = .beendet := by decide +kernel
 
 /-- Befund: Befristung, Informationspflicht, Nichtantritt, Ausbildung und Arbeitsmittel in allen Ausgängen. -/

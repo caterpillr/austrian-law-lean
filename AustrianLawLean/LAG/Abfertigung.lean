@@ -68,7 +68,7 @@ Die Selbstkündigung nach Abs 7 Z 4 und die Erklärung nach § 95 Abs 2 sind Erk
 * **Wer selbst kündigt, verliert den Anspruch, außer ein Fall des Abs 7 liegt vor (`anspruch_ausgaenge`):** Abs 5 schließt drei Beendigungen aus; Abs 7 lässt den Anspruch in fünf Fällen
   „erhalten“ bleiben, aber nur dort, wo die Arbeitnehmerin bzw. der Arbeitnehmer das Arbeitsverhältnis auflösen (Schlusssatz des Abs 7: Selbstkündigung, vorzeitiger Austritt). Bei verschuldeter Entlassung hilft Abs 7 nicht (Lesart).
   Eine weitere Ausnahme steht in § 111a Abs 2 (Auflösung durch die Arbeitnehmerseite, ausgenommen vorzeitiger Austritt ohne wichtigen Grund, um bei einer anderen Arbeitgeberin bzw. einem anderen Arbeitgeber eine
-  Teilpension nach § 4a APG zu beziehen); sie steht in `LAG.Schutz.anspruchTeilpensionsWechsel`; `anspruch` rechnet sie nicht mit (sie müsste in `abs7Fall` eingehen).
+  Teilpension nach § 4a APG zu beziehen); `anspruch` rechnet sie nicht mit, `LAG.Schutz.anspruchMitTeilpension` rechnet beides zusammen.
   Z 5 entfällt nach Abs 8, wenn der gemeinsame Haushalt mit dem Kind aufgehoben wurde.
 * **Tod (`anspruch_ausgaenge`):** Nach Abs 10 gebührt die Abfertigung nur den gesetzlichen Erben, zu deren Erhaltung die Arbeitnehmerin bzw. der Arbeitnehmer verpflichtet war, und zwar „nach Maßgabe der
   Abs. 3 und 4“ (ohne Halbierung, anders als bei § 23 Abs 6 AngG).
@@ -111,7 +111,7 @@ Die Selbstkündigung nach Abs 7 Z 4 und die Erklärung nach § 95 Abs 2 sind Erk
   Kollektivvertragsregeln, der Übertritt in die betriebliche Mitarbeitervorsorge (§ 96) und die Beitragszahlung (§§ 93, 94), die Voraussetzungen des § 93 Abs 2 und 4 (hier Parameter), die
   Zeitpunkte nach § 93 Abs 4 Z 1 oder 3 und die Einzelheiten der Verfügungen (Pensionszusatzversicherung, Pensionskasse, Pflichten nach § 19c PKG).
 
-* `@nicht-modelliert 20011524/p111/abs9: Bemessung bei Teilzeit und geringfügiger Beschäftigung (Durchschnitt, Zeiten nach § 44 ff, Arbeitszeit vor der Herabsetzung); das Jahresentgelt ist Eingabe`
+* `@nicht-modelliert 20011524/p111/abs9: Bemessung bei Teilzeit: Zeiten nach § 42 Abs 1 außer Betracht (Z 1), volle Arbeitszeit bei Beendigung durch die Arbeitgeberseite und Ähnlichem (Z 2), Durchschnitt der letzten fünf Jahre bei Selbstkündigung (Z 3); das Jahresentgelt ist Eingabe`
 
 * `@nicht-modelliert 20011524/p95/abs4: Fälligkeit nach Verständigung der BV-Kasse, ohne Rechengröße im Modell`
 * `@nicht-modelliert 20011524/p96: Übertritts-Vereinbarung und Übertragung der Altanwartschaft; `system` nimmt den Übertritt nur als Eingabe`

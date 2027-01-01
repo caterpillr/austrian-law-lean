@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.AngG.Arbeitsvertrag
+import AustrianLawLean.AngG.Aufloesung19
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -318,30 +319,31 @@ inductive Beendigungsweg where
     @key 20011524/p106/abs2 -/
 def beendigungsweg (befristet : Bool) : Beendigungsweg := if befristet then .zeitablauf else .kuendigung
 
-/-- § 107 Abs 5: Frist bei einem Verhältnis nur für vorübergehenden Bedarf: im ersten Monat eine Woche (beide Teile). Am Tag ein Monat nach Beginn beide Lesarten (`none` wie auch danach, bei anderem Verhältnis und vor dem 1. Oktober 2021).
+/-- § 107 Abs 5: Frist bei einem Verhältnis nur für vorübergehenden Bedarf: im ersten Monat (`AngG.Aufloesung19.monateLetzterTag`) eine Woche (beide Teile). `none`: danach (dann gelten Abs 2 und 4), bei anderem Verhältnis und vor dem 1. Oktober 2021; am gleichnamigen Tag des Folgemonats ist auch die andere Lesart möglich.
     Anders als § 1158 Abs 2 ABGB („jederzeit“ ohne Frist).
     @key 20011524/p107/abs5 -/
 def bedarfsFrist (nurVoruebergehenderBedarf : Bool) (beginn zugang : Datum) : Option FristDauer :=
-  if !nurVoruebergehenderBedarf || Datum.lt zugang ⟨2021, 10, 1⟩ || Datum.lt zugang beginn || !Datum.lt zugang (beginn.plusMonate 1) then none
+  if !nurVoruebergehenderBedarf || Datum.lt zugang ⟨2021, 10, 1⟩ || Datum.lt zugang beginn || !Datum.le zugang (AngG.Aufloesung19.monateLetzterTag beginn 1) then none
   else some (.wochen 1)
 
-/-- § 107 Abs 6: Gesetzliche Frist im freien Dienstverhältnis (§ 3 Abs 2) in der Land- und Forstwirtschaft: vier Wochen, nach vollendetem zweiten Dienstjahr sechs. `none`: vor dem 1. Jänner 2026 (§ 430 Abs 19).
+/-- § 107 Abs 6: Gesetzliche Frist im freien Dienstverhältnis (§ 3 Abs 2) in der Land- und Forstwirtschaft: vier Wochen, nach vollendetem zweiten Dienstjahr sechs. `none`: vor dem 1. Jänner 2026 oder bei `andereVereinbarung`, also einer für die freie Dienstnehmerin bzw. den freien Dienstnehmer günstigeren oder
+    einer abweichenden, die schon mit Ablauf des 31. Dezember 2025 bestand und aufrecht bleibt (§ 430 Abs 20).
     @key 20011524/p107/abs6/satz1 -/
-def freiFrist (zugang : Datum) (vollendeteDienstjahre : Nat) : Option FristDauer :=
-  if Datum.lt zugang ⟨2026, 1, 1⟩ then none else some (.wochen (if 2 ≤ vollendeteDienstjahre then 6 else 4))
+def freiFrist (zugang : Datum) (andereVereinbarung : Bool) (vollendeteDienstjahre : Nat) : Option FristDauer :=
+  if Datum.lt zugang ⟨2026, 1, 1⟩ || andereVereinbarung then none else some (.wochen (if 2 ≤ vollendeteDienstjahre then 6 else 4))
 
 /-- § 107 Abs 6 Satz 1: Frühester Termin der Kündigung: 15. oder Letzter des Monats nach Ablauf der Frist.
     @key 20011524/p107/abs6/satz1 -/
-def freiTermin (zugang : Datum) (vollendeteDienstjahre : Nat) : Option Datum :=
-  (freiFrist zugang vollendeteDienstjahre).map (fun f => fruehesterTermin zugang f .fuenfzehnterOderLetzter)
+def freiTermin (zugang : Datum) (andereVereinbarung : Bool) (vollendeteDienstjahre : Nat) : Option Datum :=
+  (freiFrist zugang andereVereinbarung vollendeteDienstjahre).map (fun f => fruehesterTermin zugang f .fuenfzehnterOderLetzter)
 
-/-- § 107 Abs 6 Satz 2 und 3: Wurde der erste Monat als Probezeit vereinbart, ist das freie Dienstverhältnis in dieser Zeit jederzeit lösbar. Am gleichnamigen Tag des Folgemonats `offen`; vor dem 1. Jänner 2026 `offen`.
+/-- § 107 Abs 6 Satz 2 und 3: Wurde der erste Monat als Probezeit vereinbart, ist das freie Dienstverhältnis in dieser Zeit jederzeit lösbar. Am gleichnamigen Tag des Folgemonats `offen`; vor dem 1. Jänner 2026 `offen`. `nein`: nicht nach Satz 3; eine ältere abweichende Vereinbarung kann mehr erlauben (§ 430 Abs 20).
     @key 20011524/p107/abs6/satz2
     @key 20011524/p107/abs6/satz3 -/
 def freiProbeLoesbar (probeVereinbart : Bool) (beginn tag : Datum) : Wertung.Wertung :=
   if Datum.lt tag ⟨2026, 1, 1⟩ || Datum.lt tag beginn then .offen
   else if !probeVereinbart then .nein
-  else if Datum.lt tag (beginn.plusMonate 1) then .ja else if tag == beginn.plusMonate 1 then .offen else .nein
+  else if Datum.le tag (AngG.Aufloesung19.monateLetzterTag beginn 1) then .ja else if tag == beginn.plusMonate 1 then .offen else .nein
 
 /-- Austrittsgründe nach § 109 Abs 1 Z 1 bis 6. -/
 inductive Austrittsgrund where
@@ -365,8 +367,9 @@ theorem lag_beendigung_ergaenzung :
     bedarfsFrist true ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = some (.wochen 1) ∧ bedarfsFrist true ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = none ∧
     bedarfsFrist false ⟨2027, 3, 1⟩ ⟨2027, 3, 5⟩ = none ∧ bedarfsFrist true ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = none ∧
     bedarfsFrist true ⟨2021, 9, 1⟩ ⟨2021, 9, 30⟩ = none ∧ bedarfsFrist true ⟨2021, 9, 15⟩ ⟨2021, 10, 1⟩ = some (.wochen 1) ∧
-    freiFrist ⟨2026, 1, 1⟩ 1 = some (.wochen 4) ∧ freiFrist ⟨2027, 1, 1⟩ 2 = some (.wochen 6) ∧ freiFrist ⟨2025, 12, 31⟩ 5 = none ∧
-    freiTermin ⟨2027, 3, 1⟩ 1 = some ⟨2027, 3, 31⟩ ∧ freiTermin ⟨2027, 3, 18⟩ 2 = some ⟨2027, 4, 30⟩ ∧
+    freiFrist ⟨2026, 1, 1⟩ false 1 = some (.wochen 4) ∧ freiFrist ⟨2027, 1, 1⟩ false 2 = some (.wochen 6) ∧ freiFrist ⟨2025, 12, 31⟩ false 5 = none ∧ freiFrist ⟨2027, 1, 1⟩ true 2 = none ∧ freiTermin ⟨2027, 1, 1⟩ true 2 = none ∧
+    bedarfsFrist true ⟨2027, 1, 31⟩ ⟨2027, 2, 28⟩ = some (.wochen 1) ∧ freiProbeLoesbar true ⟨2027, 1, 31⟩ ⟨2027, 2, 28⟩ = .ja ∧
+    freiTermin ⟨2027, 3, 1⟩ false 1 = some ⟨2027, 3, 31⟩ ∧ freiTermin ⟨2027, 3, 18⟩ false 2 = some ⟨2027, 4, 30⟩ ∧
     freiProbeLoesbar true ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = .ja ∧ freiProbeLoesbar true ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .offen ∧
     freiProbeLoesbar true ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = .nein ∧ freiProbeLoesbar false ⟨2027, 3, 1⟩ ⟨2027, 3, 5⟩ = .nein ∧
     freiProbeLoesbar true ⟨2027, 3, 5⟩ ⟨2027, 3, 1⟩ = .offen ∧ freiProbeLoesbar true ⟨2025, 12, 1⟩ ⟨2025, 12, 31⟩ = .offen ∧
@@ -390,6 +393,6 @@ theorem lag_kuendigungsentschaedigung :
 /-- Befund (§ 107 Abs 5 und 6, Ränder): Schon am Beginn gilt die Wochenfrist und die Probezeit; endet die Frist vor dem 15., ist der 15. der Termin. -/
 theorem lag_beendigung_raender :
     bedarfsFrist true ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = some (.wochen 1) ∧ freiProbeLoesbar true ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja ∧
-    freiTermin ⟨2027, 3, 10⟩ 1 = some ⟨2027, 4, 15⟩ := by decide +kernel
+    freiTermin ⟨2027, 3, 10⟩ false 1 = some ⟨2027, 4, 15⟩ := by decide +kernel
 
 end AustrianLawLean.LAG.Kuendigung

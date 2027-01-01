@@ -55,10 +55,10 @@ Abgefragt: `ris.py judikatur "LAG 2021 §20"` (Justiz): 0 Treffer; ebenso zu § 
 * `@nicht-modelliert 20011524/p20/abs1/satz3: Vorsorge für sanitäre Anlagen, ohne Rechtsfolge hier`
 * `@nicht-modelliert 20011524/p20/abs1/satz4: getrennte Unterbringung nach Geschlechtern, Verhaltenspflicht ohne Rechengröße`
 * `@nicht-modelliert 20011524/p20/abs2: Einrichtung, Beleuchtung und Beheizung; Pflichten ohne Rechengröße`
-* `@nicht-modelliert 20011524/p20/abs3: getrennte Schlafräume für Verheiratete und Kinder, Pflicht ohne Rechengröße`
+* `@nicht-modelliert 20011524/p20/abs3: geeignete Familienwohnungen für Verheiratete, Verpartnerte und Lebensgefährten, ausreichend nach Kinderzahl; Pflicht ohne Rechengröße`
 * `@nicht-modelliert 20011524/p20/abs4: Eingreifen der Land- und Forstwirtschaftsinspektion, Behördenhandeln`
-* `@nicht-modelliert 20011524/p21/abs4: Nachsicht für Hinterbliebene tödlich Verunglückter, Ermessen`
-* `@nicht-modelliert 20011524/p21/abs6: Benützung nach Beendigung, Entgelt und Rechtsverhältnis; ohne Rechengröße im Modell`
+* `@nicht-modelliert 20011524/p21/abs4: weiterer Räumungsaufschub für Hinterbliebene tödlich Verunglückter kann bewilligt werden, ohne Höchstdauer`
+* `@nicht-modelliert 20011524/p21/abs6: der Aufschub nach Abs 1 bis 5 gilt auch für benutzte Wirtschaftsgebäude; dieselbe Rechnung`
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -22,6 +22,7 @@ Die Rechtsprechung zum AZG (etwa OGH RS0110659 zum Änderungsvorbehalt) ist auf 
 * **Art:** Analogie. **Wortlaut:** § 29 Abs 2 nennt vier Voraussetzungen und keinen Änderungsvorbehalt. **Rechtsprechung:** zum wortgleichen § 19c AZG verlangt sie einen Vorbehalt (RS0110659, Modul `AZG.Dienstplan19b`).
   **Modell:** Sind alle vier erfüllt, aber kein Vorbehalt festgestellt, `offen`; fehlt eine, `nein`.
 * **Art:** Ergänzung. **Wortlaut:** § 30 Abs 3 zählt für die Teilzeitlage vier eigene Voraussetzungen und verweist (anders als § 19d Abs 2 AZG) nicht auf die Notfallregel des Abs 3 der Lage-Vorschrift (§ 29 Abs 3). **Modell:** keine Notfallausnahme.
+* **Art:** Ergänzung. **Wortlaut:** § 30 Abs 15 nimmt die Teilzeit nach §§ 44, 45, 51 und 57 von Abs 2 bis 4 und 11 aus, nicht aber von Abs 5, der den Zuschlag „gemäß Abs. 4“ gibt. **Modell:** Pflicht und Zuschlag `offen` (wie `AZG.Teilzeit19d`).
 * **Art:** Ergänzung. **Wortlaut:** § 30 Abs 1 setzt „unterschreitet“ mit „oder“ zwischen gesetzlicher, kollektiver und betriebsüblicher Normalarbeitszeit. **Modell:** wie beim AZG die kürzeste (Lesart).
 
 ## Vergleich mit anderen Gesetzen
@@ -78,16 +79,18 @@ def ausmassAenderungWirksam (tag : Datum) (elternteilzeit bvFestgesetzt : Bool) 
   else AZG.Teilzeit19d.ausmassAenderungWirksam tag muster elternteilzeit bvFestgesetzt vereinbart form
 
 /-- § 30 Abs 3: Einseitige Änderung der Lage bei Teilzeit: sachlich gerechtfertigt, mindestens zwei Wochen vorher (außer eine kollektive Norm bestimmt anderes: `kvEingehalten`), keine entgegenstehenden Interessen oder Vereinbarung. Keine Notfallausnahme.
-    Bei durch Betriebsvereinbarung festgesetzter Arbeitszeit oder Elternteilzeit `offen`.
+    Ohne festgestellten Änderungsvorbehalt (`vorbehalt`) bei erfülltem Wortlaut `offen`, wie zu § 29 (Z 4 ist gleich). Bei durch Betriebsvereinbarung festgesetzter Arbeitszeit oder Elternteilzeit `offen`.
     @key 20011524/p30/abs3 -/
 def teilzeitLageAenderung (tag : Datum) (elternteilzeit bvFestgesetzt : Bool) (sachlich : Wertung) (mitgeteilt wochenbeginn : Datum)
-    (kvEingehalten : Option Wertung) (interessenEntgegen vereinbarungEntgegen : Wertung) : Wertung :=
+    (kvEingehalten : Option Wertung) (interessenEntgegen vereinbarungEntgegen vorbehalt : Wertung) : Wertung :=
   if Datum.lt tag inKraft || elternteilzeit || bvFestgesetzt then .offen
   else
     let frist : Wertung := match kvEingehalten with
       | some w => w
       | none => .ofBool (AZG.Dienstplan19b.rechtzeitigMitgeteilt mitgeteilt wochenbeginn)
-    .und sachlich (.und frist (.und (.nicht interessenEntgegen) (.nicht vereinbarungEntgegen)))
+    match Wertung.und sachlich (.und frist (.und (.nicht interessenEntgegen) (.nicht vereinbarungEntgegen))) with
+    | .nein => .nein
+    | w => if vorbehalt == .ja then w else .offen
 
 /-- Ergebnis zur Mehrarbeit. -/
 inductive Mehrarbeit where
@@ -98,10 +101,11 @@ inductive Mehrarbeit where
   deriving DecidableEq, Repr
 
 /-- § 30 Abs 4 und 11: Mehrarbeit bei Teilzeit: vorgesehene Grundlage, erhöhter Arbeitsbedarf, keine berücksichtigungswürdigen Interessen. Bei außergewöhnlichen Umständen nach § 159 Abs 3 Satz 2 (`notstand`: Wetterschläge, Gefahr für das Vieh, verderbende Produkte, Waldbestand) zählt Z 3 nicht.
+    Bei Teilzeit nach §§ 44, 45, 51 und 57 gelten Abs 4 und 11 nicht (Abs 15): `offen`.
     @key 20011524/p30/abs4
     @key 20011524/p30/abs11 -/
-def mehrarbeitPflicht (tag : Datum) (grundlageVorgesehen erhoehterBedarf interessenEntgegen notstand : Wertung) : Mehrarbeit :=
-  if Datum.lt tag inKraft then .offen
+def mehrarbeitPflicht (tag : Datum) (elternteilzeit : Bool) (grundlageVorgesehen erhoehterBedarf interessenEntgegen notstand : Wertung) : Mehrarbeit :=
+  if Datum.lt tag inKraft || elternteilzeit then .offen
   else
     let z3 : Wertung := .oder notstand (.nicht interessenEntgegen)
     match Wertung.und grundlageVorgesehen (.und erhoehterBedarf z3) with
@@ -119,15 +123,15 @@ def ausgeglichenImQuartal (angefallen ausgeglichen : Datum) (einsZuEins : Bool) 
 def gleitzeitZuschlagsMinuten (geleistet vereinbartInDerPeriode uebertragbar : Nat) : Nat :=
   AZG.Teilzeit19d.gleitzeitZuschlagspflichtig geleistet vereinbartInDerPeriode uebertragbar
 
-/-- § 30 Abs 5, 6, 7 und 8: Zuschlag in Prozent je Mehrarbeitsstunde: 25 %; keiner, wenn nach Abs 6 ausgenommen (`ausgenommen`); bei kollektivvertraglicher Vollzeit unter 40 Stunden für die Differenzstunden der dafür festgesetzte keine oder geringere Zuschlag (`kvProzent`, Abs 7); mehrere Zuschläge: nur der höchste.
-    Der Abs 6 befreit nur vom Zuschlag nach Abs 5 (andere Zuschläge bleiben).
+/-- § 30 Abs 5, 6, 7 und 8: Zuschlag in Prozent je Mehrarbeitsstunde: 25 %; keiner, wenn nach Abs 6 ausgenommen (`ausgenommen`); bei kollektivvertraglicher Vollzeit unter 40 Stunden für die Differenzstunden der dafür festgesetzte geringere oder kein Zuschlag (`kvProzent`, Abs 7; ein höherer Satz für Vollzeit hebt die 25 % nicht an); mehrere Zuschläge: nur der höchste.
+    Der Abs 6 befreit nur vom Zuschlag nach Abs 5 (andere Zuschläge bleiben). `none` bei Teilzeit nach §§ 44, 45, 51 und 57: Abs 5 knüpft an Mehrarbeit „gemäß Abs. 4“ an, Abs 15 nimmt sie von Abs 4 aus.
     @key 20011524/p30/abs5/satz1
     @key 20011524/p30/abs6/satz1
     @key 20011524/p30/abs7
     @key 20011524/p30/abs8 -/
-def zuschlagProzent (ausgenommen : Bool) (kvProzent : Option Nat) (andererZuschlagProzent : Nat) : Nat :=
-  let abs5 := if ausgenommen then 0 else kvProzent.getD 25
-  max abs5 andererZuschlagProzent
+def zuschlagProzent (elternteilzeit ausgenommen : Bool) (kvProzent : Option Nat) (andererZuschlagProzent : Nat) : Option Nat :=
+  if elternteilzeit then none
+  else some (max (if ausgenommen then 0 else min 25 (kvProzent.getD 25)) andererZuschlagProzent)
 
 /-- § 30 Abs 5 Satz 2 mit § 166 Abs 2: Vergütung in Cent: Stundenlohn aus Geld und Naturalbezügen (zum Bewertungssatz) mit Zuschlag, aufgerundet.
     @key 20011524/p30/abs5/satz2 -/
@@ -212,10 +216,10 @@ def notfall : Aenderung :=
 /-- Befund (§ 29 Abs 3 gegen § 30 Abs 3): Im Notfall genügen bei Vollzeit sieben Tage Vorlauf; für Teilzeit nennt § 30 Abs 3 keine Notfallausnahme, dieselbe Mitteilung reicht nicht. -/
 theorem lag_teilzeit_ohne_notfall :
     lageAenderung ⟨2027, 3, 1⟩ notfall = .ja ∧
-    teilzeitLageAenderung ⟨2027, 3, 1⟩ false false .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ none .nein .nein = .nein ∧
-    teilzeitLageAenderung ⟨2027, 3, 1⟩ false false .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ none .nein .nein = .ja ∧
-    teilzeitLageAenderung ⟨2027, 3, 1⟩ false false .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 14⟩ none .nein .nein = .nein ∧
-    teilzeitLageAenderung ⟨2027, 3, 1⟩ false false .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ (some .ja) .nein .nein = .ja := by decide +kernel
+    teilzeitLageAenderung ⟨2027, 3, 1⟩ false false .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ none .nein .nein .ja = .nein ∧
+    teilzeitLageAenderung ⟨2027, 3, 1⟩ false false .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ none .nein .nein .ja = .ja ∧
+    teilzeitLageAenderung ⟨2027, 3, 1⟩ false false .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 14⟩ none .nein .nein .ja = .nein ∧
+    teilzeitLageAenderung ⟨2027, 3, 1⟩ false false .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ (some .ja) .nein .nein .ja = .ja := by decide +kernel
 
 /-- Befund (§ 29): ohne Vorbehalt offen, ohne sachlichen Grund nein, kollektiv festgesetzt offen, vor dem 1. Juli 2021 offen. -/
 theorem lag_lage_ausgaenge :
@@ -235,15 +239,17 @@ theorem lag_teilzeit_begriff :
 
 /-- Befund (§ 30 Abs 4, 11): Fehlt eine Voraussetzung, keine Pflicht; im Notstand zählen entgegenstehende Interessen nicht, Bedarf und Grundlage bleiben nötig. -/
 theorem lag_mehrarbeit_voraussetzungen :
-    mehrarbeitPflicht ⟨2027, 1, 1⟩ .ja .ja .nein .nein = .verpflichtetImRahmen ∧
-    mehrarbeitPflicht ⟨2027, 1, 1⟩ .ja .ja .ja .nein = .nichtVerpflichtet ∧ mehrarbeitPflicht ⟨2027, 1, 1⟩ .ja .ja .ja .ja = .verpflichtetImRahmen ∧
-    mehrarbeitPflicht ⟨2027, 1, 1⟩ .ja .nein .nein .ja = .nichtVerpflichtet ∧ mehrarbeitPflicht ⟨2027, 1, 1⟩ .nein .ja .nein .ja = .nichtVerpflichtet ∧
-    mehrarbeitPflicht ⟨2027, 1, 1⟩ .ja .ja .offen .nein = .offen ∧ mehrarbeitPflicht ⟨2021, 6, 30⟩ .ja .ja .nein .nein = .offen := by decide +kernel
+    mehrarbeitPflicht ⟨2027, 1, 1⟩ false .ja .ja .nein .nein = .verpflichtetImRahmen ∧
+    mehrarbeitPflicht ⟨2027, 1, 1⟩ false .ja .ja .ja .nein = .nichtVerpflichtet ∧ mehrarbeitPflicht ⟨2027, 1, 1⟩ false .ja .ja .ja .ja = .verpflichtetImRahmen ∧
+    mehrarbeitPflicht ⟨2027, 1, 1⟩ false .ja .nein .nein .ja = .nichtVerpflichtet ∧ mehrarbeitPflicht ⟨2027, 1, 1⟩ false .nein .ja .nein .ja = .nichtVerpflichtet ∧
+    mehrarbeitPflicht ⟨2027, 1, 1⟩ false .ja .ja .offen .nein = .offen ∧ mehrarbeitPflicht ⟨2021, 6, 30⟩ false .ja .ja .nein .nein = .offen ∧
+    mehrarbeitPflicht ⟨2027, 1, 1⟩ true .ja .ja .nein .nein = .offen := by decide +kernel
 
 /-- Befund (§ 30 Abs 5 bis 8): 25 %, ausgenommene Stunden ohne Zuschlag, geringerer Kollektivzuschlag, höchster Zuschlag allein. -/
 theorem lag_mehrarbeit_zuschlag :
-    zuschlagProzent false none 0 = 25 ∧ zuschlagProzent true none 0 = 0 ∧ zuschlagProzent false (some 0) 0 = 0 ∧ zuschlagProzent false (some 10) 0 = 10 ∧
-    zuschlagProzent false none 100 = 100 ∧ zuschlagProzent false none 20 = 25 ∧ zuschlagProzent true none 50 = 50 ∧
+    zuschlagProzent false false none 0 = some 25 ∧ zuschlagProzent false true none 0 = some 0 ∧ zuschlagProzent false false (some 0) 0 = some 0 ∧ zuschlagProzent false false (some 10) 0 = some 10 ∧
+    zuschlagProzent false false none 100 = some 100 ∧ zuschlagProzent false false none 20 = some 25 ∧ zuschlagProzent false true none 50 = some 50 ∧
+    zuschlagProzent false false (some 50) 0 = some 25 ∧ zuschlagProzent true false none 0 = none ∧
     mehrarbeitEntgeltCent 1500 300 60 25 = 2250 ∧ mehrarbeitEntgeltCent 1000 0 1 25 = 21 ∧
     zeitausgleichMinuten 120 25 false = 150 ∧ zeitausgleichMinuten 120 25 true = 120 ∧ bemessungsMinuten 1200 60 = 1260 ∧
     ausgeglichenImQuartal ⟨2027, 1, 15⟩ ⟨2027, 3, 31⟩ true none = .ja ∧ ausgeglichenImQuartal ⟨2027, 1, 15⟩ ⟨2027, 4, 1⟩ true none = .nein ∧
@@ -280,12 +286,14 @@ theorem lag_abbau_beispiele :
 theorem lag_teilzeit_raender :
     istTeilzeit (some 2500) (some 2500) 2400 = false ∧
     ausmassAenderungWirksam ⟨2021, 7, 1⟩ false false .ja .unterschrieben = .ja ∧
-    teilzeitLageAenderung ⟨2021, 7, 1⟩ false false .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ none .nein .nein = .ja ∧
-    teilzeitLageAenderung ⟨2027, 3, 1⟩ true false .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ none .nein .nein = .offen ∧
-    teilzeitLageAenderung ⟨2027, 3, 1⟩ false true .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ none .nein .nein = .offen ∧
-    teilzeitLageAenderung ⟨2027, 3, 1⟩ false false .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ none .ja .nein = .nein ∧
-    teilzeitLageAenderung ⟨2027, 3, 1⟩ false false .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ none .nein .ja = .nein ∧
-    mehrarbeitPflicht ⟨2021, 7, 1⟩ .ja .ja .nein .nein = .verpflichtetImRahmen ∧
+    teilzeitLageAenderung ⟨2027, 3, 1⟩ false false .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ none .nein .nein .nein = .offen ∧
+    teilzeitLageAenderung ⟨2027, 3, 1⟩ false false .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ none .nein .nein .nein = .nein ∧
+    teilzeitLageAenderung ⟨2021, 7, 1⟩ false false .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ none .nein .nein .ja = .ja ∧
+    teilzeitLageAenderung ⟨2027, 3, 1⟩ true false .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ none .nein .nein .ja = .offen ∧
+    teilzeitLageAenderung ⟨2027, 3, 1⟩ false true .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ none .nein .nein .ja = .offen ∧
+    teilzeitLageAenderung ⟨2027, 3, 1⟩ false false .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ none .ja .nein .ja = .nein ∧
+    teilzeitLageAenderung ⟨2027, 3, 1⟩ false false .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ none .nein .ja .ja = .nein ∧
+    mehrarbeitPflicht ⟨2021, 7, 1⟩ false .ja .ja .nein .nein = .verpflichtetImRahmen ∧
     mehrarbeitEntgeltCent 17 0 1 253 = 2 ∧
     abzugeltendeMinuten ⟨2021, 7, 1⟩ 600 true 200 = some 400 ∧ zuschlagGuthaben ⟨2021, 7, 1⟩ true .sonstige none = some 25 ∧
     zeitpunktWirksam ⟨2021, 7, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ .nein = .ja ∧

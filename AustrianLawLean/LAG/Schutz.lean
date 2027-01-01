@@ -1,4 +1,5 @@
 import AustrianLawLean.AngG.Zeugnis39
+import AustrianLawLean.LAG.Abfertigung
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
@@ -6,7 +7,7 @@ import AustrianLawLean.Grundlagen.Fristende
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, Landarbeitsgesetz 2021 (LAG, Gesetzesnummer `20011524`), CC BY 4.0. § 104 (`NOR40232723`), § 111a (`NOR40270681`),
 § 112 (`NOR40232731`), § 113 (`NOR40273798`), § 114 (`NOR40232733`), § 115 (`NOR40245763`), § 116 (`NOR40232735`). Zeitliche Geltung: § 113 ist seit 28. März
-2024 in Kraft (§ 430 Abs 11, BGBl. I Nr. 11/2024); die heutige Dokumentfassung stammt aus BGBl. I Nr. 111/2025 (in Kraft seit 30. Dezember 2025). § 111a seit 1. Jänner 2026 (§ 430 Abs 18), die übrigen seit 1. Juli 2021.
+2024 in Kraft (§ 430 Abs 11, BGBl. I Nr. 11/2024); Z 3 (zwingendes Entgelt) kam erst mit BGBl. I Nr. 111/2025 dazu (in Kraft seit 30. Dezember 2025; die Fassung davor, `NOR40260847`, hat nur Z 1 und 2). Vor dem 28. März 2024 schützte § 113 (`NOR40232732`) nur Beschwerden und Verfahren zur Freizügigkeit, nicht gerechnet. § 111a seit 1. Jänner 2026 (§ 430 Abs 18), die übrigen seit 1. Juli 2021.
 
 Zitate:
 * **§ 112 Abs 1 Satz 1:** „Die Arbeitgeberin bzw. der Arbeitgeber ist verpflichtet, bei Beendigung des Arbeitsverhältnisses der Arbeitnehmerin bzw. dem Arbeitnehmer ein schriftliches Zeugnis über die Dauer und die Art der Arbeitsleistung auszustellen.“
@@ -28,7 +29,6 @@ Nicht tragend: Das Modell rechnet nur den Wortlaut. OGH-Rechtssätze im RIS (Jus
 
 ## Nicht modelliert
 
-* `@nicht-modelliert 20011524/p112/abs1/satz2: Verbot erschwerender Eintragungen, siehe die übernommene Funktion`
 * `@nicht-modelliert 20011524/p115/abs4/satz3: Rechte des Betriebsrats bleiben unberührt, ohne Rechtsfolge hier`
 
 Keine Rechtsauskunft. Siehe README.
@@ -56,11 +56,12 @@ def aufzeichnungenGenuegen (z1 z2 z3 urlaubsjahrWeichtAb z4 : Bool) : Bool := z1
 def abfertigungsArbeitszeit (beendigung : Datum) (vorTeilpension : Nat) (vorMassnahme : Option Nat) : Option Nat :=
   if Datum.lt beendigung ⟨2026, 1, 1⟩ then none else some (vorMassnahme.getD vorTeilpension)
 
-/-- § 111a Abs 2: Selbst gelöst, um anderswo Teilpension zu beziehen: Anspruch besteht auch dann; ausgenommen ist der vorzeitige Austritt ohne wichtigen Grund. Ohne Teilpensions-Wechsel sagt Abs 2 nichts (`offen`, § 111 Abs 5, 7).
+/-- § 111a Abs 2 mit § 111 Abs 5 und 7: Gebührt die Abfertigung, wenn jemand selbst kündigt, um bei einer anderen Arbeitgeberin bzw. einem anderen Arbeitgeber Teilpension zu beziehen? Ja, ab 1. Jänner 2026; der Austritt ohne wichtigen Grund ist ausgenommen.
+    Sonst entscheidet § 111 allein (`Abfertigung.anspruch`). Anwendbarkeit und drei volle Arbeitsjahre (§ 111 Abs 1 bis 3) sind vorausgesetzt.
     @key 20011524/p111a/abs2 -/
-def anspruchTeilpensionsWechsel (beendigung : Datum) (loesungDurchArbeitnehmer zurTeilpensionAnderswo austrittOhneGrund : Bool) : Wertung :=
-  if Datum.lt beendigung ⟨2026, 1, 1⟩ || !loesungDurchArbeitnehmer || !zurTeilpensionAnderswo then .offen
-  else if austrittOhneGrund then .nein else .ja
+def anspruchMitTeilpension (beendigung : Datum) (b : Abfertigung.Beendigung) (zurTeilpensionAnderswo abs7Fall abs7Z5 haushaltAufgehoben : Bool) : Abfertigung.Anspruch :=
+  if b == .selbstkuendigung && zurTeilpensionAnderswo && !Datum.lt beendigung ⟨2026, 1, 1⟩ then .gebuehrt
+  else Abfertigung.anspruch b abs7Fall abs7Z5 haushaltAufgehoben
 
 /-! ## § 112: Zeugnis -/
 
@@ -102,13 +103,13 @@ inductive Recht where
   | anderes
   deriving DecidableEq, Repr
 
-/-- § 113: Ist Kündigung, Entlassung oder sonstige Benachteiligung verboten, weil sie Reaktion auf das Geltendmachen ist? Vor dem 28. März 2024 `offen`; für ein anderes Recht sagt § 113 nichts (`offen`).
+/-- § 113: Ist Kündigung, Entlassung oder sonstige Benachteiligung verboten, weil sie Reaktion auf das Geltendmachen ist? Vor dem 28. März 2024 `offen`, für das zwingende Entgelt (Z 3) vor dem 30. Dezember 2025; für ein anderes Recht sagt § 113 nichts (`offen`).
     @key 20011524/p113/t1/satz1
     @key 20011524/p113/z1
     @key 20011524/p113/z2
     @key 20011524/p113/z3 -/
 def verboten (tag : Datum) (r : Recht) (benachteiligt reaktionDarauf : Wertung) : Wertung :=
-  if Datum.lt tag ⟨2024, 3, 28⟩ || r == .anderes then .offen else .und benachteiligt reaktionDarauf
+  if Datum.lt tag ⟨2024, 3, 28⟩ || (r == .zwingendesEntgelt && Datum.lt tag ⟨2025, 12, 30⟩) || r == .anderes then .offen else .und benachteiligt reaktionDarauf
 
 /-! ## §§ 114, 115: Gefahr, Sicherheitsvertrauenspersonen -/
 
@@ -199,11 +200,13 @@ theorem lag_schutz_beispiele :
     aufzeichnungenGenuegen true false true false false = false ∧ aufzeichnungenGenuegen true true false false false = false ∧
     abfertigungsArbeitszeit ⟨2025, 12, 31⟩ 1200 none = none ∧ abfertigungsArbeitszeit ⟨2026, 1, 1⟩ 1200 none = some 1200 ∧
     abfertigungsArbeitszeit ⟨2027, 1, 1⟩ 1200 (some 2400) = some 2400 ∧
-    anspruchTeilpensionsWechsel ⟨2027, 1, 1⟩ true true false = .ja ∧ anspruchTeilpensionsWechsel ⟨2027, 1, 1⟩ true true true = .nein ∧
-    anspruchTeilpensionsWechsel ⟨2027, 1, 1⟩ false true false = .offen ∧ anspruchTeilpensionsWechsel ⟨2027, 1, 1⟩ true false false = .offen ∧
-    anspruchTeilpensionsWechsel ⟨2025, 12, 31⟩ true true false = .offen ∧ anspruchTeilpensionsWechsel ⟨2026, 1, 1⟩ true true false = .ja ∧
+    anspruchMitTeilpension ⟨2027, 1, 1⟩ .selbstkuendigung true false false false = .gebuehrt ∧ anspruchMitTeilpension ⟨2027, 1, 1⟩ .unberechtigterAustritt true false false false = .gebuehrtNicht ∧
+    anspruchMitTeilpension ⟨2027, 1, 1⟩ .selbstkuendigung false false false false = .gebuehrtNicht ∧ anspruchMitTeilpension ⟨2027, 1, 1⟩ .selbstkuendigung false true false false = .gebuehrt ∧
+    anspruchMitTeilpension ⟨2025, 12, 31⟩ .selbstkuendigung true false false false = .gebuehrtNicht ∧ anspruchMitTeilpension ⟨2026, 1, 1⟩ .selbstkuendigung true false false false = .gebuehrt ∧
+    anspruchMitTeilpension ⟨2027, 1, 1⟩ .selbstkuendigung false true true true = .gebuehrtNicht ∧ anspruchMitTeilpension ⟨2027, 1, 1⟩ .kuendigungArbeitgeber false false false false = .gebuehrt ∧
     verboten ⟨2027, 1, 1⟩ .zwingendesEntgelt .ja .ja = .ja ∧ verboten ⟨2027, 1, 1⟩ .freizuegigkeit .ja .nein = .nein ∧
     verboten ⟨2027, 1, 1⟩ .nebenbeschaeftigungDienstscheinOderBildung .ja .offen = .offen ∧ verboten ⟨2027, 1, 1⟩ .anderes .ja .ja = .offen ∧
+    verboten ⟨2025, 12, 29⟩ .zwingendesEntgelt .ja .ja = .offen ∧ verboten ⟨2025, 12, 30⟩ .zwingendesEntgelt .ja .ja = .ja ∧
     verboten ⟨2024, 3, 27⟩ .freizuegigkeit .ja .ja = .offen ∧ verboten ⟨2024, 3, 28⟩ .freizuegigkeit .ja .ja = .ja ∧
     geschuetzt114 true true false false .ja = .ja ∧ geschuetzt114 false true false false .nein = .offen ∧
     geschuetzt114 true false true true .nein = .ja ∧ geschuetzt114 true false true true .ja = .nein ∧ geschuetzt114 true false false true .nein = .offen ∧

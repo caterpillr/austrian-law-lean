@@ -21,6 +21,9 @@ Nicht tragend: Das Modell rechnet nur den Wortlaut. OGH-Rechtssätze im RIS (Jus
 
 * **Art:** Ergänzung. **Wortlaut:** § 2 Abs 3 nimmt familieneigene Arbeitskräfte aus, „wenn sie mit ihr bzw. ihm in Hausgemeinschaft leben und in ihrem bzw. seinem land- und forstwirtschaftlichen Betrieb
   hauptberuflich in einem Arbeitsverhältnis beschäftigt sind“. **Rechtsprechung:** nicht abgefragt zur Hauptberuflichkeit. **Modell:** alle drei Merkmale sind Eingaben; Hauptberuflichkeit ist eine Wertung.
+* **Art:** Ergänzung. **Wortlaut:** § 2 Abs 1 nimmt Angestellte von Abschnitt 2 (und damit von § 13) aus, § 2 Abs 4 wendet § 13 auf alle „Arbeitnehmerinnen und Arbeitnehmer nach Abs. 3“ an. **Modell:** Für familieneigene Angestellte ist § 13 `offen`.
+* **Art:** Ergänzung. **Wortlaut:** § 1 Abs 2 Z 1 UrlG (`NOR40123059`) nimmt nur Arbeitsverhältnisse aus, „auf die das Landarbeitsgesetz […] anzuwenden ist“. Auf familieneigene Arbeitskräfte sind die Urlaubsregeln des LAG nicht anzuwenden;
+  das spricht dafür, dass für sie das Urlaubsgesetz gilt. **Rechtsprechung:** nicht gefunden. **Modell:** `anwendbar` sagt nur, ob das LAG gilt; ein `nein` heißt nicht, dass es keinen Urlaub gibt.
 
 ## Annahmen
 
@@ -70,7 +73,7 @@ structure Person where
   betriebLandForst : Wertung
   /-- Land- oder forstwirtschaftliche Angestellte bzw. Angestellter (§ 1 Abs 5). -/
   angestellt : Bool
-  /-- § 2 Abs 1 Satz 2: fällt als Angestellte bzw. Angestellter unter das Väter-Karenzgesetz (für Abschnitt 5). -/
+  /-- Wer den Betrieb führt (§ 1 Abs 4). -/
   traeger : Traeger
   /-- § 2 Abs 2: Säge, Harzverarbeitung, Mühle oder Molkerei einer Genossenschaft mit dauernd mehr als fünf Arbeitnehmerinnen und Arbeitnehmern. -/
   genossenschaftsVerarbeitung : Bool
@@ -100,7 +103,7 @@ def familieneigen (p : Person) : Wertung :=
 def imPaket (paragraf : Nat) : Bool := decide (5 ≤ paragraf ∧ paragraf ≤ 33) || decide (98 ≤ paragraf ∧ paragraf ≤ 116)
 
 /-- § 1 Abs 4, § 2 Abs 1 bis 4: Gilt der Paragraf (nur §§ 5 bis 33 und 98 bis 116) für die Person? Gebietskörperschaften und Genossenschaftsverarbeitung mit mehr als fünf Beschäftigten: nein (§ 2 Abs 2 erfasst auch Angestellte).
-    Angestellte: nein (alle Abschnitte 2 bis 4 und 6 bis 13 sind ausgenommen; die Paragrafen des Pakets liegen darin). Familieneigene: nur § 13 (§ 2 Abs 4). Öffentliche Körperschaft oder Fonds: nur, soweit keine besonderen Vorschriften bestehen.
+    Angestellte: nein (alle Abschnitte 2 bis 4 und 6 bis 13 sind ausgenommen; die Paragrafen des Pakets liegen darin; bei familieneigenen Angestellten bleibt § 13 `offen`, siehe Spannungen). Familieneigene: nur § 13 (§ 2 Abs 4). Öffentliche Körperschaft oder Fonds: nur, soweit keine besonderen Vorschriften bestehen.
     `stichtag` vor dem 1. Juli 2021 oder ein Paragraf außerhalb des Pakets: `offen`.
     @key 20011524/p1/abs4
     @key 20011524/p2/abs1
@@ -108,7 +111,8 @@ def imPaket (paragraf : Nat) : Bool := decide (5 ≤ paragraf ∧ paragraf ≤ 3
     @key 20011524/p2/abs4 -/
 def anwendbar (stichtag : Datum) (p : Person) (paragraf : Nat) : Wertung :=
   if Datum.lt stichtag ⟨2021, 7, 1⟩ || !imPaket paragraf then .offen
-  else if p.traeger == .gebietskoerperschaft || p.genossenschaftsVerarbeitung || p.angestellt then .nein
+  else if p.traeger == .gebietskoerperschaft || p.genossenschaftsVerarbeitung then .nein
+  else if p.angestellt then (if paragraf == 13 && familieneigen p != .nein then .offen else .nein)
   else
     let traeger : Wertung := match p.traeger with
       | .koerperschaftOderFonds b => .nicht b
@@ -191,7 +195,9 @@ theorem lag_familie_nur_telearbeit :
 
 /-- Befund (§ 2 Abs 1 und 2, § 1 Abs 4): Angestellte, Gebietskörperschaften und ausgenommene Genossenschaften fallen bei den Paragrafen des Pakets heraus; vor dem 1. Juli 2021 ist offen. -/
 theorem lag_angestellte_ausgenommen :
-    anwendbar ⟨2027, 1, 1⟩ { muster with angestellt := true } 18 = .nein ∧
+    anwendbar ⟨2027, 1, 1⟩ { muster with angestellt := true } 18 = .nein ∧ anwendbar ⟨2027, 1, 1⟩ { muster with angestellt := true } 13 = .nein ∧
+    anwendbar ⟨2027, 1, 1⟩ { muster with angestellt := true, verwandtschaft := .ehegatte, hausgemeinschaft := true, hauptberuflich := .ja } 13 = .offen ∧
+    anwendbar ⟨2027, 1, 1⟩ { muster with angestellt := true, verwandtschaft := .ehegatte, hausgemeinschaft := true, hauptberuflich := .ja } 18 = .nein ∧
     anwendbar ⟨2027, 1, 1⟩ { muster with traeger := .gebietskoerperschaft } 18 = .nein ∧
     anwendbar ⟨2027, 1, 1⟩ { muster with genossenschaftsVerarbeitung := true } 18 = .nein ∧
     anwendbar ⟨2027, 1, 1⟩ { muster with traeger := .koerperschaftOderFonds .nein } 18 = .ja ∧

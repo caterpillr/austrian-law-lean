@@ -39,10 +39,10 @@ theorem frage_sonderzahlung_austritt :
     sonderzahlungCent .austrittOhneGrund 300000 365 182 = some 0 ∧ sonderzahlungCent .anderes 300000 365 182 = some 149589 := by decide
 
 open LAG.Teilzeit in
-/-- **Frage:** Ich arbeite in Österreich in einer Gärtnerei in Teilzeit und mache eine zusätzliche Stunde. Bekomme ich einen Zuschlag? **Antwort:** Ja, grundsätzlich 25 Prozent (§ 30 Abs 5 LAG). Er fällt weg, wenn die Stunde innerhalb des Vierteljahres eins zu eins durch Zeitausgleich ausgeglichen wird. Hat der Kollektivvertrag eine Woche unter 40 Stunden und für die Differenz keinen oder weniger Zuschlag, gilt das auch für Teilzeit. -/
+/-- **Frage:** Ich arbeite in Österreich in einer Gärtnerei in Teilzeit und mache eine zusätzliche Stunde. Bekomme ich einen Zuschlag? **Antwort:** Ja, grundsätzlich 25 Prozent (§ 30 Abs 5 LAG). Er fällt weg, wenn die Stunde innerhalb des Vierteljahres eins zu eins durch Zeitausgleich ausgeglichen wird. Hat der Kollektivvertrag eine Woche unter 40 Stunden und für die Differenz keinen oder weniger Zuschlag, gilt das auch für Teilzeit. Für Elternteilzeit ist der Zuschlag nicht eindeutig geregelt. -/
 theorem frage_teilzeit_zuschlag_gaertnerei :
-    zuschlagProzent false none 0 = 25 ∧ zuschlagProzent true none 0 = 0 ∧ ausgeglichenImQuartal ⟨2027, 5, 3⟩ ⟨2027, 6, 30⟩ true none = .ja ∧
-    zuschlagProzent false (some 0) 0 = 0 := by decide +kernel
+    zuschlagProzent false false none 0 = some 25 ∧ zuschlagProzent false true none 0 = some 0 ∧ ausgeglichenImQuartal ⟨2027, 5, 3⟩ ⟨2027, 6, 30⟩ true none = .ja ∧
+    zuschlagProzent false false (some 0) 0 = some 0 ∧ zuschlagProzent true false none 0 = none := by decide +kernel
 
 open LAG.Schutz in
 /-- **Frage:** Mein Arbeitsverhältnis auf einem Hof in Österreich endet. Bekomme ich ein Zeugnis, ohne danach zu fragen? **Antwort:** Ja, der Betrieb muss bei Beendigung ein schriftliches Zeugnis über Dauer und Art der Arbeit ausstellen (§ 112 Abs 1 LAG). Er trägt dafür die Kosten. Ein Zwischenzeugnis während des Arbeitsverhältnisses bekommen Sie nur auf Verlangen und auf eigene Kosten. -/
@@ -50,12 +50,13 @@ theorem frage_zeugnis_ohne_verlangen :
     zeugnis true false = .bestehtKostenArbeitgeber ∧ zeugnis false true = .bestehtKostenArbeitnehmer ∧ zeugnis false false = .keines := by decide
 
 open LAG.Schutz in
-/-- **Frage:** Ich habe auf einem Hof in Österreich den mir zustehenden Lohn eingefordert und bin danach gekündigt worden. Darf der Betrieb das? **Antwort:** Nein, wenn die Kündigung die Antwort auf das Einfordern war (§ 113 LAG). Das gilt für den zwingenden Lohn aus Gesetz oder Kollektivvertrag. Ob die Kündigung damit unwirksam ist, sagt diese Bestimmung nicht. -/
+/-- **Frage:** Ich habe auf einem Hof in Österreich den mir zustehenden Lohn eingefordert und bin danach gekündigt worden. Darf der Betrieb das? **Antwort:** Nein, wenn die Kündigung die Antwort auf das Einfordern war (§ 113 LAG). Das gilt für den zwingenden Lohn aus Gesetz oder Kollektivvertrag und für Kündigungen ab dem 30. Dezember 2025. Ob die Kündigung damit unwirksam ist, sagt diese Bestimmung nicht. Für eine Anfechtung vor Gericht gelten kurze Fristen, lassen Sie sich deshalb sofort beraten. -/
 theorem frage_kuendigung_nach_lohnforderung :
-    verboten ⟨2027, 3, 1⟩ .zwingendesEntgelt .ja .ja = .ja ∧ verboten ⟨2027, 3, 1⟩ .zwingendesEntgelt .ja .nein = .nein := by decide
+    verboten ⟨2027, 3, 1⟩ .zwingendesEntgelt .ja .ja = .ja ∧ verboten ⟨2027, 3, 1⟩ .zwingendesEntgelt .ja .nein = .nein ∧
+    verboten ⟨2025, 12, 30⟩ .zwingendesEntgelt .ja .ja = .ja ∧ verboten ⟨2025, 12, 29⟩ .zwingendesEntgelt .ja .ja = .offen := by decide
 
 open LAG.Geltung in
-/-- **Frage:** Mein Mann führt einen Hof in Österreich, ich arbeite dort hauptberuflich angestellt und wir leben zusammen. Gilt für mich das Urlaubsrecht des Landarbeitsgesetzes? **Antwort:** Nein, für Ehegatten im selben Haushalt mit hauptberuflichem Arbeitsverhältnis gelten die Abschnitte über den Urlaub nicht (§ 2 Abs 3 LAG). Nur wenige Teile gelten trotzdem, etwa die Regel zur Telearbeit. Leben Sie nicht im selben Haushalt, gilt das Gesetz wie für andere. -/
+/-- **Frage:** Mein Mann führt einen Hof in Österreich, ich arbeite dort hauptberuflich mit Arbeitsvertrag auf Feld und Stall und wir leben zusammen. Gilt für mich das Urlaubsrecht des Landarbeitsgesetzes? **Antwort:** Nein, für Ehegatten im selben Haushalt mit hauptberuflichem Arbeitsverhältnis gelten dessen Urlaubsregeln nicht (§ 2 Abs 3 LAG). Das heißt nicht, dass Sie keinen Urlaub haben: Vieles spricht dafür, dass dann das allgemeine Urlaubsgesetz gilt, entschieden ist das hier nicht. Einige Teile des Landarbeitsgesetzes gelten trotzdem, etwa die Regel zur Telearbeit. Leben Sie nicht im selben Haushalt, gilt es wie für andere. -/
 theorem frage_ehegattin_am_hof :
     anwendbar ⟨2027, 1, 1⟩ { muster with verwandtschaft := .ehegatte, hausgemeinschaft := true, hauptberuflich := .ja } 98 = .nein ∧
     anwendbar ⟨2027, 1, 1⟩ { muster with verwandtschaft := .ehegatte, hausgemeinschaft := true, hauptberuflich := .ja } 13 = .ja ∧

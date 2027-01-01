@@ -385,7 +385,7 @@ def einsatzAnspruch (e : Einsatz) (ausmassUndLageVereinbart : Bool) : Bool :=
     | .bergrettung => true
     | .anderer => false)
 
-/-- § 28 Abs 5 Satz 1 LAG: Anfechtbar ist eine Kündigung wegen der beabsichtigten oder in Anspruch genommenen Verhinderung nach Abs 3 Z 1 oder 2 (Pflege, Betreuung). Vor dem 1. November 2023 (BGBl. I Nr. 115/2023, § 430) `offen`.
+/-- § 28 Abs 5 Satz 1 LAG: Anfechtbar ist eine Kündigung wegen der beabsichtigten oder in Anspruch genommenen Verhinderung nach Abs 3 Z 1 oder 2 (Pflege, Betreuung). `nein` heißt: nicht nach § 28 Abs 5; eine Anfechtung nach § 354 bleibt möglich. Vor dem 1. November 2023 (BGBl. I Nr. 115/2023, § 430) `offen`.
     @key 20011524/p28/abs5/satz1 -/
 def kuendigungAnfechtbar (tag : Grundlagen.Datum) (abs3Z1oderZ2 : Bool) (wegenDerVerhinderung : Grundlagen.Wertung.Wertung) : Grundlagen.Wertung.Wertung :=
   if Grundlagen.Datum.lt tag ⟨2023, 11, 1⟩ then .offen else .und (.ofBool abs3Z1oderZ2) wegenDerVerhinderung
@@ -400,10 +400,12 @@ def begruendungVerlangenRechtzeitig (zugang verlangt : Grundlagen.Datum) : Grund
 def begruendungAusstellungRechtzeitig (zugangVerlangen ausgestellt : Grundlagen.Datum) : Grundlagen.Wertung.Wertung :=
   AVRAG.Kuendigungsschutz15.begruendungAusstellungRechtzeitig zugangVerlangen ausgestellt
 
-/-- § 28 Abs 6 LAG: Laufende Verjährungs- und Verfallsfristen für vor Beginn erworbene Ansprüche laufen nicht vor Ablauf von zwei Wochen nach Ende der Verhinderung (Abs 3 Z 1 und 2) ab; Ergebnis: frühester letzter Tag (`fristEndeRechnerisch` oder das Ende der Verhinderung plus 14 Tage). `none`: vor dem 1. November 2023.
+/-- § 28 Abs 6 LAG: Laufende Verjährungs- und Verfallsfristen für Ansprüche, die zu Beginn der Verhinderung (Abs 3 Z 1 und 2) schon erworben waren, laufen nicht vor Ablauf von zwei Wochen nach deren Ende ab. Ergebnis: letzter Tag
+    (`fristEndeRechnerisch` oder das Ende der Verhinderung plus 14 Tage). Eine bei Beginn schon abgelaufene Frist lebt nicht wieder auf. `none`: Verhinderung begann vor dem 1. November 2023 (§ 430 Abs 9).
     @key 20011524/p28/abs6 -/
-def fristLetzterTag (verhinderungEnde fristEndeRechnerisch : Grundlagen.Datum) : Option Grundlagen.Datum :=
-  if Grundlagen.Datum.lt verhinderungEnde ⟨2023, 11, 1⟩ then none
+def fristLetzterTag (verhinderungBeginn verhinderungEnde fristEndeRechnerisch : Grundlagen.Datum) : Option Grundlagen.Datum :=
+  if Grundlagen.Datum.lt verhinderungBeginn ⟨2023, 11, 1⟩ then none
+  else if Grundlagen.Datum.lt fristEndeRechnerisch verhinderungBeginn then some fristEndeRechnerisch
   else
     let spaeter := verhinderungEnde.plusTage 14
     some (if Grundlagen.Datum.le spaeter fristEndeRechnerisch then fristEndeRechnerisch else spaeter)
@@ -422,7 +424,8 @@ theorem lag_einsatz_kuendigung_verjaehrung :
     kuendigungAnfechtbar ⟨2023, 11, 1⟩ true .ja = .ja ∧
     begruendungVerlangenRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 5⟩ = .ja ∧ begruendungVerlangenRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = .nein ∧
     begruendungAusstellungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 5⟩ = .ja ∧ begruendungAusstellungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = .nein ∧
-    fristLetzterTag ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ = some ⟨2027, 3, 15⟩ ∧ fristLetzterTag ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = some ⟨2027, 4, 1⟩ ∧
-    fristLetzterTag ⟨2023, 10, 31⟩ ⟨2027, 4, 1⟩ = none ∧ fristLetzterTag ⟨2023, 11, 1⟩ ⟨2023, 11, 2⟩ = some ⟨2023, 11, 15⟩ := by decide +kernel
+    fristLetzterTag ⟨2027, 2, 22⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ = some ⟨2027, 3, 15⟩ ∧ fristLetzterTag ⟨2027, 2, 22⟩ ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = some ⟨2027, 4, 1⟩ ∧
+    fristLetzterTag ⟨2027, 2, 22⟩ ⟨2027, 3, 1⟩ ⟨2027, 2, 21⟩ = some ⟨2027, 2, 21⟩ ∧ fristLetzterTag ⟨2027, 2, 22⟩ ⟨2027, 3, 1⟩ ⟨2027, 2, 22⟩ = some ⟨2027, 3, 15⟩ ∧
+    fristLetzterTag ⟨2023, 10, 31⟩ ⟨2023, 11, 3⟩ ⟨2023, 11, 5⟩ = none ∧ fristLetzterTag ⟨2023, 11, 1⟩ ⟨2023, 11, 1⟩ ⟨2023, 11, 2⟩ = some ⟨2023, 11, 15⟩ := by decide +kernel
 
 end AustrianLawLean.LAG.Entgeltfortzahlung
