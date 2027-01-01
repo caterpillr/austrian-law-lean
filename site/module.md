@@ -4514,7 +4514,7 @@
 | [`NOeKHG/Entschaedigung.lean`](AustrianLawLean/NOeKHG/Entschaedigung.lean) | § 20 Abs 3 und 4, § 21 NÖ Katastrophenhilfegesetz 2016 | `anspruch`, `geltendmachungRechtzeitig`, `gerichtsweg`, `kostenersatz` |
 | [`NOeKHG/Strafen.lean`](AustrianLawLean/NOeKHG/Strafen.lean) | § 22 NÖ Katastrophenhilfegesetz 2016 | `strafbar`, `hoechstbetrag` |
 | [`NOeLAKWO/Wahl.lean`](AustrianLawLean/NOeLAKWO/Wahl.lean) | §§ 19, 23, 28, 31, 32, 33, 60, 61, 63, 64, 69 NÖ LAK-WO | `wahlvorschlag_frist_ja`, `berichtigung_grenze_noe_lak`, `anfechtung_ostermontag` |
-| [`NOeLGBezG/Bezug.lean`](AustrianLawLean/NOeLGBezG/Bezug.lean) | § 15 Abs 1 und 2, § 19 Abs 4, § 17 Abs 2 und 3 NÖ LBG 1997 | `bezugProzent_monoton`, `sonderzahlung_drei_ungerade`, `fortzahlungMonate_grenzen` |
+| [`NOeLGBezG/Bezug.lean`](AustrianLawLean/NOeLGBezG/Bezug.lean) | § 15 Abs 1 und 2, § 19 Abs 4 und 4b, § 17 Abs 2 und 3, § 6 NÖ LBG 1997 | `bezugProzent_monoton`, `sonderzahlung_drei_ungerade`, `fortzahlungMonate_grenzen` |
 | [`NOeLGBezG/Pension.lean`](AustrianLawLean/NOeLGBezG/Pension.lean) | § 10 Abs 1, 1a, 2 und § 11 Abs 3 NÖ LBG 1997 (auch für Gemeindeorgane nach § 22 Abs 1) | `beitragSatz_ab_1985`, `beitragSatz_nicht_steigend`, `anrechnung_gerade` |
 | [`NOeLTWO/Wahlrecht.lean`](AustrianLawLean/NOeLTWO/Wahlrecht.lean) | §§ 21, 41 NÖ LWO, § 3 NÖ LEvG (Wahlrecht, Auslandsniederösterreicher) | `ausland_mit_eintragung`, `ausland_ohne_eintragung_nicht` |
 | [`NOeLVBG/Arbeitszeit.lean`](AustrianLawLean/NOeLVBG/Arbeitszeit.lean) | §§ 14, 14a Abs 1, 14b bis 14g NÖ LVBG (Dienstzeitgrenzen, Pausen, Ruhezeiten, Nachtarbeit), ein Rechtssatz des OGH | `tagesgrenze_beispiele`, `ruhezeit_mindestens`, `wochenschnitt_beispiel`, `betrieb_nicht_geregelt` |
