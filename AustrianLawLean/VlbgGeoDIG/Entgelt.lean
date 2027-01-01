@@ -40,6 +40,15 @@ Keine Entscheidung gefunden (RIS-Suche, 31. Dezember 2026).
 * Elektronische Abwicklung (§ 10 Abs 4) und Nutzungsvoraussetzungen: ein `ja` setzt sie voraus, das Modell prüft sie nicht.
 * Selbstfinanzierung und andere Vorschriften bei der Nutzungsgrenze (§ 11 Abs 3): nicht modelliert.
 * Die Festlegung im Voraus und die Veröffentlichung (§ 10 Abs 5): keine Betragsregel.
+
+@nicht-modelliert 20000089/p10@LVB40041852/abs2/satz2: Beispiel für den Zweck des Entgelts
+@nicht-modelliert 20000089/p10@LVB40041852/abs2/satz3: Ausschluss kommerzieller Weiterverwendung; Folge: die Bereitstellung kann beschränkt sein
+@nicht-modelliert 20000089/p10@LVB40041852/abs4: Abwicklung im elektronischen Geschäftsverkehr und Lizenzen
+@nicht-modelliert 20000089/p10@LVB40041852/abs5: Entgelte und Bedingungen im Voraus festlegen und veröffentlichen
+@nicht-modelliert 20000089/p11@LVB40035884/abs3/satz1: Befugnis, Lizenzen zu erteilen oder Entgelte zu verlangen
+@nicht-modelliert 20000089/p11@LVB40035884/abs3/satz2: Vereinbarkeit mit der leichteren Nutzbarkeit
+@nicht-modelliert 20000089/p11@LVB40035884/abs3/satz4: Verweis auf § 10 Abs 5: Festlegung im Voraus
+@nicht-modelliert 20000089/p11@LVB40035884/abs3/satz5: Vermerk der Fassung im Text
 -/
 
 namespace AustrianLawLean.VlbgGeoDIG
@@ -50,7 +59,8 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.GeoDIG
 
 /-- Entgelt für einen Dienst nach § 10 Vorarlberg (Cent). `wartung`: das Entgelt sichert die Wartung (Abs 2). `sonst`: eine andere Vorschrift
-sieht Unentgeltlichkeit oder ein geringeres Entgelt vor. `entgelt`, `grenzkosten`: Entgelt und Grenzkosten je Dokument (Abs 3). -/
+sieht Unentgeltlichkeit oder ein geringeres Entgelt vor. `entgelt`, `grenzkosten`: Entgelt und Grenzkosten je Dokument (Abs 3).
+    @key 20000089/p10@LVB40041852/abs1 @key 20000089/p10@LVB40041852/abs2/satz1 @key 20000089/p10@LVB40041852/abs2/satz4 @key 20000089/p10@LVB40041852/abs3 -/
 def entgeltErlaubt (d : Dienst) (wartung sonst : Wertung) (entgelt grenzkosten : Nat) : Wertung :=
   match d with
   | .suche => nein
@@ -59,7 +69,8 @@ def entgeltErlaubt (d : Dienst) (wartung sonst : Wertung) (entgelt grenzkosten :
     if grenzkostenEingehalten entgelt grenzkosten then sonstRegelung sonst else nein
   | .transformation => offen
 
-/-- Entgelt für die Nutzung durch öffentliche Stellen (§ 11 Abs 3 Vorarlberg, Cent): höchstens notwendiges Ausmaß zuzüglich Rendite. -/
+/-- Entgelt für die Nutzung durch öffentliche Stellen (§ 11 Abs 3 Vorarlberg, Cent): höchstens notwendiges Ausmaß zuzüglich Rendite.
+    @key 20000089/p11@LVB40035884/abs3/satz3 -/
 def nutzungEingehalten (entgelt notwendig rendite : Nat) : Bool :=
   deckelEingehalten entgelt notwendig rendite
 

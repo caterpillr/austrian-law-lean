@@ -87,6 +87,20 @@ nennt (30. Juni 1974, 30. Juni 1998, Anfallsmonate bis Juni 2007), sind Eingaben
 * § 16 Abs 1, § 17 Abs 1 Satz 2 (Beitrag aus der Entschädigung der Vertretungsperson), § 17a, § 18, § 20 Abs 1 bis 4 (nach Abs 2 bleiben vor der Novelle LGBl. 1005-6 angefallene Zuwendungen unberührt: solche Altpensionen sind
   nicht erfasst), § 26, § 26a,
   § 27 Abs 2, § 28 (Städte mit eigenem Statut), § 29.
+
+@nicht-modelliert 20000131/p11@LNO40002065/abs2: Rückerstattung der Beiträge unter fünf Amtsjahren; Folge: Beiträge zurück
+@nicht-modelliert 20000131/p11@LNO40002065/abs3: Abfindung an Angehörige beim Tod vor zehn Amtsjahren; Folge: eigener Anspruch der Angehörigen
+@nicht-modelliert 20000131/p11@LNO40002065/abs4: Teilung zwischen mehreren Kindern; Folge: gleiche Teile
+@nicht-modelliert 20000131/p12@LNO40002066/abs1/z3: Beginn bei Unfähigkeit zum Amt; Folge: Pension ohne Altersgrenze
+@nicht-modelliert 20000131/p12@LNO40002066/abs2: Unfähigkeit nach der GBDO in alter Fassung, nicht gelesen
+@nicht-modelliert 20000131/p12@LNO40002066/abs3: Feststellungsverfahren nach der GBDO, nicht gelesen
+@nicht-modelliert 20000131/p12@LNO40002066/abs4/satz1: Auszahlungsweise (zwölfmal, im Vorhinein)
+@nicht-modelliert 20000131/p13@LNO40002067/abs1: Bemessungsgrundlage ist eine Eingabe
+@nicht-modelliert 20000131/p13@LNO40002067/abs2: anspruchsbegründende Amtszeit ist eine Eingabe in Monaten
+@nicht-modelliert 20000131/p13@LNO40002067/abs3/satz2: Kürzung nach der GBDO bei Ausscheiden wegen Unfähigkeit; Folge: niedrigere Pension
+@nicht-modelliert 20000131/p17@LNO40002074/abs1/satz2: Beitrag der Vertretungsperson aus ihrer Entschädigung; Folge: ebenfalls 11,75 Prozent
+@nicht-modelliert 20000131/p17@LNO40002074/abs2: Einbehalt im Abzugsweg
+@nicht-modelliert 20000131/p27@LNO40002086/abs2: Übergangsbestimmung der GBDO-Novelle 2001, nicht gelesen; Ausnahmen vom Mindestalter fehlen
 -/
 
 -- Modultabelle: §§ 11 Abs 1, 12, 13 Abs 3, 14c, 16 Abs 2, 17 Abs 1, 19, 27 NÖ GBezG | `mindestAlter_monoton`, `beginnNachAlter`, `pensionsProzent`, `beitragLeistung_unter_hbg`
@@ -96,7 +110,8 @@ namespace AustrianLawLean.NOeGBezG.Pension
 open AustrianLawLean.NOeGBezG.Amtsbezug AustrianLawLean.Grundlagen
 
 /-- Amtsjahre nach dem Schlussteil von § 12 Abs 1: Bruchteile ab sechs Monaten zählen als volles Jahr, kleinere bleiben
-    unberücksichtigt. Beispiel: 114 Monate sind 9 Jahre und 6 Monate, also 10 Jahre; 113 Monate sind 9 Jahre. -/
+    unberücksichtigt. Beispiel: 114 Monate sind 9 Jahre und 6 Monate, also 10 Jahre; 113 Monate sind 9 Jahre.
+    @key 20000131/p12@LNO40002066/abs1/s1 -/
 def amtsjahre (monate : Nat) : Nat :=
   monate / 12 + (if 6 ≤ monate % 12 then 1 else 0)
 
@@ -110,7 +125,8 @@ example : amtsjahre 113 = 9 ∧ amtsjahre 114 = 10 ∧ amtsjahre 119 = 10 ∧ am
 
 /-- Mindestalter in Lebensmonaten für einen Anfall im Monat `monat` des Jahres `jahr` (§ 27 Abs 1 an der Stelle der 738 in
     § 12 Abs 1 Z 1 und 2, ohne eine Ausnahme nach § 27 Abs 2). Die Tabelle ist in Jahren und Vierteljahren, die Zeile „bis einschließlich Juni 2005“ erfasst
-    jeden früheren Anfall (Lesart, siehe Kopf). -/
+    jeden früheren Anfall (Lesart, siehe Kopf).
+    @key 20000131/p27@LNO40002086/abs1 -/
 def mindestAlter (jahr monat : Nat) : Nat :=
   if jahr < 2005 ∨ (jahr = 2005 ∧ monat ≤ 6) then 720
   else if jahr = 2005 then (if monat ≤ 9 then 722 else 724)
@@ -154,7 +170,8 @@ inductive Beginn where
   | keinAnspruch
   deriving DecidableEq, Repr
 
-/-- Beginn nach dem Alter (§ 12 Abs 1 Z 1 und 2 mit §§ 19 und 27). Die Amtszeit prüft `Option.beginn`. -/
+/-- Beginn nach dem Alter (§ 12 Abs 1 Z 1 und 2 mit §§ 19 und 27). Die Amtszeit prüft `Option.beginn`.
+    @key 20000131/p12@LNO40002066/abs1/satz1 @key 20000131/p12@LNO40002066/abs1/z1 @key 20000131/p12@LNO40002066/abs1/z2 @key 20000131/p19@LNO40002077/t1 -/
 def beginnNachAlter (ausscheiden : Datum) (lebensmonate : Nat) : Beginn :=
   if ausscheiden.le grenze1974 then .keinAnspruch
   else if mindestAlter (folgemonat ausscheiden).1 (folgemonat ausscheiden).2 ≤ lebensmonate then .monatNachAusscheiden
@@ -179,7 +196,8 @@ example : beginnNachAlter ⟨1974, 7, 1⟩ 900 = .monatNachAusscheiden ∧
 /-- Prozentsatz der Bürgermeisterpension (§ 13 Abs 3 Satz 1): 50 v.H. nach zehn Jahren, je weiterem Jahr 3 v.H., höchstens
     80 v.H. `none` unter zehn Jahren. Die Zählung der weiteren Jahre ist eine Lesart (Kopf). Gilt nicht für Pensionen, die vor der
     Novelle LGBl. 1005-6 angefallen sind (§ 20 Abs 2: sie bleiben unberührt). Nicht für Optierende: für sie
-    gilt § 24 Abs 3 (`Option.optionsTausendstelProzent`). -/
+    gilt § 24 Abs 3 (`Option.optionsTausendstelProzent`).
+    @key 20000131/p13@LNO40002067/abs3/satz1 -/
 def pensionsProzent (monate : Nat) : Option Nat :=
   if amtsjahre monate < 10 then none else some (min 80 (50 + 3 * (amtsjahre monate - 10)))
 
@@ -204,7 +222,8 @@ theorem pension_hoechstens_80 (monate p : Nat) (h : pensionsProzent monate = som
 example : (80 : Nat) ≤ 80 := pension_hoechstens_80 360 80 (by decide)
 
 /-- Sonderzahlung auf die Bürgermeisterpension: 50 v.H. der Pension je Kalendervierteljahr (§ 12 Abs 4 Satz 2), mit dem
-    Betrag des Auszahlungsmonats. -/
+    Betrag des Auszahlungsmonats.
+    @key 20000131/p12@LNO40002066/abs4/satz2 -/
 def pensionsSonderzahlung (pensionCent : Nat) : Geld :=
   anteil pensionCent 5000
 
@@ -214,7 +233,8 @@ example : pensionsSonderzahlung 200000 = .cent 100000 ∧ pensionsSonderzahlung 
 /-- Faktor der Abfindung nach § 11 Abs 1: 5 Jahre das Vierfache, 6 das Fünffache, …, 9 das Achtfache des Amtsbezuges.
     Unter fünf Jahren (Rückerstattung, § 11 Abs 2) und ab zehn Jahren (Pension) gibt es keinen Faktor. Nur für Ausscheiden vor
     dem 1. Juli 1998 zu verwenden (§ 22 Abs 3 Z 2 lit a) und nur nach dem 30. Juni 1974 (§ 19); beides prüft
-    `Option.abfindung`. -/
+    `Option.abfindung`.
+    @key 20000131/p11@LNO40002065/abs1 -/
 def abfindungsFaktor (monate : Nat) : Option Nat :=
   if 5 ≤ amtsjahre monate ∧ amtsjahre monate ≤ 9 then some (amtsjahre monate - 1) else none
 
@@ -224,7 +244,8 @@ example : abfindungsFaktor 53 = none ∧ abfindungsFaktor 54 = some 4 ∧ abfind
   decide
 
 /-- Waisenpension (§ 14c): 24 v.H. für eine Halbwaise, 36 v.H. für eine Vollwaise, jeweils von der Bürgermeisterpension, auf die
-    der Bürgermeister am Sterbetag Anspruch hatte oder die für die zurückgelegte Amtszeit gebühren würde. -/
+    der Bürgermeister am Sterbetag Anspruch hatte oder die für die zurückgelegte Amtszeit gebühren würde.
+    @key 20000131/p14c@LNO40002071 -/
 def waisenpension (pensionCent : Nat) (vollwaise : Bool) : Geld :=
   anteil pensionCent (if vollwaise then 3600 else 2400)
 
@@ -233,7 +254,8 @@ example : waisenpension 200000 false = .cent 48000 ∧ waisenpension 200000 true
   decide
 
 /-- Beitrag des Bürgermeisters (§ 17 Abs 1 Satz 1): 11,75 v.H. von Amtsbezug und Sonderzahlungen, im Abzugsweg einbehalten.
-    Für Optierende nach dem 30. Juni 1998 gilt der verminderte Satz (`Option.optionsBeitragssatz`). -/
+    Für Optierende nach dem 30. Juni 1998 gilt der verminderte Satz (`Option.optionsBeitragssatz`).
+    @key 20000131/p17@LNO40002074/abs1/satz1 -/
 def beitrag (amtsbezugUndSonderzahlungenCent : Nat) : Geld :=
   anteil amtsbezugUndSonderzahlungenCent 1175
 
@@ -243,7 +265,8 @@ example : beitrag 1000000 = .cent 117500 ∧ beitrag 1000001 = .rundungOffen := 
 /-- Zähler des Beitrags auf eine monatliche wiederkehrende Leistung (§ 16 Abs 2; die Sonderzahlungen folgen den Teilen der
     Monatsleistung und sind nicht gerechnet), in Tausendstel-Cent: bis zur Höchstbeitragsgrundlage
     `hbg` der Grundsatz, darüber bis zum Zweifachen der Grundsatz zuzüglich 11,7 Prozentpunkte, bis zum Dreifachen 20 v.H.,
-    darüber 25 v.H. `grundsatz` in Zehntelprozent. -/
+    darüber 25 v.H. `grundsatz` in Zehntelprozent.
+    @key 20000131/p16@LNO40002073/abs2 -/
 def beitragLeistungZaehler (grundsatz hbg leistung : Nat) : Nat :=
   min leistung hbg * grundsatz + (min leistung (2 * hbg) - hbg) * (grundsatz + 117) +
     (min leistung (3 * hbg) - 2 * hbg) * 200 + (leistung - 3 * hbg) * 250

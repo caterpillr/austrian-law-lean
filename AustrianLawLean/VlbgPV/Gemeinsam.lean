@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -64,6 +65,13 @@ Landes- oder Gemeinde-Personalvertretungsgesetz Vorarlberg. Die Vwgh-Treffer bet
   gibt es kein Los: `mandate 2 [6, 6] = some [1, 1]`.
 * Der Zahlenteil des Wahlvorschlags (§ 28 Abs 2) gibt `.nein`, sobald er nicht stimmt, auch wenn Zustimmung und Wählerliste offen sind
   (feststehend schlägt offen).
+* **Zurückberechnete Fristen (§ 28 Abs 1 und 3):** Fällt der vierte oder dritte Wochentag vor dem Wahltag auf einen freien Tag, ist
+  offen, ob die Frist schon am vorangehenden Werktag endet (`einbringungRechtzeitig`, `behebungRechtzeitig`).
+
+## Mutationsprüfung
+
+Gleichwertige Mutanten: Die Wertung an `argKalender` (Notifikation des Karfreitags) wirkt auf die zurückgerechnete Behördenfrist nicht;
+`Wertung.und` in `wahlvorschlagAbs2Erfuellt` ist vertauschbar.
 
 ## Nicht modelliert
 
@@ -71,21 +79,42 @@ Landes- oder Gemeinde-Personalvertretungsgesetz Vorarlberg. Die Vwgh-Treffer bet
   `mandate` rechnet nur die Wählergruppen; die Nennungen freier Wahlwerber fehlen in der Eingabe. Ein Wahlkörper mit freien Wahlwerbern ist
   damit nicht vollständig berechnet.
 * § 33 Abs 4 LPVG (Abs 3 GPVG: Zuteilung an die Wahlwerber nach Wahlpunkten, Vorzugsstimmen): nicht modelliert; hier nur die Mandate je Gruppe.
-* § 28 Abs 1, 3 und 4 (Einbringung, Mängelbehebung, Veröffentlichung): die Fristen hängen am Wahltag und werden hier nicht gerechnet.
-  Ein Mangel nach § 28 Abs 3 lässt einen Vorschlag zunächst zurück, nicht endgültig unwirksam; `.nein` heißt nur ‚erfüllt Abs 2 jetzt nicht‘.
+* § 28 Abs 4 (Veröffentlichung durch den Wahlvorstand zwei Wochen vor dem Wahltag): Pflicht des Wahlvorstandes, nicht gerechnet.
 * § 35 (Ruhen der Mitgliedschaft) und § 4 Abs 2 lit c (Ende der Funktionsdauer bei Unterschreitung der Hälfte): nicht modelliert; die
   Nachwahl unten gilt nur für das Erlöschen, wie § 37 Abs 1 es nennt.
 * § 17 Abs 2 (die Schulung muss Kenntnisse vermitteln, die der Funktion dienen) und Abs 3 (Mitteilung, Rücksicht auf den Dienstbetrieb):
   `schulungAnspruch` zählt die Tage für jede Schulung, die die Eingabe nennt. Dass die Schulung fachlich passt, ist nicht geprüft und muss
   vorab feststehen.
 * § 37 Abs 2 (Nachwahl nach §§ 21 bis 34 sinngemäß): nur die Schwelle der Nachwahl wird hier berechnet.
+
+@nicht-modelliert 20000107/p17@LVB40001539/abs2: Inhalt der Schulung; Folge: dass sie zur Funktion passt, muss vorab feststehen
+@nicht-modelliert 20000107/p17@LVB40001539/abs3: Mitteilung und Rücksicht auf den Dienstbetrieb; Folge: der Zeitpunkt kann anders festgesetzt werden
+@nicht-modelliert 20000107/p28@LVB40042205/abs3/satz1: Rückgabe zur Behebung durch den Wahlvorstand
+@nicht-modelliert 20000107/p28@LVB40042205/abs4: Veröffentlichung durch den Wahlvorstand zwei Wochen vor dem Wahltag
+@nicht-modelliert 20000107/p37@LVB40001553/abs2: Nachwahl sinngemäß nach §§ 21 bis 34
+@nicht-modelliert 20000304/p17@LVB40004157/abs2: Inhalt der Schulung; Folge: dass sie zur Funktion passt, muss vorab feststehen
+@nicht-modelliert 20000304/p17@LVB40004157/abs3: Mitteilung und Rücksicht auf den Dienstbetrieb; Folge: der Zeitpunkt kann anders festgesetzt werden
+@nicht-modelliert 20000304/p28@LVB40042227/abs3/satz1: Rückgabe zur Behebung durch den Wahlvorstand
+@nicht-modelliert 20000304/p28@LVB40042227/abs4: Veröffentlichung durch den Wahlvorstand zwei Wochen vor dem Wahltag
+@nicht-modelliert 20000304/p37@LVB40004172/abs2: Nachwahl sinngemäß nach §§ 21 bis 34
+@nicht-modelliert 20000107/p33@LVB40001551/abs1: Auszählung durch die Wahlkommission; die Stimmen je Wählergruppe sind die Eingabe
+@nicht-modelliert 20000107/p33@LVB40001551/abs2: Übergabe der Wahlurne
+@nicht-modelliert 20000107/p33@LVB40001551/abs3/satz4: freie Wahlwerber sind nicht modelliert; Folge: ein Wahlkörper mit freien Wahlwerbern ist nicht vollständig gerechnet
+@nicht-modelliert 20000107/p33@LVB40001551/abs4: Zuteilung an die Wahlwerber nach Wahlpunkten; Folge: wer ein Mandat bekommt, ist nicht gerechnet
+@nicht-modelliert 20000107/p33@LVB40001551/abs5: Ersatzmitglieder
+@nicht-modelliert 20000107/p33@LVB40001551/abs6: Niederschrift
+@nicht-modelliert 20000304/p33@LVB40004170/abs1: Auszählung durch den Wahlvorstand; die Stimmen je Wählergruppe sind die Eingabe
+@nicht-modelliert 20000304/p33@LVB40004170/abs2/satz4: freie Wahlwerber sind nicht modelliert; Folge: ein Wahlkörper mit freien Wahlwerbern ist nicht vollständig gerechnet
+@nicht-modelliert 20000304/p33@LVB40004170/abs3: Zuteilung an die Wahlwerber nach Wahlpunkten; Folge: wer ein Mandat bekommt, ist nicht gerechnet
+@nicht-modelliert 20000304/p33@LVB40004170/abs4: Ersatzmitglieder
+@nicht-modelliert 20000304/p33@LVB40004170/abs5: Niederschrift
 -/
 
--- Modultabelle: §§ 17 Abs 1, 28 Abs 2, 33 Abs 3, 37 Abs 1 Landes- und Gemeinde-Personalvertretungsgesetz Vorarlberg (Mandate, Wahlvorschlag, Nachwahl, Schulung) | `mandate`, `wahlvorschlagWirksam`, `nachwahlNoetig`, `schulungAnspruch`
+-- Modultabelle: §§ 17 Abs 1, 28 Abs 2, 33 Abs 3, 37 Abs 1 Landes- und Gemeinde-Personalvertretungsgesetz Vorarlberg (Mandate, Wahlvorschlag, Nachwahl, Schulung) | `mandate`, `wahlvorschlagAbs2Erfuellt`, `einbringungRechtzeitig`, `behebungRechtzeitig`, `nachwahlNoetig`, `schulungAnspruch`
 
 namespace AustrianLawLean.VlbgPV.Gemeinsam
 
-open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Fristende AustrianLawLean.Grundlagen.Wertung
 
 /-- Ein Bruch `a.1 / a.2` (Nenner positiv) ist höchstens so groß wie `b.1 / b.2`, als Kreuzmultiplikation. -/
 def bruchLe (a b : Nat × Nat) : Bool := a.1 * b.2 ≤ b.1 * a.2
@@ -115,7 +144,8 @@ def zuteilen : Nat → List Nat → List Nat → Option (List Nat)
 
 /-- § 33 Abs 3 LPVG und Abs 2 GPVG: die Zahl der Mandate je Wählergruppe (Liste in der Reihenfolge von `stimmen`), wenn `s` Personalvertreter
     zu wählen sind. Die Stimmen sind die gültigen Stimmen je Wählergruppe (§ 33 Abs 1 lit c). Die Nennungen freier Wahlwerber fehlen: die
-    Rechnung gilt nur, wenn es keine gibt. `none` bei Gleichstand am letzten Mandat (Los) und wenn keine Gruppe Stimmen hat. -/
+    Rechnung gilt nur, wenn es keine gibt. `none` bei Gleichstand am letzten Mandat (Los) und wenn keine Gruppe Stimmen hat.
+    @key 20000107/p33@LVB40001551/abs3/satz1-3 @key 20000107/p33@LVB40001551/abs3/satz5 @key 20000304/p33@LVB40004170/abs2/satz1-3 @key 20000304/p33@LVB40004170/abs2/satz5 -/
 def mandate (s : Nat) (stimmen : List Nat) : Option (List Nat) :=
   zuteilen s stimmen (stimmen.map fun _ => 0)
 
@@ -124,23 +154,38 @@ def mandate (s : Nat) (stimmen : List Nat) : Option (List Nat) :=
 def zahlenGenuegen (k unterstuetzer kandidaten : Nat) : Bool :=
   2 * k ≤ unterstuetzer && kandidaten ≤ 3 * k
 
-/-- § 28 Abs 2 insgesamt. Die Zahlen genügen nicht: `.nein`, auch wenn Zustimmung und Wählerliste offen sind. Sonst gilt `und` aus
-    der Zustimmungserklärung (Abs 2 zweiter Satz) und der Eintragung in die Wählerliste (Abs 2 erster Satz). Die beiden letzten sind
-    Eingaben. `.ja` heißt nur: Abs 2 ist erfüllt, nicht, dass der Vorschlag wirksam ist (die Einbringungsfrist
-    nach Abs 1 wird nicht geprüft). Ein `.nein` heißt: erfüllt Abs 2 jetzt nicht; ein Mangel nach Abs 3 kann noch behoben werden. -/
-def wahlvorschlagWirksam (k unterstuetzer kandidaten : Nat) (zustimmung waehlerliste : Wertung) : Wertung :=
+/-- § 28 Abs 2 insgesamt (ohne die Frist des Abs 1). Die Zahlen genügen nicht: `.nein`, auch wenn Zustimmung und Wählerliste offen sind.
+    Sonst gilt `und` aus der Zustimmungserklärung und der Eintragung in die Wählerliste (beides Eingaben). `.ja` heißt nur: Abs 2 ist
+    erfüllt, nicht, dass der Vorschlag wirksam ist. `.nein` heißt: erfüllt Abs 2 jetzt nicht; ein Mangel nach Abs 3 kann noch behoben
+    werden.
+    @key 20000107/p28@LVB40042205/abs2 @key 20000304/p28@LVB40042227/abs2 -/
+def wahlvorschlagAbs2Erfuellt (k unterstuetzer kandidaten : Nat) (zustimmung waehlerliste : Wertung) : Wertung :=
   if zahlenGenuegen k unterstuetzer kandidaten then Wertung.und zustimmung waehlerliste else .nein
+
+/-- § 28 Abs 1 (beide Gesetze): Ist der Wahlvorschlag am Tag `eingebracht` „spätestens vier Wochen vor dem Wahltag“ eingebracht? `offen`,
+    wenn das Fristende auf einen freien Tag fällt und erst danach liegt, was nach der zurückgerechneten Werktagsregel schon zu spät wäre.
+    @key 20000107/p28@LVB40042205/abs1 @key 20000304/p28@LVB40042227/abs1 -/
+def einbringungRechtzeitig (wahltag eingebracht : Datum) : Wertung :=
+  (Fristfunktion.rueckwaertsBehoerde.ende (argKalender .offen) (wahltag.toTag - 28)).rechtzeitig eingebracht.toTag
+
+/-- § 28 Abs 3 (beide Gesetze): Sind die Mängel am Tag `behoben` „bis spätestens drei Wochen vor dem Wahltag“ behoben? Sonst gilt der
+    Wahlvorschlag als zurückgezogen.
+    @key 20000107/p28@LVB40042205/abs3/satz2 @key 20000304/p28@LVB40042227/abs3/satz2 -/
+def behebungRechtzeitig (wahltag behoben : Datum) : Wertung :=
+  (Fristfunktion.rueckwaertsBehoerde.ende (argKalender .offen) (wahltag.toTag - 21)).rechtzeitig behoben.toTag
 
 /-- § 37 Abs 1 LPVG und GPVG: eine Nachwahl ist in dem Wahlkörper durchzuführen, wenn die Zahl der gewählten Personalvertreter und
     Ersatzmitglieder zusammen durch Erlöschen der Mitgliedschaft unter die Hälfte sinkt. Die Ursache (Erlöschen, nicht Ruhen) ist Sache der
     Eingabe: das Modul prüft sie nicht. `gewaehlt` ist die Zahl der tatsächlich vom Wahlkörper Gewählten
-    (Personalvertreter und Ersatzmitglieder zusammen), `verbleibend` die Zahl danach. Kein Verhältniswert, sondern `2 · verbleibend < gewaehlt`. -/
+    (Personalvertreter und Ersatzmitglieder zusammen), `verbleibend` die Zahl danach. Kein Verhältniswert, sondern `2 · verbleibend < gewaehlt`.
+    @key 20000107/p37@LVB40001553/abs1 -/
 def nachwahlNoetig (gewaehlt verbleibend : Nat) : Bool := 2 * verbleibend < gewaehlt
 
 /-- § 17 Abs 1 (beide Gesetze): Schulungszeit ohne Kürzung der Bezüge bis zu sieben Tagen je Funktionsdauer. Die fachliche Eignung
     der Schulung (Abs 2) wird nicht geprüft. `genommen` sind die schon
     genommenen Tage dieser Funktionsdauer, `beantragt` die neuen. Ergebnis: die Tage, die noch zustehen und genommen werden können
-    (Einheit wie in der Eingabe, siehe Lesarten). -/
+    (Einheit wie in der Eingabe, siehe Lesarten).
+    @key 20000107/p17@LVB40001539/abs1 @key 20000304/p17@LVB40004157/abs1 -/
 def schulungAnspruch (genommen beantragt : Nat) : Nat := min beantragt (7 - genommen)
 
 /-- Beispiel: Mandate bei 40 Bediensteten nach dem LPVG (zwei zu wählende, Gruppen mit 30 und 10 Stimmen): die erste Gruppe bekommt beide. -/
@@ -159,9 +204,30 @@ theorem beispiel_mandate_null : mandate 3 [4, 2, 0] = some [2, 1, 0] ∧ mandate
 /-- Beispiel zu § 28 Abs 2: zwei zu wählende, vier Unterstützer und sechs Wahlwerber sind genau die Grenze. Sieben Wahlwerber fallen heraus,
     auch wenn Zustimmung und Wählerliste fehlen (`.nein`). Drei Unterstützer reichen nicht. -/
 theorem beispiel_wahlvorschlag_grenzen :
-    wahlvorschlagWirksam 2 4 6 .ja .ja = .ja ∧ wahlvorschlagWirksam 2 4 7 .offen .offen = .nein ∧
-    wahlvorschlagWirksam 2 3 6 .ja .ja = .nein ∧ wahlvorschlagWirksam 2 4 6 .offen .ja = .offen := by
+    wahlvorschlagAbs2Erfuellt 2 4 6 .ja .ja = .ja ∧ wahlvorschlagAbs2Erfuellt 2 4 7 .offen .offen = .nein ∧
+    wahlvorschlagAbs2Erfuellt 2 3 6 .ja .ja = .nein ∧ wahlvorschlagAbs2Erfuellt 2 4 6 .offen .ja = .offen := by
   decide
+
+/-- Fristen bei Wahltag Mittwoch, 17. März 2027: vier Wochen davor ist Mittwoch, 17. Februar, drei Wochen davor Mittwoch, 24. Februar.
+    Beide Tage sind Werktage, der Folgetag ist zu spät. -/
+theorem vlbg_wahlfristen_werktag :
+    einbringungRechtzeitig ⟨2027, 3, 17⟩ ⟨2027, 2, 17⟩ = .ja ∧ einbringungRechtzeitig ⟨2027, 3, 17⟩ ⟨2027, 2, 18⟩ = .nein ∧
+    behebungRechtzeitig ⟨2027, 3, 17⟩ ⟨2027, 2, 24⟩ = .ja ∧ behebungRechtzeitig ⟨2027, 3, 17⟩ ⟨2027, 2, 25⟩ = .nein := by
+  decide +kernel
+
+/-- Wahltag Sonntag, 21. März 2027: vier Wochen davor ist Sonntag, 21. Februar. Bis Freitag, 19., rechtzeitig, am Samstag und Sonntag
+    `offen`, am Montag zu spät. Drei Wochen davor (Sonntag, 28. Februar) ebenso. -/
+theorem vlbg_wahlfristen_sonntag :
+    einbringungRechtzeitig ⟨2027, 3, 21⟩ ⟨2027, 2, 19⟩ = .ja ∧ einbringungRechtzeitig ⟨2027, 3, 21⟩ ⟨2027, 2, 20⟩ = .offen ∧
+    einbringungRechtzeitig ⟨2027, 3, 21⟩ ⟨2027, 2, 21⟩ = .offen ∧ einbringungRechtzeitig ⟨2027, 3, 21⟩ ⟨2027, 2, 22⟩ = .nein ∧
+    behebungRechtzeitig ⟨2027, 3, 21⟩ ⟨2027, 2, 26⟩ = .ja ∧ behebungRechtzeitig ⟨2027, 3, 21⟩ ⟨2027, 2, 28⟩ = .offen ∧
+    behebungRechtzeitig ⟨2027, 3, 21⟩ ⟨2027, 3, 1⟩ = .nein := by
+  decide +kernel
+
+/-- Fällt das Ende auf den Karfreitag (26. März 2027), ist offen, ob er als freier Tag zählt. -/
+theorem vlbg_wahlfristen_karfreitag :
+    einbringungRechtzeitig ⟨2027, 4, 23⟩ ⟨2027, 3, 26⟩ = .offen ∧ behebungRechtzeitig ⟨2027, 4, 16⟩ ⟨2027, 3, 26⟩ = .offen := by
+  decide +kernel
 
 /-- Beispiel zur Nachwahl: bei vier gewählten (zwei Personalvertreter und zwei Ersatzmitglieder) ist die Hälfte zwei. Ein Verlust auf eins
     unter der Hälfte löst die Nachwahl aus, zwei verbleibende nicht. -/

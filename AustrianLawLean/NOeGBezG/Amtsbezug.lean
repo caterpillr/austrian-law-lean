@@ -70,6 +70,12 @@ sind nicht modelliert; die Funktionen rechnen den Text, den der Gesamttext zum 1
 * § 4 Abs 4 (Neuberechnung ab dem Monatsersten nach der Verlautbarung): ein Datum, das der Aufrufer liefert.
 * §§ 5 bis 8a und 9 (Entschädigungen der anderen Mandatare, Entstehen und Erlöschen).
 * § 10 Abs 1 (Ruhen der Entschädigungen nach §§ 5 bis 8 bei Nichtausübung) und Abs 3 (Entschädigung der Vertretungsperson).
+
+@nicht-modelliert 20000131/p4@LNO40002057/abs3: Ermessen innerhalb der Stufe; Folge: die Höhe in der Spanne bestimmt der Gemeinderat
+@nicht-modelliert 20000131/p4@LNO40002057/abs4/satz1: Einwohnerzahl ist eine Eingabe (letzte Volkszählung)
+@nicht-modelliert 20000131/p4@LNO40002057/abs4/satz2: Neuberechnung ab dem Monatsersten nach der Verlautbarung; Folge: bis dahin gilt der alte Betrag
+@nicht-modelliert 20000131/p10@LNO40002064/abs1: Ruhen der Entschädigung anderer Mandatare bei langer Nichtausübung; Folge: keine Entschädigung
+@nicht-modelliert 20000131/p10@LNO40002064/abs3: Entschädigung der Vertretungsperson in der Höhe des Bürgermeisterbezugs; Folge: ihre eigene Entschädigung ruht
 -/
 
 -- Modultabelle: §§ 4 Abs 1 und 2, 10 Abs 2 NÖ GBezG | `festsetzbar_ueber_125`, `sonderzahlung_gerade`, `nachVerhinderung`
@@ -91,7 +97,8 @@ inductive Geld where
 def anteil (betrag hundertstelProzent : Nat) : Geld :=
   if (betrag * hundertstelProzent) % 10000 = 0 then .cent (betrag * hundertstelProzent / 10000) else .rundungOffen
 
-/-- Spanne des Amtsbezuges in ganzen Prozent des Bezugsgehaltes nach der Einwohnerzahl (§ 4 Abs 2, Stufen inklusiv). -/
+/-- Spanne des Amtsbezuges in ganzen Prozent des Bezugsgehaltes nach der Einwohnerzahl (§ 4 Abs 2, Stufen inklusiv).
+    @key 20000131/p4@LNO40002057/abs2 -/
 def spanne (einwohner : Nat) : Nat × Nat :=
   if einwohner ≤ 1000 then (25, 35)
   else if einwohner ≤ 2500 then (35, 50)
@@ -130,7 +137,12 @@ example : spanne 1000 = (25, 35) ∧ spanne 1001 = (35, 50) ∧ spanne 2500 = (3
     spanne 20000 = (90, 115) ∧ spanne 20001 = (115, 125) := by
   decide
 
-/-- Sonderzahlung für ein Kalendervierteljahr: 50 v.H. des Amtsbezuges des Auszahlungsmonats (§ 4 Abs 1). -/
+/-- In einer Gemeinde mit 1.200 Einwohnern sind 40 v.H. zulässig, 55 v.H. nicht (§ 4 Abs 2). -/
+theorem noeGBezG_festsetzung_bis2500 : festsetzbar 1200 40 = .ja ∧ festsetzbar 1200 55 = .nein := by
+  decide
+
+/-- Sonderzahlung für ein Kalendervierteljahr: 50 v.H. des Amtsbezuges des Auszahlungsmonats (§ 4 Abs 1).
+    @key 20000131/p4@LNO40002057/abs1 -/
 def sonderzahlungQuartal (amtsbezugCent : Nat) : Geld :=
   anteil amtsbezugCent 5000
 
@@ -151,7 +163,8 @@ example : sonderzahlungQuartal 300000 = .cent 150000 ∧ sonderzahlungQuartal 30
   decide
 
 /-- Amtsbezug nach § 10 Abs 2: 80 v.H., wenn der Bürgermeister länger als ein Monat verhindert ist; sonst unverkürzt.
-    Die Sonderzahlung folgt dem verkürzten Betrag (Lesart, siehe Kopf). -/
+    Die Sonderzahlung folgt dem verkürzten Betrag (Lesart, siehe Kopf).
+    @key 20000131/p10@LNO40002064/abs2 -/
 def nachVerhinderung (amtsbezugCent : Nat) (laengerAlsEinMonat : Wertung) : Geld :=
   match laengerAlsEinMonat with
   | .ja => anteil amtsbezugCent 8000

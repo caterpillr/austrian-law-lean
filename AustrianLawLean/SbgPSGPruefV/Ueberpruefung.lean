@@ -145,7 +145,8 @@ def einsatzpflichtAb : Datum := ⟨2016, 11, 27⟩
 def uebergangBis : Datum := ⟨2017, 3, 31⟩
 
 /-- Ende des Überprüfungsintervalls nach einer Prüfung am `pruefTag`: drei Jahre ab dem Tag der Überprüfung (§ 4 Abs 1),
-gerechnet am Jahrestag (Lesart). -/
+gerechnet am Jahrestag (Lesart). Das gilt auch für eine Übergangsprüfung vor der Rechtskraft der Autorisierung: Ihr Intervall beginnt mit
+dem Tag ihrer Durchführung (§ 13 Abs 3 Satz 4). @key 20001054/p13@LSB40025479/abs3/satz4 -/
 def intervallEnde (pruefTag : Datum) : Datum := pruefTag.plusJahre 3
 
 /-- Liegt die Prüfung höchstens vier Monate vor dem Ende des laufenden Intervalls (§ 4 Abs 2)? Beide Grenzen gehören dazu

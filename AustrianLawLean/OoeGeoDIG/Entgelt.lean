@@ -47,11 +47,13 @@ open AustrianLawLean.GeoDIG
 abbrev entgeltErlaubt : Dienst → Wertung → Wertung → Nat → Nat → Nat → Wertung :=
   ooeTirolEntgelt
 
-/-- Entgelt für die Nutzung durch öffentliche Stellen (§ 10 Abs 4), `GeoDIG.ooeTirolNutzungEingehalten`. -/
+/-- Entgelt für die Nutzung durch öffentliche Stellen (§ 10 Abs 4), `GeoDIG.ooeTirolNutzungEingehalten`.
+    @key 20000623/p10@LOO40010835/abs4/satz3 -/
 abbrev nutzungEntgeltEingehalten : Nat → Nat → Nat → Bool :=
   ooeTirolNutzungEingehalten
 
-/-- Das Entgelt am Stichtag `stichtag` (vor dem 18. Dezember 2010 `offen`). -/
+/-- Das Entgelt am Stichtag `stichtag` (vor dem 18. Dezember 2010 `offen`).
+    @key 20000623/p9@LOO40010834/abs1 @key 20000623/p9@LOO40010834/abs2/satz1 @key 20000623/p9@LOO40010834/abs3/satz1-2 -/
 def entgeltErlaubtAm (stichtag : Datum) (d : Dienst) (wartung sonst : Wertung) (einnahmen kosten spanne : Nat) : Wertung :=
   amStichtag stichtag ⟨2010, 12, 18⟩ (entgeltErlaubt d wartung sonst einnahmen kosten spanne)
 

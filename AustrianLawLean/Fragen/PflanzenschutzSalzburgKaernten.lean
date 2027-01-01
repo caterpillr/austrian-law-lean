@@ -19,7 +19,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung (ja nein offen)
 open AustrianLawLean.SbgPSGPruefV.Ueberpruefung
 open AustrianLawLean.KrntKWG2020.Weinbau
 
-/-- **Frage (Salzburg):** Auf der Prüfplakette Ihrer Feldspritze steht als Ende des Überprüfungsintervalls März 2027. Gilt die Plakette
+/-- **Frage (Salzburg):** Auf der Prüfplakette Ihrer beruflich verwendeten Feldspritze steht als Ende des Überprüfungsintervalls März 2027. Gilt die Plakette
 noch am 31. Mai 2027?
 **Antwort:** Ja, wenn sie lesbar ist und nicht für ungültig erklärt wurde. Sie läuft erst mit Ende des zweiten Monats nach dem
 angegebenen Monat ab, ab 1. Juni 2027 gilt sie nicht mehr (§ 6 Abs 6 der Salzburger Pflanzenschutzgeräteüberprüfungsverordnung 2016). -/
@@ -27,7 +27,7 @@ theorem frage_sbg_plakette_mai_2027 :
     plaketteWirkt ⟨⟨2027, 3, 15⟩, ja, false⟩ ⟨2027, 5, 31⟩ = ja ∧ plaketteWirkt ⟨⟨2027, 3, 15⟩, ja, false⟩ ⟨2027, 6, 1⟩ = nein :=
   ⟨rfl, rfl⟩
 
-/-- **Frage (Salzburg):** Ihre Feldspritze ist bis 15. Juni 2027 überprüft, und Sie lassen sie schon am 20. März 2027 wieder prüfen.
+/-- **Frage (Salzburg):** Ihre beruflich verwendete Feldspritze ist bis 15. Juni 2027 überprüft, und Sie lassen sie schon am 20. März 2027 wieder prüfen.
 Verlieren Sie dadurch die restliche Zeit?
 **Antwort:** Nein, wenn das Gerät die Prüfung besteht und sie nicht von der Behörde angeordnet wurde. Bei einer Prüfung in den letzten
 vier Monaten beginnt die neue Frist erst mit dem Ende der alten
@@ -35,7 +35,7 @@ vier Monaten beginnt die neue Frist erst mit dem Ende der alten
 theorem frage_sbg_vier_monate_alter_termin :
     naechsterBeginn ⟨2027, 6, 15⟩ ⟨2027, 3, 20⟩ = ⟨2027, 6, 15⟩ := rfl
 
-/-- **Frage (Salzburg):** Ihre Feldspritze war bis 15. Juni 2027 überprüft, und Sie lassen sie erst am 1. Juli 2027 prüfen. Beginnt die
+/-- **Frage (Salzburg):** Ihre beruflich verwendete Feldspritze war bis 15. Juni 2027 überprüft, und Sie lassen sie erst am 1. Juli 2027 prüfen. Beginnt die
 neue Frist rückwirkend am 15. Juni?
 **Antwort:** Nein. Nach dem Ende der alten Frist beginnt die neue erst mit dem Prüftag
 (§ 4 Abs 1 der Salzburger Pflanzenschutzgeräteüberprüfungsverordnung 2016). -/

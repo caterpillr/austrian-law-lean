@@ -118,7 +118,8 @@ dem Jahr der Erteilung. Soweit das Landesgesetz drei Jahre ab Erteilung nennt, i
 * § 9, § 10, § 12: Behörde, Weinbauaufsicht, Datenverarbeitung.
 * § 11 Abs 1 bis 4: Weinbaukataster, Meldung der Flächen, Schläge (nur der Befund zu Abs 5 ist gerechnet).
 * § 13: Liste der Rodungsgründe; der Rodungsauftrag ist der Bescheid, seine Frist eine Eingabe des Modells.
-* § 14 Abs 1: Die Tatbestände der Z 1 bis 4 (Strafrahmen bis 3 000 Euro) sind nicht gerechnet, nur der Beginn der Z 1 (§ 16 Abs 2).
+* § 14 Abs 1: Von den Tatbeständen der Z 1 bis 4 sind nur der Höchstbetrag (3 000 Euro) und der Beginn der Z 1 (§ 16 Abs 2)
+  gerechnet.
   Abs 4 Z 2 (erhöhte Beträge): zwei Lesarten des Zeitpunkts, siehe oben.
 * § 14 Abs 5: Subsidiarität gegenüber strengeren Verwaltungsstrafnormen (Eingabe). § 14 Abs 6: keine Ersatzfreiheitsstrafe.
 * § 15: Verweise auf Bundesgesetze und EU-Verordnungen in der genannten Fassung.
@@ -155,11 +156,12 @@ dem Jahr der Erteilung. Soweit das Landesgesetz drei Jahre ab Erteilung nennt, i
 @nicht-modelliert 20000379/p11@LKT40015116/abs4: Bildung der Schläge nach Rebsorte und Auspflanzungsjahr (Unterteilung unter 500 m2)
 @nicht-modelliert 20000379/p12@LKT40015117: Datenverarbeitung, Übermittlung, AMA als Auftragsverarbeiter
 @nicht-modelliert 20000379/p13@LKT40015118: Rodungsauftrag bei unerlaubter Pflanzung; die Frist des Auftrags ist Eingabe des Modells
+@nicht-modelliert 20000379/p14@LKT40015119/abs1/satz1: Einleitungswort der Aufzählung
+@nicht-modelliert 20000379/p14@LKT40015119/abs4/satz1: Einleitungswort der Aufzählung
 @nicht-modelliert 20000379/p14@LKT40015119/abs1/z1: Meldepflicht nach § 7 Abs 4 oder § 11 Abs 2 oder 3 (Tatbestand; Geltungsbeginn in `meldeStrafeGiltAm`)
 @nicht-modelliert 20000379/p14@LKT40015119/abs1/z2: wissentlich falsche Meldung (Vorsatz als Tatsache)
 @nicht-modelliert 20000379/p14@LKT40015119/abs1/z3: Nichterfüllung von Bedingungen nach § 7 Abs 3
 @nicht-modelliert 20000379/p14@LKT40015119/abs1/z4: Verweigerung der Befugnisse nach § 10 Abs 1
-@nicht-modelliert 20000379/p14@LKT40015119/abs1/s1: Strafrahmen bis 3 000 Euro für Abs 1 (Höchststrafe als Zahl, nicht gerechnet)
 @nicht-modelliert 20000379/p14@LKT40015119/abs3/z1: unzulässige oder unbewilligte Pflanzung nicht klassifizierter Rebsorten (Strafrahmen nach Fläche)
 @nicht-modelliert 20000379/p14@LKT40015119/abs3/z2: Pflanzung von Vermehrungsgut ohne Bewilligung nach § 8
 @nicht-modelliert 20000379/p14@LKT40015119/abs4/z2: Erhöhung auf 1,20 und 2 Euro je m2 (zwei Lesarten des Zeitpunkts)
@@ -255,6 +257,16 @@ oder 3 (`katasterMeldung`) ab dem 1. Jänner 2021, für die Meldung nach § 7 Ab
 @key 20000379/p16@LKT40015121/abs2 -/
 def meldeStrafeGiltAm (katasterMeldung : Bool) (t : Datum) : Bool :=
   Datum.le (if katasterMeldung then ⟨2021, 1, 1⟩ else inkrafttreten) t
+
+/-- § 14 Abs 1 Schlussteil: Höchstbetrag der Geldstrafe für die Tatbestände des Abs 1 (hier: versäumte Meldung), in Cent: 3 000 Euro.
+`none`, solange der Tatbestand nicht gilt (§ 16 Abs 2, `meldeStrafeGiltAm`). @key 20000379/p14@LKT40015119/abs1/s1 -/
+def meldeStrafeHoechstensCent (katasterMeldung : Bool) (t : Datum) : Option Nat :=
+  if meldeStrafeGiltAm katasterMeldung t then some 300000 else none
+
+example : meldeStrafeHoechstensCent true ⟨2021, 1, 1⟩ = some 300000 := rfl
+example : meldeStrafeHoechstensCent true ⟨2020, 12, 31⟩ = none := rfl
+example : meldeStrafeHoechstensCent false ⟨2020, 12, 15⟩ = some 300000 := rfl
+example : meldeStrafeHoechstensCent false ⟨2020, 12, 14⟩ = none := rfl
 
 /-! ## Beispiele und Sätze -/
 

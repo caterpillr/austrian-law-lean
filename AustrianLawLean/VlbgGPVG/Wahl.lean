@@ -62,6 +62,10 @@ Gesetz. Das Modul stützt sich nur auf den Wortlaut.
   § 36 Abs 1 verweist auf § 33 Abs 4 GPVG, nicht § 33 Abs 5 wie im LPVG.
 * § 4 (Funktionsdauer): nicht modelliert.
 * § 41 (Sonderbestimmungen für kleine Personalvertretungen): nicht modelliert; die Zahlen der Stufen gelten nach § 22 Abs 3 unverändert.
+
+@nicht-modelliert 20000304/p22@LVB40004161/abs1: Bildung der Wahlkörper; die Zahl der Dienstnehmer ist die Eingabe
+@nicht-modelliert 20000304/p22@LVB40004161/abs2/satz2: Auswahl der Dienststelle für die Zuweisung durch Verordnung
+@nicht-modelliert 20000304/p22@LVB40004161/abs4: Begriff der Dienststelle
 -/
 
 -- Modultabelle: § 22 Abs 2 und 3 sowie § 37 Abs 1 Gemeinde-Personalvertretungsgesetz Vorarlberg (Wahlkörper, Zahl der Personalvertreter, Nachwahl) | `zuWaehlen`, `gpvg_stufen`, `nachwahlGemeinde`
@@ -77,7 +81,8 @@ inductive Wahlkoerper where
   deriving DecidableEq, Repr
 
 /-- § 22 Abs 2 und 3 GPVG: die Stufen je Wahlkörper. Vorausgesetzt ist, dass die Gemeinde dauernd mindestens fünf Dienstnehmer beschäftigt (§ 1 Abs 1);
-    sonst gibt es keine Personalvertretung und auch keine Zuweisung. -/
+    sonst gibt es keine Personalvertretung und auch keine Zuweisung.
+    @key 20000304/p22@LVB40004161/abs2/satz1 @key 20000304/p22@LVB40004161/abs3 -/
 def zuWaehlen (n : Nat) : Wahlkoerper :=
   if n < 5 then .zuweisung
   else if n ≤ 10 then .eigener 1
@@ -96,7 +101,8 @@ theorem gpvg_stufen :
   decide
 
 /-- § 37 Abs 1 GPVG: die Nachwahl in einer Gemeinde mit mehreren Wahlkörpern, sonst `none` (der Text schweigt). `gewaehlt` ist die Zahl
-    der Gewählten bei der Wahl (Personalvertreter und Ersatzmitglieder zusammen), `verbleibend` die Zahl danach. -/
+    der Gewählten bei der Wahl (Personalvertreter und Ersatzmitglieder zusammen), `verbleibend` die Zahl danach.
+    @key 20000304/p37@LVB40004172/abs1 -/
 def nachwahlGemeinde (mehrereWahlkoerper : Bool) (gewaehlt verbleibend : Nat) : Option Bool :=
   if mehrereWahlkoerper then some (AustrianLawLean.VlbgPV.Gemeinsam.nachwahlNoetig gewaehlt verbleibend) else none
 

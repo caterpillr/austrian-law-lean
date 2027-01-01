@@ -114,7 +114,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-01",
       "dateien": [
-        "AustrianLawLean/NOeGBezG/Pension.lean"
+        "AustrianLawLean/NOeGBezG/Pension.lean",
+        "AustrianLawLean/NOeGBezG/Verjaehrung.lean"
       ]
     },
     {

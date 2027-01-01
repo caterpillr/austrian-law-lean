@@ -9,7 +9,7 @@ import AustrianLawLean.WeinbauLaender.Gemeinsam
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Niederösterreich, NÖ Weinbaugesetz 2019 (Gesetzesnummer `20001272`): § 2 (`LNO40045409`), § 3 (`LNO40045410`),
-§ 4 (`LNO40056246`, seit 1. September 2021), § 7 (`LNO40045414`), § 9 (`LNO40045416`), § 10 (`LNO40045417`), § 11 (`LNO40045418`),
+§ 4 (`LNO40056246`, seit 1. September 2021), § 7 (`LNO40045414`), § 9 (`LNO40045416`), § 10 (`LNO40045417`), § 11 (`LNO40045418`), § 12 (`LNO40045419`),
 § 14 (`LNO40045427`, seit 1. Jänner 2022; davor `LNO40045421`), § 17 (`LNO40053962`), § 18 (`LNO40083453`). § 14 Abs 1 und Abs 3 bis 7
 lauten in der früheren Fassung gleich; neu ist dort nur Abs 2.
 
@@ -98,9 +98,10 @@ dem Jahr der Erteilung. Soweit das Landesgesetz drei Jahre ab Erteilung nennt, i
   Bewässerung), § 4 Abs 1 bis 6 (Lage und Änderung der Weinbaufluren), § 5 (Rieden), § 6 (Auspflanzungen nach agrarischen Operationen),
   § 7 Abs 2 und 4 (Verfahren).
 * § 8 (Wiederbepflanzung): Fristen bis zum Ende des fünften Weinwirtschaftsjahres (Begriff aus dem Unionsrecht).
-* § 9 Abs 1 Satz 2 und 3, Abs 2 und 4; § 10 Abs 1 (Versuchszwecke), Abs 2, Abs 4, 6 und 7.
+* § 9 Abs 1 Satz 2 (Stellungnahme der Kammer und der Agrarbehörde), Abs 2 und 4; § 10 Abs 1 (Versuchszwecke), Abs 2, Abs 3 Satz 2
+  (Inhalt der Anzeige), Abs 4, 6 und 7.
 * § 11 Abs 1 bis 4 und 6: Überwachung und Duldungspflichten; ihre Verletzung ist nach § 14 Abs 1 strafbar (1 000 bis 5 000 Euro).
-* § 12 (Weinbaukataster), § 13 (Daten), § 15, § 16, § 17 Abs 2 bis 5 (Umwandlung alter Pflanzungsrechte bis 2020 bzw. 2022, erste
+* § 12 Abs 1, 2, 4 und 5 (Weinbaukataster), § 13 (Daten), § 15, § 16, § 17 Abs 2 bis 5 (Umwandlung alter Pflanzungsrechte bis 2020 bzw. 2022, erste
   Meldung), § 18.
 
 @nicht-modelliert 20001272/p3@LNO40045410/abs1: Selbstversorgung, Verbot der Vermarktung
@@ -115,6 +116,8 @@ dem Jahr der Erteilung. Soweit das Landesgesetz drei Jahre ab Erteilung nennt, i
 @nicht-modelliert 20001272/p4@LNO40056246/abs6: entfallen
 @nicht-modelliert 20001272/p7@LNO40045414/abs2: Übermittlung der Flächensumme binnen einer Woche
 @nicht-modelliert 20001272/p7@LNO40045414/abs4: Erteilung der Genehmigung nach der Reihung
+@nicht-modelliert 20001272/p9@LNO40045416/abs1/satz2: Stellungnahme der Kammer und der Agrarbehörde im Verfahren, ohne Folge für die Anzeigepflicht
+@nicht-modelliert 20001272/p10@LNO40045417/abs3/satz2: Inhalt der Anzeige (Ort, Größe, Rebsorten, Zweck, Beginn); ob eine unvollständige Anzeige die sechs Wochen in Gang setzt, ist nicht geprüft
 @nicht-modelliert 20001272/p9@LNO40045416/abs2: Untersagung wegen ungeeigneter Lage
 @nicht-modelliert 20001272/p9@LNO40045416/abs4: Rodung bis Ende des laufenden Jahres außerhalb der Flur, nur als Tatbestand der Z 2 in § 14 Abs 3
 @nicht-modelliert 20001272/p10@LNO40045417/abs1: Versuchszwecke und Lage in der Flur
@@ -127,6 +130,10 @@ dem Jahr der Erteilung. Soweit das Landesgesetz drei Jahre ab Erteilung nennt, i
 @nicht-modelliert 20001272/p11@LNO40045418/abs3: Auskunfts- und Duldungspflichten (Strafbarkeit nach § 14 Abs 1)
 @nicht-modelliert 20001272/p11@LNO40045418/abs4: Begleitung bei Begehungen
 @nicht-modelliert 20001272/p11@LNO40045418/abs6: Fiktion der Bewirtschaftung gesetzwidriger Pflanzungen
+@nicht-modelliert 20001272/p12@LNO40045419/abs1: Führung des Weinbaukatasters durch die Behörde
+@nicht-modelliert 20001272/p12@LNO40045419/abs2: jährliche Meldung aller Parzellen mit dem Mehrfachantrag
+@nicht-modelliert 20001272/p12@LNO40045419/abs4: Hilfe der Landwirtschaftskammer beim Melden
+@nicht-modelliert 20001272/p12@LNO40045419/abs5: Bildung der Schläge
 @nicht-modelliert 20001272/p17@LNO40053962/abs2: Umwandlung alter Pflanzungsrechte bis 2020 bzw. 2022 (abgelaufen)
 @nicht-modelliert 20001272/p17@LNO40053962/abs3: keine Rodung bei erster Meldung unter Bedingungen bis 2020
 @nicht-modelliert 20001272/p17@LNO40053962/abs4: Meldungsbogen bis zum Online-Formular
@@ -212,16 +219,18 @@ def anzeigeFruehGenug (anzeige beginn : Datum) : Option Wertung :=
   else if Datum.lt beginn anzeige then some nein
   else some ((Fristende.Fristfunktion.rueckwaertsBehoerde.ende Fristende.argKalender (beginn.toTag - 42)).rechtzeitig anzeige.toTag)
 
-/-- § 9 Abs 3 und § 10 Abs 5: Darf am Tag `t` begonnen werden? Ja, wenn die Behörde formlos zugestimmt hat (`zugestimmt`) oder die sechs
-Wochen ohne untersagenden Bescheid vorbei sind. `untersagtBinnenSechsWochen`: ein untersagender Bescheid binnen der sechs Wochen.
-Für eine Auspflanzung braucht es zusätzlich die Genehmigung (§ 9 Abs 1 Satz 4, § 10 Abs 3), die die Funktion nicht prüft. `none` bei
-Anzeige vor dem Inkrafttreten. @key 20001272/p9@LNO40045416/abs3 @key 20001272/p10@LNO40045417/abs5 -/
-def beginnErlaubt (anzeige t : Datum) (zugestimmt untersagtBinnenSechsWochen : Bool) : Option Wertung :=
+/-- § 9 Abs 1 Satz 3 und Abs 3, § 10 Abs 3 Satz 3 und Abs 5: Darf am Tag `t` begonnen werden? Dafür braucht es beides: eine Genehmigung
+für Neuauspflanzung oder Wiederbepflanzung (`genehmigung`) und entweder die formlose Zustimmung der Behörde (`zugestimmt`) oder den Ablauf
+der sechs Wochen ohne untersagenden Bescheid. `untersagtBinnenSechsWochen`: ein untersagender Bescheid binnen der sechs Wochen. `none` bei
+Anzeige vor dem Inkrafttreten. @key 20001272/p9@LNO40045416/abs1/satz3 @key 20001272/p9@LNO40045416/abs3
+@key 20001272/p10@LNO40045417/abs3/satz3 @key 20001272/p10@LNO40045417/abs5 -/
+def beginnErlaubt (anzeige t : Datum) (genehmigung : Wertung) (zugestimmt untersagtBinnenSechsWochen : Bool) : Option Wertung :=
   if Datum.lt anzeige inkrafttreten then none
-  else if untersagtBinnenSechsWochen then some nein
-  else if zugestimmt then some ja
-  else if beruehrtFruehjahr2020 anzeige then some offen
-  else some (nicht (Fristende.rechtzeitigAvgOderArt5 (anzeige.plusTage 42) t))
+  else some (und genehmigung
+    (if untersagtBinnenSechsWochen then nein
+    else if zugestimmt then ja
+    else if beruehrtFruehjahr2020 anzeige then offen
+    else nicht (Fristende.rechtzeitigAvgOderArt5 (anzeige.plusTage 42) t)))
 
 /-- § 10 Abs 8: Ist die Rodung versäumt? Nur bei negativem Versuchsergebnis (`negativ`), zwei Monate nach Abschluss des Versuches.
 `gerodetBinnenFrist`: innerhalb dieser zwei Monate vollständig gerodet; eine spätere Rodung heilt nicht (§ 14 Abs 3 Z 3: „nicht rechtzeitig“).
@@ -250,7 +259,7 @@ deriving DecidableEq
 
 /-- § 14 Abs 2 Satz 2: Eine Meldung am Tag `gemeldet`, wenn der Mehrfachantrag bis `abgabetag` abzugeben war. `none` für Abgabetage vor
 dem 1. Jänner 2022 (§ 18 Abs 2). Die unvollständige oder unrichtige Meldung (Satz 1, 1 000 bis 5 000 Euro) ist nicht Teil dieser
-Funktion. @key 20001272/p14@LNO40045427/abs2 @key 20001272/p18@LNO40083453/abs2 -/
+Funktion. @key 20001272/p12@LNO40045419/abs3 @key 20001272/p14@LNO40045427/abs2 @key 20001272/p18@LNO40083453/abs2 -/
 def meldungVerspaetet (abgabetag gemeldet : Datum) (wiederholung : Bool) : Option Meldung :=
   if Datum.lt abgabetag ⟨2022, 1, 1⟩ then none
   else some (match Fristende.rechtzeitigAvgOderArt5 (abgabetag.plusTage 56) gemeldet with
@@ -337,11 +346,17 @@ example : anzeigeFruehGenug ⟨2027, 3, 1⟩ ⟨2027, 2, 1⟩ = some nein := rfl
 /-- Sechs Wochen vor dem 11. April 2027 ist Sonntag, 28. Februar: Eine Anzeige am Samstag, 27. Februar, ist offen. -/
 example : anzeigeFruehGenug ⟨2027, 2, 27⟩ ⟨2027, 4, 11⟩ = some offen := by decide +kernel
 example : anzeigeFruehGenug ⟨2019, 12, 1⟩ ⟨2020, 4, 11⟩ = none := rfl
-example : beginnErlaubt ⟨2027, 3, 1⟩ ⟨2027, 4, 12⟩ false false = some nein := by decide +kernel
-example : beginnErlaubt ⟨2027, 3, 1⟩ ⟨2027, 4, 13⟩ false false = some ja := by decide +kernel
-example : beginnErlaubt ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ true false = some ja := rfl
-example : beginnErlaubt ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ true true = some nein := rfl
-example : beginnErlaubt ⟨2020, 3, 1⟩ ⟨2020, 6, 1⟩ false false = some offen := by decide +kernel
+example : beginnErlaubt ⟨2027, 3, 1⟩ ⟨2027, 4, 12⟩ ja false false = some nein := by decide +kernel
+example : beginnErlaubt ⟨2027, 3, 1⟩ ⟨2027, 4, 13⟩ ja false false = some ja := by decide +kernel
+example : beginnErlaubt ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ ja true false = some ja := rfl
+example : beginnErlaubt ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ ja true true = some nein := rfl
+example : beginnErlaubt ⟨2020, 3, 1⟩ ⟨2020, 6, 1⟩ ja false false = some offen := by decide +kernel
+example : beginnErlaubt ⟨2027, 3, 1⟩ ⟨2027, 4, 13⟩ nein true false = some nein := by decide +kernel
+example : beginnErlaubt ⟨2027, 3, 1⟩ ⟨2027, 4, 13⟩ offen true false = some offen := by decide +kernel
+/-- Anzeige am Dienstag, 2. März: Die sechs Wochen enden am Dienstag, 13. April. -/
+example : beginnErlaubt ⟨2027, 3, 2⟩ ⟨2027, 4, 13⟩ ja false false = some nein := by decide +kernel
+/-- Eine Anzeige am ersten Tag der Geltung zählt. -/
+example : beginnErlaubt ⟨2020, 1, 8⟩ ⟨2020, 3, 1⟩ ja false false = some ja := by decide +kernel
 example : versuchsRodungVersaeumt ⟨2027, 3, 3⟩ ⟨2027, 5, 4⟩ ja false = some ja := by decide +kernel
 example : versuchsRodungVersaeumt ⟨2027, 3, 3⟩ ⟨2027, 5, 3⟩ ja false = some nein := by decide +kernel
 example : versuchsRodungVersaeumt ⟨2027, 3, 3⟩ ⟨2027, 5, 4⟩ ja true = some nein := by decide +kernel

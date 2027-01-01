@@ -31,8 +31,10 @@ Zitate (Wortlaut der Fassung oben):
   Kunstkommission waren, gilt § 8 Abs. 5 mit der Maßgabe, dass sie höchstens noch eine weitere Funktionsperiode Mitglied sein dürfen.“
 
 Lesarten (der Wortlaut entscheidet sie nicht; ein Beispiel zeigt sie):
-* **Mehrheit:** § 10 Abs 7 sagt „einfache Mehrheit der Stimmen“. Das Modell zählt nur abgegebene Ja- und Nein-Stimmen; eine Stimmenthaltung
-  ist keine Stimme (anders als in § 12 Abs 4 des Tiroler Gesetzes). Bei Gleichstand ist der Antrag nicht beschlossen.
+* **Mehrheit und Enthaltungen:** § 10 Abs 7 sagt nur „einfache Mehrheit der Stimmen“ und regelt Enthaltungen nicht; Näheres kann eine
+  Geschäftsordnung (Abs 8, nicht gelesen) bestimmen. Gerechnet werden beide Lesarten (Enthaltung zählt nicht; Enthaltung zählt wie eine
+  Nein-Stimme, so § 12 Abs 4 des Tiroler Gesetzes). Wo sie verschieden ausgehen, ist das Ergebnis `offen`. Bei Gleichstand der
+  Ja- und Nein-Stimmen ist der Antrag nicht beschlossen.
 * **Mitglieder:** Die Hälfte in § 10 Abs 7 und die zwei Drittel in § 10 Abs 4 zählen alle Mitglieder des Gremiums, den Vorsitz eingeschlossen.
 * **Zwei Drittel:** „zwei Drittel der Mitglieder“ wird als mindestens zwei Drittel gelesen (`3 * verlangt ≥ 2 * mitglieder`).
 * **Jahresfrist:** § 12 Abs 3 sagt „längstens jedoch für ein Jahr“ und nennt den Beginn nicht (das Tiroler Gesetz: ab der Einfuhr). Bis vor
@@ -46,13 +48,17 @@ Lesarten (der Wortlaut entscheidet sie nicht; ein Beispiel zeigt sie):
 `gilt_ab_immunitaet` (§ 12, seit 2019-04-03), `gilt_ab_beirat` (§ 10, seit 2022-01-01) und `gilt_ab_amtszeit` (§ 8 Abs 5 mit § 13 Abs 5,
 seit 2019-04-03 in dieser Fassung; § 8 Abs 5 selbst gilt seit 2009-08-01, erst § 13 Abs 5 in der gelesenen Fassung seit 2019). Vor dem jeweiligen Stichtag gibt die Funktion `none` bzw. `offen`.
 
+## Mutationsprüfung
+
+Gleichwertiger Mutant: `gilt_ab_amtszeit` und `gilt_ab_immunitaet` sind derselbe Tag (3. April 2019).
+
 ## Nicht modelliert
 
 * § 1 bis § 7 (Kulturauftrag, Ziele, Gegenstand, Mittel, Verfahren, Förderrichtlinien): Zwecke und Verfahren ohne Rechnung; § 4 Abs 2
   (mehrjährige Förderung) ist keine Frist.
 * § 7 Abs 2 und 3 (Zusammensetzung der Beiräte, Zahl der Mitglieder): Organisation; die Zahl der Beiratsmitglieder ist kein Ausschluss.
 * § 8 Abs 1 bis 4 (Kunstkommissionen, Zahl von vier bis sieben Mitgliedern, drei Jahre): Organisation.
-* § 9 (sonstige Kommissionen): Bestellung durch Verordnung; § 9 Abs 3 erklärt auch § 8 Abs 5 für sinngemäß anwendbar (`bestellungZulaessig` gilt dafür entsprechend, nicht eigens modelliert).
+* § 9 (sonstige Kommissionen): Bestellung durch Verordnung; § 9 Abs 3 erklärt auch § 8 Abs 5 für sinngemäß anwendbar (`periodenStehenNichtEntgegen` gilt dafür entsprechend, nicht eigens modelliert).
 * § 10 Abs 1, 2, 3, 5, 6 und 8 (Vorsitz, Abberufung, Sachverständige, Geschäftsordnung): Verfahren; § 10 Abs 7 Satz 3 und 4 (Stimmrecht
   des Vorsitzes und der berichtenden Person, Befangenheit nach § 7 AVG) sind eine Stimmfrage, die die Eingabe „Stimmen“ schon enthält.
 * § 11 (Kulturbericht, Trennung nach Geschlecht): Berichtspflicht ohne Frist.
@@ -70,10 +76,10 @@ seit 2019-04-03 in dieser Fassung; § 8 Abs 5 selbst gilt seit 2009-08-01, erst 
 
 * Die Immunitätszusage ist eine Befugnis („kann“); das Modell sagt `ja` nur, dass die Landesregierung zusagen darf (`beispielImmunitaet`).
 * Anders als Tirol nennt Vorarlberg keinen Ausschluss für Bundesmuseen.
-* Enthaltungen zählen verschieden: Drei Ja, zwei Nein und eine Enthaltung sind in Vorarlberg beschlossen (`beschluss 3 2`), in Tirol
-  nicht, weil dort eine Enthaltung als Ablehnung zählt.
+* Ob eine Enthaltung in Vorarlberg als Stimme zählt, sagt das Gesetz nicht: Bei drei Ja, zwei Nein und einer Enthaltung ist offen,
+  ob der Antrag beschlossen ist (`beschluss 3 2 1`). In Tirol zählt die Enthaltung als Ablehnung.
 * Bei der Amtszeit greift die Höchstzahl zwei nur für Personen ohne Perioden nach altem Recht; mit einer solchen Periode ist nach einer
-  Bestellung Schluss (`bestellungZulaessig`).
+  Bestellung Schluss (`periodenStehenNichtEntgegen`).
 
 -/
 
@@ -153,8 +159,8 @@ def beschlussfaehig (stichtag : Datum) (eingeladen : Bool) (mitglieder anwesend 
   else if anwesend ≤ mitglieder then some (eingeladen && decide (mitglieder ≤ 2 * anwesend))
   else none
 
-/-- § 10 Abs 7 Satz 2: Beschluss mit einfacher Mehrheit der Stimmen. `ja` und `nein` zählen abgegebene Stimmen; eine Enthaltung ist keine
-    Stimme. `ja` nur bei mehr Ja- als Nein-Stimmen, bei Gleichstand `nein` (der Antrag ist nicht beschlossen). Vor dem Stichtag `offen`.
+/-- § 10 Abs 7 Satz 2: Beschluss mit einfacher Mehrheit der Stimmen. `ja` nur, wenn die Ja-Stimmen in beiden Lesarten der Enthaltungen
+    die Mehrheit haben (Lesarten im Kopf), `nein`, wenn in keiner, sonst `offen`. Vor dem Stichtag `offen`.
     @key p10@LVB40042275/abs7
     @nicht-modelliert p10@LVB40042275/abs1: Wahl des Vorsitzes und der Stellvertretung: Organisation
     @nicht-modelliert p10@LVB40042275/abs2: Vertretung der vorsitzenden Person: Organisation
@@ -162,9 +168,10 @@ def beschlussfaehig (stichtag : Datum) (eingeladen : Bool) (mitglieder anwesend 
     @nicht-modelliert p10@LVB40042275/abs5: Teilnahme des zuständigen Regierungsmitglieds: Verfahren
     @nicht-modelliert p10@LVB40042275/abs6: Beiziehung von Sachverständigen: Verfahren
     @nicht-modelliert p10@LVB40042275/abs8: Geschäftsordnung durch Verordnung: Verfahren -/
-def beschluss (ja nein : Nat) (stichtag : Datum) : Wertung.Wertung :=
+def beschluss (ja nein enthaltungen : Nat) (stichtag : Datum) : Wertung.Wertung :=
   if Datum.lt stichtag gilt_ab_beirat then .offen
-  else if nein < ja then .ja
+  else if nein + enthaltungen < ja then .ja
+  else if nein < ja then .offen
   else .nein
 
 /-- § 10 Abs 4: Einberufung auf Verlangen von zwei Dritteln der Mitglieder (Lesart: mindestens zwei Drittel) unter Angabe des Grundes (`grundAngegeben`). `none` vor dem Stichtag.
@@ -187,7 +194,7 @@ def einberufungVerlangt (stichtag : Datum) (grundAngegeben : Bool) (verlangt mit
     @nicht-modelliert p13/abs3: Übergang: ohne laufende Rechnung
     @nicht-modelliert p13/abs4: Bestehen der Kulturbeiräte bis zur ersten Periode: Übergang
     @nicht-modelliert p13/abs6: Förderrichtlinien ab Kundmachung: Übergang -/
-def bestellungZulaessig (stichtag : Datum) (altePerioden neuePerioden : Nat) : Option Bool :=
+def periodenStehenNichtEntgegen (stichtag : Datum) (altePerioden neuePerioden : Nat) : Option Bool :=
   if Datum.lt stichtag gilt_ab_amtszeit then none
   else if 1 ≤ altePerioden then some (decide (neuePerioden < 1))
   else some (decide (neuePerioden < 2))
@@ -225,30 +232,35 @@ example : beschlussfaehig ⟨2026, 12, 30⟩ true 9 4 = some false := by decide 
 example : beschlussfaehig ⟨2026, 12, 30⟩ false 9 9 = some false := by decide +kernel
 example : beschlussfaehig ⟨2021, 12, 31⟩ true 9 9 = none := by decide +kernel
 
-example : beschluss 3 2 ⟨2026, 12, 30⟩ = .ja := by decide +kernel
-example : beschluss 2 2 ⟨2026, 12, 30⟩ = .nein := by decide +kernel
-example : beschluss 2 3 ⟨2026, 12, 30⟩ = .nein := by decide +kernel
-example : beschluss 3 2 ⟨2021, 12, 31⟩ = .offen := by decide +kernel
+example : beschluss 3 2 0 ⟨2026, 12, 30⟩ = .ja := by decide +kernel
+example : beschluss 3 2 1 ⟨2026, 12, 30⟩ = .offen := by decide +kernel
+example : beschluss 4 2 1 ⟨2026, 12, 30⟩ = .ja := by decide +kernel
+example : beschluss 2 2 0 ⟨2026, 12, 30⟩ = .nein := by decide +kernel
+example : beschluss 2 3 5 ⟨2026, 12, 30⟩ = .nein := by decide +kernel
+example : beschluss 3 2 0 ⟨2021, 12, 31⟩ = .offen := by decide +kernel
 
 example : einberufungVerlangt ⟨2026, 12, 30⟩ true 6 9 = some true := by decide +kernel
 example : einberufungVerlangt ⟨2026, 12, 30⟩ true 5 9 = some false := by decide +kernel
 example : einberufungVerlangt ⟨2026, 12, 30⟩ false 6 9 = some false := by decide +kernel
 example : einberufungVerlangt ⟨2021, 12, 31⟩ true 9 9 = none := by decide +kernel
 
-example : bestellungZulaessig ⟨2026, 12, 30⟩ 0 0 = some true := by decide +kernel
-example : bestellungZulaessig ⟨2026, 12, 30⟩ 0 1 = some true := by decide +kernel
-example : bestellungZulaessig ⟨2026, 12, 30⟩ 0 2 = some false := by decide +kernel
-example : bestellungZulaessig ⟨2026, 12, 30⟩ 1 0 = some true := by decide +kernel
-example : bestellungZulaessig ⟨2026, 12, 30⟩ 1 1 = some false := by decide +kernel
-example : bestellungZulaessig ⟨2019, 4, 2⟩ 0 0 = none := by decide +kernel
+example : periodenStehenNichtEntgegen ⟨2026, 12, 30⟩ 0 0 = some true := by decide +kernel
+example : periodenStehenNichtEntgegen ⟨2026, 12, 30⟩ 0 1 = some true := by decide +kernel
+example : periodenStehenNichtEntgegen ⟨2026, 12, 30⟩ 0 2 = some false := by decide +kernel
+example : periodenStehenNichtEntgegen ⟨2026, 12, 30⟩ 1 0 = some true := by decide +kernel
+example : periodenStehenNichtEntgegen ⟨2026, 12, 30⟩ 1 1 = some false := by decide +kernel
+example : periodenStehenNichtEntgegen ⟨2019, 4, 3⟩ 0 0 = some true := by decide +kernel
+example : periodenStehenNichtEntgegen ⟨2019, 4, 2⟩ 0 0 = none := by decide +kernel
 
-/-- **Satz (Ein Beschluss braucht eine Mehrheit der Stimmen):** Nach dem Stichtag ist ein `ja` nur möglich, wenn mehr Ja- als Nein-Stimmen
-    abgegeben wurden. -/
-theorem vlbg_beschluss_nur_mit_mehrheit (ja nein : Nat) (s : Datum) (h : beschluss ja nein s = .ja) (hs : Datum.lt s gilt_ab_beirat = false) :
-    nein < ja := by
+/-- **Satz (Ein Beschluss braucht eine Mehrheit der Stimmen):** Nach dem Stichtag ist ein `ja` nur möglich, wenn die Ja-Stimmen die
+    Nein-Stimmen und die Enthaltungen zusammen übersteigen. -/
+theorem vlbg_beschluss_nur_mit_mehrheit (ja nein enthaltungen : Nat) (s : Datum) (h : beschluss ja nein enthaltungen s = .ja)
+    (hs : Datum.lt s gilt_ab_beirat = false) : nein + enthaltungen < ja := by
   unfold beschluss at h
-  simp [hs] at h
-  exact h
+  rw [hs] at h
+  by_cases h1 : nein + enthaltungen < ja
+  · exact h1
+  · by_cases h2 : nein < ja <;> simp [h1, h2] at h
 
 /-- **Satz (Vor dem Stichtag der Zusage gilt nichts):** Liegt der Tag der Zusage vor dem 3. April 2019, ist die Befugnis `offen`. -/
 theorem vlbg_zusage_vor_stichtag (i : Immunitaet) (h : Datum.lt i.zusageTag gilt_ab_immunitaet = true) :

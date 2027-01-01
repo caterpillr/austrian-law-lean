@@ -467,6 +467,7 @@ import AustrianLawLean.Alltagsfristen.BgldMindestabstaende
 import AustrianLawLean.Alltagsfristen.BgldRPG
 import AustrianLawLean.Alltagsfristen.BgldRPGPlanung
 import AustrianLawLean.Alltagsfristen.BgldWEG
+import AustrianLawLean.Alltagsfristen.BgldWeinbauSchutzG
 import AustrianLawLean.Alltagsfristen.BKUVG1
 import AustrianLawLean.Alltagsfristen.BKUVG2
 import AustrianLawLean.Alltagsfristen.BKUVG3
@@ -524,6 +525,7 @@ import AustrianLawLean.Alltagsfristen.KrntGTG
 import AustrianLawLean.Alltagsfristen.KrntHSchG
 import AustrianLawLean.Alltagsfristen.KrntKFSchG
 import AustrianLawLean.Alltagsfristen.KrntKJHKV
+import AustrianLawLean.Alltagsfristen.KrntKWG
 import AustrianLawLean.Alltagsfristen.KrntLPMG
 import AustrianLawLean.Alltagsfristen.KrntSpAG
 import AustrianLawLean.Alltagsfristen.KrntTBWG
@@ -553,6 +555,7 @@ import AustrianLawLean.Alltagsfristen.NOePPAG
 import AustrianLawLean.Alltagsfristen.NOeSportG
 import AustrianLawLean.Alltagsfristen.NOeStrG
 import AustrianLawLean.Alltagsfristen.NoeVergNG
+import AustrianLawLean.Alltagsfristen.NOeWeinbauG
 import AustrianLawLean.Alltagsfristen.NOeWVTriesting
 import AustrianLawLean.Alltagsfristen.OoeAbgG
 import AustrianLawLean.Alltagsfristen.OoeBeamteG
@@ -5983,6 +5986,7 @@ import AustrianLawLean.NOeFwG.Strafen
 import AustrianLawLean.NOeGBezG.Amtsbezug
 import AustrianLawLean.NOeGBezG.Option
 import AustrianLawLean.NOeGBezG.Pension
+import AustrianLawLean.NOeGBezG.Verjaehrung
 import AustrianLawLean.NoeGemeindeAbgabentarif.Berechnung
 import AustrianLawLean.NoeGemeindeAbgabentarif.Tarif
 import AustrianLawLean.NoeGemeindeAbgabentarif.Totenbeschau

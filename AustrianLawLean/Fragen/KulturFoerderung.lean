@@ -25,8 +25,9 @@ theorem frage_kf_tir_immunitaet :
 
 /-- **Frage (Tirol):** Die Zusage soll für Kunstwerke gelten, die am 1. März 2027 nach Tirol kommen. Darf sie noch am 29. Februar 2028
     gelten, und darf sie am 1. März 2028 noch gelten?
-    **Antwort:** Ja, bis zum 29. Februar 2028 darf sie gelten. Ob der 1. März 2028 noch zählt, ist offen, weil das Gesetz den Jahrestag
-    der Einfuhr nicht ausdrücklich zählt (§ 14b Abs 4). -/
+    **Antwort:** Höchstens bis zum 29. Februar 2028, und nur so lange, wie es für die Ausstellung erforderlich ist. Ob der 1. März
+    2028 noch unter die Jahresgrenze fällt, ist offen, weil das Gesetz den Jahrestag der Einfuhr nicht ausdrücklich nennt (Tiroler
+    Kulturförderungsgesetz 2010, § 14b Abs 4). -/
 theorem frage_kf_tir_dauer :
     TirKulturFG.dauerInnerhalbEinesJahres ⟨2027, 3, 1⟩ ⟨2028, 2, 29⟩ = .ja ∧
     TirKulturFG.dauerInnerhalbEinesJahres ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = .offen := by
@@ -43,7 +44,7 @@ theorem frage_kf_vlbg_erklaerung :
     **Antwort:** Nein, nach zwei Funktionsperioden darf ein solches Mitglied nicht mehr bestellt werden (Kulturförderungsgesetz
     Vorarlberg, § 8 Abs 5). -/
 theorem frage_kf_vlbg_kommission :
-    VlbgKulturFG.bestellungZulaessig ⟨2026, 12, 30⟩ 0 2 = some false := by
+    VlbgKulturFG.periodenStehenNichtEntgegen ⟨2026, 12, 30⟩ 0 2 = some false := by
   decide +kernel
 
 /-- **Frage (Oberösterreich):** Das Land Oberösterreich plant ein öffentlich zugängliches Landesgebäude mit 6 Millionen Euro Bauaufwand.

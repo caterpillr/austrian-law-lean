@@ -108,6 +108,20 @@
       "land": "Niederösterreich",
       "gesetzesnummer": "20001272",
       "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40045419",
+      "hash": "sha256:a6a411765129fbe7d56ea362e199bd22e0e60ec26de22953dc197b9c34143c4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeWeinbauG/Weinbau.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Weinbaugesetz 2019",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001272",
+      "art": "§",
       "nummer": "14",
       "dokumentnummer": "LNO40045427",
       "hash": "sha256:61783e83726e6d5ed478d52b51e2c61c0899e440b86ea60563dbc18d1caa46d0",

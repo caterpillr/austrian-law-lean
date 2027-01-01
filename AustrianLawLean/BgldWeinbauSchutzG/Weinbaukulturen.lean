@@ -166,6 +166,8 @@ structure Vertreibung where
   gemeinde : String
   /-- Nur von der Morgen- bis zur Abenddämmerung. -/
   beiTageslicht : Bool
+  /-- Z 1: Kleinflugzeug oder unbemanntes Luftfahrzeug der Klasse 1 (§ 24f Luftfahrtgesetz). -/
+  kleinflugzeugOderKlasse1 : Bool
   /-- Z 1 lit b: Störung anderer Vogelarten im Nationalpark wird tunlichst vermieden. -/
   nationalparkGeschont : Wertung
   /-- Z 2 lit a: weder halbautomatische oder automatische Gewehre noch scharfe Munition. -/
@@ -190,7 +192,7 @@ def jaegerBedingung (ohneAutomatik schreckOderKnall tageslicht : Bool) : Wertung
 /-- Die Bedingungen der Buchstaben je Methode (§ 3 Abs 1). -/
 def methodenBedingung (v : Vertreibung) : Wertung :=
   match v.methode with
-  | .luftfahrzeug => und (ofBool v.beiTageslicht) v.nationalparkGeschont
+  | .luftfahrzeug => und (ofBool (v.kleinflugzeugOderKlasse1 && v.beiTageslicht)) v.nationalparkGeschont
   | .jaeger => jaegerBedingung v.ohneAutomatikUndScharfe (v.schreckschuss || v.knallkoerper) v.beiTageslicht
   | .weingartenhueter =>
     if !v.beiTageslicht then nein
@@ -360,7 +362,7 @@ def strafrahmenEuro : Verstoss → Option (Nat × Nat)
 
 /-- Jagd in Rust, mit Schreckschusspistole und Knallkörper bei Tageslicht, Voraussetzungen des § 5 erfüllt. -/
 def musterVertreibung : Vertreibung :=
-  { methode := .jaeger, gemeinde := "Rust", beiTageslicht := true, nationalparkGeschont := ja, ohneAutomatikUndScharfe := true,
+  { methode := .jaeger, gemeinde := "Rust", beiTageslicht := true, kleinflugzeugOderKlasse1 := true, nationalparkGeschont := ja, ohneAutomatikUndScharfe := true,
     schreckschuss := true, knallkoerper := true, beizaufsicht := false, reif := ja, keineAndereLoesung := ja }
 
 /-- Abschuss in Rust mit Jagdwaffe, ohne Kontingentverbrauch. -/
@@ -372,6 +374,15 @@ example : vertreibungErlaubt musterVertreibung ⟨2027, 8, 1⟩ = some ja := by 
 example : vertreibungErlaubt musterVertreibung ⟨2027, 7, 9⟩ = some nein := by decide +kernel
 example : vertreibungErlaubt musterVertreibung ⟨2027, 7, 10⟩ = some ja := by decide +kernel
 example : vertreibungErlaubt musterVertreibung ⟨2027, 11, 15⟩ = some ja := by decide +kernel
+/-- Jäger: Eine der beiden Arten Lärm genügt; ohne Lärm, aber ohne Automatik und Scharfe, genügt es bei Tageslicht auch. -/
+example : vertreibungErlaubt { musterVertreibung with ohneAutomatikUndScharfe := false, knallkoerper := false } ⟨2027, 8, 1⟩ = some ja := by
+  decide +kernel
+example : vertreibungErlaubt { musterVertreibung with schreckschuss := false, knallkoerper := false } ⟨2027, 8, 1⟩ = some ja := by
+  decide +kernel
+/-- Weingartenhüter: ohne Tageslicht oder ohne jeden Lärm nicht erlaubt. -/
+example : vertreibungErlaubt { musterVertreibung with methode := .weingartenhueter, gemeinde := "Jennersdorf", beiTageslicht := false }
+    ⟨2027, 8, 1⟩ = some nein := by decide +kernel
+example : vertreibungErlaubt { musterVertreibung with methode := .weingartenhueter, gemeinde := "Jennersdorf", schreckschuss := false, knallkoerper := false } ⟨2027, 8, 1⟩ = some nein := by decide +kernel
 example : vertreibungErlaubt musterVertreibung ⟨2027, 11, 16⟩ = some nein := by decide +kernel
 example : vertreibungErlaubt musterVertreibung ⟨2024, 7, 3⟩ = none := by decide +kernel
 example : vertreibungErlaubt { musterVertreibung with gemeinde := "Jennersdorf" } ⟨2027, 8, 1⟩ = some nein := by decide +kernel
@@ -382,6 +393,8 @@ example : vertreibungErlaubt { musterVertreibung with methode := .weingartenhuet
 example : vertreibungErlaubt { musterVertreibung with methode := .luftfahrzeug, gemeinde := "Gols" } ⟨2027, 8, 1⟩ = some ja := by
   decide +kernel
 example : vertreibungErlaubt { musterVertreibung with methode := .luftfahrzeug } ⟨2027, 8, 1⟩ = some ja := by decide +kernel
+example : vertreibungErlaubt { musterVertreibung with methode := .luftfahrzeug, kleinflugzeugOderKlasse1 := false } ⟨2027, 8, 1⟩
+    = some nein := by decide +kernel
 example : vertreibungErlaubt { musterVertreibung with methode := .greifvogel } ⟨2027, 8, 1⟩ = some nein := by decide +kernel
 example : vertreibungErlaubt { musterVertreibung with methode := .greifvogel, beizaufsicht := true } ⟨2027, 8, 1⟩ = some ja := by
   decide +kernel

@@ -55,11 +55,13 @@ open AustrianLawLean.GeoDIG
 abbrev beschraenkt : Dienst → Wertung → Abs1Gruende → Abs2Gruende → Wertung :=
   ooeTirolBeschraenkt
 
-/-- Die Regel am Stichtag `stichtag`: vor dem 1. Jänner 2020 (Beginn der Fassung von § 8) `offen`. -/
+/-- Die Regel am Stichtag `stichtag`: vor dem 1. Jänner 2020 (Beginn der Fassung von § 8) `offen`.
+    @key 20000437/p8@LTI40043283/abs1 @key 20000437/p8@LTI40043283/abs2 @key 20000437/p8@LTI40043283/abs5 -/
 def beschraenktAm (stichtag : Datum) (d : Dienst) (e : Wertung) (a : Abs1Gruende) (b : Abs2Gruende) : Wertung :=
   amStichtag stichtag ⟨2020, 1, 1⟩ (beschraenkt d e a b)
 
-/-- Nutzung durch eine inländische öffentliche Geodatenstelle (§ 10 Abs 2) ist ausgeschlossen. -/
+/-- Nutzung durch eine inländische öffentliche Geodatenstelle (§ 10 Abs 2) ist ausgeschlossen.
+    @key 20000437/p10@LTI40043284/abs2 -/
 abbrev nutzungAusgeschlossen : NutzungGruende → Wertung :=
   NutzungGruende.ausgeschlossen
 

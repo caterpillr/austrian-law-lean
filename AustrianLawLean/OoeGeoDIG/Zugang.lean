@@ -21,7 +21,7 @@ mit Ablauf des Tages der Kundmachung in Kraft (Kundmachungstag nicht im Modell).
 
 ## Rechtsprechung
 
-Keine Entscheidung gefunden: RIS-Suche nach dem Titel „Oö. Geodateninfrastrukturgesetz“ (Vwgh, Lvwg, Vfgh) am 31. Dezember 2026.
+Keine Entscheidung gefunden: RIS-Suche nach dem Titel ‚Oö. Geodateninfrastrukturgesetz‘ (Vwgh, Lvwg, Vfgh) am 31. Dezember 2026.
 
 ## Befunde
 
@@ -51,11 +51,13 @@ open AustrianLawLean.GeoDIG
 abbrev beschraenkt : Dienst → Wertung → Abs1Gruende → Abs2Gruende → Wertung :=
   ooeTirolBeschraenkt
 
-/-- Die Regel am Stichtag `stichtag`: vor dem 18. Dezember 2010 (Beginn der Fassung) `offen`. -/
+/-- Die Regel am Stichtag `stichtag`: vor dem 18. Dezember 2010 (Beginn der Fassung) `offen`.
+    @key 20000623/p8@LOO40010833/abs1 @key 20000623/p8@LOO40010833/abs2 @key 20000623/p8@LOO40010833/abs5 -/
 def beschraenktAm (stichtag : Datum) (d : Dienst) (e : Wertung) (a : Abs1Gruende) (b : Abs2Gruende) : Wertung :=
   amStichtag stichtag ⟨2010, 12, 18⟩ (beschraenkt d e a b)
 
-/-- Die Nutzung durch eine inländische öffentliche Geodatenstelle (§ 10 Abs 2) ist ausgeschlossen (`nutzungAusgeschlossen`). -/
+/-- Die Nutzung durch eine inländische öffentliche Geodatenstelle (§ 10 Abs 2) ist ausgeschlossen (`nutzungAusgeschlossen`).
+    @key 20000623/p10@LOO40010835/abs2 -/
 abbrev nutzungAusgeschlossen : NutzungGruende → Wertung :=
   NutzungGruende.ausgeschlossen
 

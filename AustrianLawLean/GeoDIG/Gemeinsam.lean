@@ -54,6 +54,41 @@ Keine Entscheidung gefunden: RIS-Suche nach dem Titel jedes der drei Gesetze (Vw
 * Der Anspruch auf Festlegung eines Entgelts durch Bescheid (Oö § 15, Vorarlberg § 13): Verfahren, nicht modelliert.
 * Die elektronische Abwicklung kostenpflichtiger Dienste (Oö und Tirol § 9 Abs 4, Vorarlberg § 10 Abs 4) und die Lizenzen: Voraussetzung, nicht modelliert.
 * Selbstfinanzierung und andere Vorschriften bei der Nutzungsentgelt-Grenze (Oö § 10 Abs 4): nicht modelliert; `ooeTirolNutzungEingehalten` prüft nur den Deckel.
+
+@nicht-modelliert 20000623/p8@LOO40010833/abs3: Beschränkung der Dienste des elektronischen Geschäftsverkehrs aus den Gründen des Abs 2
+@nicht-modelliert 20000623/p8@LOO40010833/abs4: enge Auslegung und Abwägung im Einzelfall; Folge: ein Grund allein genügt nicht, das Interesse am Zugang kann überwiegen
+@nicht-modelliert 20000623/p9@LOO40010834/abs4: Abwicklung im elektronischen Geschäftsverkehr und Lizenzen
+@nicht-modelliert 20000623/p10@LOO40010835/abs1: Pflicht, den Zugang unter öffentlichen Stellen zu ermöglichen
+@nicht-modelliert 20000623/p10@LOO40010835/abs3: keine praktischen Hindernisse bei der Nutzung
+@nicht-modelliert 20000623/p10@LOO40010835/abs4/satz1: Befugnis, Lizenzen zu erteilen oder Entgelte zu verlangen
+@nicht-modelliert 20000623/p10@LOO40010835/abs4/satz2: Vereinbarkeit mit der leichten Nutzbarkeit
+@nicht-modelliert 20000623/p10@LOO40010835/abs5: Entgelte und Bedingungen im Voraus festlegen, Berechnungsgrundlagen auf Anfrage
+@nicht-modelliert 20000623/p9@LOO40010834/abs2/satz2: Beispiel für den Zweck des Entgelts
+@nicht-modelliert 20000623/p9@LOO40010834/abs2/satz3: Ausschluss kommerzieller Weiterverwendung; Folge: die Bereitstellung kann beschränkt sein
+@nicht-modelliert 20000437/p8@LTI40043283/abs3: Beschränkung der Dienste des elektronischen Geschäftsverkehrs aus den Gründen des Abs 2
+@nicht-modelliert 20000437/p8@LTI40043283/abs4: enge Auslegung und Abwägung im Einzelfall; Folge: ein Grund allein genügt nicht, das Interesse am Zugang kann überwiegen
+@nicht-modelliert 20000437/p9@LTI40029248/abs4: Abwicklung im elektronischen Geschäftsverkehr und Lizenzen
+@nicht-modelliert 20000437/p10@LTI40043284/abs1: Pflicht, den Zugang unter öffentlichen Stellen zu ermöglichen
+@nicht-modelliert 20000437/p10@LTI40043284/abs3: keine praktischen Hindernisse bei der Nutzung
+@nicht-modelliert 20000437/p10@LTI40043284/abs4/satz1: Befugnis, Lizenzen zu erteilen oder Entgelte zu verlangen
+@nicht-modelliert 20000437/p10@LTI40043284/abs4/satz2: Vereinbarkeit mit der leichten Nutzbarkeit
+@nicht-modelliert 20000437/p10@LTI40043284/abs5: Entgelte und Bedingungen im Voraus festlegen, Berechnungsgrundlagen auf Anfrage
+@nicht-modelliert 20000437/p9@LTI40029248/abs2/satz2: Beispiel für den Zweck des Entgelts
+@nicht-modelliert 20000437/p9@LTI40029248/abs2/satz3: Ausschluss kommerzieller Weiterverwendung; Folge: die Bereitstellung kann beschränkt sein
+@nicht-modelliert 20000623/p9@LOO40010834/abs2/satz4: Berechnungsgrundlagen auf Anfrage
+@nicht-modelliert 20000623/p9@LOO40010834/abs3/satz3: Orientierung an den Kosten des Abrechnungszeitraums, Bedachtnahme auf die Stellen
+@nicht-modelliert 20000623/p9@LOO40010834/abs3/satz4: Berechnungsgrundlagen auf Anfrage
+@nicht-modelliert 20000437/p9@LTI40029248/abs2/satz4: Berechnungsgrundlagen auf Anfrage
+@nicht-modelliert 20000437/p9@LTI40029248/abs3/satz3: Orientierung an den Kosten des Abrechnungszeitraumes, Bedachtnahme auf die Stellen
+@nicht-modelliert 20000623/p5@LOO40010830/abs1: Pflicht zur Anpassung nach Durchführungsbestimmungen; nur die Fristdauer ist gerechnet
+@nicht-modelliert 20000623/p5@LOO40010830/abs3: Austausch von Informationen, nicht gerechnet
+@nicht-modelliert 20000623/p5@LOO40010830/abs4: Kohärenz über Grenzen hinweg, Abstimmungspflicht
+@nicht-modelliert 20000437/p5@LTI40029244/abs1: Pflicht zur Anpassung nach Durchführungsbestimmungen; nur die Fristdauer ist gerechnet
+@nicht-modelliert 20000437/p5@LTI40029244/abs2: Wege der Anpassung, nicht gerechnet
+@nicht-modelliert 20000437/p5@LTI40029244/abs4: Vorgaben anderer Rechtsvorschriften bei Netzzugang
+@nicht-modelliert 20000437/p5@LTI40029244/abs5: Kohärenz über Grenzen hinweg, Abstimmungspflicht
+@nicht-modelliert 20000089/p18@LVB40001263/abs1: Fristen für Metadaten bis 2010 und 2013, abgelaufen
+@nicht-modelliert 20000089/p18@LVB40001263/abs3: Inkrafttreten der Sammelnovelle 2013
 -/
 
 namespace AustrianLawLean.GeoDIG
@@ -75,11 +110,13 @@ inductive Dienst where
   | transformation
   deriving DecidableEq, Repr
 
-/-- Deckel (Betrag in Cent): `betrag` überschreitet `basis` zuzüglich der angemessenen Spanne nicht. -/
+/-- Deckel (Betrag in Cent): `betrag` überschreitet `basis` zuzüglich der angemessenen Spanne nicht.
+    @key 20000623/p9@LOO40010834/abs3/satz2 @key 20000437/p9@LTI40029248/abs3/satz2 -/
 def deckelEingehalten (betrag basis spanne : Nat) : Bool :=
   decide (betrag ≤ basis + spanne)
 
-/-- Grenzkostendeckel (Vorarlberg § 10 Abs 3, in Cent): das Entgelt je Dokument überschreitet die Grenzkosten nicht. -/
+/-- Grenzkostendeckel (Vorarlberg § 10 Abs 3, in Cent): das Entgelt je Dokument überschreitet die Grenzkosten nicht.
+    @key 20000089/p10@LVB40041852/abs3/satz2 -/
 def grenzkostenEingehalten (entgelt grenzkosten : Nat) : Bool :=
   decide (entgelt ≤ grenzkosten)
 
@@ -89,7 +126,8 @@ structure Abs1Gruende where
   landesverteidigung : Wertung
   internationaleBeziehungen : Wertung
 
-/-- Beschränkung durch die Gründe des Abs 1 (eine Oder-Verknüpfung nach Kleene). -/
+/-- Beschränkung durch die Gründe des Abs 1 (eine Oder-Verknüpfung nach Kleene).
+    @key 20000623/p8@LOO40010833/abs1 @key 20000437/p8@LTI40043283/abs1 -/
 def Abs1Gruende.beschraenkt (g : Abs1Gruende) : Wertung :=
   oder (oder g.sicherheit g.landesverteidigung) g.internationaleBeziehungen
 
@@ -102,13 +140,15 @@ structure NutzungGruende where
   internationaleBeziehungen : Wertung
   personenbezogen : Wertung
 
-/-- Die Nutzung durch eine öffentliche Stelle ist ausgeschlossen, wenn einer der Gründe zutrifft. -/
+/-- Die Nutzung durch eine öffentliche Stelle ist ausgeschlossen, wenn einer der Gründe zutrifft.
+    @key 20000623/p10@LOO40010835/abs2 @key 20000437/p10@LTI40043284/abs2 -/
 def NutzungGruende.ausgeschlossen (g : NutzungGruende) : Wertung :=
   oder (oder (oder (oder g.gerichtsverfahren g.sicherheit) g.landesverteidigung) g.internationaleBeziehungen) g.personenbezogen
 
 /-- Emissionsausnahme (Oö und Tirol § 8 Abs 5, Vorarlberg § 9 Abs 4). `e` ist die Tatfrage, ob Emissionen in die Umwelt betroffen sind.
 `voll` verknüpft alle Gründe, `ohneEmission` nur die, die bei Emissionen noch gelten. Ist `e` offen, bleibt das Ergebnis nur offen,
-wenn beide Verknüpfungen verschieden ausgehen (so die Regel zu offenen Lesarten). -/
+wenn beide Verknüpfungen verschieden ausgehen (so die Regel zu offenen Lesarten).
+    @key 20000623/p8@LOO40010833/abs5 @key 20000437/p8@LTI40043283/abs5 -/
 def emissionsFilter (e voll ohneEmission : Wertung) : Wertung :=
   match e with
   | ja => ohneEmission
@@ -127,7 +167,8 @@ structure Abs2Gruende where
   umweltschutz : Wertung
 
 /-- Beschränkung des Zugangs nach § 8 Oö und Tirol. Suchdienste: nur die Gründe des Abs 1. Die übrigen Dienste: auch die des Abs 2, bei
-Emissionen ohne die Gründe Z 2, 4, 6 und 7 (Oö Abs 5) bzw. lit b, d, f und g (Tirol Abs 5). Dieselbe Sperre, nach beiden Gesetzen. -/
+Emissionen ohne die Gründe Z 2, 4, 6 und 7 (Oö Abs 5) bzw. lit b, d, f und g (Tirol Abs 5). Dieselbe Sperre, nach beiden Gesetzen.
+    @key 20000623/p8@LOO40010833/abs2 @key 20000437/p8@LTI40043283/abs2 -/
 def ooeTirolBeschraenkt (d : Dienst) (e : Wertung) (a : Abs1Gruende) (b : Abs2Gruende) : Wertung :=
   match d with
   | .suche => a.beschraenkt
@@ -142,7 +183,8 @@ def amStichtag (stichtag beginn : Datum) (w : Wertung) : Wertung :=
   if Datum.lt stichtag beginn then offen else w
 
 /-- Fristdauer der Interoperabilität in Monaten (Oö § 5 Abs 2, Tirol § 5 Abs 3, Vorarlberg § 18 Abs 2). `ja`: neu gesammelt oder weitgehend umstrukturiert (zwei Jahre);
-`nein`: sonst in Verwendung (sieben Jahre); `offen`: nicht entschieden. -/
+`nein`: sonst in Verwendung (sieben Jahre); `offen`: nicht entschieden.
+    @key 20000623/p5@LOO40010830/abs2 @key 20000437/p5@LTI40029244/abs3 @key 20000089/p18@LVB40001263/abs2 -/
 def interoperabilitaetMonate : Wertung → Option Nat
   | ja => some 24
   | nein => some 84
@@ -157,7 +199,8 @@ def sonstRegelung : Wertung → Wertung
   | offen => offen
 
 /-- Darstellungsdienste: ein Entgelt ist nur zulässig, wenn es die Wartung der Geodatensätze sichert (Oö und Tirol § 9 Abs 2, Vorarlberg § 10 Abs 2
-„wenn das Entgelt die Wartung … sichert“), und keine andere Vorschrift entgegensteht. -/
+„wenn das Entgelt die Wartung … sichert“), und keine andere Vorschrift entgegensteht.
+    @key 20000623/p9@LOO40010834/abs2/satz1 @key 20000437/p9@LTI40029248/abs2/satz1 -/
 def darstellungErlaubt (wartung sonst : Wertung) : Wertung :=
   match wartung with
   | nein => nein
@@ -165,7 +208,8 @@ def darstellungErlaubt (wartung sonst : Wertung) : Wertung :=
   | offen => offen
 
 /-- Entgelt für einen Dienst nach § 9 Oö und Tirol (Cent). `wartung`: das Entgelt sichert die Wartung (Abs 2). `sonst`: eine andere Vorschrift sieht
-Unentgeltlichkeit oder ein geringeres Entgelt vor. `einnahmen`, `kosten`, `spanne`: Gesamteinnahmen, Kosten, Gewinnspanne (Abs 3). -/
+Unentgeltlichkeit oder ein geringeres Entgelt vor. `einnahmen`, `kosten`, `spanne`: Gesamteinnahmen, Kosten, Gewinnspanne (Abs 3).
+    @key 20000623/p9@LOO40010834/abs1 @key 20000623/p9@LOO40010834/abs3/satz1 @key 20000437/p9@LTI40029248/abs1 @key 20000437/p9@LTI40029248/abs3/satz1 -/
 def ooeTirolEntgelt (d : Dienst) (wartung sonst : Wertung) (einnahmen kosten spanne : Nat) : Wertung :=
   match d with
   | .suche => nein
@@ -174,7 +218,8 @@ def ooeTirolEntgelt (d : Dienst) (wartung sonst : Wertung) (einnahmen kosten spa
     if deckelEingehalten einnahmen kosten spanne then sonstRegelung sonst else nein
   | .transformation => offen
 
-/-- Entgelt für die Nutzung durch öffentliche Stellen (§ 10 Abs 4): höchstens Minimum zuzüglich Gewinnspanne (Cent). -/
+/-- Entgelt für die Nutzung durch öffentliche Stellen (§ 10 Abs 4): höchstens Minimum zuzüglich Gewinnspanne (Cent).
+    @key 20000623/p10@LOO40010835/abs4/satz3 @key 20000437/p10@LTI40043284/abs4/satz3 -/
 def ooeTirolNutzungEingehalten (entgelt minimum spanne : Nat) : Bool :=
   deckelEingehalten entgelt minimum spanne
 

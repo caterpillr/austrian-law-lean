@@ -21,7 +21,7 @@ Gesetz: Landes-Geodateninfrastrukturgesetz Vorarlberg, Gesetzesnummer 20000089, 
 
 ## Rechtsprechung
 
-Keine Entscheidung gefunden: RIS-Suche nach dem Titel „Landes-Geodateninfrastrukturgesetz“ (Vwgh, Lvwg, Vfgh) am 31. Dezember 2026.
+Keine Entscheidung gefunden: RIS-Suche nach dem Titel ‚Landes-Geodateninfrastrukturgesetz‘ (Vwgh, Lvwg, Vfgh) am 31. Dezember 2026.
 
 ## Befunde
 
@@ -40,6 +40,9 @@ Keine Entscheidung gefunden: RIS-Suche nach dem Titel „Landes-Geodateninfrastr
 * Zustimmung Dritter (§ 3 Abs 2) und elektronische Abwicklung (§ 10 Abs 4): nicht modelliert.
 * § 12 (ausländische Stellen): nicht modelliert, auch nicht die Entgeltfreiheit nach § 12 Abs 2.
 * § 8 Abs 2 (Verknüpfung Dritter): keine Zugangsbeschränkung im Sinne dieses Moduls.
+
+@nicht-modelliert 20000089/p9@LVB40035883/abs3: enge Auslegung und Abwägung im Einzelfall; Folge: ein Grund allein genügt nicht, das Interesse am Zugang kann überwiegen
+@nicht-modelliert 20000089/p11@LVB40035884/abs1: Pflicht, den Zugang unter öffentlichen Stellen zu ermöglichen
 -/
 
 namespace AustrianLawLean.VlbgGeoDIG
@@ -62,7 +65,8 @@ structure Abs2Gruende where
   umweltschutz : Wertung
 
 /-- Beschränkung des Zugangs nach § 9 Vorarlberg für einen Dienst. Suchdienste: nur Abs 1. Die übrigen: auch Abs 2. Bei Emissionen (Abs 4)
-fallen die Gründe lit a, c, d und f weg. -/
+fallen die Gründe lit a, c, d und f weg.
+    @key 20000089/p9@LVB40035883/abs1 @key 20000089/p9@LVB40035883/abs2 @key 20000089/p9@LVB40035883/abs4 -/
 def beschraenkt (d : Dienst) (e : Wertung) (a : Abs1Gruende) (b : Abs2Gruende) : Wertung :=
   match d with
   | .suche => a.beschraenkt
@@ -76,7 +80,8 @@ def beschraenkt (d : Dienst) (e : Wertung) (a : Abs1Gruende) (b : Abs2Gruende) :
 def beschraenktAm (stichtag : Datum) (d : Dienst) (e : Wertung) (a : Abs1Gruende) (b : Abs2Gruende) : Wertung :=
   amStichtag stichtag ⟨2018, 7, 18⟩ (beschraenkt d e a b)
 
-/-- Nutzung durch eine inländische öffentliche Geodatenstelle (§ 11 Abs 2): ausgeschlossen, wenn einer der Gründe zutrifft. -/
+/-- Nutzung durch eine inländische öffentliche Geodatenstelle (§ 11 Abs 2): ausgeschlossen, wenn einer der Gründe zutrifft.
+    @key 20000089/p11@LVB40035884/abs2 -/
 abbrev nutzungAusgeschlossen : NutzungGruende → Wertung :=
   NutzungGruende.ausgeschlossen
 

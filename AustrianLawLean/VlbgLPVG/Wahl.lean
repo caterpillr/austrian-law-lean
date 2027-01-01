@@ -52,6 +52,10 @@ Gesetz. Das Modul stützt sich nur auf den Wortlaut.
   (Wahlrecht, Wählerliste, Ausschreibung), § 34 (Kundmachung), § 34a (Anfechtung), § 35 und § 36 (Ruhen, Erlöschen, Ersatzmitglieder; § 36 hat
   eine frühere Fassung, 2014): nicht modelliert.
 * § 4 (Funktionsdauer vier Jahre, Ende bei Auflösung oder Unterschreitung): nicht modelliert.
+
+@nicht-modelliert 20000107/p22@LVB40001543/abs1: Bildung der Wahlkörper; die Zahl der Dienstnehmer ist die Eingabe
+@nicht-modelliert 20000107/p22@LVB40001543/abs2/satz2: Auswahl der Dienststelle für die Zuweisung durch Verordnung
+@nicht-modelliert 20000107/p22@LVB40001543/abs4: Begriff der Dienststelle
 -/
 
 -- Modultabelle: § 22 Abs 2 und 3 Landes-Personalvertretungsgesetz Vorarlberg (Wahlkörper, Zahl der Personalvertreter) | `zuWaehlen`, `lpvg_stufen`
@@ -67,7 +71,8 @@ inductive Wahlkoerper where
   deriving DecidableEq, Repr
 
 /-- § 22 Abs 2 und 3 LPVG: die Stufen je Wahlkörper. Vorausgesetzt ist, dass das Gesetz gilt (§ 1 Abs 3 nimmt Betriebe und bestimmte Lehrer
-    aus). -/
+    aus).
+    @key 20000107/p22@LVB40001543/abs2/satz1 @key 20000107/p22@LVB40001543/abs3 -/
 def zuWaehlen (n : Nat) : Wahlkoerper :=
   if n < 5 then .zuweisung
   else if n ≤ 30 then .eigener 1
