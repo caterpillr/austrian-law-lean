@@ -32,6 +32,9 @@ Rechtssatz (Abruf 1. Jänner 2027).
 Keine belegte Spannung.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 6: Das Gemeindegesetz hat eigene Schwellen für das Verlangen einer Sitzung, eines Tagesordnungspunktes und der namentlichen
+  Abstimmung. Ob die Abweichung sie ersetzt oder nur einen weiteren Weg gibt, sagt der Text nicht (`verlangenDerGemeinde` gibt ohne
+  Mehrheit `none`).
 * § 11 Abs 2: Fällt der 30. April oder der 21. Mai auf ein Wochenende oder einen Feiertag, sagt die Verordnung nichts über eine
   Verschiebung; das Modell gibt zwischen dem rechnerischen Tag und dem nächsten Werktag `offen`.
 * § 4 Abs 2: Das Zehnjahresende liest das Modell als den gleich bezeichneten Tag zehn Jahre später.
@@ -41,7 +44,8 @@ Keine belegte Spannung.
 * **Austritt höchstens zehn Jahre sperrbar (`austrittssperreDauerGewahrt`):** Eine Vereinbarung darf den einseitigen Austritt nicht für
   länger als zehn Jahre ab ihrem Inkrafttreten ausschließen.
 * **Rechnungsabschluss 2020 bis 2022 (`abschlussRechtzeitig`):** Für diese drei Haushaltsjahre durfte ein vorläufiger Abschluss binnen vier
-  Monaten vorgelegt und bis 21. Mai beschlossen werden; für andere Jahre nennt diese Verordnung keine Frist.
+  Monaten vorgelegt werden; wer das nutzte, hatte ihn bis 21. Mai beschließen zu lassen und in derselben Frist der Landesregierung zur
+  Kenntnis zu bringen. Für andere Jahre nennt diese Verordnung keine Frist.
 
 ## Annahmen
 
@@ -64,11 +68,19 @@ Verlangen einer Sitzung in § 6 stehen in der Fassung `LVB40045366` (seit 2025-1
 * @nicht-modelliert 20000049/p4@LVB40037884/abs1: Beitritt nach der Vereinbarung.
 * @nicht-modelliert 20000049/p4@LVB40037884/abs4: Auflösung durch Beschlüsse aller Gemeinden und Genehmigung; ohne Rechnung.
 * @nicht-modelliert 20000049/p5@LVB40037885: Wahl der Organe (Verweise auf das Gemeindegesetz).
-* @nicht-modelliert 20000049/p8@LVB40042791: Veröffentlichung, wenn der Verband keine Homepage hat.
 * @nicht-modelliert 20000049/p9@LVB40042792: Entsprechung der Organe zum Gemeindegesetz.
 * @nicht-modelliert 20000049/p10@LVB40042794: Inkrafttreten.
 * @nicht-modelliert 20000049/p12@LVB40042887: Übergang für vor dem 1. Juli 2022 begonnene Kundmachungen.
 * @nicht-modelliert 20000049/p13@LVB40043398: Übergang für vor dem 1. Juli 2023 begonnene Kundmachungen.
+
+Von den mit `@key` genannten Bestimmungen ist nur ein Teil abgebildet:
+
+* § 3 Abs 3: nur Satz 2 (Mindestvertretung).
+* § 4 Abs 2: nur die Zehnjahresgrenze, nicht die Pflicht, den Austritt vorzusehen. § 4 Abs 3: nur das Wirksamwerden (Satz 3 und 4),
+  nicht die Kenntnisnahme und die Änderung der Vereinbarung.
+* § 6: nur das Verlangen durch die Mehrheit der Entsandten. Alle übrigen Verweise auf das Gemeindegesetz fehlen, auch die
+  Mitunterfertigung von Urkunden durch ein Mitglied der Verbandsversammlung, wenn es keinen Vorstand gibt (§ 69).
+* § 7: nur die Finanzkraft.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -104,13 +116,31 @@ def wirksamAb (verordnungInkraft : Datum) (erklaerterZeitpunkt : Option Datum) :
   | none => some verordnungInkraft
 
 /-- Genügt das Verlangen der Mitglieder, die eine Gemeinde entsandt hat, für eine Sitzung, einen Tagesordnungspunkt oder eine namentliche
-    Abstimmung (§ 6, Abweichungen zu §§ 40, 41 und 44 Gemeindegesetz)? Es braucht die Mehrheit dieser Mitglieder. `none` vor der
-    geltenden Fassung und bei mehr Verlangenden als Entsandten.
+    Abstimmung (§ 6, Abweichungen zu §§ 40, 41 und 44 Gemeindegesetz)? Die Mehrheit dieser Mitglieder kann es stellen (`some true`).
+    Ob weniger nach den Schwellen des Gemeindegesetzes genügen, sagt die Abweichung nicht (`none`). `none` auch vor der geltenden
+    Fassung und bei mehr Verlangenden als Entsandten.
     @key 20000049/p6@LVB40045366 -/
 def verlangenDerGemeinde (stichtag : Datum) (entsandt verlangend : Nat) : Option Bool :=
   if Datum.lt stichtag ⟨2025, 11, 11⟩ then none
   else if entsandt < verlangend then none
-  else some (decide (entsandt < 2 * verlangend))
+  else if entsandt < 2 * verlangend then some true
+  else none
+
+/-- Wo ein Verband ohne eigene Homepage veröffentlichen kann (§ 8). -/
+inductive Veroeffentlichungsort where
+  | verbandsHomepage
+  | gemeindeDerGeschaeftsstelle
+  | sitzgemeinde
+  deriving DecidableEq, Repr
+
+/-- Welche Veröffentlichung im Internet genügt (§ 8): hat der Verband keine Homepage, die der Gemeinde, deren Gemeindeamt die
+    Geschäfte besorgt (lit a), sonst die der Sitzgemeinde (lit b). `none` vor der geltenden Fassung (30. Juli 2022).
+    @key 20000049/p8@LVB40042791 -/
+def veroeffentlichungsort (stichtag : Datum) (verbandHatHomepage geschaefteImGemeindeamt : Bool) : Option Veroeffentlichungsort :=
+  if Datum.lt stichtag ⟨2022, 7, 30⟩ then none
+  else if verbandHatHomepage then some .verbandsHomepage
+  else if geschaefteImGemeindeamt then some .gemeindeDerGeschaeftsstelle
+  else some .sitzgemeinde
 
 /-- Finanzkraft in Cent (§ 7, § 11 Abs 1): 50 v.H. der Einzahlungen der operativen Gebarung laut Finanzierungsvoranschlag, im ersten Jahr
     des laufenden, danach des vorausgegangenen Haushaltsjahres; für 2020 nach dem Voranschlag 2019. `none` vor 2020 und wenn die Hälfte
@@ -127,6 +157,7 @@ def finanzkraftCent (haushaltsjahr : Nat) (erstesJahr : Bool) (laufendCent vorau
 inductive Abschlussschritt where
   | vorlaeufigVorlegen
   | beschliessen
+  | beschlossenenVorlegen
   deriving DecidableEq, Repr
 
 /-- Rechnerischer letzter Tag und der nächste Werktag danach (gleich, wenn der Tag ein Werktag ist), je Haushaltsjahr 2020 bis 2022.
@@ -140,6 +171,9 @@ def abschlussTermin (schritt : Abschlussschritt) (haushaltsjahr : Nat) : Option 
   | .beschliessen, 2020 => some (⟨2021, 5, 21⟩, ⟨2021, 5, 21⟩)
   | .beschliessen, 2021 => some (⟨2022, 5, 21⟩, ⟨2022, 5, 23⟩)
   | .beschliessen, 2022 => some (⟨2023, 5, 21⟩, ⟨2023, 5, 22⟩)
+  | .beschlossenenVorlegen, 2020 => some (⟨2021, 5, 21⟩, ⟨2021, 5, 21⟩)
+  | .beschlossenenVorlegen, 2021 => some (⟨2022, 5, 21⟩, ⟨2022, 5, 23⟩)
+  | .beschlossenenVorlegen, 2022 => some (⟨2023, 5, 21⟩, ⟨2023, 5, 22⟩)
   | _, _ => none
 
 /-- War ein Schritt am Tag `am` rechtzeitig? `none` für andere Haushaltsjahre. -/
@@ -177,7 +211,12 @@ example : jedeGemeindeVertreten [(1, 0)] = false := by decide
 example : austrittssperreDauerGewahrt ⟨1986, 12, 30⟩ ⟨1990, 1, 1⟩ = none := by decide
 example : austrittssperreDauerGewahrt ⟨2028, 2, 29⟩ ⟨2038, 2, 28⟩ = some true := by decide
 example : austrittssperreDauerGewahrt ⟨2028, 2, 29⟩ ⟨2038, 3, 1⟩ = some false := by decide
-example : verlangenDerGemeinde ⟨2027, 1, 1⟩ 4 2 = some false := by decide
+example : verlangenDerGemeinde ⟨2027, 1, 1⟩ 4 2 = none := by decide
+example : veroeffentlichungsort ⟨2027, 1, 1⟩ true false = some .verbandsHomepage := by decide
+example : veroeffentlichungsort ⟨2027, 1, 1⟩ false true = some .gemeindeDerGeschaeftsstelle := by decide
+example : veroeffentlichungsort ⟨2027, 1, 1⟩ false false = some .sitzgemeinde := by decide
+example : veroeffentlichungsort ⟨2022, 7, 29⟩ false false = none := by decide
+example : abschlussRechtzeitig .beschlossenenVorlegen 2020 ⟨2021, 6, 1⟩ = some .nein := by decide
 example : verlangenDerGemeinde ⟨2027, 1, 1⟩ 4 3 = some true := by decide
 example : verlangenDerGemeinde ⟨2027, 1, 1⟩ 2 3 = none := by decide
 example : verlangenDerGemeinde ⟨2025, 11, 10⟩ 4 3 = none := by decide
