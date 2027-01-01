@@ -72,12 +72,12 @@ Zum K-WBFG 2017 fand die Suche nach dem Titel im RIS am 29. Dezember 2026 keinen
 * @nicht-modelliert p50/abs6b: Weitergewährung alter Annuitätenzuschüsse.
 * @nicht-modelliert p50/abs8-16: Übergang für Vergabeverfahren, Richtlinien, Beirat, Rückzahlung, Darlehensbedingungen und
   Förderungsprogramme; keine der hier modellierten Stellen.
-* @nicht-modelliert p1/abs1: Ziele des Gesetzes, ohne eigene Rechtsfolge.
-* @nicht-modelliert p1/abs2: Grundsätze, auf die Bedacht zu nehmen ist; das Verbot der Z 11 ist modelliert.
-* @nicht-modelliert p1/abs3: Ermutigung der Bauvereinigungen zu Energiemaßnahmen, ohne Rechtsfolge.
-* @nicht-modelliert p2/abs1: Zweck der Förderungsmittel.
-* @nicht-modelliert p2/abs4: Kein Rechtsanspruch; keine eigene Rechnung.
-* @nicht-modelliert p2/abs6: Grundlage der sozialen Wohnbauförderung und Inhalt von Zusicherung und Pfandurkunde.
+* @nicht-modelliert 20000312/p1@LKT40019908/abs1: Ziele des Gesetzes, ohne eigene Rechtsfolge.
+* @nicht-modelliert 20000312/p1@LKT40019908/abs2: Grundsätze, auf die Bedacht zu nehmen ist; das Verbot der Z 11 ist modelliert.
+* @nicht-modelliert 20000312/p1@LKT40019908/abs3: Ermutigung der Bauvereinigungen zu Energiemaßnahmen, ohne Rechtsfolge.
+* @nicht-modelliert 20000312/p2@LKT40019909/abs1: Zweck der Förderungsmittel.
+* @nicht-modelliert 20000312/p2@LKT40019909/abs4: Kein Rechtsanspruch; keine eigene Rechnung.
+* @nicht-modelliert 20000312/p2@LKT40019909/abs6: Grundlage der sozialen Wohnbauförderung und Inhalt von Zusicherung und Pfandurkunde.
 * @nicht-modelliert p8/abs2: Laufzeit und Annuitäten regeln die Richtlinien.
 * @nicht-modelliert p8/abs4: Vorzeitige Tilgung, Kontenrechnung nach Richtlinien.
 * @nicht-modelliert p11/abs1/satz1: Sicherstellung durch Pfandrecht; die Folge für die Auszahlung steht in `auszahlungGehindert`.
@@ -125,7 +125,7 @@ def fossilverbotAb : Datum := ⟨2025, 1, 1⟩
 /-- § 1 Abs 2 Z 11: Darf die Installation eines Heizungssystems gefördert werden? `some false` für eigenständige, mit fossilen
     Brennstoffen betriebene Systeme ab dem 1. Jänner 2025. Sonst sagt die Ziffer nichts (`none`); für die Zeit davor ist die
     Rechtslage hier nicht geprüft. Gilt nur, wenn das Gesetz auf das Vorhaben anzuwenden ist (`gilt`).
-    @key p1/abs2/z11 -/
+    @key 20000312/p1@LKT40019908/abs2/z11 -/
 def heizungFoerderbar (eigenstaendigFossil gilt : Bool) (stichtag : Datum) : Option Bool :=
   if gilt && eigenstaendigFossil && !Datum.lt stichtag fossilverbotAb then some false else none
 
@@ -154,8 +154,8 @@ def diplomatenAusschluss (a : Antrag) : Bool := a.auslaendischVorrechte && a.dip
 
 /-- § 2 Abs 3 und 7: Steht einer der beiden Absätze der Förderung entgegen? `.nein` heißt nicht, dass gefördert wird.
     `none` vor dem 1. Jänner 2018 oder wenn das Gesetz auf das Vorhaben nicht anzuwenden ist (`gilt`, siehe `anwendbar`).
-    @key p2/abs3
-    @key p2/abs7 -/
+    @key 20000312/p2@LKT40019909/abs3
+    @key 20000312/p2@LKT40019909/abs7 -/
 def stehtEntgegen (a : Antrag) (gilt : Bool) (stichtag : Datum) : Option Wertung :=
   if !gilt || Datum.lt stichtag fassung2018 then none
   else some <|
@@ -165,7 +165,7 @@ def stehtEntgegen (a : Antrag) (gilt : Bool) (stichtag : Datum) : Option Wertung
 /-- § 2 Abs 3 Schlussteil: Ist eine Reihung erforderlich (`erforderlich`), geht das früher eingelangte Ansuchen vor. Bei gleichem
     Datum oder ohne Erfordernis sagt der Text keine Reihenfolge (`none`). Ein Stichtag ist keine Eingabe: Die zeitliche
     Geltung deckt nur `gilt` ab.
-    @key p2/abs3 -/
+    @key 20000312/p2@LKT40019909/abs3 -/
 def gehtVor (erforderlich gilt : Bool) (einlangenA einlangenB : Datum) : Option Bool :=
   if !erforderlich || !gilt then none
   else if Datum.lt einlangenA einlangenB then some true
@@ -175,7 +175,7 @@ def gehtVor (erforderlich gilt : Bool) (einlangenA einlangenB : Datum) : Option 
 /-- § 2 Abs 2: Unterliegen Mittel der Zweckbindung des Abs 1? Rückflüsse aus Förderungen des Wohnbaus und der Wohnhaussanierung, die bis
     31. Dezember 2000 zugesichert wurden, nicht. Die übrigen Mittel nach § 6 sind hier als gebunden gerechnet. `none` vor dem
     1. Jänner 2018. (Die Regel betrifft Mittel, nicht ein Vorhaben; § 50 Abs 6 spielt hier keine Rolle.)
-    @key p2/abs2 -/
+    @key 20000312/p2@LKT40019909/abs2 -/
 def zweckgebunden (rueckflussAusWohnbauOderSanierung : Bool) (zugesichert stichtag : Datum) : Option Bool :=
   if Datum.lt stichtag fassung2018 then none
   else some (!(rueckflussAusWohnbauOderSanierung && Datum.le zugesichert ⟨2000, 12, 31⟩))
@@ -189,7 +189,7 @@ inductive Abgabe where
 
 /-- § 2 Abs 5: Befreit sind Anträge und Amtshandlungen nach diesem Gesetz von Landes- und Gemeindeverwaltungsabgaben. Zu anderen
     Abgaben (etwa Gebühren des Bundes) sagt der Absatz nichts (`none`); ebenso außerhalb des Anwendungsbereichs und vor 2018.
-    @key p2/abs5 -/
+    @key 20000312/p2@LKT40019909/abs5 -/
 def abgabenbefreit (a : Abgabe) (gilt : Bool) (stichtag : Datum) : Option Bool :=
   if !gilt || Datum.lt stichtag fassung2018 then none
   else match a with

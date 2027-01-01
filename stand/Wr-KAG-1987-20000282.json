@@ -38,6 +38,21 @@
         "AustrianLawLean/KAKuG/Aufnahme.lean"
       ],
       "notiz": "Aufnahme der Patienten (Ausführungsgesetz, Issue #128)."
+    },
+    {
+      "kurz": "Wr. KAG 1987",
+      "land": "Wien",
+      "gesetzesnummer": "20000282",
+      "art": "§",
+      "nummer": "51a",
+      "dokumentnummer": "LWI40005303",
+      "hash": "sha256:340cd1d606fba192bcbc36b1844ff7e5d52048ada8f2f92473a854b311739742",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WrBehandlungsbeitrag/Beitrag.lean"
+      ],
+      "notiz": "Abs 1: Schuldner ist das Wohnsitz-Bundesland"
     }
   ]
 }

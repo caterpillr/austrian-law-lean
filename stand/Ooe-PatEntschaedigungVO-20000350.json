@@ -1,0 +1,23 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000350",
+  "indizes": [
+    "50 Gesundheitswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Ooe-PatEntschaedigungVO",
+      "gesetzesnummer": "20000350",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40005665",
+      "hash": "sha256:d083f17c8a1dbf0ff16e965ed6c905f8a9ba62405d76a5b33546e26b0f0b2f19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoPatEntschaedigung/Entschaedigung.lean"
+      ],
+      "land": "Oberösterreich"
+    }
+  ]
+}

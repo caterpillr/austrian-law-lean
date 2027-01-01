@@ -1,0 +1,2 @@
+## Haus und Wohnung
+| Ihr Betrieb in Kärnten fällt neu unter das Seveso-Recht, ohne neu errichtet oder geändert zu sein (nicht: Betriebe nach Gewerbeordnung, Abfallwirtschaftsgesetz oder Mineralrohstoffgesetz). | Behörde | Pflicht: die Mitteilung binnen einem Jahr. | Betriebsinhaberin oder Betriebsinhaber | [§ 4 Kärntner Seveso-Betriebegesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40016922/LKT40016922.html) · [Modell](AustrianLawLean/KrntSeveso/Pflichten.lean) |
