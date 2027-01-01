@@ -2,6 +2,9 @@ import AustrianLawLean.BDG.Dienstpflichten
 import AustrianLawLean.BDG.Verwendung
 import AustrianLawLean.BDG.Urlaub
 import AustrianLawLean.BDG.Disziplinar
+import AustrianLawLean.BDG.DisziplinarFolgen
+import AustrianLawLean.BDG.DisziplinarVerfahren
+import AustrianLawLean.BDG.DisziplinarVerhandlung
 
 /-!
 # Fragen: Dienstrecht der Bundesbeamten
@@ -10,7 +13,7 @@ Beispielfragen an die Module von AP 132 (Beamten-Dienstrechtsgesetz 1979, Bundes
 Gemeindebedienstete). Die Antworten gelten im Modell (siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Fünf Fragen zum Dienstrecht der Bundesbeamten (Nebenbeschäftigung, Weisung, Versetzung im provisorischen Dienstverhältnis, Urlaub ab dem 43. Geburtstag, Verjährung der Disziplinarverfügung) | `frage_nachhilfe_melden`, `frage_weisung_ablehnen`, `frage_provisorisch_versetzung`, `frage_urlaub_43`, `frage_disziplinarverfuegung_sechs_monate`
+-- Modultabelle: Zehn Fragen zum Dienstrecht der Bundesbeamten (Nebenbeschäftigung, Weisung, Versetzung im provisorischen Dienstverhältnis, Urlaub ab dem 43. Geburtstag, Verjährung der Disziplinarverfügung, Suspendierung, Einspruch, Aussage, Kosten, Tilgung) | `frage_nachhilfe_melden`, `frage_weisung_ablehnen`, `frage_provisorisch_versetzung`, `frage_urlaub_43`, `frage_disziplinarverfuegung_sechs_monate`, `frage_suspendierung_bezug`, `frage_disziplinarverfuegung_einspruch`, `frage_disziplinar_aussagen`, `frage_disziplinar_kostenbeitrag`, `frage_disziplinar_alte_strafe`
 
 namespace AustrianLawLean.Fragen.Dienstrecht
 
@@ -78,12 +81,61 @@ open BDG.Disziplinar in
 theorem frage_disziplinarverfuegung_sechs_monate :
     pruefeVerjaehrung
       { kenntnis := ⟨2027, 1, 15⟩, ende := ⟨2027, 1, 10⟩, weg := .disziplinarverfuegung, verfuegungOderAnzeige := some ⟨2027, 7, 16⟩,
-        einleitung := none, zustellungEinleitung := none, hemmungTage := 0, strafrechtlicheVerjaehrungJahre := none } ⟨2027, 7, 16⟩
+        einleitung := none, zustellungEinleitung := none, hemmungTage := 0, hemmungAbs2aTage := 0, strafrechtlicheVerjaehrungJahre := none } ⟨2027, 7, 16⟩
       = .verjaehrtZ1SechsMonate ∧
     pruefeVerjaehrung
       { kenntnis := ⟨2027, 1, 15⟩, ende := ⟨2027, 1, 10⟩, weg := .disziplinarverfuegung, verfuegungOderAnzeige := some ⟨2027, 7, 15⟩,
-        einleitung := none, zustellungEinleitung := none, hemmungTage := 0, strafrechtlicheVerjaehrungJahre := none } ⟨2027, 7, 15⟩
+        einleitung := none, zustellungEinleitung := none, hemmungTage := 0, hemmungAbs2aTage := 0, strafrechtlicheVerjaehrungJahre := none } ⟨2027, 7, 15⟩
       = .verfolgbar := by
   decide
+
+open BDG.Disziplinar in
+/-- **Frage:** Ich bin Bundesbeamtin und wurde vorläufig suspendiert. Bekomme ich weniger Gehalt? **Antwort:** Während der vorläufigen Suspendierung
+    wird noch voll ausbezahlt. Verfügt die Bundesdisziplinarbehörde oder das Bundesverwaltungsgericht die Suspendierung, sinkt der Monatsbezug auf zwei
+    Drittel, und was vorher zu viel ausbezahlt wurde, wird hereingebracht. Reicht das Einkommen Ihrer Familie nicht, kann die Kürzung auf Antrag oder von Amts
+    wegen vermindert werden. Eine erwerbsmäßige Nebenbeschäftigung während der Suspendierung kann die Kürzung erhöhen. -/
+theorem frage_suspendierung_bezug :
+    auszahlung 300000 .vorlaeufig false none = 300000 ∧ auszahlung 300000 .verfuegt false none = 200000 ∧
+    rueckforderungJeMonat 300000 false none = 100000 ∧ verminderungDerKuerzung 100000 100000 130839 = 30839 ∧
+    auszahlung 300000 .verfuegt true (some 150000) = 150000 := by
+  decide
+
+open BDG.DisziplinarVerfahren in
+/-- **Frage:** Meine Dienstbehörde hat mir als Bundesbeamtem eine Disziplinarverfügung zugestellt. Wie lange habe ich für einen Einspruch, und was
+    kann darin stehen? **Antwort:** Zwei Wochen ab Zustellung; fällt das Ende auf einen freien Tag, genügt der nächste Werktag. Ein rechtzeitiger
+    Einspruch setzt die Verfügung außer Kraft, dann entscheidet die Bundesdisziplinarbehörde, ob ein Verfahren eingeleitet wird. Eine Entlassung kann
+    nicht mit Disziplinarverfügung ausgesprochen werden, nur ein Verweis oder eine Geldbuße bis zu einem Monatsbezug. -/
+theorem frage_disziplinarverfuegung_einspruch :
+    einspruchRechtzeitig .beschuldigter ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = true ∧ einspruchRechtzeitig .beschuldigter ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = false ∧
+    nachEinspruch true = ⟨true, true⟩ ∧ verfuegungsstrafeZulaessig .entlassung 0 300000 = false ∧
+    verfuegungsstrafeZulaessig .geldbusse 300001 300000 = false := by
+  decide +kernel
+
+open BDG.DisziplinarVerhandlung in
+/-- **Frage:** Muss ich im Disziplinarverfahren gegen mich als Bundesbeamtin aussagen? **Antwort:** Nein. Sie dürfen zur Beantwortung der Fragen nicht
+    gezwungen werden. Auf Ihr Verlangen dürfen bis zu drei Bedienstete als Vertrauenspersonen dabei sein. -/
+theorem frage_disziplinar_aussagen :
+    antwortzwang true = some false ∧ vertrauenspersonenZulaessig true 3 true = true ∧ vertrauenspersonenZulaessig true 4 true = false := by
+  decide
+
+open BDG.DisziplinarFolgen in
+/-- **Frage:** Ich bin Bundesbeamter mit 4 000 Euro Monatsbezug und bekomme im Disziplinarverfahren eine Geldstrafe. Was kostet mich das Verfahren?
+    **Antwort:** Die Verfahrenskosten trägt der Bund, Sie leisten aber einen Beitrag von mindestens 400 Euro und höchstens 500 Euro. Ihren Verteidiger
+    zahlen Sie selbst. Bei Einstellung oder Freispruch zahlen Sie keinen Beitrag. Das gilt für Verfahren, die ab 2023 eingeleitet wurden. -/
+theorem frage_disziplinar_kostenbeitrag :
+    kostenbeitrag ⟨2027, 1, 1⟩ (.geld 200000) 400000 = some ⟨400000, 400000⟩ ∧
+    kostenbeitrag ⟨2027, 1, 1⟩ (.geld 2000000) 400000 = some ⟨500000, 500000⟩ ∧
+    kostentragung .freispruch = .bund ∧ kostentragung .eingestellt = .bund ∧ verteidigerkostenTraegtBeamter .strafeDurchDisziplinarbehoerde = true := by
+  decide
+
+open BDG.DisziplinarFolgen in
+/-- **Frage:** Ich wurde als Bundesbeamtin rechtskräftig disziplinär bestraft. Wird mir das später noch vorgehalten? **Antwort:** Nicht in einem
+    weiteren Disziplinarverfahren, wenn Sie drei Jahre nach der Rechtskraft keine Dienstpflichtverletzung begangen haben. Über die Strafe hinaus darf
+    die Verletzung keine dienstrechtlichen Nachteile bringen. -/
+theorem frage_disziplinar_alte_strafe :
+    beruecksichtigungAusgeschlossen ⟨2027, 3, 1⟩ ⟨2030, 3, 2⟩ false = some true ∧
+    beruecksichtigungAusgeschlossen ⟨2027, 3, 1⟩ ⟨2030, 3, 1⟩ false = none ∧
+    beruecksichtigungAusgeschlossen ⟨2027, 3, 1⟩ ⟨2031, 1, 1⟩ true = none ∧ weitererDienstrechtlicherNachteilErlaubt = false := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.Dienstrecht
