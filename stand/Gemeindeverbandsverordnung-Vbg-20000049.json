@@ -1,0 +1,194 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000049",
+  "indizes": [
+    "05 Organisation der Gemeindeverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "Gemeindeverbandsverordnung Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40037883",
+      "hash": "sha256:cc5058af3297b40eb64fcfd106415b9338f321ff71daf2d2afd864378947aeb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgGemeindeverbaende/Verbandsverordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Gemeindeverbandsverordnung Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40000715",
+      "hash": "sha256:ac1b9e474387cad79f22ccef9a56c57e0f4ae76c4169ba260aa0c0cae5cfa050",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgGemeindeverbaende/Verbandsverordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Gemeindeverbandsverordnung Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40000716",
+      "hash": "sha256:765d7d7eabcbc240b8cf60eba9f3e2b44dbab43150df6fe0bba789bd425c259f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgGemeindeverbaende/Verbandsverordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Gemeindeverbandsverordnung Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40037884",
+      "hash": "sha256:76243913fde90e97040cf09967d3f5d436ed3cc6174ffa4a40b256e159e86928",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgGemeindeverbaende/Verbandsverordnung.lean"
+      ],
+      "historisch": [
+        "LVB40000717"
+      ]
+    },
+    {
+      "kurz": "Gemeindeverbandsverordnung Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40037885",
+      "hash": "sha256:f22ef2ce76fd7cf6f0b9fddf8e96b8815f2f867aefcb2c639914b9dbc1fca861",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgGemeindeverbaende/Verbandsverordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Gemeindeverbandsverordnung Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40045366",
+      "hash": "sha256:52c4af4afd3d7d4b100ac5919e4c66fd99dd83bab13cddfeff333505513a1acb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgGemeindeverbaende/Verbandsverordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Gemeindeverbandsverordnung Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40037887",
+      "hash": "sha256:c86d2164bd259ee08ba4023e9d35fe131be5ba494acbc5c47198da14f1a9e430",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgGemeindeverbaende/Verbandsverordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Gemeindeverbandsverordnung Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LVB40042791",
+      "hash": "sha256:e310bef512cc0dcc497a4dbd28661ec8a182d7213fd12c1e174a4c89c314fde1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgGemeindeverbaende/Verbandsverordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Gemeindeverbandsverordnung Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LVB40042792",
+      "hash": "sha256:852710c2b142193b5c1bcc0e6979fbd4e4fa784a976c9913c7b8db547bbc8bb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgGemeindeverbaende/Verbandsverordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Gemeindeverbandsverordnung Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40042794",
+      "hash": "sha256:985adca05c27d4b5269ec0b81f714986843311f95e54224cf9415be8a1bdb30b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgGemeindeverbaende/Verbandsverordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Gemeindeverbandsverordnung Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LVB40042795",
+      "hash": "sha256:28aac06721dbad92d748a5cdefd7b0368b3e3ca29d2ac51dd70db6e2cd16afd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgGemeindeverbaende/Verbandsverordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Gemeindeverbandsverordnung Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40042887",
+      "hash": "sha256:d4fccde0f84b3b27bf77688c4c5e1e4923cb46da8690269f0ab07e3aba6cbed0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgGemeindeverbaende/Verbandsverordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Gemeindeverbandsverordnung Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40043398",
+      "hash": "sha256:b7892ac422672bf51f60117c4fb6136ad20661ea23b591d7344c901c25075c32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgGemeindeverbaende/Verbandsverordnung.lean"
+      ]
+    }
+  ]
+}

@@ -2162,6 +2162,7 @@ FRAGEN_GRUPPE = {
     "StmkGemVerbOG": 6,  # AustrianLawLean/Fragen/StmkGemVerbOG.lean (Steiermärkisches Gemeindeverbandsorganisationsgesetz: Vertreter, Ausscheiden, Beiträge, Fristen)
     "ParteienLaender": 7,  # AustrianLawLean/Fragen/ParteienLaender.lean (Parteienförderung Burgenland und Steiermark)
     "Gemeindeverbaende": 7,  # AustrianLawLean/Fragen/Gemeindeverbaende.lean (Gemeindeverbände Oö. und Bgld.: Fristen, Vertretung)
+    "GemeindeverbaendeVorarlberg": 7,  # AustrianLawLean/Fragen/GemeindeverbaendeVorarlberg.lean (Gemeindeverbände Vbg.: Vergaben, Ausschuss, Austritt)
     "MesswesenTechnik": 2,  # AustrianLawLean/Fragen/MesswesenTechnik.lean (Ingenieurgesetz 2017 und DV 2018)
     "TiereFutter": 6,  # AustrianLawLean/Fragen/TiereFutter.lean (Futtermittel und Tiermaterialien: Strafen)
     "BerufsanerkennungKrntOoe": 7,  # AustrianLawLean/Fragen/BerufsanerkennungKrntOoe.lean (Berufsanerkennung Kärnten und Oberösterreich: Fristen)
