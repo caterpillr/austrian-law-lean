@@ -106,7 +106,7 @@ def bearbeitungsEndeAb (stichtag : Tag) (k : Kalender) (einlangen : Tag) (vorran
 
 /-- § 6 Abs 5 Sätze 1 und 2: Bei „umfangreichen und komplexen Ersuchen“ (`umfangreichUndKomplex`) kann die Frist um vier Wochen
     verlängert werden (acht Wochen ab Einlangen), wenn die Verständigung spätestens drei Wochen nach Einlangen erfolgt. Ist das
-    Merkmal erfüllt nicht (`nein`), bleibt es bei der Frist des Abs 3 (samt `vorrang`); ist es `offen`, sagt die Funktion nichts
+    Merkmal nicht erfüllt (`nein`), bleibt es bei der Frist des Abs 3 (samt `vorrang`); ist es `offen`, sagt die Funktion nichts
     (`none`). Für eine spätere Verständigung nennt der Text keine Folge: `none`. Ist das Vier-Wochen-Ende nach § 33 Abs 2 AVG
     verschoben, ist offen, ob die Verlängerung ab dem verschobenen Ende zählt (`none`). Ob verlängert wird, ist eine Befugnis
     („kann“) der Behörde; gerechnet ist der Fall, dass sie es tut. Bei einer Zugangsregelung mit eigener Frist (`vorrang`) ist die
