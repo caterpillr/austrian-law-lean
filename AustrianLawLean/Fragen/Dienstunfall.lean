@@ -18,15 +18,15 @@ open AustrianLawLean.Grundlagen
 
 /-- **Frage:** Sie sind Beamtin in Österreich und bringen auf dem Weg zum Dienst Ihr Kind in den Kindergarten. Dabei verunglücken Sie. Ist das ein Dienstunfall?
     **Antwort:** Ja, wenn Sie für das Kind die Aufsichtspflicht haben (§ 90 Abs 2 Z 9 B-KUVG). Geschützt ist nur der Weg zum oder vom Dienst, auf dem Sie das Kind bringen oder abholen, nicht ein eigener Weg an einem freien Tag. -/
-theorem frage_beamte_kindergartenweg : beurteilung { kinderweg := true, aufsichtspflicht := true } = .dienstunfall .kinderwegAbs2Z9 := by decide
+theorem frage_beamte_kindergartenweg : beurteilung { musterUnfall with kinderweg := true, aufsichtspflicht := true } = .dienstunfall .kinderwegAbs2Z9 := by decide
 
 /-- **Frage:** Sie arbeiten in Österreich im Bundesdienst und stürzen auf dem Weg zum Arzt, den Sie dem Dienstgeber nicht angekündigt haben. Ist das ein Dienstunfall?
     **Antwort:** Nein, dieser Weg ist nur geschützt, wenn Sie den Besuch vorher bekanntgegeben haben (§ 90 Abs 2 Z 2 B-KUVG). Anders ist es bei einer Untersuchung, zu der Sie Gesetz, Versicherungsanstalt oder Dienstgeber verpflichten. Andere Gründe für den Schutz sind hier ausgeschlossen. -/
-theorem frage_beamte_arztweg : beurteilung { wegZuArzt := true } = .keinDienstunfall := by decide
+theorem frage_beamte_arztweg : beurteilung { musterUnfall with wegZuArzt := true } = .keinDienstunfall := by decide
 
 /-- **Frage:** Sie arbeiten in Österreich zu Hause und stürzen in Ihrer Wohnung, als Sie etwas Privates erledigen. Ist das ein Dienstunfall?
     **Antwort:** Nein, in der eigenen Wohnung kommt es darauf an, dass Sie ausschließlich dienstlich handeln (OGH RS0133633). Anders kann es beim Weg zur Befriedigung eines lebenswichtigen Bedürfnisses sein. -/
-theorem frage_homeoffice_privat : beurteilung { inWohnung := true } = .keinDienstunfall := by decide
+theorem frage_homeoffice_privat : beurteilung { musterUnfall with inWohnung := true } = .keinDienstunfall := by decide
 
 /-! ## Rente -/
 

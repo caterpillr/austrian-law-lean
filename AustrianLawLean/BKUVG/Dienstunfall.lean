@@ -95,43 +95,51 @@ inductive Beurteilung where
 /-- Sachverhalt eines Unfalls (Wertungen als Eingabe des Aufrufers). -/
 structure Unfall where
   /-- Örtlicher, zeitlicher und ursächlicher Zusammenhang mit dem Dienstverhältnis (§ 90 Abs 1). -/
-  zusammenhang : Bool := false
+  zusammenhang : Bool
   /-- Der Unfall geschah in den eigenen Wohnräumen während einer dienstlichen Tätigkeit (OGH RS0133633). -/
-  inWohnung : Bool := false
+  inWohnung : Bool
   /-- Die objektivierte Handlungstendenz war ausschließlich dienstlich (nur bei `inWohnung` erheblich). -/
-  handlungstendenzDienstlich : Bool := false
+  handlungstendenzDienstlich : Bool
   /-- Der Unfall ereignete sich auf dem mit dem Dienstverhältnis zusammenhängenden Weg zur oder von der Dienststätte (§ 90 Abs 2 Z 1). -/
-  wegZurOderVonDienststaette : Bool := false
+  wegZurOderVonDienststaette : Bool
   /-- Der Unfall ereignete sich auf dem Weg zu oder von einer Untersuchungs- oder Behandlungsstelle (§ 90 Abs 2 Z 2). -/
-  wegZuArzt : Bool := false
+  wegZuArzt : Bool
   /-- Der Arztbesuch wurde dem Dienstgeber oder einer befugten Person vor Antritt des Weges bekanntgegeben (§ 90 Abs 2 Z 2). -/
-  arztbesuchBekanntgegeben : Bool := false
+  arztbesuchBekanntgegeben : Bool
   /-- Eine eigenwirtschaftliche Tätigkeit hat die versicherte Tätigkeit unterbrochen (OGH RS0084686). -/
-  eigenwirtschaftlichUnterbrochen : Bool := false
+  eigenwirtschaftlichUnterbrochen : Bool
   /-- Die Unterbrechung war nach Art und Dauer geringfügig und der innere Zusammenhang besteht noch (OGH RS0084686). -/
-  geringfuegigMitInneremZusammenhang : Bool := false
+  geringfuegigMitInneremZusammenhang : Bool
   /-- Telearbeit im weiteren Sinn (§ 90 Abs 1a Z 2, Abs 1b Satz 2): Abs 2 gilt dann nicht; `zusammenhang` meint hier zeitlich und ursächlich. -/
-  telearbeitWeitererSinn : Bool := false
+  telearbeitWeitererSinn : Bool
   /-- Untersuchung auf Grund gesetzlicher Vorschrift oder Anordnung der Versicherungsanstalt oder des Dienstgebers (§ 90 Abs 2 Z 2, zweiter Fall): Bekanntgabe nicht nötig. -/
-  pflichtUntersuchung : Bool := false
+  pflichtUntersuchung : Bool
   /-- Verwahrung, Beförderung, Instandhaltung oder Erneuerung des Arbeitsgeräts (§ 90 Abs 2 Z 3). -/
-  arbeitsgeraet : Bool := false
+  arbeitsgeraet : Bool
   /-- Zu anderer Tätigkeit durch den Dienstgeber oder dessen Beauftragte herangezogen (§ 90 Abs 2 Z 4; gilt nicht kraft Homeoffice). -/
-  herangezogen : Bool := false
+  herangezogen : Bool
   /-- Inanspruchnahme einer gesetzlichen Vertretung des Personals (§ 90 Abs 2 Z 5). -/
-  vertretung : Bool := false
+  vertretung : Bool
   /-- Weg zur oder von der Befriedigung lebenswichtiger persönlicher Bedürfnisse, oder diese selbst außerhalb der Wohnung in der Nähe der Dienststätte (§ 90 Abs 2 Z 6). -/
-  beduerfnisZ6 : Bool := false
+  beduerfnisZ6 : Bool
   /-- Weg zum oder vom Geldinstitut zur Behebung des Entgelts, mit unbarer Überweisung zusammenhängend (§ 90 Abs 2 Z 7). -/
-  geldinstitut : Bool := false
+  geldinstitut : Bool
   /-- Weg in einer Fahrgemeinschaft von Dienststättenangehörigen oder Versicherten, die auf einem Weg der Z 1 sind (§ 90 Abs 2 Z 8). -/
-  fahrgemeinschaft : Bool := false
+  fahrgemeinschaft : Bool
   /-- Weg zur oder von der Dienststätte mit dem Zweck, ein Kind zu Betreuung oder Schule zu bringen oder von dort abzuholen (§ 90 Abs 2 Z 9). Ein Weg, der nicht zur oder von der Dienststätte führt, zählt nicht. -/
-  kinderweg : Bool := false
+  kinderweg : Bool
   /-- Für das Kind besteht eine Aufsichtspflicht. -/
-  aufsichtspflicht : Bool := false
+  aufsichtspflicht : Bool
   /-- Verbotswidriges Handeln (§ 90 Abs 3: ohne Einfluss). -/
-  verbotswidrig : Bool := false
+  verbotswidrig : Bool
+
+/-- Ausgangswert nur für Beispiele, keine Voreinstellung für echte Fälle: kein Merkmal trifft zu. Wer einen Fall beurteilt, gibt alle Merkmale an. -/
+def musterUnfall : Unfall :=
+  { zusammenhang := false, inWohnung := false, handlungstendenzDienstlich := false, wegZurOderVonDienststaette := false,
+    wegZuArzt := false, arztbesuchBekanntgegeben := false, eigenwirtschaftlichUnterbrochen := false, geringfuegigMitInneremZusammenhang := false,
+    telearbeitWeitererSinn := false, pflichtUntersuchung := false, arbeitsgeraet := false, herangezogen := false,
+    vertretung := false, beduerfnisZ6 := false, geldinstitut := false, fahrgemeinschaft := false,
+    kinderweg := false, aufsichtspflicht := false, verbotswidrig := false }
 
 /-- § 90 mit OGH RS0084686 und RS0133633. Personenkreis: nach diesem Gesetz Unfallversicherte (§ 117). `wegZurOderVonDienststaette` schließt den Weg zum ständigen Aufenthaltsort bei einer Unterkunft wegen
     der Entfernung ein (Z 1 zweiter Halbsatz). Bei Telearbeit im engeren Sinn (Homeoffice) gilt die Örtlichkeit für Z 1 bis 3 und 5 bis 9 als Dienststätte.
@@ -172,7 +180,7 @@ theorem wohnung_handlungstendenz (u : Unfall) (h : u.inWohnung = true) (ht : u.t
   simp [h, ht, hz]
 
 /-- Befund (ausgewiesen: entfaltet die Definition): Der Weg zum Arzt ohne Bekanntgabe und ohne Pflicht zur Untersuchung ist für sich kein Dienstunfall (§ 90 Abs 2 Z 2), auch nicht bei verbotswidrigem Handeln. -/
-theorem arztweg_ohne_bekanntgabe (b : Bool) : beurteilung { wegZuArzt := true, verbotswidrig := b } = .keinDienstunfall := by
+theorem arztweg_ohne_bekanntgabe (b : Bool) : beurteilung { musterUnfall with wegZuArzt := true, verbotswidrig := b } = .keinDienstunfall := by
   rfl
 
 /-- Befund (ausgewiesen: entfaltet die Definition): Eine nicht geringfügige eigenwirtschaftliche Unterbrechung (außerhalb der Wohnung, nicht Z 6) lässt das Modell offen. -/
@@ -184,28 +192,28 @@ theorem eigenwirtschaftlich_ohne_geringfuegigkeit_offen (u : Unfall) (h1 : u.inW
     für den Dienst bei ausschließlich dienstlicher Handlungstendenz; derselbe Sturz beim privaten Essen (kein Dienstunfall); geringfügige Unterbrechung des Wegs (Zigarettenkauf) mit Zusammenhang (bleibt Dienstunfall);
     längere private Besorgung (offen); Unfall ohne jeden Zusammenhang (kein Dienstunfall). -/
 theorem beispiele_alle_ausgaenge :
-    beurteilung { zusammenhang := true } = .dienstunfall .abs1 ∧
-    beurteilung { wegZurOderVonDienststaette := true } = .dienstunfall .wegAbs2Z1 ∧
-    beurteilung { wegZuArzt := true, arztbesuchBekanntgegeben := true } = .dienstunfall .arztwegAbs2Z2 ∧
-    beurteilung { inWohnung := true, handlungstendenzDienstlich := true } = .dienstunfall .wohnungDienstlich ∧
-    beurteilung { inWohnung := true } = .keinDienstunfall ∧
-    beurteilung { wegZurOderVonDienststaette := true, eigenwirtschaftlichUnterbrochen := true, geringfuegigMitInneremZusammenhang := true } = .dienstunfall .wegAbs2Z1 ∧
-    beurteilung { wegZurOderVonDienststaette := true, eigenwirtschaftlichUnterbrochen := true } = .offen ∧
-    beurteilung {} = .keinDienstunfall := by
+    beurteilung { musterUnfall with zusammenhang := true } = .dienstunfall .abs1 ∧
+    beurteilung { musterUnfall with wegZurOderVonDienststaette := true } = .dienstunfall .wegAbs2Z1 ∧
+    beurteilung { musterUnfall with wegZuArzt := true, arztbesuchBekanntgegeben := true } = .dienstunfall .arztwegAbs2Z2 ∧
+    beurteilung { musterUnfall with inWohnung := true, handlungstendenzDienstlich := true } = .dienstunfall .wohnungDienstlich ∧
+    beurteilung { musterUnfall with inWohnung := true } = .keinDienstunfall ∧
+    beurteilung { musterUnfall with wegZurOderVonDienststaette := true, eigenwirtschaftlichUnterbrochen := true, geringfuegigMitInneremZusammenhang := true } = .dienstunfall .wegAbs2Z1 ∧
+    beurteilung { musterUnfall with wegZurOderVonDienststaette := true, eigenwirtschaftlichUnterbrochen := true } = .offen ∧
+    beurteilung musterUnfall = .keinDienstunfall := by
   decide
 
 /-- Befund: Die Tatbestände der Z 3 bis 9 sind Dienstunfälle; die Pflichtuntersuchung braucht keine Bekanntgabe; bei Telearbeit im weiteren Sinn helfen die Wegregeln nicht. -/
 theorem bkuvg_90_wege :
-    beurteilung { arbeitsgeraet := true } = .dienstunfall .arbeitsgeraetAbs2Z3 ∧ beurteilung { herangezogen := true } = .dienstunfall .herangezogenAbs2Z4 ∧
-    beurteilung { vertretung := true } = .dienstunfall .vertretungAbs2Z5 ∧ beurteilung { beduerfnisZ6 := true } = .dienstunfall .beduerfnisAbs2Z6 ∧
-    beurteilung { geldinstitut := true } = .dienstunfall .geldinstitutAbs2Z7 ∧ beurteilung { fahrgemeinschaft := true } = .dienstunfall .fahrgemeinschaftAbs2Z8 ∧
-    beurteilung { kinderweg := true, aufsichtspflicht := true } = .dienstunfall .kinderwegAbs2Z9 ∧ beurteilung { kinderweg := true } = .keinDienstunfall ∧
-    beurteilung { wegZuArzt := true, pflichtUntersuchung := true } = .dienstunfall .arztwegAbs2Z2 ∧ beurteilung { wegZuArzt := true } = .keinDienstunfall ∧
-    beurteilung { inWohnung := true, beduerfnisZ6 := true } = .dienstunfall .beduerfnisAbs2Z6 ∧
-    beurteilung { telearbeitWeitererSinn := true, zusammenhang := true } = .dienstunfall .telearbeitAbs1a ∧
-    beurteilung { telearbeitWeitererSinn := true, wegZurOderVonDienststaette := true } = .keinDienstunfall ∧
-    beurteilung { telearbeitWeitererSinn := true, zusammenhang := true, eigenwirtschaftlichUnterbrochen := true } = .offen ∧
-    beurteilung { telearbeitWeitererSinn := true, zusammenhang := true, eigenwirtschaftlichUnterbrochen := true, geringfuegigMitInneremZusammenhang := true } = .dienstunfall .telearbeitAbs1a ∧
+    beurteilung { musterUnfall with arbeitsgeraet := true } = .dienstunfall .arbeitsgeraetAbs2Z3 ∧ beurteilung { musterUnfall with herangezogen := true } = .dienstunfall .herangezogenAbs2Z4 ∧
+    beurteilung { musterUnfall with vertretung := true } = .dienstunfall .vertretungAbs2Z5 ∧ beurteilung { musterUnfall with beduerfnisZ6 := true } = .dienstunfall .beduerfnisAbs2Z6 ∧
+    beurteilung { musterUnfall with geldinstitut := true } = .dienstunfall .geldinstitutAbs2Z7 ∧ beurteilung { musterUnfall with fahrgemeinschaft := true } = .dienstunfall .fahrgemeinschaftAbs2Z8 ∧
+    beurteilung { musterUnfall with kinderweg := true, aufsichtspflicht := true } = .dienstunfall .kinderwegAbs2Z9 ∧ beurteilung { musterUnfall with kinderweg := true } = .keinDienstunfall ∧
+    beurteilung { musterUnfall with wegZuArzt := true, pflichtUntersuchung := true } = .dienstunfall .arztwegAbs2Z2 ∧ beurteilung { musterUnfall with wegZuArzt := true } = .keinDienstunfall ∧
+    beurteilung { musterUnfall with inWohnung := true, beduerfnisZ6 := true } = .dienstunfall .beduerfnisAbs2Z6 ∧
+    beurteilung { musterUnfall with telearbeitWeitererSinn := true, zusammenhang := true } = .dienstunfall .telearbeitAbs1a ∧
+    beurteilung { musterUnfall with telearbeitWeitererSinn := true, wegZurOderVonDienststaette := true } = .keinDienstunfall ∧
+    beurteilung { musterUnfall with telearbeitWeitererSinn := true, zusammenhang := true, eigenwirtschaftlichUnterbrochen := true } = .offen ∧
+    beurteilung { musterUnfall with telearbeitWeitererSinn := true, zusammenhang := true, eigenwirtschaftlichUnterbrochen := true, geringfuegigMitInneremZusammenhang := true } = .dienstunfall .telearbeitAbs1a ∧
     telearbeitsortEngerenSinn .eigeneWohnung false = true ∧ telearbeitsortEngerenSinn .coworking false = false ∧
     telearbeitsortEngerenSinn .coworking true = true ∧ telearbeitsortEngerenSinn .wohnungAngehoeriger true = true ∧
     telearbeitsortEngerenSinn .sonstiger true = false := by decide
