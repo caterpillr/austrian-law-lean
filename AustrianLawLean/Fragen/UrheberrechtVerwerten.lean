@@ -56,7 +56,7 @@ theorem urhg_frage_radio_im_lokal :
 
 open UrhG.Wiedergabe in
 /-- **Frage:** Darf ich auf meiner österreichischen Website auf fremde Inhalte verlinken oder sie einbetten?
-    **Antwort:** Ja, auf Inhalte, die mit Erlaubnis frei im Internet stehen, wenn Sie keine Sperre gegen den Zugang oder das Einbetten umgehen (RS0127295, EuGH C-392/19). Wer eine solche Sperre umgeht, braucht die Erlaubnis. Stehen die Inhalte ohne Erlaubnis dort, greifen Sie ein, wenn Sie das wussten oder wissen mussten. Wer mit Gewinnabsicht verlinkt, muss diese Vermutung der Kenntnis widerlegen (EuGH C-160/15). -/
+    **Antwort:** Ja, auf Inhalte, die mit Erlaubnis frei im Internet stehen, wenn Sie keine Sperre gegen den Zugang oder das Einbetten umgehen (RS0127295, EuGH C-392/19). Wer eine solche Sperre umgeht, braucht die Erlaubnis. Stehen die Inhalte ohne Erlaubnis dort, greifen Sie ein, wenn Sie das wussten oder wissen mussten. Bei Gewinnabsicht wird dieses Wissen vermutet, bis Sie das Gegenteil zeigen (EuGH C-160/15). -/
 theorem urhg_verlinken :
     linkGreiftEin ja nein offen offen offen = nein ∧ linkGreiftEin ja ja nein nein nein = ja ∧ linkGreiftEin nein nein ja nein nein = ja ∧
     linkGreiftEin nein nein nein ja nein = ja ∧ linkGreiftEin nein nein nein nein nein = nein := by decide

@@ -39,6 +39,8 @@ Kunstwerk Weiterveräußerung‘ fand nichts.
 * Vom 1. Jänner 2006 bis zum 31. Dezember 2011 endete das Folgerecht „mit dem Tod des Urhebers“, bei mehreren Urhebern mit dem Tod des letztlebenden
   Miturhebers (§ 60 Abs 2; Außerkrafttreten zuerst mit 31. Dezember 2009, durch BGBl. I Nr. 2/2010 auf 31. Dezember 2011 verschoben). Eine Weiterveräußerung in
   dieser Zeit nach dem Tod brachte den Erben nichts.
+* Lücke vom 1. bis 13. Jänner 2010: Die Verlängerung wurde erst am 13. Jänner 2010 kundgemacht, als § 60 Abs 2 mit 31. Dezember 2009 schon außer Kraft getreten war.
+  Ob sie zurückwirkt, sagt der Text nicht: Für diese Tage ist der Anspruch nach dem Tod `offen`.
 * Mindestverkaufspreis: 3.000 Euro bis 13. Jänner 2010, seither 2.500 Euro.
 
 ## Annahmen
@@ -119,6 +121,13 @@ theorem urhg_junger_erwerb_ausnahme :
     ausnahmeJungerErwerb ⟨2027, 3, 1⟩ (some ⟨2024, 3, 1⟩) 500000 = false ∧ ausnahmeJungerErwerb ⟨2027, 2, 28⟩ (some ⟨2024, 3, 1⟩) 500000 = true ∧
     ausnahmeJungerErwerb ⟨2027, 3, 1⟩ none 500000 = false := by decide +kernel
 
+/-- § 60 Abs 2 (Fassung 2006 bis 2011): War das Folgerecht am Verkaufstag durch den Tod des (letzten) Urhebers beendet? Vom 1. bis 13. Jänner 2010 nach dem Tod
+    offen (Abschnitt Geltung). -/
+def durchTodBeendet (tag : Datum) (letzterUrheberVerstorben : Wertung) : Wertung :=
+  if (Datum.mk 2011 12 31).toTag < tag.toTag then nein
+  else if (Datum.mk 2010 1 1).toTag ≤ tag.toTag ∧ tag.toTag ≤ (Datum.mk 2010 1 13).toTag then und offen letzterUrheberVerstorben
+  else letzterUrheberVerstorben
+
 /-- § 16b Abs 1, 2 Satz 1 und 4, § 60 Abs 2 (Fassung 2006 bis 2011): Besteht der Anspruch? Vor 2006 folgt aus § 16b keiner. Fehlt der Mindestpreis oder die
     Beteiligung des Kunstmarkts, greift Abs 4 oder war der (letzte) Urheber bei einem Verkauf bis 2011 schon gestorben, ist er ausgeschlossen.
     @key 10001848/p16b/abs2/satz1 -/
@@ -127,13 +136,10 @@ def anspruch (v : Verkauf) : Anspruchsfolge :=
   else if v.preisCent < mindestpreisAm v.tag then .ausgeschlossen
   else if ausnahmeJungerErwerb v.tag v.erwerbVomUrheber v.preisCent then .ausgeschlossen
   else
-    let endetMitTod := decide (v.tag.toTag ≤ (Datum.mk 2011 12 31).toTag)
-    if endetMitTod && v.letzterUrheberVerstorben == .ja then .ausgeschlossen
-    else
-      match v.kunstmarktBeteiligt with
-      | .nein => .ausgeschlossen
-      | m => folgtWenn (und v.werkDerBildendenKunst (und v.original (und v.nachErsterVeraeusserungDurchUrheber (und v.schutzLaeuft
-          (und m (if endetMitTod then nicht v.letzterUrheberVerstorben else ja))))))
+    match durchTodBeendet v.tag v.letzterUrheberVerstorben, v.kunstmarktBeteiligt with
+    | .ja, _ => .ausgeschlossen
+    | _, .nein => .ausgeschlossen
+    | t, m => folgtWenn (und v.werkDerBildendenKunst (und v.original (und v.nachErsterVeraeusserungDurchUrheber (und v.schutzLaeuft (und m (nicht t))))))
 
 /-- Die Vergütung in Cent. -/
 def verguetung (v : Verkauf) : Betrag :=
@@ -166,12 +172,17 @@ theorem urhg_folgerecht_verguetung_beispiele :
     anspruch { galerieverkauf 300000 with werkDerBildendenKunst := offen } = .offen := by
   decide +kernel
 
-/-- Vorfassung und Tod: Grenzen am 31. Dezember 2005, 13. und 14. Jänner 2010, 31. Dezember 2011. -/
+/-- Vorfassung und Tod: Grenzen am 31. Dezember 2005, 31. Dezember 2009, 13. und 14. Jänner 2010, 31. Dezember 2011. -/
 theorem urhg_folgerecht_tod_vor_2012 :
     anspruch { galerieverkauf 300000 with tag := ⟨2005, 12, 31⟩ } = .nichtAusDieser ∧ anspruch { galerieverkauf 300000 with tag := ⟨2006, 1, 1⟩ } = .besteht ∧
     anspruch { galerieverkauf 299999 with tag := ⟨2006, 1, 1⟩ } = .ausgeschlossen ∧ anspruch { galerieverkauf 299999 with tag := ⟨2010, 1, 13⟩ } = .ausgeschlossen ∧
     anspruch { galerieverkauf 250000 with tag := ⟨2010, 1, 14⟩ } = .besteht ∧ anspruch { galerieverkauf 250000 with tag := ⟨2010, 1, 13⟩ } = .ausgeschlossen ∧
     anspruch { galerieverkauf 300000 with letzterUrheberVerstorben := ja, tag := ⟨2006, 1, 1⟩ } = .ausgeschlossen ∧
+    anspruch { galerieverkauf 300000 with letzterUrheberVerstorben := ja, tag := ⟨2009, 12, 31⟩ } = .ausgeschlossen ∧
+    anspruch { galerieverkauf 300000 with letzterUrheberVerstorben := ja, tag := ⟨2010, 1, 1⟩ } = .offen ∧
+    anspruch { galerieverkauf 300000 with letzterUrheberVerstorben := ja, tag := ⟨2010, 1, 13⟩ } = .offen ∧
+    anspruch { galerieverkauf 300000 with tag := ⟨2010, 1, 13⟩ } = .besteht ∧
+    anspruch { galerieverkauf 300000 with letzterUrheberVerstorben := ja, tag := ⟨2010, 1, 14⟩ } = .ausgeschlossen ∧
     anspruch { galerieverkauf 300000 with letzterUrheberVerstorben := ja, tag := ⟨2011, 12, 31⟩ } = .ausgeschlossen ∧
     anspruch { galerieverkauf 300000 with letzterUrheberVerstorben := ja, tag := ⟨2012, 1, 1⟩ } = .besteht ∧
     anspruch { galerieverkauf 300000 with letzterUrheberVerstorben := offen, tag := ⟨2011, 12, 31⟩ } = .offen ∧

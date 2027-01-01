@@ -154,7 +154,8 @@ inductive Weg where
 
 /-- § 16 Abs 1, 3 und 4: Fällt die Weitergabe eines Werkstücks unter das Verbreitungsrecht? `oeffentlich`: zur Allgemeinheit (RS0105340). `erschoepftesStueck`:
     Ergebnis von `erschoepft` (gilt nicht für das Vermieten, § 16a Abs 1); `zugehoer`: Ergebnis von `zubehoerAusgenommen`. Benützung an Ort und Stelle und private
-    Leihe sind kein Verbreiten (4 Ob 61/16y). Für das Vermieten ist die Grundlage ungeklärt (Spannungen): `offen`.
+    Leihe sind kein Verbreiten (4 Ob 61/16y). Für das Vermieten ist die Grundlage ungeklärt (Spannungen): `offen`;
+    die Ausnahmen des § 16a Abs 4 rechnet `weitergabe`.
     @key 10001848/p16/abs1/satz1
     @key 10001848/p16/abs1/satz2 -/
 def verbreitungVorbehalten (geschuetzt schutzLaeuft oeffentlich erschoepftesStueck zugehoer : Wertung) (w : Weg) : Wertung :=
