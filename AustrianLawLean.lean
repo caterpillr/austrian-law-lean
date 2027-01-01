@@ -346,10 +346,19 @@ import AustrianLawLean.ADBG.Pflichten
 import AustrianLawLean.ADBG.Uebergang
 import AustrianLawLean.ADBG.Verfahren
 import AustrianLawLean.Aenderungen
+import AustrianLawLean.AerzteG.Anerkennung
+import AustrianLawLean.AerzteG.Anrechnung
+import AustrianLawLean.AerzteG.Ausbildungsqualitaet
+import AustrianLawLean.AerzteG.Ausbildungsstaetten
+import AustrianLawLean.AerzteG.Ausbildungsverfahren
+import AustrianLawLean.AerzteG.Basisausbildung
+import AustrianLawLean.AerzteG.Berufsausuebung
 import AustrianLawLean.AerzteG.Berufsberechtigung
 import AustrianLawLean.AerzteG.Berufspflichten
 import AustrianLawLean.AerzteG.Dokumentation
+import AustrianLawLean.AerzteG.Facharztausbildung
 import AustrianLawLean.AerzteG.Heilbehandlung
+import AustrianLawLean.AerzteG.Lehrpraxen
 import AustrianLawLean.AerzteG.Verjaehrungshemmung
 import AustrianLawLean.AerzteG.Verschwiegenheit
 import AustrianLawLean.AesthOpG.Altersgrenze
@@ -2854,6 +2863,7 @@ import AustrianLawLean.Fragen.Abschluss1
 import AustrianLawLean.Fragen.Abschluss2
 import AustrianLawLean.Fragen.Absetzbetraege
 import AustrianLawLean.Fragen.Adoption
+import AustrianLawLean.Fragen.AerzteAusbildung
 import AustrianLawLean.Fragen.Aktivitaetsfreibetrag
 import AustrianLawLean.Fragen.Alkoholkontrolle
 import AustrianLawLean.Fragen.Alleinerziehende
@@ -5714,6 +5724,7 @@ import AustrianLawLean.MedienG.Impressum
 import AustrianLawLean.MeldeG.Amtswege
 import AustrianLawLean.MeldeG.DiagrammMeldepflicht
 import AustrianLawLean.MeldeG.Meldepflicht
+import AustrianLawLean.Meldepflichten.AerzteG
 import AustrianLawLean.Meldepflichten.ASVG16
 import AustrianLawLean.Meldepflichten.Bauen
 import AustrianLawLean.Meldepflichten.BDG2

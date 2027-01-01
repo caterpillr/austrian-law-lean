@@ -1,0 +1,1 @@
+{"modul": "AustrianLawLean/Meldepflichten/AerzteG.lean", "zeilen": [{"summe": "73e22c1514", "id": "lehrpraxis", "satz": "aerzte_meldung_ausbildung", "im_satz": "meldungRechtzeitig", "im_text": "binnen einem Monat"}], "saetze": {"aerzte_meldung_ausbildung": "meldungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 4, 9⟩ = .ja ∧ meldungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 5, 10⟩ = .nein"}}
