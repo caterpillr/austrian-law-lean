@@ -1,0 +1,2 @@
+## Versicherung
+| Als Bäuerin oder Bauer in Pension (BSVG): den Bescheid verlangen, wenn die Versicherung eine offene Kostenbeteiligung für Arzt oder Zahnbehandlung von der Pension abzieht | 1 Jahr | Verständigung von der Aufrechnung | nicht sicher, früher handeln | Der Bescheid kann dann unterbleiben | [§ 182 BSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217522/NOR40217522.html) · [Modell](AustrianLawLean/BSVG/Verfahren.lean) |

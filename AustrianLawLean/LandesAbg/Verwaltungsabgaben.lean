@@ -112,7 +112,7 @@ nicht festgestellt.
 
 **Annahmen:** (1) Beträge in Cent. (2) Die Tarifpost `berechtigung` ist die erste Tarifpost des Allgemeinen Teils (Verleihung einer Berechtigung oder Erteilung einer Bewilligung; Wien, Kärnten, Niederösterreich, Oberösterreich, Steiermark, Tirol, Vorarlberg, Burgenland), in Salzburg die Tarifpost 1
 (Bescheide im Privatinteresse); `bescheinigung` ist die Tarifpost für Bescheinigungen, Legitimationen, Zeugnisse und sonstige Bestätigungen (Tarifpost 3 in Wien, Burgenland, Kärnten, Niederösterreich, Steiermark, Tirol, Vorarlberg, Tarifpost 2 in Oberösterreich und Salzburg; Lesart der Zuordnung).
-(3) Der Höchstbetrag ist der allgemeine Höchstbetrag im Einzelfall; Sonderhöchstbeträge (Glücksspiel, Naturschutz, Grundverkehr, Baupolizei, UVP) stehen nicht im Modell. (4) `stichtag2026` ist der 7. Dezember 2026, `ab2027` der 1. Jänner 2027. (5) „innerhalb von zwei Jahren ab der Geburt“ ist wie eine Jahresfrist nach § 902 Abs 2 ABGB gezählt, der zweite Jahrestag zählt noch dazu (Lesart, siehe „Die zwei Jahre ab der Geburt“).
+(3) Der Höchstbetrag ist der allgemeine Höchstbetrag im Einzelfall; Sonderhöchstbeträge (Glücksspiel, Naturschutz, Grundverkehr, Baupolizei, UVP) stehen nicht im Modell. (4) `stichtag2026` ist der 7. Dezember 2026, `ab2027` der 1. Jänner 2027. (5) „innerhalb von zwei Jahren ab der Geburt“ ist wie eine Jahresfrist nach § 902 Abs 2 ABGB gezählt, der zweite Jahrestag zählt noch dazu (Lesart, siehe ‚Die zwei Jahre ab der Geburt‘).
 (6) Salzburg, Tirol, Vorarlberg und Wien haben je einen Tarif für Landes- und Gemeindeverwaltung (Salzburg, Vorarlberg, Wien) oder inhaltsgleiche Tarife (Tirol: beide 18,- und 6,- Euro).
 
 ## Nicht modelliert
