@@ -14,7 +14,8 @@ open AustrianLawLean.VlbgSchulerhaltungsG.Beitraege
 open AustrianLawLean.VlbgSchulerhaltungsG.Verfahren
 
 /-- **Frage:** Sie rechnen für eine Gemeinde in Vorarlberg: Sie ist beitragspflichtig, 100 von 400 Schülern einer Gemeindeschule
-    haben bei Ihnen den Hauptwohnsitz, und eine Vereinbarung über die Kosten gibt es nicht. Der Betriebsaufwand 2026 beträgt nach
+    haben bei Ihnen den Hauptwohnsitz, der Beitrag wurde Ihnen rechtzeitig bekannt gegeben, und eine Vereinbarung über die Kosten
+    gibt es nicht. Der Betriebsaufwand 2026 beträgt nach
     Abzug der Einnahmen 10 000 Euro. Müssen Sie ein Viertel davon tragen?
     **Antwort:** Ja, 2 500 Euro, nach der Zahl der Schüler am 1. Februar (§ 21 Abs 2 Vorarlberger Schulerhaltungsgesetz). -/
 theorem frage_betriebsanteil_hauptwohnsitz : betriebsanteil 1000000 muster = some ⟨100000000, 400⟩ := by decide

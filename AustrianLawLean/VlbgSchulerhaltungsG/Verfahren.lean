@@ -8,7 +8,8 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: § 22 (`LVB40036090`, seit 1. Jänner 2019, LGBl. Nr. 44/2013 und 45/2018). Gesetz: RIS, Landesrecht Vorarlberg,
 Schulerhaltungsgesetz, Gesetzesnummer `20000206`. Die Beiträge selbst: `VlbgSchulerhaltungsG/Beitraege.lean`. § 22 regelt das
-Verfahren nur, wenn keine rechtsgültige Vereinbarung besteht (§ 20 Abs 7); jede Funktion nimmt die Vereinbarung als Eingabe.
+Verfahren nur, wenn keine rechtsgültige Vereinbarung besteht (§ 20 Abs 7); `anspruchVerfallen` und `faellig` nehmen die
+Vereinbarung als Eingabe, die Funktionen zu den einzelnen Fristen setzen voraus, dass keine besteht.
 
 ## Geltungsbeginn
 
@@ -16,8 +17,8 @@ Verfahren nur, wenn keine rechtsgültige Vereinbarung besteht (§ 20 Abs 7); jed
   ab dem Kalenderjahr 2013, für frühere Jahre `offen`.
 * Abs 3 und 4 haben sich mit 1. Jänner 2019 geändert (bis dahin entschied der Schulerhalter mit Bescheid); gerechnet wird für
   Zustellungen ab 1. Jänner 2019, für frühere `offen`.
-* Frühjahr 2020: Die Einwendungsfrist ist beim Schulerhalter, nicht bei einer Behörde, zu wahren. Ob die COVID-19-Gesetze sie
-  verlängert haben, ist nicht geprüft; eine verspätete Einwendung, deren Frist die Zeit vom 22. März bis 30. April 2020
+* Frühjahr 2020: Die Einwendungen sind beim Schulerhalter zu erheben. Ob die COVID-19-Gesetze diese Frist verlängert haben,
+  ist nicht geprüft; eine verspätete Einwendung, deren Frist die Zeit vom 22. März bis 30. April 2020
   berührt, ist `offen`. Die Wartezeit bis zur Fälligkeit (Abs 4) ist keine Verfahrensfrist. Die Bekanntgabefrist für 2019
   endete vor dem 22. März 2020.
 
@@ -27,10 +28,12 @@ Verfahren nur, wenn keine rechtsgültige Vereinbarung besteht (§ 20 Abs 7); jed
 * **Freier Tag am Fristende (offene Lesart):** Das Gesetz regelt nicht, ob ein Ende auf einem Samstag, Sonntag oder Feiertag
   verschoben wird (Bekanntgabe, Einwendungen, Antrag). Beide Enden werden gerechnet (rechnerisch und nach Art 5 EuFrÜb);
   dazwischen ist das Ergebnis `offen`.
+* **AVG (offen):** § 33 nimmt die Aufgaben des Schulerhalters nach § 22 vom eigenen Wirkungsbereich der Gemeinde aus; ob für
+  die Fristen das AVG gilt (Verschiebung, Postlauf), ist nicht geklärt. Jeder `tag` ist der Tag des Zugangs.
 * **Ein Monat (Lesart):** Die Einwendungsfrist endet am gleich bezeichneten Tag des Folgemonats (§ 902 Abs 2 ABGB).
 * **Monat für die Einigung (Lesart):** Er beginnt mit den Einwendungen.
-* **Sechs Wochen (Lesart):** 42 Tage ab dem maßgebenden Tag; fällig ab dem Tag danach. Gegenlesart: Ein Ende auf einem freien
-  Tag verschiebt auch die Fälligkeit.
+* **Sechs Wochen:** 42 Tage ab dem maßgebenden Tag; fällig ab dem Tag danach. Endet die Zeit auf einem freien Tag, ist offen,
+  ob sich auch die Fälligkeit verschiebt.
 * **Zahlungsaufforderung:** Nicht schriftlich ist keine Bekanntgabe nach Abs 1. Fehlt ein Pflichtinhalt, ordnet das Gesetz keine
   Rechtsfolge an: `offen`.
 
@@ -77,7 +80,7 @@ structure Aufforderung where
   inhalt : Wertung
   deriving DecidableEq, Repr
 
-/-- @key p22/abs1 — Ist die Bekanntgabe durch diese Aufforderung für das Kalenderjahr `jahr` rechtzeitig erfolgt? „Binnen zwei
+/-- @key p22/abs1 — Vorausgesetzt: keine maßgebende Vereinbarung. Ist die Bekanntgabe durch diese Aufforderung für das Kalenderjahr `jahr` rechtzeitig erfolgt? „Binnen zwei
     Monaten nach Ablauf jeden Kalenderjahres“, „mittels schriftlicher Zahlungsaufforderung“. Vor Ablauf des Jahres sagt der Text
     nichts (`offen`); ein fehlender Pflichtinhalt ist `offen`. -/
 def bekanntgabeRechtzeitig (jahr : Nat) (a : Aufforderung) : Wertung :=
@@ -94,7 +97,8 @@ def anspruchVerfallen (v : Vereinbarung) (jahr : Nat) (a : Aufforderung) : Wertu
   | .ja => Wertung.nicht (bekanntgabeRechtzeitig jahr a)
   | _ => .offen
 
-/-- @key p22/abs3 — Sind Einwendungen am Tag `tag` rechtzeitig? „binnen einem Monat nach Zustellung“. -/
+/-- @key p22/abs3 — Sind Einwendungen am Tag `tag` rechtzeitig? „binnen einem Monat nach Zustellung“. Vorausgesetzt sind eine
+    schriftliche Zahlungsaufforderung und keine maßgebende Vereinbarung. -/
 def einwendungenRechtzeitig (zustellung tag : Datum) : Wertung :=
   if zustellung.jahr < 2019 || Datum.lt tag zustellung then .offen
   else match (endeOffen (Datum.plusMonate zustellung 1)).rechtzeitig (Datum.toTag tag) with
@@ -127,7 +131,7 @@ inductive Einwendungen where
 
 /-- Sind am Tag `tag` sechs Wochen (42 Tage) seit `ab` abgelaufen? -/
 def sechsWochenUm (ab tag : Datum) : Wertung :=
-  Wertung.ofBool (decide (Datum.toTag ab + 42 < Datum.toTag tag))
+  Wertung.nicht ((endeOffen (Datum.plusTage ab 42)).rechtzeitig (Datum.toTag tag))
 
 /-- Die Fälligkeit, wenn rechtzeitig Einwendungen am `am` erhoben wurden (Abs 4 Satz 2). Eine Einigung oder Entscheidung vor den
     Einwendungen ist unmöglich (`offen`). -/
@@ -139,7 +143,7 @@ def faelligNachEinwendungen (am : Datum) (ausgang : Ausgang) (tag : Datum) : Wer
 
 /-- @key p22/abs4 — Ist der Beitrag am Tag `tag` fällig? Satz 1: sechs Wochen nach der Zustellung; Satz 2: bei rechtzeitigen
     Einwendungen sechs Wochen ab schriftlicher Einigung oder Rechtskraft. Ist offen, ob die Einwendungen rechtzeitig waren, zählt
-    nur, was beide Fälle gleich ergeben. Ohne rechtzeitige Bekanntgabe wird nichts fällig. Ist eine Vereinbarung maßgebend (oder
+    nur, was beide Fälle gleich ergeben. Vorausgesetzt ist, dass eine Einigung oder Entscheidung einen Beitrag offen lässt. Ohne rechtzeitige Bekanntgabe wird nichts fällig. Ist eine Vereinbarung maßgebend (oder
     das offen), sagt § 22 zur Fälligkeit nichts (`offen`). -/
 def faellig (v : Vereinbarung) (jahr : Nat) (a : Aufforderung) (e : Einwendungen) (tag : Datum) : Wertung :=
   if a.zustellung.jahr < 2019 then .offen
@@ -213,9 +217,10 @@ example : antragMoeglich ⟨2027, 2, 15⟩ ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = .
 example : antragMoeglich ⟨2027, 2, 15⟩ ⟨2027, 3, 16⟩ ⟨2027, 5, 1⟩ = .nein := by decide +kernel
 example : antragMoeglich ⟨2018, 2, 1⟩ ⟨2018, 3, 1⟩ ⟨2018, 5, 1⟩ = .offen := by decide +kernel
 
-/-- Sechs Wochen ab 15. Februar 2027 enden am 29. März (Ostermontag); fällig ab 30. März. -/
+/-- Sechs Wochen ab 15. Februar 2027 enden am 29. März (Ostermontag); am 30. März offen, ab 31. März fällig. -/
 example : faellig .keine 2026 musterAufforderung .keine ⟨2027, 3, 29⟩ = .nein := by decide +kernel
-example : faellig .keine 2026 musterAufforderung .keine ⟨2027, 3, 30⟩ = .ja := by decide +kernel
+example : faellig .keine 2026 musterAufforderung .keine ⟨2027, 3, 30⟩ = .offen := by decide +kernel
+example : faellig .keine 2026 musterAufforderung .keine ⟨2027, 3, 31⟩ = .ja := by decide +kernel
 example : faellig .keine 2026 musterAufforderung (.erhoben ⟨2027, 3, 1⟩ .anhaengig) ⟨2027, 6, 1⟩ = .nein := by decide +kernel
 /-- Einigung am 1. April 2027: fällig sechs Wochen später, ab 14. Mai. -/
 example : faellig .keine 2026 musterAufforderung (.erhoben ⟨2027, 3, 1⟩ (.einigung ⟨2027, 4, 1⟩)) ⟨2027, 5, 13⟩ = .nein := by decide +kernel
