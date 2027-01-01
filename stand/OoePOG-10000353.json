@@ -32,6 +32,129 @@
       "dateien": [
         "AustrianLawLean/OOePflichtschulorgG/Tagesbetreuung.lean"
       ]
+    },
+    {
+      "kurz": "Oö. POG 1992",
+      "gesetzesnummer": "10000353",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LOO40019167",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OOePflichtschulorgG/Sprengelfremd.lean"
+      ],
+      "notiz": "Sprengelfremder Schulbesuch.",
+      "hash": "sha256:2d11a9111f991c69a167fc000e409bd2530b96d89f19a00f2b20fb78848f09ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "Oö. POG 1992",
+      "gesetzesnummer": "10000353",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LOO40020801",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OOePflichtschulorgG/Erhaltungsbeitraege.lean"
+      ],
+      "notiz": "Laufende Schulerhaltungsbeiträge.",
+      "hash": "sha256:df851a6e7b9ce1955e3fd53501ff36eec1c8637b121042342cab8ed79e978e22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "Oö. POG 1992",
+      "gesetzesnummer": "10000353",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LOO40019174",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OOePflichtschulorgG/Erhaltungsbeitraege.lean"
+      ],
+      "notiz": "Beiträge für Berufsschulen.",
+      "hash": "sha256:583bdff7511f4e94ffd210b6dddb221d1ca7458802c37a98b886cc968da5a05b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "Oö. POG 1992",
+      "gesetzesnummer": "10000353",
+      "art": "§",
+      "nummer": "3b",
+      "dokumentnummer": "LOO40026886",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OOePflichtschulorgG/Organisation.lean"
+      ],
+      "notiz": "Deutschförderklassen und -kurse.",
+      "hash": "sha256:e49643364339a93f61901e7a8139c0ee3a0fb32886a49bbe76e754b99c8a6647",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "Oö. POG 1992",
+      "gesetzesnummer": "10000353",
+      "art": "§",
+      "nummer": "3c",
+      "dokumentnummer": "LOO40019118",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OOePflichtschulorgG/Organisation.lean"
+      ],
+      "notiz": "Deutschförderkurse an Berufsschulen.",
+      "hash": "sha256:2d6e6e962eb7f59b792101f1be2a1bb2b18662ba943768f6395b14ad2bc0732c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "Oö. POG 1992",
+      "gesetzesnummer": "10000353",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LOO40019160",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OOePflichtschulorgG/Organisation.lean"
+      ],
+      "notiz": "Organisationsformen der Berufsschulen.",
+      "hash": "sha256:e813d650c536ea4d32d03c907c0fe4f9930855c8ac4d6c04605068400d132d95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "Oö. POG 1992",
+      "gesetzesnummer": "10000353",
+      "art": "§",
+      "nummer": "27b",
+      "dokumentnummer": "LOO40019176",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OOePflichtschulorgG/Organisation.lean"
+      ],
+      "notiz": "Pflichtschulcluster.",
+      "hash": "sha256:ee77da95de97d224a304231bf7243521d9c4bc22cec215b035618194281347f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Oö. POG 1992 §47",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OOePflichtschulorgG/Sprengelfremd.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. POG 1992 §51",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OOePflichtschulorgG/Erhaltungsbeitraege.lean"
+      ]
     }
   ]
 }
