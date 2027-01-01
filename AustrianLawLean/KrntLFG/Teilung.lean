@@ -38,7 +38,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 2. Jänner 2027 (RIS-Norm „ForstG Krnt 1979“, Vwgh 14 Treffer, Lvwg 2 Treffer; Vfgh und Justiz keine). Gelesen:
+Abgefragt am 1. Jänner 2027 (RIS-Norm „ForstG Krnt 1979“, Vwgh 14 Treffer, Lvwg 2 Treffer; Vfgh und Justiz keine). Gelesen:
 
 * VwGH 19. 1. 1982, 81/07/0142 (`ECLI:AT:VWGH:1982:1981070142.X01`), Rechtssatz zu § 1 (frühere Fassung „LFG“): »Das Waldteilungsverbot nach
   § 1 LFG gilt auch für Grundstücke, die bereits vor der Teilung eine geringere Fläche als 1 ha aufweisen. § 15 Abs 1 FG 1975 und
@@ -58,8 +58,9 @@ Abgefragt am 2. Jänner 2027 (RIS-Norm „ForstG Krnt 1979“, Vwgh 14 Treffer, 
 
 ## Annahmen
 
-* Die Waldfläche (`waldM2`) ist die bestockte Fläche, die das Grundbuch oder ein Gutachten als Wald ausweist (VwGH 81/07/0142 X03:
-  bei der Prüfung des „geringeren Ausmaßes“ kommt es nur auf die bestockte Fläche an). Die Waldeigenschaft ist Eingabe.
+* Die Waldfläche (`waldM2`) und ob Wald betroffen ist (`waldBetroffen`) sind Eingaben; die Waldeigenschaft stellt die Behörde fest.
+  VwGH 81/07/0142 X03 betrifft die Waldeigenschaft nach § 1 Abs 4 lit b ForstG (bestockte Fläche) und ist hier nur ein Hinweis,
+  nicht die Grundlage des Mindestausmaßes.
 * Die durchschnittliche Breite (`breiteM`) ist in ganzen Metern angegeben und wird mit 40 m verglichen.
 * „das Interesse an den Erfordernissen des Gemeinwohles … erheblich überwiegt“ (§ 2 Abs 1) ist eine Wertung (`abwaegung`), keine Zahl.
 
@@ -119,10 +120,12 @@ def kombinieren (rs : List Teilungsergebnis) : Teilungsergebnis :=
   else if rs.contains .offen then .offen
   else .nichtVerboten
 
-/-- Die Teilung (§ 1 Abs 1). Vor dem 29. November 2024 `none` (frühere Fassung nicht gelesen). Die Teilung ist nur verboten,
-    wenn Wald betroffen ist: das ist das Ergebnis des Teilstücks mit Wald (Lesart 1). @key p1/abs1 -/
-def teilung (stichtag : Datum) (teile : List Teilstueck) : Option Teilungsergebnis :=
+/-- Die Teilung (§ 1 Abs 1). Vor dem 29. November 2024 `none` (frühere Fassung nicht gelesen). `waldBetroffen` ist die Tatsache,
+    dass durch die Teilung Grundflächen mit Wald betroffen sind (§ 1 Abs 1 Satz 1, Eingabe). Ohne das ist die Teilung nicht verboten.
+    Sonst das Ergebnis der Teilstücke (Lesart 1). @key p1/abs1 -/
+def teilung (stichtag : Datum) (waldBetroffen : Bool) (teile : List Teilstueck) : Option Teilungsergebnis :=
   if Datum.lt stichtag ⟨2024, 11, 29⟩ then none
+  else if !waldBetroffen then some .nichtVerboten
   else some (kombinieren (teile.map beurteilung))
 
 /-- § 2 Abs 2: die Ziffern (a bis e), deren Erfüllung die Voraussetzung „insbesondere gegeben“ ist. @key p2/abs2 -/
@@ -149,12 +152,12 @@ def ziffernErfuellt (l : Ausnahmelage) : Bool :=
 def voraussetzungInteresse (l : Ausnahmelage) (abwaegung : Wertung) : Wertung :=
   if ziffernErfuellt l then .ja else abwaegung
 
-/-- Ausnahme vom Verbot (§ 2 Abs 1): die Voraussetzung des Interesses und die „besonders begründeten Fälle“ (`besonders`,
-    Eingabe) zugleich. `nein` in einem Teil macht es `nein`, `offen` bleibt offen. @key p2/abs1
+/-- Ausnahme vom Verbot (§ 2 Abs 1): auf Antrag des Grundstückseigentümers (`antrag`, Eingabe), die Voraussetzung des Interesses und
+    die „besonders begründeten Fälle“ (`besonders`, Eingabe) zugleich. `nein` in einem Teil macht es `nein`, `offen` bleibt offen. @key p2/abs1
     @nicht-modelliert p2/abs3: Plan im Sinne des Liegenschaftsteilungsgesetzes als Antragsbeilage; Verfahrensvorschrift.
     @nicht-modelliert p2/abs5: Dreijahresfrist für die grundbücherliche Durchführung und Erlöschen der Genehmigung; eigenes Paket mit Fristende. -/
-def ausnahmeBewilligbar (l : Ausnahmelage) (abwaegung besonders : Wertung) : Wertung :=
-  Wertung.und (voraussetzungInteresse l abwaegung) besonders
+def ausnahmeBewilligbar (l : Ausnahmelage) (antrag abwaegung besonders : Wertung) : Wertung :=
+  Wertung.und antrag (Wertung.und (voraussetzungInteresse l abwaegung) besonders)
 
 /-- § 2 Abs 4: Teilungen nach § 15 Liegenschaftsteilungsgesetz sind vom Verbot ausgenommen (Eingabe `ausgenommen`). Ist es
     `ja`, gilt nicht verboten; `offen` lässt ein Verbot offen. @key p2/abs4 -/
@@ -166,35 +169,36 @@ def ausnahmeLiegTeilG (ausgenommen : Wertung) (t : Teilungsergebnis) : Teilungse
 
 /-- Grenze des Mindestausmaßes: 9 999 m2 (bei 40 m Breite) sind verboten, 10 000 m2 nicht (beidseitig, § 1 Abs 2). -/
 theorem grenze_1_ha :
-    teilung ⟨2027, 1, 2⟩ [⟨9999, 40⟩] = some .verboten ∧ teilung ⟨2027, 1, 2⟩ [⟨10000, 40⟩] = some .nichtVerboten := by
+    teilung ⟨2027, 1, 2⟩ true [⟨9999, 40⟩] = some .verboten ∧ teilung ⟨2027, 1, 2⟩ true [⟨10000, 40⟩] = some .nichtVerboten := by
   decide
 
 /-- Grenze der Breite: bei 39 m ist das Mindestausmaß nicht gesagt (`offen`), bei 40 m gilt der Hektar (§ 1 Abs 2). -/
 theorem grenze_40_m :
-    teilung ⟨2027, 1, 2⟩ [⟨9999, 39⟩] = some .offen ∧ teilung ⟨2027, 1, 2⟩ [⟨9999, 40⟩] = some .verboten := by
+    teilung ⟨2027, 1, 2⟩ true [⟨9999, 39⟩] = some .offen ∧ teilung ⟨2027, 1, 2⟩ true [⟨9999, 40⟩] = some .verboten := by
   decide
 
 /-- Ohne Wald ist die Teilung nicht verboten (§ 1 Abs 1: „Grundflächen mit der Benützungsart Wald betroffen“). -/
 theorem kein_wald_nicht_verboten :
-    teilung ⟨2027, 1, 2⟩ [⟨0, 10⟩, ⟨0, 60⟩] = some .nichtVerboten := by
+    teilung ⟨2027, 1, 2⟩ true [⟨0, 10⟩, ⟨0, 60⟩] = some .nichtVerboten ∧
+    teilung ⟨2027, 1, 2⟩ false [⟨5000, 45⟩, ⟨0, 0⟩] = some .nichtVerboten := by
   decide
 
 /-- Vor dem Geltungsbeginn (29. November 2024) ist nichts gesagt. -/
 theorem teilung_geltungsbeginn :
-    teilung ⟨2024, 11, 28⟩ [⟨9999, 40⟩] = none ∧ teilung ⟨2024, 11, 29⟩ [⟨9999, 40⟩] = some .verboten := by
+    teilung ⟨2024, 11, 28⟩ true [⟨9999, 40⟩] = none ∧ teilung ⟨2024, 11, 29⟩ true [⟨9999, 40⟩] = some .verboten := by
   decide
 
 /-- Eine Ausnahme braucht die besonderen Fälle: ohne sie ist sie `nein`, auch bei erfüllter Ziffer (§ 2 Abs 1). -/
 theorem ausnahme_nur_mit_besonders :
-    ausnahmeBewilligbar ⟨true, false, false, false, false, false⟩ .offen .nein = .nein ∧
-    ausnahmeBewilligbar ⟨true, false, false, false, false, false⟩ .offen .ja = .ja := by
+    ausnahmeBewilligbar ⟨true, false, false, false, false, false⟩ .ja .offen .nein = .nein ∧
+    ausnahmeBewilligbar ⟨true, false, false, false, false, false⟩ .ja .offen .ja = .ja := by
   decide
 
 /-- Beispiel: Ohne erfüllte Ziffer bleibt die Abwägung offen (die Liste ist nicht abschließend). -/
-example : ausnahmeBewilligbar ⟨false, false, false, false, false, false⟩ .offen .ja = .offen := by decide
+example : ausnahmeBewilligbar ⟨false, false, false, false, false, false⟩ .ja .offen .ja = .offen := by decide
 
 /-- Beispiel: Eine Abwägung „nein“ ohne Ziffer verhindert die Ausnahme. -/
-example : ausnahmeBewilligbar ⟨false, false, false, false, false, false⟩ .nein .ja = .nein := by decide
+example : ausnahmeBewilligbar ⟨false, false, false, false, false, false⟩ .ja .nein .ja = .nein := by decide
 
 /-- Beispiel: Nach § 2 Abs 4 (LiegTeilG) gilt nicht verboten, auch wenn die Teilung sonst verboten wäre. -/
 example : ausnahmeLiegTeilG .ja .verboten = .nichtVerboten := by decide

@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # NÖ Wald- und Weideservituten-Landesgesetz 1980: Elementarholzbezug, Meldung und Erlöschen (§§ 37 und 38)
@@ -40,9 +41,11 @@ Suche nach dem Gesetzestitel „Wald- und Weideservituten-Landesgesetz“ in Vwg
 
 ## Lesarten
 
-1. § 37 Abs 1 nennt keine Rechtsfolge einer verspäteten Meldung. Das Modell sagt deshalb nur „rechtzeitig“ (`ja`) oder „offen“,
-   nie „nein“. Die Folgen stehen in § 38: dort erlischt der Anspruch nur in den beiden genannten Fällen.
-2. Die Meldefrist läuft gegenüber dem Verpflichteten, einer Privatperson, und nicht gegenüber einer Behörde oder einem Gericht.
+1. § 37 Abs 1 nennt keine Rechtsfolge einer verspäteten Meldung. Das Modell sagt nur, ob die Meldung rechtzeitig war (`ja`,
+   `nein`); eine Folge der Verspätung rechnet es nicht. Die Folgen des Anspruchs stehen in § 38: dort erlischt er nur in den
+   beiden genannten Fällen.
+2. Ob das Fristende auf einen freien Tag rückt, ist offen (§ 33 Abs 2 AVG oder Art 5 EuFrÜb); die Fristende-Regel gibt dann `offen`
+   zwischen dem rechnerischen und dem verschobenen Tag. Die Meldefrist läuft gegenüber dem Verpflichteten, einer Privatperson, und nicht gegenüber einer Behörde oder einem Gericht.
    Die Unterbrechungen der COVID-19-Gesetze vom 22. März bis 30. April 2020 (COVID-19-VwBG, 1. COVID-19-JuBG) betreffen nach unserer
    Lesart nur Fristen vor Behörden und Gerichten. Diese Gesetze sind nicht im Volltext gelesen: ob sie hier greifen, ist offen.
    Das Modell rechnet ohne Unterbrechung; für einen Schaden, dessen Frist in diese Zeit fällt, gilt das Ergebnis nur mit dieser Lesart.
@@ -92,13 +95,13 @@ def fristbeginn (s : Schaden) : Datum :=
 def meldefristEnde (s : Schaden) : Datum :=
   Datum.plusTage (fristbeginn s) 28
 
-/-- Ist die Meldung rechtzeitig? Meldung bis zum rechnerischen Ende: `ja`. Danach `offen`, weil der Text für eine verspätete
-    Meldung keine Rechtsfolge nennt (§ 37) und ein Rückrücken auf einen Werktag nicht geregelt ist. @key p37/abs1
+/-- Ist die Meldung rechtzeitig? Bis zum rechnerischen Ende `ja`; danach `nein`, soweit ein Rückrücken des Fristendes auf einen
+    Werktag nicht in Betracht kommt, sonst `offen` (Fristende-Regel `rechtzeitigAvgOderArt5`: § 33 Abs 2 AVG oder Art 5 EuFrÜb,
+    siehe Lesart 2). Eine verspätete Meldung nennt der Text ohne Rechtsfolge (§ 37), das Ergebnis sagt nur, ob sie rechtzeitig war. @key p37/abs1
     @nicht-modelliert p37/abs2-13: Erhebung der Agrarbehörde, Holzgebühr, Anweisung des Holzes, feuerfester Aufbau; Werte aus der Regulierungsurkunde. -/
 def meldungRechtzeitig (stichtag : Datum) (s : Schaden) (meldung : Datum) : Wertung :=
   if vorGeltung stichtag then .offen
-  else if Datum.le meldung (meldefristEnde s) then .ja
-  else .offen
+  else Fristende.rechtzeitigAvgOderArt5 (meldefristEnde s) meldung
 
 /-- Erlöschen des Anspruchs (§ 38 Abs 1): `nein`, wenn das Objekt vor der Anzeige wiederhergestellt war (Z 1) oder der Anspruch
     nicht bis zum Ende des folgenden Kalenderjahres erhoben wurde (Z 2); `ja` bis zu diesem Tag. Fällt das Kalenderjahresende auf
@@ -112,22 +115,23 @@ def anspruchNochMoeglich (stichtag : Datum) (s : Schaden) (erhobenAm : Datum) : 
   else if decide (Datum.wochentag jahresende ≥ 5) && Datum.le erhobenAm (Datum.plusTage jahresende 2) then .offen
   else .nein
 
-/-- Heimgut betroffen: Beginn am Ereignis, der 28. Tag danach (29. Jänner 2027) ist noch `ja`, der 30. Jänner `offen`. -/
+/-- Heimgut betroffen: Beginn am Ereignis, der 28. Tag danach (29. Jänner 2027, ein Freitag) ist noch `ja`; am 30. Jänner (Samstag)
+    ist die Frist abgelaufen, ohne Verschiebung: `nein`. -/
 theorem meldung_heimgut_vier_wochen :
     meldungRechtzeitig ⟨2027, 1, 2⟩ ⟨true, ⟨2027, 1, 1⟩, ⟨2027, 1, 20⟩, false⟩ ⟨2027, 1, 29⟩ = .ja ∧
-    meldungRechtzeitig ⟨2027, 1, 2⟩ ⟨true, ⟨2027, 1, 1⟩, ⟨2027, 1, 20⟩, false⟩ ⟨2027, 1, 30⟩ = .offen := by
+    meldungRechtzeitig ⟨2027, 1, 2⟩ ⟨true, ⟨2027, 1, 1⟩, ⟨2027, 1, 20⟩, false⟩ ⟨2027, 1, 30⟩ = .nein := by
   decide
 
 /-- Andere Bauten: Beginn erst mit der Kenntnis (20. Jänner 2027), Ende 17. Februar 2027. Das Ereignis (1. Jänner) zählt nicht. -/
 theorem meldung_andere_bauten :
     meldungRechtzeitig ⟨2027, 1, 2⟩ ⟨false, ⟨2027, 1, 1⟩, ⟨2027, 1, 20⟩, false⟩ ⟨2027, 2, 17⟩ = .ja ∧
-    meldungRechtzeitig ⟨2027, 1, 2⟩ ⟨false, ⟨2027, 1, 1⟩, ⟨2027, 1, 20⟩, false⟩ ⟨2027, 2, 18⟩ = .offen := by
+    meldungRechtzeitig ⟨2027, 1, 2⟩ ⟨false, ⟨2027, 1, 1⟩, ⟨2027, 1, 20⟩, false⟩ ⟨2027, 2, 18⟩ = .nein := by
   decide
 
 /-- Schaltjahr: Heimgut, Ereignis am 1. Februar 2028; das Ende ist der 29. Februar 2028. -/
 theorem meldung_schaltjahr :
     meldungRechtzeitig ⟨2028, 1, 2⟩ ⟨true, ⟨2028, 2, 1⟩, ⟨2028, 2, 1⟩, false⟩ ⟨2028, 2, 29⟩ = .ja ∧
-    meldungRechtzeitig ⟨2028, 1, 2⟩ ⟨true, ⟨2028, 2, 1⟩, ⟨2028, 2, 1⟩, false⟩ ⟨2028, 3, 1⟩ = .offen := by
+    meldungRechtzeitig ⟨2028, 1, 2⟩ ⟨true, ⟨2028, 2, 1⟩, ⟨2028, 2, 1⟩, false⟩ ⟨2028, 3, 1⟩ = .nein := by
   decide
 
 /-- Kalenderjahresende: Ereignis 2026, Ende 31. Dezember 2027 (ein Freitag): bis dahin `ja`, am 1. Jänner 2028 `nein`. -/
@@ -147,13 +151,6 @@ theorem anspruch_wochenende :
 theorem wiederhergestellt_erlischt :
     anspruchNochMoeglich ⟨2027, 1, 2⟩ ⟨true, ⟨2026, 6, 1⟩, ⟨2026, 6, 1⟩, true⟩ ⟨2026, 7, 1⟩ = .nein := by
   decide
-
-/-- Eine verspätete Meldung ist nie `nein`: der Text nennt keine Folge (§ 37), und die Werktagsregel ist nicht entschieden. -/
-theorem meldung_nie_nein (stichtag : Datum) (s : Schaden) (m : Datum) :
-    meldungRechtzeitig stichtag s m ≠ .nein := by
-  unfold meldungRechtzeitig vorGeltung
-  repeat' split
-  all_goals simp
 
 /-- Beispiel: Vor dem Geltungsbeginn ist nichts gesagt. -/
 example : meldungRechtzeitig ⟨2014, 12, 31⟩ ⟨true, ⟨2014, 12, 1⟩, ⟨2014, 12, 1⟩, false⟩ ⟨2014, 12, 2⟩ = .offen := by decide

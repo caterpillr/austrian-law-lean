@@ -64,7 +64,9 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 structure Tat where
   /-- Z 1: Entscheidungen oder Anordnungen in Regulierungsurkunden zuwidergehandelt. -/
   zuwiderhandlung : Wertung
-  /-- Z 2: Sicht-, Merk- oder Grenzzeichen beschädigt, zerstört, versetzt, entfernt oder unkenntlich gemacht. -/
+  /-- Z 2: Sicht-, Merk- oder Grenzzeichen oder sonstige Gegenstände, die bei den nach diesem Gesetz durchzuführenden technischen
+      Arbeiten verwendet werden, beschädigt, zerstört, versetzt, entfernt oder unkenntlich gemacht (Eingabe: ob das Zeichen dabei
+      verwendet wurde, ist eine Tatsache; ein privat gesetzter Grenzstein ohne solche Arbeiten fällt nicht darunter). -/
   beschaedigung : Wertung
   /-- Z 3: Verpflichtung zur Erhaltung der eingeforsteten Objekte und Zäune (§ 4 Abs 1) nicht erfüllt. -/
   erhaltung : Wertung
