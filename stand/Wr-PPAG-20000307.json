@@ -1,0 +1,94 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000307",
+  "indizes": [
+    "60 Gesundheits- und Sozialrecht (S)",
+    "60/40 Krankenbehandlung"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr-PPAG",
+      "gesetzesnummer": "20000307",
+      "art": "Art. 1 §",
+      "nummer": "1",
+      "dokumentnummer": "LWI40005585",
+      "hash": "sha256:ea73027b8cd8c53d3c0308aa158a47485737bf5d2f719085c54bcc5eaa99b596",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WrPPAG/Anwaltschaft.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr-PPAG",
+      "gesetzesnummer": "20000307",
+      "art": "Art. 1 §",
+      "nummer": "2",
+      "dokumentnummer": "LWI40005586",
+      "hash": "sha256:962b8c417054f74afc19fb866b282ffbfb13b1b9b93bba8eb5f8a6c02fd70934",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WrPPAG/Anwaltschaft.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr-PPAG",
+      "gesetzesnummer": "20000307",
+      "art": "Art. 1 §",
+      "nummer": "4",
+      "dokumentnummer": "LWI40005588",
+      "hash": "sha256:806907b5a619bde51eada21046e5b1a17643a83d9990aa013b0ba7219dee273c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WrPPAG/Anwaltschaft.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr-PPAG",
+      "gesetzesnummer": "20000307",
+      "art": "Art. 1 §",
+      "nummer": "6",
+      "dokumentnummer": "LWI40005590",
+      "hash": "sha256:dbf9cb913cb3cbd311da1697c23129fe9158f99f6833a04983dfc77126f2252d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WrPPAG/Anwaltschaft.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr-PPAG",
+      "gesetzesnummer": "20000307",
+      "art": "Art. 1 §",
+      "nummer": "9",
+      "dokumentnummer": "LWI40005593",
+      "hash": "sha256:991a57da33faf77c5959798bf970531f3c3128243abac35b4b10ea2af8e00bad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WrPPAG/Anwaltschaft.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr-PPAG",
+      "gesetzesnummer": "20000307",
+      "art": "Art. 1 §",
+      "nummer": "8",
+      "dokumentnummer": "LWI40005592",
+      "hash": "sha256:808205f9b003fffa68663ce3dbcdce5eecaa9b7a747bc56b6def50be55b650c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WrPPAG/Anwaltschaft.lean"
+      ],
+      "land": "Wien"
+    }
+  ]
+}

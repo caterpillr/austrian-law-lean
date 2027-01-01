@@ -58,7 +58,7 @@ ob österreichische Rechtsvorschriften zu den Fächern gehören, die sich wesent
 
 Stellen ohne Modell:
 
-@nicht-modelliert 20000917/p6/abs3: Anerkennung des vom Herkunftsstaat bescheinigten Niveaus und der Gleichwertigkeit: Beweisregel; das Niveau ist die Eingabe `nachweis`.
+@nicht-modelliert 20000917/p6@LOO40017910/abs3: Anerkennung des vom Herkunftsstaat bescheinigten Niveaus und der Gleichwertigkeit: Beweisregel; das Niveau ist die Eingabe `nachweis`.
 @nicht-modelliert 20000917/p10@LOO40017914/abs1, 20000917/p10@LOO40017914/abs2: Vorzulegende Unterlagen und Befugnis der Behörde, Informationen zu verlangen: noch nicht modelliert.
 @nicht-modelliert 20000917/p10@LOO40017914/abs3, 20000917/p10@LOO40017914/abs4, 20000917/p10@LOO40017914/abs5: Welche Bescheinigungen und Erklärungen hinreichen, samt der Zweimonatsfrist des Abs 4 ohne genannten Beginn: noch nicht modelliert.
 @nicht-modelliert 20000917/p10@LOO40017914/abs7, 20000917/p10@LOO40017914/abs8: Bestätigung der Echtheit bei Zweifeln und Übersetzungen: Verfahrensschritte ohne Zahl oder Frist.

@@ -82,15 +82,15 @@ Paragraphen. Entscheidungen unter anderer Bezeichnung können fehlen.
 
 ## Nicht modelliert
 
-* **§ 1 bis § 12 (Begriffe, Dienstbehörden, Mitwirkung, Disziplinarbehörden, Disziplinaranwalt, Religionslehrer):** Zuständigkeiten und Besetzung;
-  Fristen und Bestellungsregeln darin (etwa § 3 Abs 3, § 6 Abs 3, § 10 Abs 3) sind nicht gerechnet und nicht geprüft.
+* **§ 1 bis § 12 (Begriffe, Dienstbehörden, Mitwirkung, Disziplinarbehörden, Disziplinaranwalt, Religionslehrer):** Zuständigkeiten und Besetzung.
+  Stellvertreter, Berichtsstelle und die Vorschlagsfristen (§ 3, § 5, § 6 Abs 3, § 10 Abs 3) stehen in `TirLDHG.Stellvertretung`.
 * **§ 13 Abs 2 bis 4 (Dienststand, Laienrichter):** nur die beiden Tatsachen als Eingaben (`dienststandWertung`, `laienrichterWertung`), keine weiteren Regeln.
 * **§ 14 (Verlängerung nach Ablauf der Funktionsdauer):** nur `funktionsdauerEndeLesart`; das Ende des Amtes hängt an der Neubestellung, die
   das Modell nicht kennt.
 * **§ 15 Abs 4 (Ersatzbestellung bei vorzeitigem Ende):** Die Ersatzbestellung ist nicht gerechnet. **§ 15 Abs 3 (Abberufung aus wichtigem Grund):** Abberufung nach Abs 3 ist eine Wertung der
   Pflichtverletzung und bleibt offen.
 * **§ 16 (Weisungsfreiheit, Aufsicht), § 17 Abs 1, 2, 6 (Einberufung, Videokonferenz, Kanzlei):** Verfahrensregeln ohne Rechtsfolge im Modell.
-* **§§ 20 bis 33 (Gleichbehandlung, Sicherheit und Gesundheitsschutz, Naturalwohnungen):** eigene Regelungsbereiche.
+* **§§ 20 bis 33:** eigene Module (`TirLDHG.Gleichbehandlung`, `TirLDHG.Sicherheit`, `TirLDHG.Naturalwohnungen`); §§ 24 bis 26 in `TirLDHG.Rechtsstellung`.
 -/
 
 -- Modultabelle: §§ 13, 14, 15, 17 Lehrer-Diensthoheitsgesetz 2014 (Tirol) | `beschlussfaehig_nie_ja`

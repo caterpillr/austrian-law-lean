@@ -1,0 +1,2 @@
+## Schaden und Verjährung
+| Schadenersatz von Ärztin oder Arzt: die Patientenanwaltschaft oder eine ärztliche Schlichtungsstelle schriftlich um Vermittlung ersuchen (hemmt die Verjährung) | 18 Monate | Einlangen Ihres Ansuchens | nicht sicher, früher handeln | Die Hemmung endet spätestens dann, und die Verjährung läuft weiter; ein mündliches Ersuchen hemmt nicht | [§ 58a ÄrzteG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40190744/NOR40190744.html) · [Modell](AustrianLawLean/AerzteG/Verjaehrungshemmung.lean) |
