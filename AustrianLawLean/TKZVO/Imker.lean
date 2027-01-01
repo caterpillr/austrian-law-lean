@@ -1,7 +1,7 @@
 import AustrianLawLean.Grundlagen.Bienenfrist
 
 /-!
-# Tierkennzeichnungs- und Registrierungsverordnung 2009: Meldungen der Imker und Kennzeichnung der Bienenstände (§ 4 Abs 3 bis 4, § 36a)
+# Tierkennzeichnungs- und Registrierungsverordnung 2009: Meldungen der Imker und Kennzeichnung der Bienenstände (§ 4 Abs 3 bis 5, § 36a)
 
 Fassung: RIS, Bundesrecht, Fassung vom 31. Dezember 2026 (Gesetzesnummer `20006454`, BGBl. II Nr. 291/2009): § 4 (`NOR40172539`),
 § 36a (`NOR40172540`).
@@ -19,6 +19,8 @@ Zitate (wörtlich, Fassung vom 31. Dezember 2026):
   jeweiligen Jahres bis zum darauf folgenden 30. Juni desselben Jahres zu melden; …“
 * **§ 4 Abs 4 Satz 1:** „Verantwortliche für Tierhaltungen oder Imker gemäß Abs. 3 haben die Aufgabe der Haltung einer gemäß
   Abs. 3 anzeigepflichtigen Tierart der zuständigen Bezirksverwaltungsbehörde bis längstens 1. April des Folgejahres anzuzeigen.“
+* **§ 4 Abs 5 Satz 1:** „Meldepflichtige gemäß Abs. 1 und 3 haben Änderungen in den Bewirtschaftungsverhältnissen innerhalb von
+  14 Kalendertagen“ (direkt beim Betreiber des VIS oder, soweit Landwirte, mit dem INVEKOS-Formular bei der Landwirtschaftskammer).
 * **§ 36a:** „Bienenstände sind auf Kosten des Imkers an gut sichtbarer Stelle mit der VIS-Registrierungsnummer des Imkers
   dauerhaft zu kennzeichnen.“
 
@@ -34,7 +36,7 @@ nach dem Ereignis; ob das Ende auf einem freien Tag rückt, sagt die Verordnung 
 
 ## Geltungsbeginn
 
-§ 4 Abs 3 und 3a gelten in der heutigen Form seit 1. April 2016 (§ 39 Abs 3), die Völkerzahl ab 1. Jänner 2017. § 36a gilt seit
+§ 4 Abs 3 und 3a gelten in der heutigen Form seit 1. April 2016 (§ 39 Abs 3; Abs 5 rechnet das Modell ab demselben Tag), die Völkerzahl ab 1. Jänner 2017. § 36a gilt seit
 9. Juli 2015. Für frühere Tage sagen die Funktionen nichts (`none`).
 
 ## Rechtsprechung
@@ -52,7 +54,8 @@ und die Strafen (Tiergesundheitsgesetz).
 @nicht-modelliert p4/abs3a/satz1: Einleitung der Imkerpflichten, ohne eigene Rechtsfolge
 @nicht-modelliert p4/abs3a/z1: Wahl des Meldewegs über die Ortsgruppe und Nachweis ihrer Bereitschaft; ohne Frist, Änderung ‚ohne Verzug‘
 @nicht-modelliert p4/abs4/satz2-3: Meldeweg bei Imkern und Erfüllung durch Meldungen nach § 5; keine eigene Frist
-@nicht-modelliert p4/abs5: Änderungen der Bewirtschaftungsverhältnisse (14 Tage) für Landwirte; nicht Gegenstand dieses Moduls
+@nicht-modelliert p4/abs5/satz2: Weiterleitung durch die Landwirtschaftskammern, Behördenpflicht
+@nicht-modelliert p4/abs5/satz3: nur Geflügel und Kaninchen, nicht Imker
 @nicht-modelliert p4/abs6: Erfüllung durch andere Anzeigen für Geflügel und Tierschutzmeldungen
 @nicht-modelliert p4/abs7: Eintragung durch die Bezirksverwaltungsbehörde, Behördenpflicht
 @nicht-modelliert p4/abs8: Eintragung durch die Ortsgruppen, keine Pflicht des einzelnen Imkers
@@ -60,7 +63,7 @@ und die Strafen (Tiergesundheitsgesetz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4 Abs 3 bis 4 und 36a Tierkennzeichnungs- und Registrierungsverordnung 2009, Meldungen der Imker ins VIS und Kennzeichnung der Bienenstände | `imker_beispiel_fristen`, `imker_beispiel_voelkerzahl`, `imker_beispiel_kennzeichnung`
+-- Modultabelle: §§ 4 Abs 3 bis 5 und 36a Tierkennzeichnungs- und Registrierungsverordnung 2009, Meldungen der Imker ins VIS und Kennzeichnung der Bienenstände | `imker_beispiel_fristen`, `imker_beispiel_bewirtschaftung`, `imker_beispiel_voelkerzahl`, `imker_beispiel_kennzeichnung`
 
 set_option autoImplicit false
 
@@ -119,6 +122,19 @@ def voelkerzahlRechtzeitig (s : Stichtag) (jahr : Nat) (meldung : Datum) : Optio
 @key p4/abs4/satz1 -/
 def aufgabeRechtzeitig (aufgabe anzeige : Datum) : Option Wertung :=
   if le beginn2016 aufgabe && le aufgabe anzeige then bisW ⟨aufgabe.jahr + 1, 4, 1⟩ anzeige else none
+
+/-- § 4 Abs 5 Satz 1: Ist eine Änderung in den Bewirtschaftungsverhältnissen binnen 14 Kalendertagen gemeldet? Imker sind
+Meldepflichtige nach Abs 3.
+
+@key p4/abs5/satz1 -/
+def bewirtschaftungRechtzeitig (aenderung meldung : Datum) : Option Wertung :=
+  if le beginn2016 aenderung && le aenderung meldung then bisW (plusTage aenderung 14) meldung else none
+
+theorem imker_beispiel_bewirtschaftung :
+    bewirtschaftungRechtzeitig ⟨2027, 6, 7⟩ ⟨2027, 6, 21⟩ = some .ja ∧
+    bewirtschaftungRechtzeitig ⟨2027, 6, 7⟩ ⟨2027, 6, 22⟩ = some .nein ∧
+    bewirtschaftungRechtzeitig ⟨2016, 3, 31⟩ ⟨2016, 4, 1⟩ = none ∧
+    bewirtschaftungRechtzeitig ⟨2027, 6, 7⟩ ⟨2027, 6, 6⟩ = none := by decide +kernel
 
 /-- § 36a: Ist der Bienenstand gekennzeichnet? Erforderlich sind die VIS-Registrierungsnummer des Imkers, an gut sichtbarer Stelle
 und dauerhaft. `none` vor dem 9. Juli 2015.

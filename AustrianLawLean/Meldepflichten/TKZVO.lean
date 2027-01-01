@@ -1,13 +1,13 @@
 import AustrianLawLean.TKZVO.Imker
 
 /-!
-# Meldungen der Imker (§ 4 Abs 3 bis 4 Tierkennzeichnungs- und Registrierungsverordnung 2009)
+# Meldungen der Imker (§ 4 Abs 3 bis 5 Tierkennzeichnungs- und Registrierungsverordnung 2009)
 
-Zeilen der Seite „Meldepflichten“ zur Bienenhaltung: Aufnahme, Standorte im VIS, Zahl der Völker und Aufgabe.
+Zeilen der Seite „Meldepflichten“ zur Bienenhaltung: Aufnahme, Standorte im VIS, Zahl der Völker, Aufgabe und Wechsel der Bewirtschaftung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Meldepflichten: Meldungen der Imker (§ 4 Abs 3 bis 4 Tierkennzeichnungs- und Registrierungsverordnung 2009) | `tkzvo_aufnahme`, `tkzvo_standorte`, `tkzvo_voelkerzahl`, `tkzvo_aufgabe`
+-- Modultabelle: Übersichtsseite Meldepflichten: Meldungen der Imker (§ 4 Abs 3 bis 5 Tierkennzeichnungs- und Registrierungsverordnung 2009) | `tkzvo_aufnahme`, `tkzvo_standorte`, `tkzvo_voelkerzahl`, `tkzvo_aufgabe`, `tkzvo_bewirtschaftung`
 
 set_option autoImplicit false
 
@@ -32,5 +32,10 @@ theorem tkzvo_voelkerzahl :
 theorem tkzvo_aufgabe :
     AustrianLawLean.TKZVO.Imker.aufgabeRechtzeitig ⟨2027, 5, 3⟩ ⟨2028, 4, 1⟩ = some .ja ∧
     AustrianLawLean.TKZVO.Imker.aufgabeRechtzeitig ⟨2027, 5, 3⟩ ⟨2028, 4, 4⟩ = some .nein := by decide +kernel
+
+/-- § 4 Abs 5: 14 Tage für Änderungen der Bewirtschaftungsverhältnisse. -/
+theorem tkzvo_bewirtschaftung :
+    AustrianLawLean.TKZVO.Imker.bewirtschaftungRechtzeitig ⟨2027, 6, 7⟩ ⟨2027, 6, 21⟩ = some .ja ∧
+    AustrianLawLean.TKZVO.Imker.bewirtschaftungRechtzeitig ⟨2027, 6, 7⟩ ⟨2027, 6, 22⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.Meldepflichten.TKZVO

@@ -1,0 +1,2 @@
+## Arbeit
+| Sie haben sich in Salzburg um eine Stelle im Landesdienst oder eine Lehre beim Land beworben und wurden nicht genommen oder nicht in den Vorschlag aufgenommen: Auskunft über das Ergebnis des Auswahlverfahrens und Ihre Beurteilung verlangen. | 6 Wochen | Zustellung der Verständigung | nicht sicher, früher handeln | Das Recht auf Auskunft ist nur binnen dieser Zeit gegeben | [§§ 7, 13 Salzburger Objektivierungsgesetz 2017](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029717/LSB40029717.html) · [Modell](AustrianLawLean/SbgObjG/Auswahlrecht.lean) |

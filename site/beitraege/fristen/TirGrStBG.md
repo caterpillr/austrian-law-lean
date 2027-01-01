@@ -1,0 +1,2 @@
+## Wohnen
+| Tirol: Grundsteuerbefreiung für neu geschaffenen Wohnraum oder gewerbliche Bauten beantragen (Steuerschuldner; ob die Voraussetzungen vorliegen, prüft die Behörde) | 3 Monate | Zustellung der letzten Entscheidung über Einheitswert und Messbetrag | nicht sicher, früher handeln | Die Folge eines späteren Antrags regelt das Gesetz nicht | [§ 4 Tir GrStBefrG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40035350/LTI40035350.html) · [Modell](AustrianLawLean/TirGrStBG/Befreiung.lean) |

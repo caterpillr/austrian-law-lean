@@ -30,18 +30,12 @@ RIS-Suche nach dem Gesetzestitel am 1. Jänner 2027: nicht gelesen; keine Rechts
 
 * Ein Ende an einem Samstag, Sonntag oder Feiertag (ob sich das Fristende verschiebt): das Gesetz nennt keine Regel; verlangt wird nur, dass
   die Frist nicht vor dem Ablauf der zwei Wochen endet.
-* Die übrigen Absätze des § 3 (wann intern oder öffentlich auszuschreiben ist, Anforderungsprofil, Ausnahmen) und die weiteren Paragraphen
-  des Gesetzes: Folgepaket. Die Verordnung zum Gesetz steht in `SbgObjV.Auswahl`.
+* Die übrigen Absätze des § 3 und die weiteren Paragraphen stehen in `SbgObjG.Auswahlrecht`. Die Verordnung zum Gesetz steht in
+  `SbgObjV.Auswahl`.
 
 ## Stellen
 
-@nicht-modelliert 20001096/p3@LSB40032313/abs1-2: Pflicht zur Ausschreibung und Ausnahmen davon; Folgepaket.
-@nicht-modelliert 20001096/p3@LSB40032313/abs3: öffentliche Ausschreibung für die Führungskräfte der Z 1 bis 6; Folgepaket.
-@nicht-modelliert 20001096/p3@LSB40032313/abs4: interne Ausschreibung der sonstigen Führungskräfte; Folgepaket.
-@nicht-modelliert 20001096/p3@LSB40032313/abs5-6: Ausschreibungstext und Anforderungsprofil; ohne Frist.
-@nicht-modelliert 20001096/p3@LSB40032313/abs5a: intern vor öffentlich; die gleiche Regel steht in der Verordnung (`SbgObjV.Auswahl.externAusschreibenZulaessig`).
-@nicht-modelliert 20001096/p3@LSB40032313/abs5b: zweite Ausschreibung bei weniger als drei geeigneten Bewerbungen; Folgepaket.
-@nicht-modelliert 20001096/p3@LSB40032313/abs8: Fälle ohne Ausschreibung; Folgepaket.
+Die übrigen Absätze des § 3 sind in `SbgObjG.Auswahlrecht` erfasst.
 -/
 
 -- Modultabelle: § 3 Abs 7 Salzburger Objektivierungsgesetz 2017 (Bewerbungsfrist zwei Wochen) | `sbgobjg_bewerbungsfrist_beispiel`

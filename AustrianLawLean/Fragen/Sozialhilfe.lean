@@ -172,13 +172,15 @@ theorem frage_wien_mietbeihilfe_offen :
 open WWBG.Wohnbeihilfe in
 /-- **Frage:** Ich lebe allein in einer 50 Quadratmeter großen Wiener Mietwohnung (Hauptmietzins samt
     Betriebskosten und Steuer 650 Euro) und habe 2027 1 500 Euro netto im Monat. Bekomme ich Wohnbeihilfe?
-    **Antwort:** Ja. Mit dem Richtwert von 6,67 Euro gerechnet sind es 194,41 Euro monatlich: anrechenbar sind höchstens 60 Quadratmeter mal 8,67 Euro
-    (Richtwert 6,67 Euro plus zwei Euro, Stand der Annahme) gleich 520,20 Euro, zumutbar sind 325,79 Euro
-    (§§ 6, 7 WWBG). Der Richtwert 6,67 Euro galt bis 31. März 2026; seit 1. April 2026 ist er 6,74 Euro (Verlautbarung
-    der Statistik Austria); mit dem höheren Wert ist nicht neu gerechnet. -/
+    **Antwort:** Ja. Mit dem Richtwert von 6,67 Euro gerechnet sind es 194,41 Euro im Monat. Ob stattdessen der seit 1. April
+    2026 verlautbarte Wert von 6,74 Euro gilt, ist offen, weil das Wiener Gesetz auf das Richtwertgesetz in der Fassung vom
+    1. Jänner 2025 verweist. Mit 6,74 Euro wären es rund 199 bis 200 Euro (§§ 6, 7 und 17 Wiener Wohnbeihilfegesetz). -/
 theorem frage_wohnbeihilfe_allein :
     (WMG.Mindeststandards.mindeststandardAm ⟨2027, 1, 1⟩ .alleinstehend).map (fun ms =>
-      wohnbeihilfe {} {} { aufwand := 65000, flaeche := 50 } ms 667 200 150000 false) = some (.beihilfe 19441) := by
+      (wohnbeihilfe {} {} { aufwand := 65000, flaeche := 50 } ms 667 200 150000 false,
+       wohnbeihilfe {} {} { aufwand := 65000, flaeche := 50 } ms 674 200 150000 false,
+       wohnbeihilfe {} {} { aufwand := 65000, flaeche := 50 } ms 674 202 150000 false)) =
+      some (.beihilfe 19441, .beihilfe 19861, .beihilfe 19981) := by
   decide +kernel
 
 open WWBG.Wohnbeihilfe in

@@ -522,6 +522,7 @@ import AustrianLawLean.Alltagsfristen.KSchG
 import AustrianLawLean.Alltagsfristen.KtnChG
 import AustrianLawLean.Alltagsfristen.KtnDRG
 import AustrianLawLean.Alltagsfristen.KtnFLG
+import AustrianLawLean.Alltagsfristen.KtnGrStBG
 import AustrianLawLean.Alltagsfristen.KtnJG
 import AustrianLawLean.Alltagsfristen.KtnKHG
 import AustrianLawLean.Alltagsfristen.KtnOG
@@ -565,6 +566,7 @@ import AustrianLawLean.Alltagsfristen.SbgJagdrAbgG
 import AustrianLawLean.Alltagsfristen.SbgLTWO
 import AustrianLawLean.Alltagsfristen.SbgLVBG
 import AustrianLawLean.Alltagsfristen.SbgMBG
+import AustrianLawLean.Alltagsfristen.SbgObjG
 import AustrianLawLean.Alltagsfristen.SbgSchOAG
 import AustrianLawLean.Alltagsfristen.SbgSUVSB
 import AustrianLawLean.Alltagsfristen.SbgTirArchivG
@@ -595,6 +597,7 @@ import AustrianLawLean.Alltagsfristen.TirAbgG
 import AustrianLawLean.Alltagsfristen.TirEUBAG
 import AustrianLawLean.Alltagsfristen.TirFeldSchG
 import AustrianLawLean.Alltagsfristen.TirGemKUFG
+import AustrianLawLean.Alltagsfristen.TirGrStBG
 import AustrianLawLean.Alltagsfristen.TirKKMG
 import AustrianLawLean.Alltagsfristen.TirLDHG
 import AustrianLawLean.Alltagsfristen.TirolRGV
@@ -5249,6 +5252,7 @@ import AustrianLawLean.KtnGHG.Abschluss
 import AustrianLawLean.KtnGHG.Investition
 import AustrianLawLean.KtnGHG.Kasse
 import AustrianLawLean.KtnGHG.Voranschlag
+import AustrianLawLean.KtnGrStBG.Befreiung
 import AustrianLawLean.KtnHG.Aenderungen
 import AustrianLawLean.KtnHG.Anwendungsbereich
 import AustrianLawLean.KtnHG.Aufsicht
@@ -5550,6 +5554,7 @@ import AustrianLawLean.Meldepflichten.KrntWegfreiheitG
 import AustrianLawLean.Meldepflichten.KtnBiWG
 import AustrianLawLean.Meldepflichten.KtnChG
 import AustrianLawLean.Meldepflichten.KtnDRG
+import AustrianLawLean.Meldepflichten.KtnGrStBG
 import AustrianLawLean.Meldepflichten.KtnSFG
 import AustrianLawLean.Meldepflichten.MusThG
 import AustrianLawLean.Meldepflichten.NOeBZG
@@ -5573,6 +5578,7 @@ import AustrianLawLean.Meldepflichten.SOHAG
 import AustrianLawLean.Meldepflichten.StHebAG
 import AustrianLawLean.Meldepflichten.StmkBZG
 import AustrianLawLean.Meldepflichten.TirBSFG
+import AustrianLawLean.Meldepflichten.TirGrStBG
 import AustrianLawLean.Meldepflichten.TirKJHEV
 import AustrianLawLean.Meldepflichten.TirKKMG
 import AustrianLawLean.Meldepflichten.TirolStrassenNum
@@ -6547,6 +6553,7 @@ import AustrianLawLean.SbgOBG.Bewilligung
 import AustrianLawLean.SbgOBG.Ensembleschutz
 import AustrianLawLean.SbgOBG.Strafen
 import AustrianLawLean.SbgOBG.Verfahren
+import AustrianLawLean.SbgObjG.Auswahlrecht
 import AustrianLawLean.SbgObjG.Bewerbungsfrist
 import AustrianLawLean.SbgObjV.Auswahl
 import AustrianLawLean.SbgOeffnV.Ergaenzung
@@ -7152,6 +7159,7 @@ import AustrianLawLean.StmkLBG.Strafen
 import AustrianLawLean.StmkLBG.Totenbeschau
 import AustrianLawLean.StmkLBG.Ueberfuehrung
 import AustrianLawLean.StmkLDHG.Kommissionen
+import AustrianLawLean.StmkLGlBG.Antidiskriminierung
 import AustrianLawLean.StmkLGlBG.Berichte
 import AustrianLawLean.StmkLGlBG.Entschaedigung
 import AustrianLawLean.StmkLGlBG.Foerderung
@@ -7672,6 +7680,7 @@ import AustrianLawLean.TirGO.Sitzung
 import AustrianLawLean.TirGO.Verband
 import AustrianLawLean.TirGO.Volksrechte
 import AustrianLawLean.TirGO.Vorstand
+import AustrianLawLean.TirGrStBG.Befreiung
 import AustrianLawLean.TirGrvG.Gesetz
 import AustrianLawLean.TirGSDG.Bestattung
 import AustrianLawLean.TirGVBG.Anfall

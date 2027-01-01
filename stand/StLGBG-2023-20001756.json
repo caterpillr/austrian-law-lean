@@ -287,6 +287,90 @@
       "dateien": [
         "AustrianLawLean/StmkLGlBG/Berichte.lean"
       ]
+    },
+    {
+      "kurz": "StLGBG 2023",
+      "gesetzesnummer": "20001756",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LST40036346",
+      "hash": "sha256:3ee3934835c4debbf4c5216acf8305340cb5fff18e63f114252cf87f325ba041",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkLGlBG/Antidiskriminierung.lean"
+      ]
+    },
+    {
+      "kurz": "StLGBG 2023",
+      "gesetzesnummer": "20001756",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LST40030742",
+      "hash": "sha256:2ac994f07cec5dfdeeb9573cf9ea488205a1b1c44fc609783fb22bd99ce35753",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkLGlBG/Antidiskriminierung.lean"
+      ]
+    },
+    {
+      "kurz": "StLGBG 2023",
+      "gesetzesnummer": "20001756",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LST40030743",
+      "hash": "sha256:b5ca93feab9215b58f16a1f26cdc5cafd45820b5bd60e629ebbdfa072658f80c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkLGlBG/Antidiskriminierung.lean"
+      ]
+    },
+    {
+      "kurz": "StLGBG 2023",
+      "gesetzesnummer": "20001756",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LST40030744",
+      "hash": "sha256:71395a5500c8757cf02b7dbdd3b281e75f1ff7f238acf77062e1e7d597eac958",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkLGlBG/Antidiskriminierung.lean"
+      ]
+    },
+    {
+      "kurz": "StLGBG 2023",
+      "gesetzesnummer": "20001756",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LST40036347",
+      "hash": "sha256:cc92c02fab0df1b86ed17ece7d9fa83584d0cd265685653dd6326f09119eb8af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkLGlBG/Antidiskriminierung.lean"
+      ]
+    },
+    {
+      "kurz": "StLGBG 2023",
+      "gesetzesnummer": "20001756",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LST40030746",
+      "hash": "sha256:c59d42564642da1f7ceac43c2f6cb4c61c291171da2600b1267450f2a580e415",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkLGlBG/Antidiskriminierung.lean"
+      ]
     }
   ]
 }
