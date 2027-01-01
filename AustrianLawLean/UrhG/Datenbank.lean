@@ -111,7 +111,9 @@ def wesentlicherTeilFrei (z : Zweck) (veroeffentlicht einzelnElektronischZugaeng
 
 /-- § 76d Abs 4 mit der Übergangsregel: letztes Jahr des Schutzes: 15 Jahre nach Abschluss der Herstellung oder, wenn vorher veröffentlicht, nach der Veröffentlichung. Bei Herstellung 1983 bis 1997 zählt die Frist ab 1. Jänner
     1998. `none`: vor 1983 hergestellt (kein Schutz) oder Veröffentlichung vor der Herstellung.
-    * @key 10001848/p76d/abs4/satz1 -/
+    * @key 10001848/p76d/abs4/satz1
+    * @key 10001848/art4@NOR12160367/abs2/satz1
+    * @key 10001848/art4@NOR12160367/abs2/satz2 -/
 def datenbankEnde (herstellung : Nat) (veroeffentlicht : Option Nat) : Option Nat :=
   if herstellung < 1983 || (match veroeffentlicht with | some v => decide (v < herstellung) | none => false) then none
   else if herstellung ≤ 1997 then some (endeAbSchaffung 15 1997 (veroeffentlicht.filter (1997 < ·)))
@@ -119,7 +121,8 @@ def datenbankEnde (herstellung : Nat) (veroeffentlicht : Option Nat) : Option Na
 
 /-- § 76e: Ist die Klausel, unwesentliche Teile nicht zu nutzen, insoweit unwirksam? Vertrag ab 1. Jänner 1998, geschützte und veröffentlichte Datenbank, rechtmäßiger Benutzer, und die Handlung stört weder noch beeinträchtigt sie
     unzumutbar. `nein` heißt nur: § 76e macht sie nicht unwirksam.
-    * @key 10001848/p76e/t1 -/
+    * @key 10001848/p76e/t1
+    * @key 10001848/art4@NOR12160367/abs3 -/
 def klauselUnwirksam (vertragstag : Datum) (geschuetzt rechtmaessigerNutzer veroeffentlicht unwesentlicheTeile stoertNormaleVerwertung beeintraechtigtUnzumutbar : Wertung) : Wertung :=
   if vertragstag.lt ⟨1998, 1, 1⟩ then nein
   else und (und (und (und geschuetzt rechtmaessigerNutzer) veroeffentlicht) unwesentlicheTeile) (oder stoertNormaleVerwertung beeintraechtigtUnzumutbar).nicht

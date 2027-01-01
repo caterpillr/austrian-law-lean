@@ -187,7 +187,9 @@ theorem verwertungsrechte_beispiele :
     oder erste öffentliche Wiedergabe auf einem Schallträger. Ohne Erscheinen oder Wiedergabe binnen fünfzig Jahren: Darbietungsjahr + 50. Sonst ab dem Ereignis fünfzig, beim Schallträger siebzig Jahre;
     letzteres nur, wenn die Frist am 1. November 2013 noch lief. `none`: unmögliche Jahre.
     * @key 10001848/p68/abs3/satz1
-    * @key 10001848/p68/abs3/satz2 -/
+    * @key 10001848/p68/abs3/satz2
+    * @key 10001848/p109/abs1
+    * @key 10001848/p110/abs1 -/
 def verwertungsEnde (darbietung : Nat) (ereignis tontraeger : Option Nat) : Option Nat :=
   let vorher := fun (o : Option Nat) => match o with | some j => decide (j < darbietung) | none => false
   if vorher ereignis || vorher tontraeger then none
@@ -229,7 +231,8 @@ inductive Inhaber where
   deriving DecidableEq, Repr
 
 /-- § 69 Abs 1 Satz 1. `drehbeginnNach2005`: die Aufnahme des Films begann nach dem 31. Dezember 2005 (Übergang der Novelle BGBl I Nr 22/2006); für ältere Filme ist das Ergebnis `offen`.
-    * @key 10001848/p69/abs1/satz1 -/
+    * @key 10001848/p69/abs1/satz1
+    * @key 10001848/art4@NOR40074752/abs2 -/
 def verwertungsrechtsInhaber (drehbeginnNach2005 zumZweckGewerbsmaessigenFilms kenntnisDesZwecks : Wertung) : Inhaber :=
   match drehbeginnNach2005 with
   | .ja => match und zumZweckGewerbsmaessigenFilms kenntnisDesZwecks with

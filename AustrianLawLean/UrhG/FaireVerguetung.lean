@@ -179,7 +179,8 @@ theorem urhg_repraesentativ_beispiele :
     `nutzungstag` ist der Tag der Nutzung.
     @key 10001848/p37c/abs1/satz1
     @key 10001848/p37c/abs2
-    @nicht-modelliert p37c/abs3: § 34 VerwGesG bleibt unberührt; Recht der Verwertungsgesellschaften. -/
+    @nicht-modelliert p37c/abs3: § 34 VerwGesG bleibt unberührt; Recht der Verwertungsgesellschaften.
+    * @key 10001848/p116/abs16/satz2 -/
 def nachverguetung (nutzungstag : Datum) (rechtEingeraeumt eindeutigUnverhaeltnismaessig nachRegelMitWeitererVerguetungBestimmt computerprogramm : Wertung) : Anspruchsfolge :=
   if (Datum.mk 2022 1 1).toTag ≤ nutzungstag.toTag then
     match oder nachRegelMitWeitererVerguetungBestimmt computerprogramm with
@@ -202,7 +203,8 @@ theorem urhg_nachverguetung_beispiele :
     @key 10001848/p37d/abs1/satz2
     @key 10001848/p37d/abs2/satz1
     @key 10001848/p37d/abs2/z1
-    @key 10001848/p37d/abs2/z2 -/
+    @key 10001848/p37d/abs2/z2
+    * @key 10001848/p116/abs16/satz3 -/
 def auskunftGeschuldet (vertragstag nutzungstag auskunftstag : Datum) (entgeltlicheNutzungAlsVertragspartner nachrangigerBeitrag glaubhaftFuer37c sonstUnverhaeltnismaessig computerprogramm : Wertung) : Anspruchsfolge :=
   let inZeit : Wertung :=
     if auskunftstag.toTag < (Datum.mk 2022 6 7).toTag then nein

@@ -151,7 +151,8 @@ def aenderungZulaessig (entstelltSinnUndWesen : Wertung) : Wertung := match ents
 /-- § 57a: Ist der Verleger an den gesetzlichen Vergütungsansprüchen zu beteiligen? Wenn der Urheber dem Verleger ein Recht eingeräumt hat, außer die Parteien haben dabei die Beteiligung ausgeschlossen. Der Anspruch nur über eine gemeinsame Verwertungsgesellschaft von Urhebern und Verlegern.
     `nutzungAm`: Tag der Nutzung. § 57a gilt ab 1. Jänner 2022, auch für ältere Verträge (§ 116 Abs 13 Satz 2, Abs 16 Satz 2); davor `offen`.
     * @key 10001848/p57a/t1/satz1
-    * @key 10001848/p57a/t1/satz2 -/
+    * @key 10001848/p57a/t1/satz2
+    * @key 10001848/p116/abs13/satz2 -/
 def verlegerBeteiligung (nutzungAm : Datum) (rechtEingeraeumt beteiligungBeiEinraeumungAusgeschlossen : Wertung) (gemeinsameVerwertungsgesellschaft : Bool) : Wertung :=
   if nutzungAm.lt ⟨2022, 1, 1⟩ then offen else
   if gemeinsameVerwertungsgesellschaft then und rechtEingeraeumt beteiligungBeiEinraeumungAusgeschlossen.nicht else nein
