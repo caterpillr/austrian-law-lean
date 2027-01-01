@@ -237,14 +237,14 @@
       "gesetzesnummer": "10004876",
       "art": "§",
       "nummer": "95",
-      "dokumentnummer": "NOR40279857",
-      "hash": "sha256:b2fcb17ee28ea152134456b0f0b13156416d34efa1a26b956177953d582aacdf",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40282565",
       "dateien": [
         "AustrianLawLean/AlkStG/Steuer.lean"
       ],
-      "notiz": "Inkrafttreten und Anwendung (Abs 4: Satz ab 1.1.2027)"
+      "notiz": "Inkrafttreten und Anwendung (Abs 4: Satz ab 1.1.2027)",
+      "historisch": [
+        "NOR40279857"
+      ]
     }
   ],
   "judikatur": [

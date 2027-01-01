@@ -8378,12 +8378,12 @@
       "gesetzesnummer": "10008147",
       "art": "§",
       "nummer": "31d",
-      "dokumentnummer": "NOR40272331",
-      "hash": "sha256:d02f46d84aad1448f23bd20e46dec580961725a3e7df8886b06f652141ba0ac3",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-29",
+      "dokumentnummer": "NOR40283163",
       "dateien": [
         "AustrianLawLean/ASVG/Ecard31a.lean"
+      ],
+      "historisch": [
+        "NOR40272331"
       ]
     },
     {

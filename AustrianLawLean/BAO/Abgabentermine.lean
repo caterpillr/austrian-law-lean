@@ -76,6 +76,7 @@ Für die hier geprüfte Abgrenzung ist kein direkt tragender Rechtssatz belegt. 
 @nicht-modelliert 10008220/p55/abs72/z2/satz1: § 39 Abs 2 lit b ist nicht Gegenstand.
 @nicht-modelliert 10008220/p55/abs72/z3: Inkrafttreten des Abs 68, nicht Gegenstand.
 @nicht-modelliert 10008220/p55/abs73: Inkrafttreten weiterer Bestimmungen, nicht Gegenstand.
+@nicht-modelliert 10008220/p55/abs75: Inkrafttreten der Änderungen des § 41 zum 1. Jänner 2027; dort mit dem Jahr gerechnet (`FLAG.Dienstgeberbeitrag`).
 @nicht-modelliert 10003940/p204/abs3-4: Haftung für Abzugsteuern und Zinsen sind nicht Gegenstand.
 @nicht-modelliert 10003940/p210/abs1-2: Fälligkeit nach Bescheid und nach Aufhebung eines Bescheides, nicht Gegenstand (die Lohnabgaben sind selbstberechnet).
 @nicht-modelliert 10003940/p210/abs4-6: Nachfristen nach Bescheiden und Verrechnung, nicht Gegenstand.

@@ -302,7 +302,7 @@ private def betrag (ziel : String) (x : Zeile) : Option Nat :=
     umgerechnet (Satz 3). Die Meldung betrifft nur teilnehmende Staaten (§ 19 Abs 3) und erste Meldezeiträume ab 2026 (§ 46 Abs 1).
 
     Annahme — Krypto-MPfG § 18. Fiat- und Marktwertgruppen haben getrennte Schlüssel. Leere Namen oder reine Leerzeichen werden abgewiesen. Die Identität des Kryptowerts muss vorher feststehen.
-    @key 20013064/p18/abs2/satz2, 20013064/p18/abs2/satz3, 20013064/p18/abs2/satz4, 20013064/p19/abs1, 20013064/p19/abs3, 20013064/p46/abs1 -/
+    @key 20013064/p18/abs2/satz2, 20013064/p18/abs2/satz3, 20013064/p18/abs2/satz4, 20013064/p19/abs1, 20013064/p19/abs3, 20013064/p46/abs1, 20013064/p46/abs2 -/
 def aggregat (g : Gruppe) (ziel : String) (xs : List Zeile)
     (vollstaendig teilnehmerstaat : Bool) : Aggregat :=
   match xs.head? with

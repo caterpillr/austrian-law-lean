@@ -172,15 +172,13 @@
       "gesetzesnummer": "10009895",
       "art": "§",
       "nummer": "19",
-      "dokumentnummer": "NOR40225394",
-      "hash": "sha256:12591a6ddde38a9aeefe82a6bea7569e6e6ebe857f4aa01885f3c7f30e3c1a23",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-25",
+      "dokumentnummer": "NOR40282395",
       "dateien": [
         "AustrianLawLean/FHG/Abschluss.lean"
       ],
       "historisch": [
-        "NOR40129983"
+        "NOR40129983",
+        "NOR40225394"
       ]
     },
     {
@@ -244,15 +242,13 @@
       "gesetzesnummer": "10009895",
       "art": "§",
       "nummer": "6",
-      "dokumentnummer": "NOR40225383",
-      "hash": "sha256:1ca907113844f17ed26d4d5087f8b2a0a0f4b29db47297530e2662eaff048d16",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "dokumentnummer": "NOR40282392",
       "dateien": [
         "AustrianLawLean/FHG/Grade.lean"
       ],
       "historisch": [
-        "NOR40129967"
+        "NOR40129967",
+        "NOR40225383"
       ]
     },
     {
@@ -325,15 +321,13 @@
       "gesetzesnummer": "10009895",
       "art": "§",
       "nummer": "11",
-      "dokumentnummer": "NOR40225388",
-      "hash": "sha256:4ddeb4ecf94d8c8a03c10fcbf2513c3632c1c855416aa94ea7083cfc90c109bb",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "dokumentnummer": "NOR40282393",
       "dateien": [
         "AustrianLawLean/FHG/Aufnahme.lean"
       ],
       "historisch": [
-        "NOR40129975"
+        "NOR40129975",
+        "NOR40225388"
       ]
     },
     {
@@ -357,14 +351,14 @@
       "gesetzesnummer": "10009895",
       "art": "§",
       "nummer": "27",
-      "dokumentnummer": "NOR40278449",
-      "hash": "sha256:d0f34d8847c57d71746a4d7157f4869d34db0b29508abd76f5d5d53e0586d7b0",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "dokumentnummer": "NOR40282397",
       "dateien": [
         "AustrianLawLean/FHG/Akkreditierung.lean",
         "AustrianLawLean/FHG/Hochschullehrgang.lean",
         "AustrianLawLean/FHG/Kollegium.lean"
+      ],
+      "historisch": [
+        "NOR40278449"
       ]
     }
   ]

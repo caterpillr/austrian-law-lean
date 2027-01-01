@@ -3,11 +3,11 @@ import AustrianLawLean.ErdgasAbgG.AbgabeAllaussagen
 /-!
 # Fragen: Erdgasabgabe (Satz, Rundung, Vergütung)
 
-Beispielfragen an `ErdgasAbgG.AbgabeAllaussagen`. Die Antworten gelten im Modell (siehe Dateikopf der Module); Stand: geltende Fassung
-vom 7. Dezember 2026 (der Text war am 17. Dezember 2026 unverändert). Keine Rechtsauskunft. Siehe README.
+Beispielfragen an `ErdgasAbgG.AbgabeAllaussagen`. Die Antworten gelten im Modell (siehe Dateikopf der Module); Stand: Fassung vom
+7. Dezember 2026 für Vorgänge bis 2026, Fassung vom 1. Jänner 2027 für die Sätze je MWh. Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: ErdgasAbgG: drei Fragen (Satz im Dezember 2026 und Jänner 2027, Rundung bei kleiner Menge, Vergütung von Wasserstoff zum Heizen) | `frage_satz_jaenner`, `frage_rundung_kleine_menge`, `frage_wasserstoff_heizen`
+-- Modultabelle: ErdgasAbgG: drei Fragen (Satz im Dezember 2026 und Jänner 2027 (je MWh), Rundung bei kleiner Menge, Vergütung von Wasserstoff zum Heizen) | `frage_satz_jaenner`, `frage_rundung_kleine_menge`, `frage_wasserstoff_heizen`
 
 namespace AustrianLawLean.Fragen.Erdgasabgabe
 
@@ -15,16 +15,17 @@ open Energieabgaben.Gemeinsam
 open ErdgasAbgG.Abgabe
 open ErdgasAbgG.AbgabeAllaussagen
 
-/-- **Frage:** Sinkt der Satz der Erdgasabgabe im Modell nach Dezember 2026?
-    **Antwort:** Im Modell nein: Der Satz nimmt zu keinem späteren Zeitpunkt ab, für alle Zeitpunkte ab Mai 2022 und alle Energieträger (der Allsatz `satz_monoton_zeit` steht im Typ); er hat nur vier Werte, und seit
-    1. Jänner 2025 gilt der volle Satz von 0,066 Euro je m³, unverändert im Dezember 2026 und im Jänner 2027
-    (`satz_konstant_zwischen`). Für Wasserstoff gälte 0,021 Euro, aber nur mit Kundmachung (nicht Steuergegenstand nach dem Stand vom
-    7. Dezember 2026). Annahme: Eine künftige Gesetzesänderung ist im Modell nicht abgebildet. -/
+/-- **Frage:** Bleibt der Satz der Erdgasabgabe nach Dezember 2026 bei 0,066 Euro je m³?
+    **Antwort:** Nein. Ab 1. Jänner 2027 wird je MWh abgerechnet: 5,722 Euro je MWh (Wasserstoff 5,932 Euro, § 5 Abs 2 in der Fassung
+    BGBl. I Nr. 129/2026). Bis dahin gelten 0,066 Euro je m³ (in den Jahren bis 2024 abgesenkt auf 0,01196 Euro). Ob Ihr Gas damit teurer
+    wird, hängt vom Brennwert ab (wie viele kWh in einem m³ stecken), den das Modell nicht rechnet. Innerhalb der Sätze je m³ sinkt der
+    Satz zu keinem späteren Zeitpunkt (`satz_monoton_zeit`). -/
 theorem frage_satz_jaenner :
-    satz ⟨2026, 12⟩ .erdgas = some 6600 ∧ satz ⟨2027, 1⟩ .erdgas = some 6600 ∧ satz ⟨2024, 12⟩ .erdgas = some 1196 ∧
+    satz ⟨2026, 12⟩ .erdgas = some 6600 ∧ satz ⟨2027, 1⟩ .erdgas = none ∧ satzMWh ⟨2027, 1⟩ .erdgas = some 572200 ∧
+    satz ⟨2024, 12⟩ .erdgas = some 1196 ∧
     (∀ (z1 z2 : Zeitpunkt) (t : Energietraeger), z1.index ≤ z2.index → ∀ a b : Nat,
       satz z1 t = some a → satz z2 t = some b → a ≤ b) :=
-  ⟨by decide, by decide, by decide, satz_monoton_zeit⟩
+  ⟨by decide, by decide, by decide, by decide, satz_monoton_zeit⟩
 
 /-- **Frage:** Sind bei einer Monatsmenge von nur 1 m³ Erdgas (geliefert oder verbraucht, Vorgang ab 2025) 7 Cent Abgabe zu rechnen?
     **Antwort:** Ja. Bei 0,066 Euro je m³ sind es 6,6 Cent, kaufmännisch gerundet 7 Cent; bei 2 m³ 13 Cent (13,2), bei 5 m³ genau 33 Cent.

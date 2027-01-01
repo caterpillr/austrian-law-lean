@@ -134,14 +134,14 @@
       "gesetzesnummer": "10007643",
       "art": "§",
       "nummer": "28",
-      "dokumentnummer": "NOR40270542",
-      "hash": "sha256:df5a2f55b0ec9ff5d02b71badbea06d41375c10becf9f70862397f3539f0ece2",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-22",
+      "dokumentnummer": "NOR40282592",
       "dateien": [
         "AustrianLawLean/GuetbefG/Gueltigkeitsdauer.lean"
       ],
-      "notiz": "Abs 8 (Inkrafttreten der Novelle 2025)"
+      "notiz": "Abs 8 (Inkrafttreten der Novelle 2025)",
+      "historisch": [
+        "NOR40270542"
+      ]
     }
   ]
 }

@@ -39,12 +39,12 @@
       "land": "Tirol",
       "art": "§",
       "nummer": "3",
-      "dokumentnummer": "LTI40015488",
-      "hash": "sha256:5d9c690412f815f93a8d902d097a0e449ce5fe8cd3885e620bcbd888d6d4c3a6",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-29",
+      "dokumentnummer": "LTI40056716",
       "dateien": [
         "AustrianLawLean/TirPatEG/Entschaedigung.lean"
+      ],
+      "historisch": [
+        "LTI40015488"
       ]
     },
     {
@@ -53,12 +53,12 @@
       "land": "Tirol",
       "art": "§",
       "nummer": "9",
-      "dokumentnummer": "LTI40049866",
-      "hash": "sha256:5b6e2f25299e29bd614543b66fd55d5c642d38ee139cb6d30d718dae45301689",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-29",
+      "dokumentnummer": "LTI40056719",
       "dateien": [
         "AustrianLawLean/TirPatEG/Entschaedigung.lean"
+      ],
+      "historisch": [
+        "LTI40049866"
       ]
     },
     {
@@ -67,12 +67,12 @@
       "land": "Tirol",
       "art": "§",
       "nummer": "14",
-      "dokumentnummer": "LTI40049867",
-      "hash": "sha256:c3ce9f18204b1225c3d6dac89a281cd74eb2edb30a0bab472f1cc2d5ab0eb30e",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-29",
+      "dokumentnummer": "LTI40056721",
       "dateien": [
         "AustrianLawLean/TirPatEG/Entschaedigung.lean"
+      ],
+      "historisch": [
+        "LTI40049867"
       ]
     }
   ]

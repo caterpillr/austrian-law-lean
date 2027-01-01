@@ -291,14 +291,14 @@
       "gesetzesnummer": "10007795",
       "art": "§",
       "nummer": "21",
-      "dokumentnummer": "NOR40270587",
-      "hash": "sha256:e5d556bf3c6565fe12985b78499bbaf5af52df8c13022c18c83555519bb92473",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40282639",
       "dateien": [
         "AustrianLawLean/GelverkG/Konzession.lean"
       ],
-      "notiz": "Inkrafttreten (Abs 8: 1. Jänner 2021)"
+      "notiz": "Inkrafttreten (Abs 8: 1. Jänner 2021)",
+      "historisch": [
+        "NOR40270587"
+      ]
     }
   ],
   "judikatur": [

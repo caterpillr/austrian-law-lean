@@ -136,15 +136,15 @@
       "gesetzesnummer": "10003834",
       "art": "§",
       "nummer": "12",
-      "dokumentnummer": "NOR40280865",
-      "hash": "sha256:838fd22d0a1a81099c0629c079ccc702688043316799ae08a062041c554e12a7",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40282716",
       "dateien": [
         "AustrianLawLean/BAO/SelbstberechneteAbgaben.lean",
         "AustrianLawLean/VersStG/Kraftraeder.lean"
       ],
-      "notiz": "nur Abs 3 Z 36 (Übergang: § 6 Abs 1 Z 1 lit a ab 1.1.2027 für nach dem 31.12.2026 abgeschlossene Versicherungsverhältnisse)"
+      "notiz": "nur Abs 3 Z 36 (Übergang: § 6 Abs 1 Z 1 lit a ab 1.1.2027 für nach dem 31.12.2026 abgeschlossene Versicherungsverhältnisse)",
+      "historisch": [
+        "NOR40280865"
+      ]
     }
   ],
   "judikatur": [

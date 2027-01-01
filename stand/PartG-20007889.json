@@ -151,29 +151,29 @@
       "gesetzesnummer": "20007889",
       "art": "§",
       "nummer": "12",
-      "dokumentnummer": "NOR40245752",
-      "hash": "sha256:d8ba9f1260e5cb090175d5d0817c84130b83865721450662288764ff1bc6f6dd",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40283058",
       "dateien": [
         "AustrianLawLean/PartG/Sanktionen.lean",
         "AustrianLawLean/PartG/Wahlwerbung.lean"
       ],
-      "notiz": "Geldbußen, Staffel bei Überschreitung der Wahlwerbungsgrenze, Kürzung der Förderung (Abs 5)"
+      "notiz": "Geldbußen, Staffel bei Überschreitung der Wahlwerbungsgrenze, Kürzung der Förderung (Abs 5)",
+      "historisch": [
+        "NOR40245752"
+      ]
     },
     {
       "kurz": "PartG",
       "gesetzesnummer": "20007889",
       "art": "§",
       "nummer": "12a",
-      "dokumentnummer": "NOR40245757",
-      "hash": "sha256:7a7004380248b62ab12ef65cfe089c58b43e3369eae663d9db8a61e8289a03ed",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40283059",
       "dateien": [
         "AustrianLawLean/PartG/Sanktionen.lean"
       ],
-      "notiz": "Verwaltungsstrafen und Verfall bei Spenden (Parteien-Transparenz-Senat)"
+      "notiz": "Verwaltungsstrafen und Verfall bei Spenden (Parteien-Transparenz-Senat)",
+      "historisch": [
+        "NOR40245757"
+      ]
     },
     {
       "kurz": "PartG",

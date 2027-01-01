@@ -1409,12 +1409,12 @@
       "gesetzesnummer": "10008422",
       "art": "§",
       "nummer": "76",
-      "dokumentnummer": "NOR40120889",
-      "hash": "sha256:1b4888ba17471109a749aa937f1bfe1cdd15e37883d122b24d242d5f050003aa",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-31",
+      "dokumentnummer": "NOR40283215",
       "dateien": [
         "AustrianLawLean/GSVG/Leistungsrecht.lean"
+      ],
+      "historisch": [
+        "NOR40120889"
       ]
     },
     {

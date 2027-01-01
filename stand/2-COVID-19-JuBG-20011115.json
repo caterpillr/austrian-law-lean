@@ -38,10 +38,7 @@
       "gesetzesnummer": "20011115",
       "art": "§",
       "nummer": "17",
-      "dokumentnummer": "NOR40235191",
-      "hash": "sha256:d4643a7fad6f05dc147046b40b70d92c0eb740b1af06825042209270f6d3c864",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2020-12-31",
+      "dokumentnummer": "NOR40249083",
       "dateien": [
         "AustrianLawLean/IO/Eigenverwaltung.lean",
         "AustrianLawLean/IO/FristenFruehjahr2020.lean"
@@ -49,7 +46,8 @@
       "notiz": "Inkrafttreten und Außerkrafttreten",
       "historisch": [
         "NOR40222521",
-        "NOR40231656"
+        "NOR40231656",
+        "NOR40235191"
       ]
     }
   ]

@@ -195,14 +195,14 @@
       "gesetzesnummer": "10004877",
       "art": "§",
       "nummer": "43",
-      "dokumentnummer": "NOR40273486",
-      "hash": "sha256:7e50eb24dfbd2505f824eae1d56fc3bdfb0d047d440807bda9bea22ec5936d74",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40282556",
       "dateien": [
         "AustrianLawLean/TabStG/Steuer.lean"
       ],
-      "notiz": "Inkrafttreten und Anwendung (Abs 10)"
+      "notiz": "Inkrafttreten und Anwendung (Abs 10)",
+      "historisch": [
+        "NOR40273486"
+      ]
     }
   ],
   "judikatur": [

@@ -542,12 +542,12 @@
       "gesetzesnummer": "10003940",
       "art": "§",
       "nummer": "230",
-      "dokumentnummer": "NOR40246313",
-      "hash": "sha256:0709b4fc916239aad255c5fc4e249cd85c658f665e78c0f9bf73f7db89638e19",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40282807",
       "dateien": [
         "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ],
+      "historisch": [
+        "NOR40246313"
       ]
     },
     {

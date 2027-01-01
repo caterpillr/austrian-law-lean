@@ -23,14 +23,14 @@
       "gesetzesnummer": "20002086",
       "art": "§",
       "nummer": "2",
-      "dokumentnummer": "NOR40239296",
-      "hash": "sha256:76bbf93485af6e4ea6399ccfcfb9cb737bf721f4f41281f2488ce196a2ee814b",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40282640",
       "dateien": [
         "AustrianLawLean/AWG/Abfallbegriff.lean"
       ],
-      "notiz": "Abs 1 bis 3a: Abfallbegriff, Neuware, Nebenprodukt"
+      "notiz": "Abs 1 bis 3a: Abfallbegriff, Neuware, Nebenprodukt",
+      "historisch": [
+        "NOR40239296"
+      ]
     },
     {
       "kurz": "AWG 2002",

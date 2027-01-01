@@ -9,43 +9,43 @@
       "gesetzesnummer": "10005027",
       "art": "§",
       "nummer": "1",
-      "dokumentnummer": "NOR40241795",
-      "hash": "sha256:5b0f754a429378a5274ac479254fff33d4506fdce23cc5031832fdc3d972ebf7",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40282588",
       "dateien": [
         "AustrianLawLean/ElAbgG/Abgabe.lean"
       ],
-      "notiz": "Steuergegenstand: Lieferung, Eigenverbrauch (Z 1, 2)"
+      "notiz": "Steuergegenstand: Lieferung, Eigenverbrauch (Z 1, 2)",
+      "historisch": [
+        "NOR40241795"
+      ]
     },
     {
       "kurz": "ElAbgG",
       "gesetzesnummer": "10005027",
       "art": "§",
       "nummer": "2",
-      "dokumentnummer": "NOR40246252",
-      "hash": "sha256:df2b0a0267ca8c54a7044c4b7e75e19e3d986dfbc6033d9157e126578e98d36f",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40282589",
       "dateien": [
         "AustrianLawLean/ElAbgG/Abgabe.lean"
       ],
-      "notiz": "Steuerschuldner (Lieferer, Verbraucher)"
+      "notiz": "Steuerschuldner (Lieferer, Verbraucher)",
+      "historisch": [
+        "NOR40246252"
+      ]
     },
     {
       "kurz": "ElAbgG",
       "gesetzesnummer": "10005027",
       "art": "§",
       "nummer": "3",
-      "dokumentnummer": "NOR40163388",
-      "hash": "sha256:3bc6502b2414164714db009b3ee5cb240f1817dc9372da685ab3dd288b9200ec",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40282590",
       "dateien": [
         "AustrianLawLean/ElAbgG/Abgabe.lean",
         "AustrianLawLean/Faelle/Energierechnung.lean"
       ],
-      "notiz": "Befreiungen; Freigrenze 5000 kWh Eigenerzeugung (Z 3)"
+      "notiz": "Befreiungen; Freigrenze 5000 kWh Eigenerzeugung (Z 3)",
+      "historisch": [
+        "NOR40163388"
+      ]
     },
     {
       "kurz": "ElAbgG",

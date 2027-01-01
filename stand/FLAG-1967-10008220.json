@@ -168,10 +168,7 @@
       "gesetzesnummer": "10008220",
       "art": "§",
       "nummer": "55",
-      "dokumentnummer": "NOR40280955",
-      "hash": "sha256:c40a387514d993f756724a0b07eb892bc69ed1e8d391770947e0105a58810cdb",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40283075",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/BAO/Abgabentermine.lean",
@@ -181,7 +178,10 @@
         "AustrianLawLean/FLAG/Lehrlingsfahrten.lean",
         "AustrianLawLean/FLAG/Staatsbuergerschaft.lean"
       ],
-      "notiz": "Abs 72 Z 2 zitiert (Außerkrafttreten § 41 Abs 4 lit f mit 2028-01-01)"
+      "notiz": "Abs 72 Z 2 zitiert (Außerkrafttreten § 41 Abs 4 lit f mit 2028-01-01)",
+      "historisch": [
+        "NOR40280955"
+      ]
     },
     {
       "kurz": "FLAG 1967",

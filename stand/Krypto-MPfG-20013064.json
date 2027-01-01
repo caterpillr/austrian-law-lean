@@ -9,12 +9,12 @@
       "gesetzesnummer": "20013064",
       "art": "§",
       "nummer": "4",
-      "dokumentnummer": "NOR40273803",
-      "hash": "sha256:2eab9d4d6fa163feeea9b43fdecbf292bf66f51be94b0670d481764d07241ebe",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-20",
+      "dokumentnummer": "NOR40282539",
       "dateien": [
         "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean"
+      ],
+      "historisch": [
+        "NOR40273803"
       ]
     },
     {
@@ -61,12 +61,12 @@
       "gesetzesnummer": "20013064",
       "art": "§",
       "nummer": "18",
-      "dokumentnummer": "NOR40273817",
-      "hash": "sha256:f1fbcc62b5b3a6247aa51462b63f823b665c81fd0d8745955264ec2bba0c4300",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-20",
+      "dokumentnummer": "NOR40282544",
       "dateien": [
         "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean"
+      ],
+      "historisch": [
+        "NOR40273817"
       ]
     },
     {
@@ -113,12 +113,12 @@
       "gesetzesnummer": "20013064",
       "art": "§",
       "nummer": "46",
-      "dokumentnummer": "NOR40273845",
-      "hash": "sha256:5635f8a15ac4b0a5c44486aafba5fe3cbac748f0f0740f684ffa40eba7c126b7",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-20",
+      "dokumentnummer": "NOR40282547",
       "dateien": [
         "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean"
+      ],
+      "historisch": [
+        "NOR40273845"
       ]
     }
   ]

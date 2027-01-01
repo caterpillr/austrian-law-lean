@@ -1179,12 +1179,12 @@
       "gesetzesnummer": "10008407",
       "art": "Art. 7 §",
       "nummer": "79",
-      "dokumentnummer": "NOR40280226",
-      "hash": "sha256:145cc8e0189ea52501890ea3352e610487fc8d4add765ae8e1b0cb6641d48836",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-16",
+      "dokumentnummer": "NOR40283049",
       "dateien": [
         "AustrianLawLean/AlVG/Inkrafttreten79.lean"
+      ],
+      "historisch": [
+        "NOR40280226"
       ]
     },
     {

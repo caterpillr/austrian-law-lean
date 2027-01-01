@@ -595,10 +595,7 @@
       "gesetzesnummer": "10003898",
       "art": "§",
       "nummer": "265",
-      "dokumentnummer": "NOR40279952",
-      "hash": "sha256:c80aa9ed0bc6f3a8506c930263b427ebbf96076925135c913c7e62ca897473e6",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-23",
+      "dokumentnummer": "NOR40282568",
       "dateien": [
         "AustrianLawLean/FinStrG/Geltung.lean",
         "AustrianLawLean/FinStrG/Datentraeger.lean",
@@ -606,7 +603,10 @@
         "AustrianLawLean/FinStrG/GerichtKostenVollzug.lean",
         "AustrianLawLean/FinStrG/Uebergang.lean"
       ],
-      "notiz": "Abs 1h, 1p, 1w; Tage des Inkrafttretens"
+      "notiz": "Abs 1h, 1p, 1w; Tage des Inkrafttretens",
+      "historisch": [
+        "NOR40279952"
+      ]
     },
     {
       "kurz": "FinStrG",

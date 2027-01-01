@@ -560,16 +560,16 @@
       "gesetzesnummer": "10000138",
       "art": "Art",
       "nummer": "151",
-      "dokumentnummer": "NOR40277967",
-      "hash": "sha256:b87728cca5442f4832de39c0fa2bcf9992427e3d959418d2a13dacb7126a656b",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40283229",
       "dateien": [
         "AustrianLawLean/BKJHG/Mitteilung.lean",
         "AustrianLawLean/LAG/Arbeitszeit.lean",
         "AustrianLawLean/LAG/Ruhezeit.lean"
       ],
-      "notiz": "Art 151 Abs 63 Z 4 (BGBl. I Nr. 14/2019): Landesgesetze in Angelegenheiten des bisherigen Art 12 werden Bundesgesetze für das Land; Issue #180"
+      "notiz": "Art 151 Abs 63 Z 4 (BGBl. I Nr. 14/2019): Landesgesetze in Angelegenheiten des bisherigen Art 12 werden Bundesgesetze für das Land; Issue #180",
+      "historisch": [
+        "NOR40277967"
+      ]
     },
     {
       "kurz": "B-VG",

@@ -129,14 +129,14 @@
       "gesetzesnummer": "20001214",
       "art": "§",
       "nummer": "24",
-      "dokumentnummer": "NOR40155502",
-      "hash": "sha256:4e9c5b9d949343b5d90a85b8f9bfd1f4adaf0377b0d33be5181d24bd2e5ac61b",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40282417",
       "dateien": [
         "AustrianLawLean/HGG/Familienunterhalt.lean"
       ],
-      "notiz": "Abs 1 und 3 zitiert"
+      "notiz": "Abs 1 und 3 zitiert",
+      "historisch": [
+        "NOR40155502"
+      ]
     },
     {
       "kurz": "HGG 2001",
