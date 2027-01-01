@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Wertung
 
@@ -142,7 +143,7 @@ inductive Kindart where
   | eigen
   /-- Wahl- oder Pflegekind (Z 2). -/
   | wahlOderPflege
-  /-- Sonstiges Kind, für dessen Unterhalt der Beamte und (oder) der Ehegatte überwiegend aufkommen (Z 3). -/
+  /-- Sonstiges Kind, für dessen Unterhalt der Beamte und (oder) der Ehegatte überwiegend aufkommen (Z 3; eingetragene Partner sinngemäß, § 1a). -/
   | sonstigesMitUnterhalt
   /-- Sonstiges Kind ohne überwiegenden Unterhalt: nicht erfasst. -/
   | sonstigesOhneUnterhalt
@@ -168,6 +169,8 @@ structure Kinderantrag where
   antrag : Datum
   /-- Gewollter Wirksamkeitsbeginn. -/
   beginn : Datum
+  /-- Beantragt für ein Jahr, ein Vielfaches davon oder bis zur Vollendung des achten Lebensjahres (Abs 2 Satz 1). -/
+  dauerNachAbs2 : Bool
 
 /-- Der letzte Tag vor dem achten Geburtstag (Vollendung des achten Lebensjahres). @key p50b/abs2/satz1 @key p50b/abs2/satz2 -/
 def endeAchtesLebensjahr (geburt : Datum) : Datum := (Datum.geburtstag geburt 8).vortag
@@ -177,7 +180,8 @@ def antragRechtzeitig (antrag beginn : Datum) : Bool := (antrag.plusMonate 2).le
 
 /-- § 50b: Anspruch auf Herabsetzung zur Betreuung eines Kindes. Behindertes Kind mit erhöhter Familienbeihilfe: auch über das achte
     Lebensjahr hinaus, Abs 2 und 3 treten zurück (hier: gemeinsamer Haushalt). Unter 20 Stunden nur mit Anspruch auf
-    Kinderbetreuungsgeld (Abs 5). Ein verspäteter Antrag lässt die Folge offen.
+    Kinderbetreuungsgeld (Abs 5), dann für die beantragte Dauer. Sonst ist eine andere Dauer als nach Abs 2 nicht vorgesehen; wieweit Abs 6 beim
+    behinderten Kind auch davon abweicht, ist offen. Ein verspäteter Antrag lässt die Folge offen.
     @key p50b/abs1/satz1 @key p50b/abs1/z1 @key p50b/abs1/z2 @key p50b/abs1/z3 @key p50b/abs1/s1/satz1 @key p50b/abs3/satz1
     @key p50b/abs3/z1 @key p50b/abs3/z2 @key p50b/abs5 @key p50b/abs6/satz1 @key p50b/abs6/satz2 -/
 def kinderherabsetzung (k : Kinderantrag) (v : Verbote) : Antragsfolge :=
@@ -185,13 +189,14 @@ def kinderherabsetzung (k : Kinderantrag) (v : Verbote) : Antragsfolge :=
   else if !k.imHaushalt then .ausgeschlossen
   else if !k.behindertErhoehteBeihilfe && (!k.willSelbstBetreuen || !k.beginn.le (endeAchtesLebensjahr k.geburt)) then .ausgeschlossen
   else if !(massZulaessig k.stunden || (k.kbgAnspruch && decide (k.stunden < 20))) then .ausgeschlossen
+  else if !k.dauerNachAbs2 && !(k.kbgAnspruch && decide (k.stunden < 20)) then (if k.behindertErhoehteBeihilfe then .offen else .ausgeschlossen)
   else if !antragRechtzeitig k.antrag k.beginn then .offen
   else .anspruch
 
 /-- Muster: eigenes Kind, geboren am 10. März 2022, Beginn 1. März 2027, Antrag am 1. Jänner 2027, 20 Stunden. -/
 def kinderMuster : Kinderantrag :=
   { kind := .eigen, geburt := ⟨2022, 3, 10⟩, imHaushalt := true, willSelbstBetreuen := true, behindertErhoehteBeihilfe := false,
-    kbgAnspruch := false, stunden := 20, antrag := ⟨2027, 1, 1⟩, beginn := ⟨2027, 3, 1⟩ }
+    kbgAnspruch := false, stunden := 20, antrag := ⟨2027, 1, 1⟩, beginn := ⟨2027, 3, 1⟩, dauerNachAbs2 := true }
 
 /-- Befund: Unter 20 Stunden geht es nur während des Anspruchs auf Kinderbetreuungsgeld. -/
 theorem bdg_unter_halbe_zeit_nur_mit_kbg : kinderherabsetzung { kinderMuster with stunden := 19 } keinVerbot = .ausgeschlossen ∧
@@ -216,6 +221,10 @@ example : kinderherabsetzung kinderMuster keinVerbot = .anspruch ∧
     kinderherabsetzung { kinderMuster with beginn := ⟨2032, 3, 10⟩, behindertErhoehteBeihilfe := true, imHaushalt := false }
       keinVerbot = .ausgeschlossen ∧
     kinderherabsetzung { kinderMuster with stunden := 40 } keinVerbot = .ausgeschlossen ∧
+    kinderherabsetzung { kinderMuster with dauerNachAbs2 := false } keinVerbot = .ausgeschlossen ∧
+    kinderherabsetzung { kinderMuster with dauerNachAbs2 := false, kbgAnspruch := true } keinVerbot = .ausgeschlossen ∧
+    kinderherabsetzung { kinderMuster with dauerNachAbs2 := false, kbgAnspruch := true, stunden := 19 } keinVerbot = .anspruch ∧
+    kinderherabsetzung { kinderMuster with dauerNachAbs2 := false, behindertErhoehteBeihilfe := true } keinVerbot = .offen ∧
     kinderherabsetzung kinderMuster { keinVerbot with nichtVerwendbar := true } = .ausgeschlossen := by
   decide +kernel
 
@@ -458,10 +467,11 @@ def fruehesterBeginn (antrag : Datum) : Datum := Datum.plusMonate ⟨antrag.jahr
 def mitteilungNichtgewaehrungBis (antrag : Datum) : Datum := Datum.plusMonate ⟨antrag.jahr, antrag.monat, 1⟩ 3
 
 /-- § 50g Abs 3 Satz 2 und 3: Erklärt die Person binnen eines Monats ab Zugang der Mitteilung, gilt der Antrag als Erklärung nach §§ 15b,
-    15c oder 236d; der Ruhestand beginnt mit Ablauf des sechsten Monats, der der Abgabe des Antrags folgt.
+    15c oder 236d; der Ruhestand beginnt mit Ablauf des sechsten Monats, der der Abgabe des Antrags folgt. Das Ende der Monatsfrist wird nach
+    § 33 Abs 2 AVG verschoben (§ 1 Abs 1 DVG, wie bei `Verwendung.einwendungsfristEnde`; Lesart).
     @key p50g/abs3/satz2 @key p50g/abs3/satz3 -/
 def ruhestandDurchErklaerung (antrag zugang erklaerung : Datum) : Option Datum :=
-  if erklaerung.le (zugang.plusMonate 1) then
+  if erklaerung.le (Fristende.fristendeAvg33 (zugang.plusMonate 1)) then
     let m := Datum.plusMonate ⟨antrag.jahr, antrag.monat, 1⟩ 6
     some ⟨m.jahr, m.monat, Datum.tageImMonat m.jahr m.monat⟩
   else none
@@ -474,7 +484,10 @@ example : teilpensionsherabsetzung true 50 true .ja = .moeglich ∧ teilpensions
     teilpensionStunden 25 = 10 ∧ teilpensionStunden 50 = 20 ∧ teilpensionStunden 75 = 30 ∧
     fruehesterBeginn ⟨2027, 1, 15⟩ = ⟨2027, 8, 1⟩ ∧ mitteilungNichtgewaehrungBis ⟨2027, 1, 15⟩ = ⟨2027, 4, 1⟩ ∧
     ruhestandDurchErklaerung ⟨2027, 1, 15⟩ ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = some ⟨2027, 7, 31⟩ ∧
-    ruhestandDurchErklaerung ⟨2027, 1, 15⟩ ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = none := by
+    ruhestandDurchErklaerung ⟨2027, 1, 15⟩ ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = none ∧
+    -- Ende am Samstag, 3. April 2027, verschoben auf Montag, 5. April
+    ruhestandDurchErklaerung ⟨2027, 1, 15⟩ ⟨2027, 3, 3⟩ ⟨2027, 4, 5⟩ = some ⟨2027, 7, 31⟩ ∧
+    ruhestandDurchErklaerung ⟨2027, 1, 15⟩ ⟨2027, 3, 3⟩ ⟨2027, 4, 6⟩ = none := by
   decide +kernel
 
 /-- Muster- und Randwerte. -/

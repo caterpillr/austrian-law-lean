@@ -38,8 +38,8 @@ theorem bdg_frage_ruhezeit :
 
 open BDG.Zuteilung in
 /-- **Frage:** Darf eine österreichische Bundesbeamtin oder ein Bundesbeamter ohne Zustimmung für 100 Tage im Jahr einer anderen Dienststelle zugeteilt
-    werden? **Antwort:** Nein, außer in Ausnahmefällen. Ohne schriftliche Zustimmung sind es höchstens 90 Tage im Kalenderjahr (§ 39 Abs 3
-    BDG). Länger geht es, wenn der Dienstbetrieb sonst nicht aufrechtzuerhalten ist oder die Zuteilung einer Ausbildung dient. Für
+    werden? **Antwort:** Nein, außer in Ausnahmefällen. Ohne schriftliche Zustimmung sind es höchstens 90 Tage im Kalenderjahr (§ 39 Abs 2
+    BDG). Länger geht es nach Abs 3, wenn der Dienstbetrieb sonst nicht aufrechtzuerhalten ist oder die Zuteilung einer Ausbildung dient. Für
     Bereiche mit turnusmäßiger Versetzung gilt die Grenze nicht. -/
 theorem bdg_frage_dienstzuteilung :
     pruefeZuteilung { zuteilungMuster with neueTage := 100 } = .unzulaessig ∧

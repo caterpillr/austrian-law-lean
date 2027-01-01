@@ -549,6 +549,7 @@ SPANNUNG_ARTEN = {
     "Materialien": "Materialien und Rechtsprechung oder Wortlaut gehen auseinander",
     "Gerichte": "Gerichte entscheiden verschieden",
     "Novelle": "Rechtsprechung zu einer früheren Fassung",
+    "Wortlaut": "Der Wortlaut ist unklar oder lässt mehrere Lesarten zu",
     "Verwaltungspraxis": "Eine Richtlinie oder ein Erlass und der Wortlaut gehen auseinander",
 }
 

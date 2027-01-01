@@ -368,7 +368,8 @@ example :
 structure Abberufung where
   /-- Tag der Abberufung. -/
   abberufung : Datum
-  /-- Tag, an dem eine neue Verwendung zugewiesen wurde (`none`: bisher nicht zugewiesen). -/
+  /-- Tag, an dem eine neue Verwendung zugewiesen wurde (`none`: auch bis zum Ablauf der zwei Monate des Abs 1 keine; vorher steht das
+      Ergebnis nicht fest). -/
   zuweisung : Option Datum
   /-- Gleiche Verwendungsgruppe (Abs 3). -/
   gleicheVerwendungsgruppe : Bool

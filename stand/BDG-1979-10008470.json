@@ -8,6 +8,19 @@
       "kurz": "BDG 1979",
       "gesetzesnummer": "10008470",
       "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "NOR40154470",
+      "hash": "sha256:a9019ff8dbe401052a1d2b18923a53682043ae756b1397569e6791ad95986fe9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BDG/Zuteilung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
       "nummer": "4",
       "dokumentnummer": "NOR40185488",
       "hash": "sha256:f1da45cdc1d4f7bd8346a86d9c2275d7bd8f251618b577c30f94254b45389dda",

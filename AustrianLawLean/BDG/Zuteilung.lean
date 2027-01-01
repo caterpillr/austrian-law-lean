@@ -55,7 +55,7 @@ Zustimmung ist das Ergebnis offen, wenn ein Fall des § 39 Abs 3 vorliegt, sonst
   (`Datum.plusMonate`), danach der nächste Monatserste (auch wenn der Ablauf selbst auf einen Monatsersten fällt).
 * Die Dauer der Dienstzuteilung wird in Tagen je Kalenderjahr gezählt; „insgesamt“ schließt frühere Zuteilungen desselben Jahres ein.
 * „Dienstliche Gründe“, „auf andere Weise nicht aufrechterhalten“ und die Interessen sind Feststellungen des Aufrufers.
-* Eingetragene Partnerschaft nennt § 42 Abs 2 nicht; das Ergebnis ist offen.
+* Eingetragene Partnerinnen und Partner nennt § 42 Abs 2 nicht; § 1a BDG wendet ihn auf sie sinngemäß an, also wie bei Verheirateten.
 
 ## Nicht modelliert
 
@@ -359,10 +359,13 @@ structure Zuteilung where
   ausbildung : Bool
 
 /-- § 39 Abs 2 und 3, § 39b Abs 3 BDG: Zulässigkeit einer Dienstzuteilung. Abs 5 wendet Abs 2 bis 4 auch auf eine Verwendung in einer
-    Außenstelle außerhalb des Dienstortes an; dort ist dieselbe Prüfung zu stellen.
+    Außenstelle außerhalb des Dienstortes an; dort ist dieselbe Prüfung zu stellen. In Dienstbereichen nach § 41 gilt § 39 Abs 2 bis 4 nicht;
+    § 39b Abs 3 nimmt § 41 aber nicht aus, deshalb ist dort über 90 Tagen mit Entsendungstagen und ohne Zustimmung offen.
     @key p39/abs2/satz1 @key p39/abs2/satz2 @key p39/abs3/satz1 @key p39/abs3/z1 @key p39/abs3/z2 @key p39b/abs3 @key p39/abs5 -/
 def pruefeZuteilung (z : Zuteilung) : Zulaessigkeit :=
-  if z.dienstbereichNachParagraph41 then .zulaessig
+  if z.dienstbereichNachParagraph41 then
+    (if z.schriftlicheZustimmung || z.entsendungstage39b = 0 || z.bisherigeZuteilungstage + z.entsendungstage39b + z.neueTage ≤ 90 then .zulaessig
+      else .offen)
   else if !z.dienstlicheGruende then .unzulaessig
   else if z.schriftlicheZustimmung || z.bisherigeZuteilungstage + z.entsendungstage39b + z.neueTage ≤ 90 then .zulaessig
   else if z.dienstbetriebSonstNicht || z.ausbildung then
@@ -392,7 +395,12 @@ example : istDienstzuteilung true true true = true ∧ istDienstzuteilung false 
     pruefeZuteilung { zuteilungMuster with neueTage := 20, entsendungstage39b := 71 } = .unzulaessig ∧
     pruefeZuteilung { zuteilungMuster with neueTage := 20, entsendungstage39b := 71, ausbildung := true } = .offen ∧
     pruefeZuteilung { zuteilungMuster with dienstlicheGruende := false } = .unzulaessig ∧
-    pruefeZuteilung { zuteilungMuster with dienstlicheGruende := false, dienstbereichNachParagraph41 := true } = .zulaessig := by
+    pruefeZuteilung { zuteilungMuster with dienstlicheGruende := false, dienstbereichNachParagraph41 := true } = .zulaessig ∧
+    pruefeZuteilung { zuteilungMuster with neueTage := 200, dienstbereichNachParagraph41 := true } = .zulaessig ∧
+    pruefeZuteilung { zuteilungMuster with neueTage := 20, entsendungstage39b := 71, dienstbereichNachParagraph41 := true } = .offen ∧
+    pruefeZuteilung { zuteilungMuster with neueTage := 20, entsendungstage39b := 50, bisherigeZuteilungstage := 21, dienstbereichNachParagraph41 := true } = .offen ∧
+    pruefeZuteilung { zuteilungMuster with neueTage := 20, entsendungstage39b := 70, dienstbereichNachParagraph41 := true } = .zulaessig ∧
+    pruefeZuteilung { zuteilungMuster with neueTage := 20, entsendungstage39b := 71, dienstbereichNachParagraph41 := true, schriftlicheZustimmung := true } = .zulaessig := by
   decide
 
 /-! ## Entsendungen (§§ 39a, 39b BDG)
@@ -519,7 +527,7 @@ inductive Verhaeltnis where
   | geradeLinie
   /-- Verwandt oder verschwägert in der Seitenlinie; `grad` zählt die Grade (Geschwister 2, Onkel und Neffe 3, Cousins 4). -/
   | seitenlinie (grad : Nat)
-  /-- Eingetragene Partnerschaft: im Wortlaut nicht genannt. -/
+  /-- Eingetragene Partnerschaft: § 42 Abs 2 gilt nach § 1a sinngemäß. -/
   | eingetragenePartner
   /-- Sonstiges Verhältnis. -/
   | sonstiges
@@ -537,14 +545,13 @@ inductive Naehe where
 
 /-- § 42 Abs 2 bis 3: Verwendung in Naheverhältnissen, auch im Verhältnis zu Vertragsbediensteten, Lehrlingen und
     Verwaltungspraktikanten. Die Ausnahme genehmigt die Zentralstelle.
-    @key p42/abs2/satz1 @key p42/abs2/z1 @key p42/abs2/z2 @key p42/abs2/s1 @key p42/abs3 -/
+    @key p42/abs2/satz1 @key p42/abs2/z1 @key p42/abs2/z2 @key p42/abs2/s1 @key p42/abs3 @key p1a/t1 -/
 def angehoerigenverwendung (v : Verhaeltnis) (n : Naehe) (ausnahmeGenehmigt : Bool) : Zulaessigkeit :=
   if n = .anderes then .zulaessig
   else if ausnahmeGenehmigt then .zulaessig
   else match v with
-    | .verheiratet | .wahlkind | .geradeLinie => .unzulaessig
+    | .verheiratet | .eingetragenePartner | .wahlkind | .geradeLinie => .unzulaessig
     | .seitenlinie g => if g ≤ 3 then .unzulaessig else .zulaessig
-    | .eingetragenePartner => .offen
     | .sonstiges => .zulaessig
 
 /-- Befund: Cousins (vierter Grad) sind nicht erfasst. -/
@@ -563,7 +570,7 @@ example : heranziehungOhneErfordernis true false true = .offen ∧ heranziehungO
     angehoerigenverwendung .verheiratet .anderes false = .zulaessig ∧
     angehoerigenverwendung .wahlkind .weisungKontrolle false = .unzulaessig ∧
     angehoerigenverwendung .geradeLinie .weisungKontrolle false = .unzulaessig ∧
-    angehoerigenverwendung .eingetragenePartner .weisungKontrolle false = .offen ∧
+    angehoerigenverwendung .eingetragenePartner .weisungKontrolle false = .unzulaessig ∧
     angehoerigenverwendung .sonstiges .weisungKontrolle false = .zulaessig ∧
     veroeffentlichungVollstaendig true true true = true ∧ veroeffentlichungVollstaendig false true true = false ∧
     veroeffentlichungVollstaendig true false true = false ∧ veroeffentlichungVollstaendig true true false = false := by

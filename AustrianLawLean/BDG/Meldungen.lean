@@ -267,12 +267,12 @@ inductive Meldeweg where
   | andererVerdachtNach53
   deriving DecidableEq, Repr
 
-/-- § 53a Satz 1 und 2: Ist eine Benachteiligung als Reaktion auf die Meldung verboten? Für andere Wege sagt die Bestimmung nichts.
+/-- § 53a Satz 1 und 2: Ist eine Benachteiligung als Reaktion auf die Meldung verboten? Für andere Wege sagt die Bestimmung nichts. Ob der
+    gute Glaube auch beim Hinweis nach dem HSchG und beim Melderecht verlangt ist („Dasselbe gilt“), lässt der Satzbau offen; ohne ihn `none`.
     @key p53a/t1/satz1 @key p53a/t1/satz2 -/
 def benachteiligungVerboten (w : Meldeweg) (guterGlaube : Bool) : Option Bool :=
   match w with
-  | .bakVerdachtNach53 => if guterGlaube then some true else none
-  | .hinweisHSchG | .melderecht => some true
+  | .bakVerdachtNach53 | .hinweisHSchG | .melderecht => if guterGlaube then some true else none
   | .andererVerdachtNach53 => none
 
 /-- Befund: Wer gutgläubig einen Korruptionsverdacht meldet, darf deshalb nicht benachteiligt werden. -/
@@ -280,7 +280,8 @@ theorem bdg_keine_benachteiligung_bei_gutem_glauben : benachteiligungVerboten .b
     benachteiligungVerboten .bakVerdachtNach53 false = none := by
   decide
 
-example : benachteiligungVerboten .hinweisHSchG false = some true ∧ benachteiligungVerboten .melderecht false = some true ∧
+example : benachteiligungVerboten .hinweisHSchG true = some true ∧ benachteiligungVerboten .melderecht true = some true ∧
+    benachteiligungVerboten .hinweisHSchG false = none ∧ benachteiligungVerboten .melderecht false = none ∧
     benachteiligungVerboten .andererVerdachtNach53 true = none := by
   decide
 

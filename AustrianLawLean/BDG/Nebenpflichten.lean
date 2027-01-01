@@ -241,27 +241,32 @@ structure Vorteil where
   geldFuerAmtshandlung : Bool
   /-- Absicht, durch Wiederholung eine fortlaufende Einnahme zu verschaffen. -/
   absichtFortlaufendeEinnahme : Bool
+  /-- Angenommenes Ehrengeschenk (Abs 4, `istEhrengeschenk`), Vorteil bei einer Veranstaltung (Abs 6, `veranstaltungsvorteil`) oder kein
+      Geschenk nach Abs 7 (`keinGeschenkNachAbs7`). -/
+  ausnahmeAbs4Bis7 : Bool
 
-/-- § 59 Abs 1 und 2: Ist der Vorteil verboten? Ohne Bezug zum Amt regelt § 59 nichts.
+/-- § 59 Abs 1 und 2 mit den Ausnahmen der Abs 4, 6 und 7: Ist der Vorteil verboten? Ohne Bezug zum Amt regelt § 59 nichts.
     @key p59/abs1/satz1 @key p59/abs1/satz2 @key p59/abs2 -/
 def vorteilVerboten (v : Vorteil) : Option Bool :=
   if !v.imHinblickAufAmt || !v.gefordertOderAngenommen then none
+  else if v.ausnahmeAbs4Bis7 then some false
   else if v.ueblicheAufmerksamkeitGeringerWert && !v.geldFuerAmtshandlung && !v.absichtFortlaufendeEinnahme then some false
   else some true
 
 /-- Muster: eine übliche Aufmerksamkeit von geringem Wert. -/
 def vorteilMuster : Vorteil :=
   { imHinblickAufAmt := true, gefordertOderAngenommen := true, ueblicheAufmerksamkeitGeringerWert := true, geldFuerAmtshandlung := false,
-    absichtFortlaufendeEinnahme := false }
+    absichtFortlaufendeEinnahme := false, ausnahmeAbs4Bis7 := false }
 
 /-- Befund: Geld für eine Amtshandlung ist keine Aufmerksamkeit (VwGH 96/09/0053). -/
 theorem bdg_geld_fuer_amtshandlung_verboten (v : Vorteil) (h1 : v.imHinblickAufAmt = true) (h2 : v.gefordertOderAngenommen = true)
-    (h3 : v.geldFuerAmtshandlung = true) : vorteilVerboten v = some true := by
-  simp [vorteilVerboten, h1, h2, h3]
+    (h3 : v.geldFuerAmtshandlung = true) (h4 : v.ausnahmeAbs4Bis7 = false) : vorteilVerboten v = some true := by
+  simp [vorteilVerboten, h1, h2, h3, h4]
 
 example : vorteilVerboten vorteilMuster = some false ∧ vorteilVerboten { vorteilMuster with ueblicheAufmerksamkeitGeringerWert := false } = some true ∧
     vorteilVerboten { vorteilMuster with geldFuerAmtshandlung := true } = some true ∧
     vorteilVerboten { vorteilMuster with absichtFortlaufendeEinnahme := true } = some true ∧
+    vorteilVerboten { vorteilMuster with ueblicheAufmerksamkeitGeringerWert := false, ausnahmeAbs4Bis7 := true } = some false ∧
     vorteilVerboten { vorteilMuster with imHinblickAufAmt := false } = none ∧
     vorteilVerboten { vorteilMuster with gefordertOderAngenommen := false } = none := by
   decide
