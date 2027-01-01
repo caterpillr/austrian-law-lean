@@ -6,8 +6,7 @@ import AustrianLawLean.Grundlagen.Fristende
 Keine Rechtsauskunft. Siehe README.
 
 Stand: RIS, Landesrecht Niederösterreich, Gesetzesnummer 20001357, 1. Jänner 2027 (Dokumentnummern `LNO…`). Die hier
-modellierten Bestimmungen stehen seit 4. November 2022 unverändert im Wortlaut (LGBl. Nr. 63/2022). Die Novelle LGBl. Nr. 32/2023
-(ab 30. Juni 2023) hat § 0, § 21 und § 22 Abs 3 geändert; § 22 Abs 1 und 2 blieben gleich (`LNO40063881` und `LNO40068128`).
+modellierten Bestimmungen stehen seit 4. November 2022 unverändert im Wortlaut (LGBl. Nr. 63/2022). Die Novelle LGBl. Nr. 32/2023 (ab 30. Juni 2023) hat § 0, § 21 und § 22 Abs 3 geändert; § 22 Abs 1 und 2 blieben gleich (Vorfassung bis 29. Juni 2023 ohne Änderung in diesen Absätzen; aktuelle Fassung `LNO40068128`).
 
 Fassung: Gesetzesnummer `20001357`, § 1 (`LNO40063860`), § 2 (`LNO40063861`), § 3 (`LNO40063862`), § 4 (`LNO40063863`), § 5 (`LNO40063864`), § 6 (`LNO40063865`), § 7 (`LNO40063866`), § 8 (`LNO40063867`), § 9 (`LNO40063868`), § 10 (`LNO40063869`), § 11 (`LNO40063870`), § 12 (`LNO40063871`), § 13 (`LNO40063872`), § 14 (`LNO40063873`), § 15 (`LNO40063874`), § 16 (`LNO40063875`), § 17 (`LNO40063876`), § 18 (`LNO40063877`), § 19 (`LNO40063878`), § 20 (`LNO40063879`), § 21 (`LNO40068127`), § 22 (`LNO40068128`).
 
@@ -17,7 +16,7 @@ Zitate (Auszüge, im RIS geprüft, Dokumentnummern der Bestimmung):
 * § 10 Abs 1 Z 2 und Z 4 (`LNO40063869`): „binnen sieben Tagen nach Eingang der Meldung schriftlich zu bestätigen“; „spätestens drei Monate ab der Bestätigung des Eingangs der Meldung“.
 * § 13 Abs 2 Z 4 (`LNO40063872`): „spätestens drei Monate oder, in hinreichend begründeten Fällen sechs Monate, ab der Bestätigung des Eingangs der Meldung“.
 * § 17 (`LNO40063876`): „mit einer Geldstrafe bis zu € 5 000,--“.
-* § 22 Abs 2 (`LNO40063881`, `LNO40068128`): „erst ab dem 18. Dezember 2023 anwendbar“.
+* § 22 Abs 2 (`LNO40068128`): „erst ab dem 18. Dezember 2023 anwendbar“.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -68,8 +67,6 @@ und die Ausnahmen des Abs 5), § 6 Abs 1 und 3 bis 4 (Vertraulichkeit, Unterrich
 § 14 (Veröffentlichung), § 15 Abs 2 (Katalog der Vergeltungsmaßnahmen, Schadenersatz, ohne Frist), § 16 Abs 2 (Haftung: es gilt dann die Schutzwürdigkeit
 des § 5 Abs 1), § 18 (Datenschutz), § 19 (Evaluierung, Bericht), § 20 (Eigener Wirkungsbereich der Gemeinden), § 21 (Umsetzungshinweis).
 
-@key 20001357/p5/abs1: Schutzwürdigkeit (Eingaben `wahrAnzunehmen`, `geltungAnzunehmen`) siehe `schutzberechtigt`
-@key 20001357/p5/abs2: Anonyme Meldungen, Schutz nur bei bekannter Identität, siehe `schutzberechtigt`
 @nicht-modelliert 20001357/p1: Zweck und Gegenstand, keine Rechtsfolge
 @nicht-modelliert 20001357/p21: Umsetzungshinweis zur Richtlinie (EU) 2019/1937, ohne Rechtsfolge für die Fristen
 @nicht-modelliert 20001357/p22/abs1: Inkrafttreten und Übergangsfrist von drei Monaten für die Einrichtung (abgelaufen, Februar 2023)
@@ -303,7 +300,8 @@ theorem noe_externe_bestaetigung :
     Folgemaßnahmen getroffen (`folgemassnahmen`: `ja`, wenn es solche gibt). `nein` heißt nur: nicht nach Z 1; die Z 2 und Z 3 (Vergeltungsgefahr,
     Gefährdung des öffentlichen Interesses) bleiben offen und sind hier nicht gerechnet. Fehlt die Frist (`none`), ist das Ergebnis `offen`: der Text
     nennt dann keinen Ablauf.
-    @key 20001357/p8/z1 -/
+    @key 20001357/p8/z1
+    @key 20001357/p8/t1 -/
 def offenlegungNachFrist (schutzwuerdig : Wertung) (ende : Option Ende) (tag : Datum) (folgemassnahmen : Wertung) : Wertung :=
   match ende with
   | none => .offen

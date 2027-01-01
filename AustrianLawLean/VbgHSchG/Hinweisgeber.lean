@@ -66,8 +66,6 @@ externen Kanal), § 12 Abs 2 und 3 (Vertraulichkeit extern, Weiterleitung), § 1
 Unterstützung), § 15 (Evaluierung, Bericht), § 16 Abs 2, 3 und 5 (Katalog der Benachteiligungen, Personen im Umkreis, Haftung), § 18 Abs 2 (Beamte,
 Dienstbehörde), § 19 (Datenschutz), § 20 (Eigener Wirkungsbereich).
 
-@key 20001698/p1/abs7: Anonyme Meldungen, Schutz nur bei bekannter Identität, siehe `schutzberechtigt`
-@key 20001698/p3/abs1: Schutzwürdigkeit, siehe `schutzberechtigt`
 @nicht-modelliert 20001698/p1/abs1: Geltungsbereich des Gesetzes, Lebensbereiche
 @nicht-modelliert 20001698/p1/abs2: Sachlicher Geltungsbereich, Unionsrecht
 @nicht-modelliert 20001698/p1/abs3: Finanzielle Interessen der Union
