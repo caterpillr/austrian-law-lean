@@ -7,16 +7,17 @@ import AustrianLawLean.LAG.GleichbehandlungFolgen
 import AustrianLawLean.LAG.ArbeitszeitModelle
 import AustrianLawLean.LAG.Betriebsratswahl
 import AustrianLawLean.LAG.Lehrverhaeltnis
+import AustrianLawLean.LAG.Kuendigungsanfechtung
 
 /-!
-# Fristen aus dem Landarbeitsgesetz 2021 für die Übersicht (§§ 54, 100, 110, 114, 115, 143, 160, 268, 301 LAG)
+# Fristen aus dem Landarbeitsgesetz 2021 für die Übersicht (§§ 54, 100, 110, 114, 115, 143, 160, 268, 301, 354 bis 356 LAG)
 
 Die Zeilen der Fristen-Seite: Anfechtung der Kündigung oder Entlassung nach §§ 114 und 115 (`LAG.Schutz.anfechtungRechtzeitig`; ein freier letzter Tag ist `offen`), Schadenersatz wegen vorzeitiger Auflösung
-(`LAG.Kuendigung.schadenersatzFristAbgelaufen`), Austritt nach der Karenz nach § 54 (`LAG.Elternteilzeit.lag_austrittKarenz`), Verjährung des Urlaubs (`LAG.Urlaub.rechnerischAbgelaufen`; freie Tage und Hinweis des Betriebs in `LAG.Urlaub.verjaehrt`), Anfechtung und Ersatz bei diskriminierender Beendigung nach § 143 Abs 2 (`LAG.GleichbehandlungFolgen.lag_frist`) und Anfechtung nach abgelehnten Überstunden nach § 160 Abs 6 (`LAG.ArbeitszeitModelle.lag_ablehnungAnfechtungBis`), Vorlage des Lehrvertrags nach § 268 Abs 3 (`LAG.Lehrverhaeltnis.lag_vorlageRechtzeitig`) und Anfechtung der Betriebsratswahl nach § 301 (`LAG.Betriebsratswahl.lag_anfechtungRechtzeitig`).
+(`LAG.Kuendigung.schadenersatzFristAbgelaufen`), Austritt nach der Karenz nach § 54 (`LAG.Elternteilzeit.lag_austrittKarenz`), Verjährung des Urlaubs (`LAG.Urlaub.rechnerischAbgelaufen`; freie Tage und Hinweis des Betriebs in `LAG.Urlaub.verjaehrt`), Anfechtung und Ersatz bei diskriminierender Beendigung nach § 143 Abs 2 (`LAG.GleichbehandlungFolgen.lag_frist`) und Anfechtung nach abgelehnten Überstunden nach § 160 Abs 6 (`LAG.ArbeitszeitModelle.lag_ablehnungAnfechtungBis`), Vorlage des Lehrvertrags nach § 268 Abs 3 (`LAG.Lehrverhaeltnis.lag_vorlageRechtzeitig`) und Anfechtung der Betriebsratswahl nach § 301 (`LAG.Betriebsratswahl.lag_anfechtungRechtzeitig`), dazu die allgemeine Anfechtung von Kündigung oder Entlassung nach §§ 354 bis 356 (`LAG.Kuendigungsanfechtung.lag_anfechtungOhneBetriebsrat`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Fristen: Landarbeit, Anfechtung, Schadenersatz bei vorzeitiger Auflösung und Urlaubsverjährung (§§ 54, 100, 110, 114, 115, 143, 160, 268, 301 LAG) | `lag_fristen_austritt`, `lag_fristen_anfechtung`, `lag_fristen_schadenersatz`, `lag_fristen_urlaub`, `lag_fristen_diskriminierung`, `lag_fristen_ueberstunden`, `lag_fristen_lehrvertrag`, `lag_fristen_betriebsratswahl`
+-- Modultabelle: Übersichtsseite Fristen: Landarbeit, Anfechtung, Schadenersatz bei vorzeitiger Auflösung und Urlaubsverjährung (§§ 54, 100, 110, 114, 115, 143, 160, 268, 301, 354 bis 356 LAG) | `lag_fristen_allgemeineAnfechtung`, `lag_fristen_austritt`, `lag_fristen_anfechtung`, `lag_fristen_schadenersatz`, `lag_fristen_urlaub`, `lag_fristen_diskriminierung`, `lag_fristen_ueberstunden`, `lag_fristen_lehrvertrag`, `lag_fristen_betriebsratswahl`
 
 namespace AustrianLawLean.Alltagsfristen.LAG
 
@@ -43,6 +44,8 @@ inductive Zeile where
   | landarbeitLehrvertragVorlage
   /-- Anfechtung der Betriebsratswahl (§ 301). -/
   | landarbeitBetriebsratswahl
+  /-- Anfechtung der Kündigung oder Entlassung nach §§ 354 bis 356 ohne Betriebsrat, ohne Stellungnahme oder bei Zustimmung. -/
+  | landarbeitAllgemeineAnfechtung
   deriving DecidableEq, Repr
 
 def dauer : Zeile → Dauer
@@ -55,6 +58,7 @@ def dauer : Zeile → Dauer
   | .landarbeitUeberstundenAnfechtung => .wochen 2
   | .landarbeitLehrvertragVorlage => .wochen 4
   | .landarbeitBetriebsratswahl => .monate 1
+  | .landarbeitAllgemeineAnfechtung => .wochen 2
 
 def beginn : Zeile → Beginn
   | .landarbeitAnfechtung => .zugangKuendigung
@@ -65,10 +69,11 @@ def beginn : Zeile → Beginn
   | .landarbeitDiskriminierungErsatz => .zugangBeendigung
   | .landarbeitLehrvertragVorlage => .dienstantritt
   | .landarbeitBetriebsratswahl => .bekanntgabe
+  | .landarbeitAllgemeineAnfechtung => .zugangKuendigung
 
 def frei : Zeile → Frei
   | .landarbeitAnfechtung | .landarbeitSchadenersatz | .landarbeitDiskriminierungAnfechtung | .landarbeitDiskriminierungErsatz
-  | .landarbeitUeberstundenAnfechtung | .landarbeitBetriebsratswahl => .offen
+  | .landarbeitUeberstundenAnfechtung | .landarbeitBetriebsratswahl | .landarbeitAllgemeineAnfechtung => .offen
   | .landarbeitUrlaub | .landarbeitAustrittKarenz | .landarbeitLehrvertragVorlage => .ohneHeiligabend
 
 /-- Zwei Wochen ab Zugang: am vierzehnten Tag rechtzeitig, am fünfzehnten nicht. -/
@@ -117,5 +122,11 @@ theorem lag_fristen_betriebsratswahl :
     dauer .landarbeitBetriebsratswahl = .monate 1 ∧
     AustrianLawLean.LAG.Betriebsratswahl.lag_anfechtungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .ja ∧
     AustrianLawLean.LAG.Betriebsratswahl.lag_anfechtungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = .nein := by decide +kernel
+
+/-- Zwei Wochen ab Zugang: Zugang am 7. Juni 2027, letzter Tag 21. Juni. -/
+theorem lag_fristen_allgemeineAnfechtung :
+    dauer .landarbeitAllgemeineAnfechtung = .wochen 2 ∧
+    AustrianLawLean.LAG.Kuendigungsanfechtung.lag_anfechtungOhneBetriebsrat ⟨2027, 6, 7⟩ ⟨2027, 6, 21⟩ = .ja ∧
+    AustrianLawLean.LAG.Kuendigungsanfechtung.lag_anfechtungOhneBetriebsrat ⟨2027, 6, 7⟩ ⟨2027, 6, 22⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.LAG
