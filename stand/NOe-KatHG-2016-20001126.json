@@ -60,6 +60,36 @@
       "dateien": [
         "AustrianLawLean/NOeKHG/Strafen.lean"
       ]
+    },
+    {
+      "kurz": "NÖ KatHG 2016",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001126",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40020740",
+      "dateien": [
+        "AustrianLawLean/NOeKHG/Notfallplaene.lean"
+      ],
+      "notiz": "Externe Notfallpläne.",
+      "hash": "sha256:45ff01a91a00860a654c8eefa777cd8480ea4080e83c421a415c684dd66da295",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "NÖ KatHG 2016",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001126",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LNO40020741",
+      "dateien": [
+        "AustrianLawLean/NOeKHG/Notfallplaene.lean"
+      ],
+      "notiz": "Abfallentsorgungseinrichtungen.",
+      "hash": "sha256:a7ba3e3a73f1660b01fee5d7d1fd44e25c9deb1fc48db55c34c304a2d094997d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
     }
   ]
 }

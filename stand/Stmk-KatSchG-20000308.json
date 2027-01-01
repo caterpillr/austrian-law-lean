@@ -46,6 +46,54 @@
       "dateien": [
         "AustrianLawLean/StmkKSG/Strafen.lean"
       ]
+    },
+    {
+      "kurz": "Stmk. KatSchG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40021080",
+      "dateien": [
+        "AustrianLawLean/StmkKSG/Notfallplaene.lean"
+      ],
+      "notiz": "Externe Notfallpläne, seit 7. 7. 2017.",
+      "historisch": [
+        "LST40004941"
+      ],
+      "hash": "sha256:5cb168d8714c14e8dbf3bb9bebf0c923a6ed74d88221dd65e80a5f0a56d5a2a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "Stmk. KatSchG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "LST40021081",
+      "dateien": [
+        "AustrianLawLean/StmkKSG/Notfallplaene.lean"
+      ],
+      "notiz": "Abfallentsorgungseinrichtungen.",
+      "hash": "sha256:b0f09ae52649b9c730ceeaa55c4c49539e4ce433ba6022a004ee6e3cb34e20f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "Stmk. KatSchG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "8b",
+      "dokumentnummer": "LST40004943",
+      "dateien": [
+        "AustrianLawLean/StmkKSG/Notfallplaene.lean"
+      ],
+      "notiz": "Abs 4: schriftlicher Bescheid.",
+      "hash": "sha256:2c582410b2f5ecd8160e5d1b73a8234c37925bb0c0e5f3d80bff384380fa0b40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
     }
   ]
 }
