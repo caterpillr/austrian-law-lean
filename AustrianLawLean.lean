@@ -692,6 +692,7 @@ import AustrianLawLean.Altersgrenzen.TirBSFG
 import AustrianLawLean.Altersgrenzen.TirSBBG
 import AustrianLawLean.Altersgrenzen.Uebersicht
 import AustrianLawLean.Altersgrenzen.UG
+import AustrianLawLean.Altersgrenzen.VBG1
 import AustrianLawLean.Altersgrenzen.VbgSpielG
 import AustrianLawLean.Altersgrenzen.VbgVolksabstG
 import AustrianLawLean.Altersgrenzen.WrSBBG
@@ -3935,6 +3936,7 @@ import AustrianLawLean.Fragen.VersicherungUnfall
 import AustrianLawLean.Fragen.Vertragsbedienstete
 import AustrianLawLean.Fragen.VertragsbediensteteBeendigung
 import AustrianLawLean.Fragen.VertragsbediensteteBezuege
+import AustrianLawLean.Fragen.VertragsbediensteteBundDienstvertrag
 import AustrianLawLean.Fragen.VertragsbediensteteOoeZeit
 import AustrianLawLean.Fragen.Verwaltungsabgaben
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
@@ -8514,8 +8516,13 @@ import AustrianLawLean.VAbstG.Volksabstimmung
 import AustrianLawLean.VAG.Grossrisiken
 import AustrianLawLean.VAG.Mindestkapital
 import AustrianLawLean.VBefrG.Volksbefragung
+import AustrianLawLean.VBG.Aufnahme
 import AustrianLawLean.VBG.Beendigung
+import AustrianLawLean.VBG.Dienstpflichten
+import AustrianLawLean.VBG.Dienstvertrag
 import AustrianLawLean.VBG.Entlohnung
+import AustrianLawLean.VBG.Geltung
+import AustrianLawLean.VBG.Verwendung
 import AustrianLawLean.VbgAbgG.Strafen
 import AustrianLawLean.VbgADG.Entschaedigung
 import AustrianLawLean.VbgBauG.Querschnitt
