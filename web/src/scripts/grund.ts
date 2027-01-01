@@ -12,6 +12,7 @@ const toc = document.querySelector<HTMLDetailsElement>('details.toc');
 const platz = matchMedia('(min-width: 80rem)');
 const tocStellen = () => { if (toc) toc.open = platz.matches; };
 tocStellen(); platz.addEventListener('change', tocStellen);
+document.documentElement.classList.add('bereit');  // bis hierher hielt style.css ein schmales Inhaltsverzeichnis zu
 
 // Menügruppen im Kopf schließen sich bei Klick daneben und mit Escape
 const zu = () => menue.querySelectorAll<HTMLDetailsElement>('details[open]').forEach((d) => { d.open = false; });
@@ -56,17 +57,11 @@ const risTitel = (e: Event) => {
 document.addEventListener('mouseover', risTitel);
 document.addEventListener('focusin', risTitel);
 
-// Hell, Dunkel oder wie das System: Sonne oder Mond zeigt, was gerade gilt
-const sonne = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>';
-const mond = '<svg viewBox="0 0 24 24"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></svg>';
-const modus = document.createElement('details');
-modus.className = 'modus';
-modus.innerHTML = '<summary></summary><div>' + [['light', 'Hell'], ['dark', 'Dunkel'], ['system', 'System']]
-  .map(([w, n]) => `<button type="button" value="${w}">${n}</button>`).join('') + '</div>';
-const modusKnopf = modus.firstChild as HTMLElement;
+// Hell, Dunkel oder wie das System (Knopf und Feld stehen im HTML, Seite.astro); ob Sonne oder Mond zu sehen ist, entscheidet style.css
+const modus = document.querySelector<HTMLDetailsElement>('header .modus')!;
+const modusKnopf = modus.querySelector('summary')!;
 const modusZeigen = () => {
   const dunkel = document.documentElement.dataset.theme === 'dark';
-  modusKnopf.innerHTML = dunkel ? mond : sonne;
   modusKnopf.title = 'Farbschema: ' + (dunkel ? 'dunkel' : 'hell') + (modusWahl() === 'system' ? ' (wie das System)' : '');
   modusKnopf.setAttribute('aria-label', modusKnopf.title);
   modus.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.value === modusWahl())));
@@ -76,17 +71,12 @@ modus.addEventListener('click', (e) => {
   if (b) { modusSetzen(b.value); modus.open = false; modusKnopf.focus(); }
 });
 addEventListener('modus', modusZeigen); modusZeigen();
-const marke = document.querySelector('header .brand')!;
-marke.after(modus);
 document.addEventListener('click', (e) => { if (!modus.contains(e.target as Node)) modus.open = false; });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modus.open = false; });
 
 // Suche über die Titel aller Seiten: das Feld steht sofort da, Code und Verzeichnis kommen erst beim ersten Fokus
-const feld = document.createElement('div');
-feld.className = 'suche';
-feld.innerHTML = '<input type="search" placeholder="Suchen" aria-label="Seiten, Fragen und Paragraphen suchen" autocomplete="off"><ul hidden></ul>';
-marke.after(feld);
-const ein = feld.firstChild as HTMLInputElement;
+const feld = document.querySelector<HTMLElement>('header .suche')!;
+const ein = feld.querySelector('input')!;
 let suche: Promise<unknown> | undefined;
 const sucheLaden = () => {
   suche ??= import('./suche').then((m) => m.einrichten(feld, basis)).catch(() => { suche = undefined; });
