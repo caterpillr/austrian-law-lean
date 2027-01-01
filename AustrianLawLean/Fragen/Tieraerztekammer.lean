@@ -55,7 +55,7 @@ theorem frage_tk_jahrgang_1964 :
     altersanspruch ⟨2024, 12, 31⟩ true ⟨1964, 1, 1⟩ false = some false := by decide +kernel
 
 open AustrianLawLean.TAeKG.Fonds in
-/-- **Frage:** Sie sind in Österreich in einer unverschuldeten Notlage und Mitglied der Tierärztekammer. Haben Sie Anspruch auf
+/-- **Frage:** Sie sind in Österreich in einer unverschuldeten Notlage und ordentliches Mitglied der Tierärztekammer. Haben Sie Anspruch auf
     Geld aus dem Notstandsfonds?
     **Antwort:** Nein. Der Fonds kann helfen, ein Rechtsanspruch besteht aber nicht (§ 58 Abs 1 TÄKG). -/
 theorem frage_tk_notstand : notstand true .ja .nein = .kannGewaehrtWerden :=
