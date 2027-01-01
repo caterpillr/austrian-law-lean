@@ -55,7 +55,8 @@ diesem Gesetz als Fundstelle. Die Lesarten unten sind Lesarten des Modells.
   Nach der zweiten dürfte außerhalb der Dämmerungszeiten schießen, wer weder halbautomatische Gewehre noch scharfe Munition verwendet.
   Wo beide Lesungen verschieden ausgehen, gibt `vertreibungErlaubt` `offen`.
 * **Weingartenhüter (§ 3 Abs 1 Z 3):** „Schreckschusspistolen und Knallkörper“ kann die zugelassenen Mittel nennen oder beide verlangen.
-  Wer nur eines davon verwendet, bekommt `offen`.
+  Wer nur eines davon verwendet, bekommt `offen`. § 2 Abs 5 beschreibt die Hüter als solche, die mit Schreckschusspistolen oder Knallkörpern
+  arbeiten; das spricht für die erste Lesart, entscheidet § 3 Abs 1 Z 3 lit a aber nicht.
 * **Nationalpark (§ 3 Abs 1 Z 1 lit b):** „tunlichst“ ist eine Wertung.
 * **Deutschkreutz:** Z 4 schreibt „Deutschkreuz“; das Modell liest darin dieselbe Gemeinde wie in Z 1 bis 3.
 * **Netzkontrolle (§ 15 Abs 2):** „mindestens alle drei Tage“ heißt: Zwischen zwei Kontrollen liegen höchstens drei Tage.
@@ -294,7 +295,8 @@ def maschePasst : Masche → Bool
 
 /-- § 15 Abs 1: Gilt das Netz am Tag `t` als geeignet? Netze, die aufgrund der Verordnung LGBl Nr. 72/2008 verwendet wurden (`altbestand`),
 dürfen bis 1. März 2026 verwendet werden; sonst zählen Maschenweite und Farbe (transparent, dunkel oder naturnah). `none` vor dem
-4. Juli 2024. @key 20001468/p15@LBG40026725/abs1 @key 20001468/p14@LBG40026724 -/
+4. Juli 2024. Ob das Netz „in geeigneter Weise angebracht“ ist (§ 14), ist nicht modelliert; geprüft wird nur das Netz selbst.
+@key 20001468/p15@LBG40026725/abs1 @key 20001468/p14@LBG40026724 -/
 def netzGeeignet (altbestand : Bool) (m : Masche) (farbePasst : Bool) (t : Datum) : Option Bool :=
   if Datum.lt t inkrafttreten then none
   else some ((altbestand && Datum.le t ⟨2026, 3, 1⟩) || (maschePasst m && farbePasst))

@@ -86,6 +86,10 @@ und unter Bedingungen für vor 2025 erteilte Genehmigungen zur Neuauspflanzung.
 
 **Modell:** `nichtInanspruchnahmeStrafbar` folgt dem Unionsrecht (`unionsrechtOhneSanktion`).
 
+**Gültigkeitsdauer:** Derselbe Art 62 Abs 3 neu bestimmt die Dauer selbst: Eine Genehmigung zur Neuauspflanzung gilt bis zum letzten Tag des
+dritten, eine zur Wiederbepflanzung (ab 18. März 2026 erteilt oder an diesem Tag gültig) bis zum letzten Tag des achten Wirtschaftsjahres nach
+dem Jahr der Erteilung. Soweit das Landesgesetz drei Jahre ab Erteilung nennt, ist das überholt; das Ende ist im Modell die Eingabe `ablauf`.
+
 ## Befunde
 
 * **Die Kleinfläche fällt aus dem Kataster (`geringfuegig_nicht_im_kataster`):** Eine Fläche unter 500 m2 nur für den Haushalt wird
@@ -203,11 +207,12 @@ def prioritaetsKriteriumGilt (antragM2 bepflanztM2 : Nat) : Bool := ueberEinProz
 /-- § 14 Abs 2: Ist die Nichtnutzung einer Genehmigung eine Verwaltungsübertretung? Nötig sind: die Befristungsdauer ist abgelaufen,
 weniger als 80 vH sind in Anspruch genommen, keine höhere Gewalt, und das Unionsrecht schließt die Sanktion nicht aus
 (`unionsrechtOhneSanktion`, Verordnung (EU) 2026/471). Ob das strenger in einer anderen Strafnorm steht (Abs 5), prüft die
-Funktion nicht. @key 20000379/p14@LKT40015119/abs2 -/
+Funktion nicht. § 14 Abs 2 nennt nur Neuauspflanzung und Wiederbepflanzung; für ein umgewandeltes Pflanzungsrecht daher höchstens `offen`.
+`ablauf` ist das Ende der Gültigkeit nach Unionsrecht (Spannungen), nicht der Jahrestag. @key 20000379/p14@LKT40015119/abs2 -/
 def nichtInanspruchnahmeStrafbar (art : Genehmigungsart) (erteilt ablauf : Datum) (mitgeteilt : Option Datum)
     (befristungAbgelaufen : Bool) (genehmigtM2 inAnspruchM2 : Nat) (hoehereGewalt : Wertung) : Wertung :=
   und (ofBool (befristungAbgelaufen && unterAchtzig genehmigtM2 inAnspruchM2 &&
-    !unionsrechtOhneSanktion art erteilt ablauf mitgeteilt)) (nicht hoehereGewalt)
+    !unionsrechtOhneSanktion art erteilt ablauf mitgeteilt)) (und (nicht hoehereGewalt) (if art = .umgewandelt then offen else ja))
 
 /-- § 14 Abs 2: Höchstbetrag der Geldstrafe in Cent bei `ungenutztHa` ganzen Hektar (250 Euro je Hektar). Bruchteile nicht gerechnet.
 @key 20000379/p14@LKT40015119/abs2 -/
@@ -225,21 +230,21 @@ def versuchsMeldung (abschluss meldung : Datum) : Option Wertung :=
 
 /-- § 7 Abs 4 Satz 2: Besteht am Tag `t` noch eine Rodungspflicht in der Frist, oder ist sie versäumt? `ja`, wenn die Rodung versäumt
 ist: die Erzeugungen sind nicht ausschließlich für den Weinbauern und seine Angehörigen bestimmt, die zwei Monate sind vorbei, und
-nicht vollständig gerodet. `none` bei Abschluss vor dem Inkrafttreten. @key 20000379/p7@LKT40015112/abs4/satz2 -/
+nicht vollständig gerodet. `gerodet` meint: innerhalb der Frist gerodet. `none` bei Abschluss vor dem Inkrafttreten. @key 20000379/p7@LKT40015112/abs4/satz2 -/
 def versuchsRodungVersaeumt (abschluss t : Datum) (nurEigenverbrauch gerodet : Bool) : Option Wertung :=
   if Datum.lt abschluss inkrafttreten then none
   else some (und (ofBool (!nurEigenverbrauch && !gerodet))
     (nicht (Fristende.rechtzeitigMitOderOhneVerschiebung (abschluss.plusMonate 2) t)))
 
 /-- § 14 Abs 4 Z 1: Der Rodungsauftrag (§ 13 Z 1) ist nicht binnen vier Monaten nach Ablauf der gesetzten Frist vollständig
-umgesetzt. `gesetzteFrist` ist das Ende der im Auftrag gesetzten Frist. `none`, wenn diese Frist vor dem Inkrafttreten endet.
+umgesetzt. `gesetzteFrist` ist das Ende der im Auftrag gesetzten Frist; `vollstaendig` meint: innerhalb der vier Monate vollständig umgesetzt. `none`, wenn diese Frist vor dem Inkrafttreten endet.
 @key 20000379/p14@LKT40015119/abs4/z1 -/
 def rodungsStrafbar (gesetzteFrist t : Datum) (vollstaendig : Wertung) : Option Wertung :=
   if Datum.lt gesetzteFrist inkrafttreten then none
   else some (und (nicht (Fristende.rechtzeitigMitOderOhneVerschiebung (gesetzteFrist.plusMonate 4) t)) (nicht vollstaendig))
 
 /-- § 14 Abs 4 Z 1: Grundbetrag der Geldstrafe für die unterlassene Rodung: 0,60 Euro je Quadratmeter, in Cent. Z 2 kann den Betrag
-erhöhen (1,2 oder 2 Euro); darunter fällt er nach keiner Lesart. @key 20000379/p14@LKT40015119/abs4/z1 -/
+erhöhen (1,2 oder 2 Euro); darunter fällt er nach dem K-WG nach keiner Lesart (§ 20 VStG nicht geprüft). @key 20000379/p14@LKT40015119/abs4/z1 -/
 def rodungsStrafeMindestensCent (flaecheM2 : Nat) : Nat := 60 * flaecheM2
 
 /-- § 14 Abs 1 Z 1 und § 16 Abs 2: Steht der Tatbestand der versäumten Meldung am Tag `t` schon in Kraft? Für Meldungen nach § 11 Abs 2

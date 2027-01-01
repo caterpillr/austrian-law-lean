@@ -60,7 +60,7 @@ theorem frage_krnt_kleinflaeche_kataster :
 
 /-- **Frage (Niederösterreich):** Sie haben in Niederösterreich 2025 eine Genehmigung für neue Reben bekommen und nutzen sie bis zu
 ihrem Ablauf nicht, weil Sie lange krank waren. Schützt Sie die Krankheit vor einer Strafe?
-**Antwort:** Das ist offen. Nach dem Landesgesetz ist die eigene Krankheit keine höhere Gewalt, nach dem Unionsrecht kann die Behörde bei
+**Antwort:** Offen. Nach dem Landesgesetz ist die eigene Krankheit keine höhere Gewalt, nach dem Unionsrecht kann die Behörde bei
 längerer Berufsunfähigkeit auf Antrag von der Strafe absehen
 (§ 14 Abs 7 NÖ Weinbaugesetz 2019; Art 62 Abs 3 der Verordnung (EU) Nr. 1308/2013). -/
 theorem frage_noe_krankheit :

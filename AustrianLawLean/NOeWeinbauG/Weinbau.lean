@@ -78,10 +78,14 @@ Fall höherer Gewalt darstellt.“ (LNO40045427). Art 62 Abs 3 der Verordnung (E
 
 **Modell:** `nichtInanspruchnahmeStrafbar` folgt dem Unionsrecht und gibt bei Krankheit `offen`.
 
+**Gültigkeitsdauer:** Derselbe Art 62 Abs 3 neu bestimmt die Dauer selbst: Eine Genehmigung zur Neuauspflanzung gilt bis zum letzten Tag des
+dritten, eine zur Wiederbepflanzung (ab 18. März 2026 erteilt oder an diesem Tag gültig) bis zum letzten Tag des achten Wirtschaftsjahres nach
+dem Jahr der Erteilung. Soweit das Landesgesetz drei Jahre ab Erteilung nennt, ist das überholt; das Ende ist im Modell die Eingabe `ablauf`.
+
 ## Befunde
 
 * **Krankheit ist keine höhere Gewalt (`krankheit_befreit_nicht`):** Für Genehmigungen, die vor dem 18. März 2026 endeten, befreit die
-  eigene Krankheit nach § 14 Abs 7 nicht. Später ist wegen des Unionsrechts offen, ob die Behörde absieht.
+  eigene Krankheit nach § 14 Abs 7 nicht (ohne Prüfung von Günstigkeitsvergleich und Verjährung). Später ist wegen des Unionsrechts offen, ob die Behörde absieht.
 * **Alte Weingärten außerhalb der Flur (`alte_bepflanzung_bleibt`):** Bepflanzung bis 27. Jänner 2015 bleibt für ihre Dauer und ihr Ausmaß
   vom Verbot des § 3 Abs 2 ausgenommen (§ 17 Abs 1).
 
@@ -165,14 +169,18 @@ structure Bepflanzung where
   ausserhalbM2DerParzelle : Option Nat
   /-- § 17 Abs 1: Bepflanzt bis 27. Jänner 2015, und die Nutzung hält sich an Dauer und Ausmaß jener Bepflanzung. -/
   altbepflanzungImUmfang : Bool
+  /-- § 9 Abs 1 Satz 1: Vorstufen- oder Basisanlage; sie darf auch außerhalb der Weinbaufluren errichtet werden (Anzeige und Genehmigung
+  bleiben nötig). -/
+  vorstufenOderBasisanlage : Bool
 
-/-- § 3 Abs 2, § 4 Abs 7, § 17 Abs 1: Steht die Beschränkung auf Weinbaufluren der Bepflanzung am Tag `t` nicht entgegen? `ja`: sie steht
+/-- § 3 Abs 2, § 4 Abs 7, § 9 Abs 1, § 17 Abs 1: Steht die Beschränkung auf Weinbaufluren der Bepflanzung am Tag `t` nicht entgegen? `ja`: sie steht
 nicht entgegen (andere Regeln, etwa Genehmigung und Rebsorte, bleiben). `none` vor Inkrafttreten. Die Ausnahme des § 4 Abs 7 ist ab
 1. September 2021 gerechnet; davor `offen`. @key 20001272/p3@LNO40045410/abs2 @key 20001272/p4@LNO40056246/abs7
 @key 20001272/p17@LNO40053962/abs1 -/
 def flurStehtNichtEntgegen (b : Bepflanzung) (t : Datum) : Option Wertung :=
   if Datum.lt t inkrafttreten then none
-  else if b.inDerFlur || geringfuegig b.flaeche || b.altbepflanzungImUmfang then some ja
+  else if b.inDerFlur || geringfuegig b.flaeche || !weingartenflaeche b.flaeche || b.altbepflanzungImUmfang ||
+      b.vorstufenOderBasisanlage then some ja
   else match b.ausserhalbM2DerParzelle with
     | none => some nein
     | some m =>
@@ -213,10 +221,11 @@ def beginnErlaubt (anzeige t : Datum) (zugestimmt untersagtBinnenSechsWochen : B
   else some (nicht (Fristende.rechtzeitigAvgOderArt5 (anzeige.plusTage 42) t))
 
 /-- § 10 Abs 8: Ist die Rodung versäumt? Nur bei negativem Versuchsergebnis (`negativ`), zwei Monate nach Abschluss des Versuches.
+`gerodetBinnenFrist`: innerhalb dieser zwei Monate vollständig gerodet; eine spätere Rodung heilt nicht (§ 14 Abs 3 Z 3: „nicht rechtzeitig“).
 `none` bei Abschluss vor dem Inkrafttreten. @key 20001272/p10@LNO40045417/abs8 -/
-def versuchsRodungVersaeumt (abschluss t : Datum) (negativ : Wertung) (gerodet : Bool) : Option Wertung :=
+def versuchsRodungVersaeumt (abschluss t : Datum) (negativ : Wertung) (gerodetBinnenFrist : Bool) : Option Wertung :=
   if Datum.lt abschluss inkrafttreten then none
-  else some (und (und negativ (ofBool (!gerodet)))
+  else some (und (und negativ (ofBool (!gerodetBinnenFrist)))
     (nicht (Fristende.rechtzeitigMitOderOhneVerschiebung (abschluss.plusMonate 2) t)))
 
 /-- § 11 Abs 5: Die im Auftrag gesetzte Frist darf vier Monate nicht übersteigen. @key 20001272/p11@LNO40045418/abs5 -/
@@ -277,7 +286,8 @@ inductive Hindernis where
 (bis `ablauf`) ist vorbei. Das Unionsrecht schließt die Sanktion in den Fällen von `unionsrechtOhneSanktion` aus (Verordnung (EU)
 2026/471). Bei Krankheit: nach § 14 Abs 7 keine höhere Gewalt; für Genehmigungen, die nicht vor dem 18. März 2026 endeten, kann die
 Behörde auf Antrag wegen länger andauernder Berufsunfähigkeit von der Sanktion absehen (Art 62 Abs 3 mit Art 3 Abs 1 der Verordnung
-(EU) 2021/2116), daher `offen`. @key 20001272/p14@LNO40045427/abs5 @key 20001272/p14@LNO40045427/abs6
+(EU) 2021/2116), daher `offen`. Annahme: Günstigkeitsvergleich (§ 1 Abs 2 VStG) und Verfolgungsverjährung (§ 31 VStG) sind nicht geprüft;
+`ablauf` ist das Ende der Gültigkeit nach Unionsrecht (Spannungen). @key 20001272/p14@LNO40045427/abs5 @key 20001272/p14@LNO40045427/abs6
 @key 20001272/p14@LNO40045427/abs7 -/
 def nichtInanspruchnahmeStrafbar (art : Genehmigungsart) (erteilt ablauf : Datum) (mitgeteilt : Option Datum)
     (befristungAbgelaufen : Bool) (genehmigtM2 inAnspruchM2 : Nat) (h : Hindernis) : Wertung :=
@@ -298,7 +308,8 @@ def hoechststrafeJeHektarEuro : Genehmigungsart → Nat
 
 /-- Ein 2 000 m² großer Weingarten außerhalb der Flur, ohne Teil in der Flur, ohne alte Bepflanzung. -/
 def musterBepflanzung : Bepflanzung :=
-  { flaeche := ⟨2000, true, false⟩, inDerFlur := false, ausserhalbM2DerParzelle := none, altbepflanzungImUmfang := false }
+  { flaeche := ⟨2000, true, false⟩, inDerFlur := false, ausserhalbM2DerParzelle := none, altbepflanzungImUmfang := false,
+    vorstufenOderBasisanlage := false }
 
 example : weingartenflaeche ⟨500, false, true⟩ = true := rfl
 example : geringfuegig ⟨499, false, true⟩ = true := rfl
@@ -309,6 +320,9 @@ example : flurStehtNichtEntgegen { musterBepflanzung with ausserhalbM2DerParzell
 example : flurStehtNichtEntgegen { musterBepflanzung with ausserhalbM2DerParzelle := some 500 } ⟨2027, 1, 1⟩ = some nein := rfl
 example : flurStehtNichtEntgegen { musterBepflanzung with ausserhalbM2DerParzelle := some 499 } ⟨2021, 8, 31⟩ = some offen := rfl
 example : flurStehtNichtEntgegen musterBepflanzung ⟨2020, 1, 7⟩ = none := rfl
+example : flurStehtNichtEntgegen { musterBepflanzung with vorstufenOderBasisanlage := true } ⟨2027, 1, 1⟩ = some ja := rfl
+example : flurStehtNichtEntgegen { musterBepflanzung with flaeche := ⟨499, false, false⟩ } ⟨2027, 1, 1⟩ = some ja := rfl
+example : flurStehtNichtEntgegen { musterBepflanzung with flaeche := ⟨500, false, false⟩ } ⟨2027, 1, 1⟩ = some nein := rfl
 example : antragZeit 2027 ⟨2027, 2, 15⟩ = some ja := rfl
 example : antragZeit 2027 ⟨2027, 2, 16⟩ = some nein := rfl
 example : antragZeit 2019 ⟨2019, 2, 1⟩ = none := rfl

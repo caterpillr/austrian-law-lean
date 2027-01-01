@@ -74,10 +74,10 @@ die Prüfung ist eine der autorisierten Werkstätte. Wer prüft oder ob die Werk
 * § 1 Abs 1 (Ziel); § 1 Abs 2 ist nur als Eingabe `imAnwendungsbereich` geführt.
 * § 2 Abs 1 und Abs 3: regelmäßige Kalibrierung, Wartung und Wechsel der Zubehörteile (ohne Zahl und Frist).
 * § 3: Liste der überprüfungspflichtigen Geräte und die Ausnahmen des Abs 2 (Gerätearten, keine Rechtsfolge im Modell).
-* § 4 Abs 3: neuerliche Überprüfung bei Umständen während des Intervalls, angemessene Frist, Ungültigerklärung (Verwaltungsverfahren).
+* § 4 Abs 3: neuerliche Überprüfung bei Umständen während des Intervalls, angemessene Frist, Ungültigerklärung (Verwaltungsverfahren); das Einsatzverbot ist nur als Eingabe geführt.
 * § 5 und Anlage 1: Prüfanleitung, Kontrollplatz, kalibrierte Geräte (nicht gelesen, nur als PDF).
 * § 6 Abs 1 bis 5, Abs 7 bis 10: Berichte, Ausfertigungen, Format der Plakette (DIN A7), Register, Kostenersatz, Ungültigerklärung.
-* § 7 Abs 2 und 3: Mitführen der Urkunde, Ungültigkeit nach § 4 Abs 3 als Verbot.
+* § 7 Abs 2 und 3: Mitführen der Urkunde; die Gleichstellung der Ungültigerklärung (Verbot) ist nur als Eingabe geführt.
 * § 8 Abs 1, 3 bis 9: Autorisierung für fünf Jahre, Anzeigen, Aufsicht, Widerruf, Register der Werkstätten.
 * § 9: Werkstätten aus anderen Bundesländern.
 * § 10: Verweis auf das Maß- und Eichgesetz und die Pflanzenschutzmittelverordnung 2011.
@@ -197,7 +197,8 @@ structure Einsatz where
   pflichtig : Bool
   /-- § 2 Abs 2 Z 1: die Prüfplakette nach § 6, falls am Gerät. -/
   plakette : Option Plakette
-  /-- § 7 Abs 3 mit § 4 Abs 3: Der Einsatz ist nach einer angeordneten Nachprüfung verboten. -/
+  /-- § 7 Abs 3 mit § 4 Abs 3: Der Einsatz ist nach einer angeordneten Nachprüfung verboten. Das betrifft nur Geräte mit gleichwertiger
+  Bescheinigung (bei der Salzburger Plakette wirkt die Ungültigerklärung); sonst `false` setzen. -/
   verbotNachNachpruefung : Bool
   /-- § 2 Abs 2 Z 2: gleichwertige Bescheinigung nach § 7, falls vorhanden: Ende ihres Prüfzeitraums. -/
   gleichwertigEnde : Option Datum
@@ -229,6 +230,7 @@ def einsatzWertung (e : Einsatz) (t : Datum) : Option Wertung :=
 
 /-- § 13 Abs 3 Satz 1: Eine bis 31. März 2017 vor der Rechtskraft der Autorisierung durchgeführte Überprüfung gilt als Überprüfung
 nach dieser Verordnung, wenn die Werkstätte das bestätigt. `none`: nach dem 31. März 2017 greift der Übergang nicht.
+Annahme: Es geht um eine Überprüfung vor der Rechtskraft der Autorisierung; eine spätere reguläre braucht die Bestätigung nicht.
 Der Befund über die Bestätigung ist eine Wertung, `offen` bis dahin. @key 20001054/p13@LSB40025479/abs3/satz1 -/
 def uebergangsPruefung (durchgefuehrt : Datum) (bestaetigt : Wertung) : Option Wertung :=
   if Datum.le durchgefuehrt uebergangBis then some bestaetigt else none

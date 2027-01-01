@@ -40,7 +40,7 @@ def frei : Zeile → Frei
   | .geraetPruefen => .offen
   | .plaketteNachlauf => .keine
 
-/-- Drei Jahre ab dem Prüftag. -/
+/-- Drei Jahre ab dem Prüftag (in den letzten vier Monaten des alten Intervalls: ab dessen Ende, § 4 Abs 2). -/
 theorem sbg_geraet_drei_jahre :
     dauer .geraetPruefen = .jahre 3 ∧
     AustrianLawLean.SbgPSGPruefV.Ueberpruefung.intervallEnde ⟨2027, 3, 15⟩ = ⟨2030, 3, 15⟩ := by
