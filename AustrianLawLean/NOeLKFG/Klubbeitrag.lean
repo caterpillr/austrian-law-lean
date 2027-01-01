@@ -46,26 +46,31 @@ Keine Rechtssatzaussage ist in dieses Modul übernommen.
 * Die Stimmen und Wahlberechtigten sind Eingaben (Ergebnis der letzten Landtagswahl).
 * Abs 1 zählt alle Abgeordneten der Partei; Regierungsmitglieder gehören nach § 1 Abs 2 dem Klub an und werden hier
   mitgezählt (Lesart).
-* **Lesart** zu § 2 Abs 3 letzter Satz („mit Ablauf jenes Quartals nicht mehr zu gewähren“): das Quartal, in dem die
-  Voraussetzung des § 1 wegfällt, wird noch voll gefördert. Der Text kann auch so gelesen werden, dass schon dieses
-  Quartal nicht mehr zählt; das Modell rechnet die erste Lesart (`letzterFoerdertag`).
+* § 2 Abs 3 letzter Satz („mit Ablauf jenes Quartals nicht mehr zu gewähren“): nach dem Wortlaut ist das Quartal, in
+  dem die Voraussetzung des § 1 wegfällt, noch voll gefördert (`letzterFoerdertag`). Eine andere Lesart sehen wir nicht.
 
 ## Nicht modelliert
 
 * **§ 1 Abs 2** (Regierungsmitglieder gehören dem Klub an): als Eingabe der Klubstärke, keine eigene Rechtsfolge.
+* **§ 2 Abs 1 Satz 1 und Abs 3** (Klubanteil nur auf Bitte der Klubs, Förderung nur bei fortbestehender Voraussetzung):
+  kein Antrag und keine Bedingung sind Eingaben der Funktionen; der Anspruch selbst ist nicht geprüft.
+* **§ 3 Abs 3** (Neuberechnung der Teilbeträge bei geänderter Bemessungsgrundlage): Die Teilbeträge werden hier nur für
+  einen Jahresbetrag gerechnet, eine Neuberechnung ist nicht geführt.
 * **§ 2 Abs 1 Satz 2** (Klubs dürfen Parteien heranziehen): kein Tatbestand mit Rechtsfolge.
-* **§ 4** (Erhöhung nach Gehalt der Dienstklasse VII): siehe oben; Gehaltsdaten stehen nicht im Gesetz.
+* **§ 4** (Erhöhung nach Gehalt der Dienstklasse VII): siehe oben; Gehaltsdaten stehen nicht im Gesetz. Der Klubanteil
+  `klubAnteilCent?` ist deshalb nur eine Untergrenze.
 * **§ 5 Satz 2** (Außerkrafttreten des Gesetzes von 1972): Übergangsrecht für vor 1975.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 1, 2, 3, 4 NÖ LKFG | `klubBildet`, `klubAnteilAm`, `foerderBeginn`, `letzterFoerdertag`, `klubraten_summe`
+-- Modultabelle: §§ 1, 2, 3, 4 NÖ LKFG | `klubBildet`, `klubAnteilCent?`, `foerderBeginn`, `letzterFoerdertag`, `klubraten_summe`
 
 namespace AustrianLawLean.NOeLKFG
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Landtagsklubs
 
-/-- Der Landtagsklub: mehr als drei Abgeordnete derselben wahlwerbenden Partei (§ 1 Abs 1). -/
+/-- Der Landtagsklub: mehr als drei Abgeordnete derselben wahlwerbenden Partei (§ 1 Abs 1). Ob die Regierungsmitglieder
+mitzählen (§ 1 Abs 2), ist eine Lesart: die Zahl ist hier die der Abgeordneten einschließlich dieser Mitglieder. -/
 def klubBildet (abgeordnete : Nat) : Bool := 3 < abgeordnete
 
 /-- Beispiel: Bei drei Abgeordneten entsteht kein Klub, bei vier schon. -/
@@ -77,32 +82,30 @@ def grundbetragCent : Nat := 282
 /-- Der Gesamtbeitrag in Cent: Grundbetrag mal Wahlberechtigte bei der letzten Landtagswahl (§ 2 Abs 2 Satz 1). -/
 def gesamtbeitragCent (wahlberechtigte : Nat) : Nat := grundbetragCent * wahlberechtigte
 
-/-- Der Klubanteil in Cent (§ 2 Abs 2 Satz 2): Gesamtbeitrag mal gültige Stimmen des Klubs, geteilt durch alle gültigen
-Stimmen. `none`, wenn der Bruch nicht aufgeht (Rundung nicht geregelt). -/
+/-- Der Klubanteil in Cent (§ 2 Abs 2 Satz 2) mit dem Grundbetrag von 2003: Gesamtbeitrag mal gültige Stimmen des Klubs,
+geteilt durch alle gültigen Stimmen. `none`, wenn der Bruch nicht aufgeht (Rundung nicht geregelt) oder die Klubstimmen
+mehr sind als alle gültigen Stimmen. Weil § 4 den Betrag nur erhöht, ist das Ergebnis eine **Untergrenze** des geltenden
+Anteils, nicht der geltende Anteil selbst. -/
 def klubAnteilCent? (wahlberechtigte gueltigeGesamt gueltigeKlub : Nat) : Option Nat :=
   anteilCent? (gesamtbeitragCent wahlberechtigte) gueltigeKlub gueltigeGesamt
 
-/-- Beispiel: 1.000.000 Wahlberechtigte, 700.000 gültige Stimmen insgesamt, 70.000 für den Klub: der Anteil ist
-28.200.000 Cent, also 282.000 Euro (Gesamtbeitrag 2.820.000 Euro, ein Zehntel der gültigen Stimmen). -/
+/-- Beispiel: 1.000.000 Wahlberechtigte, 700.000 gültige Stimmen insgesamt, 70.000 für den Klub: der Anteil mit dem
+Grundbetrag von 2003 ist 28.200.000 Cent, also 282.000 Euro (Gesamtbeitrag 2.820.000 Euro). -/
 example : klubAnteilCent? 1000000 700000 70000 = some 28200000 := by decide
 
 /-- Beispiel: Dieselbe Rechnung, aber 70.001 Stimmen: der Bruch geht nicht auf, die Rundung ist nicht geregelt. -/
 example : klubAnteilCent? 1000000 700000 70001 = none := by decide
 
-/-- Der Klubanteil am Stichtag (§ 2 Abs 2): die Fassung gilt seit 1. Jänner 2015 (RIS); vor dem Stichtag `none`. -/
-def klubAnteilAm (stichtag : Datum) (wahlberechtigte gueltigeGesamt gueltigeKlub : Nat) : Option Nat :=
-  if stichtag.jahr < 2015 then none else klubAnteilCent? wahlberechtigte gueltigeGesamt gueltigeKlub
-
-/-- Beispiel: Am 31. Dezember 2014 gilt die Fassung noch nicht. -/
-example : klubAnteilAm ⟨2014, 12, 31⟩ 1000000 700000 70000 = none := by decide
-
-/-- Beispiel: Am 1. Jänner 2015 gilt sie, und der Betrag ist der des Beispiels oben. -/
-example : klubAnteilAm ⟨2015, 1, 1⟩ 1000000 700000 70000 = some 28200000 := by decide
+/-- Beispiel: Mehr Klubstimmen als gültige Stimmen insgesamt ist unmöglich: `none`. -/
+example : klubAnteilCent? 1000000 700000 700001 = none := by decide
 
 /-- Der nächste Quartalsbeginn nach dem Tag `d`: der erste Tag des Quartals, das auf das Quartal von `d` folgt. -/
 def naechsterQuartalsbeginn (d : Datum) : Datum :=
   if (d.monat - 1) / 3 = 3 then ⟨d.jahr + 1, 1, 1⟩
   else ⟨d.jahr, 3 * ((d.monat - 1) / 3 + 1) + 1, 1⟩
+
+/-- Beispiel: Ein Tag im Oktober liegt im letzten Quartal: der nächste Quartalsbeginn ist der 1. Jänner des Folgejahres. -/
+example : naechsterQuartalsbeginn ⟨2027, 10, 5⟩ = ⟨2028, 1, 1⟩ := by decide
 
 /-- Der Beginn der Förderung (§ 2 Abs 3 Satz 1): das Quartal, das auf die erste Sitzung des neugewählten Landtages
 folgt, also sein nächster Quartalsbeginn. -/
@@ -125,16 +128,23 @@ def aenderungWirksamAb (d : Datum) : Datum :=
 /-- Beispiel: Eine Änderung am 1. April 2027 gilt schon am 1. April (§ 2 Abs 4 Satz 2). -/
 example : aenderungWirksamAb ⟨2027, 4, 1⟩ = ⟨2027, 4, 1⟩ := by decide
 
+/-- Beispiel: Eine Änderung am 1. Oktober 2027 gilt schon am 1. Oktober, nicht erst am 1. Jänner 2028. -/
+example : aenderungWirksamAb ⟨2027, 10, 1⟩ = ⟨2027, 10, 1⟩ := by decide
+
 /-- Beispiel: Eine Änderung am 2. April 2027 gilt erst ab dem 1. Juli 2027 (§ 2 Abs 4 Satz 1). -/
 example : aenderungWirksamAb ⟨2027, 4, 2⟩ = ⟨2027, 7, 1⟩ := by decide
 
-/-- Der letzte Tag, für den die Förderung gebührt (§ 2 Abs 3 letzter Satz, Lesart): das Ende des Quartals, in dem die
-Voraussetzung des § 1 wegfällt, also der Tag vor dem nächsten Quartalsbeginn. -/
+/-- Der letzte Tag, für den die Förderung gebührt (§ 2 Abs 3 letzter Satz): das Ende des Quartals, in dem die
+Voraussetzung des § 1 wegfällt, also der Tag vor dem nächsten Quartalsbeginn. Nach dem Wortlaut („mit Ablauf jenes
+Quartals nicht mehr zu gewähren“) ist dieses Quartal noch voll gefördert. -/
 def letzterFoerdertag (wegfall : Datum) : Datum :=
   Datum.vortag (naechsterQuartalsbeginn wegfall)
 
 /-- Beispiel: Fällt die Voraussetzung am 15. Mai 2027 weg, gebührt die Förderung noch bis zum 30. Juni 2027. -/
 example : letzterFoerdertag ⟨2027, 5, 15⟩ = ⟨2027, 6, 30⟩ := by decide
+
+/-- Beispiel: Fällt die Voraussetzung am 31. Dezember 2027 weg, gebührt die Förderung noch bis zum 31. Dezember 2027. -/
+example : letzterFoerdertag ⟨2027, 12, 31⟩ = ⟨2027, 12, 31⟩ := by decide
 
 /-- Die erste Rate nach § 3 Abs 2: der Jahresbetrag ohne die drei gleichen Raten; sie gleicht den Rest aus. -/
 def ersteRate (jahresbetragCent : Nat) : Nat := jahresbetragCent - 3 * (jahresbetragCent / 4)

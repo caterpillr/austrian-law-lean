@@ -105,7 +105,7 @@ example : zahlungstermine 2027 = [⟨2027, 2, 1⟩, ⟨2027, 5, 1⟩, ⟨2027, 8
 /-- Die Zahlungstermine, wenn das Gesetz am Stichtag gilt: seit 1. Jänner 2013 (§ 4 Abs 1), § 3 seither unverändert.
 Vor dem Stichtag 1. Jänner 2013 gibt es das Gesetz nicht: `none`. -/
 def zahlungstermineAm (stichtag : Datum) (j : Nat) : Option (List Datum) :=
-  if stichtag.jahr < 2013 then none else some (zahlungstermine j)
+  if stichtag.jahr < 2013 ∨ j < 2013 then none else some (zahlungstermine j)
 
 /-- Beispiel: Am 31. Dezember 2012 gilt das Gesetz noch nicht. -/
 example : zahlungstermineAm ⟨2012, 12, 31⟩ 2012 = none := by decide
@@ -119,5 +119,14 @@ example : (zaehlendeMitglieder 4 1).bind (fun z => anteilCent? 12000000 z 20) = 
 
 /-- Die Neuberechnung nach § 3 Abs 2 gilt vom Monatsersten nach der Veränderung: am 1. März 2027 gilt der 1. April. -/
 example : monatserstesNach ⟨2027, 3, 1⟩ = ⟨2027, 4, 1⟩ := by decide
+
+/-- Grenzfall: Ein Klub, dessen Mitglieder alle in der Regierung sind, zählt 0. -/
+example : zaehlendeMitglieder 1 1 = some 0 := by decide
+
+/-- Grenzfall: Am 31. Dezember 2012 gilt das Gesetz noch nicht, auch für 2013. -/
+example : zahlungstermineAm ⟨2012, 12, 31⟩ 2013 = none := by decide
+
+/-- Grenzfall: Am 1. Jänner 2013 für das Jahr 2012 gibt es keine Termine. -/
+example : zahlungstermineAm ⟨2013, 1, 1⟩ 2012 = none := by decide
 
 end AustrianLawLean.BgldLKFG

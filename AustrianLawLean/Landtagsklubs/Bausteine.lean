@@ -50,9 +50,9 @@ open AustrianLawLean.Grundlagen
 
 /-- Der Anteil eines Klubs am Gesamtbetrag im Verhältnis seiner Mitglieder (Bgld § 2 Abs 2, Oö § 2 Abs 2):
 `gesamt * mitglieder / summe`, in Cent. Gibt es keinen Bruch, der aufgeht, oder ist die Summe 0, ist das Ergebnis
-`none`: das Gesetz regelt dann die Rundung nicht. -/
+`none`: das Gesetz regelt dann die Rundung nicht. Mehr Mitglieder als die Summe ist unmöglich und ergibt ebenso `none`. -/
 def anteilCent? (gesamt mitglieder summe : Nat) : Option Nat :=
-  if summe ≠ 0 ∧ (gesamt * mitglieder) % summe = 0 then some ((gesamt * mitglieder) / summe) else none
+  if summe ≠ 0 ∧ mitglieder ≤ summe ∧ (gesamt * mitglieder) % summe = 0 then some ((gesamt * mitglieder) / summe) else none
 
 /-- Geht der Anteil auf, ist er genau der Bruch: Anteil mal Summe gleich Gesamtbetrag mal Mitglieder. -/
 theorem anteilCent?_exakt (gesamt mitglieder summe a : Nat) (h : anteilCent? gesamt mitglieder summe = some a) :
@@ -61,7 +61,7 @@ theorem anteilCent?_exakt (gesamt mitglieder summe a : Nat) (h : anteilCent? ges
   split at h
   · rename_i hc
     cases h
-    exact Nat.div_mul_cancel (Nat.dvd_of_mod_eq_zero hc.2)
+    exact Nat.div_mul_cancel (Nat.dvd_of_mod_eq_zero hc.2.2)
   · exact absurd h (by simp)
 
 /-- Beispiel: 120.000 Euro (12.000.000 Cent) auf 20 Mitglieder; ein Klub mit 3 Mitgliedern bekommt 1.800.000 Cent. -/
@@ -69,6 +69,9 @@ example : anteilCent? 12000000 3 20 = some 1800000 := by decide
 
 /-- Beispiel: 1.001 Cent auf 3 Mitglieder; der Bruch geht nicht auf, das Gesetz sagt nichts zur Rundung. -/
 example : anteilCent? 1001 1 3 = none := by decide
+
+/-- Beispiel: 5 Mitglieder in einer Summe von 3 ist unmöglich. -/
+example : anteilCent? 100 5 3 = none := by decide
 
 /-- Beispiel: eine Summe von 0 Mitgliedern ist keine Verteilung. -/
 example : anteilCent? 100 1 0 = none := by decide
@@ -90,5 +93,14 @@ example : monatserstesNach ⟨2027, 3, 1⟩ = ⟨2027, 4, 1⟩ := by decide
 
 /-- Beispiel: Veränderung am 15. Dezember 2027 → Stichtag 1. Jänner 2028. -/
 example : monatserstesNach ⟨2027, 12, 15⟩ = ⟨2028, 1, 1⟩ := by decide
+
+/-- Grenzfall: Sind alle Mitglieder zählend, ist der Anteil der ganze Betrag. -/
+example : anteilCent? 20 3 3 = some 20 := by decide
+
+/-- Grenzfall: Eine Summe von 1 gibt den ganzen Betrag. -/
+example : anteilCent? 10 1 1 = some 10 := by decide
+
+/-- Grenzfall: Am 30. November ist der Stichtag der 1. Dezember. -/
+example : monatserstesNach ⟨2027, 11, 5⟩ = ⟨2027, 12, 1⟩ := by decide
 
 end AustrianLawLean.Landtagsklubs
