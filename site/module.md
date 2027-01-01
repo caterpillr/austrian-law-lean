@@ -466,6 +466,7 @@
 | [`Alltagsfristen/BSVG1.lean`](AustrianLawLean/Alltagsfristen/BSVG1.lean) | Übersichtsseite Fristen: Weiterversicherung der Bauern (§§ 8, 9 BSVG) | `bsvg_kv_weiter_sechs_monate`, `bsvg_pv_weiter_sechs_monate` |
 | [`Alltagsfristen/BSVG2.lean`](AustrianLawLean/Alltagsfristen/BSVG2.lean) | Übersichtsseite Fristen: Option, Mahnung und Rückforderung bei den Bauernbeiträgen (§§ 23, 34, 40 BSVG) | `bsvg2_option_frist`, `bsvg2_mahnung_frist`, `bsvg2_rueckforderung_frist` |
 | [`Alltagsfristen/BSVG3.lean`](AustrianLawLean/Alltagsfristen/BSVG3.lean) | Übersichtsseite Fristen: Antrag und Verfall bei Leistungen der Bauernversicherung (§§ 51, 66 BSVG) | `bsvg3_antrag_frist`, `bsvg3_verfall_frist` |
+| [`Alltagsfristen/BSVG4.lean`](AustrianLawLean/Alltagsfristen/BSVG4.lean) | Übersichtsseite Fristen: Schwangerschaft bei der Bauernversicherung melden (§ 98 BSVG) | `bsvg4_schwangerschaft_frist` |
 | [`Alltagsfristen/DHG.lean`](AustrianLawLean/Alltagsfristen/DHG.lean) | Übersichtsseite Fristen: Ansprüche zwischen Dienstgeber und Dienstnehmer binnen sechs Monaten (§ 6 DHG) | `dhg_sechs_monate` |
 | [`Alltagsfristen/DPMG.lean`](AustrianLawLean/Alltagsfristen/DPMG.lean) | Übersichtsseite Fristen: fehlende Angaben nach der zweiten Mahnung nachreichen (§ 20 Abs 3 DPMG) | `dpmg_mahnung_frist` |
 | [`Alltagsfristen/DVG.lean`](AustrianLawLean/Alltagsfristen/DVG.lean) | Übersichtsseite Fristen: Vorstellung gegen ein Dienstrechtsmandat (§ 9 Abs 3 DVG) | `dvg_vorstellung_zwei_wochen` |
@@ -1341,6 +1342,7 @@
 | [`Betraege/BgldJagdG.lean`](AustrianLawLean/Betraege/BgldJagdG.lean) | Übersichtsseite Beträge: Burgenland, Wild beunruhigen oder ankirren als Nichtjäger (§ 162 Bgld. JagdG) | `zeileJagdfremdBgld` |
 | [`Betraege/BgldKAG.lean`](AustrianLawLean/Betraege/BgldKAG.lean) | Übersichtsseite Beträge: Kostenbeitrag im Spital im Burgenland (§ 57 Bgld. KAG 2000) | `zeileSpitalBgld` |
 | [`Betraege/BgldLBetrG.lean`](AustrianLawLean/Betraege/BgldLBetrG.lean) | Übersichtsseite Beträge: Burgenland, Freibetrag in der Grundversorgung (§ 2 Grundversorgungs-Verordnung) | `zeileGrundversorgungFreibetrag` |
+| [`Betraege/BSVG4.lean`](AustrianLawLean/Betraege/BSVG4.lean) | Übersichtsseite Beträge: Behandlungsbeitrag und Wochengeld der Bauernversicherung (§§ 80, 98 BSVG) | `bsvg4_betraege_wie_modell` |
 | [`Betraege/EKHG.lean`](AustrianLawLean/Betraege/EKHG.lean) | Übersichtsseite Beträge: Höchstbeträge nach §§ 15, 16 EKHG | `zeileHoechstbetraege` |
 | [`Betraege/EStG.lean`](AustrianLawLean/Betraege/EStG.lean) | Übersichtsseite Beträge: Aktivitätsfreibetrag (§ 105a Abs 4 EStG) | `zeileAktivitaetsfreibetrag` |
 | [`Betraege/EUVollstrAHG.lean`](AustrianLawLean/Betraege/EUVollstrAHG.lean) | Übersichtsseite Beträge: Schwelle der Vollstreckungsamtshilfe in der EU (§ 15 Abs 3 EU-VollstrAHG) | `zeileAmtshilfeSchwelle` |
@@ -1675,6 +1677,11 @@
 | [`BSVG/Faelligkeit.lean`](AustrianLawLean/BSVG/Faelligkeit.lean) | §§ 32 bis 33d BSVG (Beitragsmonate, Quartalsvorschreibung, Fälligkeit, Differenzbeitragsgrundlagen, Erstattungen), VwGH 2008/08/0271, Ra 2017/08/0084 | `quartals_termine`, `abmeldung_hoechstens_drei`, `beginn_fuenfzehnter`, `erstattung_bsvg_beispiel` |
 | [`BSVG/Freiwillig.lean`](AustrianLawLean/BSVG/Freiwillig.lean) | §§ 8 bis 12 BSVG, OGH RS0083752 | `kv_frist`, `formal_nicht_bei_teilversicherung`, `uv_selbst_grenzen` |
 | [`BSVG/Grundlage.lean`](AustrianLawLean/BSVG/Grundlage.lean) | §§ 23 Abs 1a, 1b, 4 bis 4e, 6 bis 12, 23a, 23b BSVG (Option, Einkünfte, Angehörige, Höchst- und Mindestgrundlage, Zurechnung) | `option_frist`, `angehoerige_teile`, `zurechnung_grenzen`, `mindest_2026_2027` |
+| [`BSVG/KvAnspruch.lean`](AustrianLawLean/BSVG/KvAnspruch.lean) | §§ 74 bis 79, 80a, 84 BSVG, SVS-Satzung § 36, VwGH 91/08/0091, 2006/08/0038 | `bsvg_behandlung_ohne_grenze`, `bsvg_sechs_wochen` |
+| [`BSVG/KvKostenanteil.lean`](AustrianLawLean/BSVG/KvKostenanteil.lean) | §§ 80, 86 bis 88 BSVG, SVS-Satzung §§ 8, 11, 37 bis 39a, OGH RS0085799, RS0111541, RS0119105 | `bsvg_behandlungsbeitrag`, `bsvg_heilbehelf_zehn_prozent`, `bsvg_befreiung` |
+| [`BSVG/KvLeistungen.lean`](AustrianLawLean/BSVG/KvLeistungen.lean) | §§ 81 bis 85, 89 bis 94 BSVG, SVS-Satzung §§ 12, 19, OGH RS0085804 | `bsvg_vorsorge_jaehrlich` |
+| [`BSVG/KvMutterschaft.lean`](AustrianLawLean/BSVG/KvMutterschaft.lean) | §§ 97 bis 99b BSVG, BGBl. I Nr. 147/2026 | `bsvg_mutterschaft_frist`, `bsvg_betriebszuschuss_grenze` |
+| [`BSVG/KvZahnReha.lean`](AustrianLawLean/BSVG/KvZahnReha.lean) | §§ 95 bis 96b, 100 bis 101a BSVG, SVS-Satzung §§ 8, 10, OGH RS0085831, RS0119105 | `bsvg_spange`, `bsvg_reha_zuzahlung_2027` |
 | [`BSVG/Meldung.lean`](AustrianLawLean/BSVG/Meldung.lean) | §§ 16 bis 22 BSVG, VwGH 89/08/0206 | `anmeldung_ein_monat`, `pension_sieben_tage`, `saeumnis_hoechstbeitrag`, `bsvg_strafrahmen_440` |
 | [`BSVG/Pflicht.lean`](AustrianLawLean/BSVG/Pflicht.lean) | §§ 1a bis 2b BSVG, VwGH Ra 2026/08/0087, Ra 2022/08/0125, Ro 2022/08/0008 | `hobby_zaehlt`, `ausbildung_schliesst_aus`, `ehegatten_beide`, `einheitswert_grenzen`, `alter_fuenfzehn` |
 | [`BSVG/Ruhen.lean`](AustrianLawLean/BSVG/Ruhen.lean) | §§ 54 bis 60 BSVG (Ruhen bei Haft, Ausland und Präsenzdienst, Erwerbseinkommen, Zusammentreffen, Änderungen) | `bsvg_ruhen_haft_beispiele`, `bsvg_ausland_nur_unfallversicherung`, `bsvg_zusammentreffen_beispiele` |

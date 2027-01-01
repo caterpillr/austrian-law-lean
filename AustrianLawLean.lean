@@ -464,6 +464,7 @@ import AustrianLawLean.Alltagsfristen.BStFG
 import AustrianLawLean.Alltagsfristen.BSVG1
 import AustrianLawLean.Alltagsfristen.BSVG2
 import AustrianLawLean.Alltagsfristen.BSVG3
+import AustrianLawLean.Alltagsfristen.BSVG4
 import AustrianLawLean.Alltagsfristen.DHG
 import AustrianLawLean.Alltagsfristen.DPMG
 import AustrianLawLean.Alltagsfristen.DVG
@@ -1351,6 +1352,7 @@ import AustrianLawLean.Betraege.BgldKAG
 import AustrianLawLean.Betraege.BgldLBetrG
 import AustrianLawLean.Betraege.BSVG1
 import AustrianLawLean.Betraege.BSVG2
+import AustrianLawLean.Betraege.BSVG4
 import AustrianLawLean.Betraege.EKHG
 import AustrianLawLean.Betraege.EStG
 import AustrianLawLean.Betraege.EUVollstrAHG
@@ -1699,6 +1701,11 @@ import AustrianLawLean.BSVG.Entziehung
 import AustrianLawLean.BSVG.Faelligkeit
 import AustrianLawLean.BSVG.Freiwillig
 import AustrianLawLean.BSVG.Grundlage
+import AustrianLawLean.BSVG.KvAnspruch
+import AustrianLawLean.BSVG.KvKostenanteil
+import AustrianLawLean.BSVG.KvLeistungen
+import AustrianLawLean.BSVG.KvMutterschaft
+import AustrianLawLean.BSVG.KvZahnReha
 import AustrianLawLean.BSVG.Meldung
 import AustrianLawLean.BSVG.Pflicht
 import AustrianLawLean.BSVG.Ruhen
@@ -2713,6 +2720,7 @@ import AustrianLawLean.Fragen.Bauen
 import AustrianLawLean.Fragen.BauenGrenzen
 import AustrianLawLean.Fragen.BauenZaunPv
 import AustrianLawLean.Fragen.Bauernbeitraege
+import AustrianLawLean.Fragen.Bauernkrankenversicherung
 import AustrianLawLean.Fragen.Bauernleistungen
 import AustrianLawLean.Fragen.Bauernrueckstaende
 import AustrianLawLean.Fragen.Bauernversicherung
