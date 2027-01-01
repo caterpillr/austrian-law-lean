@@ -51,7 +51,7 @@ Zu §§ 74 bis 75c nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 74 bis 75d BDG (Sonderurlaub, Karenzurlaub, Pflegekarenz, Frühkarenz) | `bdg_sonderurlaub_hoechstens_zwoelf_wochen`, `bdg_karenzurlaub_endet_nach_zehn_jahren`, `bdg_fruehkarenz_partner_bis_drei_monate`
+-- Modultabelle: §§ 74 bis 75d BDG (Sonderurlaub, Karenzurlaub, Pflegekarenz, Frühkarenz) | `bdg_sonderurlaub_hoechstens_zwoelf_wochen`, `bdg_karenzurlaub_endet_nach_zehn_jahren`, `bdg_fruehkarenz_partner_bis_drei_monate`, `bdg_alter_karenzurlaub_braucht_antrag`
 
 namespace AustrianLawLean.BDG.Karenzurlaub
 
@@ -229,6 +229,22 @@ def ruhegenussMonate (antrag : Bool) (z : Zweck) (dauer anlassMonate : Nat) (fru
   if antrag then vorrueckungMonate z dauer anlassMonate frueher else 0
 
 example : ruhegenussMonate true .ausbildung 48 0 [] = 36 ∧ ruhegenussMonate false .ausbildung 48 0 [] = 0 := by decide
+
+/-- § 241a Abs 4 Satz 1: Für vor dem 1. Jänner 2013 gewährte Karenzurlaube gilt § 75a in der Fassung vom 31. Dezember 2012
+    (`NOR40103585`) weiter: Fälle des Abs 2 Z 2 zählen nur auf Antrag (spätestens ein Jahr nach Antritt,
+    sonst unwirksam; `antragRechtzeitig` ist Eingabe), für alle zeitabhängigen Rechte. Ab 2013 gewährte: `vorrueckungMonate`.
+    Gehaltsfolgen nach § 22 GehG sind nicht modelliert. @key 10008470/p241a/abs4/satz1 -/
+def vorrueckungMonateNachGewaehrung (gewaehrt : Datum) (antragRechtzeitig : Bool) (z : Zweck) (dauer anlassMonate : Nat)
+    (frueher : List (Nat × Bool)) : Nat :=
+  if gewaehrt.lt ⟨2013, 1, 1⟩ && !antragRechtzeitig && z != .kraftGesetzes then 0
+  else vorrueckungMonate z dauer anlassMonate frueher
+
+/-- Beidseitig am Grenztag. -/
+theorem bdg_alter_karenzurlaub_braucht_antrag :
+    vorrueckungMonateNachGewaehrung ⟨2012, 12, 31⟩ false .ausbildung 48 0 [] = 0 ∧
+    vorrueckungMonateNachGewaehrung ⟨2012, 12, 31⟩ true .ausbildung 48 0 [] = 36 ∧
+    vorrueckungMonateNachGewaehrung ⟨2013, 1, 1⟩ false .ausbildung 48 0 [] = 36 ∧
+    vorrueckungMonateNachGewaehrung ⟨2012, 1, 1⟩ false .kraftGesetzes 30 24 [] = 24 := by decide +kernel
 
 /-! ## Arbeitsplatz nach Karenz (§ 75b) -/
 
