@@ -1,0 +1,135 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000052",
+  "indizes": [
+    "00 Landesverfassung, Landtag und Landesregierung"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ LBG 1997",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40000712",
+      "hash": "sha256:580fa700dba1a0866dec3bc89670de3e8d30b9d4d65f92404da3a1be26b697d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeLGBezG/Bezug.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LBG 1997",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40000713",
+      "hash": "sha256:29e250e9ecdd6dee7ae1dc6f0be06ec0a8e55e1bd59615f9d8945af8bb1e6764",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeLGBezG/Bezug.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LBG 1997",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40000717",
+      "hash": "sha256:9dc51349dc5beebd093b73f0c1fbb33661c6bde6608046062e89bf24c43c2904",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeLGBezG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LBG 1997",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LNO40000718",
+      "hash": "sha256:cee12b847062b72bdb1616491d666bedeea999c83fc9c34af89888b07ff2aa49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeLGBezG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LBG 1997",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LNO40067584",
+      "hash": "sha256:9187788084f682b76e8f652f7fae73cca084801544f41936ed29d7d6a246bd3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeLGBezG/Bezug.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LBG 1997",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LNO40070517",
+      "hash": "sha256:ecd019b59275c6cdb3b198b5a2cd5e32e5f42f4c1d3cb3c0d9cb1e3b14240419",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeLGBezG/Bezug.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LBG 1997",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LNO40070519",
+      "hash": "sha256:ac6dea4e00ffaef8156a7b1947464c6852f2b0506f1415eceb1026b1fd985837",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeLGBezG/Bezug.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LBG 1997",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LNO40067589",
+      "hash": "sha256:7927cc6f540e6230c355a985068fb5b80ec7dfdc3df10a9aaddcae60f6796b98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeLGBezG/Bezug.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LBG 1997",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LNO40000729",
+      "hash": "sha256:ee2cdece6fdb914a264dc8cd08ea86bf23037fafc4cd903d596eadefe409487a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeLGBezG/Pension.lean"
+      ]
+    }
+  ]
+}
