@@ -135,3 +135,7 @@ Nicht ergänzt: `beitragsbedarf` und `uvBeitragTraeger` (keine Alltagsfrist und 
 **Nicht nachgelesen:** Rechtssätze, Materialien, die verwiesenen Bestimmungen des ASVG, die Satzung der BVAEB.
 
 Keine Rechtsauskunft.
+
+## Gate
+
+Volles Gate am 1. Jänner 2027 auf `a80f3011e`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
