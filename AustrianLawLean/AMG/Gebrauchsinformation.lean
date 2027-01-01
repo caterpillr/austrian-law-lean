@@ -100,10 +100,7 @@ def beilagePflicht : Art → Wertung
     `beilage`: Es liegt eine Beilage nach dem Stand der Zusammenfassung der Produkteigenschaften bei; `deutsch`: sie ist deutsch; `spracheErlassen`: das Bundesamt hat nach § 16 Abs 6 Satz 2 von der deutschen Sprache abgesehen (Ermessen, das das Modell nicht prüft; gilt nicht für homöopathische, weil § 16a keine Befreiung von der Sprache kennt).
     * @key p16/abs6/satz2 -/
 def verkehrNachBeilage (art : Art) (beilage deutsch : Bool) (spracheErlassen : Bool) : Wertung :=
-  match beilagePflicht art with
-  | .ja => if beilage && (deutsch || (spracheErlassen && art ≠ .homoeopathisch)) then .offen else .nein
-  | .nein => .offen
-  | .offen => .offen
+  if beilagePflicht art = .ja && !(beilage && (deutsch || (spracheErlassen && art ≠ .homoeopathisch))) then .nein else .offen
 
 /-- § 16a Abs 3: Kann das Bundesamt auf Antrag eine Ausnahme von einem Erfordernis der Beilage homöopathischer Arzneispezialitäten gewähren? ‚kann‘: höchstens `offen`.
     * @key p16a/abs3 -/

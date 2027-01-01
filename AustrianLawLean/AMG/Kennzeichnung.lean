@@ -29,7 +29,7 @@ Nur die Rechtssätze gelesen (RIS, 1. Jänner 2027, Justiz und VwGH, `AMG §N` u
 ### § 94c Abs 5 bis 7 nennt § 17 Abs 5
 
 * **Art:** Wortlaut.
-* **Wortlaut:** Die Übergangsregel zur Novelle 2005 nennt „die in § 17 Abs. 5 vorgesehene Kennzeichnung“; der heutige Abs 5 betrifft Sicherheitsmerkmale, die Blindenschrift steht in Abs 4.
+* **Wortlaut:** Die Übergangsregel zur Novelle 2005 verweist auf die Kennzeichnung nach § 17 Abs 5; der heutige Abs 5 betrifft Sicherheitsmerkmale, die Blindenschrift steht in Abs 4.
 * **Rechtsprechung:** keine gefunden.
 * **Modell:** Die Übergangsfrist (1. Jänner 2011) ist abgelaufen und wird nicht gerechnet.
 
@@ -123,9 +123,9 @@ def angabeNoetig (art : Art) (teil : Teil) (angabe : Angabe) (rezeptpflichtigAbg
         if aussenVorhanden then ofBool (angabe = .name || angabe = .verabreichung || angabe = .verfalldatum || angabe = .chargennummer || angabe = .inhalt || angabe = .inhaberKurz)
         else abs1Verlangt angabe rezeptpflichtigAbgabe geboten
 
-/-- § 17 Abs 8 Satz 2: Darf der Name auf der kleinen Primärverpackung ohne die Darreichungsform stehen?
+/-- § 17 Abs 8 Satz 2: Darf der Name auf dieser Verpackung ohne die Darreichungsform stehen? Nur auf kleinen Primärverpackungen.
     * @key p17/abs8/satz2 -/
-def ohneDarreichungsform (sicherheitBeeintraechtigt : Wertung) : Wertung := sicherheitBeeintraechtigt.nicht
+def ohneDarreichungsform (teil : Teil) (sicherheitBeeintraechtigt : Wertung) : Wertung := und (ofBool (teil = .klein)) sicherheitBeeintraechtigt.nicht
 
 /-- § 17 Abs 7 Satz 2: Ist eine Blisterpackung so, dass der Name bis zur Entnahme der letzten Einheit lesbar bleibt?
     * @key p17/abs7/satz2 -/
@@ -252,11 +252,19 @@ theorem amg_zusatzhinweise_beispiele :
     zusatzhinweise ⟨false, false, false, false, false, false, false, false⟩ false = [] ∧
     zusatzhinweise ⟨true, false, false, false, false, false, false, false⟩ true = [] ∧
     traditionshinweis .traditionellPflanzlich = .ja ∧ traditionshinweis .zugelassen = .nein ∧
-    ohneDarreichungsform .nein = .ja ∧ ohneDarreichungsform .ja = .nein ∧ ohneDarreichungsform .offen = .offen ∧
+    ohneDarreichungsform .klein .nein = .ja ∧ ohneDarreichungsform .klein .ja = .nein ∧ ohneDarreichungsform .klein .offen = .offen ∧ ohneDarreichungsform .primaer .nein = .nein ∧
     blisterZulaessig true true = .offen ∧ blisterZulaessig true false = .nein ∧ blisterZulaessig false true = .nein ∧
     erlassbar17a .hersteller true = .offen ∧ erlassbar17a .ohneAnwendungsgebiete true = .offen ∧ erlassbar17a .arzthinweis true = .offen ∧
     erlassbar17a .andere true = .nein ∧ erlassbar17a .hersteller false = .nein ∧
     absehenKennzeichnung true .ja .nein = .offen ∧ absehenKennzeichnung true .nein .nein = .nein := by
+  decide
+
+/-- **Anwendungsgebiete:** Nur auf rezeptfreien Packungen Pflicht (Z 14), auf allen Teilen, die Abs 1 folgen. -/
+theorem amg_anwendungsgebiete_nur_rezeptfrei :
+    angabeNoetig .zugelassen .aussen .anwendungsgebiete true true false .nein = .nein ∧ angabeNoetig .zugelassen .aussen .anwendungsgebiete false true false .nein = .ja ∧
+    angabeNoetig .zugelassen .primaer .anwendungsgebiete true true false .nein = .nein ∧ angabeNoetig .zugelassen .primaer .anwendungsgebiete false true false .nein = .ja ∧
+    angabeNoetig .zugelassen .klein .anwendungsgebiete true false false .nein = .nein ∧ angabeNoetig .zugelassen .klein .anwendungsgebiete false false false .nein = .ja ∧
+    angabeNoetig .zugelassen .aussen .anwendungsgebiete true true true .nein = .nein ∧ angabeNoetig .zugelassen .aussen .anwendungsgebiete false true true .nein = .ja := by
   decide
 
 end AustrianLawLean.AMG.Kennzeichnung

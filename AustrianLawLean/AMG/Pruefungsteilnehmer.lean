@@ -44,7 +44,6 @@ Nur die Rechtssätze gelesen (RIS, 1. Jänner 2027, Justiz und VwGH, `AMG §N` u
 * @nicht-modelliert p41/abs4: Verweis auf das Forschungsorganisationsgesetz.
 * @nicht-modelliert p42/t1: Pflicht des Sponsors, eine Kontaktstelle zur Verfügung zu stellen; ohne eigene Bedingung.
 * @nicht-modelliert p46/abs2/satz1: Einleitung der Voraussetzungen der Kostenübernahme.
-* @nicht-modelliert p46/abs1/satz2: Bei akademischen Prüfungen können Dritte die Kosten tragen; sie ersetzen nicht die Pflicht, den Teilnehmern keine Kosten entstehen zu lassen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -210,9 +209,11 @@ def absatzGilt (s : Studienart) (absatz : Nat) : Wertung :=
     * @key p46/abs3 -/
 def kostenTeilnehmerZulaessig (cent : Nat) : Wertung := if cent = 0 then .ja else .nein
 
-/-- § 46 Abs 1 Satz 1: Trägt der Sponsor die Kosten der Prüfpräparate? Ja, außer eine Kostenübernahme nach Abs 2 wurde zugestimmt.
-    * @key p46/abs1/satz1 -/
-def sponsorTraegtPraeparat (kostenuebernahmeZugestimmt : Bool) : Bool := !kostenuebernahmeZugestimmt
+/-- § 46 Abs 1: Muss der Sponsor die Kosten der Prüfpräparate tragen? Nicht, wenn einer Kostenübernahme zugestimmt wurde; bei akademischen Prüfungen auch nicht, soweit Dritte sie tragen.
+    * @key p46/abs1/satz1
+    * @key p46/abs1/satz2 -/
+def sponsorTraegtPraeparat (kostenuebernahmeZugestimmt akademisch dritteTragen : Bool) : Bool :=
+  !kostenuebernahmeZugestimmt && !(akademisch && dritteTragen)
 
 /-- § 46 Abs 2: Kann der Dachverband der Sozialversicherungsträger einem Ansuchen auf Kostenübernahme zustimmen?
     * @key p46/abs2/z1
@@ -269,8 +270,8 @@ theorem amg_daten_und_kosten :
     notfallDatenVerwendbar true true true = .ja ∧ notfallDatenVerwendbar false true true = .offen ∧ notfallDatenVerwendbar true false true = .offen ∧
     notfallDatenVerwendbar true true false = .offen ∧
     absatzGilt .nichtinterventionell 1 = .ja ∧ absatzGilt .nichtinterventionell 2 = .ja ∧ absatzGilt .nichtinterventionell 3 = .nein ∧ absatzGilt .nichtinterventionell 4 = .ja ∧
-    absatzGilt .klinischePruefung 3 = .ja ∧ absatzGilt .klinischePruefung 5 = .nein ∧ absatzGilt .klinischePruefung 0 = .nein ∧
-    kostenTeilnehmerZulaessig 0 = .ja ∧ kostenTeilnehmerZulaessig 1 = .nein ∧ sponsorTraegtPraeparat false = true ∧ sponsorTraegtPraeparat true = false ∧
+    absatzGilt .klinischePruefung 1 = .ja ∧ absatzGilt .klinischePruefung 4 = .ja ∧ absatzGilt .klinischePruefung 3 = .ja ∧ absatzGilt .klinischePruefung 5 = .nein ∧ absatzGilt .klinischePruefung 0 = .nein ∧
+    kostenTeilnehmerZulaessig 0 = .ja ∧ kostenTeilnehmerZulaessig 1 = .nein ∧ sponsorTraegtPraeparat false false false = true ∧ sponsorTraegtPraeparat true false false = false ∧ sponsorTraegtPraeparat false true true = false ∧ sponsorTraegtPraeparat false false true = true ∧ sponsorTraegtPraeparat false true false = true ∧
     kostenuebernahmeMoeglich true true true = .ja ∧ kostenuebernahmeMoeglich true true false = .offen ∧
     kostenuebernahmeMoeglich false true true = .nein ∧ kostenuebernahmeMoeglich true false true = .nein := by
   decide

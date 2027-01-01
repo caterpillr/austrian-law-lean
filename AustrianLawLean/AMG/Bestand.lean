@@ -199,7 +199,7 @@ def homoeopathischeAenderung (zusammensetzungOderName wissenschaftlichErforderli
 
 /-- § 24 Abs 8 Satz 2: Braucht die Änderung der Rezeptpflicht eine Genehmigung? Nicht, wenn sie eine Rezeptfreistellung durch Außerkrafttreten der Rezeptpflichtstellung ist.
     * @key p24/abs8/satz2 -/
-def rezeptaenderungGenehmigung (freistellungDurchAusserkrafttreten : Bool) : Bool := !freistellungDurchAusserkrafttreten
+def rezeptaenderungGenehmigung (rezeptpflichtGeaendert freistellungDurchAusserkrafttreten : Bool) : Bool := rezeptpflichtGeaendert && !freistellungDurchAusserkrafttreten
 
 /-- § 24 Abs 8 Satz 1: Sind für den Rezeptpflichtstatus maßgebende Daten unverzüglich mitzuteilen?
     * @key p24/abs8/satz1 -/
@@ -308,7 +308,7 @@ theorem amg_aenderung_beispiele :
     aenderungErfordert .parallelimport .andere = .offen ∧
     homoeopathischeAenderung true false = .neuregistrierung ∧ homoeopathischeAenderung true true = .meldung ∧ homoeopathischeAenderung false false = .meldung ∧
     datenaenderungMitteilen true true = true ∧ datenaenderungMitteilen false true = false ∧ datenaenderungMitteilen true false = false ∧
-    rezeptaenderungGenehmigung false = true ∧ rezeptaenderungGenehmigung true = false ∧ rezeptdatenMitteilen true = .ja ∧ rezeptdatenMitteilen false = .nein ∧
+    rezeptaenderungGenehmigung true false = true ∧ rezeptaenderungGenehmigung true true = false ∧ rezeptaenderungGenehmigung false false = false ∧ rezeptdatenMitteilen true = .ja ∧ rezeptdatenMitteilen false = .nein ∧
     aenderungVersagen .nein .nein = .nein ∧ aenderungVersagen .ja .nein = .ja ∧ aenderungVersagen .nein .ja = .ja ∧
     aenderungAuflagen .nein .ja = .ja ∧ aenderungAuflagen .ja .ja = .nein ∧ aenderungAuflagen .nein .nein = .nein ∧
     erwerberIstInhaber .unterLebenden true true true true = true ∧ erwerberIstInhaber .unterLebenden true false true true = false ∧
@@ -325,5 +325,19 @@ theorem amg_zustimmung_durch_schweigen :
     freistellungGesperrt true true true ⟨2026, 3, 6⟩ ⟨2026, 3, 5⟩ = false ∧ freistellungGesperrt false true true ⟨2026, 3, 6⟩ ⟨2026, 6, 6⟩ = false ∧
     freistellungGesperrt true false true ⟨2026, 3, 6⟩ ⟨2026, 6, 6⟩ = false ∧ freistellungGesperrt true true false ⟨2026, 3, 6⟩ ⟨2026, 6, 6⟩ = false := by
   decide
+
+/-- **Grenzfälle:** Eine verletzte Auflage allein hebt nicht auf, ein Versagungsgrund allein auch nicht (Ausnahme Parallelimport); ein Widerspruch am verschobenen letzten Tag und die Jahressperre am Tag der Rechtskraft. -/
+theorem amg_bestand_grenzfaelle :
+    aufheben .zulassung nichtsVor = .nein ∧ aufheben .parallelimport nichtsVor = .nein ∧
+    aufheben .zulassung { nichtsVor with auflagenVerletzt := .ja } = .nein ∧
+    aufheben .zulassung { nichtsVor with versagungsgrundBekannt := .ja, auflagenReichenNicht := .ja } = .ja ∧
+    aufheben .zulassung { nichtsVor with auflagenVerletzt := .ja, aufhebungGeboten := .ja } = .ja ∧
+    ruhenMoeglich .zulassung { nichtsVor with versagungsgrundBekannt := .ja } .ja = .nein ∧
+    ruhenMoeglich .zulassung { nichtsVor with auflagenReichenNicht := .ja } .ja = .nein ∧
+    ruhenMoeglich .zulassung { nichtsVor with auflagenVerletzt := .ja } .ja = .nein ∧
+    ruhenMoeglich .zulassung { nichtsVor with aufhebungGeboten := .ja } .ja = .nein ∧
+    zustimmungFingiert kalender2026 ⟨2027, 3, 5⟩ ⟨2027, 9, 8⟩ (some ⟨2027, 9, 6⟩) true = .offen ∧
+    freistellungGesperrt true true true ⟨2026, 3, 6⟩ ⟨2026, 3, 6⟩ = true := by
+  decide +kernel
 
 end AustrianLawLean.AMG.Bestand

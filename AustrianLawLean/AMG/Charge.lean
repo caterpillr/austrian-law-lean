@@ -242,4 +242,12 @@ theorem amg_charge_weitere_beispiele :
     veroeffentlichungBis kalender2026 ⟨2027, 3, 8⟩ = tagNr 2027 5 10 ∧ berichtBis kalender2026 ⟨2027, 3, 8⟩ = tagNr 2027 6 8 := by
   decide
 
+/-- Fällt der sechzigste Tag auf den Nationalfeiertag (26. Oktober 2027), liegen die Grenzen einen Tag auseinander: Antrag am 27. Oktober offen, bis 9. November rechtzeitig, am 10. November offen, danach nicht mehr. -/
+theorem amg_charge_antrag_feiertag :
+    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 8, 27⟩ ⟨2027, 10, 27⟩ false = .offen ∧
+    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 8, 27⟩ ⟨2027, 11, 9⟩ false = .ja ∧
+    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 8, 27⟩ ⟨2027, 11, 10⟩ false = .offen ∧
+    bundesamtAntragRechtzeitig kalender2026 ⟨2027, 8, 27⟩ ⟨2027, 11, 11⟩ false = .nein := by
+  decide +kernel
+
 end AustrianLawLean.AMG.Charge

@@ -86,6 +86,7 @@ Zu den Fristen (§§ 20, 22) wurde keine Entscheidung gefunden, die die Fristrec
 
 ## Annahmen (Lesart)
 
+* **Fristenunterbrechung 2020 (COVID-19):** Ob sie das Antragsfenster des § 20 Abs 2 erfasst hat, ist hier nicht geprüft; bei Bescheiden, deren Fenster 2020 lief, ist die Rechnung mit Vorsicht zu lesen.
 * **Fristrechnung bei § 18 (Entscheidungsfrist):** § 18 AMG ordnet keine Fristenregel an. Das Modell wendet auf die Entscheidungsfrist des Bundesamts im
   Verfahren nach dem AVG die §§ 32 und 33 AVG an (Monatsfrist am gleichen Tag des Zielmonats, bei freiem Tag der nächste andere Tag;
   Beispielkalender `AVG.Fristen.kalender2026`). Die Hemmung nach Abs 2 verlängert den rechnerischen Endtag um die gehemmten Tage (Lesart; der
@@ -498,5 +499,8 @@ theorem erloeschen_beispiele :
     erloschen .zugelassen true false ⟨2024, 2, 1⟩ ⟨2030, 1, 1⟩ = .nichtErloschen ∧
     erloschen .zugelassen false true ⟨2024, 2, 1⟩ ⟨2030, 1, 1⟩ = .nichtErloschen := by
   decide
+
+/-- Das Antragsfenster beginnt am vierten Jahrestag selbst. -/
+theorem amg_antragsfenster_beginn : antragImFenster ⟨2025, 3, 15⟩ ⟨2029, 3, 15⟩ = true ∧ antragImFenster ⟨2025, 3, 15⟩ ⟨2029, 3, 14⟩ = false := by decide +kernel
 
 end AustrianLawLean.AMG.Zulassung

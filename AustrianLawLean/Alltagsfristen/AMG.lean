@@ -1,39 +1,50 @@
 import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.AMG.Zulassung
+import AustrianLawLean.AMG.Bestand
 import AustrianLawLean.AVG.Fristen
 
 /-!
-# Fristen aus dem Arzneimittelgesetz für die Übersicht (§ 20 AMG)
+# Fristen aus dem Arzneimittelgesetz für die Übersicht (§§ 20, 21 AMG)
 
-Die Zeile der Fristen-Seite zum Antrag auf Verlängerung einer Zulassung oder Registrierung: spätestens neun Monate vor Ablauf der fünf Jahre (`AMG.Zulassung.verlaengerungsantragRechtzeitig`).
+Die Zeile der Fristen-Seite zum Antrag auf Verlängerung einer Zulassung oder Registrierung: spätestens neun Monate vor Ablauf der fünf Jahre (`AMG.Zulassung.verlaengerungsantragRechtzeitig`), und zur Meldung der Einstellung des Inverkehrbringens: spätestens vier Monate vorher (`AMG.Bestand.einstellungMeldungRechtzeitig`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Fristen: Verlängerungsantrag für Zulassung oder Registrierung eines Arzneimittels, neun Monate vor Ablauf der fünf Jahre (§ 20 AMG) | `amg_verlaengerung_neun_monate`
+-- Modultabelle: Übersichtsseite Fristen: Verlängerungsantrag für Zulassung oder Registrierung eines Arzneimittels, neun Monate vor Ablauf der fünf Jahre (§ 20 AMG), und Meldung der Einstellung des Inverkehrbringens vier Monate vorher (§ 21 Abs 2) | `amg_verlaengerung_neun_monate`, `amg_einstellung_vier_monate`
 
 namespace AustrianLawLean.Alltagsfristen.AMG
 
 open AustrianLawLean.Alltagsfristen.Uebersicht (Dauer Beginn Frei)
 
-/-- Die Zeile dieses Gesetzes. -/
+/-- Die Zeilen dieses Gesetzes. -/
 inductive Zeile where
   /-- Verlängerungsantrag (§ 20 Abs 2). -/
   | arzneimittelVerlaengerung
+  /-- Meldung der Einstellung (§ 21 Abs 2). -/
+  | arzneimittelEinstellung
   deriving DecidableEq, Repr
 
 def dauer : Zeile → Dauer
   | .arzneimittelVerlaengerung => .monate 9
+  | .arzneimittelEinstellung => .monate 4
 
 def beginn : Zeile → Beginn
   | .arzneimittelVerlaengerung => .ablaufBefristung
+  | .arzneimittelEinstellung => .rueckwaertsGewollterBeginn
 
 def frei : Zeile → Frei
-  | .arzneimittelVerlaengerung => .offen
+  | .arzneimittelVerlaengerung | .arzneimittelEinstellung => .offen
 
 /-- Rechtskraft 10. März 2027, die fünf Jahre enden am 10. März 2032: am 10. Juni 2031 rechtzeitig, danach nicht mehr (der 10. Juni 2031 ist ein Dienstag). -/
 theorem amg_verlaengerung_neun_monate :
     dauer .arzneimittelVerlaengerung = .monate 9 ∧
     AustrianLawLean.AMG.Zulassung.verlaengerungsantragRechtzeitig AustrianLawLean.AVG.Fristen.kalender2026 ⟨2027, 3, 10⟩ ⟨2031, 6, 10⟩ false = .ja ∧
     AustrianLawLean.AMG.Zulassung.verlaengerungsantragRechtzeitig AustrianLawLean.AVG.Fristen.kalender2026 ⟨2027, 3, 10⟩ ⟨2031, 6, 11⟩ false = .nein := by decide +kernel
+
+/-- Einstellung am 30. Juni 2027: eine Meldung am 26. Februar 2027 ist rechtzeitig, eine am 5. März 2027 ohne besondere Umstände nicht mehr. -/
+theorem amg_einstellung_vier_monate :
+    dauer .arzneimittelEinstellung = .monate 4 ∧
+    AustrianLawLean.AMG.Bestand.einstellungMeldungRechtzeitig AustrianLawLean.AVG.Fristen.kalender2026 ⟨2027, 2, 26⟩ ⟨2027, 6, 30⟩ .nein false = .ja ∧
+    AustrianLawLean.AMG.Bestand.einstellungMeldungRechtzeitig AustrianLawLean.AVG.Fristen.kalender2026 ⟨2027, 3, 5⟩ ⟨2027, 6, 30⟩ .nein false = .nein := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.AMG
