@@ -658,6 +658,10 @@ prüfbar und aussagekräftig** ist:
      ähnlich für die Auswahl nach Dauer. `web/src/scripts/tabellensuche.ts` zeigt die Trefferzahl und blendet Abschnitte ohne Treffer
      aus; ohne JavaScript bleibt das Element leer.
    * **Startseite kurz:** Beispiel, Übersicht, Haftungsausschluss, Umfang. Längere Texte über das Projekt gehören nach `site/ueber.md`.
+   * **Kein Springen beim Laden (Haralds Vorgabe 1. 1. 2027):** Der Aufbau einer Seite steht beim ersten Zeichnen fest. Was ein Skript
+     bedient, steht schon im HTML (Kopfleiste in `Seite.astro`, Reiter in `site/abstimmung.html`); was es erst einsetzt, hat in
+     `site/style.css` einen Platz in derselben Größe (`:empty`, `html.js`). Ohne JavaScript Nutzloses blendet `html:not(.js)` aus. Neue Schriften
+     mit `font-display: optional`; die zwei Textschriften bettet `schriften_einbetten` in `site/build.py` in die Stildatei ein.
    * **Farben:** nur über die Variablen in `site/style.css`, jede mit hellem und dunklem Wert (`light-dark()`). Grün, Rot und Ocker bedeuten
      ja, nein und offen und sind sonst tabu; der Akzent ist Tintenblau.
    * **Nichts von fremden Servern:** keine CDNs, Schriften, Bilder oder Skripte von außen, keine Cookies, keine Analyse. Das Impressum
