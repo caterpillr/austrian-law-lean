@@ -199,7 +199,8 @@ inductive Fristende where
     dem Tod). Ebenso, wenn der Urheber vor dem 1. Oktober 2015 im Register bekanntgemacht war (§ 116 Abs 10 Satz 3). Wer offenbaren darf (Abs 3), rechnet `offenbarungsBerechtigt`.
     * @key 10001848/p61/abs1/satz1
     * @key 10001848/p61/abs1/satz2
-    * @key 10001848/p61/abs2 -/
+    * @key 10001848/p61/abs2
+    * @key 10001848/p116/abs10/satz3 -/
 def fristende61 (w : AnonymesWerk) : Fristende :=
   let abs1 := endeAbSchaffung dauerWerk w.schaffung w.veroeffentlicht
   let identitaet := w.imRegisterBekanntgemacht || w.pseudonymLaesstKeinenZweifel ||
@@ -332,7 +333,8 @@ inductive Werkverbindung where
 
 /-- § 60 Abs 2 UrhG: Wurden Musik und Text eigens füreinander geschaffen, endet beides siebzig Jahre nach dem Tod des letztlebenden Urhebers beider Werke.
     § 116 Abs 2: nur wenn am 1. November 2013 eines der Werke in einem EWR-Staat noch geschützt war.
-    * @key 10001848/p60/abs2 -/
+    * @key 10001848/p60/abs2
+    * @key 10001848/p116/abs2 -/
 def werkverbindungEnde (todesjahreMusik todesjahreText : List Nat) (eigensGeschaffen nochGeschuetzt2013 : Wertung) : Werkverbindung :=
   match und eigensGeschaffen nochGeschuetzt2013 with
   | .ja => .gemeinsam (endeMiturheber (todesjahreMusik ++ todesjahreText))

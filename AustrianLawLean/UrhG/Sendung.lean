@@ -128,7 +128,8 @@ inductive Einspeisung where
 /-- § 17 Abs 4: `einspeisung`: Der Sender übermittelt an einen Signalverteiler, ohne dass es dabei öffentlich wird; `verteilerMachtWahrnehmbar`: der Verteiler macht es
     unmittelbar einer Öffentlichkeit wahrnehmbar; `sendetAuchSelbst` (Satz 2); `bewilligtVor7Juni2021`.
     @key 10001848/p17/abs4/satz1
-    @key 10001848/p17/abs4/satz2 -/
+    @key 10001848/p17/abs4/satz2
+    * @key 10001848/p116/abs14 -/
 def direkteinspeisung (tag : Datum) (einspeisung verteilerMachtWahrnehmbar sendetAuchSelbst : Wertung) (bewilligtVor7Juni2021 : Bool) : Einspeisung :=
   if tag.toTag < (Datum.mk 2022 1 1).toTag then .offen
   else

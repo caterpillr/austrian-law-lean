@@ -94,7 +94,8 @@ def presseEnde (veroeffentlichung : Nat) : Nat := letztesJahr veroeffentlichung 
     * @key 10001848/p76f/abs1
     * @key 10001848/p76f/abs5/satz1
     * @key 10001848/p76f/abs5/satz2
-    * @key 10001848/p76f/abs5/satz3 -/
+    * @key 10001848/p76f/abs5/satz3
+    * @key 10001848/p116/abs18/satz1 -/
 def erlaubnisNoetig (hergestellt genutzt : Datum) (veroeffentlichungsjahr : Nat) (istPresseveroeffentlichung diensteanbieterMitRedaktion onlineNutzungInDienst privatOderNichtKommerziellEinzelnerNutzer : Wertung) (h : Handlung)
     (ausgeschlossenNachAbs4 andereFreieNutzung : Wertung) : Wertung :=
   if genutzt.lt hergestellt then Wertung.offen

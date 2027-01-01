@@ -181,7 +181,8 @@ def verguetungsanteil (aufnahmebeginn : Datum) (veroeffentlicht : Option Datum) 
     rechnet nur der Teil für das Werknutzungsrecht am Filmwerk (Abs 1a Satz 2, auch für Art VI Abs 3: Art IV Abs 3 BGBl. I Nr. 22/2006). Bis Ende 1997 war das Kabelentgelt eine gesetzliche
     Vergütung (`verguetungsanteil`).
     @key 10001848/p38/abs1a/satz1
-    @key 10001848/p38/abs1a/satz2 -/
+    @key 10001848/p38/abs1a/satz2
+    * @key 10001848/art4@NOR40074752/abs3 -/
 def kabelanteil (aufnahmebeginn : Datum) (veroeffentlicht : Option Datum) (jahr : Nat) (gewerbsmaessig anderesVereinbart : Wertung) : Anteil :=
   match gewerbsmaessig with
   | .nein => .nichtAusDieser
