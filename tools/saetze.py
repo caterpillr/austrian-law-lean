@@ -613,6 +613,11 @@ def gf_bloecke(gesnr: str) -> list[tuple[str, str]]:
     return _GF_INDEX[str(g)]
 
 
+def landesdokument(nor: str | None) -> bool:
+    """Dokumentnummer aus dem Landesrecht (`LNO…`, `LVB…`)? Gesetzesnummern sind im RIS je Land und im Bund mehrfach vergeben."""
+    return bool(nor and re.fullmatch(r"L[A-Z]{2}\d{8}", nor))
+
+
 def gf_treffer(gesnr: str, basis: str) -> list[str]:
     """Textblöcke der Gesamtfassung mit dieser Kennung; „§ 37“, den es nur als „Art. 1 § 37“ gibt, nur wenn eindeutig."""
     bl = gf_bloecke(gesnr)
@@ -788,7 +793,8 @@ def stellen_zu(gesnr: str, pid: str, holen_erlaubt: bool = False) -> tuple[list[
             if bez and not kopf_passt(bez, basis):
                 raise TextFehlt(f"{nor} ist laut Dokumentkopf „{bez}“, nicht {praefix}")
             return stellen_aus_einheiten(praefix, einheiten_aus_html(fragment_aus_nor_html(t)), gesnr, kanon), str(p)
-    treffer = gf_treffer(gesnr, basis)
+    # Die Gesamtfassung `GF_<Nummer>_…` ist immer Bundesrecht; Landesgesetze tragen oft dieselbe Nummer wie ein Bundesgesetz
+    treffer = [] if landesdokument(nor) else gf_treffer(gesnr, basis)
     if len(treffer) == 1 and kanon == basis:
         return stellen_aus_einheiten(praefix, einheiten_aus_html(treffer[0]), gesnr, kanon), str(_gf(gesnr))
     raise TextFehlt(f"kein Text für {praefix}{' (' + nor + ')' if nor else ''} im Zwischenspeicher"
@@ -850,7 +856,7 @@ def rohtext(nor: str, ueberschriften: bool = True) -> str | None:
         frag = fragment_aus_nor_html(p.read_text(encoding="utf-8", errors="replace"))
     else:
         e = norm_zu_nor(nor, historisch=False)
-        if e and e.get("gesetzesnummer"):
+        if e and e.get("gesetzesnummer") and not landesdokument(nor):
             # nur gleich bezeichnete Blöcke (kein „§ 8“ → „Art. 1 § 8“ wie in gf_treffer): die Menge der offline
             # prüfbaren Zitate bleibt dieselbe wie vor Paket 28 (Ratsche in verify/zitate_gate.py)
             ziel = norm_pid(e)

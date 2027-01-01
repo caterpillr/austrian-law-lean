@@ -14,6 +14,7 @@ Prüfungen:
 * `durchreichen`: Funktion mit `@key`, die nur eine Eingabe zurückgibt.
 * `frage`: Antwort mit mehr als fünf Sätzen, Anrede „du“, Frage ohne Österreich oder Bundesland.
 * `satzname`: Satzname, den es im Projekt schon gibt.
+* `stellen`: Modul mit Fassungszeile, aber ohne jedes `@key` und `@nicht-modelliert` (`tools/stellen.py` prüft es dann nicht).
 
 Nicht hier (vorhanden): Grenzen und Daten ±1 (`tools/mutiere.py`), Stellen ohne Tag (`tools/stellen.py`), Umkehrschluss
 und `let _ :=` (`tools/hinweise.py`), ungenutzte Parameter (Lean-Warnung mit `--wfail`).
@@ -157,7 +158,12 @@ def satzname(rel: str, src: str, wurzel: Path):
                + ", ".join(f"`{n}`" for _, n in doppelt))
 
 
-PRUEFUNGEN = (uebersicht, covid, durchreichen, frage, satzname)
+def stellen(rel: str, src: str, wurzel: Path):
+    if re.search(r"^Fassung:", src, re.M) and "@key" not in src and "@nicht-modelliert" not in src:
+        yield (1, "stellen", "kein `@key` und kein `@nicht-modelliert`: tools/stellen.py prüft das Modul nicht")
+
+
+PRUEFUNGEN = (uebersicht, covid, durchreichen, frage, satzname, stellen)
 
 
 def pruefen(rel: str, wurzel: Path = ROOT) -> list[tuple[int, str, str]]:
