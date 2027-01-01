@@ -1,3 +1,3 @@
 ## Haus und Wohnung
 
-* **Tirol, Privatzimmer vermieten:** Zeigen Sie die Vermietung vor Beginn schriftlich beim Bürgermeister an, und erneut, wenn sich wesentliche Umstände ändern. Das gilt für die Vermietung als häusliche Nebenbeschäftigung an Erholungsgäste ([§ 4](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40046110/LTI40046110.html) · [Modell](AustrianLawLean/TirPVG/Vermietung.lean)).
+| Sie wollen in Tirol Privatzimmer vermieten (häusliche Nebenbeschäftigung, höchstens zehn Betten, Gäste zur Erholung), oder wesentliche Umstände der angezeigten Vermietung ändern sich. | Bürgermeister der Gemeinde | Pflicht: schriftlich, vor Beginn der Vermietung; bei einer wesentlichen Änderung neu. | wer vermietet | [§ 4 Abs 1 und 4 Privatzimmervermietungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40046110/LTI40046110.html) · [Modell](AustrianLawLean/TirPVG/Vermietung.lean) |

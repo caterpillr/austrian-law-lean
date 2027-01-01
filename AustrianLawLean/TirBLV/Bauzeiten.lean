@@ -64,7 +64,7 @@ Die Verordnung tritt mit dem Ablauf des Tages der Kundmachung in Kraft (§ 6). K
 * **Abstand in Zentimetern:** Die Tabellen nennen Meter. Das Modell rechnet in Zentimetern, damit „0-50“ und „50-100“ an der Grenze 50 m
   gemeinsam treffen. Auf der Grenze entscheidet ein Treffer in beiden Zeilen nur, wenn beide dieselbe Zeichen geben; sonst ist es `offen`.
 * **Abschlussarbeiten (§ 3 Abs 4):** Ob es Abschlussarbeiten im unbedingt erforderlichen Ausmaß oder witterungsbedingte
-  Komplettierungsarbeiten sind (`abschluss`) und ob rechtzeitig begonnen wurde (`rechtzeitig`), sind Wertungen ohne Maßstab. Treffen beide zu,
+  Komplettierungsarbeiten sind, die über den Zeitraum hinausgehen, in dem sie begonnen wurden (`abschluss`), und ob rechtzeitig begonnen wurde (`rechtzeitig`), sind Wertungen ohne Maßstab. Treffen beide zu,
   darf in einer sonst beschränkten Zeit beendet werden (`beendenZulaessig`); ob dann Maßnahmen zur Lärmminderung nötig sind, sagt der Text
   nicht. Abs 4 nennt die Zeiträume des § 2 Abs 9 (Tages-, Abend- und Nachtstunden), nicht das Fenster des § 3 Abs 3: im Ruhetag-Fenster ist es
   `offen` (Lesart).
@@ -267,7 +267,7 @@ def mitKeinePersonen (w : Wertung) (z : Zulassung) : Zulassung :=
   | _, Wertung.nein => z
   | _, Wertung.offen => .offen
 
-/-- **§ 3 Abs 4 (Abschlussarbeiten):** Sind die Arbeiten Abschluss- oder Komplettierungsarbeiten (`abschluss`) und wurde rechtzeitig begonnen
+/-- **§ 3 Abs 4 (Abschlussarbeiten):** Sind die Arbeiten Abschluss- oder Komplettierungsarbeiten über den Zeitraum ihres Beginns hinaus (`abschluss`) und wurde rechtzeitig begonnen
     (`rechtzeitig`), darf in einer sonst beschränkten Zeit beendet werden; im Ruhetag-Fenster (`imFenster`) ist das `offen` (Lesart). Fehlt eine
     der beiden Voraussetzungen, bleibt es beim Zeichen der Tabelle; ist eine offen, ist das Ergebnis `offen`. Was ohnehin uneingeschränkt ist,
     bleibt es.
