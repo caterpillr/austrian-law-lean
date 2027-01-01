@@ -1,5 +1,6 @@
 import AustrianLawLean.VlbgGemeindeverbaende.Beschluesse
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Gemeindeverband „Krankenhaus und Altersheim Au“: Beiträge, Ausschuss, Vorstand (Verordnung 20000827)
@@ -7,7 +8,8 @@ import AustrianLawLean.Grundlagen.Datum
 Gesetzesnummer `20000827` (Vorarlberg, „Verordnung der Vorarlberger Landesregierung über die Bildung des Gemeindeverbandes
 ‚Krankenhaus und Altersheim Au‘“). Der Verband bildet sich aus Au, Damüls, Schnepfau, Schoppernau, Schröcken und Warth.
 Quelle: RIS, Gesamtfassung (Abruf 1. Jänner 2027, Geltung 2. Jänner 2027). Dokumentnummern: `LVB40010727` (§ 2),
-`LVB40010728` (§ 3, seit 1990-12-20), `LVB40010731` (§ 6), `LVB40010732` (§ 7), `LVB40010733` (§ 8), `LVB40010734` (§ 9).
+`LVB40010728` (§ 3, seit 1990-12-20), `LVB40010731` (§ 6), `LVB40010732` (§ 7), `LVB40010733` (§ 8), `LVB40010734` (§ 9),
+`LVB40010736` (§ 11), `LVB40010738` (§ 13). Frühere Fassungen: `LVB40028542` (§ 2, bis 1985-10-11), `LVB40028545` (§ 6, bis 1985-10-11).
 Die Fassung der §§ 2, 5, 6 und 8 bis 13 stammt aus 1985 (LGBl. Nr. 42/1985), § 3 aus 1990 (LGBl. Nr. 54/1990), § 7 unverändert seit 1967.
 
 Wörtlich (Auszüge):
@@ -46,65 +48,68 @@ Nicht abgefragt für die einzelnen Bestimmungen. Die Suche nach dem Titel der Ve
 Keine belegte Spannung.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* § 3 Abs 5 („Sechstels der zu erwartenden Beiträge“): Ob jeder der vier Vorschüsse eines Jahres ein Sechstel ist, oder ob das Sechstel
-  den Jahresbetrag meint, sagt der Text nicht klar. Das Modell rechnet die Lesart „ein Sechstel je Vorschuss“ und macht die Folge sichtbar
-  (`vlbgVorschuss_zwei_drittel`).
-* § 3 Abs 3 nach der Anpassung: Ein Einwohneranteil unter einem Prozentpunkt würde negativ. Der Text regelt das nicht (`angepassterEinwohnerAnteil`
+* § 3 Abs 4: Bei Aufnahme und Entlassung am selben Tag kann man „je ein Verpflegstag“ als einen oder als zwei Tage lesen (`verpflegstage`
   gibt `none`).
-* § 8 h (500.000 S): Der Betrag steht in Schilling. Der Text sagt nicht, in welchem Euro-Betrag er heute gilt. Die Grenze ist deshalb Eingabe.
-* § 7 Abs 2 und § 9 Abs 3: Beide Beschlussfähigkeiten verlangen „einberufen“; ob die Einladung rechtzeitig war, ist ein Tatbestand, der als
-  Eingabe übergeben wird.
+* § 3 Abs 5 („Sechstels der zu erwartenden Beiträge“): Das Modell liest je Vorschuss ein Sechstel der Beiträge eines Jahres, weil Satz 2 auf
+  den Voranschlag verweist. Vier Vorschüsse sind dann zwei Drittel (`vlbgVorschuss_zwei_drittel`).
+* § 3 Abs 3: Ein Anteil unter einem Prozentpunkt würde nach dem Abzug negativ. Der Text regelt das nicht (`sonstigeBeitrag` gibt `none`).
+* § 8 lit h: Zuständigkeit für Aufträge bis zur Wertgrenze: Vorstand (§ 10) oder laufende Verwaltung des Obmannes (§ 11 Abs 1 lit c); der
+  Text grenzt das nicht ab (`offen`).
 
 ## Befunde
 
-* **Der Einwohneranteil kann unter Null fallen (`angepassterEinwohnerAnteil`):** Das Gesetz verringert die Anteile von Damüls, Schnepfau, Schröcken
-  und Warth um je einen Prozentpunkt. Eine Gemeinde mit weniger als einem Prozentpunkt Einwohneranteil (etwa Warth mit 0,1 %) hätte danach einen
-  negativen Anteil. Der Text regelt das nicht; das Modell gibt `none`.
-* **Die Anpassung lässt die Summe stehen (`vlbgAnpassungErhaeltSumme`):** Au gewinnt vier Punkte, die vier anderen verlieren je einen. Sind die
-  Grundanteile 100 %, bleiben die angepassten Anteile 100 %.
-* **Vier Vorschüsse zu je einem Sechstel ergeben zwei Drittel des Jahresbeitrags (`vlbgVorschuss_zwei_drittel`):** Das ist die Folge der
-  wörtlichen Lesart; ob sie gewollt ist, sagt der Text nicht. Ein Jahresbeitrag von 600 Euro ergäbe vier Vorschüsse von je 100 Euro, also 400 Euro.
-* **Au hat keine Mehrheit der Sitze, wohl aber im Beschluss (`vlbgAuKeineMehrheit`, `vlbgAuDreiVonFuenf`):** Au stellt fünf von zwölf Sitzen, die Mehrheit der Sitze verlangte sieben. Beschlussfähig ist der Ausschuss aber schon mit fünf Anwesenden aus drei Gemeinden, und die Mehrheit zählt die Anwesenden: drei Au-Mitglieder und zwei andere genügen, um allein zu beschließen.
+* **Der Abzug von einem Prozentpunkt trifft auch sehr kleine Gemeinden (`sonstigeBeitrag`):** Hätte eine der vier Gemeinden weniger als ein
+  Prozent der Einwohner, wäre ihr Anteil negativ; der Text sagt dazu nichts.
+* **Die Zu- und Abschläge heben sich auf (`vlbgZaehlerSumme`):** Au gewinnt vier Punkte, vier Gemeinden verlieren je einen; die Anteile
+  ergeben zusammen wieder hundert Prozent, bei allen Einwohnerzahlen.
+* **Au hat nicht die Mehrheit der Sitze, kann aber allein beschließen (`vlbgAuKeineSitzmehrheit`, `vlbgAuDreiVonFuenf`):** Au stellt fünf
+  von zwölf Mitgliedern. Beschlussfähig ist der Ausschuss schon mit fünf Anwesenden aus drei Gemeinden, und es zählt die Mehrheit der
+  Anwesenden: Drei aus Au und zwei andere, und die drei entscheiden.
+* **Wertgrenze in Schilling (`vergabeVerwaltungsausschuss`):** Der Text nennt 500.000 S. Bezugnahmen auf Schilling sind seit der
+  Euro-Umstellung als Euro-Beträge zu lesen (Art. 14 der Verordnung (EG) Nr. 974/98), zum Umrechnungskurs 13,7603 (Art. 1 der
+  Verordnung (EG) Nr. 2866/98, englische Fassung in CELLAR, Abruf 1. Jänner 2027), das sind rund
+  36.336,42 Euro.
 
 ## Annahmen
 
-* Beträge in Cent; Einwohnerzahlen und Verpflegstage sind Eingaben. Das Verhältnis zwischen Insassen mit und ohne gewöhnlichen Aufenthalt (§ 3 Abs 4 Satz 1) rechnet das Modell nicht.
-* Tage sind Tagesnummern (Tag der Aufnahme und der Entlassung zählen beide). Das Modell rechnet `entlassungTag − aufnahmeTag + 1`.
-* Die Zahl der verschiedenen Gemeinden unter den Anwesenden ist eine Eingabe; das Modell zählt sie nicht selbst.
-* Die Beschlussfähigkeit setzt voraus, dass alle Mitglieder ordnungsgemäß eingeladen wurden; das ist eine eigene Eingabe.
+* Beträge in Cent; Aufwand ist der durch eigene Einnahmen nicht gedeckte Teil und wird je Bereich nach § 3 Abs 1 getrennt eingegeben.
+* Einwohnerzahlen, Verpflegstage und Tagesnummern sind Eingaben. Wo eine Teilung nicht in ganzen Cent aufgeht, gibt es keinen Betrag; der
+  Text nennt keine Rundung.
+* Der Stichtag ist der Tag, für den gerechnet wird (Aufwand, Sitzung oder Vergabe).
 
 ## Geltungsbeginn
 
-§ 2 in der Fassung LGBl. Nr. 42/1985 (seit 1985-10-12; vorher andere Schlüssel, im RIS 1967 bis 1985-10-11); § 3 in der Fassung LGBl. Nr. 54/1990
-(seit 1990-12-20); § 6 und § 9 seit 1985-10-12; § 7 seit 1967-09-20. Die Funktionen gelten für diese Fassungen und haben keine Stichtag-Eingabe:
-vor 1985 (§ 2) oder 1990 (§ 3) sind die Ergebnisse nicht anwendbar. Die Beträge in Schilling (§ 8 h) sind unverändert im RIS.
+§ 2 LGBl. Nr. 42/1985 (seit 1985-10-12; davor der Schlüssel 47/8/12/22/7/4, im Modell ab 1967-09-19). § 3 LGBl. Nr. 54/1990 (seit
+1990-12-20; davor ein anderes Verfahren, nicht modelliert). § 6 seit 1985-10-12 (davor neun Mitglieder, modelliert). § 7 seit 1967-09-20.
+§§ 8, 9, 11 und 13 seit 1985-10-12; die frühere Gliederung hatte keinen Verwaltungsvorstand, davor nicht modelliert.
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20000827/p1: Name, Sitz und Gründung des Verbandes; Bezeichnung.
-* @nicht-modelliert 20000827/p4: Geschäftsjahr vom 1. Jänner bis 31. Dezember; keine Rechnung.
-* @nicht-modelliert 20000827/p5: Organe des Verbandes; Aufzählung.
-* @nicht-modelliert 20000827/p6/abs2-4: Ersatzmänner und Wahl durch die Gemeindevertretungen auf die Dauer der Funktionsperiode.
-* @nicht-modelliert 20000827/p7/abs1: Sitzungen halbjährlich, binnen einer Woche auf Verlangen von drei Mitgliedern; Fristen, nicht gerechnet.
-* @nicht-modelliert 20000827/p3/abs1: Gliederung der Beiträge nach Bereichen (Altersheim, Akut- und Entbindungsstation, Chronischkrankenstation); Rahmen, die Beträge selbst sind Eingaben.
-* @nicht-modelliert 20000827/p8/t1: Einleitung der Aufzählung der Aufgaben des Verwaltungsausschusses; Rahmen zu lit a bis h.
-* @nicht-modelliert 20000827/p8/lita: Wahl und Abberufung der Vorstandsmitglieder, des Obmannes und seines Stellvertreters; Organrecht ohne Rechnung.
-* @nicht-modelliert 20000827/p8/litb: Geschäftsordnung; keine Rechnung.
-* @nicht-modelliert 20000827/p8/litc: Hausordnung; keine Rechnung.
-* @nicht-modelliert 20000827/p8/litd: Ärztlicher Leiter; keine Rechnung.
-* @nicht-modelliert 20000827/p8/lite: Verwalter; keine Rechnung.
-* @nicht-modelliert 20000827/p8/litf: Anstellung und Besoldung der Bediensteten; keine Rechnung.
-* @nicht-modelliert 20000827/p8/litg: Voranschlag und Rechnungsabschluss; Beschluss des Ausschusses, ohne Betragsgrenze in diesem Modell.
-* @nicht-modelliert 20000827/p9/abs2: Einberufung des Vorstands nach Bedarf.
-* @nicht-modelliert 20000827/p10: Aufgaben des Vorstandes als Auffang; Zuständigkeitsregel. Die Folge für § 8 h ist im Modell `offen`.
-* @nicht-modelliert 20000827/p11: Obmann, Vertretung, Dringlichkeit. Nur die Dringlichkeitsregel der Absätze 2 und 3 ist Verfahren.
-* @nicht-modelliert 20000827/p12: Haushaltsführung und Aufsicht nach dem V. und VI. Hauptstück des Gemeindegesetzes; Verweis.
-* @nicht-modelliert 20000827/p13: Urkunden mit Unterschrift von Obmann und einem weiteren Mitglied; Form, keine Rechnung.
+* @nicht-modelliert 20000827/p1: Bildung, Name und Sitz des Verbandes.
+* @nicht-modelliert 20000827/p3/abs1: Beitragspflicht nach Maßgabe der Abs 2 bis 5 und Trennung nach drei Bereichen; die Aufwände der
+  Bereiche sind Eingaben.
+* @nicht-modelliert 20000827/p4: Geschäftsjahr gleich Kalenderjahr.
+* @nicht-modelliert 20000827/p5: Aufzählung der Organe.
+* @nicht-modelliert 20000827/p6/abs2-4: Ersatzmänner, Bestellung, Wahl von Obmann und Stellvertreter.
+* @nicht-modelliert 20000827/p7/abs1: Sitzung mindestens halbjährlich und binnen einer Woche auf Verlangen von drei Mitgliedern.
+* @nicht-modelliert 20000827/p8/t1: Einleitung der Aufgabenliste des Verwaltungsausschusses.
+* @nicht-modelliert 20000827/p8/lita: Aufgaben ohne Betrag.
+* @nicht-modelliert 20000827/p8/litb: Aufgaben ohne Betrag.
+* @nicht-modelliert 20000827/p8/litc: Aufgaben ohne Betrag.
+* @nicht-modelliert 20000827/p8/litd: Aufgaben ohne Betrag.
+* @nicht-modelliert 20000827/p8/lite: Aufgaben ohne Betrag.
+* @nicht-modelliert 20000827/p8/litf: Aufgaben ohne Betrag.
+* @nicht-modelliert 20000827/p8/litg: Aufgaben ohne Betrag.
+* @nicht-modelliert 20000827/p9/abs2: Einberufung des Vorstandes nach Bedarf.
+* @nicht-modelliert 20000827/p10: Auffangzuständigkeit des Vorstandes.
+* @nicht-modelliert 20000827/p11/abs1: Aufgaben des Obmannes.
+* @nicht-modelliert 20000827/p11/abs3: Form der Dringlichkeitsverfügung und Mitteilung binnen einer Woche.
+* @nicht-modelliert 20000827/p12: Haushalt und Aufsicht nach dem Gemeindegesetz (Verweis).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3, 6 bis 9 Krankenhaus und Altersheim Au (Beiträge, Einwohneranteil, Ausschuss, Vorstand) | `angepassterEinwohnerAnteil`, `vlbgVorschuss_zwei_drittel`, `vergabeVerwaltungsausschuss`
+-- Modultabelle: §§ 2, 3, 6 bis 9, 11, 13 Krankenhaus und Altersheim Au (Beiträge, Ausschuss, Vorstand, Urkunden) | `sonstigeBeitrag`, `ausschussBeschlussfaehig`, `vlbgZaehlerSumme`
 
 set_option autoImplicit false
 
@@ -112,8 +117,9 @@ namespace AustrianLawLean.VlbgGemeindeverbaende.Krankenhausverband
 
 open AustrianLawLean.VlbgGemeindeverbaende.Beschluesse
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- Die Gemeinden des Verbandes (§ 1 und § 2). -/
+/-- Die sechs Gemeinden des Verbandes (§ 1). -/
 inductive Gemeinde where
   | au
   | damuels
@@ -123,18 +129,25 @@ inductive Gemeinde where
   | warth
   deriving DecidableEq, Repr
 
-/-- Verteilungsschlüssel für die Errichtung (§ 2), in Zehntel Prozent: Au 53,0 v.H. ergibt 530.
-    @key 20000827/p2 -/
-def errichtungZehntel : Gemeinde → Nat
-  | .au => 530
-  | .damuels => 65
-  | .schnepfau => 65
-  | .schoppernau => 270
-  | .schroecken => 40
-  | .warth => 30
+/-- Summe einer Größe über die sechs Gemeinden. -/
+def summe (f : Gemeinde → Nat) : Nat :=
+  f .au + f .damuels + f .schnepfau + f .schoppernau + f .schroecken + f .warth
 
-/-- Anpassung der Einwohneranteile in Zehntel Prozent (§ 3 Abs 3): Au plus vier Prozentpunkte, Damüls, Schnepfau, Schröcken und Warth
-    je minus einen Prozentpunkt; Schoppernau unverändert. Ein Prozentpunkt sind zehn Zehntel Prozent. -/
+/-- Verteilungsschlüssel für den Errichtungsaufwand in Zehntel Prozent (§ 2), seit 1985-10-12 und davor ab 1967-09-19.
+    @key 20000827/p2 -/
+def errichtungZehntel (stichtag : Datum) : Option (Gemeinde → Nat) :=
+  if Datum.lt stichtag ⟨1967, 9, 19⟩ then none
+  else if Datum.lt stichtag ⟨1985, 10, 12⟩ then some fun
+    | .au => 470 | .damuels => 80 | .schnepfau => 120 | .schoppernau => 220 | .schroecken => 70 | .warth => 40
+  else some fun
+    | .au => 530 | .damuels => 65 | .schnepfau => 65 | .schoppernau => 270 | .schroecken => 40 | .warth => 30
+
+/-- Beitrag zum ungedeckten Errichtungsaufwand in Cent (§ 2).
+    @key 20000827/p2 -/
+def errichtungsBeitrag (stichtag : Datum) (aufwandCent : Nat) (g : Gemeinde) : Option Nat :=
+  (errichtungZehntel stichtag).bind fun k => verhaeltnisAnteil aufwandCent (k g) 1000
+
+/-- Zu- und Abschlag in Zehntel Prozent (§ 3 Abs 3): Au plus vier Prozentpunkte, vier Gemeinden minus einen, Schoppernau keinen. -/
 def anpassungZehntel : Gemeinde → Int
   | .au => 40
   | .damuels => -10
@@ -143,136 +156,175 @@ def anpassungZehntel : Gemeinde → Int
   | .schroecken => -10
   | .warth => -10
 
-/-- Einwohneranteil einer Gemeinde nach § 3 Abs 3, in Zehntel Prozent. Zuerst der Anteil `einwohner/gesamt` (ohne Rest, sonst `none`),
-    dann die Anpassung. Ein Ergebnis unter null gibt `none`, denn der Text regelt diesen Fall nicht.
+/-- Angepasster Anteil einer Gemeinde als Zähler über dem Nenner `1000 · Gesamteinwohner`: Einwohneranteil plus Zu- oder Abschlag. -/
+def zaehler (einwohner : Gemeinde → Nat) (g : Gemeinde) : Int :=
+  1000 * (einwohner g : Int) + anpassungZehntel g * (summe einwohner : Int)
+
+/-- Beitrag zum Aufwand für „sonstige Insassen“ in Cent (§ 3 Abs 3), nach den Einwohnern zum 31.12. des Vorjahres mit Zu- und Abschlag.
+    `none` vor 1990-12-20, ohne Einwohner, wenn irgendein Anteil negativ würde oder der Betrag nicht in ganzen Cent aufgeht.
     @key 20000827/p3/abs3 -/
-def angepassterEinwohnerAnteil (stichtag : Datum) (einwohner gesamt : Nat) (g : Gemeinde) : Option Int :=
+def sonstigeBeitrag (stichtag : Datum) (aufwandCent : Nat) (einwohner : Gemeinde → Nat) (g : Gemeinde) : Option Nat :=
   if Datum.lt stichtag ⟨1990, 12, 20⟩ then none
-  else
-    match verhaeltnisAnteil 1000 einwohner gesamt with
-    | none => none
-    | some p =>
-      let q : Int := (p : Int) + anpassungZehntel g
-      if q < 0 then none else some q
+  else if zaehler einwohner .au < 0 ∨ zaehler einwohner .damuels < 0 ∨ zaehler einwohner .schnepfau < 0
+      ∨ zaehler einwohner .schoppernau < 0 ∨ zaehler einwohner .schroecken < 0 ∨ zaehler einwohner .warth < 0 then none
+  else verhaeltnisAnteil aufwandCent (zaehler einwohner g).toNat (1000 * summe einwohner)
 
-/-- Verpflegstage nach § 3 Abs 4: Aufnahme- und Entlassungstag zählen je einen Tag. Eingabe sind Tagesnummern; ist die Entlassung
-    vor der Aufnahme, gibt es keinen Wert.
-    @key 20000827/p3/abs4 -/
+/-- Verpflegstage eines Aufenthalts (§ 3 Abs 4 Satz 2): Aufnahme- und Entlassungstag zählen mit. Bei Entlassung am Aufnahmetag `none`
+    (ein oder zwei Tage), ebenso bei Entlassung vor der Aufnahme.
+    @key 20000827/p3/abs4/satz2 -/
 def verpflegstage (aufnahmeTag entlassungTag : Nat) : Option Nat :=
-  if aufnahmeTag ≤ entlassungTag then some (entlassungTag - aufnahmeTag + 1) else none
+  if aufnahmeTag < entlassungTag then some (entlassungTag - aufnahmeTag + 1) else none
 
-/-- Beitrag für Insassen mit gewöhnlichem Aufenthalt in einer Verbandsgemeinde (§ 3 Abs 2): Aufwand mal Verpflegstage der Gemeinde, geteilt
-    durch die Verpflegstage aller. Ohne Rest, sonst `none`.
+/-- Teil eines gemeinsamen Aufwandes, der auf die Insassen mit gewöhnlichem Aufenthalt in einer Verbandsgemeinde entfällt
+    (§ 3 Abs 4 Satz 1): nach dem Verhältnis der Verpflegstage. `none` vor 1990-12-20 (damals anderes Verfahren).
+    @key 20000827/p3/abs4/satz1 -/
+def aufwandVerbandsInsassen (stichtag : Datum) (aufwandCent tageVerband tageSonstige : Nat) : Option Nat :=
+  if Datum.lt stichtag ⟨1990, 12, 20⟩ then none
+  else verhaeltnisAnteil aufwandCent tageVerband (tageVerband + tageSonstige)
+
+/-- Beitrag für Insassen mit gewöhnlichem Aufenthalt in einer Verbandsgemeinde (§ 3 Abs 2): im Verhältnis der Verpflegstage der
+    Insassen, die der Gemeinde zuzurechnen sind. `none` vor 1990-12-20.
     @key 20000827/p3/abs2 -/
-def verpflegungsBeitrag (aufwandCent tageGemeinde tageGesamt : Nat) : Option Nat :=
-  verhaeltnisAnteil aufwandCent tageGemeinde tageGesamt
+def verpflegungsBeitrag (stichtag : Datum) (aufwandCent : Nat) (tage : Gemeinde → Nat) (g : Gemeinde) : Option Nat :=
+  if Datum.lt stichtag ⟨1990, 12, 20⟩ then none else verhaeltnisAnteil aufwandCent (tage g) (summe tage)
 
-/-- Vorschuss je Vierteljahr in Cent (§ 3 Abs 5): ein Sechstel der zu erwartenden Beiträge. Das ist die Lesart „ein Sechstel je Vorschuss“.
-    Ohne Rest, sonst `none`.
+/-- Vorschuss je Vierteljahr (§ 3 Abs 5): auf Verlangen ein Sechstel der zu erwartenden Beiträge; ohne Verlangen nichts. `none` vor
+    1990-12-20 oder wenn das Sechstel keine ganzen Cent sind.
     @key 20000827/p3/abs5 -/
-def vorschussCent (jahresbeitragCent : Nat) : Option Nat :=
-  if jahresbeitragCent % 6 = 0 then some (jahresbeitragCent / 6) else none
+def vorschussCent (stichtag : Datum) (verlangt : Bool) (jahresbeitragCent : Nat) : Option Nat :=
+  if Datum.lt stichtag ⟨1990, 12, 20⟩ then none
+  else if !verlangt then some 0
+  else verhaeltnisAnteil jahresbeitragCent 1 6
 
-/-- Sitze im Verwaltungsausschuss (§ 6 Abs 1): Au 5, Damüls 1, Schnepfau 1, Schoppernau 3, Schröcken 1, Warth 1; zusammen 12.
+/-- Sitze im Verwaltungsausschuss (§ 6 Abs 1): seit 1985-10-12 zwölf, davor (ab 1967-09-19) neun.
     @key 20000827/p6/abs1 -/
-def ausschussSitze : Gemeinde → Nat
-  | .au => 5
-  | .damuels => 1
-  | .schnepfau => 1
-  | .schoppernau => 3
-  | .schroecken => 1
-  | .warth => 1
+def ausschussSitze (stichtag : Datum) : Option (Gemeinde → Nat) :=
+  if Datum.lt stichtag ⟨1967, 9, 19⟩ then none
+  else if Datum.lt stichtag ⟨1985, 10, 12⟩ then some fun
+    | .au => 3 | .damuels => 1 | .schnepfau => 1 | .schoppernau => 2 | .schroecken => 1 | .warth => 1
+  else some fun
+    | .au => 5 | .damuels => 1 | .schnepfau => 1 | .schoppernau => 3 | .schroecken => 1 | .warth => 1
 
-/-- Beschlussfähigkeit des Verwaltungsausschusses (§ 7 Abs 2): alle Mitglieder ordnungsgemäß eingeladen, fünf Mitglieder anwesend, und
-    diese aus mindestens drei verbandsangehörigen Gemeinden. `gemeinden` ist die Zahl verschiedener Gemeinden unter den Anwesenden (Eingabe).
-    @key 20000827/p7/abs2 -/
-def ausschussBeschlussfaehig (alleEingeladen : Bool) (anwesend gemeinden : Nat) : Bool :=
-  alleEingeladen && decide (5 ≤ anwesend) && decide (3 ≤ gemeinden)
+/-- Zahl der Gemeinden, aus denen jemand anwesend ist. -/
+def gemeindenAnwesend (anwesende : Gemeinde → Nat) : Nat :=
+  summe fun g => if anwesende g = 0 then 0 else 1
 
-/-- Beschluss des Verwaltungsausschusses (§ 7 Abs 2 Satz 2): einfache Mehrheit der anwesenden Mitglieder.
-    @key 20000827/p7/abs2 -/
-def ausschussBeschluss (anwesend ja : Nat) : Bool := mehrheitAnwesende anwesend ja
+/-- Beschlussfähigkeit des Verwaltungsausschusses (§ 7 Abs 2 Satz 1): alle einberufen, fünf Mitglieder aus mindestens drei Gemeinden
+    anwesend. `anwesende` zählt je Gemeinde; `none`, wenn eine Gemeinde mehr Anwesende als Sitze hätte oder vor 1967-09-19.
+    @key 20000827/p7/abs2/satz1 -/
+def ausschussBeschlussfaehig (stichtag : Datum) (alleEinberufen : Bool) (anwesende : Gemeinde → Nat) : Option Bool :=
+  (ausschussSitze stichtag).bind fun s =>
+    if s .au < anwesende .au ∨ s .damuels < anwesende .damuels ∨ s .schnepfau < anwesende .schnepfau
+        ∨ s .schoppernau < anwesende .schoppernau ∨ s .schroecken < anwesende .schroecken ∨ s .warth < anwesende .warth then none
+    else some (alleEinberufen && decide (5 ≤ summe anwesende) && decide (3 ≤ gemeindenAnwesend anwesende))
 
-/-- Sitze im Verwaltungsvorstand (§ 9 Abs 1): Au 2, Schoppernau 1, die übrigen Gemeinden zusammen 1; mit dem Obmann vier. Der Obmann wird
-    eingerechnet, die Summe der Sitze ist also drei plus der Obmann.
+/-- Einfache Mehrheit der anwesenden Mitglieder, im Ausschuss (§ 7 Abs 2 Satz 2) wie im Vorstand (§ 9 Abs 3 Satz 2);
+    `none` bei mehr Ja-Stimmen als Anwesenden.
+    @key 20000827/p7/abs2/satz2
+    @key 20000827/p9/abs3/satz2 -/
+def beschlussGefasst (anwesend ja : Nat) : Option Bool :=
+  if anwesend < ja then none else some (mehrheitAnwesende anwesend ja)
+
+/-- Zusammensetzung des Verwaltungsvorstandes samt Obmann (§ 9 Abs 1): zwei aus Au, einer aus Schoppernau, einer aus den übrigen.
     @key 20000827/p9/abs1 -/
-def vorstandSitzeAu : Nat := 2
-def vorstandSitzeSchoppernau : Nat := 1
-def vorstandSitzeUebrige : Nat := 1
+def vorstandZusammensetzungZulaessig (stichtag : Datum) (au schoppernau uebrige : Nat) : Option Bool :=
+  if Datum.lt stichtag ⟨1985, 10, 12⟩ then none else some (decide (au = 2 ∧ schoppernau = 1 ∧ uebrige = 1))
 
-/-- Beschlussfähigkeit des Verwaltungsvorstandes (§ 9 Abs 3): alle ordnungsgemäß eingeladen, drei Mitglieder anwesend, aus mindestens
-    zwei verschiedenen Gemeinden. `gemeinden` ist die Zahl verschiedener Gemeinden unter den Anwesenden (Eingabe).
-    @key 20000827/p9/abs3 -/
-def vorstandBeschlussfaehig (alleEingeladen : Bool) (anwesend gemeinden : Nat) : Bool :=
-  alleEingeladen && decide (3 ≤ anwesend) && decide (2 ≤ gemeinden)
+/-- Beschlussfähigkeit des Verwaltungsvorstandes (§ 9 Abs 3 Satz 1): alle einberufen, drei Mitglieder aus mindestens zwei Gemeinden
+    anwesend. `none` vor 1985-10-12 und bei unmöglichen Zahlen (mehr als vier Anwesende oder mehr als drei Gemeinden).
+    @key 20000827/p9/abs3/satz1 -/
+def vorstandBeschlussfaehig (stichtag : Datum) (alleEinberufen : Bool) (anwesend gemeinden : Nat) : Option Bool :=
+  if Datum.lt stichtag ⟨1985, 10, 12⟩ then none
+  else if 4 < anwesend ∨ 3 < gemeinden ∨ anwesend < gemeinden ∨ (0 < anwesend ∧ gemeinden = 0) then none
+  else some (alleEinberufen && decide (3 ≤ anwesend) && decide (2 ≤ gemeinden))
 
-/-- Ergebnis der Vergabeprüfung nach § 8 h. -/
+/-- Ergebnis zur Vergabe nach § 8 lit h. -/
 inductive VergabeKH where
   | ausschuss
   | offen
+  | nichtModelliert
   deriving DecidableEq, Repr
 
-/-- Zuständigkeit für die Vergabe eines Auftrags nach § 8 h: über der Grenze der Verwaltungsausschuss (das Gesetz nennt 500.000 S);
-    darunter `offen`, weil dann Vorstand (§ 10) oder Obmann (§ 11 Abs 1 lit c) zuständig sein können und der Text das nicht abgrenzt.
-    Die Grenze in Cent ist Eingabe: der Text nennt Schilling, nicht den Euro-Betrag.
+/-- Über 500.000 S entscheidet der Verwaltungsausschuss (§ 8 lit h), in Euro 500.000 / 13,7603 = 36.336,417…; ab 36.336,43 Euro steht das
+    auch bei Rundung auf Cent fest. Darunter und bei 36.336,42 Euro `offen`. Vor 2002 (Schilling) `nichtModelliert`.
     @key 20000827/p8/lith -/
-def vergabeVerwaltungsausschuss (stichtag : Datum) (wertCent grenzeCent : Nat) : VergabeKH :=
-  if Datum.lt stichtag ⟨1985, 10, 12⟩ then .offen
-  else if grenzeCent < wertCent then .ausschuss else .offen
+def vergabeVerwaltungsausschuss (stichtag : Datum) (wertCent : Nat) : VergabeKH :=
+  if Datum.lt stichtag ⟨2002, 1, 1⟩ then .nichtModelliert
+  else if 3633642 < wertCent then .ausschuss else .offen
+
+/-- Darf der Obmann anstelle des Ausschusses oder Vorstandes handeln (§ 11 Abs 2)? Nur in dringenden Fällen und nie beim Voranschlag
+    oder Rechnungsabschluss.
+    @key 20000827/p11/abs2 -/
+def obmannEilbefugnis (dringlich : Wertung) (voranschlagOderAbschluss : Bool) : Wertung :=
+  if voranschlagOderAbschluss then .nein else dringlich
+
+/-- Unterschriften einer Urkunde gegenüber Dritten (§ 13): Obmann und ein weiteres Mitglied des Verwaltungsvorstandes aus einer anderen
+    Gemeinde als der Obmann.
+    @key 20000827/p13 -/
+def urkundeFormGewahrt (obmannUnterschreibt vorstandsmitgliedUnterschreibt gleicheGemeindeWieObmann : Bool) : Bool :=
+  obmannUnterschreibt && vorstandsmitgliedUnterschreibt && !gleicheGemeindeWieObmann
 
 /-! ## Sätze -/
 
-/-- Der Einwohneranteil bleibt nach der Anpassung bei 100 %, wenn die Grundanteile 100 % ergeben. Die vier Einzelabzüge und der
-    Zuschlag für Au heben sich auf; das ist die Aussage von § 3 Abs 3, nicht eine Rundungsfrage. Gilt für beliebige ganze Grundanteile. -/
-theorem vlbgAnpassungErhaeltSumme (a d s sc sr w : Int) (h : a + d + s + sc + sr + w = 1000) :
-    (a + 40) + (d - 10) + (s - 10) + sc + (sr - 10) + (w - 10) = 1000 := by
+/-- Die angepassten Anteile ergeben bei allen Einwohnerzahlen zusammen hundert Prozent. -/
+theorem vlbgZaehlerSumme (e : Gemeinde → Nat) :
+    zaehler e .au + zaehler e .damuels + zaehler e .schnepfau + zaehler e .schoppernau + zaehler e .schroecken + zaehler e .warth
+      = 1000 * (summe e : Int) := by
+  simp only [zaehler, anpassungZehntel, summe]
   omega
 
-/-- Der Verteilungsschlüssel der Errichtung ergibt hundert Prozent: 53,0 + 6,5 + 6,5 + 27,0 + 4,0 + 3,0 = 100. -/
-theorem vlbgErrichtungSumme :
-    errichtungZehntel .au + errichtungZehntel .damuels + errichtungZehntel .schnepfau
-      + errichtungZehntel .schoppernau + errichtungZehntel .schroecken + errichtungZehntel .warth = 1000 := by
-  decide
+/-- Au hat weniger als die Hälfte der zwölf Sitze. -/
+theorem vlbgAuKeineSitzmehrheit :
+    (ausschussSitze ⟨2027, 1, 1⟩).map (fun s => decide (summe s < 2 * s .au)) = some false := by decide
 
-/-- Die Sitze des Verwaltungsausschusses ergeben zwölf. -/
-theorem vlbgKhAusschussSitzeSumme :
-    ausschussSitze .au + ausschussSitze .damuels + ausschussSitze .schnepfau
-      + ausschussSitze .schoppernau + ausschussSitze .schroecken + ausschussSitze .warth = 12 := by
-  decide
+/-- Drei aus Au, einer aus Schoppernau, einer aus Warth: beschlussfähig, und die drei aus Au beschließen. -/
+theorem vlbgAuDreiVonFuenf :
+    ausschussBeschlussfaehig ⟨2027, 1, 1⟩ true
+        (fun | .au => 3 | .schoppernau => 1 | .warth => 1 | _ => 0) = some true
+      ∧ beschlussGefasst 5 3 = some true := by decide
 
-/-- Au hat keine Mehrheit der Sitze: fünf von zwölf reichen nicht für sieben. -/
-theorem vlbgAuKeineMehrheit : ¬ (12 < 2 * ausschussSitze .au) := by decide
+/-- Vier Vorschüsse sind zwei Drittel des Jahresbeitrags. -/
+theorem vlbgVorschuss_zwei_drittel (st : Datum) (b v : Nat) (h : vorschussCent st true b = some v) : 3 * (4 * v) = 2 * b := by
+  simp only [vorschussCent, verhaeltnisAnteil] at h
+  split at h
+  · simp at h
+  · simp at h
+    obtain ⟨h1, h2⟩ := h
+    omega
 
-/-- Drei Au-Mitglieder und zwei weitere Anwesende aus drei Gemeinden: beschlussfähig, und drei von fünf Anwesenden stimmen zu, also ja. -/
-theorem vlbgAuDreiVonFuenf : ausschussBeschlussfaehig true 5 3 = true ∧ ausschussBeschluss 5 3 = true := by
-  decide
-
-/-- Die Vorschüsse eines Jahres sind bei der Lesart „ein Sechstel je Vorschuss“ zu viert zwei Drittel des Jahresbeitrags. -/
-theorem vlbgVorschuss_zwei_drittel (b : Nat) (hb : b % 6 = 0) : 4 * (b / 6) * 3 = 2 * b := by
-  omega
-
-/-- Ein Einwohneranteil von weniger als einem Prozentpunkt wird nach der Anpassung negativ und gibt `none`. Beispiel: Warth mit 1 von
-    1000 Einwohnern (0,1 %, also 1 Zehntel Prozent) ergibt minus 9 Zehntel Prozent. -/
-example : angepassterEinwohnerAnteil ⟨2027, 1, 1⟩ 1 1000 .warth = none := by decide
-example : angepassterEinwohnerAnteil ⟨1990, 12, 19⟩ 400 1000 .au = none := by decide
-
-/-- Au mit 40 von 1000 Einwohnern hat den Zuschlag: 40 Zehntel Prozent mehr. Beispiel: 400 von 1000 ergeben 400 plus 40 gleich 440. -/
-example : angepassterEinwohnerAnteil ⟨2027, 1, 1⟩ 400 1000 .au = some 440 := by decide
-
-/-- Verpflegstage: Aufnahme am Tag 62 und Entlassung am Tag 64 sind drei Verpflegstage. -/
+example : 3 * (4 * 10000) = 2 * 60000 := vlbgVorschuss_zwei_drittel ⟨2027, 1, 1⟩ 60000 10000 (by decide)
+example : vorschussCent ⟨2027, 1, 1⟩ false 60000 = some 0 := by decide
+example : vorschussCent ⟨1990, 12, 19⟩ true 60000 = none := by decide
+example : errichtungsBeitrag ⟨1985, 10, 11⟩ 100000 .au = some 47000 := by decide
+example : errichtungsBeitrag ⟨1985, 10, 12⟩ 100000 .au = some 53000 := by decide
+example : errichtungsBeitrag ⟨1967, 9, 18⟩ 100000 .au = none := by decide
+/-- Je 100 Einwohner außer Au (500): Au zahlt 50 % plus 4 Punkte. -/
+example : sonstigeBeitrag ⟨2027, 1, 1⟩ 100000 (fun | .au => 500 | _ => 100) .au = some 54000 := by decide
+example : sonstigeBeitrag ⟨2027, 1, 1⟩ 100000 (fun | .au => 500 | _ => 100) .warth = some 9000 := by decide
+example : sonstigeBeitrag ⟨2027, 1, 1⟩ 100000 (fun | .au => 999 | .warth => 1 | _ => 0) .au = none := by decide
+example : sonstigeBeitrag ⟨1990, 12, 19⟩ 100000 (fun _ => 100) .au = none := by decide
 example : verpflegstage 62 64 = some 3 := by decide
-
-/-- Vergabe nach § 8 h: 500 000 S als Grenze (hier in der Einheit der Eingabe) und ein höherer Wert. -/
-example : vergabeVerwaltungsausschuss ⟨2027, 1, 1⟩ 50000001 50000000 = .ausschuss := by decide
-example : vergabeVerwaltungsausschuss ⟨2027, 1, 1⟩ 49999999 50000000 = .offen := by decide
-example : vergabeVerwaltungsausschuss ⟨1985, 10, 11⟩ 50000001 50000000 = .offen := by decide
-
-/-- Beschlussfähigkeit des Verwaltungsausschusses: fünf Anwesende aus nur zwei Gemeinden genügen nicht. -/
-example : ausschussBeschlussfaehig true 5 2 = false := by decide
-example : ausschussBeschlussfaehig true 5 3 = true := by decide
-
-/-- Beschlussfähigkeit des Vorstandes: drei Anwesende aus einer Gemeinde genügen nicht. -/
-example : vorstandBeschlussfaehig true 3 1 = false := by decide
-example : vorstandBeschlussfaehig true 3 2 = true := by decide
+example : verpflegstage 62 62 = none := by decide
+example : aufwandVerbandsInsassen ⟨2027, 1, 1⟩ 90000 2 1 = some 60000 := by decide
+example : aufwandVerbandsInsassen ⟨1990, 12, 19⟩ 90000 2 1 = none := by decide
+example : verpflegungsBeitrag ⟨2027, 1, 1⟩ 60000 (fun | .au => 2 | .warth => 1 | _ => 0) .au = some 40000 := by decide
+example : ausschussBeschlussfaehig ⟨2027, 1, 1⟩ true (fun | .au => 4 | .warth => 1 | _ => 0) = some false := by decide
+example : ausschussBeschlussfaehig ⟨2027, 1, 1⟩ true (fun | .au => 2 | .schoppernau => 1 | .warth => 1 | _ => 0) = some false := by decide
+example : ausschussBeschlussfaehig ⟨1980, 1, 1⟩ true (fun | .au => 4 | .warth => 1 | .schroecken => 1 | _ => 0) = none := by decide
+example : beschlussGefasst 4 2 = some false := by decide
+example : beschlussGefasst 2 3 = none := by decide
+example : vorstandZusammensetzungZulaessig ⟨2027, 1, 1⟩ 2 1 1 = some true := by decide
+example : vorstandZusammensetzungZulaessig ⟨2027, 1, 1⟩ 1 2 1 = some false := by decide
+example : vorstandBeschlussfaehig ⟨2027, 1, 1⟩ true 3 1 = some false := by decide
+example : vorstandBeschlussfaehig ⟨2027, 1, 1⟩ true 3 2 = some true := by decide
+example : vorstandBeschlussfaehig ⟨2027, 1, 1⟩ true 2 2 = some false := by decide
+example : vorstandBeschlussfaehig ⟨2027, 1, 1⟩ true 5 3 = none := by decide
+example : vergabeVerwaltungsausschuss ⟨2027, 1, 1⟩ 3633643 = .ausschuss := by decide
+example : vergabeVerwaltungsausschuss ⟨2027, 1, 1⟩ 3633642 = .offen := by decide
+example : vergabeVerwaltungsausschuss ⟨2001, 12, 31⟩ 4000000 = .nichtModelliert := by decide
+example : obmannEilbefugnis .ja false = .ja := by decide
+example : obmannEilbefugnis .ja true = .nein := by decide
+example : urkundeFormGewahrt true true false = true := by decide
+example : urkundeFormGewahrt true true true = false := by decide
 
 end AustrianLawLean.VlbgGemeindeverbaende.Krankenhausverband
