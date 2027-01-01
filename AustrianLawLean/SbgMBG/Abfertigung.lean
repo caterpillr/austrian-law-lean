@@ -46,6 +46,8 @@ Für eine Dauer unter drei Jahren nennt der Tarif des § 201 Abs 2 und des § 20
 
 ## Lesarten
 
+* § 202 Abs 3 Z 3 und 4: Das Alter des Kindes (unter zwei Jahren) wird bei der Annahme oder Übernahme geprüft, nicht erst bei der
+  Kündigung; der Satzbau lässt beides zu.
 * Eine Dauer ‚von 3 Jahren‘ ist erreicht, wenn 36 Monate vollendet sind; dasselbe für die weiteren Stufen. ‚Bis zu drei Jahren‘
   schließt drei Jahre ein.
 * ‚Innerhalb von‘ … ‚nach‘ der Eheschließung bzw. Geburt: Der letzte Tag ist derselbe Tag des Monats (§ 902 Abs 2 ABGB); fällt er auf
@@ -59,6 +61,8 @@ Für eine Dauer unter drei Jahren nennt der Tarif des § 201 Abs 2 und des § 20
 ## Nicht modelliert
 
 * § 201 Abs 3 (Anrechnung der im Ruhestand empfangenen Ruhegenüsse): ‚einzurechnen‘ lässt offen, wie; `hoehe` gibt dann `none`.
+* § 202 Abs 6, zweite Variante: Fortsetzung mit vermindertem Arbeitszeitausmaß nach § 253c Abs 2 ASVG statt Kündigung (Anspruch
+  mit der Herabsetzung). `Beendigung` kennt nur das Ende des Dienstverhältnisses.
 * § 202 Abs 10 (Monatsbezug bei Teilzeit): Der maßgebliche Monatsbezug ist Eingabe.
 * § 202 Abs 12 (Vordienstzeiten bei der Stadt in einem anderen Dienstverhältnis): wie Abs 11, Eingabe.
 * Das Alter der Frauen in § 202 Abs 5 (60 Jahre) wird wörtlich übernommen, nicht beurteilt.
@@ -112,7 +116,8 @@ theorem tarif_monoton (a b : Nat) (h : a ≤ b) : (tarif a).getD 0 ≤ (tarif b)
 
 /-! ## Fristen nach einem Ereignis -/
 
-/-- Liegt der Tag `d` ‚innerhalb von‘ `monate` Monaten nach dem Ereignis? Vor dem Ereignis `nein`; am rechnerisch letzten Tag und davor
+/-- Liegt der Tag `d` ‚innerhalb von‘ `monate` Monaten nach dem Ereignis? Vor dem Ereignis `nein`; Ereignisse vor 2000 sind `offen`
+(die Kalenderrechnung beginnt 2000, auch wenn die Frist offenkundig abgelaufen ist); am rechnerisch letzten Tag und davor
 `ja`; bei freiem letzten Tag rückt er hinaus (Regel des Zivilrechts), und was vom Karfreitag abhängt, ist `offen`. -/
 def binnenMonaten (ereignis : Datum) (monate : Nat) (d : Datum) : Wertung :=
   if Datum.lt d ereignis then .nein
@@ -310,7 +315,9 @@ def anspruch (f : Fall) : Anspruch :=
       | .ja => .abfertigung
       | .nein =>
         -- Abs 14 nennt auch den ‚vorzeitigen Austritt‘ gemäß Abs 3, Abs 3 selbst nur die Kündigung: mit erfülltem Anlass offen.
-        if f.anlass.any (fun a => decide (anlassErfuellt f.tag a ≠ .nein)) then .offen else .keine
+        -- Die Ausschlüsse des Abs 4 gelten in jedem Fall.
+        if f.schonInAnspruchGenommen || f.weiteresDienstverhaeltnis || f.andererGehtVor then .keine
+        else if f.anlass.any (fun a => decide (anlassErfuellt f.tag a ≠ .nein)) then .offen else .keine
       | .offen => .offen
     | .einvernehmlich v => if v then .abfertigung else .keine
     | .uebernahmeOderRichteramt => .keine
@@ -321,6 +328,11 @@ def anspruch (f : Fall) : Anspruch :=
 def musterFall : Fall :=
   { beginn := ⟨2000, 1, 1⟩, tag := ⟨2027, 2, 1⟩, beendigung := .kuendigungBedienstete, anlass := none, alter := none,
     schonInAnspruchGenommen := false, weiteresDienstverhaeltnis := false, andererGehtVor := false }
+
+/-- Vorzeitiger Austritt ohne wichtigen Grund: mit Geburt offen, mit weiterem Dienstverhältnis nichts (Abs 4). -/
+example : anspruch { musterFall with beendigung := .austritt .nein, anlass := some (.geburt ⟨2026, 9, 1⟩) } = .offen ∧
+    anspruch { musterFall with beendigung := .austritt .nein, anlass := some (.geburt ⟨2026, 9, 1⟩), weiteresDienstverhaeltnis := true } = .keine := by
+  decide +kernel
 
 /-- Alle Ausgänge: ohne Anlass nichts; mit Geburt binnen sechs Monaten die Abfertigung; Beginn 2003 die Vorsorge; Ende vor
 September 2012 `nichtGeregelt`; Tod den Sterbekostenbeitrag; Verschulden offen. -/

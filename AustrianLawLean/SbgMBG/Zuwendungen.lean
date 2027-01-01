@@ -72,6 +72,10 @@ einer am 1. Jänner oder 1. Juli eingetretenen Person hängt davon ab, ob die Di
 * § 191 Abs 2: Welche Karte die billigste ist und die fiktive Erhöhung um 100 € für Wohnorte außerhalb des Landes; die Kartenkosten
   sind Eingabe. § 191 Abs 5 (anderes Verkehrsunternehmen) und Abs 7 (Ruhen nach § 178 Abs 5 und der Reisegebührenvorschrift).
 * § 192 Abs 2 in der Fassung vor dem 1. Juli 2016 (§ 221 Abs 12).
+* § 219 Abs 5 (einmalige Entschädigung beim Ausscheiden) und § 178 Abs 1 letzter Satz (Nebengebühr nur für Zeiträume mit
+  Gehaltsanspruch).
+* Ob nach einer schon gewährten 40-Jahr-Zuwendung beim Ausscheiden noch eine gebührt (§ 192 Abs 3), sagt der Text nicht;
+  `jubilaeum` prüft das nicht.
 -/
 -- Modultabelle: §§ 177a, 191, 192 MBG (Kinderzulage, Fahrtkostenzuschuss, Jubiläumszuwendung) | `kinderzulage_familienbeihilfe`, `zuschuss_rundung`, `jubilaeum_eintritt_monatserster`
 
@@ -91,19 +95,21 @@ def kinderzulageSatz (stichtag : Datum) : Option Nat :=
   else if Datum.lt stichtag ⟨2024, 7, 1⟩ then some 128
   else some 90
 
-/-- Die Kinderzulage je Kind in Cent aus der Bemessungsgrundlage `basis` in Cent; `none`, wenn kein ganzer Cent herauskommt (der Text
-rundet nicht) oder der Satz nicht feststeht.
+/-- Die Kinderzulage je Kind in Cent aus der Bemessungsgrundlage `basis` in Cent, kaufmännisch auf volle 10 Cent gerundet (§ 171 Abs 4
+MBG: Bestandteile der Bezüge; die Kinderzulage gehört nach § 150 Abs 2 und § 168b Abs 2 zum Monatsbezug); `none`, wenn der Satz nicht
+feststeht.
 @key 20000806/p177a/abs1 -/
 def kinderzulageBetrag (stichtag : Datum) (basis : Nat) : Option Nat :=
   match kinderzulageSatz stichtag with
   | none => none
-  | some s => if basis * s % 10000 = 0 then some (basis * s / 10000) else none
+  | some s => some ((basis * s + 50000) / 100000 * 10)
 
-/-- 0,9 % von 3 000 € sind 27 €; der Satz wechselt am 1. Juli 2024, und vor 2023 gibt es keine Antwort. -/
+/-- 0,9 % von 3 000 € sind 27 €; 27,09 € werden zu 27,10 €, 27,0000 9 € zu 27 €; der Satz wechselt am 1. Juli 2024, und vor 2023
+gibt es keine Antwort. -/
 example :
     kinderzulageBetrag ⟨2027, 1, 1⟩ 300000 = some 2700 ∧ kinderzulageBetrag ⟨2023, 5, 1⟩ 200000 = some 2560 ∧
     kinderzulageBetrag ⟨2024, 7, 1⟩ 300000 = some 2700 ∧ kinderzulageBetrag ⟨2024, 6, 30⟩ 300000 = some 3840 ∧ kinderzulageBetrag ⟨2022, 12, 1⟩ 300000 = none ∧
-    kinderzulageBetrag ⟨2027, 1, 1⟩ 300001 = none := by decide
+    kinderzulageBetrag ⟨2027, 1, 1⟩ 300001 = some 2700 ∧ kinderzulageBetrag ⟨2027, 1, 1⟩ 301000 = some 2710 := by decide
 
 /-- Wie das Kind zur oder zum Bediensteten steht (§ 177a Abs 1). -/
 inductive KindArt where
@@ -333,34 +339,54 @@ example :
     zuschussProzent ⟨2027, 1, 1⟩ { musterWeg with andereGemeinde := false } = some 0 ∧
     zuschussProzent ⟨2027, 1, 1⟩ { musterWeg with jobticket := true } = some 0 ∧ zuschussProzent ⟨2022, 12, 1⟩ musterWeg = none := by decide
 
-/-- Der Anteil der Stadt am Jobticket: 100 % bei Behinderung, sonst 60 %, in Cent; `none`, wenn kein ganzer Cent herauskommt. Das
-Jobticket setzt Antrag und mehr als zwei Kilometer voraus; ob eine lohnsteuerrechtliche Begünstigung besteht, ist Eingabe.
+/-- Der Anteil der Stadt am Jobticket: 100 % bei Behinderung im Sinn des Abs 6 Z 1, also wenn die Benützung öffentlicher
+Verkehrsmittel wegen der Behinderung nicht zumutbar ist (`behinderungUnzumutbar`), sonst 60 %, in Cent; `none`, wenn kein ganzer
+Cent herauskommt. Für Zeiträume mit bezogenem Fahrtkostenzuschuss (`zuschussBezogen`) darf kein Jobticket gewährt werden (§ 191
+Abs 1). Das Jobticket setzt Antrag und mehr als zwei Kilometer voraus; ob eine lohnsteuerrechtliche Begünstigung besteht, ist Eingabe.
 @key 20000806/p191/abs4 -/
-def jobticketAnteil (stichtag : Datum) (meter : Nat) (antrag beguenstigung behinderung : Bool) (karte : Nat) : Option Nat :=
+def jobticketAnteil (stichtag : Datum) (meter : Nat) (antrag beguenstigung behinderungUnzumutbar zuschussBezogen : Bool) (karte : Nat) :
+    Option Nat :=
   if Datum.lt stichtag ⟨2023, 1, 1⟩ then none
-  else if antrag && beguenstigung && decide (2000 < meter) then
-    let p := if behinderung then 100 else 60
+  else if antrag && beguenstigung && !zuschussBezogen && decide (2000 < meter) then
+    let p := if behinderungUnzumutbar then 100 else 60
     if karte * p % 100 = 0 then some (karte * p / 100) else none
   else some 0
 
-example : jobticketAnteil ⟨2027, 1, 1⟩ 5000 true true false 50000 = some 30000 ∧ jobticketAnteil ⟨2027, 1, 1⟩ 5000 true true true 50000 = some 50000 ∧
-    jobticketAnteil ⟨2027, 1, 1⟩ 2000 true true false 50000 = some 0 ∧ jobticketAnteil ⟨2027, 1, 1⟩ 5000 true true false 50001 = none ∧
-    jobticketAnteil ⟨2022, 12, 31⟩ 5000 true true false 50000 = none := by decide
+example : jobticketAnteil ⟨2027, 1, 1⟩ 5000 true true false false 50000 = some 30000 ∧
+    jobticketAnteil ⟨2027, 1, 1⟩ 5000 true true true false 50000 = some 50000 ∧
+    jobticketAnteil ⟨2027, 1, 1⟩ 5000 true true true true 50000 = some 0 ∧
+    jobticketAnteil ⟨2027, 1, 1⟩ 2000 true true false false 50000 = some 0 ∧
+    jobticketAnteil ⟨2027, 1, 1⟩ 5000 true true false false 50001 = none ∧
+    jobticketAnteil ⟨2022, 12, 31⟩ 5000 true true false false 50000 = none := by decide
 
 /-- Der erste Tag des Monats, der auf `d` folgt, oder `d` selbst, wenn `d` ein Monatserster ist. -/
 def naechsterErster (d : Datum) : Datum :=
   if d.tag = 1 then d else if d.monat = 12 then ⟨d.jahr + 1, 1, 1⟩ else ⟨d.jahr, d.monat + 1, 1⟩
 
+/-- Ab wann die Kinderzulage der Beamtin oder des Beamten gebührt (§ 169 Abs 4): bei rechtzeitiger Meldung nach § 177a Abs 8 ab dem
+Monat, in dem die Voraussetzungen eintreten, sonst ab dem der Meldung nächstfolgenden Monatsersten (ist der Tag der Meldung ein
+Monatserster, ab diesem); `none`, wenn die Rechtzeitigkeit offen ist. `kinderzulage` prüft die Meldung nicht. -/
+def kinderzulageAbBeamte (eintritt meldung : Datum) (rechtzeitig : Wertung) : Option Datum :=
+  match rechtzeitig with
+  | .ja => some ⟨eintritt.jahr, eintritt.monat, 1⟩
+  | .nein => some (naechsterErster meldung)
+  | .offen => none
+
+example : kinderzulageAbBeamte ⟨2027, 2, 9⟩ ⟨2027, 5, 10⟩ .ja = some ⟨2027, 2, 1⟩ ∧
+    kinderzulageAbBeamte ⟨2027, 2, 9⟩ ⟨2027, 5, 10⟩ .nein = some ⟨2027, 6, 1⟩ ∧
+    kinderzulageAbBeamte ⟨2027, 2, 9⟩ ⟨2027, 5, 1⟩ .nein = some ⟨2027, 5, 1⟩ ∧
+    kinderzulageAbBeamte ⟨2027, 2, 9⟩ ⟨2027, 5, 1⟩ .offen = none := by decide
+
 /-- Ab wann eine Änderung wirkt (Abs 3). `guenstig`: Entstehen oder Erhöhung. Die Meldung ist binnen einer Woche zu erstatten; bei
 späterer Meldung wirkt Günstiges erst ab dem der Meldung folgenden Monatsersten, sonst ab dem der Änderung folgenden; ist die Wochenfrist
-nur wegen des Karfreitags offen, ist das Datum `none`.
+nur wegen des Karfreitags offen und ergeben beide Wege verschiedene Daten, ist das Datum `none`.
 @key 20000806/p191/abs3 -/
 def wirksamAb (guenstig : Bool) (aenderung meldung : Datum) : Option Datum :=
   if Datum.lt aenderung ⟨2023, 1, 1⟩ then none
   else match (Regel.ende Regel.zivilrecht (argKalender .offen) (Datum.toTag (aenderung.plusTage 7))).rechtzeitig (Datum.toTag meldung) with
   | .ja => some (naechsterErster aenderung)
   | .nein => some (naechsterErster (if guenstig then meldung else aenderung))
-  | .offen => none
+  | .offen => if guenstig && naechsterErster meldung != naechsterErster aenderung then none else some (naechsterErster aenderung)
 
 /-- Änderung am Dienstag, 9. Februar 2027: Meldung bis 16. Februar wirkt ab 1. März; eine spätere Meldung am 2. März beim Günstigen erst ab
 1. April; Ungünstiges bleibt beim 1. März; Änderung am Ersten wirkt
