@@ -48,6 +48,7 @@ Abfragen am 1. Jänner 2027 beim RIS nach der Norm ‚Steiermärkisches Katastro
 
 * § 8 Abs 2 (Ziele), Abs 3 (Beteiligung), Abs 5 (Inhalt), Abs 8 (Anwendung im Ernstfall), Abs 10 (Verordnung).
 * § 8b Abs 1 und 5 (Beteiligung, Anhörung, Verordnung).
+* Strafe für fehlende Mitwirkung nach §§ 8 und 8a (§ 18 Abs 1 Z 1): siehe `StmkKSG.Strafen`.
 * Der Seveso-Begriff des Betriebes (Richtlinie 2012/18/EU) und die Kategorie A sind Eingaben.
 -/
 
