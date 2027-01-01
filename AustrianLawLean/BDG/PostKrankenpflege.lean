@@ -32,7 +32,9 @@ Abgefragt: `ris.py judikatur "BDG 1979 §N" --gericht Vwgh --text` für §§ 229
 **Reine Wortlautfragen.**
 * § 229 Abs 1 lässt Zeiten in „gleichwertigen oder höheren“ Verwendungen zählen und ordnet den Gruppen A bis P 5 mehrere PT-Gruppen zu.
   Das Modell rechnet: Zeit zählt, wenn die beste zugeordnete PT-Gruppe nicht schlechter ist als die verlangte.
-* § 231a und § 231b nennen das MTD-Gesetz 1992 und das MTF-SHD-G 1961. Ob diese Gesetze noch gelten, wurde nicht geprüft.
+* § 231a Abs 1 Z 1 lit b nennt weiter das MTD-Gesetz, BGBl. Nr. 460/1992. Es ist bis auf § 3 Abs 5 mit Ablauf des 31. August 2024 außer Kraft
+  getreten (§ 60 Abs 3 MTD-Gesetz 2024, `NOR40264065`); das neue Gesetz nennt § 231a nicht. Ob die Voraussetzungen nach dem neuen Gesetz
+  genügen, sagt § 231a nicht; die Eingabe `berufsvoraussetzungen` lässt es offen. Das MTF-SHD-G steht im RIS als geltend.
 
 ## Annahmen und Lesarten
 

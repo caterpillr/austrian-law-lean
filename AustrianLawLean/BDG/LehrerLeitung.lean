@@ -218,6 +218,7 @@ example : beschlussfaehig false true 4 4 = true ∧ beschlussfaehig false true 3
     beschlussfaehig true true 1 4 = false ∧ beschlussfaehig true false 3 4 = false := by decide
 
 /-- § 207f Abs 8 Satz 4 und Abs 8a: Stimmenmehrheit, bei Gleichstand der Vorsitz; im Umlaufweg nur einstimmig.
+    Im Umlaufweg zählt zu `nein` auch, wer nicht zugestimmt hat (Abs 8a: Zustimmung der anderen Mitglieder).
     @key p207f/abs8/satz4 @key p207f/abs8a/satz3 -/
 def angenommen (umlauf vorsitzDafuer : Bool) (ja nein : Nat) : Bool :=
   if umlauf then decide (nein = 0) && decide (0 < ja) else decide (nein < ja) || (decide (ja = nein) && vorsitzDafuer)
@@ -372,11 +373,11 @@ example : abberufungMoeglich .nein true = .ja ∧ abberufungMoeglich .ja true = 
 /-- § 207i Abs 2 und 3: Überleitung nach der Abberufung, im Dienststand.
     @key p207i/abs2/satz1 @key p207i/abs3 -/
 def nachAbberufung (imDienststand hatteVorherStelle : Bool) : Nachher :=
-  if !hatteVorherStelle then .ohneLeitungGleicheGruppe
-  else if imDienststand then .fruehereStelle else .nichtGeregelt
+  if !imDienststand then .nichtGeregelt
+  else if hatteVorherStelle then .fruehereStelle else .ohneLeitungGleicheGruppe
 
 example : nachAbberufung true true = .fruehereStelle ∧ nachAbberufung false true = .nichtGeregelt ∧
-    nachAbberufung true false = .ohneLeitungGleicheGruppe ∧ nachAbberufung false false = .ohneLeitungGleicheGruppe := by decide
+    nachAbberufung true false = .ohneLeitungGleicheGruppe ∧ nachAbberufung false false = .nichtGeregelt := by decide
 
 /-! ## Schulcluster (§§ 207n bis 207q) -/
 

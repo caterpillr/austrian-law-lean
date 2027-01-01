@@ -401,19 +401,20 @@ inductive Leitungsverwendung where
 /-- § 217 Abs 2: Amtstitel in der Grundform.
     @key p217/abs2 -/
 def leitungstitel : Leitungsverwendung → String
-  | .schulcluster => "Schulcluster-Leitung"
+  | .schulcluster => "Schulcluster-Leiterin oder Schulcluster-Leiter"
   | .schule => "Direktorin oder Direktor"
   | .abteilung => "Abteilungsvorständin oder Abteilungsvorstand"
   | .fach => "Fachvorständin oder Fachvorstand"
   | .erziehung => "Erziehungsleiterin oder Erziehungsleiter"
 
-example : leitungstitel .schulcluster = "Schulcluster-Leitung" ∧ leitungstitel .schule = "Direktorin oder Direktor" ∧
+example : leitungstitel .schulcluster = "Schulcluster-Leiterin oder Schulcluster-Leiter" ∧ leitungstitel .schule = "Direktorin oder Direktor" ∧
     leitungstitel .abteilung = "Abteilungsvorständin oder Abteilungsvorstand" ∧ leitungstitel .fach = "Fachvorständin oder Fachvorstand" ∧
     leitungstitel .erziehung = "Erziehungsleiterin oder Erziehungsleiter" := by decide
 
 /-- § 217 Abs 3: Wann wirkt die Änderung des Titels bei einem Disziplinarverfahren? `heute`: Wirkt sie schon? Bei einem Verfahren erst nach
     rechtskräftigem Abschluss; nach Einstellung oder Freispruch rückwirkend; nach Schuldspruch ohne Strafe nur mit Bescheid, wenn Schuld
-    gering, Folgen unbedeutend und keine dienstlichen Interessen entgegenstehen.
+    gering, Folgen unbedeutend und keine dienstlichen Interessen entgegenstehen. Bei abgeschlossenem Verfahren ist gefragt, ob sie
+    rückwirkend eintritt; ab dem Abschluss hemmt Satz 1 nicht mehr. Zur Rückwirkung nach einem Schuldspruch mit Strafe sagt der Absatz nichts.
     @key p217/abs3/satz1 @key p217/abs3/satz2 @key p217/abs3/satz3 @key p217/abs3/z1 @key p217/abs3/z2 @key p217/abs3/z3 -/
 def titelWirkt (stand : Disziplinarstand) (bescheid schuldGering folgenUnbedeutend keineInteressenEntgegen : Bool) : Wertung :=
   match stand with
@@ -487,8 +488,7 @@ example : pflegeHoechstmassEingehalten 20 0 1 1 = true ∧ pflegeHoechstmassEing
     pflegeHoechstmassEingehalten 25 0 5 4 = true ∧ pflegeHoechstmassEingehalten 26 0 5 4 = false := by decide
 
 /-- § 219 Abs 6 Z 2 lit b mit § 76 Abs 4: Steht der zweite Topf offen? Die erste Freistellung ist ausgeschöpft und die Voraussetzung des
-    § 76 Abs 4 für das Kind liegt vor. Anlass und Kind wie dort.
-    @key p219/abs6/z1 -/
+    § 76 Abs 4 für das Kind liegt vor. Anlass und Kind wie dort. -/
 def zweiterTopfOffen (ersterAusgeschoepft eigenesOderWahlPflege imHaushalt : Bool) (alter : Nat) (erhoehteBeihilfe : Bool) : Bool :=
   ersterAusgeschoepft && Freistellung.zweiteWocheKind eigenesOderWahlPflege imHaushalt alter erhoehteBeihilfe
 
@@ -584,11 +584,11 @@ example : phMitverwendungZulaessig true 10000 = true ∧ phMitverwendungZulaessi
 @nicht-modelliert p213a/abs3: Diensteinteilung zur dauernden Vertretung
 @nicht-modelliert p213e: Planung der Fort- und Weiterbildung für drei Schuljahre mit schriftlicher Zusammenfassung und Beurteilung der digitalen Kompetenzen; Pflichten der Leitung ohne Rechnung
 @nicht-modelliert p215/t1/satz1: Meldepflicht bei gerechtfertigter Abwesenheit nach § 53 an die unmittelbar vorgesetzte Stelle, ohne eigene Frist
-@nicht-modelliert p217/abs2: Nur die Grundform ist gerechnet; Zusätze zu den Titeln stehen nicht im Text
 @nicht-modelliert p219/abs4/satz1: Rückberufung aus dem Ferienurlaub aus wichtigen dienstlichen Gründen; die Wertung ist selbst die ganze Regel
 @nicht-modelliert p219/abs4/satz2: Fortsetzung des Ferienurlaubs, sobald es der Dienst gestattet
 @nicht-modelliert p219/abs5a: Rückkehrrecht an die bisherige Schule anstelle von § 75b Abs 3 und 4 sowie Aufhebungsvermerk
 @nicht-modelliert p219/abs5c: Auslandsverwendung in einem Austauschprogramm wird § 75a Abs 2 Z 2 lit a gleichgehalten
+@nicht-modelliert p219/abs6/z1: Verbrauch nur in vollen Unterrichtsstunden
 @nicht-modelliert p219/abs6/z5: Schuljahr statt Kalenderjahr bei § 76 Abs 6 und 7
 @nicht-modelliert p219/abs6/z6: § 76 Abs 8 und 9 gelten nicht
 @nicht-modelliert p219a/abs1/satz1: Einleitung der Abweichungen zu § 78a

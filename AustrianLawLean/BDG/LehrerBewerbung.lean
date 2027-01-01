@@ -299,14 +299,15 @@ example : gueltig true false ⟨2027, 5, 1⟩ .keines = .ja ∧ gueltig false fa
 example : folgenderSeptember ⟨2027, 9, 29⟩ = ⟨2027, 9, 30⟩ ∧ folgenderSeptember ⟨2027, 9, 30⟩ = ⟨2028, 9, 30⟩ ∧
     folgenderSeptember ⟨2027, 9, 15⟩ = ⟨2027, 9, 30⟩ := by decide +kernel
 
-/-- § 203h Abs 4: Darf die Dienstbehörde von der Auswahl der Schulleitung abweichen? Nur bei wichtigem dienstlichem Interesse, und sie
-    hat das gegenüber der Schulleitung zu begründen.
+/-- § 203h Abs 4: Darf die Dienstbehörde von der Auswahl der Schulleitung abweichen? Nur bei wichtigem dienstlichem Interesse. Erhebt
+    die Schulleitung begründeten Einspruch (`einspruch`), ist die Abweichung ihr gegenüber zu begründen.
     @key p203h/abs4/satz1 @key p203h/abs4/satz3 -/
-def abweichungZulaessig (wichtigesInteresse : Wertung) (begruendet : Bool) : Wertung :=
-  wichtigesInteresse.und (.ofBool begruendet)
+def abweichungZulaessig (wichtigesInteresse : Wertung) (einspruch begruendet : Bool) : Wertung :=
+  wichtigesInteresse.und (.ofBool (!einspruch || begruendet))
 
-example : abweichungZulaessig .ja true = .ja ∧ abweichungZulaessig .nein true = .nein ∧ abweichungZulaessig .offen true = .offen ∧
-    abweichungZulaessig .ja false = .nein := by decide
+example : abweichungZulaessig .ja true true = .ja ∧ abweichungZulaessig .nein true true = .nein ∧
+    abweichungZulaessig .offen true true = .offen ∧ abweichungZulaessig .ja true false = .nein ∧
+    abweichungZulaessig .ja false false = .ja := by decide
 
 /-- § 203h Abs 5: Muss die Schulleitung vor der Zuweisung einer Religionslehrperson angehört werden? Bei erstmals am Standort tätigen,
     außer die Zuweisung ist nur vorübergehend.
