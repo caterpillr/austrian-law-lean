@@ -29,7 +29,8 @@ theorem frage_sbg_plakette_mai_2027 :
 
 /-- **Frage (Salzburg):** Ihre Feldspritze ist bis 15. Juni 2027 überprüft, und Sie lassen sie schon am 20. März 2027 wieder prüfen.
 Verlieren Sie dadurch die restliche Zeit?
-**Antwort:** Nein. Bei einer Prüfung in den letzten vier Monaten beginnt die neue Frist erst mit dem Ende der alten
+**Antwort:** Nein, wenn das Gerät die Prüfung besteht und sie nicht von der Behörde angeordnet wurde. Bei einer Prüfung in den letzten
+vier Monaten beginnt die neue Frist erst mit dem Ende der alten
 (§ 4 Abs 2 der Salzburger Pflanzenschutzgeräteüberprüfungsverordnung 2016). -/
 theorem frage_sbg_vier_monate_alter_termin :
     naechsterBeginn ⟨2027, 6, 15⟩ ⟨2027, 3, 20⟩ = ⟨2027, 6, 15⟩ := rfl
@@ -41,7 +42,8 @@ neue Frist rückwirkend am 15. Juni?
 theorem frage_sbg_spaete_pruefung_neuer_beginn :
     naechsterBeginn ⟨2027, 6, 15⟩ ⟨2027, 7, 1⟩ = ⟨2027, 7, 1⟩ := rfl
 
-/-- **Frage (Kärnten):** Sie wollen in Kärnten erst am 16. Februar 2027 die Genehmigung für neue Weinreben beantragen. Geht das noch?
+/-- **Frage (Kärnten):** Sie wollen in Kärnten erst am 16. Februar 2027 die Genehmigung für zusätzliche
+Weinreben (Neuauspflanzung) beantragen. Geht das noch?
 **Antwort:** Nein. Anträge auf Neuauspflanzung sind nur vom 15. Jänner bis zum 15. Februar möglich
 (§ 3 Abs 2 K-WG 2020). -/
 theorem frage_krnt_antrag_16_februar :
@@ -56,14 +58,14 @@ theorem frage_krnt_kleinflaeche_kataster :
     imKatasterAufgenommen ⟨499, false, true⟩ = false ∧ imKatasterAufgenommen ⟨500, false, true⟩ = true :=
   ⟨rfl, rfl⟩
 
-/-- **Frage (Niederösterreich):** Sie haben in Niederösterreich eine Genehmigung für neue Reben und nutzen sie nicht, weil Sie lange krank
-waren. Schützt Sie die Krankheit vor einer Strafe?
-**Antwort:** Nein. Wer weniger als 80 Prozent der genehmigten Fläche auspflanzt, begeht eine Verwaltungsübertretung, und die eigene
-Krankheit ist keine höhere Gewalt (§ 14 Abs 5 und 7 NÖ Weinbaugesetz 2019). -/
+/-- **Frage (Niederösterreich):** Sie haben in Niederösterreich 2025 eine Genehmigung für neue Reben bekommen und nutzen sie bis zu
+ihrem Ablauf nicht, weil Sie lange krank waren. Schützt Sie die Krankheit vor einer Strafe?
+**Antwort:** Das ist offen. Nach dem Landesgesetz ist die eigene Krankheit keine höhere Gewalt, nach dem Unionsrecht kann die Behörde bei
+längerer Berufsunfähigkeit auf Antrag von der Strafe absehen
+(§ 14 Abs 7 NÖ Weinbaugesetz 2019; Art 62 Abs 3 der Verordnung (EU) Nr. 1308/2013). -/
 theorem frage_noe_krankheit :
-    NOeWeinbauG.Weinbau.nichtInanspruchnahmeStrafbar true 10000 0 .krankheitDesInhabers = ja ∧
-      NOeWeinbauG.Weinbau.nichtInanspruchnahmeStrafbar true 10000 8000 .krankheitDesInhabers = nein :=
-  ⟨rfl, rfl⟩
+    NOeWeinbauG.Weinbau.nichtInanspruchnahmeStrafbar .neuauspflanzung ⟨2025, 3, 1⟩ ⟨2028, 7, 31⟩ none true 10000 0
+      .krankheitDesInhabers = offen := rfl
 
 /-- **Frage (Niederösterreich):** Sie wollen in Niederösterreich 2 000 Quadratmeter Reben zum Verkauf der Trauben außerhalb jeder
 Weinbauflur neu setzen, ohne dass ein Teil der Parzelle in der Flur liegt. Ist das erlaubt?
