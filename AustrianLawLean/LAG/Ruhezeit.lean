@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Bundesland
 /-!
 # Landarbeitsgesetz 2021: Nachtruhe, Ruhepause, Wochenend- und Feiertagsruhe (§§ 161, 162, 163 LAG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG), CC BY 4.0. § 161 (`NOR40232780`), § 162
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG, Gesetzesnummer `20011524`), CC BY 4.0. § 161 (`NOR40232780`), § 162
 (`NOR40232781`), § 163 (`NOR40232782`). Alle drei lauten in der Fassung vom 1. Jänner 2027 gleich; eine kundgemachte künftige Fassung
 gibt es nicht. Das LAG ist kein Grundsatzgesetz, es gibt keine Landes-Ausführungsgesetze zu modellieren (Begründung im Dateikopf von
 `LAG.Arbeitszeit`: Art 11 Abs 1 Z 9 B-VG, § 430 Abs 3 LAG). Issue #180 gelöst (Näheres im Dateikopf von `LAG.Arbeitszeit`):
@@ -133,10 +133,12 @@ gebührt (Lesart nach dem Wortlaut; zu § 166 LAG 2021 gibt es keine Entscheidun
 
 ## Nicht modelliert
 
-* Ausnahmen von der Wochenend- und Feiertagsruhe (§ 164), Ausgleichsruhe (§ 165), die Verkürzungen bei Almbewirtschaftung und Ernteübernahme
-  (§ 163 Abs 3 und 6), Entgelt für Feiertage und Überstunden (siehe `LAG.Ueberstundenentgelt`), die „sonstigen Feiertage“ der Länder nach
-  § 163 Abs 8 Satz 3 sind nur als Datum und Land modelliert (`sonstigerFeiertag`); der Ersatztag nach Satz 4 (bei Ersatz gibt das Modell `some false`, siehe `sonstigerFeiertag_kvErsatz`) und das Fest des örtlichen Kirchenpatrons in Vorarlberg sind es nicht (`none`/Parameter), die Unwirksamkeit der Karfreitagsregelungen
-  (§ 163 Abs 9).
+* `@nicht-modelliert 20011524/p161/abs2: Die Nachtruhezeit ist Eingabe der Entlohnung (`LAG.Ueberstundenentgelt`).`
+
+* Arbeiten in der Ruhezeit (§ 164), Ausgleichsruhe (§ 165), die Verkürzungen bei Almbewirtschaftung und Ernteübernahme (§ 163 Abs 3 und 6)
+  und die Karfreitagsregeln (§ 163 Abs 9) stehen in `LAG.FreizeitUndAufzeichnungen`. Die „sonstigen Feiertage“ der Länder nach
+  § 163 Abs 8 Satz 3 sind nur als Datum und Land modelliert (`sonstigerFeiertag`); der Ersatztag nach Satz 4 (bei Ersatz gibt das Modell
+  `some false`, siehe `sonstigerFeiertag_kvErsatz`) und das Fest des örtlichen Kirchenpatrons in Vorarlberg sind es nicht (`none`/Parameter).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -156,7 +158,8 @@ inductive Nachtruhe where
 
 /-- § 161 Abs 1 und 3 LAG: Nachtruhe von `stunden` ununterbrochenen Stunden innerhalb von 24 Stunden. Mindestens elf Stunden sind
     ausreichend; weniger nur aus einem Ausnahmegrund (§ 159 Abs 3 letzter Satz), dann mit Ausgleich in Höhe der Verkürzung
-    (Lesart, Annahme 2); sonst verletzt. -/
+    (Lesart, Annahme 2); sonst verletzt.
+    @key 20011524/p161/abs1, 20011524/p161/abs3/satz1, 20011524/p161/abs3/satz2 -/
 def nachtruhe (stunden : Nat) (ausnahmegrund : Bool) : Nachtruhe :=
   if 11 ≤ stunden then .ausreichend
   else if ausnahmegrund then .verkuerztMitAusgleich (11 - stunden)
@@ -201,7 +204,8 @@ example : nachtruhe 7 true = Nachtruhe.verkuerztMitAusgleich 4 ∧ 7 + 4 = 11 �
 /-- § 162 LAG: Reicht die Ruhepause? Bis zu sechs Stunden (360 Minuten) Tagesarbeitszeit ist keine Pause vorgeschrieben; darüber
     ist die Arbeitszeit durch eine Pause von mindestens 30 Minuten zu unterbrechen, oder (Satz 2, wenn `teilungErlaubt`: im Interesse
     der Arbeitnehmerinnen und Arbeitnehmer oder aus betrieblichen Gründen notwendig) durch zwei Pausen von je mindestens 15 Minuten.
-    `pausen` sind die Längen der Pausen in Minuten. -/
+    `pausen` sind die Längen der Pausen in Minuten.
+    @key 20011524/p162/t1/satz1, 20011524/p162/t1/satz2, 20011524/p162/t1/satz3 -/
 def ruhepauseGenuegt (tagesarbeitszeitMinuten : Nat) (teilungErlaubt : Bool) (pausen : List Nat) : Bool :=
   decide (tagesarbeitszeitMinuten ≤ 360) || pausen.any (fun p => decide (30 ≤ p)) ||
     (teilungErlaubt && decide (2 ≤ (pausen.filter (fun p => decide (15 ≤ p))).length))
@@ -292,7 +296,8 @@ example : ruhepauseGenuegt 540 false [15, 15] = false ∧ ruhepauseGenuegt 540 t
     ruhepauseGenuegt 540 false [45] = true ∧ ruhepauseGenuegt 540 true [45] = true := by decide
 
 /-- § 163 Abs 1 LAG: Wochenendruhe: ununterbrochen 36 Stunden, in die der Sonntag fällt, beginnend spätestens am Samstag um 18 Uhr
-    (`beginnSamstagMinute`: Minuten seit Mitternacht, 18 Uhr = 1080). -/
+    (`beginnSamstagMinute`: Minuten seit Mitternacht, 18 Uhr = 1080).
+    @key 20011524/p163/abs1/satz1, 20011524/p163/abs1/satz2 -/
 def wochenendruheGewaehrt (dauerStunden beginnSamstagMinute : Nat) (sonntagEnthalten : Bool) : Bool :=
   decide (36 ≤ dauerStunden) && decide (beginnSamstagMinute ≤ 1080) && sonntagEnthalten
 
@@ -321,7 +326,8 @@ theorem wochenendruhe_36h_deckt_sonntag (b : Nat) (hb : b ≤ 1080) :
     des Sonntags aus; Beginn Samstag 18 Uhr (1080) erfüllt die Frist und deckt den Sonntag. -/
 example : (720 ≤ 1440 ∧ 2880 ≤ 720 + 36 * 60) ∧ ¬ (2880 ≤ 719 + 36 * 60) ∧ (1080 ≤ 1440 ∧ 2880 ≤ 1080 + 36 * 60) := by decide
 
-/-- § 163 Abs 2 LAG: Wochenruhe: ununterbrochen 36 Stunden, die einen ganzen Wochentag einschließen. -/
+/-- § 163 Abs 2 LAG: Wochenruhe: ununterbrochen 36 Stunden, die einen ganzen Wochentag einschließen.
+    @key 20011524/p163/abs2/satz1, 20011524/p163/abs2/satz2 -/
 def wochenruheGewaehrt (dauerStunden : Nat) (ganzerWochentag : Bool) : Bool := decide (36 ≤ dauerStunden) && ganzerWochentag
 
 /-- Beispiele (§ 163 Abs 2, beidseitig): 36 Stunden mit einem ganzen Wochentag genügen, 35 Stunden oder kein ganzer Wochentag nicht. -/
@@ -374,14 +380,16 @@ theorem schicht_kuerzung_braucht_ausgleich (a b c d : Nat) (h : schichtRuheOk [a
 example : (36 - 24) + (36 - 24) + (36 - 48) + (36 - 48) = 24 ∧ (24 - 36) + (24 - 36) + (48 - 36) + (48 - 36) = 24 := by decide
 
 /-- § 163 Abs 8 LAG: Feiertagsruhe: ununterbrochene Ruhezeit von mindestens 24 Stunden (anders als § 7 Abs 1 ARG nennt das LAG
-    keinen Beginn zwischen 0 und 6 Uhr). -/
+    keinen Beginn zwischen 0 und 6 Uhr).
+    @key 20011524/p163/abs8/satz1, 20011524/p163/abs8/satz2 -/
 def feiertagsruheGewaehrt (dauerStunden : Nat) : Bool := decide (24 ≤ dauerStunden)
 
 /-- Befund (§ 163 Abs 8, beidseitig): 24 Stunden genügen, 23 nicht. -/
 theorem feiertagsruhe_grenze : feiertagsruheGewaehrt 24 = true ∧ feiertagsruheGewaehrt 23 = false := by decide
 
 /-- § 163 Abs 7 LAG: Ist der Tag ein Feiertag im Sinne des LAG? Dieselben dreizehn Tage wie § 7 Abs 2 ARG (Wortlaut beider Normen
-    verglichen): Delegation an `ARG.Feiertage.istFeiertag`. `false` heißt nur: nicht in der Liste des Abs 7; ein „sonstiger Feiertag“ eines Landes nach Abs 8 Satz 3 ist damit nicht erfasst; dafür `istFeiertagImLand`. -/
+    verglichen): Delegation an `ARG.Feiertage.istFeiertag`. `false` heißt nur: nicht in der Liste des Abs 7; ein „sonstiger Feiertag“ eines Landes nach Abs 8 Satz 3 ist damit nicht erfasst; dafür `istFeiertagImLand`.
+    @key 20011524/p163/abs7 -/
 def istFeiertag (d : Datum) : Bool := ARG.Feiertage.istFeiertag d
 
 /-- Befund (§ 163 Abs 7, Definitionsgleichung der Delegation, kein eigener Befund): Das LAG und das ARG kennen im Jahr dieselben Feiertage. -/
@@ -407,7 +415,8 @@ theorem feiertage_abs7_2027 :
     vorgesehen war und im Bundesland aufrecht bleibt? Burgenland 11. 11., Kärnten 19. 3. und 10. 10., Niederösterreich 15. 11., Oberösterreich 29. 6.,
     Steiermark 19. 3. und 29. 6.; Salzburg, Tirol, Wien keine (Quellen im Dateikopf). Vorarlberg: „das Fest des örtlichen Kirchenpatrones“
     steht nicht als Datum im Gesetz, daher `none` („weiß das Modell nicht“) statt `some false`. `kvErsatz`: Der Kollektivvertrag hat
-    nach Satz 4 anstelle der sonstigen Feiertage einen Ersatz festgelegt; dann gilt der Tag nicht mehr (Lesart des Wortlauts „anstelle“; der Ersatztag ist nicht modelliert). -/
+    nach Satz 4 anstelle der sonstigen Feiertage einen Ersatz festgelegt; dann gilt der Tag nicht mehr (Lesart des Wortlauts „anstelle“; der Ersatztag ist nicht modelliert).
+    @key 20011524/p163/abs8/satz3, 20011524/p163/abs8/satz4 -/
 def sonstigerFeiertag (land : Bundesland) (kvErsatz : Bool) (d : Datum) : Option Bool :=
   match land with
   | .vorarlberg => if kvErsatz then some false else none

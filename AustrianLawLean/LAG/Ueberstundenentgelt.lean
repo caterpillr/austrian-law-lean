@@ -3,7 +3,7 @@ import AustrianLawLean.AZG.Arbeitszeit
 /-!
 # Landarbeitsgesetz 2021: Entlohnung der Überstunden und der Nacht-, Sonn- und Feiertagsarbeit (§ 166 LAG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG), CC BY 4.0. § 166 (`NOR40232785`). Der Paragraph lautet
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG, Gesetzesnummer `20011524`), CC BY 4.0. § 166 (`NOR40232785`). Der Paragraph lautet
 in der Fassung vom 1. Jänner 2027 gleich; eine kundgemachte künftige Fassung gibt es nicht. Das LAG ist kein Grundsatzgesetz, es gibt
 keine Landes-Ausführungsgesetze zu modellieren (Begründung im Dateikopf von `LAG.Arbeitszeit`).
 
@@ -64,8 +64,12 @@ für § 10 AZG die Rechtsprechung zum Überstundenzuschlag und zum Freizeitausgl
 
 ## Nicht modelliert
 
-* Abweichungen durch Kollektivvertrag (Abs 4 Satz 2 und 3, Abs 6 Mehrschichtbetrieb), die Lehrlinge nach Abs 3, die Bewertung der Naturalbezüge,
-  das regelmäßige Entgelt des § 14 Abs 2 (der Betrag geht gegeben ein), die Wahl zwischen Geld und Freizeitausgleich (wer sie trifft, sagt § 166
+* `@nicht-modelliert 20011524/p166/abs2/satz2: Bewertung der Naturalbezüge.`
+* `@nicht-modelliert 20011524/p166/abs4/satz2: Abweichung durch Kollektivvertrag für Sonntage.`
+* `@nicht-modelliert 20011524/p166/abs4/satz3: Abweichung durch Kollektivvertrag für die Nachtruhezeit.`
+
+* Lehrlinge (Abs 3) und Mehrschichtbetrieb (Abs 6) stehen in `LAG.FreizeitUndAufzeichnungen`. Nicht modelliert sind das regelmäßige
+  Entgelt des § 14 Abs 2 (der Betrag geht gegeben ein) und die Wahl zwischen Geld und Freizeitausgleich (wer sie trifft, sagt § 166
   nicht; das Modell nimmt sie als gegeben).
 
 Keine Rechtsauskunft. Siehe README.
@@ -85,7 +89,8 @@ inductive Zeitlage where
   deriving DecidableEq, Repr
 
 /-- § 166 Abs 2 und 4 LAG: Zuschlag zum Stundenlohn in Prozent. In der Nachtruhezeit, an Sonntagen und an freien Tagen 100 Prozent (Abs 4,
-    „abweichend von Abs. 2“); sonst für eine Überstunde 50 Prozent (Abs 2); sonst keiner (Normalarbeitszeit untertags). -/
+    „abweichend von Abs. 2“); sonst für eine Überstunde 50 Prozent (Abs 2); sonst keiner (Normalarbeitszeit untertags).
+    @key 20011524/p166/abs4/satz1 -/
 def zuschlagProzent (ueberstunde : Bool) (lage : Zeitlage) : Nat :=
   match lage with
   | .werktagUntertags => if ueberstunde then 50 else 0
@@ -95,7 +100,8 @@ def zuschlagProzent (ueberstunde : Bool) (lage : Zeitlage) : Nat :=
 def aufrunden (a b : Nat) : Nat := (a + b - 1) / b
 
 /-- § 166 Abs 2 und 4 LAG: Mindestbetrag in Cent für `stunden` Stunden zu einem Stundenlohn von `stundenlohnCent` mit einem Zuschlag von
-    `prozent` Prozent: Stundenlohn mal Stunden mal (100 + Prozent) Hundertstel, aufgerundet (Annahme 2). -/
+    `prozent` Prozent: Stundenlohn mal Stunden mal (100 + Prozent) Hundertstel, aufgerundet (Annahme 2).
+    @key 20011524/p166/abs2/satz1 -/
 def mindestentgeltCent (stundenlohnCent stunden prozent : Nat) : Nat :=
   aufrunden (stundenlohnCent * stunden * (100 + prozent)) 100
 
@@ -106,13 +112,15 @@ inductive Abgeltung where
   deriving DecidableEq, Repr
 
 /-- § 166 Abs 1 LAG: Abgeltung von `stunden` Überstunden: Geld mit mindestens 50 Prozent Zuschlag, oder (wenn Freizeitausgleich gewährt wird)
-    Freizeit im Verhältnis 1:1,5, also 90 Minuten je Überstunde. -/
+    Freizeit im Verhältnis 1:1,5, also 90 Minuten je Überstunde.
+    @key 20011524/p166/abs1 -/
 def ueberstundenAbgeltung (stundenlohnCent stunden : Nat) (freizeitausgleich : Bool) : Abgeltung :=
   if freizeitausgleich then .freizeit (stunden * 90)
   else .geld (mindestentgeltCent stundenlohnCent stunden (zuschlagProzent true .werktagUntertags))
 
 /-- § 166 Abs 5 LAG: Entgelt für einen Feiertag in Cent: das regelmäßige Entgelt, und wird gearbeitet, dazu das auf die geleistete Arbeit
-    entfallende Entgelt. -/
+    entfallende Entgelt.
+    @key 20011524/p166/abs5/satz1, 20011524/p166/abs5/satz2 -/
 def feiertagsentgeltCent (regelmaessigCent arbeitsentgeltCent : Nat) (gearbeitet : Bool) : Nat :=
   regelmaessigCent + (if gearbeitet then arbeitsentgeltCent else 0)
 
