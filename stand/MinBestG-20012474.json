@@ -9,14 +9,17 @@
       "gesetzesnummer": "20012474",
       "art": "§",
       "nummer": "2",
-      "dokumentnummer": "NOR40273514",
-      "hash": "sha256:7c616ee525c07ce9b7895bd82fda6572836ecb2778152fbddb23240b13c34dd2",
+      "dokumentnummer": "NOR40282484",
+      "hash": "sha256:09822f6a04d15aceccc2976632856c264be4922fc076bde04927ad1b7ac5b248",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/MinBestG/Ergaenzungssteuer.lean"
       ],
-      "notiz": "nur Z 15 und 16 (Mindeststeuersatz, Ergänzungssteuerbetrag) zitiert"
+      "notiz": "nur Z 15 und 16 (Mindeststeuersatz, Ergänzungssteuerbetrag) zitiert",
+      "historisch": [
+        "NOR40273514"
+      ]
     },
     {
       "kurz": "MinBestG",
@@ -108,43 +111,52 @@
       "gesetzesnummer": "20012474",
       "art": "§",
       "nummer": "76",
-      "dokumentnummer": "NOR40273529",
-      "hash": "sha256:709c22b19cf692c0ca89abada2b829bc6b430f98db299195563817b6642bfc6e",
+      "dokumentnummer": "NOR40282495",
+      "hash": "sha256:b652e3a737b70b479be0112a64e8f1f45be8dd2e6e807f0cd7ac4a3b010ad46f",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/MinBestG/Ergaenzungssteuer.lean"
       ],
-      "notiz": "Entstehen und Abgabepflichtiger, Abs 1, 2 und 7"
+      "notiz": "Entstehen und Abgabepflichtiger, Abs 1, 2 und 7",
+      "historisch": [
+        "NOR40273529"
+      ]
     },
     {
       "kurz": "MinBestG",
       "gesetzesnummer": "20012474",
       "art": "§",
       "nummer": "77",
-      "dokumentnummer": "NOR40258709",
-      "hash": "sha256:028a2d9d6f35be053c5a68674ceb8c02e5bdea0457c19208307142e09c8f0f43",
+      "dokumentnummer": "NOR40282496",
+      "hash": "sha256:21b47502fba311a66fe6a6b6c82f8d909ee9dfaacacf16c55485a8fe07f2304d",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/MinBestG/Ergaenzungssteuer.lean"
       ],
-      "notiz": "nur Abs 1 (Fälligkeit) zitiert"
+      "notiz": "nur Abs 1 (Fälligkeit) zitiert",
+      "historisch": [
+        "NOR40258709"
+      ]
     },
     {
       "kurz": "MinBestG",
       "gesetzesnummer": "20012474",
       "art": "§",
       "nummer": "84",
-      "dokumentnummer": "NOR40273532",
-      "hash": "sha256:b6bc3301eada2a7465b36011a1128367545bd2747bb48cd89bcbc4497dccded5",
+      "dokumentnummer": "NOR40282498",
+      "hash": "sha256:0ab2414b8044eeaf5631b1010cb3f68436f43f219224b1c388dd22320ecd1282",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/KStG/KoerperschaftenUndGruppen.lean",
         "AustrianLawLean/MinBestG/Ergaenzungssteuer.lean"
       ],
-      "notiz": "nur Abs 2 (zeitlicher Anwendungsbereich) zitiert"
+      "notiz": "nur Abs 2 (zeitlicher Anwendungsbereich) zitiert",
+      "historisch": [
+        "NOR40273532"
+      ]
     },
     {
       "kurz": "MinBestG",

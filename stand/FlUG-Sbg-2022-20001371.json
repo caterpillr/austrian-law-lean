@@ -15,7 +15,8 @@
       "ohne_normtext": "2026-12-31",
       "dateien": [
         "AustrianLawLean/SbgFluechtUnterkG/Gesetz.lean"
-      ]
+      ],
+      "ausser_kraft": "2029-02-28"
     },
     {
       "kurz": "FlUG Sbg 2022",
@@ -29,7 +30,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/SbgFluechtUnterkG/Gesetz.lean"
-      ]
+      ],
+      "ausser_kraft": "2029-02-28"
     },
     {
       "kurz": "FlUG Sbg 2022",
@@ -43,7 +45,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/SbgFluechtUnterkG/Gesetz.lean"
-      ]
+      ],
+      "ausser_kraft": "2029-02-28"
     },
     {
       "kurz": "FlUG Sbg 2022",
@@ -57,7 +60,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/SbgFluechtUnterkG/Gesetz.lean"
-      ]
+      ],
+      "ausser_kraft": "2029-02-28"
     },
     {
       "kurz": "FlUG Sbg 2022",
@@ -74,7 +78,8 @@
       ],
       "historisch": [
         "LSB40025855"
-      ]
+      ],
+      "ausser_kraft": "2029-02-28"
     },
     {
       "kurz": "FlUG Sbg 2022",
@@ -88,7 +93,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/SbgFluechtUnterkG/Gesetz.lean"
-      ]
+      ],
+      "ausser_kraft": "2029-02-28"
     }
   ]
 }

@@ -1,0 +1,66 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000285",
+  "indizes": [
+    "60 Gesundheits- und Sozialrecht (S)",
+    "60/40 Krankenbehandlung"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr-BehandlungsbeitragVO",
+      "gesetzesnummer": "20000285",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40005352",
+      "hash": "sha256:8ed077102c678b394c7b5b12258259d3d23cee0a5e4370f8c94bb8eef9c0b90a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrBehandlungsbeitrag/Beitrag.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr-BehandlungsbeitragVO",
+      "gesetzesnummer": "20000285",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40005353",
+      "hash": "sha256:5b2e409ea2155dbeb227e6cf5e2cb6e883c18b269ec7630f34c6304abd8b80a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrBehandlungsbeitrag/Beitrag.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr-BehandlungsbeitragVO",
+      "gesetzesnummer": "20000285",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40005354",
+      "hash": "sha256:8490479bdb70749cb9ffbdc9057c62f2cab3dc50a946ed26ef7792e6dfbbd816",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrBehandlungsbeitrag/Beitrag.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr-BehandlungsbeitragVO",
+      "gesetzesnummer": "20000285",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40005355",
+      "hash": "sha256:fc8b6281a39cda52603e58dc4d3c75c8d6c2d7d711bafb674ccc00a51bde973c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrBehandlungsbeitrag/Beitrag.lean"
+      ],
+      "land": "Wien"
+    }
+  ]
+}

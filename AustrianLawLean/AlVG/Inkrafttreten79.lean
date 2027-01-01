@@ -312,6 +312,7 @@ Nach der Zweitlesung lief `tools/mutiere.py` erneut für `gleichfoermig`, `atzAl
 * @nicht-modelliert art7p79/abs110/satz1: Satz ist durch einen Zeilenumbruch in der Fundstelle vom folgenden Satz getrennt; das Inkrafttretensdatum (1. Jänner 2011) steht im folgenden Satz und ist dort erfasst.
 * @nicht-modelliert art7p79/abs129/satz2: Anordnung, dass die genannten Änderungen wegen Abs 130 nicht in Kraft treten; kein Datum, keine Rechenregel.
 * @nicht-modelliert art7p79/abs148/satz2: Richtigstellung eines Zitats (Redaktionsversehen: statt der §§ 76 und 78 AVG die §§ 76 bis 78 AVG) für § 70 Abs 2; Textkorrektur ohne Datum und ohne Rechenregel.
+* @nicht-modelliert art7p79/abs195: Inkrafttreten der Änderungen an § 21 (BGBl. I Nr. 137/2026) zum 1. Jänner 2026 und 2027.
 * Abs 17, Abs 4 Satz 2, Abs 6 und Abs 21 stehen als Funktionen (`inkraftNachKundmachung`, `verordnungFruehestensErlassbar`), weil der Tag der Kundmachung nicht im Text steht.
 
 Keine Rechtsauskunft. Siehe README.

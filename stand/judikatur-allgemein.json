@@ -3571,6 +3571,28 @@
       "dateien": [
         "AustrianLawLean/NOeStrG/Bewilligung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Slbg LVBG 2000",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Aufnahme.lean",
+        "AustrianLawLean/SbgLVBG/Dienstpflichten.lean",
+        "AustrianLawLean/SbgLVBG/Leistungsfeststellung.lean",
+        "AustrianLawLean/SbgLVBG/Zulagen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Slbg LVBG 2000",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Aufnahme.lean",
+        "AustrianLawLean/SbgLVBG/Dienstpflichten.lean",
+        "AustrianLawLean/SbgLVBG/Leistungsfeststellung.lean",
+        "AustrianLawLean/SbgLVBG/Zulagen.lean"
+      ]
     }
   ]
 }

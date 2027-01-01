@@ -31,11 +31,13 @@ theorem frage_strom_haushalt :
 
 open ErdgasAbgG.Abgabe in
 /-- **Frage:** Zahle ich als Haushalt auch Erdgasabgabe, und gibt es eine Freigrenze oder eine Absenkung wie beim Strom?
-    **Antwort:** Ja, die Erdgasabgabe von 0,066 Euro je m³ (§ 5 Abs 2 ErdgasAbgG) fällt bei der Lieferung an Sie an; der Lieferer schuldet
-    sie und gibt sie weiter. Eine Absenkung für Haushalte oder eine Bagatellgrenze kennt das Gesetz nicht (die Absenkung auf 0,01196 Euro
-    galt nur bis 31. Dezember 2024). Heizen ist nicht befreit und nicht vergütungsfähig. Bei 1 400 m³ sind das 92,40 Euro im Jahr. -/
+    **Antwort:** Ja, die Erdgasabgabe von 0,066 Euro je m³ (§ 5 Abs 2 ErdgasAbgG) fällt 2026 bei der Lieferung an Sie an, ab 1. Jänner 2027 sind es 5,722 Euro je MWh;
+    der Lieferer schuldet sie und gibt sie weiter. Eine Absenkung für Haushalte oder eine Bagatellgrenze kennt das Gesetz nicht (die Absenkung auf 0,01196 Euro
+    galt nur bis 31. Dezember 2024). Heizen ist nicht befreit und nicht vergütungsfähig. Bei 1 400 m³ sind das 92,40 Euro im Jahr 2026; 2027
+    sind es bei 15 000 kWh 85,83 Euro (die Umrechnung von m³ in kWh hängt vom Brennwert ab). -/
 theorem frage_gas_haushalt :
     satz ⟨2026, 6⟩ .erdgas = some 6600 ∧ satz ⟨2024, 6⟩ .erdgas = some 1196 ∧ inCentGerundet (abgabe 1400 6600) = 9240 ∧
+    satzMWh ⟨2027, 1⟩ .erdgas = some 572200 ∧ inCentGerundet (abgabeKwh 15000 572200) = 8583 ∧
     befreiungen { Verwendung.keine with nachweislichVersteuert := true } = [] ∧
     verguetungsgruende false .erdgas { Verwendung.keine with nachweislichVersteuert := true } = [] := by
   decide

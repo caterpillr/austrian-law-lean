@@ -18,7 +18,8 @@
         "AustrianLawLean/SbgStrG/Enteignung.lean",
         "AustrianLawLean/KtnOBG/Verfahren.lean"
       ],
-      "notiz": "Unterbrechung in anhängigen Verfahren; Fassung vom 15. 4. 2020"
+      "notiz": "Unterbrechung in anhängigen Verfahren; Fassung vom 15. 4. 2020",
+      "ausser_kraft": "2020-12-31"
     },
     {
       "kurz": "COVID-19-VwBG",

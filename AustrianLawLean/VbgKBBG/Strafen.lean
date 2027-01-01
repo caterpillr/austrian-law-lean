@@ -5,6 +5,8 @@ import AustrianLawLean.VbgKBBG.Besuchsausnahmen
 /-!
 # Vorarlberg KBBG § 46 und Kinder- und Jugendhilfegesetz § 47: Verwaltungsübertretungen und Strafrahmen
 
+**Stand 1. Jänner 2027:** § 47 Vbg. KJHG ist geändert; die neue Fassung ist nicht nachgezogen.
+
 Keine Rechtsauskunft. Siehe README.
 
 Wortlaut aus dem RIS (Gesetzesnummer 20001711), CC BY 4.0. § 46 Dokumentnummer LVB40043048 (bis 31. Dezember 2026), ab

@@ -1,0 +1,100 @@
+{
+  "gesetzesnummer": "20001418",
+  "indizes": [
+    "60/02 Arbeitnehmerschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "GKV",
+      "gesetzesnummer": "20001418",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40020037",
+      "hash": "sha256:773750a6180facbe20889eef57d513a3fe2eeae91970e0e0944eff2814cc78b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeErsetzen.lean",
+        "AustrianLawLean/ASchG/ArbeitsstoffeSchutz.lean"
+      ]
+    },
+    {
+      "kurz": "GKV",
+      "gesetzesnummer": "20001418",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40020038",
+      "hash": "sha256:d778940745b2e7b35a731b0de2feae5de78b8657bab1eb07e9ae359e8c18afdd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeErsetzen.lean"
+      ]
+    },
+    {
+      "kurz": "GKV",
+      "gesetzesnummer": "20001418",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40274762",
+      "hash": "sha256:a01ed979830561ec44b9614f457b6dadcd5ff28e9baf154a3d89feeb36b878aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeErsetzen.lean"
+      ]
+    },
+    {
+      "kurz": "GKV",
+      "gesetzesnummer": "20001418",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40274765",
+      "hash": "sha256:7d94c0c884a00eace61b8a64ab34f777b666e3ff0a98b90088f0af95ba194290",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeErsetzen.lean"
+      ]
+    },
+    {
+      "kurz": "GKV",
+      "gesetzesnummer": "20001418",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40135104",
+      "hash": "sha256:0ee23df97c1a1d459349461f0a79c6a051c18724ae21224a15f1264859b9f8c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "GKV",
+      "gesetzesnummer": "20001418",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40135105",
+      "hash": "sha256:77ffa4f5d585b47ebaf6a0e8333d2ed989591b9e038bc67124aff4a243dcfa69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "GKV",
+      "gesetzesnummer": "20001418",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40079295",
+      "hash": "sha256:833a69f7bd28183a51ce3c182298d51097dd1b57d4669bdcddaca73f3344a172",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Grenzwerte.lean"
+      ]
+    }
+  ]
+}

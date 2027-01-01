@@ -4,7 +4,8 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Ausnahmen der Beitragsgrundlage des Dienstgeberbeitrags (§ 41 Abs 3, 4 und 6 FLAG 1967)
 
-Fassung: RIS, geltende Fassung am 26. Dezember 2026, Gesetzesnummer 10008220: § 41 (`NOR40279689`). Die Vorfassung
+Fassung: RIS, geltende Fassung seit 1. Jänner 2027, Gesetzesnummer 10008220: § 41 (`NOR40283073`, BGBl. I Nr. 139/2026). Die
+Kalenderjahre 2025 und 2026 rechnet das Modell mit der Vorfassung `NOR40279689` (Freigrenze, Satz 3,7 %). Die Vorfassung
 `NOR40259144` (Stand 1. Jänner 2024) enthält Abs 4 lit a bis j gleichlautend.
 
 Zitate:
@@ -18,7 +19,7 @@ Zitate:
   Dienstnehmer gewährt werden, die als begünstigte Personen gemäß den Vorschriften des Behinderteneinstellungsgesetzes
   beschäftigt werden“, „h) die in § 124b Z 408 lit. a des Einkommensteuergesetzes 1988 genannten Zulagen und Bonuszahlungen“,
   „j) die in § 124b Z 447 lit. a des Einkommensteuergesetzes 1988 genannten Zulagen und Bonuszahlungen (Mitarbeiterprämie)“
-* **§ 41 Abs 4 letzter Satz:** „Übersteigt die Beitragsgrundlage in einem Kalendermonat nicht den Betrag von 1 460 €, so
+* **§ 41 Abs 4 letzter Satz, Vorfassung bis 31. Dezember 2026** (`NOR40279689`): „Übersteigt die Beitragsgrundlage in einem Kalendermonat nicht den Betrag von 1 460 €, so
   verringert sie sich um 1 095 €.“
 * **§ 41 Abs 6:** „Der Dienstgeberbeitrag wird nach Maßgabe des Bundesgesetzes, mit dem die Neugründung von Betrieben gefördert
   wird, BGBl. I Nr. 106/1999, nicht erhoben.“
@@ -30,7 +31,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Lit i und j (BGBl. I Nr. 200/2023) gelten erstmals ab dem Kalenderjahr 2024 (§ 55 Abs 64). `beitragCent` gibt für Jahre vor
 2025 `none`: In den Kalenderjahren 2023 und 2024 galt daneben § 41 Abs 5a (3,7 % statt 3,9 %, soweit in einer lohngestaltenden
 Vorschrift festgelegt), und die früheren Fassungen der Ausnahmen (etwa lit c, § 55 Abs 18) sind nicht nachgebildet. Lit f gilt bis Dezember
-2027 (§ 55 Abs 72 Z 2); der Beitragssatz ab 2028 ist 2,7 %.
+2027 (§ 55 Abs 72 Z 2). Der Beitragssatz ist 3,7 % (2025, 2026), 3,615 % (2027), 2,615 % (2028, 2029) und 2,7 % ab 2030
+(`Dienstgeberbeitrag.satzAbs5Pcm`).
 
 ## Rechtsprechung
 
@@ -48,10 +50,10 @@ Abfrage: `ris.py judikatur "FamLAG 1967 §41 Abs4" --gericht Vwgh`: 17 Treffer, 
 
 ## Befunde
 
-* **Die Freigrenze gilt für die Summe des Betriebs, nicht je Person (`zwei_dienstnehmer_kein_freibetrag`):** Abs 3 nimmt die
+* **Bis 2026 gilt die Freigrenze für die Summe des Betriebs, nicht je Person (`zwei_dienstnehmer_kein_freibetrag`):** Abs 3 nimmt die
   Summe aller Arbeitslöhne eines Monats, und die Freigrenze von 1 460 € misst diese Beitragsgrundlage. Zwei Gehälter von je
   1 000 € ergeben 2 000 € und damit keinen Abzug.
-* **Ein ausgenommener Bezug kann den Beitrag stärker senken als sein Anteil (`ausnahme_unter_die_freigrenze`):** Bringt eine
+* **Bis 2026 konnte ein ausgenommener Bezug den Beitrag stärker senken als sein Anteil (`ausnahme_unter_die_freigrenze`):** Bringt eine
   Ausnahme die Grundlage unter die Freigrenze, fällt zusätzlich der Abzug von 1 095 € an.
 
 ## Nicht modelliert
@@ -147,11 +149,19 @@ def beitragCent (jahr : Nat) (ds : List Dienstnehmer) (neugruendung : Wertung) :
   if jahr < 2025 then none
   else match neugruendung with
     | .ja => some 0
-    | .nein => some (Dienstgeberbeitrag.grundlage (grundlageRoh jahr ds) * Dienstgeberbeitrag.satzAbs5 jahr / 1000)
+    | .nein => some (Dienstgeberbeitrag.grundlage jahr (grundlageRoh jahr ds) * Dienstgeberbeitrag.satzAbs5Pcm jahr / 100000)
     | .offen =>
-      if Dienstgeberbeitrag.grundlage (grundlageRoh jahr ds) * Dienstgeberbeitrag.satzAbs5 jahr / 1000 = 0 then some 0 else none
+      if Dienstgeberbeitrag.grundlage jahr (grundlageRoh jahr ds) * Dienstgeberbeitrag.satzAbs5Pcm jahr / 100000 = 0 then some 0
+      else none
 
 /-! ## Sätze -/
+
+/-- Grenzen des Monatsbeitrags: Rundung auf Cent (abgerundet), offene Neugründung nur bei Beitrag null ohne Bedeutung, erstes
+    gerechnetes Jahr 2025. -/
+example : beitragCent 2027 [⟨[(.lohn, 100000000)], false, false, false⟩] .nein = some 3615000
+    ∧ beitragCent 2027 [⟨[(.lohn, 27)], false, false, false⟩] .offen = some 0
+    ∧ beitragCent 2027 [⟨[(.lohn, 28)], false, false, false⟩] .offen = none
+    ∧ beitragCent 2025 [] .nein = some 0 ∧ beitragCent 2024 [] .nein = none := by decide
 
 /-- Die Grundlage setzt sich aus den Anteilen der Dienstnehmer zusammen: Wer eine Gruppe in zwei teilt, erhält vor dem Runden
     dieselbe Summe. -/
@@ -191,9 +201,12 @@ theorem ausnahme_unter_die_freigrenze :
 example : beitragCent 2024 [] .nein = none ∧ beitragCent 2026 [] .nein = some 0 := by decide
 example : beitragCent 2026 [⟨[(.lohn, 400000)], false, false, true⟩] .ja = some 0 ∧
     beitragCent 2026 [⟨[(.lohn, 400000)], false, false, true⟩] .offen = none := by decide
-/-- Lit f bis 2027: im Jahr 2027 kein Beitrag, im Jahr 2028 der volle Beitrag zum Satz von 2,7 %. -/
+/-- Lit f bis 2027: im Jahr 2027 kein Beitrag, im Jahr 2028 der volle Beitrag zum Satz von 2,615 %. -/
 example : beitragCent 2027 [⟨[(.lohn, 400000)], false, true, true⟩] .nein = some 0 ∧
-    beitragCent 2028 [⟨[(.lohn, 400000)], false, true, true⟩] .nein = some 10800 := by decide
+    beitragCent 2028 [⟨[(.lohn, 400000)], false, true, true⟩] .nein = some 10460 := by decide
+/-- Ab 2027 ohne Freigrenze: Ein ausgenommener Bezug senkt den Beitrag nur um seinen Anteil (1 500 € und 1 440 € Grundlage zu 3,615 %). -/
+example : beitragCent 2027 [⟨[(.lohn, 150000)], false, false, true⟩] .nein = some 5422 ∧
+    beitragCent 2027 [⟨[(.lohn, 140000), (.auslandstaetigkeitZ10, 10000)], false, false, true⟩] .nein = some 5205 := by decide
 example : prozent .ruheVersorgung = 0 ∧ prozent .paragraf67 = 0 ∧ prozent .befreitZ11undZ13bis21 = 0 ∧
     prozent .auslandstaetigkeitZ10 = 40 ∧ prozent .ehemaligeTaetigkeit = 0 ∧ prozent .covidPraemie = 0 ∧
     prozent .teuerungspraemie = 0 ∧ prozent .startUpVorteil = 0 ∧ prozent .mitarbeiterpraemie = 0 := by decide

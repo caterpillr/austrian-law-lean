@@ -10,54 +10,51 @@
       "gesetzesnummer": "20000928",
       "art": "§",
       "nummer": "3",
-      "dokumentnummer": "LSB40026404",
-      "hash": "sha256:faa750aa25c18bb989da880af2721f633d2cab394127c0639b5dc469c329f929",
+      "dokumentnummer": "LSB40032133",
+      "hash": "sha256:1a9af8c9efd8730d181210bd9df127bdf1a12cff5ba0002054d245c103354cbb",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Nationalparks/HoheTauernSbg.lean"
       ],
       "land": "Salzburg",
-      "bekannt": [
-        "LSB40032133"
-      ],
-      "befristet": "2026-12-31"
+      "historisch": [
+        "LSB40026404"
+      ]
     },
     {
       "kurz": "Sbg. NPG 2014",
       "gesetzesnummer": "20000928",
       "art": "§",
       "nummer": "6",
-      "dokumentnummer": "LSB40016698",
-      "hash": "sha256:ba92df12a98d83dafe18c55879ceb5c28b47c61b3eba08884bf472f84bcd33e3",
+      "dokumentnummer": "LSB40032135",
+      "hash": "sha256:d0db66d8befd065100193c053c3db2180c518922b5e3eaf21680480d94f6a5d8",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Nationalparks/HoheTauernSbg.lean"
       ],
       "land": "Salzburg",
-      "bekannt": [
-        "LSB40032135"
-      ],
-      "befristet": "2026-12-31"
+      "historisch": [
+        "LSB40016698"
+      ]
     },
     {
       "kurz": "Sbg. NPG 2014",
       "gesetzesnummer": "20000928",
       "art": "§",
       "nummer": "7",
-      "dokumentnummer": "LSB40026405",
-      "hash": "sha256:c0a9e365a4024d516481ccf90bb04519bd749551533238b401f93e70105e245e",
+      "dokumentnummer": "LSB40032136",
+      "hash": "sha256:9b066474e6a21bd6524f653a43ca3097b30c5b185d3c6fc901ae73db87887143",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Nationalparks/HoheTauernSbg.lean"
       ],
       "land": "Salzburg",
-      "bekannt": [
-        "LSB40032136"
-      ],
-      "befristet": "2026-12-31"
+      "historisch": [
+        "LSB40026405"
+      ]
     }
   ]
 }

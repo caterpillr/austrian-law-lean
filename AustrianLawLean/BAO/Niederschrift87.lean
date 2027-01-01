@@ -4,7 +4,7 @@ import AustrianLawLean.BAO.Fristen
 /-!
 # Niederschrift, Aktenvermerk und Akteneinsicht (§§ 87 bis 90b BAO)
 
-Fassung: RIS, geltende Fassung am 26. Dezember 2026 und Fassung ab 1. Jänner 2027, CC BY 4.0, Bundesabgabenordnung
+Fassung: RIS, geltende Fassung seit 1. Jänner 2027 und Vorfassungen bis 31. Dezember 2026, CC BY 4.0, Bundesabgabenordnung
 (Gesetzesnummer `10003940`): § 87 (`NOR40161284`), § 88 (`NOR12043861`), § 89 (`NOR40104647`), § 90 (`NOR40246286`),
 § 90a (`NOR40218800`, bis 31. 12. 2026; `NOR40274632`, ab 2027), § 90b (`NOR40218801`).
 
@@ -61,9 +61,7 @@ Abgefragt über die RIS-API (Vwgh, Norm `BAO §90`) am 26. Dezember 2026; bei §
 @nicht-modelliert p87/abs5/satz3: Nachtrag zu Einwendungen, ohne eigene Rechtsfolge
 @nicht-modelliert p87/abs6/satz2: Übertragungspflicht, nur in Abs 6a unterbrochen
 @nicht-modelliert p87/abs6a/satz2: Aufbewahrung auf Datenträger
-@nicht-modelliert p90a/abs3/satz1: Verordnungsauftrag (bis 2026)
-@nicht-modelliert p90a/abs3/satz2: Ermächtigung zur Übermittlungsstelle (bis 2026)
-@nicht-modelliert p90a/abs4: Gewährleistungsausschluss des Bundes
+@nicht-modelliert p90a/abs3: Gewährleistungsausschluss des Bundes
 
 Keine Rechtsauskunft. Siehe README.
 -/

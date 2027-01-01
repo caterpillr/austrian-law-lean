@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "20001415",
+  "indizes": [
+    "18 Feuerpolizei und Feuerwehr"
+  ],
   "normen": [
     {
       "kurz": "SbgKatBeiratGO",

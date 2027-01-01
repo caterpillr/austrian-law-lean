@@ -22,17 +22,17 @@
       "gesetzesnummer": "10004569",
       "art": "§",
       "nummer": "7",
-      "dokumentnummer": "NOR40254334",
-      "hash": "sha256:5bf73b6926f6f765435173c004eae3214d1920e2822b98f849febb0b6d36b7b4",
+      "dokumentnummer": "NOR40282424",
+      "hash": "sha256:29e53663ae097edd25bae587eec4646fd867804bbca4d8a54186ac685957b617",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/EStG/Vermietung.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
       ],
-      "bekannt": [
-        "NOR40282424"
+      "historisch": [
+        "NOR40254334"
       ]
     },
     {

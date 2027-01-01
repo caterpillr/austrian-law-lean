@@ -3,11 +3,11 @@ import AustrianLawLean.EStG.Sonderzahlungen
 /-!
 # Pflichtveranlagung, Antragsveranlagung und Steuererklärung (§§ 41, 42 EStG 1988)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 41 (`NOR40274881`), § 42
-(`NOR40274892`).
+Fassung: RIS, geltende Fassung seit 1. Jänner 2027, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 41 (`NOR40282688`), § 42
+(`NOR40282701`).
 
-Für 2027 gelten die Beträge der Inflationsanpassungsverordnung 2027, BGBl. II Nr. 260/2026, § 3 (`NOR40280617`). Ab 1. Jänner 2027 gilt § 41
-in der Fassung `NOR40282688` (BGBl. I Nr. 62/2026 und 88/2026): Der Wortlaut der hier zitierten Stellen (Abs 1 Z 1 bis 12 mit den Buchstaben
+Für 2027 gelten die Beträge der Inflationsanpassungsverordnung 2027, BGBl. II Nr. 260/2026, § 3 (`NOR40280617`). Seit 1. Jänner 2027 gilt § 41
+in der Fassung `NOR40282688` (Vorfassung `NOR40274881`) (BGBl. I Nr. 62/2026 und 88/2026): Der Wortlaut der hier zitierten Stellen (Abs 1 Z 1 bis 12 mit den Buchstaben
 a bis e und g bis l, Abs 2, 2a, 4) ist gleich; geändert sind nur Z 12 lit f (Telearbeitspauschale, aufgehoben) und ein neuer Buchstabe m
 (Aktivitätsfreibetrag nach § 105a; er und die Einschränkung der Z 2 stehen in `Aktivitaetsfreibetrag`), siehe § 124b Z 497 und 500 (`NOR40280839`).
 
@@ -85,14 +85,14 @@ Zitate:
   wird oder 2. das Einkommen ganz oder teilweise aus Einkünften im Sinne des § 2 Abs. 3 Z 1 bis 3
   bestanden hat und der Gewinn auf Grund eines Betriebsvermögensvergleiches zu ermitteln war oder
   ermittelt worden ist oder 3. das Einkommen, in dem keine lohnsteuerpflichtigen Einkünfte enthalten
-  sind, mehr als 13 539 Euro (Anm. 1) betragen hat; liegen die Voraussetzungen des § 41 Abs. 1 Z 1, 2, 4,
+  sind, mehr als 13 846 Euro betragen hat; liegen die Voraussetzungen des § 41 Abs. 1 Z 1, 2, 4,
   5, 9 oder 12 vor, so besteht Erklärungspflicht dann, wenn das zu veranlagende Einkommen mehr als
-  14 769 Euro (Anm. 2) betragen hat, oder 4. Einkünfte aus Kapitalvermögen im Sinne des § 27a Abs. 1 oder
+  15 104 Euro betragen hat, oder 4. Einkünfte aus Kapitalvermögen im Sinne des § 27a Abs. 1 oder
   entsprechende betriebliche Einkünfte vorliegen, die keinem Kapitalertragsteuerabzug unterliegen, es
   sei denn, eine Regelbesteuerung gemäß § 27a Abs. 5 ergäbe keine Steuerpflicht, oder 5. Einkünfte aus
   privaten Grundstücksveräußerungen im Sinne des § 30 erzielt werden, für die keine
   Immobilienertragsteuer gemäß § 30c Abs. 2 entrichtet wurde, oder wenn keine Abgeltung gemäß § 30b
-  Abs. 2 gegeben ist.“ Anmerkungen: für 2027 13 846 Euro und 15 104 Euro.
+  Abs. 2 gegeben ist.“ Die Vorfassung bis 31. Dezember 2026 nennt 13 539 und 14 769 Euro.
 * **§ 42 Abs 1 Schlussteil EStG:** „Die Übermittlung der Steuererklärung hat elektronisch zu erfolgen. Ist
   dem Steuerpflichtigen die elektronische Übermittlung der Steuererklärung mangels technischer
   Voraussetzungen unzumutbar, hat die Übermittlung der Steuererklärung unter Verwendung des amtlichen
@@ -103,9 +103,7 @@ Zitate:
 * **§ 42 Abs 2 EStG:** „Der beschränkt Steuerpflichtige hat eine Steuererklärung über die inländischen
   Einkünfte für das abgelaufene Kalenderjahr (Veranlagungszeitraum) abzugeben, wenn er vom Finanzamt dazu
   aufgefordert wird oder wenn die gesamten inländischen Einkünfte, die gemäß § 102 zur Einkommensteuer zu
-  veranlagen sind, mehr als 2 463 Euro (Anm. 3) betragen.“ Anmerkung des RIS: „(___________________ Anm. 1:
-  gemäß BGBl. II Nr. 260/2026 für 2027: 13 846 Euro Anm. 2: für 2027: 15 104 Euro Anm. 3: für 2027: 2 519
-  Euro)“
+  veranlagen sind, mehr als 2 519 Euro betragen.“ Die Vorfassung bis 31. Dezember 2026 nennt 2 463 Euro.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -303,7 +301,7 @@ structure Z12Tatbestaende where
   /-- lit e: eine Wochen-, Monats- oder Jahreskarte für ein Massenbeförderungsmittel gemäß § 26 Z 5 lit b.
       @key p41/abs1/z12/lite -/
   e : Bool
-  /-- lit f: ein Telearbeitspauschale gemäß § 26 Z 9. @key p41/abs1/z12/litf -/
+  /-- lit f: ein Telearbeitspauschale gemäß § 26 Z 9 (Vorfassung bis 31. Dezember 2026, im geltenden Text ohne Stelle). -/
   f : Bool
   /-- lit g: ein Familienbonus Plus gemäß § 33 Abs 3a. @key p41/abs1/z12/litg -/
   g : Bool
@@ -552,7 +550,7 @@ structure Grenzen where
 def grenzen2026 : Grenzen := { jahr := 2026, ohneLohn := 13539, mitLohn := 14769 }
 
 /-- Werte 2027 laut Inflationsanpassungsverordnung 2027, § 3 (13 846 und 15 104 Euro; die Anmerkungen 1 und 2 des RIS zu § 42).
-    @key p42/abs2/satz2 -/
+    -/
 def grenzen2027 : Grenzen := { jahr := 2027, ohneLohn := 13846, mitLohn := 15104 }
 
 /-- Die erste Grenze ist die steuerfreie Grenze des Tarifs (13 539 beziehungsweise 13 846 Euro). -/

@@ -48,14 +48,18 @@
       "gesetzesnummer": "10008431",
       "art": "§",
       "nummer": "24",
-      "dokumentnummer": "NOR40219099",
+      "dokumentnummer": "NOR40283209",
+      "hash": "sha256:3a93fc09e5b227240eb67312b0e0500523cd262d3a8156fce3b3b9da8a947714",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BSVG/Beitrag.lean"
       ],
-      "bekannt": [
+      "notiz": "Beitragssätze; seit 1. 1. 2027 NOR40283209 (BGBl. I Nr. 146/2026), NOR40280824 galt nie",
+      "historisch": [
+        "NOR40219099",
         "NOR40280824"
-      ],
-      "notiz": "Beitragssätze; bis 31.12.2026"
+      ]
     },
     {
       "kurz": "BSVG",
@@ -489,7 +493,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/BSVG/BeitraegeWeitere.lean"
-      ]
+      ],
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "BSVG",
@@ -1697,6 +1702,331 @@
       "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BSVG/KvMutterschaft.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "NOR40006136",
+      "hash": "sha256:10a5e1d4f4c163720983f214c0dca3dafbb56bcf6ebbacc5ff82f21ecd115a18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvZeiten.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "NOR40178521",
+      "hash": "sha256:8310e15f1e0fd26ebd0d85de410d7f27f7fe441e0ec5b06e0db67475ee37f0df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvZeiten.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "NOR40125271",
+      "hash": "sha256:5a188d5c9f914d11e9628e22a688880c63796bfebb9c992eb4bde51ab02e80ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvZeiten.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "107a",
+      "dokumentnummer": "NOR40228044",
+      "hash": "sha256:16bc4cd2ea2722c6e61589284d9ea734a5d3ded8c34ecdf05771430568257dd0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvZeiten.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "107b",
+      "dokumentnummer": "NOR40050059",
+      "hash": "sha256:6da4d655b3b39e733b1ed009323647cc5700cb889be93df002723196f4a8a0d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvZeiten.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "107c",
+      "dokumentnummer": "NOR40006141",
+      "hash": "sha256:da3192364f447ef1462c14006ec7b55f5f70938db296b1bc2236d65d4d52a57c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvZeiten.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "NOR40217521",
+      "hash": "sha256:f12b61144d4734903dce02fafe29e4b3a092d4e5782c59579b76a556755dcfe6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvZeiten.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "108a",
+      "dokumentnummer": "NOR40196071",
+      "hash": "sha256:ca29eba62582261fc9f4915ea8da839ab2326b513ca5736e851e56e043072231",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvZeiten.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "108b",
+      "dokumentnummer": "NOR40080820",
+      "hash": "sha256:cb0eebb23c2c0260dc4e97bcc0bd6eeba841cdca7fd03c3a35aa6b68ad72558b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvZeiten.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "NOR40071180",
+      "hash": "sha256:6a8b9f41780eeb5fc0240f978020bef9cf47620e4569e4203e4ae76e1f6d24f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvZeiten.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "NOR40006133",
+      "hash": "sha256:81a63dee20f8b0be2b93ba3d8a1f2cba81a23611f16b190ed5ef4664e1973b9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvWartezeit.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "NOR40125270",
+      "hash": "sha256:680d0eb8b4fdcc54d5b5b121e59177451bb864d5e7d3cd4b81cbdb2e13cd7bab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvWartezeit.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "104",
+      "dokumentnummer": "NOR40006135",
+      "hash": "sha256:a4700994a6e36009448676127604e925b84ba97ac0e245f3274e5d72d121421c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvWartezeit.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR40060113",
+      "hash": "sha256:718aa830808e21bed1625fda438894bb9b5825ec5d3aa21b63e237bb09cb772c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvWartezeit.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "110a",
+      "dokumentnummer": "NOR40060114",
+      "hash": "sha256:96155535f393dffa7b1a3db759f21f3950f4c3d519064b6c40a42a5f75b2d6b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvWartezeit.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR40228045",
+      "hash": "sha256:88ca9d82bfe0fa50ed4dc1e8bef16f724d7ca4dd580cc8c7a68ff78d46e3710c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvWartezeit.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "NOR40006149",
+      "hash": "sha256:f8f23587ebbae4913e68a76eb67015808009de7bcf133195735fb3f575e92d73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvWartezeit.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "113",
+      "dokumentnummer": "NOR40043381",
+      "hash": "sha256:e084ab0f006ad5bbf7e7f24fd04b08e77e5d7bbdf49065ed0347b374be9dd39d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "114",
+      "dokumentnummer": "NOR40043382",
+      "hash": "sha256:2786cf8a72a9f813708a30e1d3287656ad9905954dc2d11635072856d1573121",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "116",
+      "dokumentnummer": "NOR40022082",
+      "hash": "sha256:40d4f799aecca0c9c098e312a3a89de81614f3e4a9ff9a19c088f6c261242b24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "NOR40006156",
+      "hash": "sha256:1d993b6e92d0b41789916541f744cc9e252de4a522ca4ff55c3b1f8a2fcfdce9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "NOR40060115",
+      "hash": "sha256:646080fb93a01eed0024e8d8b5994efe37dbb1c7ca9732b0fdc0c67c1d0b05a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "118c",
+      "dokumentnummer": "NOR40006160",
+      "hash": "sha256:da31a3b256d3753d75e0dc1ab76ba8843311344fc6bf335709903c7fe21f5857",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "118b",
+      "dokumentnummer": "NOR40264421",
+      "hash": "sha256:6c07877cbafbf467a66014c80afccb822e48d0526cc45cec4f7d972fbe7b891d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvErstattung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR40264422",
+      "hash": "sha256:1b3dc6d5b0603c49ee3d45607a8e948765ebe274e4b5dde12fc7b0decbb6b3db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/PvKinder.lean"
       ]
     }
   ],

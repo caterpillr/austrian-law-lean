@@ -19,7 +19,8 @@
         "AustrianLawLean/NoeGemeindeAbgabentarif/Tarif.lean",
         "AustrianLawLean/NoeGemeindeAbgabentarif/Totenbeschau.lean"
       ],
-      "land": "Niederösterreich"
+      "land": "Niederösterreich",
+      "ausser_kraft": "2026-12-31"
     }
   ]
 }

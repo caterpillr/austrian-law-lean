@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "20001295",
+  "indizes": [
+    "12 Sozialwesen und Jugendschutz"
+  ],
   "normen": [
     {
       "kurz": "SUV-Sonderbed. Sbg",

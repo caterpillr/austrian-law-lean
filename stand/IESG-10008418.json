@@ -9,14 +9,18 @@
       "gesetzesnummer": "10008418",
       "art": "§",
       "nummer": "12",
-      "dokumentnummer": "NOR40248364",
+      "dokumentnummer": "NOR40282824",
+      "hash": "sha256:9776aa81e31e8a305e1f703c78b403df5d3b282ccedb313c6b16ef0c9eca1cc6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/IESG/Zuschlag.lean"
       ],
-      "bekannt": [
+      "notiz": "Zuschlag; seit 1. 1. 2027 NOR40282824 (BGBl. I Nr. 140/2026), NOR40280192 galt nie",
+      "historisch": [
+        "NOR40248364",
         "NOR40280192"
-      ],
-      "notiz": "Zuschlag; bis 31.12.2026"
+      ]
     }
   ],
   "judikatur": [

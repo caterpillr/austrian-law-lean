@@ -9,16 +9,16 @@
       "gesetzesnummer": "20010729",
       "art": "§",
       "nummer": "1",
-      "dokumentnummer": "NOR40216513",
+      "dokumentnummer": "NOR40276837",
+      "hash": "sha256:4f9e1656a68b4d34094caa644776a79d219d9e4fd1dc88676ab0e7aaa11d1bd9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/WAG/Kundeneinstufung.lean"
       ],
-      "notiz": "Begriff qualifizierter Anleger (Z 6); bis 31.12.2026 geltende Fassung; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276837) im Modul",
+      "notiz": "Seit 1. 1. 2027 gilt NOR40276837 (vorher NOR40216513). Notiz davor: Begriff qualifizierter Anleger (Z 6); bis 31.12.2026 geltende Fassung; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276837) im Modul",
       "historisch": [
-        "NOR40276837"
-      ],
-      "bekannt": [
-        "NOR40276837"
+        "NOR40216513"
       ]
     },
     {
@@ -26,17 +26,17 @@
       "gesetzesnummer": "20010729",
       "art": "§",
       "nummer": "2",
-      "dokumentnummer": "NOR40216514",
+      "dokumentnummer": "NOR40276838",
+      "hash": "sha256:ad7a524288228e1170115651b747cc38b1ed20dade2a99314dde98d8c659fccd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/KMG/Prospektpflicht.lean",
         "AustrianLawLean/KMG/Prospektverfahren.lean"
       ],
-      "notiz": "Öffentliches Angebot nur mit Prospekt, spätestens einen Bankarbeitstag davor; Ausnahmen Abs 3; bis 31.12.2026 (kontrollierter Prospekt); Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276838) im Modul",
+      "notiz": "Seit 1. 1. 2027 gilt NOR40276838 (vorher NOR40216514). Notiz davor: Öffentliches Angebot nur mit Prospekt, spätestens einen Bankarbeitstag davor; Ausnahmen Abs 3; bis 31.12.2026 (kontrollierter Prospekt); Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276838) im Modul",
       "historisch": [
-        "NOR40276838"
-      ],
-      "bekannt": [
-        "NOR40276838"
+        "NOR40216514"
       ]
     },
     {
@@ -72,16 +72,16 @@
       "gesetzesnummer": "20010729",
       "art": "§",
       "nummer": "6",
-      "dokumentnummer": "NOR40216518",
+      "dokumentnummer": "NOR40276842",
+      "hash": "sha256:8d3d26d6a8d5a3b69d4dc3ee5dd174a51b00df56fcd284df7061f5d2aaba7e44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/KMG/Prospektverfahren.lean"
       ],
-      "notiz": "Prospektverfahren, Frist; bis 31.12.2026 geltende Fassung (keine gesetzliche Frist); Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276842) im Modul",
+      "notiz": "Seit 1. 1. 2027 gilt NOR40276842 (vorher NOR40216518). Notiz davor: Prospektverfahren, Frist; bis 31.12.2026 geltende Fassung (keine gesetzliche Frist); Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276842) im Modul",
       "historisch": [
-        "NOR40276842"
-      ],
-      "bekannt": [
-        "NOR40276842"
+        "NOR40216518"
       ]
     },
     {
@@ -89,16 +89,16 @@
       "gesetzesnummer": "20010729",
       "art": "§",
       "nummer": "7",
-      "dokumentnummer": "NOR40216519",
+      "dokumentnummer": "NOR40276843",
+      "hash": "sha256:bd24a855a1b8132c361402bd18e87f9b45499422119973946457be83a6490fea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/KMG/Prospektverfahren.lean"
       ],
-      "notiz": "Nachtrag: Frist; bis 31.12.2026 geltende Fassung; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276843) im Modul",
+      "notiz": "Seit 1. 1. 2027 gilt NOR40276843 (vorher NOR40216519). Notiz davor: Nachtrag: Frist; bis 31.12.2026 geltende Fassung; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276843) im Modul",
       "historisch": [
-        "NOR40276843"
-      ],
-      "bekannt": [
-        "NOR40276843"
+        "NOR40216519"
       ]
     },
     {
@@ -106,16 +106,16 @@
       "gesetzesnummer": "20010729",
       "art": "§",
       "nummer": "8",
-      "dokumentnummer": "NOR40216520",
+      "dokumentnummer": "NOR40276844",
+      "hash": "sha256:6fcc860df1a8b2152581a204f719fe575754feb02cde88e2d8fac500c5a7f3d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/KMG/Prospektverfahren.lean"
       ],
-      "notiz": "Gültigkeit des Prospekts; bis 31.12.2026 geltende Fassung; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276844) im Modul",
+      "notiz": "Seit 1. 1. 2027 gilt NOR40276844 (vorher NOR40216520). Notiz davor: Gültigkeit des Prospekts; bis 31.12.2026 geltende Fassung; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276844) im Modul",
       "historisch": [
-        "NOR40276844"
-      ],
-      "bekannt": [
-        "NOR40276844"
+        "NOR40216520"
       ]
     },
     {
@@ -123,16 +123,16 @@
       "gesetzesnummer": "20010729",
       "art": "§",
       "nummer": "12",
-      "dokumentnummer": "NOR40276847",
+      "dokumentnummer": "NOR40276848",
+      "hash": "sha256:4505513f236249550af3dc5f1d2cfea604aca1a32879e02ff88ccde516ad9806",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/KMG/Prospektpflicht.lean"
       ],
-      "notiz": "Veranlagungen ab zwölf Millionen Euro: Prospekt nach der Prospektverordnung; bis 31.12.2026 geltende Fassung; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276848) im Modul",
+      "notiz": "Seit 1. 1. 2027 gilt NOR40276848 (vorher NOR40276847). Notiz davor: Veranlagungen ab zwölf Millionen Euro: Prospekt nach der Prospektverordnung; bis 31.12.2026 geltende Fassung; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276848) im Modul",
       "historisch": [
-        "NOR40276848"
-      ],
-      "bekannt": [
-        "NOR40276848"
+        "NOR40276847"
       ]
     },
     {
@@ -154,16 +154,16 @@
       "gesetzesnummer": "20010729",
       "art": "§",
       "nummer": "22",
-      "dokumentnummer": "NOR40276853",
+      "dokumentnummer": "NOR40276854",
+      "hash": "sha256:d9076d3064d959143f4126430fae09e205008900883972fcd8e62650a6ec97c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/KMG/Prospektverfahren.lean"
       ],
-      "notiz": "Prospektkontrollor/Abschlussprüfer; bis 31.12.2026 geltende Fassung; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276854) im Modul",
+      "notiz": "Seit 1. 1. 2027 gilt NOR40276854 (vorher NOR40276853). Notiz davor: Prospektkontrollor/Abschlussprüfer; bis 31.12.2026 geltende Fassung; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276854) im Modul",
       "historisch": [
-        "NOR40276854"
-      ],
-      "bekannt": [
-        "NOR40276854"
+        "NOR40276853"
       ]
     },
     {

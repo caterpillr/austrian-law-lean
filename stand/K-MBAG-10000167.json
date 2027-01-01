@@ -24,15 +24,18 @@
       "gesetzesnummer": "10000167",
       "art": "§",
       "nummer": "3",
-      "dokumentnummer": "LKT40010567",
+      "dokumentnummer": "LKT40021124",
+      "hash": "sha256:e08695eaa760d50c9c89874ad354947fc3cc3834dc5ca1cc34883d7bc8d44964",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/LandesAbg/Sonderabgaben.lean",
         "AustrianLawLean/LandesAbg/SonderabgabenAllaussagen.lean"
       ],
       "land": "Kärnten",
-      "notiz": "§ 3 bis 31. 12. 2026; ab 1. 1. 2027 LKT40021124 (LGBl. Nr. 40/2026): nur Abs 2 Z 3 ändert sich (Einnahmengrenze 5.000 auf 7.000 Euro), im Modell als gewerbeEinnahmenGrenze beider Fassungen abgebildet, Änderungstest AP 147b.",
-      "bekannt": [
-        "LKT40021124"
+      "notiz": "Seit 1. 1. 2027 gilt LKT40021124 (vorher LKT40010567). Notiz davor: § 3 bis 31. 12. 2026; ab 1. 1. 2027 LKT40021124 (LGBl. Nr. 40/2026): nur Abs 2 Z 3 ändert sich (Einnahmengrenze 5.000 auf 7.000 Euro), im Modell als gewerbeEinnahmenGrenze beider Fassungen abgebildet, Änderungstest AP 147b.",
+      "historisch": [
+        "LKT40010567"
       ]
     },
     {
@@ -40,18 +43,18 @@
       "gesetzesnummer": "10000167",
       "art": "§",
       "nummer": "6",
-      "dokumentnummer": "LKT40010568",
+      "dokumentnummer": "LKT40021125",
+      "hash": "sha256:6e4c5b8f7f0d162a73beef28881c70b5abf034d907380570d62c5aa7498db5cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
       ],
       "land": "Kärnten",
       "historisch": [
-        "LKT40021125"
+        "LKT40010568"
       ],
-      "notiz": "§ 6 bis 31. 12. 2026; ab 1. 1. 2027 LKT40021125 (LGBl. Nr. 40/2026): 2,46 Euro und 3,74 Euro je kW, Index VPI 2020; im Modell beide Fassungen (motorboot) mit RIS-Text 9. 12. 2026 abgeglichen.",
-      "bekannt": [
-        "LKT40021125"
-      ]
+      "notiz": "Seit 1. 1. 2027 gilt LKT40021125 (vorher LKT40010568). Notiz davor: § 6 bis 31. 12. 2026; ab 1. 1. 2027 LKT40021125 (LGBl. Nr. 40/2026): 2,46 Euro und 3,74 Euro je kW, Index VPI 2020; im Modell beide Fassungen (motorboot) mit RIS-Text 9. 12. 2026 abgeglichen."
     }
   ],
   "judikatur": [

@@ -135,13 +135,16 @@
       "gesetzesnummer": "20010533",
       "art": "§",
       "nummer": "57",
-      "dokumentnummer": "NOR40210783",
-      "bekannt": [
-        "NOR40278439"
-      ],
-      "notiz": "Alterspension, Ausmaß: Fassung bis 31. Dezember 2026 (BU-Pension samt Mindestbetrag, mit Abschlägen)",
+      "dokumentnummer": "NOR40278439",
+      "hash": "sha256:06ce81689f9f2efe3c095d371f861a9c084fa826e29df58a1e77ab4f7329444f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "notiz": "Seit 1. 1. 2027 gilt NOR40278439 (vorher NOR40210783). Notiz davor: Alterspension, Ausmaß: Fassung bis 31. Dezember 2026 (BU-Pension samt Mindestbetrag, mit Abschlägen)",
       "dateien": [
         "AustrianLawLean/NVG/Pension.lean"
+      ],
+      "historisch": [
+        "NOR40210783"
       ]
     },
     {

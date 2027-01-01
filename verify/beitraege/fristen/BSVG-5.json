@@ -1,0 +1,3 @@
+{"modul": "AustrianLawLean/Alltagsfristen/BSVG5.lean",
+ "ab_wann": {"eintrittEreignis": "Ende des Verlassenschaftsverfahrens"},
+ "zeilen": [{"summe": "ec60e6765c", "id": "bsvgNachkaufZahlen"}, {"summe": "d46d01d997", "id": "bsvgFreiwilligerBeitrag"}, {"summe": "0b1c5ae13b", "id": "bsvgVerlassenschaftsbeitraege"}]}

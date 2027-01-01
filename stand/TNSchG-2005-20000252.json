@@ -39,15 +39,15 @@
       "gesetzesnummer": "20000252",
       "art": "§",
       "nummer": "7",
-      "dokumentnummer": "LTI40021023",
-      "hash": "sha256:a42144bb1d2134c3d54ae9e23206c9e28fecc87590c14736e82c4ba69a86f812",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "LTI40056614",
       "dateien": [
         "AustrianLawLean/Naturschutz/Tabelle.lean"
       ],
       "notiz": "Fassung seit 20.4.2005: Gewässerschutz, 5 m Uferstreifen, 500 m bei Seen über 2 000 m²",
-      "land": "Tirol"
+      "land": "Tirol",
+      "historisch": [
+        "LTI40021023"
+      ]
     },
     {
       "kurz": "TNSchG 2005",
@@ -97,14 +97,17 @@
       "gesetzesnummer": "20000252",
       "art": "§",
       "nummer": "25",
-      "dokumentnummer": "LTI40053227",
-      "hash": "sha256:e7348f509c250abd0f8b1c72a4807ed7e705acec242a6a34d2c70822cbdfae24",
+      "dokumentnummer": "LTI40056617",
+      "hash": "sha256:3caae6cea5d65f469f234604b0082d3d60f387fa974bc1607bd25ccb0fff80e6",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/TirNSchG/Baeume.lean"
       ],
-      "land": "Tirol"
+      "land": "Tirol",
+      "historisch": [
+        "LTI40053227"
+      ]
     },
     {
       "kurz": "TNSchG 2005",
@@ -153,18 +156,17 @@
       "gesetzesnummer": "20000252",
       "art": "§",
       "nummer": "14",
-      "dokumentnummer": "LTI40053218",
-      "hash": "sha256:1b77e93980303d4b95c3ca0053d958e8e298b68848fc1d3392cebd931d5bf00f",
+      "dokumentnummer": "LTI40056615",
+      "hash": "sha256:5a827b8fe173c17f8c28a74d8da48ee75981c35bfaacac5bd48c21d4b8fd380a",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Schutzgebiete/Formen.lean"
       ],
       "land": "Tirol",
-      "bekannt": [
-        "LTI40056615"
-      ],
-      "befristet": "2026-12-31"
+      "historisch": [
+        "LTI40053218"
+      ]
     },
     {
       "kurz": "TNSchG 2005",

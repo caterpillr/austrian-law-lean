@@ -124,21 +124,25 @@ open KommStG.Kommunalsteuer FLAG.Dienstgeberbeitrag in
 /-- **Frage:** Ich bin mit 50 % an meiner GmbH beteiligt und bekomme 4 000 Euro im Monat als
     Geschäftsführerin. Muss die GmbH dafür Kommunalsteuer und Dienstgeberbeitrag zahlen?
     **Antwort:** Ja. Als an der Kapitalgesellschaft wesentlich (über 25 %) beteiligte Person im Sinne
-    des § 22 Z 2 EStG sind Sie Dienstnehmerin nach § 2 lit a KommStG und § 41 Abs 2 FLAG. Im Jahr 2026
-    sind es 120 Euro Kommunalsteuer (3 %, § 9 KommStG) und 148 Euro Dienstgeberbeitrag (3,7 %, § 41 Abs 5
-    FLAG) im Monat; ab 2028 sinkt der Dienstgeberbeitrag auf 2,7 %, das sind 108 Euro. -/
+    des § 22 Z 2 EStG sind Sie Dienstnehmerin nach § 2 lit a KommStG und § 41 Abs 2 FLAG. Im Monat sind es
+    120 Euro Kommunalsteuer (3 %, § 9 KommStG; 2026 und 2027) und an Dienstgeberbeitrag 148 Euro 2026 (3,7 %,
+    § 41 Abs 5 FLAG), 144,60 Euro 2027 (3,615 %), 104,60 Euro 2028 und 2029 (2,615 %) und 108 Euro ab 2030 (2,7 %). -/
 theorem frage_gf_lohnnebenkosten :
-    steuer (bemessung (.beteiligt 5000) 400000) = 12000 ∧
+    steuer 2026 (bemessung (.beteiligt 5000) 400000) = 12000 ∧
+    steuer 2027 (bemessung (.beteiligt 5000) 400000) = 12000 ∧
     FLAG.Dienstgeberbeitrag.istDienstnehmer (.beteiligt 5000) = true ∧
-    beitrag 2026 400000 false none = some 14800 ∧ beitrag 2028 400000 false none = some 10800 := by
+    beitrag 2026 400000 false none = some 14800 ∧ beitrag 2027 400000 false none = some 14460 ∧
+    beitrag 2028 400000 false none = some 10460 ∧ beitrag 2030 400000 false none = some 10800 := by
   decide
 
 /-- **Frage:** Unsere Firma hat zwei Angestellte mit je 1 000 € im Monat. Wird die Beitragsgrundlage beim Dienstgeberbeitrag um
     1 095 € verringert?
-    **Antwort:** Nein. Die Freigrenze von 1 460 € misst die Summe aller Arbeitslöhne des Monats (§ 41 Abs 3 und 4 FLAG); 2 000 €
-    liegen darüber. Der Beitrag 2026 ist 74 €. -/
+    **Antwort:** Nein. Ab 2027 gibt es den Abzug nicht mehr. Bis 2026 misst die Freigrenze von 1 460 € die Summe aller Arbeitslöhne des Monats (§ 41 Abs 3 und 4 FLAG); 2 000 €
+    liegen darüber. Der Beitrag 2026 ist 74 €, 2027 sind es 72,30 €. -/
 theorem frage_zwei_angestellte :
     FLAG.BeitragsAusnahmen.beitragCent 2026
-      [⟨[(.lohn, 100000)], false, false, true⟩, ⟨[(.lohn, 100000)], false, false, true⟩] .nein = some 7400 := by decide
+      [⟨[(.lohn, 100000)], false, false, true⟩, ⟨[(.lohn, 100000)], false, false, true⟩] .nein = some 7400 ∧
+    FLAG.BeitragsAusnahmen.beitragCent 2027
+      [⟨[(.lohn, 100000)], false, false, true⟩, ⟨[(.lohn, 100000)], false, false, true⟩] .nein = some 7230 := by decide
 
 end AustrianLawLean.Fragen.Unternehmenssteuern

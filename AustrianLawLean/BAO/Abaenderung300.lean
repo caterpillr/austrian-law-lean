@@ -31,7 +31,7 @@ Zitate:
 * **§ 307 Abs 1 BAO:** „Mit dem die Wiederaufnahme des Verfahrens bewilligenden oder verfügenden Bescheid ist unter
   gleichzeitiger Aufhebung des früheren Bescheides die das wiederaufgenommene Verfahren abschließende Sachentscheidung zu
   verbinden.“ „Dies gilt nur, wenn dieselbe Abgabenbehörde zur Erlassung beider Bescheide zuständig ist.“
-* **§ 307 Abs 2 BAO** (BGBl. I Nr. 129/2026 (§ 323 Abs 93 BAO), ab 1. Jänner 2027; die RIS-Gesamtfassung zeigte das am 30. Dezember 2026 noch nicht, gelesen ist die Kundmachung; Art 13 Z 22): derselbe Wortlaut wie § 299 Abs 2a, mit dem „die Wiederaufnahme des Verfahrens bewilligenden oder verfügenden Bescheid“ und dem früheren Bescheid; gerechnet von `Aufhebung299.fristlaufGleichzeitig`.
+* **§ 307 Abs 2 BAO** (BGBl. I Nr. 129/2026 (§ 323 Abs 93 BAO), `NOR40282811`, seit 1. Jänner 2027; Art 13 Z 22): derselbe Wortlaut wie § 299 Abs 2a, mit dem „die Wiederaufnahme des Verfahrens bewilligenden oder verfügenden Bescheid“ und dem früheren Bescheid; gerechnet von `Aufhebung299.fristlaufGleichzeitig`.
 * **§ 300 Abs 1 BAO ab 2027** (Art 13 Z 21): statt „§ 262 Abs. 2 bis 4“ verweist der Satz auf „§ 262 Abs. 2 bis 5“.
 * **§ 307 Abs 3 BAO:** „Durch die Aufhebung des die Wiederaufnahme des Verfahrens bewilligenden oder verfügenden
   Bescheides tritt das Verfahren in die Lage zurück, in der es sich vor seiner Wiederaufnahme befunden hat.“
@@ -80,7 +80,7 @@ Keine Rechtsauskunft. Siehe README.
 -/
 
 -- @nicht-modelliert p300/abs3/satz3: Anmerkung zur Aufhebung des Abs 4
--- @nicht-modelliert p307/abs1/satz3: Anmerkung zur Aufhebung des Abs 2
+-- @nicht-modelliert p307/abs2: Derselbe Wortlaut wie § 299 Abs 2a; gerechnet von `Aufhebung299.fristlaufGleichzeitig`.
 
 -- Modultabelle: §§ 300, 305, 307 BAO, VwGH Ro 2015/15/0035 | `ohne_zustimmung_nichtig`, `aufhebung300_nie_pflicht`, `sperre_ab_vorlage`, `bao300_vorlageerinnerung`, `verbindung_wie_299`
 
