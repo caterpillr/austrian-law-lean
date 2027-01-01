@@ -16,6 +16,8 @@ Lesarten (nicht im Gesetz entschieden):
 * **Beginn der Frist:** Das Gesetz nennt keinen Beginn der Aufbewahrung. Die Eingabe `beginn` ist der Tag der Aufzeichnung (Annahme).
 * **Ende der Frist:** `ende` ist der erste Tag, an dem die Unterlagen weg dürfen. Ein Jahr lang ist die Zeit bis zum Jahrestag des
   Beginns (Datumsrechnung mit `Datum.plusJahre`). Ob der Tag vor dem Jahrestag noch mitzählt, ist als Lesart gesetzt, nicht geregelt.
+* **Geltungsbereich:** Die Pflicht trifft registrierte Unternehmer (§ 7 Abs 1). Ob der Betrieb registriert ist, ist Voraussetzung
+  und wird hier nicht geprüft.
 * **Wahrheit der Aufzeichnungen:** Vollständigkeit der Angaben (Z 2 lit a bis c) wird nicht geprüft; es geht nur um die Dauer.
 
 ## Geltungsbeginn
@@ -30,9 +32,10 @@ keinen Rechtssatz zu § 7 Abs 3 Z 2.
 
 ## Befunde
 
-* **Eine Aufbewahrung bis zum Tag vor dem Jahrestag verletzt die Pflicht (`.nein`).** Das ist ein sicheres Ergebnis nach der
-  Lesart oben: die Unterlagen werden weggegeben, bevor ein Jahr um ist.
-* **Eine Aufbewahrung bis zum Jahrestag oder länger steht der Pflicht nicht entgegen (`.ja`).** Das ist nur eine notwendige
+* **Eine Aufbewahrung, die vor dem Jahrestag endet, verletzt die Pflicht (`.nein`).** Das gilt nach der Lesart oben: die Unterlagen
+  werden weggegeben, bevor ein Jahr um ist.
+* **Am Jahrestag selbst ist das Ergebnis `.offen`:** ob der Jahrestag noch zur Frist gehört, regelt das Gesetz nicht.
+* **Eine Aufbewahrung über den Jahrestag hinaus steht der Pflicht nicht entgegen (`.ja`).** Das ist nur eine notwendige
   Bedingung: ob die Unterlagen vollständig sind (Z 2 lit a bis c) und ob die Pflicht insgesamt erfüllt ist, sagt das Modell nicht.
 
 ## Nicht modelliert
@@ -59,7 +62,7 @@ Zuordnung der übrigen Stellen:
 * @nicht-modelliert 20010262/p7/abs3/z7: Zusammenarbeit: keine Zahl.
 -/
 
--- Modultabelle: § 7 Abs 3 Z 2 Pflanzenschutzgesetz 2018 (Aufbewahrung mindestens ein Jahr bis zum Jahrestag) | `aufbewahrung_vor_jahrestag_nein`, `aufbewahrung_zum_jahrestag_nicht_entgegen`
+-- Modultabelle: § 7 Abs 3 Z 2 Pflanzenschutzgesetz 2018 (Aufbewahrung mindestens ein Jahr bis zum Jahrestag) | `aufbewahrung_vor_jahrestag_nein`, `aufbewahrung_nach_jahrestag_ja`
 
 namespace AustrianLawLean.PflSchG.Aufzeichnungen
 
@@ -70,12 +73,15 @@ def inkraft : Datum := ⟨2019, 12, 14⟩
 
 /-- @key 20010262/p7/abs3/z2/s1
     Ob die Aufbewahrung, die am Tag `beginn` beginnt und am Tag `ende` endet (erster Tag ohne Aufbewahrung), der Pflicht des
-    § 7 Abs 3 Z 2 „mindestens ein Jahr lang“ nicht entgegensteht. `nein`: `ende` liegt vor dem Jahrestag von `beginn`. `ja`: ab dem
-    Jahrestag steht die Dauer nicht entgegen (notwendige Bedingung, keine Erfüllung der ganzen Pflicht). -/
+    § 7 Abs 3 Z 2 „mindestens ein Jahr lang“ nicht entgegensteht. `nein`: `ende` liegt vor dem Jahrestag von `beginn`.
+    `offen`: `ende` ist der Jahrestag selbst. `ja`: `ende` liegt nach dem Jahrestag (notwendige Bedingung, keine Erfüllung der ganzen Pflicht). -/
 def aufbewahrungStehtNichtEntgegen (beginn ende : Datum) : Wertung.Wertung :=
-  if Datum.lt ende (Datum.plusJahre beginn 1) then .nein else .ja
+  let jahrestag := Datum.plusJahre beginn 1
+  if Datum.lt ende jahrestag then .nein
+  else if Datum.schluessel ende == Datum.schluessel jahrestag then .offen
+  else .ja
 
-/-- Wie `aufbewahrungStehtNichtEntgegen`, aber nur am oder nach dem Inkrafttreten (§ 19 Abs 1). `none` davor und bei ungültigem Datum. -/
+/-- Wie `aufbewahrungStehtNichtEntgegen`, aber nur am oder nach dem Inkrafttreten (§ 19 Abs 1). `none` davor und bei ungültigem Stichtag. -/
 def aufbewahrungAm (stichtag beginn ende : Datum) : Option Wertung.Wertung :=
   if stichtag.gueltig && Datum.le inkraft stichtag then some (aufbewahrungStehtNichtEntgegen beginn ende) else none
 
@@ -84,19 +90,20 @@ theorem aufbewahrung_vor_jahrestag_nein (beginn ende : Datum) (h : Datum.lt ende
     aufbewahrungStehtNichtEntgegen beginn ende = .nein := by
   simp [aufbewahrungStehtNichtEntgegen, h]
 
-/-- **Satz (zum Jahrestag):** Endet die Aufbewahrung nicht vor dem Jahrestag, steht die Dauer der Pflicht nicht entgegen. -/
-theorem aufbewahrung_zum_jahrestag_nicht_entgegen (beginn ende : Datum)
-    (h : Datum.lt ende (Datum.plusJahre beginn 1) = false) :
+/-- **Satz (nach dem Jahrestag):** Endet die Aufbewahrung nach dem Jahrestag, steht die Dauer der Pflicht nicht entgegen. -/
+theorem aufbewahrung_nach_jahrestag_ja (beginn ende : Datum)
+    (h1 : Datum.lt ende (Datum.plusJahre beginn 1) = false)
+    (h2 : Datum.schluessel ende ≠ Datum.schluessel (Datum.plusJahre beginn 1)) :
     aufbewahrungStehtNichtEntgegen beginn ende = .ja := by
-  simp [aufbewahrungStehtNichtEntgegen, h]
+  simp [aufbewahrungStehtNichtEntgegen, h1, h2]
 
-/-- Beispiel (Grenze am Jahrestag): Beginn 1. März 2020. Am 28. Februar 2021 weg: zu früh. Am 1. März 2021 weg: nicht zu früh. -/
+/-- Beispiel (Grenze am Jahrestag): Beginn 1. März 2020. Am 28. Februar 2021 weg: `nein`. Am 1. März 2021 weg: `offen`. Am 2. März 2021: `ja`. -/
 example : aufbewahrungStehtNichtEntgegen ⟨2020, 3, 1⟩ ⟨2021, 2, 28⟩ = .nein ∧
-    aufbewahrungStehtNichtEntgegen ⟨2020, 3, 1⟩ ⟨2021, 3, 1⟩ = .ja := by
+    aufbewahrungStehtNichtEntgegen ⟨2020, 3, 1⟩ ⟨2021, 3, 1⟩ = .offen ∧
+    aufbewahrungStehtNichtEntgegen ⟨2020, 3, 1⟩ ⟨2021, 3, 2⟩ = .ja := by
   decide
 
-/-- Beispiel (Nicht-Leerheit, Schaltjahr): Beginn 29. Februar 2020: der Jahrestag ist am 28. Februar 2021 nach der Datumsrechnung
-    `Datum.plusJahre`; am 27. Februar 2021 ist die Aufbewahrung zu früh. -/
+/-- Beispiel (Schaltjahr): Beginn 29. Februar 2020; am 27. Februar 2021 weggegeben ist `nein`, egal wie der Jahrestag fällt. -/
 example : aufbewahrungStehtNichtEntgegen ⟨2020, 2, 29⟩ ⟨2021, 2, 27⟩ = .nein := by
   decide
 

@@ -24,7 +24,7 @@ Lesarten (nicht im Gesetz entschieden):
 * **Angefangene halbe Stunde:** Jede begonnene halbe Stunde zählt voll; Dauer in Minuten als Eingabe, die 0 Minuten ergeben keine
   Zeitgebühr (Annahme).
 * **Ausfuhr ohne Vorführung:** § 6 Abs 2 gilt nur, wenn die Sendung vorgeführt wird. Ob dann § 6 Abs 1 gilt, ist nicht geregelt;
-  das Modell gibt deshalb `none` aus.
+  das Modell gibt deshalb `none` aus. Dass die Regel des Abs 1 dann *nicht* gilt, ist Lesart: der Wortlaut des Abs 1 ist allgemein gehalten.
 * **Beitrag zur Förderung der Pflanzengesundheit (§ 6 Abs 9, 0,8 Cent je Rebe):** nicht modelliert, weil das Gesetz keine Rundung
   dafür nennt.
 
@@ -63,7 +63,7 @@ Zuordnung der übrigen Stellen:
 
 -/
 
--- Modultabelle: § 6 Abs 1 bis 4 und 7 Rebenverkehrsverordnung (Grundgebühr 64 Punkte, 16 je halbe Stunde, 0,98 Euro je Punkt, Rundung auf 10 Cent) | `beispiel_zwei_stunden_grund`, `rundung_grenze`, `halbe_stunde_grenze`
+-- Modultabelle: § 6 Abs 1 bis 4 und 7 Rebenverkehrsverordnung (Grundgebühr 64 Punkte, 16 je halbe Stunde, 0,98 Euro je Punkt, Rundung auf 10 Cent) | `rundeZehnCent_abweichung`, `punkteUntersuchung_eq`, `punkteAusfuhr_ohne_vorfuehrung`
 
 namespace AustrianLawLean.RebenVV.Gebuehren
 
@@ -108,7 +108,8 @@ def punkteAusfuhr (minuten : Nat) (vorgefuehrt ausserDienstAufVerlangen : Bool) 
 def rundeZehnCent (c : Nat) : Nat :=
   if c % 10 ≤ 4 then c - c % 10 else c - c % 10 + 10
 
-/-- Gebühr in Cent für `punkte` Punkte, gerundet (§ 6 Abs 4 und 7). -/
+/-- Gebühr in Cent für `punkte` Punkte, gerundet (§ 6 Abs 4 und 7). Lesart: die Rundung gilt je Untersuchung als Endsumme,
+    weil § 6 Abs 7 von der „Endsumme“ spricht; eine Gesamtrechnung über mehrere Untersuchungen ist nicht modelliert. -/
 def gebuehrCent (punkte : Nat) : Nat :=
   rundeZehnCent (punkte * punktwertCent)
 
