@@ -419,7 +419,7 @@ example :
     pruefeVerjaehrung { verfolgungMuster with verfuegungOderAnzeige := some ⟨2026, 7, 16⟩ } ⟨2026, 7, 16⟩ = .verjaehrtZ1SechsMonate ∧
     pruefeVerjaehrung { verfolgungMuster with verfuegungOderAnzeige := some ⟨2026, 7, 16⟩, hemmungTage := 1 } ⟨2026, 7, 16⟩ = .verfolgbar ∧
     pruefeVerjaehrung { verfolgungMuster with verfuegungOderAnzeige := some ⟨2026, 7, 16⟩, hemmungAbs2aTage := 1 } ⟨2026, 7, 16⟩ = .verfolgbar ∧
-    -- 13. März 2027 + 6 Monate = 13. September (Montag); 10. März + 6 Monate = 10. September (Freitag)
+    -- Kenntnis am 11. März 2027: sechs Monate enden am Samstag, 11. September; am Montag, 13. September, ist offen, ob die Frist verschoben ist
     pruefeVerjaehrung
       { verfolgungMuster with kenntnis := ⟨2027, 3, 11⟩, ende := ⟨2027, 3, 1⟩, verfuegungOderAnzeige := some ⟨2027, 9, 13⟩ } ⟨2027, 9, 13⟩ =
       .offenFristende ∧

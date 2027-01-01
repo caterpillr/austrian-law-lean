@@ -34,8 +34,6 @@ Zu §§ 133 und 135 bis 135c wurde nicht abgefragt.
 Disziplinarerkenntnisse und nennt beim Beschuldigten nur den Verlust aller Rechte und Ansprüche. Ob die Beschwerde der oder des Beschuldigten gegen
 die disziplinäre Entlassung eine Angelegenheit der Z 3 ist, sagt der Wortlaut nicht ausdrücklich. **Modell:** offen.
 
-## Befunde
-
 ## Nicht modelliert
 
 * Die Nominierungs- und Organisationsregeln des § 135b ohne Frist oder Zahl; bei den Stellen je mit Folge.

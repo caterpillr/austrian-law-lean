@@ -92,8 +92,8 @@ theorem frage_disziplinarverfuegung_sechs_monate :
 open BDG.Disziplinar in
 /-- **Frage:** Ich bin Bundesbeamtin und wurde vorläufig suspendiert. Bekomme ich weniger Gehalt? **Antwort:** Während der vorläufigen Suspendierung
     wird noch voll ausbezahlt. Verfügt die Bundesdisziplinarbehörde oder das Bundesverwaltungsgericht die Suspendierung, sinkt der Monatsbezug auf zwei
-    Drittel, und was vorher zu viel ausbezahlt wurde, wird hereingebracht. Reicht das Einkommen Ihrer Familie nicht, kann die Kürzung auf Antrag oder von Amts
-    wegen vermindert werden. Eine erwerbsmäßige Nebenbeschäftigung während der Suspendierung kann die Kürzung erhöhen. -/
+    Drittel, und was vorher zu viel ausbezahlt wurde, wird hereingebracht. Erreicht das Gesamteinkommen Ihrer Familie den gesetzlichen
+    Mindestsatz nicht, ist die Kürzung auf Antrag oder von Amts wegen zu vermindern oder aufzuheben. Eine erwerbsmäßige Nebenbeschäftigung während der Suspendierung kann die Kürzung erhöhen. -/
 theorem frage_suspendierung_bezug :
     auszahlung 300000 .vorlaeufig false none = 300000 ∧ auszahlung 300000 .verfuegt false none = 200000 ∧
     rueckforderungJeMonat 300000 false none = 100000 ∧ verminderungDerKuerzung 100000 100000 130839 = 30839 ∧
@@ -119,7 +119,7 @@ theorem frage_disziplinar_aussagen :
   decide
 
 open BDG.DisziplinarFolgen in
-/-- **Frage:** Ich bin Bundesbeamter mit 4 000 Euro Monatsbezug und bekomme im Disziplinarverfahren eine Geldstrafe. Was kostet mich das Verfahren?
+/-- **Frage:** Ich bin Bundesbeamter mit 4 000 Euro Monatsbezug und bekomme im Disziplinarverfahren eine Geldbuße oder Geldstrafe. Was kostet mich das Verfahren?
     **Antwort:** Die Verfahrenskosten trägt der Bund, Sie leisten aber einen Beitrag von mindestens 400 Euro und höchstens 500 Euro. Ihren Verteidiger
     zahlen Sie selbst. Bei Einstellung oder Freispruch zahlen Sie keinen Beitrag. Das gilt für Verfahren, die ab 2023 eingeleitet wurden. -/
 theorem frage_disziplinar_kostenbeitrag :

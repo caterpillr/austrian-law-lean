@@ -161,13 +161,26 @@ def bestellungsdauerJahre : Nat := 5
 def ausschussErsetzt (aufforderung heute : Datum) (namhaftGemacht : Bool) : Bool :=
   !namhaftGemacht && !(heute.le (aufforderung.plusTage 28))
 
-/-- § 99 Abs 1 Satz 1 und 2, § 104e Abs 1: Bestellbar ist nur, wer Beamtin oder Beamter des Dienststandes ist und gegen den weder ein
-    Disziplinarverfahren anhängig noch eine Disziplinarstrafe rechtskräftig verhängt worden ist. Für nebenberufliche Mitglieder und die
-    Disziplinarkommission dürfen bei Mangel auch Bedienstete mit fundierten Kenntnissen bestellt werden (§ 100 Abs 3 Satz 2, § 104e Abs 1 Satz 3).
+/-- Arten von Mitgliedern für die Bestellung. -/
+inductive Mitgliedsart where
+  /-- Leitung und weitere hauptberufliche Mitglieder der Bundesdisziplinarbehörde (§ 99). -/
+  | hauptberuflich
+  /-- Nebenberufliche Mitglieder der Bundesdisziplinarbehörde (§ 100). -/
+  | nebenberuflich
+  /-- Mitglieder der Disziplinarkommission (§ 104e). -/
+  | kommission
+  deriving DecidableEq, Repr
+
+/-- § 99 Abs 1, § 100 Abs 3, § 104e Abs 1: Bestellbar sind Beamtinnen und Beamte des Dienststandes, bei Mangel für nebenberufliche Mitglieder und
+    die Disziplinarkommission auch Bedienstete mit fundierten Kenntnissen. Ein anhängiges Disziplinarverfahren oder eine rechtskräftige
+    Disziplinarstrafe schließt hauptberufliche Mitglieder und die Kommission aus; für nebenberufliche Mitglieder sagt § 100 zur Bestellung
+    nichts (`offen`), nur zum Ruhen und Enden der Mitgliedschaft (Abs 6 und 7).
     @key p99/abs1/satz1 @key p99/abs1/satz2 @key p100/abs3/satz1 @key p100/abs3/satz2 @key p104e/abs1/satz1 @key p104e/abs1/satz2
     @key p104e/abs1/satz3 -/
-def bestellbar (beamterDienststand verfahrenAnhaengigOderStrafe hauptberuflich zuWenigeGeeignete kenntnisseDienstrecht : Bool) : Bool :=
-  !verfahrenAnhaengigOderStrafe && (beamterDienststand || (!hauptberuflich && zuWenigeGeeignete && kenntnisseDienstrecht))
+def bestellbar (art : Mitgliedsart) (beamterDienststand verfahrenAnhaengigOderStrafe zuWenigeGeeignete kenntnisseDienstrecht : Bool) : Wertung :=
+  if !(beamterDienststand || (art != .hauptberuflich && zuWenigeGeeignete && kenntnisseDienstrecht)) then .nein
+  else if verfahrenAnhaengigOderStrafe then (if art == .nebenberuflich then .offen else .nein)
+  else .ja
 
 /-- § 99 Abs 2 Satz 2, § 103 Abs 3, § 104d Abs 2 Satz 2, § 104h Abs 3: Rechtskunde (und bei hauptberuflichen Mitgliedern besondere Kenntnisse im
     Disziplinarrecht) ist erforderlich. @key p99/abs2/satz2 @key p103/abs3 @key p104d/abs2/satz2 @key p104h/abs3 -/
@@ -341,9 +354,12 @@ def berichtsfristEnde (berichtsjahr : Nat) : Datum := ⟨berichtsjahr + 1, 3, 31
 
 example :
     ausschussErsetzt ⟨2027, 1, 1⟩ ⟨2027, 1, 29⟩ false = false ∧ ausschussErsetzt ⟨2027, 1, 1⟩ ⟨2027, 1, 30⟩ false = true ∧
-    ausschussErsetzt ⟨2027, 1, 1⟩ ⟨2027, 1, 30⟩ true = false ∧ bestellbar true false true false false = true ∧
-    bestellbar true true false false false = false ∧ bestellbar false false false true true = true ∧ bestellbar false false true true true = false ∧
-    bestellbar false false false false true = false ∧ bestellbar false false false true false = false ∧ qualifiziert true false false = true ∧
+    ausschussErsetzt ⟨2027, 1, 1⟩ ⟨2027, 1, 30⟩ true = false ∧ bestellbar .hauptberuflich true false false false = .ja ∧
+    bestellbar .hauptberuflich true true false false = .nein ∧ bestellbar .kommission true true false false = .nein ∧
+    bestellbar .nebenberuflich true true false false = .offen ∧ bestellbar .nebenberuflich false true false true = .nein ∧
+    bestellbar .nebenberuflich false false true true = .ja ∧ bestellbar .kommission false false true true = .ja ∧
+    bestellbar .hauptberuflich false false true true = .nein ∧ bestellbar .kommission false false false true = .nein ∧
+    bestellbar .kommission false false true false = .nein ∧ qualifiziert true false false = true ∧
     qualifiziert true false true = false ∧ qualifiziert true true true = true ∧ qualifiziert false true false = false ∧
     einwandNochZulaessig true false = some true ∧ einwandNochZulaessig true true = some false ∧ einwandNochZulaessig false false = none ∧
     ruht true .disziplinarverfahren = .ja ∧ ruht true .suspendierung = .offen ∧ ruht false .suspendierung = .ja ∧

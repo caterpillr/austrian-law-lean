@@ -209,11 +209,12 @@ inductive Behoerdenschritt where
   deriving DecidableEq, Repr
 
 /-- § 110 Abs 1 und 2 Satz 1: Welche Wege offenstehen. Abs 2 ist ein „kann“: wenn Verschulden geringfügig und Folgen unbedeutend sind, darf
-    abgesehen werden, muss aber nicht. @key p110/abs1/satz1 @key p110/abs1/z1 @key p110/abs1/z2 @key p110/abs2/satz1 -/
-def erlaubt (s : Behoerdenschritt) (verschuldenGeringfuegig folgenUnbedeutend : Wertung) : Wertung :=
+    abgesehen werden, muss aber nicht. `verfuegungNach131`: Ergebnis von `verfuegungZulaessig` (§ 131). @key p110/abs1/satz1 @key p110/abs1/z1 @key p110/abs1/z2 @key p110/abs2/satz1 -/
+def erlaubt (s : Behoerdenschritt) (verfuegungNach131 verschuldenGeringfuegig folgenUnbedeutend : Wertung) : Wertung :=
   match s with
+  | .disziplinarverfuegung => verfuegungNach131
+  | .weiterleiten => .ja
   | .absehenErlaubt => Wertung.und verschuldenGeringfuegig folgenUnbedeutend
-  | _ => .ja
 
 /-- § 110 Abs 2 Satz 2: Bei Absehen ist die beschuldigte Person formlos zu verständigen. @key p110/abs2/satz2 -/
 def verstaendigungBeiAbsehen : Bool := true
@@ -231,8 +232,8 @@ def selbstanzeigeUebermitteln (wirksam verlangt : Bool) : Bool := wirksam && ver
 def anhoerungVorEntscheidung : Bool := true
 
 /-- § 116 Abs 2 mit § 69 Abs 2 AVG: Antrag binnen zwei Wochen ab Kenntnis vom Grund (bei Kenntnis zwischen Verkündung und Zustellung erst ab
-    Zustellung), nicht mehr nach zehn Jahren ab Erlassung. Das Ende der zwei Wochen wird nach § 33 Abs 2 AVG verschoben, die zehn Jahre nicht. Die Fristenunterbrechung vom Frühjahr 2020 ist nicht
-    berücksichtigt.
+    Zustellung), nicht mehr nach zehn Jahren ab Erlassung. Das Ende der zwei Wochen wird nach § 33 Abs 2 AVG verschoben. Enden die zehn Jahre an einem
+    Samstag, Sonntag oder Feiertag, ist das Ergebnis bis zum nächsten Werktag `offen`. Die Fristenunterbrechung vom Frühjahr 2020 ist nicht berücksichtigt.
     Eingabe `eingebracht` ist der Tag, an dem der Antrag als eingebracht gilt. @key p116/abs2 -/
 def wiederaufnahmeAntragRechtzeitig (kenntnis : Datum) (verkuendung zustellung : Option Datum) (erlassung eingebracht : Datum) : Wertung :=
   let beginn := Datum.ofTag (AVG.WiederaufnahmeVerfahrens.beginnFrist kenntnis.toTag (verkuendung.map Datum.toTag) (zustellung.map Datum.toTag))
@@ -391,8 +392,9 @@ example :
     vorgesetztenSchritt true false .offen = .offen ∧ mitteilungNoetig .belehren = true ∧ mitteilungNoetig .anzeigen = false ∧
     belehrungGetilgt ⟨2027, 3, 1⟩ ⟨2030, 3, 1⟩ false = none ∧ belehrungGetilgt ⟨2027, 3, 1⟩ ⟨2030, 3, 2⟩ false = some true ∧
     belehrungGetilgt ⟨2027, 3, 1⟩ ⟨2031, 1, 1⟩ true = none ∧ abschriftZuZustellen false = true ∧ abschriftZuZustellen true = false ∧
-    erlaubt .absehenErlaubt .ja .ja = .ja ∧ erlaubt .absehenErlaubt .ja .nein = .nein ∧ erlaubt .absehenErlaubt .offen .ja = .offen ∧
-    erlaubt .weiterleiten .nein .nein = .ja ∧ erlaubt .disziplinarverfuegung .nein .nein = .ja ∧ verstaendigungBeiAbsehen = true ∧
+    erlaubt .absehenErlaubt .nein .ja .ja = .ja ∧ erlaubt .absehenErlaubt .ja .ja .nein = .nein ∧ erlaubt .absehenErlaubt .ja .offen .ja = .offen ∧
+    erlaubt .weiterleiten .nein .nein .nein = .ja ∧ erlaubt .disziplinarverfuegung .ja .nein .nein = .ja ∧
+    erlaubt .disziplinarverfuegung .nein .ja .ja = .nein ∧ erlaubt .disziplinarverfuegung .offen .ja .ja = .offen ∧ verstaendigungBeiAbsehen = true ∧
     selbstanzeigeWirksam true true = true ∧ selbstanzeigeWirksam false true = false ∧ selbstanzeigeWirksam true false = false ∧
     selbstanzeigeUebermitteln true true = true ∧ selbstanzeigeUebermitteln true false = false ∧
     selbstanzeigeUebermitteln false true = false := by
