@@ -45,26 +45,24 @@ theorem frage_stern_ohne_anrechnung :
   ⟨judenstern_ohne_ueberschneidung.1, by decide, by decide⟩
 
 open AustrianLawLean.OFG.Rentenfuersorge in
-/-- **Frage:** Sie sind ein alleinstehendes Opfer mit Amtsbescheinigung, bekommen keine Opferrente und haben gar kein
-Einkommen. Bekommen Sie 2026 die volle Unterhaltsrente?
-**Antwort:** Ja. Sie bekommen 1 670,40 € im Monat (2026). Haben Sie eigenes Einkommen, verweist das Gesetz auf Regeln, die es
+/-- **Frage:** Sie sind in Österreich ein alleinstehendes Opfer mit Amtsbescheinigung, bekommen keine Opferrente und haben gar kein
+Einkommen. Bekommen Sie 2027 die volle Unterhaltsrente?
+**Antwort:** Ja. Sie bekommen in Österreich 1 727,20 € im Monat (2027). Haben Sie eigenes Einkommen, verweist das Gesetz auf Regeln, die es
 seit 2005 nicht mehr gibt. Dann ist der Betrag offen. -/
 theorem frage_alleinstehend_ohne_opferrente :
-    unterhaltsrenteZehntel { beispielRente with opferrente := false, einkommen := 0 } 2026 = some 1670400 ∧
-    unterhaltsrenteZehntel { beispielRente with opferrente := false, einkommen := 1 } 2026 = none :=
-  ⟨alleinstehend_ohne_opferrente_ohne_einkommen, alleinstehend_ohne_opferrente_mit_einkommen_offen.1⟩
+    unterhaltsrenteZehntel { beispielRente with opferrente := false, einkommen := 0 } 2027 = some 1727200 ∧
+    unterhaltsrenteZehntel { beispielRente with opferrente := false, einkommen := 1 } 2027 = none := by decide
 
 open AustrianLawLean.OFG.Rentenfuersorge in
-/-- **Frage:** Nach dem Tod eines Opfers werden 2026 aus diesem Anlass 1 000 € aus der Sozialversicherung gezahlt. Wird alles
+/-- **Frage:** Nach dem Tod eines Opfers werden in Österreich 2027 aus diesem Anlass 1 000 € aus der Sozialversicherung gezahlt. Wird alles
 vom Sterbegeld abgezogen?
-**Antwort:** Nein. Abgezogen werden höchstens 732,30 €, vom vollen Sterbegeld von 1 828,00 € bleiben also 1 095,70 € (2026).
+**Antwort:** Nein. Abgezogen werden höchstens 757,20 €, vom vollen Sterbegeld von 1 890,20 € bleiben also 1 133,00 € (2027).
 Sterbegeld gibt es nach § 12a Opferfürsorgegesetz, wenn die verstorbene Person eine Amtsbescheinigung hatte oder laufend Geld
 nach diesem Gesetz bekam. Wer nur einen Opferausweis hatte, muss ein niedriges Einkommen gehabt haben. -/
 theorem frage_sterbegeld_deckel :
-    sterbegeld 100000 2026 = some 109570 ∧ sterbegeldAnspruch true false false 999999 2026 = some true ∧
-    sterbegeldAnspruch false true false 167039 2026 = some true ∧ sterbegeldAnspruch false true false 167040 2026 = some false ∧
-    sterbegeldAnspruch false false false 0 2026 = some false :=
-  ⟨sterbegeld_2026.2.2.1, by decide, by decide, by decide, by decide⟩
+    sterbegeld 100000 2027 = some 113300 ∧ sterbegeldAnspruch true false false 999999 2027 = some true ∧
+    sterbegeldAnspruch false true false 172719 2027 = some true ∧ sterbegeldAnspruch false true false 172720 2027 = some false ∧
+    sterbegeldAnspruch false false false 0 2027 = some false := by decide
 
 open AustrianLawLean.OFG.Tatbestaende in
 /-- **Frage:** Sie mussten wegen der Verfolgung fliehen und lebten drei Jahre in der Emigration. Gilt das als erhebliche

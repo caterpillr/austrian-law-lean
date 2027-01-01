@@ -1427,6 +1427,7 @@ import AustrianLawLean.Betraege.IGL2027
 import AustrianLawLean.Betraege.IngG
 import AustrianLawLean.Betraege.KKAO
 import AustrianLawLean.Betraege.KoGeV
+import AustrianLawLean.Betraege.KOVG
 import AustrianLawLean.Betraege.KtnChG
 import AustrianLawLean.Betraege.KtnWBHG
 import AustrianLawLean.Betraege.KTZG

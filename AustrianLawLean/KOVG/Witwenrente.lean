@@ -248,7 +248,18 @@ example : anspruch ⟨2026, 12, 26⟩ true { musterSpaet with heirat := ⟨2026,
 def grundrente (erwerbsunfaehig : Nat) : Nat := (erwerbsunfaehig * 40 / 100 + 5) / 10 * 10
 
 /-- § 35 Abs 2: 1 000,00 € ergeben 400,00 €; 412,93 € ergeben 165,20 €. -/
-theorem grundrente_beispiele : grundrente 100000 = 40000 ∧ grundrente 41293 = 16520 := by decide
+theorem grundrente_beispiele : grundrente 100000 = 40000 ∧ grundrente 41293 = 16520 ∧ grundrente 41285 = 16510 ∧
+    grundrente 41288 = 16520 := by decide
+
+/-- § 35 Abs 2 KOVG: die Witwengrundrente in Cent im Jahr des Stichtags (`KOVG.Rente.erwerbsunfaehigCent`: 2026 und 2027;
+sonst `none`). -/
+def grundrenteAm (stichtag : Datum) : Option Nat :=
+  (AustrianLawLean.KOVG.Rente.erwerbsunfaehigCent stichtag).map grundrente
+
+/-- § 35 Abs 2: 2026 sind es 313,50 € (BGBl. II Nr. 247/2025), 2027 324,20 € (BGBl. II Nr. 409/2026 Art. I § 3 Abs 3). -/
+theorem kovg_witwengrundrente_2027 :
+    grundrenteAm ⟨2026, 12, 31⟩ = some 31350 ∧ grundrenteAm ⟨2027, 1, 1⟩ = some 32420 ∧
+    grundrenteAm ⟨2028, 1, 1⟩ = none := by decide
 
 /-- § 35 Abs 3 KOVG: Zusatzrente in Cent: Richtsatz (§ 293 Abs 1 Satz 1 lit b ASVG), je waisenrentenberechtigtem Kind um den
 Kinderbetrag erhöht (beide Beträge vorher nach § 63 Abs 3 gerundet, Satz 2), minus das Einkommen ohne die Grundrente, das
