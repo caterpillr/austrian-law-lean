@@ -243,7 +243,8 @@
         "AustrianLawLean/BSpG/Strafe.lean",
         "AustrianLawLean/Faelle/Lebensmittel.lean",
         "AustrianLawLean/Fragen/Lebensmittel.lean",
-        "AustrianLawLean/LMSVG/Strafrahmen.lean"
+        "AustrianLawLean/LMSVG/Strafrahmen.lean",
+        "AustrianLawLean/SlbgBauprodG/Strafen.lean"
       ],
       "historisch": [
         "NOR12063083"
@@ -402,7 +403,8 @@
       "dateien": [
         "AustrianLawLean/BgldBauprodG/Strafen.lean",
         "AustrianLawLean/NOeCPG/Strafen.lean",
-        "AustrianLawLean/PsychThG/Strafen.lean"
+        "AustrianLawLean/PsychThG/Strafen.lean",
+        "AustrianLawLean/SlbgBauprodG/Strafen.lean"
       ]
     },
     {
@@ -1294,6 +1296,14 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/LMSVG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VStG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SlbgBauprodG/Strafen.lean"
       ]
     }
   ]

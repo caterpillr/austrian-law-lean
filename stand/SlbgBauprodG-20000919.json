@@ -1,0 +1,57 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000919",
+  "indizes": [
+    "3 Raumordnung und Bauwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "SlbgBauprodG",
+      "gesetzesnummer": "20000919",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LSB40029688",
+      "hash": "sha256:9b5cc9c75b304c31dfc6f524f0e6a70a9434eca9f827f0742b1b4229fee36793",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/Fragen/SlbgBauprodG.lean",
+        "AustrianLawLean/SlbgBauprodG/Strafen.lean"
+      ],
+      "historisch": [
+        "LSB40025224"
+      ]
+    },
+    {
+      "kurz": "SlbgBauprodG",
+      "gesetzesnummer": "20000919",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40016503",
+      "hash": "sha256:5d6372fd3d64522af045cdc3c6ef9723c46c0742c1da851f5a85d84067184bf2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/Fragen/SlbgBauprodG.lean",
+        "AustrianLawLean/SlbgBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "SlbgBauprodG",
+      "gesetzesnummer": "20000919",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LSB40029690",
+      "hash": "sha256:f0a54213079ec086973f996c7aac2d051531d3f671955e99540760d00f9d3f95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SlbgBauprodG/Strafen.lean",
+        "AustrianLawLean/SlbgBauprodG/Zulassung.lean"
+      ]
+    }
+  ]
+}
