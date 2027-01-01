@@ -217,7 +217,7 @@ private def alsGsvg : Art107 → Option Art116
   | .anstaltOpferfuersorge u um r => some (.anstaltOpferfuersorge u um r)
 
 /-- § 107 Abs 1 Z 1 bis 7, Abs 2 und Abs 4 Schlussteil: Erfüllt die Zeit die Art? `zeit`: ein Tag der Zeit. Die Z 2 bis 7
-rechnet `GSVG.PvZeiten.artErfuellt`.
+rechnet `GSVG.PvZeiten.artErfuellt`; Z 4 endet hier spätestens am 1. April 1959.
     @key p107/abs1/z2/satz1
     @key p107/abs1/z2/lita
     @key p107/abs1/z2/litb
@@ -236,6 +236,8 @@ rechnet `GSVG.PvZeiten.artErfuellt`.
 def artErfuellt (zeit : Datum) (a : Art107) : Wertung :=
   match a with
   | .selbstaendig n i h z1 l a' b' => if z1Gesperrt a' b' then nein else selbstaendigZeit n i h z1 l
+  | .verfolgung n w =>
+    if (⟨1959, 4, 1⟩ : Datum).lt zeit then nein else GSVG.PvZeiten.artErfuellt zeit (.verfolgung n true w)
   | other => match alsGsvg other with
     | some g => GSVG.PvZeiten.artErfuellt zeit g
     | none => offen
@@ -525,10 +527,10 @@ theorem bsvg_selbstaendig_beispiele :
     selbstaendigZeit true false ja true ja = nein ∧ selbstaendigZeit true true offen true ja = offen ∧
     z1Gesperrt true false = true ∧ z1Gesperrt false true = true ∧ z1Gesperrt false false = false := by decide
 
-/-- Ein Tag vor 1959 zählt bei Verfolgung, danach ist er offen; anders als im GSVG braucht es keine drei Jahre Ausübung
+/-- Zeiten bis 1. April 1959 zählen bei Verfolgung, spätere nicht (Abs 4 Schlussteil Satz 2); anders als im GSVG braucht es keine drei Jahre Ausübung
 davor. -/
 theorem verfolgung_ohne_drei_jahre :
-    artErfuellt ⟨1959, 4, 1⟩ (.verfolgung true false) = ja ∧ artErfuellt ⟨1959, 4, 2⟩ (.verfolgung true false) = offen ∧
+    artErfuellt ⟨1959, 4, 1⟩ (.verfolgung true false) = ja ∧ artErfuellt ⟨1959, 4, 2⟩ (.verfolgung true false) = nein ∧
     artErfuellt ⟨1950, 1, 1⟩ (.verfolgung false false) = nein ∧ artErfuellt ⟨1950, 1, 1⟩ (.verfolgung true true) = nein ∧
     GSVG.PvZeiten.artErfuellt ⟨1950, 1, 1⟩ (.verfolgung true false false) = nein := by decide
 
