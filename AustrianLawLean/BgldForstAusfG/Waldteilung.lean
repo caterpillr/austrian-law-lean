@@ -19,7 +19,7 @@ Zwischenspeicher `state/topics/wald-weide-2/Bgld-10000196.txt`). § 1 (`LBG40027
 * **Z 1 und Z 2 des § 1** stehen nebeneinander, ohne „und“ und ohne „oder“. Lesart A: beide müssen vorliegen. Lesart B: eine
   genügt. Das Modell entscheidet nicht: Liegen beide vor, ist die Teilung `gestattet`; liegt nur eine vor, ist das Ergebnis `offen`.
   Für Lesart A spricht die Aufzählung nach „nur gestattet, wenn“; für Lesart B, dass sonst jede Teilung, die Wald trifft, eine
-  Rodungsbewilligung brauchte. § 15 ForstG ist nicht gelesen.
+  Rodungsbewilligung brauchte. Das Bundesrecht dazu (§§ 15 und 15a ForstG) steht in `ForstG/Teilung.lean`.
 * **§ 2 ist abschließend** (Lesart: „hat … zu bewilligen, wenn“ mit Z 1 bis 7, ohne „insbesondere“, und § 1 sagt „nur gestattet, wenn“).
   Liegen weder Z 1 noch Z 2 des § 1 vor und ist jede Ziffer verneint, ist die Teilung `nichtGestattet`.
 * § 2 befreit nur von § 1 Z 2. Liegt nur Z 1 vor und ist eine Ziffer erfüllt, ist die Ausnahme zu bewilligen. Liegt auch Z 1 nicht vor,
@@ -48,6 +48,8 @@ Keine Entscheidung gefunden: Suche im RIS nach dem Titel (Vwgh, Lvwg, Vfgh) und 
   wie Agrarstruktur oder Siedlungswesen): Wertungen, als Eingaben offen gelassen.
 * § 1 Z 1 „unbefristet“ und „rechtskräftig“: Tatsachen, als Eingabe übernommen; die Prüfung der Bewilligung selbst ist nicht modelliert.
 * § 2 Z 3 Satz 2 (Bedingungen und Auflagen) und die Vermessungs- und Grundbuchvorschriften der Z 7 (VermG, GBG).
+* § 15 Abs 2 ForstG nimmt Teilungen nach § 15 Liegenschaftsteilungsgesetz vom Teilungsverbot des Bundes aus, § 15 Abs 3 ForstG kennt eine
+  Ausnahme durch Bescheid. Der burgenländische Text wiederholt Abs 2 nicht; wie er sich dazu verhält, ist hier nicht geprüft.
 * Die Fassungen vor dem 29. Oktober 2024 sind nicht gelesen; `pruefenAm` gibt dafür `none`.
 
 Keine Rechtsauskunft. Siehe README.

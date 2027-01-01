@@ -22,8 +22,8 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.NOeWWSG
 open AustrianLawLean.KrntLFG
 
-/-- **Frage:** Ich besitze in Niederösterreich eine Liegenschaft, zu deren Gunsten ein Weiderecht auf einem fremden Grundstück besteht. Sie hat insgesamt 9 000 m². Ich möchte davon 1 500 m² abschreiben, sie sind nicht als Bauland im Grundbuch eingetragen, und das Weiderecht geht nicht mit. Brauche ich die Genehmigung der Agrarbehörde?
-    **Antwort:** Nein. Nach § 3 Abs 2 NÖ WWSG braucht es bei der Teilung einer berechtigten Liegenschaft keine Genehmigung, wenn die Fläche nicht als Bauland eingetragen ist, höchstens 2 000 m² und höchstens ein Fünftel der Gesamtfläche ausmacht und keine Nutzungsrechte mitübertragen werden. Ist eine dieser Voraussetzungen nicht erfüllt, brauchen Sie die Genehmigung. -/
+/-- **Frage:** Ich besitze in Niederösterreich eine Liegenschaft, zu deren Gunsten ein Weiderecht auf einem fremden Grundstück besteht. Sie hat insgesamt 9 000 m². Ich möchte davon 1 500 m² abschreiben, sie sind im Grundbuch nicht als Baufläche ersichtlich gemacht, und das Weiderecht geht nicht mit. Brauche ich die Genehmigung der Agrarbehörde?
+    **Antwort:** Nein. Nach § 3 Abs 2 NÖ WWSG braucht es bei der Teilung einer berechtigten Liegenschaft keine Genehmigung, wenn die Fläche im Grundbuch nicht als Baufläche ersichtlich gemacht ist, höchstens 2 000 m² und höchstens ein Fünftel der Gesamtfläche ausmacht und keine Nutzungsrechte mitübertragen werden. Ist eine dieser Voraussetzungen nicht erfüllt, brauchen Sie die Genehmigung. -/
 theorem frage_abschreibung_ohne_genehmigung :
     NOeWWSG.Teilung.genehmigung ⟨2027, 1, 2⟩ .ja ⟨false, 1500, 9000, false⟩ = .nein := by
   decide
@@ -66,7 +66,8 @@ theorem frage_teilung_kaernten_verboten :
 /-- **Frage:** Mein Waldstreifen in Kärnten ist im Durchschnitt 39 m breit und hat 5 000 m². Darf ich ihn abtrennen?
     **Antwort:** Das ist offen. § 1 Abs 2 K-LFG nennt ein Mindestausmaß nur für eine Breite von mindestens 40 m. Man kann das so lesen, dass für schmalere
     Streifen kein Maß gilt, oder so, dass ein schmalerer Streifen das Mindestausmaß gar nicht erreichen kann (dann wäre die
-    Teilung verboten). Wie die Behörde dann entscheidet, sagt der Text nicht. -/
+    Teilung verboten). Für das Verbot spricht ein Beschluss des Landesverwaltungsgerichts Kärnten aus dem Jahr 2021, der 40 m und 1 ha
+    nebeneinander als erforderlich nennt; entschieden hat er die Frage nicht. -/
 theorem frage_teilung_kaernten_schmal :
     KrntLFG.Teilung.teilung ⟨2027, 1, 2⟩ true [⟨5000, 39⟩] = some .offen := by
   decide

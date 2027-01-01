@@ -54,7 +54,9 @@ Abgefragt am 1. Jänner 2027 (RIS-Norm „ForstG Krnt 1979“, Vwgh 14 Treffer, 
 * VwGH 24. 8. 2020, Ro 2020/10/0008 (`ECLI:AT:VWGH:2020:RO2020100008.J02`): Den forstrechtlichen Normen ist kein subjektives Recht
   auf grundbücherliche Durchführung eines Realteilungsbeschlusses zu entnehmen. Das betrifft § 2 Abs 5 und ist hier nicht gerechnet.
 * LVwG Kärnten 28. 10. 2021, KLVwG-1788/2/2021 (`ECLI:AT:LVWGKA:2021:KLVwG.1788.2.2021`): Beschluss zu einer Ausnahmebewilligung nach
-  § 2 Abs 2 lit c Z 1 (zusammengelegte Waldgrundstücke mit Mindestbreite 40 m und 1 ha). Kein Rechtssatz; als Quelle genannt.
+  § 2 Abs 2 lit c Z 1. In den Feststellungen heißt es, nach dem Zusammenschluss ergebe sich eine Waldfläche, »die dem erforderlichen
+  Mindestausmaß von 40 m und der Mindestgröße von 1 ha entspricht«. Das spricht für die Gegenlesart in Lesart 3 (40 m sind selbst
+  Mindestmaß). Die Beschwerde wurde zurückgewiesen; über einen schmaleren Streifen war nicht zu entscheiden. Kein Rechtssatz.
 
 ## Annahmen
 
@@ -71,7 +73,8 @@ Abgefragt am 1. Jänner 2027 (RIS-Norm „ForstG Krnt 1979“, Vwgh 14 Treffer, 
 2. Das Mindestausmaß gilt nur für die entstehenden Teilstücke, nicht für das ungeteilte Grundstück (VwGH 81/07/0142).
 3. Bei einer durchschnittlichen Breite unter 40 m gibt § 1 Abs 2 kein Mindestmaß an. Das Ergebnis ist `offen`, nie
    `nichtVerboten` (der Text schweigt, und die Schranke ist nicht gesetzt). Gegenlesart: Ein schmalerer Streifen erreicht das
-   Mindestausmaß nicht, die Teilung wäre verboten.
+   Mindestausmaß nicht, die Teilung wäre verboten; dafür spricht die Wendung in KLVwG-1788/2/2021 (oben), die die Frage aber nicht
+   entscheidet.
 4. § 2 Abs 2 sagt „insbesondere“: die Liste ist nicht abschließend. Ist keine Ziffer erfüllt, ist die Voraussetzung `offen`, nicht `nein`.
 5. Eine erfüllte Ziffer des § 2 Abs 2 macht die Voraussetzung des Abs 1 (das erheblich überwiegende Interesse) erfüllt; die
    Bewilligung braucht noch die „besonders begründeten Fälle“ (Eingabe). Das ist eine Lesart des „Voraussetzung … ist gegeben“.

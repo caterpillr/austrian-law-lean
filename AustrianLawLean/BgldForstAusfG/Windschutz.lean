@@ -15,13 +15,15 @@ Fassung: RIS, Landesrecht Burgenland, Gesetzesnummer `10000196`, Gesamttext in K
 
 ## Annahmen (Lesarten)
 
-* § 9 Abs 2 „mehr als 20 m Breite“: die Grenze 20 m ist ausgeschlossen (20 m sind nicht mehr als 20 m).
+* § 9 Abs 2 „mehr als 20 m Breite“: die Grenze 20 m ist ausgeschlossen (20 m sind nicht mehr als 20 m). Die Breite ist in ganzen Metern
+  einzugeben; eine Anlage von 20,5 m ist breiter als 20 m und als 21 einzugeben.
 * § 9 Abs 2 „Höhe von 3 m erreicht“: die Höhe wird in cm gemessen, 300 cm erreichen es.
 * § 9 Abs 5 „spätestens sechs Wochen vor ihrem geplanten Beginn“: sechs Wochen sind 42 Tage (Lesart). Die Frist ist eine
   Rückwärtsfrist gegenüber der Behörde. Fällt der 42. Tag vor dem Beginn auf einen freien Tag (§ 33 Abs 2 AVG), ordnet der Text keine
   Verschiebung an: zwischen dem vorangehenden Werktag und diesem Tag ist die Antwort `offen`, nie rückt er nach vorne.
 * § 9 Abs 5 wird nur für Anmeldungen ab dem 29. Oktober 2024 beantwortet (frühere Fassung nicht gelesen). Die Hemmung im Frühjahr
-  2020 (COVID-19-VwBG) kommt damit nicht vor; * § 10 „innerhalb des der Fällung folgenden Kalenderjahres“: rechnerisches Ende ist der 31. Dezember des Folgejahres. Ob er auf den
+  2020 (COVID-19-VwBG) kommt damit nicht vor.
+* § 10 „innerhalb des der Fällung folgenden Kalenderjahres“: rechnerisches Ende ist der 31. Dezember des Folgejahres. Ob er auf den
   nächsten Werktag rückt, sagt der Text nicht: bis zum 31. Dezember `ja`, nach dem nach § 33 Abs 2 AVG verschobenen Tag `nein`,
   dazwischen `offen`. § 10 gilt unverändert seit 17. September 1987; Fällungen vor 1988 beantwortet das Modell nicht.
 * § 9 Abs 4 (bei mehreren Windschutzanlagen nur „jede zweite“) ist nicht modelliert: bei ungerader Zahl lässt der Wortlaut offen,
@@ -46,7 +48,7 @@ der Justiz (Abruf 1. Jänner 2027, 0 Treffer). Nach § 10 nicht eigens gesucht.
 * § 9 Abs 1 und 3 (Einzelstammentnahmen, Auflichtung, Verjüngung): der Text nennt keine Zahl oder Frist, die zu rechnen wäre;
   Schutzfunktion als Wertung.
 * § 9 Abs 4 „jede zweite Windschutzanlage“: siehe Annahmen.
-* Kahlhiebe sind nach § 9 Abs 2 Satz 1 grundsätzlich zulässig; das Modell kennt nur die Etappenpflicht ab 21 m und die Höhe des zweiten Teils.
+* Kahlhiebe sind nach § 9 Abs 2 Satz 1 grundsätzlich zulässig; das Modell kennt nur die Etappenpflicht bei mehr als 20 m und die Höhe des zweiten Teils.
 
 Keine Rechtsauskunft. Siehe README.
 -/

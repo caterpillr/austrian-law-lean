@@ -97,7 +97,7 @@ def fristbeginn (s : Schaden) : Datum :=
 def meldefristEnde (s : Schaden) : Datum :=
   Datum.plusTage (fristbeginn s) 28
 
-/-- Ist die Meldung rechtzeitig? Bis zum rechnerischen Ende `ja`; danach `nein`, soweit ein Rückrücken des Fristendes auf einen
+/-- Ist die Meldung rechtzeitig? Bis zum rechnerischen Ende `ja`; danach `nein`, soweit ein Verschieben des Fristendes auf den nächsten
     Werktag nicht in Betracht kommt, sonst `offen` (Fristende-Regel `rechtzeitigAvgOderArt5`: § 33 Abs 2 AVG oder Art 5 EuFrÜb,
     siehe Lesart 2). Eine verspätete Meldung nennt der Text ohne Rechtsfolge (§ 37), das Ergebnis sagt nur, ob sie rechtzeitig war. @key p37/abs1
     @nicht-modelliert p37/abs2-13: Erhebung der Agrarbehörde, Holzgebühr, Anweisung des Holzes, feuerfester Aufbau; Werte aus der Regulierungsurkunde. -/
