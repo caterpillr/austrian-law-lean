@@ -1,4 +1,4 @@
-import AustrianLawLean.AerzteG.Berufsberechtigung
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -24,7 +24,8 @@ Zitate:
 
 ## Rechtsprechung
 
-Justiz (Rechtssätze, 1. Jänner 2027): zu § 4 ein Treffer (OGH RS0111591, siehe `AerzteG/Berufsberechtigung`), zu §§ 5, 5a, 6
+Justiz (Rechtssätze, 1. Jänner 2027; auch unter „ÄrzteG §N“ gesucht, dort nur Treffer zu älteren Ärztegesetzen mit anderer
+Zählung): zu § 4 ein Treffer (OGH RS0111591, siehe `AerzteG/Berufsberechtigung`), zu §§ 5, 5a, 6
 0 Treffer. VfGH zu § 4: 0 Treffer. VwGH zu § 4: 47 Treffer, überwiegend zur Vertrauenswürdigkeit (§ 4 Abs 2 Z 2), nicht
 gelesen und hier nicht gerechnet. VwGH zu § 5a: drei Treffer zu älteren Fassungen; zwei Rechtssätze davon gelesen
 (Ra 2019/11/0088: Anwendungsbereich der Richtlinie; 2009/11/0212: Rückwirkung der 12. Ärztegesetz-Novelle), keiner
@@ -66,7 +67,6 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.AerzteG.Anerkennung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.AerzteG.Berufsberechtigung (Bewerber)
 
 /-- @key 10011138/p4/abs3/satz1, 10011138/p4/abs3/z1
     § 4 Abs 3 Z 1 lit b und Z 2: Wer Facharzt für Mund-, Kiefer- und Gesichtschirurgie werden will, braucht zusätzlich
@@ -190,9 +190,12 @@ def wesentlicherUnterschied (fachabweichungBedeutend fuerAusuebungWesentlich : W
 
 /-- @key 10011138/p5a/abs2
     § 5a Abs 2: Die Berufsberechtigung ist an Eignungsprüfung oder Anpassungslehrgang zu knüpfen, wenn ein wesentlicher
-    Unterschied besteht und die Berufserfahrung ihn nicht ausgleicht. -/
-def ausgleichsmassnahmeNoetig (unterschied durchErfahrungAusgeglichen : Wertung) : Wertung :=
-  Wertung.und unterschied (Wertung.nicht durchErfahrungAusgeglichen)
+    Unterschied besteht und die Berufserfahrung ihn nicht ausgleicht. Abs 2 und 3 nennen nur die angestrebte Berechtigung
+    als Facharzt; für Turnusärzte bleibt ein nicht ausgeglichener Unterschied offen. -/
+def ausgleichsmassnahmeNoetig (facharztAngestrebt : Bool) (unterschied durchErfahrungAusgeglichen : Wertung) : Wertung :=
+  match Wertung.und unterschied (Wertung.nicht durchErfahrungAusgeglichen) with
+  | .ja => if facharztAngestrebt then .ja else .offen
+  | w => w
 
 /-- Das Ergebnis der Anerkennung nach § 5a Abs 1. -/
 inductive Anerkennung5a where
@@ -252,7 +255,9 @@ def partiellePflichtenErfuellt (herkunftsbezeichnungMitHinweis deutscheBezeichnu
 
 /-- @key 10011138/p5a/abs6
     § 5a Abs 6: Drittlanddiplom: selbständig in einem anderen EU-, EWR-Staat oder der Schweiz berechtigt und Bescheinigung
-    über drei Jahre tatsächlicher und rechtmäßiger Ausübung dort. Sonst hilft dieser Absatz nicht. -/
+    über drei Jahre tatsächlicher und rechtmäßiger Ausübung dort. Sonst hilft dieser Absatz nicht. Auch wenn er hilft,
+    gelten Abs 2 bis 5: Bei einem wesentlichen Unterschied kommt eine Ausgleichsmaßnahme dazu
+    (`ausgleichsmassnahmeNoetig`). -/
 def drittlanddiplomNachAbs6 (dortBerechtigt : Bool) (bescheinigteJahre : Nat) : Bool :=
   dortBerechtigt && decide (3 ≤ bescheinigteJahre)
 
@@ -310,8 +315,9 @@ example :
 example :
     wesentlicherUnterschied .ja .ja .nein .nein = .ja ∧ wesentlicherUnterschied .nein .ja .ja .ja = .ja ∧
     wesentlicherUnterschied .ja .nein .ja .nein = .nein ∧ wesentlicherUnterschied .offen .ja .nein .nein = .offen ∧
-    ausgleichsmassnahmeNoetig .ja .nein = .ja ∧ ausgleichsmassnahmeNoetig .ja .ja = .nein ∧
-    ausgleichsmassnahmeNoetig .nein .offen = .nein ∧
+    ausgleichsmassnahmeNoetig true .ja .nein = .ja ∧ ausgleichsmassnahmeNoetig true .ja .ja = .nein ∧
+    ausgleichsmassnahmeNoetig true .nein .offen = .nein ∧ ausgleichsmassnahmeNoetig false .ja .nein = .offen ∧
+    ausgleichsmassnahmeNoetig false .nein .nein = .nein ∧ ausgleichsmassnahmeNoetig true .offen .nein = .offen ∧
     anerkennung5a .anderer .nein true = .nichtNach5a ∧
     anerkennung5a .unvollstaendigOhneErfahrung .ja false = .nachAusgleich ∧
     anerkennung5a .unvollstaendigOhneErfahrung .ja true = .anerkennen ∧

@@ -21,7 +21,8 @@ Zitate:
 
 ## Rechtsprechung
 
-Justiz (Rechtssätze, 1. Jänner 2027): zu §§ 9 und 10 je 0 Treffer. VwGH, Rechtssätze zu Ro 2022/11/0008 gelesen:
+Justiz (Rechtssätze, 1. Jänner 2027; auch unter „ÄrzteG §N“ gesucht, dort nur Treffer zu älteren Ärztegesetzen mit anderer
+Zählung): zu §§ 9 und 10 je 0 Treffer. VwGH, Rechtssätze zu Ro 2022/11/0008 gelesen:
 * **VwGH Ro 2022/11/0008** (`ECLI:AT:VWGH:2023:RO2022110008.J06`): »Es ist davon auszugehen, dass es sich bei "sonstigen
   Organisationseinheiten" einer Krankenanstalt, die gemäß § 10 Abs. 1 ÄrzteG 1998 als Ausbildungsstätte anerkannt werden können, um
   Organisationseinheiten einer über Abteilungen verfügenden und somit bettenführenden Krankenanstalt handeln muss«.
@@ -157,7 +158,7 @@ def stellenFestsetzung (anerkannt : Bool) (stellen : Nat) : Wertung :=
 /-- @key 10011138/p10/abs4, 10011138/p10/abs5/satz1
     § 10 Abs 4 und 5: Jede Stelle braucht mindestens ein Vollzeitäquivalent Facharzt des Sonderfaches (auch der
     Ausbildungsverantwortliche zählt). Davon kann die Verordnung für bestimmte Fächer absehen, außer wenn nur eine
-    einzige Stelle beantragt wird. -/
+    einzige Stelle angestrebt wird (Lesart: wenn es insgesamt bei einer Stelle bliebe). -/
 def stellenDeckel10 (stellen vzaeFachaerzte : Nat) (verordnungAusnahme : Bool) : Bool :=
   decide (stellen ≤ vzaeFachaerzte) || (verordnungAusnahme && decide (stellen ≠ 1))
 
@@ -181,7 +182,8 @@ def ruecknahmePflicht (m : Mangel) : Bool :=
 
 /-- @key 10011138/p9/abs5/s1/satz2, 10011138/p10/abs8/s1/satz2
     § 9 Abs 5 und § 10 Abs 8: Bei einer Umstrukturierung muss der Träger sie unverzüglich schriftlich bekanntgeben; die
-    Anerkennung bleibt, wenn die Voraussetzungen weiter erfüllt sind; sonst sagt die Stelle nichts. -/
+    Anerkennung bleibt, wenn die Voraussetzungen weiter erfüllt sind; sonst sagt die Stelle nichts. Erster Wert: Steht die
+    Bekanntgabe noch aus? Zweiter Wert: Bleibt die Anerkennung? -/
 def umstrukturierung (bekanntgegeben voraussetzungenErfuellt : Bool) : Bool × Wertung :=
   (!bekanntgegeben, if voraussetzungenErfuellt then .ja else .offen)
 
@@ -204,7 +206,7 @@ def rueckwirkungZulaessig (antrag : Bool) (antragstag beginnWirkung : Datum) (un
   antrag && Datum.le antragstag (Datum.plusJahre beginnWirkung 1) && ununterbrochen
 
 /-- @key 10011138/p9/abs10/satz1, 10011138/p9/abs10/satz2
-    § 9 Abs 10: Eine Konsiliarärztin mit durchschnittlich mindestens 20 Wochenstunden kann die Anerkennung einer
+    § 9 Abs 10: Eine Konsiliarärztin mit durchschnittlich 20 Wochenstunden (Lesart: mindestens) kann die Anerkennung einer
     Abteilung ersetzen, wenn die Krankenanstalt schon eine Ausbildungsstätte hat und auf dem Teil des Fachgebiets
     Ausbildung von mindestens 30 Wochenstunden gewährleistet ist; je Konsiliarärztin eine Stelle. -/
 def konsiliarErsetzt (wochenstundenAnwesenheit : Nat) (hatBereitsStaette : Bool) (ausbildungsstunden : Nat) : Bool :=

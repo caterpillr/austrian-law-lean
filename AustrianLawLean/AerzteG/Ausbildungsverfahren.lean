@@ -22,9 +22,17 @@ Zitate:
 
 ## Rechtsprechung
 
-Justiz (Rechtssätze, 1. Jänner 2027): zu §§ 13a bis 13e je 0 Treffer. VwGH und VfGH nicht abgefragt.
+Justiz (Rechtssätze, 1. Jänner 2027): zu §§ 13a bis 13e je 0 Treffer. VwGH ebenso je 0 Treffer. VfGH nicht
+abgefragt.
 
 ## Spannungen
+
+### § 13a Abs 2 Z 13 verweist auf § 258 Abs 1
+
+**Art:** Wortlaut. **Wortlaut:** „Ausbildungsstellen in Ausbildungseinrichtungen für die Ausbildung zur Ärztin/zum Arzt für
+Allgemeinmedizin gemäß § 258 Abs. 1“; § 258 Abs 1 regelt den ersten Antritt zur fachärztlichen Prüfung, die weiter
+anerkannten Einrichtungen stehen in § 261 Abs 1, den auch § 13a Abs 3 nennt. **Modell:** Das Modell rechnet den
+Datenkatalog nicht.
 
 ### § 13e Abs 1 verweist für den Mangel auf § 9 Abs 6
 

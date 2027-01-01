@@ -19,7 +19,8 @@ Zitate:
 
 ## Rechtsprechung
 
-Justiz (Rechtssätze, 1. Jänner 2027): zu §§ 14 und 15 je 0 Treffer. VwGH:
+Justiz (Rechtssätze, 1. Jänner 2027; auch unter „ÄrzteG §N“ gesucht, dort nur Treffer zu älteren Ärztegesetzen mit anderer
+Zählung): zu §§ 14 und 15 je 0 Treffer. VwGH:
 * **VwGH Ra 2024/11/0193** (`ECLI:AT:VWGH:2026:RA2024110193.L01`), zu § 14 Abs 1 Z 1: »Für die Anrechnung kommen daher nur solche
   Ausbildungszeiten in Betracht, die gemäß der ÄAO 2006 oder gemäß der ÄAO 2015 absolviert wurden.« Zeiten nach der
   ÄAO 1994 sind damit ausgeschlossen; die Zeitart `aaoAusbildung` meint nur die beiden Ordnungen.
@@ -74,7 +75,8 @@ inductive Zeit where
 
 /-- @key 10011138/p14/abs1
     § 14 Abs 1: Anzurechnen ist auf Antrag bei Gleichwertigkeit, wenn nicht § 5a anzuwenden ist; ärztliche Tätigkeiten
-    (Z 6) nur für Spezialisierungen. -/
+    (Z 6) nur für Spezialisierungen. Zeiten der Basisausbildung sind auf die spätere Ausbildung nie anzurechnen (§ 254b
+    Abs 3, `Basisausbildung.anrechnungAufSpaetereAusbildung`). -/
 def anzurechnen (z : Zeit) (antrag s5aAnwendbar fuerSpezialisierung : Bool) (gleichwertig : Wertung) : Wertung :=
   if s5aAnwendbar || !antrag then .nein
   else if z == .aerztlicheTaetigkeit && !fuerSpezialisierung then .nein

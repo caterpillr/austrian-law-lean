@@ -22,7 +22,8 @@ Zitate:
 
 ## Rechtsprechung
 
-Justiz (Rechtssätze, 1. Jänner 2027): zu §§ 6a und 6b je 0 Treffer. VwGH und VfGH nicht abgefragt.
+Justiz (Rechtssätze, 1. Jänner 2027; auch unter „ÄrzteG §N“ gesucht, dort nur Treffer zu älteren Ärztegesetzen mit anderer
+Zählung): zu §§ 6a und 6b je 0 Treffer. VwGH zu § 6a: 0 Treffer. VfGH nicht abgefragt.
 
 ## Spannungen
 
@@ -97,12 +98,14 @@ def basisMonate (l : BasisLage) : Option Nat :=
   if sechsMonateNachAbs2 l then some 6 else none
 
 /-- @key 10011138/p6a/abs1
-    § 6a Abs 1: Ist die Basisausbildung absolviert? Im Rahmen eines Arbeitsverhältnisses und mit mindestens der Dauer. -/
+    § 6a Abs 1: Ist die Basisausbildung absolviert? Im Rahmen eines Arbeitsverhältnisses und mit mindestens der Dauer.
+    Ist offen, ob sechs Monate genügen, so reichen weniger als sechs nach keiner Fassung und neun nach jeder (die Fassung
+    vor dem 1. August 2026 verlangte neun). -/
 def basisausbildungErfuellt (l : BasisLage) (monate : Nat) (imArbeitsverhaeltnis : Bool) : Wertung :=
   if !imArbeitsverhaeltnis then .nein
   else match basisMonate l with
     | some m => Wertung.ofBool (decide (m ≤ monate))
-    | none => .offen
+    | none => if monate < 6 then .nein else if 9 ≤ monate then .ja else .offen
 
 /-- @key 10011138/p6a/abs6
     § 6a Abs 6: Muss vor dieser Facharztausbildung die Basisausbildung absolviert werden? Bei Allgemeinmedizin und
@@ -148,12 +151,14 @@ def anrechnungAufSpaetereAusbildung (basisausbildungszeit : Bool) : Wertung :=
 
 /-- @key 10011138/p254b/abs5, 10011138/p254b/abs6
     § 254b Abs 5 und 6: Bestehende Anerkennungen von Sonderkrankenanstalten gelten weiter: die für die gesamte
-    Basisausbildung allgemein, die für einen Teil für Personen mit der sechsmonatigen Dauer (aliquot). -/
+    Basisausbildung allgemein, die für einen Teil für Personen mit der sechsmonatigen Dauer, aber nur in einem aliquoten
+    Ausmaß, das die Funktion nicht rechnet. -/
 def alteAnerkennungGilt (fuerGesamte personMitSechsMonaten : Bool) : Wertung :=
   if fuerGesamte || personMitSechsMonaten then .ja else .offen
 
 /-- Ein Beginn ab 1. August 2026 oder zwischen 1. September 2025 und 31. Juli 2026 verlangt sechs Monate; ein
-    früherer Beginn ohne die übrigen Merkmale ist offen. -/
+    früherer Beginn ohne die übrigen Merkmale ist offen. Die Zeilen mit einem Doktorat nach dem Beginn sind nur
+    Rechenproben für die Grenztage der Z 1. -/
 theorem aerzteg_basis_sechs_monate_uebergang :
     basisMonate { doktorat := none, beginn := ⟨2026, 8, 1⟩, alterAntragZ6 := false } = some 6 ∧
     basisMonate { doktorat := none, beginn := ⟨2025, 9, 1⟩, alterAntragZ6 := false } = some 6 ∧
@@ -183,7 +188,10 @@ example :
     (let l : BasisLage := { doktorat := none, beginn := ⟨2026, 8, 1⟩, alterAntragZ6 := false }
      basisausbildungErfuellt l 6 true = .ja ∧ basisausbildungErfuellt l 5 true = .nein ∧
      basisausbildungErfuellt l 6 false = .nein) ∧
-    basisausbildungErfuellt { doktorat := none, beginn := ⟨2025, 8, 31⟩, alterAntragZ6 := false } 9 true = .offen ∧
+    (let l : BasisLage := { doktorat := none, beginn := ⟨2025, 8, 31⟩, alterAntragZ6 := false }
+     basisausbildungErfuellt l 5 true = .nein ∧ basisausbildungErfuellt l 6 true = .offen ∧
+     basisausbildungErfuellt l 8 true = .offen ∧ basisausbildungErfuellt l 9 true = .ja ∧
+     basisausbildungErfuellt l 9 false = .nein) ∧
     basisausbildungVerlangt false true = false ∧ basisausbildungVerlangt false false = true ∧
     basisausbildungVerlangt true true = true ∧ teilanerkennungMoeglich true .ja = .ja ∧
     teilanerkennungMoeglich true .nein = .nein ∧ teilanerkennungMoeglich false .ja = .nein ∧ ruecknahmeGeboten false false = false ∧

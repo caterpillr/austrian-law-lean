@@ -38,13 +38,13 @@ theorem frage_aerzt_ohne_berechtigung :
 /-- **Frage:** Sie beginnen im Juli 2026 in Österreich die Basisausbildung und wollen Facharzt für Allgemeinmedizin und Familienmedizin werden. Reichen danach 6 Monate Schwerpunktausbildung?
     **Antwort:** Ja. Für einen Beginn zwischen 1. Juni 2026 und 31. Mai 2027 genügen 6 Monate Schwerpunktausbildung nach 33 Monaten Grundausbildung (§§ 7 Abs 1, 257 Ärztegesetz 1998). Dazu kommen die Basisausbildung und die fachärztliche Prüfung. -/
 theorem frage_schwerpunkt_2026 :
-    Facharztausbildung.ausbildungAllgemeinmedizin ⟨2026, 7, 1⟩ true Facharztausbildung.grundMinimum 6 true = .ja := by
+    Facharztausbildung.ausbildungAllgemeinmedizin ⟨2026, 7, 1⟩ false true Facharztausbildung.grundMinimum 6 true = .ja := by
   decide
 
 /-- **Frage:** Sie haben in Österreich in Ihrem Sonderfach je 27 Monate Grund- und Schwerpunktausbildung gemacht. Ist die Ausbildung damit fertig?
     **Antwort:** Nein. Insgesamt sind nach der Basisausbildung mindestens 63 Monate vorgeschrieben, wenn die Verordnung nichts anderes bestimmt (§ 8 Abs 1 Ärztegesetz 1998). -/
 theorem frage_sonderfach_54_monate :
-    Facharztausbildung.ausbildungSonderfach false false true 27 27 none true = .nein := by
+    Facharztausbildung.ausbildungSonderfach false false false true 27 27 none true = .nein := by
   decide
 
 /-! ## Teilzeit, Anerkennung, Anrechnung -/

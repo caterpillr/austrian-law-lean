@@ -19,8 +19,25 @@ Zitate:
 
 ## Rechtsprechung
 
-Justiz, Norm „ÄrzteG 1998 §N“ (Rechtssätze, abgefragt am 1. Jänner 2027): §§ 1, 2, 3, 3a und 3b je 0 Treffer. VwGH und
-VfGH nicht abgefragt; Entscheidungstexte nicht im Volltext durchsucht.
+Abgefragt am 1. Jänner 2027 (Rechtssätze). Justiz: Die Norm heißt im RIS hier „ÄrzteG §N“; unter „ÄrzteG 1998 §N“ gibt es zu
+§§ 1 bis 3b keine Treffer. Zu § 2 gibt es 14 Rechtssätze (zehn gelesen), zu § 1 sieben.
+* **OGH RS0116754** (4 Ob 70/02a, 4 Ob 166/03w, `ECLI:AT:OGH0002:2002:RS0116754`): »Die Erstellung einer Diagnose ist eine
+  Ärzten vorbehaltene Tätigkeit. Bestrahlungen mit einer Mineralienlampe oder das Auflegen von Blütenessenzen ohne
+  vorangehende Diagnose für sich allein ist hingegen keine auf medizinisch-wissenschaftlichen Erkenntnissen begründete
+  Tätigkeit iSd §2 Abs2 Z3 ÄrzteG.«
+* **OGH RS0119587** (4 Ob 217/04x, 4 Ob 252/15k, `ECLI:AT:OGH0002:2004:RS0119587`): »Eine auf medizinisch-wissenschaftlichen
+  Erkenntnissen gegründete Tätigkeit wird ausgeübt, wenn die angewandte Methode ein gewisses Mindestmaß an Rationalität
+  aufweist und für ihre Durchführung das typischerweise durch das Medizinstudium vermittelte umfassende Wissen erforderlich
+  ist.«
+* **OGH RS0121497** (4 Ob 151/06v, 4 Ob 155/10p, `ECLI:AT:OGH0002:2006:RS0121497`) zur Irisdiagnose: Maßgebend ist »nicht der
+  Eindruck nach außen, sondern das objektiv zu bestimmende Wissenschaftlichkeitskriterium«.
+* **VwGH Ro 2017/11/0018** (`ECLI:AT:VWGH:2018:RO2017110018.J03`) zu einer „Energieübertragung“ durch Streichen mit den
+  Händen: kein Hinweis darauf, dass dafür das typischerweise durch ein Medizinstudium vermittelte Wissen erforderlich ist
+  »oder diese Methode ein Mindestmaß an Rationalität aufweist«.
+* **VwGH Ra 2018/11/0042** (`ECLI:AT:VWGH:2020:RA2018110042.L01`): Turnusärzte sind auch Ärzte in Ausbildung zum Facharzt,
+  »selbst wenn Letztere bereits eine selbständige Berufsausübungsberechtigung als Arzt für Allgemeinmedizin erworben haben«.
+* **VwGH Ra 2026/11/0012** (`ECLI:AT:VWGH:2026:RA2026110012.L08`): »Diese Aufzählung ist demonstrativ und nicht taxativ«;
+  ärztliche Tätigkeiten sind auch solche, die den aufgezählten vergleichbar sind.
 
 ## Spannungen
 
@@ -33,8 +50,10 @@ Keine.
 
 ## Annahmen
 
-* Lesart zu § 2 Abs 2: Die in Z 1 bis 8 genannten Tätigkeiten sind ärztliche Tätigkeiten, ohne dass ihre
-  wissenschaftliche Begründung im Einzelfall eigens zu prüfen ist.
+* Lesart zu § 2 Abs 2: Die in Z 1 bis 8 genannten Tätigkeiten sind ärztliche Tätigkeiten, solange nicht feststeht, dass
+  ihnen die wissenschaftliche Grundlage fehlt.
+* Das Ergebnis betrifft nur den Berufsvorbehalt. Wer als Nichtarzt Diagnosen erteilt, kann auch ohne wissenschaftliche
+  Methode gegen das UWG verstoßen (OGH RS0118088).
 * Ob eine nicht aufgezählte Tätigkeit wissenschaftlich begründet ist und ob jemand hinreichend ausgebildet ist, sind
   Wertungen. Die Erste Hilfe ist ein eigener Eingang, weil § 48 sie vom Arzt verlangt und für Laien andere Regeln
   gelten; für sie ist das Ergebnis offen.
@@ -113,16 +132,15 @@ inductive Beispiel where
   deriving DecidableEq, Repr
 
 /-- @key 10011138/p2/abs1, 10011138/p2/abs2
-    § 2 Abs 2: Gehört eine Tätigkeit zur Ausübung des ärztlichen Berufes? Genannte Beispiele (Z 1 bis 8) ja; sonst nur,
-    wenn sie auf medizinisch-wissenschaftlichen Erkenntnissen begründet ist und am oder für den Menschen erfolgt. Fehlt
-    der Bezug zum Menschen, ist die Definition nicht erfüllt; ist die Begründung nicht festgestellt, bleibt es offen. -/
+    § 2 Abs 2: Gehört eine Tätigkeit zur Ausübung des ärztlichen Berufes? Sie muss am oder für den Menschen erfolgen und auf
+    medizinisch-wissenschaftlichen Erkenntnissen begründet sein (`wissenschaftlich`: Mindestmaß an Rationalität und Wissen
+    aus dem Medizinstudium, OGH RS0119587). Bei den Beispielen der Z 1 bis 8 genügt es, dass die Grundlage nicht verneint
+    ist; steht fest, dass sie fehlt, liegt auch dort keine ärztliche Tätigkeit vor (OGH RS0116754, RS0121497). -/
 def aerztlicheTaetigkeit (beispiel : Option Beispiel) (wissenschaftlich : Wertung) (amOderFuerMenschen : Bool) : Wertung :=
   if !amOderFuerMenschen then .nein
   else match beispiel with
-    | some _ => .ja
-    | none => match wissenschaftlich with
-      | .ja => .ja
-      | _ => .offen
+    | some _ => if wissenschaftlich == .nein then .nein else .ja
+    | none => wissenschaftlich
 
 /-- @key 10011138/p3/abs1
     § 3 Abs 1: Die selbstständige Ausübung ist Ärztinnen und Ärzten für Allgemeinmedizin, Approbierten, Fachärzten,
@@ -173,14 +191,15 @@ structure OhneAufsicht where
 
 /-- @key 10011138/p3/abs3
     § 3 Abs 3: Darf die Turnusärztin so tätig werden? Nur an den genannten Orten und unter Anleitung und Aufsicht;
-    ohne Aufsicht nur mit allen Voraussetzungen des Satzes 2 oder, beim Notarzteinsatz, unter den Voraussetzungen des
-    § 40 Abs 5 (`notarztAusnahme`). Erste Hilfe im Notfall ist offen. -/
+    ohne Aufsicht nur mit allen Voraussetzungen des Satzes 2 (an einer Abteilung oder Organisationseinheit, also nicht
+    in einer Lehrpraxis) oder, beim Notarzteinsatz, unter den Voraussetzungen des § 40 Abs 5 (`notarztAusnahme`). Erste Hilfe im Notfall ist offen. -/
 def turnusTaetigkeit (ort : Ort) (unterAufsicht : Bool) (ohne : OhneAufsicht) (notarztAusnahme : Bool)
     (ersteHilfeImNotfall : Bool) : Wertung :=
   if ersteHilfeImNotfall then .offen
   else if ort == .andererOrt then .nein
   else if unterAufsicht then .ja
   else if notarztAusnahme && ort == .notarztEinheit then .ja
+  else if ort == .lehrpraxisOderAmbulatorium then .nein
   else if !ohne.keineDauerndeFacharztPflicht || !ohne.anAbteilungEinesSonderfachs || !ohne.nurEineEinheit then .nein
   else Wertung.und ohne.hinreichendAusgebildet (Wertung.und ohne.kenntnisseVorhanden ohne.voruebergehend)
 
@@ -224,7 +243,10 @@ example :
 example :
     aerztlicheTaetigkeit (some .behandlung) .offen true = .ja ∧
     aerztlicheTaetigkeit (some .behandlung) .ja false = .nein ∧
-    aerztlicheTaetigkeit none .ja true = .ja ∧ aerztlicheTaetigkeit none .nein true = .offen ∧
+    aerztlicheTaetigkeit none .ja true = .ja ∧ aerztlicheTaetigkeit none .nein true = .nein ∧
+    aerztlicheTaetigkeit none .offen true = .offen ∧ aerztlicheTaetigkeit (some .behandlung) .nein true = .nein ∧
+    aerztlicheTaetigkeit (some .untersuchung) .nein true = .nein ∧
+    aerztlicheTaetigkeit (some .behandlung) .ja true = .ja ∧
     selbstaendigeAusuebung .ja true = .ja ∧ selbstaendigeAusuebung .ja false = .nein ∧
     selbstaendigeAusuebung .offen true = .offen := by
   decide
@@ -234,6 +256,8 @@ example :
     turnusTaetigkeit .andererOrt true ohneAufsichtErfuellt true false = .nein ∧
     turnusTaetigkeit .andererOrt false ohneAufsichtErfuellt false true = .offen ∧
     turnusTaetigkeit .ausbildungsstaette false ohneAufsichtErfuellt false false = .ja ∧
+    turnusTaetigkeit .lehrpraxisOderAmbulatorium false ohneAufsichtErfuellt false false = .nein ∧
+    turnusTaetigkeit .lehrpraxisOderAmbulatorium true ohneAufsichtErfuellt false false = .ja ∧
     turnusTaetigkeit .ausbildungsstaette false { ohneAufsichtErfuellt with keineDauerndeFacharztPflicht := false } false false = .nein ∧
     turnusTaetigkeit .ausbildungsstaette false { ohneAufsichtErfuellt with anAbteilungEinesSonderfachs := false } false false = .nein ∧
     turnusTaetigkeit .ausbildungsstaette false { ohneAufsichtErfuellt with hinreichendAusgebildet := .nein } false false = .nein ∧

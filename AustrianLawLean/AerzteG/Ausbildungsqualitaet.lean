@@ -19,7 +19,9 @@ Zitate:
 
 ## Rechtsprechung
 
-Justiz (Rechtssätze, 1. Jänner 2027): zu §§ 11, 11a und 11b je 0 Treffer. VwGH und VfGH nicht abgefragt.
+Justiz (Rechtssätze, 1. Jänner 2027; auch unter „ÄrzteG §N“ gesucht, dort nur Treffer zu älteren Ärztegesetzen mit anderer
+Zählung): zu §§ 11, 11a und 11b je 0 Treffer. VwGH: zu §§ 11a und 11b 0 Treffer, zu § 11 einer
+(2008/11/0124) zu den Additivfächern der Fassung BGBl. I Nr. 140/2003, hier nicht verwertet. VfGH nicht abgefragt.
 
 ## Spannungen
 
@@ -75,11 +77,14 @@ def bestaetigungGeschuldet (verlangt allgemeinmedizin teilAbgeschlossen : Bool) 
   verlangt && (if allgemeinmedizin then teilAbgeschlossen else decide (grundMonate ≤ 2 * absolvierteMonate))
 
 /-- @key 10011138/p11/abs8/satz1, 10011138/p11/abs8/satz4
-    § 11 Abs 8: Kernausbildungszeit von 35 Wochenstunden, davon mindestens 25 zwischen 7 und 16 Uhr; Ausnahmen aus dem
-    KA-AZG lassen es offen. -/
-def kernzeitEingehalten (wochenstunden zwischen7und16 : Nat) (kaAzgAusnahme : Bool) : Wertung :=
-  if kaAzgAusnahme then .offen
-  else Wertung.ofBool (decide (wochenstunden = 35) && decide (25 ≤ zwischen7und16))
+    § 11 Abs 8: Kernausbildungszeit von 35 Wochenstunden, davon mindestens 25 zwischen 7 und 16 Uhr. Ausnahmen aus dem
+    KA-AZG und Teilzeit nach Abs 9 (`abweichung`) lassen es offen. Nacht-, Wochenend- und Feiertagsdienste (`zusatzdienste`)
+    sind bei den 25 Stunden „entsprechend zu berücksichtigen“; mit ihnen sind weniger als 25 Stunden offen. -/
+def kernzeitEingehalten (wochenstunden zwischen7und16 : Nat) (abweichung zusatzdienste : Bool) : Wertung :=
+  if abweichung then .offen
+  else if decide (wochenstunden ≠ 35) then .nein
+  else if 25 ≤ zwischen7und16 then .ja
+  else if zusatzdienste then .offen else .nein
 
 /-- @key 10011138/p11/abs9/satz1, 10011138/p11/abs9/satz2
     § 11 Abs 9: Teilzeit kann auf Wunsch der Turnusärztin vereinbart werden, mindestens zwölf Stunden pro Woche, unter
@@ -89,9 +94,10 @@ def teilzeitVereinbarungZulaessig (aufWunsch : Bool) (wochenstunden : Nat) (qual
 
 /-- @key 10011138/p11/abs9/satz4
     § 11 Abs 9 Satz 4: Die Dauer verlängert sich entsprechend: absolvierte Monate in Teilzeit erreichen die Mindestdauer,
-    wenn ihr Stundenanteil sie deckt (Lesart). -/
+    wenn ihr Stundenanteil sie deckt (Lesart). Mehr als die Vollzeitstunden verkürzen die Dauer nicht. -/
 def teilzeitDauerErreicht (absolvierteMonate wochenstunden vollzeitStunden mindestMonate : Nat) : Bool :=
-  decide (mindestMonate * vollzeitStunden ≤ absolvierteMonate * wochenstunden)
+  decide (0 < vollzeitStunden) &&
+    decide (mindestMonate * vollzeitStunden ≤ absolvierteMonate * min wochenstunden vollzeitStunden)
 
 /-- @key 10011138/p11a/abs1/satz1, 10011138/p11a/abs1/satz2
     § 11a Abs 1: Spezialisierung nach der Ausbildung zum Arzt für Allgemeinmedizin oder Facharzt, höchstens 36 Monate. -/
@@ -158,9 +164,11 @@ def spezialisierungRuecknahme (urspruenglich weggefallen nichtErfuellt veraender
 
 /-- @key 10011138/p11b/abs10
     § 11b Abs 10: Die Anerkennung einer Lehr- oder Lehrgruppenpraxis erlischt mit der Schließung oder mit Einstellung,
-    Untersagung oder Erlöschen der Berufsberechtigung des Inhabers oder Verantwortlichen. -/
-def spezialisierungErlischt (praxisGeschlossen berufsausuebungEingestellt untersagt berechtigungErloschen : Bool) : Bool :=
-  praxisGeschlossen || berufsausuebungEingestellt || untersagt || berechtigungErloschen
+    Untersagung oder Erlöschen der Berufsberechtigung des Inhabers oder Verantwortlichen, und zwar erst mit der Eintragung
+    dieses Datums in die Ärzteliste (`eingetragen`). -/
+def spezialisierungErlischt (praxisGeschlossen berufsausuebungEingestellt untersagt berechtigungErloschen : Bool)
+    (eingetragen : Bool) : Bool :=
+  (praxisGeschlossen || berufsausuebungEingestellt || untersagt || berechtigungErloschen) && eingetragen
 
 /-- @key 10011138/p11b/abs12
     § 11b Abs 12: Keine Spezialisierung in einer Abteilung unter eigener Leitung. -/
@@ -170,7 +178,9 @@ def spezialisierungInEigenerAbteilung (unterEigenerLeitung : Bool) : Wertung :=
 /-- Teilzeit unter zwölf Stunden ist nicht vereinbar; bei 20 von 40 Stunden dauert es doppelt so lang. -/
 theorem aerzteg_teilzeit_mindestens_zwoelf :
     teilzeitVereinbarungZulaessig true 11 .ja = .nein ∧ teilzeitVereinbarungZulaessig true 12 .ja = .ja ∧
-    teilzeitDauerErreicht 72 20 40 36 = true ∧ teilzeitDauerErreicht 71 20 40 36 = false := by
+    teilzeitDauerErreicht 72 20 40 36 = true ∧ teilzeitDauerErreicht 71 20 40 36 = false ∧
+    teilzeitDauerErreicht 35 60 40 36 = false ∧ teilzeitDauerErreicht 36 40 40 36 = true ∧
+    teilzeitDauerErreicht 36 40 0 36 = false := by
   decide
 
 /-- Eine Spezialisierung darf höchstens 36 Monate dauern. -/
@@ -181,9 +191,9 @@ theorem aerzteg_spezialisierung_hoechstens_36 :
 
 /-- Kernzeit: 35 Stunden, davon mindestens 25 zwischen 7 und 16 Uhr. -/
 theorem aerzteg_kernzeit_grenzen :
-    kernzeitEingehalten 35 25 false = .ja ∧ kernzeitEingehalten 35 24 false = .nein ∧
-    kernzeitEingehalten 36 25 false = .nein ∧ kernzeitEingehalten 34 25 false = .nein ∧
-    kernzeitEingehalten 35 20 true = .offen := by
+    kernzeitEingehalten 35 25 false false = .ja ∧ kernzeitEingehalten 35 24 false false = .nein ∧
+    kernzeitEingehalten 35 24 false true = .offen ∧ kernzeitEingehalten 36 25 false true = .nein ∧
+    kernzeitEingehalten 34 25 false false = .nein ∧ kernzeitEingehalten 35 20 true false = .offen := by
   decide
 
 /-- Beispiel: alle Voraussetzungen des § 11b Abs 1 erfüllt, zwei Stellen mit 70 Wochenstunden. -/
@@ -225,9 +235,9 @@ example :
     spezialisierungRuecknahme false false false false = false ∧ spezialisierungRuecknahme true false false false = true ∧
     spezialisierungRuecknahme false true false false = true ∧ spezialisierungRuecknahme false false true false = true ∧
     spezialisierungRuecknahme false false false true = true ∧
-    spezialisierungErlischt false false false false = false ∧ spezialisierungErlischt true false false false = true ∧
-    spezialisierungErlischt false true false false = true ∧ spezialisierungErlischt false false true false = true ∧
-    spezialisierungErlischt false false false true = true ∧
+    spezialisierungErlischt false false false false true = false ∧ spezialisierungErlischt true false false false true = true ∧
+    spezialisierungErlischt false true false false true = true ∧ spezialisierungErlischt false false true false true = true ∧
+    spezialisierungErlischt false false false true true = true ∧ spezialisierungErlischt true false false true false = false ∧
     spezialisierungInEigenerAbteilung true = .nein ∧ spezialisierungInEigenerAbteilung false = .offen := by
   decide
 
