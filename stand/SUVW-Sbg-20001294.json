@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "20001294",
+  "indizes": [
+    "12 Sozialwesen und Jugendschutz"
+  ],
   "normen": [
     {
       "kurz": "SUV-Wohnen Sbg",

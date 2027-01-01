@@ -1,0 +1,54 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000409",
+  "indizes": [
+    "51 Sozialleistungen, Pflegeheime, Integrationshilfe"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg. PHG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000409",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LVB40033035",
+      "hash": "sha256:43efd295528f3202e9192311490f0713843ad83526a2ac152234a066538f6b14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgPflegeheimG/Anzeige.lean"
+      ],
+      "notiz": "Abs 1, 3 und 4 (Fassung ab 1. 1. 2018); Abs 2 nur als Unterlagen"
+    },
+    {
+      "kurz": "Vbg. PHG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000409",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LVB40033036",
+      "hash": "sha256:da56768959e0654a7ab97a97e0e8fce0b7d3131c2821a44f2d5c52f6e760383b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgPflegeheimG/Anzeige.lean"
+      ],
+      "notiz": "Abs 1, 3 und 4 (Fassung ab 1. 1. 2018); Abs 2 nur als Unterlagen"
+    },
+    {
+      "kurz": "Vbg. PHG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000409",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LVB40043840",
+      "hash": "sha256:ecdb0bcde2e7978fffbf0053ef0b61a66562b8fcad472eff18e58f13ab8d6b93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgPflegeheimG/Anzeige.lean"
+      ],
+      "notiz": "Abs 2 (Frist sechs Monate; verstrichen); Abs 1, 3 bis 6 nicht modelliert"
+    }
+  ]
+}

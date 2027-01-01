@@ -2046,6 +2046,10 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "DienstleistungBerufe2": 2,  # AustrianLawLean/Fragen/DienstleistungBerufe2.lean
+    "UmwelthaftungAnlagen": 5,  # AustrianLawLean/Fragen/UmwelthaftungAnlagen.lean
+    "PatientenLaender": 2,  # AustrianLawLean/Fragen/PatientenLaender.lean
+    "VbgPflegeheimG": 2,  # AustrianLawLean/Fragen/VbgPflegeheimG.lean
     "AufnahmeUndLehrgaenge": 2,  # AustrianLawLean/Fragen/AufnahmeUndLehrgaenge.lean (§§ 54a–71e UG)
     "UniversitaetOrganeUndForschung": 2,  # AustrianLawLean/Fragen/UniversitaetOrganeUndForschung.lean (§§ 23, 25, 26, 35a, 35b, 40 UG)
     "UniversitaetPersonalUndStrafen": 2,  # AustrianLawLean/Fragen/UniversitaetPersonalUndStrafen.lean (§§ 46, 109, 110 UG)

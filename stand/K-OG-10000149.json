@@ -58,7 +58,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [
+        "AustrianLawLean/KtnOG/Leitungsfunktionen.lean",
         "AustrianLawLean/KtnOG/Objektivierung.lean"
+      ],
+      "historisch": [
+        "LKT12002205",
+        "LKT40015957"
       ]
     },
     {
@@ -101,6 +106,182 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/KtnOG/Objektivierung.lean"
+      ]
+    },
+    {
+      "kurz": "K-OG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000149",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40011316",
+      "hash": "sha256:8d3dd1e742943702cd9688aaab6cd02461b77ee8ef3fe66b79f07c9964b7a054",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnOG/Leitungsfunktionen.lean"
+      ]
+    },
+    {
+      "kurz": "K-OG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000149",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40011679",
+      "hash": "sha256:d83ed12a10aa0810bb8ef58670116bc091bcaa3f961b4988f1c6057be6b8b685",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnOG/Leitungsfunktionen.lean"
+      ],
+      "historisch": [
+        "LKT40011317"
+      ]
+    },
+    {
+      "kurz": "K-OG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000149",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40018543",
+      "hash": "sha256:b9b45bc7ed7b6a68aa06463ba522fb7a84821160240241051e5144e173665486",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnOG/Leitungsfunktionen.lean"
+      ],
+      "historisch": [
+        "LKT40012967"
+      ]
+    },
+    {
+      "kurz": "K-OG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000149",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40020666",
+      "hash": "sha256:277e6932ec6e3d7378befcb36c341a320f377f65732c67c9dfd9fa8292c4edec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnOG/Leitungsfunktionen.lean"
+      ],
+      "historisch": [
+        "LKT40012588"
+      ]
+    },
+    {
+      "kurz": "K-OG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000149",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40015959",
+      "hash": "sha256:6927d0a2016f48a9255743c1403b2b7193ce679ddea0331fbe0b29f4a3e16510",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnOG/Leitungsfunktionen.lean"
+      ],
+      "historisch": [
+        "LKT40012968"
+      ]
+    },
+    {
+      "kurz": "K-OG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000149",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40012598",
+      "hash": "sha256:ae96008ed72d8a45541fb48ce1dd5326884f5466826271e9eb4a864bb677919f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnOG/Leitungsfunktionen.lean"
+      ]
+    },
+    {
+      "kurz": "K-OG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000149",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LKT12002217",
+      "hash": "sha256:557b1216ccb07d5e331a6864434e464255c2a68dc194ba12009515e964bb1759",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnOG/Leitungsfunktionen.lean"
+      ]
+    },
+    {
+      "kurz": "K-OG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000149",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LKT40012969",
+      "hash": "sha256:92747013ebde1bb73827eb312e1de3f624dadda1f5f839d190553d6bcee5a5d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnOG/Leitungsfunktionen.lean"
+      ]
+    },
+    {
+      "kurz": "K-OG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000149",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LKT40020261",
+      "hash": "sha256:8f77992cc9e5f7e70f2a1e72651671a5dc4081d5ea9a7fd0426fbd515b6455da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnOG/Leitungsfunktionen.lean"
+      ],
+      "historisch": [
+        "LKT40011318"
+      ]
+    },
+    {
+      "kurz": "K-OG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000149",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LKT40020667",
+      "hash": "sha256:d6418d210b9b91343635d4286997bdfab033ab8b1498256398325dc1f31f9c70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KtnOG/Leitungsfunktionen.lean"
+      ],
+      "historisch": [
+        "LKT40020263"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "K-OG §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnOG/Leitungsfunktionen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "K-OG §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnOG/Leitungsfunktionen.lean"
       ]
     }
   ]

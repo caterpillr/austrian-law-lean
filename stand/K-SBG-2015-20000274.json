@@ -1,0 +1,156 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000274",
+  "indizes": [
+    "81 Regelung von Wirtschaftstätigkeiten"
+  ],
+  "normen": [
+    {
+      "kurz": "K-SBG 2015",
+      "gesetzesnummer": "20000274",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LKT40010426",
+      "ohne_normtext": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntSeveso/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "K-SBG 2015",
+      "gesetzesnummer": "20000274",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40016922",
+      "hash": "sha256:bd9b22ae3cbaa3c3f7cce57ba0a16774d148c6637eeda1741978be9b1091b115",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntSeveso/Pflichten.lean",
+        "AustrianLawLean/Fragen/UmwelthaftungAnlagen.lean"
+      ],
+      "historisch": [
+        "LKT40010410"
+      ]
+    },
+    {
+      "kurz": "K-SBG 2015",
+      "gesetzesnummer": "20000274",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40010411",
+      "hash": "sha256:83a26654a29221259768855ce753bddc6ce0d662f05fa09b4497ef3d11b4fffe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntSeveso/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "K-SBG 2015",
+      "gesetzesnummer": "20000274",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40010412",
+      "hash": "sha256:25503e9d923e657906670989b460fe9f8b02f6953a80dfedf2204f2f4da8ecad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntSeveso/Pflichten.lean",
+        "AustrianLawLean/Fragen/UmwelthaftungAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SBG 2015",
+      "gesetzesnummer": "20000274",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40016923",
+      "hash": "sha256:c170073347a7b3f410db679577ca70ad463016769e890cdb4bd95fc319e0a595",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntSeveso/Pflichten.lean"
+      ],
+      "historisch": [
+        "LKT40010413"
+      ]
+    },
+    {
+      "kurz": "K-SBG 2015",
+      "gesetzesnummer": "20000274",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40010414",
+      "hash": "sha256:0ad4a9b5bb2a22403ed63089b294f4852239f10f991f3a82f6a38bd5c6f28973",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntSeveso/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "K-SBG 2015",
+      "gesetzesnummer": "20000274",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40010416",
+      "hash": "sha256:dc9d548b83d461288246f49d9f48598085f2cba2c777ec5871e9dde6e6c9bcbd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntSeveso/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "K-SBG 2015",
+      "gesetzesnummer": "20000274",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40010418",
+      "hash": "sha256:9ca4a72f55e3f7a2851d7e7e009b8348ef88f6bb89a454ac22dbf97bc1f8a42a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntSeveso/Pflichten.lean",
+        "AustrianLawLean/Fragen/UmwelthaftungAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SBG 2015",
+      "gesetzesnummer": "20000274",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40010422",
+      "hash": "sha256:d71948434f097e518820c4ec92c78eb819a7009f5a83e6895333a8c3f3885776",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntSeveso/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "K-SBG 2015",
+      "gesetzesnummer": "20000274",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40010423",
+      "hash": "sha256:3de10fe8e89a77d58d852efddec228dbc67bf174ff87677ed48667950b8c17e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntSeveso/Pflichten.lean"
+      ]
+    }
+  ]
+}
