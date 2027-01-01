@@ -1,10 +1,11 @@
 import AustrianLawLean.EFZG.Krankenstand
+import AustrianLawLean.AVRAG.Kuendigungsschutz15
 
 /-!
 # Landarbeitsgesetz 2021: Entgeltfortzahlung bei Krankheit, Unfall und persönlicher Verhinderung (§§ 23 bis 26, 28 LAG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG), CC BY 4.0. § 23 (`NOR40232642`), § 24 (`NOR40232643`),
-§ 25 (`NOR40232644`), § 26 (`NOR40232645`), § 28 (`NOR40255854`). Alle fünf lauten in der Fassung vom 1. Jänner 2027 gleich; eine
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG, Gesetzesnummer `20011524`), CC BY 4.0. § 23 (`NOR40232642`), § 24 (`NOR40232643`),
+§ 25 (`NOR40232644`), § 26 (`NOR40232645`), § 27 (`NOR40232646`), § 28 (`NOR40255854`). Alle fünf lauten in der Fassung vom 1. Jänner 2027 gleich; eine
 kundgemachte künftige Fassung gibt es nicht. Das LAG ist kein Grundsatzgesetz, es gibt keine Landes-Ausführungsgesetze zu modellieren
 (Begründung im Dateikopf von `LAG.Arbeitszeit`).
 
@@ -84,10 +85,21 @@ modelliert).
 
 ## Nicht modelliert
 
-* Kur- und Rehabilitationsaufenthalte (§ 23 Abs 2 und 6, Nachweis nach § 25 Abs 3), mehrere Arbeitgeber (§ 23 Abs 5 Satz 4), die Anwendung auf
-  freie Dienstnehmerinnen und Dienstnehmer, Abweichungen durch Kollektivvertrag (§ 24 Abs 6, § 27, § 28 Abs 2), die Bewertung der Naturalbezüge, die
-  Mitteilungs- und Nachweispflichten im Einzelnen (§ 25 Abs 1 bis 3: nur die Säumnistage gehen ein), Verjährung und Anfechtung nach § 28 Abs 5 und 6,
-  Freistellung bei Einsätzen nach § 28 Abs 4.
+* `@nicht-modelliert 20011524/p24/abs1: Entgelt nach Zeiträumen darf nicht gemindert werden, ohne Rechengröße`
+* `@nicht-modelliert 20011524/p24/abs2: sonst das regelmäßige Entgelt (Eingabe)`
+* `@nicht-modelliert 20011524/p24/abs3: Begriff des regelmäßigen Entgelts, Eingabe`
+* `@nicht-modelliert 20011524/p24/abs6: Kollektivvertrag kann Begriff und Berechnung abweichend regeln (Inhalt des Kollektivvertrags)`
+* `@nicht-modelliert 20011524/p25/abs1: Mitteilung und Bestätigung; nur die Säumnistage gehen ein (Abs 4)`
+* `@nicht-modelliert 20011524/p25/abs2: Verständigung durch den Krankenversicherungsträger, ohne Rechtsfolge hier`
+* `@nicht-modelliert 20011524/p25/abs3: Bescheinigung vor dem Antritt eines Aufenthalts; Folge der Säumnis über Abs 4`
+* `@nicht-modelliert 20011524/p27: günstigere Regeln bleiben, Inhalt der Vereinbarungen`
+* `@nicht-modelliert 20011524/p28/abs2: abweichende Kollektivverträge (Inhalt)`
+* `@nicht-modelliert 20011524/p28/abs5/satz2: § 354 Abs 8 gilt sinngemäß (nicht Teil dieses Pakets)`
+* `@nicht-modelliert 20011524/p28/abs5/satz3: Pflicht zur Ausstellung; die Fristen stehen in Satz 4 und 5`
+* `@nicht-modelliert 20011524/p28/abs5/satz6: fehlende Begründung berührt die Wirksamkeit nicht, ohne Eingabe`
+* `@nicht-modelliert 20011524/p23/abs5/satz4: gleichzeitige Beschäftigung bei mehreren Arbeitgebern; die Eingaben führen nur ein Arbeitsverhältnis`
+* `@nicht-modelliert 20011524/p23/abs5/satz5: Anspruch gegen die anderen Arbeitgeber nach Abs 1, ebenso`
+* Mehrere Arbeitgeber, die Anwendung auf freie Dienstnehmerinnen und Dienstnehmer.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -99,11 +111,15 @@ namespace AustrianLawLean.LAG.Entgeltfortzahlung
 open EFZG.Krankenstand (Ursache Krankenstand Anspruch Beendigung Fortzahlung)
 
 /-- § 23 Abs 1 LAG: Wochen mit vollem Entgelt bei Krankheit oder Unglücksfall: sechs, nach einem Jahr acht, nach 15 Jahren zehn, nach 25 Jahren
-    zwölf. -/
+    zwölf.
+    @key 20011524/p23/abs1/satz1
+    @key 20011524/p23/abs1/satz2 -/
 def volleWochenKrankheit (dienstjahre : Nat) : Nat :=
   if 25 ≤ dienstjahre then 12 else if 15 ≤ dienstjahre then 10 else if 1 ≤ dienstjahre then 8 else 6
 
-/-- § 23 Abs 5 LAG: Wochen mit vollem Entgelt bei Arbeitsunfall oder Berufskrankheit: acht, nach 15 Jahren zehn. -/
+/-- § 23 Abs 5 LAG: Wochen mit vollem Entgelt bei Arbeitsunfall oder Berufskrankheit: acht, nach 15 Jahren zehn.
+    @key 20011524/p23/abs5/satz1
+    @key 20011524/p23/abs5/satz2 -/
 def volleWochenUnfall (dienstjahre : Nat) : Nat := if 15 ≤ dienstjahre then 10 else 8
 
 /-- Wochen mit vollem Entgelt je nach Ursache (§ 23 Abs 1 und 5). -/
@@ -113,7 +129,8 @@ def volleWochen (u : Ursache) (dienstjahre : Nat) : Nat :=
   | .arbeitsunfallOderBerufskrankheit => volleWochenUnfall dienstjahre
 
 /-- § 23 Abs 1 Satz 3 LAG: Wochen mit halbem Entgelt im Anschluss („durch je weitere vier Wochen“); nur für Krankheit angesetzt
-    (Annahme 3). -/
+    (Annahme 3).
+    @key 20011524/p23/abs1/satz3 -/
 def halbeWochen (u : Ursache) : Nat :=
   match u with
   | .krankheit => 4
@@ -121,13 +138,17 @@ def halbeWochen (u : Ursache) : Nat :=
 
 /-- § 23 Abs 3 LAG: Dienstzeiten bei derselben Arbeitgeberin bzw. demselben Arbeitgeber werden zusammengerechnet, wenn die Unterbrechung höchstens
     60 Tage dauerte und nicht durch Kündigung der Arbeitnehmerin bzw. des Arbeitnehmers, Austritt ohne wichtigen Grund oder von ihr bzw. ihm
-    verschuldete Entlassung eingetreten ist. -/
+    verschuldete Entlassung eingetreten ist.
+    @key 20011524/p23/abs3/satz1
+    @key 20011524/p23/abs3/satz2 -/
 def zusammenrechnung (unterbrechungTage : Nat) (vomArbeitnehmerVerursacht : Bool) : Bool :=
   decide (unterbrechungTage ≤ 60) && !vomArbeitnehmerVerursacht
 
 /-- § 23 Abs 1, 4 und 5, § 25 Abs 4 LAG: Anspruch in der `n`-ten Woche (ab 1) einer Arbeitsverhinderung. Zählt man die schon verbrauchten Wochen
     (`bereitsVerbraucht`) dazu, besteht voller Anspruch bis zur Dauer nach Abs 1 oder 5, dann halber für die weiteren vier Wochen, danach keiner.
-    Bei Vorsatz oder grober Fahrlässigkeit besteht keiner. -/
+    Bei Vorsatz oder grober Fahrlässigkeit besteht keiner.
+    @key 20011524/p23/abs4
+    @key 20011524/p23/abs5/satz3 -/
 def anspruchInWoche (k : Krankenstand) (n : Nat) : Anspruch :=
   if k.selbstverschuldet then .keiner
   else if k.bereitsVerbraucht + n ≤ volleWochen k.ursache k.dienstjahre then .voll
@@ -194,13 +215,15 @@ theorem anspruch_nimmt_nicht_zu (k : Krankenstand) (n m : Nat) (h : n ≤ m) :
 
 /-- § 24 Abs 4 LAG: Bemessungsgrundlage in Cent: Wurden die Naturalbezüge während der Verhinderung nicht gewährt oder nicht in Anspruch genommen,
     sind sie mit den Bewertungssätzen der Sozialversicherung in Geld abzulösen (`naturalCent` mit diesem Wert, gegeben); sonst zählt der
-    Barlohn. -/
+    Barlohn.
+    @key 20011524/p24/abs4 -/
 def bemessungCent (barCent naturalCent : Nat) (naturalWeitergewaehrt : Bool) : Nat :=
   if naturalWeitergewaehrt then barCent else barCent + naturalCent
 
 /-- § 24 Abs 5 LAG: Durchschnitt der letzten 13 voll gearbeiteten Wochen (Wochenentgelte in Cent, ausnahmsweise geleistete Arbeiten schon
     ausgeschieden), ganzzahlig abgerundet. Gibt es nicht genau 13 Wochen, sagt das Modell `none`: das Gesetz nennt für weniger voll gearbeitete
-    Wochen keine Regel (anders als § 9 Abs 3 ARG). -/
+    Wochen keine Regel (anders als § 9 Abs 3 ARG).
+    @key 20011524/p24/abs5 -/
 def leistungsentgeltDurchschnitt (wochenentgelte : List Nat) : Option Nat :=
   if wochenentgelte.length = 13 then some (wochenentgelte.foldl (· + ·) 0 / 13) else none
 
@@ -226,7 +249,9 @@ theorem halb_hoechstens_ein_cent_unter_haelfte (w : Nat) : 2 * entgeltFuerWoche 
   simp only [entgeltFuerWoche]; omega
 
 /-- § 25 Abs 4 LAG: Entgeltpflichtige Tage nach der Säumnis: Für die Dauer der Säumnis (Meldung, Bestätigung, Kontrolluntersuchung) entfällt der
-    Anspruch; es bleiben die übrigen Tage der Verhinderung. -/
+    Anspruch; es bleiben die übrigen Tage der Verhinderung.
+    @key 20011524/p25/abs4/satz1
+    @key 20011524/p25/abs4/satz2 -/
 def entgeltTageNachSaeumnis (verhinderungsTage saeumnisTage : Nat) : Nat := verhinderungsTage - saeumnisTage
 
 /-- Befund (§ 25 Abs 4): Die Säumnis verkürzt den Anspruch, nie mehr als um die Verhinderungstage, und ohne Säumnis bleibt er ganz. -/
@@ -236,7 +261,9 @@ theorem saeumnis_verkuerzt (t s : Nat) :
 
 /-- § 26 LAG: Was mit dem Anspruch bei Ende des Arbeitsverhältnisses geschieht. Er bleibt bestehen bei Kündigung während der Verhinderung,
     unberechtigter Entlassung, Verschulden der Arbeitgeberin bzw. des Arbeitgebers am Austritt und einvernehmlicher Beendigung während oder
-    im Hinblick auf die Verhinderung. Alles andere regelt § 26 nicht (eigener Ausgang, kein Schluss auf „erlischt“). -/
+    im Hinblick auf die Verhinderung. Alles andere regelt § 26 nicht (eigener Ausgang, kein Schluss auf „erlischt“).
+    @key 20011524/p26/t1/satz1
+    @key 20011524/p26/t1/satz2 -/
 def fortzahlungNachLAG : Beendigung → Fortzahlung
   | .kuendigungDurchArbeitgeber true => .bleibtBestehen
   | .entlassungOhneWichtigenGrund => .bleibtBestehen
@@ -284,14 +311,27 @@ inductive Einordnung where
   | nichtImKatalog
   deriving DecidableEq, Repr
 
-/-- § 28 Abs 3 LAG: Einordnung eines Grundes nach dem Katalog. -/
+/-- § 28 Abs 3 LAG: Einordnung eines Grundes nach dem Katalog.
+    @key 20011524/p28/abs3/satz1
+    @key 20011524/p28/abs3/z1
+    @key 20011524/p28/abs3/z2
+    @key 20011524/p28/abs3/z3
+    @key 20011524/p28/abs3/z4
+    @key 20011524/p28/abs3/z5
+    @key 20011524/p28/abs3/z6
+    @key 20011524/p28/abs3/z7
+    @key 20011524/p28/abs3/z8
+    @key 20011524/p28/abs3/z9
+    @key 20011524/p28/abs3/z10
+    @key 20011524/p28/abs3/z11 -/
 def katalog : Grund → Einordnung
   | .sonstiger => .nichtImKatalog
   | _ => .imKatalog
 
 /-- § 28 Abs 1 LAG: Tage mit Entgelt bei persönlicher Verhinderung: die tatsächlichen Verhinderungstage, höchstens die Arbeitstage einer Woche
     (`arbeitstageJeWoche`), und nur wenn die Verhinderung ein wichtiger, die Person betreffender Grund ohne Verschulden ist (`wichtigOhneVerschulden`,
-    unbestimmter Rechtsbegriff, Annahme 5). -/
+    unbestimmter Rechtsbegriff, Annahme 5).
+    @key 20011524/p28/abs1 -/
 def persoenlicheVerhinderungEntgeltTage (wichtigOhneVerschulden : Bool) (tatsaechlicheTage arbeitstageJeWoche : Nat) : Nat :=
   if wichtigOhneVerschulden then min tatsaechlicheTage arbeitstageJeWoche else 0
 
@@ -305,5 +345,87 @@ theorem persoenlich_grenze :
 theorem katalog_ist_nicht_abschliessend :
     katalog .eigeneHochzeit = Einordnung.imKatalog ∧ katalog .wahlrecht = Einordnung.imKatalog ∧
     katalog .sonstiger = Einordnung.nichtImKatalog := by decide
+
+/-! ## Ergänzungen: Aufenthalte (§ 23 Abs 2, 6, 7) und Einsätze, Kündigungsschutz, Verjährung (§ 28 Abs 4 bis 6) -/
+
+/-- Wie ein bewilligter oder angeordneter Kur-, Erholungs-, Heil- oder Rehabilitationsaufenthalt zählt. -/
+inductive Aufenthalt where
+  /-- Verhinderung wie nach § 23 Abs 1 (Krankheit). -/
+  | wieKrankheit
+  /-- Verhinderung wie nach § 23 Abs 5 (Arbeitsunfall, Berufskrankheit). -/
+  | wieArbeitsunfall
+  /-- Nicht von einer der genannten Stellen bewilligt oder angeordnet: § 23 Abs 2 und 6 sagen nichts. -/
+  | nichtErfasst
+  deriving DecidableEq, Repr
+
+/-- § 23 Abs 2 und 6 LAG: Ein von einem Träger der Sozialversicherung, dem Bundesministerium (§ 12 Abs 4 OFG), dem Sozialministeriumservice oder einer Landesregierung bewilligter oder angeordneter Aufenthalt ist der Arbeitsverhinderung gleichzuhalten.
+    @key 20011524/p23/abs2
+    @key 20011524/p23/abs6 -/
+def aufenthalt (bewilligtOderAngeordnet wegenArbeitsunfallOderBerufskrankheit : Bool) : Aufenthalt :=
+  if !bewilligtOderAngeordnet then .nichtErfasst
+  else if wegenArbeitsunfallOderBerufskrankheit then .wieArbeitsunfall else .wieKrankheit
+
+/-- § 23 Abs 7 LAG: Gilt eine Leistung als auf Rechnung der Einrichtung erbracht? Auch bei einem Kostenzuschuss mindestens in halber Höhe der Höchstbeitragsgrundlage nach § 45 Abs 1 ASVG je Aufenthaltstag (Tageswert als Eingabe).
+    @key 20011524/p23/abs7 -/
+def zuschussGenuegt (zuschussJeTagCent hoechstbeitragsgrundlageJeTagCent : Nat) : Bool := decide (hoechstbeitragsgrundlageJeTagCent ≤ 2 * zuschussJeTagCent)
+
+/-- Einsatzart nach § 28 Abs 4. -/
+inductive Einsatz where
+  /-- Freiwilliges Mitglied einer Katastrophenhilfsorganisation, eines Rettungsdienstes oder der freiwilligen Feuerwehr. -/
+  | katastrophenhilfe (grossschadensereignis : Bool)
+  | bergrettung
+  | anderer
+  deriving DecidableEq, Repr
+
+/-- § 28 Abs 4 LAG: Anspruch auf Entgelt beim Einsatz (neben Abs 1): Katastrophenhilfe, Rettungsdienst oder Feuerwehr bei einem Großschadensereignis nach § 3 Z 3 lit b Katastrophenfondsgesetz, oder Bergrettung, wenn Ausmaß und Lage der Dienstfreistellung vereinbart sind. `nein`: nicht nach Abs 4.
+    @key 20011524/p28/abs4 -/
+def einsatzAnspruch (e : Einsatz) (ausmassUndLageVereinbart : Bool) : Bool :=
+  ausmassUndLageVereinbart && (match e with
+    | .katastrophenhilfe g => g
+    | .bergrettung => true
+    | .anderer => false)
+
+/-- § 28 Abs 5 Satz 1 LAG: Anfechtbar ist eine Kündigung wegen der beabsichtigten oder in Anspruch genommenen Verhinderung nach Abs 3 Z 1 oder 2 (Pflege, Betreuung). `nein` heißt: nicht nach § 28 Abs 5; eine Anfechtung nach § 354 bleibt möglich. Vor dem 1. November 2023 (BGBl. I Nr. 115/2023, § 430) `offen`.
+    @key 20011524/p28/abs5/satz1 -/
+def kuendigungAnfechtbar (tag : Grundlagen.Datum) (abs3Z1oderZ2 : Bool) (wegenDerVerhinderung : Grundlagen.Wertung.Wertung) : Grundlagen.Wertung.Wertung :=
+  if Grundlagen.Datum.lt tag ⟨2023, 11, 1⟩ then .offen else .und (.ofBool abs3Z1oderZ2) wegenDerVerhinderung
+
+/-- § 28 Abs 5 Satz 4: Begründung binnen fünf Kalendertagen ab Zugang der Kündigung verlangen (wie § 15 AVRAG).
+    @key 20011524/p28/abs5/satz4 -/
+def begruendungVerlangenRechtzeitig (zugang verlangt : Grundlagen.Datum) : Grundlagen.Wertung.Wertung :=
+  AVRAG.Kuendigungsschutz15.begruendungVerlangenRechtzeitig zugang verlangt
+
+/-- § 28 Abs 5 Satz 5: Die Arbeitgeberseite hat die Begründung binnen fünf Kalendertagen ab Zugang des Verlangens auszustellen.
+    @key 20011524/p28/abs5/satz5 -/
+def begruendungAusstellungRechtzeitig (zugangVerlangen ausgestellt : Grundlagen.Datum) : Grundlagen.Wertung.Wertung :=
+  AVRAG.Kuendigungsschutz15.begruendungAusstellungRechtzeitig zugangVerlangen ausgestellt
+
+/-- § 28 Abs 6 LAG: Laufende Verjährungs- und Verfallsfristen für Ansprüche, die zu Beginn der Verhinderung (Abs 3 Z 1 und 2) schon erworben waren, laufen nicht vor Ablauf von zwei Wochen nach deren Ende ab. Ergebnis: letzter Tag
+    (`fristEndeRechnerisch` oder das Ende der Verhinderung plus 14 Tage). Eine bei Beginn schon abgelaufene Frist lebt nicht wieder auf. `none`: Verhinderung begann vor dem 1. November 2023 (§ 430 Abs 9).
+    @key 20011524/p28/abs6 -/
+def fristLetzterTag (verhinderungBeginn verhinderungEnde fristEndeRechnerisch : Grundlagen.Datum) : Option Grundlagen.Datum :=
+  if Grundlagen.Datum.lt verhinderungBeginn ⟨2023, 11, 1⟩ then none
+  else if Grundlagen.Datum.lt fristEndeRechnerisch verhinderungBeginn then some fristEndeRechnerisch
+  else
+    let spaeter := verhinderungEnde.plusTage 14
+    some (if Grundlagen.Datum.le spaeter fristEndeRechnerisch then fristEndeRechnerisch else spaeter)
+
+/-- Befund (§ 23 Abs 2, 6, 7): Bewilligte Aufenthalte zählen wie Krankheit oder Arbeitsunfall; ein halber Höchstbeitrag als Zuschuss genügt. -/
+theorem lag_aufenthalte :
+    aufenthalt true false = .wieKrankheit ∧ aufenthalt true true = .wieArbeitsunfall ∧ aufenthalt false true = .nichtErfasst ∧
+    zuschussGenuegt 100 200 = true ∧ zuschussGenuegt 99 200 = false := by decide
+
+/-- Befund (§ 28 Abs 4 bis 6): Einsatz nur mit Vereinbarung und bei Katastrophenhilfe nur mit Großschadensereignis; Anfechtung ab dem 1. November 2023; Fristende frühestens zwei Wochen nach der Verhinderung. -/
+theorem lag_einsatz_kuendigung_verjaehrung :
+    einsatzAnspruch (.katastrophenhilfe true) true = true ∧ einsatzAnspruch (.katastrophenhilfe false) true = false ∧
+    einsatzAnspruch .bergrettung true = true ∧ einsatzAnspruch .bergrettung false = false ∧ einsatzAnspruch .anderer true = false ∧
+    kuendigungAnfechtbar ⟨2027, 1, 1⟩ true .ja = .ja ∧ kuendigungAnfechtbar ⟨2027, 1, 1⟩ false .ja = .nein ∧
+    kuendigungAnfechtbar ⟨2027, 1, 1⟩ true .nein = .nein ∧ kuendigungAnfechtbar ⟨2023, 10, 31⟩ true .ja = .offen ∧
+    kuendigungAnfechtbar ⟨2023, 11, 1⟩ true .ja = .ja ∧
+    begruendungVerlangenRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 5⟩ = .ja ∧ begruendungVerlangenRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = .nein ∧
+    begruendungAusstellungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 5⟩ = .ja ∧ begruendungAusstellungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = .nein ∧
+    fristLetzterTag ⟨2027, 2, 22⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ = some ⟨2027, 3, 15⟩ ∧ fristLetzterTag ⟨2027, 2, 22⟩ ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = some ⟨2027, 4, 1⟩ ∧
+    fristLetzterTag ⟨2027, 2, 22⟩ ⟨2027, 3, 1⟩ ⟨2027, 2, 21⟩ = some ⟨2027, 2, 21⟩ ∧ fristLetzterTag ⟨2027, 2, 22⟩ ⟨2027, 3, 1⟩ ⟨2027, 2, 22⟩ = some ⟨2027, 3, 15⟩ ∧
+    fristLetzterTag ⟨2023, 10, 31⟩ ⟨2023, 11, 3⟩ ⟨2023, 11, 5⟩ = none ∧ fristLetzterTag ⟨2023, 11, 1⟩ ⟨2023, 11, 1⟩ ⟨2023, 11, 2⟩ = some ⟨2023, 11, 15⟩ := by decide +kernel
 
 end AustrianLawLean.LAG.Entgeltfortzahlung

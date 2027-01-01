@@ -488,6 +488,448 @@
         "AustrianLawLean/LAG/Abfertigung.lean"
       ],
       "notiz": "nur Abs 1 zitiert (Abschnitt 9 gilt nicht für Arbeitsverhältnisse nach § 111); Issue #174"
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40232620",
+      "hash": "sha256:026660c3e0416084aed73b2cb0491509a2fb61e71fff8302973a606d788a63b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40232621",
+      "hash": "sha256:67796d37139417a1a2745ba1f9bcce9ad60b9a9c30d8a0b99ec7b93ef9289cbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40272252",
+      "hash": "sha256:d52f10dc7824b8ceca4fefa977f7a807e4e9130684d27f78f8c99854c888d97b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40232623",
+      "hash": "sha256:6efbcd2ae42103e18e56c86da4a1290f79ece6521dd675a63822c6dc4bc144f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40260842",
+      "hash": "sha256:a8c0936943a6f51f5e42af10e19b54021d701e21aa6ab9fa6ff2e077f1779fc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40260843",
+      "hash": "sha256:16775de9801cce7c297dca08c1540c101859c6eee466503079a04f03c2255278",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "NOR40264616",
+      "hash": "sha256:e11825497de57af39b76c9c3573a35cefb20f2c41487575391c0b1b1856be837",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40232626",
+      "hash": "sha256:62113ee6e16c773760b60ac0f19a058aa9051f25a9e7a40d7b323f6b752c18a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40232627",
+      "hash": "sha256:c775217d7717808ea90a3f257d3da63b98e9aad232fa06e9535ca5f000249a50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40232628",
+      "hash": "sha256:4f651ecf05ff252027e9a9161af21e8713ff2bf1da6a278ccf4fd4c119a03b50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40232629",
+      "hash": "sha256:47f37cd87bbe0db2536e5d80f5b0822d3739e2ab98d7992e207a59489bb6221b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40232630",
+      "hash": "sha256:5bb0254309f6e8db51a4d52489c7000f242c4e6aa0fbbf38b2e83bfe78b1e9d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40260844",
+      "hash": "sha256:b9f82bf9f41001a0299ded49684cd8c13da79e02a24005723adc9405d5085fd6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40264617",
+      "hash": "sha256:58d492720f7f265c05110f39bdef4d833582c6f46f56c51ec20ddf2d1e03f02a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40232633",
+      "hash": "sha256:e9057047c4944ac70fbc0a243addffde47c148c588534daa3317b25b29777b2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40232634",
+      "hash": "sha256:bd9815eda49c7f5cc9a2f1cd432a3aee844149960e94bf1baf8352d80ed27690",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40232635",
+      "hash": "sha256:571ec240b58614b38ea1f8b81a825cd69332a0aada583e36f2013e2c0aa29dc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40232636",
+      "hash": "sha256:83ec8466121271115978d09162758c4695e5eff2d1bb1523b027e67d7cb0dd88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40232637",
+      "hash": "sha256:da6004054847b47d35608b5904a1f802b724a3fe928ccf936bf7fd613c025fe3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40232638",
+      "hash": "sha256:e8cbde98beb2b6c41c1f2b48f97476f029a3b7e0e0969f5c9ae09905a6d283e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40232641",
+      "hash": "sha256:6a70b856a05bbb1011737d8eebbf1f8656ce3701a8a999e628b8719644f17736",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40232648",
+      "hash": "sha256:54816124096cb4af715ed6827a4f1794c70a0358e2539029df2405ba52e68202",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Teilzeit.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40259175",
+      "hash": "sha256:2a4204254fb0900a768d7cd6c7430f645cca80676e602c2e166ecb0281a0e63b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Teilzeit.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40232650",
+      "hash": "sha256:cea028759fefa69c773cf4dbd06ec0592dd97b6d264a8d1bcdbdc503439a908c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Teilzeit.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40232651",
+      "hash": "sha256:2d58337f4bfca85cb456694239c01a2e5f67a50732267b1c948e33972fb661b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Teilzeit.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40232652",
+      "hash": "sha256:9c74c0f14653a76df88b0f5c9f58c9c63e06604b8816f378cbe3f587365e72f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Teilzeit.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "104",
+      "dokumentnummer": "NOR40232723",
+      "hash": "sha256:add0a72a57ab2de2d7e6118fdecb555fb27bf64698f2365e3b710e562cda3a61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Schutz.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "111a",
+      "dokumentnummer": "NOR40270681",
+      "hash": "sha256:791e7c4a34e89e9c8034207aedb8f3b74a8caa56d36ab5a1cbcd0c5ea97bf43d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Schutz.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "NOR40232731",
+      "hash": "sha256:42bdc32195a386d7bf357a8597ef3dbcad19510e1813ba5979ecdc3325713751",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Schutz.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "113",
+      "dokumentnummer": "NOR40273798",
+      "hash": "sha256:e8c639a8927616f380b6fb1731c1aa8b387ebd1133b518f015ce838f89e3f7d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Schutz.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "114",
+      "dokumentnummer": "NOR40232733",
+      "hash": "sha256:8624f27cbda19aa096f7e7a24ef75415513cbf21a0e0feedc4f464d0da86f2b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Schutz.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "NOR40245763",
+      "hash": "sha256:a7ca50a4e33a17273a7a91b9696e95a2c8f657078f7cfe37b4012087207d6231",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Schutz.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "116",
+      "dokumentnummer": "NOR40232735",
+      "hash": "sha256:ce9d28faf590e015a731b1070d953a3a1b1304c35ac961329ce2794323d542ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Schutz.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40232646",
+      "hash": "sha256:335f48d2ac3e0aa6b24521cfc950343cf16d3008e5867bd3d71e7737efb39224",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/LAG/Entgeltfortzahlung.lean"
+      ]
     }
   ],
   "judikatur": [
