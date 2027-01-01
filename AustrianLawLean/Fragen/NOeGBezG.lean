@@ -1,52 +1,66 @@
-import AustrianLawLean.NOeGBezG.Pension
+import AustrianLawLean.NOeGBezG.Option
 
 /-!
-# Fragen: Bezüge der Bürgermeister in niederösterreichischen Gemeinden (Altfälle nach dem NÖ Gemeinde-Bezügegesetz)
+# Fragen: Bezüge und Pension niederösterreichischer Bürgermeister aus der Zeit vor 1998
 
-Beispielfragen an die Module `NOeGBezG.Amtsbezug` und `NOeGBezG.Pension` (NÖ Gemeinde-Bezügegesetz, Gesetzesnummer 20000131).
-Das Gesetz gilt nur für Bürgermeister, die vor dem 1. Juli 1998 im Amt waren (§ 22, § 25 Abs 1); für spätere Zeiträume und
-für später erstmals betraute Bürgermeister gilt das NÖ Landes- und Gemeindebezügegesetz 1997. Beträge in Cent, Zeiten in
-Monaten, Alter in Lebensmonaten.
+Beispielfragen an die Module `NOeGBezG.Amtsbezug`, `NOeGBezG.Pension` und `NOeGBezG.Option` (NÖ Gemeinde-Bezügegesetz,
+Gesetzesnummer 20000131). Beträge in Cent, Zeiten in Monaten, Alter in Lebensmonaten.
 Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.NOeGBezG
 
-open AustrianLawLean.NOeGBezG.Amtsbezug AustrianLawLean.NOeGBezG.Pension Grundlagen.Wertung
+open AustrianLawLean.NOeGBezG.Amtsbezug AustrianLawLean.NOeGBezG.Pension AustrianLawLean.NOeGBezG.Option
+  AustrianLawLean.Grundlagen Grundlagen.Wertung
 
-/-- **Frage:** Sie waren vor dem 1. Juli 1998 Bürgermeister einer Gemeinde in Niederösterreich mit 1.200 Einwohnern. Durfte der
-    Gemeinderat Ihren Amtsbezug mit 40 v.H. des Bezugsgehaltes festsetzen, oder mit 55 v.H.?
-    **Antwort:** Ja für 40 v.H., nein für 55 v.H. In Gemeinden bis 2.500 Einwohner reicht die Spanne von 35 bis 50 v.H.
-    (§ 4 Abs 2 NÖ Gemeinde-Bezügegesetz). Innerhalb dieser Spanne entscheidet der Gemeinderat nach seinem Ermessen (§ 4 Abs 3). -/
+/-- **Frage:** Ihre Gemeinde in Niederösterreich hat 1.200 Einwohner. Darf der Gemeinderat den Amtsbezug des Bürgermeisters mit
+    40 Prozent des dafür maßgeblichen Beamtengehalts festsetzen, oder mit 55 Prozent?
+    **Antwort:** Ja für 40 Prozent, nein für 55 Prozent, wenn das NÖ Gemeinde-Bezügegesetz gilt. Bei 1.001 bis 2.500 Einwohnern
+    reicht die Spanne von 35 bis 50 Prozent (§ 4 Abs 2 NÖ Gemeinde-Bezügegesetz). -/
 theorem frage_noe_gbezg_festsetzung :
     festsetzbar 1200 40 = .ja ∧ festsetzbar 1200 55 = .nein := by
   decide
 
-/-- **Frage:** Sie waren in Niederösterreich bis zum 30. Juni 1998 zehn Jahre Bürgermeister und scheiden mit 62 Jahren aus dem
-    Amt. Haben Sie Anspruch auf eine Bürgermeisterpension nach diesem Gesetz?
-    **Antwort:** Ja. Zehn Amtsjahre bis 30. Juni 1998 sind nach § 22 Abs 1 erfüllt, und mit 62 Jahren ist das 738. Lebensmonat
-    überschritten. Die Pension beginnt mit dem Monatsersten nach dem Ausscheiden (§ 12 Abs 1 Z 1). Waren es bis 1998 nur neun Jahre
-    und fünf Monate, gibt es keinen Anspruch nach diesem Gesetz. Wer erst nach dem 30. Juni 1998 Bürgermeister wurde, für den gilt
-    das NÖ Landes- und Gemeindebezügegesetz 1997 (§ 25 Abs 1 Z 2). -/
+/-- **Frage:** Sie waren bis zum 30. Juni 1998 zehn Jahre Bürgermeister einer Gemeinde in Niederösterreich und sind im Jänner
+    2008 mit 61 Jahren und 6 Monaten aus dem Amt geschieden. Steht Ihnen die Bürgermeisterpension nach dem alten Gesetz zu?
+    **Antwort:** Ja, sie beginnt mit dem folgenden Monatsersten (§§ 12 Abs 1, 22 Abs 1 NÖ Gemeinde-Bezügegesetz). -/
 theorem frage_noe_gbezg_pension :
-    beginn 120 120 744 = .monatNachAusscheiden ∧ beginn 113 113 744 = .keinAnspruch := by
+    stellung false true 120 none = some .altfall ∧
+      beginn .altfall 120 236 ⟨2008, 1, 31⟩ 738 = some (.besteht .monatNachAusscheiden) := by
   decide
 
-/-- **Frage:** Ihr Amtsbezug als Bürgermeister in Niederösterreich betrug vor dem 1. Juli 1998 3.000,00 Euro im Monat. Wie hoch
-    war die Sonderzahlung für ein Kalendervierteljahr, und wie ist es bei 3.000,01 Euro?
-    **Antwort:** Bei 3.000,00 Euro sind es 1.500,00 Euro (50 v.H., § 4 Abs 1). Bei 3.000,01 Euro geht der Betrag nicht ohne Rest
-    in Cent auf, und das Gesetz regelt keine Rundung. Die Höhe ist deshalb offen. -/
-theorem frage_noe_gbezg_sonderzahlung :
-    sonderzahlungQuartal 300000 = .cent 150000 ∧ sonderzahlungQuartal 300001 = .rundungOffen := by
+/-- **Frage:** Sie waren am 30. Juni 1998 erst fünf Jahre Bürgermeister in Niederösterreich und haben bis Ende 1998 schriftlich
+    erklärt, dass für Sie weiter das alte Gesetz gelten soll. Bleiben Sie darin, und kommt es auf die Jahre nach 1998 bei der
+    Höhe der Pension an?
+    **Antwort:** Ja, Sie bleiben darin und brauchen insgesamt zehn Amtsjahre. Für die Höhe zählen nur die Monate bis Juni 1998:
+    Aus 60 Monaten ergeben sich 24,96 Prozent des letzten Amtsbezugs (§§ 23, 24 NÖ Gemeinde-Bezügegesetz). -/
+theorem frage_noe_gbezg_option :
+    stellung false true 60 (some ⟨1998, 12, 1⟩) = some .optiert ∧
+      beginn .optiert 60 113 ⟨2008, 1, 31⟩ 738 = some .keiner ∧ optionsPromille 60 = 24960 := by
   decide
 
-/-- **Frage:** Sie sind in Niederösterreich vor dem 1. Juli 1998 nach sieben Jahren im Amt ausgeschieden und haben keinen
-    Pensionsanspruch. Wie hoch ist die Abfindung?
-    **Antwort:** Ja, das Sechsfache Ihres monatlichen Amtsbezuges (§ 11 Abs 1, 7 Jahre). Der aliquote Anteil der Sonderzahlungen,
-    der dazukommt, ist im Modell nicht gerechnet; seine Berechnung ist offen. Bei weniger als fünf Jahren gibt es keine Abfindung,
-    sondern eine Rückerstattung der Beiträge (§ 11 Abs 2). -/
+/-- **Frage:** Sie waren am 30. Juni 1998 weniger als zehn Jahre Bürgermeister in Niederösterreich und haben nichts erklärt.
+    Gilt für Sie noch das alte NÖ Gemeinde-Bezügegesetz?
+    **Antwort:** Nein. An seine Stelle tritt das NÖ Landes- und Gemeindebezügegesetz 1997, ebenso für alle, die erst nach dem
+    30. Juni 1998 erstmals Bürgermeister wurden (§ 25 Abs 1 NÖ Gemeinde-Bezügegesetz). -/
+theorem frage_noe_gbezg_neues_recht :
+    stellung false true 60 none = some .gesetz1997 ∧ stellung true false 0 none = some .gesetz1997 := by
+  decide
+
+/-- **Frage:** Sie sind nach fünf Amtsjahren als Bürgermeister in Niederösterreich vor dem 1. Juli 1998 und nach dem 30. Juni
+    1974 ausgeschieden und hatten keinen Pensionsanspruch. Steht Ihnen eine Abfindung zu?
+    **Antwort:** Ja, das Vierfache des monatlichen Amtsbezugs, dazu ein Anteil der Sonderzahlungen; ein Rest ab sechs Monaten
+    zählt als ganzes Jahr (§§ 11 Abs 1, 19 NÖ Gemeinde-Bezügegesetz). -/
 theorem frage_noe_gbezg_abfindung :
-    abfindungsFaktor 84 = some 6 ∧ abfindungsFaktor 48 = none := by
+    abfindung ⟨1997, 3, 31⟩ 60 = some 4 ∧ abfindung ⟨1997, 3, 31⟩ 54 = some 4 ∧ abfindung ⟨1997, 3, 31⟩ 53 = none := by
+  decide
+
+/-- **Frage:** Ein Bürgermeister aus Niederösterreich mit Pensionsanspruch ist im Jahr 1990 gestorben. Bekommt die Witwe oder
+    der Witwer eine Hinterbliebenenpension nach dem NÖ Gemeinde-Bezügegesetz?
+    **Antwort:** Nein. Wer vor dem 9. März 1991 gestorben ist, hinterlässt keine Hinterbliebenenpension (§ 20 Abs 5 NÖ
+    Gemeinde-Bezügegesetz). -/
+theorem frage_noe_gbezg_hinterbliebene :
+    hinterbliebeneNachTod ⟨1990, 5, 1⟩ .altfall true = .nein := by
   decide
 
 end AustrianLawLean.Fragen.NOeGBezG

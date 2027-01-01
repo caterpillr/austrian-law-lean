@@ -11,11 +11,13 @@ Fassung (Dokumentnummern): § 4 `LNO40002057` und § 10 `LNO40002064`, nach dem 
 
 ## Geltungsbereich
 
-Dieses Gesetz gilt nach § 22 Abs 3 Z 1 und § 25 Abs 1 nur für Bürgermeister, die schon vor dem 1. Juli 1998 im Amt waren
-(Altfälle, § 22) und deren Optionsfall nicht auf das NÖ Landes- und Gemeindebezügegesetz 1997 übergeht, und nur für
-Zeiträume bis 30. Juni 1998. Für Zeiträume danach und für Bürgermeister, die erstmals nach dem 30. Juni 1998 betraut werden,
-gilt das NÖ Landes- und Gemeindebezügegesetz 1997 (§ 25 Abs 1 Z 2; Dokumentnummern nicht in diesem Modul). Die Funktionen
-hier prüfen diese Zugehörigkeit nicht; sie rechnen den Text des Gesetzes für den Zeitraum, den der Aufrufer angibt.
+Das Gesetz gilt nach § 1 für die Mitglieder der Gemeinderäte und die Ortsvorsteher. Für Bürgermeister regelt Abschnitt VI
+(§§ 21 bis 25) die Zeit nach dem 30. Juni 1998: Wer erstmals danach betraut wird oder die Option nach § 23 nicht erklärt,
+fällt unter das NÖ Landes- und Gemeindebezügegesetz 1997 (§ 25 Abs 1). Für Bürgermeister mit zehn Amtsjahren und für
+Optierende bleiben Pensionsbeitrag und Pension auch danach an den Bezügen zu messen, auf die sie „nach diesem Gesetz“ Anspruch
+hätten (§ 22 Abs 4, § 24 Abs 1). § 4 ist für diese Altfälle daher nicht bloß historisch. Ob die Regeln für die anderen
+Mandatare (§§ 5 bis 8a) nach 1998 noch gelten, ergibt sich aus diesem Gesetzestext nicht und ist hier nicht festgestellt.
+Die Funktionen prüfen die Zugehörigkeit zu einem dieser Kreise nicht (siehe `Option`).
 
 Wörtlich (§ 4 Abs 1): „Dem Bürgermeister gebührt ein monatlicher Amtsbezug sowie für jedes Kalendervierteljahr eine Sonderzahlung
 in der Höhe von 50 v.H. des Amtsbezuges, der ihm für den Monat der Auszahlung zusteht.“
@@ -41,13 +43,15 @@ ein Monat verhindert ist.“
 
 ## Geltungsbeginn
 
-Die Fassung gilt nach dem RIS-Index seit 1. Jänner 2015. Der Gesamttext endet mit § 29; ein eigener Satz zum Inkrafttreten
-steht darin nicht. Frühere Fassungen sind nicht modelliert. Für Festsetzungen vor 2015 gibt `festsetzbarStichtag` `none` aus.
+Nicht festgestellt. Das RIS nennt den 1. Jänner 2015 als Inkrafttretensdatum, doch das ist bei vor diesem Tag geänderten
+Vorschriften nur der Erfassungsstichtag. Ein eigener Satz zum Inkrafttreten steht im Gesamttext nicht. Frühere Fassungen
+sind nicht modelliert; die Funktionen rechnen den Text, den der Gesamttext zum 1. Jänner 2027 enthält.
 
 ## Befunde
 
 * Festsetzung: Ein Gemeinderat, der den Amtsbezug innerhalb der Stufe nach § 4 Abs 2 festsetzt, bleibt im Rahmen
-  (`festsetzbar`). Eine Höhe über 125 v.H. ist in keiner Stufe zulässig (`festsetzbar_ueber_125`).
+  (`festsetzbar`, ausgewiesen: der Satz entfaltet die Definition). Eine Höhe über 125 v.H. ist in keiner Stufe zulässig
+  (`festsetzbar_ueber_125`).
 * Sonderzahlung: Ohne Rundung ist sie nur bei einem Amtsbezug mit gerader Centzahl bestimmt (`sonderzahlung_gerade`,
   `sonderzahlung_ungerade`). Das ist ein Befund über die Rechenregel, nicht über die Höhe.
 
@@ -63,7 +67,8 @@ steht darin nicht. Frühere Fassungen sind nicht modelliert. Für Festsetzungen 
 
 * § 4 Abs 3 (Ermessen innerhalb der Stufe: Arbeitsbelastung, Einwohnerzahl): Ermessen, nicht prüfbar.
 * § 4 Abs 4 (Neuberechnung ab dem Monatsersten nach der Verlautbarung): ein Datum, das der Aufrufer liefert.
-* § 10 Abs 1 (Ruhen der Entschädigung bei Nichtausübung) und Abs 3 (Vertretung): betreffen die Vertretungsperson.
+* §§ 5 bis 8a und 9 (Entschädigungen der anderen Mandatare, Entstehen und Erlöschen).
+* § 10 Abs 1 (Ruhen der Entschädigungen nach §§ 5 bis 8 bei Nichtausübung) und Abs 3 (Entschädigung der Vertretungsperson).
 -/
 
 -- Modultabelle: §§ 4 Abs 1 und 2, 10 Abs 2 NÖ GBezG | `festsetzbar_ueber_125`, `sonderzahlung_gerade`, `nachVerhinderung`
@@ -98,11 +103,6 @@ def spanne (einwohner : Nat) : Nat × Nat :=
     (§ 4 Abs 3) und wird nicht geprüft. `ja` innerhalb der Spanne, sonst `nein`. -/
 def festsetzbar (einwohner prozent : Nat) : Wertung :=
   if (spanne einwohner).1 ≤ prozent ∧ prozent ≤ (spanne einwohner).2 then .ja else .nein
-
-/-- Wie `festsetzbar`, aber nur für Festsetzungen ab der Fassung 2015 (`stichtag` ist das Jahr der Festsetzung; vor 2015 `none`,
-    weil der Text dieser Fassung dort nicht gilt). -/
-def festsetzbarStichtag (stichtag einwohner prozent : Nat) : Option Wertung :=
-  if stichtag < 2015 then none else some (festsetzbar einwohner prozent)
 
 theorem spanne_obergrenze (einwohner : Nat) : (spanne einwohner).2 ≤ 125 := by
   unfold spanne
