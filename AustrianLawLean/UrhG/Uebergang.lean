@@ -44,7 +44,7 @@ Art. 2 bis 4 und 18 nicht abgefragt. VwGH und VfGH nicht abgefragt.
 * Art 2 Abs 4 (1953): Art I Z 11 und 12 sind die neuen §§ 60 und 61 Abs 1 (fünfzig Jahre); der Schutz lebt für schon abgelaufene Werke wieder auf.
 * Art III Abs 1 und 2 (1953) verlängerten die Fristen um sieben Jahre; die Novelle 1972 hat sie aufgehoben. Abs 3 (alte Verfügungen) ist in `verlaengerungsverfuegung` gerechnet.
 * Vergütungsansprüche nennen nur § 116 Abs 3 und Art VIII Abs 3 (1996); für 1953 und 1972 steht `nichtAusDieser`.
-* § 116 Abs 3 Halbsatz 2 nach ausdrücklichem Ausschluss der Verlängerung: ob die Fortnutzung gegen Entgelt abdingbar ist, sagt der Text nicht (`offen`).
+* § 116 Abs 3 Halbsatz 2 nach ausdrücklichem Ausschluss der Verlängerung: ob die Fortnutzung gegen Entgelt abdingbar ist, sagt der Text nicht (`offen`). Dasselbe gilt über Abs 6 Satz 2 für ausübende Künstler.
 
 ## Befunde
 
@@ -183,13 +183,13 @@ def verlaengerungsverfuegung (n : Novelle) (verfuegtAm : Datum) (v : Verfuegung)
   else verfuegungOhneFilm n v abrede
 
 /-- § 116 Abs 6 (2013): Erstreckt sich die frühere Verfügung eines ausübenden Künstlers auf die Verlängerung für Tonträger? Wenn er seine ausschließlichen Rechte dem Hersteller eingeräumt hat, im Zweifel ja;
-    sonst gilt Abs 3 sinngemäß.
+    sonst und bei ausdrücklichem Ausschluss gilt Abs 3 sinngemäß (Satz 2; gegen Entgelt dann `offen`).
     * @key 10001848/p116/abs6/satz1
     * @key 10001848/p116/abs6/satz2 -/
 def darbietungsverfuegung (verfuegtAm : Datum) (ausschliesslichDemHersteller : Wertung) (v : Verfuegung) (abrede : Abrede) : Verlaengerungsnutzung :=
   if !verfuegtAm.lt (stichtag .n2013) then .nichtAusDieser
   else match ausschliesslichDemHersteller with
-    | .ja => (match abrede with | .ausgeschlossen => .nichtErfasst | .mitvereinbart | .keine => .erfasst | .unbekannt => .offen)
+    | .ja => (match abrede with | .keine => .erfasst | _ => verfuegungOhneFilm .n2013 v abrede)
     | .nein => verfuegungOhneFilm .n2013 v abrede
     | .offen => .offen
 
@@ -324,7 +324,7 @@ theorem urhg_alte_lizenz_mit_entgelt :
 /-- **Musikerin und Label:** Wer die ausschließlichen Rechte vor November 2013 dem Hersteller eingeräumt hat, hat im Zweifel auch die zwanzig Jahre Verlängerung eingeräumt. -/
 theorem urhg_label_verlaengerung :
     darbietungsverfuegung ⟨2005, 1, 1⟩ ja (.werknutzung ja) .keine = .erfasst ∧ darbietungsverfuegung ⟨2005, 1, 1⟩ ja (.werknutzung ja) .mitvereinbart = .erfasst ∧
-    darbietungsverfuegung ⟨2005, 1, 1⟩ ja (.werknutzung ja) .ausgeschlossen = .nichtErfasst ∧ darbietungsverfuegung ⟨2005, 1, 1⟩ ja (.werknutzung ja) .unbekannt = .offen ∧
+    darbietungsverfuegung ⟨2005, 1, 1⟩ ja (.werknutzung ja) .ausgeschlossen = .offen ∧ darbietungsverfuegung ⟨2005, 1, 1⟩ ja (.werknutzung nein) .ausgeschlossen = .nichtErfasst ∧ darbietungsverfuegung ⟨2005, 1, 1⟩ ja (.werknutzung ja) .unbekannt = .offen ∧
     darbietungsverfuegung ⟨2005, 1, 1⟩ offen (.werknutzung ja) .keine = .offen ∧ darbietungsverfuegung ⟨2005, 1, 1⟩ nein (.werknutzung ja) .keine = .gegenVerguetung ∧
     darbietungsverfuegung ⟨2005, 1, 1⟩ nein (.werknutzung nein) .keine = .nichtErfasst ∧ darbietungsverfuegung ⟨2013, 11, 1⟩ ja (.werknutzung ja) .keine = .nichtAusDieser := by decide
 
