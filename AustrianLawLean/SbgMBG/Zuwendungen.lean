@@ -29,8 +29,7 @@ Zitate:
 
 ## Geltungsbeginn
 
-§ 177a Abs 1 in der Fassung mit 0,9 % tritt nach § 223 Abs 7 Z 2 mit 1. Juli 2024 in Kraft. Die Fassung im RIS ist ab 1. August
-2024 geführt; für Juli 2024 antwortet `kinderzulageSatz` deshalb `none`. §§ 191 und 177a wurden durch LGBl Nr 93/2022 zum
+§ 177a Abs 1 in der Fassung mit 0,9 % gilt nach § 223 Abs 7 Z 2 ab 1. Juli 2024 (im RIS ist die Fassung ab 1. August 2024 geführt). §§ 191 und 177a wurden durch LGBl Nr 93/2022 zum
 1. Jänner 2023 neu gefasst; davor `nichtGeregelt`. Für § 192 Abs 2 gilt nach § 221 Abs 12 für Dienstverhältnisse, die vor dem
 1. September 2012 begründet wurden, die alte Zählung weiter (hier nicht modelliert).
 
@@ -57,14 +56,19 @@ einer am 1. Jänner oder 1. Juli eingetretenen Person hängt davon ab, ob die Di
 
 * Vollendet ist eine Dienstzeit von 25 Jahren mit Ablauf des Tages vor dem 25. Jahrestag des Beginns (Lesart, Gegenlesart: am
   Jahrestag); wo beide verschiedene Auszahlungsmonate ergeben, ist die Antwort `offen`.
-* Die Meldefrist von einer Woche (§ 191 Abs 3) und von einem Monat (§ 177a Abs 8) endet nach § 903 ABGB bzw. Art 5 EuFrÜb frühestens am
-  nächsten Werktag (Regel des Zivilrechts, auch für Beamtinnen und Beamte; dort wäre § 33 AVG anzuwenden, der denselben Tag ergibt, außer am
-  24. Dezember und Karfreitag).
+* Die Meldefrist von einer Woche (§ 191 Abs 3) und von einem Monat (§ 177a Abs 8) rückt nach § 903 ABGB bzw. Art 5 EuFrÜb von einem
+  freien letzten Tag auf den nächsten Werktag (Regel des Zivilrechts, auch für Beamtinnen und Beamte; dort wäre § 33 AVG anzuwenden, der sich am 24. Dezember und am Karfreitag
+  unterscheiden kann).
 * ‚Die Hälfte des Anfangsgehalts … erreichen‘ (§ 177a Abs 3, 4): Einkünfte in Höhe genau der Hälfte schließen aus.
+
+* § 191 Abs 1 sagt, die Dienstgeberin ‚kann‘ durch Jobticket oder Zuschuss unterstützen, Abs 6, der Zuschuss ‚wird … gewährt‘:
+  `zuschussProzent` gibt die Höhe an, wenn ein Zuschuss gewährt wird, nicht den Anspruch darauf.
 
 ## Nicht modelliert
 
-* § 177a Abs 7: Was zum Haushalt gehört, ist eine Eingabe (Wertung); nur der Zivildienst-Satz ist unerheblich.
+* § 177a Abs 7: Was zum Haushalt gehört, ist die Eingabe `imHaushalt`; der Satz zu Ausbildungs-, Präsenz- und Zivildienst steckt darin.
+* § 192 Abs 5 Satz 2 (beim Ausscheiden fällig spätestens mit dem Ausscheiden) und der Ruhestandstermin des Satz 1.
+* § 1 Abs 3 (Personen, für die das Gesetz nicht gilt) und § 176 (Verjährung).
 * § 191 Abs 2: Welche Karte die billigste ist und die fiktive Erhöhung um 100 € für Wohnorte außerhalb des Landes; die Kartenkosten
   sind Eingabe. § 191 Abs 5 (anderes Verkehrsunternehmen) und Abs 7 (Ruhen nach § 178 Abs 5 und der Reisegebührenvorschrift).
 * § 192 Abs 2 in der Fassung vor dem 1. Juli 2016 (§ 221 Abs 12).
@@ -80,12 +84,11 @@ open AustrianLawLean.Grundlagen.Fristende (Ende Regel argKalender)
 /-! ## Kinderzulage (§ 177a) -/
 
 /-- Welche Bemessungsgrundlage und welcher Satz gelten (Zehntausendstel): 128 von einem Gehaltsansatz (2023 bis Juni 2024), 90 vom
-Bemessungswert (ab August 2024). `none` vor 2023 (nicht hier geregelt) und für Juli 2024 (Fassungsgrenze).
+Bemessungswert (ab 1. Juli 2024, § 223 Abs 7 Z 2). `none` vor 2023 (nicht hier geregelt).
 @key 20000806/p177a/abs1 -/
 def kinderzulageSatz (stichtag : Datum) : Option Nat :=
   if Datum.lt stichtag ⟨2023, 1, 1⟩ then none
   else if Datum.lt stichtag ⟨2024, 7, 1⟩ then some 128
-  else if Datum.lt stichtag ⟨2024, 8, 1⟩ then none
   else some 90
 
 /-- Die Kinderzulage je Kind in Cent aus der Bemessungsgrundlage `basis` in Cent; `none`, wenn kein ganzer Cent herauskommt (der Text
@@ -96,10 +99,10 @@ def kinderzulageBetrag (stichtag : Datum) (basis : Nat) : Option Nat :=
   | none => none
   | some s => if basis * s % 10000 = 0 then some (basis * s / 10000) else none
 
-/-- 0,9 % von 3 000 € sind 27 €; der Satz wechselt am 1. Juli 2024 (dort `none`), und vor 2023 gibt es keine Antwort. -/
+/-- 0,9 % von 3 000 € sind 27 €; der Satz wechselt am 1. Juli 2024, und vor 2023 gibt es keine Antwort. -/
 example :
     kinderzulageBetrag ⟨2027, 1, 1⟩ 300000 = some 2700 ∧ kinderzulageBetrag ⟨2023, 5, 1⟩ 200000 = some 2560 ∧
-    kinderzulageBetrag ⟨2024, 7, 1⟩ 300000 = none ∧ kinderzulageBetrag ⟨2022, 12, 1⟩ 300000 = none ∧
+    kinderzulageBetrag ⟨2024, 7, 1⟩ 300000 = some 2700 ∧ kinderzulageBetrag ⟨2024, 6, 30⟩ 300000 = some 3840 ∧ kinderzulageBetrag ⟨2022, 12, 1⟩ 300000 = none ∧
     kinderzulageBetrag ⟨2027, 1, 1⟩ 300001 = none := by decide
 
 /-- Wie das Kind zur oder zum Bediensteten steht (§ 177a Abs 1). -/
@@ -108,8 +111,8 @@ inductive KindArt where
   | legitimiert
   | wahlkind
   | unehelich
-  /-- Z 5: sonstiges Kind, im Haushalt und überwiegend unterhalten. -/
-  | sonstiges (imHaushalt ueberwiegenderUnterhalt : Bool)
+  /-- Z 5: sonstiges Kind: dem Haushalt angehörig (Feld `imHaushalt`) und überwiegend unterhalten. -/
+  | sonstiges (ueberwiegenderUnterhalt : Bool)
   deriving DecidableEq, Repr
 
 /-- Ein Fall zur Kinderzulage. Beträge in Cent. -/
@@ -141,7 +144,7 @@ structure KindFall where
 @key 20000806/p177a/abs1 -/
 def erfasst (f : KindFall) : Bool :=
   match f.art with
-  | .sonstiges h u => h && u
+  | .sonstiges u => f.imHaushalt && u
   | _ => true
 
 /-- Der Ausschluss des Abs 5: uneheliches Kind außerhalb des Haushalts ohne Unterhalt mindestens in Höhe der Zulage. `betrag` ist die
@@ -168,7 +171,7 @@ inductive Kinderzulage where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- Anspruch am Tag `stichtag` nach Abs 1 bis 5 (vor 2023 `nichtGeregelt`); `betrag` ist die Zulage in Cent.
+/-- Anspruch am Tag `stichtag` nach Abs 1 bis 5 (vor 2023 `nichtGeregelt`; die Reihung bei mehreren Bediensteten, Abs 6, prüft `vorrang`); `betrag` ist die Zulage in Cent.
 @key 20000806/p177a/abs2
 @key 20000806/p177a/abs3
 @key 20000806/p177a/abs4
@@ -217,7 +220,7 @@ example :
       = .keine ∧
     kinderzulage { musterKind with art := .unehelich, imHaushalt := false, unterhalt := 2700, familienbeihilfe := true } ⟨2027, 1, 1⟩ 2700
       = .gebuehrt ∧
-    kinderzulage { musterKind with art := .sonstiges true false, familienbeihilfe := true } ⟨2027, 1, 1⟩ 2700 = .keine := by decide
+    kinderzulage { musterKind with art := .sonstiges false, familienbeihilfe := true } ⟨2027, 1, 1⟩ 2700 = .keine := by decide
 
 /-- Wer bei zwei Bediensteten der Stadt vorgeht (Abs 6): zuerst wer die Familienbeihilfe bezieht, dann wessen Haushalt das Kind angehört,
 dann der früher entstandene Anspruch, dann die ältere Person. -/
@@ -359,8 +362,8 @@ def wirksamAb (guenstig : Bool) (aenderung meldung : Datum) : Option Datum :=
   | .nein => some (naechsterErster (if guenstig then meldung else aenderung))
   | .offen => none
 
-/-- Änderung am Dienstag, 9. Februar 2027: Meldung bis 16. Februar wirkt ab 1. März, Meldung am 17. Februar beim Günstigen ebenfalls erst
-ab 1. März (nächster Erster nach der Meldung), am 2. März erst ab 1. April; Ungünstiges bleibt beim 1. März; Änderung am Ersten wirkt
+/-- Änderung am Dienstag, 9. Februar 2027: Meldung bis 16. Februar wirkt ab 1. März; eine spätere Meldung am 2. März beim Günstigen erst ab
+1. April; Ungünstiges bleibt beim 1. März; Änderung am Ersten wirkt
 sofort. -/
 example :
     wirksamAb true ⟨2027, 2, 9⟩ ⟨2027, 2, 16⟩ = some ⟨2027, 3, 1⟩ ∧ wirksamAb true ⟨2027, 2, 9⟩ ⟨2027, 3, 2⟩ = some ⟨2027, 4, 1⟩ ∧
@@ -384,21 +387,23 @@ inductive Zeitart where
   deriving DecidableEq, Repr
 
 /-- Zählt ein Tag `d` einer solchen Zeit? ‚Nach dem‘ 7. November 1968, 31. Dezember 1979 bzw. 1. Juni 2002 heißt: erst ab dem folgenden Tag.
-Ohne Antrag zählt nichts.
+Ohne Antrag zählt nichts. Für Dienstverhältnisse, die vor dem 1. September 2012 begründet wurden, gilt die alte Zählung (§ 221 Abs 12):
+`none`.
 @key 20000806/p192/abs2 -/
-def hinzurechenbar (art : Zeitart) (antrag : Bool) (d : Datum) : Bool :=
-  antrag && match art with
+def hinzurechenbar (dienstbeginn : Datum) (art : Zeitart) (antrag : Bool) (d : Datum) : Option Bool :=
+  if Datum.lt dienstbeginn ⟨2012, 9, 1⟩ then none
+  else some (antrag && match art with
     | .inland => true
     | .euEwr => Datum.lt ⟨1968, 11, 7⟩ d
     | .tuerkei => Datum.lt ⟨1979, 12, 31⟩ d
     | .schweiz => Datum.lt ⟨2002, 6, 1⟩ d
-    | .uebernommenesUnternehmen => true
+    | .uebernommenesUnternehmen => true)
 
 example :
-    hinzurechenbar .euEwr true ⟨1968, 11, 7⟩ = false ∧ hinzurechenbar .euEwr true ⟨1968, 11, 8⟩ = true ∧
-    hinzurechenbar .tuerkei true ⟨1979, 12, 31⟩ = false ∧ hinzurechenbar .tuerkei true ⟨1980, 1, 1⟩ = true ∧
-    hinzurechenbar .schweiz true ⟨2002, 6, 1⟩ = false ∧ hinzurechenbar .schweiz true ⟨2002, 6, 2⟩ = true ∧
-    hinzurechenbar .inland false ⟨2020, 1, 1⟩ = false := by decide
+    hinzurechenbar ⟨2013, 1, 1⟩ .euEwr true ⟨1968, 11, 7⟩ = some false ∧ hinzurechenbar ⟨2013, 1, 1⟩ .euEwr true ⟨1968, 11, 8⟩ = some true ∧
+    hinzurechenbar ⟨2013, 1, 1⟩ .tuerkei true ⟨1979, 12, 31⟩ = some false ∧ hinzurechenbar ⟨2013, 1, 1⟩ .tuerkei true ⟨1980, 1, 1⟩ = some true ∧
+    hinzurechenbar ⟨2013, 1, 1⟩ .schweiz true ⟨2002, 6, 1⟩ = some false ∧ hinzurechenbar ⟨2013, 1, 1⟩ .schweiz true ⟨2002, 6, 2⟩ = some true ∧
+    hinzurechenbar ⟨2013, 1, 1⟩ .inland false ⟨2020, 1, 1⟩ = some false ∧ hinzurechenbar ⟨2012, 8, 31⟩ .inland true ⟨2000, 1, 1⟩ = none := by decide
 
 /-- Die Auszahlung nach Abs 5: für den Juli desselben Jahres, wenn die Vollendung vor Juli liegt, sonst für den Jänner des Folgejahrs
 (Jahr, Monat). -/
@@ -471,7 +476,7 @@ def jubilaeumsBetrag (j : Jubilaeum) (monatsbezug : Nat) : Option Nat :=
   | .keine => some 0
   | .nichtGeregelt => none
 
-/-- Bei vollen 25 oder 40 Jahren ist die Zuwendung genau das Zwei- bzw. Vierfache des Monatsbezugs. -/
+/-- 200 % bzw. 400 % des Monatsbezugs sind genau das Zwei- bzw. Vierfache. -/
 theorem jubilaeum_vielfaches (m : Nat) :
     jubilaeumsBetrag (.kannGewaehrtWerden 200) m = some (2 * m) ∧ jubilaeumsBetrag (.kannGewaehrtWerden 400) m = some (4 * m) := by
   unfold jubilaeumsBetrag
@@ -485,12 +490,15 @@ example : jubilaeumsBetrag (jubilaeum ⟨2027, 7, 1⟩ 300 25 none) 350000 = som
 
 /-- Wer die Voraussetzung erfüllt hat und vor der Auszahlung gestorben ist, dessen Zuwendung kann den gesetzlichen Erbinnen und Erben
 ausgezahlt werden, zu deren Unterhalt sie oder er verpflichtet war (zur ungeteilten Hand). `true`: eine solche Auszahlung ist zulässig,
-nicht geschuldet.
+nicht geschuldet. Vor dem 1. August 2024 nannte Abs 4 die versorgungsberechtigten Hinterbliebenen: `none`.
 @key 20000806/p192/abs4 -/
-def erbenAuszahlungZulaessig (voraussetzungErfuellt vorAuszahlungGestorben unterhaltsberechtigterErbe : Bool) : Bool :=
-  voraussetzungErfuellt && vorAuszahlungGestorben && unterhaltsberechtigterErbe
+def erbenAuszahlungZulaessig (stichtag : Datum) (voraussetzungErfuellt vorAuszahlungGestorben unterhaltsberechtigterErbe : Bool) :
+    Option Bool :=
+  if Datum.lt stichtag ⟨2024, 8, 1⟩ then none
+  else some (voraussetzungErfuellt && vorAuszahlungGestorben && unterhaltsberechtigterErbe)
 
-example : erbenAuszahlungZulaessig true true true = true ∧ erbenAuszahlungZulaessig true true false = false ∧
-    erbenAuszahlungZulaessig false true true = false ∧ erbenAuszahlungZulaessig true false true = false := by decide
+example : erbenAuszahlungZulaessig ⟨2027, 1, 1⟩ true true true = some true ∧ erbenAuszahlungZulaessig ⟨2027, 1, 1⟩ true true false = some false ∧
+    erbenAuszahlungZulaessig ⟨2027, 1, 1⟩ false true true = some false ∧ erbenAuszahlungZulaessig ⟨2027, 1, 1⟩ true false true = some false ∧
+    erbenAuszahlungZulaessig ⟨2024, 7, 31⟩ true true true = none := by decide
 
 end AustrianLawLean.SbgMBG.Zuwendungen
