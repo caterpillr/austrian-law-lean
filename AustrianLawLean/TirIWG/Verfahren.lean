@@ -40,8 +40,8 @@ RIS-Suche am 31. Dezember 2026 nach dem Titel des Gesetzes (Vwgh, Lvwg, Vfgh): k
   Einlangen“); die Regel des Wochenendes und der Feiertage (§ 33 Abs 2 AVG) ist im Gesetz nicht erwähnt. Das Modell rechnet deshalb das
   rechnerische Ende und die Verschiebung nebeneinander und gibt das Ende als `Ende.offen` zwischen beiden Tagen. Das ist dieselbe Lesart wie
   im Steiermärkischen Gesetz.
-* Die Frist nach § 14 Abs 4 (zwei Wochen nach Zustellung) ist eine Wochenfrist ohne Postlaufregel; gezählt wird das Einlangen bei der
-  öffentlichen Stelle (`Ende.rechtzeitig`).
+* Bei der Frist nach § 14 Abs 4 (zwei Wochen nach Zustellung) nennt das Gesetz keine Postlaufregel; bei rechtzeitiger Aufgabe und
+  späterem Einlangen ist die Antwort `offen` (`verlangenRechtzeitig`).
 * § 7 Abs 3 Satz 1 verweist auf „Abs. 3 lit. a und b“, § 7 Abs 4 auf „Abs. 3 lit. a“. Abs 3 hat keine lit. a und b; gemeint sind offenbar
   die Ausnahmen des Abs 2 lit. a und b (Einnahmen, Bibliotheken). Das Modell liest sie so (`IWG.einnahmenZulaessig`, Entgelt). Das ist ein
   Verweisfehler im Wortlaut; er ist nicht als Fehler gemeldet (kein Issue angelegt).
@@ -112,6 +112,18 @@ def vertragsangebotBearbeitung (k : Kalender) (rechtskraft : Tag) : Ende := woch
 
 /-- § 14 Abs 4 Satz 4: Das Verlangen nach Abs 1 oder 2 ist „innerhalb von zwei Wochen nach der Zustellung der Mitteilung“ einzubringen. -/
 def verlangenFrist (k : Kalender) (zustellung : Tag) : Ende := wochenEnde k zustellung 2
+
+/-- Rechtzeitigkeit des Verlangens: Langt es rechtzeitig ein, gilt das. Wurde es nur rechtzeitig der Post übergeben, ist es `offen`
+(ob § 33 Abs 3 AVG hier gilt, ist nicht geprüft). Sonst `nein`. -/
+def verlangenRechtzeitig (k : Kalender) (zustellung aufgabe einlangen : Tag) : Wertung :=
+  match (verlangenFrist k zustellung).rechtzeitig einlangen, (verlangenFrist k zustellung).rechtzeitig aufgabe with
+  | .ja, _ => .ja
+  | w, .nein => w
+  | _, _ => .offen
+
+/-- Beispiel: Zustellung 1. Dezember, Post am 15., Einlangen am 17. Dezember: offen. -/
+example : verlangenRechtzeitig AustrianLawLean.AVG.Fristen.kalender2026 (tagNr 2026 12 1) (tagNr 2026 12 15) (tagNr 2026 12 17) = .offen := by
+  decide
 
 /-- § 14 Abs 6 letzter Satz: Der Bescheid ist „spätestens innerhalb von acht Wochen nach dem Einlangen des Verlangens“ zu erlassen. -/
 def bescheidFrist (k : Kalender) (einlangen : Tag) : Ende := wochenEnde k einlangen 8

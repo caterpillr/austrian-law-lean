@@ -15,8 +15,8 @@ namespace AustrianLawLean.Fragen.ArchivSbgTirVlbg
 
 open AustrianLawLean.Grundlagen
 
-/-- **Frage (Salzburg):** Sie wollen Akten einsehen, die das Salzburger Landesarchiv am 1. Januar 2026 von einer Dienststelle
-    übernommen hat. Sie enthalten keine besonderen Kategorien personenbezogener Daten und waren vor der Übergabe nicht öffentlich.
+/-- **Frage (Salzburg):** Sie wollen Akten einsehen, die das Salzburger Landesarchiv verwahrt und die am 1. Januar 2026
+    zuletzt inhaltlich bearbeitet wurden. Sie enthalten keine besonderen Kategorien personenbezogener Daten und waren vor der Übergabe nicht öffentlich.
     Dürfen Sie am 1. Januar 2046 hinein?
     **Antwort:** Das ist offen: Nach § 4 Abs 1 und 2 Salzburger Archivgesetz läuft die Schutzfrist 20 Jahre ab der letzten
     inhaltlichen Bearbeitung. Am Jahrestag selbst entscheidet die Lesart, ab dem 2. Januar 2046 ist sie abgelaufen. -/
@@ -26,8 +26,9 @@ theorem frage_archiv_sbg_akte :
   decide
 
 /-- **Frage (Salzburg, Person):** Unterlagen über eine Person, die 1950 geboren ist und am 10. Mai 2010 gestorben ist, mit
-    besonderen Kategorien personenbezogener Daten. Dürfen Sie sie am 1. Januar 2026 einsehen?
-    **Antwort:** Das ist offen: Nach § 4 Abs 3 Salzburger Archivgesetz läuft die Schutzfrist bis zum Tod der Person, mindestens aber 20 Jahre; am 1. Januar 2026 ist sie nicht abgelaufen. Vorher kann Zugang nach dem Informationsfreiheitsgesetz bestehen (§ 5 Abs 1). -/
+    besonderen Kategorien personenbezogener Daten, zuletzt inhaltlich bearbeitet am 1. Januar 2026, vorher nicht öffentlich und ohne Zustimmung der Person.
+    Ist die Schutzfrist am selben Tag abgelaufen?
+    **Antwort:** Nein. Nach § 4 Abs 3 Salzburger Archivgesetz läuft die Schutzfrist bis zum Tod der Person, mindestens aber 20 Jahre; am 1. Januar 2026 ist sie nicht abgelaufen. Vorher kann Zugang nach dem Informationsfreiheitsgesetz bestehen (§ 5 Abs 1). -/
 theorem frage_archiv_sbg_person :
     SbgArchivG.lage SbgArchivG.beispielBesonders ⟨2026, 1, 1⟩ = .laeuft ⟨2046, 1, 1⟩ ∧
     SbgArchivG.lage { SbgArchivG.beispielBesonders with tod := .nichtFeststellbar } ⟨2026, 1, 1⟩ = .laeuft ⟨2050, 1, 1⟩ := by
@@ -42,8 +43,9 @@ theorem frage_archiv_tir_akte :
   decide
 
 /-- **Frage (Tirol, verstorben unbekannt):** Unterlagen über eine Person, die 1950 geboren ist und deren Todestag nicht feststellbar
-    ist. Sie enthalten besondere Kategorien personenbezogener Daten. Wann dürfen Sie sie am 1. Januar 2026 frühestens einsehen?
-    **Antwort:** Das ist offen: Nach § 9 Abs 3 Tiroler Archivgesetz endet die Schutzfrist bei unbekanntem Todestag frühestens 100 Jahre nach der Geburt, also nicht vor dem 1. Januar 2050. Vorher kommt Zugang nur in den Fällen des § 9 Abs 6 in Betracht, etwa nach dem Informationsfreiheitsgesetz, oder über eine Bewilligung nach § 10 Abs 4. -/
+    ist. Sie enthalten besondere Kategorien personenbezogener Daten. Sie wurden am 1. Januar 2026 zuletzt bearbeitet, waren nicht
+    öffentlich, und die Person hat nicht zugestimmt. Ist die Schutzfrist am 1. Januar 2026 abgelaufen?
+    **Antwort:** Nein: Nach § 9 Abs 3 Tiroler Archivgesetz endet die Schutzfrist bei unbekanntem Todestag 100 Jahre nach der Geburt, also nicht vor dem 1. Januar 2050. Vorher kommt Zugang nur in den Fällen des § 9 Abs 6 in Betracht, etwa nach dem Informationsfreiheitsgesetz, oder über eine Bewilligung nach § 10 Abs 4. -/
 theorem frage_archiv_tir_person :
     TirArchivG.lage { TirArchivG.beispielBesonders with tod := .nichtFeststellbar } ⟨2026, 1, 1⟩ = .laeuft ⟨2050, 1, 1⟩ := by
   decide

@@ -103,12 +103,15 @@ def bearbeitungsEndeAb (stichtag : Tag) (k : Kalender) (einlangen : Tag) (vorran
   if stichtag ≤ einlangen then some (bearbeitungsEnde k einlangen vorrang) else none
 
 /-- § 6 Abs 5 Sätze 1 und 2: Die Frist verlängert sich um vier Wochen (acht Wochen ab Einlangen), wenn die Verständigung spätestens
-    drei Wochen nach Einlangen erfolgt. Wird sie später verschickt, gibt es keine Verlängerung (`none`). Ob sie genutzt wird, ist
+    drei Wochen nach Einlangen erfolgt. Für eine spätere Verständigung nennt der Text keine Folge; das Modell gibt `none` (nicht
+    geregelt). Ist das Vier-Wochen-Ende nach § 33 Abs 2 AVG verschoben, ist offen, ob die Verlängerung ab dem verschobenen Ende zählt
+    (`none`). Ob sie genutzt wird, ist
     eine Befugnis („kann“) der Behörde. Ob das Ersuchen „umfangreich und komplex“ ist, prüft das Modell nicht; die Funktion rechnet die
     Verlängerung, wenn die Behörde sie wählt. Bei einer Zugangsregelung mit eigener Frist (`vorrang`) rechnet das Modell die Verlängerung
     nicht (`none`, offen). -/
 def verlaengerteBearbeitungsEnde (k : Kalender) (einlangen verstaendigung : Tag) (vorrang : Option Tag) : Option Tag :=
   if vorrang.isSome then none
+  else if fristEndeWochen k einlangen 4 ≠ einlangen + 28 then none
   else if rechtzeitigOhnePostlauf (fristEndeWochen k einlangen 3) verstaendigung then some (fristEndeWochen k einlangen 8) else none
 
 /-- § 6 Abs 2 Satz 1 (Zeitraum für die Präzisierung, in Tagen): Ende der Frist ab der Aufforderung `aufforderung`. Die Frist ist

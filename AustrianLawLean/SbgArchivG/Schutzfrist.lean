@@ -31,13 +31,21 @@ Lesarten (der Wortlaut entscheidet sie nicht; sie stehen hier, und ein Beispiel 
 * **Beginn bei Akten:** Der Beginn nach § 4 Abs 2 wird als Eingabe übergeben (`letzteBearbeitung`); das Modell leitet ihn nicht aus
   Schriftstücken ab.
 * **Vorab öffentlich:** War das Archivgut vor der Übergabe öffentlich zugänglich, entfällt die Schutzfrist nach Abs 1 (Lesart). Die
-  Verlängerung nach Abs 3 setzt nach dem Wortlaut („über 20 Jahre hinaus“) die Schutzfrist nach Abs 1 voraus; deshalb entfällt auch sie.
+  Verlängerung nach Abs 3 setzt nach dem Wortlaut („über 20 Jahre hinaus“) wohl die Schutzfrist nach Abs 1 voraus; sicher ist das nicht.
+  Für personenbezogene Unterlagen mit besonderen Kategorien ohne Einwilligung steht deshalb `offen`, außer auch die Regel nach Abs 3 ist schon abgelaufen; sonst keine Schutzfrist.
 * **Zusammentreffen:** Bei personenbezogenen Unterlagen ist die Sperre frei erst, wenn die 20 Jahre und die Regel nach dem Tod
   abgelaufen sind (der spätere Tag zählt); so die Lesart des Bausteins `Landesarchive.Schutzfrist`.
 * **Jahrestag:** Am Jahrestag selbst steht `offen` (Baustein `Landesarchive.Schutzfrist`).
 * **Ausnahmefrist digital:** Eine in Abstimmung festgesetzte längere Frist ist nicht aus dem Text berechenbar, sie ergibt `none`.
 * **Funktionsunterlagen (§ 4 Abs 4):** Dort beginnt die 20-jährige Frist mit dem Ausscheiden (Lesart: die Frist des Abs 1 gilt dort
-  auch). Die Verlängerung nach Abs 3 ist in dieser Funktion nicht modelliert.
+  auch). Die Regel nach Abs 3 wendet `sperrfristFunktion` auch dort an (Lesart).
+
+* **Rechnerischer Tag:** Die Angebots- und Bereitstellungsfristen geben den rechnerischen Tag. Ob sich ein Ende an einem Samstag,
+  Sonntag oder Feiertag verschiebt, ist offen.
+
+## Rechtsprechung
+
+RIS-Suche nach dem Gesetz (Vwgh, Lvwg, Vfgh; 31. Dezember 2026): kein Rechtssatz gefunden.
 
 ## Geltungsbeginn
 
@@ -54,7 +62,7 @@ Fassung ab 1. September 2025 (siehe Kopf). Vor diesem Tag gibt `lage` `nichtGere
 
 ## Nicht modelliert
 
-* § 1 und § 2 (Geltungsbereich, Begriffe): keine Frist. § 3 Abs 2 (zehn Jahre, Archivgut von öffentlichem Interesse) und Abs 3 (30 Jahre, Gemeinden) sind nicht modelliert; sie rechnen wie Abs 1. § 3 Abs 4 bis 8 (Übernahme, Niederschrift, Deposita, Archivwürdigkeit): keine Frist.
+* § 1 und § 2 (Geltungsbereich, Begriffe): keine Frist. Den Anwendungsbereich (etwa § 1 Abs 2) und abweichende Depositalverträge prüfen die Funktionen nicht. § 3 Abs 2 (Archivgut von öffentlichem Interesse: zehn Jahre) und Abs 3 (Gemeinden: 30 Jahre) sind nicht modelliert; `angebotSpaetestens` gilt nur für Abs 1. § 3 Abs 4 bis 8 (Übernahme, Niederschrift, Deposita, Archivwürdigkeit): keine Frist.
 * § 5 (Benutzung, Informationsfreiheitsgesetz vor Ablauf der Schutzfrist, Benutzungsordnung, Entgelte): Wertungen und Verfahren.
 * § 6 und § 6a (Erhaltung, digitales Archivgut), § 7 bis § 9 (Landesarchiv, Gemeindearchive, Behörden): keine Frist.
 * § 10 (Verweisungen), § 11 (Inkrafttreten 2008), § 12 (Inkrafttreten der Novellen): keine Frist außer dem Geltungsbeginn, der aus § 12 Abs 3 stammt.
@@ -97,7 +105,10 @@ structure Unterlagen where
 def lage (u : Unterlagen) (stichtag : Datum) : Lage :=
   if Datum.lt stichtag gilt_ab then .nichtGeregelt
   else if u.vorUebergabeOeffentlich then
-    (if u.besonders && !u.einwilligung then .offen else .keineSchutzfrist)
+    (if u.besonders && !u.einwilligung then
+      (if beiLebend u.tod (personenLage (jahrestag u.letzteBearbeitung schutzfristJahre) (nachTod nachGeburtJahre u.geburt u.tod) stichtag)
+          = .abgelaufen then .abgelaufen else .offen)
+    else .keineSchutzfrist)
   else
     let allgemein := jahrestag u.letzteBearbeitung schutzfristJahre
     if u.besonders && !u.einwilligung then
@@ -109,7 +120,10 @@ def lage (u : Unterlagen) (stichtag : Datum) : Lage :=
 def sperrfristFunktion (u : Unterlagen) (ausscheiden stichtag : Datum) : Lage :=
   if Datum.lt stichtag gilt_ab then .nichtGeregelt
   else if u.vorUebergabeOeffentlich then
-    (if u.besonders && !u.einwilligung then .offen else .keineSchutzfrist)
+    (if u.besonders && !u.einwilligung then
+      (if beiLebend u.tod (personenLage (jahrestag ausscheiden schutzfristJahre) (nachTod nachGeburtJahre u.geburt u.tod) stichtag)
+          = .abgelaufen then .abgelaufen else .offen)
+    else .keineSchutzfrist)
   else
     let allgemein := jahrestag ausscheiden schutzfristJahre
     if u.besonders && !u.einwilligung then

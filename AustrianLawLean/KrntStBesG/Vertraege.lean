@@ -18,7 +18,7 @@ Die Gesetzesbegriffe „Leitungsorgan“, „Rechnungshofkontrolle“ und „Geb
 @nicht-modelliert 20000316/p1@LKT40020669/abs2: Unternehmungen weiterer Stufen (Art. 127 Abs. 3 B-VG): je Stufe gesondert; Eingabe je Stufe.
 @nicht-modelliert 20000316/p1@LKT40020669/abs4/s1: Schlussteil zu Besitzstand: Berechnung der Differenz und der Zulagen (Beträge; nicht gerechnet).
 @nicht-modelliert 20000316/p2@LKT40012236/abs2: Inhalt der Vertragsschablonen (alle zulässigen Elemente); Verordnung der Landesregierung, nicht als Rechenregel.
-@nicht-modelliert 20000316/p2@LKT40012236/abs3/satz3: Abstufung innerhalb der Höchstgrenze nach Mitarbeiterzahl und Umsatz; Wertung.
+@nicht-modelliert 20000316/p2@LKT40012236/abs3/satz2: Abstufung innerhalb der Höchstgrenze nach Mitarbeiterzahl und Umsatz; Wertung.
 @nicht-modelliert 20000316/p2@LKT40012236/abs3/satz3: Erfolgsabhängige Leistungen orientieren sich an Zielen und an wirtschaftlicher Betriebsführung; Wertung.
 @nicht-modelliert 20000316/p2@LKT40012236/abs3/satz4: Variable Bezüge bei sonstigen Rechtsträgern: Prozentsatz, nach Kriterien des Organs festzulegen.
 @nicht-modelliert 20000316/p2@LKT40012236/abs5: Pensionsregelung nach § 14 K-BG 1997; Beträge des K-BG.
@@ -113,6 +113,7 @@ theorem beispiel_rh_kontrolle :
 mindestens zwölf Monate gebührt hat oder, bei einer Modellstelle, die Verwendung dort mindestens fünf Jahre (60 Monate) ausgeübt
 wurde, oder (Z 2) in den letzten fünf Jahren Tätigkeiten mit Zulagen ausgeübt wurden. Sonst sagt der Text nichts: `offen`, nie
 „nein“. Ob bei einer Modellstelle auch zwölf Monate Gehalt genügen, ist offen. `uebereinkommen` ist der Tag des Personalübereinkommens.
+@key 20000316/p1@LKT40020669/abs4/satz1
 @key 20000316/p1@LKT40020669/abs4/z1
 @key 20000316/p1@LKT40020669/abs4/z2 -/
 def besitzstandGreift (uebereinkommen : Datum) (zugewiesen : Bool) (gehaltMonate : Nat) (modellstelle : Bool)
@@ -131,7 +132,8 @@ theorem beispiel_besitzstand :
   decide
 
 /-- Befristung (§ 2 Abs 4): Die Vertragsschablone hat die Befristung vorzusehen. Ist in einem Gesetz für die Betrauung eine Frist
-vorgesehen (`gesetzlich = some f`, Monate), ist diese Frist zu vereinbaren; sonst höchstens 60 Monate. `offen` vor dem 1. 5. 2018.
+vorgesehen (`gesetzlich = some f`, Monate; als feste Frist verstanden, eine bloße Höchstfrist ist nicht gemeint), ist diese Frist zu
+vereinbaren; sonst höchstens 60 Monate. `offen` vor dem 1. 5. 2018.
 @key 20000316/p2@LKT40012236/abs4 -/
 def befristungZulaessig (abschluss : Datum) (gesetzlich : Option Nat) (vertragsfristMonate : Nat) : Wertung :=
   if !seitInkrafttreten abschluss then offen
@@ -163,7 +165,8 @@ def hoechstbezugGilt (z2 : Bool) (imWettbewerb ausBudget : Wertung) : Wertung :=
 /-- § 2 Abs 3 Satz 2: Gesamtjahresbezug und erfolgsabhängige Leistungen dürfen **insgesamt** den höchsten Gesamtjahresbezug nach dem
 K-BG 1997 nicht übersteigen (`grenzeCent`, Eingabe). `ja` heißt: Diese gesetzliche Grenze steht nicht entgegen; die Schablone kann
 innerhalb von ihr niedriger abstufen. Dieselbe Obergrenze gilt nach § 1 Abs 3 Satz 2 für die Summe aller finanziellen Zuwendungen an
-zugewiesene Bedienstete (`gilt = ja`, `bezugCent` = diese Summe, `erfolgCent = 0`).
+zugewiesene Bedienstete (`gilt = ja`, `bezugCent` = diese Summe, `erfolgCent = 0`); für sie geht aber das
+Verschlechterungsverbot des § 1 Abs 4 vor, siehe `hoechstbezugZugewiesen`.
 @key 20000316/p1@LKT40020669/abs3
 @key 20000316/p2@LKT40012236/abs3/satz2 -/
 def hoechstbezugGewahrt (abschluss : Datum) (gilt : Wertung) (bezugCent erfolgCent : Nat) (grenzeCent : Option Nat) : Wertung :=
@@ -173,6 +176,22 @@ def hoechstbezugGewahrt (abschluss : Datum) (gilt : Wertung) (bezugCent erfolgCe
     | ja, some g => if bezugCent + erfolgCent ≤ g then ja else nein
     | offen, some g => if bezugCent + erfolgCent ≤ g then ja else offen
     | _, none => offen
+
+/-- Wie `hoechstbezugGewahrt` für zugewiesene Bedienstete, mit dem Vorbehalt des § 1 Abs 4: Greift der Besitzstand
+(`besitzstand`, siehe `besitzstandGreift`) oder ist er offen und wäre die Grenze überschritten, bleibt es `offen`, weil der Text dann
+die Verschlechterung verbietet. Vor dem 1. Dezember 2025 gab es das Verbot nicht. -/
+def hoechstbezugZugewiesen (abschluss : Datum) (besitzstand : Wertung) (summeCent : Nat) (grenzeCent : Option Nat) : Wertung :=
+  if AustrianLawLean.Grundlagen.Datum.lt abschluss ⟨2025, 12, 1⟩ then hoechstbezugGewahrt abschluss ja summeCent 0 grenzeCent
+  else match hoechstbezugGewahrt abschluss ja summeCent 0 grenzeCent, besitzstand with
+  | nein, nein => nein
+  | nein, _ => offen
+  | w, _ => w
+
+/-- **Beispiel:** 130 000 über einer Grenze von 120 000: mit Besitzstand offen, ohne ihn nein. -/
+theorem beispiel_hoechstbezug_besitzstand :
+    hoechstbezugZugewiesen ⟨2026, 3, 2⟩ ja 130000 (some 120000) = offen ∧
+      hoechstbezugZugewiesen ⟨2026, 3, 2⟩ nein 130000 (some 120000) = nein ∧
+      hoechstbezugZugewiesen ⟨2024, 3, 1⟩ offen 130000 (some 120000) = nein := by decide
 
 /-- Wer mit höheren Leistungen innerhalb der Grenze bleibt, bleibt es auch mit niedrigeren. -/
 theorem hoechstbezug_monoton (d : Datum) (w : Wertung) (a b a' b' g : Nat) (ha : a' ≤ a) (hb : b' ≤ b)

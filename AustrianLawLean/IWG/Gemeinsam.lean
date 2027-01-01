@@ -1,4 +1,6 @@
 import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Informationsweiterverwendung: Regeln, die das Wiener WIWG 2022 und das Tiroler IWG 2021 gemeinsam haben
@@ -19,8 +21,9 @@ Zitate (RIS, Landesrecht; Wortlaut in Kraft am 1. Jänner 2027):
 
 Zählweise: Zinssatz in Hundertstel-Prozent (2,25 % ist 225). Geld in Cent. Zwei Monate und drei Jahre nach dem
 Kalender (`AVG.Fristen.plusMonate`, `plusJahre`); ein Tag am Monatsende wird auf den letzten Tag des Zielmonats gesetzt
-(Annahme, sie folgt dem Gebrauch der Grundlagen; das Gesetz sagt es nicht). Ob ein Wochen- oder Monatsende auf
-einen freien Tag fällt, prüfen die Gesetzesmodule, nicht dieses Modul.
+(Annahme, sie folgt dem Gebrauch der Grundlagen; das Gesetz sagt es nicht). Ob sich ein Fristende an einem
+freien Tag verschiebt, berücksichtigt `ueberpruefungRechtzeitig` mit `offen`; die übrigen Funktionen (Vorlauf, Höchstdauer)
+rechnen den rechnerischen Tag, eine Verschiebung ist dort offen.
 
 Rechtsprechung: RIS-Suche nach dem Titel beider Gesetze am 31. Dezember 2026: kein Rechtssatz zu diesen Gesetzen
 gefunden (Vwgh, Lvwg, Vfgh). Keine Rechtssätze eingebunden.
@@ -31,9 +34,12 @@ Fassung: Wien § 4 (`LWI40015358`), § 6 (`LWI40015360`), § 7 (`LWI40015361`), 
 
 ## Geltungsbeginn
 
+Frühjahr 2020 (COVID-19): Wien (9. Juli 2022) und Tirol §§ 13 und 15 Abs 3 (15. Juli 2021) gelten erst danach, Tirol §§ 5 und 14 schon
+seit 2015. Ob eine Frist, die 2020 lief, gehemmt war, ist nicht geprüft.
+
 Wien: die Fassung gilt seit 9. Juli 2022 (siehe `WienWIWG.Ersuchen`). Tirol: die Fassungen von § 5 und § 14 gelten seit
-26. August 2015, die von § 13 und § 15 Abs 3 seit 15. Juli 2021. Vor dem Stichtag einer Fassung macht das Modell keine Aussage;
-wo eine Funktion ein Datum nimmt, gibt sie `none`.
+26. August 2015, die von § 13 und § 15 Abs 3 seit 15. Juli 2021. Die Funktionen dieses Moduls prüfen keinen Stichtag; sie geben
+die Regel dieser Fassungen auch für frühere Daten.
 
 Nicht modelliert (gemeinsam):
 
@@ -71,6 +77,7 @@ Nicht modelliert (gemeinsam):
 @nicht-modelliert 20000660/p8/abs5: Liste der Stellen mit Einnahmeauftrag; keine Rechtsfolge mit Zahl.
 @nicht-modelliert 20000660/p13/abs4/satz2-4: Überprüfung „mindestens alle drei Jahre“ für rechtliche oder praktische Vereinbarungen ohne Ausschließlichkeit (Satz 2), Kündigungsrecht (Satz 3), Transparenz (Satz 4); Satz 2 gilt mit `ueberpruefungRechtzeitig`.
 @nicht-modelliert 20000660/p13/abs3/satz2-4: Überprüfung ab dem elften Jahr, alle sieben Jahre; ohne Zahl im Modell, Zusatz zur Kulturdauer.
+@nicht-modelliert 20000660/p13/abs3/satz5-6: unentgeltliche Kopie der digitalisierten Kulturbestände an die öffentliche Stelle und deren Weiterverwendung am Ende der Ausschließlichkeit; Pflichten ohne Zahl.
 
 -/
 -- Modultabelle: § 6 Abs 2 WIWG 2022 und § 5 Abs 2 IWG Tirol (Präzisierung); § 8 Abs 3, 6, 7 WIWG 2022, § 7 Abs 1, 3, 5 IWG Tirol (Entgelt); § 13 WIWG 2022 und IWG Tirol (Ausschließlichkeit, Überprüfung); § 14 Abs 2 WIWG 2022, § 15 Abs 3 IWG Tirol (Befreiung) | `einnahmenZulaessig_zins_mono`
@@ -91,7 +98,7 @@ def praezisierungFristZulaessig (tage : Nat) : Bool := decide (tage ≤ 14)
 /-- Wien § 8 Abs 6 und 7, Tirol § 7 Abs 3 und 5: Die Gesamteinnahmen aus der Bereitstellung und der Genehmigung der
     Weiterverwendung in einer Abrechnungsperiode dürfen die Kosten „zuzüglich einer angemessenen Gewinnspanne“ nicht übersteigen.
     Die Gewinnspanne (Wien § 4 Z 14, Tirol § 4 Abs 13) ist höchstens fünf Prozentpunkte über dem EZB-Zinssatz. Welcher
-    Zinssatz gemeint ist, sagt das Gesetz nicht; er ist Eingabe `zinsHundertstel`. Der Höchstbetrag `kosten * (zins + 500) / 10000`
+    Zinssatz gemeint ist, sagt das Gesetz nicht; er ist Eingabe `zinsHundertstel`. Der Höchstbetrag `kosten * (10000 + zins + 500) / 10000`
     kann gebrochen sein, und das Gesetz rundet nicht. Deshalb prüft die Funktion die Ungleichung ohne Rundung.
     Beispiel: Kosten 10 000 Cent, Zins 2,25 % (225): Einnahmen bis 10 725 Cent sind zulässig, 10 726 nicht.
 
@@ -128,10 +135,12 @@ def mindestensMonateVorher (n : Nat) (veroeffentlicht ereignis : Datum) : Bool :
 def zweiMonateVorher (veroeffentlicht inkraft : Datum) : Bool := mindestensMonateVorher 2 veroeffentlicht inkraft
 
 /-- Wien § 13 Abs 2 Satz 1 und Abs 4 Satz 2, Tirol § 13 Abs 2 und Abs 4 Satz 2: Die Überprüfung erfolgt „mindestens jedoch alle
-    drei Jahre“. `letzte` ist die letzte Überprüfung, `naechste` die nächste. Datum.toTag zählt ab 2000; alle Daten hier liegen danach. -/
-def ueberpruefungRechtzeitig (letzte naechste : Datum) : Bool :=
-  -- Datum.toTag zählt ab 2000; alle Daten hier liegen danach.
-  decide (naechste.toTag ≤ (plusJahre letzte 3).toTag)
+    drei Jahre“. `letzte` ist die letzte Überprüfung, `naechste` die nächste. Bis zum rechnerischen Tag `ja`; zwischen ihm und dem
+    nächsten Werktag `offen` (die Verschiebung ordnet nur Wien § 18 Abs 2 an); danach `nein`. -/
+def ueberpruefungRechtzeitig (letzte naechste : Datum) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
+  if AustrianLawLean.Grundlagen.Datum.le naechste (plusJahre letzte 3) then .ja
+  else if AustrianLawLean.Grundlagen.Datum.le naechste (AustrianLawLean.Grundlagen.Fristende.fristendeAvg33 (plusJahre letzte 3)) then .offen
+  else .nein
 
 /-- Wien § 13 Abs 3 Satz 1 und Satz 2, Tirol § 13 Abs 5 Satz 2 und Satz 3: Ein ausschließliches Recht an der Digitalisierung von
     Kulturbeständen darf „im Allgemeinen“ (Wien) bzw. „grundsätzlich“ (Tirol) für höchstens zehn Jahre gewährt werden. Wird es für mehr
@@ -156,7 +165,8 @@ def veroeffentlichungspflichtSeit2019 (abschluss : Datum) : Bool :=
   decide (tagNr 2019 7 16 ≤ abschluss.toTag)
 
 /-- Wien § 14 Abs 2, Tirol § 15 Abs 3: Die Befreiung von der kostenlosen Bereitstellung hochwertiger Datensätze gilt „für einen
-    Zeitraum von höchstens zwei Jahren ab“ dem Inkrafttreten des Durchführungsrechtsakts. `ende` ist das Ende der Befreiung. -/
+    Zeitraum von höchstens zwei Jahren ab“ dem Inkrafttreten des Durchführungsrechtsakts. `ende` ist das Ende der Befreiung.
+    Geprüft wird nur die Dauer, nicht die übrigen Voraussetzungen der Befreiung. -/
 def befreiungZulaessig (durchfuehrungsakt ende : Datum) : Bool :=
   -- Datum.toTag zählt ab 2000; alle Daten hier liegen danach.
   decide (ende.toTag ≤ (plusJahre durchfuehrungsakt 2).toTag)
@@ -183,8 +193,9 @@ example : altbestandEndetSpaetestens ⟨2043, 7, 18⟩ = true ∧ altbestandEnde
 example : veroeffentlichungspflichtSeit2019 ⟨2019, 7, 15⟩ = false ∧ veroeffentlichungspflichtSeit2019 ⟨2019, 7, 16⟩ = true := by
   decide
 
-example : ueberpruefungRechtzeitig ⟨2026, 1, 1⟩ ⟨2029, 1, 1⟩ = true ∧ ueberpruefungRechtzeitig ⟨2026, 1, 1⟩ ⟨2029, 1, 2⟩ = false := by
-  decide
+example : ueberpruefungRechtzeitig ⟨2026, 1, 1⟩ ⟨2029, 1, 1⟩ = .ja ∧ ueberpruefungRechtzeitig ⟨2026, 1, 1⟩ ⟨2029, 1, 2⟩ = .offen ∧
+    ueberpruefungRechtzeitig ⟨2026, 1, 1⟩ ⟨2029, 1, 3⟩ = .nein := by
+  decide +kernel
 
 example : befreiungZulaessig ⟨2027, 3, 1⟩ ⟨2029, 3, 1⟩ = true ∧ befreiungZulaessig ⟨2027, 3, 1⟩ ⟨2029, 3, 2⟩ = false := by
   decide

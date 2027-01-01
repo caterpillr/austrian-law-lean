@@ -38,8 +38,8 @@ theorem frage_wiwg_wochenende :
 open AustrianLawLean.WienWIWG in
 /-- **Frage:** Mein Antrag in Wien ist umfangreich und komplex. Kann die Stadt die Frist verlängern, und bis wann?
     **Antwort:** Ja, wenn sie mich bis Dienstag, 22. Dezember 2026, über die Verlängerung informiert (drei Wochen). Dann gilt die Frist
-    von acht Wochen, also bis Dienstag, 26. Jänner 2027 (§ 6 Abs 5 WIWG 2022). Kommt die Mitteilung am 23. Dezember, gibt es keine
-    Verlängerung. Ob die Stadt verlängert, ist ihre Befugnis („kann“); das Modell rechnet nur den Fall der Verlängerung. -/
+    von acht Wochen, also bis Dienstag, 26. Jänner 2027 (§ 6 Abs 5 WIWG 2022). Was bei einer späteren Mitteilung, etwa am 23. Dezember, gilt,
+    sagt das Gesetz nicht; das ist offen. Ob die Stadt verlängert, ist ihre Befugnis („kann“); das Modell rechnet nur den Fall der Verlängerung. -/
 theorem frage_wiwg_verlaengerung :
     verlaengerteBearbeitungsEnde kalender2026 (tagNr 2026 12 1) (tagNr 2026 12 22) none = some (tagNr 2027 1 26) ∧
     verlaengerteBearbeitungsEnde kalender2026 (tagNr 2026 12 1) (tagNr 2026 12 23) none = none := by
@@ -49,7 +49,7 @@ theorem frage_wiwg_verlaengerung :
 
 open AustrianLawLean.WienWIWG in
 /-- **Frage:** Die Stadt Wien hat meinen Antrag am Dienstag, 1. Dezember 2026, abgelehnt. Bis wann kann ich einen Bescheid verlangen?
-    **Antwort:** Bis Dienstag, 29. Dezember 2026, eingelangt oder vor diesem Tag der Post übergeben. Danach ist der Antrag zu spät
+    **Antwort:** Bis Dienstag, 29. Dezember 2026, bei der Behörde eingelangt oder spätestens an diesem Tag der Post übergeben. Danach ist der Antrag zu spät
     (§ 15 Abs 1 WIWG 2022; § 33 Abs 3 AVG mit § 18 Abs 2). -/
 theorem frage_wiwg_ablehnung_antrag :
     antragFrist kalender2026 (tagNr 2026 12 1) = tagNr 2026 12 29 ∧
@@ -62,7 +62,8 @@ theorem frage_wiwg_ablehnung_antrag :
 open AustrianLawLean.TirIWG in
 /-- **Frage:** Ich habe in Tirol am Dienstag, 1. Dezember 2026, einen Antrag auf Weiterverwendung gestellt. Bis wann muss die Behörde
     erledigen?
-    **Antwort:** Bis Dienstag, 29. Dezember 2026 (§ 5 Abs 5 IWG 2021). Das ist ein fester Tag, weil der Tag kein freier Tag ist. -/
+    **Antwort:** Bis Dienstag, 29. Dezember 2026; bei umfangreichen und komplexen Anträgen kann sie die Frist auf acht Wochen
+    verlängern (§ 5 Abs 5 IWG 2021). -/
 theorem frage_iwg_tirol_antwort_bis_29_dezember :
     bearbeitungsFrist kalender2026 (tagNr 2026 12 1) = Ende.am (tagNr 2026 12 29) := by
   decide

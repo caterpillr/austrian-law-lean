@@ -41,7 +41,7 @@ Keine Rechtsauskunft. Siehe README.
 Jede Funktion, die von der Fassung abhängt, nimmt den Tag, an dem das Bestellungs- oder Auswahlverfahren eingeleitet wurde, und
 antwortet vor dem ersten Tag der gelesenen Regel mit `offen` oder `none`: § 2 und § 6 ab 1. 9. 2017, § 4 Abs 2 (`frauenVorzug`) ab
 1. 12. 2017 (§ 8 Abs 3), § 3 Abs 4 ab 1. 12. 2020, § 3 Abs 2 (Vorauswahl) und § 7 (`endauswahl`) ab 1. 10. 2025 (§ 8 Abs 5).
-Vor dem 1. 10. 2025 ließ die Vorauswahl bei Führungskräften nach § 3 Abs 3 Z 1 bis 3 S.OG die fünf besten weiterkommen, und § 7 Abs 4
+In den gelesenen früheren Fassungen (nicht gelesen: 1. 12. 2017 bis 30. 11. 2020) ließ die Vorauswahl bei Führungskräften nach § 3 Abs 3 Z 1 bis 3 S.OG die fünf besten weiterkommen, und § 7 Abs 4
 verlangte von Überqualifizierten eine Erklärung; beides ist nicht modelliert.
 
 ## Rechtsprechung
@@ -51,7 +51,7 @@ Die Suche nach dem Titel der Verordnung (Vwgh, Lvwg, Vfgh; RIS, Stand 31. 12. 20
 ## Befunde
 
 * Vor dem 1. 12. 2017 lag die Grenze für den Frauenvorzug in der Dienststelle bei 45 % statt 50 %, `frauenVorzug` antwortet für
-  diese Verfahren `offen`. Vor dem 1. 10. 2025 ließ die Vorauswahl bei bestimmten Führungskräften die fünf statt der drei besten
+  diese Verfahren `offen`. In den gelesenen früheren Fassungen ließ die Vorauswahl bei bestimmten Führungskräften die fünf statt der drei besten
   weiterkommen (`vorauswahlAusscheiden` antwortet `offen`).
 * Die Höchstpunkte von 90 (Führungskräfte nach S.OG § 3 Abs 3 Z 1 bis 3) und 120 (übrige) sind als Summe von Kompetenzbereichen
   gerechnet, nicht als Gesamtbewertung. Eine Bewertung über der Höchstzahl ist nicht zulässig (`gesamt_le_hoechstpunkte`).
@@ -240,11 +240,12 @@ theorem beispiel_frauenvorzug_grenzen :
       frauenVorzug ⟨2017, 11, 30⟩ true true false true true nein = offen := by
   decide
 
-/-- Arbeitslos vor Beschäftigt (§ 7 Abs 3 Z 2): `some true` heißt, `a` wird vorgereiht; `some false`, `b`; `none`, das Merkmal trennt nicht.
+/-- Arbeitslos vor Bewerbern in aufrechten Beschäftigungsverhältnissen (§ 7 Abs 3 Z 2; gegenüber anderen Personen trennt das
+Merkmal nicht): `some true` heißt, `a` wird vorgereiht; `some false`, `b`; `none`, das Merkmal trennt nicht.
 @key 20001100/p7@LSB40029943/abs3/z2 -/
-def vorrangArbeitslos (aArbeitslos bArbeitslos : Bool) : Option Bool :=
-  if aArbeitslos && !bArbeitslos then some true
-  else if bArbeitslos && !aArbeitslos then some false
+def vorrangArbeitslos (aArbeitslos aBeschaeftigt bArbeitslos bBeschaeftigt : Bool) : Option Bool :=
+  if aArbeitslos && bBeschaeftigt && !bArbeitslos then some true
+  else if bArbeitslos && aBeschaeftigt && !aArbeitslos then some false
   else none
 
 /-- Alleinige Familienerhalter (§ 7 Abs 3 Z 3): vorzureihen; haben mehrere das Merkmal, wer die meisten unversorgten Kinder hat.
@@ -272,13 +273,15 @@ structure Person where
   punkte : Endbewertung
   frau : Bool
   arbeitslos : Bool
+  /-- Steht in einem aufrechten Beschäftigungsverhältnis (§ 7 Abs 3 Z 2). -/
+  beschaeftigt : Bool
   alleinerFamilienerhalter : Bool
   unversorgteKinder : Nat
   deriving DecidableEq, Repr
 
 /-- Reihung nach § 7 Abs 3 Z 2, dann Z 3. -/
 def reihungZ2Z3 (x y : Person) : Rang :=
-  match vorrangArbeitslos x.arbeitslos y.arbeitslos with
+  match vorrangArbeitslos x.arbeitslos x.beschaeftigt y.arbeitslos y.beschaeftigt with
   | some true => .a
   | some false => .b
   | none =>
@@ -315,9 +318,12 @@ theorem endauswahl_punkte_vor (d : Datum) (x y : Person) (u g : Bool) (w : Wertu
   simp [endauswahl, hd, h]
 
 /-- **Beispieldaten:** eine beschäftigte Frau und ein arbeitsloser Mann mit je 80 Punkten. -/
-def musterFrau : Person := ⟨⟨40, 40⟩, true, false, false, 0⟩
+def musterFrau : Person := ⟨⟨40, 40⟩, true, false, true, false, 0⟩
 /-- **Beispieldaten:** arbeitsloser Mann mit 80 Punkten. -/
-def musterMannArbeitslos : Person := ⟨⟨40, 40⟩, false, true, false, 0⟩
+def musterMannArbeitslos : Person := ⟨⟨40, 40⟩, false, true, false, false, 0⟩
+
+/-- **Beispiel:** Gegenüber jemandem ohne Beschäftigung (etwa Studium) geht Arbeitslosigkeit nicht vor; hier entscheidet Z 3. -/
+example : reihungZ2Z3 musterMannArbeitslos ⟨⟨40, 40⟩, false, false, false, true, 0⟩ = .b := by decide
 
 /-- **Beispiel:** Bei Gleichstand geht mit Frauenvorzug die Frau vor, ohne ihn (Anteil mindestens 50 %) der arbeitslose Mann. -/
 theorem beispiel_endauswahl_z1 :
@@ -331,15 +337,15 @@ theorem beispiel_endauswahl_ausnahme :
     endauswahl ⟨2026, 3, 2⟩ musterFrau musterMannArbeitslos true true ja = .b ∧
       endauswahl ⟨2026, 3, 2⟩ musterFrau musterMannArbeitslos true false nein = .offen ∧
       endauswahl ⟨2026, 3, 2⟩ musterFrau { musterMannArbeitslos with arbeitslos := false } true true ja = .offen ∧
-      endauswahl ⟨2026, 3, 2⟩ { musterFrau with arbeitslos := true } { musterMannArbeitslos with arbeitslos := false } true true offen
+      endauswahl ⟨2026, 3, 2⟩ { musterFrau with arbeitslos := true, beschaeftigt := false } { musterMannArbeitslos with arbeitslos := false } true true offen
         = .offen ∧
       endauswahl ⟨2025, 9, 30⟩ musterFrau musterMannArbeitslos true true nein = .offen := by
   decide
 
 /-- **Beispiel:** Zwei alleinige Familienerhalter: drei Kinder gehen zweien vor, gleich viele trennen nicht. -/
 theorem beispiel_reihung_kinder :
-    reihungZ2Z3 ⟨⟨40, 40⟩, false, false, true, 2⟩ ⟨⟨40, 40⟩, false, false, true, 3⟩ = .b ∧
-      reihungZ2Z3 ⟨⟨40, 40⟩, false, false, true, 2⟩ ⟨⟨40, 40⟩, false, false, true, 2⟩ = .gleichrang := by
+    reihungZ2Z3 ⟨⟨40, 40⟩, false, false, false, true, 2⟩ ⟨⟨40, 40⟩, false, false, false, true, 3⟩ = .b ∧
+      reihungZ2Z3 ⟨⟨40, 40⟩, false, false, false, true, 2⟩ ⟨⟨40, 40⟩, false, false, false, true, 2⟩ = .gleichrang := by
   decide
 
 /-- Interne und externe Ausschreibung (§ 2 Abs 1). Bei einer Führungsfunktion nach § 3 Abs 4 S.OG (`abs4`) darf extern erst ausgeschrieben

@@ -45,7 +45,7 @@ Die Suche nach „Oö. Stellenbesetzungsgesetz“ (Vwgh, Lvwg, Vfgh; RIS, Stand 
 ## Befunde
 
 * Eine Gemeindeunternehmung ist nach § 2 Z 3 keine Landesunternehmung (`ooeGemeindeunternehmung` verlangt „nicht Landesunternehmung“);
-  die beiden Begriffe überschneiden sich nicht.
+  die beiden Begriffe schließen einander aus, soweit der Aufrufer die Eingabe zur Landesunternehmung richtig setzt.
 * Halten mehrere Gemeinden den größten Anteil, entscheidet ihre Einigung, sonst der Sitz, sonst die Einwohnerzahl
   (`massgeblicheSchablone`). Haben zwei Gemeinden gleich viele Einwohner, ist es `offen`.
 * Der Text knüpft bei Gleichstand an den Sitz im Gebiet ‚der Gemeinde‘ und an die ‚beteiligten‘ Gemeinden an. Liegt der Sitz in

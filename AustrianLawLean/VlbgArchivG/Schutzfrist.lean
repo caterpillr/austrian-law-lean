@@ -25,6 +25,13 @@ Lesarten:
 * **Übergabe vor 5. September 2025:** Für solches Archivgut gilt nach § 15 Abs 2 die alte Fassung des § 10. Diese ist nicht gelesen,
   deshalb `nichtGeregelt` (keine Aussage nach der neuen Fassung). Die Verfassungsfrage ist im Modell nicht entschieden.
 
+* **Rechnerischer Tag:** Die Angebots- und Bereitstellungsfristen geben den rechnerischen Tag. Ob sich ein Ende an einem Samstag,
+  Sonntag oder Feiertag verschiebt, ist offen.
+
+## Rechtsprechung
+
+RIS-Suche nach dem Gesetz (Vwgh, Lvwg, Vfgh; 31. Dezember 2026): zu § 15 Abs 2 die unter „Spannungen“ genannte Entscheidung des LVwG; Rechtssätze sind nicht eingebunden.
+
 ## Geltungsbeginn
 
 Fassung nach LGBl. Nr. 44/2025, in Kraft seit 5. September 2025. Vor diesem Tag gibt `zugriffFunktionaer` `nichtGeregelt`, und
@@ -43,6 +50,8 @@ Keine belegt. Vor dem Landesverwaltungsgericht Vorarlberg (LVwG-383-1/2025-R12, 
 
 ## Nicht modelliert
 
+* § 6 Abs 2 Satz 1 (Unterlagen, die nicht beim Nachfolger bleiben, sind unverzüglich nach dem Ausscheiden anzubieten): keine Frist in
+  Zahlen. `anbietenSpaetestens` rechnet diese Pflicht nicht.
 * § 6 Abs 3 bis 8 (Personenbezogene Daten, Übernahme, Protokoll): keine Frist.
 * § 7 Abs 1 und 2 (Gemeindearchiv) sind gleichgebaut; nicht gesondert modelliert.
 * § 9 (Erhaltung, digitales Archivgut): keine Frist.

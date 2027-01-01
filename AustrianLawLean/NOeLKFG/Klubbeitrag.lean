@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Landtagsklubs.Bausteine
 
 /-!
@@ -7,13 +8,13 @@ import AustrianLawLean.Landtagsklubs.Bausteine
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: § 1 (`LNO40000112`), § 2 (`LNO40000113`), § 3 (`LNO40000114`), § 4 (`LNO40000115`), § 5 (`LNO40000116`);
-Gesetzesnummer 20000017; geltende Fassung am 1. Jänner 2027 (RIS-Abruf 31. Dezember 2026). Das Gesetz gilt seit
+Gesetzesnummer `20000017`; geltende Fassung am 1. Jänner 2027 (RIS-Abruf 31. Dezember 2026). Das Gesetz gilt seit
 1. Jänner 2015 in dieser Fassung; § 5 Satz 2 hebt das Gesetz vom 18. Juli 1972 auf.
 
 ## Geltungsbeginn
 
 Das Gesetz gilt in der Fassung seit 1. Jänner 2015 (RIS). Sein § 5 Satz 1 setzt den Beginn auf den 1. Jänner 1975,
-das ist der Zeitpunkt des Inkrafttretens der ersten Fassung; für Zeiträume davor rechnet das Modell nichts.
+das ist der Zeitpunkt des Inkrafttretens der ersten Fassung; `klubBildetAm` gibt vor 2015 `none`; die übrigen Funktionen prüfen keinen Stichtag.
 
 ## Beitrag und Erhöhung
 
@@ -44,16 +45,14 @@ Keine Rechtssatzaussage ist in dieses Modul übernommen.
 
 * Alle Beträge in Cent (`Nat`); Gesamtbeitrag = 282 Cent je Wahlberechtigtem bei der letzten Landtagswahl.
 * Die Stimmen und Wahlberechtigten sind Eingaben (Ergebnis der letzten Landtagswahl).
-* Abs 1 zählt alle Abgeordneten der Partei; Regierungsmitglieder gehören nach § 1 Abs 2 dem Klub an und werden hier
-  mitgezählt (Lesart).
+* Ob Regierungsmitglieder bei „mehr als drei Abgeordnete“ (§ 1 Abs 1) mitzählen, ist offen (`klubBildetMitRegierung`).
 * § 2 Abs 3 letzter Satz („mit Ablauf jenes Quartals nicht mehr zu gewähren“): nach dem Wortlaut ist das Quartal, in
   dem die Voraussetzung des § 1 wegfällt, noch voll gefördert (`letzterFoerdertag`). Eine andere Lesart sehen wir nicht.
 
 ## Nicht modelliert
 
-* **§ 1 Abs 2** (Regierungsmitglieder gehören dem Klub an): als Eingabe der Klubstärke, keine eigene Rechtsfolge.
-* **§ 2 Abs 1 Satz 1 und Abs 3** (Klubanteil nur auf Bitte der Klubs, Förderung nur bei fortbestehender Voraussetzung):
-  kein Antrag und keine Bedingung sind Eingaben der Funktionen; der Anspruch selbst ist nicht geprüft.
+* **§ 1 Abs 2** (Regierungsmitglieder gehören dem Klub an): für die Klubbildung in `klubBildetMitRegierung` (offen), sonst als Eingabe der Klubstärke.
+* **§ 2 Abs 1 Satz 1 und Abs 3** (Anspruch und Fortbestand der Voraussetzung des § 1): Der Anspruch selbst wird nicht geprüft.
 * **§ 3 Abs 3** (Neuberechnung der Teilbeträge bei geänderter Bemessungsgrundlage): Die Teilbeträge werden hier nur für
   einen Jahresbetrag gerechnet, eine Neuberechnung ist nicht geführt.
 * **§ 2 Abs 1 Satz 2** (Klubs dürfen Parteien heranziehen): kein Tatbestand mit Rechtsfolge.
@@ -63,15 +62,25 @@ Keine Rechtssatzaussage ist in dieses Modul übernommen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 1, 2, 3, 4 NÖ LKFG | `klubBildet`, `klubAnteilCent?`, `foerderBeginn`, `letzterFoerdertag`, `klubraten_summe`
+-- Modultabelle: §§ 1, 2, 3, 4 NÖ LKFG | `klubBildet`, `klubBildetAm`, `klubAnteilCent?`, `foerderBeginn`, `letzterFoerdertag`, `klubraten_summe`
 
 namespace AustrianLawLean.NOeLKFG
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Landtagsklubs
 
 /-- Der Landtagsklub: mehr als drei Abgeordnete derselben wahlwerbenden Partei (§ 1 Abs 1). Ob die Regierungsmitglieder
-mitzählen (§ 1 Abs 2), ist eine Lesart: die Zahl ist hier die der Abgeordneten einschließlich dieser Mitglieder. -/
+mitzählen (§ 1 Abs 2), ist offen: `klubBildet` rechnet nur die übergebene Zahl, `klubBildetMitRegierung` unterscheidet beide. -/
 def klubBildet (abgeordnete : Nat) : Bool := 3 < abgeordnete
+
+/-- § 1 Abs 1 und 2: mit Abgeordneten und Regierungsmitgliedern derselben Partei. Reichen die Abgeordneten allein, ist die
+Antwort `ja`; reichen sie auch mit den Regierungsmitgliedern nicht, `nein`; dazwischen `offen` (der Text sagt nur, welchem Klub
+die Regierungsmitglieder angehören). -/
+def klubBildetMitRegierung (abgeordnete regierung : Nat) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
+  if klubBildet abgeordnete then .ja else if klubBildet (abgeordnete + regierung) then .offen else .nein
+
+/-- Beispiel: Drei Abgeordnete und ein Regierungsmitglied sind die offene Lage. -/
+example : klubBildetMitRegierung 3 1 = .offen ∧ klubBildetMitRegierung 4 0 = .ja ∧ klubBildetMitRegierung 2 1 = .nein := by
+  decide
 
 /-- Beispiel: Bei drei Abgeordneten entsteht kein Klub, bei vier schon. -/
 example : klubBildet 3 = false ∧ klubBildet 4 = true := by decide
@@ -98,6 +107,16 @@ example : klubAnteilCent? 1000000 700000 70001 = none := by decide
 
 /-- Beispiel: Mehr Klubstimmen als gültige Stimmen insgesamt ist unmöglich: `none`. -/
 example : klubAnteilCent? 1000000 700000 700001 = none := by decide
+
+/-- Die Klubbildung am Stichtag: die Fassung gilt seit 1. Jänner 2015 (RIS); vor dem Stichtag `none`. -/
+def klubBildetAm (stichtag : Datum) (abgeordnete : Nat) : Option Bool :=
+  if stichtag.jahr < 2015 then none else some (klubBildet abgeordnete)
+
+/-- Beispiel: Am 31. Dezember 2014 gilt die Fassung noch nicht. -/
+example : klubBildetAm ⟨2014, 12, 31⟩ 4 = none := by decide
+
+/-- Beispiel: Am 1. Jänner 2015 gilt sie: vier Abgeordnete bilden einen Klub. -/
+example : klubBildetAm ⟨2015, 1, 1⟩ 4 = some true := by decide
 
 /-- Der nächste Quartalsbeginn nach dem Tag `d`: der erste Tag des Quartals, das auf das Quartal von `d` folgt. -/
 def naechsterQuartalsbeginn (d : Datum) : Datum :=

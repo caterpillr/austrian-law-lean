@@ -6,7 +6,7 @@ import AustrianLawLean.Landtagsklubs.Bausteine
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: § 1 (`LBG40014053`), § 2 (`LBG40028282`), § 3 (`LBG40014055`), § 4 (`LBG40028283`); Gesetzesnummer 20000915;
+Fassung: § 1 (`LBG40014053`), § 2 (`LBG40028282`), § 3 (`LBG40014055`), § 4 (`LBG40028283`); Gesetzesnummer `20000915`;
 geltende Fassung am 1. Jänner 2027 (RIS-Abruf 31. Dezember 2026). § 2 Abs 1 und Abs 3 stehen in den Fassungen seit
 2020 beziehungsweise 2025 (§ 4 Abs 2 und Abs 3); ältere Fassungen sind nicht modelliert.
 
@@ -46,7 +46,8 @@ Keine Rechtssatzaussage ist in dieses Modul übernommen.
   Landesbesoldung, nicht im Gesetz; Eingabe.
 * **§ 3 Abs 1 Satz 1** (Anweisung aus Landesmitteln auf das Konto des Klubs): Zahlungsweg ohne Frist.
 * **§ 4 Abs 2 und Abs 3** (Geltung der Änderungen ab der Kundmachung, erstmals 2020 und 2025): Übergangsrecht für
-  vergangene Jahre; das Modell rechnet nur die Fassung ab 1. Jänner 2027.
+  vergangene Jahre; das Modell rechnet die Fassung am 1. Jänner 2027; `zahlungstermineAm`
+  nennt Termine ab 2013, weil § 3 seither gleich ist.
 
 Keine Rechtsauskunft. Siehe README.
 -/

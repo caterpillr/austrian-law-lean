@@ -8,9 +8,9 @@ import AustrianLawLean.Landesarchive.Schutzfrist
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Tirol, Tiroler Archivgesetz, Gesetzesnummer `20000697`, Abruf vom 31. Dezember 2026. Modelliert ist die
-Fassung ab 1. September 2025 (LGBl. Nr. 44/2025): § 9 (`LTI40052620`), § 5 (`LTI40052617`), § 6 (`LTI40052618`), § 7 (`LTI40052619`).
+Fassung ab 1. September 2025 (LGBl. Nr. 35/2025): § 9 (`LTI40052620`), § 5 (`LTI40052617`), § 6 (`LTI40052618`), § 7 (`LTI40052619`).
 Die Vorfassung bis 31. August 2025 (nicht mit Dokumentnummer geführt) ist nicht gelesen. Darum steht vor diesem Tag `nichtGeregelt`, und eine
-Bereitstellungsfrist für Unterlagen, die davor nicht mehr benötigt wurden, ist `none`.
+Bereitstellungsfrist, die vor diesem Tag abgelaufen wäre, ist `none`.
 
 Zitate (Wortlaut der Fassung ab 1. September 2025):
 * § 9 Abs 1: „Öffentliches Archivgut unterliegt einer Schutzfrist von 20 Jahren, soweit nicht gesetzlich anderes bestimmt ist und es
@@ -28,14 +28,18 @@ Zitate (Wortlaut der Fassung ab 1. September 2025):
 Lesarten (der Wortlaut entscheidet sie nicht; ein Beispiel zeigt sie):
 * **Beginn bei Akten:** Der Beginn nach § 9 Abs 2 ist eine Eingabe (`letzteBearbeitung`); das Modell leitet ihn nicht aus Schriftstücken ab.
 * **Vorab öffentlich:** Ist das Archivgut vor der Übergabe öffentlich gewesen, entfällt die Schutzfrist nach Abs 1. Die Verlängerung
-  nach Abs 3 setzt nach ihrem Wortlaut („über 20 Jahre hinaus“) die Schutzfrist nach Abs 1 voraus (Lesart).
+  nach Abs 3 setzt nach ihrem Wortlaut („über 20 Jahre hinaus“) wohl die Schutzfrist nach Abs 1 voraus; sicher ist das nicht. Für
+  Unterlagen mit besonderen Kategorien ohne Einwilligung steht deshalb `offen`, außer auch die Regel nach Abs 3 ist schon abgelaufen (Lesart).
 * **Zusammentreffen:** Bei personenbezogenen Unterlagen ist frei erst, wenn die 20 Jahre und die Regel nach dem Tod abgelaufen sind
   (Baustein `Landesarchive.Schutzfrist`).
 * **Jahrestag:** Am Jahrestag selbst steht `offen`.
-* **Beginn bei Funktionsunterlagen (§ 9 Abs 4):** Die 20 Jahre beginnen mit dem Ausscheiden aus dem Amt. Dort ist die Regel nach Abs 3
-  nicht modelliert (`sperrfristFunktion`).
+* **Beginn bei Funktionsunterlagen (§ 9 Abs 4):** Die 20 Jahre beginnen mit dem Ausscheiden aus dem Amt. Die Regel nach Abs 3 wendet
+  `sperrfristFunktion` auch dort an (Lesart).
 * **Beginn der Bereitstellungsfrist:** Der Gesetzestext nennt keinen Beginn außer dem Ablauf der Organisationsfrist; gerechnet wird ab
   dem Tag, an dem die Unterlagen nicht mehr benötigt werden (Lesart). Die 20 Jahre sind eine Obergrenze.
+
+* **Rechnerischer Tag:** Die Angebots- und Bereitstellungsfristen geben den rechnerischen Tag. Ob sich ein Ende an einem Samstag,
+  Sonntag oder Feiertag verschiebt, ist offen.
 
 ## Geltungsbeginn
 
@@ -53,7 +57,8 @@ Fassung ab 1. September 2025 (siehe Kopf). Vor diesem Tag gibt `lage` und `sperr
 
 ## Nicht modelliert
 
-* § 1 bis § 4 (Geltungsbereich, Zweck, Begriffe, archivierungspflichtige Stellen): kein Datum, das hier zu rechnen wäre.
+* § 1 bis § 4 (Geltungsbereich, Zweck, Begriffe, archivierungspflichtige Stellen): kein Datum, das hier zu rechnen wäre. Die Funktionen prüfen
+  den Anwendungsbereich nicht (etwa § 1 Abs 2 lit d: Landtagsklubs); der Aufrufer muss ihn kennen.
 * § 5 Abs 2 und § 6 Abs 3 (Funktionsunterlagen, auf die § 9 Abs 4 verweist): nur die Eingabe `ausscheiden` ist modelliert; die Zuordnung
   zu diesen Absätzen ist nicht geprüft.
 * § 8 (Schutz archivierten Archivguts), § 9 Abs 5 bis 6 (Sicherung, Zugang während der Schutzfrist nur für Übergeber, Informationsfreiheit):
@@ -108,7 +113,10 @@ structure Unterlagen where
 def lage (u : Unterlagen) (stichtag : Datum) : Lage :=
   if Datum.lt stichtag gilt_ab then .nichtGeregelt
   else if u.vorUebergabeOeffentlich then
-    (if u.besonders && !u.einwilligung then .offen else .keineSchutzfrist)
+    (if u.besonders && !u.einwilligung then
+      (if beiLebend u.tod (personenLage (jahrestag u.letzteBearbeitung schutzfristJahre) (nachTod nachGeburtJahre u.geburt u.tod) stichtag)
+          = .abgelaufen then .abgelaufen else .offen)
+    else .keineSchutzfrist)
   else
     let allgemein := jahrestag u.letzteBearbeitung schutzfristJahre
     if u.besonders && !u.einwilligung then
@@ -119,7 +127,10 @@ def lage (u : Unterlagen) (stichtag : Datum) : Lage :=
 def sperrfristFunktion (u : Unterlagen) (ausscheiden stichtag : Datum) : Lage :=
   if Datum.lt stichtag gilt_ab then .nichtGeregelt
   else if u.vorUebergabeOeffentlich then
-    (if u.besonders && !u.einwilligung then .offen else .keineSchutzfrist)
+    (if u.besonders && !u.einwilligung then
+      (if beiLebend u.tod (personenLage (jahrestag ausscheiden schutzfristJahre) (nachTod nachGeburtJahre u.geburt u.tod) stichtag)
+          = .abgelaufen then .abgelaufen else .offen)
+    else .keineSchutzfrist)
   else
     let allgemein := jahrestag ausscheiden schutzfristJahre
     if u.besonders && !u.einwilligung then

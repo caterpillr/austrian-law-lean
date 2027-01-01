@@ -30,6 +30,7 @@ Eingaben in Cent.
 @nicht-modelliert 20001259/p3@LBG40029095/z17: Konkurrenzklausel; Wertung.
 @nicht-modelliert 20001259/p3@LBG40029095/z18: Subsidiäre Geltung von ABGB und AngG; Vertragsinhalt.
 @nicht-modelliert 20001259/p3@LBG40029095/z19: Sonstige Regelungen bei Besonderheit der Unternehmung; Wertung.
+@nicht-modelliert 20001259/p4@LBG40022198/abs1/satz1: Rahmensatz zur Abschließung der zulässigen Pensionsregelungen; die Ziffern sind einzeln behandelt, die Ausschließlichkeit selbst wird nicht geprüft.
 @nicht-modelliert 20001259/p4@LBG40022198/abs1/z2: Vorsorgeformen (Pensionskasse oder Versicherung ohne Rückkaufsrecht); Vertragsinhalt.
 @nicht-modelliert 20001259/p4@LBG40022198/abs1/z5: Anrechnung anderer Pensionen und Erwerbseinkünfte; Beträge fremder Zusagen.
 @nicht-modelliert 20001259/p4@LBG40022198/abs2: Hinwirken auf die Änderung bestehender Pensionsvereinbarungen; Bemühenspflicht.
@@ -112,7 +113,7 @@ def kuendigungsEnde (zugang : Datum) : Datum :=
   else if zugang.monat ≤ 9 then ⟨zugang.jahr + 1, 3, 31⟩
   else ⟨zugang.jahr + 1, 6, 30⟩
 
-/-- Das Ende ist immer ein Quartalsletzter. -/
+/-- Der Monat des Endes ist immer ein Quartalsmonat (März, Juni, September, Dezember); der Tag ist nicht Teil dieses Satzes. -/
 theorem kuendigungsEnde_quartal (d : Datum) :
     (kuendigungsEnde d).monat = 3 ∨ (kuendigungsEnde d).monat = 6 ∨ (kuendigungsEnde d).monat = 9 ∨
       (kuendigungsEnde d).monat = 12 := by

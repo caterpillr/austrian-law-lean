@@ -80,10 +80,11 @@ theorem frage_ooe_zuschlag :
     OoeLKFG.frauenanteilUeber40 3 7 = true ∧ OoeLKFG.frauenanteilUeber40 2 5 = false := by
   decide
 
-/-- **Frage:** Wird der Gesamtbetrag in Oberösterreich für das Jahr 2026 angepasst?
-    **Antwort:** Nein. Für das Jahr 2026 entfällt die Anpassung; es bleibt der Betrag des Vorjahres (§ 2 Abs 4 Oö LKFG). -/
-theorem frage_ooe_2026 (v a b : Nat) :
-    OoeLKFG.gesamtbetragCent? 2026 v a b = some v :=
-  OoeLKFG.anpassung_2026_entfaellt v a b
+/-- **Frage:** Wird der Gesamtbetrag in Oberösterreich für die Jahre 2026 und 2027 angepasst?
+    **Antwort:** Nein. Für diese Jahre entfällt die Anpassung; es bleibt der Betrag des Vorjahres (§ 2 Abs 4 Oö LKFG in
+    der Fassung LGBl. Nr. 122/2026). Ab 2028 wird wieder angepasst. -/
+theorem frage_ooe_2026_2027 (v a b : Nat) :
+    OoeLKFG.gesamtbetragCent? 2026 v a b = some v ∧ OoeLKFG.gesamtbetragCent? 2027 v a b = some v :=
+  ⟨OoeLKFG.anpassung_2026_entfaellt v a b, OoeLKFG.anpassung_2027_entfaellt v a b⟩
 
 end AustrianLawLean.Fragen.LandtagsklubsFinanzierung

@@ -30,7 +30,7 @@ Keine Rechtssatzaussage ist in dieses Modul übernommen.
 
 * Ein Anteil ist ganz in Cent, wenn er aufgeht; sonst gibt es keine Zahl, die das Gesetz festlegt (`anteilCent?`).
 * Der Stichtag einer Neuberechnung ist immer der Erste des Monats, der der Veränderung folgt, auch wenn die
-  Veränderung selbst am Ersten war (`monatserstesNach`).
+  Veränderung selbst am Ersten war (`monatserstesNach`; Lesart von „folgt“).
 
 ## Annahmen
 

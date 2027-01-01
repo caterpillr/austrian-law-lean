@@ -7,12 +7,16 @@ import AustrianLawLean.Landtagsklubs.Bausteine
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: § 1 (`LOO40018133`), § 2 (`LOO40026628`), § 3 (`LOO40014560`), § 4 (`LOO12008256`), § 5 (`LOO12004470`);
-Gesetzesnummer 10000338; geltende Fassung am 1. Jänner 2027 (RIS-Abruf 31. Dezember 2026).
+Gesetzesnummer `10000338`; geltende Fassung am 1. Jänner 2027 (RIS-Abruf 31. Dezember 2026).
 § 2 steht in der Fassung seit 1. Jänner 2026 (Abs 4 durch LGBl. Nr. 99/2025); die Fassungen davor sind nicht modelliert.
 
 ## Geltungsbeginn
 
-§ 2 gilt in dieser Fassung ab 1. Jänner 2026. Der Grundbetrag 2018 (§ 2 Abs 1 Satz 1) ist der Ausgang; die
+§ 2 gilt in dieser Fassung ab 1. Jänner 2026. **Änderung zum 1. Jänner 2027:** Das Landesgesetz LGBl. Nr. 122/2026
+(kundgemacht 31. Dezember 2026, Artikel VIII) ersetzt in § 2 Abs 4 Satz 1 die Worte „für das Jahr 2026“ durch „für die Jahre
+2026 und 2027“. Das RIS führt diese Änderung im Abruf vom 31. Dezember 2026 noch nicht; das Modell rechnet sie aus der
+Kundmachung im Landesgesetzblatt und übernimmt sie ab 1. Jänner 2027. Die RIS-Dokumentnummer von § 2 ist die
+Fassung bis dahin. Der Grundbetrag 2018 (§ 2 Abs 1 Satz 1) ist der Ausgang; die
 Anpassung seither ist nach Indexzahlen zu rechnen, die das Gesetz nicht nennt. Das Modell nimmt sie als Eingabe.
 
 ## Rechtsprechung
@@ -24,8 +28,9 @@ Keine Rechtssatzaussage ist in dieses Modul übernommen.
 
 * Der Klubanteil ist der Gesamtbetrag mal Klubmitglieder, geteilt durch alle Klubmitglieder (§ 2 Abs 2). Geht der Bruch
   nicht in Cent auf, regelt das Gesetz die Rundung nicht: das Modell gibt `none` aus.
-* Im Jahr 2026 findet keine Anpassung des Gesamtbetrags statt (§ 2 Abs 4 Satz 1). Der Betrag von 2025 bleibt, was immer
-  der Index zeigt; erst 2027 beginnt die Anpassung wieder vom Betrag 2026 aus (`gesamtbetragCent?`).
+* In den Jahren 2026 und 2027 findet keine Anpassung des Gesamtbetrags statt (§ 2 Abs 4 Satz 1 in der Fassung LGBl. Nr. 122/2026).
+  Der Vorjahresbetrag bleibt, was immer der Index zeigt; erst 2028 beginnt die Anpassung wieder vom Betrag 2027 aus
+  (`gesamtbetragCent?`).
 * Der Zuschlag von 3 % gilt nur, wenn mehr als 40 % der Klubmitglieder Frauen sind; genau 40 % genügen nicht (§ 2 Abs 3).
 * Die Neuberechnung nach einer Landtagswahl gilt vom Monatsersten nach der Veränderung an (§ 3 Abs 2).
 
@@ -45,10 +50,9 @@ Keine Rechtssatzaussage ist in dieses Modul übernommen.
 ## Nicht modelliert
 
 * **§ 1 Abs 1 und Abs 2** (Landesbeiträge nur zur Erfüllung parlamentarischer Aufgaben): Zweckbindung ohne eigene Rechtsfolge.
-* **§ 1 Abs 3** nur in der Frist; der Anspruchsverlust bei verspätetem Antrag ist im Satz genannt und als Folge
-  `antragsfrist` gerechnet, der Antrag selbst und seine Prüfung sind Eingaben.
+* **§ 1 Abs 3** nur in der Frist; die Funktion `antragsfrist` gibt nur den letzten Tag; ein Anspruchsverlust wird nicht gerechnet, der Antrag selbst und seine Prüfung sind Eingaben.
 * **§ 2 Abs 1 Satz 2, Abs 3 Satz 1 (Unterschied zwischen den Fassungen 2020 und 2026)**: Vorfassungen nicht gerechnet.
-* **§ 3 Abs 2 Satz 2 („oder einzustellen“)**: ob eine Veränderung den Beitrag ganz entfallen lässt, ist eine Tatfrage der
+* **§ 3 Abs 2 Satz 1 („oder einzustellen“)**: ob eine Veränderung den Beitrag ganz entfallen lässt, ist eine Tatfrage der
   Landtagsdirektion; nicht gerechnet.
 * **§ 4 Abs 3** (Rücklage für unvorhergesehene Ausgaben ist zulässig): kein Rechenschritt, nur eine Befugnis.
 * **§ 5 Abs 1** (Aufzeichnungen, Prüfung durch Wirtschaftsprüfer, Veröffentlichung in der Amtlichen Linzer Zeitung):
@@ -77,37 +81,49 @@ def antragsfrist (jahr : Nat) : Datum := ⟨jahr - 1, 12, 31⟩
 /-- Beispiel: Für 2027 ist der Antrag bis 31. Dezember 2026 zu stellen. -/
 example : antragsfrist 2027 = ⟨2026, 12, 31⟩ := by decide
 
-/-- Der Gesamtbetrag eines Jahres in Cent (§ 2 Abs 1 Satz 2, Abs 4). Im Jahr 2026 bleibt der Vorjahresbetrag, sonst wird er
+/-- Der Gesamtbetrag eines Jahres in Cent (§ 2 Abs 1 Satz 2, Abs 4 in der Fassung LGBl. Nr. 122/2026). In den Jahren 2026 und 2027
+bleibt der Vorjahresbetrag; sonst wird er
 mit dem Verhältnis `indexNeu / indexVorjahr` verändert. Die Indizes sind Eingaben (Tariflohnindex, Basis 2006 = 100): `indexNeu`
 der Index des zweiten Jahres vor dem Finanzierungsjahr, `indexVorjahr` der Index ein Jahr davor (Lesart). `none`, wenn der Bruch
 nicht aufgeht oder der Vorjahresindex 0 ist. -/
 def gesamtbetragCent? (jahr vorjahrCent indexNeu indexVorjahr : Nat) : Option Nat :=
-  if jahr = 2026 then some vorjahrCent
+  if jahr = 2026 ∨ jahr = 2027 then some vorjahrCent
   else if indexVorjahr ≠ 0 ∧ (vorjahrCent * indexNeu) % indexVorjahr = 0 then
     some (vorjahrCent * indexNeu / indexVorjahr)
   else none
 
 /-- Der Gesamtbetrag am Stichtag: die Fassung des § 2 gilt seit 1. Jänner 2026 (RIS); für Finanzierungsjahre davor ist die
-Vorfassung nicht gerechnet: `none`. -/
+Vorfassung nicht gerechnet: `none`. Die Aussetzung für 2027 gilt erst ab 1. Jänner 2027 (LGBl. Nr. 122/2026); für einen Stichtag
+davor ist das Jahr 2027 nicht gerechnet: `none`. -/
 def gesamtbetragAm (stichtag : Datum) (jahr vorjahrCent indexNeu indexVorjahr : Nat) : Option Nat :=
-  if stichtag.jahr < 2026 ∨ jahr < 2026 then none else gesamtbetragCent? jahr vorjahrCent indexNeu indexVorjahr
+  if stichtag.jahr < 2026 ∨ jahr < 2026 ∨ (jahr = 2027 ∧ stichtag.jahr < 2027) then none else gesamtbetragCent? jahr vorjahrCent indexNeu indexVorjahr
 
 /-- Beispiel: Am 31. Dezember 2025 gilt die neue Fassung des § 2 noch nicht. -/
 example : gesamtbetragAm ⟨2025, 12, 31⟩ 2026 121090000 110 100 = none := by decide
 
+/-- Beispiel: Für 2027 sagt das Modell an einem Stichtag im Jahr 2026 nichts. -/
+example : gesamtbetragAm ⟨2026, 6, 1⟩ 2027 121090000 110 100 = none := by decide
+
 /-- Beispiel: Am 1. Jänner 2026 gilt sie; das Jahr 2026 behält den Vorjahresbetrag. -/
 example : gesamtbetragAm ⟨2026, 1, 1⟩ 2026 121090000 110 100 = some 121090000 := by decide
 
-/-- Im Jahr 2026 gilt der Vorjahresbetrag, welche Indizes auch vorliegen (§ 2 Abs 4 Satz 1). -/
+/-- In den Jahren 2026 und 2027 gilt der Vorjahresbetrag, welche Indizes auch vorliegen (§ 2 Abs 4 Satz 1). -/
 theorem anpassung_2026_entfaellt (v a b : Nat) : gesamtbetragCent? 2026 v a b = some v := by
   unfold gesamtbetragCent?
   simp
 
-/-- Beispiel: 2027 mit Index 110 (neu) gegen 100 (Vorjahr) ergibt 1.331.990,00 Euro aus 1.210.900 Euro. -/
-example : gesamtbetragCent? 2027 121090000 110 100 = some 133199000 := by decide
+theorem anpassung_2027_entfaellt (v a b : Nat) : gesamtbetragCent? 2027 v a b = some v := by
+  unfold gesamtbetragCent?
+  simp
+
+/-- Beispiel: 2027 bleibt der Vorjahresbetrag, auch wenn der Index um 10 % steigt (LGBl. Nr. 122/2026). -/
+example : gesamtbetragCent? 2027 121090000 110 100 = some 121090000 := by decide
+
+/-- Beispiel: 2028 steigt der Betrag mit dem Index 110 gegen 100 auf 1.331.990,00 Euro aus 1.210.900 Euro. -/
+example : gesamtbetragCent? 2028 121090000 110 100 = some 133199000 := by decide
 
 /-- Beispiel: Ein Index, der nicht aufgeht, gibt `none` (Rundung nicht geregelt). -/
-example : gesamtbetragCent? 2027 121090001 101 100 = none := by decide
+example : gesamtbetragCent? 2028 121090001 101 100 = none := by decide
 
 /-- Mehr als 40 % der Klubmitglieder sind Frauen (§ 2 Abs 3): `2 * mitglieder < 5 * frauen`, also Frauen über 2/5. -/
 def frauenanteilUeber40 (frauen mitglieder : Nat) : Bool := 2 * mitglieder < 5 * frauen
@@ -170,12 +186,15 @@ example : veroeffentlichungsfrist 2026 = ⟨2027, 3, 31⟩ := by decide
 example : monatserstesNach ⟨2027, 12, 1⟩ = ⟨2028, 1, 1⟩ := by decide
 
 /-- Grenzfall: Der Vorjahresindex 1 ist ein gültiger Nenner. -/
-example : gesamtbetragCent? 2027 121090000 110 1 = some 13319900000 := by decide
+example : gesamtbetragCent? 2028 121090000 110 1 = some 13319900000 := by decide
+
+/-- Grenzfall: Am 1. Jänner 2027 gilt die Fassung LGBl. Nr. 122/2026, für das Jahr 2027 bleibt der Vorjahresbetrag. -/
+example : gesamtbetragAm ⟨2027, 1, 1⟩ 2027 121090000 110 100 = some 121090000 := by decide
 
 /-- Grenzfall: Am 1. Jänner 2026 gilt die Fassung, aber für das Jahr 2025 ist sie nicht gerechnet. -/
 example : gesamtbetragAm ⟨2026, 1, 1⟩ 2025 121090000 110 100 = none := by decide
 
-/-- Grenzfall: Ein Zuschlag von 3 % auf einen Betrag, der durch 50 geht, geht nicht in ganze Cent auf. -/
+/-- Grenzfall: Ein Zuschlag von 3 % auf 50 Cent sind 1,5 Cent; das geht nicht in ganze Cent auf. -/
 example : zuschlagCent? 50 = none := by decide
 
 /-- Grenzfall: Auch 25 Cent ergeben keine ganzen Cent mit 3 %. -/

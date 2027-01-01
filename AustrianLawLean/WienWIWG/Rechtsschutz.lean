@@ -23,8 +23,7 @@ liefen, ist hier nicht geprüft. Das Modul rechnet nur die Fassung dieses Gesetz
 
 ## Geltungsbeginn
 
-Verfahren nach §§ 15 bis 17 gelten ab der Antragstellung nach dem AVG (§ 18 Abs 1); Abs 1 ist mit dem Stichtag verknüpft, nicht mit dem Zugang. Für Anträge, die vor dem 9. Juli 2022 gestellt
-wurden, gilt das Vorgängergesetz (§ 23 Abs 2). Die Funktion `antragFristAb` prüft den Stichtag `stichtag`; die übrigen Funktionen rechnen ohne Stichtag.
+Für Verfahren, die am 9. Juli 2022 anhängig waren (Ersuchen davor), gilt das Vorgängergesetz (§ 23 Abs 2). Die Funktion `antragFristAb` prüft den Stichtag `stichtag`; die übrigen Funktionen rechnen ohne Stichtag.
 
 ## Rechtsprechung
 
@@ -33,7 +32,7 @@ RIS-Suche am 31. Dezember 2026 nach dem Titel des Gesetzes (Vwgh, Lvwg, Vfgh): k
 ## Befunde
 
 * Alle Fristen des Rechtsschutzes laufen nach § 18 Abs 2 mit den §§ 32 und 33 AVG. Das Ende ist deshalb ein fester Tag. Ein Antrag gilt
-  als rechtzeitig, wenn er vor dem Ende bei der Behörde eingelangt ist oder vor dem Ende dem Zustelldienst übergeben wurde (§ 33 Abs 3
+  als rechtzeitig, wenn er spätestens am letzten Tag bei der Behörde eingelangt oder dem Zustelldienst übergeben wurde (§ 33 Abs 3
   AVG; das Gesetz verweist darauf mit § 18 Abs 2 ausdrücklich).
 * Zu § 15 Abs 1 nennt der Text keinen Fristbeginn für die Entscheidung (§ 17 Abs 1 nennt ihn: ab Einlangen); das Modell rechnet ab Einlangen des Antrags
   (Annahme).
@@ -68,6 +67,7 @@ RIS-Suche am 31. Dezember 2026 nach dem Titel des Gesetzes (Vwgh, Lvwg, Vfgh): k
 @key 20000660/p16/abs2/satz2
 @nicht-modelliert 20000660/p16/abs1/satz1: Antrag auf Feststellung; Zulässigkeit ohne Zahl.
 @nicht-modelliert 20000660/p16/abs2/satz1: Weiterleitung; keine Zahl.
+@nicht-modelliert 20000660/p16/abs2/satz3-4: sinngemäße Anwendung von Verfahrensregeln des § 15 Abs 2 und Meldung eines nachträglichen Vertragsabschlusses an die Aufsichtsbehörde; Verfahrensvorschriften.
 @nicht-modelliert 20000660/p16/abs3: Zuständigkeit des Magistrats; ohne Zahl.
 @nicht-modelliert 20000660/p16/abs4: Inhalt des Antrags; Formvorschrift.
 @nicht-modelliert 20000660/p16/abs5: Ende der Pflicht nach einem Nutzungsvertrag; Rechtsfolge ohne Zahl.
@@ -87,11 +87,11 @@ open AustrianLawLean.AVG.Fristen (Tag Kalender tagNr fristEndeWochen rechtzeitig
     „ab Zugang des Vertragsangebots“) endet vier Wochen nach dem Zugang (`zugang`). -/
 def antragFrist (k : Kalender) (zugang : Tag) : Tag := fristEndeWochen k zugang 4
 
-/-- Ab `stichtag` (Inkrafttreten am 9. Juli 2022): die Antragsfrist nach § 15 Abs 1. Vor dem Stichtag keine Aussage nach diesem Gesetz (`none`). -/
-def antragFristAb (stichtag : Tag) (k : Kalender) (zugang : Tag) : Option Tag :=
-  if stichtag ≤ zugang then some (antragFrist k zugang) else none
+/-- Ab `stichtag` (Inkrafttreten am 9. Juli 2022): die Antragsfrist nach § 15 Abs 1. `ersuchen` ist der Tag des Ersuchens; ein vorher begonnenes Verfahren läuft nach altem Recht weiter (§ 23 Abs 2). Vor dem Stichtag keine Aussage nach diesem Gesetz (`none`). -/
+def antragFristAb (stichtag : Tag) (k : Kalender) (ersuchen zugang : Tag) : Option Tag :=
+  if stichtag ≤ ersuchen then some (antragFrist k zugang) else none
 
-/-- Rechtzeitigkeit des Antrags: eingelangt oder vor dem Ende dem Zustelldienst übergeben (§ 18 Abs 2 mit § 33 Abs 3 AVG). -/
+/-- Rechtzeitigkeit des Antrags: spätestens am letzten Tag eingelangt oder dem Zustelldienst übergeben (§ 18 Abs 2 mit § 33 Abs 3 AVG). -/
 def antragRechtzeitig (ende uebergabe : Tag) : Bool := rechtzeitigMitPostlauf ende uebergabe
 
 /-- § 15 Abs 1 Satz 1 (Bescheid „binnen vier Wochen“ auf Antrag), § 16 Abs 1 Satz 3 (Entscheidung über den Antrag „binnen vier Wochen ab
@@ -109,7 +109,7 @@ def neuesAngebotFrist (k : Kalender) (zustellung : Tag) : Tag := fristEndeWochen
 
 /-! ## Sätze -/
 
-/-- Nicht-trivial: Kein Bescheid- oder Antragsende liegt vor dem rechnerischen Tag, gleich ob die Verschiebung nach § 33 Abs 2 AVG
+/-- Nicht-trivial: Kein Ende der Bescheidfrist liegt vor dem rechnerischen Tag, gleich ob die Verschiebung nach § 33 Abs 2 AVG
     eintritt. Für die Bescheidfrist: vier Wochen nach Einlangen. -/
 theorem bescheidFrist_nie_frueher (k : Kalender) (einlangen : Tag) : einlangen + 7 * 4 ≤ bescheidFrist k einlangen := by
   unfold bescheidFrist fristEndeWochen
