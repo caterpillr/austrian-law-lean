@@ -14,7 +14,7 @@ namespace AustrianLawLean.Fragen.Saatgut
 
 open AustrianLawLean.PflSchG.Strafen AustrianLawLean.RebenVV.Gebuehren
 
-/-- **Frage:** In Österreich lassen Sie eine Rebsendung für die Ausfuhr in ein Drittland untersuchen. Die Sendung wird dem Kontrollorgan vorgeführt,
+/-- **Frage:** In Österreich lassen Sie eine Rebsendung für die Ausfuhr in ein Drittland untersuchen (ohne Reisekosten nach § 6 Abs 5). Die Sendung wird dem Kontrollorgan vorgeführt,
     die Untersuchung dauert 45 Minuten und findet während der Dienstzeit statt. Dürfen dafür mehr als 40 Euro verlangt werden?
     **Antwort:** Nein. Es sind 39,20 Euro: 8 Punkte Grundgebühr und 16 Punkte für jede angefangene halbe Stunde, also 40 Punkte zu
     0,98 Euro (§ 6 Abs 2 und 4 Rebenverkehrsverordnung). -/
@@ -37,14 +37,14 @@ theorem frage_geldstrafe_erste_tat :
     hoechstbetragCent ⟨2020, 3, 1⟩ .nein = some 3000000 := by
   decide
 
-/-- **Frage:** In Österreich ist dieselbe Tat ein Wiederholungsfall. Darf die Behörde dann mehr als 30 000 Euro verhängen?
+/-- **Frage:** In Österreich ist dieselbe Tat vom 1. März 2020 ein Wiederholungsfall. Darf die Behörde dann mehr als 30 000 Euro verhängen?
     **Antwort:** Offen. Das Gesetz sagt nicht, wann ein Wiederholungsfall vorliegt. Liegt er vor, sind bis zu 60 000 Euro zulässig
     (§ 14 Abs 1 Pflanzenschutzgesetz 2018). Solange die Wiederholung offen ist, nennt das Modell keinen Betrag. -/
 theorem frage_geldstrafe_wiederholung :
-    hoechstbetragCent ⟨2026, 6, 1⟩ .offen = none ∧ hoechstbetragCent ⟨2026, 6, 1⟩ .ja = some 6000000 := by
+    hoechstbetragCent ⟨2020, 3, 1⟩ .offen = none ∧ hoechstbetragCent ⟨2020, 3, 1⟩ .ja = some 6000000 := by
   decide
 
-/-- **Frage:** In Österreich bewahrt ein Betrieb seine Aufzeichnungen über Pflanzen vom 1. März 2020 an nur elf Monate auf und vernichtet sie dann. Ist das erlaubt?
+/-- **Frage:** In Österreich bewahrt ein registrierter Unternehmer seine Aufzeichnungen über Pflanzen vom 1. März 2020 an nur bis zum 1. Februar 2021 auf und vernichtet sie dann. Ist das erlaubt?
     **Antwort:** Nein. Das Pflanzenschutzgesetz 2018 verlangt, sachdienliche Unterlagen mindestens ein Jahr lang aufzubewahren
     (§ 7 Abs 3 Z 2). Ob die Aufzeichnungen vollständig waren, prüft das Modell nicht. -/
 theorem frage_aufbewahrung_elf_monate :

@@ -35,8 +35,8 @@ beim Vwgh: keine Entscheidung. Es gibt also keinen Rechtssatz, der § 14 auslegt
 ## Befunde
 
 * **Höchstbetrag ohne Wiederholungsfall (`hoechstbetragErsttatCent`):** 30 000 Euro, eine Obergrenze und keine Mindeststrafe.
-* **Höchstbetrag im Wiederholungsfall (`hoechstbetragWiederholungCent`):** 60 000 Euro. Jeder Betrag ist nur dann die Grenze,
-  wenn der Wiederholungsfall feststeht (`ja`); bei `nein` gilt der niedrigere Betrag.
+* **Höchstbetrag im Wiederholungsfall (`hoechstbetragWiederholungCent`):** 60 000 Euro. Er gilt nur, wenn der Wiederholungsfall
+  feststeht (`ja`); bei `nein` gilt der Betrag ohne Wiederholungsfall (30 000 Euro).
 * **Offen bleibt der Betrag, solange die Wiederholung offen ist:** `hoechstbetragCent … .offen = none`.
 
 ## Nicht modelliert
