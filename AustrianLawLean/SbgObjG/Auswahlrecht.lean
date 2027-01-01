@@ -36,6 +36,8 @@ und Suchen nach einzelnen Paragrafen nicht abgefragt.
 * Die Sechswochenfrist zählt ab Erhalt der Verständigung; ein Ende auf einem freien Tag bleibt offen.
 * ‚Nur jene‘ (§ 9 Abs 1) ist eine notwendige Bedingung: wer sie erfüllt, ist damit noch nicht sicher einbezogen.
 * Die Befristung bis zu neun Monaten (§ 8 Abs 2 Z 2) zählt in ganzen Monaten; Bruchteile sind Eingabe.
+* Der Vermerk des RIS nach § 8 Abs 2 Z 2 (‚aufgehoben mit 31.12.2023‘) betrifft die frühere Z 2a: nur sie ist nach § 17 Abs 3 außer
+  Kraft getreten (LGBl. Nr. 48/2022). Z 2 gilt weiter; § 8 Abs 4 verweist auf sie.
 
 ## Mutation
 
@@ -214,14 +216,15 @@ def ausschreibungAufnahme (tag : Datum) (a : Anstellung) : Option Wertung :=
     nur bei weniger als drei Dienstjahren (bei Z 1 und 6 beim Wechsel auf einen nicht ausgenommenen Dienstposten, bei Z 4 nach
     Ende der Rehabilitation), Z 7 bei jedem Wechsel auf einen unbefristeten anderen Dienstposten. Andere Fälle regelt Abs 3 nicht.
     @key 20001096/p8/abs3 -/
-def nachholverfahren (tag : Datum) (a : Anstellung) (wechselOderEnde : Bool) (dienstjahre : Nat) (zielAusgenommenOderBefristet : Bool) :
+def nachholverfahren (tag : Datum) (a : Anstellung) (wechselOderEnde : Bool) (dienstjahre : Nat)
+    (zielAusgenommen zielBefristet : Bool) :
     Option Wertung :=
   if !imZeitraum tag then none
   else some (match a with
     | .mitarbeiterstab | .refundiert =>
-        if wechselOderEnde && !zielAusgenommenOderBefristet && decide (dienstjahre < 3) then .ja else .offen
+        if wechselOderEnde && !zielAusgenommen && decide (dienstjahre < 3) then .ja else .offen
     | .rehabilitation => if wechselOderEnde && decide (dienstjahre < 3) then .ja else .offen
-    | .geringfuegig => if wechselOderEnde && !zielAusgenommenOderBefristet then .ja else .offen
+    | .geringfuegig => if wechselOderEnde && !zielBefristet then .ja else .offen
     | _ => .offen)
 
 /-- § 8 Abs 4: Wird bei einer befristet besetzten Stelle (Abs 2 Z 2) ein längerer Bedarf bekannt, ist unverzüglich öffentlich
@@ -238,14 +241,15 @@ theorem sbgobjg_ausschreibung_aufnahme :
     ausschreibungAufnahme ⟨2027, 1, 4⟩ (.ruhestand 12 false) = some ja ∧
     ausschreibungAufnahme ⟨2027, 1, 4⟩ .geringfuegig = some nein ∧ ausschreibungAufnahme ⟨2027, 1, 4⟩ .ausLehre = some nein ∧
     ausschreibungAufnahme ⟨2027, 7, 1⟩ .regulaer = none ∧
-    nachholverfahren ⟨2027, 1, 4⟩ .mitarbeiterstab true 2 false = some ja ∧
-    nachholverfahren ⟨2027, 1, 4⟩ .refundiert true 3 false = some offen ∧
-    nachholverfahren ⟨2027, 1, 4⟩ .mitarbeiterstab true 2 true = some offen ∧
-    nachholverfahren ⟨2027, 1, 4⟩ .rehabilitation true 2 true = some ja ∧
-    nachholverfahren ⟨2027, 1, 4⟩ .rehabilitation true 3 false = some offen ∧
-    nachholverfahren ⟨2027, 1, 4⟩ .geringfuegig true 10 false = some ja ∧
-    nachholverfahren ⟨2027, 1, 4⟩ .geringfuegig false 10 false = some offen ∧
-    nachholverfahren ⟨2027, 1, 4⟩ (.befristet 6) true 1 false = some offen ∧
+    nachholverfahren ⟨2027, 1, 4⟩ .mitarbeiterstab true 2 false true = some ja ∧
+    nachholverfahren ⟨2027, 1, 4⟩ .refundiert true 3 false false = some offen ∧
+    nachholverfahren ⟨2027, 1, 4⟩ .mitarbeiterstab true 2 true false = some offen ∧
+    nachholverfahren ⟨2027, 1, 4⟩ .rehabilitation true 2 true true = some ja ∧
+    nachholverfahren ⟨2027, 1, 4⟩ .rehabilitation true 3 false false = some offen ∧
+    nachholverfahren ⟨2027, 1, 4⟩ .geringfuegig true 10 true false = some ja ∧
+    nachholverfahren ⟨2027, 1, 4⟩ .geringfuegig true 10 false true = some offen ∧
+    nachholverfahren ⟨2027, 1, 4⟩ .geringfuegig false 10 false false = some offen ∧
+    nachholverfahren ⟨2027, 1, 4⟩ (.befristet 6) true 1 false false = some offen ∧
     unverzueglichAusschreiben true true = ja ∧ unverzueglichAusschreiben true false = offen ∧
     unverzueglichAusschreiben false true = offen := by decide +kernel
 

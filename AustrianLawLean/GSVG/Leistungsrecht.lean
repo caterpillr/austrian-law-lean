@@ -795,7 +795,8 @@ def forderungGegenErben (bezugsberechtigt leistungNach77Bezogen : Wertung) : Wer
 
 /-- *§ 76 Abs 1 Satz 3* (BGBl. I Nr. 147/2026): Der Zuschuss nach *§ 102c* kann ohne Rücksicht auf die Wirksamkeit der Anzeige
     für das Ende der Versicherung zurückgefordert werden, wenn für den Zeitraum rückwirkend ein Ruhen nach § 4 Abs 1 Z 1
-    angezeigt wird; für Versicherungsfälle der Mutterschaft ab 1. Mai 2027. -/
+    angezeigt wird; für Versicherungsfälle der Mutterschaft ab 1. Mai 2027.
+    @key p76/abs1/satz3 -/
 def zuschussRueckforderbar (mutterschaftsfall : Datum) (rueckwirkendesRuhen : Wertung) : Wertung :=
   und (ofBool (decide ((⟨2027, 5, 1⟩ : Datum).le mutterschaftsfall))) rueckwirkendesRuhen
 

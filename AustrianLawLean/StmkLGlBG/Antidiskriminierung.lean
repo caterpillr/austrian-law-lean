@@ -30,7 +30,7 @@ Landesverwaltungsgerichte je 0 Treffer. VwGH, VfGH und BVwG nicht abgefragt.
 
 ### Wer muss die Kündigungsgründe schriftlich darlegen?
 
-**Art:** Höchstgericht
+**Art:** Unionsrecht
 **Wortlaut:** § 28 Abs 4 Satz 3: „Im Falle der Kündigung wegen Beantragung oder der Inanspruchnahme der Rechte gemäß Art. 4, 5
 oder 6 muss der Dienstnehmer diese Gründe schriftlich darlegen.“ Satz 2 gibt dem Bediensteten das Recht, Gründe vom Dienstgeber
 zu verlangen.
