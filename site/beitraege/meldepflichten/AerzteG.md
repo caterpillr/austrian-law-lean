@@ -1,0 +1,2 @@
+## Arbeit und Krankheit
+| In Ihrer Lehrpraxis beginnt, ändert, wechselt, unterbricht oder beendet eine Ärztin oder ein Arzt die Ausbildung. | Österreichische Ärztekammer | Pflicht: binnen einem Monat, schriftlich. | Inhaberin oder Inhaber der Lehrpraxis; ebenso Gesellschafter von Lehrgruppenpraxen und andere Ausbildungsstätten | [§ 13a Abs 3 ÄrzteG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40260689/NOR40260689.html) · [Modell](AustrianLawLean/AerzteG/Ausbildungsverfahren.lean) |

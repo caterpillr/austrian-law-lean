@@ -14,6 +14,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/AerzteG/Berufsausuebung.lean",
         "AustrianLawLean/AerzteG/Berufsberechtigung.lean"
       ],
       "notiz": "Abs 1: Erfordernisse für die Ausübung des ärztlichen Berufes"
@@ -28,6 +29,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/AerzteG/Anerkennung.lean",
         "AustrianLawLean/AerzteG/Berufsberechtigung.lean"
       ],
       "notiz": "Abs 1: Erfordernisse für die selbständige Berufsausübung, Eintragung in die Ärzteliste"
@@ -166,6 +168,436 @@
       "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/AerzteG/Verjaehrungshemmung.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40260676",
+      "hash": "sha256:d6ebd9a6f5f84ebb5bf47e17db2671bf44adc06844b817bdfbdf20389832d0a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40260677",
+      "hash": "sha256:097c1853409d2a4348a4b678ee8638989f93382be24d3c8f19eb26a8411ab547",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40165438",
+      "hash": "sha256:286064ab72122a7938b634abb8b170f294bf7997edabc6f50986aa9768992cfc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40279701",
+      "hash": "sha256:6cf35f598570aee75dc905b4e7056a8b85ee14208c95a8350f14946ab4f8f1a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Anrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40279702",
+      "hash": "sha256:bc680c73eae812568842fcd9fee07426568afe5e7dc448571198a5308ab1e885",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Anrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40260684",
+      "hash": "sha256:11ea08ac771fcd6e4a78bf960f9ceb33202c1ebb70cb8cd56059266ad2a4e1e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Ausbildungsqualitaet.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "NOR40260685",
+      "hash": "sha256:00b4d04c226cf961f2a023f39ee7a807f3792cf86c6280bd5a8f4690238bf007",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Ausbildungsqualitaet.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "11b",
+      "dokumentnummer": "NOR40250626",
+      "hash": "sha256:11cb121f2b646ee032dc3d00dd0b4634780270e0c5b854b279e49995659d774d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Ausbildungsqualitaet.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40279697",
+      "hash": "sha256:259c16e43d61e2902d7d99c1159d3f57f196bf42d6fa22340fe3f2a100fb9578",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Ausbildungsstaetten.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40279698",
+      "hash": "sha256:069e5d3917c6c820bf5ceafa11f7090aadb1398da4332300d04a96bfb2c37da6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Ausbildungsstaetten.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40260689",
+      "hash": "sha256:3a5b54d3267459788e13af1e16d5e3adc0b968cb6e84c8fd35c3659de9fd691a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Ausbildungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "13b",
+      "dokumentnummer": "NOR40279700",
+      "hash": "sha256:49280ab9a55b9019f5cc527b6583a36999a36e85317b1342a06bcc85fc03e158",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Ausbildungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "13c",
+      "dokumentnummer": "NOR40260690",
+      "hash": "sha256:39c53660231ba60998f001d8e4b4f911eb70e57495a92cc2a3375633e0bdcf9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Ausbildungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "13d",
+      "dokumentnummer": "NOR40250639",
+      "hash": "sha256:aa07030a7ddbf3455fe6725b46346eef21bdf87a4d36335e7ed09871a9edef11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Ausbildungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "13e",
+      "dokumentnummer": "NOR40260696",
+      "hash": "sha256:56c7d6c639d92f2e901149c013eb212c5c25b6feb61b842ce1085534e1ce93b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Ausbildungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "NOR40279695",
+      "hash": "sha256:9a8d3726717e968599f1173b87682ea504c1aa9a0260dc257b659b73f02aefe4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Basisausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "6b",
+      "dokumentnummer": "NOR40260691",
+      "hash": "sha256:0870899b6b33aeccdc591d9cf6292f650a2d7bc311ed68bbb5d0aa0a714bdb39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Basisausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40260656",
+      "hash": "sha256:782cf0dc73f0ecaf16c7450fe713d285500babd9cefc8fb8d64ba01601161f1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Berufsausuebung.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40253527",
+      "hash": "sha256:f5ffce87db57f3a6f45640d2d2b45e3849328630d642a7fb083b6e6556899505",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Berufsausuebung.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "NOR40179646",
+      "hash": "sha256:07338a2fd1a57461e0f4c92fa45b393ccfd95254d7634d4af23811d069baef94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Berufsausuebung.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "3b",
+      "dokumentnummer": "NOR40203543",
+      "hash": "sha256:393d5d46eaa9398a35f18e255bd5551658a5f09a8c2726838272d04941f06fe6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Berufsausuebung.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40279696",
+      "hash": "sha256:688f17e85e7589c9c3278f48cbaa9d0e48c4f72909ebb73c26377585a8286884",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40260681",
+      "hash": "sha256:02ffa8bbeb55770706f6d96a501d7abdcaee026604408892096c71b9c7ba9cfc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40279724",
+      "hash": "sha256:9fe8e45509fe413f02ef580cba095f3bcf7ecf63fe2a5b9f031881dc9a6e2c32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Lehrpraxen.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "NOR40279726",
+      "hash": "sha256:54308baf038b4ff9ee61399fe84a472a870ae0f7b9f70a244b973c99d307a683",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Lehrpraxen.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40279699",
+      "hash": "sha256:c73df97581b3a410fc890e68a34953fdeccb713118fed7b7e1fb84193d76f72f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Lehrpraxen.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "254b",
+      "dokumentnummer": "NOR40279721",
+      "hash": "sha256:cbfc1a77b83322be250dbefd5f7fd7a53a626a498b23c87bdd98bdd03da6ec3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Basisausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "256",
+      "dokumentnummer": "NOR40260718",
+      "hash": "sha256:f00276a7c6bb09bbfb3a7b75ffff6244e660d51a97779bba80190141ed59c233",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Basisausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "254c",
+      "dokumentnummer": "NOR40279723",
+      "hash": "sha256:aa8b31e8c2260d72d09aaf5e8e4b6b6f641c76ef3dfa5ba41cb90aec5dda700a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Basisausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "257",
+      "dokumentnummer": "NOR40260719",
+      "hash": "sha256:2fa5601abbef034a692deb48cdf1dcb3d5991d76e32be05cfc805f4224d2dd38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "258",
+      "dokumentnummer": "NOR40260720",
+      "hash": "sha256:a40e14eef9ee0580c346b27f6535331afbca7e03208004362e060179584ed074",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Anerkennung.lean",
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "259",
+      "dokumentnummer": "NOR40260721",
+      "hash": "sha256:54ee438a1c40c83b5e0f12ab55547d2f4f13454bbeee390157cacba708ae4250",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "260",
+      "dokumentnummer": "NOR40279719",
+      "hash": "sha256:1320c435835781bb3e600d18e7942e8c23dd31657a0e42dbb0f295e7809cf8b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
       ]
     }
   ],
