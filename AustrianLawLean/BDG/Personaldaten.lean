@@ -38,8 +38,8 @@ Zu diesen Paragrafen wurde keine Rechtsprechung abgefragt.
 Die Monatsfrist des § 280b Abs 4 wird rechnerisch ausgegeben, ohne Verschiebung (ob die Verordnung (EWG, Euratom) Nr. 1182/71 oder
 § 33 Abs 2 AVG gilt, ist nicht geprüft).
 
-**Verordnungen (§ 280a Abs 7):** Abweichende Fristen regelt etwa die BMKÖS-Datenaufbewahrungsverordnung (RIS,
-Gesetzesnummer `20011653`, §§ 2 und 3, abweichend von § 280a Abs 2 bis 5, nur für ihren Bereich). Ihre Fristen sind nicht
+**Verordnungen (§ 280a Abs 7):** Abweichende Fristen regelt etwa die BMKÖS-Datenaufbewahrungsverordnung (RIS-Nummer
+`20011653`, §§ 2 und 3, abweichend von § 280a Abs 2 bis 5, nur für ihren Bereich). Ihre Fristen sind nicht
 modelliert, weitere Ressortverordnungen wurden nicht systematisch gesucht; `mindestensBis` gibt die gesetzliche Regel.
 
 **Mutation:** Fünf Mutanten überleben; sie vertauschen nur die Argumente von `Wertung.und`, das kommutativ ist (gleichwertig). Alle übrigen gültigen Mutanten sind getötet.
