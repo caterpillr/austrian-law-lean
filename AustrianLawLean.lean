@@ -1445,6 +1445,7 @@ import AustrianLawLean.Betraege.TirSBBG
 import AustrianLawLean.Betraege.Uebersicht
 import AustrianLawLean.Betraege.UG
 import AustrianLawLean.Betraege.UGB
+import AustrianLawLean.Betraege.UrhG
 import AustrianLawLean.Betraege.VbgBauprodG
 import AustrianLawLean.Betraege.VlbgSpitalG
 import AustrianLawLean.Betraege.WHLKG
@@ -3710,6 +3711,8 @@ import AustrianLawLean.Fragen.Unternehmenssteuern
 import AustrianLawLean.Fragen.Urheberrecht
 import AustrianLawLean.Fragen.UrheberrechtAusnahmen
 import AustrianLawLean.Fragen.UrheberrechtDurchsetzung
+import AustrianLawLean.Fragen.UrheberrechtVerwerten
+import AustrianLawLean.Fragen.UrheberrechtWerkUndUrheber
 import AustrianLawLean.Fragen.Urlaub
 import AustrianLawLean.Fragen.UrlaubImAlltag
 import AustrianLawLean.Fragen.Urlaubskarenz
@@ -8103,6 +8106,9 @@ import AustrianLawLean.UrhG.Darbietungen
 import AustrianLawLean.UrhG.DarbietungenFrei
 import AustrianLawLean.UrhG.Datenbank
 import AustrianLawLean.UrhG.Durchsetzung
+import AustrianLawLean.UrhG.Folgerecht
+import AustrianLawLean.UrhG.FreieWerke
+import AustrianLawLean.UrhG.GeistigeInteressen
 import AustrianLawLean.UrhG.Geldansprueche
 import AustrianLawLean.UrhG.Lichtbild
 import AustrianLawLean.UrhG.NachrichtenUndTitel
@@ -8115,14 +8121,18 @@ import AustrianLawLean.UrhG.SammlungenUndBetriebe
 import AustrianLawLean.UrhG.SchalltraegerHersteller
 import AustrianLawLean.UrhG.SchalltraegerUndRundfunk
 import AustrianLawLean.UrhG.Schutzdauer
+import AustrianLawLean.UrhG.Sendung
 import AustrianLawLean.UrhG.Speichermedienverguetung
 import AustrianLawLean.UrhG.Strafen
 import AustrianLawLean.UrhG.TechnischeMassnahmen
 import AustrianLawLean.UrhG.Unterlassung
 import AustrianLawLean.UrhG.Unterricht
+import AustrianLawLean.UrhG.Urheber
 import AustrianLawLean.UrhG.VeranstalterUndSendung
 import AustrianLawLean.UrhG.Vervielfaeltigung
+import AustrianLawLean.UrhG.Verwertungsrechte
 import AustrianLawLean.UrhG.Werk
+import AustrianLawLean.UrhG.Wiedergabe
 import AustrianLawLean.UrlG.Anspruch
 import AustrianLawLean.UrlG.Antritt2
 import AustrianLawLean.UrlG.DiagrammKrankImUrlaub

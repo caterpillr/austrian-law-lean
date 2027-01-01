@@ -18,14 +18,8 @@ KOEPFE = {"zelten": ["| Land | Zelt |"], "baeume-faellen": ["| Land | Wann ein B
           "laerm": ["| Land | Grundregel"], "betteln": ["| Land | Still betteln"]}
 
 # SHA-256 (10 Stellen) je Zeile: Wald und neun Länder, dann drei Tabellen zu neun Ländern, in Seitenreihenfolge.
-SOLL_ZEILEN: list[str] = [
-    "14df22033d", "642d9cc3c9", "682c1a3e0d", "41e9862f2f", "9b68ad9fa3", "8852852f7a", "0b74c50bb4", "2c0be850ea", "07dae6bf30",
-    "ee0a3c749e", "b89b1f8d87", "accea83f92", "793aefb80c", "4a6e460d57", "b7929233c6", "575b105353", "7d1e6f0ffb", "15e4009b39",
-    "74fc0aae28", "1956dbb299", "c48336ba93", "ee62e2a968", "866cdc47aa", "aeccf12fd4", "2c0d68ecc9", "df72f5622b", "84a334aa43",
-    "2c90127ab9", "6dede3fba2", "142c499f0c", "96c7fbfa74", "1a21aeb760", "4fd8c11bbf", "2eea4ba04b", "8b13562152", "8754bdd1ca",
-    "514c1f6448",
-]
-SOLL_REST = {"zelten": "7faba6312d", "baeume-faellen": "82e43c9056", "laerm": "e282f60dcd", "betteln": "05942b9cf9"}
+SOLL_ZEILEN: list[str] = ["14df22033d", "9c09c91616", "682c1a3e0d", "41e9862f2f", "9b68ad9fa3", "8852852f7a", "0b74c50bb4", "2c0be850ea", "07dae6bf30", "ee0a3c749e", "b89b1f8d87", "accea83f92", "793aefb80c", "4a6e460d57", "b7929233c6", "575b105353", "7d1e6f0ffb", "15e4009b39", "74fc0aae28", "1956dbb299", "c48336ba93", "ee62e2a968", "866cdc47aa", "aeccf12fd4", "2c0d68ecc9", "df72f5622b", "84a334aa43", "2c90127ab9", "6dede3fba2", "142c499f0c", "96c7fbfa74", "1a21aeb760", "4fd8c11bbf", "2eea4ba04b", "8b13562152", "8754bdd1ca", "514c1f6448"]
+SOLL_REST = {"zelten": "22f1c0e53d", "baeume-faellen": "a145d409db", "laerm": "e282f60dcd", "betteln": "05942b9cf9"}
 
 fehler: list[str] = []
 

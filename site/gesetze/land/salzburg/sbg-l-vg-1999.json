@@ -1,4 +1,4 @@
-{"land": "Salzburg", "kurz": "Sbg. L-VG 1999", "gesetzesnummer": "10001123", "titel": "Landes-Verfassungsgesetz 1999", "stand": "2026-12-21", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation LrKons, Fassung.FassungVom", "anzahl": 67,"eintraege":[
+{"land": "Salzburg", "kurz": "Sbg. L-VG 1999", "gesetzesnummer": "10001123", "titel": "Landes-Verfassungsgesetz 1999", "stand": "2027-01-01", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation LrKons, Fassung.FassungVom", "anzahl": 67,"eintraege":[
 ["§ 0","LSB11001157","Norm","",[]],
 ["Art. 1","LSB12014052","Paragraph","",[["g1","1. Abschnitt"],["g2","Allgemeine Bestimmungen"]]],
 ["Art. 2","LSB12014053","Paragraph","",[]],
@@ -13,7 +13,7 @@
 ["Art. 10a","LSB40014856","Paragraph","",[]],
 ["Art. 11","LSB12014062","Paragraph","",[["g1","3. Abschnitt"],["g2","Gesetzgebung des Landes"],["g1min","A. Landtag"]]],
 ["Art. 12","LSB12014063","Paragraph","",[]],
-["Art. 13","LSB12014064","Paragraph","",[]],
+["Art. 13","LSB40032351","Paragraph","",[]],
 ["Art. 14","LSB12014065","Paragraph","",[]],
 ["Art. 15","LSB40003820","Paragraph","",[]],
 ["Art. 16","LSB12014067","Paragraph","",[]],
@@ -65,5 +65,5 @@
 ["Art. 54","LSB12014105","Paragraph","",[["g1","9. Abschnitt"],["g2","Landesrechnungshof"]]],
 ["Art. 55","LSB12014106","Paragraph","Petitionsrecht und Zuständigkeit der Volksanwaltschaft",[["g1","10. Abschnitt"]]],
 ["Art. 56","LSB40014058","Paragraph","",[]],
-["Art. 57","LSB40029497","Paragraph","",[["g1","11. Abschnitt"],["g2","Inkrafttreten novellierter Bestimmungen und Übergangsbestimmungen dazu"]]]
+["Art. 57","LSB40032352","Paragraph","",[["g1","11. Abschnitt"],["g2","Inkrafttreten novellierter Bestimmungen und Übergangsbestimmungen dazu"]]]
 ]}
