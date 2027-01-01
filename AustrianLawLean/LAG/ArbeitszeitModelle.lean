@@ -39,7 +39,7 @@ Die Vorschriften stehen im LAG selbst; gegenüber dem AZG wurde nur die Kernrege
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 154 bis 160 LAG (Durchrechnung, Gleitzeit, Nebenarbeiten, Schichtarbeit, Überstundenpflicht) | `lag_durchrechnung_grenzen`, `lag_gleitzeit_grenzen`, `lag_ablehnung_grenzen`
+-- Modultabelle: §§ 154 bis 160 LAG (Durchrechnung, Gleitzeit, Nebenarbeiten, Schichtarbeit, Überstundenpflicht) | `lag_durchrechnung_grenzen`, `lag_gleitzeit_grenzen`, `lag_ueberstunden_ablehnbar_grenzen`
 
 namespace AustrianLawLean.LAG.ArbeitszeitModelle
 
@@ -164,7 +164,7 @@ theorem lag_gleitzeit_grenzen :
       lag_gleitzeitInhaltVollstaendig true true true true = true ∧ lag_angeordneteUeberstunden 11 9 = 2 := by decide
 
 /-- **Ablehnungsrecht und Nebenarbeit:** Erst mehr als 11 oder 52 Stunden geben das Recht, und nur in der Spitze. Sechs Stunden Nebenarbeit sind Pflicht, die siebte ist Überstunde. -/
-theorem lag_ablehnung_grenzen :
+theorem lag_ueberstunden_ablehnbar_grenzen :
     lag_ueberstundenAblehnbar true 11 52 = false ∧ lag_ueberstundenAblehnbar true 12 40 = true ∧
       lag_ueberstundenAblehnbar true 10 53 = true ∧ lag_ueberstundenAblehnbar false 12 60 = false ∧
       lag_ueberstundenPflicht true true false = false ∧ lag_ueberstundenPflicht false false true = true ∧
