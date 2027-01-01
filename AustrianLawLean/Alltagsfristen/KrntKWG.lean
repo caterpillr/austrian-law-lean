@@ -31,7 +31,7 @@ def beginn : Zeile → Beginn
 def frei : Zeile → Frei
   | .krntNeuauspflanzung => .offen
 
-/-- Das Fenster reicht vom 15. Jänner bis zum 15. Februar: davor und danach zu spät. -/
+/-- Das Fenster reicht vom 15. Jänner bis zum 15. Februar: davor ist es zu früh, danach zu spät. -/
 theorem krnt_weinbau_antragsfenster :
     dauer .krntNeuauspflanzung = .monate 1 ∧
     AustrianLawLean.KrntKWG2020.Weinbau.antragZeit 2027 ⟨2027, 1, 14⟩ = some nein ∧
