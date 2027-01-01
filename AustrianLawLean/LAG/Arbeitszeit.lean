@@ -1,7 +1,7 @@
 /-!
 # Landarbeitsgesetz 2021: Normalarbeitszeit, Überstunden und Höchstgrenzen (§§ 153, 155, 159, 160 LAG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG), CC BY 4.0. § 153 (`NOR40232772`),
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG, Gesetzesnummer `20011524`), CC BY 4.0. § 153 (`NOR40232772`),
 § 155 (`NOR40232774`), § 159 (`NOR40232778`), § 160 (`NOR40232779`). Alle vier lauten in der Fassung vom 1. Jänner 2027
 gleich; eine kundgemachte künftige Fassung gibt es nicht (abgefragt mit `--datum 2027-01-01`).
 
@@ -103,10 +103,14 @@ Abgefragt beim VwGH: `ris.py judikatur "LAG 2021" --gericht Vwgh` (7 Treffer am 
 
 ## Nicht modelliert
 
-* Durchrechnung (§ 154), Gleitzeit (§ 156), Sonderregelungen für bestimmte Tätigkeiten (§ 157), Schichtarbeit (§ 158), die
-  Einschränkungen des § 160 Abs 5 bis 7, Mehrarbeit bei Teilzeit (§ 30), die Zulässigkeit der Überstundenarbeit (§ 159 Abs 2 und 3,
-  berücksichtigungswürdige Interessen, Elementarereignisse), Arbeitszeitaufzeichnungen (§ 168), die Heranziehung von Jugendlichen
-  (§ 182).
+* `@nicht-modelliert 20011524/p153/abs3/satz3: Vorbehalt weiterer Verlängerungsmöglichkeiten ohne eigenen Tatbestand.`
+* `@nicht-modelliert 20011524/p153/abs4/satz1: Die Voraussetzungen des Einarbeitens (Ausfalltage, höchstens 13 Wochen) werden nicht geprüft.`
+* `@nicht-modelliert 20011524/p153/abs4/satz2: Verlängerung des Einarbeitungszeitraums durch Kollektivvertrag.`
+* `@nicht-modelliert 20011524/p153/abs5/satz2: Schriftliche Vereinbarung der Viertagewoche ohne Betriebsrat.`
+
+* Durchrechnung, Gleitzeit, Nebenarbeiten, Schichtarbeit, Überstundenpflicht und die Absätze 4 bis 6 des § 160 stehen in
+  `LAG.ArbeitszeitModelle`, die Arbeitszeitaufzeichnungen (§ 168) in `LAG.FreizeitUndAufzeichnungen`, die Arbeitszeit der
+  Jugendlichen (§ 182) in `LAG.JugendArbeitszeit`. Nicht modelliert ist die Mehrarbeit bei Teilzeit (§ 30).
 * Landesrecht: Ausführungsgesetze gibt es nicht (siehe oben). Die „sonstigen Feiertage“ der Länder (§ 163 Abs 8) sind in `LAG.Ruhezeit` modelliert; die Vollziehung
   durch die Landesregierung (§ 429 Z 2) und die fortgeltenden Verordnungen (§ 430 Abs 4) sind nicht modelliert.
 * Der Vierteljahreszeitraum „vier Monate“ des § 160 Abs 3 ist nicht kalendarisch gerechnet: der Aufrufer liefert die Wochen des Zeitraums.
@@ -118,7 +122,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.LAG.Arbeitszeit
 
-/-- Eine Arbeitswoche: Arbeitsstunden je Tag, Montag bis Sonntag (§ 153 Abs 1 LAG). -/
+/-- Eine Arbeitswoche: Arbeitsstunden je Tag, Montag bis Sonntag (§ 153 Abs 1 LAG).
+    @key 20011524/p153/abs1 -/
 abbrev Woche := List Nat
 
 /-- Summe einer Liste natürlicher Zahlen (Stunden einer Woche oder Wochenstunden mehrerer Wochen). -/
@@ -137,7 +142,8 @@ inductive Grundlage where
   deriving DecidableEq, Repr
 
 /-- § 153 Abs 3 bis 6: höchste tägliche Normalarbeitszeit je Grundlage: neun Stunden (Satz 1), sonst zehn (Abs 3 Satz 2, Abs 4,
-    Abs 5) oder zwölf bei Arbeitsbereitschaft (Abs 6). -/
+    Abs 5) oder zwölf bei Arbeitsbereitschaft (Abs 6).
+    @key 20011524/p153/abs3/satz1, 20011524/p153/abs3/satz2, 20011524/p153/abs4/satz3, 20011524/p153/abs5/satz1, 20011524/p153/abs6/satz1 -/
 def tagesGrenze : Grundlage → Nat
   | .regel => 9
   | .kollektivvertragZehn => 10
@@ -145,7 +151,8 @@ def tagesGrenze : Grundlage → Nat
   | .viertagewoche => 10
   | .arbeitsbereitschaft => 12
 
-/-- § 153 Abs 2 und 6: höchste wöchentliche Normalarbeitszeit: 40 Stunden, bei Arbeitsbereitschaft bis zu 60. -/
+/-- § 153 Abs 2 und 6: höchste wöchentliche Normalarbeitszeit: 40 Stunden, bei Arbeitsbereitschaft bis zu 60.
+    @key 20011524/p153/abs2 -/
 def wochenGrenze : Grundlage → Nat
   | .arbeitsbereitschaft => 60
   | _ => 40
@@ -187,7 +194,8 @@ def tagesUeberstunden (tn : Nat) : Woche → Nat
 
 /-- § 159 Abs 1 LAG: Überstunden einer Woche bei täglicher Normalarbeitszeit `tn` und wöchentlicher `wn`: das Größere aus den Stunden
     über der Tagesnormalarbeitszeit (Z 2) und den Stunden über der Wochengrenze (Z 1), damit keine Stunde doppelt zählt (Lesart,
-    Annahme 2). Bei Arbeitsbereitschaft nach § 153 Abs 6 gibt es keine Überstunden: „§ 159 ist nicht anzuwenden“. -/
+    Annahme 2). Bei Arbeitsbereitschaft nach § 153 Abs 6 gibt es keine Überstunden: „§ 159 ist nicht anzuwenden“.
+    @key 20011524/p153/abs6/satz2, 20011524/p159/abs1/satz1, 20011524/p159/abs1/z1, 20011524/p159/abs1/z2 -/
 def ueberstunden (g : Grundlage) (tn wn : Nat) (w : Woche) : Nat :=
   match g with
   | .arbeitsbereitschaft => 0
@@ -237,11 +245,13 @@ theorem arbeitsbereitschaft_keine_ueberstunden (tn wn : Nat) (w : Woche) :
 /-! ## Arbeitsspitzen und Höchstgrenzen (§§ 155, 160 LAG) -/
 
 /-- § 155 Abs 1 Satz 1: In Arbeitsspitzen darf die wöchentliche Normalarbeitszeit um drei Stunden, also auf 43 Stunden, verlängert
-    werden. -/
+    werden.
+    @key 20011524/p155/abs1/satz1 -/
 def spitzeWochenNormalarbeitszeitZulaessig (wn : Nat) : Bool := decide (wn ≤ 43)
 
 /-- § 155 Abs 1 Satz 2: Im Jahresdurchschnitt darf die wöchentliche Normalarbeitszeit von 40 Stunden nicht überschritten werden;
-    `wochen` sind die wöchentlichen Normalarbeitszeiten des Jahres. -/
+    `wochen` sind die wöchentlichen Normalarbeitszeiten des Jahres.
+    @key 20011524/p155/abs1/satz2 -/
 def jahresdurchschnittEingehalten (wochen : List Nat) : Bool := decide (stundenSumme wochen ≤ 40 * wochen.length)
 
 /-- Befund (§ 155 Abs 1, beidseitig): 43 Stunden sind in der Arbeitsspitze zulässig, 44 nicht; im Jahresdurchschnitt (ein Jahr gelesen als 52 Wochen, Lesart): 26 Wochen zu
@@ -260,12 +270,14 @@ inductive Hoechstgrenze where
   | arbeitsbereitschaft
   deriving DecidableEq, Repr
 
-/-- § 160 Abs 1 und 4: höchste Tagesarbeitszeit einschließlich Überstunden. -/
+/-- § 160 Abs 1 und 4: höchste Tagesarbeitszeit einschließlich Überstunden.
+    @key 20011524/p160/abs1 -/
 def tagesHoechst : Hoechstgrenze → Nat
   | .regel => 11
   | _ => 12
 
-/-- § 160 Abs 2 und 4: höchste Wochenarbeitszeit einschließlich Überstunden. -/
+/-- § 160 Abs 2 und 4: höchste Wochenarbeitszeit einschließlich Überstunden.
+    @key 20011524/p160/abs2 -/
 def wochenHoechst : Hoechstgrenze → Nat
   | .regel => 52
   | _ => 60
@@ -282,7 +294,8 @@ def hoechstgrenzenVerstoesse (h : Hoechstgrenze) (w : Woche) : List Verstoss :=
   (if wochenHoechst h < stundenSumme w then [Verstoss.woche] else [])
 
 /-- § 160 Abs 3 LAG: Die Wochenarbeitszeit darf einschließlich Überstunden in einem Zeitraum von vier Monaten im Durchschnitt 48
-    Stunden nicht überschreiten; `wochen` sind die Wochenarbeitszeiten des Zeitraums. -/
+    Stunden nicht überschreiten; `wochen` sind die Wochenarbeitszeiten des Zeitraums.
+    @key 20011524/p160/abs3 -/
 def durchschnitt48Eingehalten (wochen : List Nat) : Bool := decide (stundenSumme wochen ≤ 48 * wochen.length)
 
 /-- Befund (§ 160 Abs 1 und 2, beidseitig): 11 Stunden täglich und 52 wöchentlich sind der letzte zulässige Wert, 12 und 53 sind es nicht
