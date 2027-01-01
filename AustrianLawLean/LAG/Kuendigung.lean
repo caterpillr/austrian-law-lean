@@ -1,10 +1,12 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.AngG.Arbeitsvertrag
+import AustrianLawLean.AngG.Aufloesung19
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Landarbeitsgesetz 2021: Kündigung, Freizeit in der Frist, vorzeitige Beendigung (§§ 106 bis 110 LAG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG), CC BY 4.0. § 106 (`NOR40232725`), § 107 (`NOR40273796`), § 108
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG, Gesetzesnummer `20011524`), CC BY 4.0. § 106 (`NOR40232725`), § 107 (`NOR40273796`), § 108
 (`NOR40232727`), § 109 (`NOR40232728`), § 110 (`NOR40232729`); zum Übergangsrecht § 430 Abs 22 (`NOR40280861`). Alle fünf lauten in der Fassung vom 1. Jänner 2027 gleich; eine kundgemachte künftige
 Fassung gibt es nicht. Das LAG ist kein Grundsatzgesetz (Begründung im Dateikopf von `LAG.Arbeitszeit`); es gibt keine Landes-Ausführungsgesetze zu modellieren.
 
@@ -78,15 +80,25 @@ Abgefragt: `ris.py judikatur "LAG 2021 §107"` (Justiz): 0 Treffer; ebenso `"LAG
 
 ## Nicht modelliert
 
-* Abweichende Kündigungsfristen und -termine aus Kollektivverträgen (§ 107 Abs 2 und 4 „Mangels einer … günstigeren Vereinbarung“, Übergangsrecht § 430 Abs 22 mit den Fassungen vor dem 1. 7. 2025), die Kündigung bei vorübergehendem Bedarf im ersten Monat (§ 107 Abs 5) und des freien Dienstverhältnisses (Abs 6), die Anrechnung anderweitigen Erwerbs und die Naturalbezüge
-  (§ 110 Abs 1 Satz 2 und 3), Verschulden beider Teile (Abs 5), Kündigungs- und Entlassungsschutz (§§ 40 ff, 50 ff), Kollektivvertragsabweichungen (§ 108 Abs 3), Probezeit und
+* Die Höhe der Ersparnis und des anderweitigen Erwerbs nach § 110 Abs 1 Satz 3 ist Eingabe.
+* `@nicht-modelliert 20011524/p107/abs1: Anwendungsbereich (unbefristet), in Abs 2 bis 4 vorausgesetzt`
+* `@nicht-modelliert 20011524/p108/abs3: abweichende Kollektivverträge (Inhalt)`
+* `@nicht-modelliert 20011524/p110/abs3: Schadenersatz bei unberechtigtem Austritt oder verschuldeter Entlassung; die Höhe ist der Schaden (Eingabe)`
+* `@nicht-modelliert 20011524/p110/abs4: anteiliges Entgelt für schon bewirkte Leistungen, Wert als Eingabe`
+* `@nicht-modelliert 20011524/p110/abs5: Mitverschulden beider Teile, freies richterliches Ermessen`
+* Abweichende Kündigungsfristen und -termine aus Kollektivverträgen (§ 107 Abs 2 und 4 „Mangels einer … günstigeren Vereinbarung“, Übergangsrecht § 430 Abs 22 mit den Fassungen vor dem 1. 7. 2025), Verschulden beider Teile (Abs 5), Kündigungs- und Entlassungsschutz (§§ 40 ff, 50 ff), Kollektivvertragsabweichungen (§ 108 Abs 3), Probezeit und
   Auflösungsarten außerhalb von Kündigung und Zeitablauf (einvernehmliche Lösung nur genannt), die Rechtsfolgen der Entlassungsgründe im Einzelnen und die Prüfung, ob ein
   Grund wichtig ist.
+
+* `@nicht-modelliert 20011524/p430: Inkrafttretens- und Übergangsbestimmungen; zitiert nur zur zeitlichen Geltung (§ 107 ab 1. Oktober 2021, Abs 2 und 4 rückwirkend ab 1. Juli 2025), Übergangsrecht der Kollektivverträge nicht modelliert`
+
+* `@nicht-modelliert 20011524/p106/abs3: die einvernehmliche Lösung bleibt neben Abs 1 und 2 möglich, ohne Rechengröße`
+* `@nicht-modelliert 20011524/p107/abs6/satz4: Rechte aus Abs 6 sind unabdingbar, ohne Rechengröße`
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 106 bis 110 LAG (Kündigungsfristen und -termine, Freizeit in der Frist, Entlassung und Austritt, Entgelt bis zur Beendigung), § 430 Abs 22 | `agFrist_monoton`, `termin_grenzen`, `anFrist_grenzen`, `freizeit_mindestens_fuenftel`, `sofort_plus_rest`, `schadenersatz_frist_grenzen`
+-- Modultabelle: §§ 106 bis 110 LAG (Kündigungsfristen und -termine, Freizeit in der Frist, Entlassung und Austritt, Entgelt bis zur Beendigung) | `agFrist_monoton`, `termin_grenzen`, `anFrist_grenzen`, `freizeit_mindestens_fuenftel`, `sofort_plus_rest`, `schadenersatz_frist_grenzen`
 
 namespace AustrianLawLean.LAG.Kuendigung
 
@@ -94,7 +106,9 @@ open AustrianLawLean.Grundlagen
 open AngG.Arbeitsvertrag (FristDauer)
 
 /-- § 107 Abs 2 LAG: Gesetzliche Kündigungsfrist der Arbeitgeberin bzw. des Arbeitgebers nach den vollendeten Arbeitsjahren: sechs Wochen, ab
-    zwei vollendeten Arbeitsjahren zwei Monate, ab fünf drei, ab 15 vier, ab 25 fünf Monate. -/
+    zwei vollendeten Arbeitsjahren zwei Monate, ab fünf drei, ab 15 vier, ab 25 fünf Monate.
+    @key 20011524/p107/abs2/satz1
+    @key 20011524/p107/abs2/satz2 -/
 def agFrist (vollendeteArbeitsjahre : Nat) : FristDauer :=
   if 25 ≤ vollendeteArbeitsjahre then .monate 5
   else if 15 ≤ vollendeteArbeitsjahre then .monate 4
@@ -141,7 +155,8 @@ def fristEnde (zugang : Datum) (f : FristDauer) : Datum :=
   | .wochen n => zugang.plusTage (7 * n)
   | .monate n => zugang.plusMonate n
 
-/-- Frühester möglicher Endtermin der Kündigung: der erste Termin der Art `t` an oder nach dem Fristende (Annahme 2). -/
+/-- Frühester möglicher Endtermin der Kündigung: der erste Termin der Art `t` an oder nach dem Fristende (Annahme 2).
+    @key 20011524/p107/abs3/satz1 -/
 def fruehesterTermin (zugang : Datum) (f : FristDauer) (t : Termin) : Datum :=
   let e := fristEnde zugang f
   match t with
@@ -164,7 +179,9 @@ theorem an_kuendigung_beispiel :
 
 /-- § 107 Abs 4 LAG: Ist die vereinbarte Frist der Arbeitnehmerin bzw. des Arbeitnehmers zulässig? Höchstens ein halbes Jahr (sechs Monate, in Tagen gemessen
     180), und die Arbeitgeberfrist darf nicht kürzer sein. Eine kürzere Frist als einen Monat ist für die Arbeitnehmerin bzw. den Arbeitnehmer günstiger („Mangels einer … günstigeren
-    Vereinbarung“) und hier nicht ausgeschlossen. -/
+    Vereinbarung“) und hier nicht ausgeschlossen.
+    @key 20011524/p107/abs4/satz1
+    @key 20011524/p107/abs4/satz2 -/
 def anFristZulaessig (vereinbart agFristVereinbart : FristDauer) : Bool :=
   decide (vereinbart.inTagen ≤ FristDauer.inTagen (.monate 6)) && decide (vereinbart.inTagen ≤ agFristVereinbart.inTagen)
 
@@ -193,7 +210,9 @@ inductive Freizeit where
   | nichtVerlangt
   deriving DecidableEq, Repr
 
-/-- § 108 LAG: Freizeit während der Kündigungsfrist. `normalarbeitszeitMinuten` ist die wöchentliche Normalarbeitszeit in Minuten; ein Fünftel, aufgerundet (Annahme 4). -/
+/-- § 108 LAG: Freizeit während der Kündigungsfrist. `normalarbeitszeitMinuten` ist die wöchentliche Normalarbeitszeit in Minuten; ein Fünftel, aufgerundet (Annahme 4).
+    @key 20011524/p108/abs1
+    @key 20011524/p108/abs2 -/
 def freizeit (arbeitgeberKuendigt verlangt pensionMitBescheinigung : Bool) (normalarbeitszeitMinuten : Nat) : Freizeit :=
   if !arbeitgeberKuendigt then .keinAnspruchKeineArbeitgeberkuendigung
   else if pensionMitBescheinigung then .keinAnspruchPension
@@ -229,7 +248,15 @@ inductive Berechtigung where
   | nichtBerechtigt
   deriving DecidableEq, Repr
 
-/-- § 109 Abs 2 LAG: Entlassung berechtigt? `katalog` ist der erfüllte Katalogfall, `sonstiger` ein anderer wichtiger Grund. Ob ein Grund wichtig ist, prüft das Modell nicht. -/
+/-- § 109 Abs 2 LAG: Entlassung berechtigt? `katalog` ist der erfüllte Katalogfall, `sonstiger` ein anderer wichtiger Grund. Ob ein Grund wichtig ist, prüft das Modell nicht.
+    @key 20011524/p109/abs2/satz1
+    @key 20011524/p109/abs2/z1
+    @key 20011524/p109/abs2/z2
+    @key 20011524/p109/abs2/z3
+    @key 20011524/p109/abs2/z4
+    @key 20011524/p109/abs2/z5
+    @key 20011524/p109/abs2/z6
+    @key 20011524/p109/abs2/z7 -/
 def entlassungBerechtigt (katalog : Option Entlassungsgrund) (sonstiger : Bool) : Berechtigung :=
   match katalog with
   | some g => .katalogfall g
@@ -245,7 +272,8 @@ theorem arbeitgeberkatalog_hat_sieben :
     ([Entlassungsgrund.strafbareHandlung, .trunksucht, .dienstversaeumnis, .feuerUndLicht, .taetlichkeitenOderEhrverletzung, .sachbeschaedigung,
       .arbeitsverweigerung].length = 7) := by decide
 
-/-- § 110 Abs 2 LAG: Von `monate` ganzen Monaten des Zeitraums nach Abs 1 sind sofort höchstens drei Monate zu zahlen; der Rest zur vereinbarten oder gesetzlichen Zeit. -/
+/-- § 110 Abs 2 LAG: Von `monate` ganzen Monaten des Zeitraums nach Abs 1 sind sofort höchstens drei Monate zu zahlen; der Rest zur vereinbarten oder gesetzlichen Zeit.
+    @key 20011524/p110/abs2 -/
 def sofortMonate (monate : Nat) : Nat := min monate 3
 
 /-- Der Rest, der erst zur vereinbarten oder gesetzlichen Zeit zu zahlen ist (§ 110 Abs 2 zweiter Teil). -/
@@ -267,12 +295,104 @@ def sofortBetragCent (monatsentgeltCent monate : Nat) : Nat := monatsentgeltCent
 theorem sofort_beispiel : sofortBetragCent 240000 5 = 720000 ∧ 240000 * restMonate 5 = 480000 := by decide
 
 /-- § 110 Abs 6 LAG: Ist die Frist für die gerichtliche Geltendmachung von Schadenersatz wegen vorzeitiger Auflösung abgelaufen? Sechs Monate nach Ablauf des Tages, an dem der Anspruch
-    erhoben werden konnte (Lesart: Tag gleicher Benennung, Annahme 1; abgelaufen am Tag danach). -/
+    erhoben werden konnte (Lesart: Tag gleicher Benennung, Annahme 1; abgelaufen am Tag danach).
+    @key 20011524/p110/abs6 -/
 def schadenersatzFristAbgelaufen (tagErhebbar stichtag : Datum) : Bool := Datum.lt (tagErhebbar.plusMonate 6) stichtag
 
 /-- Befund (§ 110 Abs 6, beidseitig): Erhebbar am 15. 3. 2027: am 15. 9. 2027 noch rechtzeitig, am 16. 9. 2027 abgelaufen; erhebbar am 31. 8. 2027: Frist bis 29. 2. 2028 (Schaltjahr, Klemmregel). -/
 theorem schadenersatz_frist_grenzen :
     schadenersatzFristAbgelaufen ⟨2027, 3, 15⟩ ⟨2027, 9, 15⟩ = false ∧ schadenersatzFristAbgelaufen ⟨2027, 3, 15⟩ ⟨2027, 9, 16⟩ = true ∧
     schadenersatzFristAbgelaufen ⟨2027, 8, 31⟩ ⟨2028, 2, 29⟩ = false ∧ schadenersatzFristAbgelaufen ⟨2027, 8, 31⟩ ⟨2028, 3, 1⟩ = true := by decide +kernel
+
+/-! ## Ergänzungen: Beendigungswege (§ 106), vorübergehender Bedarf und freie Dienstverhältnisse (§ 107 Abs 5, 6), Austritt (§ 109 Abs 1) -/
+
+/-- Wie ein Arbeitsverhältnis nach § 106 von selbst oder durch Gestaltung endet. -/
+inductive Beendigungsweg where
+  /-- Ablauf der bestimmten Zeit (Abs 1). -/
+  | zeitablauf
+  /-- Kündigung (Abs 2); die einvernehmliche Lösung bleibt daneben immer möglich (Abs 3). -/
+  | kuendigung
+  deriving DecidableEq, Repr
+
+/-- § 106: Befristet endet das Arbeitsverhältnis mit Zeitablauf, unbefristet durch Kündigung.
+    @key 20011524/p106/abs1
+    @key 20011524/p106/abs2 -/
+def beendigungsweg (befristet : Bool) : Beendigungsweg := if befristet then .zeitablauf else .kuendigung
+
+/-- § 107 Abs 5: Frist bei einem Verhältnis nur für vorübergehenden Bedarf: im ersten Monat (`AngG.Aufloesung19.monateLetzterTag`) eine Woche (beide Teile). `none`: danach (dann gelten Abs 2 und 4), bei anderem Verhältnis und vor dem 1. Oktober 2021; am gleichnamigen Tag des Folgemonats ist auch die andere Lesart möglich.
+    Anders als § 1158 Abs 2 ABGB („jederzeit“ ohne Frist).
+    @key 20011524/p107/abs5 -/
+def bedarfsFrist (nurVoruebergehenderBedarf : Bool) (beginn zugang : Datum) : Option FristDauer :=
+  if !nurVoruebergehenderBedarf || Datum.lt zugang ⟨2021, 10, 1⟩ || Datum.lt zugang beginn || !Datum.le zugang (AngG.Aufloesung19.monateLetzterTag beginn 1) then none
+  else some (.wochen 1)
+
+/-- § 107 Abs 6: Gesetzliche Frist im freien Dienstverhältnis (§ 3 Abs 2) in der Land- und Forstwirtschaft: vier Wochen, nach vollendetem zweiten Dienstjahr sechs. `none`: vor dem 1. Jänner 2026 oder bei `andereVereinbarung`, also einer für die freie Dienstnehmerin bzw. den freien Dienstnehmer günstigeren oder
+    einer abweichenden, die schon mit Ablauf des 31. Dezember 2025 bestand und aufrecht bleibt (§ 430 Abs 20).
+    @key 20011524/p107/abs6/satz1 -/
+def freiFrist (zugang : Datum) (andereVereinbarung : Bool) (vollendeteDienstjahre : Nat) : Option FristDauer :=
+  if Datum.lt zugang ⟨2026, 1, 1⟩ || andereVereinbarung then none else some (.wochen (if 2 ≤ vollendeteDienstjahre then 6 else 4))
+
+/-- § 107 Abs 6 Satz 1: Frühester Termin der Kündigung: 15. oder Letzter des Monats nach Ablauf der Frist.
+    @key 20011524/p107/abs6/satz1 -/
+def freiTermin (zugang : Datum) (andereVereinbarung : Bool) (vollendeteDienstjahre : Nat) : Option Datum :=
+  (freiFrist zugang andereVereinbarung vollendeteDienstjahre).map (fun f => fruehesterTermin zugang f .fuenfzehnterOderLetzter)
+
+/-- § 107 Abs 6 Satz 2 und 3: Wurde der erste Monat als Probezeit vereinbart, ist das freie Dienstverhältnis in dieser Zeit jederzeit lösbar. Am gleichnamigen Tag des Folgemonats `offen`; vor dem 1. Jänner 2026 `offen`. `nein`: nicht nach Satz 3; eine ältere abweichende Vereinbarung kann mehr erlauben (§ 430 Abs 20).
+    @key 20011524/p107/abs6/satz2
+    @key 20011524/p107/abs6/satz3 -/
+def freiProbeLoesbar (probeVereinbart : Bool) (beginn tag : Datum) : Wertung.Wertung :=
+  if Datum.lt tag ⟨2026, 1, 1⟩ || Datum.lt tag beginn then .offen
+  else if !probeVereinbart then .nein
+  else if Datum.le tag (AngG.Aufloesung19.monateLetzterTag beginn 1) then .ja else if tag == beginn.plusMonate 1 then .offen else .nein
+
+/-- Austrittsgründe nach § 109 Abs 1 Z 1 bis 6. -/
+inductive Austrittsgrund where
+  | arbeitsunfaehigkeit | entgeltOderVertragsverletzung | taetlichkeitenOderEhrverletzung | familienveraenderung
+  | schutzpflichtverletzung | alterspension
+  deriving DecidableEq, Repr
+
+/-- § 109 Abs 1: Vorzeitiger Austritt berechtigt? Ein Fall des Katalogs, sonst ein sonstiger wichtiger Grund („insbesondere“).
+    @key 20011524/p109/abs1/satz1
+    @key 20011524/p109/abs1/z1
+    @key 20011524/p109/abs1/z2
+    @key 20011524/p109/abs1/z3
+    @key 20011524/p109/abs1/z4
+    @key 20011524/p109/abs1/z5
+    @key 20011524/p109/abs1/z6 -/
+def austrittBerechtigt (katalog : Option Austrittsgrund) (sonstiger : Bool) : Bool := katalog.isSome || sonstiger
+
+/-- Befund (§ 106, § 107 Abs 5 und 6, § 109 Abs 1): Bedarfsvertrag mit Beginn 1. März 2027 hat bis 31. März die Wochenfrist; freie Dienstverhältnisse vier, ab zwei Jahren sechs Wochen zum 15. oder Letzten. -/
+theorem lag_beendigung_ergaenzung :
+    beendigungsweg true = .zeitablauf ∧ beendigungsweg false = .kuendigung ∧
+    bedarfsFrist true ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = some (.wochen 1) ∧ bedarfsFrist true ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = none ∧
+    bedarfsFrist false ⟨2027, 3, 1⟩ ⟨2027, 3, 5⟩ = none ∧ bedarfsFrist true ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = none ∧
+    bedarfsFrist true ⟨2021, 9, 1⟩ ⟨2021, 9, 30⟩ = none ∧ bedarfsFrist true ⟨2021, 9, 15⟩ ⟨2021, 10, 1⟩ = some (.wochen 1) ∧
+    freiFrist ⟨2026, 1, 1⟩ false 1 = some (.wochen 4) ∧ freiFrist ⟨2027, 1, 1⟩ false 2 = some (.wochen 6) ∧ freiFrist ⟨2025, 12, 31⟩ false 5 = none ∧ freiFrist ⟨2027, 1, 1⟩ true 2 = none ∧ freiTermin ⟨2027, 1, 1⟩ true 2 = none ∧
+    bedarfsFrist true ⟨2027, 1, 31⟩ ⟨2027, 2, 28⟩ = some (.wochen 1) ∧ freiProbeLoesbar true ⟨2027, 1, 31⟩ ⟨2027, 2, 28⟩ = .ja ∧
+    freiTermin ⟨2027, 3, 1⟩ false 1 = some ⟨2027, 3, 31⟩ ∧ freiTermin ⟨2027, 3, 18⟩ false 2 = some ⟨2027, 4, 30⟩ ∧
+    freiProbeLoesbar true ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = .ja ∧ freiProbeLoesbar true ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .offen ∧
+    freiProbeLoesbar true ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = .nein ∧ freiProbeLoesbar false ⟨2027, 3, 1⟩ ⟨2027, 3, 5⟩ = .nein ∧
+    freiProbeLoesbar true ⟨2027, 3, 5⟩ ⟨2027, 3, 1⟩ = .offen ∧ freiProbeLoesbar true ⟨2025, 12, 1⟩ ⟨2025, 12, 31⟩ = .offen ∧
+    freiProbeLoesbar true ⟨2025, 12, 31⟩ ⟨2026, 1, 1⟩ = .ja ∧
+    austrittBerechtigt (some .alterspension) false = true ∧ austrittBerechtigt none true = true ∧ austrittBerechtigt none false = false := by decide +kernel
+
+/-- § 110 Abs 1 Satz 2: Naturalbezüge sind in Geld zu vergüten, wenn und soweit die Naturalleistung nicht möglich ist.
+    @key 20011524/p110/abs1/satz2 -/
+def naturalVerguetungCent (naturalWertCent : Nat) (naturalleistungMoeglich : Bool) : Nat := if naturalleistungMoeglich then 0 else naturalWertCent
+
+/-- § 110 Abs 1 Satz 1 und 3, Abs 2: Entgelt nach den ersten drei Monaten (`restCent`) vermindert um Ersparnis, anderweitigen Erwerb und absichtlich Versäumtes; die ersten drei Monate sind ohne Abzug (Abs 2).
+    @key 20011524/p110/abs1/satz1
+    @key 20011524/p110/abs1/satz3 -/
+def restNachAnrechnungCent (restCent erspartCent erworbenCent versaeumtCent : Nat) : Nat := restCent - (erspartCent + erworbenCent + versaeumtCent)
+
+/-- Befund (§ 110 Abs 1): Natural nur bei Unmöglichkeit in Geld; Anrechnung nie unter null. -/
+theorem lag_kuendigungsentschaedigung :
+    naturalVerguetungCent 500 true = 0 ∧ naturalVerguetungCent 500 false = 500 ∧ restNachAnrechnungCent 10000 2000 3000 1000 = 4000 ∧
+    restNachAnrechnungCent 1000 2000 0 0 = 0 := by decide
+
+/-- Befund (§ 107 Abs 5 und 6, Ränder): Schon am Beginn gilt die Wochenfrist und die Probezeit; endet die Frist vor dem 15., ist der 15. der Termin. -/
+theorem lag_beendigung_raender :
+    bedarfsFrist true ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = some (.wochen 1) ∧ freiProbeLoesbar true ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja ∧
+    freiTermin ⟨2027, 3, 10⟩ false 1 = some ⟨2027, 4, 15⟩ := by decide +kernel
 
 end AustrianLawLean.LAG.Kuendigung

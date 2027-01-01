@@ -4,7 +4,7 @@ import AustrianLawLean.LAG.Urlaub
 /-!
 # Landarbeitsgesetz 2021: Ersatzleistung für Urlaub bei Beendigung (§ 105 LAG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG) § 105 (`NOR40247602`), CC BY 4.0. Die Fassung vom 1. Jänner 2027
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG, Gesetzesnummer `20011524`) § 105 (`NOR40247602`), CC BY 4.0. Die Fassung vom 1. Jänner 2027
 ist gleich; eine kundgemachte künftige Fassung gibt es nicht. Das LAG ist kein Grundsatzgesetz (Begründung im Dateikopf von `LAG.Arbeitszeit`).
 
 Zitate:
@@ -49,7 +49,7 @@ Abgefragt: `ris.py judikatur "LAG"` (Justiz): keine Entscheidung zu § 105 LAG 2
 
 ## Nicht modelliert
 
-* Teilzeit nach den §§ 44, 45 oder 51 LAG (Abs 4), Form und Zeitpunkt des Hinweises auf die Verjährung und der Mindesturlaub nach Art 7 der Richtlinie 2003/88/EG (siehe
+* Form und Zeitpunkt des Hinweises auf die Verjährung und der Mindesturlaub nach Art 7 der Richtlinie 2003/88/EG (siehe
   `AngG.Arbeitsvertrag`), die Verjährung der Ersatzleistung selbst, die Rechtsnachfolge bei mehreren Erben und die Frage, ob nicht unterhaltsberechtigte
   Erben anderes bekommen.
 
@@ -63,10 +63,17 @@ namespace AustrianLawLean.LAG.Urlaubsersatz
 open AustrianLawLean.Grundlagen
 open UrlG.Ersatzleistung
 
-/-- § 105 Abs 1 und 2 LAG: Ersatzleistung für das laufende Urlaubsjahr in Cent; Wortlaut wie § 10 Abs 1 und 2 UrlG. -/
+/-- § 105 Abs 1 und 2 LAG: Ersatzleistung für das laufende Urlaubsjahr in Cent; Wortlaut wie § 10 Abs 1 und 2 UrlG.
+    @key 20011524/p105/abs1/satz1
+    @key 20011524/p105/abs1/satz2
+    @key 20011524/p105/abs2 -/
 def ersatzCent (b : Beendigung) (u : Urlaubsjahr) (tagessatz : Nat) : Nat := UrlG.Ersatzleistung.ersatzCent b u tagessatz
 
-/-- § 105 Abs 1 Satz 3 und 4 LAG: Rückzahlung in Cent, nur bei unberechtigtem Austritt und verschuldeter Entlassung. -/
+/-- § 105 Abs 1 Satz 3 und 4 LAG: Rückzahlung in Cent, nur bei unberechtigtem Austritt und verschuldeter Entlassung.
+    @key 20011524/p105/abs1/s1
+    @key 20011524/p105/abs1/z1
+    @key 20011524/p105/abs1/z2
+    @key 20011524/p105/abs1/satz3 -/
 def rueckzahlungCent (b : Beendigung) (u : Urlaubsjahr) (tagessatz : Nat) : Nat :=
   UrlG.Ersatzleistung.rueckzahlungCent b u tagessatz
 
@@ -83,7 +90,8 @@ theorem austritt_nie_mehr (b : Beendigung) (u : Urlaubsjahr) :
     ersatzZaehler .unberechtigterAustritt u ≤ ersatzZaehler b u := UrlG.Ersatzleistung.austritt_nie_mehr b u
 
 /-- § 105 Abs 3 LAG: Werktage aus Vorjahren, die am Tag der `beendigung` noch nicht nach § 100 Abs 7 LAG verjährt sind (je Rest `LAG.Urlaub.verjaehrt`).
-    `none`: Es steht nicht fest, ob ein Rest verjährt ist, oder die Beendigung lag vor dem 1. 7. 2021 (§ 105 LAG 2021 galt noch nicht). Wortlaut wie § 10 Abs 3 UrlG. -/
+    `none`: Es steht nicht fest, ob ein Rest verjährt ist, oder die Beendigung lag vor dem 1. 7. 2021 (§ 105 LAG 2021 galt noch nicht). Wortlaut wie § 10 Abs 3 UrlG.
+    @key 20011524/p105/abs3 -/
 def vorjahreWerktage (k : Fristende.Fristkalender) (reste : List Rest) (beendigung : Datum) (hemmungBehauptet arbeitgeberHinweisErfolgt : Bool) : Option Nat :=
   if Datum.lt beendigung ⟨2021, 7, 1⟩ then none
   else summeBeitraege (reste.map (fun r =>
@@ -118,7 +126,8 @@ inductive ErbeRecht where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 105 Abs 5 LAG: Ersatzleistung bei Tod. Nur für gesetzliche Erben, zu deren Erhaltung die Erblasserin bzw. der Erblasser verpflichtet war. -/
+/-- § 105 Abs 5 LAG: Ersatzleistung bei Tod. Nur für gesetzliche Erben, zu deren Erhaltung die Erblasserin bzw. der Erblasser verpflichtet war.
+    @key 20011524/p105/abs5 -/
 def erbeRecht (gesetzlicherErbe unterhaltspflichtigGewesen : Bool) : ErbeRecht :=
   if gesetzlicherErbe && unterhaltspflichtigGewesen then .gebuehrt else .nichtGeregelt
 
@@ -130,5 +139,19 @@ theorem erben_nur_unterhaltsberechtigte :
 /-- Befund (§ 105 Abs 5 gegen § 10 Abs 5 UrlG): Wo das UrlG „den Erben“ nennt, ist das LAG enger: Aus `erbeRecht = gebuehrt` folgt beides. -/
 theorem erbeRecht_gebuehrt_iff (e u : Bool) : erbeRecht e u = .gebuehrt ↔ e = true ∧ u = true := by
   cases e <;> cases u <;> simp [erbeRecht]
+
+/-- § 105 Abs 4 LAG: Endet das Verhältnis während Teilzeit nach §§ 44, 45 oder 51 durch unverschuldete Entlassung, begründeten Austritt, Kündigung der Arbeitgeberseite oder einvernehmlich, zählt die überwiegend geleistete Arbeitszeit des Urlaubsjahres, in dem der Anspruch entstand; sonst die aktuelle.
+    @key 20011524/p105/abs4/satz1
+    @key 20011524/p105/abs4/s1
+    @key 20011524/p105/abs4/z1
+    @key 20011524/p105/abs4/z2
+    @key 20011524/p105/abs4/z3
+    @key 20011524/p105/abs4/z4 -/
+def ersatzArbeitszeit (elternteilzeit einerDerVierBeendigungsarten : Bool) (ueberwiegendImUrlaubsjahrMinuten aktuellMinuten : Nat) : Nat :=
+  if elternteilzeit && einerDerVierBeendigungsarten then ueberwiegendImUrlaubsjahrMinuten else aktuellMinuten
+
+/-- Befund (§ 105 Abs 4): Nur Teilzeit und eine der vier Beendigungsarten führen zur früheren Arbeitszeit. -/
+theorem lag_ersatz_arbeitszeit :
+    ersatzArbeitszeit true true 2400 1200 = 2400 ∧ ersatzArbeitszeit true false 2400 1200 = 1200 ∧ ersatzArbeitszeit false true 2400 1200 = 1200 := by decide
 
 end AustrianLawLean.LAG.Urlaubsersatz
