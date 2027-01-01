@@ -1683,6 +1683,7 @@ import AustrianLawLean.BgldLTWO.Stimme
 import AustrianLawLean.BgldLTWO.Verzeichnis
 import AustrianLawLean.BgldLTWO.Vorschlag
 import AustrianLawLean.BgldLTWO.Wahlrecht
+import AustrianLawLean.BgldLUAG.Umweltanwaltschaft
 import AustrianLawLean.BgldLVwG.Bezugsanpassung
 import AustrianLawLean.BgldMindestabstaende.Pflanzabstand
 import AustrianLawLean.BgldNG.Draussen
@@ -3490,6 +3491,7 @@ import AustrianLawLean.Fragen.Landesabgabenuebersicht
 import AustrianLawLean.Fragen.Landesarchive
 import AustrianLawLean.Fragen.LandesbedienstetenKarenz
 import AustrianLawLean.Fragen.LandesdienstOoeKarenzPraktikum
+import AustrianLawLean.Fragen.LandeskontrolleOmbud
 import AustrianLawLean.Fragen.LandesOeffnungszeiten
 import AustrianLawLean.Fragen.LandesOeffnungszeitenWoche
 import AustrianLawLean.Fragen.LandesParteienfoerderung
@@ -7400,6 +7402,7 @@ import AustrianLawLean.StmkKBBG.Errichtung
 import AustrianLawLean.StmkKBBG.Gruppen
 import AustrianLawLean.StmkKBBG.Personal
 import AustrianLawLean.StmkKBBG.Tageseltern
+import AustrianLawLean.StmkKontrollG.Kontrollinitiative
 import AustrianLawLean.StmkKSG.Entschaedigung
 import AustrianLawLean.StmkKSG.Notfallplaene
 import AustrianLawLean.StmkKSG.Strafen
@@ -8011,6 +8014,7 @@ import AustrianLawLean.TirLFG.Mitglieder
 import AustrianLawLean.TirLPG.Draussen
 import AustrianLawLean.TirLPG.Hundehaltung
 import AustrianLawLean.TirLTWO.Wahlrecht
+import AustrianLawLean.TirLVAG.Landesvolksanwalt
 import AustrianLawLean.TirLVwG.Ruhestand
 import AustrianLawLean.TirLWSchG.Berufsschulpflicht
 import AustrianLawLean.TirMSchG.Foerderung

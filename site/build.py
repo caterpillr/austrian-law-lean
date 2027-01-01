@@ -2129,6 +2129,7 @@ FRAGEN_GRUPPE = {
     "Landtag": 7,  # AustrianLawLean/Fragen/Landtag.lean
     "LandtagAnfragen": 7,  # AustrianLawLean/Fragen/LandtagAnfragen.lean (Anfragen in drei Landtagen)
     "StmkBedienstetenschutz": 2,  # AustrianLawLean/Fragen/StmkBedienstetenschutz.lean (Bedienstetenschutz Steiermark)
+    "LandeskontrolleOmbud": 2,  # AustrianLawLean/Fragen/LandeskontrolleOmbud.lean (Kontrollinitiative Steiermark, Landesvolksanwalt Tirol, Landesumweltanwaltschaft Burgenland)
     "NoeGemeindeabgaben": 5,  # AustrianLawLean/Fragen/NoeGemeindeabgaben.lean (NÖ Gemeinde-Verwaltungsabgaben 2027)
     "NoeElternkarenz": 2,  # AustrianLawLean/Fragen/NoeElternkarenz.lean (NÖ MSchLG, NÖ VKUG 2000)
     "Aufsichtsorgane": 3,  # AustrianLawLean/Fragen/Aufsichtsorgane.lean (Tiroler Bergwacht)
