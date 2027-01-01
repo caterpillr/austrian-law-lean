@@ -108,3 +108,7 @@ Alle neuen Funktionen, Fragen, Befunde und Fehlerseiten gegen die §§ 118 bis 1
 * Kommentar zum Verjährungsbeispiel zu § 127 an die Rechnung angeglichen.
 
 Nicht nachgelesen: Rechtssätze und Materialien.
+
+## Gate
+
+Volles Gate am 1. Jänner 2027 auf `9a7a23f30`: alle Spalten 0 (Negativkontrollen nicht nötig, Prüfcode unverändert).
