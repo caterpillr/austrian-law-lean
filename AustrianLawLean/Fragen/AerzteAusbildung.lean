@@ -36,7 +36,7 @@ theorem frage_aerzt_ohne_berechtigung :
 /-! ## Ausbildung zum Facharzt -/
 
 /-- **Frage:** Sie beginnen im Juli 2026 in Österreich die Basisausbildung und wollen Facharzt für Allgemeinmedizin und Familienmedizin werden. Reichen danach 6 Monate Schwerpunktausbildung?
-    **Antwort:** Ja. Für einen Beginn zwischen 1. Juni 2026 und 31. Mai 2027 genügen 6 Monate Schwerpunktausbildung nach 33 Monaten Grundausbildung (§§ 7 Abs 1, 257 Ärztegesetz 1998). Dazu kommen die Basisausbildung und die fachärztliche Prüfung. -/
+    **Antwort:** Ja. Für einen Beginn zwischen 1. Juni 2026 und 31. Mai 2027 genügen 6 Monate Schwerpunktausbildung nach 33 Monaten Grundausbildung (§§ 7 Abs 1, 257 Ärztegesetz 1998). Dazu kommen die Basisausbildung und die fachärztliche Prüfung. § 7 Abs 1 nennt daneben eine Gesamtdauer von 51 Monaten, die so nicht erreicht wird; die Antwort geht davon aus, dass die Übergangsregel des § 257 auch insoweit vorgeht. Fragen Sie vor dem Abschluss die Ärztekammer. -/
 theorem frage_schwerpunkt_2026 :
     Facharztausbildung.ausbildungAllgemeinmedizin ⟨2026, 7, 1⟩ false true Facharztausbildung.grundMinimum 6 true = .ja := by
   decide
@@ -50,7 +50,7 @@ theorem frage_sonderfach_54_monate :
 /-! ## Teilzeit, Anerkennung, Anrechnung -/
 
 /-- **Frage:** Sie wollen in der ärztlichen Ausbildung in Österreich nur 10 Stunden pro Woche arbeiten. Geht das?
-    **Antwort:** Nein. Die vereinbarte Teilzeit muss mindestens zwölf Stunden pro Woche betragen (§ 11 Abs 9 Ärztegesetz 1998). Mit Teilzeit verlängert sich die Ausbildung entsprechend. -/
+    **Antwort:** Nein. Die vereinbarte Teilzeit muss mindestens zwölf Stunden pro Woche betragen (§ 11 Abs 9 Ärztegesetz 1998). Mit Teilzeit verlängert sich die Ausbildung entsprechend. In einer Lehrpraxis darf die Wochendienstzeit höchstens auf die Hälfte sinken (§ 12 Abs 7). -/
 theorem frage_teilzeit_zehn_stunden :
     Ausbildungsqualitaet.teilzeitVereinbarungZulaessig true 10 .ja = .nein := by
   decide
