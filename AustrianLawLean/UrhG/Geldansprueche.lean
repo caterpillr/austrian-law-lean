@@ -1,6 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.MarkSchG.Ansprueche
 
 /-!

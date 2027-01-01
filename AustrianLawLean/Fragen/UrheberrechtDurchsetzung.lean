@@ -19,7 +19,7 @@ open AustrianLawLean.MarkSchG.Ansprueche (Anspruchsfolge)
 
 open UrhG.Geldansprueche in
 /-- **Frage:** Ich habe aus Versehen ein fremdes Foto auf meine Website in Österreich gestellt. Muss ich zahlen?
-    **Antwort:** Ja, ein angemessenes Entgelt auch ohne Verschulden, wenn die Nutzung unbefugt war und der Schutz noch läuft (§ 86 UrhG). Ein Versehen schließt Fahrlässigkeit nicht aus: Wer fremde Bilder nutzt, muss sich über die Rechte vergewissern (RS0133246). Bei Verschulden kommen Schadenersatz und das doppelte Entgelt dazu (§ 87 UrhG). Ob eine freie Werknutzung oder eine Erlaubnis die Nutzung deckt, ist vorher zu prüfen. -/
+    **Antwort:** Ja, ein angemessenes Entgelt auch ohne Verschulden, wenn die Nutzung unbefugt war und der Schutz noch läuft (§ 86 UrhG). Ein Versehen schließt Fahrlässigkeit nicht aus: Wer fremde Bilder nutzt, muss sich über die Rechte vergewissern (RS0133246). Bei Verschulden kann statt des einfachen das doppelte Entgelt verlangt werden oder ein nachgewiesener höherer Schaden (§ 87 UrhG). Ob eine freie Werknutzung oder eine Erlaubnis die Nutzung deckt, ist vorher zu prüfen. -/
 theorem foto_aus_versehen :
     entgeltGeschuldet .lichtbildOderSchalltraeger heute ja ja .sendungWiedergabeZurVerfuegung nein nein = .besteht ∧
     entgeltGeschuldet .lichtbildOderSchalltraeger heute nein ja .sendungWiedergabeZurVerfuegung nein nein = .nichtAusDieser ∧
@@ -38,7 +38,7 @@ theorem hoechstbetrag_foto :
 
 open UrhG.Strafen in
 /-- **Frage:** Ist es in Österreich strafbar, ein fremdes Foto ohne Erlaubnis ins Netz zu stellen?
-    **Antwort:** Ja, wenn es vorsätzlich geschieht; bedingter Vorsatz genügt (§ 91 UrhG, RS0077043). Die Höchststrafe ist sechs Monate Freiheitsstrafe oder 360 Tagessätze, bei gewerbsmäßiger Begehung zwei Jahre. Verfolgt wird nur auf Verlangen der verletzten Person, und nicht, wenn sie verzichtet oder verziehen hat. Bloßes Kopieren zum eigenen Gebrauch ist nicht strafbar, das Hochladen ist mehr als das. -/
+    **Antwort:** Ja, wenn das Foto geschützt ist, keine freie Werknutzung greift und Sie vorsätzlich handeln; bedingter Vorsatz genügt (§ 91 UrhG, RS0077043). Wer unter 14 ist, wird nicht bestraft (§ 4 Abs 1 JGG). Die Höchststrafe ist sechs Monate Freiheitsstrafe oder 360 Tagessätze, bei gewerbsmäßiger Begehung zwei Jahre. Verfolgt wird nur auf Verlangen der verletzten Person, und nicht, wenn sie verzichtet oder verziehen hat. Bloßes Kopieren zum eigenen Gebrauch ist nicht strafbar, das Hochladen ist mehr als das. -/
 theorem foto_strafbar :
     hochladen.strafbar = ja ∧ ({ hochladen with vorsaetzlich := nein } : Tat).strafbar = nein ∧ hochladen.hoechststrafe = .freiheitBisSechsMonateOderGeld ∧
     ({ hochladen with gewerbsmaessig := ja } : Tat).hoechststrafe = .freiheitBisZweiJahre ∧

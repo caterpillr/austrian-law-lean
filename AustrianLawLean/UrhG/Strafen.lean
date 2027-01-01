@@ -61,7 +61,7 @@ strafbar.
 als obsiegende Partei gemeint sein, oder die Verweisung gilt nur zugunsten des Verletzten. § 85 Abs 2 zählt § 91 Abs 4 nicht auf.
 
 **Annahmen:** Ob ein Eingriff vorliegt (§ 86 Abs 1, §§ 90b bis 90d), vorsätzlich oder gewerbsmäßig (§ 70 StGB) gehandelt wurde und ob eine Sicherheit angemessen ist, sind
-Wertungen.
+Wertungen. Der Täter ist mindestens 14 Jahre alt (Unmündige sind nicht strafbar, § 4 Abs 1 JGG).
 
 ## Nicht modelliert
 
@@ -82,7 +82,7 @@ Wertungen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 91, 92, 93 UrhG, OGH RS0077954, RS0077043, RS0077125 | `strafbar_beispiele`, `strafrahmen_beispiele`, `beschlagnahme_frist`, `vernichtung_beispiele`
+-- Modultabelle: §§ 91, 92, 93 UrhG, OGH RS0077954, RS0077043, RS0077125 | `strafbar_beispiele`, `urhg_strafrahmen_beispiele`, `beschlagnahme_frist`, `vernichtung_beispiele`
 
 namespace AustrianLawLean.UrhG.Strafen
 
@@ -309,7 +309,7 @@ theorem strafbar_beispiele :
     ({ hochladen with nutzung := .auchAnderes, zumEigenenGebrauch := ja } : Tat).strafbar = ja ∧
     ({ hochladen with nutzung := .nurVervielfaeltigen } : Tat).strafbar = ja := by decide
 
-theorem strafrahmen_beispiele :
+theorem urhg_strafrahmen_beispiele :
     hochladen.hoechststrafe = .freiheitBisSechsMonateOderGeld ∧ ({ hochladen with gewerbsmaessig := ja } : Tat).hoechststrafe = .freiheitBisZweiJahre ∧
     ({ hochladen with gewerbsmaessig := offen } : Tat).hoechststrafe = .offen ∧ ({ hochladen with vorsaetzlich := nein } : Tat).hoechststrafe = .keine ∧
     ({ hochladen with vorsaetzlich := offen } : Tat).hoechststrafe = .offen ∧
