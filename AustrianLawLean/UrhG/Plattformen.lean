@@ -184,7 +184,7 @@ inductive Ausschnitt where
   | bild (byte : Nat)
   deriving DecidableEq, Repr
 
-/-- § 89b Abs 3 Satz 4: Überschreitet der Ausschnitt die Grenze? Bei Bildern zählt 250 Kilobyte als 250 000 oder 256 000 Byte; dazwischen offen. -/
+/-- § 89b Abs 3 Satz 4: Hält der Ausschnitt die Grenze ein? Bei Bildern zählt 250 Kilobyte als 250 000 oder 256 000 Byte; dazwischen offen. -/
 def innerhalbDerGrenze : Ausschnitt → Wertung
   | .film s | .tonspur s => ofBool (decide (s ≤ 15))
   | .text z => ofBool (decide (z ≤ 160))

@@ -100,11 +100,11 @@ inductive Pflichtgrund where
     Anspruchs, der dem Grunde nach besteht (RS0124718, RS0109113). Bei der Beseitigung allein offen (Spannung).
     @key 10001848/p87a/abs1/satz1
     @key 10001848/p87a/abs1/satz3 -/
-def rechnungslegung (g : Pflichtgrund) (dempGrundeNach : Wertung) : Anspruchsfolge :=
+def rechnungslegung (g : Pflichtgrund) (demGrundeNach : Wertung) : Anspruchsfolge :=
   match g with
   | .nurUnterlassung => .nichtAusDieser
-  | .beseitigung => if dempGrundeNach = nein then .nichtAusDieser else .offen
-  | _ => folgtWenn dempGrundeNach
+  | .beseitigung => if demGrundeNach = nein then .nichtAusDieser else .offen
+  | _ => folgtWenn demGrundeNach
 
 /-- § 87a Abs 1 Satz 2: Die Prüfungskosten trägt der Zahlungspflichtige, wenn sich ein höherer Betrag als aus der Rechnungslegung ergibt.
     @key 10001848/p87a/abs1/satz2 -/

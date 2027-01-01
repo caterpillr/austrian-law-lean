@@ -29,7 +29,7 @@ theorem foto_aus_versehen :
 open UrhG.Geldansprueche in
 open ZPO.Kostenersatz41 in
 /-- **Frage:** Ich bin Fotograf in Österreich: Gibt es eine Höchstgrenze für das, was ich verlangen kann, wenn das angemessene Entgelt für mein Foto 100 Euro beträgt?
-    **Antwort:** Nein. Ohne Verschulden sind es 100 Euro, bei Verschulden ohne höheren Schadensnachweis 200 Euro, und ein höherer nachgewiesener Vermögensschaden geht vor (§ 87 Abs 3 UrhG). Statt dessen kann der Gewinn herausverlangt werden, Schaden daneben nur, soweit er darüber hinausgeht (§ 87 Abs 4 und 5). Dazu kommen bei Verschulden eine Entschädigung für erhebliche Nachteile ohne Vermögensschaden (§ 87 Abs 2) und im Prozess, wenn Sie ganz obsiegen, die Prozesskosten (§ 41 ZPO). -/
+    **Antwort:** Nein. Ohne Verschulden sind es 100 Euro, bei Verschulden ohne höheren Schadensnachweis 200 Euro, und ein höherer nachgewiesener Vermögensschaden geht vor (§ 87 Abs 3 UrhG). Stattdessen kann der Gewinn herausverlangt werden, Schaden daneben nur, soweit er darüber hinausgeht (§ 87 Abs 4 und 5). Dazu kommen bei Verschulden eine Entschädigung für erhebliche Nachteile ohne Vermögensschaden (§ 87 Abs 2) und im Prozess, wenn Sie ganz obsiegen, die Prozesskosten (§ 41 ZPO). -/
 theorem hoechstbetrag_foto :
     vermoegensforderung .besteht ja nein 10000 0 = .betrag 10000 ∧ vermoegensforderung .besteht ja ja 10000 0 = .betrag 20000 ∧
     vermoegensforderung .besteht ja ja 10000 500000 = .betrag 500000 ∧ gewinnherausgabe .lichtbild .zurVerfuegungStellen ja ja = .besteht ∧
