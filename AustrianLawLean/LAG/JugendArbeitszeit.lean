@@ -23,6 +23,9 @@ Das LAG verbietet die Nachtarbeit Jugendlicher zwischen 19 und 5 Uhr (KJBG: 20 b
 
 1. Zeiten sind Minuten seit Mitternacht, Dauern Stunden.
 2. Die Arbeitszeiten bei mehreren Arbeitgebern werden zusammengerechnet (Abs 5).
+3. Abs 9 Satz 2 („über 16 Jahre“): Ab 17 ist die Voraussetzung erfüllt, unter 16 nicht. Ob sie schon ab dem 16. Geburtstag oder erst ab dem 17. erfüllt ist, ist offen; Abs 7 sagt an anderer Stelle „ab Vollendung des 16. Lebensjahres“.
+4. Überstunden sind Jugendlichen immer verboten (Abs 9 Satz 1); dafür gibt es keine eigene Funktion.
+5. Abs 11: Bei Samstagsarbeit ersetzt der freie Montag den zweiten ganzen Kalendertag.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -30,6 +33,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: § 182 LAG (Arbeitszeit, Ruhe, Nacht und Wochenfreizeit der Jugendlichen) | `lag_jugend_tag_grenzen`, `lag_jugend_nacht_grenzen`, `lag_wochenfreizeit_grenzen`
 
 namespace AustrianLawLean.LAG.JugendArbeitszeit
+
+open Grundlagen.Wertung (Wertung)
 
 /-- § 182 Abs 2 bis 4: Die Durchrechnung braucht alle drei Voraussetzungen und den Durchschnitt.
     @key 20011524/p182/abs3/satz1, 20011524/p182/abs3/z1, 20011524/p182/abs3/z2, 20011524/p182/abs3/z3 -/
@@ -41,9 +46,10 @@ def lag_durchrechnungJugendZulaessig (kvZulaesst erwachseneSoEingeteilt abweichu
 def lag_jugendArbeitszeitZulaessig (durchrechnung : Bool) (tag woche tagSonst wocheSonst : Nat) : Bool :=
   decide (tag + tagSonst ≤ (if durchrechnung then 9 else 8)) && decide (woche + wocheSonst ≤ (if durchrechnung then 45 else 40))
 
-/-- § 182 Abs 2 Satz 2 mit § 155 Abs 1: In Arbeitsspitzen darf die Woche um drei Stunden verlängert werden.
+/-- § 182 Abs 2 Satz 2 mit § 155 Abs 1: In Arbeitsspitzen darf die Woche um drei Stunden auf 43 verlängert werden, wenn die Arbeitszeit im Jahresdurchschnitt nicht über 40 Stunden liegt (`jahresausgleich`).
     @key 20011524/p182/abs2/satz2 -/
-def lag_jugendSpitzeWocheZulaessig (woche : Nat) : Bool := decide (woche ≤ 43)
+def lag_jugendSpitzeWocheZulaessig (woche : Nat) (jahresausgleich : Bool) : Bool :=
+  decide (woche ≤ 40) || (decide (woche ≤ 43) && jahresausgleich)
 
 /-- § 182 Abs 6: Unter 15-Jährige im Pflicht- oder Ferialpraktikum während Ferien oder schulfreier Zeit von mehr als einer Woche: höchstens sieben und 35 Stunden.
     @key 20011524/p182/abs6/satz1, 20011524/p182/abs6/satz2 -/
@@ -62,31 +68,35 @@ def lag_mindestruheStunden (alter : Nat) (stallarbeit ausgleichInDreiWochen : Bo
     @key 20011524/p182/abs8 -/
 def lag_jugendPauseGenuegt (arbeitsMinuten pauseMinuten : Nat) : Bool := decide (arbeitsMinuten ≤ 270) || decide (30 ≤ pauseMinuten)
 
-/-- § 182 Abs 9: Ist Beschäftigung zu dieser Minute verboten? Zwischen 19 und 5 Uhr; der Kollektivvertrag kann für über 16-Jährige bis 22 Uhr zulassen.
+/-- § 182 Abs 9: Ist Beschäftigung zu dieser Minute verboten? Zwischen 19 und 5 Uhr; der Kollektivvertrag kann sie für über 16-Jährige bis 22 Uhr zulassen, wenn die Art der Tätigkeit es erfordert (`kvBis22`, `erforderlich`). Mit 16 Jahren ist offen, ob die Ausnahme gilt (Annahme 3).
     @key 20011524/p182/abs9/satz1, 20011524/p182/abs9/satz2 -/
-def lag_jugendNachtVerboten (alter minute : Nat) (kvBis22 : Bool) : Bool :=
-  decide (minute < 300) || decide ((if kvBis22 && decide (16 < alter) then 1320 else 1140) ≤ minute)
-
-/-- § 182 Abs 9 Satz 1: Überstunden sind bei Jugendlichen nie zulässig.
-    @key 20011524/p182/abs9/satz1 -/
-def lag_jugendUeberstundenZulaessig : Bool := false
+def lag_jugendNachtVerboten (alter minute : Nat) (kvBis22 erforderlich : Bool) : Wertung :=
+  if minute < 300 || 1320 ≤ minute then .ja
+  else if minute < 1140 then .nein
+  else if !kvBis22 || !erforderlich || alter < 16 then .ja
+  else if alter = 16 then .offen
+  else .nein
 
 /-- § 182 Abs 10: Darf vor 6 Uhr gearbeitet werden? Unter 15 nie; regelmäßig sonst nur mit der Erst- und jährlichen Untersuchung.
     @key 20011524/p182/abs10/satz1, 20011524/p182/abs10/satz2 -/
 def lag_vorSechsZulaessig (alter : Nat) (regelmaessig untersuchungen : Bool) : Bool :=
   if alter < 15 then false else !regelmaessig || untersuchungen
 
-/-- § 182 Abs 11: Ist die Wochenfreizeit gewahrt? Zwei Kalendertage mit Sonntag, bei Samstagsarbeit ab 13 Uhr.
-    @key 20011524/p182/abs11/satz1, 20011524/p182/abs11/satz2, 20011524/p182/abs11/satz3 -/
-def lag_wochenfreizeitGewahrt (freieKalendertage : Nat) (sonntagEnthalten samstagBeschaeftigt : Bool) (samstagEndeMinute : Nat) : Bool :=
-  decide (2 ≤ freieKalendertage) && sonntagEnthalten && (!samstagBeschaeftigt || decide (samstagEndeMinute ≤ 780))
+/-- § 182 Abs 11: Ist die Wochenfreizeit gewahrt? Zwei Kalendertage mit dem Sonntag. Nach Arbeit am Samstag beginnt sie spätestens um 13 Uhr, und der folgende Montag ist frei (Annahme 5).
+    @key 20011524/p182/abs11/satz1, 20011524/p182/abs11/satz2, 20011524/p182/abs11/satz3, 20011524/p182/abs11/satz4, 20011524/p182/abs11/z1 -/
+def lag_wochenfreizeitGewahrt (freieKalendertage : Nat) (sonntagFrei samstagBeschaeftigt : Bool) (samstagEndeMinute : Nat) (montagFrei : Bool) : Bool :=
+  sonntagFrei && if samstagBeschaeftigt then decide (samstagEndeMinute ≤ 780) && montagFrei else decide (2 ≤ freieKalendertage)
 
-/-- § 182 Abs 11 Satz 4 und 5: Nach Samstagsarbeit ist der Montag frei und die Tage Dienstag bis Freitag haben neun Stunden; bei Berufsschule am Montag ist Samstagsarbeit unzulässig.
-    @key 20011524/p182/abs11/satz4, 20011524/p182/abs11/z1, 20011524/p182/abs11/z2, 20011524/p182/abs11/s1 -/
+/-- § 182 Abs 11 Z 2: Höchste Tagesarbeitszeit von Dienstag bis Freitag: nach Samstagsarbeit neun Stunden, sonst acht (Abs 2).
+    @key 20011524/p182/abs11/z2 -/
+def lag_tagesgrenzeDienstagBisFreitag (samstagDavorBeschaeftigt : Bool) : Nat := if samstagDavorBeschaeftigt then 9 else 8
+
+/-- § 182 Abs 11 letzter Satz: Ist der Montag Berufsschultag, darf am Samstag davor nicht gearbeitet werden.
+    @key 20011524/p182/abs11/s1 -/
 def lag_samstagsarbeitZulaessig (montagBerufsschule : Bool) : Bool := !montagBerufsschule
 
-/-- § 182 Abs 12: In Arbeitsspitzen mindestens 41 Stunden Wochenfreizeit mit Sonntag; Arbeit darin und an Feiertagen nur in besonders dringlichen Fällen.
-    @key 20011524/p182/abs12/satz1, 20011524/p182/abs12/satz2 -/
+/-- § 182 Abs 12: In Arbeitsspitzen mindestens 41 Stunden Wochenfreizeit mit Sonntag.
+    @key 20011524/p182/abs12/satz1 -/
 def lag_spitzenFreizeitOk (stunden : Nat) (sonntagEnthalten : Bool) : Bool := decide (41 ≤ stunden) && sonntagEnthalten
 
 /-- § 182 Abs 13: Ersatzfreizeit in der Folgewoche in Stunden: Samstag einfach, Sonntag doppelt, beide zusammen 48 Stunden ununterbrochen.
@@ -94,10 +104,10 @@ def lag_spitzenFreizeitOk (stunden : Nat) (sonntagEnthalten : Bool) : Bool := de
 def lag_ersatzfreizeitStunden (samstagStunden sonntagStunden : Nat) : Nat :=
   if 0 < samstagStunden && 0 < sonntagStunden then 48 else samstagStunden + 2 * sonntagStunden
 
-/-- § 182 Abs 13 letzte Sätze: Jedes zweite Wochenende frei und höchstens 15 Wochenenden im Kalenderjahr.
-    @key 20011524/p182/abs13/s1/satz1, 20011524/p182/abs13/s1/satz2 -/
-def lag_wochenendarbeitZulaessig (vorigesWochenendeFrei : Bool) (bisherImJahr : Nat) : Bool :=
-  vorigesWochenendeFrei && decide (bisherImJahr < 15)
+/-- § 182 Abs 12 Satz 2 und Abs 13 letzte Sätze: Darf in den Arbeitsspitzen während der Wochenfreizeit gearbeitet werden? Nur in besonders dringlichen Fällen (§ 164 Abs 2: etwa rasche Einbringung der Ernte wegen der Witterung), wenn das vorige Wochenende frei war und höchstens an 15 Wochenenden im Kalenderjahr.
+    @key 20011524/p182/abs12/satz2, 20011524/p182/abs13/s1/satz1, 20011524/p182/abs13/s1/satz2 -/
+def lag_wochenendarbeitZulaessig (besondersDringlich vorigesWochenendeFrei : Bool) (bisherImJahr : Nat) : Bool :=
+  besondersDringlich && vorigesWochenendeFrei && decide (bisherImJahr < 15)
 
 /-- **Tag und Woche:** acht und 40, bei Durchrechnung neun und 45; andere Arbeitgeber zählen mit. -/
 theorem lag_jugend_tag_grenzen :
@@ -106,31 +116,35 @@ theorem lag_jugend_tag_grenzen :
       lag_jugendArbeitszeitZulaessig false 5 30 4 0 = false ∧ lag_jugendArbeitszeitZulaessig false 8 35 0 6 = false ∧
       lag_praktikumFerienZulaessig 7 35 = true ∧ lag_praktikumFerienZulaessig 8 35 = false ∧
       lag_praktikumFerienZulaessig 7 36 = false ∧ lag_praktikumSchultagBetriebStunden 7 = 0 ∧
-      lag_praktikumSchultagBetriebStunden 6 = 2 ∧ lag_jugendSpitzeWocheZulaessig 43 = true ∧
-      lag_jugendSpitzeWocheZulaessig 44 = false ∧ lag_durchrechnungJugendZulaessig true true true true = true ∧
+      lag_praktikumSchultagBetriebStunden 6 = 2 ∧ lag_jugendSpitzeWocheZulaessig 43 true = true ∧ lag_jugendSpitzeWocheZulaessig 41 false = false ∧
+      lag_jugendSpitzeWocheZulaessig 40 false = true ∧ lag_jugendSpitzeWocheZulaessig 44 true = false ∧ lag_durchrechnungJugendZulaessig true true true true = true ∧
       lag_durchrechnungJugendZulaessig true false true true = false := by decide
 
-/-- **Nacht, Ruhe, Pause:** -/
+/-- **Nacht, Ruhe, Pause:** 19 und 5 Uhr, mit Kollektivvertrag 22 Uhr; Ruhe 14, zwölf oder elf Stunden. -/
 theorem lag_jugend_nacht_grenzen :
-    lag_jugendNachtVerboten 17 1139 false = false ∧ lag_jugendNachtVerboten 17 1140 false = true ∧
-      lag_jugendNachtVerboten 17 1319 true = false ∧ lag_jugendNachtVerboten 17 1320 true = true ∧
-      lag_jugendNachtVerboten 16 1140 true = true ∧ lag_jugendNachtVerboten 17 299 false = true ∧
-      lag_jugendNachtVerboten 17 300 false = false ∧ lag_vorSechsZulaessig 14 false true = false ∧
+    lag_jugendNachtVerboten 17 1139 false false = .nein ∧ lag_jugendNachtVerboten 17 1140 false true = .ja ∧
+      lag_jugendNachtVerboten 17 1140 true false = .ja ∧
+      lag_jugendNachtVerboten 17 1319 true true = .nein ∧ lag_jugendNachtVerboten 17 1320 true true = .ja ∧
+      lag_jugendNachtVerboten 16 1140 true true = .offen ∧ lag_jugendNachtVerboten 15 1140 true true = .ja ∧
+      lag_jugendNachtVerboten 17 299 true true = .ja ∧ lag_jugendNachtVerboten 17 300 false false = .nein ∧
+      lag_vorSechsZulaessig 14 false true = false ∧
       lag_vorSechsZulaessig 16 true false = false ∧ lag_vorSechsZulaessig 16 true true = true ∧
       lag_vorSechsZulaessig 16 false false = true ∧ lag_mindestruheStunden 14 true true = 14 ∧
       lag_mindestruheStunden 15 true true = 12 ∧ lag_mindestruheStunden 16 true true = 11 ∧
       lag_mindestruheStunden 16 true false = 12 ∧ lag_jugendPauseGenuegt 270 0 = true ∧
-      lag_jugendPauseGenuegt 271 29 = false ∧ lag_jugendPauseGenuegt 271 30 = true ∧
-      lag_jugendUeberstundenZulaessig = false := by decide
+      lag_jugendPauseGenuegt 271 29 = false ∧ lag_jugendPauseGenuegt 271 30 = true := by decide
 
-/-- **Wochenfreizeit und Ersatz:** -/
+/-- **Wochenfreizeit und Ersatz:** Ende am Samstag um 13 Uhr, 41 Stunden in der Spitze, höchstens 15 Wochenenden. -/
 theorem lag_wochenfreizeit_grenzen :
-    lag_wochenfreizeitGewahrt 2 true true 780 = true ∧ lag_wochenfreizeitGewahrt 2 true true 781 = false ∧
-      lag_wochenfreizeitGewahrt 1 true false 0 = false ∧ lag_wochenfreizeitGewahrt 2 false false 0 = false ∧
+    lag_wochenfreizeitGewahrt 1 true true 780 true = true ∧ lag_wochenfreizeitGewahrt 1 true true 781 true = false ∧
+      lag_wochenfreizeitGewahrt 1 true true 780 false = false ∧ lag_wochenfreizeitGewahrt 2 true false 0 false = true ∧
+      lag_wochenfreizeitGewahrt 1 true false 0 true = false ∧ lag_wochenfreizeitGewahrt 2 false false 0 true = false ∧
+      lag_tagesgrenzeDienstagBisFreitag true = 9 ∧ lag_tagesgrenzeDienstagBisFreitag false = 8 ∧ lag_samstagsarbeitZulaessig false = true ∧
       lag_samstagsarbeitZulaessig true = false ∧ lag_spitzenFreizeitOk 41 true = true ∧
       lag_spitzenFreizeitOk 40 true = false ∧ lag_ersatzfreizeitStunden 5 0 = 5 ∧ lag_ersatzfreizeitStunden 0 5 = 10 ∧
-      lag_ersatzfreizeitStunden 3 3 = 48 ∧ lag_wochenendarbeitZulaessig true 14 = true ∧
-      lag_wochenendarbeitZulaessig true 15 = false ∧ lag_wochenendarbeitZulaessig false 0 = false := by decide
+      lag_ersatzfreizeitStunden 3 3 = 48 ∧ lag_wochenendarbeitZulaessig true true 14 = true ∧
+      lag_wochenendarbeitZulaessig true true 15 = false ∧ lag_wochenendarbeitZulaessig true false 0 = false ∧
+      lag_wochenendarbeitZulaessig false true 0 = false := by decide
 
 /-- Neun Stunden bei Durchrechnung, Frühbeginn ab 15 und Ersatzfreizeit schon bei je einer Stunde. -/
 theorem lag_jugendzeit_grenzen :

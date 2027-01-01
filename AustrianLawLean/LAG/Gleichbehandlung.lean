@@ -1,6 +1,6 @@
 import AustrianLawLean.GlBG.Tatbestaende
 import AustrianLawLean.GlBG.Belaestigung
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Landarbeitsgesetz 2021: Gleichbehandlung in der Arbeitswelt (§§ 133 bis 141 LAG)
@@ -24,7 +24,7 @@ RIS (Justiz), Abfragen „LAG §N“ zu den Paragraphen dieses Moduls am 1. Jän
 | § 134 Abs 1, Abs 2, § 135, § 136 | §§ 3, 5, 17, 19, 20 | gleich, `GlBG.Tatbestaende.pruefe` |
 | § 134 Abs 3 | § 17 Abs 2 | gleich |
 | § 137 (drei Tatformen) | § 6 (auch außerhalb des Arbeitsverhältnisses) | **abweichend**, `lag_sexuelleBelaestigung` |
-| § 138 (alle Gründe: unerwünscht, Umfeld oder Entscheidungsgrundlage) | § 7 (Geschlecht), § 21 (andere Gründe: unerwünscht, unangebracht oder anstößig, nur Umfeld) | **abweichend** für die Gründe des § 134 Abs 2, `lag_belaestigung` |
+| § 138 (alle Gründe: unerwünscht, Umfeld oder Entscheidungsgrundlage) | § 7 (Geschlecht), § 21 (andere Gründe: unerwünscht, unangebracht oder anstößig, nur Umfeld) | **abweichend** für die Gründe des § 134 Abs 2, `lag_belaestigung`: weiter, weil die Entscheidungsgrundlage ohne Umfeld genügt; enger, weil nur „unerwünscht“ zählt und nicht auch „unangebracht oder anstößig“ |
 | § 139 | § 8, § 22 | Verglichen nur der Wortlaut des § 139: Einzelzusagen sind nicht genannt |
 | § 140 | §§ 9, 23 | gleich im Aufbau; Strafe siehe `LAG.GleichbehandlungFolgen` |
 | § 141 | §§ 11, 11a | Schwelle über den Verweis auf § 428 Abs 4 (mehr als 150 ab 2023) |
@@ -33,14 +33,18 @@ RIS (Justiz), Abfragen „LAG §N“ zu den Paragraphen dieses Moduls am 1. Jän
 
 1. Die Wertungen (etwa ob ein Verhalten die Würde beeinträchtigt) sind Eingaben.
 2. Nach § 140 Abs 5 sind die Ausnahmen für Leitungsorgane Ausnahmen zu Abs 5, also nur zu Arbeitsverträgen ohne kollektiv geregeltes Mindestentgelt.
-3. § 135a gilt seit 1. November 2023 (§ 430 Abs 8); für frühere Sachverhalte ist die Antwort offen.
-4. Die Zahl der dauernd Beschäftigten ist eine Eingabe. Die erstmaligen Berichtsjahre stehen in § 428 Abs 4, der nicht zu diesem Paket gehört.
+3. § 140 Abs 1 Satz 2 (Anmerkungen, die auf ein Geschlecht schließen lassen) nennt selbst keine Ausnahme. Lesart: Die Ausnahme des Satzes 1 (unverzichtbares Geschlecht) gilt auch hier.
+4. § 141 Abs 6: Ob sich das Ende der sechs Wochen an einem freien Tag verschiebt, ist offen; dann ist das Ergebnis `none`.
+5. § 135a gilt seit 1. November 2023 (§ 430 Abs 8); für frühere Sachverhalte ist die Antwort offen.
+6. Die Zahl der dauernd Beschäftigten ist eine Eingabe. Die erstmaligen Berichtsjahre stehen in § 428 Abs 4, der nicht zu diesem Paket gehört.
 
 ## Nicht modelliert
 
 * `@nicht-modelliert 20011524/p133/t1: Zielbestimmung ohne eigenen Tatbestand.`
 * `@nicht-modelliert 20011524/p141/abs2/s1/satz3: Bildung von Funktionsgruppen ohne Verwendungsgruppenschema.`
 * `@nicht-modelliert 20011524/p141/abs3/satz1: Anonymisierung ist eine Tatfrage.`
+* `@nicht-modelliert 20011524/p141/abs4/satz2: Beratung auf Verlangen des Betriebsrats, ein Recht ohne weitere Voraussetzung.`
+* `@nicht-modelliert 20011524/p141/abs4/satz5: Verweis auf das Benachteiligungsverbot des § 144 (`LAG.GleichbehandlungFolgen.lag_benachteiligungVerboten`).`
 * `@nicht-modelliert 20011524/p141/abs4/satz3: Auskunft durch die Organe ist ein Recht ohne Voraussetzung.`
 * `@nicht-modelliert 20011524/p141/abs6/satz2: Verweis auf § 56 VStG.`
 * `@nicht-modelliert 20011524/p141/abs6/satz3: Absehen von Strafe ist Ermessen.`
@@ -120,14 +124,14 @@ inductive Quelle
   | einzelzusage
   deriving DecidableEq, Repr
 
-/-- § 139: Gilt eine Fördermaßnahme nicht als Diskriminierung? Eine Einzelzusage nennt der Wortlaut nicht.
+/-- § 139: Schützt diese Vorschrift die Fördermaßnahme davor, als Diskriminierung zu gelten? Eine Einzelzusage nennt der Wortlaut nicht. `nein` heißt nur, dass § 139 nicht hilft; ob eine Diskriminierung vorliegt, sagt `lag_diskriminierung`.
     @key 20011524/p139/t1 -/
 def lag_positiveMassnahme (q : Quelle) (foerdertGleichstellung : Wertung) : Wertung :=
   match q with
   | .einzelzusage => .nein
   | _ => foerdertGleichstellung
 
-/-- § 140 Abs 1 und 2: Verstoß gegen die neutrale Ausschreibung. `ausnahme` ist bei Geschlecht die unverzichtbare Voraussetzung, sonst die wesentliche und entscheidende Anforderung. Die Vorschrift gilt nach Abs 3 auch für Vermittler, darum braucht es hier keine Unterscheidung. Ein Vertauschen der beiden Wertungen ändert nichts, dieser Mutant ist gleichwertig.
+/-- § 140 Abs 1 und 2: Verstoß gegen die neutrale Ausschreibung. `ausnahme` ist bei Geschlecht die unverzichtbare Voraussetzung, sonst die wesentliche und entscheidende Anforderung; für die Anmerkungen nach Abs 1 Satz 2 ist das eine Lesart (Annahme 3). Die Vorschrift gilt nach Abs 3 auch für Vermittler, darum braucht es hier keine Unterscheidung. Ein Vertauschen der beiden Wertungen ändert nichts, dieser Mutant ist gleichwertig.
     @key 20011524/p140/abs1/satz1, 20011524/p140/abs1/satz2, 20011524/p140/abs2, 20011524/p140/abs3 -/
 def lag_ausschreibungVerstoss (beschraenkt ausnahme : Wertung) : Wertung :=
   Wertung.und beschraenkt (Wertung.nicht ausnahme)
@@ -156,39 +160,39 @@ theorem lag_entgeltangabe_grenzen :
 def lag_einstufungVerstoss (fuehrtZuDiskriminierungGeschlecht fuehrtZuDiskriminierungAndere : Wertung) : Wertung :=
   Wertung.oder fuehrtZuDiskriminierungGeschlecht fuehrtZuDiskriminierungAndere
 
-/-- § 141 Abs 2 in Verbindung mit § 428 Abs 4: Ist für dieses Berichtsjahr ein Einkommensbericht zu erstellen? `beschaeftigte` ist die dauernde Zahl. Vor 2020 gibt es keinen Bericht nach diesem Gesetz. Der Zweijahresrhythmus ist nicht Teil der Funktion.
+/-- § 141 Abs 2 in Verbindung mit § 428 Abs 4: Ist für dieses Berichtsjahr ein Einkommensbericht zu erstellen? `beschaeftigte` ist die dauernde Zahl. Vor 2020 gibt es keinen Bericht nach diesem Gesetz. `letztesBerichtsjahr` ist das Jahr des letzten Berichts (`none`: noch keiner); danach ist der nächste erst für das übernächste Jahr fällig („alle zwei Jahre“).
     @key 20011524/p141/abs2/satz1 -/
-def lag_berichtspflicht (beschaeftigte berichtsjahr : Nat) : Bool :=
-  if berichtsjahr < 2020 then false
-  else if berichtsjahr = 2020 then decide (1000 < beschaeftigte)
-  else if berichtsjahr = 2021 then decide (500 < beschaeftigte)
-  else if berichtsjahr = 2022 then decide (250 < beschaeftigte)
-  else decide (150 < beschaeftigte)
+def lag_berichtspflicht (beschaeftigte berichtsjahr : Nat) (letztesBerichtsjahr : Option Nat) : Bool :=
+  let schwelle := if berichtsjahr = 2020 then 1000 else if berichtsjahr = 2021 then 500 else if berichtsjahr = 2022 then 250 else 150
+  decide (2020 ≤ berichtsjahr) && decide (schwelle < beschaeftigte) &&
+    match letztesBerichtsjahr with
+    | none => true
+    | some j => decide (j + 2 ≤ berichtsjahr)
 
-/-- § 141 Abs 2 Z 1 bis 3 und die Hochrechnung: Ist der Bericht vollständig?
+/-- § 141 Abs 2 Z 1 bis 3 und die Hochrechnung: Ist der Bericht vollständig? Die Zahlen je Verwendungsgruppenjahr (Z 2) braucht er nur, wenn es solche Jahre gibt (`jahreVerfuegbar`).
     @key 20011524/p141/abs2/satz2, 20011524/p141/abs2/z1, 20011524/p141/abs2/z2, 20011524/p141/abs2/z3, 20011524/p141/abs2/s1/satz1, 20011524/p141/abs2/s1/satz2, 20011524/p141/abs3/satz2 -/
-def lag_berichtVollstaendig (anzahlJeGruppe anzahlJeJahr entgeltJeGruppe hochgerechnet keineRueckschluesse : Bool) : Bool :=
-  anzahlJeGruppe && anzahlJeJahr && entgeltJeGruppe && hochgerechnet && keineRueckschluesse
+def lag_berichtVollstaendig (anzahlJeGruppe jahreVerfuegbar anzahlJeJahr entgeltJeGruppe hochgerechnet keineRueckschluesse : Bool) : Bool :=
+  anzahlJeGruppe && (!jahreVerfuegbar || anzahlJeJahr) && entgeltJeGruppe && hochgerechnet && keineRueckschluesse
 
 /-- § 141 Abs 4: Letzter Tag für die Übermittlung oder Auflage (erstes Quartal des Folgejahres); für 2020 nach § 428 Abs 4 erst 30. November 2021.
-    @key 20011524/p141/abs4/satz1, 20011524/p141/abs4/satz4, 20011524/p141/abs4/satz5 -/
+    @key 20011524/p141/abs4/satz1, 20011524/p141/abs4/satz4 -/
 def lag_berichtBis (berichtsjahr : Nat) : Datum :=
   if berichtsjahr = 2020 then ⟨2021, 11, 30⟩ else ⟨berichtsjahr + 1, 3, 31⟩
-
-/-- § 141 Abs 4 Satz 2: Kann eine Beratung über den Bericht verlangt werden? Nur durch das Organ der Arbeitnehmerschaft.
-    @key 20011524/p141/abs4/satz2 -/
-def lag_beratungVerlangbar (verlangtDurchOrgan : Bool) : Bool := verlangtDurchOrgan
 
 /-- § 141 Abs 5: Verletzt die Weitergabe die Verschwiegenheit? Erlaubt sind Rechtsauskunft bei verschwiegenen Stellen und die Durchsetzung von Ansprüchen.
     @key 20011524/p141/abs5/satz1, 20011524/p141/abs5/satz2 -/
 def lag_verschwiegenheitVerletzt (weitergegeben fuerRechtsberatungVerschwiegen fuerVerfahren : Bool) : Bool :=
   weitergegeben && !fuerRechtsberatungVerschwiegen && !fuerVerfahren
 
-/-- § 141 Abs 6: Höchste Geldstrafe für Arbeitnehmer in Cent, wenn der Arbeitgeber binnen sechs Wochen (42 Tage) ab Kenntnis den Strafantrag stellt und keine strengere Strafe droht; sonst null. `none`: Antrag vor der Kenntnis, darüber sagt das Gesetz nichts.
+/-- § 141 Abs 6: Höchste Geldstrafe für Arbeitnehmer in Cent, wenn der Arbeitgeber binnen sechs Wochen (42 Tage) ab Kenntnis den Strafantrag stellt und keine strengere Strafe droht; sonst null. `none`: Antrag vor der Kenntnis, darüber sagt das Gesetz nichts, oder Antrag erst nach einem freien 42. Tag (Annahme 4).
     @key 20011524/p141/abs6/satz1 -/
 def lag_verschwiegenheitStrafeCent (verletzt strengereStrafeDroht : Bool) (kenntnis antrag : Datum) : Option Nat :=
   if antrag.toTag < kenntnis.toTag then none
-  else if verletzt && !strengereStrafeDroht && antrag.toTag ≤ kenntnis.toTag + 42 then some 36000 else some 0
+  else if !verletzt || strengereStrafeDroht then some 0
+  else match Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (kenntnis.plusTage 42) antrag with
+    | .ja => some 36000
+    | .nein => some 0
+    | .offen => none
 
 /-- § 141 Abs 7: Letzter Tag, an dem der Anspruch auf den Bericht gerichtlich geltend gemacht werden kann. Drei Jahre ab Ablauf des ersten Quartals nach dem Berichtsjahr (§ 1486 ABGB); die Verschiebung eines freien Tages bleibt offen.
     @key 20011524/p141/abs7/satz1, 20011524/p141/abs7/satz2, 20011524/p141/abs7/satz3 -/
@@ -196,19 +200,27 @@ def lag_berichtsanspruchBis (berichtsjahr : Nat) : Datum := ⟨berichtsjahr + 4,
 
 /-- **Grenzfälle Einkommensbericht:** „dauernd mehr als 150“ erst seit 2023; 150 genügen nicht, 151 genügen. -/
 theorem lag_bericht_grenzen :
-    lag_berichtspflicht 150 2023 = false ∧ lag_berichtspflicht 151 2023 = true ∧
-      lag_berichtspflicht 1000 2020 = false ∧ lag_berichtspflicht 1001 2020 = true ∧
-      lag_berichtspflicht 5000 2019 = false ∧ lag_berichtspflicht 251 2022 = true ∧
-      lag_berichtspflicht 500 2021 = false ∧ lag_berichtspflicht 501 2021 = true ∧
+    lag_berichtspflicht 150 2023 none = false ∧ lag_berichtspflicht 151 2023 none = true ∧
+      lag_berichtspflicht 1000 2020 none = false ∧ lag_berichtspflicht 1001 2020 none = true ∧
+      lag_berichtspflicht 5000 2019 none = false ∧
+      lag_berichtspflicht 500 2021 none = false ∧ lag_berichtspflicht 501 2021 none = true ∧
       lag_berichtBis 2026 = ⟨2027, 3, 31⟩ ∧ lag_berichtBis 2020 = ⟨2021, 11, 30⟩ ∧
       lag_berichtsanspruchBis 2026 = ⟨2030, 3, 31⟩ := by decide
 
-/-- **Strafantrag:** vor der Kenntnis offen; am Tag der Kenntnis und am 42. Tag möglich, am 43. nicht mehr. -/
+/-- **Alle zwei Jahre:** Wer für 2020 berichtet hat, muss für 2021 nicht, für 2022 wieder. -/
+theorem lag_bericht_alle_zwei_jahre :
+    lag_berichtspflicht 1001 2021 (some 2020) = false ∧ lag_berichtspflicht 1001 2022 (some 2020) = true ∧
+      lag_berichtspflicht 1001 2023 (some 2020) = true ∧ lag_berichtspflicht 150 2026 (some 2023) = false := by decide
+
+/-- **Strafantrag:** vor der Kenntnis offen; am Tag der Kenntnis und am 42. Tag möglich, am 43. nicht mehr. Fällt der 42. Tag auf einen Samstag, ist der Antrag am Montag danach offen, am Dienstag zu spät. -/
 theorem lag_strafantrag_grenzen :
     lag_verschwiegenheitStrafeCent true false ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none ∧
       lag_verschwiegenheitStrafeCent true false ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = some 36000 ∧
       lag_verschwiegenheitStrafeCent true false ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ = some 36000 ∧
       lag_verschwiegenheitStrafeCent true false ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = some 0 ∧
+      lag_verschwiegenheitStrafeCent true false ⟨2026, 3, 7⟩ ⟨2026, 4, 18⟩ = some 36000 ∧
+      lag_verschwiegenheitStrafeCent true false ⟨2026, 3, 7⟩ ⟨2026, 4, 20⟩ = none ∧
+      lag_verschwiegenheitStrafeCent true false ⟨2026, 3, 7⟩ ⟨2026, 4, 21⟩ = some 0 ∧
       lag_verschwiegenheitStrafeCent true true ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = some 0 ∧
       lag_verschwiegenheitStrafeCent false false ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = some 0 := by decide +kernel
 
@@ -229,21 +241,21 @@ theorem lag_foerderung_faelle :
 
 /-- Die Schwelle 2022: mehr als 250 Beschäftigte. -/
 theorem lag_berichtspflicht_2022 :
-    lag_berichtspflicht 250 2022 = false ∧ lag_berichtspflicht 251 2022 = true := by decide
+    lag_berichtspflicht 250 2022 none = false ∧ lag_berichtspflicht 251 2022 none = true := by decide
 
-/-- Der Bericht braucht alle fünf Angaben. -/
+/-- Der Bericht braucht alle Angaben; die Zahlen je Verwendungsgruppenjahr nur, wenn es solche Jahre gibt. -/
 theorem lag_bericht_alle_angaben :
-    lag_berichtVollstaendig true true true true true = true ∧
-      lag_berichtVollstaendig false true true true true = false ∧
-      lag_berichtVollstaendig true false true true true = false ∧
-      lag_berichtVollstaendig true true false true true = false ∧
-      lag_berichtVollstaendig true true true false true = false ∧
-      lag_berichtVollstaendig true true true true false = false := by decide
+    lag_berichtVollstaendig true true true true true true = true ∧
+      lag_berichtVollstaendig false true true true true true = false ∧
+      lag_berichtVollstaendig true true false true true true = false ∧
+      lag_berichtVollstaendig true false false true true true = true ∧
+      lag_berichtVollstaendig true true true false true true = false ∧
+      lag_berichtVollstaendig true true true true false true = false ∧
+      lag_berichtVollstaendig true true true true true false = false := by decide
 
-/-- Beratung nur auf Verlangen; die Verschwiegenheit ist nur ohne die beiden Ausnahmen verletzt. -/
-theorem lag_beratung_und_verschwiegenheit :
-    lag_beratungVerlangbar true = true ∧ lag_beratungVerlangbar false = false ∧
-      lag_verschwiegenheitVerletzt true false false = true ∧
+/-- Die Verschwiegenheit ist nur ohne die beiden Ausnahmen verletzt. -/
+theorem lag_verschwiegenheit_ausnahmen :
+    lag_verschwiegenheitVerletzt true false false = true ∧
       lag_verschwiegenheitVerletzt false false false = false ∧
       lag_verschwiegenheitVerletzt true true false = false ∧
       lag_verschwiegenheitVerletzt true false true = false := by decide

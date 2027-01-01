@@ -20,11 +20,11 @@ RIS (Justiz), Abfragen „LAG §N“ zu den Paragraphen dieses Moduls am 1. Jän
 
 | LAG | GlBG | Ergebnis |
 |---|---|---|
-| § 142 Abs 1 bis 6, 8, 11 | § 12, § 26 | gleich, `GlBG.Rechtsfolgen` |
+| § 142 Abs 1 bis 6, 8 | § 12, § 26 | gleich, `GlBG.Rechtsfolgen` |
 | § 142 Abs 9 | § 12 Abs 12, § 26 Abs 12 | gleich, `GlBG.Rechtsfolgen.beweislast` |
 | § 143 Abs 1 | § 15, § 29 | Für die Belästigung wegen eines Grundes nach § 134 Abs 2 nennt § 143 keine Frist (§ 29 GlBG: ein Jahr): **abweichend**, `lag_frist` |
 | § 143 Abs 2 bis 5 | § 15 Abs 1a bis 4 | 14 Tage und sechs Monate, Hemmung mit drei Monaten Restfrist |
-| § 150 | § 10, § 24 | Strafe bis 360 € ohne vorherige Ermahnung: **abweichend**, `lag_ausschreibungStrafeCent` |
+| § 150 | § 10, § 24 | Strafe bis 360 € ohne vorherige Ermahnung: **abweichend**, `lag_ausschreibungStrafeCent`. Das GlBG ermahnt Arbeitgeber beim ersten Verstoß immer, Arbeitsvermittler nur bei fehlender Entgeltangabe |
 
 ## Annahmen und Lesarten
 
@@ -34,6 +34,7 @@ RIS (Justiz), Abfragen „LAG §N“ zu den Paragraphen dieses Moduls am 1. Jän
 
 ## Nicht modelliert
 
+* `@nicht-modelliert 20011524/p142/abs11: Maßstab für die Höhe der Entschädigung, Ermessen des Gerichts.`
 * `@nicht-modelliert 20011524/p145/abs1: Zuständigkeit der Länder.`
 * `@nicht-modelliert 20011524/p145/abs2: Aufgabe der Gleichbehandlungsstelle ohne Rechtsfolge im Einzelfall.`
 * `@nicht-modelliert 20011524/p145/abs3/satz1: Gutachten.`
@@ -86,8 +87,8 @@ def lag_belaestigungRahmen (nichtNurVermoegen : Wertung) : Rechtsfolgen.Rahmen :
 def lag_beweislast (glaubhaftGemacht beklagterBeweist : Wertung) : Rechtsfolgen.Ausgang :=
   Rechtsfolgen.beweislast glaubhaftGemacht beklagterBeweist
 
-/-- § 142 Abs 10 und 11: Bei Mehrfachdiskriminierung ist darauf Bedacht zu nehmen; ein Zuschlag ist nicht beziffert. Ergibt, ob die Bemessung die Mehrfachdiskriminierung berücksichtigen muss.
-    @key 20011524/p142/abs10, 20011524/p142/abs11 -/
+/-- § 142 Abs 10: Bei Mehrfachdiskriminierung ist darauf Bedacht zu nehmen; ein Zuschlag ist nicht beziffert. Ergibt, ob die Bemessung die Mehrfachdiskriminierung berücksichtigen muss.
+    @key 20011524/p142/abs10 -/
 def lag_mehrfachZuBeruecksichtigen (gruende : Nat) : Bool := decide (1 < gruende)
 
 /-- Die Ansprüche, für die § 143 eine Frist nennt. -/
@@ -115,9 +116,9 @@ def lag_frist : FristArt → Option GlBG.Beendigung.Frist
 def lag_fristEnde (a : FristArt) (ereignis : Datum) (v : GlBG.Fristen.Verschiebung) (k : Grundlagen.Fristende.Fristkalender) : Option Grundlagen.Fristende.Ende :=
   (lag_frist a).map (fun f => GlBG.Fristen.ende v k f ereignis)
 
-/-- Das Ergebnis der Hemmung: keine Frist, eine Reihenfolge, zu der das Gesetz nichts sagt, oder das Fristende. -/
+/-- Das Ergebnis der Hemmung: § 143 nennt keine Frist (ob eine andere gilt, ist offen), eine Reihenfolge, zu der das Gesetz nichts sagt, oder das Fristende. -/
 inductive Hemmung
-  | keineFrist
+  | nichtGenannt
   | unklareReihenfolge
   | ende (e : Grundlagen.Fristende.Ende)
   deriving DecidableEq, Repr
@@ -127,7 +128,7 @@ inductive Hemmung
 def lag_fristEndeMitHemmung (a : FristArt) (ereignis : Datum) (antragTag zustellTag : AustrianLawLean.AVG.Fristen.Tag)
     (v : GlBG.Fristen.Verschiebung) (k : Grundlagen.Fristende.Fristkalender) : Hemmung :=
   match lag_frist a with
-  | none => .keineFrist
+  | none => .nichtGenannt
   | some f =>
     if antragTag < ereignis.toTag || zustellTag < antragTag then .unklareReihenfolge
     else .ende (GlBG.Fristen.endeMitHemmung v k f ereignis antragTag zustellTag)
@@ -160,7 +161,7 @@ def lag_feststellungsklageBefugt (aufgefordert befolgt : Bool) : Bool := aufgefo
     @key 20011524/p147/abs3 -/
 def lag_amtswegigesVerfahren (vermutung glaubhaft : Wertung) : Wertung := Wertung.und vermutung glaubhaft
 
-/-- § 150: Höchste Geldstrafe in Cent für einen Verstoß gegen § 140, nur auf Antrag. Eine Ermahnung beim ersten Mal sieht § 150 nicht vor.
+/-- § 150: Höchste Geldstrafe in Cent für einen Verstoß gegen § 140, nur auf Antrag. Eine Ermahnung beim ersten Mal sieht § 150 nicht vor; ob die Behörde nach dem VStG von der Strafe absieht, bleibt offen.
     @key 20011524/p150/t1 -/
 def lag_ausschreibungStrafeCent (verstoss antrag : Bool) : Nat :=
   if verstoss && antrag then 36000 else 0
@@ -172,7 +173,7 @@ theorem lag_belaestigung_andere_ohne_frist :
       lag_frist (.belaestigung .sexuell) = some (.monate 36) ∧
       lag_frist (.belaestigung .geschlechtsbezogen) = some (.monate 12) := by decide
 
-/-- **Abweichung vom GlBG:** § 150 bestraft sofort, auch beim ersten Verstoß. -/
+/-- **Abweichung vom GlBG:** § 150 droht die Strafe ohne vorherige Ermahnung an, auch beim ersten Verstoß. -/
 theorem lag_strafe_sofort :
     lag_ausschreibungStrafeCent true true = 36000 ∧ lag_ausschreibungStrafeCent true false = 0 ∧
       lag_ausschreibungStrafeCent false true = 0 := by decide
@@ -216,7 +217,7 @@ theorem lag_frist_werte :
       lag_frist .entgeltSozialleistungArbeitsbedingungen = some (.monate 36) ∧
       lag_frist .ersatzBeiHinnahme = some (.monate 6) ∧
       lag_fristEndeMitHemmung (.belaestigung .andererGrund) ⟨2026, 3, 10⟩ 0 0 .zivilrecht
-        Grundlagen.Fristende.argKalender = .keineFrist := by decide
+        Grundlagen.Fristende.argKalender = .nichtGenannt := by decide
 
 /-- Klage bei Behinderung, Benachteiligung, Feststellungsklage und amtswegiges Verfahren an Fällen. -/
 theorem lag_verfahren_faelle :

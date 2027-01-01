@@ -17,15 +17,21 @@ RIS (Justiz), Abfragen „LAG §N“ zu den Paragraphen dieses Moduls am 1. Jän
 
 ## Vergleich mit dem KJBG
 
-Wortgleich ist der Begriff des Kindes (15 Jahre oder Ende der Schulpflicht). Eigene Kinder im Sinne des LAG sind auch die, für die die beschäftigende Person gesetzlich vertretungsbefugt ist. Das KJBG verbietet Kinderarbeit in weiterem zeitlichem Rahmen (zwischen 20 und 8 Uhr), das LAG zwischen 19 und 6 Uhr.
+Wortgleich ist der Begriff des Kindes (15 Jahre oder Ende der Schulpflicht). Eigene Kinder im Sinne des LAG sind auch die, für die die beschäftigende Person gesetzlich vertretungsbefugt ist. Diese Gruppe nennt § 2 Abs 2 KJBG nicht. Leichte Arbeiten von Kindern ab 13 verbietet das KJBG zwischen 20 und 8 Uhr (samt Weg) und an Sonn- und Feiertagen (§ 5a Abs 4), § 181 Abs 6 LAG zwischen 19 und 6 Uhr; ein Sonntagsverbot nennt § 181 nicht. § 5a KJBG erlaubt solche Arbeiten auch außerhalb des Familienbetriebs (etwa Botengänge), § 181 Abs 3 LAG nicht.
 
 ## Annahmen und Lesarten
 
 1. Das Alter ist das vollendete Lebensjahr.
-2. § 183 Abs 4: Beide Gründe (unter 16 oder in Ausbildung von mindestens einem Jahr) gelten je für sich.
+2. § 181 Abs 9: Das Leben im gemeinsamen Haushalt wird für alle Gruppen verlangt, auch für Kinder, für die die beschäftigende Person gesetzliche Vertretung ist.
+3. § 183 Abs 4: Beide Gründe (unter 16 oder in Ausbildung von mindestens einem Jahr) gelten je für sich. Ob die Ausnahme für die Anschlusslehre auch unter 16 gilt, ist offen: „Dieses Verbot“ kann beide Gründe meinen oder nur den zweiten.
 
 ## Nicht modelliert
 
+* `@nicht-modelliert 20011524/p181/abs4/satz1: Ob das zumutbare Leistungsausmaß überschritten ist, ist eine Wertung.`
+* `@nicht-modelliert 20011524/p181/abs5: Ob die Schulausbildung beeinträchtigt wird, ist eine Tatfrage.`
+* `@nicht-modelliert 20011524/p181/abs6/satz1: Rücksichtnahmegebot.`
+* `@nicht-modelliert 20011524/p183/abs5: Bezahlte Freizeit für die Jugendlichenuntersuchung (§ 132a ASVG).`
+* `@nicht-modelliert 20011524/p183/abs6: Jährliche Untersuchung, wenn die Gefahrenbeurteilung eine Gefahr ergibt.`
 * `@nicht-modelliert 20011524/p183/abs1: Rücksichtnahmegebot.`
 * `@nicht-modelliert 20011524/p183/abs3/satz1: Verordnungsermächtigung.`
 * `@nicht-modelliert 20011524/p183/abs3/satz2: Verordnungsinhalt.`
@@ -37,6 +43,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 181, 183, 184 LAG (Kinderarbeit, verbotene Arbeiten Jugendlicher, Aufzeichnungen) | `lag_kind_grenzen`, `lag_akkord_grenzen`, `lag_kinderarbeit_grenzen`
 
 namespace AustrianLawLean.LAG.KinderUndJugendschutz
+
+open Grundlagen.Wertung (Wertung)
 
 /-- Personengruppe. -/
 inductive Gruppe
@@ -65,7 +73,7 @@ inductive Kinderbeschaeftigung
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 181 Abs 1 bis 3: Darf das Kind herangezogen werden? Nur zum Unterricht, mit leichten Leistungen im Haushalt (eigene Kinder) oder, ab 13, mit leichten vereinzelten Arbeiten im reinen Familienbetrieb.
+/-- § 181 Abs 1 bis 3: Darf das Kind herangezogen werden? Nur zum Unterricht, mit leichten Leistungen im Haushalt (eigene Kinder) oder, ab 13, mit leichten vereinzelten Arbeiten im reinen Familienbetrieb. Dass die Arbeit leicht ist, ist vorausgesetzt; dazu kommen die Zeitgrenzen des Abs 6 (`lag_kindZeitZulaessig`).
     @key 20011524/p181/abs1, 20011524/p181/abs2, 20011524/p181/abs3/satz1, 20011524/p181/abs3/satz2 -/
 def lag_kinderarbeitZulaessig (art : Kinderbeschaeftigung) (eigenesKind : Bool) (alter : Nat) (nurFamilie : Bool) : Bool :=
   match art with
@@ -75,15 +83,11 @@ def lag_kinderarbeitZulaessig (art : Kinderbeschaeftigung) (eigenesKind : Bool) 
   | .sonstige => false
 
 /-- § 181 Abs 4: Ist die Last zu schwer für eine „leichte Arbeit“? Mehr als ein Fünftel des Körpergewichts (Durchschnittswert).
-    @key 20011524/p181/abs4/satz1, 20011524/p181/abs4/satz2 -/
+    @key 20011524/p181/abs4/satz2 -/
 def lag_lastZuSchwerFuerKind (lastGramm koerpergewichtGramm : Nat) : Bool := decide (koerpergewichtGramm < 5 * lastGramm)
 
-/-- § 181 Abs 5: Darf die Beschäftigung die Schule beeinträchtigen? Nein.
-    @key 20011524/p181/abs5 -/
-def lag_schuleBeeintraechtigtUnzulaessig (beeintraechtigt : Bool) : Bool := beeintraechtigt
-
 /-- § 181 Abs 6: Ist die Beschäftigung eines eigenen Kindes zeitlich zulässig? Höchstens zwei Stunden, mit Unterricht höchstens sieben; eine Stunde Pause nach Unterrichtsschluss außer beim Botengang; nicht zwischen 19 und 6 Uhr (`beginn`, `ende` in Minuten).
-    @key 20011524/p181/abs6/satz1, 20011524/p181/abs6/satz2, 20011524/p181/abs6/satz3, 20011524/p181/abs6/satz4 -/
+    @key 20011524/p181/abs6/satz2, 20011524/p181/abs6/satz3, 20011524/p181/abs6/satz4 -/
 def lag_kindZeitZulaessig (arbeitsStunden unterrichtsStunden beginn ende minutenSeitUnterrichtsschluss : Nat) (nurBotengang : Bool) : Bool :=
   decide (arbeitsStunden ≤ 2) && decide (arbeitsStunden + unterrichtsStunden ≤ 7) &&
     (nurBotengang || decide (60 ≤ minutenSeitUnterrichtsschluss)) && decide (360 ≤ beginn) && decide (ende ≤ 1140)
@@ -93,20 +97,12 @@ def lag_kindZeitZulaessig (arbeitsStunden unterrichtsStunden beginn ende minuten
 def lag_jugendarbeitVerboten (uebersteigtLeistung schadstoffe strahlen unfallgefahr extremeEinfluesse : Bool) : Bool :=
   uebersteigtLeistung || schadstoffe || strahlen || unfallgefahr || extremeEinfluesse
 
-/-- § 183 Abs 4: Darf zu Akkord- oder Prämienarbeit herangezogen werden? Nicht unter 16 oder in einer Lehre (auch über 18) bzw. Ausbildung von mindestens einem Jahr, außer bei der Anschlusslehre oder fallweise zu Ausbildungszwecken ab 16 ohne Leistungslohn.
+/-- § 183 Abs 4: Darf zu Akkord- oder Prämienarbeit herangezogen werden? Nicht unter 16 oder in einer Lehre (auch über 18) bzw. Ausbildung von mindestens einem Jahr, außer bei der Anschlusslehre (unter 16 offen, Annahme 3) oder fallweise zu Ausbildungszwecken ab 16 ohne Leistungslohn.
     @key 20011524/p183/abs4/satz1, 20011524/p183/abs4/satz2, 20011524/p183/abs4/satz3, 20011524/p182/abs1/satz2 -/
-def lag_akkordZulaessig (alter : Nat) (inAusbildung anschlusslehre fallweiseZurAusbildung leistungsbezogenerLohn : Bool) : Bool :=
-  if anschlusslehre then true
-  else if inAusbildung then decide (16 ≤ alter) && fallweiseZurAusbildung && !leistungsbezogenerLohn
-  else decide (16 ≤ alter)
-
-/-- § 183 Abs 5: Bezahlte Freizeit für die Jugendlichenuntersuchung.
-    @key 20011524/p183/abs5 -/
-def lag_untersuchungsfreizeitBezahlt (erforderlich : Bool) : Bool := erforderlich
-
-/-- § 183 Abs 6: Jährliche Untersuchung, wenn die Gefahrenbeurteilung eine Gefahr ergibt.
-    @key 20011524/p183/abs6 -/
-def lag_jaehrlicheUntersuchung (gefahrErmittelt : Bool) : Bool := gefahrErmittelt
+def lag_akkordZulaessig (alter : Nat) (inAusbildung anschlusslehre fallweiseZurAusbildung leistungsbezogenerLohn : Bool) : Wertung :=
+  if anschlusslehre then (if alter < 16 then .offen else .ja)
+  else if inAusbildung then .ofBool (decide (16 ≤ alter) && fallweiseZurAusbildung && !leistungsbezogenerLohn)
+  else .ofBool (decide (16 ≤ alter))
 
 /-- § 183 Abs 7 bis 9: Verbotene Behandlung: Geldtransport außerhalb des Betriebes in eigener Verantwortung, körperliche Züchtigung, erhebliche wörtliche Beleidigung, Disziplinargeldstrafe.
     @key 20011524/p183/abs7, 20011524/p183/abs8, 20011524/p183/abs9 -/
@@ -122,7 +118,7 @@ def lag_jugendaufzeichnungVollstaendig (person vertreter eintritt art stundenUnd
     @key 20011524/p184/abs2 -/
 def lag_jugendaufzeichnungKvAbweichung (beschaeftigte : Nat) (kv : Bool) : Bool := decide (beschaeftigte < 5) && kv
 
-/-- **Kind oder Jugendliche:** -/
+/-- **Kind oder Jugendliche:** die Grenze bei 15 Jahren oder dem späteren Ende der Schulpflicht, die Ausnahme für Lehre und Praktikum, und wer ein eigenes Kind ist. -/
 theorem lag_kind_grenzen :
     lag_gruppe 14 false false = .kind ∧ lag_gruppe 14 true true = .jugendlich ∧ lag_gruppe 14 true false = .kind ∧
       lag_gruppe 15 false false = .kind ∧ lag_gruppe 15 true false = .jugendlich ∧ lag_gruppe 17 true false = .jugendlich ∧
@@ -140,18 +136,17 @@ theorem lag_kinderarbeit_grenzen :
       lag_kinderarbeitZulaessig .sonstige true 14 true = false ∧ lag_kinderarbeitZulaessig .leichtImHaushalt false 14 true = false ∧
       lag_lastZuSchwerFuerKind 8000 40000 = false ∧ lag_lastZuSchwerFuerKind 8001 40000 = true := by decide
 
-/-- **Akkord:** -/
+/-- **Akkord:** ab 16 ohne Ausbildung erlaubt, in der Lehre nur fallweise ohne Leistungslohn. -/
 theorem lag_akkord_grenzen :
-    lag_akkordZulaessig 15 false false false false = false ∧ lag_akkordZulaessig 16 false false false false = true ∧
-      lag_akkordZulaessig 19 true false false false = false ∧ lag_akkordZulaessig 16 true false true false = true ∧
-      lag_akkordZulaessig 16 true false true true = false ∧ lag_akkordZulaessig 15 true false true false = false ∧
-      lag_akkordZulaessig 15 true true false true = true := by decide
+    lag_akkordZulaessig 15 false false false false = .nein ∧ lag_akkordZulaessig 16 false false false false = .ja ∧
+      lag_akkordZulaessig 19 true false false false = .nein ∧ lag_akkordZulaessig 16 true false true false = .ja ∧
+      lag_akkordZulaessig 16 true false true true = .nein ∧ lag_akkordZulaessig 15 true false true false = .nein ∧
+      lag_akkordZulaessig 16 true true false true = .ja ∧ lag_akkordZulaessig 15 true true false true = .offen := by decide
 
 /-- Eigenes Kind, Unterricht und die Verbote für Jugendliche: jede Gefahr genügt allein. -/
 theorem lag_jugend_verbote_einzeln :
     lag_eigenesKind true true false false = true ∧
       lag_kinderarbeitZulaessig .unterrichtOderErziehung false 10 false = true ∧
-      lag_schuleBeeintraechtigtUnzulaessig true = true ∧ lag_schuleBeeintraechtigtUnzulaessig false = false ∧
       lag_jugendarbeitVerboten true false false false false = true ∧
       lag_jugendarbeitVerboten false true false false false = true ∧
       lag_jugendarbeitVerboten false false true false false = true ∧
@@ -159,11 +154,9 @@ theorem lag_jugend_verbote_einzeln :
       lag_jugendarbeitVerboten false false false false true = true ∧
       lag_jugendarbeitVerboten false false false false false = false := by decide
 
-/-- Untersuchungen und verbotene Behandlung. -/
+/-- Verbotene Behandlung: jede Form genügt allein. -/
 theorem lag_jugend_behandlung :
-    lag_untersuchungsfreizeitBezahlt true = true ∧ lag_untersuchungsfreizeitBezahlt false = false ∧
-      lag_jaehrlicheUntersuchung true = true ∧ lag_jaehrlicheUntersuchung false = false ∧
-      lag_verboteneBehandlung true false false false = true ∧ lag_verboteneBehandlung false true false false = true ∧
+    lag_verboteneBehandlung true false false false = true ∧ lag_verboteneBehandlung false true false false = true ∧
       lag_verboteneBehandlung false false true false = true ∧ lag_verboteneBehandlung false false false true = true ∧
       lag_verboteneBehandlung false false false false = false := by decide
 

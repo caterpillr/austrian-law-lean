@@ -56,12 +56,12 @@ theorem frage_kind_hilft_am_hof :
 /-- **Frage:** Ich bin 17, Lehrling auf einem Hof in Österreich, und soll um halb fünf mit dem Melken beginnen. Darf der Betrieb das verlangen?
     **Antwort:** Nein. Jugendliche dürfen zwischen 19 und 5 Uhr nicht beschäftigt werden (§ 182 Abs 9 LAG). Das gilt auch mit Kollektivvertrag für die Zeit vor 5 Uhr. -/
 theorem frage_lehrling_um_halb_fuenf :
-    JugendArbeitszeit.lag_jugendNachtVerboten 17 270 false = true ∧ JugendArbeitszeit.lag_jugendNachtVerboten 17 270 true = true := by decide
+    JugendArbeitszeit.lag_jugendNachtVerboten 17 270 false false = .ja ∧ JugendArbeitszeit.lag_jugendNachtVerboten 17 270 true true = .ja := by decide
 
 /-- **Frage:** Ich bin 16 und habe auf einem Hof in Österreich während der Ernte am Sonntag vier Stunden gearbeitet, weil es dringend war. Bekomme ich dafür acht Stunden frei?
     **Antwort:** Ja. Sonntagsarbeit in der Wochenfreizeit wird in der Folgewoche doppelt ausgeglichen, bei Fortzahlung des Entgelts (§ 182 Abs 13 LAG). Höchstens 15 Wochenenden im Jahr sind erlaubt. -/
 theorem frage_sonntag_ernte_jugendliche :
-    JugendArbeitszeit.lag_ersatzfreizeitStunden 0 4 = 8 ∧ JugendArbeitszeit.lag_wochenendarbeitZulaessig true 15 = false := by decide
+    JugendArbeitszeit.lag_ersatzfreizeitStunden 0 4 = 8 ∧ JugendArbeitszeit.lag_wochenendarbeitZulaessig true true 15 = false := by decide
 
 /-! ## Arbeitszeit und Gleichbehandlung -/
 

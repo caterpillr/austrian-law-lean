@@ -26,6 +26,7 @@ RIS (Justiz), Abfragen „LAG §N“ zu den Paragraphen dieses Moduls am 1. Jän
 ## Nicht modelliert
 
 * `@nicht-modelliert 20011524/p163/abs4: Der Schichtplan darf die Ruhezeit abweichend regeln; Grenzen stehen in Abs 5.`
+* `@nicht-modelliert 20011524/p165/abs6: Das fiktive Entgelt der Ausgleichsruhe ist bei Überstundenzuschlag, Krankheit und einmaligen Bezügen mitzurechnen; die Berechnung selbst steht dort nicht.`
 * `@nicht-modelliert 20011524/p164/abs4: Auftrag an den Kollektivvertrag zum Inhalt.`
 
 Keine Rechtsauskunft. Siehe README.
@@ -63,15 +64,16 @@ inductive Arbeit
   | freizeitUndFremdenverkehr
   | ernteOderElementarereignis
   | kvAusnahme
+  | nach163Abs3Bis6
   | gewoehnlich
   deriving DecidableEq, Repr
 
-/-- § 163 Abs 1 Satz 3 und § 164 Abs 1 bis 3: Darf in der Wochenend- oder Feiertagsruhe gearbeitet werden? Bei der Viehpflege muss ein Sonn- oder Feiertag im Monat arbeitsfrei sein; die Kollektivvertragsausnahme braucht Nachteil und Beschäftigungssicherung.
+/-- § 163 Abs 1 Satz 3 und § 164 Abs 1 bis 3: Darf in der Wochenend- oder Feiertagsruhe gearbeitet werden? Bei der Viehpflege muss ein Sonn- oder Feiertag im Monat arbeitsfrei sein; die Kollektivvertragsausnahme braucht Nachteil und Beschäftigungssicherung. `nach163Abs3Bis6` steht für Arbeit, die eine Regelung nach § 163 Abs 3 bis 6 zulässt (Alm, Schichtplan, Ernteübernahme); deren Voraussetzungen prüfen `lag_almRuheAbweichung`, `lag_schichtRuheGekuerztOk` und `lag_ernteRuheReduktion`.
     @key 20011524/p163/abs1/satz3, 20011524/p164/abs1/satz1, 20011524/p164/abs1/z1, 20011524/p164/abs1/z2, 20011524/p164/abs1/z3, 20011524/p164/abs2, 20011524/p164/abs3 -/
 def lag_ruheArbeitZulaessig (a : Arbeit) (freierSonntagImMonat kvAusnahmeNoetig : Bool) : Bool :=
   match a with
   | .viehpflegeMelkenHaushalt => freierSonntagImMonat
-  | .almOderBuschenschank | .freizeitUndFremdenverkehr | .ernteOderElementarereignis => true
+  | .almOderBuschenschank | .freizeitUndFremdenverkehr | .ernteOderElementarereignis | .nach163Abs3Bis6 => true
   | .kvAusnahme => kvAusnahmeNoetig
   | .gewoehnlich => false
 
@@ -103,10 +105,6 @@ def lag_weitereAusgleichsruhe (beschaeftigtInNachgeholter : Bool) : Nat → Nat 
 def lag_ausgleichsruheAbgeltungCent (stundenlohnCent stunden : Nat) (zeitgerechtGewaehrt : Bool) : Nat :=
   if zeitgerechtGewaehrt then 0 else AustrianLawLean.LAG.Ueberstundenentgelt.mindestentgeltCent stundenlohnCent stunden 100
 
-/-- § 165 Abs 6: Ist das fiktive Entgelt der Ausgleichsruhe bei Überstundenzuschlag, Krankheit und einmaligen Bezügen zu berücksichtigen? Ja, immer.
-    @key 20011524/p165/abs6 -/
-def lag_fiktivesEntgeltZuBeruecksichtigen : Bool := true
-
 /-- § 166 Abs 3: Grundlohn der Überstunden eines Lehrlings ab 18: der niedrigste im Betrieb vereinbarte Facharbeiterlohn.
     @key 20011524/p166/abs3 -/
 def lag_lehrlingGrundlohnCent (alter lehrlingsEinkommenCent facharbeiterLohnCent : Nat) : Nat :=
@@ -137,17 +135,19 @@ inductive Aufzeichnung
   | keine
   deriving DecidableEq, Repr
 
-/-- § 168 Abs 1, 5 bis 7: Welche Aufzeichnungen sind zu führen?
+/-- § 168 Abs 1, 5 bis 7: Welche Aufzeichnungen sind zu führen? Die Ausnahme für selbständige Entscheidungsbefugnis (Abs 7) gilt nur, wenn der Kollektivvertrag den Personenkreis festlegt (`imKollektivvertragFestgelegt`); sonst ist offen, was gilt (`none`).
     @key 20011524/p168/abs1/satz1, 20011524/p168/abs1/z1, 20011524/p168/abs1/z2, 20011524/p168/abs5/satz1, 20011524/p168/abs5/z1, 20011524/p168/abs5/z2, 20011524/p168/abs5/z3, 20011524/p168/abs5/s1, 20011524/p168/abs6, 20011524/p168/abs7/satz1, 20011524/p168/abs7/satz2 -/
-def lag_aufzeichnungUmfang : Personenkreis → Aufzeichnung
-  | .gewoehnlich => .vollstaendig
-  | .lageSelbstBestimmt | .heimarbeitstag | .leitungsfunktion => .nurDauerDerTagesarbeitszeit
-  | .betriebsleitungAngestellt | .selbstaendigeEntscheidungNichtMessbar => .keine
+def lag_aufzeichnungUmfang (imKollektivvertragFestgelegt : Bool) : Personenkreis → Option Aufzeichnung
+  | .gewoehnlich => some .vollstaendig
+  | .lageSelbstBestimmt | .heimarbeitstag | .leitungsfunktion => some .nurDauerDerTagesarbeitszeit
+  | .betriebsleitungAngestellt => some .keine
+  | .selbstaendigeEntscheidungNichtMessbar => if imKollektivvertragFestgelegt then some .keine else none
 
-/-- § 168 Abs 2: Bei Gleitzeit mit Selbstaufzeichnung: anleiten, aushändigen lassen und kontrollieren; führt der Arbeitgeber per Zeiterfassung, dann Abschrift auf Verlangen oder Einsicht.
+/-- § 168 Abs 2: Bei Gleitzeit mit Selbstaufzeichnung: anleiten, aushändigen lassen und kontrollieren; führt der Arbeitgeber per Zeiterfassung, dann auf Verlangen eine Abschrift, sonst Einsicht.
     @key 20011524/p168/abs2/satz1, 20011524/p168/abs2/satz2, 20011524/p168/abs2/satz3 -/
-def lag_gleitzeitAufzeichnungPflichtenErfuellt (selbstaufzeichnung angeleitet ausgehaendigtUndKontrolliert abschriftOderEinsicht : Bool) : Bool :=
-  if selbstaufzeichnung then angeleitet && ausgehaendigtUndKontrolliert else abschriftOderEinsicht
+def lag_gleitzeitAufzeichnungPflichtenErfuellt (selbstaufzeichnung angeleitet ausgehaendigtUndKontrolliert abschriftVerlangt abschrift einsicht : Bool) : Bool :=
+  if selbstaufzeichnung then angeleitet && ausgehaendigtUndKontrolliert
+  else if abschriftVerlangt then abschrift else einsicht
 
 /-- § 168 Abs 3 und 4: Ist die Pflicht anders erfüllt? Durch andere Aufzeichnungen oder, im Betrieb mit dauernd weniger als fünf Arbeitnehmern, durch die Kollektivvertragsregel.
     @key 20011524/p168/abs3, 20011524/p168/abs4 -/
@@ -167,7 +167,7 @@ theorem lag_ernteruhe_grenzen :
       lag_almRuheAbweichung true true true false false = true ∧ lag_almRuheAbweichung true true false true true = true ∧
       lag_almRuheAbweichung true true false false true = false ∧ lag_almRuheAbweichung false true true true true = false := by decide
 
-/-- **Ausgleichsruhe und Ruhearbeit:** -/
+/-- **Ausgleichsruhe und Ruhearbeit:** höchstens die Stunden innerhalb der letzten 36; in der nachgeholten Ruhe nur noch bei Gefahr oder Notstand. -/
 theorem lag_ausgleichsruhe_grenzen :
     lag_ausgleichsruheStunden 10 6 = 6 ∧ lag_ausgleichsruheAbgeltungCent 1500 6 false = 18000 ∧
       lag_ausgleichsruheAbgeltungCent 1500 6 true = 0 ∧ lag_arbeitInAusgleichsruheZulaessig false .ernteOderElementarereignis false = true ∧
@@ -179,27 +179,33 @@ theorem lag_ausgleichsruhe_grenzen :
       lag_ausgleichsruheVorRuhezeit true = false ∧ lag_lehrlingGrundlohnCent 18 500 1400 = 1400 ∧
       lag_lehrlingGrundlohnCent 17 500 1400 = 500 := by decide
 
-/-- **Aufzeichnungen:** -/
+/-- **Aufzeichnungen:** Umfang je Personenkreis, abweichende Kollektivvertragsregel nur unter fünf Beschäftigten, Hemmung des Verfalls. -/
 theorem lag_aufzeichnung_grenzen :
-    lag_aufzeichnungUmfang .gewoehnlich = .vollstaendig ∧ lag_aufzeichnungUmfang .heimarbeitstag = .nurDauerDerTagesarbeitszeit ∧
-      lag_aufzeichnungUmfang .betriebsleitungAngestellt = .keine ∧ lag_aufzeichnungAndersErfuellt false 4 true = true ∧
+    lag_aufzeichnungUmfang false .gewoehnlich = some .vollstaendig ∧ lag_aufzeichnungUmfang false .heimarbeitstag = some .nurDauerDerTagesarbeitszeit ∧
+      lag_aufzeichnungUmfang false .betriebsleitungAngestellt = some .keine ∧
+      lag_aufzeichnungUmfang true .selbstaendigeEntscheidungNichtMessbar = some .keine ∧
+      lag_aufzeichnungUmfang false .selbstaendigeEntscheidungNichtMessbar = none ∧ lag_aufzeichnungAndersErfuellt false 4 true = true ∧
       lag_aufzeichnungAndersErfuellt false 5 true = false ∧
-      lag_gleitzeitAufzeichnungPflichtenErfuellt true true false true = false ∧
-      lag_gleitzeitAufzeichnungPflichtenErfuellt false false false true = true ∧
+      lag_gleitzeitAufzeichnungPflichtenErfuellt true true false true true true = false ∧
+      lag_gleitzeitAufzeichnungPflichtenErfuellt false false false false false true = true ∧
+      lag_gleitzeitAufzeichnungPflichtenErfuellt false false false true false true = false ∧
+      lag_gleitzeitAufzeichnungPflichtenErfuellt false false false true true false = true ∧
+      lag_gleitzeitAufzeichnungPflichtenErfuellt false true true false true false = false ∧
       lag_verfallGehemmt true false = false ∧ lag_verfallGehemmt true true = true ∧
       lag_karfreitagSonderregelUnwirksam true true = true ∧ lag_karfreitagSonderregelUnwirksam false true = false ∧
       lag_religioesePflichtFreigeben true false = false ∧ lag_schichtEntgeltAbweichungZulaessig true false = false ∧
-      lag_eigeneWirtschaftFreizeit true false = false ∧ lag_fiktivesEntgeltZuBeruecksichtigen = true := by decide
+      lag_eigeneWirtschaftFreizeit true false = false := by decide
 
-/-- Die drei ohne Bedingung erlaubten Arbeiten in der Ruhezeit und die Bedingungen der übrigen Regeln. -/
+/-- Die ohne weitere Bedingung erlaubten Arbeiten in der Ruhezeit und die Bedingungen der übrigen Regeln. -/
 theorem lag_freizeit_faelle :
     lag_ruheArbeitZulaessig .almOderBuschenschank false false = true ∧
       lag_ruheArbeitZulaessig .freizeitUndFremdenverkehr false false = true ∧
       lag_ruheArbeitZulaessig .ernteOderElementarereignis false false = true ∧
+      lag_ruheArbeitZulaessig .nach163Abs3Bis6 false false = true ∧
       lag_religioesePflichtFreigeben true true = true ∧ lag_religioesePflichtFreigeben false true = false ∧
       lag_schichtEntgeltAbweichungZulaessig true true = true ∧ lag_schichtEntgeltAbweichungZulaessig false true = false ∧
       lag_eigeneWirtschaftFreizeit true true = true ∧ lag_eigeneWirtschaftFreizeit false true = false ∧
-      lag_gleitzeitAufzeichnungPflichtenErfuellt true true true false = true ∧
-      lag_gleitzeitAufzeichnungPflichtenErfuellt true false true false = false := by decide
+      lag_gleitzeitAufzeichnungPflichtenErfuellt true true true false false false = true ∧
+      lag_gleitzeitAufzeichnungPflichtenErfuellt true false true false false false = false := by decide
 
 end AustrianLawLean.LAG.FreizeitUndAufzeichnungen

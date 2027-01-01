@@ -20,7 +20,7 @@ RIS (Justiz), Abfragen „LAG §N“ zu den Paragraphen dieses Moduls am 1. Jän
 
 ## Vergleich mit ArbVG und AÜG
 
-§§ 129 bis 132 entsprechen §§ 29 bis 32 ArbVG. Abweichend: Vertragspartner ist keine Konzernvertretung; nach Wirksamwerden gehen Ausfertigungen auch an die Berufsvereinigungen, die den zugrunde liegenden Kollektivvertrag geschlossen haben (`lag_bvAusfertigung_berufsvereinigungen`); die Sonderregeln für Heimarbeit und § 96 ArbVG fehlen. § 152 Abs 1, 4 und 5 entsprechen § 6 Abs 1, 3 und 4 AÜG und sind daraus definiert; Abs 3 (Regeln des Beschäftigerbetriebs) steht nicht in § 6 AÜG, sondern in dessen § 10 Abs 3; **abweichend**: dort gelten sie für Aspekte der Arbeitszeit **und des Urlaubs**, § 152 Abs 3 LAG nennt nur die Arbeitszeit.
+§§ 129 bis 132 entsprechen §§ 29 bis 32 ArbVG. Abweichend: Vertragspartner ist keine Konzernvertretung; nach Wirksamwerden gehen Ausfertigungen auch an die Berufsvereinigungen, die den zugrunde liegenden Kollektivvertrag geschlossen haben (`lag_bvAusfertigung_berufsvereinigungen`); die Sonderregeln für Heimarbeit und § 96 ArbVG fehlen. § 152 Abs 1, 4 und 5 entsprechen § 6 Abs 1, 3 und 4 AÜG und sind daraus definiert; Abs 3 (Regeln des Beschäftigerbetriebs) steht nicht in § 6 AÜG, sondern in dessen § 10 Abs 3. Dort gelten sie für Aspekte der Arbeitszeit und des Urlaubs; das LAG verteilt das auf zwei Stellen: § 152 Abs 3 (Arbeitszeit) und § 73 Abs 3 (Urlaub und vertragsrechtliche Aspekte der Arbeitszeit, `LAG.Ueberlassung`). Im Ergebnis ist das keine Abweichung.
 
 ## Annahmen und Lesarten
 

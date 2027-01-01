@@ -1,5 +1,5 @@
 import AustrianLawLean.LAG.Arbeitszeit
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.LAG.Betriebsuebergang
 
 /-!
 # Landarbeitsgesetz 2021: Durchrechnung, Gleitzeit, Nebenarbeiten, Schicht und Überstundenpflicht (§§ 154 bis 160 LAG)
@@ -25,15 +25,17 @@ Die Vorschriften stehen im LAG selbst; gegenüber dem AZG wurde nur die Kernrege
 ## Annahmen und Lesarten
 
 1. Stunden sind ganze Zahlen.
-2. § 154 Abs 1 Satz 2: Ein Durchrechnungszeitraum über einem Jahr ist nur mit dem Verbrauch in mehrwöchigen zusammenhängenden Zeiträumen zulässig; ohne Kollektivvertrag gibt es keine Durchrechnung.
-3. § 160 Abs 6 Satz 3: Die Anfechtungsfrist von zwei Wochen beginnt mit dem Zugang der Kündigung; ein freier letzter Tag bleibt unberücksichtigt.
+2. § 154 Abs 1 Satz 2: Ein Durchrechnungszeitraum über einem Jahr ist nur mit dem Verbrauch in mehrwöchigen zusammenhängenden Zeiträumen zulässig. Die Zulassung kommt vom Kollektivvertrag, nach § 151 auch von einer Betriebsvereinbarung und nach § 154 Abs 2 von einer schriftlichen Vereinbarung. Ein übertragenes Zeitguthaben (Abs 1 letzter Satz) ist im Durchschnitt nicht abgezogen.
+3. § 160 Abs 6 Satz 3: Die Anfechtungsfrist von zwei Wochen beginnt mit dem Zugang der Kündigung (das Gesetz nennt den Beginn nicht). Fällt der letzte Tag auf ein Wochenende oder einen Feiertag, endet die Frist am nächsten Werktag wie sonst im Zivilrecht (`Grundlagen.Fristende`); am Karfreitag ist das offen, ebenso eine Klage vor dem Zugang.
+4. § 159 Abs 3 und § 160 Abs 6: Treffen ein Notfall und das Recht zur Ablehnung zusammen, sagt das Gesetz nicht, was vorgeht; das Ergebnis ist offen.
 
 ## Nicht modelliert
 
+* `@nicht-modelliert 20011524/p154/abs1/s1/satz3: Übertragung von Zeitguthaben; die Folge für Überstunden steht in `lag_ueberstundenNachUebertrag`.`
 * `@nicht-modelliert 20011524/p155/abs2: Verteilung der Arbeitsspitzen durch Kollektivvertrag.`
 * `@nicht-modelliert 20011524/p156/abs1: Begriffsbestimmung der Gleitzeit.`
 * `@nicht-modelliert 20011524/p160/abs6/satz2: Das Benachteiligungsverbot hat keine eigene Rechtsfolge.`
-* `@nicht-modelliert 20011524/p160/abs6/satz4: Verweis auf § 354 Abs 8.`
+* `@nicht-modelliert 20011524/p160/abs6/satz4: Verweis auf § 354 Abs 8 (der Anfechtungsgrund ist glaubhaft zu machen).`
 * `@nicht-modelliert 20011524/p160/abs7: Bekräftigt die Höchstgrenzen ohne eigenen Tatbestand.`
 
 Keine Rechtsauskunft. Siehe README.
@@ -43,23 +45,20 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.LAG.ArbeitszeitModelle
 
-open Grundlagen
+open Grundlagen Grundlagen.Wertung
+open AustrianLawLean.LAG.Betriebsuebergang (abBis)
 open AustrianLawLean.LAG.Arbeitszeit (stundenSumme)
 
 /-- § 154 Abs 1: Höchste wöchentliche Normalarbeitszeit in einer Woche des Durchrechnungszeitraums: 50 Stunden bei bis zu acht Wochen, sonst 48.
     @key 20011524/p154/abs1/z1, 20011524/p154/abs1/z2 -/
 def lag_durchrechnungSpitze (zeitraumWochen : Nat) : Nat := if zeitraumWochen ≤ 8 then 50 else 48
 
-/-- § 154 Abs 1: Ist die Durchrechnung zulässig? Der Kollektivvertrag muss sie zulassen; der Zeitraum darf ein Jahr (52 Wochen) nur mit Zeitausgleich in mehrwöchigen Blöcken übersteigen; die Wochen dürfen die Spitze nicht und im Durchschnitt 40 Stunden nicht übersteigen.
+/-- § 154 Abs 1: Ist die Durchrechnung zulässig? Kollektivvertrag, Betriebsvereinbarung nach § 151 oder schriftliche Vereinbarung nach Abs 2 müssen sie zulassen (`zugelassen`); der Zeitraum darf ein Jahr (52 Wochen) nur mit Zeitausgleich in mehrwöchigen Blöcken übersteigen; die Wochen dürfen die Spitze nicht und im Durchschnitt 40 Stunden nicht übersteigen.
     @key 20011524/p154/abs1/satz1, 20011524/p154/abs1/s1/satz1, 20011524/p154/abs1/s1/satz2 -/
-def lag_durchrechnungZulaessig (kvErlaubt blockAusgleich : Bool) (wochen : List Nat) : Bool :=
-  kvErlaubt && (decide (wochen.length ≤ 52) || blockAusgleich) &&
+def lag_durchrechnungZulaessig (zugelassen blockAusgleich : Bool) (wochen : List Nat) : Bool :=
+  zugelassen && !wochen.isEmpty && (decide (wochen.length ≤ 52) || blockAusgleich) &&
     wochen.all (fun h => decide (h ≤ lag_durchrechnungSpitze wochen.length)) &&
     decide (stundenSumme wochen ≤ 40 * wochen.length)
-
-/-- § 154 Abs 1 Satz 3: Darf ein Zeitguthaben in den nächsten Zeitraum übertragen werden? Nur wenn der Kollektivvertrag es zulässt.
-    @key 20011524/p154/abs1/s1/satz3 -/
-def lag_zeitguthabenUebertragbar (kvErlaubt : Bool) : Bool := kvErlaubt
 
 /-- § 154 Abs 2: Im Betrieb mit dauernd weniger als fünf Arbeitnehmern kann der Kollektivvertrag die Einteilung auch durch schriftliche Vereinbarung zulassen.
     @key 20011524/p154/abs2 -/
@@ -112,19 +111,21 @@ def lag_nebenarbeitVerguetungGebuehrt (stunden : Nat) (freizeitGewaehrt : Bool) 
 def lag_schichtZulaessig (schichtplan : Bool) (turnus : List Nat) : Bool :=
   schichtplan && decide (stundenSumme turnus ≤ 40 * turnus.length)
 
-/-- § 158 Abs 2: Tägliche Normalarbeitszeit bei Schichtarbeit: zwölf Stunden nur im Betrieb nach § 4 Abs 4 mit Zulassung durch Kollektivvertrag, sonst neun.
+/-- § 158 Abs 2: Tägliche Normalarbeitszeit bei Schichtarbeit: bis zu zwölf Stunden im Betrieb nach § 4 Abs 4 (etwa Ein- und Verkaufsgenossenschaften), wenn der Kollektivvertrag es zulässt. Sonst sagt der Absatz nichts (`none`); es gelten die allgemeinen Grenzen (`LAG.Arbeitszeit.tagesGrenze`).
     @key 20011524/p158/abs2 -/
-def lag_schichtTagesGrenze (betriebNachParagraf4Abs4 kvErlaubt : Bool) : Nat :=
-  if betriebNachParagraf4Abs4 && kvErlaubt then 12 else 9
+def lag_schichtTagesGrenze (betriebNachParagraf4Abs4 kvErlaubt : Bool) : Option Nat :=
+  if betriebNachParagraf4Abs4 && kvErlaubt then some 12 else none
 
-/-- § 159 Abs 2: Übertragbare Zeitguthaben am Ende der Gleitzeitperiode oder des Durchrechnungszeitraums sind keine Überstunden.
+/-- § 159 Abs 2: Wie viele Stunden eines Zeitguthabens am Ende der Gleitzeitperiode oder des Durchrechnungszeitraums zählen als Überstunden? Der übertragbare Teil nicht.
     @key 20011524/p159/abs2 -/
-def lag_zeitguthabenKeineUeberstunden (guthaben uebertragbar : Nat) : Nat := guthaben - uebertragbar
+def lag_ueberstundenNachUebertrag (guthaben uebertragbar : Nat) : Nat := guthaben - uebertragbar
 
-/-- § 159 Abs 3: Muss Überstundenarbeit geleistet werden? Nein, wenn sie nicht zugelassen ist oder berücksichtigungswürdige Interessen entgegenstehen, außer in außergewöhnlichen Notfällen (Wetter, Vieh, Verderben, Wald).
+/-- § 159 Abs 3, § 160 Abs 6: Muss Überstundenarbeit geleistet werden? In außergewöhnlichen Fällen (Wetter, Vieh, Verderben, Wald; `notfall`) ja. Sonst nein, wenn sie nicht zugelassen ist, berücksichtigungswürdige Interessen entgegenstehen oder sie nach § 160 Abs 6 abgelehnt werden darf (`ablehnbar`). In den übrigen Fällen ist sie nur erlaubt; ob sie geschuldet ist, sagt der Arbeitsvertrag (`offen`).
     @key 20011524/p159/abs3/satz1, 20011524/p159/abs3/satz2 -/
-def lag_ueberstundenPflicht (zugelassen interessenEntgegen notfall : Bool) : Bool :=
-  notfall || (zugelassen && !interessenEntgegen)
+def lag_ueberstundenPflicht (zugelassen interessenEntgegen notfall ablehnbar : Bool) : Wertung :=
+  if notfall then (if ablehnbar then .offen else .ja)
+  else if !zugelassen || interessenEntgegen || ablehnbar then .nein
+  else .offen
 
 /-- § 160 Abs 4: Höchstgrenzen bei Arbeitsbereitschaft (12 und 60 Stunden) und bei Schicht nach § 158 Abs 2 (12 Stunden täglich; die Woche nennt der Absatz nicht).
     @key 20011524/p160/abs4 -/
@@ -144,12 +145,16 @@ def lag_ueberstundenAblehnbar (arbeitsspitze : Bool) (tag woche : Nat) : Bool :=
     @key 20011524/p160/abs6/satz3 -/
 def lag_ablehnungAnfechtungBis (zugang : Datum) : Datum := zugang.plusTage 14
 
-/-- **Grenzfälle Durchrechnung:** 50 Stunden nur bis acht Wochen; 49 Stunden in neun Wochen sind zu viel; der Durchschnitt darf 40 nicht übersteigen; ohne Kollektivvertrag nie. -/
+/-- § 160 Abs 6 Satz 3: Ist die Anfechtungsklage rechtzeitig? Vor dem Zugang offen; ein freier letzter Tag verschiebt das Ende (Annahme 3). -/
+def lag_ablehnungAnfechtungRechtzeitig (zugang klage : Datum) : Wertung :=
+  abBis zugang (lag_ablehnungAnfechtungBis zugang) klage
+
+/-- **Grenzfälle Durchrechnung:** 50 Stunden nur bis acht Wochen; 49 Stunden in neun Wochen sind zu viel; der Durchschnitt darf 40 nicht übersteigen; ohne Zulassung nie. -/
 theorem lag_durchrechnung_grenzen :
     lag_durchrechnungZulaessig true false [50, 30, 50, 30, 50, 30, 50, 30] = true ∧
       lag_durchrechnungZulaessig true false [50, 30, 50, 30, 50, 30, 50, 30, 40] = false ∧
       lag_durchrechnungZulaessig true false [48, 32, 48, 32, 48, 32, 48, 32, 40] = true ∧
-      lag_durchrechnungZulaessig true false [41, 40] = false ∧ lag_durchrechnungZulaessig false true [40] = false ∧
+      lag_durchrechnungZulaessig true false [41, 40] = false ∧ lag_durchrechnungZulaessig false true [40] = false ∧ lag_durchrechnungZulaessig true false [] = false ∧
       lag_durchrechnungZulaessig true false (List.replicate 53 40) = false ∧
       lag_durchrechnungZulaessig true true (List.replicate 53 40) = true ∧
       lag_durchrechnungSpitze 8 = 50 ∧ lag_durchrechnungSpitze 9 = 48 := by decide +kernel
@@ -167,29 +172,43 @@ theorem lag_gleitzeit_grenzen :
 theorem lag_ueberstunden_ablehnbar_grenzen :
     lag_ueberstundenAblehnbar true 11 52 = false ∧ lag_ueberstundenAblehnbar true 12 40 = true ∧
       lag_ueberstundenAblehnbar true 10 53 = true ∧ lag_ueberstundenAblehnbar false 12 60 = false ∧
-      lag_ueberstundenPflicht true true false = false ∧ lag_ueberstundenPflicht false false true = true ∧
-      lag_ueberstundenPflicht true false false = true ∧ lag_ueberstundenPflicht false false false = false ∧
       lag_nebenarbeitPflichtStunden 7 = 6 ∧ lag_nebenarbeitUeberstunden 7 = 1 ∧ lag_nebenarbeitUeberstunden 6 = 0 ∧
       lag_nebenarbeitVerguetungGebuehrt 2 false = true ∧ lag_nebenarbeitVerguetungGebuehrt 2 true = false ∧
       lag_nebenarbeitVerguetungGebuehrt 0 false = false ∧
       lag_ablehnungAnfechtungBis ⟨2027, 1, 20⟩ = ⟨2027, 2, 3⟩ := by decide +kernel
 
-/-- **Schicht und Sondergrenzen:** -/
+/-- **Überstundenpflicht:** nur der Notfall verpflichtet von Gesetzes wegen; die Zulässigkeit allein tut es nicht. -/
+theorem lag_ueberstundenpflicht_faelle :
+    lag_ueberstundenPflicht true true false false = .nein ∧ lag_ueberstundenPflicht false false true false = .ja ∧
+      lag_ueberstundenPflicht true false false false = .offen ∧ lag_ueberstundenPflicht false false false false = .nein ∧
+      lag_ueberstundenPflicht true false false true = .nein ∧ lag_ueberstundenPflicht true true true true = .offen := by decide
+
+/-- **Anfechtung nach Ablehnung:** Zugang am Mittwoch, 20. Jänner 2027: am Tag davor offen, am 3. Februar rechtzeitig, am 4. verspätet. Zugang am Samstag, 6. Februar: Der letzte Tag ist ein Samstag, also genügt der Montag danach. Ist der letzte Tag der Karfreitag (Zugang am 12. März 2027), ist der nächste Werktag offen. -/
+theorem lag_ablehnung_anfechtung_grenzen :
+    lag_ablehnungAnfechtungRechtzeitig ⟨2027, 1, 20⟩ ⟨2027, 1, 19⟩ = .offen ∧
+      lag_ablehnungAnfechtungRechtzeitig ⟨2027, 1, 20⟩ ⟨2027, 1, 20⟩ = .ja ∧
+      lag_ablehnungAnfechtungRechtzeitig ⟨2027, 1, 20⟩ ⟨2027, 2, 3⟩ = .ja ∧
+      lag_ablehnungAnfechtungRechtzeitig ⟨2027, 1, 20⟩ ⟨2027, 2, 4⟩ = .nein ∧
+      lag_ablehnungAnfechtungRechtzeitig ⟨2027, 2, 6⟩ ⟨2027, 2, 20⟩ = .ja ∧
+      lag_ablehnungAnfechtungRechtzeitig ⟨2027, 2, 6⟩ ⟨2027, 2, 22⟩ = .ja ∧
+      lag_ablehnungAnfechtungRechtzeitig ⟨2027, 3, 12⟩ ⟨2027, 3, 30⟩ = .offen ∧
+      lag_ablehnungAnfechtungRechtzeitig ⟨2027, 2, 6⟩ ⟨2027, 2, 23⟩ = .nein := by decide +kernel
+
+/-- **Schicht und Sondergrenzen:** zwölf Stunden nur mit Kollektivvertrag und nur im Betrieb nach § 4 Abs 4. -/
 theorem lag_schicht_grenzen :
     lag_schichtZulaessig true [48, 32] = true ∧ lag_schichtZulaessig true [48, 33] = false ∧
-      lag_schichtZulaessig false [40] = false ∧ lag_schichtTagesGrenze true true = 12 ∧
-      lag_schichtTagesGrenze true false = 9 ∧ lag_besondereHoechst true false = some (12, some 60) ∧
+      lag_schichtZulaessig false [40] = false ∧ lag_schichtTagesGrenze true true = some 12 ∧
+      lag_schichtTagesGrenze true false = none ∧ lag_besondereHoechst true false = some (12, some 60) ∧
       lag_besondereHoechst false true = some (12, none) ∧ lag_besondereHoechst false false = none ∧
       lag_leitendeHoechstgrenzeVerletzt 12 60 = false ∧ lag_leitendeHoechstgrenzeVerletzt 13 40 = true ∧
-      lag_leitendeHoechstgrenzeVerletzt 10 61 = true ∧ lag_zeitguthabenKeineUeberstunden 10 10 = 0 ∧
+      lag_leitendeHoechstgrenzeVerletzt 10 61 = true ∧ lag_ueberstundenNachUebertrag 10 10 = 0 ∧
       lag_arbeitsspitzenAnwendbar true = false ∧ lag_durchrechnungSchriftlichZulaessig 4 true true = true ∧
       lag_durchrechnungSchriftlichZulaessig 5 true true = false := by decide
 
-/-- Ohne Blockausgleich höchstens 52 Wochen; das Zeitguthaben überträgt nur der Kollektivvertrag; eine Stunde Nebenarbeit zählt. -/
+/-- Ohne Blockausgleich höchstens 52 Wochen; eine Stunde Nebenarbeit zählt. -/
 theorem lag_modelle_grenzen :
     lag_durchrechnungZulaessig true false (List.replicate 52 40) = true ∧
       lag_durchrechnungZulaessig true false (List.replicate 53 40) = false ∧
-      lag_zeitguthabenUebertragbar true = true ∧ lag_zeitguthabenUebertragbar false = false ∧
       lag_nebenarbeitVerguetungGebuehrt 1 false = true ∧ lag_nebenarbeitVerguetungGebuehrt 0 false = false := by
   decide +kernel
 

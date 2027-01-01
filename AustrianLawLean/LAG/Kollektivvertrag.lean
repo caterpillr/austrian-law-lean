@@ -26,7 +26,7 @@ RIS (Justiz), Abfragen „LAG §N“ zu den Paragraphen dieses Moduls am 1. Jän
 
 1. Ob eine Körperschaft „zuständig“, „unabhängig“, ein Bereich „größer“, eine Bedeutung „maßgeblich“ und eine Vereinbarung „günstiger“ ist, sind Wertungen.
 2. § 117 Abs 5 und § 118 Abs 4 (Bestand alter Verträge, Satzungen und Zuerkennungen) sind Übergangsrecht ohne Rechengröße.
-3. § 430 Abs 19: Die am 1. Jänner 2026 bestehende Kollektivvertragsfähigkeit erstreckt sich auf die freien Dienstverhältnisse nach § 3 Abs 2; vorher ist die Antwort `offen` (`ArbVG.Kollektivvertragsfaehigkeit4.erstrecktAufFreie` rechnet das für das ArbVG gleich gebaut).
+3. § 430 Abs 19: Die am 1. Jänner 2026 bestehende Kollektivvertragsfähigkeit erstreckt sich auf die freien Dienstverhältnisse nach § 3 Abs 2; vorher ist die Antwort `nein`, und wer die Fähigkeit erst danach erlangt, ist nicht geregelt (`offen`) (`ArbVG.Kollektivvertragsfaehigkeit4.erstrecktAufFreie` rechnet das für das ArbVG gleich gebaut).
 
 ## Nicht modelliert
 

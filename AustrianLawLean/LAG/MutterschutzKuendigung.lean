@@ -22,7 +22,7 @@ RIS (Justiz), Abfragen „LAG §N“ zu den Paragraphen dieses Moduls am 1. Jän
 | LAG | MSchG | Ergebnis |
 |---|---|---|
 | § 176 | § 9 | Die 45 Minuten nur für Arbeitnehmerinnen, die nicht in Hausgemeinschaft mit dem Arbeitgeber leben: **abweichend** |
-| § 177 | § 10 | Das LAG kennt **keine** Zustimmung des Gerichts zur Kündigung (§ 10 Abs 3 MSchG): `lag_kuendigungWirksam`, **abweichend** |
+| § 177 | § 10 | Das LAG kennt **keine** Zustimmung des Gerichts zur Kündigung (§ 10 Abs 3 MSchG): `lag_kuendigung`, **abweichend** |
 | § 178 | § 10a | gleich in Wortlaut der Gründe; vorübergehende Mehrarbeit nur aus MSchG-Rechtsprechung: offen |
 | § 179 | § 12 | nur Gründe des § 109 Abs 2, Zustimmung nur vorher |
 | § 180 | § 14 | gleich im Aufbau (13 Wochen, Wochengeld, aliquote Sonderbezüge) |
@@ -38,6 +38,8 @@ Während einer Karenz gilt nach Ende des Schutzes der §§ 177 und 179 der Schut
 
 ## Nicht modelliert
 
+* `@nicht-modelliert 20011524/p177/abs2/satz2: Ärztliche Bescheinigung über die Fehlgeburt auf Verlangen, Folge nicht genannt.`
+* `@nicht-modelliert 20011524/p180/abs3/satz2: Ein Zuschuss zum Krankengeld bleibt unberührt.`
 * `@nicht-modelliert 20011524/p177/abs5: Verweis auf § 55 (Dienstwohnung).`
 * `@nicht-modelliert 20011524/p179/t1/satz2: Berücksichtigung des Gemütszustands ist eine Wertung.`
 * `@nicht-modelliert 20011524/p179/t1/satz3: Verweis auf § 55.`
@@ -81,14 +83,10 @@ def lag_kuendigung (lage : Mutterschutz.Lage) (kenntnis bekanntgegeben : Bool) :
     let fehlgeburt := match lage with | .nachFehlgeburt _ => true | _ => false
     if fehlgeburt || kenntnis || bekanntgegeben then .rechtsunwirksam else .wirksam
 
-/-- § 177 Abs 2 Satz 2: Die ärztliche Bescheinigung über die Fehlgeburt ist auf Verlangen vorzulegen.
-    @key 20011524/p177/abs2/satz2 -/
-def lag_bescheinigungVorzulegen (verlangt : Bool) : Bool := verlangt
-
-/-- § 177 Abs 3: Ist die Bekanntgabe rechtzeitig? Binnen fünf Arbeitstagen (bei schriftlicher Bekanntgabe zur Post gegeben) oder unverzüglich nach Wegfall eines unverschuldeten Hindernisses.
+/-- § 177 Abs 3: Ist die Bekanntgabe rechtzeitig? Binnen fünf Arbeitstagen nach dem Ausspruch, bei schriftlicher Kündigung nach der Zustellung, oder unmittelbar nach Wegfall eines nicht zu vertretenden Hindernisses. Bei einer schriftlichen Bekanntgabe zählt `arbeitstage` bis zur Aufgabe bei der Post, bei einer mündlichen bis zu dem Tag, an dem der Arbeitgeber davon erfährt.
     @key 20011524/p177/abs3/satz2, 20011524/p177/abs3/satz4 -/
-def lag_bekanntgabeRechtzeitig (arbeitstageBisAbsendung : Nat) (verhindertUnverschuldet unverzueglichNachgeholt : Bool) : Bool :=
-  decide (arbeitstageBisAbsendung ≤ 5) || (verhindertUnverschuldet && unverzueglichNachgeholt)
+def lag_bekanntgabeRechtzeitig (arbeitstage : Nat) (verhindertUnverschuldet unmittelbarNachgeholt : Bool) : Bool :=
+  decide (arbeitstage ≤ 5) || (verhindertUnverschuldet && unmittelbarNachgeholt)
 
 /-- § 177 Abs 3 Satz 3: Mit der Einwendung ist ein Nachweis zu erbringen. Fehlt er, ist die Folge offen.
     @key 20011524/p177/abs3/satz3 -/
@@ -130,18 +128,19 @@ def lag_durchschnittszeitraumTage (ausfallTage : Nat) : Nat := BefristungEntgelt
 def lag_basisStunden (verkuerzung : Bool) (stundenOhne stundenMit : Nat) : Nat :=
   BefristungEntgelt10.basisStunden verkuerzung stundenOhne stundenMit
 
-/-- § 180 Abs 1 Satz 5: Saisonarbeit mit Akkord oder Prämie: Durchschnitt nur, solange solche Arbeiten laufen, sonst das Entgelt ohne Schwangerschaft.
+/-- § 180 Abs 1 Satz 5: Saisonarbeit mit Akkord oder Prämie: der Durchschnitt nur, solange solche Arbeiten im Betrieb laufen, sonst das Entgelt ohne Schwangerschaft.
     @key 20011524/p180/abs1/satz5 -/
-def lag_saisonDurchschnittGilt (solcheArbeitenLaufen : Bool) : Bool := solcheArbeitenLaufen
+def lag_saisonEntgeltCent (solcheArbeitenLaufen : Bool) (durchschnittCent ohneSchwangerschaftCent : Nat) : Nat :=
+  if solcheArbeitenLaufen then durchschnittCent else ohneSchwangerschaftCent
 
 /-- § 180 Abs 2: Besteht ein Anspruch auf Entgelt ohne Beschäftigung? Bei Verbot nach § 170 Abs 2 oder wenn es keine Beschäftigungsmöglichkeit gibt.
     @key 20011524/p180/abs2 -/
 def lag_entgeltOhneBeschaeftigung (verbotNach1702 keineMoeglichkeit : Bool) : Bool := verbotNach1702 || keineMoeglichkeit
 
-/-- § 180 Abs 3: Kein Anspruch, wenn Wochengeld, Sonderwochengeld oder Krankengeld bezogen werden kann. Vor dem 5. Juli 2024 offen.
-    @key 20011524/p180/abs3/satz1, 20011524/p180/abs3/satz2 -/
-def lag_entgeltNach180 (tag : Datum) (ersatzleistungBeziehbar : Bool) : Wertung :=
-  if Datum.lt tag ⟨2024, 7, 5⟩ then .offen else Wertung.ofBool (!ersatzleistungBeziehbar)
+/-- § 180 Abs 3: Besteht der Anspruch auf Entgelt? Nur wenn er nach Abs 1 oder 2 entstanden ist (`anspruchNachAbs1Oder2`) und weder Wochengeld noch Sonderwochengeld oder Krankengeld bezogen werden kann. Vor dem 5. Juli 2024 offen.
+    @key 20011524/p180/abs3/satz1 -/
+def lag_entgeltNach180 (tag : Datum) (anspruchNachAbs1Oder2 ersatzleistungBeziehbar : Bool) : Wertung :=
+  if Datum.lt tag ⟨2024, 7, 5⟩ then .offen else Wertung.ofBool (anspruchNachAbs1Oder2 && !ersatzleistungBeziehbar)
 
 /-- § 180 Abs 4: Anteil der sonstigen Bezüge als Bruch (Zähler, Nenner): die Tage ohne Wochengeld im Jahr.
     @key 20011524/p180/abs4 -/
@@ -160,22 +159,23 @@ theorem lag_kuendigung_grenzen :
       lag_entlassung .schwanger true true = .wirksam ∧ lag_entlassung .schwanger true false = .rechtsunwirksam ∧
       lag_entlassung .schwanger false true = .rechtsunwirksam ∧ lag_entlassung .sonst false false = .keinSchutz := by decide
 
-/-- **Bekanntgabe und Auflösung:** -/
+/-- **Bekanntgabe und Auflösung:** der fünfte Arbeitstag genügt, der sechste nur nach einem Hindernis; Minderjährige brauchen die Bescheinigung. -/
 theorem lag_bekanntgabe_grenzen :
     lag_bekanntgabeRechtzeitig 5 false false = true ∧ lag_bekanntgabeRechtzeitig 6 false false = false ∧
       lag_bekanntgabeRechtzeitig 6 true true = true ∧ lag_bekanntgabeRechtzeitig 6 true false = false ∧
       lag_nachweisFolge false = .offen ∧ lag_einvernehmlichFormOk true false false = true ∧
       lag_einvernehmlichFormOk true true false = false ∧ lag_einvernehmlichFormOk false false true = false := by decide
 
-/-- **Befristung:** -/
+/-- **Befristung:** gehemmt nur, wenn das Ende zwischen Meldung und Beginn des Verbots liegt und ein Grund fehlt. -/
 theorem lag_befristung_grenzen :
     lag_ablaufGehemmt .keiner ⟨2026, 5, 31⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 15⟩ = .ja ∧
       lag_ablaufGehemmt .saison ⟨2026, 5, 31⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 15⟩ = .nein ∧
       lag_ablaufGehemmt .voruebergehendeMehrarbeit ⟨2026, 5, 31⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 15⟩ = .offen ∧
       lag_ablaufGehemmt .keiner ⟨2026, 6, 15⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 15⟩ = .nein ∧
       lag_ablaufGehemmt .keiner ⟨2026, 2, 28⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 15⟩ = .nein ∧
-      lag_entgeltNach180 ⟨2024, 7, 4⟩ false = .offen ∧ lag_entgeltNach180 ⟨2024, 7, 5⟩ false = .ja ∧
-      lag_entgeltNach180 ⟨2026, 1, 1⟩ true = .nein ∧ lag_sonderbezuegeAnteil 365 100 = (265, 365) ∧
+      lag_entgeltNach180 ⟨2024, 7, 4⟩ true false = .offen ∧ lag_entgeltNach180 ⟨2024, 7, 5⟩ true false = .ja ∧
+      lag_entgeltNach180 ⟨2026, 1, 1⟩ true true = .nein ∧ lag_entgeltNach180 ⟨2026, 1, 1⟩ false false = .nein ∧
+      lag_sonderbezuegeAnteil 365 100 = (265, 365) ∧
       lag_durchschnittszeitraumTage 10 = 101 ∧ lag_wochengeldBeiHemmung true false = false := by decide +kernel
 
 /-- **Stillzeit:** erst über viereinhalb Stunden 45 Minuten, ab acht Stunden auf Verlangen zweimal oder einmal 90. -/
@@ -188,12 +188,11 @@ theorem lag_stillzeit_grenzen :
 
 /-- Nachweise, Hemmung am letzten Tag, Basisstunden und Entgelt ohne Beschäftigung an Fällen. -/
 theorem lag_kuendigungsschutz_faelle :
-    lag_bescheinigungVorzulegen true = true ∧ lag_bescheinigungVorzulegen false = false ∧
-      lag_nachweisFolge true = .ja ∧ lag_nachweisFolge false = .offen ∧
+    lag_nachweisFolge true = .ja ∧ lag_nachweisFolge false = .offen ∧
       lag_ablaufGehemmt .voruebergehendeMehrarbeit ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 1⟩ = .offen ∧
       lag_wochengeldBeiHemmung true true = true ∧ lag_wochengeldBeiHemmung false true = false ∧
       lag_basisStunden true 40 20 = 40 ∧ lag_basisStunden false 40 20 = 20 ∧
-      lag_saisonDurchschnittGilt true = true ∧ lag_saisonDurchschnittGilt false = false ∧
+      lag_saisonEntgeltCent true 250000 200000 = 250000 ∧ lag_saisonEntgeltCent false 250000 200000 = 200000 ∧
       lag_entgeltOhneBeschaeftigung true false = true ∧ lag_entgeltOhneBeschaeftigung false true = true ∧
       lag_entgeltOhneBeschaeftigung false false = false := by decide
 
