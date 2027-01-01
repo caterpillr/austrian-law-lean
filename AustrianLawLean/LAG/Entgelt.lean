@@ -170,7 +170,7 @@ theorem lag_vorschuss_jede_entlohnung :
     akkordVorschussCent true false 10000 500 = some 10500 ∧ akkordVorschussCent false false 10000 500 = none ∧
     akkordVorschussCent true true 10000 500 = none := by decide
 
-/-- Befund (§ 18 Abs 2): Nach 182 von 365 Tagen 1 496,… Euro von 3 000 Euro; beim grundlosen Austritt null; bei jeder anderen Beendigung, auch verschuldeter Entlassung, der Anteil. -/
+/-- Befund (§ 18 Abs 2): Nach 182 von 365 Tagen 1 495,89 Euro von 3 000 Euro; beim grundlosen Austritt null; bei jeder anderen Beendigung, auch verschuldeter Entlassung, der Anteil. -/
 theorem lag_sonderzahlung_beendigung :
     sonderzahlungCent .anderes 300000 365 182 = some 149589 ∧ sonderzahlungCent .austrittOhneGrund 300000 365 182 = some 0 ∧
     sonderzahlungCent .anderes 300000 365 365 = some 300000 ∧ sonderzahlungCent .anderes 300000 365 366 = none ∧
