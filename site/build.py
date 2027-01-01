@@ -2047,6 +2047,7 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "UrheberrechtDurchsetzung": 7,  # AustrianLawLean/Fragen/UrheberrechtDurchsetzung.lean
+    "UrheberrechtVertraege": 7,  # AustrianLawLean/Fragen/UrheberrechtVertraege.lean
     "UrheberrechtWerkUndUrheber": 7,  # AustrianLawLean/Fragen/UrheberrechtWerkUndUrheber.lean
     "UrheberrechtVerwerten": 7,  # AustrianLawLean/Fragen/UrheberrechtVerwerten.lean
     "DienstleistungBerufe2": 2,  # AustrianLawLean/Fragen/DienstleistungBerufe2.lean
@@ -2389,6 +2390,10 @@ FRAGEN_GRUPPE = {
     "LohnkontoEinbehaltungAllaussagen": 2, "LohnsteuerBesondereAllaussagen": 2, "KapitalertragsteuerAbfuhr": 5,
     "UStGSonderregelungenAllaussagen": 5, "VeranlagungAllaussagen": 5,
     "Mediation": 4, "Grundstuecksteilung": 3, "Journalisten": 2, "JournalistenVertraege": 2, "Katastrophenfonds": 5, "KatFGFeuerwehr": 5, "Katastrophenhilfe": 5, "KatastrophenhilfeLaender": 5,  # AustrianLawLean/Fragen/Katastrophenhilfe.lean
+    "NotfallplaeneLaender": 5,  # AustrianLawLean/Fragen/NotfallplaeneLaender.lean
+    "PersonalvertretungLand": 2,  # AustrianLawLean/Fragen/PersonalvertretungLand.lean (Steiermark, § 22 LPVG 1999)
+    "KtnDienstrechtUrlaub": 2,  # AustrianLawLean/Fragen/KtnDienstrechtUrlaub.lean
+    "PflichtschulenOoeStmk": 3,  # AustrianLawLean/Fragen/PflichtschulenOoeStmk.lean
     "Register": 6,  # AustrianLawLean/Fragen/Register.lean (Strafregister, Strafrecht)
     # Fragen.lean (Abschnitte)
     "Wahlrecht": 7, "Eigentum": 4, "Verfassungsgesetze": 7, "Jugendschutz": 2, "Einkommensteuer": 5,

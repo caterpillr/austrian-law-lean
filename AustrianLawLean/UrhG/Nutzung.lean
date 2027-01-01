@@ -104,13 +104,6 @@ Treffer):
   selbstverständlich voraus, dass die Vervielfältigung mittels eines rechtmäßig erworbenen Werkstückes
   geschieht«), Lichtbilder (§ 74 Abs 7 verweist auf § 42 und § 42f). Auch der Schulgebrauch (Abs 6) und die
   Kopien nach Abs 7 gelten für Computerprogramme nicht (§ 40d Abs 1).
-* @nicht-modelliert 10001848/p40d/abs2: Vervielfältigen und Bearbeiten für die bestimmungsgemäße Benutzung, eigene Befugnis.
-* @nicht-modelliert 10001848/p40d/abs3/satz1: Sicherungskopie und Programmbeobachtung, eigene Befugnisse (Z 1 und 2).
-* @nicht-modelliert 10001848/p40d/abs3/z1: Sicherungskopie, eigene Befugnis.
-* @nicht-modelliert 10001848/p40d/abs3/z2: Beobachten und Testen, eigene Befugnis.
-* @nicht-modelliert 10001848/p40d/abs4: Verzichtsverbot für die Rechte nach Abs 2 und 3.
-* @nicht-modelliert 10001848/p40h/abs3/satz1: Benutzungshandlungen der berechtigten Person, eigene Befugnis.
-* @nicht-modelliert 10001848/p40h/abs3/satz2: Verzichtsverbot für die Benutzungsrechte.
 * Die Regelbeispiele des § 42f Abs 1 Z 1 bis 5 und die Quellenangabe (§ 57) rechnet
   `UrhG/Quellenangabe.lean`. Nicht gerechnet: Karikatur, Parodie und Pastiche in der Sache (§ 42f
   Abs 2; im Modell nur die Plattformfrage).
