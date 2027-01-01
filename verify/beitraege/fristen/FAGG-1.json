@@ -1,0 +1,3 @@
+{"modul": "AustrianLawLean/Alltagsfristen/FAGG1.lean",
+ "ab_wann": {"eintrittEreignis": "Tag Ihres Rücktritts"},
+ "zeilen": [{"summe": "8bace92b87", "id": "finanzRuecktritt"}, {"summe": "512e421f57", "id": "vorsorgeRuecktritt"}, {"summe": "06aef64132", "id": "finanzRueckgabe"}, {"summe": "f9190d0cbe", "id": "haendlerRueckzahlung"}]}

@@ -44,8 +44,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/FAGG/Ruecktrittsfrist.lean",
-        "AustrianLawLean/FAGG/Formgebote.lean"
+        "AustrianLawLean/FAGG/Formgebote.lean",
+        "AustrianLawLean/FAGG/Ruecktrittsfrist.lean"
       ]
     },
     {
@@ -73,8 +73,11 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/FAGG/Finanzdienstleistungen.lean",
+        "AustrianLawLean/FAGG/Information.lean",
         "AustrianLawLean/FAGG/OnlineRuecktritt.lean",
         "AustrianLawLean/FAGG/Ruecktrittsfrist.lean",
+        "AustrianLawLean/FAGG/Strafen.lean",
         "AustrianLawLean/TNG/Abgrenzung.lean"
       ]
     },
@@ -88,6 +91,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FAGG/Ruecktrittsfolgen.lean",
         "AustrianLawLean/FAGG/Verbraucherkauf.lean",
         "AustrianLawLean/Pruefungen/OnlineShopAGB.lean"
       ]
@@ -102,6 +106,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FAGG/Ruecktrittsfolgen.lean",
         "AustrianLawLean/FAGG/Verbraucherkauf.lean",
         "AustrianLawLean/Pruefungen/OnlineShopAGB.lean"
       ]
@@ -144,6 +149,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-18",
       "dateien": [
+        "AustrianLawLean/FAGG/Begriffe.lean",
         "AustrianLawLean/TNG/Abgrenzung.lean"
       ]
     },
@@ -184,6 +190,188 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/FAGG/Geltungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40162328",
+      "hash": "sha256:387e0153417c990419a990d7ac490dc3d3405bfce753b563b65e4d0e84b55b12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/FAGG/Begriffe.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40279253",
+      "hash": "sha256:84fa0fec01b6a129443b28ddb2f1f64cf8533dd7b5db62a6ab5071ced52b7a7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/FAGG/Information.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40245440",
+      "hash": "sha256:08b646a0a6bb8fdd81c5fe4b9e54a084a12a017caf8151af95ef29dbb73bdc1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/FAGG/Information.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40162331",
+      "hash": "sha256:349c0f7054dd8d43cf6ee0f4311c546fd6652055c9661d2f2d5ef901415b03cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/FAGG/Information.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40162332",
+      "hash": "sha256:d6cb0d97d75c669f46c5f5450a335ef5f74cb12c498c087369d606440e846fa0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/FAGG/Information.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40245431",
+      "hash": "sha256:d6a35623c9bbd1a1a20b19e01abb5475119e090a61386f2c8f58a1c288404cc2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/FAGG/Information.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40245432",
+      "hash": "sha256:35db18cc8929270e23ad8764571c57f852512077b0ca20b0b7b3e7810f1ee159",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/FAGG/Information.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40245434",
+      "hash": "sha256:6b03fa134315ed67b23d81ed37f4f3dffc39e7b22884ef24a60c4fabc232bb0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/FAGG/Ruecktrittsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40162343",
+      "hash": "sha256:40cf37f5e8ab67223ababfe6745fee3f6dca86298b8e3689a8a41635bd6f9d96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/FAGG/Ruecktrittsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "NOR40279257",
+      "hash": "sha256:153b7952dbab3d6c37b6afd81be46a785c699a4a191e5855b13bdb58aafc4d40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/FAGG/Finanzdienstleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "18b",
+      "dokumentnummer": "NOR40279258",
+      "hash": "sha256:f28555005442609dbc1f4f383787d3a8e5cbb8d31e509a28fb860fa0bbf98781",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/FAGG/Finanzdienstleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "18c",
+      "dokumentnummer": "NOR40279259",
+      "hash": "sha256:7edddf9a2c7afb40f8ef0bf6e82ce865b58e3a1e9462cb8e9573f69232e81cd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/FAGG/Finanzdienstleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "18d",
+      "dokumentnummer": "NOR40279260",
+      "hash": "sha256:d8cb9888129b872e9d1d6f8ec378dafcbf12a8a545ec2836da2d52b63aa4a142",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/FAGG/Finanzdienstleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40279261",
+      "hash": "sha256:88f81f27de896f5dc5b46ec55f8c716839f601e948769d908195eea7f90800cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/FAGG/Strafen.lean"
       ]
     }
   ],
