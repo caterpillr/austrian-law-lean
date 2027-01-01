@@ -83,13 +83,14 @@ def ausschlussAbs2 (l : Lagerung) : Wertung :=
 
 /-- § 4 Abs 1: die Lagerung ist verboten, wenn sie den Hochwasserabfluss beeinträchtigt. Holzlagerung aus Bringungen ist nie
     verboten (`nein`). Ist der Ausschluss nach Abs 2 erfüllt, ist die Beeinträchtigung nicht gegeben (`nein`). @key p4/abs1
-    @nicht-modelliert p4/abs3-4: Feststellung auf Antrag und Beseitigung durch Bescheid mit Frist; Verfahren und Ermessen der Behörde. -/
+    Gerechnet sind Abs 1 und 2; Abs 3 und 4 (Feststellung auf Antrag, Beseitigung durch Bescheid mit Frist) sind nicht modelliert.
+    @key p4/t1 -/
 def verbot (l : Lagerung) : Wertung :=
   Wertung.und (Wertung.ofBool (!l.holzBringung))
     (Wertung.und (Wertung.nicht (ausschlussAbs2 l)) l.abflussBeeintraechtigt)
 
 /-- § 15 Abs 1 lit a: eine Verwaltungsübertretung begeht, wer gegen das Verbot des § 4 Abs 1 verstößt. @key p15/abs1
-    @nicht-modelliert p15/abs1: lit b (Verstoß gegen die Pflichten des § 5), § 5 ist nicht gerechnet. -/
+    Gerechnet ist lit a; lit b (Verstoß gegen die Pflichten des § 5) ist nicht gerechnet. @key p15/t1 -/
 def verwaltungsuebertretung (l : Lagerung) : Wertung :=
   verbot l
 

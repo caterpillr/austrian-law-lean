@@ -45,7 +45,7 @@ Suche nach dem Gesetzestitel „Wald- und Weideservituten-Landesgesetz“ in Vwg
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 9 NÖ WWSG (Preis für entgeltlichen Holz- und Streubezug, Antrag nach zehn Jahren) | `zehn_jahre_grenze`, `ohne_aenderung_nein`, `ausserordentlich_ohne_grenze`
+-- Modultabelle: § 9 NÖ WWSG (Preis für entgeltlichen Holz- und Streubezug, Antrag nach zehn Jahren) | `preisantrag_zehn_jahre`, `ohne_aenderung_nein`, `ausserordentlich_ohne_grenze`
 
 namespace AustrianLawLean.NOeWWSG.Holzpreis
 
@@ -72,7 +72,7 @@ def preisantragZulaessig (stichtag : Datum) (verhaeltnisseGeaendert ausserordent
   else Wertung.und verhaeltnisseGeaendert (zehnJahreGrenze ausserordentlich letzterAntrag antrag)
 
 /-- Zehn Jahre nach dem letzten Antrag (bei geänderten Verhältnissen): am Jahrestag `offen`, einen Tag vorher `nein`, einen Tag danach `ja`. -/
-theorem zehn_jahre_grenze :
+theorem preisantrag_zehn_jahre :
     preisantragZulaessig ⟨2027, 1, 2⟩ .ja .nein ⟨2016, 3, 1⟩ ⟨2026, 2, 28⟩ = .nein ∧
     preisantragZulaessig ⟨2027, 1, 2⟩ .ja .nein ⟨2016, 3, 1⟩ ⟨2026, 3, 1⟩ = .offen ∧
     preisantragZulaessig ⟨2027, 1, 2⟩ .ja .nein ⟨2016, 3, 1⟩ ⟨2026, 3, 2⟩ = .ja := by
