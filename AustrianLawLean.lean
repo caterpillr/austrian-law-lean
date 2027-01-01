@@ -3638,6 +3638,7 @@ import AustrianLawLean.Fragen.Unternehmensabgaben
 import AustrianLawLean.Fragen.Unternehmenssteuern
 import AustrianLawLean.Fragen.Urheberrecht
 import AustrianLawLean.Fragen.UrheberrechtAusnahmen
+import AustrianLawLean.Fragen.UrheberrechtDurchsetzung
 import AustrianLawLean.Fragen.Urlaub
 import AustrianLawLean.Fragen.UrlaubImAlltag
 import AustrianLawLean.Fragen.Urlaubskarenz
@@ -7970,6 +7971,7 @@ import AustrianLawLean.URG.Haftung
 import AustrianLawLean.URG.Reorganisation
 import AustrianLawLean.URG.Verfahren
 import AustrianLawLean.URG.Wirkungen
+import AustrianLawLean.UrhG.Auskunft
 import AustrianLawLean.UrhG.BarrierefreiUndDataMining
 import AustrianLawLean.UrhG.Bildnis
 import AustrianLawLean.UrhG.BildUndKunst
@@ -7977,9 +7979,12 @@ import AustrianLawLean.UrhG.Briefschutz
 import AustrianLawLean.UrhG.Darbietungen
 import AustrianLawLean.UrhG.DarbietungenFrei
 import AustrianLawLean.UrhG.Datenbank
+import AustrianLawLean.UrhG.Durchsetzung
+import AustrianLawLean.UrhG.Geldansprueche
 import AustrianLawLean.UrhG.Lichtbild
 import AustrianLawLean.UrhG.NachrichtenUndTitel
 import AustrianLawLean.UrhG.Nutzung
+import AustrianLawLean.UrhG.Plattformen
 import AustrianLawLean.UrhG.Presseveroeffentlichung
 import AustrianLawLean.UrhG.Quellenangabe
 import AustrianLawLean.UrhG.RedenPresseUndMusik
@@ -7988,6 +7993,9 @@ import AustrianLawLean.UrhG.SchalltraegerHersteller
 import AustrianLawLean.UrhG.SchalltraegerUndRundfunk
 import AustrianLawLean.UrhG.Schutzdauer
 import AustrianLawLean.UrhG.Speichermedienverguetung
+import AustrianLawLean.UrhG.Strafen
+import AustrianLawLean.UrhG.TechnischeMassnahmen
+import AustrianLawLean.UrhG.Unterlassung
 import AustrianLawLean.UrhG.Unterricht
 import AustrianLawLean.UrhG.VeranstalterUndSendung
 import AustrianLawLean.UrhG.Vervielfaeltigung
