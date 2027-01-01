@@ -82,7 +82,7 @@ Wertungen. Der Täter ist mindestens 14 Jahre alt (Unmündige sind nicht strafba
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 91, 92, 93 UrhG, OGH RS0077954, RS0077043, RS0077125 | `strafbar_beispiele`, `strafrahmen_beispiele`, `beschlagnahme_frist`, `vernichtung_beispiele`
+-- Modultabelle: §§ 91, 92, 93 UrhG, OGH RS0077954, RS0077043, RS0077125 | `strafbar_beispiele`, `urhg_strafrahmen_beispiele`, `beschlagnahme_frist`, `vernichtung_beispiele`
 
 namespace AustrianLawLean.UrhG.Strafen
 
@@ -309,7 +309,7 @@ theorem strafbar_beispiele :
     ({ hochladen with nutzung := .auchAnderes, zumEigenenGebrauch := ja } : Tat).strafbar = ja ∧
     ({ hochladen with nutzung := .nurVervielfaeltigen } : Tat).strafbar = ja := by decide
 
-theorem strafrahmen_beispiele :
+theorem urhg_strafrahmen_beispiele :
     hochladen.hoechststrafe = .freiheitBisSechsMonateOderGeld ∧ ({ hochladen with gewerbsmaessig := ja } : Tat).hoechststrafe = .freiheitBisZweiJahre ∧
     ({ hochladen with gewerbsmaessig := offen } : Tat).hoechststrafe = .offen ∧ ({ hochladen with vorsaetzlich := nein } : Tat).hoechststrafe = .keine ∧
     ({ hochladen with vorsaetzlich := offen } : Tat).hoechststrafe = .offen ∧
