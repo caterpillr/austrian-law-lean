@@ -285,7 +285,7 @@ def zulassungZurDienstpruefung (ernennungserfordernisseVerwendung weitereErforde
   ernennungserfordernisseVerwendung && weitereErfordernisse
 
 /-- § 31 Abs 3: Gilt die Prüfung als Rücktritt? Rücktritt bis zum Beginn ist erlaubt; Nichterscheinen und schuldloses
-    Außerstandesein, fortzusetzen oder zu beenden, werden als Rücktritt gewertet. Ein schuldhafter Abbruch nach Beginn
+    Außerstandesein, fortzusetzen oder zu beenden, werden als Rücktritt gewertet. Einen schuldhaften Abbruch nach Beginn
     regelt der Absatz nicht (`offen`).
 
     @key p31/abs3/satz1, p31/abs3/satz2, p31/abs3/satz3 -/

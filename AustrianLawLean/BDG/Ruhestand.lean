@@ -125,9 +125,8 @@ lässt also eine Erklärung am Ersten des Monats zu, die nach dem Tag gerechnet 
 
 * Die Höhe von Ruhegenuss und Abschlägen (Pensionsgesetz 1965, AP 133), die Zeiten, die zur ruhegenussfähigen Gesamtdienstzeit zählen
   (§ 15b Abs 1 verweist auf § 1 Abs 14 PG 1965), und die Verordnung der Bundesregierung, was Schwerarbeit ist (§ 15b Abs 2 Satz 2).
-* Die Wahrung der Anspruchsvoraussetzungen, die zum 60. Lebensjahr oder danach erfüllt waren, bei späterer Ruhestandsversetzung
-  (§ 15b Abs 1 Satz 3): Das Modell prüft die Voraussetzungen stets zum Wirksamkeitstermin; die 240-Kalendermonate-Grenze für die
-  Schwerarbeitsmonate (Satz 1) ist Teil der Parameter.
+* Die Zählung der Schwerarbeitsmonate in den letzten 240 Kalendermonaten vor der Wirksamkeit (§ 15b Abs 1 Satz 1): Die Zahl ist Eingabe;
+  ob die Voraussetzungen schon früher, ab Vollendung des 60. Lebensjahres, erfüllt waren (Satz 3), ebenfalls.
 * Ob das wichtige dienstliche Interesse (§ 13 Abs 2) vorliegt, die Gutachten (§ 14 Abs 3), der Dienstgeberbeitrag
   (§ 14 Abs 6) und das Heeresdisziplinargesetz.
 * Ob Beamte der Länder und Gemeinden, Richter (RStDG), Lehrer (Sonderregeln) oder Berufssoldaten dieselben Grenzen haben.
@@ -136,13 +135,12 @@ lässt also eine Erklärung am Ersten des Monats zu, die nach dem Tag gerechnet 
 
 @nicht-modelliert p14/abs3: Befund und Gutachten holt die Behörde bei der BVAEB oder Pensionsversicherungsanstalt ein; das Modell nimmt die Beurteilung als Eingabe
 @nicht-modelliert p14/abs6: der Dienstgeberbeitrag entfällt ab der ersten Zuweisung; er betrifft den Bund und ändert nichts an den Rechten des Beamten
-@nicht-modelliert p15b/abs1/satz3: die Wahrung erfüllter Voraussetzungen bei späterer Versetzung rechnet das Modell nicht; wer sie braucht, kann bei später weniger als 120 Schwerarbeitsmonaten in 240 ein falsches Nein erhalten
 @nicht-modelliert p15b/abs2/satz2: was Schwerarbeit ist, regelt eine Verordnung der Bundesregierung; die Tage je Monat sind Eingabe
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 13, 14, 14a, 15b, 15c BDG (Ruhestand mit 65, Dienstunfähigkeit, Schwerarbeits- und Korridorpension), VwGH Ra 2023/12/0042, 2010/12/0091, 2011/12/0007 | `folgetag_vortag`, `vollendungstag_vollendet`, `aufschub_zulaessig`, `aufschub_hoechstens_fuenf_jahre`, `folgetag_monatsletzter_tag`, `erster_im_monat_geht_frueher`, `ruhestand_beginnt_am_monatsersten`, `dienstunfaehig_nur_ohne_gleichwertigen_arbeitsplatz`, `kein_ruhestand_bei_suspendierung`, `erklaerung_wirksam_nie_vor_drei_monaten`, `summe_begrenzt`, `korridor_erforderliche_monate_untergrenze`, `korridor_zwei_jahre_vor_65`, `bdg_aufschub_braucht_interesse`, `bdg_versetzung_beispiele`, `bdg_nach_zuweisung_beispiele`, `bdg_beurlaubung_waehrend_beschwerde`, `bdg_verfahren_ruht_beispiele`, `bdg_feststellung_beispiele`, `bdg_widerruf_und_suspendierung`, `bdg_korridor_stufen_grenzen`, `bdg_pensionsgrenzen`, `bdg_zaehlweise_grenzen`
+-- Modultabelle: §§ 13, 14, 14a, 15b, 15c BDG (Ruhestand mit 65, Dienstunfähigkeit, Schwerarbeits- und Korridorpension), VwGH Ra 2023/12/0042, 2010/12/0091, 2011/12/0007 | `folgetag_vortag`, `vollendungstag_vollendet`, `aufschub_zulaessig`, `aufschub_hoechstens_fuenf_jahre`, `folgetag_monatsletzter_tag`, `erster_im_monat_geht_frueher`, `ruhestand_beginnt_am_monatsersten`, `dienstunfaehig_nur_ohne_gleichwertigen_arbeitsplatz`, `kein_ruhestand_bei_suspendierung`, `erklaerung_wirksam_nie_vor_drei_monaten`, `summe_begrenzt`, `korridor_erforderliche_monate_untergrenze`, `korridor_zwei_jahre_vor_65`, `bdg_aufschub_braucht_interesse`, `bdg_versetzung_beispiele`, `bdg_nach_zuweisung_beispiele`, `bdg_beurlaubung_waehrend_beschwerde`, `bdg_verfahren_ruht_beispiele`, `bdg_feststellung_beispiele`, `bdg_widerruf_und_suspendierung`, `bdg_korridor_stufen_grenzen`, `bdg_pensionsgrenzen`, `bdg_schwerarbeit_gewahrt`, `bdg_zaehlweise_grenzen`
 
 namespace AustrianLawLean.BDG.Ruhestand
 
@@ -561,14 +559,17 @@ def fruehestensMonat (geb : Datum) (n : Nat) : Nat := monatsindex (vollendungsta
 
 /-- § 15b Abs 1 BDG („Schwerarbeitspension“): Prüfung der Erklärung. `gesamtdienstzeit` ist die ruhegenussfähige Gesamtdienstzeit
     nach dem 18. Lebensjahr in Monaten, `schwerarbeit` die Schwerarbeitsmonate in den letzten 240 Kalendermonaten, `abgabe` der
-    Monat der Abgabe (Monatsindex) und `gewuenscht` der bestimmte Monat.
+    Monat der Abgabe (Monatsindex) und `gewuenscht` der bestimmte Monat. `schonErfuellt` heißt: Gesamtdienstzeit und
+    Schwerarbeitsmonate lagen schon bei Vollendung des 60. Lebensjahres oder zu einem späteren Zeitpunkt vor; dann bleiben sie gewahrt,
+    auch wenn im Fenster vor der Wirksamkeit Schwerarbeitsmonate weggefallen sind (Satz 3).
 
-    @key p15b/abs1/satz1, p15b/abs1/satz2 -/
+    @key p15b/abs1/satz1, p15b/abs1/satz2, p15b/abs1/satz3 -/
 def schwerarbeitspension (geb : Datum) (gesamtdienstzeit schwerarbeit abgabe : Nat) (gewuenscht : Option Nat)
-    (festgestellt : Bool) : Fruehpension :=
+    (festgestellt schonErfuellt : Bool) : Fruehpension :=
   let w := wirksamMonat abgabe gewuenscht festgestellt
   if 12 < w - abgabe then .erklaerungZuFrueh
   else if w < fruehestensMonat geb 60 then .alterNochNichtErreicht
+  else if schonErfuellt then .wirksam w
   else if gesamtdienstzeit < 504 then .gesamtdienstzeitFehlt (504 - gesamtdienstzeit)
   else if schwerarbeit < 120 then .schwerarbeitFehlt (120 - schwerarbeit)
   else .wirksam w
@@ -701,12 +702,12 @@ example :
     let sep := monatsindex ⟨2026, 9, 1⟩
     let dez := monatsindex ⟨2026, 12, 1⟩
     let maerz := monatsindex ⟨2027, 3, 1⟩
-    schwerarbeitspension ⟨1966, 5, 15⟩ 504 120 sep none true = .wirksam dez ∧
-    schwerarbeitspension ⟨1966, 5, 15⟩ 504 120 sep none false = .wirksam maerz ∧
-    schwerarbeitspension ⟨1966, 5, 15⟩ 500 120 sep none true = .gesamtdienstzeitFehlt 4 ∧
-    schwerarbeitspension ⟨1966, 5, 15⟩ 504 100 sep none true = .schwerarbeitFehlt 20 ∧
-    schwerarbeitspension ⟨1966, 5, 15⟩ 504 120 (monatsindex ⟨2025, 11, 1⟩) none true = .alterNochNichtErreicht ∧
-    schwerarbeitspension ⟨1966, 5, 15⟩ 504 120 sep (some (monatsindex ⟨2027, 12, 1⟩)) true = .erklaerungZuFrueh := by
+    schwerarbeitspension ⟨1966, 5, 15⟩ 504 120 sep none true false = .wirksam dez ∧
+    schwerarbeitspension ⟨1966, 5, 15⟩ 504 120 sep none false false = .wirksam maerz ∧
+    schwerarbeitspension ⟨1966, 5, 15⟩ 500 120 sep none true false = .gesamtdienstzeitFehlt 4 ∧
+    schwerarbeitspension ⟨1966, 5, 15⟩ 504 100 sep none true false = .schwerarbeitFehlt 20 ∧
+    schwerarbeitspension ⟨1966, 5, 15⟩ 504 120 (monatsindex ⟨2025, 11, 1⟩) none true false = .alterNochNichtErreicht ∧
+    schwerarbeitspension ⟨1966, 5, 15⟩ 504 120 sep (some (monatsindex ⟨2027, 12, 1⟩)) true false = .erklaerungZuFrueh := by
   decide
 
 /-- § 243a Z 1 und 2: jede Stufe der Übergangstabelle am letzten Tag davor und am ersten Tag danach. -/
@@ -742,15 +743,25 @@ theorem bdg_korridor_stufen_grenzen :
     Dezember 2025 fällt unter die frühere Fassung. -/
 theorem bdg_pensionsgrenzen :
     let sep := monatsindex ⟨2026, 9, 1⟩
-    schwerarbeitspension ⟨1966, 5, 15⟩ 504 120 sep (some (sep + 12)) true = .wirksam (sep + 12) ∧
-    schwerarbeitspension ⟨1966, 5, 15⟩ 504 120 sep (some (sep + 13)) true = .erklaerungZuFrueh ∧
-    schwerarbeitspension ⟨1966, 5, 15⟩ 504 120 (monatsindex ⟨2026, 2, 1⟩) none true = .wirksam (monatsindex ⟨2026, 5, 1⟩) ∧
-    schwerarbeitspension ⟨1966, 5, 15⟩ 503 120 sep none true = .gesamtdienstzeitFehlt 1 ∧
-    schwerarbeitspension ⟨1966, 5, 15⟩ 504 119 sep none true = .schwerarbeitFehlt 1 ∧
+    schwerarbeitspension ⟨1966, 5, 15⟩ 504 120 sep (some (sep + 12)) true false = .wirksam (sep + 12) ∧
+    schwerarbeitspension ⟨1966, 5, 15⟩ 504 120 sep (some (sep + 13)) true false = .erklaerungZuFrueh ∧
+    schwerarbeitspension ⟨1966, 5, 15⟩ 504 120 (monatsindex ⟨2026, 2, 1⟩) none true false = .wirksam (monatsindex ⟨2026, 5, 1⟩) ∧
+    schwerarbeitspension ⟨1966, 5, 15⟩ 503 120 sep none true false = .gesamtdienstzeitFehlt 1 ∧
+    schwerarbeitspension ⟨1966, 5, 15⟩ 504 119 sep none true false = .schwerarbeitFehlt 1 ∧
     korridorpension ⟨1964, 5, 15⟩ 484 (monatsindex ⟨2026, 6, 1⟩) (some (monatsindex ⟨2027, 6, 1⟩)) [] =
       .wirksam (monatsindex ⟨2027, 6, 1⟩) ∧
     korridorpension ⟨1964, 5, 15⟩ 484 (monatsindex ⟨2026, 6, 1⟩) (some (monatsindex ⟨2027, 7, 1⟩)) [] = .erklaerungZuFrueh ∧
     korridorpension ⟨1963, 12, 31⟩ 480 (monatsindex ⟨2025, 9, 1⟩) none [] = .fruehereFassung := by
+  decide
+
+/-- § 15b Abs 1 Satz 3: Wer die Voraussetzungen ab dem 60. Lebensjahr einmal erfüllt hat, verliert sie nicht, auch wenn
+    bei späterer Wirksamkeit nur mehr 100 Schwerarbeitsmonate im Fenster liegen. Alter und Frist der Erklärung gelten trotzdem. -/
+theorem bdg_schwerarbeit_gewahrt :
+    let sep := monatsindex ⟨2026, 9, 1⟩
+    schwerarbeitspension ⟨1966, 5, 15⟩ 510 100 sep none true true = .wirksam (sep + 3) ∧
+    schwerarbeitspension ⟨1966, 5, 15⟩ 510 100 sep none true false = .schwerarbeitFehlt 20 ∧
+    schwerarbeitspension ⟨1966, 5, 15⟩ 510 100 sep (some (sep + 13)) true true = .erklaerungZuFrueh ∧
+    schwerarbeitspension ⟨1966, 5, 15⟩ 510 100 (monatsindex ⟨2025, 11, 1⟩) none true true = .alterNochNichtErreicht := by
   decide
 
 /-- Monatsindex, Gleichstand zweier Verfahren und das Fenster von 240 Kalendermonaten der Schwerarbeit. -/

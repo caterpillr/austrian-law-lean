@@ -139,7 +139,8 @@ open BDG.Ernennung
 
 /-- Das Delikt für § 20 Abs 1 Z 3a: ein Paragraf des StGB, mit § 312a eigens. -/
 inductive StgbDelikt where
-  /-- Paragraf ohne Buchstaben. -/
+  /-- Nummer des Paragrafen; Paragrafen mit Buchstaben zwischen §§ 201 und 217 (etwa § 207a) mit ihrer Nummer. Andere
+      Paragrafen mit Buchstaben (etwa § 312b) sind nicht erfasst und dürfen nicht als § 312 eingegeben werden. -/
   | paragraf (n : Nat)
   /-- § 312a StGB. -/
   | p312a
@@ -175,7 +176,7 @@ inductive Aufloesungsgrund where
   deriving DecidableEq, Repr
 
 /-- § 20 Abs 1 Z 3a: Löst eine Verurteilung wegen eines Vorsatzdelikts nach §§ 92, 201 bis 217, 312 oder 312a StGB das
-    Dienstverhältnis auf? `paragraph` ist die Nummer des StGB-Paragrafen (312a als `a312`), `tatzeit` der Tattag. Alle
+    Dienstverhältnis auf? `delikt` ist der Paragraf des StGB, `tatzeit` der Tattag. Alle
     Bedingungen: rechtskräftig, inländisches Gericht, Vorsatz, Tatzeit ab 1. Jänner 2013.
 
     @key p20/abs1/z3a -/

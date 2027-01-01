@@ -533,7 +533,7 @@ def gehemmt (stichtag : Datum) : Disziplinarstand → Bool
 
 /-- § 11 Abs 5 Satz 3: Kann die Dienstbehörde nach einem Schuldspruch ohne Strafe mit Bescheid feststellen, dass die
     Wirkung des Abs 1 rückwirkend eintritt? Alle drei Bedingungen müssen vorliegen; dann steht die Feststellung im
-    Ermessen. Für andere Ausgänge ergibt der Satz nichts.
+    Ermessen. Nach anderen Ausgängen gibt es diese Feststellung nicht.
 
     @key p11/abs5/satz3, p11/abs5/z1, p11/abs5/z2, p11/abs5/z3 -/
 def rueckwirkungFeststellbar (ausgang : Verfahrensausgang)
@@ -551,7 +551,7 @@ def rueckwirkungFeststellbar (ausgang : Verfahrensausgang)
     @key p11/abs6 -/
 def vorzeitigeDefinitivstellung (ausgang : Verfahrensausgang) (abgeschlossenAm stichtag : Datum)
     (abs1Erfuellt : Bool) (gruende : Grundlagen.Wertung.Wertung) : Grundlagen.Wertung.Wertung :=
-  if ausgang == .andere && abs1Erfuellt && le stichtag (plusMonate abgeschlossenAm 3) then gruende else .nein
+  if ausgang == .andere && abs1Erfuellt && le abgeschlossenAm stichtag && le stichtag (plusMonate abgeschlossenAm 3) then gruende else .nein
 
 /-- § 11 Abs 3 BDG: Die in die Zeit des provisorischen Dienstverhältnisses eingerechneten Monate. `z1` sind die
     eingerechneten Monate nach Z 1 (frühere Dienstverhältnisse), `z2und3` die nach Z 2 und 3 (höchstens zwei Jahre,
@@ -585,6 +585,8 @@ theorem bdg_rueckwirkung_und_vorzeitig :
     rueckwirkungFeststellbar .andere .ja .ja .ja = .nein ∧
     vorzeitigeDefinitivstellung .andere ⟨2027, 1, 1⟩ ⟨2027, 4, 1⟩ true .ja = .ja ∧
     vorzeitigeDefinitivstellung .andere ⟨2027, 1, 1⟩ ⟨2027, 4, 2⟩ true .ja = .nein ∧
+    vorzeitigeDefinitivstellung .andere ⟨2027, 1, 1⟩ ⟨2026, 12, 31⟩ true .ja = .nein ∧
+    vorzeitigeDefinitivstellung .andere ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true .ja = .ja ∧
     vorzeitigeDefinitivstellung .andere ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ true .offen = .offen ∧
     vorzeitigeDefinitivstellung .andere ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ false .ja = .nein ∧
     vorzeitigeDefinitivstellung .einstellung ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ true .ja = .nein := by
