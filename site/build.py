@@ -2431,6 +2431,7 @@ FRAGEN_GRUPPE = {
     "GemeindedienstUrlaubAufloesung": 2,  # AustrianLawLean/Fragen/GemeindedienstUrlaubAufloesung.lean
     "PersonalvertretungGemeinde": 2,  # AustrianLawLean/Fragen/PersonalvertretungGemeinde.lean (Gemeinde-Personalvertretung Steiermark)
     "PersonalvertretungGemeindeBetrieb": 2,  # AustrianLawLean/Fragen/PersonalvertretungGemeindeBetrieb.lean (StmkGPVG: Versammlung, Mitwirkung)
+    "PersonalvertretungVorarlberg": 2,  # AustrianLawLean/Fragen/PersonalvertretungVorarlberg.lean (LPVG und GPVG Vorarlberg: Wahlen)
     "GemeindedienstStmkAufnahme": 2,  # AustrianLawLean/Fragen/GemeindedienstStmkAufnahme.lean
     "GemeindeBediensteteBezug": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteBezug.lean
     "GemeindeBediensteteTirol": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteTirol.lean

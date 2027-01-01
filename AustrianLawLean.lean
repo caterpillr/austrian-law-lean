@@ -3429,6 +3429,7 @@ import AustrianLawLean.Fragen.PensionUebergang745
 import AustrianLawLean.Fragen.PensionZeiten
 import AustrianLawLean.Fragen.PersonalvertretungGemeinde
 import AustrianLawLean.Fragen.PersonalvertretungGemeindeBetrieb
+import AustrianLawLean.Fragen.PersonalvertretungVorarlberg
 import AustrianLawLean.Fragen.Personenstand
 import AustrianLawLean.Fragen.Pflanzenschutz
 import AustrianLawLean.Fragen.PflanzenschutzBescheinigung
@@ -8438,13 +8439,16 @@ import AustrianLawLean.VKG.Karenz
 import AustrianLawLean.VKG.Meldungen
 import AustrianLawLean.VKrG.Verbraucherkredit
 import AustrianLawLean.VKrG.Vertragsform
+import AustrianLawLean.VlbgGPVG.Wahl
 import AustrianLawLean.VlbgGrStBG.Befreiung
+import AustrianLawLean.VlbgLPVG.Wahl
 import AustrianLawLean.VlbgLRH.Berichte
 import AustrianLawLean.VlbgLSG.Landessymbole
 import AustrianLawLean.VlbgLVB.Empfehlungen
 import AustrianLawLean.VlbgPflSchG.Bewilligung
 import AustrianLawLean.VlbgPflSchG.Strafen
 import AustrianLawLean.VlbgPKSG.Entschaedigung
+import AustrianLawLean.VlbgPV.Gemeinsam
 import AustrianLawLean.VlbgSAG.Ablosung
 import AustrianLawLean.VlbgSAG.Verfahren
 import AustrianLawLean.VlbgSpitalG.Kostenbeitrag
