@@ -210,7 +210,8 @@ inductive Programm where
     @key 10001848/p18b/abs1/satz2
     @key 10001848/p18b/abs2/z1
     @key 10001848/p18b/abs2/z2
-    @key 10001848/p18b/abs5 -/
+    @key 10001848/p18b/abs5
+    * @key 10001848/p116/abs15 -/
 def nurImSitzstaat (tag : Datum) (vertragstag : Option Datum) (ergaenzend bezogenUndUntergeordnet sitzImEwr : Wertung) (p : Programm) (sport : Bool) : Wertung :=
   let altvertrag := match vertragstag with
     | some v => decide (v.toTag < (Datum.mk 2021 6 7).toTag) && decide (tag.toTag < (Datum.mk 2023 6 7).toTag)

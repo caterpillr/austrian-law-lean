@@ -96,7 +96,8 @@ theorem urhg_programm_beispiele :
 
 /-! ## Dienstnehmer und Übertragung (§§ 40b, 40c) -/
 
-/-- Seit 1. März 1993 geschaffene Programme: §§ 40b und 40c gelten nicht für ältere (Art II Abs 5 BGBl. Nr. 93/1993). -/
+/-- Seit 1. März 1993 geschaffene Programme: §§ 40b und 40c gelten nicht für ältere (Art II Abs 5 BGBl. Nr. 93/1993).
+    * @key 10001848/art2@NOR12160286/abs5 -/
 def seit1993 (geschaffen : Datum) : Bool := decide ((Datum.mk 1993 3 1).toTag ≤ geschaffen.toTag)
 
 /-- § 40b Satz 1: Hat der Dienstgeber das unbeschränkte Werknutzungsrecht? Wenn ein Dienstnehmer das Programm in Erfüllung seiner dienstlichen Obliegenheiten schafft und nichts anderes vereinbart

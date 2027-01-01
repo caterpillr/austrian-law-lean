@@ -146,7 +146,10 @@ def privatkopieSchalltraegerGreift (natuerlichePerson privat kommerziell einzeln
     Die alte Regel wird in zwei Lesarten gerechnet (früheres Ereignis oder Erscheinen vor Wiedergabe); führen sie zu verschiedenen Enden, steht eine Spanne. `none`: Ereignis vor der Aufnahme.
     * @key 10001848/p76/abs5/satz1
     * @key 10001848/p76/abs5/satz2
-    * @key 10001848/p76/abs5/satz3 -/
+    * @key 10001848/p76/abs5/satz3
+    * @key 10001848/p116/abs1
+    * @key 10001848/p116/abs5
+    * @key 10001848/p112/t1 -/
 def schutzEnde (aufnahme : Nat) (erschienen benutzt : Option Nat) : Option Spanne :=
   let vorher := fun (o : Option Nat) => match o with | some j => decide (j < aufnahme) | none => false
   if vorher erschienen || vorher benutzt then none
