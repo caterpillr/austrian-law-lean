@@ -89,6 +89,7 @@ def auswahlViertel (stichtag : Datum) (hoehereZustimmung : Wertung) (wertAbgeloe
 
 /-- § 22 Abs 4 Satz 1: Die Zustimmung des Berechtigten ist erforderlich, wenn die Differenz den halben Wert übersteigt
     (`wertNutzung < 2 * differenz`). Sonst schweigt der Text: `offen`. Werte in Cent. @key p22/abs4
+    @nicht-modelliert p22/abs1: Feststellung des Werts der abzutretenden Grundflächen und Ausgleich der Differenz in Geld; die Werte sind Eingaben (§ 27).
     @nicht-modelliert p22/abs2: Bewertung der abzutretenden Grundflächen nach Nutzungsmöglichkeiten und Ertragsfähigkeit, Eingabe aus § 27.
     @nicht-modelliert p22/abs3: Einlösung der Restfläche, wenn keine ordentliche Wirtschaft mehr möglich ist; Wertung der Behörde. -/
 def zustimmungHalberWert (stichtag : Datum) (wertNutzung differenz : Nat) : Wertung :=

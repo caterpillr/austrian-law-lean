@@ -75,7 +75,7 @@ structure Tat where
 
 /-- Verwaltungsübertretung nach § 50 Abs 1: (Z 1 oder Z 2 oder Z 3) und nicht gerichtlich strafbar. @key p50/abs1
     Die Ersatzfreiheitsstrafe (zwei Wochen, § 50 Abs 1 letzter Teil) ist nicht gerechnet.
-    @nicht-modelliert p50/abs2: privatrechtliche Ansprüche aus der Verwaltungsübertretung im Straferkenntnis; keine Rechnung. -/
+    Nicht modelliert ist § 50 Abs 2 (privatrechtliche Ansprüche aus der Verwaltungsübertretung im Straferkenntnis). -/
 def uebertretung (t : Tat) : Wertung :=
   Wertung.und (Wertung.nicht t.gerichtlichStrafbar)
     (Wertung.oder (Wertung.oder t.zuwiderhandlung t.beschaedigung) t.erhaltung)
