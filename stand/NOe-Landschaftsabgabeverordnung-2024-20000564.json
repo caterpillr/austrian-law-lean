@@ -10,14 +10,14 @@
       "gesetzesnummer": "20000564",
       "art": "§",
       "nummer": "1",
-      "dokumentnummer": "LNO40070470",
-      "hash": "sha256:55fb6b25bea7ef085284b90266a73fabe3b2be69fc1cd66e3899c6f43f3c531f",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "LNO40088779",
       "dateien": [
         "AustrianLawLean/LandesAbg/Naturabgaben.lean"
       ],
-      "land": "Niederösterreich"
+      "land": "Niederösterreich",
+      "historisch": [
+        "LNO40070470"
+      ]
     }
   ]
 }

@@ -2,7 +2,7 @@
 # Tabaksteuer: Steuerentstehung, Steuerschuldner, Befreiungen und Erstattung (§§ 6, 7, 9 und 10 TabStG 2022)
 
 Fassung: RIS, geltende Fassung vom 7. Dezember 2026, CC BY 4.0. Tabaksteuergesetz 2022 (TabStG 2022, BGBl. Nr. 704/1994, zuletzt geändert
-durch BGBl. I Nr. 97/2025) § 1 (`NOR40273468`), § 6 (`NOR40273493`), § 7 (`NOR40273494`), § 8 (`NOR40273475`), § 9 (`NOR40273476`), § 10
+durch BGBl. I Nr. 97/2025) § 1 (`NOR40273468`), § 6 (`NOR40273493`), § 7 (`NOR40282551`, bis 2026 `NOR40273494`), § 8 (`NOR40273475`), § 9 (`NOR40282552`, bis 2026 `NOR40273476`), § 10
 (`NOR40273477`), § 11 (`NOR40273478`), § 13 (`NOR40273480`) und § 14 (`NOR40218587`).
 
 ## Zitate
@@ -71,7 +71,8 @@ durch BGBl. I Nr. 97/2025) § 1 (`NOR40273468`), § 6 (`NOR40273493`), § 7 (`NO
   volle Kalendermonate zulässig. Sie sind bei sonstigem Verlust des Anspruchs bis zum Ablauf des auf die Aufnahme, Vernichtung oder
   Vergällung der Tabakwaren folgenden Kalenderjahres zu stellen. (5) Die Steuer wird auf Antrag erstattet oder vergütet für
   nachweislich im Steuergebiet versteuerte tabakverwandte Produkte, 1. die auf Antrag des Steuerschuldners unter amtlicher Aufsicht
-  vernichtet oder vergällt worden sind oder 2. die nachweislich in ein Drittland oder einen anderen Mitgliedstaat verbracht wurden.“
+  vernichtet oder vergällt worden sind oder 2. die nachweislich in ein Drittland oder einen anderen Mitgliedstaat verbracht wurden.“ (Fassung bis 2026; ab 1. Jänner 2027, BGBl. I Nr. 129/2026, zusätzlich Nr. 3 und 4:
+  „die in ein Lager für tabakverwandte Produkte (§ 31a) aufgenommen worden sind oder“ „die für Untersuchungen entnommen und anschließend vernichtet wurden (§ 6 Abs. 2 in Verbindung mit Abs. 1 Z 5).“ Außerdem entsteht ab 2027 nach § 9 für eingeführte tabakverwandte Produkte keine Steuerschuld, wenn die Einfuhrzollschuld nach Art. 124 Abs. 1 lit. e, f, g oder k des Zollkodex erlischt; dieser Fall ist nicht gerechnet.)
 * **§ 11 Abs 1 TabStG 2022 (Verpackungszwang):** „Tabakwaren, die zur Abgabe an Verbraucher im Steuergebiet bestimmt sind, dürfen in den
   freien Verkehr nur in verkaufsfertigen Packungen aus einem Steuerlager weggebracht, zum Verbrauch im Lager entnommen oder in das
   Steuergebiet eingeführt oder verbracht werden.“

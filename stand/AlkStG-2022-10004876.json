@@ -111,14 +111,14 @@
       "gesetzesnummer": "10004876",
       "art": "§",
       "nummer": "10",
-      "dokumentnummer": "NOR40240785",
-      "hash": "sha256:42d3e6e698de2398dc88000367ee01da4c2f517b52eef51631e50fc8a8206fe6",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40282557",
       "dateien": [
         "AustrianLawLean/AlkStG/Steuerschuld.lean"
       ],
-      "notiz": "Anmeldung, Selbstberechnung, Fälligkeit"
+      "notiz": "Anmeldung, Selbstberechnung, Fälligkeit",
+      "historisch": [
+        "NOR40240785"
+      ]
     },
     {
       "kurz": "AlkStG 2022",
@@ -195,14 +195,14 @@
       "gesetzesnummer": "10004876",
       "art": "§",
       "nummer": "63",
-      "dokumentnummer": "NOR40218947",
-      "hash": "sha256:33314457813ab83b9382bf2bc3b7a755091e7ea51c1da8f10a50ea19fda5b37d",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40282561",
       "dateien": [
         "AustrianLawLean/AlkStG/Steuerschuld.lean"
       ],
-      "notiz": "Abfindung: Selbstberechnung, Fälligkeit"
+      "notiz": "Abfindung: Selbstberechnung, Fälligkeit",
+      "historisch": [
+        "NOR40218947"
+      ]
     },
     {
       "kurz": "AlkStG 2022",

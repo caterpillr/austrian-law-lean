@@ -915,12 +915,12 @@
       "gesetzesnummer": "10008422",
       "art": "§",
       "nummer": "82",
-      "dokumentnummer": "NOR40178460",
-      "hash": "sha256:b06a0420ad3a7ebdb113a5c0667b156d78c90e508240f72e1c04b02779aa13da",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-31",
+      "dokumentnummer": "NOR40283216",
       "dateien": [
         "AustrianLawLean/GSVG/KvAnspruch.lean"
+      ],
+      "historisch": [
+        "NOR40178460"
       ]
     },
     {
@@ -993,12 +993,12 @@
       "gesetzesnummer": "10008422",
       "art": "§",
       "nummer": "102",
-      "dokumentnummer": "NOR40264398",
-      "hash": "sha256:222a8b978b44e5e96508b23b1607ec9a5e0a874ca314ac366ae5f960983eecbe",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-31",
+      "dokumentnummer": "NOR40283217",
       "dateien": [
         "AustrianLawLean/GSVG/KvGeld.lean"
+      ],
+      "historisch": [
+        "NOR40264398"
       ]
     },
     {
@@ -1006,12 +1006,12 @@
       "gesetzesnummer": "10008422",
       "art": "§",
       "nummer": "102a",
-      "dokumentnummer": "NOR40241507",
-      "hash": "sha256:b9717dd150417ced68ecd16aad469c4fec79dcf4e3d6dd3844e3d946e230a33b",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-31",
+      "dokumentnummer": "NOR40283218",
       "dateien": [
         "AustrianLawLean/GSVG/KvGeld.lean"
+      ],
+      "historisch": [
+        "NOR40241507"
       ]
     },
     {

@@ -97,14 +97,14 @@
       "gesetzesnummer": "10004877",
       "art": "§",
       "nummer": "7",
-      "dokumentnummer": "NOR40273494",
-      "hash": "sha256:c44fb18f28018792b6ac7eb75cc97db6c8c4674507b92a1744518cb206312907",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40282551",
       "dateien": [
         "AustrianLawLean/TabStG/Steuerschuld.lean"
       ],
-      "notiz": "Steuererstattung oder Steuervergütung, Antragsfrist"
+      "notiz": "Steuererstattung oder Steuervergütung, Antragsfrist",
+      "historisch": [
+        "NOR40273494"
+      ]
     },
     {
       "kurz": "TabStG 2022",
@@ -125,14 +125,14 @@
       "gesetzesnummer": "10004877",
       "art": "§",
       "nummer": "9",
-      "dokumentnummer": "NOR40273476",
-      "hash": "sha256:6c9406f913bd972b4a6f049535dce9b7bb76a2d5070c0bbb81e836b379944e94",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40282552",
       "dateien": [
         "AustrianLawLean/TabStG/Steuerschuld.lean"
       ],
-      "notiz": "Steuerschuld: Tatbestände und Zeitpunkte"
+      "notiz": "Steuerschuld: Tatbestände und Zeitpunkte",
+      "historisch": [
+        "NOR40273476"
+      ]
     },
     {
       "kurz": "TabStG 2022",

@@ -97,14 +97,14 @@
       "gesetzesnummer": "20000252",
       "art": "§",
       "nummer": "25",
-      "dokumentnummer": "LTI40053227",
-      "hash": "sha256:e7348f509c250abd0f8b1c72a4807ed7e705acec242a6a34d2c70822cbdfae24",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "LTI40056617",
       "dateien": [
         "AustrianLawLean/TirNSchG/Baeume.lean"
       ],
-      "land": "Tirol"
+      "land": "Tirol",
+      "historisch": [
+        "LTI40053227"
+      ]
     },
     {
       "kurz": "TNSchG 2005",

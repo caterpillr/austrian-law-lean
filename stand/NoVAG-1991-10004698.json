@@ -9,15 +9,15 @@
       "gesetzesnummer": "10004698",
       "art": "§",
       "nummer": "1",
-      "dokumentnummer": "NOR40273764",
-      "hash": "sha256:d4b9c9dbdc4a1166462603314b31361a6cd8d6832ba4ee6ecc3a44befb735aba",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40282520",
       "dateien": [
         "AustrianLawLean/NoVAG/Abgabe.lean",
         "AustrianLawLean/Faelle/Autokauf.lean"
       ],
-      "notiz": "nur Z 1 bis Z 3 lit a zitiert"
+      "notiz": "nur Z 1 bis Z 3 lit a zitiert",
+      "historisch": [
+        "NOR40273764"
+      ]
     },
     {
       "kurz": "NoVAG 1991",
@@ -86,17 +86,17 @@
       "gesetzesnummer": "10004698",
       "art": "§",
       "nummer": "6",
-      "dokumentnummer": "NOR40279854",
-      "hash": "sha256:2a95b268159076cf40a7c08261ee4174d1a76183cd76ebd1430d661ca01ba7ea",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40282521",
       "dateien": [
         "AustrianLawLean/Faelle/Autokauf.lean",
         "AustrianLawLean/NoVAG/Abgabe.lean",
         "AustrianLawLean/NoVAG/Tarif.lean",
         "AustrianLawLean/NoVAG/TarifAllaussagen.lean"
       ],
-      "notiz": "Abs 1, 2, 4, 6, 7 und 9 zitiert"
+      "notiz": "Abs 1, 2, 4, 6, 7 und 9 zitiert",
+      "historisch": [
+        "NOR40279854"
+      ]
     },
     {
       "kurz": "NoVAG 1991",
@@ -116,29 +116,29 @@
       "gesetzesnummer": "10004698",
       "art": "§",
       "nummer": "15",
-      "dokumentnummer": "NOR40281986",
-      "hash": "sha256:57bd1a4226431545645222fd920291eb0bfb16bb1336d60f148c492be8e7e1af",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40282524",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/NoVAG/Abgabe.lean"
       ],
-      "notiz": "nur Abs 30 (Inkrafttreten § 3 Abs 2 und 3 am 1. Jänner 2027, BGBl. I Nr. 104/2026), Fassung ab 1. Jänner 2027"
+      "notiz": "nur Abs 30 (Inkrafttreten § 3 Abs 2 und 3 am 1. Jänner 2027, BGBl. I Nr. 104/2026), Fassung ab 1. Jänner 2027",
+      "historisch": [
+        "NOR40281986"
+      ]
     },
     {
       "kurz": "NoVAG 1991",
       "gesetzesnummer": "10004698",
       "art": "§",
       "nummer": "11",
-      "dokumentnummer": "NOR40273773",
-      "hash": "sha256:0916c3af8c08055d561551d7ca4ea05f32445a5428ae517f89cfbb5d1605cc15",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-30",
+      "dokumentnummer": "NOR40282522",
       "dateien": [
         "AustrianLawLean/KFG/DiagrammAutoimport.lean"
       ],
-      "notiz": "nur zur Zuständigkeit zitiert"
+      "notiz": "nur zur Zuständigkeit zitiert",
+      "historisch": [
+        "NOR40273773"
+      ]
     }
   ],
   "judikatur": [

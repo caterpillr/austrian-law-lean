@@ -4,7 +4,7 @@ import AustrianLawLean.GelverkG.Konzession
 # Gelegenheitsverkehr: Berufszugang, Zuverlässigkeit, Nachweise und Fristen (§§ 5, 6, 19 Abs 9 GelverkG 1996)
 
 Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Gelegenheitsverkehrs-Gesetz 1996 (GelverkG) § 5 (`NOR40270578`, ab 25. Juli 2025),
-§ 6 (`NOR40216004`), § 19 (`NOR40222689`). Eine Abfrage mit Datum 1. Jänner 2027 und 1. Jänner 2030 liefert dieselben Dokumentnummern; eine kundgemachte künftige
+§ 6 (`NOR40282638`), § 19 (`NOR40222689`). Eine Abfrage mit Datum 1. Jänner 2027 und 1. Jänner 2030 liefert dieselben Dokumentnummern; eine kundgemachte künftige
 Fassung gibt es nicht.
 
 Zitate:
@@ -46,7 +46,7 @@ Zitate:
   Angehöriger einer Vertragspartei des Abkommens über den Europäischen Wirtschaftsraum (EWR-Angehöriger) oder langfristig aufenthaltsberechtigter
   Drittstaatsangehöriger im Sinne der Richtlinie 2003/109/EG ist und als Unternehmer einen Sitz oder eine nicht nur vorübergehende geschäftliche Niederlassung in
   Österreich hat; 2. bei juristischen Personen und Personengesellschaften des Handelsrechts, dass sie ihren Sitz oder eine nicht nur vorübergehende Niederlassung in
-  Österreich haben und die zur gesetzlichen Vertretung berufenen Organe oder geschäftsführungs- und vertretungsbefugten Gesellschafter EWR-Angehörige sind.“
+  Österreich haben und die zur gesetzlichen Vertretung berufenen Organe oder geschäftsführungs- und vertretungsbefugten Gesellschafter EWR-Angehörige oder langfristig aufenthaltsberechtigte Drittstaatsangehörige im Sinne der Richtlinie 2003/109/EG sind.“ (zweiter Halbsatz in dieser Form seit BGBl. I Nr. 142/2026)
 * **§ 6 Abs 2 GelverkG:** „Der Landeshauptmann kann von den in Abs. 1 angeführten Voraussetzungen befreien, wenn hinsichtlich der Ausübung der Gewerbe durch
   österreichische Staatsangehörige oder österreichische Personengesellschaften oder juristische Personen mit dem Heimatstaat des Antragstellers formelle Gegenseitigkeit besteht.“
 * **§ 6 Abs 3 Satz 1 und 2 GelverkG:** „Die in Abs. 1 und 2 angeführten Voraussetzungen müssen während der gesamten Dauer der Gewerbeausübung vorliegen. Werden diese

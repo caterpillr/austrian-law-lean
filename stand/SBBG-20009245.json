@@ -9,12 +9,12 @@
       "gesetzesnummer": "20009245",
       "art": "§",
       "nummer": "5",
-      "dokumentnummer": "NOR40263075",
-      "hash": "sha256:4c096875a30031ecd96e758c84d4abe457819f241234a82533ca12c632222814",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-29",
+      "dokumentnummer": "NOR40280112",
       "dateien": [
         "AustrianLawLean/SBBG/Sozialbetrug.lean"
+      ],
+      "historisch": [
+        "NOR40263075"
       ]
     },
     {
@@ -48,12 +48,12 @@
       "gesetzesnummer": "20009245",
       "art": "§",
       "nummer": "9",
-      "dokumentnummer": "NOR40263079",
-      "hash": "sha256:670b2825b103b74e274eb06850a29a4d93f5211c7b6f617e9b87c7bab0c6b782",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-29",
+      "dokumentnummer": "NOR40280114",
       "dateien": [
         "AustrianLawLean/SBBG/Sozialbetrug.lean"
+      ],
+      "historisch": [
+        "NOR40263079"
       ]
     },
     {

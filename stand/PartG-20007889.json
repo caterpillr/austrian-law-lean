@@ -9,10 +9,7 @@
       "gesetzesnummer": "20007889",
       "art": "§",
       "nummer": "2",
-      "dokumentnummer": "NOR40279744",
-      "hash": "sha256:c64f04fa8fea9a44c51cab4dac16146695f159d0bad1eb35f1e39e622d218a60",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40283052",
       "dateien": [
         "AustrianLawLean/PartG/Spenden.lean",
         "AustrianLawLean/PartG/SpendenAllaussagen.lean",
@@ -22,7 +19,8 @@
       "notiz": "Begriffe: Spende (Z 5), Sachleistung, Sponsoring, Wahlwerbung (Z 4), Z 5b Meldeschwellen; Z 5b lit j vom VfGH aufgehoben (Erkenntnis 6. 10. 2026, G 136/2025-26, Kundmachung BGBl. I Nr. 103/2026 vom 10. 11. 2026, mit Spruch Z 3 nicht mehr anzuwenden), der RIS-Text enthält sie noch; nicht modelliert (Kopf von PartG/Spenden.lean)",
       "historisch": [
         "NOR40215550",
-        "NOR40245730"
+        "NOR40245730",
+        "NOR40279744"
       ]
     },
     {
@@ -74,25 +72,22 @@
       "gesetzesnummer": "20007889",
       "art": "§",
       "nummer": "5",
-      "dokumentnummer": "NOR40245733",
-      "hash": "sha256:cad2a53999887dfdd5dc8d4cc26be041050f35a79993cf98d94beb1323d01ff6",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40283053",
       "dateien": [
         "AustrianLawLean/PartG/Meldung.lean",
         "AustrianLawLean/PartG/MeldungFristen.lean"
       ],
-      "notiz": "Rechenschaftsbericht, Frist 30. 9., Aufbewahrung"
+      "notiz": "Rechenschaftsbericht, Frist 30. 9., Aufbewahrung",
+      "historisch": [
+        "NOR40245733"
+      ]
     },
     {
       "kurz": "PartG",
       "gesetzesnummer": "20007889",
       "art": "§",
       "nummer": "6",
-      "dokumentnummer": "NOR40269640",
-      "hash": "sha256:950517f497a55c1ac91cfe130807b1ca913a9e23a95da6bb74c4da0367f04954",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40283054",
       "dateien": [
         "AustrianLawLean/Fragen/ParteienSpendenGrenzen.lean",
         "AustrianLawLean/PartG/Meldung.lean",
@@ -100,7 +95,10 @@
         "AustrianLawLean/PartG/SpendenAllaussagen.lean",
         "AustrianLawLean/PartG/Valorisierung.lean"
       ],
-      "notiz": "Spendenannahmeverbote, Gesamt- und Spendergrenze, Meldung"
+      "notiz": "Spendenannahmeverbote, Gesamt- und Spendergrenze, Meldung",
+      "historisch": [
+        "NOR40269640"
+      ]
     },
     {
       "kurz": "PartG",
@@ -226,12 +224,12 @@
       "gesetzesnummer": "20007889",
       "art": "§",
       "nummer": "16",
-      "dokumentnummer": "NOR40279745",
-      "hash": "sha256:3eb17473520c6c52c95a4a771aba2cfb5bf96d608a6dee03c72be7cf3d409c7b",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-23",
+      "dokumentnummer": "NOR40283062",
       "dateien": [
         "AustrianLawLean/PartG/Spenden.lean"
+      ],
+      "historisch": [
+        "NOR40279745"
       ]
     }
   ],

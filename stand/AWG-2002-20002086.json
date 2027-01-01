@@ -137,15 +137,15 @@
       "gesetzesnummer": "20002086",
       "art": "§",
       "nummer": "79",
-      "dokumentnummer": "NOR40253087",
-      "hash": "sha256:939b24ef4a90dc559adf4a920407628f3eb004837a5f62bd8d3cd4f31d8ef4a1",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40282661",
       "dateien": [
         "AustrianLawLean/AWG/Strafen.lean",
         "AustrianLawLean/Faelle/Abfall.lean"
       ],
-      "notiz": "Verwaltungsstrafen: Rahmen Abs 1 bis 7, Mehrweg-Staffel"
+      "notiz": "Verwaltungsstrafen: Rahmen Abs 1 bis 7, Mehrweg-Staffel",
+      "historisch": [
+        "NOR40253087"
+      ]
     }
   ],
   "judikatur": [

@@ -36,12 +36,12 @@
       "gesetzesnummer": "10008407",
       "art": "§",
       "nummer": "21",
-      "dokumentnummer": "NOR40270644",
-      "hash": "sha256:b2fb93ee2139d5565e06a76aa599cd1b175ce413ce5325d78a474d54bd9e1d89",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40283051",
       "dateien": [
         "AustrianLawLean/AlVG/Arbeitslosengeld.lean"
+      ],
+      "historisch": [
+        "NOR40270644"
       ]
     },
     {
@@ -124,16 +124,16 @@
       "gesetzesnummer": "10008407",
       "art": "§",
       "nummer": "81",
-      "dokumentnummer": "NOR40269865",
-      "hash": "sha256:03598a3ae4bc7db2ac12553e18fd36acfbf225d5a856e9f5647b989007bc4bff",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40283050",
       "dateien": [
         "AustrianLawLean/AlVG/Arbeitslosengeld.lean",
         "AustrianLawLean/AlVG/Weiterbildungsgeld.lean",
         "AustrianLawLean/Faelle/Bildungsteilzeit.lean"
       ],
-      "notiz": "nur Abs 19 zitiert"
+      "notiz": "nur Abs 19 zitiert",
+      "historisch": [
+        "NOR40269865"
+      ]
     },
     {
       "kurz": "AlVG 1977",

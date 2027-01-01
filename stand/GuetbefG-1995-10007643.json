@@ -63,15 +63,13 @@
       "gesetzesnummer": "10007643",
       "art": "§",
       "nummer": "5",
-      "dokumentnummer": "NOR40278984",
-      "hash": "sha256:ed83acb2db0fccf0bad40bd5734c6efe466cbd838f642e2fe9f5671c54ed023f",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-22",
+      "dokumentnummer": "NOR40282591",
       "dateien": [
         "AustrianLawLean/GuetbefG/Gueltigkeitsdauer.lean"
       ],
       "historisch": [
-        "NOR40022563"
+        "NOR40022563",
+        "NOR40278984"
       ],
       "notiz": "NOR40022563: Fassung ab 11. 8. 2001 (alle fünf Jahre)"
     },

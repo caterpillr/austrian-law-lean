@@ -176,14 +176,14 @@
       "gesetzesnummer": "20001079",
       "art": "§",
       "nummer": "5",
-      "dokumentnummer": "LNO40085488",
-      "hash": "sha256:01d24184b9032c6b0b593966ef1f42b0913c16e1acc2a6fba6528cf0fd02ce1c",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-30",
+      "dokumentnummer": "LNO40085489",
       "dateien": [
         "AustrianLawLean/Bauordnung/Baubeginn.lean"
       ],
-      "notiz": "Abs 3"
+      "notiz": "Abs 3",
+      "historisch": [
+        "LNO40085488"
+      ]
     }
   ]
 }

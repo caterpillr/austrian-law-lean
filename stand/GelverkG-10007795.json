@@ -66,14 +66,14 @@
       "gesetzesnummer": "10007795",
       "art": "§",
       "nummer": "6",
-      "dokumentnummer": "NOR40216004",
-      "hash": "sha256:d922b91800f1a519cc3855279cf746a8b5a717bcc80f8d9ebc3ee7c7b60cb364",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "dokumentnummer": "NOR40282638",
       "dateien": [
         "AustrianLawLean/GelverkG/Berufszugang.lean"
       ],
-      "notiz": "Staatsangehörigkeit und Sitz, Entziehung, Gesellschaftereintritt"
+      "notiz": "Staatsangehörigkeit und Sitz, Entziehung, Gesellschaftereintritt",
+      "historisch": [
+        "NOR40216004"
+      ]
     },
     {
       "kurz": "GelverkG",
