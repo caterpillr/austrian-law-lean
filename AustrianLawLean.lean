@@ -453,8 +453,10 @@ import AustrianLawLean.Alltagsfristen.AVRAG
 import AustrianLawLean.Alltagsfristen.AZHG
 import AustrianLawLean.Alltagsfristen.BAO
 import AustrianLawLean.Alltagsfristen.BauprodG
+import AustrianLawLean.Alltagsfristen.BDG1
 import AustrianLawLean.Alltagsfristen.BDG2
 import AustrianLawLean.Alltagsfristen.BDG3
+import AustrianLawLean.Alltagsfristen.BDG4
 import AustrianLawLean.Alltagsfristen.BEinstG
 import AustrianLawLean.Alltagsfristen.BgldGemVerbG
 import AustrianLawLean.Alltagsfristen.BgldGrStBG
@@ -645,6 +647,7 @@ import AustrianLawLean.Altersgrenzen.ASVG16
 import AustrianLawLean.Altersgrenzen.ASVG18
 import AustrianLawLean.Altersgrenzen.ASVG22
 import AustrianLawLean.Altersgrenzen.BaeckAG
+import AustrianLawLean.Altersgrenzen.BDG1
 import AustrianLawLean.Altersgrenzen.BDG3
 import AustrianLawLean.Altersgrenzen.BDG5
 import AustrianLawLean.Altersgrenzen.BgldJagdG
@@ -1387,15 +1390,24 @@ import AustrianLawLean.BBPG.Waisen
 import AustrianLawLean.BBPG.Witwen
 import AustrianLawLean.BDG.Aufloesung
 import AustrianLawLean.BDG.Dienstpflichten
+import AustrianLawLean.BDG.Dienstverhaeltnis
 import AustrianLawLean.BDG.Dienstzeit
 import AustrianLawLean.BDG.Disziplinar
+import AustrianLawLean.BDG.DisziplinarFolgen
+import AustrianLawLean.BDG.DisziplinarOrgane
+import AustrianLawLean.BDG.DisziplinarRuhestand
+import AustrianLawLean.BDG.DisziplinarVerfahren
+import AustrianLawLean.BDG.DisziplinarVerhandlung
 import AustrianLawLean.BDG.Ernennung
 import AustrianLawLean.BDG.ExekutivMilitaer
 import AustrianLawLean.BDG.Freistellung
+import AustrianLawLean.BDG.Grundausbildung
 import AustrianLawLean.BDG.Hochschullehrpersonen
 import AustrianLawLean.BDG.Karenzurlaub
+import AustrianLawLean.BDG.Laufbahn
 import AustrianLawLean.BDG.Leistungsfeststellung
 import AustrianLawLean.BDG.Mandat
+import AustrianLawLean.BDG.Mandatsfreistellung
 import AustrianLawLean.BDG.Meldungen
 import AustrianLawLean.BDG.Nebenpflichten
 import AustrianLawLean.BDG.Ruhestand
@@ -1407,6 +1419,7 @@ import AustrianLawLean.BDG.Urlaub
 import AustrianLawLean.BDG.UrlaubVerbrauch
 import AustrianLawLean.BDG.Verwaltungsdienst
 import AustrianLawLean.BDG.Verwendung
+import AustrianLawLean.BDG.Weiterbildung
 import AustrianLawLean.BDG.Zuteilung
 import AustrianLawLean.Befunde.Register
 import AustrianLawLean.BEinstG.Beschaeftigungspflicht
@@ -2914,6 +2927,7 @@ import AustrianLawLean.Fragen.Bautraeger
 import AustrianLawLean.Fragen.Beamtendienstzeit
 import AustrianLawLean.Fragen.Beamtengehalt
 import AustrianLawLean.Fragen.Beamtenkrankenleistungen
+import AustrianLawLean.Fragen.BeamtenLaufbahn
 import AustrianLawLean.Fragen.BeamtenUebergang
 import AustrianLawLean.Fragen.Beamtenurlaub
 import AustrianLawLean.Fragen.Beamtenversicherung
@@ -3408,6 +3422,7 @@ import AustrianLawLean.Fragen.LandarbeitSchutz
 import AustrianLawLean.Fragen.LandarbeitsG
 import AustrianLawLean.Fragen.LandarbeitSicherheit
 import AustrianLawLean.Fragen.LandarbeitVertragUndLohn
+import AustrianLawLean.Fragen.LandarbeitZusammenschluss
 import AustrianLawLean.Fragen.LandesAbfall
 import AustrianLawLean.Fragen.Landesabgaben
 import AustrianLawLean.Fragen.Landesabgaben1
@@ -5449,6 +5464,7 @@ import AustrianLawLean.KVSG.Hausrat
 import AustrianLawLean.KWKG.Effizienz
 import AustrianLawLean.KWKG.Foerderung
 import AustrianLawLean.LAG.Abfertigung
+import AustrianLawLean.LAG.Arbeitgeberzusammenschluss
 import AustrianLawLean.LAG.Arbeitsmittel
 import AustrianLawLean.LAG.Arbeitsstaetten
 import AustrianLawLean.LAG.Arbeitsstoffe
@@ -5457,6 +5473,7 @@ import AustrianLawLean.LAG.Arbeitsvorgaenge
 import AustrianLawLean.LAG.Arbeitszeit
 import AustrianLawLean.LAG.ArbeitszeitModelle
 import AustrianLawLean.LAG.Befugnisse
+import AustrianLawLean.LAG.Behoerden
 import AustrianLawLean.LAG.Betrieb
 import AustrianLawLean.LAG.Betriebsausschuss
 import AustrianLawLean.LAG.Betriebsratsfonds
@@ -5496,10 +5513,15 @@ import AustrianLawLean.LAG.PersonelleMitwirkung
 import AustrianLawLean.LAG.Pflege
 import AustrianLawLean.LAG.Praeventivdienste
 import AustrianLawLean.LAG.Ruhezeit
+import AustrianLawLean.LAG.SceBetriebsrat
+import AustrianLawLean.LAG.SceGeltung
+import AustrianLawLean.LAG.SceMitbestimmung
+import AustrianLawLean.LAG.SceVerhandlung
 import AustrianLawLean.LAG.Schutz
 import AustrianLawLean.LAG.Sicherheitsvertrauen
 import AustrianLawLean.LAG.SozialeMitwirkung
 import AustrianLawLean.LAG.Teilzeit
+import AustrianLawLean.LAG.Uebergang
 import AustrianLawLean.LAG.Ueberlassung
 import AustrianLawLean.LAG.Ueberstundenentgelt
 import AustrianLawLean.LAG.Unterweisung
@@ -5654,6 +5676,7 @@ import AustrianLawLean.Meldepflichten.ASVG16
 import AustrianLawLean.Meldepflichten.Bauen
 import AustrianLawLean.Meldepflichten.BDG2
 import AustrianLawLean.Meldepflichten.BDG3
+import AustrianLawLean.Meldepflichten.BDG4
 import AustrianLawLean.Meldepflichten.BgldBZG
 import AustrianLawLean.Meldepflichten.BgldHKG
 import AustrianLawLean.Meldepflichten.BgldJagdG
@@ -5682,6 +5705,7 @@ import AustrianLawLean.Meldepflichten.KtnChG
 import AustrianLawLean.Meldepflichten.KtnDRG
 import AustrianLawLean.Meldepflichten.KtnGrStBG
 import AustrianLawLean.Meldepflichten.KtnSFG
+import AustrianLawLean.Meldepflichten.LAG
 import AustrianLawLean.Meldepflichten.MusThG
 import AustrianLawLean.Meldepflichten.NOeBZG
 import AustrianLawLean.Meldepflichten.OoeBQAG

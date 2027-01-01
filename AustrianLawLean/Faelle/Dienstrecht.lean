@@ -152,11 +152,11 @@ theorem strafen_bei_3200 :
 theorem verfuegung_verspaetet :
     BDG.Disziplinar.pruefeVerjaehrung
       { kenntnis := ⟨2027, 1, 15⟩, ende := ⟨2027, 1, 10⟩, weg := .disziplinarverfuegung, verfuegungOderAnzeige := some ⟨2027, 7, 16⟩,
-        einleitung := none, zustellungEinleitung := none, hemmungTage := 0, strafrechtlicheVerjaehrungJahre := none } ⟨2027, 7, 16⟩
+        einleitung := none, zustellungEinleitung := none, hemmungTage := 0, hemmungAbs2aTage := 0, strafrechtlicheVerjaehrungJahre := none } ⟨2027, 7, 16⟩
       = .verjaehrtZ1SechsMonate ∧
     BDG.Disziplinar.pruefeVerjaehrung
       { kenntnis := ⟨2027, 1, 15⟩, ende := ⟨2027, 1, 10⟩, weg := .disziplinarverfuegung, verfuegungOderAnzeige := some ⟨2027, 7, 15⟩,
-        einleitung := none, zustellungEinleitung := none, hemmungTage := 0, strafrechtlicheVerjaehrungJahre := none } ⟨2027, 7, 15⟩
+        einleitung := none, zustellungEinleitung := none, hemmungTage := 0, hemmungAbs2aTage := 0, strafrechtlicheVerjaehrungJahre := none } ⟨2027, 7, 15⟩
       = .verfolgbar := by
   decide
 

@@ -1,5 +1,6 @@
 <div class="beispiele" id="beispiele">
-<section class="abstimmung" id="abstimmung" data-reiter="Nationalrat" data-ergebnis="ja">
+<div class="reiter" role="tablist" aria-label="Beispiele"><button type="button" role="tab" id="reiter-abstimmung" aria-controls="abstimmung" aria-selected="true">Nationalrat</button><button type="button" role="tab" id="reiter-umlaufbeschluss" aria-controls="umlaufbeschluss" aria-selected="false" tabindex="-1">Wohnhaus</button><button type="button" role="tab" id="reiter-einkommensteuer" aria-controls="einkommensteuer" aria-selected="false" tabindex="-1">Steuer</button><button type="button" role="tab" id="reiter-wahl" aria-controls="wahl" aria-selected="false" tabindex="-1">Wahl</button></div>
+<section class="abstimmung" id="abstimmung" role="tabpanel" aria-labelledby="reiter-abstimmung" data-ergebnis="ja">
 <div class="gesetz">
 <h2>Wann beschließt der Nationalrat ein Verfassungsgesetz?</h2>
 <blockquote>„… nur in Anwesenheit von mindestens der Hälfte der Mitglieder und mit einer Mehrheit von zwei Dritteln der abgegebenen Stimmen …“ <cite>Art 44 Abs 1 B-VG</cite></blockquote>
@@ -27,7 +28,7 @@
 <p>Ist mehr als ein Drittel der abgegebenen Stimmen Nein, scheitert der Beschluss, egal wie viele abstimmen.</p>
 </div>
 </section>
-<section class="abstimmung" id="umlaufbeschluss" data-reiter="Wohnhaus" data-ergebnis="ja">
+<section class="abstimmung" id="umlaufbeschluss" role="tabpanel" aria-labelledby="reiter-umlaufbeschluss" data-ergebnis="ja">
 <div class="gesetz">
 <h2>Wann kommt im Wohnhaus ein Umlaufbeschluss zustande?</h2>
 <blockquote>„… entweder die Mehrheit aller Miteigentumsanteile oder die Mehrheit von zwei Dritteln der abgegebenen Stimmen … Im zweitgenannten Fall muss die Mehrheit überdies zumindest ein Drittel aller Miteigentumsanteile erreichen.“ <cite>§ 24 Abs 4 WEG 2002</cite></blockquote>
@@ -56,7 +57,7 @@
 <p class="annahme">Eine Enthaltung zählt hier wie eine nicht abgegebene Stimme; ausdrücklich sagt das Gesetz dazu nichts. Vorausgesetzt ist, dass alle Gelegenheit zur Äußerung hatten (§ 24 Abs 1).</p>
 </div>
 </section>
-<section class="abstimmung" id="einkommensteuer" data-reiter="Steuer">
+<section class="abstimmung" id="einkommensteuer" role="tabpanel" aria-labelledby="reiter-einkommensteuer">
 <div class="gesetz">
 <h2>Wie viel Einkommensteuer fällt auf ein Jahreseinkommen an?</h2>
 <blockquote>„… für Einkommensteile über 36 458 Euro bis 70 365 Euro 40% …“ <cite>§ 33 Abs 1 EStG 1988</cite></blockquote>
@@ -103,7 +104,7 @@
 <p class="annahme">Bewiesen ist das für den Tarif ohne Absetzbeträge und ohne die Rundung auf volle Euro (§ 39 Abs 3); mit ihr kann ein Cent mehr Einkommen 99 Cent kosten. Über einer Million Euro gilt bis 2029 ein Satz von 55 %.</p>
 </div>
 </section>
-<section class="abstimmung wahl" id="wahl" data-reiter="Wahl">
+<section class="abstimmung wahl" id="wahl" role="tabpanel" aria-labelledby="reiter-wahl">
 <div class="gesetz">
 <h2>Wie werden aus Stimmen 183 Mandate?</h2>
 <blockquote>„Parteien, denen im ganzen Bundesgebiet kein Mandat in einem Regionalwahlkreis und weniger als 4% der abgegebenen gültigen Stimmen zugefallen sind, haben … auf die Zuweisung von Mandaten keinen Anspruch.“ <cite>§ 107 Abs 2 NRWO</cite></blockquote>
