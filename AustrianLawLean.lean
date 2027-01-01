@@ -3377,7 +3377,9 @@ import AustrianLawLean.Fragen.Kultur
 import AustrianLawLean.Fragen.Kundgebung
 import AustrianLawLean.Fragen.KunstRG
 import AustrianLawLean.Fragen.Kurabgabe
+import AustrianLawLean.Fragen.LandarbeitBetriebsrat
 import AustrianLawLean.Fragen.LandarbeitElternUndBetrieb
+import AustrianLawLean.Fragen.LandarbeitLehrlinge
 import AustrianLawLean.Fragen.LandarbeitSchutz
 import AustrianLawLean.Fragen.LandarbeitsG
 import AustrianLawLean.Fragen.LandarbeitSicherheit
@@ -5430,6 +5432,11 @@ import AustrianLawLean.LAG.Arbeitsvertrag
 import AustrianLawLean.LAG.Arbeitsvorgaenge
 import AustrianLawLean.LAG.Arbeitszeit
 import AustrianLawLean.LAG.ArbeitszeitModelle
+import AustrianLawLean.LAG.Betrieb
+import AustrianLawLean.LAG.Betriebsratsfonds
+import AustrianLawLean.LAG.Betriebsratsfuehrung
+import AustrianLawLean.LAG.Betriebsratsmandat
+import AustrianLawLean.LAG.Betriebsratswahl
 import AustrianLawLean.LAG.Betriebsuebergang
 import AustrianLawLean.LAG.Betriebsvereinbarung
 import AustrianLawLean.LAG.Dienstwohnung
@@ -5444,11 +5451,14 @@ import AustrianLawLean.LAG.Gesundheitsueberwachung
 import AustrianLawLean.LAG.Gleichbehandlung
 import AustrianLawLean.LAG.GleichbehandlungFolgen
 import AustrianLawLean.LAG.Herabsetzung
+import AustrianLawLean.LAG.Inspektion
 import AustrianLawLean.LAG.JugendArbeitszeit
 import AustrianLawLean.LAG.KinderUndJugendschutz
 import AustrianLawLean.LAG.Kollektivvertrag
 import AustrianLawLean.LAG.KollektivvertragWirkung
 import AustrianLawLean.LAG.Kuendigung
+import AustrianLawLean.LAG.LehreEnde
+import AustrianLawLean.LAG.Lehrverhaeltnis
 import AustrianLawLean.LAG.Mitarbeitervorsorge
 import AustrianLawLean.LAG.Mutterschutz
 import AustrianLawLean.LAG.MutterschutzKuendigung
@@ -5464,6 +5474,7 @@ import AustrianLawLean.LAG.Unterweisung
 import AustrianLawLean.LAG.Urlaub
 import AustrianLawLean.LAG.UrlaubKarenz
 import AustrianLawLean.LAG.Urlaubsersatz
+import AustrianLawLean.LAG.Versammlung
 import AustrianLawLean.LandesAbg.Dienstgeberabgabe
 import AustrianLawLean.LandesAbg.DienstgeberabgabeAllaussagen
 import AustrianLawLean.LandesAbg.JagdFischerei
