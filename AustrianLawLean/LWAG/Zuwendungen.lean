@@ -46,6 +46,8 @@ durchgeführt werden können. Die Sache (nicht anrechenbar nach § 7 Abs 5a SH-G
 * ‚Verringerte Teilhabechancen‘ sind die Fälle der Abs 3 bis 6 (Leistungsbezug, NEBA, Einkommensprüfung).
 * Die Beträge des § 3c Abs 5a stehen im Gesetz; ab wann die Vervielfachung nach Abs 7 mit dem Faktor nach § 108f ASVG zum ersten Mal
   wirkt, sagt es nicht. Das Modell rechnet die Beträge für 2027.
+* § 3c Abs 5a erhöht die Grenze ‚für jedes‘ unterhaltsberechtigte Kind; das begünstigte Kind zählt deshalb mit. Bei eigenem Haushalt
+  (Abs 6) gilt die Grenze nach Z 1; ob sie sich für eigene Kinder der begünstigten Person erhöht, ist eine Lesart (das Modell erhöht).
 * Alter in vollendeten Jahren; ‚ab Vollendung des 6. Lebensjahres‘ ist 6, ‚noch nicht vollendet‘ beim 18. Geburtstag ist 17.
 
 ## Nicht modelliert
@@ -99,7 +101,7 @@ durchgeführt werden können. Die Sache (nicht anrechenbar nach § 7 Abs 5a SH-G
 
 ## Mutation
 
-`tools/mutiere.py`: 79 gültige Mutanten, 78 getötet. Der Überlebende `einkommensgrenze 0` statt `1` ist gleichwertig (`≤ 1`). Der Satz
+`tools/mutiere.py`: alle gültigen Mutanten bis auf einen getötet. Der Überlebende `einkommensgrenze 0` statt `1` ist gleichwertig (`≤ 1`). Der Satz
 `lwag_nie_ein_anspruch` hat keinen brechenden Mutanten: Das Ergebnis kennt nur diese zwei Werte.
 
 Keine Rechtsauskunft. Siehe README.
@@ -155,12 +157,19 @@ structure Kind where
   unterhaltspflichtigeImHaushalt : Nat
   /-- Zwei Unterhaltspflichtige, die nicht im selben Haushalt leben (Abs 5a Z 3). -/
   getrenntLebend : Bool
-  /-- Anderes Kind unter 14, unterhaltsberechtigt. -/
+  /-- Zahl der anderen Kinder unter 14, die denselben Personen gegenüber unterhaltsberechtigt sind (das begünstigte Kind zählt
+      `hoechsteinkommen` selbst dazu). -/
   weitereKinderUnter14 : Nat
-  /-- Anderes Kind ab 14, unterhaltsberechtigt. -/
+  /-- Zahl solcher anderer Kinder ab 14. -/
   weitereKinderAb14 : Nat
   /-- Maßgebliches Jahres-Nettoeinkommen der Unterhaltspflichtigen (beziehungsweise selbst erwirtschaftetes bei eigenem Haushalt). -/
   jahresNetto : Nat
+
+/-- § 3c Abs 5a Schlussteil: Erhöhung je unterhaltsberechtigtem Kind unter 14, in Cent. -/
+def jeKindUnter14 : Nat := 657800
+
+/-- § 3c Abs 5a Schlussteil: Erhöhung je unterhaltsberechtigtem Kind ab 14, in Cent. -/
+def jeKindAb14 : Nat := 1096400
 
 /-- § 3c Abs 5a: höchstzulässiges Jahres-Nettoeinkommen in Cent (Beträge 2027 aus dem Gesetz).
     @key 20011950/p3c/abs5a/satz1
@@ -170,7 +179,14 @@ structure Kind where
     @key 20011950/p3c/abs5a/s1 -/
 def einkommensgrenze (unterhaltspflichtige : Nat) (getrennt : Bool) (kinderUnter14 kinderAb14 : Nat) : Nat :=
   (if getrennt then 4385600 else if unterhaltspflichtige ≤ 1 then 2192800 else 3289100) +
-    657800 * kinderUnter14 + 1096400 * kinderAb14
+    jeKindUnter14 * kinderUnter14 + jeKindAb14 * kinderAb14
+
+/-- § 3c Abs 5a mit Schlussteil und Abs 6: die Grenze für dieses Kind. Der Schlussteil erhöht sie ‚für jedes‘ unterhaltsberechtigte Kind;
+    im Haushalt mit Unterhaltspflichtigen zählt daher auch das begünstigte Kind selbst. Bei eigenem Haushalt gilt Z 1. -/
+def hoechsteinkommen (k : Kind) : Nat :=
+  if k.eigenerHaushalt then einkommensgrenze 1 false k.weitereKinderUnter14 k.weitereKinderAb14
+  else einkommensgrenze k.unterhaltspflichtigeImHaushalt k.getrenntLebend
+    (k.weitereKinderUnter14 + (if k.alter < 14 then 1 else 0)) (k.weitereKinderAb14 + (if k.alter < 14 then 0 else 1))
 
 /-- § 3c Abs 3, 4 Z 2, 5 und 6: ‚verringerte Teilhabechancen‘: Leistungsbezug oder NEBA ohne Einkommensprüfung; sonst die Prüfung.
     @key 20011950/p3c/abs3/satz1
@@ -183,10 +199,7 @@ def einkommensgrenze (unterhaltspflichtige : Nat) (getrennt : Bool) (kinderUnter
     @key 20011950/p3c/abs6/satz2 -/
 def bedarfNachgewiesen (k : Kind) : Bool :=
   k.leistungsbezug || (k.nebaAngebot && decide (91 ≤ k.teilnahmeTage)) ||
-    (if k.eigenerHaushalt then decide (k.jahresNetto ≤ einkommensgrenze 1 false k.weitereKinderUnter14 k.weitereKinderAb14)
-     else k.mitUnterhaltspflichtigemMitErwerb &&
-       decide (k.jahresNetto ≤
-         einkommensgrenze k.unterhaltspflichtigeImHaushalt k.getrenntLebend k.weitereKinderUnter14 k.weitereKinderAb14))
+    ((k.eigenerHaushalt || k.mitUnterhaltspflichtigemMitErwerb) && decide (k.jahresNetto ≤ hoechsteinkommen k))
 
 /-- § 3c Abs 4: Teilnahme am Übergang von Schule zu Ausbildung und Beruf, mindestens 91 Tage in den letzten sechs Monaten, bis 24.
     @key 20011950/p3c/abs4/satz1
@@ -231,9 +244,9 @@ example :
     pruefen3c { muster with familienbeihilfe := false } = .keineZuwendung ∧
     pruefen3c { muster with inSchule := false } = .keineZuwendung ∧
     pruefen3c { muster with erfuellt3b := true } = .keineZuwendung ∧
-    pruefen3c { muster with jahresNetto := 2192800 } = .voraussetzungenErfuellt ∧
-    pruefen3c { muster with jahresNetto := 2192801 } = .keineZuwendung ∧
-    pruefen3c { muster with jahresNetto := 2192801, leistungsbezug := true } = .voraussetzungenErfuellt ∧
+    pruefen3c { muster with jahresNetto := 2850600 } = .voraussetzungenErfuellt ∧
+    pruefen3c { muster with jahresNetto := 2850601 } = .keineZuwendung ∧
+    pruefen3c { muster with jahresNetto := 2850601, leistungsbezug := true } = .voraussetzungenErfuellt ∧
     pruefen3c { muster with mitUnterhaltspflichtigemMitErwerb := false } = .keineZuwendung ∧
     pruefen3c { muster with eigenerHaushalt := true, mitUnterhaltspflichtigemMitErwerb := false } = .voraussetzungenErfuellt ∧
     pruefen3c { muster with eigenerHaushalt := true, jahresNetto := 2192801 } = .keineZuwendung ∧
@@ -287,8 +300,20 @@ example :
     pruefen3c { muster with nebaAngebot := true, teilnahmeTage := 90, jahresNetto := 100000000 } = .keineZuwendung ∧
     pruefen3c { muster with nebaAngebot := true, teilnahmeTage := 91, jahresNetto := 100000000 } = .voraussetzungenErfuellt ∧
     pruefen3c { muster with eigenerHaushalt := true, jahresNetto := 2192800 } = .voraussetzungenErfuellt ∧
-    pruefen3c { muster with weitereKinderUnter14 := 1, jahresNetto := 2850600 } = .voraussetzungenErfuellt ∧
-    pruefen3c { muster with weitereKinderUnter14 := 1, jahresNetto := 2850601 } = .keineZuwendung := by
+    pruefen3c { muster with weitereKinderUnter14 := 1, jahresNetto := 3508400 } = .voraussetzungenErfuellt ∧
+    pruefen3c { muster with weitereKinderUnter14 := 1, jahresNetto := 3508401 } = .keineZuwendung := by
+  decide
+
+/-- Das begünstigte Kind zählt bei der Grenze selbst mit: unter 14 mit 6 578 Euro, ab 14 mit 10 964 Euro; bei eigenem Haushalt nicht. -/
+theorem lwag_eigenes_kind_zaehlt_mit :
+    hoechsteinkommen muster = 2850600 ∧ hoechsteinkommen { muster with alter := 13 } = 2850600 ∧
+    hoechsteinkommen { muster with alter := 14 } = 3289200 ∧
+    hoechsteinkommen { muster with unterhaltspflichtigeImHaushalt := 2, weitereKinderAb14 := 1 } = 5043300 ∧
+    hoechsteinkommen { muster with unterhaltspflichtigeImHaushalt := 2, getrenntLebend := true } = 5043400 ∧
+    hoechsteinkommen { muster with alter := 17, eigenerHaushalt := true } = 2192800 ∧
+    hoechsteinkommen { muster with alter := 17, eigenerHaushalt := true, weitereKinderUnter14 := 1 } = 2850600 ∧
+    hoechsteinkommen { muster with alter := 17, eigenerHaushalt := true, weitereKinderAb14 := 1 } = 3289200 ∧
+    hoechsteinkommen { muster with alter := 14, weitereKinderAb14 := 1, weitereKinderUnter14 := 1 } = 5043400 := by
   decide
 
 end AustrianLawLean.LWAG.Zuwendungen

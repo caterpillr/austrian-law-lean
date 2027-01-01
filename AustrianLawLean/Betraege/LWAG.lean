@@ -27,10 +27,11 @@ def lwagZuwendungJeKind : Jahr → List Nat
   | .j2026 => []
   | .j2027 => [betrag3c]
 
-/-- § 3c Abs 5a: Jahres-Netto-Grenzen (eine, zwei, getrennt lebende Unterhaltspflichtige). -/
+/-- § 3c Abs 5a: Jahres-Netto-Grenzen (eine, zwei, getrennt lebende Unterhaltspflichtige), dazu die Erhöhung je Kind unter 14 und ab 14. -/
 def lwagEinkommensgrenzen : Jahr → List Nat
   | .j2026 => []
-  | .j2027 => [einkommensgrenze 1 false 0 0, einkommensgrenze 2 false 0 0, einkommensgrenze 2 true 0 0]
+  | .j2027 => [einkommensgrenze 1 false 0 0, einkommensgrenze 2 false 0 0, einkommensgrenze 2 true 0 0,
+      jeKindUnter14, jeKindAb14]
 
 /-- § 3b Abs 1: Schulstartpaket bei Sozialhilfe, zweimal 150 Euro im Jahr. -/
 def lwagSchulstartpaket : Jahr → List Nat
@@ -39,7 +40,7 @@ def lwagSchulstartpaket : Jahr → List Nat
 
 theorem zeileLwagZuwendung : lwagZuwendungJeKind .j2026 = [] ∧ lwagZuwendungJeKind .j2027 = [30000] := by decide
 
-theorem zeileLwagGrenzen : lwagEinkommensgrenzen .j2026 = [] ∧ lwagEinkommensgrenzen .j2027 = [2192800, 3289100, 4385600] := by decide
+theorem zeileLwagGrenzen : lwagEinkommensgrenzen .j2026 = [] ∧ lwagEinkommensgrenzen .j2027 = [2192800, 3289100, 4385600, 657800, 1096400] := by decide
 
 theorem zeileLwagSchulstartpaket : lwagSchulstartpaket .j2026 = [30000] ∧ lwagSchulstartpaket .j2027 = [30000] := by decide
 
