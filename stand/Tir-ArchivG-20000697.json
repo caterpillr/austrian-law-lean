@@ -1,0 +1,65 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000697",
+  "indizes": [
+    "0001 LVerfassung"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. ArchivG",
+      "gesetzesnummer": "20000697",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40052617",
+      "hash": "sha256:5c67595438895180e21a24e3bdd79cff1cbd0cd56cc9165893cbea1d9c465805",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirArchivG/Schutzfrist.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. ArchivG",
+      "gesetzesnummer": "20000697",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40052618",
+      "hash": "sha256:edc3101f1a29753a050c93b5fab63daad6f02a2c2c71aec854a7d195f04ecb88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirArchivG/Schutzfrist.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. ArchivG",
+      "gesetzesnummer": "20000697",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40052619",
+      "hash": "sha256:cc906f5ac9f444dfc193bb41852bd95ec2ba35bd8e033575af90bc65feba2f92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirArchivG/Schutzfrist.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. ArchivG",
+      "gesetzesnummer": "20000697",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40052620",
+      "hash": "sha256:a54dffdcfb57a78dd495f1de05d0a1b4bb2a6d92076e89c1c404417fd709a801",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirArchivG/Schutzfrist.lean"
+      ]
+    }
+  ]
+}

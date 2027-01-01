@@ -1,0 +1,79 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000017",
+  "indizes": [
+    "00 Landesverfassung, Landtag und Landesregierung"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ LKFG",
+      "gesetzesnummer": "20000017",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40000112",
+      "hash": "sha256:76be44fad7718676e701d8ba31eef3add73f1e1b4c34934121e83bf1357455ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeLKFG/Klubbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LKFG",
+      "gesetzesnummer": "20000017",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40000113",
+      "hash": "sha256:f1b04f5a86e84309b7bc420b8dcc6356a60bf9b663b71fc3e9a827167d63d6b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeLKFG/Klubbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LKFG",
+      "gesetzesnummer": "20000017",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40000114",
+      "hash": "sha256:86915ea0fa3a8ebbdf724d8df400053687f6c85aa8b2d1b464a1f5529a0c393c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeLKFG/Klubbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LKFG",
+      "gesetzesnummer": "20000017",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40000115",
+      "hash": "sha256:d5b1a33e91de13c70359ebf5490d2dff8614659f60483971cad2d13610fffa88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeLKFG/Klubbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LKFG",
+      "gesetzesnummer": "20000017",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40000116",
+      "hash": "sha256:448d25799cd41da12b9f893192a50cefdfbd5229f09de47d052b4a7a304a6ef5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeLKFG/Klubbeitrag.lean"
+      ]
+    }
+  ]
+}
