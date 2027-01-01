@@ -69,8 +69,8 @@ theorem oeZugang_vor_fassung_offen (stichtag : Datum) (a : Abs1Gruende) (b : Abs
 theorem oeZugang_suche_nur_abs1 (e : Wertung) (a : Abs1Gruende) (b : Abs2Gruende) :
     beschraenkt .suche e a b = a.beschraenkt := rfl
 
-/-- Bei Emissionen sperren die Gründe Z 2, 4, 6 und 7 nicht: Sind nur die Abs 2-Gründe Gericht, Geistiges Eigentum betroffen (alle `nein`)
-und die Abs 1-Gründe nicht, ist der Zugang nicht beschränkt, auch wenn Verfahren, Geschäftsgeheimnis, Personenbezug und Umwelt zutreffen. -/
+/-- Bei Emissionen sperren die Gründe Z 2, 4, 6 und 7 nicht: Sind Gerichtsverfahren und geistiges Eigentum `nein`, die übrigen Abs 2-Gründe beliebig,
+und die Abs 1-Gründe `nein`, ist der Zugang nicht beschränkt, auch wenn Verfahren, Geschäftsgeheimnis, Personenbezug und Umwelt zutreffen. -/
 theorem oeZugang_emission_sperrt_nicht (a : Abs1Gruende) (b : Abs2Gruende)
     (ha : a.sicherheit = nein ∧ a.landesverteidigung = nein ∧ a.internationaleBeziehungen = nein)
     (hg : b.gerichtsverfahren = nein) (hgeist : b.geistigesEigentum = nein) :
@@ -98,5 +98,9 @@ example : beschraenkt .suche nein ⟨nein, nein, nein⟩ ⟨nein, nein, nein, ne
 /-- Beispiel: Nutzung durch eine Behörde, wenn ein laufendes Gerichtsverfahren gefährdet würde, ist ausgeschlossen. -/
 example : nutzungAusgeschlossen ⟨ja, nein, nein, nein, nein⟩ = ja := by decide
 example : nutzungAusgeschlossen ⟨nein, nein, nein, nein, nein⟩ = nein := by decide
+
+/-! Grenze der Fassung: am Vortag `offen`, am ersten Tag das Ergebnis der Regel. -/
+example : beschraenktAm ⟨2010, 12, 17⟩ .suche nein ⟨ja, nein, nein⟩ ⟨nein, nein, nein, nein, nein, nein⟩ = offen := by decide +kernel
+example : beschraenktAm ⟨2010, 12, 18⟩ .suche nein ⟨ja, nein, nein⟩ ⟨nein, nein, nein, nein, nein, nein⟩ = ja := by decide +kernel
 
 end AustrianLawLean.OoeGeoDIG

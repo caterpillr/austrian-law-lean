@@ -25,9 +25,11 @@ Keine Entscheidung gefunden: RIS-Suche nach dem Titel „Landes-Geodateninfrastr
 
 ## Befunde
 
-* Vorarlberg nimmt bei Emissionen andere Gründe aus als Oberösterreich und Tirol. Oö und Tirol lassen bei Emissionen den Personenbezug
-  (Oö Z 6, Tirol lit f) und den Umweltschutz (Oö Z 7, Tirol lit g) nicht gelten; Vorarlberg lässt beide gelten. Dafür nimmt Vorarlberg
-  bei Emissionen die Verfahrensvertraulichkeit, das Geschäftsgeheimnis, das Geistige Eigentum und die freiwillig überlassene Information aus.
+* Vorarlberg nimmt bei Emissionen andere Gründe aus als Oberösterreich und Tirol. Das Verfahren und das Geschäftsgeheimnis fallen in allen
+  drei Ländern weg; Personenbezug und Umweltschutz lässt nur Vorarlberg weiter gelten, dafür fallen dort auch das geistige Eigentum und die
+  freiwillig überlassene Information weg (diesen Grund kennt nur Vorarlberg).
+* Bei der Nutzung durch Behörden (§ 11 Abs 2) verlangt Vorarlberg ‚nachteilige Auswirkungen‘ und beim Personenbezug ein ‚überwiegendes‘
+  Geheimhaltungsinteresse; Oberösterreich und Tirol verlangen eine Gefährdung und ein ‚schutzwürdiges‘.
 * Bei Emissionen bleibt in Vorarlberg der Personenbezug ein Grund: Ein überwiegendes Geheimhaltungsinteresse kann den Zugang beschränken.
 * Der Grund ‚Gerichtsverfahren‘ in § 9 Abs 2 lit b und § 11 Abs 2 lit a umfasst auch die disziplinarrechtlichen Untersuchungen; Oö und Tirol nennen nur die strafrechtlichen
   (für die Nutzung durch Behörden). Das Modell übernimmt den Wortlaut je Gesetz.
@@ -108,5 +110,9 @@ example : beschraenkt .suche nein ⟨nein, ja, nein⟩ ⟨nein, nein, nein, nein
 /-- Beispiel: Nutzung durch eine Behörde, wenn die Gerichtsverfahren oder disziplinarische Untersuchungen gefährdet würden: ausgeschlossen. -/
 example : nutzungAusgeschlossen ⟨ja, nein, nein, nein, nein⟩ = ja := by decide
 example : nutzungAusgeschlossen ⟨nein, nein, nein, nein, nein⟩ = nein := by decide
+
+/-! Grenze der Fassung: am Vortag `offen`, am ersten Tag das Ergebnis der Regel. -/
+example : beschraenktAm ⟨2018, 7, 17⟩ .suche nein ⟨ja, nein, nein⟩ ⟨nein, nein, nein, nein, nein, nein, nein⟩ = offen := by decide +kernel
+example : beschraenktAm ⟨2018, 7, 18⟩ .suche nein ⟨ja, nein, nein⟩ ⟨nein, nein, nein, nein, nein, nein, nein⟩ = ja := by decide +kernel
 
 end AustrianLawLean.VlbgGeoDIG

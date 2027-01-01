@@ -29,8 +29,8 @@ Keine Entscheidung gefunden (RIS-Suche, 31. Dezember 2026).
 
 ## Befunde
 
-* Die beiden Regeln gehen verschieden aus: Die Beispiele unten zeigen denselben Betrag, einmal zulässig (Gesamtsumme in Oberösterreich),
-  einmal nicht (Entgelt je Dokument in Vorarlberg). Lesart des Modells: Die Grenzkosten gelten je Dokument; das Gesetz sagt ‚dieses Entgelt‘.
+* Die Bezugsgröße ist verschieden: Oberösterreich und Tirol deckeln die Einnahmen insgesamt (Kosten zuzüglich Spanne), Vorarlberg beim
+  Download das einzelne Entgelt (Grenzkosten). Lesart des Modells: Die Grenzkosten gelten je Dokument; das Gesetz sagt ‚dieses Entgelt‘.
 * Die Grenzkosten sind nicht die vollen Kosten: Das Modell nimmt sie als Eingabe, das Gesetz nennt ihre Berechnung nicht.
 
 ## Nicht modelliert
@@ -92,5 +92,9 @@ example : entgeltErlaubt .darstellung ja nein 0 0 = ja := by decide
 /-- Beispiel: Nutzung durch eine Landesbehörde: 1 100 Euro bei notwendigem Ausmaß 1 000 Euro und Rendite 100 Euro zulässig. -/
 example : nutzungEingehalten 110000 100000 10000 = true := by decide
 example : nutzungEingehalten 110100 100000 10000 = false := by decide
+
+/-! Grenze der Fassung: am Vortag `offen`, am ersten Tag das Ergebnis der Regel. -/
+example : entgeltErlaubtAm ⟨2021, 9, 13⟩ .suche nein nein 0 0 = offen := by decide +kernel
+example : entgeltErlaubtAm ⟨2021, 9, 14⟩ .suche nein nein 0 0 = nein := by decide +kernel
 
 end AustrianLawLean.VlbgGeoDIG

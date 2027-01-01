@@ -35,6 +35,8 @@ Keine Entscheidung gefunden: RIS-Suche nach dem Titel „Tiroler Geodateninfrast
 
 ## Nicht modelliert
 
+* § 3 Abs 11 (für § 8 und § 10 Abs 2 zählen bei Angelegenheiten der Landesgesetzgebung eigene Stellen als öffentliche Geodatenstellen): Voraussetzung,
+  die das Modell nicht prüft.
 * § 8 Abs 3 (Dienste des elektronischen Geschäftsverkehrs nach § 9 Abs 4): dieselben Gründe wie Abs 2.
 * § 8 Abs 4 (enge Auslegung, Abwägung): Annahme des Moduls, dass jede Grund-Wertung `ja` das Ergebnis der Abwägung schon enthält.
 * § 10 Abs 1 (‚sofern … erforderlich‘) und Abs 3 (keine praktischen Hindernisse): Voraussetzungen der Nutzung.
@@ -89,5 +91,9 @@ example : beschraenkt .darstellung nein ⟨nein, nein, nein⟩ ⟨nein, nein, ne
 /-- Beispiel: Nutzung durch eine Behörde, wenn die Nutzung die öffentliche Sicherheit gefährden würde: ausgeschlossen. -/
 example : nutzungAusgeschlossen ⟨nein, ja, nein, nein, nein⟩ = ja := by decide
 example : nutzungAusgeschlossen ⟨nein, nein, nein, nein, nein⟩ = nein := by decide
+
+/-! Grenze der Fassung: am Vortag `offen`, am ersten Tag das Ergebnis der Regel. -/
+example : beschraenktAm ⟨2019, 12, 31⟩ .suche nein ⟨ja, nein, nein⟩ ⟨nein, nein, nein, nein, nein, nein⟩ = offen := by decide +kernel
+example : beschraenktAm ⟨2020, 1, 1⟩ .suche nein ⟨ja, nein, nein⟩ ⟨nein, nein, nein, nein, nein, nein⟩ = ja := by decide +kernel
 
 end AustrianLawLean.TirGeoDIG

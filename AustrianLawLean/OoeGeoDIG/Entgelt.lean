@@ -79,4 +79,8 @@ example : entgeltErlaubt .darstellung nein nein 0 0 0 = nein := by decide
 example : nutzungEntgeltEingehalten 110000 100000 10000 = true := by decide
 example : nutzungEntgeltEingehalten 110100 100000 10000 = false := by decide
 
+/-! Grenze der Fassung: am Vortag `offen`, am ersten Tag das Ergebnis der Regel. -/
+example : entgeltErlaubtAm ⟨2010, 12, 17⟩ .suche nein nein 0 0 0 = offen := by decide +kernel
+example : entgeltErlaubtAm ⟨2010, 12, 18⟩ .suche nein nein 0 0 0 = nein := by decide +kernel
+
 end AustrianLawLean.OoeGeoDIG

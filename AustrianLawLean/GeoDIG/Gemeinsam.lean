@@ -23,7 +23,8 @@ Hier steht, was die Gesetze gleich regeln. Die Unterschiede stehen in den Module
   Das Modell gibt nur die Dauer in Monaten (24 oder 84). Den Tag der Erlassung und das Fristende rechnet es nicht.
 * **Nutzung durch öffentliche Stellen** (Oö § 10 Abs 2, Tirol § 10 Abs 2, Vorarlberg § 11 Abs 2): ausgeschlossen, wenn laufende Gerichtsverfahren,
   die öffentliche Sicherheit, die Landesverteidigung oder die internationalen Beziehungen gefährdet würden, oder (Personenbezug) die Vertraulichkeit
-  personenbezogener Daten verletzt würde.
+  personenbezogener Daten verletzt würde (Oö und Tirol: ‚schutzwürdiges‘ Geheimhaltungsinteresse). Vorarlberg verlangt ‚nachteilige Auswirkungen‘
+  und beim Personenbezug ein ‚überwiegendes‘ Geheimhaltungsinteresse; die Eingabe `ja` meint jeweils die Schwelle des eigenen Gesetzes.
 * **Gründe der Beschränkung für die Abs 1** (Oö § 8 Abs 1, Tirol § 8 Abs 1, Vorarlberg § 9 Abs 1): öffentliche Sicherheit, Landesverteidigung,
   internationale Beziehungen. Bei Suchdiensten gilt nur dies.
 
@@ -41,7 +42,7 @@ Keine Entscheidung gefunden: RIS-Suche nach dem Titel jedes der drei Gesetze (Vw
 
 ## Befunde
 
-* Ein Entgelt über dem Deckel ist nach dem Wortlaut unzulässig („nicht übersteigen“); das Modell sagt dann „nein“.
+* Gesamteinnahmen über dem Deckel sind nach dem Wortlaut unzulässig („nicht übersteigen“); das Modell sagt dann „nein“.
 * Die Fristen des Zeitraums beginnen erst mit der Erlassung der Durchführungsbestimmungen; sie betreffen die Interoperabilität (Anpassung), nicht die Nutzung durch andere Behörden (dafür § 10 ohne Frist); das Modell kennt diesen Tag nicht und setzt kein Datum.
 
 ## Nicht modelliert
@@ -49,7 +50,8 @@ Keine Entscheidung gefunden: RIS-Suche nach dem Titel jedes der drei Gesetze (Vw
 * Die Fristen der Metadaten (Oö § 4 Abs 4, Tirol § 4 Abs 2: 3. Dezember 2010 und 2013) sind abgelaufen; sie bleiben außer Betracht.
 * Der Bericht der Landesregierung (Vorarlberg § 15 Abs 1: Veröffentlichung spätestens am 31. März jedes zweiten Jahres; Oö § 14 und Tirol § 13 verlangen nur die Übermittlung an den Bundesminister) hat keinen Anfang im Gesetz; er ist keine Pflicht gegenüber Bürgern.
 * Die Nutzung durch ausländische Stellen (Oö § 11, Tirol § 11, Vorarlberg § 12) ist nicht modelliert, auch nicht die Entgeltfreiheit für EU-Berichtspflichten (Oö § 11 Abs 2).
-* Geltungsbereich (Oö und Tirol § 2, Vorarlberg § 2 und § 3): die Zustimmung Dritter bei geistigem Eigentum (Oö § 2 Abs 3, Tirol § 2 Abs 3, Vorarlberg § 3 Abs 2) und die Abgrenzung der Geodatensätze sind Eingaben, nicht im Modell.
+* Geltungsbereich (Oö und Tirol § 2, Vorarlberg § 2 und § 3): Der Geltungsbereich wird vorausgesetzt, auch die Zustimmung Dritter bei geistigem Eigentum (Oö § 2 Abs 3, Tirol § 2 Abs 3, Vorarlberg § 3 Abs 2) und die Einschränkung für andere Stellen bei rechtlich vorgeschriebener Sammlung (Oö und Tirol § 2 Abs 4, Vorarlberg § 3 Abs 3).
+* Der Anspruch auf Festlegung eines Entgelts durch Bescheid (Oö § 15, Vorarlberg § 13): Verfahren, nicht modelliert.
 * Die elektronische Abwicklung kostenpflichtiger Dienste (Oö und Tirol § 9 Abs 4, Vorarlberg § 10 Abs 4) und die Lizenzen: Voraussetzung, nicht modelliert.
 * Selbstfinanzierung und andere Vorschriften bei der Nutzungsentgelt-Grenze (Oö § 10 Abs 4): nicht modelliert; `ooeTirolNutzungEingehalten` prüft nur den Deckel.
 -/
@@ -146,8 +148,8 @@ def interoperabilitaetMonate : Wertung → Option Nat
   | nein => some 84
   | offen => none
 
-/-- Die Regel „sofern nicht sonstige Rechtsvorschriften die Unentgeltlichkeit oder geringere Entgelte vorsehen“ (Oö, Tirol § 9 Abs 2 und 3,
-Vorarlberg § 10 Abs 2 letzter Satz und Abs 3). `ja`: eine andere Vorschrift regelt Höhe oder Ausschluss, das Modell sagt dann nur `offen`;
+/-- Die Regel „sofern nicht sonstige Rechtsvorschriften die Unentgeltlichkeit oder geringere Entgelte vorsehen“ (Oö, Tirol § 9 Abs 2 und 3);
+Vorarlberg § 10 Abs 2 und 3 sagt dasselbe mit anderen Worten. `ja`: eine andere Vorschrift regelt Höhe oder Ausschluss, das Modell sagt dann nur `offen`;
 `nein`: keine andere Vorschrift, das Entgelt ist nicht ausgeschlossen. Lesart: Eine Vorschrift, die nur ‚geringere‘ Entgelte vorsieht, schließt ein Entgelt nicht aus; das Modell trennt beides nicht und gibt `offen`, weil die Höhe fehlt. -/
 def sonstRegelung : Wertung → Wertung
   | ja => offen

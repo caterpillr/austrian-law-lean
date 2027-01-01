@@ -21,8 +21,8 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.GeoDIG
 
 /-- **Frage:** Darf das Land Oberösterreich für das Herunterladen von Geodaten Geld verlangen, auch wenn es mehr einnimmt als die Kosten?
-    **Antwort:** Ja, bis zu den Kosten zuzüglich einer angemessenen Gewinnspanne. Was darüber hinausgeht, ist nicht zulässig
-    (§ 9 Abs 3 Oö. Geodateninfrastrukturgesetz). Das Beispiel: 1 100 Euro bei 1 000 Euro Kosten und 100 Euro Spanne ja, 1 101 Euro nein. -/
+    **Antwort:** Ja, soweit keine andere Vorschrift die Unentgeltlichkeit oder geringere Entgelte vorsieht: Die Einnahmen insgesamt
+    dürfen die Kosten zuzüglich einer angemessenen Gewinnspanne nicht übersteigen (§ 9 Abs 3 Oö. Geodateninfrastrukturgesetz). Das Beispiel: 1 100 Euro bei 1 000 Euro Kosten und 100 Euro Spanne ja, 1 101 Euro nein. -/
 theorem frage_ooe_download_deckel :
     AustrianLawLean.OoeGeoDIG.entgeltErlaubt .download nein nein 110000 100000 10000 = ja ∧
     AustrianLawLean.OoeGeoDIG.entgeltErlaubt .download nein nein 110100 100000 10000 = nein := by
@@ -34,7 +34,7 @@ theorem frage_ooe_suche_unentgeltlich :
     AustrianLawLean.OoeGeoDIG.entgeltErlaubt .suche offen offen 0 0 0 = nein := by
   decide
 
-/-- **Frage:** Darf das Land Oberösterreich Daten über Emissionen in die Umwelt nur deshalb nicht herausgeben, weil darin personenbezogene Daten stehen?
+/-- **Frage:** Darf das Land Oberösterreich den öffentlichen Zugang zu Emissionsdaten über die Netzdienste nur deshalb beschränken, weil darin personenbezogene Daten stehen?
     **Antwort:** Nein. Bei Emissionen dürfen die Gründe der Vertraulichkeit personenbezogener Daten und des Umweltschutzes nicht für eine Beschränkung
     herangezogen werden (§ 8 Abs 5 Oö. Geodateninfrastrukturgesetz). -/
 theorem frage_ooe_emission_personenbezug :
@@ -62,9 +62,9 @@ theorem frage_vlbg_download_grenzkosten :
     AustrianLawLean.VlbgGeoDIG.entgeltErlaubt .download nein nein 1100 1000 = nein := by
   decide
 
-/-- **Frage:** Darf das Land Vorarlberg Daten über Emissionen wegen eines überwiegenden Geheimhaltungsinteresses für Personen zurückhalten?
-    **Antwort:** Ja. Der Personenbezug bleibt bei Emissionen ein Grund, wenn ein überwiegendes Geheimhaltungsinteresse besteht
-    (§ 9 Abs 2 lit e und Abs 4 Landes-Geodateninfrastrukturgesetz Vorarlberg). -/
+/-- **Frage:** Darf das Land Vorarlberg den öffentlichen Zugang zu Emissionsdaten (außer in Suchdiensten) wegen eines überwiegenden Geheimhaltungsinteresses von Personen beschränken?
+    **Antwort:** Ja, wenn die Abwägung im Einzelfall das ergibt. Der Personenbezug bleibt bei Emissionen ein Grund, wenn ein überwiegendes
+    Geheimhaltungsinteresse besteht (§ 9 Abs 2 lit e, Abs 3 und 4 Landes-Geodateninfrastrukturgesetz Vorarlberg). -/
 theorem frage_vlbg_emission_personenbezug :
     AustrianLawLean.VlbgGeoDIG.beschraenkt .darstellung ja ⟨nein, nein, nein⟩ ⟨nein, nein, nein, nein, ja, nein, nein⟩ = ja := by
   decide
