@@ -18,8 +18,8 @@ Nicht tragend: Das Modell rechnet nur den Wortlaut. RIS (Justiz), Rechtssätze z
 
 ## Spannungen
 
-* **Art:** Lücke. **Wortlaut:** § 212 Abs 4 zählt Z 1 und Z 2 ohne Bindewort auf. **Modell:** beide erfüllt ja, keine nein, genau eine offen.
-* **Art:** Widerspruch. **Wortlaut:** § 210 Abs 3 Satz 5 verlangt eine in Erster Hilfe ausgebildete Person „In jeder exponiert gelegenen und besonders gefährdeten Arbeitsstätte oder auswärtigen Arbeitsstelle“; § 202 Abs 2 nimmt auswärtige Arbeitsstellen von § 210 Abs 2 bis 5 aus. **Modell:** in der Arbeitsstätte ja, auswärts offen.
+* **Art:** Wortlaut. **Wortlaut:** § 212 Abs 4 zählt Z 1 und Z 2 ohne Bindewort auf. **Modell:** beide erfüllt ja, keine nein, genau eine offen.
+* **Art:** Wortlaut. **Wortlaut:** § 210 Abs 3 Satz 5 verlangt eine in Erster Hilfe ausgebildete Person „In jeder exponiert gelegenen und besonders gefährdeten Arbeitsstätte oder auswärtigen Arbeitsstelle“; § 202 Abs 2 nimmt auswärtige Arbeitsstellen von § 210 Abs 2 bis 5 aus. **Modell:** in der Arbeitsstätte ja, auswärts offen.
 
 ## Vergleich mit anderen Gesetzen
 

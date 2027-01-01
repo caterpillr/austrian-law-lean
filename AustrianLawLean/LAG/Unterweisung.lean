@@ -19,7 +19,7 @@ Nicht tragend: Das Modell rechnet nur den Wortlaut. RIS (Justiz), Rechtssätze z
 
 ## Spannungen
 
-* **Art:** Lücke. **Wortlaut:** § 199 Abs 1 Z 2 spricht von „mehr als drei Kalendertagen“, ohne den Unfalltag zu erwähnen. **Modell:** genau drei Tage offen, wie `ASchG.Arbeitnehmerpflichten.aufzeichnen`.
+* **Art:** Wortlaut. **Wortlaut:** § 199 Abs 1 Z 2 spricht von „mehr als drei Kalendertagen“, ohne den Unfalltag zu erwähnen. **Modell:** genau drei Tage offen, wie `ASchG.Arbeitnehmerpflichten.aufzeichnen`.
 
 ## Vergleich mit anderen Gesetzen
 

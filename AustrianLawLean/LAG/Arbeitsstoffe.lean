@@ -19,7 +19,7 @@ Nicht tragend: Das Modell rechnet nur den Wortlaut. RIS (Justiz), Rechtssätze z
 
 ## Spannungen
 
-* **Art:** Redaktionsfehler. **Wortlaut:** § 230 Abs 1: „krebserzeugende (Gefahrenklasse 3.5 – Keimzellmutagenität)“; § 47 Abs 1 ASchG: „krebserzeugende (Gefahrenklasse 3.6 – Karzinogenität), erbgutverändernde (Gefahrenklasse 3.5 – Keimzellmutagenität)“. Vermutlich sind die Worte dazwischen ausgefallen; schon das Bundesgesetzblatt (BGBl. I Nr. 78/2021) hat die Lücke (`site/fehler/lag-230-abs-1-erbgutveraendernde.md`). **Modell:** krebserzeugend ja, erbgutverändernd offen.
+* **Art:** Wortlaut. **Wortlaut:** § 230 Abs 1: „krebserzeugende (Gefahrenklasse 3.5 – Keimzellmutagenität)“; § 47 Abs 1 ASchG: „krebserzeugende (Gefahrenklasse 3.6 – Karzinogenität), erbgutverändernde (Gefahrenklasse 3.5 – Keimzellmutagenität)“. Vermutlich sind die Worte dazwischen ausgefallen; schon das Bundesgesetzblatt (BGBl. I Nr. 78/2021) hat die Lücke (`site/fehler/lag-230-abs-1-erbgutveraendernde.md`). **Modell:** krebserzeugend ja, erbgutverändernd offen.
 
 ## Vergleich mit anderen Gesetzen
 

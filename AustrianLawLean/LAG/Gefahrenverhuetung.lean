@@ -20,7 +20,7 @@ Nicht tragend: Das Modell rechnet nur den Wortlaut. RIS (Justiz), Rechtssätze z
 
 ## Spannungen
 
-* **Art:** Lücke. **Wortlaut:** § 192 Abs 4 lässt „Die Pflichten nach Abs. 1 bis 3“ entfallen; Abs 3 Satz 1 ist ein Verbot („darf nur erfolgen, wenn“). **Modell:** Fehlt bei kurzer gleichartiger Überlassung die vorgeschriebene Untersuchung, offen; bei Nichteignung bleibt das Verbot.
+* **Art:** Wortlaut. **Wortlaut:** § 192 Abs 4 lässt „Die Pflichten nach Abs. 1 bis 3“ entfallen; Abs 3 Satz 1 ist ein Verbot („darf nur erfolgen, wenn“). **Modell:** Fehlt bei kurzer gleichartiger Überlassung die vorgeschriebene Untersuchung, offen; bei Nichteignung bleibt das Verbot.
 
 ## Vergleich mit anderen Gesetzen
 
