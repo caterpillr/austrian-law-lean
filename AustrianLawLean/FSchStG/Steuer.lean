@@ -1,12 +1,13 @@
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
-# Feuerschutzsteuer: Gegenstand, Bemessung, Satz von 8 vH, Pauschalanteile, Erstattung und Säumnisfolgen (§§ 1 bis 7 FSchStG 1952, Fassungen bis 2026 und ab 2027)
+# Feuerschutzsteuer: Gegenstand, Bemessung, Satz von 8 vH, Pauschalanteile, Erstattung und Säumnisfolgen (§§ 1 bis 7 FSchStG 1952, Fassungen bis 2026, 2027 und ab 2028)
 
-Fassung: RIS, geltende Fassung am 7. Dezember 2026 und die ab 1. Jänner 2027 kundgemachte Fassung (BGBl. I Nr. 97/2025). Feuerschutzsteuergesetz 1952
-(Gesetzesnummer 10003831): § 1 (`NOR12056033`), § 2 (`NOR12056034`), § 3 (`NOR12056035`, bis 31. Dezember 2026; `NOR40273402`, ab 1. Jänner 2027),
-§ 4 (`NOR12056036`), § 5 (`NOR40018868`, bis 2026; `NOR40273403`, ab 2027), § 6 (`NOR40217563`, bis 2026; `NOR40273404`, ab 2027), § 7 (`NOR12057818`, bis 2026;
-`NOR40273405`, ab 2027), § 9 (`NOR40273406`, bis 2026; `NOR40273418`, ab 2027). §§ 1, 2 und 4 sind in beiden Fassungen dieselben Dokumente.
+Fassung: RIS, geltende Fassung seit 1. Jänner 2027. Feuerschutzsteuergesetz 1952 (Gesetzesnummer 10003831): § 1 (`NOR12056033`),
+§ 2 (`NOR12056034`), § 3 (`NOR40273402`; bis 2026 `NOR12056035`), § 4 (`NOR12056036`), § 9 (`NOR40282574`, BGBl. I Nr. 129/2026).
+Die §§ 5 (`NOR40018868`), 6 (`NOR40217563`) und 7 (`NOR12057818`) gelten in ihrer bisherigen Fassung noch 2027; die
+Fassungen des BGBl. I Nr. 97/2025 (§ 5 `NOR40273403`, § 6 `NOR40273404`, § 7 `NOR40273405`) gelten erst ab 1. Jänner 2028.
+§§ 1, 2 und 4 sind in allen Fassungen dieselben Dokumente.
 
 Zitate:
 * **§ 1 Abs 1 FSchStG:** „Der Steuer unterliegt die Entgegennahme von Versicherungsentgelten aus Feuerversicherungen, wenn die versicherten Gegenstände bei der
@@ -27,23 +28,24 @@ Zitate:
   46,3 v. H., 2. Versicherung von Elektro-Anlagen und -Geräten von 5 v. H., 3. Haushaltsversicherung von 25 v. H., 4. Kraftfahrzeug-Kaskoversicherung von 0,25 v. H., 5. Kühlgutversicherung
   von 5 v. H., 6. Transport-Lagerversicherung, wenn die einzelne Lagerung länger als zwei Monate währt, von 40 v. H. des Gesamtbetrages berechnet werden.“
 * **§ 4 FSchStG:** „Die Steuer beträgt 8 vH des Gesamtbetrages des Versicherungsentgeltes.“
-* **§ 5 Abs 1 FSchStG:** „Steuerschuldner ist der Versicherer.“ **§ 5 Abs 3 (bis 2026) und Abs 4 (ab 2027):** „Der Steuerschuldner ist berechtigt, die Steuer bis zur Höhe von
+* **§ 5 Abs 1 FSchStG:** „Steuerschuldner ist der Versicherer.“ **§ 5 Abs 3 (bis 2027) und Abs 4 (ab 2028):** „Der Steuerschuldner ist berechtigt, die Steuer bis zur Höhe von
   4 vH des Versicherungsentgeltes neben dem Versicherungsentgelt vom Versicherungsnehmer gesondert anzufordern.“
-* **§ 6 Abs 1 FSchStG (bis 2026):** „Der Versicherer (§ 5 Abs. 1) oder der Bevollmächtigte (§ 5 Abs. 2) hat spätestens am 15. Tag (Fälligkeitstag) des auf einen Kalendermonat
+* **§ 6 Abs 1 FSchStG (bis 2027):** „Der Versicherer (§ 5 Abs. 1) oder der Bevollmächtigte (§ 5 Abs. 2) hat spätestens am 15. Tag (Fälligkeitstag) des auf einen Kalendermonat
   (Anmeldungszeitraum) zweitfolgenden Kalendermonates die Steuer für den Anmeldungszeitraum nach den Prämieneinnahmen selbst zu berechnen. […] Weicht die zeitgerecht entrichtete Abgabe
   von der auf die tatsächlichen Einnahmen entfallenden Abgabe um nicht mehr als ein Prozent ab, so bleibt diese Differenz für die Verpflichtung zur Entrichtung eines Säumniszuschlages
   außer Betracht.“
-* **§ 6 Abs 1 und 2 FSchStG (ab 2027):** „Der Steuerschuldner hat spätestens am 15. Tag (Fälligkeitstag) des auf einen Kalendermonat (Anmeldungszeitraum) zweitfolgenden Kalendermonates
+* **§ 6 Abs 1 und 2 FSchStG (ab 2028):** „Der Steuerschuldner hat spätestens am 15. Tag (Fälligkeitstag) des auf einen Kalendermonat (Anmeldungszeitraum) zweitfolgenden Kalendermonates
   die Steuer für den Anmeldungszeitraum nach den Prämieneinnahmen selbst zu berechnen und abzuführen“; „Weicht die ursprünglich angemeldete und entrichtete Steuer von der berichtigten
   Steuer für einen Anmeldungszeitraum um nicht mehr als fünf Prozent ab, so zieht die Berichtigung keine Säumnisfolgen im Sinne des § 217 Bundesabgabenordnungen (BAO), BGBl. Nr. 194/1961,
   in der jeweils geltenden Fassung, nach sich.“
-* **§ 7 FSchStG (bis 2026):** „Wird das Versicherungsentgelt ganz oder zum Teil zurückgewährt, weil die Versicherung vorzeitig aufhört oder das Versicherungsentgelt herabgesetzt worden ist,
-  so wird die Steuer auf Antrag insoweit erstattet, als sie bei Berücksichtigung dieser Umstände nicht zu erheben gewesen wäre.“ **(ab 2027):** „Wird das Versicherungsentgelt ganz oder zum Teil
+* **§ 7 FSchStG (bis 2027):** „Wird das Versicherungsentgelt ganz oder zum Teil zurückgewährt, weil die Versicherung vorzeitig aufhört oder das Versicherungsentgelt herabgesetzt worden ist,
+  so wird die Steuer auf Antrag insoweit erstattet, als sie bei Berücksichtigung dieser Umstände nicht zu erheben gewesen wäre.“ **(ab 2028):** „Wird das Versicherungsentgelt ganz oder zum Teil
   zurückgezahlt, weil die Versicherung vorzeitig aufhört oder das Versicherungsentgelt oder die Versicherungssumme herabgesetzt worden ist, so wird die Steuer auf Antrag insoweit erstattet,
   als sie bei Berücksichtigung dieser Umstände nicht zu erheben gewesen wäre.“
-* **§ 9 Abs 11 FSchStG (ab 2027):** „§ 3 Abs. 4, § 5 Abs. 2 bis 5, § 6, § 7 und § 9 Abs. 11 zweiter Satz, jeweils in der Fassung des Bundesgesetzes BGBl. I Nr. 97/2025, treten mit 1. Jänner 2027 in Kraft.
-  Der Bundesminister für Finanzen wird ermächtigt, durch Verordnung das Inkrafttreten dieser Bestimmungen bis zum 1. Jänner 2028 zu verschieben, wenn die notwendigen technischen Voraussetzungen für die
-  Vollziehung dieser Bestimmungen noch nicht gegeben sind.“
+* **§ 9 Abs 11 FSchStG:** „§ 3 Abs. 4, in der Fassung des Bundesgesetzes BGBl. I Nr. 97/2025, tritt mit 1. Jänner 2027 in Kraft.
+  § 5 Abs. 2 bis 5, § 6 und § 7, jeweils in der Fassung des Bundesgesetzes BGBl. I Nr. 97/2025, treten mit 1. Jänner 2028 in Kraft.
+  Der Bundesminister für Finanzen wird ermächtigt, durch Verordnung das Inkrafttreten dieser Bestimmungen bis zum 1. Jänner 2029 zu verschieben,
+  wenn die notwendigen technischen Voraussetzungen für die Vollziehung dieser Bestimmungen noch nicht gegeben sind.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -64,25 +66,26 @@ Abfragen `ris.py judikatur "FSchStG" --gericht Vwgh --text` (2 Treffer, beide ge
 
 * **Lesart 1 (Rundung):** Das Gesetz sagt nichts über die Rundung der Feuerschutzsteuer. Das Modell rundet die Steuer auf volle Cent kaufmännisch (nach dem Muster des § 204 BAO für festgesetzte Abgaben; für
   die Selbstberechnung gilt es nach dem Wortlaut des § 204 Abs 2 BAO sinngemäß).
-* **Lesart 2 (Bezugsgröße der Abweichung):** Die Grenzen von einem Prozent (bis 2026) und fünf Prozent (ab 2027) beziehen sich nach dem Modell auf die richtige Steuer (die auf die tatsächlichen Einnahmen
-  entfallende beziehungsweise die berichtigte). Im Wortlaut der Fassung ab 2027 steht keine Bezugsgröße.
+* **Lesart 2 (Bezugsgröße der Abweichung):** Die Grenzen von einem Prozent (bis 2027) und fünf Prozent (ab 2028) beziehen sich nach dem Modell auf die richtige Steuer (die auf die tatsächlichen Einnahmen
+  entfallende beziehungsweise die berichtigte). Im Wortlaut der Fassung ab 2028 steht keine Bezugsgröße.
 * **Lesart 3 (Rückzahlung und Nachlass):** Der Rechtssatz zu 97/17/0311 lässt einen nachträglichen Nachlass die Steuerschuld nicht ändern. Das Modell lässt für ihn keine Erstattung zu und erstattet nach § 7 nur
-  bei vorzeitiger Beendigung und bei Herabsetzung (des Entgelts; ab 2027 auch der Versicherungssumme). Wo die Linie zwischen Herabsetzung und Nachlass verläuft, sagt der Rechtssatz nicht.
+  bei vorzeitiger Beendigung und bei Herabsetzung (des Entgelts; ab 2028 auch der Versicherungssumme). Wo die Linie zwischen Herabsetzung und Nachlass verläuft, sagt der Rechtssatz nicht.
 
 ## Befunde
 
-* **Der Satz ist in beiden Fassungen 8 vH, die Fassung ab 2027 ändert Pauschalen, Weiterverrechnung und Säumnisfolgen (`satz_beide_fassungen`, `pauschal_nur_ab2027`, `saeumnis_ab2027_grosszuegiger`):**
-  Neu ab 1. Jänner 2027 sind die Pauschalanteile bei nicht ermittelbarem Feuerversicherungsanteil (§ 3 Abs 4), die Toleranz von fünf statt einem Prozent und die Erstattung auch bei Herabsetzung der Versicherungssumme.
+* **Der Satz ist in allen Fassungen 8 vH, ab 2027 kommen die Pauschalen, erst ab 2028 die neue Erstattung und Toleranz (`satz_alle_fassungen`, `pauschal_nur_ab2027`, `saeumnis_ab2028_grosszuegiger`):**
+  Seit 1. Jänner 2027 gelten die Pauschalanteile bei nicht ermittelbarem Feuerversicherungsanteil (§ 3 Abs 4). Die Toleranz von fünf statt einem Prozent und die Erstattung auch bei
+  Herabsetzung der Versicherungssumme gelten erst ab 1. Jänner 2028 (§ 9 Abs 11 in der Fassung BGBl. I Nr. 129/2026, `verschoben_auf_2028`).
 * **Ohne Anteil kein Betrag vor 2027 (`pauschal_nur_ab2027`):** Wer vor 2027 einen Gesamtbetrag nicht aufteilen kann, findet im Gesetz keine Pauschale; das Modell gibt `anteilNichtErmittelbar` aus.
   Bei der Transport-Lagerversicherung gilt die Pauschale von 40 vH nur, wenn die einzelne Lagerung länger als zwei Monate währt (`transport_kurz_keine_pauschale`).
 * **Die Pauschale ist eine Kann-Regel (`pauschal_ist_wahlrecht`):** Wer keine Pauschale wählt und den Anteil nicht ermittelt, hat nach dem Modell ebenfalls `anteilNichtErmittelbar`.
-* **Das Inkrafttreten der Fassung ab 2027 ist per Verordnung bis 1. Jänner 2028 verschiebbar (§ 9 Abs 11 zweiter Satz in der Fassung ab 2027):** Eine solche Verordnung wurde im RIS nicht gefunden (Abfrage der Gesetze mit
-  Titel „Feuerschutz“ und „Feuerschutzsteuer“ ohne Treffer). Das Modell nimmt das Inkrafttreten am 1. Jänner 2027 an.
+* **Die §§ 5 bis 7 neu sind per Verordnung bis 1. Jänner 2029 verschiebbar (§ 9 Abs 11 Satz 3):** Die Verordnungen dürfen frühestens mit 1. Jänner 2028 zur Anwendung kommen. Eine
+  solche Verordnung ist im Modell nicht berücksichtigt; es nimmt das Inkrafttreten am 1. Jänner 2028 an.
 * **Die Weiterverrechnung an den Versicherungsnehmer ist höchstens die Hälfte der Steuer (`weiterverrechnung_hoechstens_haelfte`):** 4 vH des Versicherungsentgelts gegenüber 8 vH Steuer.
 
 ## Nicht modelliert
 
-* Steuerschuldner und Haftung des Bevollmächtigten oder Fiskalvertreters (§ 5 Abs 2 und 3 in der Fassung ab 2027), Anzeige der Geschäftseröffnung, elektronische Anmeldung und Jahressteuererklärung (§ 6 Abs 3 bis 6),
+* Steuerschuldner und Haftung des Bevollmächtigten oder Fiskalvertreters (§ 5 Abs 2 und 3 in der Fassung ab 2028), Anzeige der Geschäftseröffnung, elektronische Anmeldung und Jahressteuererklärung (§ 6 Abs 3 bis 6),
   Aufzeichnungen und Verzeichnisse, Zuständigkeit des Finanzamts Österreich.
 * Die Steuerpflicht nach § 1 Abs 4 FSchStG in Verbindung mit § 1 Abs 2 VersStG 1953 für ausländische Versicherer; die Umrechnung von Fremdwährung (§ 3 Abs 3); die Frage, was eine Feuerversicherung ist (§ 1 Abs 1 und 2).
 * Der Umfang der Anteile bei Versicherungen, die nicht in Abs 4 genannt sind: Das Modell lässt dafür keinen Betrag zu.
@@ -90,7 +93,7 @@ Abfragen `ris.py judikatur "FSchStG" --gericht Vwgh --text` (2 Treffer, beide ge
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 bis 7 FSchStG 1952 (8 vH vom Versicherungsentgelt, Pauschalanteile ab 2027, Weiterverrechnung bis 4 vH, Erstattung, Toleranz 1 und 5 Prozent; Fassungen bis 2026 und ab 2027), VwGH 97/17/0311 | `steuer_beispiele`, `pauschal_beispiele`, `satz_beide_fassungen`, `pauschal_nur_ab2027`, `erstattung_beispiele`, `steuer_nach_erstattung`, `saeumnis_ab2027_grosszuegiger`, `weiterverrechnung_hoechstens_haelfte`
+-- Modultabelle: §§ 1 bis 7 FSchStG 1952 (8 vH vom Versicherungsentgelt, Pauschalanteile ab 2027, Weiterverrechnung bis 4 vH, Erstattung, Toleranz 1 und 5 Prozent; Fassungen bis 2026, 2027 und ab 2028), VwGH 97/17/0311 | `steuer_beispiele`, `pauschal_beispiele`, `satz_alle_fassungen`, `pauschal_nur_ab2027`, `erstattung_beispiele`, `steuer_nach_erstattung`, `saeumnis_ab2028_grosszuegiger`, `weiterverrechnung_hoechstens_haelfte`
 
 namespace AustrianLawLean.FSchStG.Steuer
 
@@ -99,17 +102,21 @@ open AustrianLawLean.Grundlagen
 /-- Kaufmännische Rundung von `z / n`. -/
 def rundeKaufm (z n : Nat) : Nat := (2 * z + n) / (2 * n)
 
-/-- Die Fassungen des Gesetzes: bis 31. 12. 2026 und ab 1. 1. 2027 (BGBl. I Nr. 97/2025). -/
+/-- Die Fassungen des Gesetzes: bis 31. 12. 2026; 2027 (§ 3 Abs 4 neu, §§ 5 bis 7 noch alt); ab 1. 1. 2028 (auch §§ 5 bis 7 in der Fassung
+    BGBl. I Nr. 97/2025; § 9 Abs 11). -/
 inductive Fassung where
   /-- Bis 31. Dezember 2026. -/
   | bis2026
-  /-- Ab 1. Jänner 2027. -/
+  /-- Kalenderjahr 2027: Pauschalen ja, Erstattung und Toleranz noch wie bis 2026. -/
   | ab2027
+  /-- Ab 1. Jänner 2028 (ohne die Verschiebung durch Verordnung). -/
+  | ab2028
   deriving DecidableEq, Repr
 
 /-- Die Fassung nach dem Tag der Entgegennahme des Versicherungsentgelts (die Abgabepflicht entsteht mit der Entgegennahme, VwGH 97/17/0311). -/
 def fassung (entgegennahme : Datum) : Fassung :=
-  if Datum.le ⟨2027, 1, 1⟩ entgegennahme then .ab2027 else .bis2026
+  if Datum.le ⟨2028, 1, 1⟩ entgegennahme then .ab2028
+  else if Datum.le ⟨2027, 1, 1⟩ entgegennahme then .ab2027 else .bis2026
 
 /-- Die Versicherungen mit Pauschalanteil nach § 3 Abs 4 FSchStG (ab 2027). -/
 inductive Pauschalart where
@@ -178,7 +185,7 @@ def steuer (f : Fassung) (inland verein : Bool) (e : Entgelt) : Ergebnis :=
     | .gemischt fe _ => .steuer (steuerVon fe)
     | .nichtAufteilbar g p =>
       match f, p with
-      | .ab2027, some art =>
+      | .ab2027, some art | .ab2028, some art =>
         match art.zehntausendstel with
         | some z => .steuer (rundeKaufm (8 * (g * z)) 1000000)
         | none => .anteilNichtErmittelbar
@@ -223,7 +230,7 @@ inductive Rueckgrund where
   | vorzeitigeBeendigung
   /-- Das Versicherungsentgelt wurde herabgesetzt. -/
   | herabsetzungEntgelt
-  /-- Die Versicherungssumme wurde herabgesetzt (nur in der Fassung ab 2027 genannt). -/
+  /-- Die Versicherungssumme wurde herabgesetzt (nur in der Fassung ab 2028 genannt). -/
   | herabsetzungSumme
   /-- Ein nachträglicher Nachlass nach entstandener Steuerschuld, etwa ein Revisionsnachlass (VwGH 97/17/0311; Lesart 3). -/
   | nachlassNachEntstehung
@@ -233,19 +240,19 @@ inductive Rueckgrund where
 def erstattungsfaehig (f : Fassung) : Rueckgrund → Bool
   | .vorzeitigeBeendigung => true
   | .herabsetzungEntgelt => true
-  | .herabsetzungSumme => decide (f = .ab2027)
+  | .herabsetzungSumme => decide (f = .ab2028)
   | .nachlassNachEntstehung => false
 
 /-- Die Erstattung nach § 7 in Cent bei einem Entgelt von `entgelt` Cent, von dem `rueck` Cent zurückgezahlt wurden: die Steuer, die „nicht zu erheben gewesen wäre“, als Unterschied der beiden Steuern (nicht als Steuer auf den Unterschied). -/
 def erstattung (f : Fassung) (g : Rueckgrund) (entgelt rueck : Nat) : Nat :=
   if erstattungsfaehig f g then steuerVon entgelt - steuerVon (entgelt - rueck) else 0
 
-/-- Bleibt die Abweichung zwischen entrichteter und richtiger Steuer in der Toleranz (ein Prozent bis 2026, fünf Prozent ab 2027, bezogen auf die richtige Steuer; Lesart 2), so zieht das keine Säumnisfolgen nach sich. -/
+/-- Bleibt die Abweichung zwischen entrichteter und richtiger Steuer in der Toleranz (ein Prozent bis 2027, fünf Prozent ab 2028, bezogen auf die richtige Steuer; Lesart 2), so zieht das keine Säumnisfolgen nach sich. -/
 def saeumnisfolgenAusgeschlossen (f : Fassung) (entrichtet richtig : Nat) : Bool :=
   let diff := if entrichtet ≤ richtig then richtig - entrichtet else entrichtet - richtig
   match f with
-  | .bis2026 => decide (diff * 100 ≤ 1 * richtig)
-  | .ab2027 => decide (diff * 100 ≤ 5 * richtig)
+  | .bis2026 | .ab2027 => decide (diff * 100 ≤ 1 * richtig)
+  | .ab2028 => decide (diff * 100 ≤ 5 * richtig)
 
 /-! ## Beispiele (jeder Ausgang kommt vor) -/
 
@@ -278,41 +285,43 @@ theorem zahlung_beispiel :
     (Zahlung.mk 100000 2000 1000 8000).versicherungsentgelt = 102000 := by
   decide
 
-/-- Beispiel (Fassung und Fälligkeit): Eine Entgegennahme am 31. 12. 2026 unterliegt der Fassung bis 2026, am 1. 1. 2027 der Fassung ab 2027; Entgegennahmen im November und Dezember 2026 sind am 15. 1. beziehungsweise 15. 2. 2027
-fällig, eine im Oktober am 15. 12. 2026. -/
+/-- Beispiel (Fassung und Fälligkeit): Die Entgegennahme am 31. 12. 2026 unterliegt der Fassung bis 2026, am 1. 1. 2027 und 31. 12. 2027 der Fassung 2027, am 1. 1. 2028 der
+Fassung ab 2028; Entgegennahmen im November und Dezember 2026 sind am 15. 1. beziehungsweise 15. 2. 2027 fällig, eine im Oktober am 15. 12. 2026. -/
 theorem fassung_faelligkeit_beispiele :
-    fassung ⟨2026, 12, 31⟩ = .bis2026 ∧ fassung ⟨2027, 1, 1⟩ = .ab2027 ∧
+    fassung ⟨2026, 12, 31⟩ = .bis2026 ∧ fassung ⟨2027, 1, 1⟩ = .ab2027 ∧ fassung ⟨2027, 12, 31⟩ = .ab2027 ∧ fassung ⟨2028, 1, 1⟩ = .ab2028 ∧
     faelligkeit ⟨2026, 11, 5⟩ = ⟨2027, 1, 15⟩ ∧ faelligkeit ⟨2026, 12, 31⟩ = ⟨2027, 2, 15⟩ ∧
     faelligkeit ⟨2026, 10, 1⟩ = ⟨2026, 12, 15⟩ := by
   decide
 
-/-- Beispiel (Erstattung, alle Rückgründe in beiden Fassungen): Bei 1 000 Euro Entgelt und 400 Euro Rückzahlung sind es 32 Euro Erstattung bei vorzeitiger Beendigung und Herabsetzung des Entgelts; die
-Herabsetzung der Versicherungssumme erstattet nur ab 2027; ein Nachlass nach Entstehung erstattet nichts. -/
+/-- Beispiel (Erstattung, alle Rückgründe): Bei 1 000 Euro Entgelt und 400 Euro Rückzahlung sind es 32 Euro Erstattung bei vorzeitiger Beendigung und Herabsetzung des Entgelts; die
+Herabsetzung der Versicherungssumme erstattet erst ab 2028; ein Nachlass nach Entstehung erstattet nichts. -/
 theorem erstattung_beispiele :
     erstattung .bis2026 .vorzeitigeBeendigung 100000 40000 = 3200 ∧
     erstattung .bis2026 .herabsetzungEntgelt 100000 40000 = 3200 ∧
     erstattung .bis2026 .herabsetzungSumme 100000 40000 = 0 ∧
-    erstattung .ab2027 .herabsetzungSumme 100000 40000 = 3200 ∧
-    erstattung .ab2027 .nachlassNachEntstehung 100000 40000 = 0 := by
+    erstattung .ab2027 .herabsetzungSumme 100000 40000 = 0 ∧
+    erstattung .ab2028 .herabsetzungSumme 100000 40000 = 3200 ∧
+    erstattung .ab2028 .nachlassNachEntstehung 100000 40000 = 0 := by
   decide
 
-/-- Beispiel (Grenzen der Toleranz): Bei richtiger Steuer von 1 000 Euro ist 990 Euro entrichtet gerade noch tolerabel (ein Prozent), 989,99 Euro nicht; ab 2027 sind es 950 Euro und 949,99 Euro; bei Überzahlung
+/-- Beispiel (Grenzen der Toleranz): Bei richtiger Steuer von 1 000 Euro ist 990 Euro entrichtet gerade noch tolerabel (ein Prozent), 989,99 Euro nicht; ab 2028 sind es 950 Euro und 949,99 Euro; bei Überzahlung
 gilt dasselbe. -/
 theorem saeumnis_grenzfaelle :
     saeumnisfolgenAusgeschlossen .bis2026 99000 100000 = true ∧
     saeumnisfolgenAusgeschlossen .bis2026 98999 100000 = false ∧
     saeumnisfolgenAusgeschlossen .bis2026 101000 100000 = true ∧
-    saeumnisfolgenAusgeschlossen .ab2027 95000 100000 = true ∧
-    saeumnisfolgenAusgeschlossen .ab2027 94999 100000 = false ∧
-    saeumnisfolgenAusgeschlossen .ab2027 105001 100000 = false := by
+    saeumnisfolgenAusgeschlossen .ab2027 95000 100000 = false ∧
+    saeumnisfolgenAusgeschlossen .ab2028 95000 100000 = true ∧
+    saeumnisfolgenAusgeschlossen .ab2028 94999 100000 = false ∧
+    saeumnisfolgenAusgeschlossen .ab2028 105001 100000 = false := by
   decide
 
 /-! ## Sätze -/
 
-/-- Der Satz ist in beiden Fassungen derselbe: Für ganze und gemischte Versicherungen ist die Steuer in der Fassung bis 2026 und ab 2027 gleich. -/
-theorem satz_beide_fassungen (inland verein : Bool) (b fe u : Nat) :
-    steuer .bis2026 inland verein (.ganz b) = steuer .ab2027 inland verein (.ganz b) ∧
-    steuer .bis2026 inland verein (.gemischt fe u) = steuer .ab2027 inland verein (.gemischt fe u) := by
+/-- Der Satz ist in allen Fassungen derselbe: Für ganze und gemischte Versicherungen ist die Steuer in jeder Fassung gleich. -/
+theorem satz_alle_fassungen (f g : Fassung) (inland verein : Bool) (b fe u : Nat) :
+    steuer f inland verein (.ganz b) = steuer g inland verein (.ganz b) ∧
+    steuer f inland verein (.gemischt fe u) = steuer g inland verein (.gemischt fe u) := by
   constructor <;> simp [steuer]
 
 /-- Die Pauschalen gibt es erst ab 2027: Vor 2027 bleibt bei nicht aufteilbarem Gesamtbetrag der Anteil offen, auch wenn eine Pauschale gewählt wird. -/
@@ -380,13 +389,21 @@ theorem nachlass_keine_erstattung (f : Fassung) (e r : Nat) :
     erstattung f .nachlassNachEntstehung e r = 0 := by
   simp [erstattung, erstattungsfaehig]
 
-/-- Die Fassung ab 2027 ist bei der Toleranz großzügiger: Was bis 2026 ohne Säumnisfolgen bleibt, bleibt es auch ab 2027. -/
-theorem saeumnis_ab2027_grosszuegiger (a r : Nat) :
-    saeumnisfolgenAusgeschlossen .bis2026 a r = true → saeumnisfolgenAusgeschlossen .ab2027 a r = true := by
+/-- Die Fassung ab 2028 ist bei der Toleranz großzügiger: Was bis 2027 ohne Säumnisfolgen bleibt, bleibt es auch ab 2028. -/
+theorem saeumnis_ab2028_grosszuegiger (a r : Nat) :
+    saeumnisfolgenAusgeschlossen .ab2027 a r = true → saeumnisfolgenAusgeschlossen .ab2028 a r = true := by
   unfold saeumnisfolgenAusgeschlossen
   simp only [decide_eq_true_eq]
   intro h
   split <;> split at h <;> omega
+
+/-- 2027 rechnet bei Erstattung und Toleranz wie bis 2026 (§ 9 Abs 11 Satz 2). -/
+theorem verschoben_auf_2028 (g : Rueckgrund) (e r a t : Nat) :
+    erstattung .ab2027 g e r = erstattung .bis2026 g e r ∧
+    saeumnisfolgenAusgeschlossen .ab2027 a t = saeumnisfolgenAusgeschlossen .bis2026 a t := by
+  constructor
+  · cases g <;> simp [erstattung, erstattungsfaehig]
+  · rfl
 
 /-- Der Fälligkeitstag ist immer der 15. -/
 theorem faelligkeit_tag (d : Datum) : (faelligkeit d).tag = 15 := by

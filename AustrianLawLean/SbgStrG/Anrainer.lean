@@ -3,37 +3,38 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
-# Salzburger Landesstraßengesetz 1972: Vorarbeiten, Planungsgebiet, Kostenanteile der Gemeinden, Einmündungen, Strafe (§§ 16, 20 bis 22, 26, 44)
+# Salzburger Landesstraßengesetz 1972: Vorarbeiten, Planungsgebiet, Kostenanteile der Gemeinden, Schutzanlagen, Strafe (§§ 16, 20 bis 22, 44)
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer 10000206, Abruf des Gesamttextes am 26. Dezember 2026. Dokumentnummern: § 16
-`LSB12002278`, § 20 `LSB12002282` (beide in der Stammfassung der Wiederverlautbarung), § 21 `LSB40002896` (seit 1. 10. 2001),
-§ 22 `LSB12002284`, § 26 `LSB40002897` (seit 1. 10. 2001), § 44 `LSB40006744` (Abs 1 seit 1. 7. 2005). Quelle aller Zitate:
-Rechtsinformationssystem des Bundes (RIS), Landesrecht Salzburg.
+Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer 10000206, Stand 1. Jänner 2027. §§ 20 bis 22 in der Fassung LGBl. Nr. 143/2026,
+seit 23. Dezember 2026 (§ 47 Abs 11): § 20 `LSB40032325`, § 21 `LSB40032326`, § 22 `LSB40032327`; § 16 `LSB12002278`, § 44
+`LSB40006744` (Abs 1 seit 1. 7. 2005). Die Fassungen davor sind entfernt: § 47 Abs 11 bis 16 verlangen sie für §§ 20 bis 22 nicht
+(Abs 13 Satz 2: anhängige Verfahren gehen nach dem jeweiligen Stand weiter). § 20 alt (Planungsgebiet) ist jetzt § 21.
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), Landesrecht Salzburg.
 
 Zitate:
 * **§ 16 Abs 2 Satz 2:** „Vor der Bezirksverwaltungsbehörde kann ein Ersatzanspruch nur innerhalb von sechs Monaten vom Tag, an dem der Geschädigte vom Schaden Kenntnis erlangt hat, geltend gemacht werden.“
-* **§ 20 Abs 2 Satz 1:** „Im Landesstraßenplanungsgebiet sind Bauplatzerklärungen nicht zulässig und dürfen Neu-, Zu-, Auf- und Umbauten nicht bewilligt und nicht vorgenommen werden.“
+* **§ 21 Abs 2 Satz 1:** „Im Landesstraßenplanungsgebiet sind Bauplatzerklärungen nicht zulässig und dürfen Neu-, Zu-, Auf- und Umbauten nicht bewilligt und nicht vorgenommen werden.“
 * **§ 2 Abs 1 Z 1 COVID-19-VwBG (`NOR40222503`):** „Die Zeit vom 22. März 2020 bis zum Ablauf des 30. April 2020 wird nicht eingerechnet:“ … „in die Zeit, in der ein verfahrenseinleitender Antrag (§ 13 Abs. 8 AVG) zu stellen ist,“
-* **§ 20 Abs 2 Satz 4:** „Die Straßenrechtsbehörde hat jedoch nach Anhörung der Landesstraßenverwaltung solche Maßnahmen im Landesstraßenplanungsgebiet zuzulassen, wenn diese nicht wesentlich wertsteigernd sind oder den geplanten Straßenbau nicht erheblich erschweren.“
-* **§ 20 Abs 4 Satz 1:** „Die Rechtswirksamkeit einer Verordnung gemäß Abs. 1 dauert drei Jahre.“
-* **§ 20 Abs 5:** „Grundstücke, die zum Straßenplanungsgebiet erklärt werden, dürfen erst wieder nach Ablauf von fünf Jahren neuerlich zum Straßenplanungsgebiet erklärt werden.“
-* **§ 22 Abs 1:** „werden wenigstens zu einem Drittel von den Gemeinden getragen“
+* **§ 21 Abs 2 Satz 4:** „Die Straßenrechtsbehörde hat jedoch nach Anhörung der Landesstraßenverwaltung solche Maßnahmen im Landesstraßenplanungsgebiet zuzulassen, wenn diese nicht wesentlich wertsteigernd sind oder den geplanten Straßenbau nicht erheblich erschweren.“
+* **§ 21 Abs 4 Satz 1:** „Die Rechtswirksamkeit einer Verordnung gemäß Abs 1 dauert drei Jahre.“
+* **§ 21 Abs 5:** „Grundstücke, die zum Straßenplanungsgebiet erklärt werden, dürfen erst wieder nach Ablauf von fünf Jahren neuerlich zum Straßenplanungsgebiet erklärt werden.“
+* **§ 20 Abs 2 Z 1:** „bei der Errichtung von Gehsteigen, Gehwegen und dazugehöriger Querungshilfen dem Land die Kosten zur Hälfte zu erstatten.“
+* **§ 20 Abs 2 Z 5 lit a:** „außerhalb geschlossener Ortschaften: zu einem Drittel;“
+* **§ 22 Abs 2:** „Die Eigentümer von Grundstücken an Straßen bzw. die sonst hierüber Verfügungsberechtigten haben gegenüber dem Land (Landesstraßenverwaltung) Anspruch auf Vergütung der ihnen durch die Aufstellung von Anlagen im Sinne des Abs 1 verursachten Vermögensnachteile.“
 * **§ 44 Abs 1:** „Die nur fahrlässige Beschädigung einer unter dieses Gesetz fallenden Straße, der dazugehörigen baulichen Anlagen, Bäume udgl bildet, wenn sie nicht unverzüglich der nächsten Dienststelle der Bundespolizei oder der Straßenverwaltung vom Beschädiger oder einer von ihm dazu veranlassten Person mitgeteilt wird, eine Verwaltungsübertretung und ist mit Geldstrafe bis zu 2.200 € zu ahnden.“
 
 ## Rechtsprechung
 
-Abgefragt am 26. 12. 2026 (Norm ‚LStG Slbg 1972‘, §§ 20, 26, 44; VwGH und Justiz). Zu §§ 20 und 44 keine Treffer. VwGH 19. 8. 1993,
-93/06/0150, ECLI:AT:VWGH:1993:1993060150.X03, zu § 26 Abs 2 in der Fassung vor 2001: »Eine Verpflichtung zur Erteilung der Zustimmung zu
-jeder Einbindung besteht nicht«. Das entspricht dem Wortlaut (keine Pflicht bei Beeinträchtigung); die Aussage des Rechtssatzes zu
-erforderlichen zusätzlichen Bauarbeiten ist nicht modelliert.
+Abgefragt am 26. 12. 2026 (Norm ‚LStG Slbg 1972‘, §§ 20, 26, 44; VwGH und Justiz; § 20 hieß damals das Planungsgebiet, jetzt § 21).
+Zu §§ 20 und 44 keine Treffer. Zu § 26 siehe `SbgStrG.Einmuendungen`.
 
 ## Geltungsbeginn
 
-§ 26: vor dem 1. 10. 2001 `none`. § 44 Abs 1: vor dem 1. 7. 2005 `none`. § 21 Abs 1: nach § 47 Abs 4 nur für Grundeinlösen nach dem
-1. 10. 2001. §§ 16, 20 und 22 (§§ 20, 22 ohne Datum im Modell): Stammfassung von 1972; das Modell nimmt keine Fassung vor dem 12. 12. 1972 an. Die Frist des § 16 Abs 2 rechnet das
-Modell nur ab Kenntnis im Jahr 2001 oder später (`none` davor).
+§§ 20 bis 22: Die Funktionen rechnen die Fassung seit 23. 12. 2026 (`none` davor, wo sie ein Datum nehmen). § 44 Abs 1: vor dem
+1. 7. 2005 `none`. § 16: Stammfassung von 1972; das Modell nimmt keine Fassung vor dem 12. 12. 1972 an. Die Frist des § 16 Abs 2
+rechnet das Modell nur ab Kenntnis im Jahr 2001 oder später (`none` davor).
 
 ## Spannungen
 
@@ -44,24 +45,32 @@ Modell nur ab Kenntnis im Jahr 2001 oder später (`none` davor).
   berührt, gibt das Modell bis zum so verlängerten Ende `offen` und danach `nein` (keine Entscheidung dazu; `Grundlagen.GrundverkehrFrist`
   rechnet die Verlängerung).
 
-* § 20 Abs 2 Satz 4 verbindet die beiden Voraussetzungen der Zulassung mit „oder“ (nicht wesentlich wertsteigernd **oder** nicht erheblich
+* § 21 Abs 2 Satz 4 verbindet die beiden Voraussetzungen der Zulassung mit „oder“ (nicht wesentlich wertsteigernd **oder** nicht erheblich
   erschwerend). Das Modell liest das wörtlich; ob „und“ gemeint ist, ist offen.
-* § 20 Abs 5: Ob die fünf Jahre ab der früheren Erklärung oder ab deren Außerkrafttreten laufen, sagt das Gesetz nicht. Das Modell rechnet
+* § 21 Abs 5: Ob die fünf Jahre ab der früheren Erklärung oder ab deren Außerkrafttreten laufen, sagt das Gesetz nicht. Das Modell rechnet
   beide und gibt dazwischen `offen`.
 
 ## Nicht modelliert
 
 * § 16 Abs 1 Satz 1 und 2 (Ermessen und Umfang der Bewilligung), Abs 2 Satz 1, 3 und 6; § 16 Abs 1 Satz 3, Abs 2 Satz 5 und Abs 3 stehen in
   `SbgStrG.Einmuendungen`, Abs 2 Satz 4 in `SbgStrG.Enteignung`.
-* § 20 Abs 1 (Verordnung nur in Gemeinden ohne Flächenwidmungsplan; das Modell setzt eine zulässige Verordnung voraus), Stellungnahme der Gemeinden;
+* § 21 Abs 1 (die Verordnung setzt das Modell als zulässig voraus), Abs 2 Satz 2 und 3 (keine Entschädigung, Wertänderungen),
   Abs 3 (Beseitigung), Abs 4 Satz 2 (Aufhebung bei Wegfall des Grundes, als Eingabe).
-* § 26 Abs 2 Satz 2 (Bedingungen und Auflagen); Abs 1 und Abs 2 Satz 3 stehen in `SbgStrG.Einmuendungen`.
-* § 42 (die §§ 25 und 26 gelten auch für andere Straßen nach Verordnung): `zustimmungZuErteilen` prüft nur den Inhalt. Ob die Straße erfasst
-  ist, prüft `SbgStrG.Einmuendungen.brauchtZustimmung`.
-* § 21 Abs 2, § 22 Abs 2 bis 4, § 41 (Feststellung der Verkehrsbedeutung), § 44 Abs 2 (Ansprüche im Straferkenntnis).
+* § 20 Abs 1, Abs 2 Z 2, Abs 3 bis 6 (Zuständigkeit, Beleuchtung, Vereinbarungen, Reinigung, Streitfall): Nur die Bruchteile des
+  Abs 2 sind gerechnet.
+* § 22 Abs 3 Satz 2 (Festsetzung sinngemäß nach § 15).
+* @nicht-modelliert 10000206/p20@LSB40032325/abs1: Zuständigkeit des Landes
+* @nicht-modelliert 10000206/p20@LSB40032325/abs3: Beleuchtung
+* @nicht-modelliert 10000206/p20@LSB40032325/abs4: abweichende Vereinbarung
+* @nicht-modelliert 10000206/p20@LSB40032325/abs4a: Übertragung der betrieblichen Erhaltung
+* @nicht-modelliert 10000206/p20@LSB40032325/abs5: Reinigung und Schneeabfuhr in Ortsdurchfahrten
+* @nicht-modelliert 10000206/p20@LSB40032325/abs6: Festlegung der Beträge und Streitfall
+* @nicht-modelliert 10000206/p22@LSB40032327/abs2: Vergütungsanspruch dem Grunde nach; `verguetungBeiBehoerde` nimmt den Nachteil als Eingabe
+* §§ 23 und 24 (Eisenbahnen, Baumpflanzungen): nicht modelliert. § 26 (Anschlüsse) steht in `SbgStrG.Einmuendungen`.
+* § 41 (Feststellung der Verkehrsbedeutung), § 44 Abs 2 (Ansprüche im Straferkenntnis).
 -/
 
--- Modultabelle: §§ 16, 20, 21, 22, 26, 44 Sbg. LStG 1972 (Vorarbeiten, Planungsgebiet, Kostenanteile, Einmündungen, Meldepflicht bei Beschädigung) | `sbg_planungsgebiet_drei_jahre`, `eine_genuegt`, `sbg_antrag_2020`
+-- Modultabelle: §§ 16, 20, 21, 22, 44 Sbg. LStG 1972 (Vorarbeiten, Planungsgebiet, Kostenanteile, Schutzanlagen, Meldepflicht bei Beschädigung) | `sbg_planungsgebiet_drei_jahre`, `eine_genuegt`, `sbg_antrag_2020`
 
 namespace AustrianLawLean.SbgStrG.Anrainer
 
@@ -109,9 +118,9 @@ theorem sbg_antrag_2020 :
       ∧ antragRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2019, 12, 1⟩ ⟨2025, 1, 10⟩ = some nein := by
   decide +kernel
 
-/-! ## § 20: Landesstraßenplanungsgebiet -/
+/-! ## § 21: Landesstraßenplanungsgebiet -/
 
-/-- § 20 Abs 4: Gilt die Verordnung am Tag `s`? Drei Jahre ab Wirksamkeit (bis einschließlich zum Jahrestag, § 903 ABGB); nicht mehr ab
+/-- § 21 Abs 4: Gilt die Verordnung am Tag `s`? Drei Jahre ab Wirksamkeit (bis einschließlich zum Jahrestag, § 903 ABGB); nicht mehr ab
     Aufhebung. -/
 def inKraft (wirksam s : Datum) (aufgehoben : Option Datum) : Bool :=
   Datum.le wirksam s && Datum.le s (wirksam.plusJahre 3)
@@ -125,7 +134,7 @@ theorem sbg_planungsgebiet_drei_jahre :
       ∧ inKraft ⟨2023, 5, 2⟩ ⟨2023, 5, 1⟩ none = false ∧ inKraft ⟨2023, 5, 2⟩ ⟨2024, 1, 1⟩ (some ⟨2024, 1, 1⟩) = false
       ∧ inKraft ⟨2023, 5, 2⟩ ⟨2023, 12, 31⟩ (some ⟨2024, 1, 1⟩) = true := by decide +kernel
 
-/-- § 20 Abs 5: Darf dasselbe Grundstück am Tag `neu` wieder erklärt werden? Gerechnet ab der früheren Wirksamkeit und ab deren
+/-- § 21 Abs 5: Darf dasselbe Grundstück am Tag `neu` wieder erklärt werden? Gerechnet ab der früheren Wirksamkeit und ab deren
     Außerkrafttreten; dazwischen `offen`. Unmögliche Angaben (außer Kraft vor der Wirksamkeit, neue Erklärung vor der früheren) `offen`. -/
 def neuerlichZulaessig (frueherWirksam frueherAusserKraft neu : Datum) : Wertung :=
   if Datum.lt frueherAusserKraft frueherWirksam || Datum.lt neu frueherWirksam then offen
@@ -144,7 +153,7 @@ example :
       ∧ neuerlichZulaessig ⟨2016, 5, 2⟩ ⟨2019, 5, 3⟩ ⟨2016, 5, 2⟩ = nein
       ∧ neuerlichZulaessig ⟨2016, 5, 2⟩ ⟨2019, 5, 3⟩ ⟨2024, 5, 3⟩ = offen := by decide +kernel
 
-/-- Art der Maßnahme. § 20 Abs 2 Satz 1 erfasst Bauplatzerklärungen und Neu-, Zu-, Auf- und Umbauten; zu anderen sagt die
+/-- Art der Maßnahme. § 21 Abs 2 Satz 1 erfasst Bauplatzerklärungen und Neu-, Zu-, Auf- und Umbauten; zu anderen sagt die
     Bestimmung nichts. -/
 inductive Massnahme where
   | bauplatzerklaerung
@@ -155,7 +164,7 @@ inductive Massnahme where
   | andere
   deriving DecidableEq, Repr
 
-/-- Arbeiten im Planungsgebiet nach § 20 Abs 2. -/
+/-- Arbeiten im Planungsgebiet nach § 21 Abs 2. -/
 structure Arbeiten where
   /-- Die Art der Maßnahme. -/
   art : Massnahme
@@ -167,7 +176,7 @@ structure Arbeiten where
   /-- Erschwert sie den geplanten Straßenbau erheblich? -/
   erschwert : Wertung
 
-/-- Ergebnis nach § 20 Abs 2. -/
+/-- Ergebnis nach § 21 Abs 2. -/
 inductive Zulassung where
   /-- Vom Verbot nicht berührt (letzter Satz). -/
   | nichtBeruehrt
@@ -178,7 +187,7 @@ inductive Zulassung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 20 Abs 2: Berührt das Verbot die Maßnahme nicht, ist sie zuzulassen oder bleibt sie verboten? Zuzulassen, wenn nicht wesentlich
+/-- § 21 Abs 2: Berührt das Verbot die Maßnahme nicht, ist sie zuzulassen oder bleibt sie verboten? Zuzulassen, wenn nicht wesentlich
     wertsteigernd **oder** nicht erheblich erschwerend (Wortlaut). `none`: keine der erfassten Maßnahmen. -/
 def massnahmeZulassung (a : Arbeiten) : Option Zulassung :=
   if a.unberuehrt then some .nichtBeruehrt
@@ -208,80 +217,73 @@ example : massnahmeZulassung musterArbeiten = some .verboten
     ∧ massnahmeZulassung { musterArbeiten with art := .aufbau, wertsteigernd := nein } = some .zuzulassen
     ∧ massnahmeZulassung { musterArbeiten with art := .umbau, erschwert := offen } = some .offen := by decide
 
-/-! ## § 21 Abs 1 und § 22 Abs 1: Kostenanteile der Gemeinden -/
+/-! ## § 20 Abs 2: Beteiligung der Gemeinden an Gehsteigen, Radwegen und Haltestellen -/
 
-/-- § 47 Abs 4: Ab diesem Tag gilt § 21 Abs 1 in der Fassung LGBl Nr 92/2001 für Grundeinlösen. -/
-def geltung21 : Datum := ⟨2001, 10, 1⟩
+/-- Beginn der Fassung LGBl. Nr. 143/2026 (§ 47 Abs 11). -/
+def geltung143 : Datum := ⟨2026, 12, 23⟩
 
-/-- Ergebnis nach § 21 Abs 1. -/
-inductive Anteil where
-  /-- Die Gemeinde ersetzt diesen Betrag (Cent). -/
-  | cent (betrag : Nat)
-  /-- Mehrere Gemeinden, Verlangen nicht für den größeren Teil: Der Text sagt nichts über die verlangende Gemeinde. -/
-  | nichtGeregelt
-  /-- Die Angaben widersprechen sich (bei nur einer Gemeinde Verlangen für den größeren Teil, aber keines von ihr). -/
-  | widerspruch
+/-- Wofür die Gemeinde beiträgt. -/
+inductive Anlage where
+  | gehsteig
+  | radweg
+  | haltestelleOderParkflaeche
   deriving DecidableEq, Repr
 
-/-- § 21 Abs 1: Anteil einer Gemeinde an den Grunderwerbskosten für die Straße in ihrem Gebiet (Hälfte, auf ganze Cent abgerundet; die
-    Rundung ist Lesart). Kommen mehrere Gemeinden in Frage (letzter Satz), zahlen alle, wenn für den größeren Teil der Straße verlangt wurde.
-    `none`: Einlösung nicht nach dem 1. 10. 2001 (§ 47 Abs 4). -/
-def grundkostenAnteil (mehrereGemeinden verlangtSelbst verlangtFuerGroesserenTeil : Bool) (einloesung : Datum) (kostenCent : Nat) :
-    Option Anteil :=
-  if Datum.le einloesung geltung21 then none
-  else some (
-    if !mehrereGemeinden && verlangtFuerGroesserenTeil && !verlangtSelbst then .widerspruch
-    else if mehrereGemeinden then
-      if verlangtFuerGroesserenTeil then .cent (kostenCent / 2)
-      else if verlangtSelbst then .nichtGeregelt
-      else .cent 0
-    else if verlangtSelbst then .cent (kostenCent / 2) else .cent 0)
+/-- Art der Leistung. -/
+inductive Leistung where
+  | errichtung
+  | baulicheErhaltung
+  | betrieblicheErhaltung
+  deriving DecidableEq, Repr
 
-/-- Bei mehreren Gemeinden zahlt auch die, die selbst nichts verlangt hat, wenn für den größeren Teil verlangt wurde. -/
-theorem ohne_eigenes_verlangen_zahlt_mit (v : Bool) (e : Datum) (k : Nat) (h : Datum.le e geltung21 = false) :
-    grundkostenAnteil true v true e k = some (.cent (k / 2)) := by
-  simp [grundkostenAnteil, h]
+/-- § 20 Abs 2 Z 1 bis 9: Anteil der Gemeinde als Bruch (Zähler, Nenner). Die betriebliche Erhaltung führt die Gemeinde auf eigene
+    Kosten durch (1/1). `none`: vor dem 23. 12. 2026, oder der Text verlangt für diese Lage nichts (Radwege-Errichtung und
+    Haltestellen außerhalb geschlossener Ortschaften).
+    @key 10000206/p20@LSB40032325/abs2 -/
+def gemeindeAnteil (tag : Datum) (a : Anlage) (l : Leistung) (innerorts : Bool) : Option (Nat × Nat) :=
+  if Datum.lt tag geltung143 then none
+  else match a, l with
+    | .gehsteig, .betrieblicheErhaltung => some (1, 1)
+    | .gehsteig, _ => some (1, 2)
+    | .radweg, .errichtung => if innerorts then some (1, 2) else none
+    | .radweg, .baulicheErhaltung => if innerorts then some (1, 2) else some (1, 3)
+    | .radweg, .betrieblicheErhaltung => some (1, 1)
+    | .haltestelleOderParkflaeche, .betrieblicheErhaltung => if innerorts then some (1, 1) else none
+    | .haltestelleOderParkflaeche, _ => if innerorts then some (1, 2) else none
 
-example : grundkostenAnteil false false false ⟨2026, 1, 1⟩ 1000000 = some (.cent 0)
-    ∧ grundkostenAnteil false true false ⟨2026, 1, 1⟩ 1000000 = some (.cent 500000)
-    ∧ grundkostenAnteil true false true ⟨2026, 1, 1⟩ 1000000 = some (.cent 500000)
-    ∧ grundkostenAnteil true true false ⟨2026, 1, 1⟩ 1000000 = some .nichtGeregelt
-    ∧ grundkostenAnteil true false false ⟨2026, 1, 1⟩ 1000000 = some (.cent 0)
-    ∧ grundkostenAnteil false false true ⟨2026, 1, 1⟩ 1000000 = some .widerspruch
-    ∧ grundkostenAnteil false true true ⟨2026, 1, 1⟩ 1000000 = some (.cent 500000)
-    ∧ grundkostenAnteil false true false ⟨2001, 10, 1⟩ 1000000 = none
-    ∧ grundkostenAnteil false true false ⟨2001, 10, 2⟩ 1000001 = some (.cent 500000) := by decide +kernel
+example : gemeindeAnteil ⟨2027, 1, 1⟩ .gehsteig .errichtung false = some (1, 2)
+    ∧ gemeindeAnteil ⟨2027, 1, 1⟩ .gehsteig .baulicheErhaltung true = some (1, 2)
+    ∧ gemeindeAnteil ⟨2027, 1, 1⟩ .gehsteig .betrieblicheErhaltung true = some (1, 1)
+    ∧ gemeindeAnteil ⟨2027, 1, 1⟩ .radweg .errichtung true = some (1, 2)
+    ∧ gemeindeAnteil ⟨2027, 1, 1⟩ .radweg .errichtung false = none
+    ∧ gemeindeAnteil ⟨2027, 1, 1⟩ .radweg .baulicheErhaltung false = some (1, 3)
+    ∧ gemeindeAnteil ⟨2027, 1, 1⟩ .radweg .baulicheErhaltung true = some (1, 2)
+    ∧ gemeindeAnteil ⟨2027, 1, 1⟩ .radweg .betrieblicheErhaltung false = some (1, 1)
+    ∧ gemeindeAnteil ⟨2027, 1, 1⟩ .haltestelleOderParkflaeche .errichtung true = some (1, 2)
+    ∧ gemeindeAnteil ⟨2027, 1, 1⟩ .haltestelleOderParkflaeche .baulicheErhaltung false = none
+    ∧ gemeindeAnteil ⟨2027, 1, 1⟩ .haltestelleOderParkflaeche .betrieblicheErhaltung true = some (1, 1)
+    ∧ gemeindeAnteil ⟨2027, 1, 1⟩ .haltestelleOderParkflaeche .betrieblicheErhaltung false = none
+    ∧ gemeindeAnteil ⟨2026, 12, 23⟩ .gehsteig .errichtung true = some (1, 2)
+    ∧ gemeindeAnteil ⟨2026, 12, 22⟩ .gehsteig .errichtung true = none := by decide +kernel
 
-/-- § 22 Abs 1: Darf die Gemeinde an den Kosten (Durchzugsstrecken in geschlossenen Ortschaften, ortsbedingte Einrichtungen) mit diesem
-    Anteil beteiligt werden? „wenigstens zu einem Drittel“ ist eine Untergrenze; den Rest trägt das Land. -/
-def anteilNach22Zulaessig (gemeindeCent gesamtCent : Nat) : Bool :=
-  decide (gesamtCent ≤ 3 * gemeindeCent) && decide (gemeindeCent ≤ gesamtCent)
+/-! ## § 22: Schutzanlagen auf Nachbargrund -/
 
-/-- *Ausgewiesen* (entfaltet die Definition): Der zulässige Gemeindeanteil ist mindestens ein Drittel. -/
-theorem gemeinde_mindestens_ein_drittel (g k : Nat) (h : anteilNach22Zulaessig g k = true) : k ≤ 3 * g := by
-  simp [anteilNach22Zulaessig] at h
-  exact h.1
+/-- § 22 Abs 1: Muss die Person die Errichtung und Erhaltung der Schutzanlage dulden? Nur für Grundstücke neben einer
+    Landesstraße im festgestellten Gefahrenbereich; sonst sagt Abs 1 nichts (`none`).
+    @key 10000206/p22@LSB40032327/abs1 -/
+def schutzanlageZuDulden (nebenLandesstrasse imGefahrenbereich : Bool) : Option Bool :=
+  if nebenLandesstrasse && imGefahrenbereich then some true else none
 
-/-- § 22 Abs 1 Ende: Anteil des Landes = Rest. -/
-def landAnteil (gemeindeCent gesamtCent : Nat) : Nat := gesamtCent - gemeindeCent
+/-- § 22 Abs 2 und 3: Wer entscheidet über die Vergütung eines Vermögensnachteils? Ohne Einigung auf Antrag die
+    Straßenrechtsbehörde. `none`: kein Nachteil, oder Einigung, oder kein Antrag.
+    @key 10000206/p22@LSB40032327/abs3 -/
+def verguetungBeiBehoerde (nachteil einigung antrag : Bool) : Option Bool :=
+  if nachteil && !einigung && antrag then some true else none
 
-example : anteilNach22Zulaessig 100 300 = true ∧ anteilNach22Zulaessig 99 300 = false ∧ anteilNach22Zulaessig 300 300 = true
-    ∧ anteilNach22Zulaessig 301 300 = false ∧ landAnteil 100 300 = 200 := by decide
-
-/-! ## § 26: Einmündungen und Zufahrten in Landesstraßen -/
-
-/-- Beginn der geltenden Fassung von § 26. -/
-def geltung26 : Datum := ⟨2001, 10, 1⟩
-
-/-- § 26 Abs 2: Muss die Landesstraßenverwaltung zustimmen? Ja, wenn weder die Interessen des Straßenbaus noch Sicherheit, Leichtigkeit und
-    Flüssigkeit des Verkehrs beeinträchtigt werden (zwei Wertungen). `none`: vor dem 1. 10. 2001. -/
-def zustimmungZuErteilen (strassenbau verkehr : Wertung) (stichtag : Datum) : Option Wertung :=
-  if Datum.lt stichtag geltung26 then none
-  else some (und (nicht strassenbau) (nicht verkehr))
-
-example : zustimmungZuErteilen nein nein ⟨2026, 1, 1⟩ = some ja ∧ zustimmungZuErteilen ja nein ⟨2026, 1, 1⟩ = some nein
-    ∧ zustimmungZuErteilen nein ja ⟨2026, 1, 1⟩ = some nein ∧ zustimmungZuErteilen offen nein ⟨2001, 10, 1⟩ = some offen
-    ∧ zustimmungZuErteilen nein nein ⟨2001, 9, 30⟩ = none := by decide +kernel
+example : schutzanlageZuDulden true true = some true ∧ schutzanlageZuDulden true false = none
+    ∧ schutzanlageZuDulden false true = none ∧ verguetungBeiBehoerde true false true = some true
+    ∧ verguetungBeiBehoerde false false true = none ∧ verguetungBeiBehoerde true true true = none
+    ∧ verguetungBeiBehoerde true false false = none := by decide
 
 /-! ## § 44 Abs 1: Meldung einer fahrlässigen Beschädigung -/
 

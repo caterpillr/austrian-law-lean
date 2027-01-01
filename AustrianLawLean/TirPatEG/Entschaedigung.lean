@@ -88,6 +88,9 @@ eingetretene Schäden gelten, ist eine Lesart: Eine Übergangsregel dazu wurde n
 
 @nicht-modelliert 20000122/p14/abs1: Verfahren und Behördenpflichten, keine Rechenregel
 @nicht-modelliert 20000122/p14/abs2: Verfahren und Behördenpflichten, keine Rechenregel
+@nicht-modelliert 20000122/p14/abs4: Aufsicht der Landesregierung (Genehmigung, Aufhebung von Beschlüssen), keine Rechenregel
+@nicht-modelliert 20000122/p14/abs5: Berichtspflicht bis 30. September des Folgejahres, nicht gerechnet
+@nicht-modelliert 20000122/p14/abs6: Vorlage an den Landtag, keine Rechenregel
 @nicht-modelliert 20000122/p17/abs1: Inkrafttreten
 @nicht-modelliert 20000122/p2/abs2: Entschädigungsarten: nicht gerechnet
 @nicht-modelliert 20000122/p3/abs1: Beiträge der Krankenanstalten: gerechnet wird die Frist des Abs 2

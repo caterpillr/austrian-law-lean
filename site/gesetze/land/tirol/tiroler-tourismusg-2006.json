@@ -1,4 +1,4 @@
-{"land": "Tirol", "kurz": "Tiroler TourismusG 2006", "gesetzesnummer": "20000163", "titel": "Tourismusgesetz 2006, Tiroler", "stand": "2026-12-21", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation LrKons, Fassung.FassungVom", "anzahl": 55,"eintraege":[
+{"land": "Tirol", "kurz": "Tiroler TourismusG 2006", "gesetzesnummer": "20000163", "titel": "Tourismusgesetz 2006, Tiroler", "stand": "2027-01-01", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation LrKons, Fassung.FassungVom", "anzahl": 55,"eintraege":[
 ["§ 0","LTI30000164","Norm","",[]],
 ["§ 1","LTI40039582","Paragraph","Errichtung, Änderung",[["g1","I. Teil"],["g2","Tourismusverbände"],["g1min","1. Abschnitt"],["g2","Errichtung, Änderung; Mitglieder; Aufgaben"]]],
 ["§ 2","LTI40049637","Paragraph","Mitglieder",[]],
@@ -43,13 +43,13 @@
 ["§ 40","LTI40043052","Paragraph","Überwachung der Haushaltsführung",[]],
 ["§ 41","LTI40037252","Paragraph","Zwangsmittel der Aufsicht",[]],
 ["§ 42","LTI40037253","Paragraph","Zulässigkeit",[["g1","II. Teil"],["g2","Einräumung und Aufhebung von Benützungsrechten"]]],
-["§ 43","LTI40049646","Paragraph","Rechtspersönlichkeit, Sitz, Aufbringung der Mittel",[["g1","III. Teil"],["g2","Tiroler Tourismusförderungsfonds"]]],
+["§ 43","LTI40056734","Paragraph","Rechtspersönlichkeit, Sitz, Aufbringung der Mittel",[["g1","III. Teil"],["g2","Tiroler Tourismusförderungsfonds"]]],
 ["§ 44","LTI40052696","Paragraph","Organe des Fonds, Geschäftsstelle",[]],
 ["§ 45","LTI40049648","Paragraph","Kuratorium",[]],
-["§ 45a","LTI40049650","Paragraph","Aufgaben und Geschäftsgang des Kuratoriums",[]],
+["§ 45a","LTI40056735","Paragraph","Aufgaben und Geschäftsgang des Kuratoriums",[]],
 ["§ 45b","LTI40049651","Paragraph","Geschäftsführer",[]],
 ["§ 45c","LTI40049652","Paragraph","Aufgaben des Geschäftsführers",[]],
-["§ 46","LTI40049649","Paragraph","Aufsicht",[]],
+["§ 46","LTI40056736","Paragraph","Aufsicht",[]],
 ["§ 47","LTI40037258","Paragraph","Eigener Wirkungsbereich der Gemeinde",[["g1","IV. Teil"],["g2","Schlussbestimmungen"]]],
 ["§ 48","LTI40051511","Paragraph","Verweisungen",[]],
 ["§ 48a","LTI40043053","Paragraph","Verarbeitung personenbezogener Daten",[]],

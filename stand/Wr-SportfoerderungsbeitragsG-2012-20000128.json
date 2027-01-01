@@ -39,6 +39,9 @@
       "art": "§",
       "nummer": "3",
       "dokumentnummer": "LWI40018001",
+      "hash": "sha256:b2cf6a775bce59a0a8ef53af41f97286eb188918a30da1dffdbcefe1b5e3dfc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/LandesAbg/Sonderabgaben.lean",
         "AustrianLawLean/LandesAbg/SonderabgabenAllaussagen.lean"
@@ -47,10 +50,7 @@
       "historisch": [
         "LWI40002456"
       ],
-      "notiz": "§ 3 seit 1. 3. 2026 LWI40018001 (12,5 vH, bis auf 6 vH ermäßigbar; LGBl. Nr. 3/2026); das Modell (sportSatz) bildet beide Fassungen ab, RIS-Text am 9. 12. 2026 abgeglichen.",
-      "bekannt": [
-        "LWI40002456"
-      ]
+      "notiz": "§ 3 seit 1. 3. 2026 LWI40018001 (12,5 vH, bis auf 6 vH ermäßigbar; LGBl. Nr. 3/2026); das Modell (sportSatz) bildet beide Fassungen ab, RIS-Text am 9. 12. 2026 abgeglichen."
     },
     {
       "kurz": "Wr. SportförderungsbeitragsG 2012",

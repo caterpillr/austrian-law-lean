@@ -11,6 +11,9 @@
       "art": "§",
       "nummer": "1",
       "dokumentnummer": "LST40036618",
+      "hash": "sha256:79d792c3d2f1c55f01349d203d995218c651e199580638d98736bcd5d8b89150",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/LandesAbg/JagdFischerei.lean"
       ],
@@ -18,10 +21,7 @@
       "historisch": [
         "LST40009688"
       ],
-      "notiz": "§ 1 JKAG seit 1. 9. 2026 LST40036618 (38,40 Euro, LGBl. Nr. 84/2026), nach § 5 Abs 7 erstmals für das Jagdjahr ab 1. 4. 2027; das Modell trennt (stmk_jagdkarte_erst_ab_2027), RIS-Text am 9. 12. 2026 abgeglichen.",
-      "bekannt": [
-        "LST40009688"
-      ]
+      "notiz": "§ 1 JKAG seit 1. 9. 2026 LST40036618 (38,40 Euro, LGBl. Nr. 84/2026), nach § 5 Abs 7 erstmals für das Jagdjahr ab 1. 4. 2027; das Modell trennt (stmk_jagdkarte_erst_ab_2027), RIS-Text am 9. 12. 2026 abgeglichen."
     },
     {
       "kurz": "JKAG",

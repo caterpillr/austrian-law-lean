@@ -9,15 +9,18 @@
       "gesetzesnummer": "10004698",
       "art": "§",
       "nummer": "1",
-      "dokumentnummer": "NOR40273764",
-      "hash": "sha256:d4b9c9dbdc4a1166462603314b31361a6cd8d6832ba4ee6ecc3a44befb735aba",
+      "dokumentnummer": "NOR40282520",
+      "hash": "sha256:3e7ce55a45011b5151e81fea47efe9bc1a2a3c681b901fc0df2cc4b3b1bcb5da",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/NoVAG/Abgabe.lean",
         "AustrianLawLean/Faelle/Autokauf.lean"
       ],
-      "notiz": "nur Z 1 bis Z 3 lit a zitiert"
+      "notiz": "nur Z 1 bis Z 3 lit a zitiert",
+      "historisch": [
+        "NOR40273764"
+      ]
     },
     {
       "kurz": "NoVAG 1991",
@@ -39,15 +42,18 @@
       "gesetzesnummer": "10004698",
       "art": "§",
       "nummer": "3",
-      "dokumentnummer": "NOR40273766",
+      "dokumentnummer": "NOR40281985",
+      "hash": "sha256:a6b91ad9252fed598f9434867a002764815b6a75fb93dcc1a7e286978c7ace59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/Faelle/Autokauf.lean",
         "AustrianLawLean/NoVAG/Abgabe.lean"
       ],
-      "notiz": "NOR40281985 (ab 2027-01-01, BGBl. I Nr. 104/2026, § 15 Abs 30): Abs 2 Z 2 ohne lit a, b und Schlussteil (jetzt Z 4), Z 3 Einsatzfahrzeuge (mehr als 80 %, Bescheinigung) auch der Feuerwehr, Abs 3 ohne Einsatzfahrzeuge der Feuerwehren (frühere Z 7); im Modell als einsatzfahrzeugFeuerwehr, feuerwehrBefreit, feuerwehrVerguetung (Änderungstest 14). Abs 1 und Abs 2 Z 2 Satz 1 wörtlich gleich.",
-      "bekannt": [
-        "NOR40281985"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40281985 (vorher NOR40273766). Notiz davor: NOR40281985 (ab 2027-01-01, BGBl. I Nr. 104/2026, § 15 Abs 30): Abs 2 Z 2 ohne lit a, b und Schlussteil (jetzt Z 4), Z 3 Einsatzfahrzeuge (mehr als 80 %, Bescheinigung) auch der Feuerwehr, Abs 3 ohne Einsatzfahrzeuge der Feuerwehren (frühere Z 7); im Modell als einsatzfahrzeugFeuerwehr, feuerwehrBefreit, feuerwehrVerguetung (Änderungstest 14). Abs 1 und Abs 2 Z 2 Satz 1 wörtlich gleich.",
+      "historisch": [
+        "NOR40273766"
       ]
     },
     {
@@ -83,17 +89,20 @@
       "gesetzesnummer": "10004698",
       "art": "§",
       "nummer": "6",
-      "dokumentnummer": "NOR40279854",
-      "hash": "sha256:2a95b268159076cf40a7c08261ee4174d1a76183cd76ebd1430d661ca01ba7ea",
+      "dokumentnummer": "NOR40282521",
+      "hash": "sha256:2a0213154b3fce3c77d1b51e4cdb732c2ba30f33b53b47e2e441c39959cb26f9",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Faelle/Autokauf.lean",
         "AustrianLawLean/NoVAG/Abgabe.lean",
         "AustrianLawLean/NoVAG/Tarif.lean",
         "AustrianLawLean/NoVAG/TarifAllaussagen.lean"
       ],
-      "notiz": "Abs 1, 2, 4, 6, 7 und 9 zitiert"
+      "notiz": "Abs 1, 2, 4, 6, 7 und 9 zitiert",
+      "historisch": [
+        "NOR40279854"
+      ]
     },
     {
       "kurz": "NoVAG 1991",
@@ -113,29 +122,35 @@
       "gesetzesnummer": "10004698",
       "art": "§",
       "nummer": "15",
-      "dokumentnummer": "NOR40281986",
-      "hash": "sha256:57bd1a4226431545645222fd920291eb0bfb16bb1336d60f148c492be8e7e1af",
+      "dokumentnummer": "NOR40282524",
+      "hash": "sha256:c5b261d6eaab9baba70b10a24e4d154b270e1217fff1c5c8eb26a52caadb0d5f",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/NoVAG/Abgabe.lean"
       ],
-      "notiz": "nur Abs 30 (Inkrafttreten § 3 Abs 2 und 3 am 1. Jänner 2027, BGBl. I Nr. 104/2026), Fassung ab 1. Jänner 2027"
+      "notiz": "nur Abs 30 (Inkrafttreten § 3 Abs 2 und 3 am 1. Jänner 2027, BGBl. I Nr. 104/2026), Fassung ab 1. Jänner 2027",
+      "historisch": [
+        "NOR40281986"
+      ]
     },
     {
       "kurz": "NoVAG 1991",
       "gesetzesnummer": "10004698",
       "art": "§",
       "nummer": "11",
-      "dokumentnummer": "NOR40273773",
-      "hash": "sha256:0916c3af8c08055d561551d7ca4ea05f32445a5428ae517f89cfbb5d1605cc15",
+      "dokumentnummer": "NOR40282522",
+      "hash": "sha256:f152343df96c6d0edffbad473fa24b41e1730b0bee01c84e6020793a39b7e807",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-30",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/KFG/DiagrammAutoimport.lean"
       ],
-      "notiz": "nur zur Zuständigkeit zitiert"
+      "notiz": "nur zur Zuständigkeit zitiert",
+      "historisch": [
+        "NOR40273773"
+      ]
     }
   ],
   "judikatur": [

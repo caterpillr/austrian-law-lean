@@ -32,7 +32,8 @@
         "AustrianLawLean/HGG/Gesundheit.lean",
         "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
       ],
-      "notiz": "Fortlaufhemmung 22. 3. bis 30. 4. 2020; Gesetz am 30. 6. 2023 außer Kraft"
+      "notiz": "Fortlaufhemmung 22. 3. bis 30. 4. 2020; Gesetz am 30. 6. 2023 außer Kraft",
+      "ausser_kraft": "2023-06-30"
     },
     {
       "kurz": "1. COVID-19-JuBG",
@@ -51,7 +52,8 @@
         "AustrianLawLean/KartG/SchadenVergleichVerjaehrung.lean",
         "AustrianLawLean/KartG/Verjaehrung.lean"
       ],
-      "notiz": "Inkrafttreten; Gesetz am 30. 6. 2023 außer Kraft"
+      "notiz": "Inkrafttreten; Gesetz am 30. 6. 2023 außer Kraft",
+      "ausser_kraft": "2020-04-04"
     },
     {
       "kurz": "1. COVID-19-JuBG",
@@ -68,7 +70,8 @@
         "AustrianLawLean/KartG/Gerichtsgebuehren.lean",
         "AustrianLawLean/KartG/Gerichtsverfahren.lean"
       ],
-      "notiz": "Unterbrechung verfahrensrechtlicher Fristen bis 30. 4. 2020; Gesetz am 30. 6. 2023 außer Kraft"
+      "notiz": "Unterbrechung verfahrensrechtlicher Fristen bis 30. 4. 2020; Gesetz am 30. 6. 2023 außer Kraft",
+      "ausser_kraft": "2023-06-30"
     },
     {
       "kurz": "1. COVID-19-JuBG",
@@ -84,7 +87,8 @@
         "AustrianLawLean/KartG/Gerichtsverfahren.lean",
         "AustrianLawLean/KartG/Pruefverfahren.lean"
       ],
-      "notiz": "Fristen bei Zusammenschlussanmeldungen ab 1. 5. 2020; Gesetz am 30. 6. 2023 außer Kraft"
+      "notiz": "Fristen bei Zusammenschlussanmeldungen ab 1. 5. 2020; Gesetz am 30. 6. 2023 außer Kraft",
+      "ausser_kraft": "2023-06-30"
     }
   ]
 }

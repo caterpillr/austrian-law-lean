@@ -18,7 +18,8 @@
         "AustrianLawLean/MinStG/Steuersaetze.lean"
       ],
       "notiz": "BGBl. II Nr. 334/2026; Verordnung für Dezember 2026, tritt mit Ablauf des 31. 12. 2026 außer Kraft (§ 3), Modell nimmt Dezember 2026 und ab Jänner 2027 den Grundsatz",
-      "befristet": "2026-12-31"
+      "befristet": "2026-12-31",
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "Treibstoffpreisabfederungsverordnung Dezember 2026",
@@ -33,7 +34,8 @@
         "AustrianLawLean/MinStG/Steuersaetze.lean"
       ],
       "notiz": "Schlussbestimmung: gilt weiter für Steuerschuld vor dem 1.1.2027; Verordnung für Dezember 2026, tritt mit Ablauf des 31. 12. 2026 außer Kraft (§ 3), Modell nimmt Dezember 2026 und ab Jänner 2027 den Grundsatz",
-      "befristet": "2026-12-31"
+      "befristet": "2026-12-31",
+      "ausser_kraft": "2026-12-31"
     }
   ]
 }

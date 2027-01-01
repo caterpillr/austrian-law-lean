@@ -10,16 +10,17 @@
       "gesetzesnummer": "20001057",
       "art": "§",
       "nummer": "43",
-      "dokumentnummer": "LNO40070400",
-      "hash": "sha256:1b17b24addb7d4c8bf1e0d048fe1b46b66cfae09d0a27c755138ee9f58d2073d",
+      "dokumentnummer": "LNO40088703",
+      "hash": "sha256:3264873bf621728214a29d3e4926fb148ce1f92fb66b7af95333fbabad24869e",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/LandesAbg/JagdFischerei.lean"
       ],
       "land": "Niederösterreich",
       "historisch": [
-        "LNO40058526"
+        "LNO40058526",
+        "LNO40070400"
       ]
     }
   ]

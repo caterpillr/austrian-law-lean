@@ -10,7 +10,7 @@ keine Rechtsaussage.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Fassung des Gesetzestextes: 2026-12-29
+-- Fassung des Gesetzestextes: 2027-01-01
 
 namespace AustrianLawLean.ZPO.DiagrammVerweiseDaten
 
@@ -117,7 +117,7 @@ def module : List Modul :=
     { name := "Revisionserhebung505", bestimmungen := "§§ 505 bis 507b", kurz := "§§ 505 bis 507b", nor := "NOR40106072" },
     { name := "Revisionsrekurs526", bestimmungen := "§§ 526 bis 528b", kurz := "§§ 526 bis 528b", nor := "NOR12020671" },
     { name := "Revisionsverfahren508", bestimmungen := "§§ 508 bis 513", kurz := "§§ 508 bis 513", nor := "NOR40106073" },
-    { name := "Revisionszulaessigkeit502", bestimmungen := "§§ 501 bis 504", kurz := "§§ 501 bis 504", nor := "NOR40106070" },
+    { name := "Revisionszulaessigkeit502", bestimmungen := "§§ 501 bis 504", kurz := "§§ 501 bis 504", nor := "NOR40279836" },
     { name := "RuhenVerfahren168", bestimmungen := "§§ 168 bis 170", kurz := "§§ 168 bis 170", nor := "NOR12020301" },
     { name := "Sachverstaendige351", bestimmungen := "§§ 351, 352, 353, 354", kurz := "§§ 351, 352, 353, 354", nor := "NOR12020487" },
     { name := "SachverstaendigenAblehnung355", bestimmungen := "§§ 355, 356", kurz := "§§ 355, 356", nor := "NOR12020491" },

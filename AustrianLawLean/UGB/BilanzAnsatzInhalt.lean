@@ -194,14 +194,14 @@ def passiverRap (einnahmeVorStichtag ertragNachStichtag : Nat) : Nat := min einn
 
 /-- Abs 7 Satz 1: Der Unterschiedsbetrag zwischen höherem Rückzahlungsbetrag und Ausgabebetrag einer Verbindlichkeit, aktiv abzugrenzen.
     `gjBeginn`: Beginn des Geschäftsjahres. Nach dem 31. Dezember 2026 gibt es Abs 7 nicht mehr (`none`, § 908 Abs 11 Satz 1).
-    @key 10001702/p198/abs7/satz1 -/
+    Vorfassung bis 31. Dezember 2026, im geltenden Text ohne Stelle. -/
 def disagio (gjBeginn : AustrianLawLean.Grundlagen.Datum) (rueckzahlungsbetrag ausgabebetrag : Nat) : Option Nat :=
   if AustrianLawLean.Grundlagen.Datum.le gjBeginn ⟨2026, 12, 31⟩ then
     some (rueckzahlungsbetrag - ausgabebetrag)
   else none
 
 /-- Abs 7 Satz 2: Der Tilgungsplan tilgt den Betrag durch planmäßige jährliche Abschreibungen ganz (die Raten summieren sich zum Betrag).
-    @key 10001702/p198/abs7/satz2 -/
+    Vorfassung bis 31. Dezember 2026, im geltenden Text ohne Stelle. -/
 def tilgungsplanGenuegt (betrag : Nat) (jahresraten : List Nat) : Bool := jahresraten.sum == betrag
 
 /-! ## § 198 Abs 8: Rückstellungen -/

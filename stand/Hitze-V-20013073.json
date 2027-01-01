@@ -1,0 +1,73 @@
+{
+  "gesetzesnummer": "20013073",
+  "indizes": [
+    "60/02 Arbeitnehmerschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Hitze-V",
+      "gesetzesnummer": "20013073",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40274780",
+      "hash": "sha256:c503197e7acfd162113ce0f37de7ec482174f6968e3b4bfccff03c6249b37bff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/HitzeUndVibration.lean"
+      ]
+    },
+    {
+      "kurz": "Hitze-V",
+      "gesetzesnummer": "20013073",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40274783",
+      "hash": "sha256:6145cf0b5895e8a0afa0ac4a5e51e671cb007621eea115309cb4aa7cbc9f1a0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/HitzeUndVibration.lean"
+      ]
+    },
+    {
+      "kurz": "Hitze-V",
+      "gesetzesnummer": "20013073",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40274784",
+      "hash": "sha256:4d43194c1b01f12334d3be984bfe84c926a196ac1cf98fee24275e4a00123594",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/HitzeUndVibration.lean"
+      ]
+    },
+    {
+      "kurz": "Hitze-V",
+      "gesetzesnummer": "20013073",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40274785",
+      "hash": "sha256:4d5bf375d748adf8d08f70018f9c4463c468383654d48b29f2ccf95e7487575d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/HitzeUndVibration.lean"
+      ]
+    },
+    {
+      "kurz": "Hitze-V",
+      "gesetzesnummer": "20013073",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40274788",
+      "hash": "sha256:faea593e0977ff2216e0e3c12bdae4129244fb5d03f1b81ad99109426adb6700",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/HitzeUndVibration.lean"
+      ]
+    }
+  ]
+}

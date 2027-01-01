@@ -10,8 +10,7 @@ Fassung: RIS, geltende Fassung vom 26. Dezember 2026, CC BY 4.0, BAO (Gesetzesnu
 (`NOR40217482`), § 153f (`NOR40217483`), § 153g (`NOR40217484`) seit 1. Jänner 2021, § 153h (`NOR40262249`), § 153j
 (`NOR40262251`), § 153k (`NOR40262252`), § 153l (`NOR40262253`) seit 1. Dezember 2024, § 153i (`NOR40271083`) seit
 1. September 2025. **Fassung ab 1. Jänner 2027** (BGBl. I Nr. 129/2026, Art 13 Z 8 bis 13, § 323 Abs 93 BAO): §§ 153a bis 153d, 153f
-und 153g ändern sich; die RIS-Gesamtfassung zeigte das am 30. Dezember 2026 noch nicht, gelesen ist die Kundmachung im
-BGBl. Die Zitate unten geben die Fassung bis 31. Dezember 2026 wieder; die neuen Sätze, die etwas ändern, stehen in
+und 153g sind geändert (§ 153a `NOR40282797`, § 153b `NOR40282798`, § 153c `NOR40282799`, § 153d `NOR40282800`, § 153f `NOR40282801`, § 153g `NOR40282802`). Die Zitate unten geben die Fassung bis 31. Dezember 2026 wieder; die neuen Sätze, die etwas ändern, stehen in
 „Ab 1. Jänner 2027“. Die Stellen-Tags zählen die alte Fassung.
 
 Vorfassung (historisch): § 153b (`NOR40217479`), mit denselben Bedingungen und derselben
@@ -143,11 +142,11 @@ Zitate:
 * **§ 153l Abs 3 Z 3 BAO:** „wenn für die Erhebung der Umsatzsteuer bzw. der Einkommensteuer des Antragstellers oder eines der im Antrag angeführten voraussichtlichen Erwerber oder – gegebenenfalls – für die Feststellung der Einkünfte der Mitunternehmerschaft – nicht mehr das Finanzamt Österreich zuständig ist.“
 * **§ 153l Abs 4 BAO:** „Die Betroffenen sind über die Beendigung der Unternehmensübertragung zu verständigen.“
 
-Ab 1. Jänner 2027 (Kundmachung BGBl. I Nr. 129/2026):
-* **§ 153b Abs 1 BAO:** *Ein Antrag auf begleitende Kontrolle kann von Unternehmern gemäß § 1, § 2 oder § 3 UGB oder Privatstiftungen, die alleine oder gemeinsam mit anderen Privatstiftungen mit mehr als 50% des Kapitals und der Stimmrechte an Unternehmern gemäß Z 1 unmittelbar beteiligt sind, gestellt werden, wenn diese:* *nach dem UGB oder anderen gesetzlichen Vorschriften zur Führung von Büchern verpflichtet sind oder freiwillig Bücher führen und* *im Inland ihre Geschäftsleitung, ihren Sitz, ihren Wohnsitz oder eine Betriebsstätte haben und* *über sie in den fünf Jahren vor der Antragstellung wegen eines in den letzten sieben Jahren vor der Antragstellung vorsätzlich oder grob fahrlässig begangenen Finanzvergehens rechtskräftig keine Strafe oder Verbandsgeldbuße verhängt worden ist.*
-* **§ 153b Abs 2 BAO:** *Darüber hinaus muss für die Zulässigkeit des Antrages Folgendes vorliegen:* *Ein Gutachten gemäß Abs. 6, wonach der Antragsteller und, im Fall eines Kontrollverbunds, jeder im Antrag angeführte Unternehmer von einem Steuerkontrollsystem gemäß Abs. 5 erfasst ist.* *Der Antragsteller oder, im Fall eines Kontrollverbunds, mindestens einer der im Antrag angeführten Unternehmer* (mehr als 40 Millionen Euro Umsatzerlöse in den beiden Wirtschaftsjahren, Kreditinstitut oder Versicherung, wie bisher).
+Ab 1. Jänner 2027 (BGBl. I Nr. 129/2026):
+* **§ 153b Abs 1 BAO:** „Ein Antrag auf begleitende Kontrolle kann von Unternehmern gemäß § 1, § 2 oder § 3 UGB oder Privatstiftungen, die alleine oder gemeinsam mit anderen Privatstiftungen mit mehr als 50% des Kapitals und der Stimmrechte an Unternehmern gemäß Z 1 unmittelbar beteiligt sind, gestellt werden, wenn diese:“ „nach dem UGB oder anderen gesetzlichen Vorschriften zur Führung von Büchern verpflichtet sind oder freiwillig Bücher führen und“ „im Inland ihre Geschäftsleitung, ihren Sitz, ihren Wohnsitz oder eine Betriebsstätte haben und“ „über sie in den fünf Jahren vor der Antragstellung wegen eines in den letzten sieben Jahren vor der Antragstellung vorsätzlich oder grob fahrlässig begangenen Finanzvergehens rechtskräftig keine Strafe oder Verbandsgeldbuße verhängt worden ist.“
+* **§ 153b Abs 2 BAO:** „Darüber hinaus muss für die Zulässigkeit des Antrages Folgendes vorliegen:“ „Ein Gutachten gemäß Abs. 6, wonach der Antragsteller und, im Fall eines Kontrollverbunds, jeder im Antrag angeführte Unternehmer von einem Steuerkontrollsystem gemäß Abs. 5 erfasst ist.“ „Der Antragsteller oder, im Fall eines Kontrollverbunds, mindestens einer der im Antrag angeführten Unternehmer“ (mehr als 40 Millionen Euro Umsatzerlöse in den beiden Wirtschaftsjahren, Kreditinstitut oder Versicherung, wie bisher).
 * **§ 153b Abs 6 BAO:** Das Gutachten kann auch ein Genossenschaftsrevisionsverband oder die Prüfungsstelle des Sparkassen-Prüfungsverbandes erstellen.
-* **§ 153d Abs 1 BAO** (Auszug): *die Voraussetzungen des § 153b Abs. 1 Z 1 bis 3 erfüllen, zu verfügen, soweit diese sich als steuerlich zuverlässig erwiesen haben.* *Für alle, die diese Voraussetzungen nicht erfüllen, ist der Antrag mit Bescheid abzuweisen.*
+* **§ 153d Abs 1 BAO** (Auszug): „die Voraussetzungen des § 153b Abs. 1 Z 1 bis 3 erfüllen, zu verfügen, soweit diese sich als steuerlich zuverlässig erwiesen haben.“ „Für alle, die diese Voraussetzungen nicht erfüllen, ist der Antrag mit Bescheid abzuweisen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -188,15 +187,19 @@ abgefragt.
 
 @nicht-modelliert p153c/abs2/satz2: Kriterien der Zuverlässigkeit sind nur beispielhaft (‚insbesondere‘) und ungewichtet; sie gehen als eine Wertung in `bao_bescheid153c` ein.
 
-@nicht-modelliert p153b/abs2/satz1: Wahlrecht, für welche verbundenen Unternehmer beantragt wird; Eingabe `verbund`.
+@nicht-modelliert p153b/abs3/satz1: Wahlrecht, für welche verbundenen Unternehmer beantragt wird; Eingabe `verbund`.
 
 @nicht-modelliert p153a/t1/satz2, p153a/t1/satz3, p153a/t1/satz4: Überblick über Umfang, Offenlegung, Kontakt und Auskunft; die Regeln stehen in den §§ 153b und 153f.
 
-@nicht-modelliert p153b/abs3/satz1: Wer den Antrag bei welchem Amt stellt, ist eine Verfahrensvorschrift ohne Rechenschritt.
+@nicht-modelliert p153b/abs3/satz2, p153b/abs3/satz3: Begriff des verbundenen Unternehmers und des Kontrollverbunds; wer dazugehört, ist Eingabe (`verbund`).
 
-@nicht-modelliert p153b/abs6/satz1, p153b/abs6/satz2, p153b/abs6/satz3, p153b/abs6/satz4: Beschreibung des Steuerkontrollsystems; ob es besteht, sagt das Gutachten (Eingabe `imGutachten`).
+@nicht-modelliert p153b/abs4/satz1: Die Einbringung über FinanzOnline ist eine Verfahrensvorschrift ohne Rechenschritt.
 
-@nicht-modelliert p153b/abs7/satz1, p153b/abs7/satz3: Verordnungsermächtigung und Zeitpunkt der ersten Übermittlung.
+@nicht-modelliert p153b/abs5/satz1, p153b/abs5/satz2, p153b/abs5/satz3, p153b/abs5/satz4: Beschreibung des Steuerkontrollsystems; ob es besteht, sagt das Gutachten (Eingabe `imGutachten`).
+
+@nicht-modelliert p153b/abs6/satz1, p153b/abs6/satz2: Wer das Gutachten erstellt und wie es zu unterzeichnen und zu übermitteln ist; das Modell fragt nur, ob es vorliegt.
+
+@nicht-modelliert p153b/abs6/satz4, p153b/abs7: Zeitpunkt der ersten Übermittlung und Verordnungsermächtigung.
 
 @nicht-modelliert p153c/abs1/satz1, p153c/abs1/satz3, p153c/abs2/z1, p153c/abs2/z2, p153c/abs2/z3/satz1, p153c/abs2/z3/lita, p153c/abs2/z3/litb, p153c/abs2/z3/litc, p153c/abs2/z3/litd, p153c/abs2/z3/lite, p153c/abs2/z3/litf, p153c/abs2/z3/litg, p153c/abs2/z3/lith: Prüfpflicht, Amtshilfe bei der Prüfung und die ungewichteten Umstände der Zuverlässigkeit (eine Wertung in `bao_bescheid153c`).
 
@@ -244,7 +247,7 @@ def bao_schwelle153b : Nat := 4000000000
 
 /-- § 153b Abs 4 Z 3, erster Strich: Umsatzerlöse ‚in den beiden Wirtschaftsjahren‘ über 40 Millionen Euro. Ob jedes Jahr
     für sich oder beide zusammen gemeint sind, sagt der Text nicht; führen die Lesarten zu Verschiedenem, `offen`.
-    @key p153b/abs4/z3/strich1 -/
+    @key p153b/abs2/z2/lita -/
 def bao_umsatz153b (vorjahr vorvorjahr : Nat) : Wertung :=
   let jeJahr := decide (bao_schwelle153b < vorjahr) && decide (bao_schwelle153b < vorvorjahr)
   let zusammen := decide (bao_schwelle153b < vorjahr + vorvorjahr)
@@ -274,7 +277,7 @@ def bao_innerhalb (antrag : Datum) (jahre : Nat) (tag : Datum) : Wertung :=
 
 /-- § 153b Abs 4 Z 2: Schließt die Strafe aus? Rechtskraft in den letzten fünf Jahren wegen einer Tat aus den letzten
     sieben Jahren.
-    @key p153b/abs4/z2 -/
+    @key p153b/abs1/z3 -/
 def bao_strafeSchliesstAus (antrag : Datum) (s : Strafe153b) : Wertung :=
   Wertung.und (bao_innerhalb antrag 5 s.rechtskraft) (bao_innerhalb antrag 7 s.begangen)
 
@@ -359,7 +362,7 @@ def bao_einer153b (u : Unternehmer153b) : Wertung :=
 
 /-- § 153b Abs 2 Satz 2: Gehört ein Unternehmer des Verbunds zu einer Gruppe nach § 9 KStG, muss der Antrag alle
     inländischen Mitglieder und den Gruppenträger umfassen.
-    @key p153b/abs2/satz2 -/
+    @key p153b/abs3/satz4 -/
 def bao_gruppeVollstaendig153b (inGruppe alleInlaendischenUndTraeger : Bool) : Bool :=
   !inGruppe || alleInlaendischenUndTraeger
 
@@ -386,13 +389,11 @@ def bao_zulaessig2027 (a : Antrag153b) : Wertung :=
     @key p153b/abs1/satz1
     @key p153b/abs1/z1
     @key p153b/abs1/z2
-    @key p153b/abs1/s1
-    @key p153b/abs4/satz1
-    @key p153b/abs4/z1
-    @key p153b/abs4/z3/satz1
-    @key p153b/abs4/z3/strich2
-    @key p153b/abs4/z3/strich3
-    @key p153b/abs4/z4 -/
+    @key p153b/abs2/satz1
+    @key p153b/abs2/z1
+    @key p153b/abs2/z2/satz1
+    @key p153b/abs2/z2/litb
+    @key p153b/abs2/z2/litc -/
 def bao_voraussetzungen153b (a : Antrag153b) : Wertung :=
   if tagNr a.tag.jahr a.tag.monat a.tag.tag < tagNr 2019 1 1 then .offen
   else if !((a.unternehmerUgb || a.privatstiftungMehrheit) && a.inland) then .nein
@@ -487,8 +488,8 @@ theorem bao_antrag153b_2027 :
 
 /-- § 153b Abs 3: Zeitpunkt des Antrags ist die letzte Bestätigung über FinanzOnline; ohne alle Bestätigungen gibt es
     keinen.
-    @key p153b/abs3/satz2
-    @key p153b/abs3/satz3 -/
+    @key p153b/abs4/satz2
+    @key p153b/abs4/satz3 -/
 def bao_antragszeitpunkt (bestaetigungen : List (Option Tag)) : Option Tag :=
   if bestaetigungen.isEmpty then none else bestaetigungen.foldl (fun acc b => do return max (← acc) (← b)) (some 0)
 
@@ -509,7 +510,7 @@ def bao_verbunden (kapitalUeberFuenfzig stimmenUeberFuenfzig kstgFestgestellt : 
 /-- § 153b Abs 7 und § 153f Abs 5: Ist das Gutachten noch verwendbar? Spätestens nach drei Jahren zu erneuern, bei
     wesentlichen Veränderungen des Steuerkontrollsystems schon früher, mit qualifizierter Signatur oder Siegel. Ob es
     auch plausibel ist, prüft das Finanzamt (nicht gerechnet).
-    @key p153b/abs7/satz2 -/
+    @key p153b/abs6/satz3 -/
 def bao_gutachtenAktuell (erstellt heute : Datum) (qualifiziert wesentlicheAenderung : Bool) : Bool :=
   decide (tagNr heute.jahr heute.monat heute.tag ≤ tagNr (erstellt.jahr + 3) erstellt.monat erstellt.tag) &&
     qualifiziert && !wesentlicheAenderung

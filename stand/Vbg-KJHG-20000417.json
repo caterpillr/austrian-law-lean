@@ -18,7 +18,8 @@
       "dateien": [
         "AustrianLawLean/VbgKBBG/Strafen.lean"
       ],
-      "notiz": "Fassung bis 31. 12. 2026"
+      "notiz": "Fassung bis 31. 12. 2026",
+      "ausser_kraft": "2026-12-31"
     },
     {
       "kurz": "Vbg. KJHG",

@@ -85,14 +85,17 @@
       "gesetzesnummer": "20000163",
       "art": "§",
       "nummer": "43",
-      "dokumentnummer": "LTI40049646",
-      "hash": "sha256:a1938b1472b6d44c579d0e486b4f18d86215c849844424617c754ec8c9c0c91a",
+      "dokumentnummer": "LTI40056734",
+      "hash": "sha256:970646aae30f20ac6dc16a32b0264e2646aebad2e38fe9e3bf2eee6bc8091209",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
       ],
-      "land": "Tirol"
+      "land": "Tirol",
+      "historisch": [
+        "LTI40049646"
+      ]
     }
   ],
   "judikatur": [

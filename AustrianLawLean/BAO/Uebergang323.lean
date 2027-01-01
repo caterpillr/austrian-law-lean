@@ -4,8 +4,8 @@ import AustrianLawLean.Grundlagen.Bundesland
 /-!
 # Inkrafttreten und Erstanwendung der BAO-Novellen (§§ 323 und 323a BAO)
 
-Fassung: RIS, geltende Fassung am 26. Dezember 2026, CC BY 4.0, BAO (Gesetzesnummer `10003940`): § 323
-(`NOR40279883`), § 323a (`NOR40118966`).
+Fassung: RIS, geltende Fassung seit 1. Jänner 2027, CC BY 4.0, BAO (Gesetzesnummer `10003940`): § 323
+(`NOR40282812`), § 323a (`NOR40118966`).
 
 Zitate:
 * **§ 323 Abs 1 BAO:** „Dieses Bundesgesetz tritt am 1. Jänner 1962 in Kraft.“
@@ -51,6 +51,12 @@ Keine Rechtsauskunft. Siehe README.
 
 -- Modultabelle: §§ 323, 323a BAO | `automaten_bis_2029`, `stichtag_am_31_12_2000`, `erstanwendung_grenztage`, `uebergang_323_sonderfaelle`, `uebergang_323a_faelle`, `bao323_unerledigt_und_laender`
 
+-- @nicht-modelliert p323/abs91: reines Inkrafttreten (§ 211 Abs 8 und § 211a ab 1. Jänner 2026)
+-- @nicht-modelliert p323/abs93/satz1: reines Inkrafttreten der Fassungen aus BGBl. I Nr. 129/2026
+-- @nicht-modelliert p323/abs93/satz2: Einleitung der Anwendungsregeln
+-- @nicht-modelliert p323/abs93/z2: Anwendung von § 211a Abs 3 auf Grundstücksveräußerungen nach dem 31. Dezember 2026; § 211a ist nicht erfasst
+-- @nicht-modelliert p323/abs93/z3: Anwendung des § 215a Abs 2 und 3 erst nach Kundmachung der technischen Voraussetzungen; § 215a ist nicht erfasst
+-- @nicht-modelliert p323/abs94: Inkrafttreten des § 239 Abs 2 und 3 am 1. Jänner 2028 (gerechnet in `BAO.Rueckzahlung239`), der Rest sind RIS-Anmerkungen
 -- @nicht-modelliert p323/abs1: Inkrafttreten der BAO 1962; Grundlage von `BAO.Uebergang317.neueFristGilt`
 -- @nicht-modelliert p323/abs2/satz1: reines Inkrafttreten; wirkt nur mit Satz 2 (`neuBeiAnhaengig1993`)
 -- @nicht-modelliert p323/abs3/satz1: reines Inkrafttreten

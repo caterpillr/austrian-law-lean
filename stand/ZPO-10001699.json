@@ -95,17 +95,20 @@
       "gesetzesnummer": "10001699",
       "art": "§",
       "nummer": "501",
-      "dokumentnummer": "NOR40106070",
+      "dokumentnummer": "NOR40279836",
+      "hash": "sha256:5414617cb7a44fd1d89333daf887747949525107ce70de30909322426e23b09d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/Faelle/Werklohnklage.lean",
         "AustrianLawLean/ZPO/Revisionszulaessigkeit502.lean",
         "AustrianLawLean/ZPO/Verfahrensgang.lean"
       ],
-      "bekannt": [
-        "NOR40279836"
-      ],
-      "notiz": "Abs 1: Grenze der Bagatellberufung 2 700 auf 3 500 Euro, NOR40279836 ab 2027-01-01 (BGBl. I Nr. 62/2026), anzuwenden bei Entscheidung erster Instanz nach dem 31.12.2026 (§ 636 Abs 7, NOR40279839); Abs 2 wörtlich gleich; im Modell grenzeBagatelle mit Stichtag, Änderungstest 17"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40279836 (vorher NOR40106070). Notiz davor: Abs 1: Grenze der Bagatellberufung 2 700 auf 3 500 Euro, NOR40279836 ab 2027-01-01 (BGBl. I Nr. 62/2026), anzuwenden bei Entscheidung erster Instanz nach dem 31.12.2026 (§ 636 Abs 7, NOR40279839); Abs 2 wörtlich gleich; im Modell grenzeBagatelle mit Stichtag, Änderungstest 17",
+      "historisch": [
+        "NOR40106070"
+      ]
     },
     {
       "kurz": "ZPO",
@@ -241,30 +244,36 @@
       "gesetzesnummer": "10001699",
       "art": "§",
       "nummer": "517",
-      "dokumentnummer": "NOR40124573",
+      "dokumentnummer": "NOR40279837",
+      "hash": "sha256:94dde89b7184c4e5465c6995980d8c964bd1426a613c2dd0e21371e698467fa8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/ZPO/Rekurs514.lean",
         "AustrianLawLean/ZPO/Verfahrensgang.lean"
       ],
-      "bekannt": [
-        "NOR40279837"
-      ],
-      "notiz": "Abs 1: Rekursgrenze 2 700 auf 3 500 Euro ab 2027-01-01 (BGBl. I Nr. 62/2026, § 636 Abs 7: bei Entscheidung erster Instanz nach dem 31.12.2026); im Modell nicht abgebildet, im Kopf von ZPO/Verfahrensgang.lean vermerkt"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40279837 (vorher NOR40124573). Notiz davor: Abs 1: Rekursgrenze 2 700 auf 3 500 Euro ab 2027-01-01 (BGBl. I Nr. 62/2026, § 636 Abs 7: bei Entscheidung erster Instanz nach dem 31.12.2026); im Modell nicht abgebildet, im Kopf von ZPO/Verfahrensgang.lean vermerkt",
+      "historisch": [
+        "NOR40124573"
+      ]
     },
     {
       "kurz": "ZPO",
       "gesetzesnummer": "10001699",
       "art": "§",
       "nummer": "518",
-      "dokumentnummer": "NOR40106075",
+      "dokumentnummer": "NOR40279838",
+      "hash": "sha256:713633380872ffaffa3fd016594d1ba0d3264894539dfeb6b8fda13b9be5ec37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/ZPO/Rekurs514.lean",
         "AustrianLawLean/ZPO/Verfahrensgang.lean"
       ],
-      "bekannt": [
-        "NOR40279838"
-      ],
-      "notiz": "Abs 3: Grenze für die Anfechtung des Endbeschlusses im Besitzstörungsverfahren 2 700 auf 3 500 Euro ab 2027-01-01 (BGBl. I Nr. 62/2026, § 636 Abs 7); im Modell nicht abgebildet, im Kopf von ZPO/Verfahrensgang.lean vermerkt"
+      "notiz": "Seit 1. 1. 2027 gilt NOR40279838 (vorher NOR40106075). Notiz davor: Abs 3: Grenze für die Anfechtung des Endbeschlusses im Besitzstörungsverfahren 2 700 auf 3 500 Euro ab 2027-01-01 (BGBl. I Nr. 62/2026, § 636 Abs 7); im Modell nicht abgebildet, im Kopf von ZPO/Verfahrensgang.lean vermerkt",
+      "historisch": [
+        "NOR40106075"
+      ]
     },
     {
       "kurz": "ZPO",

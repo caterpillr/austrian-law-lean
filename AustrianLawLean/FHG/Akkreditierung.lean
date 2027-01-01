@@ -71,6 +71,8 @@ selbst sagt er nichts) und VfGH (0); `"FHG §7"` bei VwGH und VfGH: 0 Treffer.
 * @nicht-modelliert p8/abs3: Voraussetzungen je Ziffer als Inhalt der Nachweise; welche Ziffern zu belegen sind, rechnet `nachweiseAbs3`.
 * @nicht-modelliert p8/abs6: Antrag enthält die Nachweise, Vollständigkeit.
 * @nicht-modelliert p8/abs8: Namensrecht akkreditierter Fachhochschulen, ohne weitere Voraussetzung.
+* @nicht-modelliert p27/abs25: Außerkrafttreten früherer Verordnungen mit 31. März 2027, Übergangsregel.
+* @nicht-modelliert p27/abs26: Anwendungsbeginn des § 11 Abs 1a, Übergangsregel.
 
 Keine Rechtsauskunft. Siehe README.
 -/

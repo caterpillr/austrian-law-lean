@@ -63,14 +63,17 @@
       "gesetzesnummer": "10004841",
       "art": "§",
       "nummer": "9",
-      "dokumentnummer": "NOR40025065",
-      "hash": "sha256:cb89839c36ac85b0caa8f2fbfd031e643b24ecd25e599c62b6e0017bb0c78757",
+      "dokumentnummer": "NOR40282828",
+      "hash": "sha256:eaa7a0bdebe13a947f91e47d7d85d97fab077bf609464b9de068702b23ffe157",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BAO/Abgabentermine.lean",
         "AustrianLawLean/KommStG/Kommunalsteuer.lean",
         "AustrianLawLean/KommStG/SteuerAllaussagen.lean"
+      ],
+      "historisch": [
+        "NOR40025065"
       ]
     },
     {
@@ -115,6 +118,19 @@
       "historisch": [
         "NOR12052711",
         "NOR40025066"
+      ]
+    },
+    {
+      "kurz": "KommStG 1993",
+      "gesetzesnummer": "10004841",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40282829",
+      "hash": "sha256:1cd01f6904091ab8769ca20263e661274309031c0ac109539a1e8be0ddd0d19d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KommStG/Kommunalsteuer.lean"
       ]
     }
   ],

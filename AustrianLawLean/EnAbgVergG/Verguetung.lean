@@ -3,9 +3,9 @@ import AustrianLawLean.Energieabgaben.Gemeinsam
 /-!
 # Energieabgabenvergütung: Vergütungsbetrag, Anspruch und Fristen (§§ 1 bis 4 EnAbgVergG)
 
-Fassung: RIS, geltende Fassung vom 7. Dezember 2026 (unverändert gegenüber der Fassung vom 13. April 2022), CC BY 4.0.
+Fassung: RIS, geltende Fassung vom 7. Dezember 2026 (unverändert gegenüber der Fassung vom 13. April 2022); für § 2 und § 4 zusätzlich die Fassung vom 1. Jänner 2027 (BGBl. I Nr. 129/2026), CC BY 4.0.
 Energieabgabenvergütungsgesetz (EnAbgVergG, im Gesetzestext und in der Rechtsprechung „EAVG“, BGBl. Nr. 201/1996, Art 62 des
-Strukturanpassungsgesetzes 1996) § 1 (`NOR40218256`), § 2 (`NOR40243167`), § 3 (`NOR40196817`), § 4 (`NOR40243168`), zuletzt
+Strukturanpassungsgesetzes 1996) § 1 (`NOR40218256`), § 2 (`NOR40282529`, bis 2026 `NOR40243167`), § 3 (`NOR40196817`), § 4 (`NOR40282530`), zuletzt
 geändert durch BGBl. I Nr. 46/2022.
 
 ## Zitate
@@ -31,6 +31,9 @@ geändert durch BGBl. I Nr. 46/2022.
   Z 3 0,15 €/Gigajoule; d) für Heizöl Extraleicht nach § 1 Abs. 3 Z 4 lit. a ( 21 €/1000 Liter; e) für Heizöl leicht, mittel, schwer nach § 1 Abs. 3 Z 4 lit. b 15 €/1000 kg; f) für Flüssiggas nach
   § 1 Abs. 3 Z 4 lit. c 7,5 €/1000 kg. Der Vergütungsbetrag wird abzüglich eines allgemeinen Selbstbehaltes von 400 €
   gutgeschrieben.“
+* **§ 2 Abs 2 Z 2 lit b EnAbgVergG, ab 1. Jänner 2027** (`NOR40282529`): „für Erdgas nach § 1 Abs. 3 Z 2 0,5185 €/MWh;“ Nach § 4 ist
+  diese Fassung auf Erdgas anzuwenden, das nach § 5 Abs 2 des Erdgasabgabegesetzes in der Fassung ab 2027 versteuert wurde; bis dahin
+  versteuertes Erdgas bleibt bei 0,00598 € je Normkubikmeter. Das Modell führt beide Mengen (`normkubikmeter`, `erdgasMWh`).
 * **§ 2 Abs 2 Z 3 Satz 1 EnAbgVergG:** „Betriebe, die für das vorangegangene Kalenderjahr (Wirtschaftsjahr) Anspruch auf
   Energieabgabenvergütung haben, können für das auf dieses folgende Kalenderjahr (Wirtschaftsjahr) einen Antrag auf Vorausvergütung
   in der Höhe von 5 % der Vergütungssumme des vorangegangenen Kalenderjahres (Wirtschaftsjahres) stellen.“
@@ -158,8 +161,10 @@ def euro (n : Nat) : Nat := n * 100000
 structure Verbrauch where
   /-- Elektrische Energie in kWh (lit a: 0,0005 Euro je kWh). -/
   kwh : Nat
-  /-- Erdgas in Normkubikmetern (lit b: 0,00598 Euro je Normkubikmeter). -/
+  /-- Nach § 5 ErdgasAbgG in der Fassung bis 2026 versteuertes Erdgas in Normkubikmetern (lit b alt: 0,00598 Euro je Normkubikmeter). -/
   normkubikmeter : Nat
+  /-- Nach § 5 ErdgasAbgG in der Fassung ab 2027 versteuertes Erdgas in MWh (lit b neu: 0,5185 Euro je MWh; § 4 EnAbgVergG). -/
+  erdgasMWh : Nat
   /-- Kohle in Gigajoule (lit c: 0,15 Euro je Gigajoule). -/
   kohleGigajoule : Nat
   /-- Heizöl Extraleicht in Litern (lit d: 21 Euro je 1000 Liter). -/
@@ -171,12 +176,12 @@ structure Verbrauch where
   deriving DecidableEq, Repr
 
 /-- Kein Verbrauch. -/
-def Verbrauch.keiner : Verbrauch := ⟨0, 0, 0, 0, 0, 0⟩
+def Verbrauch.keiner : Verbrauch := ⟨0, 0, 0, 0, 0, 0, 0⟩
 
-/-- § 2 Abs 2 Z 2 lit a bis f: die Summe der Selbstbehalte in Millicent (0,0005 Euro sind 50, 0,00598 Euro 598, 0,15 Euro 15 000,
+/-- § 2 Abs 2 Z 2 lit a bis f: die Summe der Selbstbehalte in Millicent (0,0005 Euro sind 50, 0,00598 Euro 598, 0,5185 Euro je MWh 51 850, 0,15 Euro 15 000,
     21 Euro je 1000 l 2 100 je 1000 l, also 2 100 Millicent je Liter, 15 Euro je 1000 kg 1 500 je kg, 7,5 Euro je 1000 kg 750 Millicent je kg). -/
 def selbstbehaltSumme (v : Verbrauch) : Nat :=
-  v.kwh * 50 + v.normkubikmeter * 598 + v.kohleGigajoule * 15000 + v.heizoelExtraleichtLiter * 2100 + v.heizoelSchwerKg * 1500 +
+  v.kwh * 50 + v.normkubikmeter * 598 + v.erdgasMWh * 51850 + v.kohleGigajoule * 15000 + v.heizoelExtraleichtLiter * 2100 + v.heizoelSchwerKg * 1500 +
     v.fluessiggasKg * 750
 
 /-- § 2 Abs 2 Z 2 letzter Satz: der allgemeine Selbstbehalt von 400 Euro. -/
@@ -275,6 +280,7 @@ def beispielBetrieb : Verbrauch := { Verbrauch.keiner with kwh := 2000000 }
 example :
     selbstbehaltSumme beispielBetrieb = euro 1000 ∧
     selbstbehaltSumme { Verbrauch.keiner with normkubikmeter := 1000 } = 598000 ∧
+    selbstbehaltSumme { Verbrauch.keiner with erdgasMWh := 100 } = 5185000 ∧
     selbstbehaltSumme { Verbrauch.keiner with kohleGigajoule := 100 } = euro 15 ∧
     selbstbehaltSumme { Verbrauch.keiner with heizoelExtraleichtLiter := 1000 } = euro 21 ∧
     selbstbehaltSumme { Verbrauch.keiner with heizoelSchwerKg := 1000 } = euro 15 ∧

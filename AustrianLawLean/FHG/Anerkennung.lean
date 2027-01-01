@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 /-!
 # Fachhochschulgesetz: Anerkennung von Prüfungen und Kompetenzen (§ 12 FHG)
 
-Fassung: RIS, Fachhochschulgesetz (Gesetzesnummer 10009895), § 12 (`NOR40278446`, gültig ab 2. Juli 2026), gelesen am 13.
+Fassung: RIS, Fachhochschulgesetz (Gesetzesnummer 10009895), § 12 (`NOR40282394`, BGBl. I Nr. 133/2026; davor `NOR40278446`), gelesen am 13.
 Dezember 2026. Zum Verweis auf das Universitätsgesetz: UG 2002 § 78 (`NOR40269711`), gelesen am 13. Dezember 2026.
 
 Zitate:
@@ -13,9 +13,9 @@ Zitate:
   Studierenden sind Prüfungen, andere Studienleistungen und Kompetenzen anzuerkennen, wenn keine wesentlichen Unterschiede mit
   dem Anforderungsprofil hinsichtlich Inhalt und Umfang der zu erlassenden Lehrveranstaltungen oder den zu erlassenden Modulen
   bestehen. Eine Wissensüberprüfung ist in diesen Fällen nicht vorzusehen.“
-* **§ 12 Abs 3 FHG:** „Die Fachhochschule kann absolvierte Prüfungen im Sinne des § 78 Abs. 1 Z 2 lit. b und c UG bis zu einem
-  Höchstausmaß von 60 ECTS-Anrechnungspunkten sowie berufliche oder außerberufliche Kompetenzen bis zu einem Höchstausmaß von 60
-  ECTS-Anrechnungspunkten anerkennen. Diese Anerkennungen sind bis zu einem Höchstausmaß von insgesamt 90 ECTS-Anrechnungspunkten
+* **§ 12 Abs 3 FHG:** „Die Fachhochschule kann absolvierte Prüfungen im Sinne des § 78 Abs. 1 Z 2 lit. b bis d UG anerkennen, wobei sie absolvierte Prüfungen im Sinne
+  des § 78 Abs. 1 Z 2 lit b und c bis zu einem Höchstausmaß von 60 ECTS-Anrechnungspunkten sowie berufliche oder außerberufliche Kompetenzen bis zu einem Höchstausmaß von 60
+  ECTS-Anrechnungspunkten anerkennen kann. Diese Anerkennungen sind bis zu einem Höchstausmaß von insgesamt 90 ECTS-Anrechnungspunkten
   zulässig.“
 * **§ 78 Abs 1 Z 2 UG:** „sie an einer der folgenden Bildungseinrichtungen abgelegt wurden: a) einer anerkannten postsekundären
   Bildungseinrichtung gemäß § 51 Abs. 2 Z 1; b) einer berufsbildenden höheren Schule in den für die künftige Berufstätigkeit

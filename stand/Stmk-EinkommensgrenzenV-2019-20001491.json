@@ -17,7 +17,8 @@
       "hash_stand": "2020-01-01",
       "dateien": [
         "AustrianLawLean/StmkWFG/Beguenstigte.lean"
-      ]
+      ],
+      "ausser_kraft": "2023-09-29"
     },
     {
       "kurz": "Einkommensgrenzenanpassungsverordnung 2019",
@@ -31,7 +32,8 @@
       "hash_stand": "2020-01-01",
       "dateien": [
         "AustrianLawLean/StmkWFG/Beguenstigte.lean"
-      ]
+      ],
+      "ausser_kraft": "2023-09-29"
     }
   ]
 }

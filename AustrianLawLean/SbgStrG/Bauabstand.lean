@@ -6,6 +6,16 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 Keine Rechtsauskunft. Siehe README.
 
+**Zwei Fassungen.** Seit 23. Dezember 2026 (LGBl. Nr. 143/2026, § 47 Abs 11) lautet § 25 neu (`LSB40032330`): Bauverbot bis 10 m ab
+dem äußeren Rand des Straßengrabens statt Zustimmungspflicht bis 12 m ab dem Fahrbahnrand. Für neue Vorhaben gilt `pruefeNeu`;
+`pruefe` rechnet die Fassung bis 22. Dezember 2026 (`LSB40002340`), die nach § 47 Abs 16 für damals rechtmäßig bestehende
+Anlagen weiter anzuwenden ist.
+
+Zitate der neuen Fassung:
+* **§ 25 Abs 1:** „Innerhalb einer Entfernung bis 10 m dürfen außerhalb geschlossener Ortschaften beiderseits der Landesstraßen Neu-, Zu- und Umbauten nicht vorgenommen sowie Einfriedungen nicht angelegt und überhaupt Anlagen jeder Art weder errichtet noch geändert werden.“ „Dies gilt jedoch nicht für temporär errichtete und in der üblichen Weise gestaltete Weidezäune.“
+* **§ 25 Abs 2:** „Das Land (Landesstraßenverwaltung) hat auf Antrag Ausnahmen zuzustimmen, soweit dadurch Interessen des Straßenbaues sowie die Sicherheit, Leichtigkeit und Flüssigkeit des Verkehrs oder die künftige Verkehrsentwicklung nicht beeinträchtigt werden.“ „Eine solche Zustimmung ist auch bei Bauführungen über oder unter Landesstraßen erforderlich.“ „Bei Neu- und Zubauten von Gebäuden darf der Abstand von 5 m nicht unterschritten werden.“
+* **§ 25 Abs 3:** „In geschlossenen Ortschaften ist die festgesetzte Baulinie oder Baufluchtlinie einzuhalten.“ „Mangels einer solchen findet Abs 1 und Abs 2 Anwendung.“
+
 Das Gesetz findet auf Bundesstraßen keine Anwendung (§ 1 Abs 1); das Modell sagt für sie nichts.
 
 Fassung: RIS, Landesrecht Salzburg, ‚Gesamte Rechtsvorschrift für Salzburger Landesstraßengesetz 1972, Fassung vom 23.12.2026‘
@@ -80,7 +90,7 @@ stimmt mit dem Gesamttext überein. § 1 hat `LSB40002888` (gültig ab 1. 10. 20
 * **Bauordnung und Raumplanung des Landes:** nicht berührt.
 -/
 
--- Modultabelle: § 25 Abs 1 bis 3, § 1 Abs 3 Sbg. LStG 1972 | `sbg_jenseits_12m`, `sbg_ortschaft_satz1`, `sbg_zustimmung_steht_fest`
+-- Modultabelle: § 25 Sbg. LStG 1972 (neu seit 23. 12. 2026: 10 m ab Straßengraben; davor 12 m) | `sbg_neu_grenzen`, `sbg_jenseits_12m`, `sbg_zustimmung_steht_fest`
 
 namespace AustrianLawLean.SbgStrG.Bauabstand
 
@@ -281,6 +291,72 @@ theorem sbg_pruefe_monoton (g i o b : Bool) (a : Nat) :
 /-- Gilt § 25 für die Straße nicht (weder Landesstraße noch nach § 42 gleichgestellt), sagt das Modell nichts (`nichtErfasst`). -/
 theorem sbg_strasse_ohne_25 :
     pruefe ⟨false, 300, false, false, nein, false⟩ nein = .nichtErfasst := by
+  decide
+
+/-! ## Fassung seit 23. Dezember 2026 (LGBl. Nr. 143/2026) -/
+
+/-- Lage eines neuen Vorhabens. Der Abstand zählt ab dem äußeren Rand des Straßengrabens, Böschungsfuß, Einschnittskante oder
+    Bankett (§ 25 Abs 4). -/
+structure LageNeu where
+  /-- Gilt § 25 für die Straße? -/
+  gilt25 : Bool
+  abstandCm : Nat
+  innerhalbOrtschaft : Bool
+  baulinie : Bool
+  /-- Wertung: temporär errichteter und in der üblichen Weise gestalteter Weidezaun (§ 25 Abs 1 Satz 2)? -/
+  weidezaunTemporaer : Wertung
+  /-- Führt das Vorhaben über oder unter die Landesstraße (§ 25 Abs 2 Satz 3)? -/
+  ueberOderUnter : Bool
+  /-- Neu- oder Zubau eines Gebäudes (§ 25 Abs 2 Satz 4)? -/
+  neuOderZubauGebaeude : Bool
+
+/-- `ausnahmeZuErteilen`: Verbot, aber das Land hat auf Antrag zuzustimmen. `keinAnspruch`: die Interessen sind beeinträchtigt.
+    `gebaeudeUnter5m`: der Mindestabstand für Gebäude ist unterschritten, keine Ausnahme. -/
+inductive ErgebnisNeu where
+  | nichtErfasst
+  | baulinieEinhalten
+  | weidezaunAusgenommen
+  | ausnahmeZuErteilen
+  | keinAnspruch
+  | gebaeudeUnter5m
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 25 Abs 1 bis 3 in der neuen Fassung. `beeinträchtigt`: Werden Straßenbau, Sicherheit, Leichtigkeit, Flüssigkeit oder künftige
+    Verkehrsentwicklung beeinträchtigt? Über oder unter der Straße ist die Zustimmung unabhängig vom Abstand nötig (Lesart: auch
+    Gebäude dort sind an die 5 m gebunden, wenn sie näher liegen). -/
+def pruefeNeu (l : LageNeu) (beeintraechtigt : Wertung) : ErgebnisNeu :=
+  if !l.gilt25 then .nichtErfasst
+  else if l.innerhalbOrtschaft && l.baulinie then .baulinieEinhalten
+  else if decide (1000 < l.abstandCm) && !l.ueberOderUnter then .nichtErfasst
+  else match l.weidezaunTemporaer with
+    | ja => .weidezaunAusgenommen
+    | offen => .offen
+    | nein =>
+      if l.neuOderZubauGebaeude && decide (l.abstandCm < 500) then .gebaeudeUnter5m
+      else match beeintraechtigt with
+        | ja => .keinAnspruch
+        | nein => .ausnahmeZuErteilen
+        | offen => .offen
+
+/-- § 25 Abs 2 Satz 5: sechs Wochen ohne Zustimmung, dann entscheidet auf Antrag die Straßenrechtsbehörde. -/
+def zustimmungsFristWochen : Nat := 6
+
+/-- Grenzen der neuen Zone: 10,00 m gehört dazu, 10,01 m nicht; ein Gebäude mit 5,00 m ist genehmigungsfähig, mit 4,99 m nicht. -/
+theorem sbg_neu_grenzen :
+    pruefeNeu ⟨true, 1000, false, false, nein, false, false⟩ nein = .ausnahmeZuErteilen ∧
+      pruefeNeu ⟨true, 1001, false, false, nein, false, false⟩ nein = .nichtErfasst ∧
+      pruefeNeu ⟨true, 500, false, false, nein, false, true⟩ nein = .ausnahmeZuErteilen ∧
+      pruefeNeu ⟨true, 499, false, false, nein, false, true⟩ nein = .gebaeudeUnter5m ∧
+      pruefeNeu ⟨true, 499, false, false, nein, false, false⟩ ja = .keinAnspruch ∧
+      pruefeNeu ⟨true, 499, false, false, nein, false, false⟩ offen = .offen ∧
+      pruefeNeu ⟨true, 2000, false, false, nein, true, false⟩ nein = .ausnahmeZuErteilen ∧
+      pruefeNeu ⟨true, 300, false, false, ja, false, false⟩ ja = .weidezaunAusgenommen ∧
+      pruefeNeu ⟨true, 300, false, false, offen, false, false⟩ nein = .offen ∧
+      pruefeNeu ⟨true, 300, true, true, nein, false, true⟩ ja = .baulinieEinhalten ∧
+      pruefeNeu ⟨true, 300, true, false, nein, false, true⟩ nein = .gebaeudeUnter5m ∧
+      pruefeNeu ⟨false, 300, false, false, nein, false, true⟩ nein = .nichtErfasst ∧
+      zustimmungsFristWochen = 6 := by
   decide
 
 end AustrianLawLean.SbgStrG.Bauabstand
