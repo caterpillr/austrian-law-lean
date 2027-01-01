@@ -56,6 +56,10 @@ Nicht abgefragt.
   Gehörloseninstitut, Erzieher): für diese Verwendungen gibt das Modell offen.
 * Z 23.1 Abs 8 (außer Kraft) und Z 26.5 (aufgehoben).
 
+**Mutation:** `tools/mutiere.py`: 221 gültige Mutanten. Es überleben Änderungen an der Testliste `alle` und das Vertauschen
+der beiden Jahreszahlen in `evaluation` (nur ihre Summe zählt). Die Wortlaut-Tabelle hält die Werte fest; sie prüft den
+Text nicht selbst.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 

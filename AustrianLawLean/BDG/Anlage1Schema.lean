@@ -42,6 +42,9 @@ Zu den Anlagen nicht abgefragt.
   (§ 137, §§ 143, 147); welche Funktionsgruppe ein Arbeitsplatz hat, ist hier Eingabe.
 * Nachsicht: die Anlage selbst sieht keine vor; § 4 Abs 1b betrifft nur die Handlungsfähigkeit (Modul `BDG.Ernennung`).
 
+**Mutation:** `tools/mutiere.py`: 30 gültige Mutanten, 27 getötet. Die drei Überlebenden vertauschen Argumente von
+`Wertung.und` und `Wertung.oder`; sie ändern kein Ergebnis.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 

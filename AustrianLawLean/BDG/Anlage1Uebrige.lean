@@ -63,6 +63,10 @@ Nicht abgefragt.
 @nicht-modelliert anl2: Katalog der nach § 234 Abs 1 weiter geltenden Ausbildungs- und Prüfungsvorschriften; Folge: welche
 Prüfung eine Person abgelegt hat, ist hier keine Eingabe
 
+**Mutation:** `tools/mutiere.py`: 308 gültige Mutanten. Es überleben Änderungen an der Testliste `alle`, zwei an der
+Stufenzahl in `allgA` und eine an `direkt` für PT 9 in `definitivTabelle`, die gleichwertig sind. Die Wortlaut-Tabelle
+hält die Werte fest; sie prüft den Text nicht selbst.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 

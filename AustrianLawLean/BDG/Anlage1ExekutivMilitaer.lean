@@ -51,6 +51,10 @@ Nicht abgefragt.
 * Z 55.2 Abs 3 (Verordnung über die Art der praktischen Verwendung): nicht gelesen.
 * Z 59.4 Abs 2 (Musikoffiziere, die vor dem 1. Juli 1988 verwendet wurden): Übergang für einen abgeschlossenen Personenkreis.
 
+**Mutation:** `tools/mutiere.py`: 194 gültige Mutanten. Es überleben Änderungen an Testwerten (`alle`, `daheim`) und drei
+Abänderungen der Schwellen in `ausland`, die gleichwertig sind, weil die Summe aus Einsatz und sonstiger Verwendung
+schon ab sechs Monaten genügt. Die Wortlaut-Tabelle hält die Werte fest; sie prüft den Text nicht selbst.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -513,7 +517,7 @@ theorem bdg_anlage_exekutivmilitaer_wortlaut :
 
 /-- Grenzfälle zu Z 12.19 und 59.3. -/
 theorem bdg_anlage_ausland_grenzen :
-    ausland ⟨0, false, 0, 5, 0, .nein⟩ = .nein ∧ ausland ⟨0, false, 30, 2, 0, .nein⟩ = .offen ∧
+    ausland ⟨0, false, 0, 5, 0, .nein⟩ = .nein ∧ ausland ⟨0, false, 30, 2, 0, .nein⟩ = .offen ∧ ausland ⟨1, false, 1, 0, 0, .nein⟩ = .offen ∧
     ausland ⟨5, false, 0, 0, 0, .nein⟩ = .nein ∧ ausland ⟨2, true, 0, 0, 0, .nein⟩ = .nein ∧
     ausland ⟨3, true, 0, 0, 0, .nein⟩ = .ja ∧ ausland ⟨0, false, 59, 0, 35, .nein⟩ = .nein ∧
     h2Musik 6 = h2Musik 7 ∧ h2Musik 6 ≠ h2Musik 5 ∧ h2Musik 7 ≠ h2Musik 8 := by decide

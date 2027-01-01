@@ -58,6 +58,9 @@ Nicht abgefragt.
   im Ruhestand.
 * Richtverwendungen (Z 1.2 bis 1.11.4, 2.2 bis 2.10.3, 3.2 bis 3.10.4, 4.2 bis 4.4.4, 5.2 bis 5.4.7, 6.2, 7.2): Katalog.
 
+**Mutation:** `tools/mutiere.py`: 254 gültige Mutanten. Es überleben nur Änderungen an den Testlisten (`alle`, `voll`),
+die nichts vom Recht sagen. Die Wortlaut-Tabelle hält die Werte fest; sie prüft den Text nicht selbst.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
