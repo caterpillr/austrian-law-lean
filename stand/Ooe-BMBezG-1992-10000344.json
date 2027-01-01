@@ -122,6 +122,20 @@
       "land": "Oberösterreich",
       "gesetzesnummer": "10000344",
       "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LOO12008736",
+      "hash": "sha256:129c781dff2502563934d3d4b0f599607d887c5cb50a0f93112b3a5d7563f0af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeBMBezG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "Oö BMBezG 1992",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000344",
+      "art": "§",
       "nummer": "29",
       "dokumentnummer": "LOO12008746",
       "hash": "sha256:204aafbc00fe21e412c66d7200db239f66039f9af4fb0b02bb8cf77f31de0740",

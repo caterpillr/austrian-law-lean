@@ -27,7 +27,7 @@ Quelle der Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Suche nach dem Gesetzestitel „Wald- und Weideservituten-Landesgesetz“ in Vwgh, Lvwg und Vfgh: kein Rechtssatz gefunden (Stand
+Suche nach dem Gesetzestitel Wald- und Weideservituten-Landesgesetz in Vwgh, Lvwg und Vfgh: kein Rechtssatz gefunden (Stand
 1. Jänner 2027). Zu § 50 nicht abgefragt: das ist offen.
 
 ## Annahmen

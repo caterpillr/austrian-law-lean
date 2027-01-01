@@ -61,7 +61,7 @@ der WV LGBl. Nr. 89/1992 früheres Recht, vor 1973 die festen Beträge des § 34
 
 ## Rechtsprechung
 
-* Keine Rechtssätze zu §§ 2, 4, 12, 13 und 14 gefunden: Suche nach dem Titel „Oö. Bürgermeisterbezügegesetz“ in Vwgh, Lvwg und
+* Keine Rechtssätze zu §§ 2, 4, 12, 13 und 14 gefunden: Suche nach dem Titel Oö. Bürgermeisterbezügegesetz in Vwgh, Lvwg und
   Vfgh ergab keinen Treffer.
 
 ## Nicht modelliert
@@ -82,6 +82,20 @@ der WV LGBl. Nr. 89/1992 früheres Recht, vor 1973 die festen Beträge des § 34
 -/
 
 -- Modultabelle: § 2 Abs 2, § 4 Abs 1, § 12 Abs 3, § 13 Abs 1 und 3, § 14 Abs 2 OÖ BürgermeisterbezügeG 1992 | `amtsbezugProzent_grenzen`, `funktionsdauer_ab_114_monaten`, `laufende_hoechstens_80`
+
+/-! ## Stellen ohne eigene Rechnung
+
+@nicht-modelliert 10000344/p2/abs1: entfallene Bestimmung
+@nicht-modelliert 10000344/p2/abs3: die Einwohnerzahl zum Stichtag ist anzugeben; der Wechsel der Stufe wird nicht berechnet
+@nicht-modelliert 10000344/p4/abs1/satz2: welche Tätigkeiten neben dem Amt erlaubt bleiben, ist beim Merkmal „kein anderer Beruf“ anzugeben
+@nicht-modelliert 10000344/p4/abs2: die Abweichungen für Antragsbezieher (zwölf Monate, Pensionsgesetz 1965) werden nicht berechnet
+@nicht-modelliert 10000344/p4/abs3: ob der höhere Antragsbezug als Bemessungsgrundlage zählt, wird nicht berechnet; die Grundlage ist anzugeben
+@nicht-modelliert 10000344/p12/abs2: eine Wiederwahl ohne Unterbrechung ist bei der Funktionsdauer anzugeben
+@nicht-modelliert 10000344/p12/abs4: an die Verlassenschaft wird angewiesen; die Höhe ändert sich nicht
+@nicht-modelliert 10000344/p12/abs5: auf die Entschädigung kann nicht verzichtet werden; keine Rechnung
+@nicht-modelliert 10000344/p13/abs2: frühere Amtszeiten und schon abgegoltene Zeiten sind bei den Monaten anzugeben
+@nicht-modelliert 10000344/p14/abs1: die Bemessungsgrundlage ist anzugeben
+-/
 
 namespace AustrianLawLean.OoeBMBezG.Bezug
 
@@ -104,7 +118,8 @@ def anteil (betrag hundertstelProzent : Nat) : Geld :=
 /-- § 2 Abs 2: Amtsbezug in ganzen v.H. des Gehaltes eines Gemeindebeamten der Dienstklasse VII, Gehaltsstufe 7, nach der
     Einwohnerzahl (§ 2 Abs 3). Die Stufen sind inklusiv: bis 500, 501 bis 1.000, 1.001 bis 2.000, 2.001 bis 3.000, 3.001 bis
     4.000, 4.001 bis 5.000, 5.001 bis 7.000, 7.001 bis 9.000, 9.001 bis 11.000, 11.001 bis 13.000, 13.001 bis 15.000,
-    15.001 bis 20.000 und über 20.000 Einwohner. -/
+    15.001 bis 20.000 und über 20.000 Einwohner.
+    @key 10000344/p2/abs2 -/
 def amtsbezugProzent (einwohner : Nat) : Nat :=
   if einwohner ≤ 500 then 15
   else if einwohner ≤ 1000 then 25
@@ -131,6 +146,9 @@ example : [500, 501, 1000, 1001, 2000, 2001, 3000, 3001, 4000, 4001, 5000, 5001,
     [15, 25, 25, 35, 35, 45, 45, 50, 50, 55, 55, 60, 60, 70, 70, 80, 80, 100, 100, 110, 110, 120, 120, 130] := by
   decide
 
+/-- Die Stufe von 35 auf 45 v.H. liegt zwischen 2.000 und 2.001 Einwohnern (§ 2 Abs 2). -/
+theorem ooeBmbezg_amtsbezug_stufe_2001 : amtsbezugProzent 2000 = 35 ∧ amtsbezugProzent 2001 = 45 := by decide
+
 /-- Amtsbezug in Cent bei dem Gehalt `gehaltCent` (Dienstklasse VII, Gehaltsstufe 7) und der Einwohnerzahl (§ 2 Abs 2). -/
 def amtsbezugCent (gehaltCent einwohner : Nat) : Geld :=
   anteil gehaltCent (amtsbezugProzent einwohner * 100)
@@ -151,7 +169,8 @@ example : amtsbezugCentStichtag 1997 12 100000 1000 = none ∧ amtsbezugCentStic
     Beruf (§ 4 Abs 1 Satz 2).
     **Lesart:** `gehaltAmtsleiterCent` enthält die Zulagen, die 125 v.H. gelten also auch für sie. Der Wortlaut („125% des …
     Gehalts zuzüglich der entsprechenden … Zulagen“) lässt auch zu, die Zulagen unvervielfacht zuzuschlagen; der Satz
-    `lesart_zulagen` zeigt den Unterschied an einem Beispiel. -/
+    `lesart_zulagen` zeigt den Unterschied an einem Beispiel.
+    @key 10000344/p4/abs1/satz1 -/
 def antragsBezugCent (einwohner gehaltAmtsleiterCent : Nat) (antrag keinAnderer : Wertung) : Geld :=
   if einwohner ≤ 6000 then .nichtAnwendbar
   else match Wertung.und antrag keinAnderer with
@@ -169,12 +188,14 @@ example : antragsBezugCent 6000 100000 .ja .ja = .nichtAnwendbar ∧ antragsBezu
   decide
 
 /-- Funktionsdauer in ganzen Jahren nach § 13 Abs 3: Monate geteilt durch zwölf, plus ein Jahr, wenn der Bruchteil (Rest) mindestens
-    sechs Monate beträgt. `monate` ist die Funktionsdauer in Monaten. -/
+    sechs Monate beträgt. `monate` ist die Funktionsdauer in Monaten.
+    @key 10000344/p13/abs3 -/
 def vollerJahreFunktion (monate : Nat) : Nat :=
   monate / 12 + (if 6 ≤ monate % 12 then 1 else 0)
 
 /-- § 13 Abs 1: Die laufende Entschädigung setzt eine Funktionsdauer von wenigstens zehn Jahren voraus. `ja`: die Funktionsdauer
-    reicht dafür (die Voraussetzung ist erfüllt), `nein`: sie reicht nicht. Der Anspruch bleibt ein Antrag (§ 13 Abs 1). -/
+    reicht dafür (die Voraussetzung ist erfüllt), `nein`: sie reicht nicht. Der Anspruch bleibt ein Antrag (§ 13 Abs 1).
+    @key 10000344/p13/abs1 -/
 def funktionsdauerReicht (monate : Nat) : Wertung :=
   if 10 ≤ vollerJahreFunktion monate then .ja else .nein
 
@@ -195,7 +216,8 @@ example : funktionsdauerReicht 113 = .nein ∧ funktionsdauerReicht 114 = .ja :=
   decide
 
 /-- § 14 Abs 2: laufende Entschädigung in v.H. der Bemessungsgrundlage. Nach zehn Jahren 50, je weiterem Jahr 2 mehr, höchstens
-    80. Unter zehn Jahren gibt es keine laufende Entschädigung (`none`, § 13 Abs 1). -/
+    80. Unter zehn Jahren gibt es keine laufende Entschädigung (`none`, § 13 Abs 1).
+    @key 10000344/p14/abs2 -/
 def laufendeProzent (jahre : Nat) : Option Nat :=
   if jahre < 10 then none else some (min 80 (50 + 2 * (jahre - 10)))
 
@@ -244,7 +266,9 @@ example : laufendeCent 2027 1000000 9 = some .nichtAnwendbar ∧ laufendeCent 20
     sechs Monaten ein Jahr) gilt auch für die Mindestdauer von sechs und acht Jahren; der Verweis darauf steht in § 12 Abs 3. `amtsbezugCent` ist der maßgebende Amtsbezug:
     Ein Amtsbezug nach § 4 Abs 1 zählt nach § 4 Abs 3 nur, wenn er bei Ausscheiden und insgesamt mindestens 72 Monate
     bezogen wurde, auf Antrag schon ab 36 Monaten, darunter auf Antrag um 2 v.H. je fehlendem Monat vermindert; sonst der
-    Amtsbezug nach § 2 Abs 2. Das fasst § 4 Abs 3 zusammen; die Auswahl, besonders die Zählung der fehlenden Monate, trifft der Aufrufer. -/
+    Amtsbezug nach § 2 Abs 2. Das fasst § 4 Abs 3 zusammen; die Auswahl, besonders die Zählung der fehlenden Monate, trifft der Aufrufer.
+    @key 10000344/p12/abs1
+    @key 10000344/p12/abs3 -/
 def einmaligeEntschaedigung (jahre amtsbezugCent : Nat) (keinLaufenderAnspruch : Wertung) : Geld :=
   if jahre < 6 then .nichtAnwendbar
   else match keinLaufenderAnspruch with

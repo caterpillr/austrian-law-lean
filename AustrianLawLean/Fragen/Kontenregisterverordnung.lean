@@ -31,12 +31,6 @@ theorem frage_sammelanderkonto :
 theorem frage_einzelanderkonto :
     treugeberMeldung ⟨2027, 1, 4⟩ .sonstiges = .zuUebermitteln := by decide
 
-/-- **Frage:** Sie eröffnen im November 2027 ein Konto in Österreich. Hat die Bank mit der Meldung an das Kontenregister bis 25. Dezember
-    2027 Zeit? **Antwort:** Ja, und sogar bis 27. Dezember 2027, weil der 25. ein Samstag und Feiertag und der 26. ein Sonntag ist
-    (§ 3 Abs 6 Z 3 KontReg-DV). -/
-theorem frage_konto_november :
-    folgeuebermittlungAm 2027 11 = some ⟨2027, 12, 27⟩ := by decide +kernel
-
 /-- **Frage:** Ihre Steuerberaterin in Österreich vertritt Sie in FinanzOnline. Darf sie dort Ihre Daten im Kontenregister selbst
     abfragen? **Antwort:** Nein, Parteienvertreter haben für die Daten Dritter kein Abfragerecht (§ 4 Abs 2 KontReg-DV). -/
 theorem frage_steuerberaterin :

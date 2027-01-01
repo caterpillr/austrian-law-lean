@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Oberösterreich, Bürgermeister nach § 1 des Bürgermeisterbezügegesetzes: die laufende Entschädigung beantragen (Hinterbliebene: Versorgungsbezug binnen sechs Monaten ab dem Monatsersten nach dem Tod) | 6 Monate | Anfallstag der Entschädigung | nicht sicher, früher handeln | Die Leistung gebührt erst ab dem Monatsersten nach dem Antrag | [§ 15 Abs 2 Oö. BMBezG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40004966/LOO40004966.html) · [Modell](AustrianLawLean/OoeBMBezG/Pension.lean) |

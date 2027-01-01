@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -78,18 +79,24 @@ Abgefragt am 1. Jänner 2027 (RIS-Norm „ForstG Krnt 1979“, Vwgh 14 Treffer, 
 4. § 2 Abs 2 sagt „insbesondere“: die Liste ist nicht abschließend. Ist keine Ziffer erfüllt, ist die Voraussetzung `offen`, nicht `nein`.
 5. Eine erfüllte Ziffer des § 2 Abs 2 macht die Voraussetzung des Abs 1 (das erheblich überwiegende Interesse) erfüllt; die
    Bewilligung braucht noch die „besonders begründeten Fälle“ (Eingabe). Das ist eine Lesart des „Voraussetzung … ist gegeben“.
-6. § 2 Abs 4 nimmt Teilungen nach § 15 Liegenschaftsteilungsgesetz vom Verbot aus; das ist eine Eingabe.
+6. § 2 Abs 4 nimmt Teilungen nach § 15 Liegenschaftsteilungsgesetz vom Verbot aus; das ist eine Eingabe. § 15 gilt für
+   Grundstücke, die für eine Straßen-, Weg-, Eisenbahn-, Gewässer- oder Lawinenschutzanlage verwendet worden sind, für
+   dadurch abgeschnittene Grundstücksreste und für aufgelassene Straßen, Wege, Bahngrundstücke oder Gewässerbetten.
+7. Ist Wald betroffen, aber kein entstehendes Grundstück mit Wald angegeben, ist die Angabe unvollständig (`offen`).
+8. § 2 Abs 5: Die Dreijahresfrist zählt vom Tag der Rechtskraft; fällt das Ende auf einen freien Tag, ist offen, ob es rückt
+   (Ausschlussfrist). „oder wird keine Bescheinigung … erteilt“ nennt keinen Zeitpunkt; fehlt sie trotz rechtzeitiger
+   Durchführung, ist das Ergebnis `offen`.
 
 ## Nicht modelliert
 
 * § 1 Abs 1 Verweis auf § 15 Abs 1 ForstG 1975: das Bundesgesetz ist hier nicht gerechnet (eigenes Modul `ForstG/Teilung.lean`).
-* § 2 Abs 3 (Plan) und Abs 5 (Dreijahresfrist für die grundbücherliche Durchführung, Erlöschen der Genehmigung): eigenes Paket mit Fristende.
+* § 2 Abs 3 (Plan als Antragsbeilage): Verfahrensvorschrift.
 * § 5 bis § 14 (Wildbach, Forstschutzorgane), siehe `KrntLFG/Wildbach.lean` für § 4 und § 15.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 2 K-LFG (Teilungsverbot für Waldgrundstücke, Mindestausmaß 1 ha ab 40 m Breite, Ausnahmen) | `grenze_1_ha`, `grenze_40_m`, `kein_wald_nicht_verboten`, `ausnahme_nur_mit_besonders`
+-- Modultabelle: §§ 1, 2 K-LFG (Teilungsverbot für Waldgrundstücke, Mindestausmaß 1 ha ab 40 m Breite, Ausnahmen, Dreijahresfrist) | `grenze_1_ha`, `grenze_40_m`, `kein_wald_nicht_verboten`, `ausnahme_nur_mit_besonders`, `krntlfg_genehmigung_drei_jahre`
 
 namespace AustrianLawLean.KrntLFG.Teilung
 
@@ -130,6 +137,7 @@ def kombinieren (rs : List Teilungsergebnis) : Teilungsergebnis :=
 def teilung (stichtag : Datum) (waldBetroffen : Bool) (teile : List Teilstueck) : Option Teilungsergebnis :=
   if Datum.lt stichtag ⟨2024, 11, 29⟩ then none
   else if !waldBetroffen then some .nichtVerboten
+  else if teile.all (fun t => t.waldM2 == 0) then some .offen
   else some (kombinieren (teile.map beurteilung))
 
 /-- § 2 Abs 2: die Ziffern (a bis e), deren Erfüllung die Voraussetzung „insbesondere gegeben“ ist. @key p2/abs2 -/
@@ -158,8 +166,7 @@ def voraussetzungInteresse (l : Ausnahmelage) (abwaegung : Wertung) : Wertung :=
 
 /-- Ausnahme vom Verbot (§ 2 Abs 1): auf Antrag des Grundstückseigentümers (`antrag`, Eingabe), die Voraussetzung des Interesses und
     die „besonders begründeten Fälle“ (`besonders`, Eingabe) zugleich. `nein` in einem Teil macht es `nein`, `offen` bleibt offen. @key p2/abs1
-    @nicht-modelliert p2/abs3: Plan im Sinne des Liegenschaftsteilungsgesetzes als Antragsbeilage; Verfahrensvorschrift.
-    @nicht-modelliert p2/abs5: Dreijahresfrist für die grundbücherliche Durchführung und Erlöschen der Genehmigung; eigenes Paket mit Fristende. -/
+    @nicht-modelliert p2/abs3: Plan im Sinne des Liegenschaftsteilungsgesetzes als Antragsbeilage; Verfahrensvorschrift. -/
 def ausnahmeBewilligbar (l : Ausnahmelage) (antrag abwaegung besonders : Wertung) : Wertung :=
   Wertung.und antrag (Wertung.und (voraussetzungInteresse l abwaegung) besonders)
 
@@ -183,9 +190,14 @@ theorem grenze_40_m :
 
 /-- Ohne Wald ist die Teilung nicht verboten (§ 1 Abs 1: „Grundflächen mit der Benützungsart Wald betroffen“). -/
 theorem kein_wald_nicht_verboten :
-    teilung ⟨2027, 1, 2⟩ true [⟨0, 10⟩, ⟨0, 60⟩] = some .nichtVerboten ∧
+    teilung ⟨2027, 1, 2⟩ true [⟨0, 10⟩, ⟨20000, 60⟩] = some .nichtVerboten ∧
     teilung ⟨2027, 1, 2⟩ false [⟨5000, 45⟩, ⟨0, 0⟩] = some .nichtVerboten := by
   decide
+
+/-- Wald ist betroffen, aber kein Grundstück mit Wald angegeben: unvollständig. -/
+theorem krntlfg_ohne_teilstueck_offen :
+    teilung ⟨2027, 1, 2⟩ true [] = some .offen ∧ teilung ⟨2027, 1, 2⟩ true [⟨0, 10⟩, ⟨0, 60⟩] = some .offen ∧
+    teilung ⟨2027, 1, 2⟩ false [] = some .nichtVerboten := by decide
 
 /-- Vor dem Geltungsbeginn (29. November 2024) ist nichts gesagt. -/
 theorem teilung_geltungsbeginn :
@@ -209,5 +221,41 @@ example : ausnahmeLiegTeilG .ja .verboten = .nichtVerboten := by decide
 
 /-- Beispiel: Eine offene Ausnahme nach § 2 Abs 4 lässt ein Verbot offen. -/
 example : ausnahmeLiegTeilG .offen .verboten = .offen := by decide
+
+/-! ## Dreijahresfrist der Genehmigung (§ 2 Abs 5) -/
+
+/-- Ist die Ausnahmegenehmigung am Tag `stichtag` außer Kraft (§ 2 Abs 5)? `rechtskraft`: Tag der Rechtskraft der Genehmigung;
+    `durchgefuehrt`: Tag der grundbücherlichen Durchführung des Plans (`none`: noch nicht); `bescheinigung`: Ist die
+    Bescheinigung des Vermessungsamtes nach § 39 Abs 3 VermG erteilt worden? `ja`: außer Kraft. Solange die Frist läuft, ist die
+    Genehmigung nicht außer Kraft. @key p2/abs5 -/
+def krntLfg_genehmigungAusserKraft (rechtskraft : Datum) (durchgefuehrt : Option Datum) (bescheinigung : Wertung)
+    (stichtag : Datum) : Wertung :=
+  if rechtskraft.jahr < 2000 || Datum.lt stichtag rechtskraft then .offen
+  else
+    let ende := Datum.plusJahre rechtskraft 3
+    let tag := durchgefuehrt.getD stichtag
+    match Fristende.rechtzeitigMitOderOhneVerschiebung ende tag, durchgefuehrt with
+    | .ja, none => .nein
+    | .ja, some _ => match bescheinigung with
+      | .ja => .nein
+      | _ => .offen
+    | .nein, _ => .ja
+    | .offen, _ => .offen
+
+/-- Rechtskraft am 1. März 2027: ohne Durchführung am 1. März 2030 (Freitag) noch in Kraft, am 5. März außer Kraft. -/
+theorem krntlfg_genehmigung_drei_jahre :
+    krntLfg_genehmigungAusserKraft ⟨2027, 3, 1⟩ none .nein ⟨2030, 3, 1⟩ = .nein ∧
+    krntLfg_genehmigungAusserKraft ⟨2027, 3, 1⟩ none .nein ⟨2030, 3, 5⟩ = .ja ∧
+    krntLfg_genehmigungAusserKraft ⟨2027, 3, 1⟩ (some ⟨2029, 5, 2⟩) .ja ⟨2031, 1, 1⟩ = .nein ∧
+    krntLfg_genehmigungAusserKraft ⟨2027, 3, 1⟩ (some ⟨2030, 3, 5⟩) .ja ⟨2031, 1, 1⟩ = .ja ∧
+    krntLfg_genehmigungAusserKraft ⟨2027, 3, 1⟩ (some ⟨2029, 5, 2⟩) .nein ⟨2031, 1, 1⟩ = .offen := by decide +kernel
+
+/-! ## Grenzfälle -/
+
+example : krntLfg_genehmigungAusserKraft ⟨2000, 1, 3⟩ none .nein ⟨2000, 6, 1⟩ = .nein ∧
+    krntLfg_genehmigungAusserKraft ⟨1999, 1, 4⟩ none .nein ⟨1999, 6, 1⟩ = .offen ∧
+    krntLfg_genehmigungAusserKraft ⟨2027, 3, 1⟩ none .nein ⟨2027, 2, 1⟩ = .offen ∧
+    krntLfg_genehmigungAusserKraft ⟨2027, 3, 1⟩ none .nein ⟨2027, 3, 1⟩ = .nein ∧
+    krntLfg_genehmigungAusserKraft ⟨2027, 3, 2⟩ none .nein ⟨2030, 3, 4⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.KrntLFG.Teilung

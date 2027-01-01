@@ -60,7 +60,7 @@ Verordnung (Vwgh, Lvwg, Vfgh) am 31. 12. 2026 ergab ebenfalls keinen Rechtssatz.
   Einzelfall, Ermessen).
 * § 3 Abs 1 (Inhalt der Datensätze: Verweis auf das KontRegG, BIC, Steuernummer).
 * § 3 Abs 3 Satz 2 (Anzahl der Altanderkonten, Meldung bis 31. 1. 2017, vergangen).
-* § 3 Abs 4 (Identität der Vorleger von Dispositionsscheinen): verweist auf § 40 Abs 5 BWG, nicht gelesen.
+* § 3 Abs 4 (Identität der Vorleger von Dispositionsscheinen): verweist auf § 40 Abs 5 BWG. Diese Bestimmung gibt es im heutigen BWG nicht mehr; in der Fassung vom 1. Dezember 2016 betraf Abs 5 Wertpapierkonten von vor dem 1. August 1996.
 * § 3 Abs 5 (Strukturen der Datenübermittlung im Internet veröffentlichen).
 * § 3 Abs 6 Z 1 und 2 (Inbetriebnahme, Erstübermittlung) und Z 3 Satz 3 und 4 (Termine 2016, vergangen).
 -/
@@ -148,7 +148,7 @@ inductive Treugeber where
     @nicht-modelliert 20009517/p3/abs6/z3/satz4: Termine für August und September 2016, vergangen
     @nicht-modelliert 20009517/p2/abs2: Ablehnung und Ausschluss des Dienstleisters im Einzelfall, Ermessen
     @nicht-modelliert 20009517/p3/abs1: Inhalt der Datensätze, Verweis auf das KontRegG
-    @nicht-modelliert 20009517/p3/abs4: Vorleger von Dispositionsscheinen, Verweis auf § 40 Abs 5 BWG nicht gelesen
+    @nicht-modelliert 20009517/p3/abs4: Vorleger von Dispositionsscheinen, Verweis auf § 40 Abs 5 BWG, der nicht mehr in Kraft ist (Fassung 1. 12. 2016: Wertpapierkonten von vor dem 1. 8. 1996)
     @nicht-modelliert 20009517/p3/abs5: Veröffentlichung der Datenstrukturen im Internet -/
 def inbetriebnahme : Datum := ⟨2016, 8, 10⟩
 
@@ -298,6 +298,7 @@ example : folgeuebermittlungEnde 2027 12 = ⟨2028, 1, 25⟩ := by decide +kerne
 example : verschiebeTag (tagNr 2016 3 25) = true := by decide +kernel
 example : folgeuebermittlungAm 2016 10 = some ⟨2016, 11, 25⟩ := by decide +kernel
 example : folgeuebermittlungAm 2016 9 = none := by decide +kernel
+example : folgeuebermittlungAm 2027 11 = some ⟨2027, 12, 27⟩ := by decide +kernel
 example : folgeuebermittlungAm 2027 13 = none := by decide +kernel
 example : folgeuebermittlungAm 2027 0 = none := by decide +kernel
 

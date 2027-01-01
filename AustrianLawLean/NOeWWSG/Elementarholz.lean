@@ -28,7 +28,7 @@ Quelle der Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Suche nach dem Gesetzestitel „Wald- und Weideservituten-Landesgesetz“ in Vwgh, Lvwg und Vfgh: kein Rechtssatz gefunden (Stand
+Suche nach dem Gesetzestitel Wald- und Weideservituten-Landesgesetz in Vwgh, Lvwg und Vfgh: kein Rechtssatz gefunden (Stand
 1. Jänner 2027). Zu §§ 37 und 38 nicht abgefragt: das ist offen.
 
 ## Annahmen
@@ -54,6 +54,10 @@ Suche nach dem Gesetzestitel „Wald- und Weideservituten-Landesgesetz“ in Vwg
    der Text sagt nicht, ob eine Frist verschoben wird (§ 33 AVG, § 903 ABGB). Nach diesem Zeitraum ist der Anspruch `nein`.
    Die Frist des § 38 Abs 1 Z 2 ist eine Ausschlussfrist ohne Zahl außer dem Kalenderjahr; das ist eine Lesart.
 4. Die Zählung der Frist des § 38 Abs 1 Z 2 beginnt mit dem Jahr des Ereignisses, nicht mit dem Tag der Kenntnis.
+5. Ist die Vier-Wochen-Meldung versäumt (verspätet, oder noch nicht erfolgt und die Frist abgelaufen), ist auch bei
+   rechtzeitigem Erheben offen, ob der Anspruch besteht: § 37 Abs 1 nennt keine Folge.
+6. Eine Angabe, die zeitlich nicht möglich ist (Meldung vor dem Ereignis oder vor der Kenntnis, Kenntnis vor dem Ereignis,
+   Erheben vor dem Ereignis), ergibt `offen`.
 
 ## Nicht modelliert
 
@@ -97,23 +101,32 @@ def fristbeginn (s : Schaden) : Datum :=
 def meldefristEnde (s : Schaden) : Datum :=
   Datum.plusTage (fristbeginn s) 28
 
+/-- Zeitlich unmöglich: Kenntnis vor dem Ereignis, oder eine Handlung vor dem Ereignis bzw. (bei anderen Bauten) vor der
+    Kenntnis. -/
+def zeitlichUnmoeglich (s : Schaden) (handlung : Datum) : Bool :=
+  Datum.lt s.bekanntAm s.ereignis || Datum.lt handlung (fristbeginn s)
+
 /-- Ist die Meldung rechtzeitig? Bis zum rechnerischen Ende `ja`; danach `nein`, soweit ein Verschieben des Fristendes auf den nächsten
     Werktag nicht in Betracht kommt, sonst `offen` (Fristende-Regel `rechtzeitigAvgOderArt5`: § 33 Abs 2 AVG oder Art 5 EuFrÜb,
     siehe Lesart 2). Eine verspätete Meldung nennt der Text ohne Rechtsfolge (§ 37), das Ergebnis sagt nur, ob sie rechtzeitig war. @key p37/abs1
-    @nicht-modelliert p37/abs2-13: Erhebung der Agrarbehörde, Holzgebühr, Anweisung des Holzes, feuerfester Aufbau; Werte aus der Regulierungsurkunde. -/
+    @nicht-modelliert p37/abs2-3: Erhebung der Agrarbehörde an Ort und Stelle und ihr Gegenstand; Verfahren.
+    @nicht-modelliert p37/abs4: Wer bis zum Ende der Erhebung etwas verändert, muss beweisen, dass der Schaden nicht vergrößert wurde; eine Beweislastregel, keine Rechnung.
+    @nicht-modelliert p37/abs5-13: Entscheidung, Holzgebühr, Anweisung des Holzes, feuerfester Aufbau; Werte aus der Regulierungsurkunde. -/
 def meldungRechtzeitig (stichtag : Datum) (s : Schaden) (meldung : Datum) : Wertung :=
-  if vorGeltung stichtag then .offen
+  if vorGeltung stichtag || zeitlichUnmoeglich s meldung then .offen
   else Fristende.rechtzeitigAvgOderArt5 (meldefristEnde s) meldung
 
 /-- Erlöschen des Anspruchs (§ 38 Abs 1): `nein`, wenn das Objekt vor der Anzeige wiederhergestellt war (Z 1) oder der Anspruch
     nicht bis zum Ende des folgenden Kalenderjahres erhoben wurde (Z 2); `ja` bis zu diesem Tag. Fällt das Kalenderjahresende auf
-    ein Wochenende, bleibt der Tag bis zum zweiten Tag danach `offen` (Lesart 3). @key p38/abs1
+    ein Wochenende, bleibt der Tag bis zum zweiten Tag danach `offen` (Lesart 3). `meldungAm`: Tag der Meldung nach § 37 Abs 1
+    (`none`: noch nicht gemeldet). Ist die Meldung versäumt, wird aus `ja` ein `offen` (Lesart 5). @key p38/abs1
     @nicht-modelliert p38/abs2: Ansprüche aus Ereignissen vor dem Inkrafttreten; die Frist ist abgelaufen. -/
-def anspruchNochMoeglich (stichtag : Datum) (s : Schaden) (erhobenAm : Datum) : Wertung :=
+def anspruchNochMoeglich (stichtag : Datum) (s : Schaden) (meldungAm : Option Datum) (erhobenAm : Datum) : Wertung :=
   let jahresende : Datum := ⟨s.ereignis.jahr + 1, 12, 31⟩
-  if vorGeltung stichtag then .offen
+  if vorGeltung stichtag || zeitlichUnmoeglich s erhobenAm then .offen
   else if s.wiederhergestelltVorAnzeige then .nein
-  else if Datum.le erhobenAm jahresende then .ja
+  else if Datum.le erhobenAm jahresende then
+    (if meldungRechtzeitig stichtag s (meldungAm.getD erhobenAm) = .ja then .ja else .offen)
   else if decide (Datum.wochentag jahresende ≥ 5) && Datum.le erhobenAm (Datum.plusTage jahresende 2) then .offen
   else .nein
 
@@ -138,21 +151,35 @@ theorem meldung_schaltjahr :
 
 /-- Kalenderjahresende: Ereignis 2026, Ende 31. Dezember 2027 (ein Freitag): bis dahin `ja`, am 1. Jänner 2028 `nein`. -/
 theorem anspruch_jahresende :
-    anspruchNochMoeglich ⟨2027, 1, 2⟩ ⟨true, ⟨2026, 6, 1⟩, ⟨2026, 6, 1⟩, false⟩ ⟨2027, 12, 31⟩ = .ja ∧
-    anspruchNochMoeglich ⟨2027, 1, 2⟩ ⟨true, ⟨2026, 6, 1⟩, ⟨2026, 6, 1⟩, false⟩ ⟨2028, 1, 1⟩ = .nein := by
+    anspruchNochMoeglich ⟨2027, 1, 2⟩ ⟨true, ⟨2026, 6, 1⟩, ⟨2026, 6, 1⟩, false⟩ (some ⟨2026, 6, 10⟩) ⟨2027, 12, 31⟩ = .ja ∧
+    anspruchNochMoeglich ⟨2027, 1, 2⟩ ⟨true, ⟨2026, 6, 1⟩, ⟨2026, 6, 1⟩, false⟩ (some ⟨2026, 6, 10⟩) ⟨2028, 1, 1⟩ = .nein := by
   decide
 
 /-- Ein Wochenende am Jahresende: Ereignis 2027, Ende 31. Dezember 2028 (ein Sonntag): am 1. und 2. Jänner 2029 `offen`,
     danach `nein`. -/
 theorem anspruch_wochenende :
-    anspruchNochMoeglich ⟨2027, 1, 2⟩ ⟨true, ⟨2027, 6, 1⟩, ⟨2027, 6, 1⟩, false⟩ ⟨2029, 1, 2⟩ = .offen ∧
-    anspruchNochMoeglich ⟨2027, 1, 2⟩ ⟨true, ⟨2027, 6, 1⟩, ⟨2027, 6, 1⟩, false⟩ ⟨2029, 1, 3⟩ = .nein := by
+    anspruchNochMoeglich ⟨2027, 1, 2⟩ ⟨true, ⟨2027, 6, 1⟩, ⟨2027, 6, 1⟩, false⟩ (some ⟨2027, 6, 10⟩) ⟨2029, 1, 2⟩ = .offen ∧
+    anspruchNochMoeglich ⟨2027, 1, 2⟩ ⟨true, ⟨2027, 6, 1⟩, ⟨2027, 6, 1⟩, false⟩ (some ⟨2027, 6, 10⟩) ⟨2029, 1, 3⟩ = .nein := by
   decide
 
 /-- Wiederhergestelltes Objekt vor der Anzeige: der Anspruch erlischt unabhängig vom Datum (§ 38 Abs 1 Z 1). -/
 theorem wiederhergestellt_erlischt :
-    anspruchNochMoeglich ⟨2027, 1, 2⟩ ⟨true, ⟨2026, 6, 1⟩, ⟨2026, 6, 1⟩, true⟩ ⟨2026, 7, 1⟩ = .nein := by
+    anspruchNochMoeglich ⟨2027, 1, 2⟩ ⟨true, ⟨2026, 6, 1⟩, ⟨2026, 6, 1⟩, true⟩ none ⟨2026, 7, 1⟩ = .nein := by
   decide
+
+/-- Ereignis im Juni 2026: Ist die Vier-Wochen-Meldung versäumt (nie oder verspätet), ist trotz rechtzeitigen Erhebens offen,
+    ob der Anspruch besteht; innerhalb der vier Wochen ist er gewahrt. -/
+theorem noewwsg_versaeumte_meldung_offen :
+    anspruchNochMoeglich ⟨2027, 1, 2⟩ ⟨true, ⟨2026, 6, 1⟩, ⟨2026, 6, 1⟩, false⟩ none ⟨2027, 12, 31⟩ = .offen ∧
+    anspruchNochMoeglich ⟨2027, 1, 2⟩ ⟨true, ⟨2026, 6, 1⟩, ⟨2026, 6, 1⟩, false⟩ (some ⟨2026, 8, 1⟩) ⟨2027, 1, 10⟩ = .offen ∧
+    anspruchNochMoeglich ⟨2027, 1, 2⟩ ⟨true, ⟨2026, 6, 1⟩, ⟨2026, 6, 1⟩, false⟩ none ⟨2026, 6, 20⟩ = .ja := by decide +kernel
+
+/-- Zeitlich unmögliche Angaben: Meldung vor dem Ereignis oder vor der Kenntnis, Kenntnis vor dem Ereignis. -/
+theorem noewwsg_unmoegliche_daten_offen :
+    meldungRechtzeitig ⟨2027, 1, 2⟩ ⟨true, ⟨2027, 1, 10⟩, ⟨2027, 1, 10⟩, false⟩ ⟨2027, 1, 9⟩ = .offen ∧
+    meldungRechtzeitig ⟨2027, 1, 2⟩ ⟨false, ⟨2027, 1, 1⟩, ⟨2027, 1, 20⟩, false⟩ ⟨2027, 1, 19⟩ = .offen ∧
+    meldungRechtzeitig ⟨2027, 1, 2⟩ ⟨true, ⟨2027, 1, 10⟩, ⟨2027, 1, 9⟩, false⟩ ⟨2027, 1, 11⟩ = .offen ∧
+    anspruchNochMoeglich ⟨2027, 1, 2⟩ ⟨true, ⟨2027, 6, 1⟩, ⟨2027, 6, 1⟩, false⟩ none ⟨2027, 5, 31⟩ = .offen := by decide
 
 /-- Beispiel: Vor dem Geltungsbeginn ist nichts gesagt. -/
 example : meldungRechtzeitig ⟨2014, 12, 31⟩ ⟨true, ⟨2014, 12, 1⟩, ⟨2014, 12, 1⟩, false⟩ ⟨2014, 12, 2⟩ = .offen := by decide
@@ -162,5 +189,12 @@ example : meldungRechtzeitig ⟨2014, 12, 31⟩ ⟨true, ⟨2014, 12, 1⟩, ⟨2
 example : meldungRechtzeitig ⟨2027, 1, 2⟩ ⟨true, ⟨2027, 1, 2⟩, ⟨2027, 1, 2⟩, false⟩ ⟨2027, 2, 1⟩ = .ja ∧
     meldungRechtzeitig ⟨2027, 1, 2⟩ ⟨true, ⟨2027, 1, 2⟩, ⟨2027, 1, 2⟩, false⟩ ⟨2027, 2, 2⟩ = .nein := by
   decide +kernel
+
+/-! ## Grenzfälle -/
+
+example : meldungRechtzeitig ⟨2027, 1, 2⟩ ⟨true, ⟨2027, 1, 1⟩, ⟨2027, 1, 20⟩, false⟩ ⟨2027, 1, 1⟩ = .ja ∧
+    anspruchNochMoeglich ⟨2033, 1, 2⟩ ⟨true, ⟨2032, 6, 1⟩, ⟨2032, 6, 1⟩, false⟩ none ⟨2034, 1, 1⟩ = .offen ∧
+    anspruchNochMoeglich ⟨2027, 1, 2⟩ ⟨true, ⟨2026, 6, 1⟩, ⟨2026, 6, 1⟩, false⟩ none ⟨2026, 5, 1⟩ = .offen ∧
+    anspruchNochMoeglich ⟨2027, 1, 2⟩ ⟨true, ⟨2026, 6, 1⟩, ⟨2026, 6, 1⟩, true⟩ none ⟨2026, 5, 1⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.NOeWWSG.Elementarholz

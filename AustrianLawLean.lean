@@ -526,6 +526,7 @@ import AustrianLawLean.Alltagsfristen.KrntGTG
 import AustrianLawLean.Alltagsfristen.KrntHSchG
 import AustrianLawLean.Alltagsfristen.KrntKFSchG
 import AustrianLawLean.Alltagsfristen.KrntKJHKV
+import AustrianLawLean.Alltagsfristen.KrntLFG
 import AustrianLawLean.Alltagsfristen.KrntLPMG
 import AustrianLawLean.Alltagsfristen.KrntSpAG
 import AustrianLawLean.Alltagsfristen.KrntTBWG
@@ -548,6 +549,7 @@ import AustrianLawLean.Alltagsfristen.MusThG
 import AustrianLawLean.Alltagsfristen.NOeKAG
 import AustrianLawLean.Alltagsfristen.NOeKHG
 import AustrianLawLean.Alltagsfristen.NOeLAKWO
+import AustrianLawLean.Alltagsfristen.NOeLGBezG
 import AustrianLawLean.Alltagsfristen.NOeLWO
 import AustrianLawLean.Alltagsfristen.NoeMSchLG
 import AustrianLawLean.Alltagsfristen.NOePartFinG
@@ -559,6 +561,7 @@ import AustrianLawLean.Alltagsfristen.NOeWVTriesting
 import AustrianLawLean.Alltagsfristen.NOeWWSG
 import AustrianLawLean.Alltagsfristen.OoeAbgG
 import AustrianLawLean.Alltagsfristen.OoeBeamteG
+import AustrianLawLean.Alltagsfristen.OoeBMBezG
 import AustrianLawLean.Alltagsfristen.OoeGO
 import AustrianLawLean.Alltagsfristen.OoeHSchG
 import AustrianLawLean.Alltagsfristen.OoeLuftEG

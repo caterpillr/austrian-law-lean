@@ -24,7 +24,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Suche nach dem Gesetzestitel „Wald- und Weideservituten-Landesgesetz“ in Vwgh, Lvwg und Vfgh: kein Rechtssatz zu diesem
+Suche nach dem Gesetzestitel Wald- und Weideservituten-Landesgesetz in Vwgh, Lvwg und Vfgh: kein Rechtssatz zu diesem
 Gesetz gefunden (Stand 1. Jänner 2027). Nach einzelnen Paragraphen nicht abgefragt: das ist offen.
 
 ## Annahmen
@@ -88,7 +88,9 @@ def befreit (a : Abschreibung) : Bool :=
 def genehmigung (stichtag : Datum) (teilungBerechtigt : Wertung) (a : Abschreibung) : Wertung :=
   if Datum.lt stichtag ⟨2015, 1, 1⟩ then .offen
   else match teilungBerechtigt with
-    | .ja => if befreit a then .nein else .ja
+    | .ja =>
+      if a.flaecheM2 = 0 ∨ a.gesamtM2 < a.flaecheM2 then .offen
+      else if befreit a then .nein else .ja
     | .nein => .offen
     | .offen => .offen
 
@@ -127,5 +129,16 @@ example : genehmigung ⟨2027, 1, 2⟩ .offen ⟨false, 1500, 9000, false⟩ = .
 
 /-- Beispiel: Vor dem Geltungsbeginn ist nichts gesagt. -/
 example : genehmigung ⟨2014, 12, 31⟩ .ja ⟨true, 100, 10000, false⟩ = .offen := by decide
+
+/-- Eine Abschreibung ohne Fläche oder größer als die Liegenschaft ist keine gültige Angabe. -/
+theorem noewwsg_unmoegliche_flaeche_offen :
+    genehmigung ⟨2027, 1, 2⟩ .ja ⟨false, 0, 0, false⟩ = .offen ∧ genehmigung ⟨2027, 1, 2⟩ .ja ⟨false, 100, 50, false⟩ = .offen := by
+  decide
+
+/-! ## Grenzfälle -/
+
+example : genehmigung ⟨2015, 1, 1⟩ .ja ⟨false, 1000, 10000, false⟩ = .nein ∧
+    genehmigung ⟨2027, 1, 2⟩ .ja ⟨false, 2000, 2000, false⟩ = .ja ∧
+    genehmigung ⟨2027, 1, 2⟩ .nein ⟨false, 1000, 10000, false⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.NOeWWSG.Teilung

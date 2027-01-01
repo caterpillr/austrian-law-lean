@@ -83,7 +83,9 @@ def anmeldungRechtzeitig (anmeldung beginn : Datum) (perPost : Bool) : Option We
     Ende verschiebt, ist offen. `none` für Fällungen vor 1988.
     @key p10 -/
 def wiederbewaldungRechtzeitig (faelltJahr : Nat) (fertig : Datum) : Option Wertung :=
-  if 1988 ≤ faelltJahr then some (rechtzeitigMitOderOhneVerschiebung ⟨faelltJahr + 1, 12, 31⟩ fertig) else none
+  if 1988 ≤ faelltJahr then
+    some (if fertig.jahr < faelltJahr then .offen else rechtzeitigMitOderOhneVerschiebung ⟨faelltJahr + 1, 12, 31⟩ fertig)
+  else none
 
 /-- Die Regeln des § 9 Abs 2 für eine Anlage. -/
 structure Nutzungsregeln where
@@ -158,5 +160,13 @@ theorem nutzung_vor_fassung :
 /-- 21 m breit: Etappenpflicht, und mit 3 m ist die Höhe erreicht. 15 m breit: keine Etappen, keine Höhe zu prüfen. -/
 theorem nutzung_ab_fassung :
     nutzungspruefungAm ⟨2027, 1, 2⟩ 21 300 = some ⟨true, some true⟩ ∧ nutzungspruefungAm ⟨2027, 1, 2⟩ 15 100 = some ⟨false, none⟩ := by decide
+
+/-- Eine Wiederbewaldung vor dem Jahr der Fällung ist keine gültige Angabe. -/
+theorem bgldforstausfg_wiederbewaldung_vor_faellung_offen :
+    wiederbewaldungRechtzeitig 2027 ⟨2026, 5, 1⟩ = some .offen := by decide
+
+/-! ## Grenzfälle -/
+
+example : wiederbewaldungRechtzeitig 2027 ⟨2027, 6, 1⟩ = some .ja := by decide +kernel
 
 end AustrianLawLean.BgldForstAusfG.Windschutz

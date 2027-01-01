@@ -111,6 +111,24 @@
       "gesetzesnummer": "20000806",
       "land": "Salzburg",
       "art": "§",
+      "nummer": "176",
+      "dokumentnummer": "LSB40013944",
+      "hash": "sha256:3ab5e296ef047aa446938225c507b7466f99b9f20ada4bb1d483bf089611f39b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Abfertigung.lean"
+      ],
+      "historisch": [
+        "LSB40013970",
+        "LSB40017912"
+      ]
+    },
+    {
+      "kurz": "MBG",
+      "gesetzesnummer": "20000806",
+      "land": "Salzburg",
+      "art": "§",
       "nummer": "221",
       "dokumentnummer": "LSB40026314",
       "hash": "sha256:95d3f361e95b716518ca47008d4dcf69fae710a0c5360c15417ad5ea80cbe3dd",

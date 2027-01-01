@@ -184,6 +184,7 @@ inductive Kinderzulage where
 @nicht-modelliert 20000806/p177a/abs7: Haushaltszugehörigkeit ist Eingabe (`imHaushalt`). -/
 def kinderzulage (f : KindFall) (stichtag : Datum) (betrag : Nat) : Kinderzulage :=
   if Datum.lt stichtag ⟨2023, 1, 1⟩ then .nichtGeregelt
+  else if Datum.lt stichtag f.geburt then .offen
   else if !erfasst f || ausgeschlossen f betrag then .keine
   else if f.familienbeihilfe then .gebuehrt
   else if f.erwerbsunfaehig then (if einkommenFrei f then .gebuehrt else .keine)
@@ -214,11 +215,12 @@ example :
 /-- Bezieht jemand Familienbeihilfe für ein erfasstes, nicht ausgeschlossenes Kind, gebührt die Kinderzulage bei jedem Alter. -/
 theorem kinderzulage_familienbeihilfe (f : KindFall) (stichtag : Datum) (betrag : Nat) (h0 : Datum.lt stichtag ⟨2023, 1, 1⟩ = false)
     (h1 : erfasst f = true)
-    (h2 : ausgeschlossen f betrag = false) (h3 : f.familienbeihilfe = true) : kinderzulage f stichtag betrag = .gebuehrt := by
-  simp [kinderzulage, h0, h1, h2, h3]
+    (h2 : ausgeschlossen f betrag = false) (h3 : f.familienbeihilfe = true) (h4 : Datum.lt stichtag f.geburt = false) :
+    kinderzulage f stichtag betrag = .gebuehrt := by
+  simp [kinderzulage, h0, h1, h2, h3, h4]
 
 example : kinderzulage { musterKind with familienbeihilfe := true, geburt := ⟨1980, 1, 1⟩ } ⟨2027, 1, 1⟩ 2700 = .gebuehrt :=
-  kinderzulage_familienbeihilfe _ _ _ (by decide) (by decide) (by decide) rfl
+  kinderzulage_familienbeihilfe _ _ _ (by decide) (by decide) (by decide) rfl (by decide)
 
 /-- Das uneheliche Kind außerhalb des Haushalts: Bei 26,99 € Unterhalt nein, bei 27,00 € (der Zulage) ja. -/
 example :
@@ -260,7 +262,7 @@ example :
 Monat danach. `kenntnis` ist der Tag der Kenntnis (bei sofortiger Kenntnis derselbe wie `eintritt`).
 @key 20000806/p177a/abs8 -/
 def meldungKinderzulage (eintritt kenntnis meldung : Datum) : Wertung :=
-  if Datum.lt eintritt ⟨2023, 1, 1⟩ then .offen
+  if Datum.lt eintritt ⟨2023, 1, 1⟩ || Datum.lt kenntnis eintritt || Datum.lt meldung kenntnis then .offen
   else
   let beginn := if Datum.lt eintritt kenntnis then kenntnis else eintritt
   (Regel.ende Regel.zivilrecht (argKalender .offen) (Datum.toTag (beginn.plusMonate 1))).rechtzeitig (Datum.toTag meldung)
@@ -382,7 +384,7 @@ späterer Meldung wirkt Günstiges erst ab dem der Meldung folgenden Monatserste
 nur wegen des Karfreitags offen und ergeben beide Wege verschiedene Daten, ist das Datum `none`.
 @key 20000806/p191/abs3 -/
 def wirksamAb (guenstig : Bool) (aenderung meldung : Datum) : Option Datum :=
-  if Datum.lt aenderung ⟨2023, 1, 1⟩ then none
+  if Datum.lt aenderung ⟨2023, 1, 1⟩ || Datum.lt meldung aenderung then none
   else match (Regel.ende Regel.zivilrecht (argKalender .offen) (Datum.toTag (aenderung.plusTage 7))).rechtzeitig (Datum.toTag meldung) with
   | .ja => some (naechsterErster aenderung)
   | .nein => some (naechsterErster (if guenstig then meldung else aenderung))
@@ -526,5 +528,28 @@ def erbenAuszahlungZulaessig (stichtag : Datum) (voraussetzungErfuellt vorAuszah
 example : erbenAuszahlungZulaessig ⟨2027, 1, 1⟩ true true true = some true ∧ erbenAuszahlungZulaessig ⟨2027, 1, 1⟩ true true false = some false ∧
     erbenAuszahlungZulaessig ⟨2027, 1, 1⟩ false true true = some false ∧ erbenAuszahlungZulaessig ⟨2027, 1, 1⟩ true false true = some false ∧
     erbenAuszahlungZulaessig ⟨2024, 7, 31⟩ true true true = none := by decide
+
+/-- Zeitlich Unmögliches (Stichtag vor der Geburt, Meldung vor dem Ereignis) ergibt nie eine günstige Antwort. -/
+theorem sbgMbg_zuwendungen_unmoegliche_daten :
+    kinderzulage { musterKind with familienbeihilfe := true, geburt := ⟨2027, 5, 10⟩ } ⟨2027, 1, 1⟩ 2700 = .offen ∧
+    meldungKinderzulage ⟨2027, 2, 10⟩ ⟨2027, 2, 10⟩ ⟨2027, 2, 9⟩ = .offen ∧
+    wirksamAb true ⟨2027, 2, 9⟩ ⟨2027, 2, 8⟩ = none := by decide +kernel
+
+/-! ## Grenzfälle -/
+
+example : kinderzulage { musterKind with erwerbsunfaehig := true, einkommenKind := 100000000 } ⟨2027, 1, 1⟩ 2700 = .keine ∧
+    kinderzulage { musterKind with gruende := .ja } ⟨2025, 5, 9⟩ 2700 = .keine ∧
+    kinderzulage { musterKind with gruende := .ja } ⟨2033, 5, 10⟩ 2700 = .kannGewaehrtWerden ∧
+    kinderzulage { musterKind with gruende := .nein } ⟨2027, 1, 1⟩ 2700 = .keine := by decide +kernel
+
+example : meldungKinderzulage ⟨2023, 1, 1⟩ ⟨2023, 1, 1⟩ ⟨2023, 1, 1⟩ = .ja ∧
+    meldungKinderzulage ⟨2022, 12, 31⟩ ⟨2022, 12, 31⟩ ⟨2023, 1, 2⟩ = .offen ∧
+    meldungKinderzulage ⟨2027, 2, 10⟩ ⟨2027, 2, 9⟩ ⟨2027, 3, 1⟩ = .offen ∧
+    meldungKinderzulage ⟨2027, 2, 26⟩ ⟨2027, 2, 26⟩ ⟨2027, 3, 30⟩ = .offen := by decide +kernel
+
+example : wirksamAb true ⟨2022, 12, 31⟩ ⟨2023, 1, 2⟩ = none ∧ wirksamAb true ⟨2023, 1, 1⟩ ⟨2023, 1, 1⟩ = some ⟨2023, 1, 1⟩ ∧
+    wirksamAb true ⟨2027, 2, 23⟩ ⟨2027, 3, 2⟩ = some ⟨2027, 3, 1⟩ ∧ wirksamAb true ⟨2027, 2, 23⟩ ⟨2027, 3, 3⟩ = some ⟨2027, 4, 1⟩ ∧
+    wirksamAb true ⟨2029, 3, 23⟩ ⟨2029, 4, 3⟩ = none ∧ wirksamAb false ⟨2029, 3, 23⟩ ⟨2029, 4, 3⟩ = some ⟨2029, 4, 1⟩ ∧
+    wirksamAb true ⟨2027, 3, 19⟩ ⟨2027, 3, 30⟩ = some ⟨2027, 4, 1⟩ := by decide +kernel
 
 end AustrianLawLean.SbgMBG.Zuwendungen

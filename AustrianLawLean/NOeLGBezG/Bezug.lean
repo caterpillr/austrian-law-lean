@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -64,7 +66,8 @@ Abs 8 allenfalls verringert. Wer welche Regel hat, prüfen die Funktionen dieses
   ist und diese Zeitspanne eine Verfallsfrist darstellt«. Das ist eine Auslegung des Antragserfordernisses (Verfallsfrist);
   die Länge der Frist steht nicht im Rechtssatz. In den Entscheidungsgründen spricht das Gericht für den dortigen Fall
   (Ausscheiden 2017) von einer Frist von drei Monaten. Ob der Antrag rechtzeitig ist, ist deshalb eine Wertung
-  (`fortzahlung`, Parameter `antragRechtzeitig`), die das Modell nicht selbst prüft.
+  (`fortzahlung`, Parameter `antragRechtzeitig`); `noeLbg_antragFristNachLvwg` rechnet die drei Monate des Gerichts als
+  Rechtsprechung, nicht als Normtext.
 * Keine weiteren Rechtssätze zu §§ 5, 14, 15 und 19 Abs 4 in dieser Fassung gefunden. Suche nach der Norm im Bestand:
   Vwgh 20. Oktober 2014, 2010/12/0176 (Treffer ohne Normangabe, nicht gelesen; nicht ausgewertet), LVwG Niederösterreich,
   11. Mai 2021, LVwG-AV-1030/001-2020 (Normen § 22 Abs 3 Z 2 lit a und § 16 Abs 1, nicht diese Bestimmungen).
@@ -85,6 +88,29 @@ Abs 8 allenfalls verringert. Wer welche Regel hat, prüfen die Funktionen dieses
 -/
 
 -- Modultabelle: § 15 Abs 1 und 2, § 19 Abs 4 und 4b, § 17 Abs 2 und 3, § 6 NÖ LBG 1997 | `bezugProzent_monoton`, `sonderzahlung_drei_ungerade`, `fortzahlungMonate_grenzen`
+
+/-! ## Stellen ohne eigene Rechnung
+
+@nicht-modelliert 20000052/p15@LNO40070517/abs1/satz2: die übrigen Entschädigungen setzt der Gemeinderat fest; Sie bekommen hier keinen Betrag dafür
+@nicht-modelliert 20000052/p15@LNO40070517/abs2: welche Einwohner zählen und wann angepasst wird, bestimmt die Gemeinde; die Einwohnerzahl ist anzugeben
+@nicht-modelliert 20000052/p15@LNO40070517/abs3: Entschädigungen für Vizebürgermeister, Gemeindevorstand und Gemeinderat werden nicht beziffert
+@nicht-modelliert 20000052/p15@LNO40070517/abs4: Sitzungsgeld beschließt der Gemeinderat; kein Betrag
+@nicht-modelliert 20000052/p19@LNO40067589/abs1: anteiliger Bezug bei Beginn innerhalb eines Monats wird nicht berechnet
+@nicht-modelliert 20000052/p19@LNO40067589/abs2: Kommissionsgebühr wird nicht berechnet
+@nicht-modelliert 20000052/p19@LNO40067589/abs3: Erlöschen und anteiliger Bezug am Ende der Funktion werden nicht berechnet
+@nicht-modelliert 20000052/p19@LNO40067589/abs4/satz2: die Entschädigung der Vertretung wird nicht berechnet
+@nicht-modelliert 20000052/p19@LNO40067589/abs4a: ob Mutterschutzzeiten als Verhinderung gelten, ist beim Merkmal „länger als zwei Monate verhindert“ anzugeben
+@nicht-modelliert 20000052/p19@LNO40067589/abs4b/satz1-3: Erklärung, Beginn und Ende der Karenz werden nicht geprüft; ob eine Karenz läuft, ist anzugeben
+@nicht-modelliert 20000052/p19@LNO40067589/abs4b/satz6: die Meldung einer Sozialleistung an die Gemeinde ist eine Pflicht ohne eigene Rechnung
+@nicht-modelliert 20000052/p19@LNO40067589/abs5: die Entschädigung bei unbesetztem Ausschussvorsitz wird nicht berechnet
+@nicht-modelliert 20000052/p14@LNO40067584/abs2: Höchstgrenzen für Vizebürgermeister und Stadtsenat werden nicht geprüft
+@nicht-modelliert 20000052/p14@LNO40067584/abs3: Höchstgrenzen für Gemeinderäte werden nicht geprüft
+@nicht-modelliert 20000052/p6@LNO40000713/abs1a: den Abzug anderer Einkünfte müssen Sie selbst ermitteln; nur der fertige Betrag wird abgezogen
+@nicht-modelliert 20000052/p6@LNO40000713/abs3: die Höchstdauer für Bürgermeister kommt aus § 17 Abs 3; die Dauer des Abs 3 wird nicht angewandt
+@nicht-modelliert 20000052/p6@LNO40000713/abs5: die Anrechnung einer früheren Fortzahlung wird nicht berechnet; der Anspruch kann kleiner sein
+@nicht-modelliert 20000052/p6@LNO40000713/abs6: die sinngemäße Geltung der Bezugsregeln wird nicht eigens berechnet
+@nicht-modelliert 20000052/p17/abs1: bei mehreren Bezügen gebührt nur einer; das wird nicht geprüft
+-/
 
 namespace AustrianLawLean.NOeLGBezG.Bezug
 
@@ -107,7 +133,8 @@ def anteil (betrag hundertstelProzent : Nat) : Geld :=
 
 /-- § 15 Abs 1: Bezug des Bürgermeisters einer Gemeinde ohne eigenes Statut in ganzen v.H. des Ausgangsbetrages, nach der
     Einwohnerzahl (§ 15 Abs 2). Die Stufen sind inklusiv: bis 1.000, von 1.001 bis 2.500, von 2.501 bis 3.500, von 3.501 bis
-    5.000, von 5.001 bis 10.000, von 10.001 bis 15.000, von 15.001 bis 20.000 und über 20.000 Einwohner. -/
+    5.000, von 5.001 bis 10.000, von 10.001 bis 15.000, von 15.001 bis 20.000 und über 20.000 Einwohner.
+    @key 20000052/p15@LNO40070517/abs1/satz1 -/
 def bezugProzent (einwohner : Nat) : Nat :=
   if einwohner ≤ 1000 then 36
   else if einwohner ≤ 2500 then 42
@@ -149,7 +176,9 @@ example : bezugCentStichtag 2023 1000000 1000 = none ∧ bezugCentStichtag 2024 
   decide
 
 /-- Sonderzahlung für ein Kalendervierteljahr nach § 5 (mit § 17 Abs 2): ein Sechstel der Summe der Bezüge dieses Quartals.
-    `summeCent` ist diese Summe; geht das Sechstel nicht ohne Rest auf, ist das Ergebnis `rundungOffen`. -/
+    `summeCent` ist diese Summe; geht das Sechstel nicht ohne Rest auf, ist das Ergebnis `rundungOffen`.
+    @key 20000052/p5@LNO40000712
+    @key 20000052/p17/abs2 -/
 def sonderzahlungQuartal (summeCent : Nat) : Geld :=
   if summeCent % 6 = 0 then .cent (summeCent / 6) else .rundungOffen
 
@@ -172,7 +201,8 @@ example : sonderzahlungQuartal 300000 = .cent 50000 ∧ sonderzahlungQuartal 300
 /-- Bezug des Bürgermeisters nach § 19 Abs 4: 80 v.H., wenn er länger als zwei Monate verhindert ist; ohne diese
     Voraussetzung (`nein`) wird nach diesem Absatz nicht gekürzt (aliquote Anteile nach Abs 1 und 3 bleiben außer Betracht).
     Während einer Karenzzeit (`karenzzeit`, § 19 Abs 4b) gilt diese Rechnung nicht (`nichtAnwendbar`, siehe
-    `karenzBezugCent`). Vor 2024 `none`. -/
+    `karenzBezugCent`). Vor 2024 `none`.
+    @key 20000052/p19@LNO40067589/abs4/satz1 -/
 def nachVerhinderung (jahr bezugCentWert : Nat) (karenzzeit : Bool) (laengerAlsZweiMonate : Wertung) : Option Geld :=
   if jahr < 2024 then none
   else if karenzzeit then some .nichtAnwendbar
@@ -191,7 +221,8 @@ example : nachVerhinderung 2027 100000 false .ja = some (.cent 80000) ∧
 
 /-- Bezug während der Karenzzeit (§ 19 Abs 4b): 50 v.H. Nimmt der Bürgermeister eine Sozialleistung mit niedrigerer
     Zuverdienstgrenze in Anspruch, sinkt der Bezug auf den höchstzulässigen monatlichen Zuverdienst
-    (`zuverdienstCent`; `none`: keine solche Leistung). Vor 2024 `none`. -/
+    (`zuverdienstCent`; `none`: keine solche Leistung). Vor 2024 `none`.
+    @key 20000052/p19@LNO40067589/abs4b/satz4-5 -/
 def karenzBezugCent (jahr bezugCentWert : Nat) (zuverdienstCent : Option Nat) : Option Geld :=
   if jahr < 2024 then none
   else some (match zuverdienstCent with
@@ -204,7 +235,8 @@ example : karenzBezugCent 2027 100000 none = some (.cent 50000) ∧ karenzBezugC
 
 /-- Eine Stadt mit eigenem Statut setzt den Bezug des Bürgermeisters nach § 14 Abs 1 zwischen 65 und 140 v.H. fest.
     Innerhalb dieser Spanne `ja`, sonst `nein`, für die Fassung ab 1. Jänner
-    2024 (§ 26 Abs 6); ein Stichtag wird hier nicht geprüft. Die Höhe innerhalb der Spanne ist die Entscheidung des Gemeinderates. -/
+    2024 (§ 26 Abs 6); ein Stichtag wird hier nicht geprüft. Die Höhe innerhalb der Spanne ist die Entscheidung des Gemeinderates.
+    @key 20000052/p14@LNO40067584/abs1 -/
 def statutProzentFestsetzbar (prozent : Nat) : Wertung :=
   if 65 ≤ prozent ∧ prozent ≤ 140 then .ja else .nein
 
@@ -213,7 +245,8 @@ example : statutProzentFestsetzbar 65 = .ja ∧ statutProzentFestsetzbar 140 = .
   decide
 
 /-- Bezugsfortzahlung nach § 17 Abs 3 mit § 6: Dauer in Monaten. Drei Monate, je volles Jahr der zusammenhängenden
-    Funktionsausübung ein Monat mehr, höchstens sechs Monate. `vollerJahre` sind ganze Jahre. -/
+    Funktionsausübung ein Monat mehr, höchstens sechs Monate. `vollerJahre` sind ganze Jahre.
+    @key 20000052/p17/abs3 -/
 def fortzahlungMonate (vollerJahre : Nat) : Nat :=
   min 6 (3 + vollerJahre)
 
@@ -242,7 +275,10 @@ example : fortzahlungMonateStichtag 2023 2 = none ∧ fortzahlungMonateStichtag 
     einer vergleichbaren, aus sonstiger Erwerbstätigkeit oder Pension (§ 6 Abs 2; Bezüge aus Funktionen des 6. Abschnitts, etwa
     als Gemeinderat, führen nach § 6 Abs 1a Satz 3 nur zum Abzug und gehören in `abzugCent`), kein Ausschluss wegen Verzichts oder unterlassenen Pensionsantrags
     (§ 6 Abs 4). Ist eine Voraussetzung `nein`, gibt es keine Fortzahlung (`nichtAnwendbar`); sonst bleibt eine offene
-    Voraussetzung offen. -/
+    Voraussetzung offen.
+    @key 20000052/p6@LNO40000713/abs1
+    @key 20000052/p6@LNO40000713/abs2
+    @key 20000052/p6@LNO40000713/abs4 -/
 def fortzahlung (grundlageCent abzugCent : Nat)
     (keinAnspruchErwerb antragRechtzeitig keineGeldleistung keinAusschluss : Wertung) : Geld :=
   match Wertung.und keinAnspruchErwerb (Wertung.und antragRechtzeitig (Wertung.und keineGeldleistung keinAusschluss)) with
@@ -258,5 +294,26 @@ example : fortzahlung 100000 0 .ja .ja .ja .ja = .cent 75000 ∧ fortzahlung 100
     fortzahlung 100000 0 .ja .ja .nein .offen = .nichtAnwendbar ∧ fortzahlung 100000 0 .ja .ja .ja .nein = .nichtAnwendbar ∧
     fortzahlung 100000 0 .ja .offen .ja .ja = .offen ∧ fortzahlung 100001 0 .ja .ja .ja .ja = .rundungOffen := by
   decide
+
+/-- Antragsfrist der Bezugsfortzahlung **nach der Rechtsprechung** (LVwG-AV-104/001-2021): Der Antrag muss drei Monate ab dem Ende der
+    Funktion (`ende`) gestellt sein, die Frist verfällt. Die Länge steht nicht im Gesetz und nicht im Rechtssatz, nur in den Gründen
+    der Entscheidung für den dortigen Fall. Antrag vor dem Ende und Ende vor 2024 (Fassung): `offen`. Ein freier letzter Tag bleibt
+    zwischen § 33 Abs 2 AVG und Art 5 EuFrÜb offen, wo beide auseinandergehen. -/
+def noeLbg_antragFristNachLvwg (ende antrag : AustrianLawLean.Grundlagen.Datum) : Wertung :=
+  if AustrianLawLean.Grundlagen.Datum.lt ende ⟨2024, 1, 1⟩ || AustrianLawLean.Grundlagen.Datum.lt antrag ende then .offen
+  else AustrianLawLean.Grundlagen.Fristende.rechtzeitigAvgOderArt5 (AustrianLawLean.Grundlagen.Datum.plusMonate ende 3) antrag
+
+/-- Ende der Funktion am 31. März 2027: Antrag am 30. Juni rechtzeitig (drei Monate), am 1. Juli nicht mehr. -/
+theorem noeLbg_antragFrist_drei_monate :
+    noeLbg_antragFristNachLvwg ⟨2027, 3, 31⟩ ⟨2027, 6, 30⟩ = .ja ∧ noeLbg_antragFristNachLvwg ⟨2027, 3, 31⟩ ⟨2027, 7, 1⟩ = .nein ∧
+    noeLbg_antragFristNachLvwg ⟨2027, 3, 31⟩ ⟨2027, 3, 30⟩ = .offen := by decide +kernel
+
+/-- Die Stufe von 36 auf 42 v.H. liegt zwischen 1.000 und 1.001 Einwohnern (§ 15 Abs 1). -/
+theorem noeLbg_bezug_stufe_1001 : bezugProzent 1000 = 36 ∧ bezugProzent 1001 = 42 := by decide
+
+/-! ## Grenzfälle -/
+
+example : noeLbg_antragFristNachLvwg ⟨2024, 1, 1⟩ ⟨2024, 1, 1⟩ = .ja ∧
+    noeLbg_antragFristNachLvwg ⟨2023, 12, 31⟩ ⟨2023, 12, 31⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.NOeLGBezG.Bezug

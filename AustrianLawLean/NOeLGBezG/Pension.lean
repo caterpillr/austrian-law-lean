@@ -83,6 +83,18 @@ Monat einen Anrechnungsbetrag (bis 30. Juni 2012, mit Höchstfrist); nicht gerec
 
 -- Modultabelle: § 10 Abs 1, 1a, 2 und § 11 Abs 3 NÖ LBG 1997 (auch für Gemeindeorgane nach § 22 Abs 1) | `beitragSatz_ab_1985`, `beitragSatz_nicht_steigend`, `anrechnung_gerade`
 
+/-! ## Stellen ohne eigene Rechnung
+
+@nicht-modelliert 20000052/p10/abs1/satz2-4: die Begrenzung auf die Höchstbeitragsgrundlage wird nicht berechnet; geben Sie die begrenzte Grundlage an
+@nicht-modelliert 20000052/p11@LNO40000718/abs1: an welchen Träger der Anrechnungsbetrag geht, wird nicht geprüft
+@nicht-modelliert 20000052/p11@LNO40000718/abs2: die Zuständigkeit ohne Pflichtversicherung wird nicht geprüft
+@nicht-modelliert 20000052/p11@LNO40000718/abs3/satz2: die anteiligen Sonderzahlungen sind in der anzugebenden Grundlage enthalten
+@nicht-modelliert 20000052/p11@LNO40000718/abs4: die Nachberechnung für frühere Jahre wird nicht berechnet; ein Antrag kann nötig sein
+@nicht-modelliert 20000052/p22/abs1: Verweis auf die Beitragsregeln; gerechnet unter § 10
+@nicht-modelliert 20000052/p22/abs2: die freiwillige Pensionsvorsorge (Bezüge dann nur zehn Elftel) wird nicht berechnet
+@nicht-modelliert 20000052/p22/abs3: die Pensionskassenregeln werden nicht berechnet
+-/
+
 namespace AustrianLawLean.NOeLGBezG.Pension
 
 open Grundlagen.Wertung AustrianLawLean.NOeLGBezG.Bezug
@@ -95,7 +107,9 @@ def beitragTabelle : List (Nat × Nat) :=
    (1960, 1157), (1959, 1162), (1958, 1167), (1957, 1172), (1956, 1177), (1955, 1182)]
 
 /-- Satz des Pensionsversicherungsbeitrags in hundertstel Prozent für ein Geburtsjahr: ab 1985 1035 (10,35 v.H.), für die
-    Jahrgänge der Tabelle der Tabellenwert, sonst der Satz des § 10 Abs 1 (11,75 v.H., hier 1175). -/
+    Jahrgänge der Tabelle der Tabellenwert, sonst der Satz des § 10 Abs 1 (11,75 v.H., hier 1175).
+    @key 20000052/p10/abs1/satz1
+    @key 20000052/p10/abs1a -/
 def beitragSatz (geburtsjahr : Nat) : Nat :=
   if 1985 ≤ geburtsjahr then 1035
   else (List.lookup geburtsjahr beitragTabelle).getD 1175
@@ -143,7 +157,8 @@ def nachAltfall (altfall : Altfall) (pensionsversicherungsfrei : Wertung) (ergeb
 
 /-- Pensionsversicherungsbeitrag für einen Monat des Jahres `stichtagJahr` in Cent: der Satz des Geburtsjahrgangs auf die
     Beitragsgrundlage (Bezug einschließlich der Sonderzahlung, § 10 Abs 1; schon nach §§ 45 und 54 ASVG begrenzt, siehe
-    Kopf). Ausnahmen: `nachAltfall`. Vor 2015 `none`. -/
+    Kopf). Ausnahmen: `nachAltfall`. Vor 2015 `none`.
+    @key 20000052/p10/abs2 -/
 def pensionsBeitrag (stichtagJahr beitragsgrundlageCent geburtsjahr : Nat) (altfall : Altfall)
     (pensionsversicherungsfrei : Wertung) : Option Geld :=
   (beitragSatzStichtag stichtagJahr geburtsjahr).map fun satz =>
@@ -160,7 +175,8 @@ example : pensionsBeitrag 2027 100000 1980 .keiner .nein = some (.cent 10590) �
   decide
 
 /-- § 11 Abs 3: Anrechnungsbetrag in Cent, 22,8 v.H. der Beitragsgrundlage für einen Monat (2.280 hundertstel Prozent).
-    Ausnahmen: `nachAltfall` (§ 10 Abs 2 schließt auch § 11 aus). Vor 2011 `none` (§ 26 Abs 4). -/
+    Ausnahmen: `nachAltfall` (§ 10 Abs 2 schließt auch § 11 aus). Vor 2011 `none` (§ 26 Abs 4).
+    @key 20000052/p11@LNO40000718/abs3/satz1 -/
 def anrechnungsbetrag (stichtagJahr beitragsgrundlageCent : Nat) (altfall : Altfall)
     (pensionsversicherungsfrei : Wertung) : Option Geld :=
   if stichtagJahr < 2011 then none

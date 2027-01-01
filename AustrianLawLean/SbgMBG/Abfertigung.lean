@@ -8,13 +8,20 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: § 200 (`LSB40013968`), § 201 (`LSB40013969`), § 202 (`LSB40030055`), Gesetzesnummer `20000806` (Landesrecht Salzburg), geltende
+Fassung: § 176 (`LSB40013944`), § 200 (`LSB40013968`), § 201 (`LSB40013969`), § 202 (`LSB40030055`), Gesetzesnummer `20000806` (Landesrecht Salzburg), geltende
 Fassung, Abruf 31. Dezember 2026. Die früheren Fassungen des § 202 (`LSB40013970` vom 1. September 2012, `LSB40017912` vom
 1. Jänner 2016) wurden am 1. Jänner 2027 verglichen: Sie sagen ‚Monatsentgelt‘ statt ‚Monatsbezug‘ bzw. ‚einverständlich‘ statt
 ‚einvernehmlich‘, die Fristen, Vervielfacher und Ausschlüsse sind gleich. Vor dem 1. September 2012 galt ein anderes Gesetz; dort
 antworten die Funktionen `nichtGeregelt`.
 
 Zitate (Auszug):
+* § 176 Abs 1: „Soweit nicht Anderes bestimmt ist, verjährt der Anspruch auf Leistungen, wenn er nicht innerhalb von drei Jahren geltend
+  gemacht wird, nachdem die anspruchsbegründende Leistung erbracht worden oder der anspruchsbegründende Aufwand entstanden ist.“
+* § 176 Abs 4 Z 2: „die schriftliche Geltendmachung eines noch nicht verjährten Anspruches durch die oder den Vertragsbediensteten gegenüber
+  dem Dienstgeber die Verjährung unterbricht.“
+* § 176 Abs 5: „Bringt eine Vertragsbedienstete oder ein Vertragsbediensteter innerhalb von drei Monaten 1. nach Erhalt einer endgültigen
+  abschlägigen Entscheidung oder 2. wenn die Stadt binnen zwölf Monaten keine endgültige Entscheidung trifft, nach Ablauf dieser Frist
+  keine Klage ein, gilt die Unterbrechung (Abs 4 Z 2) als nicht eingetreten.“
 * § 200 Abs 2: „Eine Abfertigung gebührt nicht, wenn“ (u. a.) „die Beamtin oder der Beamte freiwillig aus dem Dienstverhältnis austritt und
   nicht Abs 3 anzuwenden ist“.
 * § 201 Abs 1: „bei Ausscheiden einer definitiven Beamtin oder eines definitiven Beamten und“ … „von mehr als fünf Jahren das 18-Fache des
@@ -46,6 +53,11 @@ Für eine Dauer unter drei Jahren nennt der Tarif des § 201 Abs 2 und des § 20
 
 ## Lesarten
 
+* § 176 (nur Vertragsbedienstete; bei Beamtinnen und Beamten ist die Geltendmachung im Verwaltungsverfahren einer Klage gleich, Abs 4
+  Z 1): Wurde rechtzeitig schriftlich geltend gemacht, gilt die Unterbrechung nur, wenn die Klage binnen drei Monaten kommt (ab der
+  endgültigen Ablehnung, sonst zwölf Monate plus drei Monate ab der Geltendmachung). Eine rechtzeitige Klage wird als gehörig
+  fortgesetzt gelesen (§ 1497 ABGB). Läuft die Klagefrist noch, ist nicht verjährt. Hemmung nach §§ 1494, 1496 ABGB ist Eingabe.
+
 * § 202 Abs 3 Z 3 und 4: Das Alter des Kindes (unter zwei Jahren) wird bei der Annahme oder Übernahme geprüft, nicht erst bei der
   Kündigung; der Satzbau lässt beides zu.
 * Eine Dauer ‚von 3 Jahren‘ ist erreicht, wenn 36 Monate vollendet sind; dasselbe für die weiteren Stufen. ‚Bis zu drei Jahren‘
@@ -66,12 +78,12 @@ Für eine Dauer unter drei Jahren nennt der Tarif des § 201 Abs 2 und des § 20
 * § 202 Abs 10 (Monatsbezug bei Teilzeit): Der maßgebliche Monatsbezug ist Eingabe.
 * § 202 Abs 12 (Vordienstzeiten bei der Stadt in einem anderen Dienstverhältnis): wie Abs 11, Eingabe.
 * Das Alter der Frauen in § 202 Abs 5 (60 Jahre) wird wörtlich übernommen, nicht beurteilt.
-* § 1 Abs 3 (Theaterarbeit, Hausbesorger, Bauarbeiter, Lehrlinge, Praktikanten: das Gesetz gilt nicht) und § 176 (Verjährung der
-  Abfertigung selbst, drei Jahre).
+* § 1 Abs 3 (Theaterarbeit, Hausbesorger, Bauarbeiter, Lehrlinge, Praktikanten: das Gesetz gilt nicht).
+* § 176 Abs 2 und 3 (Rückforderung, Verjährtes nicht zurückforderbar): in `rueckforderungOffen` nur die Abfertigung.
 * § 203 (Betriebliche Mitarbeitervorsorge für ab 2003 begonnene Dienstverhältnisse): nur als Ausgang `mitarbeitervorsorge`.
 * COVID-19-Fristenregeln 2020: Es sind Fristen des Dienstverhältnisses, keine Verfahrensfristen.
 -/
--- Modultabelle: §§ 200, 201, 202 MBG (Abfertigung, Sterbekostenbeitrag, Rückerstattung) | `kind_anker_verschieden`, `tarif_stufen`, `sterbekosten_halb`
+-- Modultabelle: §§ 176, 200, 201, 202 MBG (Verjährung, Abfertigung, Sterbekostenbeitrag, Rückerstattung) | `kind_anker_verschieden`, `tarif_stufen`, `sterbekosten_halb`, `sbgMbg_verjaehrung_klagefrist`
 
 namespace AustrianLawLean.SbgMBG.Abfertigung
 
@@ -299,6 +311,7 @@ def kuendigungBedienstete (f : Fall) : Anspruch :=
 @nicht-modelliert 20000806/p202/abs12: wie Abs 11 für andere Dienstverhältnisse zur Stadt. -/
 def anspruch (f : Fall) : Anspruch :=
   if Datum.lt f.tag inKraft then .nichtGeregelt
+  else if Datum.lt f.tag f.beginn then .offen
   else if !Datum.lt f.beginn stichtagVorsorge then .mitarbeitervorsorge
   else match f.beendigung with
     | .zeitablaufBefristet => .keine
@@ -353,13 +366,14 @@ example :
 /-- Bei einer Kündigung durch die Stadt aus einem nicht ausgeschlossenen Grund, bei unverschuldeter Entlassung, beim begründeten Austritt
 und bei einvernehmlicher Lösung mit Vereinbarung gebührt die Abfertigung; ein Anlass oder Alter ändert daran nichts. -/
 theorem ende_ohne_eigene_kuendigung (f : Fall) (h1 : Datum.lt f.tag inKraft = false) (h2 : Datum.lt f.beginn stichtagVorsorge = true)
+    (h3 : Datum.lt f.tag f.beginn = false)
     (h : f.beendigung = .kuendigungStadt false ∨ f.beendigung = .entlassung .nein ∨ f.beendigung = .austritt .ja ∨
       f.beendigung = .einvernehmlich true) : anspruch f = .abfertigung := by
   unfold anspruch
-  rcases h with h | h | h | h <;> simp [h1, h2, h]
+  rcases h with h | h | h | h <;> simp [h1, h2, h3, h]
 
 example : anspruch { musterFall with beendigung := .austritt .ja } = .abfertigung :=
-  ende_ohne_eigene_kuendigung _ (by decide) (by decide) (Or.inr (Or.inr (Or.inl rfl)))
+  ende_ohne_eigene_kuendigung _ (by decide) (by decide) (by decide) (Or.inr (Or.inr (Or.inl rfl)))
 
 /-- Der Vorrang, wenn zwei Eltern oder Ehegatten, beide im Dienst einer inländischen Gebietskörperschaft, aus demselben Anlass Anspruch
 haben (Abs 4 Satz 3 und 4): Der früher entstandene Anspruch geht vor; bei gleichzeitigem Entstehen bei der Eheschließung die ältere Person,
@@ -698,5 +712,95 @@ def rueckforderungOffen (aufnahme d : Datum) (unterbrochen : Wertung := .offen) 
 example : rueckforderungOffen ⟨2025, 3, 1⟩ ⟨2028, 3, 1⟩ = .ja ∧ rueckforderungOffen ⟨2025, 3, 1⟩ ⟨2028, 3, 2⟩ .nein = .nein ∧
     rueckforderungOffen ⟨2025, 3, 1⟩ ⟨2028, 3, 2⟩ = .offen := by
   decide +kernel
+
+/-! ## Verjährung der Ansprüche auf Leistungen (§ 176) -/
+
+/-- Ist ein Anspruch einer oder eines Vertragsbediensteten auf eine Leistung am `stichtag` verjährt (§ 176 Abs 1, 4 und 5)?
+    `anker`: Tag, an dem die anspruchsbegründende Leistung erbracht oder der Aufwand entstanden ist. `geltendAm`: Tag der
+    schriftlichen Geltendmachung gegenüber der Stadt. `ablehnungAm`: Tag, an dem die endgültige abschlägige Entscheidung zugegangen ist.
+    `klageAm`: Tag der Klage. `gehemmt`: Hemmung nach §§ 1494, 1496 ABGB (`nein` schließt sie aus). `ja`: verjährt.
+    @key 20000806/p176/abs1
+    @key 20000806/p176/abs4/z2
+    @key 20000806/p176/abs5
+    @nicht-modelliert 20000806/p176/abs4/z1: Beamtinnen und Beamte: Geltendmachung im Verwaltungsverfahren gleich der Klage; anderer Weg.
+    @nicht-modelliert 20000806/p176/abs2: Rückforderung zu Unrecht erbrachter Leistungen durch die Stadt verjährt eigens nach drei Jahren; nicht berechnet.
+    @nicht-modelliert 20000806/p176/abs3: was trotz Verjährung bezahlt wurde, bleibt bei Ihnen; keine Rechnung.
+    @nicht-modelliert 20000806/p176/abs4/satz1: Hemmung und Unterbrechung nach ABGB sind als Eingabe anzugeben; sie können die Verjährung verhindern. -/
+def sbgMbg_verjaehrt (anker : Datum) (geltendAm ablehnungAm klageAm : Option Datum) (gehemmt : Wertung) (stichtag : Datum) : Wertung :=
+  if anker.jahr < 2000 || Datum.lt stichtag anker then .offen
+  else
+    let ende := Datum.plusJahre anker 3
+    let spaet := (Regel.ende Regel.zivilrecht (argKalender .offen) (Datum.toTag ende)).spaet
+    let dreiJahre := (Ende.aus (Datum.toTag ende) spaet).rechtzeitig (Datum.toTag stichtag)
+    let ohneUnterbrechung : Wertung := match dreiJahre with
+      | .ja => .nein
+      | .nein => if gehemmt = .nein then .ja else .offen
+      | .offen => .offen
+    match geltendAm with
+    | none => ohneUnterbrechung
+    | some g =>
+      if Datum.lt g anker || Datum.lt stichtag g then .offen
+      else match (Ende.aus (Datum.toTag ende) spaet).rechtzeitig (Datum.toTag g) with
+        | .nein => ohneUnterbrechung
+        | .offen => .offen
+        | .ja =>
+          -- Klagefrist: drei Monate nach der Ablehnung, wenn sie binnen zwölf Monaten kommt, sonst fünfzehn Monate nach der Geltendmachung.
+          let rechnerisch := match ablehnungAm with
+            | some a => if Datum.le a (g.plusMonate 12) then a.plusMonate 3 else g.plusMonate 15
+            | none => g.plusMonate 15
+          let klageEnde := Regel.ende Regel.zivilrecht (argKalender .offen) (Datum.toTag rechnerisch)
+          match klageAm with
+          | some k => match klageEnde.rechtzeitig (Datum.toTag k) with
+            | .ja => .nein
+            | .nein => ohneUnterbrechung
+            | .offen => .offen
+          | none => match klageEnde.rechtzeitig (Datum.toTag stichtag) with
+            | .ja => .nein
+            | .nein => ohneUnterbrechung
+            | .offen => .offen
+
+/-- Leistung am 1. März 2027: ohne Geltendmachung nach dem 1. März 2030 verjährt. Rechtzeitig geltend gemacht und Ablehnung am
+    1. Juni 2028: Klage bis 1. September 2028 wahrt den Anspruch; ohne Klage ist er nach dem 1. März 2030 verjährt. -/
+theorem sbgMbg_verjaehrung_klagefrist :
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ none none none .nein ⟨2030, 3, 1⟩ = .nein ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ none none none .nein ⟨2030, 3, 5⟩ = .ja ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) (some ⟨2028, 6, 1⟩) (some ⟨2028, 9, 1⟩) .nein ⟨2031, 1, 1⟩ = .nein ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) (some ⟨2028, 6, 1⟩) (some ⟨2028, 9, 5⟩) .nein ⟨2031, 1, 1⟩ = .ja ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) none none .nein ⟨2031, 1, 1⟩ = .ja ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) none none .nein ⟨2029, 4, 10⟩ = .nein ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2030, 4, 10⟩) none none .nein ⟨2031, 1, 1⟩ = .ja := by decide +kernel
+
+/-! ## Grenzfälle -/
+
+example : anspruch { musterFall with beendigung := .zeitablaufBefristet } = .keine ∧
+    anspruch { musterFall with beendigung := .kuendigungStadt true } = .keine ∧
+    anspruch { musterFall with beendigung := .entlassung .ja } = .keine ∧
+    anspruch { musterFall with beendigung := .verlustDesAmts } = .keine ∧
+    anspruch { musterFall with beendigung := .einvernehmlich false } = .keine ∧
+    anspruch { musterFall with beendigung := .uebernahmeOderRichteramt } = .keine ∧
+    anspruch { musterFall with beendigung := .sonstigesEnde } = .abfertigung ∧
+    anspruch { musterFall with beendigung := .austritt .nein, anlass := some (.ehe ⟨2026, 9, 1⟩ false) } = .keine := by
+  decide +kernel
+
+-- Ränder der Verjährung: Geltungsbeginn, freie Fristenden, Geltendmachung und Klagefrist
+example : sbgMbg_verjaehrt ⟨2000, 1, 3⟩ none none none .nein ⟨2000, 6, 1⟩ = .nein ∧
+    sbgMbg_verjaehrt ⟨1999, 1, 4⟩ none none none .nein ⟨1999, 6, 1⟩ = .offen ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ none none none .nein ⟨2027, 2, 1⟩ = .offen ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ none none none .nein ⟨2027, 3, 1⟩ = .nein ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 2⟩ none none none .nein ⟨2030, 3, 4⟩ = .offen ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ none none none .offen ⟨2030, 3, 5⟩ = .offen ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2027, 2, 1⟩) none none .nein ⟨2029, 1, 1⟩ = .offen ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2029, 2, 1⟩) none none .nein ⟨2029, 1, 1⟩ = .offen ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2027, 3, 1⟩) none none .nein ⟨2027, 3, 1⟩ = .nein ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 2⟩ (some ⟨2030, 3, 4⟩) none none .nein ⟨2031, 1, 1⟩ = .offen := by decide +kernel
+
+example : sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) (some ⟨2029, 1, 11⟩) (some ⟨2029, 4, 11⟩) .nein ⟨2031, 1, 1⟩ = .ja ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) (some ⟨2029, 1, 5⟩) (some ⟨2029, 4, 10⟩) .nein ⟨2031, 1, 1⟩ = .ja ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) (some ⟨2029, 2, 1⟩) (some ⟨2029, 4, 10⟩) .nein ⟨2031, 1, 1⟩ = .nein ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) (some ⟨2029, 2, 1⟩) (some ⟨2029, 4, 11⟩) .nein ⟨2031, 1, 1⟩ = .ja ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) none (some ⟨2029, 4, 10⟩) .nein ⟨2031, 1, 1⟩ = .nein ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 1, 10⟩) none (some ⟨2029, 4, 11⟩) .nein ⟨2031, 1, 1⟩ = .ja ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2027, 12, 30⟩) none (some ⟨2029, 4, 3⟩) .nein ⟨2031, 1, 1⟩ = .offen ∧
+    sbgMbg_verjaehrt ⟨2027, 3, 1⟩ (some ⟨2027, 12, 30⟩) none none .nein ⟨2029, 4, 3⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.SbgMBG.Abfertigung

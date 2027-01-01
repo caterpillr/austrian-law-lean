@@ -1,4 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Tiroler Bezirkskrankenhäuser-Gemeindeverbände-Gesetz: Organe, Beschlüsse und Wahlen (§§ 3 bis 7, 10 BKH-GVG)
@@ -44,6 +46,12 @@ Keine belegte Spannung.
 
 ## Annahmen
 
+* § 5 Abs 9 und 11: Die zwei Wochen zählen ab dem Wahltag, die vier Wochen ab der Zustellung des Aufhebungsbescheides, jeweils als
+  Kalendertage. Ob ein Fristende an einem freien Tag auf den nächsten Werktag rückt (§ 33 Abs 2 AVG, Art 5 EuFrÜb), ist offen, wo
+  die Regeln auseinandergehen. Eine Handlung vor dem Ereignis ergibt `offen`.
+* Unmögliche Zahlen (mehr Ja-Stimmen als Anwesende, mehr Anwesende als Mitglieder, Anteile über 1000 Promille) ergeben nie ein
+  günstiges Ergebnis.
+
 * Die Zahlen der Sitzung (Mitglieder, Anwesende, Ja-Stimmen, Stimmzettel, Unterschriften) sind Eingaben. Das Modell rechnet sie nicht aus Personen.
 * Die Tatsachen (ordnungsgemäß eingeladen, Obmann anwesend, Ermächtigung nach § 12a Abs 3, Wählbarkeit zum Landtag) sind Pflichtfelder ohne Voreinstellung.
 * Lesart zu § 3 Abs 7 Satz 1 und § 4 Abs 8: Die „Mehrheit der Stimmen der anwesenden Mitglieder“ ist mehr als die Hälfte der Anwesenden; Enthaltungen zählen nicht als Ja. Eine Mehrheit nur der abgegebenen Stimmen ist eine andere Lesart, die hier nicht gerechnet wird.
@@ -83,9 +91,8 @@ Die Funktionen beschreiben die Fassung seit 29. Dezember 2023. Für Vorgänge vo
 * @nicht-modelliert 20000095/p5/abs6: Personen auf mehreren Wahlvorschlägen; Verfahren.
 * @nicht-modelliert 20000095/p5/abs7: Stimmzettel; Verfahren.
 * @nicht-modelliert 20000095/p5/abs8: Zuteilung nach § 67 der Tiroler Gemeindewahlordnung 1994; Verweis auf ein anderes Gesetz, nicht gerechnet.
-* @nicht-modelliert 20000095/p5/abs9: Anfechtung binnen zwei Wochen; Frist nicht gerechnet.
 * @nicht-modelliert 20000095/p5/abs10: Aufhebung der Wahl durch die Landesregierung; Rechtsfolge am Verfahren.
-* @nicht-modelliert 20000095/p5/abs11: Richtigstellung und Neuwahl binnen vier Wochen; Frist nicht gerechnet.
+* @nicht-modelliert 20000095/p5/abs11/satz1: Richtigstellung des Wahlergebnisses durch den Vorsitzenden; Verfahren.
 * @nicht-modelliert 20000095/p6/abs1/satz2: beratende Stimmen nach § 4 Abs 2, verweist nur.
 * @nicht-modelliert 20000095/p6/abs2: Wahl der weiteren Vorstandsmitglieder; Verfahren.
 * @nicht-modelliert 20000095/p6/abs3: Zuständigkeit des Vorstandes; Katalog.
@@ -117,13 +124,15 @@ Die Funktionen beschreiben die Fassung seit 29. Dezember 2023. Für Vorgänge vo
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 4, 5, 6, 7, 10, 12a BKH-GVG (Beschlüsse, Ausschuss, Wahlvorschläge, Obmann, Überprüfung) | `beispiel_mehrheit_nicht_einstimmig`, `wahl_zaehlt_anders`, `einstimmig_ist_mehrheit`
+-- Modultabelle: §§ 3, 4, 5, 6, 7, 10, 12a BKH-GVG (Beschlüsse, Ausschuss, Wahlvorschläge, Anfechtung, Obmann, Überprüfung) | `beispiel_mehrheit_nicht_einstimmig`, `wahl_zaehlt_anders`, `einstimmig_ist_mehrheit`, `tirBkh_wahlfristen`
 
 set_option autoImplicit false
 
 namespace AustrianLawLean.TirBKHGVG.Organe
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen
 
 /-- Eingaben einer Sitzung: Zahlen und Tatsachen, ohne Voreinstellung. -/
 structure Sitzung where
@@ -143,19 +152,21 @@ structure Sitzung where
     Obmann; nicht gerechnet): alle eingeladen, der Obmann oder ein Stellvertreter und mehr als die Hälfte der Mitglieder anwesend.
     @key 20000095/p3/abs6 -/
 def beschlussfaehig (s : Sitzung) : Bool :=
-  s.alleEingeladen && s.obmannOderStellvertreterAnwesend && decide (s.mitglieder < 2 * s.anwesend)
+  s.alleEingeladen && s.obmannOderStellvertreterAnwesend && decide (s.mitglieder < 2 * s.anwesend) &&
+    decide (s.anwesend ≤ s.mitglieder)
 
 /-- Beschlussfähigkeit des Ausschusses und des Vorstandes (§ 4 Abs 7, § 6 Abs 6): wie § 3 Abs 6, aber der Obmann oder sein Vertreter nach § 7 Abs 7 genügt.
     @key 20000095/p4/abs7
     @key 20000095/p6/abs6 -/
 def beschlussfaehigAusschuss (s : Sitzung) : Bool :=
-  s.alleEingeladen && (s.obmannOderStellvertreterAnwesend || s.vertreterNachSiebenAnwesend) && decide (s.mitglieder < 2 * s.anwesend)
+  s.alleEingeladen && (s.obmannOderStellvertreterAnwesend || s.vertreterNachSiebenAnwesend) && decide (s.mitglieder < 2 * s.anwesend) &&
+    decide (s.anwesend ≤ s.mitglieder)
 
 /-- Mehrheit der anwesenden Mitglieder (§ 3 Abs 7 Satz 1, § 4 Abs 8, § 6 Abs 7). Lesart: mehr als die Hälfte der Anwesenden stimmt mit Ja; Enthaltungen zählen nicht als Ja. Ob ein Gleichstand vorliegt, zeigt `beschlussErgebnis`.
     @key 20000095/p3/abs7
     @key 20000095/p4/abs8
     @key 20000095/p6/abs7 -/
-def mehrheitAnwesende (ja anwesend : Nat) : Bool := decide (anwesend < 2 * ja)
+def mehrheitAnwesende (ja anwesend : Nat) : Bool := decide (anwesend < 2 * ja) && decide (ja ≤ anwesend)
 
 /-- Ergebnis eines Beschlusses im ersten Wahlgang. `gleichstand`: gleich viele Ja und Nein; nach § 13 lit a Z 7 folgen eine Wiederholung und der Stichentscheid des Vorsitzenden, die nicht gerechnet sind.
     Die Mehrheit der Anwesenden (§ 3 Abs 7) gilt dabei unverändert (`mehrheitAnwesende`). -/
@@ -163,12 +174,15 @@ inductive BeschlussAusgang where
   | angenommen
   | abgelehnt
   | gleichstand
+  /-- Die Zahlen sind nicht möglich (mehr Stimmen als Anwesende). -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- Beschlussergebnis aus Ja-Stimmen, Nein-Stimmen und Anwesenden, nur für Beschlüsse mit einfacher Mehrheit; die Beschlüsse nach
     § 3 Abs 2 lit f und g brauchen Einstimmigkeit (`einstimmigAnwesende`). Gleichstand nur, wenn Ja und Nein gleich sind und die Mehrheit der Anwesenden nicht erreicht ist. -/
 def beschlussErgebnis (ja nein anwesend : Nat) : BeschlussAusgang :=
-  if decide (anwesend < 2 * ja) then .angenommen
+  if decide (anwesend < ja + nein) then .offen
+  else if decide (anwesend < 2 * ja) then .angenommen
   else if decide (ja = nein) then .gleichstand
   else .abgelehnt
 
@@ -188,7 +202,8 @@ def weitereAusschussmitglieder (n : Nat) : Bool := decide (6 ≤ n) && decide (n
 /-- Durchschnittlich mindestens 20 Prozent der nicht gedeckten Auszahlungen im zweiten, dritten und vierten Finanzjahr vor dem Finanzjahr der Bestellung (§ 4 Abs 1 lit b und c). Eingaben p2, p3, p4 sind die Anteile in Promille; Lesart: ungewichteter Durchschnitt.
     @key 20000095/p4/abs1/litb
     @key 20000095/p4/abs1/litc -/
-def zwanzigProzent (p2 p3 p4 : Nat) : Bool := decide (600 ≤ p2 + p3 + p4)
+def zwanzigProzent (p2 p3 p4 : Nat) : Bool :=
+  decide (600 ≤ p2 + p3 + p4) && decide (p2 ≤ 1000 ∧ p3 ≤ 1000 ∧ p4 ≤ 1000)
 
 /-- Bürgermeister im Ausschuss (§ 4 Abs 1 lit b): eine Gemeinde, in der die Krankenanstalt oder eine Abteilung oder ein
     Ambulatorium der Krankenanstalt gelegen ist (`inAnstaltsgemeinde`), oder eine Gemeinde mit 20 Prozent.
@@ -199,23 +214,23 @@ def buergermeisterImAusschuss (inAnstaltsgemeinde tragt20 : Bool) : Bool :=
 /-- Ein Drittel der Mitglieder verlangt eine Sitzung (§ 3 Abs 4 Satz 2; für den Ausschuss § 4 Abs 5 Satz 2). Die Frist von vier Wochen ist nicht gerechnet.
     @key 20000095/p3/abs4/satz2
     @key 20000095/p4/abs5/satz2 -/
-def drittelVerlangt (k n : Nat) : Bool := decide (n ≤ 3 * k)
+def drittelVerlangt (k n : Nat) : Bool := decide (n ≤ 3 * k) && decide (k ≤ n)
 
 /-- Verlangen einer Sitzung während einer Ermächtigung nach § 12a Abs 3: ein Zehntel (§ 12a Abs 5 Satz 2); sonst ein Drittel. `ermaechtigt` ist Tatsache.
     @key 20000095/p12a/abs5/satz2 -/
 def verlangenVierWochen (ermaechtigt : Bool) (k n : Nat) : Bool :=
-  if ermaechtigt then decide (n ≤ 10 * k) else drittelVerlangt k n
+  if ermaechtigt then decide (n ≤ 10 * k) && decide (k ≤ n) else drittelVerlangt k n
 
 /-- Wahlvorschlag für den Ausschuss (§ 5 Abs 4): Zahl der Namen wählbarer Personen (Wählbarkeit selbst ist nicht geprüft); mindestens doppelt so viele Namen wie zu wählende Mitglieder k; überzählige Namen streicht der Vorsitzende (§ 5 Abs 5 Satz 4). Unterschriften: alle vorgeschlagenen Personen und mindestens ein Fünftel der n Mitglieder, also 5 s ≥ n.
     @key 20000095/p5/abs4 -/
 def wahlvorschlagAnforderung (k namen s n : Nat) (allePersonenUnterschrieben : Bool) : Bool :=
-  decide (2 * k ≤ namen) && decide (n ≤ 5 * s) && allePersonenUnterschrieben
+  decide (2 * k ≤ namen) && decide (n ≤ 5 * s) && decide (s ≤ n) && allePersonenUnterschrieben
 
 /-- Vorschlag für den Obmann oder Stellvertreter (§ 7 Abs 1 Satz 2, Abs 2): wählbar zum Landtag (Tatsache) und von mindestens einem Fünftel der Mitglieder unterfertigt (5 s ≥ n).
     @key 20000095/p7/abs1/satz2
     @key 20000095/p7/abs2/satz1 -/
 def obmannVorschlagAnforderung (wahlbarZumLandtag : Bool) (s n : Nat) : Bool :=
-  wahlbarZumLandtag && decide (n ≤ 5 * s)
+  wahlbarZumLandtag && decide (n ≤ 5 * s) && decide (s ≤ n)
 
 /-- Ausgang einer Wahl nach § 7 Abs 5. -/
 inductive WahlAusgang where
@@ -223,6 +238,8 @@ inductive WahlAusgang where
   | gewaehlt
   /-- Die Wahl ist zu wiederholen. -/
   | wiederholen
+  /-- Die Zahlen sind nicht möglich (mehr Ja-Stimmen als gültige Stimmen) oder es gibt keine gültige Stimme. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- Einziger Wahlvorschlag (§ 7 Abs 5): gewählt, wenn die Stimmen mehr als die Hälfte der gültig abgegebenen sind (Lesart „abgegebene Stimmen“). Sonst Wiederholung; bei der Wiederholung gilt die Person als gewählt (Satz 4). Satz 3 „neue Wahlvorschläge“ statt Wiederholung ist nicht gerechnet: `wiederholen` gilt nur ohne neue Vorschläge. `gueltig` sind die gültig abgegebenen Stimmen (Lesart).
@@ -230,7 +247,8 @@ inductive WahlAusgang where
     @key 20000095/p7/abs5/satz3
     @key 20000095/p7/abs5/satz4 -/
 def einzelvorschlag (ja gueltig : Nat) (wiederholt : Bool) : WahlAusgang :=
-  if decide (gueltig < 2 * ja) then .gewaehlt
+  if decide (gueltig < ja) || decide (gueltig = 0) then .offen
+  else if decide (gueltig < 2 * ja) then .gewaehlt
   else if wiederholt then .gewaehlt
   else .wiederholen
 
@@ -251,6 +269,37 @@ def beschlussfaehigAm (stichtag : Datum) (s : Sitzung) : Option Bool :=
 
 example : beschlussfaehigAm ⟨2023, 12, 28⟩ { mitglieder := 6, anwesend := 4, alleEingeladen := true, obmannOderStellvertreterAnwesend := true, vertreterNachSiebenAnwesend := false } = none := by decide
 example : beschlussfaehigAm ⟨2023, 12, 29⟩ { mitglieder := 6, anwesend := 4, alleEingeladen := true, obmannOderStellvertreterAnwesend := true, vertreterNachSiebenAnwesend := false } = some true := by decide
+
+/-! ## Anfechtung und Neuwahl (§ 5 Abs 9 und 11) -/
+
+/-- Ist die Anfechtung der Wahl der Ausschussmitglieder nach § 4 Abs 1 lit d am Tag `antrag` noch rechtzeitig? Zwei Wochen nach der
+    Wahl (`wahl`), schriftlich bei der Landesregierung. Vor der Wahl und vor der Fassung `offen`.
+    @key 20000095/p5/abs9 -/
+def tirBkh_anfechtungRechtzeitig (wahl antrag : Datum) : Wertung :=
+  if Datum.lt wahl fassungBeginn || Datum.lt antrag wahl then .offen
+  else Fristende.rechtzeitigAvgOderArt5 (Datum.plusTage wahl 14) antrag
+
+/-- Ist die Neuwahl nach der Aufhebung (§ 5 Abs 11 Satz 2) am Tag `neuwahl` noch in der Frist? Vier Wochen nach der Zustellung
+    des Bescheides (`zustellung`).
+    @key 20000095/p5/abs11/satz2 -/
+def tirBkh_neuwahlRechtzeitig (zustellung neuwahl : Datum) : Wertung :=
+  if Datum.lt zustellung fassungBeginn || Datum.lt neuwahl zustellung then .offen
+  else Fristende.rechtzeitigAvgOderArt5 (Datum.plusTage zustellung 28) neuwahl
+
+/-- Wahl am 1. März 2027: Anfechtung am 15. März rechtzeitig, am 16. März nicht mehr; Zustellung am 1. März: Neuwahl bis
+    29. März, am 31. März (der 29. ist Ostermontag) nicht mehr. Eine Handlung vor dem Ereignis ist offen. -/
+theorem tirBkh_wahlfristen :
+    tirBkh_anfechtungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .ja ∧ tirBkh_anfechtungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .nein ∧
+    tirBkh_anfechtungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .offen ∧
+    tirBkh_neuwahlRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = .ja ∧ tirBkh_neuwahlRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = .nein := by
+  decide +kernel
+
+/-- Unmögliche Zahlen ergeben kein günstiges Ergebnis: mehr Stimmen als Anwesende, mehr Ja als gültige Stimmen, Anteile über
+    1000 Promille, mehr Unterschriften als Mitglieder. -/
+theorem tirBkh_unmoegliche_zahlen :
+    mehrheitAnwesende 7 6 = false ∧ beschlussErgebnis 4 3 6 = .offen ∧ einzelvorschlag 11 10 false = .offen ∧
+    einzelvorschlag 0 0 true = .offen ∧ zwanzigProzent 1001 0 0 = false ∧ drittelVerlangt 8 7 = false ∧
+    wahlvorschlagAnforderung 3 6 12 11 true = false := by decide
 
 /-! ## Beispiele und Sätze -/
 
@@ -291,7 +340,7 @@ theorem einstimmig_ist_mehrheit (ja anwesend : Nat) (h : einstimmigAnwesende ja 
   unfold mehrheitAnwesende
   simp only [Bool.and_eq_true, decide_eq_true_eq] at h ⊢
   obtain ⟨h3, h4⟩ := h
-  omega
+  exact ⟨by omega, by omega⟩
 
 /-- Wer alle Mitglieder gewinnt, gewinnt auch die Einstimmigkeit der Anwesenden (unter ja ≤ anwesend ≤ mitglieder). -/
 theorem einstimmig_alle_impliziert (ja anwesend mitglieder : Nat) (h1 : ja ≤ anwesend)
@@ -323,7 +372,7 @@ theorem drittel_impliziert_zehntel (k n : Nat) (h : drittelVerlangt k n = true) 
     verlangenVierWochen true k n = true := by
   unfold drittelVerlangt at h
   unfold verlangenVierWochen
-  simp only [ite_true, decide_eq_true_eq] at h ⊢
+  simp only [ite_true, Bool.and_eq_true, decide_eq_true_eq] at h ⊢
   omega
 
 example : verlangenVierWochen false 2 7 = false ∧ verlangenVierWochen false 3 7 = true := by decide
@@ -349,5 +398,25 @@ example : vorstandWeitere 3 9 = true ∧ vorstandWeitere 1 9 = false := by decid
 example : ueberpruefungsausschuss 2 = false ∧ ueberpruefungsausschuss 3 = true ∧ ueberpruefungsausschuss 5 = true ∧ ueberpruefungsausschuss 6 = false := by decide
 
 example : weitereAusschussmitglieder 5 = false ∧ weitereAusschussmitglieder 6 = true ∧ weitereAusschussmitglieder 10 = true ∧ weitereAusschussmitglieder 11 = false := by decide
+
+/-! ## Grenzfälle -/
+
+example : beschlussfaehig ⟨6, 6, true, true, false⟩ = true ∧ beschlussfaehigAusschuss ⟨6, 6, true, true, false⟩ = true ∧
+    beschlussfaehigAusschuss ⟨6, 4, true, false, true⟩ = true ∧ beschlussfaehigAusschuss ⟨6, 4, false, true, true⟩ = false ∧
+    beschlussfaehigAusschuss ⟨6, 4, true, false, false⟩ = false ∧ beschlussfaehigAusschuss ⟨6, 3, true, true, false⟩ = false ∧
+    beschlussfaehigAusschuss ⟨6, 7, true, true, false⟩ = false := by decide
+
+example : zwanzigProzent 1000 1000 1000 = true ∧ zwanzigProzent 0 1001 0 = false ∧ zwanzigProzent 0 0 1001 = false ∧
+    zwanzigProzent 1001 0 0 = false ∧ drittelVerlangt 1 3 = true ∧ drittelVerlangt 3 3 = true ∧
+    wahlvorschlagAnforderung 1 2 3 3 true = true ∧ obmannVorschlagAnforderung true 3 3 = true ∧
+    obmannVorschlagAnforderung true 2 10 = true ∧ einzelvorschlag 5 5 false = .gewaehlt := by decide
+
+example : tirBkh_anfechtungRechtzeitig ⟨2023, 12, 29⟩ ⟨2023, 12, 29⟩ = .ja ∧
+    tirBkh_anfechtungRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 16⟩ = .ja ∧
+    tirBkh_neuwahlRechtzeitig ⟨2023, 12, 29⟩ ⟨2023, 12, 29⟩ = .ja ∧
+    tirBkh_neuwahlRechtzeitig ⟨2023, 12, 28⟩ ⟨2024, 1, 5⟩ = .offen ∧
+    tirBkh_neuwahlRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 2, 1⟩ = .offen ∧
+    tirBkh_neuwahlRechtzeitig ⟨2027, 4, 6⟩ ⟨2027, 5, 4⟩ = .ja ∧
+    tirBkh_neuwahlRechtzeitig ⟨2027, 4, 6⟩ ⟨2027, 5, 5⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.TirBKHGVG.Organe
