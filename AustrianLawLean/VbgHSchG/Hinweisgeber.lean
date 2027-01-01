@@ -41,10 +41,10 @@ ergab ebenfalls nichts. Eine Suche nach einzelnen Paragraphen ist damit nicht er
 * **Die interne Rückmeldefrist läuft ab dem Eingang, nicht ab der Bestätigung:** § 8 Abs 2 zählt drei Monate ab dem Eingang. Im NÖ Gesetz läuft
   sie erst ab der Bestätigung, ohne Bestätigung gibt es dort keinen Beginn. Das Modul rechnet die Vorarlberger Frist ohne Bestätigung
   (`vbg_intern_rueckmeldung`).
-* **Externe Bestätigung nur als Lesart:** § 13 sieht keine Bestätigung des Eingangs vor. Der Verweis in § 12 Abs 1 auf die „sinngemäße
+* **Externe Bestätigung nur als Lesart:** § 13 sieht keine Bestätigung des Eingangs vor. Der Verweis in § 12 Abs 1 auf die „sinngemäßer
   Anwendung“ des § 7 kann die Bestätigung einschließen. Das Modul macht das zur Eingabe `lesart` (`vbg_extern_bestaetigung`).
 * **Die Frist des Schadenersatzes ist im Vorarlberger Gesetz enthalten**, im NÖ Gesetz nicht (§ 17 gegen fehlende Frist in NÖ § 15).
-  Bei Dienstnehmern läuft daneben eine Frist von einem Monat für die Unwirksamkeit (§ 18 Abs 1).
+  Dienstnehmer können stattdessen binnen eines Monats die Unwirksamkeit der Maßnahme geltend machen (§ 18 Abs 1); die Entschädigung bleibt davon unberührt.
 * **Strafhöhe:** 10 000 Euro (§ 21 Abs 3), doppelt so viel wie in Niederösterreich. Der Versuch ist strafbar (§ 21 Abs 2).
 * **Landesvolksanwalt:** Für Übertretungen durch ihn oder sie gilt Art 61 Abs 5 der Landesverfassung. Das Modul bildet das nicht ab.
 
@@ -104,7 +104,6 @@ Dienstbehörde), § 19 (Datenschutz), § 20 (Eigener Wirkungsbereich).
 @nicht-modelliert 20001698/p18/abs2: Beamte, Dienstbehörde
 @nicht-modelliert 20001698/p19: Verarbeitung personenbezogener Daten
 @nicht-modelliert 20001698/p20: Eigener Wirkungsbereich der Gemeinde
-@nicht-modelliert 20001698/p22: Übergangsbestimmung (Geltungsbeginn, siehe Kopf)
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -226,7 +225,7 @@ theorem vbg_intern_rueckmeldung :
     (interneRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 3, 5⟩⟩).map (fun e => e.rechtzeitig (⟨2026, 6, 2⟩ : Datum).toTag) = some .ja ∧
     interneRueckmeldungEnde ⟨⟨2026, 3, 2⟩, true, none⟩ = none := by decide +kernel
 
-/-- Wochenende: Eingang Freitag, 6. März 2026, Rückmeldung rechnerisch am Samstag, 6. Juni 2026. Die Frist endet am nächsten Werktag, Montag, 8. Juni
+/-- Wochenende: Eingang Freitag, 6. März 2026, Rückmeldung rechnerisch am Samstag, 6. Juni 2026. Das Ende liegt zwischen Samstag, 6. Juni und Montag, 8. Juni
     (Lesart: beide Enden). Am 6. Juni ist es rechtzeitig, am 9. Juni zu spät; dazwischen bleibt es `offen`. -/
 theorem vbg_intern_rueckmeldung_wochenende :
     (interneRueckmeldungEnde ⟨⟨2026, 3, 6⟩, false, none⟩).map (fun e => e.rechtzeitig (⟨2026, 6, 6⟩ : Datum).toTag) = some .ja ∧
@@ -242,7 +241,7 @@ theorem vbg_intern_bestaetigung :
 
 /-! ## Externe Meldestelle (§ 9, § 12, § 13) -/
 
-/-- § 12 Abs 1 iVm § 7 Abs 7: Ob die externe Stelle den Eingang bestätigen muss, sagt der Text nur über die „sinngemäße Anwendung“. Die Wertung
+/-- § 12 Abs 1 iVm § 7 Abs 7: Ob die externe Stelle den Eingang bestätigen muss, sagt der Text nur über die Formel „unter sinngemäßer Anwendung“. Die Wertung
     `lesart` ist die Entscheidung, ob die Verweisung die Bestätigung umfasst (Lesart). Dann folgen Verzicht und Gefährdung wie in § 7 Abs 7.
     `nein` der Lesart heißt: keine Bestätigungspflicht; `offen`: die Pflicht bleibt offen.
     @key 20001698/p12/abs1 -/
@@ -250,7 +249,7 @@ def externeBestaetigungPflicht (m : Meldung) (lesart : Wertung) (verzicht : Bool
   if eingangGilt m then some (Wertung.und lesart (Wertung.und (Wertung.ofBool (!verzicht)) (Wertung.nicht identitaetGefaehrdet))) else none
 
 /-- § 13 Abs 3: Die externe Rückmeldung ist spätestens drei Monate nach dem Eingang zu erstatten, in begründeten Fällen spätestens nach sechs
-    Monaten (`begruendet`: Wertung der Begründung). Anders als intern und in Niederösterreich zählt hier der Eingang; `offen` ergibt ein Ende
+    Monaten (`begruendet`: Wertung der Begründung). Wie intern, anders als in Niederösterreich, zählt hier der Eingang; `offen` ergibt ein Ende
     zwischen beiden Fristen.
     @key 20001698/p13/abs3 -/
 def externeRueckmeldungEnde (m : Meldung) (begruendet : Wertung) : Option Ende :=
@@ -297,12 +296,13 @@ theorem vbg_schutz :
 
 /-! ## Benachteiligung, Vermutung und Schadenersatz (§ 16 bis § 18) -/
 
-/-- § 16 Abs 1: Wer zulässigerweise vom Melderecht Gebrauch gemacht hat, darf von Organen des Landes und der Gemeinden in Angelegenheiten der
-    Landesgesetzgebung nicht benachteiligt werden. `zulaessig` ist die Wertung der Zulässigkeit (§ 3), `landesangelegenheit` die Frage, ob die
-    Sache in der Landesgesetzgebung liegt. Beides muss gelten (`nicht benachteiligen`).
+/-- § 16 Abs 1: Wer zulässigerweise vom Melderecht Gebrauch gemacht hat, darf durch Organe des Landes, der Gemeinden, der Gemeindeverbände und sonstiger
+    landesgesetzlich eingerichteter juristischer Personen nicht benachteiligt werden, in Angelegenheiten der Landesgesetzgebung und als Reaktion auf
+    die Meldung. `zulaessig` ist die Wertung der Zulässigkeit (§ 3), `organ` ob der Verpflichtete zu diesen Organen gehört, `landesangelegenheit` ob
+    die Sache in der Landesgesetzgebung liegt, `alsReaktion` ob die Maßnahme als Reaktion erfolgt. Alle Voraussetzungen müssen gelten, die Benachteiligung muss also als Reaktion auf die Meldung erfolgen.
     @key 20001698/p16/abs1 -/
-def benachteiligungUntersagt (zulaessig landesangelegenheit : Wertung) : Wertung :=
-  Wertung.und zulaessig landesangelegenheit
+def benachteiligungUntersagt (zulaessig organ landesangelegenheit alsReaktion : Wertung) : Wertung :=
+  Wertung.und zulaessig (Wertung.und organ (Wertung.und landesangelegenheit alsReaktion))
 
 /-- § 16 Abs 4: In einem Verfahren, in dem die benachteiligte Person die Benachteiligung als Reaktion auf eine Meldung geltend macht, wird vermutet,
     dass sie eine Repressalie war. Die Person, der die Maßnahme zuzurechnen ist, muss beweisen, dass hinreichende Gründe sie rechtfertigten.
@@ -318,11 +318,12 @@ def anspruchEnde (kenntnis : Datum) : Option Ende :=
   if !zaehlbar kenntnis || kenntnis.toTag < inkrafttreten.toTag then none
   else some (fristEnde (kenntnis.plusMonate 6))
 
-/-- § 18 Abs 1: Dienstnehmer können die Unwirksamkeit der Maßnahme binnen eines Monats ab Kenntnis geltend machen, nach den Verfahrensvorschriften
-    des Dienstverhältnisses (Lesart, siehe Kopf). Der Schadenersatz bleibt davon unberührt.
+/-- § 18 Abs 1: Dienstnehmer können anstelle des Schadenersatzes (§ 17) die Unwirksamkeit der Maßnahme binnen eines Monats ab Kenntnis geltend machen,
+    nach den Verfahrensvorschriften des Dienstverhältnisses (Lesart, siehe Kopf). Die Entschädigung für persönliche Beeinträchtigung bleibt davon
+    unberührt. Die Regel gilt nur für Dienstverhältnisse, deren Regelung Landessache ist (`landessache`, Tatsache); sonst `none`.
     @key 20001698/p18/abs1 -/
-def unwirksamkeitEnde (kenntnis : Datum) : Option Ende :=
-  if !zaehlbar kenntnis || kenntnis.toTag < inkrafttreten.toTag then none
+def unwirksamkeitEnde (landessache : Bool) (kenntnis : Datum) : Option Ende :=
+  if !landessache || !zaehlbar kenntnis || kenntnis.toTag < inkrafttreten.toTag then none
   else some (fristEnde (kenntnis.plusMonate 1))
 
 /-- Beispiel: Kenntnis am 2. März 2026. Schadenersatz bis Mittwoch, 2. September 2026 (am 3. September zu spät). Unwirksamkeit bis
@@ -330,8 +331,9 @@ def unwirksamkeitEnde (kenntnis : Datum) : Option Ende :=
 theorem vbg_anspruch_beispiel :
     (anspruchEnde ⟨2026, 3, 2⟩).map (fun e => e.rechtzeitig (⟨2026, 9, 2⟩ : Datum).toTag) = some .ja ∧
     (anspruchEnde ⟨2026, 3, 2⟩).map (fun e => e.rechtzeitig (⟨2026, 9, 3⟩ : Datum).toTag) = some .nein ∧
-    (unwirksamkeitEnde ⟨2026, 3, 2⟩).map (fun e => e.rechtzeitig (⟨2026, 4, 2⟩ : Datum).toTag) = some .ja ∧
-    (unwirksamkeitEnde ⟨2026, 3, 2⟩).map (fun e => e.rechtzeitig (⟨2026, 4, 3⟩ : Datum).toTag) = some .nein := by decide +kernel
+    (unwirksamkeitEnde true ⟨2026, 3, 2⟩).map (fun e => e.rechtzeitig (⟨2026, 4, 2⟩ : Datum).toTag) = some .ja ∧
+    (unwirksamkeitEnde true ⟨2026, 3, 2⟩).map (fun e => e.rechtzeitig (⟨2026, 4, 3⟩ : Datum).toTag) = some .nein ∧
+    unwirksamkeitEnde false ⟨2026, 3, 2⟩ = none := by decide +kernel
 
 /-- Vermutung: Wird die Benachteiligung geltend gemacht und gelingt der Beweis der Rechtfertigung nicht, gilt die Vermutung. Ohne Geltendmachung nicht. -/
 theorem vbg_vermutung :
