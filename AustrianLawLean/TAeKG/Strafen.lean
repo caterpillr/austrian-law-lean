@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Fristende
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Tierärztekammergesetz (TÄKG, Gesetzesnummer 20007942), geltende Fassung am 31. Dezember 2026: § 63
+Fassung: RIS, Tierärztekammergesetz (TÄKG, Gesetzesnummer `20007942`), geltende Fassung am 31. Dezember 2026: § 63
 (`NOR40150276`, seit 1. Jänner 2014), § 64 (`NOR40141881`), § 80 (`NOR40259237`, seit 1. Jänner 2024), § 82 (`NOR40271102`,
 seit 1. September 2025). Gelesen: §§ 61 bis 87 im Wortlaut (Gesamtfassung); frühere Fassungen des § 80 (`NOR40141897`) und des
 § 82 (`NOR40141899`) im Vergleich.
