@@ -17,7 +17,10 @@ Keine eigene; siehe die Module der Länder.
 
 ## Nicht modelliert
 
-Nichts Eigenes; siehe die Module der Länder.
+* Art 62 Abs 3 der Verordnung (EU) Nr. 1308/2013 in der Fassung der Verordnung (EU) 2026/471: Hat ein Mitgliedstaat wegen höherer
+  Gewalt in einem festgelegten Gebiet Genehmigungen für Neuauspflanzungen verlängert, entfällt die Sanktion auch bei einem Verzicht
+  bis 31. Dezember des folgenden Wirtschaftsjahres. `unionsrechtOhneSanktion` rechnet diesen Fall nicht.
+* Alles Übrige steht in den Modulen der Länder.
 -/
 
 namespace AustrianLawLean.WeinbauLaender
@@ -71,7 +74,8 @@ deriving DecidableEq
 /-- Art 62 Abs 3 der Verordnung (EU) Nr. 1308/2013 in der Fassung der Verordnung (EU) 2026/471: Schließt das Unionsrecht die
 Verwaltungssanktion für eine nicht genutzte Genehmigung aus? Nur für Genehmigungen, deren Gültigkeit nicht vor dem 18. März 2026
 endete (`ablauf`): Wiederbepflanzungen immer; Neuauspflanzungen und umgewandelte Rechte, wenn vor dem 1. Jänner 2025 erteilt und der
-Behörde vor dem Tag des Ablaufs, spätestens am 31. Dezember 2026, mitgeteilt wurde, dass sie nicht genutzt werden (`mitgeteilt`). -/
+Behörde vor dem Tag des Ablaufs, spätestens am 31. Dezember 2026, mitgeteilt wurde, dass sie nicht genutzt werden (`mitgeteilt`).
+`false` schließt den Verzicht nach einer Verlängerung wegen höherer Gewalt in einem Gebiet nicht aus (Kopf, nicht modelliert). -/
 def unionsrechtOhneSanktion (art : Genehmigungsart) (erteilt ablauf : Datum) (mitgeteilt : Option Datum) : Bool :=
   Datum.le unionsAenderungAb ablauf &&
     (decide (art = .wiederbepflanzung) ||

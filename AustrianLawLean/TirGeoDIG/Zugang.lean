@@ -25,7 +25,7 @@ sind nicht gelesen). § 17 tritt mit Ablauf des Tages der Kundmachung in Kraft (
 
 ## Rechtsprechung
 
-Keine Entscheidung gefunden: RIS-Suche nach dem Titel „Tiroler Geodateninfrastrukturgesetz“ (Vwgh, Lvwg, Vfgh) am 31. Dezember 2026.
+Keine Entscheidung gefunden: RIS-Suche nach dem Titel ‚Tiroler Geodateninfrastrukturgesetz‘ (Vwgh, Lvwg, Vfgh) am 31. Dezember 2026.
 
 ## Befunde
 

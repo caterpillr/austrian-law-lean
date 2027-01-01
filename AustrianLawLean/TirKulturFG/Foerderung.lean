@@ -14,7 +14,7 @@ Fassung: RIS, Landesrecht Tirol, Kulturförderungsgesetz 2010, Tiroler, Gesetzes
 
 Vor dem Stichtag der jeweiligen Fassung sagt das Modul nichts (`none`, `offen` bzw. nicht festgestellt). § 12 in der Fassung von 2010
 (`LTI40029232`) ist gelesen: Beschlussfähigkeit und Mehrheit (damals Abs 2 und 3) gelten der Sache nach gleich, einen Umlauf kannte sie nicht.
-§ 14b vor 2025 ist nicht gelesen. Geldbeträge stehen in Cent; `none` heißt „nicht ausrechenbar“.
+§ 14b vor 2025 ist nicht gelesen. Geldbeträge stehen in Cent; `none` heißt ‚nicht ausrechenbar‘.
 
 Zitate (Wortlaut der Fassung oben):
 * § 6 Abs 2: „Als Richtwert für die Aufwendungen für die künstlerische Gestaltung ist ein Betrag in der Höhe von 1. v. H. der Baukosten anzustreben“.
@@ -53,7 +53,7 @@ Vor dem Stichtag gibt die Funktion `none` bzw. `offen`.
 
 * § 1 bis § 5 (Ziele, Grundsätze, Förderarten, Begriffe): Zwecke und Wertungen ohne Rechnung.
 * § 6 Abs 1 (Integration der Kunst in Neu- und Zubauten): Soll-Vorschrift ohne Zahl.
-* § 7 (Zuschüsse, Bedingungen, Fristen für die Entscheidung): Wertungen und Verfahren; § 7 Abs 7 („angemessene Frist“) ist ohne Zahl.
+* § 7 (Zuschüsse, Bedingungen, Fristen für die Entscheidung): Wertungen und Verfahren; § 7 Abs 7 („binnen angemessener Frist“) ist ohne Zahl.
 * § 8 bis § 9 (Experten, Jurys, Richtlinien): Organisation.
 * § 11 Abs 5 und § 12 Abs 1 (Fristen für Bestellung und Einberufung): nicht modelliert, rechenbar.
 * § 10, § 11 Abs 1 bis 3 (Zusammensetzung der Kulturbeiräte, höchstens zehn weitere Mitglieder, Bestellung ohne Vorschlag): Organisation;

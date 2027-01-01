@@ -38,7 +38,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Gerechnet wird für Tage ab dem 27. November 2016 (§ 2 Abs 2). Für Tage davor gibt die Verordnung keine Einsatzpflicht; die
-Funktionen geben dort `none` („nicht geregelt“).
+Funktionen geben dort `none` (‚nicht geregelt‘).
 
 ## Rechtsprechung
 

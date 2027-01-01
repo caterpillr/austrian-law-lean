@@ -181,7 +181,7 @@ structure Vertreibung where
   /-- § 5 Abs 2 Z 2: keine andere zufriedenstellende Lösung. -/
   keineAndereLoesung : Wertung
 
-/-- § 3 Abs 1 Z 2 lit a bis c: Lesart „(a oder b) und c“ gegen „a oder (b und c)“; `offen`, wo sie verschieden ausgehen. -/
+/-- § 3 Abs 1 Z 2 lit a bis c: Lesart ‚(a oder b) und c‘ gegen ‚a oder (b und c)‘; `offen`, wo sie verschieden ausgehen. -/
 def jaegerBedingung (ohneAutomatik schreckOderKnall tageslicht : Bool) : Wertung :=
   if (ohneAutomatik || schreckOderKnall) && tageslicht then ja
   else if ohneAutomatik then offen

@@ -145,7 +145,7 @@ def wettbewerbPflicht (h : Hochbau) (stichtag : Datum) : Wertung.Wertung :=
   else if decide (550000000 < h.bauaufwandCent) then Wertung.Wertung.nicht h.absehen
   else .nein
 
-/-- § 4a Abs 1 Satz 3: Die Aufwendungen für die künstlerische Gestaltung betragen in dem gewählten Zeitraum mindestens 1,5 % der
+/-- § 4a Abs 1 Satz 4: Die Aufwendungen für die künstlerische Gestaltung betragen in dem gewählten Zeitraum mindestens 1,5 % der
     Bausumme aller Hochbauten des Landes in diesem Zeitraum. Exakt in ganzen Cent: `3 * Summe ≤ 200 * Aufwand`; es gibt kein
     Rundungsgebot, daher keine Rundung. Die Bausummen sind die Eingabe für genau diesen Zeitraum (Lesart: fester oder gleitender
     Zeitraum ist nicht festgelegt). `none` vor dem Stichtag.

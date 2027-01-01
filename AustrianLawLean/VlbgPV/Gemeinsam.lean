@@ -72,7 +72,7 @@ Landes- oder Gemeinde-Personalvertretungsgesetz Vorarlberg. Die Vwgh-Treffer bet
   damit nicht vollständig berechnet.
 * § 33 Abs 4 LPVG (Abs 3 GPVG: Zuteilung an die Wahlwerber nach Wahlpunkten, Vorzugsstimmen): nicht modelliert; hier nur die Mandate je Gruppe.
 * § 28 Abs 1, 3 und 4 (Einbringung, Mängelbehebung, Veröffentlichung): die Fristen hängen am Wahltag und werden hier nicht gerechnet.
-  Ein Mangel nach § 28 Abs 3 lässt einen Vorschlag zunächst zurück, nicht endgültig unwirksam; `.nein` heißt nur „erfüllt Abs 2 jetzt nicht“.
+  Ein Mangel nach § 28 Abs 3 lässt einen Vorschlag zunächst zurück, nicht endgültig unwirksam; `.nein` heißt nur ‚erfüllt Abs 2 jetzt nicht‘.
 * § 35 (Ruhen der Mitgliedschaft) und § 4 Abs 2 lit c (Ende der Funktionsdauer bei Unterschreitung der Hälfte): nicht modelliert; die
   Nachwahl unten gilt nur für das Erlöschen, wie § 37 Abs 1 es nennt.
 * § 17 Abs 2 (die Schulung muss Kenntnisse vermitteln, die der Funktion dienen) und Abs 3 (Mitteilung, Rücksicht auf den Dienstbetrieb):

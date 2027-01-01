@@ -86,6 +86,9 @@ und unter Bedingungen für vor 2025 erteilte Genehmigungen zur Neuauspflanzung.
 
 **Modell:** `nichtInanspruchnahmeStrafbar` folgt dem Unionsrecht (`unionsrechtOhneSanktion`).
 
+**Annahme:** Kein Verzicht nach einer Verlängerung wegen höherer Gewalt in einem festgelegten Gebiet (`WeinbauLaender.Gemeinsam`, nicht
+modelliert); auch dann entfiele die Sanktion.
+
 **Gültigkeitsdauer:** Derselbe Art 62 Abs 3 neu bestimmt die Dauer selbst: Eine Genehmigung zur Neuauspflanzung gilt bis zum letzten Tag des
 dritten, eine zur Wiederbepflanzung (ab 18. März 2026 erteilt oder an diesem Tag gültig) bis zum letzten Tag des achten Wirtschaftsjahres nach
 dem Jahr der Erteilung. Soweit das Landesgesetz drei Jahre ab Erteilung nennt, ist das überholt; das Ende ist im Modell die Eingabe `ablauf`.
