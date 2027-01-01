@@ -8,7 +8,7 @@ Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Gesetzesnummer `10
 Fassung: § 182 (`NOR40217522`), § 182a (`NOR40196077`).
 
 Ergänzend gelesen: ASVG §§ 361, 362, 366 und 367 in der Fassung am 31. Dezember 2013 (`NOR40125028`, `NOR40125029`,
-`NOR12093915`, `NOR40125030`), die nach § 182 Z 3 weitergelten, und § 408 ASVG (`NOR40114503`) zur Reihenfolge bei der
+`NOR12093915`, `NOR40125030`), die nach § 182 Z 3 weitergelten, § 74 ASGG und § 408 ASVG (`NOR40114503`) zur Reihenfolge bei der
 Fortsetzung des Verfahrens.
 
 Für Verfahren nach dem BSVG gilt der Siebente Teil des ASVG mit Abweichungen: Verwaltungsbehörden und Gerichte leisten
@@ -223,8 +223,9 @@ inductive Vorfrage182 where
   | formalversicherung
   deriving DecidableEq, Repr
 
-/-- OGH RS0085480 mit § 74 Abs 1 ASGG: Darf das Gericht die Vorfrage selbst beurteilen? Die Formalversicherung ja; die
-    Versicherungspflicht, Berechtigung, Beginn und Ende der Versicherung sind der Beurteilung entzogen. -/
+/-- OGH RS0085480 mit § 74 Abs 1 ASGG: Darf das Gericht die Vorfrage selbst beurteilen? Die Formalversicherung ja; sind
+    Versicherungspflicht, Berechtigung, Beginn oder Ende der Versicherung strittig, muss es das Verfahren unterbrechen, bis
+    darüber im Verwaltungsverfahren rechtskräftig entschieden ist. -/
 def gerichtDarfVorfrage : Vorfrage182 → Bool
   | .formalversicherung => true
   | .versicherungspflicht => false

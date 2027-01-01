@@ -45,6 +45,7 @@ Abgefragt am 1. Jänner 2027 (Justiz): `BSVG §220`, `§221`, `§223`, `§225`, 
 **Art:** Novelle
 **Wortlaut:** § 230a Abs 1 spricht von § 136 Abs 1 lit. c, Abs 3 von ‚Abs. 2 Z. 1 lit. b‘ des § 127; § 136 Abs 1 ist heute in
 Ziffern gegliedert, und § 127 Abs 2 Z 1 hat keine Literae. Die Fünfjahresdauer steht in § 127 Abs 2 Z 2 lit b.
+In der Stammfassung (BGBl. Nr. 559/1978) passten beide Verweise.
 **Rechtsprechung:** Keine in der Abfrage zu § 230a.
 **Modell:** Beide Absätze sind nicht gerechnet; Abs 3 ändert bei heutigen Todesfällen nichts.
 

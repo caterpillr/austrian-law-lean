@@ -19,13 +19,14 @@ Abs 1 spricht von der „Anwendung des § 136 Abs. 1 lit. c“.
 
 ## Fassungsgeschichte
 
-* § 127 in der ältesten im RIS gelesenen Fassung (1. 9. 1998, `NOR40006175`) hat bereits die heutige Gliederung mit der Altersregel in Z 1 und der fünfjährigen Dauer in Z 2 lit b.
+* **Stammfassung 1978** (BGBl. Nr. 559/1978, ausgegeben am 23. November 1978): § 127 Abs 2 Z 1 betraf Ehen, die nach dem Anfall einer Pension geschlossen wurden, und nannte in lit b die Ehedauer von fünf Jahren (Altersunterschied bis 25 Jahre). § 136 Abs 1 war in lit a bis c gegliedert; lit c betraf Verstorbene, die nach dem Anfall ihrer Pension noch Beitragszeiten der Pflichtversicherung erworben hatten. Auf diese Gliederung passen beide Verweise.
+* § 127 in der ältesten im RIS gelesenen konsolidierten Fassung (1. 9. 1998, `NOR40006175`) hat bereits die heutige Gliederung mit der Altersregel in Z 1 und der fünfjährigen Dauer in Z 2 lit b.
 * § 136 ist in den gelesenen Fassungen ab 1. 1. 2000 in Ziffern gegliedert.
-* Die Kundmachung von 1978 (BGBl. Nr. 559/1978) wurde nicht gelesen.
+* Mit welchen Novellen die Gliederung geändert wurde, ist nicht nachgelesen.
 
 ## Was ungereimt ist
 
-Beide Verweise treffen die genannten Gliederungsstellen nicht. Für Abs 3 liegt nahe, dass die Dauer von fünf Jahren in § 127 Abs 2 Z 2 lit b gemeint ist; für Abs 1 ist offen, welche Ziffer gemeint ist.
+Beide Verweise treffen in der geltenden Fassung keine Gliederungsstelle mehr. Der Regel des § 127 Abs 2 Z 1 lit b von 1978 entspricht heute § 127 Abs 2 Z 2 lit b. Für § 136 Abs 1 lit c von 1978 ist offen, welche der heutigen Ziffern an ihre Stelle getreten ist.
 
 ## Aussage der Materialien
 

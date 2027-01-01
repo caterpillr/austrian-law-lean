@@ -19,7 +19,7 @@ open AustrianLawLean.BSVG
 
 /-! ## Bescheide und Verfahren -/
 
-/-- **Frage:** Die österreichische Sozialversicherung der Selbständigen zieht Ihnen als Bauernpensionistin oder Bauernpensionisten eine offene Kostenbeteiligung für den Arzt von der Pension ab. Muss sie Ihnen dafür einen Bescheid schicken?
+/-- **Frage:** Die österreichische Sozialversicherung der Selbständigen zieht Ihnen als Bauernpensionistin oder Bauernpensionist eine offene Kostenbeteiligung für den Arzt von der Pension ab. Muss sie Ihnen dafür einen Bescheid schicken?
     **Antwort:** Nicht, wenn die Forderung für ärztliche Hilfe oder Zahnbehandlung in den letzten vier Monaten fällig geworden ist. Dann kann der Bescheid unterbleiben, solange Sie ihn nicht binnen einem Jahr ab der Verständigung verlangen (§ 182 Z 6 BSVG). Verlangen Sie ihn rechtzeitig, darf er nicht unterbleiben. Für ältere oder andere Forderungen gilt diese Ausnahme nicht. -/
 theorem frage_bauern_aufrechnung_bescheid :
     Verfahren.bescheidDarfUnterbleiben .aerztlicheHilfe ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ (some ⟨2027, 3, 8⟩) none = true ∧
