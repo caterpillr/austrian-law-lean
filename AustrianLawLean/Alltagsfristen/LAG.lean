@@ -3,16 +3,18 @@ import AustrianLawLean.LAG.Schutz
 import AustrianLawLean.LAG.Kuendigung
 import AustrianLawLean.LAG.Urlaub
 import AustrianLawLean.LAG.Elternteilzeit
+import AustrianLawLean.LAG.GleichbehandlungFolgen
+import AustrianLawLean.LAG.ArbeitszeitModelle
 
 /-!
-# Fristen aus dem Landarbeitsgesetz 2021 für die Übersicht (§§ 54, 100, 110, 114, 115 LAG)
+# Fristen aus dem Landarbeitsgesetz 2021 für die Übersicht (§§ 54, 100, 110, 114, 115, 143, 160 LAG)
 
 Die Zeilen der Fristen-Seite: Anfechtung der Kündigung oder Entlassung nach §§ 114 und 115 (`LAG.Schutz.anfechtungRechtzeitig`; ein freier letzter Tag ist `offen`), Schadenersatz wegen vorzeitiger Auflösung
-(`LAG.Kuendigung.schadenersatzFristAbgelaufen`), Austritt nach der Karenz nach § 54 (`LAG.Elternteilzeit.lag_austrittKarenz`) und Verjährung des Urlaubs (`LAG.Urlaub.rechnerischAbgelaufen`; freie Tage und Hinweis des Betriebs in `LAG.Urlaub.verjaehrt`).
+(`LAG.Kuendigung.schadenersatzFristAbgelaufen`), Austritt nach der Karenz nach § 54 (`LAG.Elternteilzeit.lag_austrittKarenz`), Verjährung des Urlaubs (`LAG.Urlaub.rechnerischAbgelaufen`; freie Tage und Hinweis des Betriebs in `LAG.Urlaub.verjaehrt`), Anfechtung und Ersatz bei diskriminierender Beendigung nach § 143 Abs 2 (`LAG.GleichbehandlungFolgen.lag_frist`) und Anfechtung nach abgelehnten Überstunden nach § 160 Abs 6 (`LAG.ArbeitszeitModelle.lag_ablehnungAnfechtungBis`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Fristen: Landarbeit, Anfechtung, Schadenersatz bei vorzeitiger Auflösung und Urlaubsverjährung (§§ 54, 100, 110, 114, 115 LAG) | `lag_fristen_austritt`, `lag_fristen_anfechtung`, `lag_fristen_schadenersatz`, `lag_fristen_urlaub`
+-- Modultabelle: Übersichtsseite Fristen: Landarbeit, Anfechtung, Schadenersatz bei vorzeitiger Auflösung und Urlaubsverjährung (§§ 54, 100, 110, 114, 115, 143, 160 LAG) | `lag_fristen_austritt`, `lag_fristen_anfechtung`, `lag_fristen_schadenersatz`, `lag_fristen_urlaub`, `lag_fristen_diskriminierung`, `lag_fristen_ueberstunden`
 
 namespace AustrianLawLean.Alltagsfristen.LAG
 
@@ -29,6 +31,12 @@ inductive Zeile where
   | landarbeitUrlaub
   /-- Austritt aus Anlass der Karenz (§ 54). -/
   | landarbeitAustrittKarenz
+  /-- Anfechtung einer diskriminierenden Beendigung (§ 143 Abs 2). -/
+  | landarbeitDiskriminierungAnfechtung
+  /-- Ersatz bei Hinnahme einer diskriminierenden Beendigung (§ 143 Abs 2). -/
+  | landarbeitDiskriminierungErsatz
+  /-- Anfechtung der Kündigung wegen abgelehnter Überstunden (§ 160 Abs 6). -/
+  | landarbeitUeberstundenAnfechtung
   deriving DecidableEq, Repr
 
 def dauer : Zeile → Dauer
@@ -36,15 +44,21 @@ def dauer : Zeile → Dauer
   | .landarbeitSchadenersatz => .monate 6
   | .landarbeitUrlaub => .jahre 2
   | .landarbeitAustrittKarenz => .wochen 6
+  | .landarbeitDiskriminierungAnfechtung => .tage 14
+  | .landarbeitDiskriminierungErsatz => .monate 6
+  | .landarbeitUeberstundenAnfechtung => .wochen 2
 
 def beginn : Zeile → Beginn
   | .landarbeitAnfechtung => .zugangKuendigung
   | .landarbeitSchadenersatz => .anspruchErhebbar
   | .landarbeitUrlaub => .urlaubsjahrEnde
   | .landarbeitAustrittKarenz => .karenzEnde
+  | .landarbeitDiskriminierungAnfechtung | .landarbeitUeberstundenAnfechtung => .zugangKuendigung
+  | .landarbeitDiskriminierungErsatz => .zugangBeendigung
 
 def frei : Zeile → Frei
-  | .landarbeitAnfechtung | .landarbeitSchadenersatz => .offen
+  | .landarbeitAnfechtung | .landarbeitSchadenersatz | .landarbeitDiskriminierungAnfechtung | .landarbeitDiskriminierungErsatz
+  | .landarbeitUeberstundenAnfechtung => .offen
   | .landarbeitUrlaub | .landarbeitAustrittKarenz => .ohneHeiligabend
 
 /-- Zwei Wochen ab Zugang: am vierzehnten Tag rechtzeitig, am fünfzehnten nicht. -/
@@ -70,5 +84,16 @@ theorem lag_fristen_austritt :
     dauer .landarbeitAustrittKarenz = .wochen 6 ∧
     AustrianLawLean.LAG.Elternteilzeit.lag_austrittKarenz ⟨2026, 1, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 5, 12⟩ = .ja ∧
     AustrianLawLean.LAG.Elternteilzeit.lag_austrittKarenz ⟨2026, 1, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 5, 13⟩ = .nein := by decide +kernel
+
+/-- Vierzehn Tage Anfechtung und sechs Monate Ersatz bei diskriminierender Beendigung. -/
+theorem lag_fristen_diskriminierung :
+    AustrianLawLean.LAG.GleichbehandlungFolgen.lag_frist .anfechtungOderFeststellung = some (.tage 14) ∧
+    AustrianLawLean.LAG.GleichbehandlungFolgen.lag_frist .ersatzBeiHinnahme = some (.monate 6) ∧
+    dauer .landarbeitDiskriminierungAnfechtung = .tage 14 ∧ dauer .landarbeitDiskriminierungErsatz = .monate 6 := by decide
+
+/-- Zwei Wochen ab Zugang: Zugang am 1. März 2027, letzter Tag 15. März. -/
+theorem lag_fristen_ueberstunden :
+    dauer .landarbeitUeberstundenAnfechtung = .wochen 2 ∧
+    AustrianLawLean.LAG.ArbeitszeitModelle.lag_ablehnungAnfechtungBis ⟨2027, 3, 1⟩ = ⟨2027, 3, 15⟩ := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.LAG

@@ -1,0 +1,3 @@
+## 4. Kauf, Eigentum und Schulden
+- **Fehlt beim Fern- oder Haustürvertrag die Information über Zusatzkosten, zahlt man sie nicht.** Das gilt auch für die Kosten der Rücksendung (§ 4 Abs 5 FAGG). (`fagg_kostenfolge`)
+- **Finanzvertrag online ohne Belehrung und ohne Unterlagen: Die Rücktrittsfrist endet nicht von selbst.** Das gilt für Verträge ab dem 1. Oktober 2026, für die das Fern- und Auswärtsgeschäfte-Gesetz den Rücktritt regelt. Wurde man über das Rücktrittsrecht belehrt, endet die Frist spätestens zwölf Monate und 14 Tage nach dem Vertrag (§ 18b FAGG). (`fagg_finanz_ohne_belehrung_ohne_ende`, `fagg_finanz_frist`)

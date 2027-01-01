@@ -1686,7 +1686,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-01",
       "dateien": [
-        "AustrianLawLean/BKUVG/KvBehelfe.lean"
+        "AustrianLawLean/BKUVG/KvBehelfe.lean",
+        "AustrianLawLean/BKUVG/UvHeilbehandlung.lean"
       ]
     },
     {
@@ -2416,6 +2417,396 @@
       "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BKUVG/VermoegenAufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR40211561",
+      "hash": "sha256:dde5e9dab15b592e210dbb670e9770af2d124aef5083aa56bc30f48e7089ab49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvAllgemein.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR12095568",
+      "hash": "sha256:9cf1fafafc25cb705fc3edc778deb494f969bc54351f529224a2ca4228856d72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvAllgemein.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR12095569",
+      "hash": "sha256:1c0fe418ffcf944cccb9315f7a7023890f8ce0a63bc313d7e532163e17173c3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvAllgemein.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR12116108",
+      "hash": "sha256:444ea564c97c34ba0377426d6ff51ef7cd3d97374fa1a22a58ac4d53c88625e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvAllgemein.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR12116109",
+      "hash": "sha256:2ce576dd476db64409c765e5d41b89d8dd9b307d1ec352242bcb9db5151d1dac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvAllgemein.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "NOR40211637",
+      "hash": "sha256:fc30dd7e3c03cb2c9b22f0e03df22d1cf65f7fe2b5b00ea4f2457dc7098fcf7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvAllgemein.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "117a",
+      "dokumentnummer": "NOR40211638",
+      "hash": "sha256:2bb02915a07fdbb77d7ab6f59d1403dec763be9d8252c8a5b851865c1a36c309",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvAllgemein.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "117b",
+      "dokumentnummer": "NOR40211639",
+      "hash": "sha256:6718f17edd41e44db68af062cb0c18d2c1124e744a2eee68ef980537bd64e005",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvAllgemein.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR40243381",
+      "hash": "sha256:1600934dfc3a4649d3d975395b438920d70b79c1f61505d351320d3697a831b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "93a",
+      "dokumentnummer": "NOR40211636",
+      "hash": "sha256:f54b7262f99dc930ad8457620935b914b918758d11c62debb6271f5e938fea70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR12095574",
+      "hash": "sha256:1787cc0bad17e39fb14111aa6a4343ff14395685f01a5dc2320eea802ded88c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "95a",
+      "dokumentnummer": "NOR12095576",
+      "hash": "sha256:7b4669337c8cc9e96bf1e20f59368d11f50248cd75bf039330ddda3f1d6b73ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvHeilbehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR40062263",
+      "hash": "sha256:b2a8c9a46f983db2c0b18bc833fa39d7380e83e6d1118cd1a778c2e649d8f9a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvHeilbehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR12095578",
+      "hash": "sha256:cd26d1e1d66b414fe9bde572f7e19cf09c700adee6db2d7ac2cd03d8d5d6abac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvHeilbehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR12095579",
+      "hash": "sha256:6749fd9a3396318ebecd6ac5ab117996c58a81971ab20ee4e1ccd34b7ed8d783",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvHeilbehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR12095580",
+      "hash": "sha256:96d45fd2d867233d83afec5f9ab59647c97b8ecc2807a11bbb65e93f1e139f3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvHeilbehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "99a",
+      "dokumentnummer": "NOR12095581",
+      "hash": "sha256:ab1068544054638dee5a63cb986ca21d590c8d5502e078df23311718d335f9a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvHeilbehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "99b",
+      "dokumentnummer": "NOR12095582",
+      "hash": "sha256:f9336d5acc05f01ec4e1b571786f75646d0cb867dc4600d26e599f1d0fe9635e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvHeilbehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "99c",
+      "dokumentnummer": "NOR12095583",
+      "hash": "sha256:955e9acefb640887c746e9a616c9e0ce1ffb4b3a4a1dfe56a4eb6bac114dec0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvHeilbehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "99d",
+      "dokumentnummer": "NOR12095584",
+      "hash": "sha256:d97ce745ae86970e3f5c1997824acb5beb06a939e4f9d9d71b4379590718ea60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvHeilbehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "99e",
+      "dokumentnummer": "NOR12095585",
+      "hash": "sha256:320210b8de080521f1b3bfad1b3167123195b9587a422fa788825603d8159c66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvHeilbehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "113",
+      "dokumentnummer": "NOR40178556",
+      "hash": "sha256:bbf39feccb2bba89fba049bd83a8f695438c2f67b40be519ef4f115393dbec79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvHinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "114",
+      "dokumentnummer": "NOR40264452",
+      "hash": "sha256:57c19bd2809a69805c926af2a48d241da1373f8d4d9f7715b1671d78045879df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvHinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "114a",
+      "dokumentnummer": "NOR40264453",
+      "hash": "sha256:d86a326531883fe1c080f6c2404a323fc9a80a9348b7b4fb2d1074336ce7d568",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvHinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "NOR12095588",
+      "hash": "sha256:d8fdfd6b233b5ba9f5303eda938d8c63aec98aad77cd7d02891f57a1202902f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvRenten.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "NOR12095592",
+      "hash": "sha256:b71c95d3b763b6c1c4af7b6344e7d31efd380ff34e8190740fec807148402e09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvRenten.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "NOR12095593",
+      "hash": "sha256:27897dd98c70509bf686de366f50d3e9faa2ac8b46b9ff6284d5e2b180fa268b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvRenten.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "NOR40021532",
+      "hash": "sha256:0867efc0a9caf3430f1632c219b66b0752f2032d7c9eb23f664aecab5b61897f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvRenten.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "NOR12095595",
+      "hash": "sha256:27426161382249ae396fc48ad034bc2615b028502a9a11566c30fe39fe1504bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvRenten.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR12095596",
+      "hash": "sha256:1cd433ac0c43a2e9720b9772db0f910b133c23de9a600ab9e03402243bb7e91e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/UvRenten.lean"
       ]
     }
   ],

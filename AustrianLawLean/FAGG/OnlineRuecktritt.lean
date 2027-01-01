@@ -78,14 +78,10 @@ nicht in `stand/` geführt und deshalb nicht wörtlich zitiert); dort bestimmt �
 Rücktrittsfrist. Diese Frist und
 ihre Ausnahmen (§ 18b Abs. 5 und 7) werden nicht berechnet, das Modell prüft für sie nur den
 Anwendungsbereich nach Abschlussdatum, Online-Benutzeroberfläche und Rücktrittsrecht.
-Die Kennzeichnung und Lesbarkeit der Bestätigungsfunktion nach Abs. 4 und die technische
-Verfügbarkeit der Übermittlung bleiben offen.
+Ob eine Beschriftung ‚entsprechend eindeutig‘ ist, bleibt eine Eingabe.
 § 20 Abs. 5 wird nur für § 13a ausgewertet; die anderen dort genannten Bestimmungen
 werden nicht modelliert.
 
-@nicht-modelliert 20008847/p13a/abs2: Kennzeichnung, Zugänglichkeit und dauernde Verfügbarkeit der Rücktrittsfunktion werden nicht geprüft.
-@nicht-modelliert 20008847/p13a/abs4: Kennzeichnung und Lesbarkeit der Bestätigungsfunktion („Widerruf bestätigen“ oder eine entsprechende eindeutige Formulierung) werden nicht geprüft; modelliert ist nur das Ereignis der Übermittlung (`OnlineAbgabe`).
-@nicht-modelliert 20008847/p13a/abs3: Inhalt, Eingabefelder und Bereitstellung der Online-Rücktrittserklärung werden vorausgesetzt.
 @nicht-modelliert 20008847/p20/abs1: Betrifft die frühere Inkrafttretensregel zu § 8 Abs. 4.
 @nicht-modelliert 20008847/p20/abs2: Allgemeine Inkrafttretensregel von 2014.
 @nicht-modelliert 20008847/p20/abs3: Betrifft die Novelle 2017, nicht § 13a.
@@ -132,11 +128,34 @@ def funktionGeschuldet (v : Vertrag) : Wertung :=
     ((bekannteTatsache v.ueberOnlineOberflaecheGeschlossen).und
       (bekannteTatsache v.ruecktrittsrecht))
 
+/-- § 13a Abs. 2 FAGG: Rücktrittsfunktion gut lesbar mit „Vertrag widerrufen“ oder entsprechend eindeutig beschriftet, während der ganzen Rücktrittsfrist verfügbar, hervorgehoben und leicht zugänglich.
+    `beschriftungEindeutig` ist die Wertung zur Formulierung.
+    @key 20008847/p13a/abs2 -/
+def abs2Erfuellt (beschriftungEindeutig : Wertung) (gutLesbar waehrendGanzerFrist hervorgehoben leichtZugaenglich : Bool) : Wertung :=
+  beschriftungEindeutig.und (Wertung.ofBool (gutLesbar && waehrendGanzerFrist && hervorgehoben && leichtZugaenglich))
+
+/-- § 13a Abs. 3 FAGG: Die Erklärung muss sich übermitteln lassen, und Name, Angaben zum Vertrag und das Kommunikationsmittel für die Eingangsbestätigung lassen sich ohne Weiteres angeben oder bestätigen.
+    @key 20008847/p13a/abs3 -/
+def abs3Erfuellt (versendenMoeglich name vertragsangaben kommunikationsmittel : Bool) : Bool :=
+  versendenMoeglich && name && vertragsangaben && kommunikationsmittel
+
+/-- § 13a Abs. 4 FAGG: Bestätigungsfunktion nach dem Ausfüllen, gut lesbar und ausschließlich mit „Widerruf bestätigen“ oder entsprechend eindeutig beschriftet.
+    @key 20008847/p13a/abs4 -/
+def abs4Erfuellt (beschriftungEindeutig : Wertung) (gutLesbar nachAusfuellenVerfuegbar : Bool) : Wertung :=
+  beschriftungEindeutig.und (Wertung.ofBool (gutLesbar && nachAusfuellenVerfuegbar))
+
+/-- § 13a Abs. 2 bis 4: je Merkmal erfüllt, fehlend und offen. -/
+theorem fagg_funktion_gestaltung :
+    abs2Erfuellt .ja true true true true = .ja ∧ abs2Erfuellt .offen true true true true = .offen ∧ abs2Erfuellt .nein true true true true = .nein ∧
+    abs2Erfuellt .ja false true true true = .nein ∧ abs2Erfuellt .ja true false true true = .nein ∧ abs2Erfuellt .ja true true false true = .nein ∧ abs2Erfuellt .ja true true true false = .nein ∧
+    abs3Erfuellt true true true true = true ∧ abs3Erfuellt false true true true = false ∧ abs3Erfuellt true false true true = false ∧ abs3Erfuellt true true false true = false ∧ abs3Erfuellt true true true false = false ∧
+    abs4Erfuellt .ja true true = .ja ∧ abs4Erfuellt .offen true true = .offen ∧ abs4Erfuellt .ja false true = .nein ∧ abs4Erfuellt .ja true false = .nein ∧ abs4Erfuellt .nein true true = .nein := by
+  decide
+
 /-- Die Übermittlung der Online-Rücktrittserklärung, § 13a Abs. 4 FAGG: Modelliert ist nur das
     Ereignis der Übermittlung (durch die Bestätigungsfunktion), nicht die Gestaltung der Funktion
     (Kennzeichnung und Lesbarkeit: siehe `@nicht-modelliert` im Kopf).
-    Der Zeitpunkt von Abgabe und Fristgrenze muss auf derselben Zeitachse liegen.
-    @key 20008847/p13a/abs4 -/
+    Der Zeitpunkt von Abgabe und Fristgrenze muss auf derselben Zeitachse liegen. -/
 inductive OnlineAbgabe where
   | unbekannt
   | nichtAbgegeben
