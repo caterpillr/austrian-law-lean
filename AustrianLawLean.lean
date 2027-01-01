@@ -3842,6 +3842,7 @@ import AustrianLawLean.Fragen.TestamentZerstoerung
 import AustrianLawLean.Fragen.Teuerungszuschuesse
 import AustrianLawLean.Fragen.TeureMedikamenteImSpital
 import AustrianLawLean.Fragen.TheaterUndGutsdienst
+import AustrianLawLean.Fragen.Tieraerztekammer
 import AustrianLawLean.Fragen.TiereFutter
 import AustrianLawLean.Fragen.TiermehlG
 import AustrianLawLean.Fragen.Tierrecht
@@ -7771,6 +7772,10 @@ import AustrianLawLean.TabStG.Steuer
 import AustrianLawLean.TabStG.Steuerschuld
 import AustrianLawLean.TAeG.Berufsberechtigung
 import AustrianLawLean.TAeKG.Disziplinar
+import AustrianLawLean.TAeKG.Fonds
+import AustrianLawLean.TAeKG.Mitgliedschaft
+import AustrianLawLean.TAeKG.Strafen
+import AustrianLawLean.TAeKG.Wahlen
 import AustrianLawLean.TAG.Beschaeftigung
 import AustrianLawLean.TAG.Entgelt
 import AustrianLawLean.TAG.Gastvertrag

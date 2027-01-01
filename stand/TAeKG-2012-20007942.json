@@ -29,6 +29,402 @@
       "dateien": [
         "AustrianLawLean/TAeKG/Disziplinar.lean"
       ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40237570",
+      "hash": "sha256:cd03e857097fa65e19cd6662f226a678a8d55d8d32ddb5430132af6886bde573",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Mitgliedschaft.lean"
+      ],
+      "historisch": [
+        "NOR40141826",
+        "NOR40150270",
+        "NOR40237568"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40233141",
+      "hash": "sha256:e4a5f9042d71ac7e215c92d519a80874414632ba4bde1518d169d62bd1ff0b65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Mitgliedschaft.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40150271",
+      "hash": "sha256:1f1f21b85c83888b024f56d5dc25be0ef0328d85c7630a19cf7604544bf4d54d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Mitgliedschaft.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40233143",
+      "hash": "sha256:ebbe14347da08df3a76658745ac0ebac94c9d43e10ec54fcb70f4e73c7a51eed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Wahlen.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40141833",
+      "hash": "sha256:7cb68fd9734cd15760983662078674c8815271544589ef7678b9fc2a9fd6b56f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Wahlen.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40141837",
+      "hash": "sha256:b577eb3f62a507fa1ad93e9335146736803a079ceb68fd89146d44b847dd7ef7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Wahlen.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40141838",
+      "hash": "sha256:d8a4ee5509a2be923e566d3d0cbecf5ba20f0e13b79ee1badc421dba5dc49f39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Wahlen.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40141840",
+      "hash": "sha256:561e321dadb5a2e62b0298f9ee153ddc584bd94b47ed82d4fe7cc7f02b93e59a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Wahlen.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40233146",
+      "hash": "sha256:d79449a8b513b8878d82a318dd86071c23009247a97ec834579b767256517784",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Wahlen.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40141843",
+      "hash": "sha256:994f979ac66edad2728f405f5c56bc8262474aff3aa2f884cbc779465427af98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Wahlen.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40141862",
+      "hash": "sha256:5702be21b40c86812b920692fe98073150108b3fdb4fca18c13ea16e7f5fdb6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Fonds.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40141863",
+      "hash": "sha256:e4cef7b0556cfddaa20cf58ca374ce009d9f6531b1725ccf9986a35a7c3fa8a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Fonds.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40141864",
+      "hash": "sha256:8f74595c67ab067f8ec7b32a42f5a52116a893f616b6160fd425839db5397a85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Fonds.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40141866",
+      "hash": "sha256:22f7256160b51288403e69b5e7ce9119b9d4b9b783db33c92be7bc54a96d4eef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Fonds.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40233150",
+      "hash": "sha256:c8304fed01d36dbc10bc2e855fef58f568b0f58cedab0a581a930959d12c6794",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Fonds.lean"
+      ],
+      "historisch": [
+        "NOR40141867"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40141868",
+      "hash": "sha256:20abd1e60041a95a7562afaadcc52fef01477d9aab63289e407fc110e346dabb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Fonds.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40141869",
+      "hash": "sha256:43eb790851e994d7e14546ff98c1de526c66689bfcffdf260841dc9ecde83038",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Fonds.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40141870",
+      "hash": "sha256:2ce661a446cd4718a93c8c846df4974e076554a30ae9e2526457d84efc05222f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Fonds.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40141871",
+      "hash": "sha256:29d490c64344516e4987f39ef525271aee2b59029e131ea27d1b876821ac6d4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Fonds.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40141872",
+      "hash": "sha256:5e0933bed32408e7cb817c8a537b44dbc8048e144c4b4dbb4fc12e08c7981ae8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Fonds.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40141873",
+      "hash": "sha256:ec129baac7e030b2d44d92c8a2e9d6e90a855574c5af6a3408c2b5f6bd838240",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Fonds.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40141875",
+      "hash": "sha256:f7189e96f728c2823455d8888007c5ae3f72380de0c9594b6f39de379c81fea0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Fonds.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40141876",
+      "hash": "sha256:0723077b0fb3c9b158a3a2915262807e5ed5d457ac243c26e810b66bad175f75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Fonds.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40150276",
+      "hash": "sha256:b1cd2bed60ed20cef299d1e21ec6b7fdff2de509eab4858458641340b7fc3bb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40141881",
+      "hash": "sha256:937fd2f3bb2cefeee2201738ad08bf1a31d668b2874c2e3f7a35f4533892b060",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40259237",
+      "hash": "sha256:6c32232457106129570db0b4105d569d35998bee085cb3ecaae8da49ee545ab6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Strafen.lean"
+      ],
+      "historisch": [
+        "NOR40141897"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40271102",
+      "hash": "sha256:100975eec75e9dd7c1fe65c6aaf8a82d5373ff0eb4664e62f39abd43dbeac488",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Strafen.lean"
+      ],
+      "historisch": [
+        "NOR40141899"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40141865",
+      "hash": "sha256:f1c56e14d9ab132591d16a18a1621bdf4d78b826bc9bd080e3414df87021c0bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Fonds.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "TÄKG 2012 §45",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Fonds.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TÄKG 2012 §58",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Fonds.lean"
+      ]
     }
   ]
 }
