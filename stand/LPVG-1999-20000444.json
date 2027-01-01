@@ -1,0 +1,23 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000444",
+  "indizes": [
+    "2001 Personalvertretung"
+  ],
+  "normen": [
+    {
+      "kurz": "LPVG 1999",
+      "gesetzesnummer": "20000444",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LST40007307",
+      "dateien": [
+        "AustrianLawLean/StmkLPVG/Freistellung.lean"
+      ],
+      "hash": "sha256:a02cf247d3f44d0d3e52db85d15b929388b889a5be65acd08a633049f53c7ba9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    }
+  ]
+}

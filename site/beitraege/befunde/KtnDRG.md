@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Kärntner Landesbeamte: Urlaub und Freistellungen.** Bei einer Erkrankung im Urlaub von mehr als drei Kalendertagen zählen alle Krankheitstage nicht als Urlaub, bei drei Tagen keiner; Voraussetzung sind Meldung und Nachweis, und die Krankheit darf weder vorsätzlich oder grob fahrlässig noch durch eine Erwerbstätigkeit verursacht sein. Schwiegereltern sind keine nahen Angehörigen im Sinn der Pflegefreistellung (§ 80 K-DRG 1994): Ohne gemeinsamen Haushalt gibt es sie für ihre Pflege nicht, die Familienhospizfreistellung (§ 79b) dagegen schon.

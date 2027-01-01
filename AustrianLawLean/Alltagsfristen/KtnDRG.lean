@@ -1,0 +1,61 @@
+import AustrianLawLean.Alltagsfristen.Uebersicht
+import AustrianLawLean.KtnDRG.Erholungsurlaub
+import AustrianLawLean.KtnDRG.Freistellungen
+
+/-!
+# Fristen zu Urlaub und Freistellungen der Kärntner Landesbeamten (§§ 74, 79c, 82 K-DRG 1994)
+
+Die Zeilen dieses Gesetzes auf der Seite Fristen.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+-- Modultabelle: Übersichtsseite Fristen: Urlaub, Sabbatical und Frühkarenz der Kärntner Landesbeamten (§§ 74, 79c, 82) | `ktn_urlaub_ein_jahr`
+
+namespace AustrianLawLean.Alltagsfristen.KtnDRG
+
+open AustrianLawLean.Alltagsfristen.Uebersicht (Dauer Beginn Frei)
+
+/-- Die Zeilen dieses Gesetzes. -/
+inductive Zeile where
+  /-- Erholungsurlaub verbrauchen (§ 74 Abs 1). -/
+  | urlaubVerbrauchen
+  /-- Sabbatical beantragen (§ 82 Abs 2). -/
+  | sabbaticalAntrag
+  /-- Frühkarenz melden (§ 79c Abs 4). -/
+  | fruehkarenzMelden
+  deriving DecidableEq, Repr
+
+def dauer : Zeile → Dauer
+  | .urlaubVerbrauchen => .jahre 1
+  | .sabbaticalAntrag => .monate 3
+  | .fruehkarenzMelden => .wochen 4
+
+def beginn : Zeile → Beginn
+  | .urlaubVerbrauchen => .urlaubsjahrEnde
+  | .sabbaticalAntrag => .rueckwaertsGewollterBeginn
+  | .fruehkarenzMelden => .rueckwaertsGewollterBeginn
+
+def frei : Zeile → Frei
+  | .urlaubVerbrauchen => .offen
+  | .sabbaticalAntrag => .offen
+  | .fruehkarenzMelden => .offen
+
+/-- Urlaub 2026: am 31. Dezember 2027 noch nicht verfallen, am 1. Jänner 2028 verfallen (mit Hinwirken der Vorgesetzten). -/
+theorem ktn_urlaub_ein_jahr :
+    dauer .urlaubVerbrauchen = .jahre 1 ∧
+    AustrianLawLean.KtnDRG.Erholungsurlaub.verfallen 2026 false 0 .ja ⟨2027, 12, 31⟩ = .nein ∧
+    AustrianLawLean.KtnDRG.Erholungsurlaub.verfallen 2026 false 0 .ja ⟨2028, 1, 1⟩ = .ja := by decide +kernel
+
+/-- Rahmenzeit ab 1. Juli 2027: Antrag am 1. April 2027 rechtzeitig, am 2. April nicht (ein Donnerstag, ein Freitag). -/
+theorem ktn_sabbatical_drei_monate :
+    dauer .sabbaticalAntrag = .monate 3 ∧
+    AustrianLawLean.KtnDRG.Freistellungen.sabbaticalAntrag ⟨2027, 4, 1⟩ ⟨2027, 7, 1⟩ = .ja ∧
+    AustrianLawLean.KtnDRG.Freistellungen.sabbaticalAntrag ⟨2027, 4, 2⟩ ⟨2027, 7, 1⟩ = .nein := by decide +kernel
+
+/-- Antritt am 1. Juli 2027: Meldung am 3. Juni rechtzeitig, am 4. Juni nicht. -/
+theorem ktn_fruehkarenz_vier_wochen :
+    dauer .fruehkarenzMelden = .wochen 4 ∧
+    AustrianLawLean.KtnDRG.Freistellungen.meldungRechtzeitig ⟨2027, 6, 3⟩ ⟨2027, 7, 1⟩ false = some .ja ∧
+    AustrianLawLean.KtnDRG.Freistellungen.meldungRechtzeitig ⟨2027, 6, 4⟩ ⟨2027, 7, 1⟩ false = some .nein := by decide +kernel
+
+end AustrianLawLean.Alltagsfristen.KtnDRG
