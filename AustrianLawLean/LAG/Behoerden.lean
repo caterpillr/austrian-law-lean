@@ -17,11 +17,11 @@ Zitate:
 
 ## Rechtsprechung
 
-Volltextsuche „Koalitionsfreiheit“ UND „Landarbeit*“ (Justiz): drei Treffer, deren Texte nicht gelesen wurden; sie werden daher nicht zitiert. Zu den §§ 416, 423, 424 unter „LAG 2021 §…“ keine Treffer (2027-01-01). VwGH und VfGH nicht abgefragt.
+Volltextsuche „Koalitionsfreiheit“ UND „Landarbeit*“ (Justiz): drei Treffer (9 ObA 137/21v, 9 ObA 116/21f, 9 ObA 113/14d); keiner betrifft § 423, das LAG wird dort nur am Rand erwähnt. Zu den §§ 416, 423, 424 unter „LAG 2021 §…“ keine Treffer (2027-01-01). VwGH und VfGH nicht abgefragt.
 
 ## Spannungen
 
-* **Art:** Wortlaut. **Wortlaut:** § 424 Abs 1 bestraft, „sofern die Tat nach anderen Verwaltungsstrafbestimmungen mit strengerer Strafe bedroht ist“; Abs 3, 5 und 7 sagen an derselben Stelle „sofern die Tat nicht nach anderen“. **Rechtsprechung:** nicht gefunden. **Modell:** Welche Lesart gilt, ist Eingabe (`mitNicht`); der Satz `lag_straf_lesart` zeigt, dass beide Lesarten verschieden antworten.
+* **Art:** Wortlaut. **Wortlaut:** § 424 Abs 1 bestraft, „sofern die Tat nach anderen Verwaltungsstrafbestimmungen mit strengerer Strafe bedroht ist“; Abs 3, 5 und 7 sagen an derselben Stelle „sofern die Tat nicht nach anderen“. So steht es schon im Bundesgesetzblatt (BGBl. I Nr. 78/2021; `site/fehler/lag-424-abs-1-strengere-strafe.md`). **Rechtsprechung:** nicht gefunden. **Modell:** Welche Lesart gilt, ist Eingabe (`mitNicht`); der Satz `lag_straf_lesart` zeigt, dass beide Lesarten verschieden antworten.
 
 ## Vergleich mit dem ArbVG
 
@@ -137,7 +137,7 @@ def lag_koalitionsfreiheit (stichtag : Datum) (p : Person) (beeintraechtigung : 
 
 /-! ## Strafen (§ 424) -/
 
-/-- § 424 Abs 1 Z 1 und 2: Steht die Bestimmung in der Liste? Nach Paragraf und Absatz; § 199 Abs 1 ist nur zum Teil erfasst (`offen`). Behinderung der Inspektion und § 198 durch Beschäftigte: `lag_abs1Satz2`.
+/-- § 424 Abs 1 Z 1 und 2: Steht die Bestimmung in der Liste? Nach Paragraf und Absatz; zu Z 2 gehören auch die Verordnungen dazu. § 199 Abs 1 ist nur zum Teil erfasst (`offen`). Behinderung der Inspektion und § 198 durch Beschäftigte: `lag_abs1Satz2`.
     @key 20011524/p424/abs1/satz1, 20011524/p424/abs1/z1, 20011524/p424/abs1/z2 -/
 def lag_abs1Norm (paragraf absatz : Nat) : Wertung :=
   let z1 := paragraf == 104 || decide (153 ≤ paragraf ∧ paragraf ≤ 165) || paragraf == 168 || paragraf == 169
@@ -171,6 +171,13 @@ inductive Strafgruppe where
   | abs5z3
   | abs7
   deriving DecidableEq, Repr
+
+/-- § 424 Abs 5 Z 1 bis 3: Welche Strafgruppe gilt bei der Überlassung für diese Bestimmung (Paragraf, Absatz)? `none`: in Abs 5 nicht genannt. -/
+def lag_abs5Gruppe (paragraf absatz : Nat) : Option Strafgruppe :=
+  if (paragraf == 70 && decide (2 ≤ absatz ∧ absatz ≤ 4)) || paragraf == 71 || paragraf == 78 then some .abs5z1
+  else if paragraf == 77 && absatz == 2 then some .abs5z2
+  else if paragraf == 75 || (paragraf == 77 && (absatz == 1 || absatz == 5)) || (paragraf == 80 && decide (2 ≤ absatz ∧ absatz ≤ 4)) then some .abs5z3
+  else none
 
 /-- § 424: Strafrahmen in Cent (Mindest-, Höchstbetrag). Nur Abs 5 unterscheidet Wiederholung.
     @key 20011524/p424/abs5/satz1, 20011524/p424/abs5/z1, 20011524/p424/abs5/z2, 20011524/p424/abs5/z3, 20011524/p424/abs5/s1/satz1 -/
@@ -207,7 +214,7 @@ inductive Privatanklaeger where
   | betriebsinhaber
   deriving DecidableEq, Repr
 
-/-- Tatbestand nach § 424 Abs 3. -/
+/-- Tatbestand nach § 424 Abs 3. `p347`: nur Abs 3 und 4; `p358`: nur Abs 1 Z 2 und Abs 2. -/
 inductive Tat3 where
   | p297abs3
   | p123
@@ -229,14 +236,14 @@ def lag_privatanklaeger : Tat3 → Privatanklaeger
   | .p357abs3 | .p358 => .organNach360
   | .p362abs4 => .betriebsinhaber
 
-/-- § 424 Abs 4 und 8: Strafantrag des richtigen Antragstellers binnen sechs Wochen ab Kenntnis von Übertretung und Täter (der Postlauf wird nicht eingerechnet, § 33 Abs 3 AVG). `none`: Kenntnis vor dem 1. Juli 2021 oder Aufgabe nach dem Einlangen.
+/-- § 424 Abs 4 und 8: Strafantrag des richtigen Antragstellers binnen sechs Wochen ab Kenntnis von Übertretung und Täter (der Postlauf wird nicht eingerechnet, § 33 Abs 3 AVG). `none`: Kenntnis vor dem 1. Juli 2021, Antrag vor der Kenntnis oder Aufgabe nach dem Einlangen.
     @key 20011524/p424/abs4/s1/satz1 -/
 def lag_strafantrag (k : Kalender) (kenntnisUebertretung kenntnisTaeter : Datum) (richtigerAntragsteller : Bool) (eingelangt aufgabe : Option Datum) : Option Bool :=
   if Datum.lt (arbvgMbFristBeginn253 kenntnisUebertretung kenntnisTaeter) ⟨2021, 7, 1⟩ then none
   else match eingelangt with
   | none => some false
   | some a =>
-    if Datum.lt a (aufgabe.getD a) then none
+    if Datum.lt a (aufgabe.getD a) || Datum.lt (aufgabe.getD a) (arbvgMbFristBeginn253 kenntnisUebertretung kenntnisTaeter) then none
     else some (richtigerAntragsteller && rechtzeitigMitPostlauf (arbvgMbFristEnde253 k kenntnisUebertretung kenntnisTaeter).toTag (aufgabe.getD a).toTag)
 
 /-- Ort, in dessen Sprengel eine grenzüberschreitende Überlassung als begangen gilt. -/
@@ -317,6 +324,13 @@ theorem lag_straf_rahmen :
     lag_strafrahmen .abs5z2 false = (50000, 500000) ∧ lag_strafrahmen .abs5z2 true = (100000, 1000000) ∧
     lag_strafrahmen .abs5z3 false = (0, 100000) ∧ lag_strafrahmen .abs5z3 true = (50000, 200000) ∧ lag_strafrahmen .abs7 false = (0, 218000) := by decide
 
+/-- Die Strafgruppen der Überlassung nach Abs 5. -/
+theorem lag_straf_ueberlassung :
+    lag_abs5Gruppe 70 1 = none ∧ lag_abs5Gruppe 70 2 = some .abs5z1 ∧ lag_abs5Gruppe 70 4 = some .abs5z1 ∧ lag_abs5Gruppe 70 5 = none ∧
+    lag_abs5Gruppe 71 1 = some .abs5z1 ∧ lag_abs5Gruppe 78 1 = some .abs5z1 ∧ lag_abs5Gruppe 77 1 = some .abs5z3 ∧ lag_abs5Gruppe 77 2 = some .abs5z2 ∧
+    lag_abs5Gruppe 77 3 = none ∧ lag_abs5Gruppe 77 5 = some .abs5z3 ∧ lag_abs5Gruppe 75 1 = some .abs5z3 ∧ lag_abs5Gruppe 76 1 = none ∧
+    lag_abs5Gruppe 80 1 = none ∧ lag_abs5Gruppe 80 2 = some .abs5z3 ∧ lag_abs5Gruppe 80 4 = some .abs5z3 ∧ lag_abs5Gruppe 80 5 = none := by decide
+
 /-- Die Liste des Abs 1 an ihren Rändern. -/
 theorem lag_straf_liste :
     lag_abs1Norm 104 1 = ja ∧ lag_abs1Norm 152 1 = nein ∧ lag_abs1Norm 153 1 = ja ∧ lag_abs1Norm 165 1 = ja ∧ lag_abs1Norm 166 1 = nein ∧
@@ -330,6 +344,8 @@ theorem lag_straf_antrag_rand :
     lag_strafantrag kalender2026 ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ true (some ⟨2026, 4, 13⟩) none = some true ∧
     lag_strafantrag kalender2026 ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ true (some ⟨2026, 4, 14⟩) none = some false ∧
     lag_strafantrag kalender2026 ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ true (some ⟨2026, 4, 20⟩) (some ⟨2026, 4, 13⟩) = some true ∧
+    lag_strafantrag kalender2026 ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ true (some ⟨2026, 3, 1⟩) none = none ∧
+    lag_strafantrag kalender2026 ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ true (some ⟨2026, 3, 2⟩) none = some true ∧
     lag_strafantrag kalender2026 ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ false (some ⟨2026, 4, 13⟩) none = some false ∧
     lag_strafantrag kalender2026 ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ true none none = some false ∧
     lag_strafantrag kalender2026 ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ true (some ⟨2026, 4, 13⟩) (some ⟨2026, 4, 14⟩) = none ∧

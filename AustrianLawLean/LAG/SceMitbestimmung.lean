@@ -138,7 +138,7 @@ def lag_sceMb_schweigtOertlich (unterrichtungVereinbart unterrichtungNach404 : B
     @key 20011524/p412/abs1 -/
 def lag_sceMb_schutz (p : Person) (oesterreichisch beschaeftigt : Bool) : Option Bool := arbvgMbSchutz251 p oesterreichisch beschaeftigt
 
-/-- § 412 Abs 2: Restliche Schulungstage (höchstens eine Woche je Funktionsperiode, hier in Tagen gezählt wie im ArbVG).
+/-- § 412 Abs 2: Restliche Bildungsfreistellung in Wochen nach `genommen` Wochen: höchstens eine je Funktionsperiode, neben § 365 Abs 1.
     @key 20011524/p412/abs2 -/
 def lag_sceMb_freistellungRest (oesterreichischesMitglied : Bool) (genommen : Nat) : Nat := arbvgMbFreistellungRest251 oesterreichischesMitglied genommen
 

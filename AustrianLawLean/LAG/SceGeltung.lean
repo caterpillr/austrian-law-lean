@@ -144,16 +144,18 @@ inductive Aufforderung where
   | nachVereinbarungPlan
   /-- Unmittelbar nach Antrag oder Erreichen der 50 Arbeitnehmerinnen und Arbeitnehmer. -/
   | nachSchwelle
-  /-- Vor dem 1. Juli 2021. -/
+  /-- Der Termin oder das Ereignis läge vor dem 1. Juli 2021. -/
   | nichtInKraft
   deriving DecidableEq, Repr
 
-/-- § 377 Abs 2 Z 1 bis 4: Bei Neugründung (auch § 370 Abs 2) mindestens vier Wochen vor `unterzeichnung`, ohne Verschiebung. `abs2Fall`: Es liegt ein Fall des § 370 Abs 2 vor.
+/-- § 377 Abs 2 Z 1 bis 4: Bei Neugründung (auch § 370 Abs 2) mindestens vier Wochen vor Unterzeichnung der Satzung, ohne Verschiebung. `abs2Fall`: Es liegt ein Fall des § 370 Abs 2 vor.
+    `ereignis`: Tag der Unterzeichnung; bei Z 2 und 3 der Offenlegung bzw. Vereinbarung des Plans, bei Z 4 des Antrags oder der erreichten Schwelle.
     @key 20011524/p377/abs2/satz1, 20011524/p377/abs2/z1, 20011524/p377/abs2/z2, 20011524/p377/abs2/z3, 20011524/p377/abs2/z4, 20011524/p377/abs2/s1 -/
-def lag_sceAufforderung (s : Sce) (abs2Fall : Bool) (unterzeichnung : Datum) : Aufforderung :=
-  if Datum.lt unterzeichnung lag_sceAb then .nichtInKraft else match s with
-  | .neugruendung _ _ _ => .spaetestens (unterzeichnung.toTag - 28)
-  | .natuerliche _ _ => if abs2Fall then .spaetestens (unterzeichnung.toTag - 28) else .nachSchwelle
+def lag_sceAufforderung (s : Sce) (abs2Fall : Bool) (ereignis : Datum) : Aufforderung :=
+  let vierWochen : Aufforderung := if ereignis.toTag < lag_sceAb.toTag + 28 then .nichtInKraft else .spaetestens (ereignis.toTag - 28)
+  if Datum.lt ereignis lag_sceAb then .nichtInKraft else match s with
+  | .neugruendung _ _ _ => vierWochen
+  | .natuerliche _ _ => if abs2Fall then vierWochen else .nachSchwelle
   | .verschmelzung _ _ _ => .nachOffenlegung
   | .umwandlung _ _ => .nachVereinbarungPlan
 
@@ -245,7 +247,9 @@ theorem lag_sce_sitze :
 theorem lag_sce_aufforderung :
     lag_sceAufforderung (.neugruendung 2 2 0) false ⟨2027, 1, 29⟩ = .spaetestens (Datum.toTag ⟨2027, 1, 1⟩) ∧
     lag_sceAufforderung (.neugruendung 2 2 0) false ⟨2021, 6, 30⟩ = .nichtInKraft ∧
-    lag_sceAufforderung (.neugruendung 2 2 0) false ⟨2021, 7, 1⟩ = .spaetestens (Datum.toTag ⟨2021, 6, 3⟩) ∧
+    lag_sceAufforderung (.neugruendung 2 2 0) false ⟨2021, 7, 28⟩ = .nichtInKraft ∧
+    lag_sceAufforderung (.neugruendung 2 2 0) false ⟨2021, 7, 29⟩ = .spaetestens (Datum.toTag ⟨2021, 7, 1⟩) ∧
+    lag_sceAufforderung (.natuerliche 0 5) false ⟨2021, 6, 30⟩ = .nichtInKraft ∧ lag_sceAufforderung (.natuerliche 0 5) false ⟨2021, 7, 1⟩ = .nachSchwelle ∧
     lag_sceAufforderung (.natuerliche 0 5) true ⟨2027, 1, 29⟩ = .spaetestens (Datum.toTag ⟨2027, 1, 1⟩) ∧
     lag_sceAufforderung (.natuerliche 0 5) false ⟨2027, 1, 29⟩ = .nachSchwelle ∧
     lag_sceAufforderung (.verschmelzung 2 2 true) false ⟨2027, 1, 29⟩ = .nachOffenlegung ∧

@@ -1,5 +1,4 @@
 import AustrianLawLean.LAG.Elternkarenz
-import AustrianLawLean.LAG.Betriebsuebergang
 
 /-!
 # Landarbeitsgesetz 2021: Übergang, Vollziehung, Inkrafttreten, Ausnahmen (§§ 428 bis 431 LAG)
@@ -67,7 +66,6 @@ namespace AustrianLawLean.LAG.Uebergang
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
-open AustrianLawLean.LAG.Betriebsuebergang (abBis)
 open AustrianLawLean.LAG.Elternkarenz (neuesKarenzrecht)
 
 /-! ## Übergang (§ 428) und außer Kraft getretene Vorschriften -/
@@ -82,12 +80,12 @@ def lag_altesRechtGilt (tag : Datum) : Bool := Datum.lt tag ⟨2021, 7, 1⟩
     @key 20011524/p428/abs1 -/
 def lag_anspruchBleibt (erworben : Datum) : Wertung := if lag_altesRechtGilt erworben then ja else offen
 
-/-- § 428 Abs 2: Alte Strafbestimmungen gelten weiter für noch nicht verjährte Sachverhalte vor dem 1. Jänner 2017.
+/-- § 428 Abs 2: Die Ausführungsbestimmungen zu §§ 14a Abs 2, 14c, 14d und 40g Abs 2 bis 5 LAG 1984 gelten weiter für noch nicht verjährte Sachverhalte vor dem 1. Jänner 2017. Nur für sie antwortet die Funktion.
     @key 20011524/p428/abs2 -/
 def lag_altesStrafrecht (sachverhalt : Datum) (verjaehrt : Bool) : Wertung :=
   if Datum.lt sachverhalt ⟨2017, 1, 1⟩ && !verjaehrt then ja else offen
 
-/-- § 428 Abs 3: In Ländern ohne Ausführungsbestimmungen zu § 26i LAG 1984 gilt § 43 Abs 1 Satz 3 für Kinder ab dem 1. Februar 2020.
+/-- § 428 Abs 3: In Ländern ohne Ausführungsbestimmungen zu § 26i LAG 1984 gilt § 43 Abs 1 Satz 3 seit dem 1. Juli 2021 für ab dem 1. Februar 2020 geborene, adoptierte oder in Pflege genommene Kinder.
     @key 20011524/p428/abs3 -/
 def lag_p43Satz3 (landOhneAusfuehrung : Bool) (kind : Datum) : Wertung :=
   if landOhneAusfuehrung then ofBool (Datum.le ⟨2020, 2, 1⟩ kind) else offen
@@ -101,9 +99,10 @@ def lag_abschnitt20Eingehalten (tag : Datum) (altRechtEntsprochen : Bool) : Wert
     @key 20011524/p428/abs6/satz1, 20011524/p428/abs6/satz2, 20011524/p428/abs7 -/
 def lag_nachweisNoetig (tag : Datum) (fruehererNachweisNoetig : Bool) : Bool := fruehererNachweisNoetig || Datum.lt ⟨2022, 7, 1⟩ tag
 
-/-- § 428 Abs 13: Bestehen die am 1. Juli 2021 eingerichteten Organe noch? Bis zum Ende der Tätigkeitsdauer.
+/-- § 428 Abs 13: Bestehen die am 1. Juli 2021 eingerichteten Organe noch? Bis zum letzten Tag der Tätigkeitsdauer, ohne Verschiebung bei freien Tagen. Vor dem 1. Juli 2021 `offen`.
     @key 20011524/p428/abs13 -/
-def lag_altOrganBesteht (tag taetigkeitsEnde : Datum) : Wertung := abBis ⟨2021, 7, 1⟩ taetigkeitsEnde tag
+def lag_altOrganBesteht (tag taetigkeitsEnde : Datum) : Wertung :=
+  if lag_altesRechtGilt tag then offen else ofBool (Datum.le tag taetigkeitsEnde)
 
 /-- § 428 Abs 14 und § 430 Abs 4 Satz 3: Gilt eine alte Verordnung weiter? Solange sie nicht aufgehoben und nicht durch eine neue ersetzt ist.
     @key 20011524/p428/abs14, 20011524/p430/abs4/satz3 -/
@@ -119,8 +118,8 @@ inductive Stelle where
 /-- § 428 Abs 10: Am 1. Juli 2021 anhängige Verfahren: die befasste Einigungskommission bis 30. Juni 2022, danach und nach Aufhebung durch VwGH oder VfGH die Obereinigungskommission, nach altem Recht.
     @key 20011524/p428/abs10/satz1, 20011524/p428/abs10/satz2, 20011524/p428/abs10/satz3 -/
 def lag_verfahrensStelle (tag : Datum) (rechtskraeftigErledigt nachHoechstgerichtNeu : Bool) : Stelle :=
-  if Datum.lt ⟨2022, 6, 30⟩ tag && (nachHoechstgerichtNeu || !rechtskraeftigErledigt) then .obereinigungskommission
-  else if rechtskraeftigErledigt then .erledigt else .einigungskommission
+  if rechtskraeftigErledigt && !nachHoechstgerichtNeu then .erledigt
+  else if Datum.lt ⟨2022, 6, 30⟩ tag then .obereinigungskommission else .einigungskommission
 
 /-- § 428 Abs 11: Sonstige beim Inkrafttreten anhängige Verwaltungsverfahren laufen nach altem Recht, außer sie betreffen Ausnahmen von außer Kraft tretenden Bestimmungen.
     @key 20011524/p428/abs11/satz1, 20011524/p428/abs11/satz2 -/
@@ -198,11 +197,11 @@ def lag_p13Neu (abschluss : Datum) (bestandNachAltemAbs2 : Bool) : Bool := lag_i
     @key 20011524/p430/abs16/satz2, 20011524/p430/abs17/satz2, 20011524/p430/abs17/satz3, 20011524/p430/abs17/satz5 -/
 def lag_altesBildungsrecht (vereinbart : Datum) (gefoerdert : Bool) : Bool := Datum.le vereinbart ⟨2025, 3, 31⟩ && gefoerdert
 
-/-- § 430 Abs 20: Bleibt eine von § 107 Abs 6 abweichende Vereinbarung eines freien Dienstverhältnisses aufrecht, die mit Ablauf des 31. Dezember 2025 bestand?
+/-- § 430 Abs 20: Bleibt eine von § 107 Abs 6 abweichende Vereinbarung eines freien Dienstverhältnisses aufrecht, die mit Ablauf des 31. Dezember 2025 bestand? `abschluss`: Tag der Vereinbarung, die an diesem Tag noch galt.
     @key 20011524/p430/abs20 -/
 def lag_altVereinbarungBleibt (abschluss : Datum) (abweichend : Bool) : Bool := Datum.lt abschluss ⟨2026, 1, 1⟩ && abweichend
 
-/-- § 430 Abs 22 Satz 2: Kündigungsfrist in Tagen aus einer abweichenden Kollektivvertragsregel, die von 2018 bis 30. Juni 2025 neu aufgenommen wurde: höchstens zwei Wochen angehoben. Sonst `none`.
+/-- § 430 Abs 22 Satz 2: Kündigungsfrist in Tagen aus einer abweichenden Kollektivvertragsregel, die von 2018 bis 30. Juni 2025 neu aufgenommen wurde: mindestens zwei Wochen; längere bleiben. Sonst `none`. § 10 Abs 1 bleibt unberührt.
     @key 20011524/p430/abs22/satz2 -/
 def lag_kvKuendigungsfrist (aufgenommen : Datum) (ordnungsgemaessKundgemacht : Bool) (tage : Nat) : Option Nat :=
   if Datum.le ⟨2018, 1, 1⟩ aufgenommen && Datum.le aufgenommen ⟨2025, 6, 30⟩ && ordnungsgemaessKundgemacht then some (max tage 14) else none
@@ -219,15 +218,17 @@ def lag_kvNeueAbweichung (wirksamKuerzerBisher gleicherBereich gleicheParteien :
 
 /-! ## Ausnahmen vom Arbeitnehmerschutz (§ 431) -/
 
-/-- § 431 Abs 1: Abweichung in der Verordnung nur aus wichtigen Gründen und bei gewährleisteter Sicherheit (notwendig).
+/-- § 431 Abs 1: Darf die Verordnung zu Abschnitt 20 von den Anforderungen der Unterabschnitte 20a bis 20f abweichen? Aus wichtigen Gründen und bei gewährleisteter Sicherheit.
     @key 20011524/p431/abs1 -/
 def lag_voAbweichung (wichtigeGruende sicherheitGewaehrleistet : Wertung) : Wertung :=
-  if wichtigeGruende.und sicherheitGewaehrleistet == nein then nein else offen
+  wichtigeGruende.und sicherheitGewaehrleistet
 
 /-- § 431 Abs 2 und 3: Darf die Bezirksverwaltungsbehörde im Einzelfall ausnehmen? Begründeter Antrag, Schutz gewährleistet oder gleichwertige Maßnahme, nicht in der Verordnung ausgeschlossen.
+    `verordnung20b20e`: Es geht um eine Verordnung zu den Unterabschnitten 20b bis 20e; zu anderen sagt Abs 2 nichts (`offen`).
     @key 20011524/p431/abs2/satz1, 20011524/p431/abs2/z1, 20011524/p431/abs2/z2, 20011524/p431/abs3 -/
-def lag_bvbAusnahmeZulaessig (begruendeterAntrag : Bool) (schutzGewaehrleistet gleichwertigeMassnahme : Wertung) (ausgeschlossen : Bool) : Wertung :=
-  (ofBool (begruendeterAntrag && !ausgeschlossen)).und (schutzGewaehrleistet.oder gleichwertigeMassnahme)
+def lag_bvbAusnahmeZulaessig (verordnung20b20e begruendeterAntrag : Bool) (schutzGewaehrleistet gleichwertigeMassnahme : Wertung) (ausgeschlossen : Bool) : Wertung :=
+  if !verordnung20b20e then offen
+  else (ofBool (begruendeterAntrag && !ausgeschlossen)).und (schutzGewaehrleistet.oder gleichwertigeMassnahme)
 
 /-- § 431 Abs 4 Satz 2: Muss die Ausnahme aufgehoben werden? Bei nicht eingehaltenen Auflagen oder weggefallenen Voraussetzungen.
     @key 20011524/p431/abs4/satz2 -/
@@ -261,7 +262,7 @@ theorem lag_uebergang_altfaelle :
     lag_abschnitt20Eingehalten ⟨2022, 3, 31⟩ false = offen ∧
     lag_nachweisNoetig ⟨2022, 7, 1⟩ false = false ∧ lag_nachweisNoetig ⟨2022, 7, 2⟩ false = true ∧ lag_nachweisNoetig ⟨2021, 7, 1⟩ true = true ∧
     lag_altOrganBesteht ⟨2021, 6, 30⟩ ⟨2024, 3, 1⟩ = offen ∧ lag_altOrganBesteht ⟨2021, 7, 1⟩ ⟨2024, 3, 1⟩ = ja ∧ lag_altOrganBesteht ⟨2024, 3, 1⟩ ⟨2024, 3, 1⟩ = ja ∧
-    lag_altOrganBesteht ⟨2024, 3, 2⟩ ⟨2024, 3, 1⟩ = nein ∧
+    lag_altOrganBesteht ⟨2024, 3, 2⟩ ⟨2024, 3, 1⟩ = nein ∧ lag_altOrganBesteht ⟨2024, 3, 4⟩ ⟨2024, 3, 3⟩ = nein ∧
     lag_altVerordnungGilt false false = true ∧ lag_altVerordnungGilt true false = false ∧ lag_altVerordnungGilt false true = false ∧
     lag_verfahrenAltesRecht true false = true ∧ lag_verfahrenAltesRecht true true = false ∧ lag_verfahrenAltesRecht false false = false := by decide +kernel
 
@@ -269,7 +270,7 @@ theorem lag_uebergang_altfaelle :
 theorem lag_uebergang_einigungskommission :
     lag_verfahrensStelle ⟨2022, 6, 30⟩ false false = .einigungskommission ∧ lag_verfahrensStelle ⟨2022, 7, 1⟩ false false = .obereinigungskommission ∧
     lag_verfahrensStelle ⟨2022, 7, 1⟩ true false = .erledigt ∧ lag_verfahrensStelle ⟨2022, 7, 1⟩ true true = .obereinigungskommission ∧
-    lag_verfahrensStelle ⟨2022, 6, 30⟩ true true = .erledigt := by decide
+    lag_verfahrensStelle ⟨2022, 6, 30⟩ true true = .einigungskommission ∧ lag_verfahrensStelle ⟨2022, 6, 30⟩ true false = .erledigt := by decide
 
 /-- Abweichende Kollektivvertragsfristen: mindestens zwei Wochen. -/
 theorem lag_uebergang_kvFrist :
@@ -295,10 +296,11 @@ theorem lag_uebergang_stichtage :
 
 /-- Ausnahme nur mit Antrag und Schutz; sie bleibt beim Arbeitgeberwechsel bei gleichem Sachverhalt. -/
 theorem lag_uebergang_ausnahme :
-    lag_voAbweichung nein ja = nein ∧ lag_voAbweichung ja ja = offen ∧ lag_voAbweichung ja nein = nein ∧
-    lag_bvbAusnahmeZulaessig true ja nein false = ja ∧ lag_bvbAusnahmeZulaessig true nein ja false = ja ∧
-    lag_bvbAusnahmeZulaessig true nein nein false = nein ∧ lag_bvbAusnahmeZulaessig false ja ja false = nein ∧
-    lag_bvbAusnahmeZulaessig true ja ja true = nein ∧ lag_bvbAusnahmeZulaessig true offen nein false = offen ∧
+    lag_voAbweichung nein ja = nein ∧ lag_voAbweichung ja ja = ja ∧ lag_voAbweichung ja offen = offen ∧ lag_voAbweichung ja nein = nein ∧
+    lag_bvbAusnahmeZulaessig true true ja nein false = ja ∧ lag_bvbAusnahmeZulaessig true true nein ja false = ja ∧
+    lag_bvbAusnahmeZulaessig true true nein nein false = nein ∧ lag_bvbAusnahmeZulaessig true false ja ja false = nein ∧
+    lag_bvbAusnahmeZulaessig true true ja ja true = nein ∧ lag_bvbAusnahmeZulaessig true true offen nein false = offen ∧
+    lag_bvbAusnahmeZulaessig false true ja ja false = offen ∧
     lag_ausnahmeAufheben true true = false ∧ lag_ausnahmeAufheben false true = true ∧ lag_ausnahmeAufheben true false = true ∧
     lag_ausnahmeNachWechsel false = ja ∧ lag_ausnahmeNachWechsel true = offen := by decide
 

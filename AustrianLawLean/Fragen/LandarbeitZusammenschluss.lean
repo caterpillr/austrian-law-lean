@@ -16,16 +16,16 @@ open AustrianLawLean.LAG
 
 /-! ## Arbeitgeberzusammenschlüsse -/
 
-/-- **Frage:** Ich bin bei einem Arbeitgeberzusammenschluss von Höfen in Österreich angestellt. Darf er mich zu einem Mitgliedshof schicken, der zwei Bezirke vom Sitz entfernt liegt, wenn kein Kollektivvertrag etwas anderes sagt?
-    **Antwort:** Nein. Beschäftigt werden dürfen Sie nur in Mitgliedsbetrieben im selben oder in einem angrenzenden politischen Bezirk (§ 415 Abs 8 LAG). Ein Kollektivvertrag könnte davon abweichen. Beim Zusammenschluss von höchstens fünf Betrieben zählen die Gemeinden. -/
+/-- **Frage:** Ich bin bei einem Arbeitgeberzusammenschluss von Höfen in Österreich beschäftigt. Darf er mich zu einem Mitgliedshof schicken, der zwei Bezirke vom Sitz entfernt liegt, wenn kein Kollektivvertrag etwas anderes sagt?
+    **Antwort:** Nein. Beschäftigt werden dürfen Sie nur in Mitgliedsbetrieben im selben oder in einem angrenzenden politischen Bezirk (§ 415 Abs 8 LAG). Ein Kollektivvertrag könnte davon abweichen. Beim Klein-Zusammenschluss (höchstens fünf Betriebe als Gesellschaft bürgerlichen Rechts) zählen statt der Bezirke die Gemeinden. -/
 theorem frage_agz_einsatzort : Arbeitgeberzusammenschluss.lag_agzEinsatzort .sonst false = nein := by decide
 
 /-- **Frage:** Bei meinem Arbeitgeberzusammenschluss in Österreich gibt es im Februar keine Arbeit, obwohl ich nachweislich arbeiten will. Steht mir der Lohn für die vereinbarten 40 Wochenstunden trotzdem zu?
     **Antwort:** Ja. Wenn Sie nachweislich bereit sind und nicht oder nur teilweise beschäftigt werden können, gebührt das Entgelt auf Basis der vereinbarten Arbeitszeit (§ 417 Abs 8 LAG). -/
 theorem frage_agz_stehzeit : Arbeitgeberzusammenschluss.lag_agzStehzeit true 0 40 = some 40 := by decide
 
-/-- **Frage:** Ich arbeite für einen kleinen Arbeitgeberzusammenschluss zweier Höfe in Österreich. Die beiden gaben widersprechende Anweisungen, und ich wurde am 7. Juni 2027 wegen meines Verhaltens gekündigt. Reicht eine Anfechtung beim Gericht am 21. Juni?
-    **Antwort:** Ja. Sie haben zwei Wochen ab Zugang der Kündigung, also bis 21. Juni 2027 (§ 416 Abs 7 LAG). Hat das Gericht Recht gegeben, ist die Kündigung unwirksam. -/
+/-- **Frage:** Ich arbeite für einen Klein-Arbeitgeberzusammenschluss zweier Höfe in Österreich. Die beiden gaben widersprechende Anweisungen, und wegen meines Verhaltens dabei bekam ich am 7. Juni 2027 die Kündigung. Reicht eine Anfechtung beim Gericht am 21. Juni?
+    **Antwort:** Ja. Sie haben zwei Wochen ab Zugang der Kündigung, also bis 21. Juni 2027 (§ 416 Abs 7 LAG). Gibt das Gericht der Anfechtung statt, ist die Kündigung unwirksam. -/
 theorem frage_agz_anfechtung :
     Arbeitgeberzusammenschluss.lag_kleinAgzAnfechtung true ⟨2027, 6, 7⟩ ⟨2027, 6, 21⟩ = ja ∧
     Arbeitgeberzusammenschluss.lag_kleinAgzAnfechtung true ⟨2027, 6, 7⟩ ⟨2027, 6, 22⟩ = nein := by decide +kernel
@@ -38,7 +38,7 @@ theorem frage_agz_koalition :
     Behoerden.lag_koalitionsfreiheit ⟨2027, 6, 7⟩ ⟨true, ja, false, .privat, false, .keine, false, ja⟩ true = .verboten := by decide +kernel
 
 /-- **Frage:** Mein Arbeitgeber in Österreich verstößt gegen die Vorschriften zur Arbeitszeit, und für den Verstoß gibt es keine strengere Strafe in einem anderen Gesetz. Bekommt er die Geldstrafe nach dem Landarbeitsgesetz?
-    **Antwort:** Offen. Der Wortlaut bestraft nach § 424 Abs 1 LAG nur, wenn eine strengere Strafe droht, während die übrigen Absätze das Gegenteil sagen. Vielleicht fehlt das Wort ‚nicht‘. Der Strafrahmen wäre 150 bis 1.100 Euro. -/
+    **Antwort:** Offen. Der Wortlaut bestraft nach § 424 Abs 1 LAG nur, wenn eine strengere Strafe droht, während die übrigen Absätze das Gegenteil sagen. Vermutlich fehlt das Wort ‚nicht‘, und zwar schon im Bundesgesetzblatt. Der Strafrahmen wäre 150 bis 1.100 Euro. -/
 theorem frage_agz_strafe :
     Behoerden.lag_abs1Anwendbar false nein = nein ∧ Behoerden.lag_abs1Anwendbar true nein = ja ∧
     Behoerden.lag_strafrahmen .abs1 false = (15000, 110000) := by decide

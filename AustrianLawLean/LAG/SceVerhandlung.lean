@@ -77,10 +77,10 @@ def lag_sceGremiumEndet (e : GremiumEnde) : Wertung := seGremiumEndet e
     @key 20011524/p384/abs1 -/
 def lag_sceGremiumTaetigAb (konstituiert tag : Datum) : Bool := seGremiumTaetigAb konstituiert tag
 
-/-- § 384 Abs 2 Z 2, § 385 Abs 2 Z 5 und § 399: Klage beim Gericht ‚spätestens einen Monat nach Konstituierung‘. Vor dem 1. Juli 2021 `offen`.
+/-- § 384 Abs 2 Z 2, § 385 Abs 2 Z 5 und § 399: Klage beim Gericht ‚spätestens einen Monat nach Konstituierung‘. Konstituierung vor dem 1. Juli 2021 oder Klage vor der Konstituierung: `offen`.
     `uebergabe`: Tagesnummer der Postaufgabe oder Einbringung. -/
 def lag_sceKlageRechtzeitig (k : Kalender) (konstituiert : Datum) (uebergabe : Nat) : Wertung :=
-  if Datum.lt konstituiert lag_sceAb then offen else seKlageRechtzeitig k konstituiert uebergabe
+  if Datum.lt konstituiert lag_sceAb || decide (uebergabe < konstituiert.toTag) then offen else seKlageRechtzeitig k konstituiert uebergabe
 
 /-- § 385 Abs 1: Beginnt die Mitgliedschaft? Mit Bekanntgabe des Entsendungsbeschlusses.
     @key 20011524/p385/abs1 -/
@@ -239,6 +239,8 @@ theorem lag_sce_gremium_faelle :
     lag_sceKlageRechtzeitig kalender2026 ⟨2026, 4, 10⟩ (AustrianLawLean.AVG.Fristen.tagNr 2026 5 11) = ja ∧
     lag_sceKlageRechtzeitig kalender2026 ⟨2026, 4, 10⟩ (AustrianLawLean.AVG.Fristen.tagNr 2026 5 12) = nein ∧
     lag_sceKlageRechtzeitig kalender2026 ⟨2021, 6, 30⟩ (AustrianLawLean.AVG.Fristen.tagNr 2021 7 1) = offen ∧
+    lag_sceKlageRechtzeitig kalender2026 ⟨2026, 4, 10⟩ (AustrianLawLean.AVG.Fristen.tagNr 2026 4 9) = offen ∧
+    lag_sceKlageRechtzeitig kalender2026 ⟨2026, 4, 10⟩ (AustrianLawLean.AVG.Fristen.tagNr 2026 4 10) = ja ∧
     lag_sceGremiumMitgliedAb ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = true ∧ lag_sceGremiumMitgliedAb ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = false ∧
     lag_sceAbberufungPflicht .betriebsratsmitglied true false = true ∧ lag_sceAbberufungPflicht .betriebsratsmitglied false true = false ∧
     lag_sceAbberufungPflicht .berufsvereinigung false true = true ∧ lag_sceAbberufungPflicht .berufsvereinigung true false = false ∧

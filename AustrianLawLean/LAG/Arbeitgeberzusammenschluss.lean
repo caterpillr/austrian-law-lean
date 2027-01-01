@@ -92,7 +92,7 @@ inductive Rechtsform where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 415 Abs 4 und § 416 Abs 1: Ist die Rechtsform möglich? Klein-Zusammenschlüsse nur als Gesellschaft bürgerlichen Rechts.
+/-- § 415 Abs 4 und § 416 Abs 1: Ist die Rechtsform möglich? Klein-Zusammenschlüsse nur als Gesellschaft bürgerlichen Rechts. Andere Formen nennt Abs 4 nicht (`offen`).
     @key 20011524/p415/abs4 -/
 def lag_agzRechtsform (klein : Bool) (form : Rechtsform) : Wertung :=
   if klein then ofBool (form == .gesbr)
@@ -100,7 +100,7 @@ def lag_agzRechtsform (klein : Bool) (form : Rechtsform) : Wertung :=
 
 /-- § 415 Abs 5: Nicht auf Gewinn gerichtet, und in den Gründungsunterlagen ausdrücklich festgelegt.
     @key 20011524/p415/abs5/satz1, 20011524/p415/abs5/satz2 -/
-def lag_agzGemeinnuetzig (aufGewinnGerichtet inGruendungsunterlagenFestgelegt : Bool) : Bool :=
+def lag_agzOhneGewinnzweck (aufGewinnGerichtet inGruendungsunterlagenFestgelegt : Bool) : Bool :=
   !aufGewinnGerichtet && inGruendungsunterlagenFestgelegt
 
 /-! ## Meldungen an die Landwirtschaftskammer (§§ 415, 416) -/
@@ -115,7 +115,7 @@ def lag_agzMeldungVollstaendig (sitz name mitglieder kollektivvertrag kopie schr
 def lag_agzMeldungRechtzeitig (meldung beschaeftigungsbeginn : Datum) : Wertung :=
   if Datum.lt meldung beschaeftigungsbeginn then ja else if meldung = beschaeftigungsbeginn then offen else nein
 
-/-- § 415 Abs 7: Änderung unverzüglich, spätestens binnen 14 Tagen nach Eintritt. Vor dem Eintritt `offen`.
+/-- § 415 Abs 7: Schriftliche Mitteilung der Änderung unverzüglich, spätestens binnen 14 Tagen nach Eintritt. Vor dem Eintritt `offen`.
     @key 20011524/p415/abs7/satz1 -/
 def lag_agzAenderungRechtzeitig (eintritt mitteilung : Datum) (unverzueglich : Wertung) : Wertung :=
   unverzueglich.und (abBis eintritt (eintritt.plusTage 14) mitteilung)
@@ -147,7 +147,7 @@ def lag_kleinAgzWeisung (imEigenenBetrieb : Bool) : Wertung := if imEigenenBetri
 def lag_kleinAgzBenachteiligung (weisungenUnklarOderWidersprechend wegenDesVerhaltens : Bool) : Wertung :=
   if weisungenUnklarOderWidersprechend && wegenDesVerhaltens then nein else offen
 
-/-- § 416 Abs 7 Satz 1: Anfechtung einer Kündigung oder Entlassung wegen dieses Verhaltens binnen zwei Wochen nach Zugang. Vor dem Zugang `offen`.
+/-- § 416 Abs 7 Satz 1: Anfechtung einer Kündigung oder Entlassung wegen dieses Verhaltens binnen zwei Wochen nach Zugang. Vor dem Zugang `offen`. Andere Anfechtungsgründe (§§ 114, 354) bleiben außer Betracht.
     @key 20011524/p416/abs7/satz1 -/
 def lag_kleinAgzAnfechtung (wegenVerhaltens : Bool) (zugang klage : Datum) : Wertung :=
   (ofBool wegenVerhaltens).und (abBis zugang (zugang.plusTage 14) klage)
@@ -159,10 +159,10 @@ inductive Lage where
   | sonst
   deriving DecidableEq, Repr
 
-/-- § 415 Abs 8 und § 416 Abs 8: Darf in diesem Betrieb beschäftigt werden? Ein abweichender Kollektivvertrag lässt es `offen`.
+/-- § 415 Abs 8 und § 416 Abs 8: Liegt der Betrieb eines Mitglieds im zulässigen Gebiet? Regelt ein Kollektivvertrag das anders, ist es überall `offen`. Andere Verbote (§ 417 Abs 6) bleiben außer Betracht.
     @key 20011524/p415/abs8/satz1, 20011524/p415/abs8/satz2, 20011524/p416/abs8 -/
 def lag_agzEinsatzort (lage : Lage) (kvAbweichend : Bool) : Wertung :=
-  if lage != .sonst then ja else if kvAbweichend then offen else nein
+  if kvAbweichend then offen else ofBool (lage != .sonst)
 
 /-- § 416 Abs 9: Ausschluss der gemeinsamen Haftung nach § 1199 Abs 1 ABGB.
     @key 20011524/p416/abs9 -/
@@ -218,8 +218,8 @@ def lag_agzLehrlingsausbildung (durchZusammenschluss : Bool) : Wertung := if dur
 
 /-- Art der Haftung eines Mitglieds. -/
 inductive Haftung where
-  /-- Für Ansprüche aus der Beschäftigung in anderen Betrieben haftet das Mitglied nach Abs 1 nicht. -/
-  | keine
+  /-- Für die Beschäftigung in anderen Betrieben haftet das Mitglied nicht nach § 418. Eine Haftung als Gesellschafter (§ 416 Abs 9, § 1199 ABGB, § 128 UGB) bleibt davon unberührt. -/
+  | nichtNachP418
   | buerge
   | ausfallsbuerge
   /-- Erfüllung der eigenen Pflichten noch offen. -/
@@ -229,7 +229,7 @@ inductive Haftung where
 /-- § 418 Abs 1 und 2: Bürge für Entgelt und Beiträge der Arbeit im eigenen Betrieb; nach nachweislicher Erfüllung gegenüber dem Zusammenschluss nur Ausfallsbürge.
     @key 20011524/p418/abs1, 20011524/p418/abs2 -/
 def lag_agzHaftung (eigenerBetrieb : Bool) (nachweislichErfuellt : Wertung) : Haftung :=
-  if !eigenerBetrieb then .keine
+  if !eigenerBetrieb then .nichtNachP418
   else match nachweislichErfuellt with
     | .ja => .ausfallsbuerge
     | .nein => .buerge
@@ -328,23 +328,23 @@ theorem lag_agz_kollektivvertrag :
     lag_agzEntgelt 2000 (some 1900) = some 2000 ∧ lag_agzEntgelt 2000 (some 2000) = some 2000 ∧
     lag_agzEntgelt 2000 (some 2100) = none ∧ lag_agzEntgelt 2000 none = some 2000 := by decide +kernel
 
-/-- Bürge, Ausfallsbürge, keine Haftung; mit Insolvenz-Entgelt entfällt der gesicherte Teil. -/
+/-- Bürge, Ausfallsbürge, keine Haftung nach § 418; mit Insolvenz-Entgelt entfällt der gesicherte Teil. -/
 theorem lag_agz_haftung :
     lag_agzHaftung true nein = .buerge ∧ lag_agzHaftung true ja = .ausfallsbuerge ∧ lag_agzHaftung true offen = .offen ∧
-    lag_agzHaftung false nein = .keine ∧
+    lag_agzHaftung false nein = .nichtNachP418 ∧
     lag_agzHaftungsrest 1000 600 true true = 400 ∧ lag_agzHaftungsrest 1000 600 true false = 1000 ∧
     lag_agzHaftungsrest 1000 600 false true = 1000 := by decide
 
 /-- Einsatz nur im selben oder angrenzenden Gebiet, außer ein Kollektivvertrag weicht ab. -/
 theorem lag_agz_einsatzort :
     lag_agzEinsatzort .dasselbe false = ja ∧ lag_agzEinsatzort .angrenzend false = ja ∧ lag_agzEinsatzort .sonst false = nein ∧
-    lag_agzEinsatzort .sonst true = offen ∧ lag_agzEinsatz true = .keineUeberlassung ∧ lag_agzEinsatz false = .ueberlassungUnwirksam := by decide
+    lag_agzEinsatzort .sonst true = offen ∧ lag_agzEinsatzort .angrenzend true = offen ∧ lag_agzEinsatz true = .keineUeberlassung ∧ lag_agzEinsatz false = .ueberlassungUnwirksam := by decide
 
 /-- Form, Name, Gewinn, Meldung, Mitgliedschaft: Jede Voraussetzung zählt. -/
 theorem lag_agz_gruendung_faelle :
     lag_agzGruendungFormgerecht true true = true ∧ lag_agzGruendungFormgerecht false true = false ∧ lag_agzGruendungFormgerecht true false = false ∧
     lag_agzName true false true = true ∧ lag_agzName false true true = true ∧ lag_agzName false false true = false ∧ lag_agzName true true false = false ∧
-    lag_agzGemeinnuetzig false true = true ∧ lag_agzGemeinnuetzig true true = false ∧ lag_agzGemeinnuetzig false false = false ∧
+    lag_agzOhneGewinnzweck false true = true ∧ lag_agzOhneGewinnzweck true true = false ∧ lag_agzOhneGewinnzweck false false = false ∧
     lag_agzMeldungVollstaendig true true true true true true = true ∧ lag_agzMeldungVollstaendig false true true true true true = false ∧
     lag_agzMeldungVollstaendig true false true true true true = false ∧ lag_agzMeldungVollstaendig true true false true true true = false ∧
     lag_agzMeldungVollstaendig true true true false true true = false ∧ lag_agzMeldungVollstaendig true true true true false true = false ∧
