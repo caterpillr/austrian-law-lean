@@ -74,7 +74,7 @@ Paragraphen wurde nicht gesondert gesucht. Deshalb steht hier kein Rechtsprechun
   nur als `zweiMonateRechtzeitig`.
 -/
 
--- Modultabelle: §§ 35, 35a, 35b, 36, 37, 38 L-VBG 2000 (Karenzurlaub und Anrechnung) | `karenz_zehn_jahre`, `anrechnung_hoechstens_drei_jahre`, `pflegekarenz_grenzen`
+-- Modultabelle: §§ 35, 35a, 35b, 36, 37, 38 L-VBG 2000 (Karenzurlaub und Anrechnung) | `karenz_zehn_jahre`, `anrechnung_hoechstens_drei_jahre`, `pflegekarenz_grenzen`, `sbglvbg_karenz_bis_juni_2027`
 
 namespace AustrianLawLean.SbgLVBG.Karenz
 
@@ -135,9 +135,10 @@ structure Bildungskarenz where
   beginn : Datum
 
 /-- § 35a Abs 1 Satz 3: Sind seit der letzten Rückkehr drei Jahre vergangen? Maßgebend ist der Tag der Vereinbarung. Am Jahrestag offen; `none` als letzte Rückkehr heißt,
-dass es noch keine Bildungskarenz gab. -/
+dass es noch keine Bildungskarenz gab. Vereinbarungen nach dem 30. 6. 2027: `offen`. -/
 def abstandEingehalten (rueckkehr : Option Datum) (vereinbarung : Datum) : Wertung :=
-  match rueckkehr with
+  if Datum.lt ⟨2027, 6, 30⟩ vereinbarung then .offen
+  else match rueckkehr with
   | none => .ja
   | some r =>
     if Datum.lt vereinbarung (Datum.plusJahre r 3) then .nein
@@ -167,9 +168,10 @@ def fruehkarenzAnspruch (angesucht gemeinsamerHaushalt : Bool) (geburt endeVerbo
 
 /-- § 35b Abs 2 und § 38 Abs 2 letzter Satz: spätestens zwei Monate vor dem `termin` (zurückgerechnet, am Monatsende geklemmt).
 Fällt dieser Tag auf einen Sonntag oder Feiertag, ist offen, ob schon der vorangehende Werktag der letzte ist
-(`Fristfunktion.rueckwaerts`); der nächste Werktag genügt nie. -/
+(`Fristfunktion.rueckwaerts`); der nächste Werktag genügt nie. Liegt der Eingang nach dem 30. 6. 2027, `offen`. -/
 def zweiMonateRechtzeitig (termin eingang : Datum) : Wertung :=
-  (Fristfunktion.rueckwaerts.ende argKalender (monateZurueck termin 2).toTag).rechtzeitig eingang.toTag
+  if Datum.lt ⟨2027, 6, 30⟩ eingang then .offen
+  else (Fristfunktion.rueckwaerts.ende argKalender (monateZurueck termin 2).toTag).rechtzeitig eingang.toTag
 
 /-- § 36: welche Monate eines Karenzurlaubs für ein zeitabhängiges Recht zählen. `vorrueckung`: die Vorrückung in höhere
 Entlohnungsstufen (§ 53). `angesucht` nach Abs 5, `bisherAngerechnet` die nach Abs 6 auf die drei
@@ -244,9 +246,10 @@ def anspruchAngehoerige (stichtag : Datum) (angesucht angehoeriger ganzeArbeitsk
     else .nein
 
 /-- § 38 Abs 4: Meldung des Wegfalls binnen zwei Wochen. Lesart: Endet die Frist an einem freien Tag, ist zwischen diesem und dem
-nächsten Werktag offen. -/
+nächsten Werktag offen. Liegt der Wegfall nach dem 30. 6. 2027, `offen`. -/
 def meldungRechtzeitig (wegfall meldung : Datum) : Wertung :=
-  AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage wegfall 14) meldung
+  if Datum.lt ⟨2027, 6, 30⟩ wegfall then .offen
+  else AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage wegfall 14) meldung
 
 /-- § 38 Abs 6: Kann der Karenzurlaub vorzeitig beendet werden? Alle drei Voraussetzungen; ein Anspruch folgt aus ‚kann‘ nicht. -/
 def vorzeitigeBeendigungMoeglich (beantragt grundWeggefallen haerte : Bool) (dienstlicheInteressen : Wertung) : Wertung :=
@@ -363,6 +366,13 @@ theorem pflege_meldung_und_ende :
     meldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = .ja ∧ meldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = .nein ∧
     vorzeitigeBeendigungMoeglich true true true .nein = .ja ∧ vorzeitigeBeendigungMoeglich true true false .nein = .nein ∧
     vorzeitigeBeendigungMoeglich true true true .ja = .nein ∧ vorzeitigeBeendigungMoeglich true true true .offen = .offen := by
+  decide +kernel
+
+/-- Ab 1. Juli 2027 gibt keine dieser Fristfragen mehr eine Antwort aus dem alten Recht. -/
+theorem sbglvbg_karenz_bis_juni_2027 :
+    abstandEingehalten none ⟨2027, 6, 30⟩ = .ja ∧ abstandEingehalten none ⟨2027, 7, 1⟩ = .offen ∧
+    zweiMonateRechtzeitig ⟨2027, 10, 1⟩ ⟨2027, 6, 30⟩ = .ja ∧ zweiMonateRechtzeitig ⟨2027, 10, 1⟩ ⟨2027, 7, 1⟩ = .offen ∧
+    meldungRechtzeitig ⟨2027, 6, 30⟩ ⟨2027, 7, 2⟩ = .ja ∧ meldungRechtzeitig ⟨2027, 7, 1⟩ ⟨2027, 7, 2⟩ = .offen := by
   decide +kernel
 
 end AustrianLawLean.SbgLVBG.Karenz

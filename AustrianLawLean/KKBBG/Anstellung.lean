@@ -69,6 +69,11 @@ Entscheidung.
 * In den Kärntner LGBl. bis LGBl. Nr. 88/2026 (Volltextsuche nach ‚Kinderbildungs‘ am 29. Dezember 2026) wurde keine
   Verlängerung oder Aufhebung dieser Befristungen gefunden. Die RIS-Fassungen der §§ 27, 30, 31 und 34 (`LKT40017882`,
   `LKT40019737`, `LKT40017883`, `LKT40021371`) zeigen kein Außerkrafttretensdatum.
+* Nachgesehen am 1. Jänner 2027: Kärntner LGBl. bis Nr. 97/2026 (zuletzt Nr. 89 bis 97/2026 nach Titeln, dazu
+  Volltextsuchen nach ‚Kinderbildungs‘ und ‚88/2022‘), keine Verlängerung. Die Novellen LGBl. Nr. 13/2023 und
+  56/2024 haben die befristeten Anordnungen nicht neu erlassen. Die RIS-Fassungen vom 1. Jänner 2027 (§§ 27, 30,
+  31, 34) zeigen unverändert denselben Text. Die Befristungen sind damit abgelaufen; was an ihre Stelle tritt,
+  bleibt offen (siehe Lesart).
 
 ## Rechtsprechung
 

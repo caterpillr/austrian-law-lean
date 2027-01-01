@@ -6,7 +6,12 @@ import AustrianLawLean.KryptowaehrungsVO.Anschaffungskosten
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS 20.12.2026, KryptowährungsVO § 2 (NOR40248954), SteuerreportingVO §§ 1, 2 und 5 (NOR40264557, NOR40264558, NOR40264561), Krypto-MPfG §§ 4, 6, 16 bis 20, 39 und 46 (NOR40273803, NOR40273805, NOR40273815 bis NOR40273819, NOR40273838, NOR40273845), Krypto-MPfG-VO §§ 1 und 2 (NOR40274859, NOR40274860) und BAO § 108 (NOR12043881).
+Fassung: RIS 20.12.2026, KryptowährungsVO § 2 (NOR40248954), SteuerreportingVO §§ 1, 2 und 5 (NOR40264557, NOR40264558, NOR40264561), Krypto-MPfG §§ 4, 6, 16 bis 20, 39 und 46 (NOR40282539, NOR40273805, NOR40273815, NOR40273816, NOR40282544, NOR40273818, NOR40273819, NOR40273838, NOR40282547), Krypto-MPfG-VO §§ 1 und 2 (NOR40274859, NOR40274860) und BAO § 108 (NOR12043881).
+
+BGBl. I Nr. 129/2026 Art 15 (gelesen am 1. Jänner 2027): § 4 Abs 1 nur die Zitierweise der MiCA-Verordnung, § 18 Abs 1
+Satz 1 „dem Finanzamt für Großbetriebe“ statt des zuständigen Finanzamts, Abs 4 nur die Gliederung, § 46 Abs 2 das Inkrafttreten
+am Tag nach der Kundmachung. § 14 Abs 1 (teilnehmender Staat) ist neu gefasst; ob ein Staat teilnimmt, ist hier Eingabe. Gerechnet
+ändert sich nichts.
 
 § 2 Abs 3 (Auszug): „Bei Veräußerung von auf derselben Kryptowährungsadresse bzw. Kryptowährungswallet befindlichen Kryptowährungen gelten im Zweifel Kryptowährungen nach Abs. 2 als zuerst veräußert.“
 

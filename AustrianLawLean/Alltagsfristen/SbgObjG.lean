@@ -6,7 +6,7 @@ import AustrianLawLean.SbgObjG.Auswahlrecht
 
 ## Geltungsbeginn
 
-Die gebundene Funktion antwortet für Verständigungen vom 1. Jänner bis 30. Juni 2027.
+Die gebundene Funktion antwortet für Verständigungen ab dem 1. Jänner 2027.
 
 Keine Rechtsauskunft. Siehe README.
 -/

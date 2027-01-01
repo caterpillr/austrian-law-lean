@@ -138,7 +138,7 @@ def vertraege : List Vertrag := [
   ⟨.australien, .einkommen, 10004578, "BGBl. Nr. 480/1988", false, false, false, false⟩,
   ⟨.bahrain, .einkommen, 20007164, "BGBl. III Nr. 14/2011", false, false, false, false⟩,
   ⟨.barbados, .einkommen, 20005296, "BGBl. III Nr. 40/2007", false, false, false, false⟩,
-  ⟨.belarus, .einkommen, 20001984, "BGBl. III Nr. 69/2002", false, false, false, true⟩,
+  ⟨.belarus, .einkommen, 20001984, "BGBl. III Nr. 69/2002", false, false, false, false⟩,
   ⟨.belarus, .zoll, 20009322, "BGBl. III Nr. 148/2015", false, false, false, false⟩,
   ⟨.belgien, .einkommen, 10004142, "BGBl. Nr. 415/1973", false, false, false, false⟩,
   ⟨.belize, .einkommen, 20003135, "BGBl. III Nr. 132/2003", false, false, false, false⟩,
