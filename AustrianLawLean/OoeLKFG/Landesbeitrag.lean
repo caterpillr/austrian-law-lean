@@ -1,0 +1,164 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Landtagsklubs.Bausteine
+
+/-!
+# Oö. Landtagsklub-Finanzierungsgesetz: Antrag, Gesamtbetrag, Klubanteil, Frauenzuschlag, Zahlung, Veröffentlichung
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: § 1 (`LOO40018133`), § 2 (`LOO40026628`), § 3 (`LOO40014560`), § 4 (`LOO12008256`), § 5 (`LOO12004470`);
+Gesetzesnummer 10000338; geltende Fassung am 1. Jänner 2027 (RIS-Abruf 31. Dezember 2026).
+§ 2 steht in der Fassung seit 1. Jänner 2026 (Abs 4 durch LGBl. Nr. 99/2025); die Fassungen davor sind nicht modelliert.
+
+## Geltungsbeginn
+
+§ 2 gilt in dieser Fassung ab 1. Jänner 2026. Der Grundbetrag 2018 (§ 2 Abs 1 Satz 1) ist der Ausgang; die
+Anpassung seither ist nach Indexzahlen zu rechnen, die das Gesetz nicht nennt. Das Modell nimmt sie als Eingabe.
+
+## Rechtsprechung
+
+Suche nach dem Gesetzestitel (Vwgh, Lvwg, Vfgh): keine Entscheidung. Nach einzelnen Paragraphen ist nicht gesucht.
+Keine Rechtssatzaussage ist in dieses Modul übernommen.
+
+## Befunde
+
+* Der Klubanteil ist der Gesamtbetrag mal Klubmitglieder, geteilt durch alle Klubmitglieder (§ 2 Abs 2). Geht der Bruch
+  nicht in Cent auf, regelt das Gesetz die Rundung nicht: das Modell gibt `none` aus.
+* Im Jahr 2026 findet keine Anpassung des Gesamtbetrags statt (§ 2 Abs 4 Satz 1). Der Betrag von 2025 bleibt, was immer
+  der Index zeigt; erst 2027 beginnt die Anpassung wieder vom Betrag 2026 aus (`gesamtbetragCent?`).
+* Der Zuschlag von 3 % gilt nur, wenn mehr als 40 % der Klubmitglieder Frauen sind; genau 40 % genügen nicht (§ 2 Abs 3).
+* Die Neuberechnung nach einer Landtagswahl gilt vom Monatsersten nach der Veränderung an (§ 3 Abs 2).
+
+## Annahmen
+
+* Beträge in Cent (`Nat`). Der Grundbetrag 2018 ist 1.210.900 Euro.
+* **Lesart** zur Anpassung (§ 2 Abs 1 Satz 2): Der Faktor ist Index neu durch Index vor einem Jahr; „der Index des zweiten
+  Jahres vor dem Finanzierungsjahr“ ist der neue Index, der Vorjahreswert der des Jahres davor. Beide sind Eingaben, das Modell
+  rechnet den Index nicht selbst.
+* Die Zahlungstermine „zum Jahresbeginn“ und „zum 1. Juli“ sind der 1. Jänner und der 1. Juli (§ 4 Abs 1).
+* Der Antrag (§ 1 Abs 3) und die Veröffentlichung (§ 5 Abs 1) werden nicht verschoben: das Gesetz nennt keinen Rahmen
+  für einen Tag auf Samstag, Sonntag oder Feiertag. Die Funktionen geben den Tag des Gesetzes aus; ob ein verschobener
+  Tag gilt, ist offen.
+
+## Nicht modelliert
+
+* **§ 1 Abs 1 und Abs 2** (Landesbeiträge nur zur Erfüllung parlamentarischer Aufgaben): Zweckbindung ohne eigene Rechtsfolge.
+* **§ 1 Abs 3** nur in der Frist; der Anspruchsverlust bei verspätetem Antrag ist im Satz genannt und als Folge
+  `antragsfrist` gerechnet, der Antrag selbst und seine Prüfung sind Eingaben.
+* **§ 2 Abs 1 Satz 2, Abs 3 Satz 1 (Unterschied zwischen den Fassungen 2020 und 2026)**: Vorfassungen nicht gerechnet.
+* **§ 3 Abs 1** (Mitteilung der Höhe, Überprüfung binnen zwei Wochen, Entscheidung der Landtagspräsidentin oder des
+  Landtagspräsidenten): die Frist von zwei Wochen ist computable, doch der Rahmen ihrer Verschiebung ist im Gesetz nicht
+  genannt (AVG oder Landesrecht offen); deshalb nicht gerechnet.
+* **§ 4 Abs 2** (aliquoter Teil des Restbetrags am Ende einer Gesetzgebungsperiode): der Bruch ist nicht eindeutig
+  (Monate oder Tage, Bezugsgröße des Restbetrags); nicht gerechnet.
+* **§ 4 Abs 1 Satz 2** (früherer Abruf von Beiträgen aus der zweiten Rate auf begründetes Ersuchen): Ermessen, keine Pflicht.
+* **§ 5 Abs 2** (Nachfrist, Wirtschaftsprüfer, Veröffentlichung des Ergebnisses): Ermessen und angemessene Frist, nicht gerechnet.
+* **§ 6** (Vollziehung durch die Landtagsdirektion): Zuständigkeit ohne Rechtsfolge in der Berechnung.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+-- Modultabelle: §§ 1, 2, 3, 4, 5 Oö LKFG | `antragsfrist`, `gesamtbetragAm`, `ohne_zuschlag`, `veroeffentlichungsfrist`
+
+namespace AustrianLawLean.OoeLKFG
+
+open AustrianLawLean.Grundlagen AustrianLawLean.Landtagsklubs
+
+/-- Der Antrag auf einen Landesbeitrag für das Jahr `jahr` ist bis 31. Dezember des Vorjahres zu stellen (§ 1 Abs 3,
+bei sonstigem Anspruchsverlust). -/
+def antragsfrist (jahr : Nat) : Datum := ⟨jahr - 1, 12, 31⟩
+
+/-- Beispiel: Für 2027 ist der Antrag bis 31. Dezember 2026 zu stellen. -/
+example : antragsfrist 2027 = ⟨2026, 12, 31⟩ := by decide
+
+/-- Der Grundbetrag 2018 in Cent: 1.210.900 Euro (§ 2 Abs 1 Satz 1). -/
+def basisbetragCent : Nat := 121090000
+
+/-- Der Gesamtbetrag eines Jahres in Cent (§ 2 Abs 1 Satz 2, Abs 4). Im Jahr 2026 bleibt der Vorjahresbetrag, sonst wird er
+mit dem Verhältnis `indexNeu / indexVorjahr` verändert. Die Indizes sind Eingaben (Tariflohnindex, Basis 2006 = 100): `indexNeu`
+der Index des zweiten Jahres vor dem Finanzierungsjahr, `indexVorjahr` der Index ein Jahr davor (Lesart). `none`, wenn der Bruch
+nicht aufgeht oder der Vorjahresindex 0 ist. -/
+def gesamtbetragCent? (jahr vorjahrCent indexNeu indexVorjahr : Nat) : Option Nat :=
+  if jahr = 2026 then some vorjahrCent
+  else if indexVorjahr ≠ 0 ∧ (vorjahrCent * indexNeu) % indexVorjahr = 0 then
+    some (vorjahrCent * indexNeu / indexVorjahr)
+  else none
+
+/-- Der Gesamtbetrag am Stichtag: die Fassung des § 2 gilt seit 1. Jänner 2026 (RIS); für Finanzierungsjahre davor ist die
+Vorfassung nicht gerechnet: `none`. -/
+def gesamtbetragAm (stichtag : Datum) (jahr vorjahrCent indexNeu indexVorjahr : Nat) : Option Nat :=
+  if stichtag.jahr < 2026 then none else gesamtbetragCent? jahr vorjahrCent indexNeu indexVorjahr
+
+/-- Beispiel: Am 31. Dezember 2025 gilt die neue Fassung des § 2 noch nicht. -/
+example : gesamtbetragAm ⟨2025, 12, 31⟩ 2026 121090000 110 100 = none := by decide
+
+/-- Beispiel: Am 1. Jänner 2026 gilt sie; das Jahr 2026 behält den Vorjahresbetrag. -/
+example : gesamtbetragAm ⟨2026, 1, 1⟩ 2026 121090000 110 100 = some 121090000 := by decide
+
+/-- Im Jahr 2026 gilt der Vorjahresbetrag, welche Indizes auch vorliegen (§ 2 Abs 4 Satz 1). -/
+theorem anpassung_2026_entfaellt (v a b : Nat) : gesamtbetragCent? 2026 v a b = some v := by
+  unfold gesamtbetragCent?
+  simp
+
+/-- Beispiel: 2027 mit Index 110 (neu) gegen 100 (Vorjahr) ergibt 1.331.990,00 Euro aus 1.210.900 Euro. -/
+example : gesamtbetragCent? 2027 121090000 110 100 = some 133199000 := by decide
+
+/-- Beispiel: Ein Index, der nicht aufgeht, gibt `none` (Rundung nicht geregelt). -/
+example : gesamtbetragCent? 2027 121090001 101 100 = none := by decide
+
+/-- Mehr als 40 % der Klubmitglieder sind Frauen (§ 2 Abs 3): `2 * mitglieder < 5 * frauen`, also Frauen über 2/5. -/
+def frauenanteilUeber40 (frauen mitglieder : Nat) : Bool := 2 * mitglieder < 5 * frauen
+
+/-- Beispiel: Genau zwei von fünf Frauen sind 40 % und reichen nicht. -/
+example : frauenanteilUeber40 2 5 = false := by decide
+
+/-- Beispiel: Drei von sieben Mitgliedern sind über 40 % (42,9 %). -/
+example : frauenanteilUeber40 3 7 = true := by decide
+
+/-- Der Zuschlag von 3 % auf einen Betrag in Cent (§ 2 Abs 3). Geht er nicht in Cent auf, `none`. -/
+def zuschlagCent? (betrag : Nat) : Option Nat :=
+  if (betrag * 3) % 100 = 0 then some (betrag + betrag * 3 / 100) else none
+
+/-- Beispiel: 100,00 Euro (10.000 Cent) mit Zuschlag: 103,00 Euro (10.300 Cent). -/
+example : zuschlagCent? 10000 = some 10300 := by decide
+
+/-- Der Landesbeitrag eines Klubs in Cent (§ 2 Abs 2 und 3): der Klubanteil, und wenn mehr als 40 % der Klubmitglieder
+Frauen sind, mit dem Zuschlag. `none`, wenn eine Rundung nötig wäre. -/
+def landesbeitragCent? (gesamt mitglieder summe frauen : Nat) : Option Nat :=
+  match anteilCent? gesamt mitglieder summe with
+  | none => none
+  | some a => if frauenanteilUeber40 frauen mitglieder then zuschlagCent? a else some a
+
+/-- Ohne den Frauenanteil über 40 % ist der Landesbeitrag der Klubanteil, sonst nichts dazu. -/
+theorem ohne_zuschlag (g m s f : Nat) (h : frauenanteilUeber40 f m = false) :
+    landesbeitragCent? g m s f = anteilCent? g m s := by
+  unfold landesbeitragCent?
+  cases anteilCent? g m s with
+  | none => rfl
+  | some a => simp [h]
+
+/-- Beispiel: Ein Klub mit 5 von 20 Mitgliedern, davon 1 Frau (20 %), bekommt den Klubanteil ohne Zuschlag. -/
+example : landesbeitragCent? 12000000 5 20 1 = some 3000000 := by decide
+
+/-- Beispiel: Ein Klub mit 5 von 20 Mitgliedern, davon 3 Frauen (60 %), bekommt den Klubanteil mit 3 % Zuschlag. -/
+example : landesbeitragCent? 12000000 5 20 3 = some 3090000 := by decide
+
+/-- Die Halbjahresrate in Cent (§ 4 Abs 1): zwei gleiche Raten; geht der Betrag nicht in zwei gleiche Cent-Teile auf, `none`. -/
+def halbjahresrateCent? (jahresbetragCent : Nat) : Option Nat :=
+  if jahresbetragCent % 2 = 0 then some (jahresbetragCent / 2) else none
+
+/-- Zahlungstermine nach § 4 Abs 1: die erste Halbjahresrate am Jahresbeginn, die zweite am 1. Juli. -/
+def zahlungstermine (j : Nat) : List Datum := [⟨j, 1, 1⟩, ⟨j, 7, 1⟩]
+
+/-- Beispiel: Für 2027 sind es der 1. Jänner und der 1. Juli 2027. -/
+example : zahlungstermine 2027 = [⟨2027, 1, 1⟩, ⟨2027, 7, 1⟩] := by decide
+
+/-- Die Veröffentlichung des Prüfberichts ist bis 31. März des Folgejahres fällig (§ 5 Abs 1 Satz 2). -/
+def veroeffentlichungsfrist (jahr : Nat) : Datum := ⟨jahr + 1, 3, 31⟩
+
+/-- Beispiel: Der Bericht für 2026 ist bis 31. März 2027 zu veröffentlichen. -/
+example : veroeffentlichungsfrist 2026 = ⟨2027, 3, 31⟩ := by decide
+
+/-- Die Neuberechnung nach einer Landtagswahl gilt vom Monatsersten nach der Veränderung (§ 3 Abs 2). -/
+example : monatserstesNach ⟨2027, 12, 1⟩ = ⟨2028, 1, 1⟩ := by decide
+
+end AustrianLawLean.OoeLKFG
