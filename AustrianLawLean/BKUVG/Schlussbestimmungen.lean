@@ -96,7 +96,8 @@ Nicht abgefragt: Übergangs- und Schlussbestimmungen.
 * @nicht-modelliert p218: Inkrafttreten, Außerkrafttreten und Anwendbarkeit der damaligen Novelle; keine Dauerregel (2007 bis 2010; § 219 Anpassung 2009, § 222 auch Mitglieder des Europäischen Parlaments)
 * @nicht-modelliert p219: Inkrafttreten, Außerkrafttreten und Anwendbarkeit der damaligen Novelle; keine Dauerregel (2007 bis 2010; § 219 Anpassung 2009, § 222 auch Mitglieder des Europäischen Parlaments)
 * @nicht-modelliert p220: Inkrafttreten, Außerkrafttreten und Anwendbarkeit der damaligen Novelle; keine Dauerregel (2007 bis 2010; § 219 Anpassung 2009, § 222 auch Mitglieder des Europäischen Parlaments)
-* @nicht-modelliert p222@NOR40106827: Inkrafttreten, Außerkrafttreten und Anwendbarkeit der damaligen Novelle; keine Dauerregel (2007 bis 2010; § 219 Anpassung 2009, § 222 auch Mitglieder des Europäischen Parlaments)
+* @nicht-modelliert p222@NOR40106827/abs1: Inkrafttreten von § 24 in der Fassung 2009
+* @nicht-modelliert p222@NOR40106827/abs2: Für Mitglieder des Europäischen Parlaments nach § 23 des Bundesbezügegesetzes gilt § 24 in der bis 13. Juli 2009 geltenden Fassung weiter; diese alte Fassung rechnet das Modell nicht, für diese Personen ist die Rechnung zu § 24 daher nicht maßgebend
 * @nicht-modelliert p222@NOR40114680: Inkrafttreten, Außerkrafttreten und Anwendbarkeit der damaligen Novelle; keine Dauerregel (2007 bis 2010; § 219 Anpassung 2009, § 222 auch Mitglieder des Europäischen Parlaments)
 * @nicht-modelliert p223: Inkrafttreten, Außerkrafttreten und Anwendbarkeit der damaligen Novelle; keine Dauerregel (2007 bis 2010; § 219 Anpassung 2009, § 222 auch Mitglieder des Europäischen Parlaments)
 * @nicht-modelliert p225: Inkrafttreten, Außerkrafttreten und Anwendbarkeit der damaligen Novelle; keine Dauerregel (2007 bis 2010; § 219 Anpassung 2009, § 222 auch Mitglieder des Europäischen Parlaments)
@@ -172,10 +173,10 @@ Nicht abgefragt: Übergangs- und Schlussbestimmungen.
 * @nicht-modelliert p290: Inkrafttreten, Außerkrafttreten und Anwendbarkeit der damaligen Novelle; keine Dauerregel (44. Novelle)
 * @nicht-modelliert p292/abs1: Inkrafttreten 2025, Rezeptgebühr 2026 ohne Vervielfachung (bei den Krankenversicherungswerten), beratender Vertreter bis 2029 und Ergänzungszulagebezieher 2025; verbraucht oder dort gerechnet
 * @nicht-modelliert p292/abs3: Inkrafttreten 2025, Rezeptgebühr 2026 ohne Vervielfachung (bei den Krankenversicherungswerten), beratender Vertreter bis 2029 und Ergänzungszulagebezieher 2025; verbraucht oder dort gerechnet
-* @nicht-modelliert p292/abs5: Inkrafttreten 2025, Rezeptgebühr 2026 ohne Vervielfachung (bei den Krankenversicherungswerten), beratender Vertreter bis 2029 und Ergänzungszulagebezieher 2025; verbraucht oder dort gerechnet
+* @nicht-modelliert p292/abs5: Ein zusätzlicher Versicherungsvertreter mit beratender Stimme im Verwaltungsrat bis 31. Dezember 2029; er stimmt nicht mit, auf Ansprüche wirkt das nicht
 * @nicht-modelliert p292/abs8: Inkrafttreten 2025, Rezeptgebühr 2026 ohne Vervielfachung (bei den Krankenversicherungswerten), beratender Vertreter bis 2029 und Ergänzungszulagebezieher 2025; verbraucht oder dort gerechnet
 * @nicht-modelliert p293: Inkrafttreten und Ruhen der Anpassung 2026 bis 2028 (§ 293 Abs 2 und § 298 rechnet die Anpassung bei der Sonderregel zu § 85b)
-* @nicht-modelliert p294: Inkrafttreten und Ruhen der Anpassung 2026 bis 2028 (§ 293 Abs 2 und § 298 rechnet die Anpassung bei der Sonderregel zu § 85b)
+* @nicht-modelliert p294: Inkrafttreten des neuen Titels und des § 136 mit 1. September 2025
 * @nicht-modelliert p298: Inkrafttreten und Ruhen der Anpassung 2026 bis 2028 (§ 293 Abs 2 und § 298 rechnet die Anpassung bei der Sonderregel zu § 85b)
 * @nicht-modelliert p296: Inkrafttreten, Außerkrafttreten und Anwendbarkeit der damaligen Novelle; keine Dauerregel (2025 und 2026; § 297 Abs 2 hebt § 1 Abs 1 Z 16 auf, siehe Pflichtversicherung)
 * @nicht-modelliert p297/abs1: Inkrafttreten, Außerkrafttreten und Anwendbarkeit der damaligen Novelle; keine Dauerregel (2025 und 2026; § 297 Abs 2 hebt § 1 Abs 1 Z 16 auf, siehe Pflichtversicherung)
@@ -361,32 +362,34 @@ inductive Impfende where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 263 Abs 1: Berechtigung, mit dem vom Bund gestellten und finanzierten Impfstoff auf Rechnung der Versicherungsanstalt zu impfen; für andere Stellen und andere Tage sagt er nichts.
+/-- § 263 Abs 1: Berechtigung, mit dem vom Bund gestellten und finanzierten Impfstoff auf Rechnung der Versicherungsanstalt zu impfen; für andere Stellen, anderen Impfstoff und andere Tage sagt er nichts (`offen`).
     @key 10008215/p263/abs1 -/
 def impfBerechtigt263 (wer : Impfende) (bundesImpfstoff : Bool) (tag : Datum) : Wertung :=
-  und (impfregelGilt tag) (ofBool (bundesImpfstoff && (wer == .arztNiedergelassen || wer == .gruppenpraxis || wer == .primaerversorgungseinheit || wer == .selbstaendigesAmbulatorium)))
+  if impfregelGilt tag = ja && bundesImpfstoff && (wer == .arztNiedergelassen || wer == .gruppenpraxis || wer == .primaerversorgungseinheit || wer == .selbstaendigesAmbulatorium) then ja else offen
 
 /-- § 263 Abs 2 und 3: Honorar der Versicherungsanstalt je Impfung samt Aufklärung und Dokumentation (Cent; der Bund ersetzt es aus COVID-19-Mitteln): 15 Euro für die in Abs 1 genannten und für
-    öffentliche Impfstellen (Abs 3). Zuzahlungen der Patienten sind unzulässig. Außerhalb der Geltung oder für andere Stellen `none`.
+    öffentliche Impfstellen (Abs 3). Nur für Impfungen mit dem vom Bund gestellten Impfstoff (Abs 1; für die Impfstellen des Abs 3 als Lesart). Sonst, außerhalb der Geltung oder für andere Stellen `none`.
     @key 10008215/p263/abs2/satz1
     @key 10008215/p263/abs2/satz3
     @key 10008215/p263/abs3 -/
-def impfHonorar263 (wer : Impfende) (tag : Datum) : Option Nat :=
-  if impfregelGilt tag = ja && wer != .sonstige then some 1500 else none
+def impfHonorar263 (wer : Impfende) (bundesImpfstoff : Bool) (tag : Datum) : Option Nat :=
+  if impfregelGilt tag = ja && bundesImpfstoff && wer != .sonstige then some 1500 else none
 
 /-- § 263 Abs 2 Satz 2: Zuzahlung der Patienten zulässig? Für die erfassten Impfungen nein, sonst sagt der Satz nichts.
     @key 10008215/p263/abs2/satz2 -/
-def zuzahlungZulaessig263 (wer : Impfende) (tag : Datum) : Wertung :=
-  if impfregelGilt tag = ja && wer != .sonstige then nein else offen
+def zuzahlungZulaessig263 (wer : Impfende) (bundesImpfstoff : Bool) (tag : Datum) : Wertung :=
+  if impfregelGilt tag = ja && bundesImpfstoff && wer != .sonstige then nein else offen
 
 theorem bkuvg_impfung_263 :
     impfregelGilt ⟨2025, 3, 31⟩ = offen ∧ impfregelGilt ⟨2025, 4, 1⟩ = ja ∧ impfregelGilt ⟨2027, 3, 30⟩ = ja ∧ impfregelGilt ⟨2027, 3, 31⟩ = offen ∧
     impfregelGilt ⟨2027, 4, 1⟩ = nein ∧ impfBerechtigt263 .gruppenpraxis true ⟨2027, 1, 5⟩ = ja ∧ impfBerechtigt263 .arztNiedergelassen true ⟨2027, 1, 5⟩ = ja ∧
     impfBerechtigt263 .primaerversorgungseinheit true ⟨2027, 1, 5⟩ = ja ∧ impfBerechtigt263 .selbstaendigesAmbulatorium true ⟨2027, 1, 5⟩ = ja ∧
-    impfBerechtigt263 .gruppenpraxis false ⟨2027, 1, 5⟩ = nein ∧ impfBerechtigt263 .sonstige true ⟨2027, 1, 5⟩ = nein ∧
-    impfBerechtigt263 .oeffentlicheImpfstelle true ⟨2027, 1, 5⟩ = nein ∧ impfHonorar263 .oeffentlicheImpfstelle ⟨2027, 1, 5⟩ = some 1500 ∧
-    impfHonorar263 .sonstige ⟨2027, 1, 5⟩ = none ∧ impfHonorar263 .arztNiedergelassen ⟨2027, 3, 31⟩ = none ∧
-    zuzahlungZulaessig263 .gruppenpraxis ⟨2027, 1, 5⟩ = nein ∧ zuzahlungZulaessig263 .sonstige ⟨2027, 1, 5⟩ = offen := by decide +kernel
+    impfBerechtigt263 .gruppenpraxis false ⟨2027, 1, 5⟩ = offen ∧ impfBerechtigt263 .sonstige true ⟨2027, 1, 5⟩ = offen ∧
+    impfBerechtigt263 .oeffentlicheImpfstelle true ⟨2027, 1, 5⟩ = offen ∧
+    impfBerechtigt263 .gruppenpraxis true ⟨2027, 4, 1⟩ = offen ∧ impfHonorar263 .oeffentlicheImpfstelle true ⟨2027, 1, 5⟩ = some 1500 ∧
+    impfHonorar263 .sonstige true ⟨2027, 1, 5⟩ = none ∧ impfHonorar263 .arztNiedergelassen true ⟨2027, 3, 31⟩ = none ∧
+    impfHonorar263 .arztNiedergelassen false ⟨2027, 1, 5⟩ = none ∧ zuzahlungZulaessig263 .gruppenpraxis false ⟨2027, 1, 5⟩ = offen ∧
+    zuzahlungZulaessig263 .gruppenpraxis true ⟨2027, 1, 5⟩ = nein ∧ zuzahlungZulaessig263 .sonstige true ⟨2027, 1, 5⟩ = offen := by decide +kernel
 
 /-! ## Sonderwochengeld, rückwirkend (§ 288) -/
 

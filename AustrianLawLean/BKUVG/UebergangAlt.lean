@@ -190,7 +190,8 @@ theorem bkuvg_vereinbarung_169 :
 
 /-- § 172 Abs 2 Satz 1: Wirkt der Unfallversicherungsteil des B-KUVG für die Person? Für Dienstnehmer eines Landes, eines Gemeindeverbandes oder einer Gemeinde (und der von ihnen verwalteten
     Fonds, Stiftungen, Anstalten und Betriebe) nach § 1 Abs 1 Z 1 und 2 sowie für Mitglieder der Landtage und Landesregierungen (`landesKreis`) nur, wenn am 30. Juni 1969 keine landesgesetzliche
-    Unfallfürsorge bestand, die rückwirkend ab 1. Juli 1967 Anspruch gewährleistet. Für andere beschränkt Abs 2 nichts; ob sie sonst unfallversichert sind, ist eine andere Frage. Besteht keine
+    Unfallfürsorge bestand, die rückwirkend ab 1. Juli 1967 Anspruch gewährleistet. Für andere beschränkt Abs 2 nichts; ob sie sonst unfallversichert sind, ist eine andere Frage
+    (Ausnahmen: § 3, darunter Z 2 bei mindestens gleichwertigen Leistungen, etwa nach einer landesgesetzlichen Unfallfürsorge). Besteht keine
     solche Regelung, gilt die Unfallversicherung rückwirkend ab 1. Juli 1967 (Satz 2).
     @key 10008215/p172/abs2/satz1 -/
 def uvTeilWirksam172 (landesKreis landesUnfallfuersorgeAm30Juni1969 : Bool) : Bool := !(landesKreis && landesUnfallfuersorgeAm30Juni1969)

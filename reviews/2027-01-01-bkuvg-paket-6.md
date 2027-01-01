@@ -1,6 +1,6 @@
 # B-KUVG Paket 6: alte Rechte, Übergangsschutz und Schlussbestimmungen (§§ 160 bis 298, Übergangsartikel)
 
-Stand 1. Jänner 2027, Gesetzesnummer 10008215. Commit `a048ef9f3` (Zweig `bkuvg-6`, nicht gepusht). Keine Rechtsauskunft.
+Stand 1. Jänner 2027, Gesetzesnummer 10008215. Commit `a048ef9f3` (Zweig `bkuvg-6`). Keine Rechtsauskunft.
 
 ## Umfang und Abschnittsgrenzen
 
@@ -58,8 +58,7 @@ der Zusammenführung zur BVAEB, Vollziehungsklauseln.
 
 ## Doppelte Paragrafennummern (`verify/test_ris.py`)
 
-§ 222 ist im RIS zweimal bezeichnet (`NOR40106827` und `NOR40114680`). `test_stand_json_konsistent` schlägt deshalb fehl, bis
-`UEBERGANGSPARAGRAPHEN` den Eintrag `(None, "10008215", "§", "222")` mit beiden Nummern enthält. `verify/` wurde laut Auftrag nicht geändert.
+§ 222 ist im RIS zweimal bezeichnet (`NOR40106827` und `NOR40114680`), beide gelten. `UEBERGANGSPARAGRAPHEN` in `verify/test_ris.py` nennt beide Nummern.
 
 ## Wortvergleich mit ASVG und GSVG
 
@@ -88,7 +87,7 @@ des § 288 ist abgelaufen, der späte Antrag bei Berufskrankheiten hat keine Fri
 
 Bau der neuen und berührten Module mit `--wfail`; `tools/zitate.py`, `tools/hinweise.py` (auch `--nur-fehler`), `verify/check_sources.sh`,
 `verify/zitate_gate.py`, `test_gesetze.py`, `test_rechtsprechung.py`, `hash_gate.py`, `kernlogik.py`, `test_uebersicht_*.py`: ohne Fehler.
-`test_ris.py`: ein Fehler (§ 222, oben).
+`test_ris.py`: ohne Fehler (§ 222 eingetragen, oben).
 
 ## Nicht geprüft
 
@@ -96,3 +95,14 @@ Bau der neuen und berührten Module mit `--wfail`; `tools/zitate.py`, `tools/hin
   die Befunde-Datei enthält keine Links. `site/build.py --check-only` lief ohne API-Index.
 * Verordnungen, Kundmachungen und die Satzung 2027 der BVAEB wurden für diese Bestimmungen nicht gesucht.
 * Materialien und Rechtsprechung nicht gelesen.
+
+## Endkontrolle
+
+Alle neuen Funktionen, Fragen und Befunde gegen die §§ 160 bis 298 und die Übergangsartikel gelesen, dazu §§ 1 bis 3. Berichtigt:
+
+* `Schlussbestimmungen.impfBerechtigt263`: Für andere Stellen, anderen Impfstoff und andere Tage schweigt § 263 Abs 1; das Ergebnis ist dort jetzt `offen` statt `nein`.
+* `impfHonorar263` und `zuzahlungZulaessig263`: Die Bedingung „vom Bund gestellter Impfstoff“ ist jetzt eine Eingabe; die Frage dazu nannte sie schon, die Funktion nicht.
+* Frage zum Gemeindedienst: gilt für Beamte (§ 1 Abs 1 Z 1), nicht für alle Beschäftigten; die Ausnahme nach § 3 Z 2 ist genannt.
+* § 222 Abs 2 (Mitglieder des Europäischen Parlaments) ist eine weiter geltende Sonderregel und war als verbraucht bezeichnet; Begründungen zu § 292 Abs 5 und § 294 berichtigt.
+
+Mutation der drei geänderten Funktionen zu § 263: 37 gültige Mutanten, alle getötet. Nicht nachgelesen: Rechtsprechung, Materialien, die Satzung der BVAEB, Art. 3, 4, 10, 34 und 79 nur teilweise.
