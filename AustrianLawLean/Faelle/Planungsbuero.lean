@@ -133,7 +133,8 @@ theorem betreuung_waechst :
     Praeventivdienste.begehungsintervall { regelmaessig := 20 } = some 1 ∧
     Praeventivdienste.begehungRechtzeitig 1 2024 2026 = false ∧
     Praeventivdienste.begehungRechtzeitig 1 2025 2026 = true ∧
-    Praeventivdienste.erstbegehungDurch { regelmaessig := 20 } = .sicherheitsfachkraftUndArbeitsmediziner ∧
+    Praeventivdienste.begehungRichtigBesetzt { regelmaessig := 20 } true .ja ⟨true, true, false⟩ = .ja ∧
+    Praeventivdienste.begehungRichtigBesetzt { regelmaessig := 20 } true .ja ⟨false, true, false⟩ = .nein ∧
     Praeventivdienste.betreuung { regelmaessig := 52, lehrlingeUndBegBehinderte := 3 } = .begehungen ∧
     Praeventivdienste.betreuung { regelmaessig := 55, lehrlingeUndBegBehinderte := 2 }
       = .praeventionszeit := by
@@ -155,26 +156,28 @@ theorem praeventionszeit_55 :
     Praeventivdienste.anteileErfuellt 660 263 231 166 = false := by
   decide
 
-/-- Teil 5: Lena arbeitet nicht unwesentlich am Bildschirm. Sie hat Anspruch auf Augenuntersuchung vor
-    Aufnahme und regelmäßig, auf eine augenärztliche Untersuchung und eine Sehhilfe nur, wenn das
-    Ergebnis es verlangt. Eine Brille um 150 Euro trägt allein das Büro. -/
+/-- Teil 5: Lena arbeitet nicht unwesentlich am Bildschirm (angenommen: vier Stunden am Stück, sieben am
+    Tag). Sie hat Anspruch auf Augenuntersuchung vor Aufnahme und alle drei Jahre, auf eine augenärztliche
+    Untersuchung nur, wenn das Ergebnis es verlangt. Eine Bildschirmbrille bekommt sie, wenn eine normale
+    Brille nicht genügt. Zahlt die Sozialversicherung nichts dazu, trägt das Büro die 150 Euro allein. -/
 theorem lena_bildschirm :
-    Bildschirmarbeit.augenuntersuchungAnspruch true false .vorAufnahme = true ∧
-    Bildschirmarbeit.augenuntersuchungAnspruch true false .regelmaessig = true ∧
-    Bildschirmarbeit.augenarztAnspruch true false = false ∧
-    Bildschirmarbeit.sehhilfeAnspruch true true = true ∧
-    Bildschirmarbeit.pausenOrganisationPflicht true = true ∧
-    Bildschirmarbeit.kosten 15000 = (15000, 0) := by
-  decide
+    Bildschirmarbeit.nichtUnwesentlich 240 420 = true ∧
+    Bildschirmarbeit.augenuntersuchung true .vorAufnahme = .ja ∧
+    Bildschirmarbeit.augenuntersuchung true (.regelmaessig ⟨2023, 9, 1⟩ ⟨2026, 9, 1⟩) = .ja ∧
+    Bildschirmarbeit.augenarzt true .nein = .nein ∧
+    Bildschirmarbeit.bildschirmbrille true .ja .nein = .ja ∧
+    Bildschirmarbeit.unterbrechungPflicht .arbeitsplatz true .nein = .ja ∧
+    Bildschirmarbeit.brillenkosten 15000 15000 0 = ⟨15000, 0, 0⟩ := by
+  decide +kernel
 
 /-- Teil 5: Im Homeoffice muss das Büro den Tisch nicht stellen, aber was es zur Verfügung stellt (den
     Laptop), muss dem Stand der Technik und der Ergonomie entsprechen. Der Laptop ist ein tragbares
     Gerät; ob er „regelmäßig am Arbeitsplatz“ im Sinn des Abs 4 eingesetzt wird, ist hier angenommen
     (ja). -/
 theorem lena_homeoffice :
-    Bildschirmarbeit.tischPflicht .ausserhalbDerArbeitsstaette = false ∧
-    Bildschirmarbeit.ergonomiePflicht .ausserhalbDerArbeitsstaette = true ∧
-    Bildschirmarbeit.geltung .tragbarRegelmaessig = .voll := by
+    Bildschirmarbeit.pflicht true .tischUndSessel = false ∧
+    Bildschirmarbeit.pflicht true .geraete = true ∧
+    Bildschirmarbeit.ergonomiePflicht (.tragbar true) .nein = .ja := by
   decide
 
 /-- Teil 6: Max wird nach 40 Monaten gekündigt, der Betriebsrat stimmt zu, Max macht glaubhaft, dass der

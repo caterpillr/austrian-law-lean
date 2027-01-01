@@ -1,0 +1,60 @@
+{
+  "gesetzesnummer": "20005222",
+  "indizes": [
+    "60/02 Arbeitnehmerschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "FK-V",
+      "gesetzesnummer": "20005222",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40086266",
+      "hash": "sha256:03f4ec75769bae34d018f8cc8b462768077b1eb2c5b75acda1aa011fd28f7e01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Fachkenntnisse.lean"
+      ]
+    },
+    {
+      "kurz": "FK-V",
+      "gesetzesnummer": "20005222",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40086267",
+      "hash": "sha256:3e20004ca53a2eaf74fd81acc764353d864ddfcf3104c093560c354891d0e698",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Fachkenntnisse.lean"
+      ]
+    },
+    {
+      "kurz": "FK-V",
+      "gesetzesnummer": "20005222",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40086268",
+      "hash": "sha256:ccd3cc9246295a445a42bc4219304fa5c0f63c785d3ee81717df1c0a57e55615",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Fachkenntnisse.lean"
+      ]
+    },
+    {
+      "kurz": "FK-V",
+      "gesetzesnummer": "20005222",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40271525",
+      "hash": "sha256:737e3de0ec12cefb592d77ae3e9382f5a12a1fe7933b12ea125a5cce01ec3696",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Fachkenntnisse.lean"
+      ]
+    }
+  ]
+}

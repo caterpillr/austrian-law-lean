@@ -1401,6 +1401,20 @@
       "kurz": "BAO",
       "gesetzesnummer": "10003940",
       "art": "§",
+      "nummer": "99b",
+      "dokumentnummer": "NOR40282814",
+      "hash": "sha256:effa4a2c698b75fa8da6fedd67d938a75339f2ea620e98ef117f9edb384aec7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "gilt_ab": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BAO/Zustellung97.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
       "nummer": "100",
       "dokumentnummer": "NOR40274637",
       "hash": "sha256:bca6acffdca8ec1b2581005541068b64aed15387d04938e751ccca20dfe0342a",

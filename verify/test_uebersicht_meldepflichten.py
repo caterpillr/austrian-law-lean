@@ -14,14 +14,11 @@ MODUL = (ROOT / "AustrianLawLean/Meldepflichten/Uebersicht.lean").read_text(enco
 KOPF = "| Was ist passiert | Wem melden | Bis wann | Wer muss | Gesetz und Modell |"
 ABSCHNITTE = ["Umzug", "Kind", "Heirat, Scheidung, Name", "Arbeit und Krankheit", "Änderungen bei Leistungen", "Todesfall",
               "Fund, Schenkung, Verlust", "Haus und Wohnung", "Jagd", "Fischen", "Wald", "Stiftungen", "Weinbau", "Bienen"]
-ZEILEN_JE_ABSCHNITT = [11, 20, 8, 44, 14, 19, 27, 5, 10, 4, 0, 0, 0]
+ZEILEN_JE_ABSCHNITT = [11, 20, 8, 51, 14, 19, 27, 5, 10, 4]
 
 # (Abschnitt, Zeile in diesem Abschnitt ab 1) → (Satz des Moduls, was er enthalten muss, was in „Bis wann“ stehen muss).
 # Zeilen ohne Eintrag stützen sich nur auf den RIS-Verweis (siehe SOLL_NUR_RIS).
 AUS_MODUL = {
-    (3, 43): ("arbeit_heilvorkommen_indikationen", "⟨2027, 7, 12⟩ = some .ja", "binnen sechs Monaten"),
-    (3, 44): ("arbeit_heilvorkommen_indikationen_tir", "⟨2027, 9, 2⟩ = some .ja", "mindestens sechs Monate vorher"),
-    (3, 40): ("arbeit_bgld_buchmacher_anzeige", "(48 * 60) = some true", "48 Stunden vor"),
     (0, 1): ("umzug_anmelden", "(10 + 3) = .rechtzeitig", "innerhalb von drei Tagen"),
     (0, 2): ("umzug_abmelden", "(10 - 3) = true", "drei Tage davor bis drei Tage danach"),
     (0, 3): ("umzug_ummelden", "⟨2027, 4, 10⟩ = .ja", "binnen eines Monats"),
@@ -71,35 +68,45 @@ AUS_MODUL = {
     (3, 8): ("arbeit_unfall", "beinaheunfallNichtGemeldet = true", "unverzüglich"),
     (3, 9): ("arbeit_unfallversicherung", "= ⟨2027, 3, 15⟩", "binnen fünf Tagen"),
     (3, 10): ("arbeit_sicherheitsvertrauensperson", "⟨11, false⟩ = true", "die Namen mitteilen"),
-    (3, 11): ("arbeit_dienstreise_erkrankung", "⟨2026, 12, 2⟩ = .ja", "binnen einem Monat"),
-    (3, 12): ("arbeit_ooe_bescheinigung", "bescheinigungNoetig true 4 false = true", "zumutbaren Zeitraumes"),
-    (3, 13): ("arbeit_ooe_nebenbeschaeftigung", "[40001] false = some true", "vor der Aufnahme"),
-    (3, 14): ("arbeit_ziviltechniker_ruhen", "⟨2027, 3, 16⟩ = some .nein", "innerhalb von zwei Wochen"),
-    (3, 15): ("arbeit_ziviltechniker_ruhen", "⟨2027, 3, 15⟩ = some .ja", "innerhalb von zwei Wochen"),
-    (3, 16): ("arbeit_ziviltechniker_vertretung", "⟨2028, 3, 2⟩ = some true", "ein Jahr überschreitet"),
-    (3, 17): ("arbeit_ziviltechniker_sitz", "⟨2027, 3, 16⟩ = some .nein", "innerhalb von zwei Wochen"),
-    (3, 18): ("arbeit_ziviltechniker_wiederaufnahme", "⟨2027, 3, 1⟩ = some .ja", "vorher anzeigen"),
-    (3, 19): ("arbeit_wien_kindergarten_verdacht", ".betreuungsperson .verdachtKindeswohl = true", "unverzüglich"),
-    (3, 20): ("arbeit_wien_kindergarten_aenderung", ".traeger .leitungGeaendert = true", "unverzüglich anzeigen"),
-    (3, 21): ("arbeit_wien_kindergarten_ueberschreitung", ".voruebergehendZulaessig", "unverzüglich anzeigen"),
-    (3, 22): ("arbeit_selbstanmelden", "false true false false = true", "vor Arbeitsantritt"),
-    (3, 23): ("arbeit_freiwillig_aenderung", "⟨2027, 3, 8⟩ = .ja", "binnen einer Woche"),
-    (3, 24): ("arbeit_beitragsgrundlage_meldung", "= ⟨2027, 4, 15⟩", "15. des Folgemonats"),
-    (3, 25): ("arbeit_anmeldung", "⟨2027, 3, 3⟩ = .nein", "vor Arbeitsantritt"),
-    (3, 26): ("arbeit_abmeldung", "⟨2027, 3, 9⟩ = .nein", "binnen sieben Tagen"),
-    (3, 27): ("arbeit_aenderung_dienstgeber", "⟨2027, 3, 9⟩ = .nein", "binnen sieben Tagen"),
-    (3, 28): ("arbeit_abschrift", "abschriftWeitergabe true .ja = .ja", "unverzüglich"),
-    (3, 29): ("arbeit_auskunft", "⟨2027, 3, 16⟩ = .nein", "binnen 14 Tagen"),
-    (3, 30): ("arbeit_sbg_pflegekarenz_wegfall", "⟨2026, 3, 17⟩ = .nein", "binnen zwei Wochen"),
-    (3, 31): ("arbeit_sbg_hospiz_wegfall", "⟨2026, 5, 19⟩ = .nein", "binnen zwei Wochen"),
-    (3, 32): ("arbeit_gewebe_reaktion", "true false true .ja = some [.entnahmeeinrichtung]", "unverzüglich"),
-    (3, 33): ("arbeit_tbc_meldung", "⟨2027, 3, 4⟩ = .ja", "drei Tagen"),
-    (3, 34): ("arbeit_aids_meldung", "⟨2027, 3, 8⟩ = .ja", "einer Woche"),
-    (3, 35): ("arbeit_psychotherapie_ende", "⟨2027, 2, 13⟩ = some .nein", "binnen eines Monats"),
-    (3, 36): ("arbeit_psychotherapie_dienstleistung", "⟨2028, 2, 2⟩ false = some .nein", "vor der ersten Tätigkeit"),
-    (3, 37): ("arbeit_tanzschule_ruhen_stmk", "⟨2027, 3, 23⟩ = some .nein", "binnen drei Wochen"),
-    (3, 38): ("arbeit_karenz_pflege_ooe", "⟨2027, 3, 16⟩ = some .nein", "zwei Wochen"),
-    (3, 39): ("arbeit_umweltschaden", ".rahmenBisZu 3500", "unverzüglich"),
+    (3, 11): ("arbeit_gefaehrliche_stoffe", ".dreissigTageVorher", "30 Tage vorher"),
+    (3, 12): ("arbeit_asbest", ".nein .ja .ja = .ja", "vor Beginn jeder solchen Arbeit"),
+    (3, 13): ("arbeit_keime_zwischenfall", ".drei .ja = .ja", "Eine Frist nennt die Verordnung nicht"),
+    (3, 14): ("arbeit_stoffe_neu_melden", ".ja .ja = .ja", "neu melden"),
+    (3, 15): ("arbeit_nachweis_entzug", "true .ja = .ja", "Eine Frist nennt das Gesetz nicht"),
+    (3, 16): ("arbeit_baustelle", "= ⟨2027, 4, 5⟩", "spätestens eine Woche vor dem Beginn"),
+    (3, 17): ("arbeit_schwerer_unfall", ".schwererArbeitsunfall false = true", "sofort"),
+    (3, 18): ("arbeit_dienstreise_erkrankung", "⟨2026, 12, 2⟩ = .ja", "binnen einem Monat"),
+    (3, 19): ("arbeit_ooe_bescheinigung", "bescheinigungNoetig true 4 false = true", "zumutbaren Zeitraumes"),
+    (3, 20): ("arbeit_ooe_nebenbeschaeftigung", "[40001] false = some true", "vor der Aufnahme"),
+    (3, 21): ("arbeit_ziviltechniker_ruhen", "⟨2027, 3, 16⟩ = some .nein", "innerhalb von zwei Wochen"),
+    (3, 22): ("arbeit_ziviltechniker_ruhen", "⟨2027, 3, 15⟩ = some .ja", "innerhalb von zwei Wochen"),
+    (3, 23): ("arbeit_ziviltechniker_vertretung", "⟨2028, 3, 2⟩ = some true", "ein Jahr überschreitet"),
+    (3, 24): ("arbeit_ziviltechniker_sitz", "⟨2027, 3, 16⟩ = some .nein", "innerhalb von zwei Wochen"),
+    (3, 25): ("arbeit_ziviltechniker_wiederaufnahme", "⟨2027, 3, 1⟩ = some .ja", "vorher anzeigen"),
+    (3, 26): ("arbeit_wien_kindergarten_verdacht", ".betreuungsperson .verdachtKindeswohl = true", "unverzüglich"),
+    (3, 27): ("arbeit_wien_kindergarten_aenderung", ".traeger .leitungGeaendert = true", "unverzüglich anzeigen"),
+    (3, 28): ("arbeit_wien_kindergarten_ueberschreitung", ".voruebergehendZulaessig", "unverzüglich anzeigen"),
+    (3, 29): ("arbeit_selbstanmelden", "false true false false = true", "vor Arbeitsantritt"),
+    (3, 30): ("arbeit_freiwillig_aenderung", "⟨2027, 3, 8⟩ = .ja", "binnen einer Woche"),
+    (3, 31): ("arbeit_beitragsgrundlage_meldung", "= ⟨2027, 4, 15⟩", "15. des Folgemonats"),
+    (3, 32): ("arbeit_anmeldung", "⟨2027, 3, 3⟩ = .nein", "vor Arbeitsantritt"),
+    (3, 33): ("arbeit_abmeldung", "⟨2027, 3, 9⟩ = .nein", "binnen sieben Tagen"),
+    (3, 34): ("arbeit_aenderung_dienstgeber", "⟨2027, 3, 9⟩ = .nein", "binnen sieben Tagen"),
+    (3, 35): ("arbeit_abschrift", "abschriftWeitergabe true .ja = .ja", "unverzüglich"),
+    (3, 36): ("arbeit_auskunft", "⟨2027, 3, 16⟩ = .nein", "binnen 14 Tagen"),
+    (3, 37): ("arbeit_sbg_pflegekarenz_wegfall", "⟨2026, 3, 17⟩ = .nein", "binnen zwei Wochen"),
+    (3, 38): ("arbeit_sbg_hospiz_wegfall", "⟨2026, 5, 19⟩ = .nein", "binnen zwei Wochen"),
+    (3, 39): ("arbeit_gewebe_reaktion", "true false true .ja = some [.entnahmeeinrichtung]", "unverzüglich"),
+    (3, 40): ("arbeit_tbc_meldung", "⟨2027, 3, 4⟩ = .ja", "drei Tagen"),
+    (3, 41): ("arbeit_aids_meldung", "⟨2027, 3, 8⟩ = .ja", "einer Woche"),
+    (3, 42): ("arbeit_psychotherapie_ende", "⟨2027, 2, 13⟩ = some .nein", "binnen eines Monats"),
+    (3, 43): ("arbeit_psychotherapie_dienstleistung", "⟨2028, 2, 2⟩ false = some .nein", "vor der ersten Tätigkeit"),
+    (3, 44): ("arbeit_tanzschule_ruhen_stmk", "⟨2027, 3, 23⟩ = some .nein", "binnen drei Wochen"),
+    (3, 45): ("arbeit_karenz_pflege_ooe", "⟨2027, 3, 16⟩ = some .nein", "zwei Wochen"),
+    (3, 46): ("arbeit_umweltschaden", ".rahmenBisZu 3500", "unverzüglich"),
+    (3, 47): ("arbeit_bgld_buchmacher_anzeige", "(48 * 60) = some true", "48 Stunden vor"),
+    (3, 50): ("arbeit_heilvorkommen_indikationen", "⟨2027, 7, 12⟩ = some .ja", "binnen sechs Monaten"),
+    (3, 51): ("arbeit_heilvorkommen_indikationen_tir", "⟨2027, 9, 2⟩ = some .ja", "mindestens sechs Monate vorher"),
     (4, 1): ("familienbeihilfe_meldefrist", "tagNr 2026 12 4", "binnen eines Monats"),
     (4, 2): ("leistungen_kbg", "+ 14) .ja = .ja", "zwei Wochen nach dem Ereignis"),
     (4, 3): ("leistungen_pflegegeld", "tagNr 2026 12 30", "binnen vier Wochen"),
@@ -179,7 +186,7 @@ AUS_MODUL = {
     (9, 4): ("fischen_jahreslizenz_tir", "⟨2027, 1, 16⟩ = some .nein", "bis 15. Jänner"),
 }
 # Zeilen ohne Satz im Übersichtsmodul: nur der RIS-Verweis, ohne Modell.
-SOLL_NUR_RIS = {(3, 41), (3, 42), (5, 2), (5, 19)}
+SOLL_NUR_RIS = {(3, 48), (3, 49), (5, 2), (5, 19)}
 
 # Die Aussagen aller Sätze wörtlich (Leerraum zusammengezogen): Wer eine Konjunktion streicht oder ändert, fällt hier auf.
 SOLL_SAETZE = {
@@ -252,7 +259,14 @@ SOLL_SAETZE = {
     "familienbeihilfe_meldefrist": "FLAG.Rueckforderung.meldefristEnde kalender2026 ⟨2026, 11, 4⟩ = some (tagNr 2026 12 4)",
     "heirat_pension": "ASVG.Meldungen.meldeFrist .pension .bezug = .wochen 2",
     "arbeit_unfallversicherung": "ASchG.Arbeitnehmerpflichten.unfallVersicherungMelden true 0 = .ja ∧ ASchG.Arbeitnehmerpflichten.unfallVersicherungMelden false 4 = .ja ∧ ASchG.Arbeitnehmerpflichten.unfallVersicherungMelden false 2 = .nein ∧ ASchG.Arbeitnehmerpflichten.unfallmeldungSicherBis ⟨2027, 3, 10⟩ = ⟨2027, 3, 15⟩",
-    "arbeit_sicherheitsvertrauensperson": "ASchG.Sicherheitsvertrauenspersonen.pflicht ⟨11, false⟩ = true ∧ ASchG.Sicherheitsvertrauenspersonen.pflicht ⟨10, false⟩ = false",
+    "arbeit_sicherheitsvertrauensperson": "ASchG.Sicherheitsvertrauenspersonen.pflicht ⟨11, false⟩ = true ∧ ASchG.Sicherheitsvertrauenspersonen.pflicht ⟨10, false⟩ = false ∧ ASchG.Arbeitsschutzausschuss.vertrauenspersonMeldenBis ⟨2027, 3, 1⟩ = ⟨2029, 2, 28⟩",
+    "arbeit_gefaehrliche_stoffe": "ASchG.ArbeitsstoffeErsetzen.meldung .krebserzeugend true true = .vorBeginn ∧ ASchG.ArbeitsstoffeErsetzen.meldung (.biologisch .zwei) true true = .dreissigTageVorher ∧ ASchG.ArbeitsstoffeErsetzen.meldenBis ⟨2027, 3, 1⟩ = ⟨2027, 1, 30⟩",
+    "arbeit_asbest": "ASchG.ArbeitsstoffeErsetzen.asbestMelden .nein .ja .ja = .ja ∧ ASchG.ArbeitsstoffeErsetzen.asbestMelden .ja .ja .ja = .nein",
+    "arbeit_keime_zwischenfall": "ASchG.ArbeitsstoffeErsetzen.zwischenfallMelden .drei .ja = .ja ∧ ASchG.ArbeitsstoffeErsetzen.zwischenfallMelden .vier .ja = .ja ∧ ASchG.ArbeitsstoffeErsetzen.zwischenfallMelden .zwei .ja = .nein",
+    "arbeit_nachweis_entzug": "ASchG.Fachkenntnisse.melden true .ja = .ja ∧ ASchG.Fachkenntnisse.melden true .nein = .nein ∧ ASchG.Fachkenntnisse.melden false .ja = .nein",
+    "arbeit_baustelle": "ASchG.Meldungen.zuMelden ⟨6, .anderes, false, .keine, .nein⟩ = .ja ∧ ASchG.Meldungen.zuMelden ⟨5, .anderes, false, .keine, .nein⟩ = .nein ∧ ASchG.Meldungen.zuMelden ⟨1, .anderes, false, .keine, .ja⟩ = .ja ∧ ASchG.Meldungen.zuMelden ⟨20, .maler, true, .keine, .nein⟩ = .nein ∧ ASchG.Meldungen.meldenBis ⟨2027, 4, 12⟩ false = ⟨2027, 4, 5⟩",
+    "arbeit_schwerer_unfall": "ASchG.Meldungen.unverzueglichMelden .schwererArbeitsunfall false = true ∧ ASchG.Meldungen.unverzueglichMelden .toedlicherArbeitsunfall false = true ∧ ASchG.Meldungen.unverzueglichMelden .schwererArbeitsunfall true = false",
+    "arbeit_stoffe_neu_melden": "ASchG.ArbeitsstoffeErsetzen.neuMelden .ja .ja = .ja ∧ ASchG.ArbeitsstoffeErsetzen.neuMelden .ja .nein = .nein ∧ ASchG.ArbeitsstoffeErsetzen.asbestNeuMelden .ja .ja = .ja",
     "arbeit_unfall": "ASchG.Arbeitnehmerpflichten.verstoss .nichtGemeldet = true ∧ ASchG.Arbeitnehmerpflichten.verstoss .beinaheunfallNichtGemeldet = true",
     "arbeit_krankmeldung": "EFZG.Meldung.meldeFrist = .unverzueglich ∧ EFZG.Krankenstand.entgeltTageNachSaeumnis 10 3 = 7",
     "arbeit_schwanger": "MSchG.Meldungen.schwangerschaftsFrist = .unverzueglich",
@@ -334,7 +348,7 @@ SOLL_SAETZE = {
 }
 
 # SHA-256 (10 Stellen) je Tabellenzeile in Seitenreihenfolge. Wer eine Zeile ändert, ändert sie hier mit (nach neuem Lesen).
-SOLL_ZEILEN: list[str] = ["d904e5c57b", "2ec30970c0", "a3bc44c180", "441ae91afb", "1dd3119597", "3dc5bcec56", "c7082c88a2", "a1f524109a", "d4bfe4b3d4", "4d237190bb", "2e6e1830e5", "bdc849ad14", "d9f0a6b8a4", "5cc1e9a8a7", "cc82314d76", "369fa77755", "c1e5bdb39b", "4d5c71ee2c", "23ddac8a70", "aa5180a0ec", "d835f8ed85", "2ba4d37968", "e45a3af7da", "5b13f87fb8", "34b4ee41c6", "9015acd27c", "476a44df1c", "d1ebc9c98e", "ac4b2efa72", "d66e54deec", "b2f52f0fc1", "01aa3c137e", "9e6a22ab77", "1c2ec8adc7", "78483890fc", "99684e5262", "b8344f016c", "0fed6e0af9", "8b33fc5cfc", "00a8e8fb8a", "3861d8ac55", "eb722d772c", "8ea0fe411c", "f65828ae64", "f1138c623a", "1691afa48c", "e7a7b062b4", "8c020a1797", "cdc667fd52", "6beb231644", "785d1ede0a", "2dfd396f86", "ed9851b247", "634e9a5d85", "5eb79cfa2d", "f126b4ee05", "5ee6d8456f", "afafd0d086", "69f31890e3", "ea255ec9ed", "591bec79ed", "5adc9ec501", "4e18093547", "7a69eca2d6", "7c9779045c", "c211b01076", "8408aadc5e", "b6a709b07e", "22720d7763", "bef9b1d406", "937502e634", "37d7c845e8", "9fb1e35d35", "825b710cda", "ed2d94250b", "8a717e8fe5", "9da68adb90", "2dbfba857b", "6f1eaed117", "0d69919e4d", "15cbfbab6a", "3448ec9dca", "1c99668990", "694b0192ba", "0d4ee66c58", "1d18a51169", "cb65f34e68", "354a9d4bf5", "150604934e", "9d67d5e2ed", "79603e5bea", "d73f302eaa", "e60777f5e5", "57148356d5", "8fb695fed1", "f17c0e5227", "b91a648d2e", "2803ff97b1", "63c56956b0", "4aeccc3311", "3e038eaf50", "92025e55b2", "9556515eb5", "2e615041b2", "943dd1a0f2", "4132dba439", "7f5be738bf", "5015882d62", "20599afba2", "f05f1a48d1", "5a9b9289b2", "12a1d302a9", "fedbbbe9d8", "0cfadbd2eb", "ea43a9e908", "31ad650f14", "d7a7ac5b10", "39ed2864dc", "380fa1cd18", "a1a9580a6f", "bcd68fe08b", "8bb65e9a3e", "b15e8b7059", "ff909230d1", "c452d7bade", "654fc5f180", "67e2e18f0a", "4cedf0c2bb", "53e5779079", "711acfcc5f", "58bcfecd1f", "0881ee1823", "741cd3efe5", "914b6e08c9", "52c99e6623", "19e20aefd9", "ae2b53e6f0", "6872a792bf", "33ac823a13", "cd2c01e21a", "12e39b79b5", "c37f571bba", "485192bbeb", "e90dd62589", "719dc4076b", "b8d0ad9585", "42572daedf", "93b96c28a1", "258c5ba0ab", "aa1068b957", "948dee5be4", "8edf205135", "237fc25db9", "9aa74ab7cd", "63284fc690", "217421793d", "f5984ebfe7", "e667de6c4a", "61a0561617", "74f49e5969", "4a066f816e", "28ddd66c8f"]
+SOLL_ZEILEN: list[str] = ["d904e5c57b", "2ec30970c0", "a3bc44c180", "441ae91afb", "1dd3119597", "3dc5bcec56", "c7082c88a2", "a1f524109a", "d4bfe4b3d4", "4d237190bb", "2e6e1830e5", "bdc849ad14", "d9f0a6b8a4", "5cc1e9a8a7", "cc82314d76", "369fa77755", "c1e5bdb39b", "4d5c71ee2c", "23ddac8a70", "aa5180a0ec", "d835f8ed85", "2ba4d37968", "e45a3af7da", "5b13f87fb8", "34b4ee41c6", "9015acd27c", "476a44df1c", "d1ebc9c98e", "ac4b2efa72", "d66e54deec", "b2f52f0fc1", "01aa3c137e", "9e6a22ab77", "1c2ec8adc7", "78483890fc", "99684e5262", "b8344f016c", "0fed6e0af9", "8b33fc5cfc", "00a8e8fb8a", "3861d8ac55", "eb722d772c", "8ea0fe411c", "f65828ae64", "f1138c623a", "1691afa48c", "e7a7b062b4", "8c020a1797", "f85668b710", "167b6f7ef9", "af1be92fd5", "c93ad4afec", "df7b4e5189", "1aabe74322", "9ac2f94eca", "2448312497", "6beb231644", "785d1ede0a", "2dfd396f86", "ed9851b247", "634e9a5d85", "5eb79cfa2d", "f126b4ee05", "5ee6d8456f", "afafd0d086", "69f31890e3", "ea255ec9ed", "591bec79ed", "5adc9ec501", "4e18093547", "7a69eca2d6", "7c9779045c", "c211b01076", "8408aadc5e", "b6a709b07e", "22720d7763", "bef9b1d406", "937502e634", "37d7c845e8", "9fb1e35d35", "825b710cda", "ed2d94250b", "8a717e8fe5", "9da68adb90", "2dbfba857b", "6f1eaed117", "0d69919e4d", "15cbfbab6a", "3448ec9dca", "1c99668990", "694b0192ba", "0d4ee66c58", "1d18a51169", "cb65f34e68", "354a9d4bf5", "150604934e", "9d67d5e2ed", "79603e5bea", "d73f302eaa", "e60777f5e5", "57148356d5", "8fb695fed1", "f17c0e5227", "b91a648d2e", "2803ff97b1", "63c56956b0", "4aeccc3311", "3e038eaf50", "92025e55b2", "9556515eb5", "2e615041b2", "943dd1a0f2", "4132dba439", "7f5be738bf", "5015882d62", "20599afba2", "f05f1a48d1", "5a9b9289b2", "12a1d302a9", "fedbbbe9d8", "0cfadbd2eb", "ea43a9e908", "31ad650f14", "d7a7ac5b10", "39ed2864dc", "380fa1cd18", "a1a9580a6f", "bcd68fe08b", "8bb65e9a3e", "b15e8b7059", "ff909230d1", "c452d7bade", "654fc5f180", "67e2e18f0a", "4cedf0c2bb", "53e5779079", "711acfcc5f", "58bcfecd1f", "0881ee1823", "741cd3efe5", "914b6e08c9", "52c99e6623", "19e20aefd9", "ae2b53e6f0", "6872a792bf", "33ac823a13", "cd2c01e21a", "12e39b79b5", "c37f571bba", "485192bbeb", "e90dd62589", "719dc4076b", "b8d0ad9585", "42572daedf", "93b96c28a1", "258c5ba0ab", "aa1068b957", "948dee5be4", "8edf205135", "237fc25db9", "9aa74ab7cd", "63284fc690", "217421793d", "f5984ebfe7", "e667de6c4a", "61a0561617", "74f49e5969", "4a066f816e", "28ddd66c8f"]
 # SHA-256 des Textes außerhalb der Tabellen (Einleitung, Hinweise, Verweise, Zahlen).
 SOLL_REST = "e68d8afb26"
 

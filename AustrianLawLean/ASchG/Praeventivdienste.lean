@@ -1,9 +1,12 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Präventivdienste: Sicherheitsfachkräfte, Arbeitsmediziner, Präventionszeit und Begehungen (§§ 73, 77a, 78a, 82a ASchG)
 
-Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. ArbeitnehmerInnenschutzgesetz (ASchG)
+Fassung: RIS, geltende Fassung am 28. Dezember 2026, CC BY 4.0. ArbeitnehmerInnenschutzgesetz (ASchG)
 § 73 (`NOR40079667`), § 77a (`NOR40245746`), § 78a (`NOR40245747`), § 82a (`NOR40144433`). Künftige
-Fassungen: keine angekündigt (abgefragt mit `--datum 2027-07-01`).
+Fassungen: keine angekündigt (abgefragt mit `--datum 2027-07-01`). § 73 gilt in dieser Fassung seit
+12. August 2006, §§ 77a und 78a seit 1. Juli 2022, § 82a seit 1. Jänner 2013. Frühere Zeiten sind nicht geprüft.
 
 Zitate:
 * **§ 73 Abs 1 ASchG:** „Arbeitgeber haben Sicherheitsfachkräfte (Fachkräfte für Arbeitssicherheit) zu
@@ -26,6 +29,8 @@ Zitate:
   Büroarbeitsplätze sowie Arbeitsplätze mit Büroarbeitsplätzen vergleichbaren Gefährdungen und
   Belastungen eingerichtet sind, hat durch eine Arbeitsmedizinerin/einen Arbeitsmediziner zu
   erfolgen.“
+* **§ 77a Abs 3a Satz 2 ASchG:** „Weitere regelmäßige Begehungen sowie Anlassbegehungen gemäß Abs. 3 und
+  Abs. 8 können je nach Erfordernis durch den arbeitsmedizinischen Fachdienst gemäß § 82c erfolgen.“
 * **§ 77a Abs 5 ASchG:** „Für die Ermittlung der Arbeitnehmerzahl ist maßgeblich, wie viele
   Arbeitnehmer regelmäßig in der Arbeitsstätte beschäftigt werden. Für Arbeitsstätten mit wechselnder
   Arbeitnehmerzahl gelten die Bestimmungen für Arbeitsstätten mit bis zu 50 Arbeitnehmern auch dann,
@@ -107,26 +112,36 @@ ausdrücklich geregelt). Begehungsabstände: Mindestens einmal in n Kalenderjahr
 zwei Begehungen höchstens n Kalenderjahre liegen (ein Kalenderjahr mit einer Begehung zählt für alle
 Fenster, die es enthalten). Bei Arbeitsstätten mit 0 Arbeitnehmern gibt es kein Intervall.
 
+## Zweifel
+
+* **Erste Begehung im Büro:** § 77a Abs 3a nennt dafür nur den Arbeitsmediziner. Abs 1 und 2 verlangen aber bei
+  jeder regelmäßigen Begehung auch eine Sicherheitsfachkraft. Das Modell liest Abs 3a so, dass er nur regelt, wer
+  den medizinischen Teil macht: beim ersten Mal der Arzt, später je nach Erfordernis auch der Fachdienst.
+* **Begehung aus einem Anlass:** Sie zählt als regelmäßige Begehung, wenn sie alle Aspekte von Sicherheit und
+  Gesundheitsschutz umfasst (§ 77a Abs 3 Satz 2). Das Gesetz sagt es nur für die Anlässe nach § 76 Abs 3 und § 81 Abs 3,
+  etwa neue Maschinen. Bei anderen Anlässen ist es `offen`.
+
 ## Nicht modelliert
 
-* Fachkenntnisse der Sicherheitsfachkräfte (§ 74), Arbeitsmediziner (§ 79), Zentren (§§ 75, 80),
-  Tätigkeiten (§§ 76, 77, 81), Weisungsfreiheit und Hilfspersonal (§ 73 Abs 3 bis 5), das
-  Unternehmermodell (§ 84 Abs 4), sonstige Fachleute (§ 82b), arbeitsmedizinischer Fachdienst (§ 82c).
-* Die Wahl des Präventionszentrums durch den Arbeitgeber (§ 78) und die Pflichten und Rechte des
-  Zentrums (§ 78a Abs 2 bis 8): das Modell sagt nur, wofür das Zentrum zuständig ist
-  (`praeventionszentrumZustaendig`). AUVAsicher als Betreuungsmodell steht nicht im Wortlaut der
-  geprüften Paragraphen und ist nicht modelliert.
-* Der Fall des § 77a Abs 3 (Anlassbegehungen), § 77a Abs 8, die Anwesenheit der Arbeitnehmer (Abs 4),
-  Baustellen (Abs 6, § 82a Abs 4 Satz 2 und 3), saisonale Schwankung bei der Präventionszeit (§ 82a
-  Abs 4 Satz 5).
-* Strafe bei Verstößen (§ 130 Abs 1 Z 27, 27a, 27c): siehe `ASchG/Strafbestimmungen`.
+* Fachkenntnisse, Aufgaben und Zeiten der Fachkräfte stehen in `Praeventivfachkraefte`, die Wahl zwischen
+  Präventionszentrum und Unternehmermodell in `Betreuungswahl`, die Zentren in `Praeventivzentren`, Strafen in
+  `Strafbestimmungen`.
+* @nicht-modelliert 10008910/p77a/abs2/satz2: Inhalt der Begehungen.
+* @nicht-modelliert 10008910/p77a/abs3/satz1: weitere Begehungen je nach Erfordernis.
+* @nicht-modelliert 10008910/p77a/abs3a/satz3: Verweis auf Regeln über den Fachdienst.
+* @nicht-modelliert 10008910/p77a/abs8: zusätzliche Begehungen wegen Lehrlingen und begünstigten Behinderten.
+* @nicht-modelliert 10008910/p78a/abs2a/satz3: Verweis auf Regeln über den Fachdienst.
+* @nicht-modelliert 10008910/p82a/abs4/satz5: Durchschnitt bei saisonal wechselnder Zahl, als Eingabe.
+* @nicht-modelliert 10008910/p82a/abs7: Aufteilung auf mehrere Fachkräfte.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 73, 77a, 78a, 82a ASchG | `praeventionszeit_monoton`, `anteile_mindestens_75`, `groessere_staette_nie_seltener`, `lehrlinge_bis_53`
+-- Modultabelle: §§ 73, 77a, 78a, 82a ASchG | `praeventionszeit_monoton`, `anteile_mindestens_75`, `groessere_staette_nie_seltener`, `lehrlinge_bis_53`, `buero_erstbegehung_durch_arzt`
 
 namespace AustrianLawLean.ASchG.Praeventivdienste
+
+open Grundlagen.Wertung (Wertung)
 
 /-! ## Präventionszeit (§ 82a) -/
 
@@ -144,27 +159,37 @@ structure Belegschaft where
 /-- § 82a Abs 2: Präventionszeit in ganzen Stunden: 1,2 Stunden je Büro-Arbeitnehmer und 1,5 Stunden je
     Arbeitnehmer an sonstigen Arbeitsplätzen, ab 0,5 aufgerundet, darunter abgerundet. Die Summe in
     Tausendstelstunden ist `12 * bueroH + 15 * sonstigeH`; plus 500 und durch 1000 ist das
-    kaufmännische Runden auf ganze Stunden. -/
+    kaufmännische Runden auf ganze Stunden.
+    * @key 10008910/p82a/abs2/satz1
+    * @key 10008910/p82a/abs2/z1
+    * @key 10008910/p82a/abs2/z2
+    * @key 10008910/p82a/abs2/s1/satz1
+    * @key 10008910/p82a/abs4/satz1
+    * @key 10008910/p82a/abs4/satz4 -/
 def stundenNachAbs2 (b : Belegschaft) : Nat := (12 * b.bueroH + 15 * b.sonstigeH + 500) / 1000
 
 /-- § 82a Abs 2 und 3: Jährliche Präventionszeit in Zehntelstunden: gerundete Zeit nach Abs 2 plus 0,5
-    Stunden je Nachtarbeiter. -/
+    Stunden je Nachtarbeiter.
+    * @key 10008910/p82a/abs3 -/
 def praeventionszeit (b : Belegschaft) : Nat := 10 * stundenNachAbs2 b + 5 * b.nachtarbeiter
 
 /-- § 82a Abs 5: Die Sicherheitsfachkräfte (`sfk`) mit mindestens 40 vH, die Arbeitsmediziner (`am`)
     mit mindestens 35 vH, zusammen mit den sonstigen Fachleuten (`sonst`) mindestens die ganze
-    Präventionszeit `t` (die restlichen 25 vH), alles in Zehntelstunden. -/
+    Präventionszeit `t` (die restlichen 25 vH), alles in Zehntelstunden.
+    * @key 10008910/p82a/abs5 -/
 def anteileErfuellt (t sfk am sonst : Nat) : Bool :=
   decide (40 * t ≤ 100 * sfk) && decide (35 * t ≤ 100 * am) && decide (t ≤ sfk + am + sonst)
 
 /-- § 82a Abs 2 Satz 3: Eine Neuberechnung im laufenden Kalenderjahr ist erst nötig, wenn sich die
     der Berechnung zugrunde gelegte Arbeitnehmerzahl um mehr als 5 vH ändert (`alt` und `neu` in
-    derselben Einheit). -/
+    derselben Einheit).
+    * @key 10008910/p82a/abs2/s1/satz2 -/
 def neuberechnungNoetig (alt neu : Nat) : Bool :=
   decide (5 * alt < 100 * (if alt ≤ neu then neu - alt else alt - neu))
 
 /-- § 82a Abs 6 Satz 2: Jeder Teil der auf das Kalenderjahr aufgeteilten Präventionszeit hat mindestens
-    zwei Stunden (20 Zehntelstunden). -/
+    zwei Stunden (20 Zehntelstunden).
+    * @key 10008910/p82a/abs6 -/
 def aufteilungOk (teile : List Nat) : Bool := teile.all (fun x => decide (20 ≤ x))
 
 /-- Mehr Arbeitnehmer, nie weniger Präventionszeit (Abs 2 und 3, trotz Rundung). -/
@@ -215,7 +240,9 @@ structure Staette where
 /-- § 77a Abs 5: Gelten die Bestimmungen für Arbeitsstätten mit bis zu 50 Arbeitnehmern? Ja, bei
     regelmäßig höchstens 50; bei wechselnder Zahl mit höchstens 50 im Durchschnitt und an höchstens 30
     Tagen mehr als 75; bei bis zu 53, wenn die Grenze nur wegen der Lehrlinge oder begünstigten
-    Behinderten überschritten wird (nicht in Ausbildungsstätten, Abs 7). -/
+    Behinderten überschritten wird (nicht in Ausbildungsstätten, Abs 7).
+    * @key 10008910/p77a/abs5
+    * @key 10008910/p77a/abs7 -/
 def bisZu50 (s : Staette) : Bool :=
   decide (s.regelmaessig ≤ 50) ||
   (match s.wechselnd with
@@ -233,16 +260,22 @@ inductive Betreuung where
   deriving DecidableEq, Repr
 
 /-- § 77a Abs 1 und § 82a Abs 1 („Sofern § 77a nicht anderes bestimmt“): Begehungen in Arbeitsstätten
-    mit bis zu 50 Arbeitnehmern, sonst Präventionszeit. -/
+    mit bis zu 50 Arbeitnehmern, sonst Präventionszeit.
+    * @key 10008910/p77a/abs1
+    * @key 10008910/p82a/abs1 -/
 def betreuung (s : Staette) : Betreuung :=
   if bisZu50 s then .begehungen else .praeventionszeit
 
 /-- § 78a Abs 1: Die Präventionszentren der Unfallversicherungsträger sind für Arbeitsstätten mit bis
-    zu 50 Arbeitnehmern eingerichtet. Ob der Arbeitgeber sie in Anspruch nimmt, regelt § 78. -/
+    zu 50 Arbeitnehmern eingerichtet. Ob der Arbeitgeber sie in Anspruch nehmen darf, steht in `Betreuungswahl`.
+    * @key 10008910/p78a/abs1/satz1 -/
 def praeventionszentrumZustaendig (s : Staette) : Bool := bisZu50 s
 
 /-- § 77a Abs 2 Z 1, 1a, 2 und Abs 5: Höchstabstand der regelmäßigen Begehungen in Kalenderjahren.
-    `none`: keine Arbeitnehmer oder mehr als 50 (dann gilt § 82a). -/
+    `none`: keine Arbeitnehmer oder mehr als 50 (dann gilt § 82a).
+    * @key 10008910/p77a/abs2/z1
+    * @key 10008910/p77a/abs2/z1a
+    * @key 10008910/p77a/abs2/z2 -/
 def begehungsintervall (s : Staette) : Option Nat :=
   if s.regelmaessig = 0 then none
   else if s.regelmaessig ≤ 10 then (if s.nurBuero then some 3 else some 2)
@@ -252,18 +285,58 @@ def begehungsintervall (s : Staette) : Option Nat :=
     `letzte` war, bei Höchstabstand `k` Kalenderjahren? -/
 def begehungRechtzeitig (k letzte jetzt : Nat) : Bool := decide (jetzt ≤ letzte + k)
 
-/-- Wer begeht beim ersten Mal? -/
-inductive Begeher where
-  /-- Sicherheitsfachkraft und Arbeitsmediziner (§ 77a Abs 1 und 2). -/
-  | sicherheitsfachkraftUndArbeitsmediziner
-  /-- Nur ein Arbeitsmediziner (§ 77a Abs 3a Satz 1: erstmalige Begehung einer reinen Bürostätte). -/
-  | arbeitsmedizinerAllein
+/-- § 77a Abs 3 Satz 2: Zählt eine Begehung aus einem bestimmten Anlass als regelmäßige Begehung? Nur, wenn sie alle
+    Aspekte von Sicherheit und Gesundheitsschutz umfasst. `anlassImGesetz`: Anlass nach § 76 Abs 3 oder § 81 Abs 3, siehe
+    `Praeventivfachkraefte.Anlass`. Zu anderen Anlässen sagt der Satz nichts.
+    * @key 10008910/p77a/abs3/satz2 -/
+def anlassbegehungZaehlt (anlassImGesetz alleAspekte : Bool) : Wertung :=
+  if !alleAspekte then .nein else if anlassImGesetz then .ja else .offen
+
+/-- Wer an der Begehung teilgenommen hat. -/
+structure Teilnahme where
+  sicherheitsfachkraft : Bool
+  arbeitsmediziner : Bool
+  /-- Arbeitsmedizinischer Fachdienst (§ 82c). -/
+  fachdienst : Bool
   deriving DecidableEq, Repr
 
-/-- § 77a Abs 3a Satz 1: Die erstmalige Begehung einer Arbeitsstätte mit nur Büroarbeitsplätzen erfolgt
-    durch einen Arbeitsmediziner. -/
-def erstbegehungDurch (s : Staette) : Begeher :=
-  if s.nurBuero then .arbeitsmedizinerAllein else .sicherheitsfachkraftUndArbeitsmediziner
+/-- § 77a Abs 2 und 3a, § 78a Abs 2a: War die regelmäßige Begehung richtig besetzt? Nötig sind Sicherheitsfachkraft und
+    Arbeitsmediziner. Nur in Arbeitsstätten mit ausschließlich Büroarbeitsplätzen und nicht beim ersten Mal kann statt des
+    Arztes der Fachdienst kommen, wenn das genügt (`fachdienstGenuegt`, „je nach Erfordernis“). Gemeinsam müssen sie nur
+    nach Möglichkeit kommen.
+    * @key 10008910/p77a/abs2/satz1
+    * @key 10008910/p77a/abs3a/satz1
+    * @key 10008910/p77a/abs3a/satz2
+    * @key 10008910/p78a/abs2a/satz1
+    * @key 10008910/p78a/abs2a/satz2 -/
+def begehungRichtigBesetzt (s : Staette) (erstmals : Bool) (fachdienstGenuegt : Wertung) (t : Teilnahme) : Wertung :=
+  Wertung.und (Wertung.ofBool t.sicherheitsfachkraft)
+    (Wertung.oder (Wertung.ofBool t.arbeitsmediziner)
+      (Wertung.und (Wertung.ofBool (t.fachdienst && s.nurBuero && bisZu50 s && !erstmals)) fachdienstGenuegt))
+
+/-- § 77a Abs 6 und § 82a Abs 4 Satz 2 und 3: Wie viele Arbeitnehmer zählen für die Arbeitsstätte? Leute auf Baustellen und
+    auswärtigen Arbeitsstellen zählen mit, außer auf Baustellen mit eigener Betreuung (`gesondertBetreut`).
+    * @key 10008910/p77a/abs6
+    * @key 10008910/p82a/abs4/satz2
+    * @key 10008910/p82a/abs4/satz3 -/
+def zaehlendeArbeitnehmer (inDerStaette auswaerts gesondertBetreut : Nat) : Nat := inDerStaette + (auswaerts - gesondertBetreut)
+
+/-- Warum jemand bei der Begehung fehlt. -/
+inductive Fehlgrund where
+  | urlaub
+  | krankenstand
+  /-- Sonstiger wichtiger persönlicher Grund. -/
+  | wichtigerPersoenlicherGrund
+  | zwingenderBetrieblicherGrund
+  /-- Zum Beispiel: Der Termin wurde nicht angekündigt. -/
+  | anderer
+  deriving DecidableEq, Repr
+
+/-- § 77a Abs 4: Muss der Betrieb nach Möglichkeit dafür sorgen, dass diese Person bei der Begehung da ist?
+    * @key 10008910/p77a/abs4 -/
+def anwesenheitErmoeglichen : Fehlgrund → Bool
+  | .anderer => true
+  | _ => false
 
 /-- Betreuung nie in beiden Formen: Begehungen nur bis 50, Präventionszeit nur darüber. -/
 theorem betreuung_nur_eine_form (s : Staette) :
@@ -322,11 +395,39 @@ inductive Weg where
 
 /-- § 73 Abs 1: Betriebseigene Sicherheitsfachkräfte (Z 1) immer; externe (Z 2) oder ein
     sicherheitstechnisches Zentrum (Z 3) nur, wenn der Arbeitgeber nicht über entsprechend
-    fachkundiges Personal verfügt. -/
+    fachkundiges Personal verfügt.
+    * @key 10008910/p73/abs1 -/
 def wegZulaessig (fachkundigesPersonal : Bool) : Weg → Bool
   | .betriebseigen => true
   | .extern => !fachkundigesPersonal
   | .zentrum => !fachkundigesPersonal
+
+/-- **Begehung im Büro:** Beim ersten Mal kommen Sicherheitsfachkraft und Arbeitsmediziner. Später kann statt des Arztes der
+    arbeitsmedizinische Fachdienst kommen, wenn das genügt. In einer Werkstatt geht das nicht. -/
+theorem buero_erstbegehung_durch_arzt :
+    begehungRichtigBesetzt { regelmaessig := 5, nurBuero := true } true .ja ⟨true, false, true⟩ = .nein ∧
+    begehungRichtigBesetzt { regelmaessig := 5, nurBuero := true } true .ja ⟨true, true, false⟩ = .ja ∧
+    begehungRichtigBesetzt { regelmaessig := 5, nurBuero := true } true .ja ⟨false, true, false⟩ = .nein ∧
+    begehungRichtigBesetzt { regelmaessig := 5, nurBuero := true } false .ja ⟨true, false, true⟩ = .ja ∧
+    begehungRichtigBesetzt { regelmaessig := 5, nurBuero := true } false .offen ⟨true, false, true⟩ = .offen ∧
+    begehungRichtigBesetzt { regelmaessig := 5, nurBuero := true } false .ja ⟨true, false, false⟩ = .nein ∧
+    begehungRichtigBesetzt { regelmaessig := 5 } false .ja ⟨true, false, true⟩ = .nein ∧
+    begehungRichtigBesetzt { regelmaessig := 60, nurBuero := true } false .ja ⟨true, false, true⟩ = .nein := by
+  decide
+
+/-- **Dabei sein:** Der Betrieb muss nach Möglichkeit dafür sorgen, dass alle da sind, außer bei Urlaub, Krankenstand und
+    anderen wichtigen Gründen. -/
+theorem bei_der_begehung_dabei :
+    anwesenheitErmoeglichen .anderer = true ∧
+    [Fehlgrund.urlaub, .krankenstand, .wichtigerPersoenlicherGrund, .zwingenderBetrieblicherGrund].any anwesenheitErmoeglichen = false := by
+  decide
+
+/-- **Baustellen zählen mit:** 40 Leute im Betrieb und 15 auf Baustellen sind 55, es gelten also nicht mehr die Regeln bis 50.
+    Werden 10 davon auf einer Baustelle gesondert betreut, sind es 45. -/
+theorem baustelle_zaehlt_mit :
+    zaehlendeArbeitnehmer 40 15 0 = 55 ∧ betreuung { regelmaessig := zaehlendeArbeitnehmer 40 15 0 } = .praeventionszeit ∧
+    zaehlendeArbeitnehmer 40 15 10 = 45 ∧ betreuung { regelmaessig := zaehlendeArbeitnehmer 40 15 10 } = .begehungen := by
+  decide
 
 /-- Beispiele: jeder Ausgang jeder Entscheidung. -/
 example :
@@ -334,15 +435,19 @@ example :
     praeventionszeit { bueroH := 100, sonstigeH := 0 } = 10 ∧
     praeventionszeit { bueroH := 150, sonstigeH := 0 } = 20 ∧
     praeventionszeit { bueroH := 0, sonstigeH := 100 } = 20 ∧
+    praeventionszeit { bueroH := 2, sonstigeH := 165 } = 20 ∧
     anteileErfuellt 760 304 266 190 = true ∧ anteileErfuellt 760 303 266 191 = false ∧
     anteileErfuellt 760 304 265 191 = false ∧ anteileErfuellt 760 304 266 189 = false ∧
     neuberechnungNoetig 100 105 = false ∧ neuberechnungNoetig 100 106 = true ∧
-    neuberechnungNoetig 100 94 = true ∧
+    neuberechnungNoetig 100 94 = true ∧ neuberechnungNoetig 100 95 = false ∧ neuberechnungNoetig 1990 2090 = true ∧
     aufteilungOk [20, 30] = true ∧ aufteilungOk [20, 19] = false ∧
     betreuung { regelmaessig := 50 } = .begehungen ∧
     betreuung { regelmaessig := 51 } = .praeventionszeit ∧
     betreuung { regelmaessig := 60, wechselnd := some (45, 30) } = .begehungen ∧
     betreuung { regelmaessig := 60, wechselnd := some (45, 31) } = .praeventionszeit ∧
+    betreuung { regelmaessig := 60, wechselnd := some (50, 30) } = .begehungen ∧
+    betreuung { regelmaessig := 60, wechselnd := some (51, 30) } = .praeventionszeit ∧
+    betreuung { regelmaessig := 54, lehrlingeUndBegBehinderte := 4 } = .praeventionszeit ∧
     betreuung { regelmaessig := 53, lehrlingeUndBegBehinderte := 3 } = .begehungen ∧
     betreuung { regelmaessig := 53, lehrlingeUndBegBehinderte := 2 } = .praeventionszeit ∧
     begehungsintervall { regelmaessig := 0 } = none ∧
@@ -351,8 +456,8 @@ example :
     begehungsintervall { regelmaessig := 11 } = some 1 ∧
     begehungsintervall { regelmaessig := 51 } = none ∧
     begehungRechtzeitig 1 2025 2026 = true ∧ begehungRechtzeitig 1 2024 2026 = false ∧
-    erstbegehungDurch { regelmaessig := 5, nurBuero := true } = .arbeitsmedizinerAllein ∧
-    erstbegehungDurch { regelmaessig := 5 } = .sicherheitsfachkraftUndArbeitsmediziner ∧
+    anlassbegehungZaehlt true true = .ja ∧ anlassbegehungZaehlt true false = .nein ∧
+    anlassbegehungZaehlt false true = .offen ∧ anlassbegehungZaehlt false false = .nein ∧
     praeventionszentrumZustaendig { regelmaessig := 20 } = true ∧
     praeventionszentrumZustaendig { regelmaessig := 80 } = false ∧
     wegZulaessig true .extern = false ∧ wegZulaessig false .zentrum = true ∧
