@@ -1,0 +1,177 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20001721",
+  "indizes": [
+    "70 Landwirtschaft"
+  ],
+  "normen": [
+    {
+      "kurz": "TGF-VO",
+      "gesetzesnummer": "20001721",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40043174",
+      "hash": "sha256:21e1f2eaf1903cb5e6ae6a4b457c77a9cf9050f706f3470a5aa4df1fd9932274",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFVO/TGFVO.lean"
+      ]
+    },
+    {
+      "kurz": "TGF-VO",
+      "gesetzesnummer": "20001721",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40043175",
+      "hash": "sha256:529f1ff7c9ebf3a72c7c4c9d8e7c92092bdd0c05f5a113df1bf5332de7b707aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFVO/TGFVO.lean"
+      ]
+    },
+    {
+      "kurz": "TGF-VO",
+      "gesetzesnummer": "20001721",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40043176",
+      "hash": "sha256:1c746720bb6ea6b1d6ed0c79d4da705bca2d870c12e78af15b85a8eb66e8f491",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFVO/TGFVO.lean"
+      ]
+    },
+    {
+      "kurz": "TGF-VO",
+      "gesetzesnummer": "20001721",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40043177",
+      "hash": "sha256:d14736524edcd8b66fd6f612ea35c86415a0ebfad976cd0dbafb4751a4e1fc77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFVO/TGFVO.lean"
+      ]
+    },
+    {
+      "kurz": "TGF-VO",
+      "gesetzesnummer": "20001721",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40043178",
+      "hash": "sha256:b80f0451de0bfb5cec530aa45b09e069aae3c17d9c251faa4c01ff58a891b007",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFVO/TGFVO.lean"
+      ]
+    },
+    {
+      "kurz": "TGF-VO",
+      "gesetzesnummer": "20001721",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40043179",
+      "hash": "sha256:0cb0551ec610bc3a8a5cf8297de59ced4ea89bf40af16af5bcf8ec6e624cc137",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFVO/TGFVO.lean"
+      ]
+    },
+    {
+      "kurz": "TGF-VO",
+      "gesetzesnummer": "20001721",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40043180",
+      "hash": "sha256:2fd0c600b6445e0ba36696b6b164b8196d55d1fa8f9984a511c690a460dd5bd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFVO/TGFVO.lean"
+      ]
+    },
+    {
+      "kurz": "TGF-VO",
+      "gesetzesnummer": "20001721",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LVB40043181",
+      "hash": "sha256:b12d8b232f0cb91102290dc6e69f57eafbd14133b80b705307a07aa8d90cfb07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFVO/TGFVO.lean"
+      ]
+    },
+    {
+      "kurz": "TGF-VO",
+      "gesetzesnummer": "20001721",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LVB40043182",
+      "hash": "sha256:20b8b4cc8268c044b9b1ba50c986d590270cfeae81ab2e4162379d06aa4f8f13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFVO/TGFVO.lean"
+      ]
+    },
+    {
+      "kurz": "TGF-VO",
+      "gesetzesnummer": "20001721",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40043864",
+      "hash": "sha256:1795b666cba966a2f6f8a7dccddec8c53597ce5b5f4593304957fc890be0d029",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFVO/TGFVO.lean"
+      ]
+    },
+    {
+      "kurz": "TGF-VO",
+      "gesetzesnummer": "20001721",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LVB40043865",
+      "hash": "sha256:7eb27c89014268d3c85fe2ec322e0e30866e9b216e98d76f9eadd3e0317a11ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFVO/TGFVO.lean"
+      ]
+    },
+    {
+      "kurz": "TGF-VO",
+      "gesetzesnummer": "20001721",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40043866",
+      "hash": "sha256:7f16929d9efdbc47f74dea4cf57bb06aa615718fcf2c869e66b23565288a3d0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFVO/TGFVO.lean"
+      ]
+    }
+  ]
+}

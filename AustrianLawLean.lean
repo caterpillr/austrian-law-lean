@@ -3843,6 +3843,7 @@ import AustrianLawLean.Fragen.Teuerungszuschuesse
 import AustrianLawLean.Fragen.TeureMedikamenteImSpital
 import AustrianLawLean.Fragen.TheaterUndGutsdienst
 import AustrianLawLean.Fragen.TiereFutter
+import AustrianLawLean.Fragen.Tiergesundheitsfonds
 import AustrianLawLean.Fragen.TiermehlG
 import AustrianLawLean.Fragen.Tierrecht
 import AustrianLawLean.Fragen.Tiertransport
@@ -7793,6 +7794,8 @@ import AustrianLawLean.TEG.Todeszeitpunkt
 import AustrianLawLean.TEG.Verfahren
 import AustrianLawLean.TEG.Verschollenheit
 import AustrianLawLean.TEG.VerschollenheitAllaussagen
+import AustrianLawLean.TGFG.Tiergesundheitsfonds
+import AustrianLawLean.TGFVO.TGFVO
 import AustrianLawLean.TGVG.DiagrammKauf
 import AustrianLawLean.TGVG.Erwerber
 import AustrianLawLean.TGVG.Fristen

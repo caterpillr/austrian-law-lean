@@ -2378,6 +2378,7 @@ FRAGEN_GRUPPE = {
     "TiermehlG": 6,  # AustrianLawLean/Fragen/TiermehlG.lean (Verfütterungsverbot, Strafrahmen)
     "Tierrecht": 6,  # AustrianLawLean/Fragen/Tierrecht.lean
     "Tierversuche": 6,  # AustrianLawLean/Fragen/Tierversuche.lean
+    "Tiergesundheitsfonds": 6,  # AustrianLawLean/Fragen/Tiergesundheitsfonds.lean (Vorarlberg: Beiträge, Bagatellgrenze, Entschädigung)
     "Tiertransport": 6,  # AustrianLawLean/Fragen/Tiertransport.lean
     "Alleinerziehende": 2,  # AustrianLawLean/Fragen/Alleinerziehende.lean
     "Angehoerigenbuergschaft": 4,  # AustrianLawLean/Fragen/Angehoerigenbuergschaft.lean (wie Konsumentenschutz)
