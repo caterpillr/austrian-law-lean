@@ -68,14 +68,14 @@ inductive Regel where
   | paragraph9
   deriving DecidableEq, Repr
 
-/-- § 8 Abs 4, § 9 Abs 3: Gilt die Regel auch für einen Vertrag, den § 1 Abs 2 ausnimmt? Abs 1 bis 3 auch für Hauslieferungen (Z 8, ab 1. Juli 2015), § 8 Abs 2 Satz 2 und 3 auch für soziale und Gesundheitsdienste (Z 2, 3) bei Abschluss wie in Abs 1;
+/-- § 8 Abs 4, § 9 Abs 3: Gilt die Regel auch für einen Vertrag, den § 1 Abs 2 ausnimmt? Abs 1 bis 3 auch für Pauschalreisen (Z 8, ab 1. Juli 2015), § 8 Abs 2 Satz 2 und 3 auch für soziale und Gesundheitsdienste (Z 2, 3) bei Abschluss wie in Abs 1;
     § 9 auch für Z 8 (ab 1. Juli 2018).
     * @key 20008847/p8/abs4
     * @key 20008847/p9/abs3 -/
 def giltTrotzAusnahme (r : Regel) (a : Geltungsbereich.Ausnahme) (wieAbs1Geschlossen : Bool) (vertrag : Grundlagen.Datum) : Bool :=
   match a, r with
-  | .haeufigeHauslieferung, .paragraph9 => !vertrag.lt ⟨2018, 7, 1⟩
-  | .haeufigeHauslieferung, _ => !vertrag.lt ⟨2015, 7, 1⟩
+  | .pauschalreise, .paragraph9 => !vertrag.lt ⟨2018, 7, 1⟩
+  | .pauschalreise, _ => !vertrag.lt ⟨2015, 7, 1⟩
   | .sozialeDienste, .paragraph8Abs2Satz2und3 | .gesundheitsdienste, .paragraph8Abs2Satz2und3 => wieAbs1Geschlossen && !vertrag.lt ⟨2015, 7, 1⟩
   | _, _ => false
 
@@ -102,12 +102,12 @@ theorem fagg_form_beispiele2 :
 
 /-- § 8 Abs 4, § 9 Abs 3: Grenztage und Reichweite. -/
 theorem fagg_form_ausnahmen :
-    giltTrotzAusnahme .paragraph8Abs1und3 .haeufigeHauslieferung false ⟨2015, 6, 30⟩ = false ∧ giltTrotzAusnahme .paragraph8Abs1und3 .haeufigeHauslieferung false ⟨2015, 7, 1⟩ = true ∧
-    giltTrotzAusnahme .paragraph8Abs2Satz1 .haeufigeHauslieferung false ⟨2027, 1, 1⟩ = true ∧ giltTrotzAusnahme .paragraph9 .haeufigeHauslieferung false ⟨2018, 6, 30⟩ = false ∧
-    giltTrotzAusnahme .paragraph9 .haeufigeHauslieferung false ⟨2018, 7, 1⟩ = true ∧ giltTrotzAusnahme .paragraph8Abs2Satz2und3 .sozialeDienste true ⟨2027, 1, 1⟩ = true ∧
+    giltTrotzAusnahme .paragraph8Abs1und3 .pauschalreise false ⟨2015, 6, 30⟩ = false ∧ giltTrotzAusnahme .paragraph8Abs1und3 .pauschalreise false ⟨2015, 7, 1⟩ = true ∧
+    giltTrotzAusnahme .paragraph8Abs2Satz1 .pauschalreise false ⟨2027, 1, 1⟩ = true ∧ giltTrotzAusnahme .paragraph9 .pauschalreise false ⟨2018, 6, 30⟩ = false ∧
+    giltTrotzAusnahme .paragraph9 .pauschalreise false ⟨2018, 7, 1⟩ = true ∧ giltTrotzAusnahme .paragraph8Abs2Satz2und3 .sozialeDienste true ⟨2027, 1, 1⟩ = true ∧
     giltTrotzAusnahme .paragraph8Abs2Satz2und3 .gesundheitsdienste true ⟨2027, 1, 1⟩ = true ∧ giltTrotzAusnahme .paragraph8Abs2Satz2und3 .sozialeDienste false ⟨2027, 1, 1⟩ = false ∧
     giltTrotzAusnahme .paragraph8Abs2Satz1 .sozialeDienste true ⟨2027, 1, 1⟩ = false ∧ giltTrotzAusnahme .paragraph9 .sozialeDienste true ⟨2027, 1, 1⟩ = false ∧
-    giltTrotzAusnahme .paragraph8Abs1und3 .liegenschaft true ⟨2027, 1, 1⟩ = false := by
+    giltTrotzAusnahme .paragraph8Abs1und3 .liegenschaft true ⟨2027, 1, 1⟩ = false ∧ giltTrotzAusnahme .paragraph9 .haeufigeHauslieferung true ⟨2027, 1, 1⟩ = false := by
   decide
 
 /-- Ohne die ausdrückliche Bestätigung der Zahlungspflicht bindet die Online-Bestellung nicht. -/

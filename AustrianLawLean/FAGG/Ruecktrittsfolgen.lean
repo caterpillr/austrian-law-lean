@@ -140,6 +140,7 @@ inductive Last where
   deriving DecidableEq, Repr
 
 /-- § 15 Abs 5, § 16 Abs 4, § 17 Satz 2: Darf diese Last auferlegt werden? Eine nicht genannte nie (`some false`); bei den genannten richtet es sich nach ihren eigenen Voraussetzungen (`none`).
+    § 17 nennt die „in §§ 15 und 16 angeführten Zahlungen“; § 15 Abs 5 führt auch die Mehrkosten nach § 14 Abs 2 an.
     * @key 20008847/p15/abs5
     * @key 20008847/p16/abs4
     * @key 20008847/p17/t1/satz2 -/
@@ -147,7 +148,7 @@ def lastMoeglich (v : Vertragsart) (l : Last) : Option Bool :=
   match v, l with
   | .ware, .ruecksendekosten | .ware, .wertminderung | .ware, .mehrkostenLieferart => none
   | .dienstOderVersorgung, .anteiligerBetrag => none
-  | .akzessorisch, .ruecksendekosten | .akzessorisch, .wertminderung | .akzessorisch, .anteiligerBetrag => none
+  | .akzessorisch, .ruecksendekosten | .akzessorisch, .wertminderung | .akzessorisch, .anteiligerBetrag | .akzessorisch, .mehrkostenLieferart => none
   | _, _ => some false
 
 /-- § 17 Satz 1: Gilt der Rücktritt auch für den zweiten Vertrag? Ja, wenn dieser akzessorisch ist (§ 3 Z 15); sonst sagt § 17 nichts.
@@ -179,7 +180,7 @@ theorem fagg_anteil_nie_ueber_preis (p g : Nat) (hg : 0 < g) : anteilBetragCent 
 /-- §§ 15 bis 17: Welche Lasten überhaupt in Frage kommen. -/
 theorem fagg_lasten :
     lastMoeglich .ware .sonstige = some false ∧ lastMoeglich .dienstOderVersorgung .ruecksendekosten = some false ∧ lastMoeglich .ware .anteiligerBetrag = some false ∧
-    lastMoeglich .akzessorisch .sonstige = some false ∧ lastMoeglich .akzessorisch .mehrkostenLieferart = some false ∧
+    lastMoeglich .akzessorisch .sonstige = some false ∧ lastMoeglich .akzessorisch .mehrkostenLieferart = none ∧
     lastMoeglich .ware .ruecksendekosten = none ∧ lastMoeglich .ware .wertminderung = none ∧ lastMoeglich .ware .mehrkostenLieferart = none ∧
     lastMoeglich .dienstOderVersorgung .anteiligerBetrag = none ∧ lastMoeglich .akzessorisch .ruecksendekosten = none ∧ lastMoeglich .akzessorisch .wertminderung = none ∧
     lastMoeglich .akzessorisch .anteiligerBetrag = none ∧ lastMoeglich .dienstOderVersorgung .wertminderung = some false := by

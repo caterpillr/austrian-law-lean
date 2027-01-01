@@ -30,6 +30,8 @@ Gelesen am 1. Jänner 2027 (RIS Justiz, alle Rechtssätze zu § 4 und § 10).
 
 **Wortlaut und Anhang.** § 4 Abs 3 lässt die Informationen nach Z 8 bis 10 durch die Muster-Belehrung erfüllen; Z 8 verlangt zugleich das Muster-Widerrufsformular. Das Modell hält beides getrennt: Die Belehrung erfüllt die Informationen, das Formular ist eigens zur Verfügung zu stellen.
 
+**Vertragsbestätigung (§ 7 Abs 3).** „sofern er diese Informationen dem Verbraucher nicht schon vor Vertragsabschluss auf einem dauerhaften Datenträger bereitgestellt hat“ lässt sich auf die ganze Bestätigung oder nur auf ihren Inhalt beziehen. Das Modell bezieht es auf den Inhalt: Die Bestätigung des Vertrags selbst ist immer zu geben. So auch Art 8 Abs 7 der Richtlinie 2011/83/EU, der den Vorbehalt nur beim Inhalt macht (Lesart; keine Entscheidung gelesen).
+
 ## Annahmen
 
 * Welche Angabe ‚gegebenenfalls‘ zutrifft, ist Eingabe; fehlt sie, ist das Ergebnis offen.
@@ -225,17 +227,17 @@ def beiBegrenztemMittelDirekt : Angabe → Bool
   | _ => false
 
 /-- § 7 Abs 3: Rechtzeitigkeit der Vertragsbestätigung auf dauerhaftem Datenträger. `angemessen` ist die Wertung zur Frist nach Vertragsschluss; bei Waren spätestens mit der Lieferung, bei Dienstleistungen vor Beginn.
-    War die Information schon vorher auf dauerhaftem Datenträger da, ist keine Bestätigung nötig (dann `ja`).
+    Die Zeitpunkte liegen auf derselben Zeitachse (fein genug, um am selben Tag früher und später zu unterscheiden). Die Bestätigung ist immer zu geben, auch wenn die Informationen schon vorher auf dauerhaftem Datenträger da waren (siehe Spannungen).
     @key 20008847/p7/abs3/satz1 -/
-def bestaetigung7 (schonDauerhaft ware : Bool) (angemessen : Wertung) (bestaetigungTag stichTag : Nat) : Wertung :=
-  if schonDauerhaft then .ja
-  else if (if ware then decide (bestaetigungTag ≤ stichTag) else decide (bestaetigungTag < stichTag)) then angemessen
+def bestaetigung7 (ware : Bool) (angemessen : Wertung) (bestaetigungZeit stichZeit : Nat) : Wertung :=
+  if (if ware then decide (bestaetigungZeit ≤ stichZeit) else decide (bestaetigungZeit < stichZeit)) then angemessen
   else .nein
 
-/-- § 7 Abs 3 Satz 2: Inhalt der Bestätigung bei digitalen Inhalten (§ 18 Abs 1 Z 11).
-    @key 20008847/p7/abs3/satz2 -/
-def bestaetigungsinhalt7 (digitalerInhaltMitZustimmung bestaetigtZustimmungUndKenntnis : Bool) : Bool :=
-  !digitalerInhaltMitZustimmung || bestaetigtZustimmungUndKenntnis
+/-- § 7 Abs 3: Inhalt der Bestätigung: alle Angaben des § 4 Abs 1, außer sie waren schon vor Vertragsabschluss auf dauerhaftem Datenträger da; bei digitalen Inhalten (§ 18 Abs 1 Z 11) auch Zustimmung und Kenntnisnahme.
+    * @key 20008847/p7/abs3/satz1
+    * @key 20008847/p7/abs3/satz2 -/
+def bestaetigungsinhalt7 (schonDauerhaft angabenEnthalten digitalerInhaltMitZustimmung bestaetigtZustimmungUndKenntnis : Bool) : Bool :=
+  (schonDauerhaft || angabenEnthalten) && (!digitalerInhaltMitZustimmung || bestaetigtZustimmungUndKenntnis)
 
 /-! ## § 10: Beginn vor Ablauf der Rücktrittsfrist -/
 
@@ -322,9 +324,10 @@ theorem fagg_form_beispiele :
     form7 true false false = true ∧ form7 true true false = false ∧ form7 true true true = true ∧ form7 false false true = false ∧
     beiBegrenztemMittelDirekt .z8 = true ∧ beiBegrenztemMittelDirekt .z14 = true ∧ beiBegrenztemMittelDirekt .z1 = true ∧ beiBegrenztemMittelDirekt .z2 = true ∧
     beiBegrenztemMittelDirekt .z4 = true ∧ beiBegrenztemMittelDirekt .z5 = true ∧ beiBegrenztemMittelDirekt .z9 = false ∧
-    bestaetigung7 true true .nein 99 0 = .ja ∧ bestaetigung7 false true .ja 10 10 = .ja ∧ bestaetigung7 false true .ja 11 10 = .nein ∧
-    bestaetigung7 false false .ja 9 10 = .ja ∧ bestaetigung7 false false .ja 10 10 = .nein ∧ bestaetigung7 false true .offen 10 10 = .offen ∧
-    bestaetigungsinhalt7 true false = false ∧ bestaetigungsinhalt7 true true = true ∧ bestaetigungsinhalt7 false false = true := by
+    bestaetigung7 true .ja 10 10 = .ja ∧ bestaetigung7 true .ja 11 10 = .nein ∧
+    bestaetigung7 false .ja 9 10 = .ja ∧ bestaetigung7 false .ja 10 10 = .nein ∧ bestaetigung7 true .offen 10 10 = .offen ∧
+    bestaetigungsinhalt7 true false false false = true ∧ bestaetigungsinhalt7 false true false false = true ∧ bestaetigungsinhalt7 false false false false = false ∧
+    bestaetigungsinhalt7 false true true false = false ∧ bestaetigungsinhalt7 false true true true = true := by
   decide
 
 /-- § 5 Abs 2: Ein anderer dauerhafter Datenträger zählt nur mit Zustimmung. -/

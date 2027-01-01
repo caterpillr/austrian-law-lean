@@ -41,7 +41,7 @@ theorem frage_zusatzvertrag : Ruecktrittsfolgen.giltAuchFuer true true false tru
 theorem frage_altersvorsorge : Finanzdienstleistungen.fristTage true = 30 ∧ Finanzdienstleistungen.fristTage false = 14 := by decide
 
 /-- **Frage:** Ich habe in Österreich am Telefon ein Finanzprodukt abgeschlossen und erst am selben Tag davor die Unterlagen bekommen. Muss man mich noch einmal an den Rücktritt erinnern?
-    **Antwort:** Ja, wenn Sie die Informationen weniger als einen Tag vor dem Abschluss bekommen haben. Die Erinnerung muss zwischen einem und sieben Tagen danach auf einem dauerhaften Datenträger kommen; ob ein Erinnern genau am ersten oder siebten Tag genügt, ist offen (§ 18a Abs 4 FAGG). -/
+    **Antwort:** Ja, wenn Sie die Informationen weniger als einen Tag vor dem Abschluss bekommen haben. Die Erinnerung muss zwischen einem und sieben Tagen danach auf einem dauerhaften Datenträger kommen; ob ein Erinnern genau am ersten oder siebten Tag genügt, ist offen. Das gilt für Verträge ab 1. Oktober 2026; für manche Finanzprodukte gelten eigene Gesetze (§ 18a FAGG). -/
 theorem frage_erinnerung :
     Finanzdienstleistungen.erinnerungNoetig 5 = true ∧ Finanzdienstleistungen.erinnerungRechtzeitig true 3 = .ja := by decide
 

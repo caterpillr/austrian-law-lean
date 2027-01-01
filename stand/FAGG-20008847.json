@@ -372,6 +372,9 @@
       "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FAGG/Strafen.lean"
+      ],
+      "historisch": [
+        "NOR40192493"
       ]
     }
   ],
