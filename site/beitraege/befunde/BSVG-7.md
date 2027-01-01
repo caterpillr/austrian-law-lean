@@ -1,0 +1,4 @@
+## 2. Ausbildung, Arbeit und Soziales
+
+- **Wer den Hof in den zehn Jahren vor dem Stichtag übergeben hat, bekommt bei der Ausgleichszulage einen Pauschalbetrag angerechnet, nicht das tatsächliche Ausgedinge.** 2027 sind es ab 3 900 Euro Einheitswert allein 101,37 Euro im Monat, bei Miteigentum nur der Anteil; Ausnahmen gibt es unter anderem für Personen, die nicht Eigentümer oder Verpächter waren, ohne festgestellten Einheitswert, bei Übergabe an den Partner im Haushalt und wenn das Ausgedinge ohne eigenes Zutun ganz ausfällt (§ 140 Abs 7 und 8 BSVG).
+- **Legt der Ehegatte oder eingetragene Partner im Haushalt sein Einkommen nicht offen, zählt bei der Bauernpension die Höchstbeitragsgrundlage.** 2027 sind das 8 645 Euro im Monat, sodass die Zulage bis zum Nachweis ausbleibt (§ 142 Abs 4 BSVG).
