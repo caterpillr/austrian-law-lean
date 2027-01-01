@@ -24,9 +24,9 @@ Zitate:
 * **§ 57 Abs 1:** „Ein Finanzamt kann aus Gründen der Zweckmäßigkeit, insbesondere zur Vereinfachung oder Beschleunigung des Verfahrens, die
   Erhebung einer Abgabe auf das andere Finanzamt mit Bescheid befristet oder unbefristet übertragen, sofern nicht überwiegende Interessen der
   Partei entgegenstehen.“
-* **§ 57 Abs 4 BAO** (BGBl. I Nr. 129/2026, § 323 Abs 93 BAO, ab 1. Jänner 2027; die RIS-Gesamtfassung zeigte das am 30. Dezember 2026 noch nicht, gelesen ist die Kundmachung; Art 13 Z 4): *Das aufgrund eines Bescheides gemäß Abs. 1 oder 2 zuständige Finanzamt kann auf Antrag oder von Amts wegen den Bescheid gemäß Abs. 1 oder 2, der zu seiner Zuständigkeit geführt hat, aufheben, wenn die Gründe für die Übertragung der Zuständigkeit weggefallen sind.*
-* **§ 48 Abs 1 Satz 1 BAO ab 2027** (Art 13 Z 1): Statt „für Zwecke der Festsetzung von Beschwerdezinsen (§ 205a) oder“ heißt es „zum Zweck“: der Antrag dient nur noch der Aussetzung der Einhebung (§ 212a).
-* **§ 63 Abs 1 und 2 BAO ab 2027** (Art 13 Z 5): In Z 10 entfällt „im Zeitraum der Fixpreisphase gemäß § 9 Z 1 NEHG 2022,“, Z 11 nennt § 7 CBAM-VG 2023, neu ist Z 12 *die Vollziehung der in § 49 Abs. 2 des Emissionszertifikategesetzes 2011 – EZG 2011, BGBl. I Nr. 118/2011 in der Fassung des Bundesgesetzes BGBl. I Nr. 196/2023, genannten Aufgaben durch das Amt für den nationalen Emissionszertifikatehandel.* Abs 2 Satz 2 nennt neben dem Altlastenbeitrag auch die Vollziehung des CO2-Grenzausgleichssystems.
+* **§ 57 Abs 4 BAO** (BGBl. I Nr. 129/2026, § 323 Abs 93 BAO, `NOR40282793`, seit 1. Jänner 2027; Art 13 Z 4): „Das aufgrund eines Bescheides gemäß Abs. 1 oder 2 zuständige Finanzamt kann auf Antrag oder von Amts wegen den Bescheid gemäß Abs. 1 oder 2, der zu seiner Zuständigkeit geführt hat, aufheben, wenn die Gründe für die Übertragung der Zuständigkeit weggefallen sind. Abs. 3 gilt sinngemäß.“
+* **§ 48 Abs 1 Satz 1 BAO ab 2027** (`NOR40282790`, Art 13 Z 1): Statt „für Zwecke der Festsetzung von Beschwerdezinsen (§ 205a) oder“ heißt es „zum Zweck“: der Antrag dient nur noch der Aussetzung der Einhebung (§ 212a).
+* **§ 63 Abs 1 und 2 BAO ab 2027** (`NOR40282794`, Art 13 Z 5): In Z 10 entfällt „im Zeitraum der Fixpreisphase gemäß § 9 Z 1 NEHG 2022,“, Z 11 nennt § 7 CBAM-VG 2023, neu ist Z 12 „die Vollziehung der in § 49 Abs. 2 des Emissionszertifikategesetzes 2011 – EZG 2011, BGBl. I Nr. 118/2011 in der Fassung des Bundesgesetzes BGBl. I Nr. 196/2023, genannten Aufgaben durch das Amt für den nationalen Emissionszertifikatehandel.“ Abs 2 Satz 2 nennt neben dem Altlastenbeitrag auch die Vollziehung des CO2-Grenzausgleichssystems.
 * **§ 58 Satz 1:** „Die Zuständigkeit des einen Finanzamtes endet in dem Zeitpunkt, in dem das andere Finanzamt von den seine Zuständigkeit
   begründenden Voraussetzungen Kenntnis erlangt.“
 * **§ 58 Satz 3:** „Solange er nicht verständigt worden ist, kann er Anbringen an jedes Finanzamt richten.“
@@ -373,7 +373,8 @@ inductive Amtswechsel where
   deriving DecidableEq, Repr
 
 /-- § 57 Abs 4 (ab 2027): Kann das aufgrund der Übertragung zuständige Finanzamt den Übertragungsbescheid aufheben?
-    Nur, wenn die Gründe weggefallen sind, dann im Ermessen (`offen`); sonst nein. Vor 2027 gibt es Abs 4 nicht (`none`). -/
+    Nur, wenn die Gründe weggefallen sind, dann im Ermessen (`offen`); sonst nein. Vor 2027 gibt es Abs 4 nicht (`none`).
+    @key p57/abs4 -/
 def uebertragungAufheben (tag : Datum) (gruendeWeggefallen : Bool) : Option Wertung :=
   if Datum.lt tag ⟨2027, 1, 1⟩ then none else some (if gruendeWeggefallen then .offen else .nein)
 
