@@ -232,7 +232,7 @@ def abgabe (tag : Datum) (s : Zulassung.Spezialitaet) (f : Ausnahmefaelle) (p : 
   if !Begriff.heutigeFassung tag then .offen
   else match Zulassung.pruefeZulassung s with
     | .erlaubt g => .grund g
-    | .verbotenOhneZulassung =>
+    | .keinGrundNachP7 =>
       if sonderfallGreift x then .sonderfall
       else if x.gewebeGenehmigt then .gewebeVerfahren
       else if x.parallelimportGenehmigt then .parallelimport
