@@ -204,11 +204,13 @@ def veroeffentlichungPflicht (auszahlung : Datum) (ausgeschlossen hinderungsgrun
   Wertung.und (paragraf3Anwendbar auszahlung) (Wertung.und (Wertung.nicht ausgeschlossen) (Wertung.nicht hinderungsgrund))
 
 /-- Zugänglichkeit: zwei Jahre ab der Veröffentlichung (§ 3 Abs 4 Satz 1). `ja` vor dem Jahrestag, `offen` am Jahrestag (bzw. im Bereich des
-    verschobenen Endes), `nein` nach dem spätesten Ende und vor der Veröffentlichung.
+    verschobenen Endes), `nein` nach dem spätesten Ende und vor der Veröffentlichung; `offen` für eine Veröffentlichung vor 2022.
 
 @key 20000530/p3@LTI40047720/abs4/satz1 -/
 def zugaenglichPflicht (veroeffentlicht heute : Datum) : Wertung :=
-  if heute.toTag < veroeffentlicht.toTag then .nein else aufbewahrungPflicht veroeffentlicht heute 2 .nein
+  if veroeffentlicht.lt ⟨2022, 1, 1⟩ then .offen
+  else if heute.lt veroeffentlicht then .nein
+  else aufbewahrungPflicht veroeffentlicht heute 2 .nein
 
 /-- Löschung der Informationen nach § 3 Abs 4 Satz 2: „nach dem Ablauf von weiteren fünf Jahren“, also sieben Jahre ab der Veröffentlichung.
 

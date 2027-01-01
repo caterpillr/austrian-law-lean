@@ -37,7 +37,9 @@ Normsuchen im RIS am 1. 1. 2027 zu „SprengmG 2010“ §§ 33, 34 und 35 (Justi
 
 ## Befunde
 
-* **Lagern ohne Lager (`lagerung`):** Bis zehn Kilogramm braucht es kein bewilligtes Lager, ein Gramm darüber schon.
+* **Lagern ohne Lager (`lagerung`):** Bis zehn Kilogramm braucht es kein bewilligtes Lager, ein Gramm darüber schon. Auch die
+  Kleinmenge ist nicht frei aufzubewahren: § 23 der Sprengmittellagerverordnung verlangt einen geeigneten Raum und ein
+  versperrtes Behältnis (nicht modelliert).
 * **Lager (`hoechstbelagErlaubt`, `pruefAbstandJahre`):** Die Höchstbelagsmenge muss unter zehn Tonnen bleiben. Bis 500
   Kilogramm wird spätestens alle drei Jahre geprüft, darüber jedes Jahr.
 * **Verzeichnisse (`verzeichnisAufbewahrung`):** Bei Ende der Gewerbeberechtigung sind sie der Behörde zu übergeben, auch
@@ -45,6 +47,12 @@ Normsuchen im RIS am 1. 1. 2027 zu „SprengmG 2010“ §§ 33, 34 und 35 (Justi
 
 ## Nicht modelliert
 
+* Sprengmittellagerverordnung (Gesetzesnummer `20007123`, gelesen am 1. 1. 2027 in der geltenden Fassung): § 23 (Aufbewahrung
+  von Kleinmengen: geeigneter Raum, versperrtes Behältnis, Löschhilfen, Rauchverbot, Zündmittel in der Originalverpackung,
+  Ausnahme für Schießwettbewerbe), die Bauvorschriften für Lager (§§ 3 bis 22) und § 25 (Übergang). `stehtNichtEntgegen`
+  sagt nichts darüber.
+* Bergbau-Sprengmittellagerungsverordnung (Gesetzesnummer `20007637`): Lagern durch Bergbauberechtigte und Fremdunternehmer
+  für Zwecke des MinroG.
 * Die Verordnung nach § 35 Abs 2 und 3 (Bauweise, Behältnisse, Betriebsvorschriften), die Muster der Anlage H,
   § 2 Abs 3 (ausgenommene Lager), § 48 Abs 3 bis 6 (Übergang).
 * Aufzeichnungen der Händler ohne Verzeichnispflicht (§ 12h Abs 3).

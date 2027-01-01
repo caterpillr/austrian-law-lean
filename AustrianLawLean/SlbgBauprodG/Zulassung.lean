@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Salzburger Bauproduktegesetz: Dauer der Bautechnischen Zulassung (§ 8 Abs 4)
@@ -62,6 +63,7 @@ namespace AustrianLawLean.SlbgBauprodG.Zulassung
 
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Datum
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (offenBis beruehrt2020 verlaengertAntrag endeAvgOderArt5)
 
 /-- Höchstdauer einer Befristung (Satz 4) und jeder Verlängerung (Satz 5) in Jahren. -/
 def hoechstdauerJahre : Nat := 5
@@ -90,10 +92,15 @@ def befristungZulaessig (stichtag ende : AustrianLawLean.Grundlagen.Datum) : Wer
 
 /-- Verlängerung: der Antrag (`antrag`) wird vor dem Ablauf der bisherigen Frist (letzter Tag `ablauf`) eingebracht.
     `ja` bis zum Ablauf; fällt dieser auf einen freien Tag, `offen` bis zum nächsten Werktag; danach `nein`. Für einen Ablauf
-    vor dem 1. 1. 2015 `offen`. -/
+    vor dem 1. 1. 2015 `offen`. Lief die Frist (höchstens fünf Jahre vor dem Ablauf beginnend) im Frühjahr 2020, ist ein
+    sonst verspäteter Antrag bis zum verlängerten Ende `offen` (COVID-19-VwBG, **Lesart**: wie ein verfahrenseinleitender
+    Antrag). -/
 def verlaengerungAntragRechtzeitig (ablauf antrag : AustrianLawLean.Grundlagen.Datum) : Wertung :=
   if ablauf.lt fassungBeginn = true then .offen
-  else AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung ablauf antrag
+  else
+    let beginn : AustrianLawLean.Grundlagen.Datum := ⟨ablauf.jahr - hoechstdauerJahre, ablauf.monat, ablauf.tag⟩
+    offenBis (AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung ablauf antrag) (beruehrt2020 beginn ablauf)
+      (endeAvgOderArt5 (verlaengertAntrag beginn ablauf)) antrag
 
 /-- Eine Verlängerung nach Ablauf `ablauf`, beantragt am `antrag`, bis zum Ende `neuesEnde`: die Verlängerung beginnt am
     Tag nach dem Ablauf (Lesart) und darf höchstens fünf Jahre dauern. Ein verspäteter Antrag oder eine zu lange Dauer ergeben
@@ -170,6 +177,10 @@ theorem verlaengerung_fuenf_jahre :
 /-- Beispiel: Eine verspätete Verlängerung ist nicht zulässig, auch wenn die neue Dauer fünf Jahre nicht übersteigt. -/
 theorem verlaengerung_verspaetet_nein :
     verlaengerungZulaessig ⟨2031, 12, 31⟩ ⟨2032, 1, 2⟩ ⟨2036, 12, 31⟩ = .nein := by
+  decide +kernel
+
+/-- Beispiel Frühjahr 2020: Ablauf 31. 3. 2020, Antrag am 15. 4. 2020: nicht sicher verspätet. -/
+theorem verlaengerung_fruehjahr2020_offen : verlaengerungAntragRechtzeitig ⟨2020, 3, 31⟩ ⟨2020, 4, 15⟩ = .offen := by
   decide +kernel
 
 end AustrianLawLean.SlbgBauprodG.Zulassung
