@@ -101,7 +101,9 @@ def hersteller (gewerbsmaessig : Bool) : Hersteller := if gewerbsmaessig then .u
 /-- § 74 Abs 1 Satz 1 und Abs 6: Bestehen am Tag `tag` die ausschließlichen Rechte am Bild? Die Schutzfrist muss laufen (aus Aufnahme, Veröffentlichung und Schutz im EWR am 1. Juli 1995, mit den Übergangsregeln); dann
     entfällt das Recht seit 2022 nur, wenn das Bild ein Werk der bildenden Künste mit abgelaufener Schutzfrist wiedergibt. `offen`: Tag vor dem 1. April 1996 oder vor der Aufnahme, Frist nicht sicher bestimmbar, oder die
     Ausnahme ist ungeklärt.
-    * @key 10001848/p74/abs1/satz1 -/
+    * @key 10001848/p74/abs1/satz1
+    * @key 10001848/p116/abs17/satz1
+    * @key 10001848/p116/abs17/satz2 -/
 def herstellerRechtBesteht (tag : Datum) (aufnahme : Nat) (veroeffentlicht : Option Nat) (imEwrGeschuetzt1995 gibtGemeinfreiesKunstwerkWieder : Wertung) : Wertung :=
   let s := lichtbildEndeMitUebergang aufnahme veroeffentlicht imEwrGeschuetzt1995
   if tag.lt ⟨1996, 4, 1⟩ || decide (tag.jahr < aufnahme) then Wertung.offen

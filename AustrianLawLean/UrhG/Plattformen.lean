@@ -169,7 +169,8 @@ def sperreUnzulaessig (vonNutzernHochgeladen keinVerstoss durchMassnahmeNichtVer
 def identifizierungUnzulaessig (nutzerIdentifiziert imEinklangMitDatenschutzrecht : Wertung) : Wertung := und nutzerIdentifiziert (nicht imEinklangMitDatenschutzrecht)
 
 /-- § 116 Abs 13 Satz 3: Bis wann die Pflichten des § 89b umgesetzt sein mussten: bestehende Anbieter bis 1. April 2022, später hinzutretende innerhalb von drei Monaten
-    ab Aufnahme der Tätigkeit. -/
+    ab Aufnahme der Tätigkeit.
+    * @key 10001848/p116/abs13/satz3 -/
 def umsetzungsfrist89b (bestandBeimInkrafttreten : Bool) (aufnahme : Datum) : Datum := if bestandBeimInkrafttreten then ⟨2022, 4, 1⟩ else aufnahme.plusMonate 3
 
 /-- Art und Umfang eines Ausschnitts (§ 89b Abs 3 Satz 4). -/

@@ -68,8 +68,9 @@ def istDatenbank (betriebsprogramm sammlungUnabhaengigerElemente systematischOde
 def istDatenbankwerk (datenbank auswahlOderAnordnungEigentuemlich : Wertung) : Wertung := und datenbank auswahlOderAnordnungEigentuemlich
 
 /-- § 40f Abs 3 mit § 40b: Hat der Dienstgeber das Recht an einem Datenbankwerk? Wie bei Programmen (`UrhG.Computerprogramme.dienstgeberRecht`) für ab dem 1. März 1993 geschaffene; für ältere
-    offen (Lesart).
-    @key 10001848/p40f/abs3 -/
+    offen (Lesart). Für die zwischen 1. März 1993 und 31. Dezember 1997 geschaffenen beruht das Ergebnis auf Art 4 Abs 1 der Novelle 1998 (§§ 40f bis 40h auch für früher geschaffene Datenbankwerke; Beispiel 1. März 1993).
+    @key 10001848/p40f/abs3
+    * @key 10001848/art4@NOR12160367/abs1 -/
 def dienstgeberRechtDatenbankwerk (geschaffen : Datum) (dienstnehmer inErfuellung anderesVereinbart : Wertung) : Anspruchsfolge :=
   if AustrianLawLean.UrhG.Computerprogramme.seit1993 geschaffen then AustrianLawLean.UrhG.Computerprogramme.dienstgeberRecht geschaffen dienstnehmer inErfuellung anderesVereinbart
   else .offen

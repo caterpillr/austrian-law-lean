@@ -229,7 +229,8 @@ inductive Inhaber where
   deriving DecidableEq, Repr
 
 /-- § 69 Abs 1 Satz 1. `drehbeginnNach2005`: die Aufnahme des Films begann nach dem 31. Dezember 2005 (Übergang der Novelle BGBl I Nr 22/2006); für ältere Filme ist das Ergebnis `offen`.
-    * @key 10001848/p69/abs1/satz1 -/
+    * @key 10001848/p69/abs1/satz1
+    * @key 10001848/art4@NOR40074752/abs2 -/
 def verwertungsrechtsInhaber (drehbeginnNach2005 zumZweckGewerbsmaessigenFilms kenntnisDesZwecks : Wertung) : Inhaber :=
   match drehbeginnNach2005 with
   | .ja => match und zumZweckGewerbsmaessigenFilms kenntnisDesZwecks with

@@ -3758,6 +3758,7 @@ import AustrianLawLean.Fragen.Unternehmenssteuern
 import AustrianLawLean.Fragen.Urheberrecht
 import AustrianLawLean.Fragen.UrheberrechtAusnahmen
 import AustrianLawLean.Fragen.UrheberrechtDurchsetzung
+import AustrianLawLean.Fragen.UrheberrechtGeltung
 import AustrianLawLean.Fragen.UrheberrechtVertraege
 import AustrianLawLean.Fragen.UrheberrechtVerwerten
 import AustrianLawLean.Fragen.UrheberrechtWerkUndUrheber
@@ -8164,6 +8165,7 @@ import AustrianLawLean.URG.Haftung
 import AustrianLawLean.URG.Reorganisation
 import AustrianLawLean.URG.Verfahren
 import AustrianLawLean.URG.Wirkungen
+import AustrianLawLean.UrhG.Altwerke
 import AustrianLawLean.UrhG.Auskunft
 import AustrianLawLean.UrhG.Auslegungsregeln
 import AustrianLawLean.UrhG.BarrierefreiUndDataMining
@@ -8182,6 +8184,8 @@ import AustrianLawLean.UrhG.Folgerecht
 import AustrianLawLean.UrhG.FreieWerke
 import AustrianLawLean.UrhG.GeistigeInteressen
 import AustrianLawLean.UrhG.Geldansprueche
+import AustrianLawLean.UrhG.GeltungLeistungsschutz
+import AustrianLawLean.UrhG.Geltungsbereich
 import AustrianLawLean.UrhG.Lichtbild
 import AustrianLawLean.UrhG.Lizenzen
 import AustrianLawLean.UrhG.NachrichtenUndTitel
@@ -8199,6 +8203,7 @@ import AustrianLawLean.UrhG.Sendung
 import AustrianLawLean.UrhG.Speichermedienverguetung
 import AustrianLawLean.UrhG.Strafen
 import AustrianLawLean.UrhG.TechnischeMassnahmen
+import AustrianLawLean.UrhG.Uebergang
 import AustrianLawLean.UrhG.Unterlassung
 import AustrianLawLean.UrhG.Unterricht
 import AustrianLawLean.UrhG.Urheber

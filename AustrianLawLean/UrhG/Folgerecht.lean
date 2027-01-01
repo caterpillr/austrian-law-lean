@@ -130,7 +130,8 @@ def durchTodBeendet (tag : Datum) (letzterUrheberVerstorben : Wertung) : Wertung
 
 /-- § 16b Abs 1, 2 Satz 1 und 4, § 60 Abs 2 (Fassung 2006 bis 2011): Besteht der Anspruch? Vor 2006 folgt aus § 16b keiner. Fehlt der Mindestpreis oder die
     Beteiligung des Kunstmarkts, greift Abs 4 oder war der (letzte) Urheber bei einem Verkauf bis 2011 schon gestorben, ist er ausgeschlossen.
-    @key 10001848/p16b/abs2/satz1 -/
+    @key 10001848/p16b/abs2/satz1
+    * @key 10001848/art4@NOR40074752/abs1 -/
 def anspruch (v : Verkauf) : Anspruchsfolge :=
   if v.tag.toTag < (Datum.mk 2006 1 1).toTag then .nichtAusDieser
   else if v.preisCent < mindestpreisAm v.tag then .ausgeschlossen
