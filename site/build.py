@@ -2092,6 +2092,7 @@ FRAGEN_GRUPPE = {
     "FoerderungKaernten": 5,  # AustrianLawLean/Fragen/FoerderungKaernten.lean (K-WFG, K-LWG)
     "LandesverwaltungsrichterBezuege": 2,  # AustrianLawLean/Fragen/LandesverwaltungsrichterBezuege.lean
     "LandesverwaltungsrichterRuhestand": 2,  # AustrianLawLean/Fragen/LandesverwaltungsrichterRuhestand.lean
+    "KtnDienstrechtUrlaub": 2,  # AustrianLawLean/Fragen/KtnDienstrechtUrlaub.lean
     "LehrerDiensthoheit": 2,  # AustrianLawLean/Fragen/LehrerDiensthoheit.lean (Wien, Burgenland)
     "WeiterverwendungSteiermark": 7,  # AustrianLawLean/Fragen/WeiterverwendungSteiermark.lean (StDWG)
     "GanztagsschuleOOe": 2,  # AustrianLawLean/Fragen/GanztagsschuleOOe.lean (Oö. POG §§ 3a, 37)
