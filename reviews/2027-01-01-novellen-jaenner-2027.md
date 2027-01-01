@@ -50,6 +50,11 @@ Folgepakete (Modul rechnet noch die Fassung davor, Hinweis im Modulkopf, soweit 
 * **Außer Kraft getretene Normen** sind in `stand/` datiert. Verordnungen mit Jahresbeträgen rechnen die Module jahresgebunden;
   ob jeder Betrag für 2027 erfasst ist, wurde nicht einzeln geprüft. Module zum ADBG 2021 nennen auch das ADBG 2027,
   wurden aber nicht Paragraf für Paragraf darauf umgestellt.
+* **Übersichtsseiten:** Viele Zeilen (u. a. `betraege.md`, `fristen.md`, `altersgrenzen.md`, `fischen.md`, `zelten.md`,
+  `landesabgaben.md`) verlinken noch die Dokumente vor dem 1. Jänner 2027. Nachgezogen sind nur die Links, an denen ein Test
+  anschlug (GSVG § 102a, HDG § 65, BSVG § 24, Oö. Wohnbeihilfen-Verordnung § 2, BAO §§ 121a und 125, Tir. NPG Hohe Tauern § 3);
+  dort wurde der neue Text verglichen.
+
 ## Mutationsprüfung
 
 `tools/mutiere.py` über die Module mit geänderten Funktionen. Lücken an den geänderten Stellen sind mit Grenzfällen geschlossen.
