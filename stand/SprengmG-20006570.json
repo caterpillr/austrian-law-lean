@@ -92,6 +92,194 @@
       "dateien": [
         "AustrianLawLean/SprengmG/Besitz.lean"
       ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40112190",
+      "hash": "sha256:67e92a1f70280b14368d3fa3baa366ce3f1facfde49aa30cec86b68764faf58b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SprengmG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40112192",
+      "hash": "sha256:d40d5e0740468788f79839a2140b41794adb52064413f5e3aaafccf171a3ad9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SprengmG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40112224",
+      "hash": "sha256:2cd2b38ea64b80790fb728b7fed4b7867e32e3f101b8432598a177a0127b1b1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SprengmG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40112226",
+      "hash": "sha256:dc4c5305732d5c0f41ca9d807eb6ea8ba11b97f9da70c4f16899de22d2476da4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SprengmG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40112218",
+      "hash": "sha256:c7a490e351831041d842bbb1fd465e1859ce9b6ac4ca54be39fb6cfa1eaa3fc1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SprengmG/Lager.lean"
+      ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40112219",
+      "hash": "sha256:163181ac791717415b6beb83ede12b0270fd029eebbc3ca5c4741d9b2bbe32b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SprengmG/Lager.lean"
+      ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40112198",
+      "hash": "sha256:a0b1058d1f85845f687db654bb9cd0effef37d7f825a6d495b78669b31db17e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SprengmG/Verantwortliche.lean"
+      ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40112200",
+      "hash": "sha256:4bdfcddfa44d176ec78de09c8141b682a50536a3640acfaa88cbc374b02e9712",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SprengmG/Verantwortliche.lean"
+      ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40112204",
+      "hash": "sha256:f954628ba80393149d5830db4c2a7965999352c04987d07fa7c5ceed37405c3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SprengmG/Verantwortliche.lean"
+      ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40112210",
+      "hash": "sha256:fd526c8e3a8d84e2d595edbdb3decb065ace45c3bc4e488c56b035a00d8ac20f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SprengmG/Verantwortliche.lean"
+      ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40112211",
+      "hash": "sha256:79d808d759e9167d7baca80190bcbbf936883668734a51999841b4d786bd1357",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SprengmG/Verantwortliche.lean"
+      ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40112221",
+      "hash": "sha256:6443efb05a3d0f30e345f845cfc58e215524a79314b2b38b0c81e6b438fbc19e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SprengmG/Verantwortliche.lean"
+      ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40175953",
+      "hash": "sha256:2df7b0cbf83c632df3931ff1ae1e9dc25534b6b04b772167006d71997ffab38f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SprengmG/Lager.lean"
+      ],
+      "historisch": [
+        "NOR40112217"
+      ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40175949",
+      "hash": "sha256:4eacc1a986cf060a09bb15234a8f17ac556c801203596596f48b3effa0bce493",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SprengmG/Verantwortliche.lean"
+      ],
+      "historisch": [
+        "NOR40112205"
+      ]
     }
   ]
 }
