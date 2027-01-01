@@ -1,4 +1,4 @@
-# Nachprüfung sprengmg-fristen-lager (p0101-7)
+# Nachprüfung sprengmg-fristen-lager
 
 Vorgehen: erst Gesetzestext, Fragen und Grenztage, dann Modell; das frühere Review zuletzt. Nur gelesen, kein Build, kein RIS-Abruf.
 Fristenden und Grenztage der Beispiele stimmen mit der eigenen Rechnung überein (30./31. 3., 4./5. 5., 2./3. 9., 2./3. 7., 2./3. 3.).

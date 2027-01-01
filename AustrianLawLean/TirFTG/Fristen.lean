@@ -60,7 +60,7 @@ Keine belegten Spannungen.
 
 * § 3 Abs 1 Satz 1 (Bereitstellung der Anwendung) und die Angaben der Abfrage in § 3 Abs 1 lit a, b, d: Inhalt der Anwendung, nicht
   rechnerisch.
-* § 3 Abs 2 (Veröffentlichung auf der Website): Verfahren, keine Frist.
+* § 3 Abs 2 (Veröffentlichung auf der Website): nur ob zu veröffentlichen ist (`veroeffentlichungPflicht`), nicht Form und Verfahren.
 * § 3 Abs 5 (Kredite): Die ausbezahlte Kreditsumme wird veröffentlicht; gleiche Fristen, Rechenregel nicht ausgeführt.
 * § 3a (nicht in Kraft).
 * § 4 bis § 11 (Begriffe, Leistungsempfänger, Leistungsverpflichtete, leistende und abfrageberechtigte Stellen, vom Land verschiedene

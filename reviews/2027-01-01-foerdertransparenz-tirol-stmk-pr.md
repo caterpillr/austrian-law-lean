@@ -1,4 +1,4 @@
-# Review p0101-7: Fördertransparenz Tirol und Steiermark (Fristen, Fragen)
+# Zweite Prüfung: Fördertransparenz Tirol und Steiermark (Fristen, Fragen)
 
 Nur gelesen (Gesetzestext vom Themenordner, Diff, Prüfblatt); nichts gebaut oder geändert, RIS und Web nicht abgefragt. `tools/stellen.py` lief: 0 Fehler.
 T = `TirFTG/Fristen.lean`, S = `StmkFTG/Fristen.lean`, F = `Fragen/FoerdertransparenzLaender.lean`. Theoreme gibt es keine, nur `example`.

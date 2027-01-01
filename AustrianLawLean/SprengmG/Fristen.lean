@@ -59,6 +59,7 @@ Rechtssatz.
 * § 6 Abs 5 Satz 3 und § 42 Abs 3 Satz 2 (Höhe der Entschädigung nach dem Verwertungserlös).
 * § 8 Abs 1 (unverzügliche Verständigung, sichere Lagerung, Vernichtung), § 40 Abs 1 (Voraussetzungen der vorläufigen
   Sicherstellung, Bestätigung), § 42 Abs 1 (wann entzogen wird) und Abs 4 (Verschulden nach § 76 Abs 2 AVG).
+* § 41 (Verfall nach einer Verwaltungsübertretung): `verbleib` setzt voraus, dass nichts für verfallen erklärt ist.
 * Entziehung selbst, Beschwerde und der Zeitpunkt der Rechtskraft: Eingaben.
 
 Keine Rechtsauskunft. Siehe README.

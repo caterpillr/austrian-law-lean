@@ -143,6 +143,8 @@ inductive Schritt where
     `mangel` meint den bei der Prüfung festgestellten Mangel, `auftragAbgelaufen` sagt, ob ein Auftrag erteilt wurde und seine
     Frist abgelaufen ist, `erfuellt`, ob der Zustand inzwischen hergestellt ist, `fristgerecht`, ob das binnen der Frist geschah.
     Wer erst nach Fristablauf erfüllt, dem Auftrag also nicht fristgerecht entsprochen hat, kommt ins Entziehungsverfahren.
+    § 33 Abs 5 sagt nur ‚nicht entsprochen‘, ohne ‚fristgerecht‘; weil der Auftrag eine Frist setzt, gilt dort dasselbe (**Lesart**).
+    Nicht erfüllt und zugleich fristgerecht erfüllt ist eine unmögliche Eingabe (`offen`).
     § 12h Abs 3 (Aufzeichnungen der Händler, § 33 Abs 4 und 5 sinngemäß) ist nicht modelliert.
     @key 20006570/p35/abs6/satz1
     @key 20006570/p35/abs6/satz2
@@ -152,6 +154,7 @@ def schritt (mangel auftragAbgelaufen erfuellt fristgerecht : Wertung) : Schritt
   | .nein => .keiner
   | .offen => .offen
   | .ja => match auftragAbgelaufen, erfuellt, fristgerecht with
+    | _, .nein, .ja => .offen
     | _, _, .ja => .keiner
     | .nein, .ja, _ => .keiner
     | .nein, _, _ => .auftrag
@@ -232,6 +235,9 @@ example : schritt .ja .ja .ja .nein = .entziehungsverfahren := by decide
 example : schritt .ja .nein .ja .offen = .keiner := by decide
 example : schritt .ja .ja .ja .offen = .offen := by decide
 example : schritt .offen .nein .nein .nein = .offen := by decide
+/- Unmöglich: nicht erfüllt, aber fristgerecht erfüllt. -/
+example : schritt .ja .ja .nein .ja = .offen := by decide
+example : schritt .ja .nein .nein .ja = .offen := by decide
 
 example : sicherstellungDarfAngeordnet .ja .ja .ja = .ja := by decide
 example : sicherstellungDarfAngeordnet .ja .nein .ja = .nein := by decide

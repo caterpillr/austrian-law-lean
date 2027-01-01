@@ -31,8 +31,8 @@ das heißt spätestens von da an. Was zwischen dem Inkrafttreten und diesen Tage
   die Unzumutbarkeit ist eine eigene Eingabe.
 * **Zeit zwischen Inkrafttreten und „jedenfalls“-Datum (Lesart).** Das Modell antwortet dort `offen`, weil „jedenfalls ab“ einen spätesten
   Zeitpunkt nennt, nicht den frühesten.
-* **Vollständigkeit ab 2025 (Lesart).** Der Text nennt kein erstes Kalenderjahr. Das Modell verlangt die Erklärung für 2025 (das erste Jahr, in dem
-  das Gesetz gilt) und nicht für frühere Jahre.
+* **Vollständigkeit ab 2025 (Lesart).** Der Text nennt kein erstes Kalenderjahr. Für 2025 (das erste Jahr, in dem das Gesetz gilt)
+  ist die Pflicht `offen`, für frühere Jahre gibt es keine Erklärung, ab 2026 ist sie verlangt.
 * **Löschung nach Jahren:** wie im gemeinsamen Modul; Am Jahrestag selbst ist die Pflicht `offen`, an freien Tagen bis zum nächsten Werktag.
 
 ## Rechtsprechung

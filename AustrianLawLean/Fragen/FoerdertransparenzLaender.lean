@@ -16,12 +16,12 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- **Frage:** Das Land Tirol hat Ihnen am 2. März 2026 eine Förderung ausbezahlt. Muss es sie an die Transparenzdatenbank melden, und bis wann?
-    **Antwort:** Ja, außer es handelt sich um eine Entschädigung oder um eine andere Ausnahme des Gesetzes. Die leistende Stelle muss unverzüglich melden; nur wenn das unzumutbar ist, reichen 14 Tage, also bis zum 16. März 2026 (§ 13 Abs 1 Tiroler Fördertransparenzgesetz). Eine Meldung am 17. März 2026 wäre verspätet. -/
+    **Antwort:** Ja, außer es handelt sich um eine Entschädigung oder um eine andere Ausnahme des Gesetzes. Die leistende Stelle muss unverzüglich melden; nur wenn das unzumutbar ist, reichen 14 Tage, also bis zum 16. März 2026 (§ 13 Abs 1 Tiroler Fördertransparenzgesetz). Eine Meldung am 17. März 2026 wäre verspätet. Nur bei Förderungen für länger als ein Kalenderjahr darf der Jahresbetrag noch binnen eines Monats nach dem Kalenderjahr gemeldet werden (§ 13 Abs 2). -/
 example : AustrianLawLean.TirFTG.Fristen.mitteilungRechtzeitigTirol .hoheitlich ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ .nein .nein .nein .ja .nein = some .ja := by
   decide +kernel
 
 /-- **Frage:** Sie haben vom Land Tirol am 1. Juni 2026 und am 31. Mai 2028 gleichartige Förderungen für dasselbe Vorhaben erhalten. Werden die beiden Beträge zusammengerechnet?
-    **Antwort:** Nach der Lesart, dass die Zwei-Jahres-Frist ab der früheren Zahlung läuft, ja: Beide Auszahlungen liegen innerhalb von zwei Jahren (§ 3 Abs 1 lit c Tiroler Fördertransparenzgesetz). Bei einer Auszahlung am 1. Juni 2028 ist es offen, weil der Text den Zeitraum nicht genau festlegt; ab dem 2. Juni 2028 nach dieser Lesart nicht mehr. -/
+    **Antwort:** Ja, beide Auszahlungen liegen innerhalb von zwei Jahren. Bei einer zweiten Auszahlung am 1. Juni 2028 wäre es offen, ab dem 2. Juni 2028 nicht mehr, wenn man die zwei Jahre ab der früheren Zahlung rechnet; den Beginn nennt das Gesetz nicht (§ 3 Abs 1 lit c Tiroler Fördertransparenzgesetz). -/
 example : AustrianLawLean.TirFTG.Fristen.zusammenzaehlen .ja ⟨2026, 6, 1⟩ ⟨2028, 5, 31⟩ = .ja := by
   decide +kernel
 example : AustrianLawLean.TirFTG.Fristen.zusammenzaehlen .ja ⟨2026, 6, 1⟩ ⟨2028, 6, 2⟩ = .nein := by
@@ -33,7 +33,7 @@ example : AustrianLawLean.StmkFTG.Fristen.mitteilungRechtzeitigStmk .hoheitlich 
   decide +kernel
 
 /-- **Frage:** Ihre Förderung in der Steiermark betrifft Gesundheitsdaten. Wird Ihr Name im Förderungsbericht des Landes genannt?
-    **Antwort:** Nein. Bei Förderungen, die mit Gesundheitsdaten zusammenhängen, steht im Bericht nur die Summe je Förderungsprogramm (§ 13 Abs 4 Z 1 StFTG 2025). -/
+    **Antwort:** Nein. Bei Förderungen, die mit Gesundheitsdaten zusammenhängen, stehen im Bericht nur die Summe je Förderungsprogramm und die Zahl der Förderungsfälle (§ 13 Abs 4 Z 1 StFTG 2025). -/
 example : AustrianLawLean.StmkFTG.Fristen.namensnennungImBericht .nein
     (AustrianLawLean.StmkFTG.Fristen.berichtsausnahme .ja .nein .nein .nein .nein) = .nein := by
   decide +kernel

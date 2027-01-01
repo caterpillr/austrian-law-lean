@@ -16,7 +16,7 @@ namespace AustrianLawLean.Fragen.SprengmittelFristen
 open AustrianLawLean.SprengmG.Fristen AustrianLawLean.SprengmG.Lager AustrianLawLean.SprengmG.Verantwortliche
 open AustrianLawLean.Grundlagen.Wertung
 
-/-- **Frage:** Sie haben am 2. März 2026 in Österreich Sprengmittel geerbt und haben noch keinen Schein. Genügt es, wenn Sie
+/-- **Frage:** Seit 2. März 2026 gehören Ihnen in Österreich geerbte Sprengmittel, und Sie haben noch keinen Schein. Genügt es, wenn Sie
     bis 30. März 2026 den Sprengmittelschein beantragen?
     **Antwort:** Ja, damit ist die Frist von vier Wochen ab dem Eigentumserwerb gewahrt. Wird der Antrag abgewiesen, müssen Sie
     die Sprengmittel binnen vier Wochen ab Rechtskraft einem Berechtigten überlassen (§ 6 Sprengmittelgesetz 2010). -/
@@ -24,7 +24,7 @@ theorem frage_erbe_antrag :
     nachTod ⟨2026, 3, 2⟩ (some ⟨2026, 3, 30⟩) none ⟨2026, 5, 1⟩ .nein = some .gewahrt ∧
       nachRechtskraft ⟨2026, 6, 1⟩ none ⟨2026, 6, 30⟩ = some .sicherstellen := by decide +kernel
 
-/-- **Frage:** Sie haben am 2. März 2026 in Österreich Sprengmittel geerbt, haben keinen Schein und weder einen Schein beantragt noch sie
+/-- **Frage:** Seit 2. März 2026 gehören Ihnen in Österreich geerbte Sprengmittel. Sie haben keinen Schein und weder einen Schein beantragt noch sie
     jemandem überlassen. Muss die Behörde am 31. März 2026 einschreiten?
     **Antwort:** Ja, die Frist von vier Wochen ist vorbei, und die Behörde muss die Sprengmittel sicherstellen
     (§ 6 Abs 3 Sprengmittelgesetz 2010). -/
@@ -41,7 +41,8 @@ theorem frage_fund_bund :
 
 /-- **Frage:** Die Polizei hat bei Ihnen in Österreich wegen Gefahr im Verzug Sprengmittel sichergestellt, die Behörde entzieht
     Ihnen die Bewilligung aber nicht. Bekommen Sie die Sprengmittel zurück?
-    **Antwort:** Ja, die Behörde hat sie wieder auszufolgen (§ 40 Abs 3 Sprengmittelgesetz 2010). -/
+    **Antwort:** Ja, die Behörde hat sie wieder auszufolgen (§ 40 Abs 3 Sprengmittelgesetz 2010). Anders ist es, wenn sie nach einer
+    Verwaltungsübertretung für verfallen erklärt werden (§ 41). -/
 theorem frage_zurueck : verbleib .nichtEntzogen none ⟨2026, 3, 1⟩ = some .zurueck := by decide
 
 /-- **Frage:** Ihre Bewilligung für Sprengmittel wurde in Österreich entzogen, und der Bescheid ist seit 2. März 2026
