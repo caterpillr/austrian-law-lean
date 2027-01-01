@@ -92,8 +92,19 @@ frühere Fragen, nicht die vier neuen.
 * Materialien zu BGBl. I Nr. 100/2018 nicht gelesen.
 * Entscheidungsbäume und Übersichtsseiten zur Sozialversicherung: nur nach B-KUVG, § 333 und Schmerzengeld durchsucht, kein Widerspruch
   gefunden.
-* Vollbau, Gate und Linkprüfung nicht gelaufen.
+* Vollbau und Gate: siehe unten.
 
 ## Geänderte Ergebnisse
 
 Keine bestehenden Ergebnisse oder Signaturen geändert; `Fragen/Beamtenversicherung` nur ergänzt.
+
+## Endkontrolle
+
+Alle neuen Funktionen, Fragen, Befunde und Fehlerseiten gegen die §§ 118 bis 159g, § 292 Abs 4 bis 6 und § 297 Abs 3 B-KUVG sowie § 30a Abs 1 Z 31 und 33 ASVG gelesen. Kein falsches Ergebnis gefunden. Berichtigt wurden nur Texte:
+
+* „Art“ der fünf Spannungen: Wortlaut, weil keine Rechtsprechung oder Materialien ausgewertet sind.
+* Frage zur Versehrtenrente: Ob der Bescheid bei abgelehnter Unfallheilbehandlung von selbst kommen muss, lässt § 129 offen; die Antwort sagt das jetzt.
+* Beschreibung der Monatsangaben in `Verwaltungskoerper`: angefangene Monate.
+* Kommentar zum Verjährungsbeispiel zu § 127 an die Rechnung angeglichen.
+
+Nicht nachgelesen: Rechtssätze und Materialien.

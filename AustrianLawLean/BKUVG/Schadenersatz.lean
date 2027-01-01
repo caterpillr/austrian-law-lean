@@ -33,11 +33,11 @@ Abgefragt am 1. Jänner 2027 mit `ris.py judikatur "B-KUVG §125"` beim OGH (4 R
 
 ### § 127a Abs 1 und der Anspruch nach § 333 ASVG
 
-**Art:** Ergänzung. **Wortlaut:** § 125 hat keinen Satz wie § 332 Abs 3 ASVG, wonach ein Anspruch nach § 333 ASVG nicht übergeht; § 127a erklärt nur die §§ 333 bis 335 ASVG für anwendbar. **Rechtsprechung:** keine gefunden. **Modell:** Bei einem Anspruch nach § 333 ASVG ist der Übergang offen.
+**Art:** Wortlaut. **Wortlaut:** § 125 hat keinen Satz wie § 332 Abs 3 ASVG, wonach ein Anspruch nach § 333 ASVG nicht übergeht; § 127a erklärt nur die §§ 333 bis 335 ASVG für anwendbar. **Rechtsprechung:** keine gefunden. **Modell:** Bei einem Anspruch nach § 333 ASVG ist der Übergang offen.
 
 ### Verjährung des Ersatzanspruchs gegen den Dienstgeber
 
-**Art:** Ergänzung. **Wortlaut:** § 127 verweist für alle Ersatzansprüche nach dem B-KUVG auf § 1489 ABGB; § 127a übernimmt § 337 Abs 1 ASVG (drei Jahre ab rechtskräftiger Feststellung) nicht. **Rechtsprechung:** keine gefunden. **Modell:** § 1489 ABGB, als Lesart.
+**Art:** Wortlaut. **Wortlaut:** § 127 verweist für alle Ersatzansprüche nach dem B-KUVG auf § 1489 ABGB; § 127a übernimmt § 337 Abs 1 ASVG (drei Jahre ab rechtskräftiger Feststellung) nicht. **Rechtsprechung:** keine gefunden. **Modell:** § 1489 ABGB, als Lesart.
 
 ## Annahmen
 
@@ -194,7 +194,7 @@ example : leistungMitFonds125 100 40 = 140 ∧ ueberweisungAnFonds125 100 10 = 9
 example : regress125 false .keines false 0 = .keineBeschraenkungNachAbs5 ∧ anteil126 1000 400 600 900 = 400 ∧ anteil126 1000 400 300 900 = 200 ∧
     anteil126 1000 100 600 900 = 600 := by decide
 
-/-- § 127: Kenntnis am 1. März 2023: am 2. März 2026 noch, am 3. März 2026 zu spät. -/
+/-- § 127: Kenntnis am 1. März 2023: am 1. März 2026 (Sonntag) noch, am 3. März 2026 zu spät. -/
 example :
     let w : ABGB.VerjaehrungSchadenersatz.Wissen := { tatsaechlich := some ⟨2023, 3, 1⟩ }
     let f : ABGB.VerjaehrungSchadenersatz.Fall :=

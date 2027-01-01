@@ -28,7 +28,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ### § 132 Abs 5 Z 1 verweist auf die falsche Ziffer
 
-**Art:** Lücke. **Wortlaut:** Die Reisekosten richten sich nach Richtlinien nach § 30a Abs 1 Z 33 ASVG; die Richtlinien über Reisekosten stehen in
+**Art:** Wortlaut. **Wortlaut:** Die Reisekosten richten sich nach Richtlinien nach § 30a Abs 1 Z 33 ASVG; die Richtlinien über Reisekosten stehen in
 Z 31. Z 33 betrifft die einheitliche Vollzugspraxis. **Rechtsprechung:** keine gefunden. **Modell:** Nur, dass Anspruch auf Ersatz nach
 Richtlinien besteht; welche Ziffer gemeint ist, bleibt offen.
 
@@ -261,13 +261,15 @@ def ausuebungAb (einlangen entsandtAb : Datum) : Datum := ASVG.Verwaltungskoerpe
 structure Lage where
   tatsachenDieEntsendungAusschliessen : Bool
   pflichtverletzung : Wertung
-  /-- Z 3: seit so vielen Monaten nicht mehr in der entsendeten Gruppe, nicht mehr Dienstgeber oder im Ruhestand. -/
+  /-- Z 3: seit so vielen angefangenen Monaten (drei Monate und ein Tag sind vier) nicht mehr
+  in der entsendeten Gruppe, nicht mehr Dienstgeber oder im Ruhestand. -/
   monateGruppeVerloren : Nat
   /-- Z 3 Schlussteil: Vorstand oder Bedienstete einer Vertretung oder Organisation, oder Vertreter der Dienstgeber. -/
   funktionaerOderDienstgeberVertreter : Bool
   wichtigerPersoenlicherGrund : Wertung
   enthebungBeantragt : Bool
   nachtraeglicherAusschluss : Bool
+  /-- Z 6: angefangene Monate seit der Entsendung (zwölf Monate und ein Tag sind 13). -/
   monateSeitEntsendung : Nat
   informationsveranstaltungNachgewiesen : Bool
 

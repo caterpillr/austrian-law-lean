@@ -30,7 +30,7 @@ Für §§ 150 bis 159 am 1. Jänner 2027 nicht abgefragt.
 
 ### § 156 Abs 1 Satz 3: der Verweis auf §§ 132 und 143
 
-**Art:** Lücke. **Wortlaut:** Die „§§ 132 Abs. 2 bis 7 und 143“ sollen für den Beirat entsprechend gelten. § 132 hat keinen Abs 7, und § 143 regelt die
+**Art:** Wortlaut. **Wortlaut:** Die „§§ 132 Abs. 2 bis 7 und 143“ sollen für den Beirat entsprechend gelten. § 132 hat keinen Abs 7, und § 143 regelt die
 Landesstellenausschüsse, nicht den Verwaltungsrat, dem § 451 ASVG den § 432 zuordnet. **Rechtsprechung:** keine gefunden. **Modell:** Für den Beirat
 gilt § 132 Abs 2 bis 6 (`beiratEignung`); welche Aufgabenregel gemeint ist, bleibt offen.
 

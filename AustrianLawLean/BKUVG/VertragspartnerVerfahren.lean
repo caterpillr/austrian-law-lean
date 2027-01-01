@@ -29,7 +29,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ### Die „sonstige Leistung“ in § 129 Z 1
 
-**Art:** Unschärfe. **Wortlaut:** § 129 Z 1 spricht von einer „sonstigen Leistung aus der Unfallversicherung“ mit Ausnahme der Rehabilitation (§ 88 Z 1
+**Art:** Wortlaut. **Wortlaut:** § 129 Z 1 spricht von einer „sonstigen Leistung aus der Unfallversicherung“ mit Ausnahme der Rehabilitation (§ 88 Z 1
 lit b), ohne die Leistungen zu nennen, neben denen die anderen „sonstige“ sind. **Gelesen:** wie in § 367 Abs 1 ASVG die Leistungen außer
 Unfallheilbehandlung, Körperersatzstücken und Versehrtengeld; für diese gilt § 367 ASVG, für die Rehabilitation ist der Bescheid ohne Verlangen
 offen. **Gegenlesart:** Jede Unfallleistung außer der Rehabilitation; dann bekämen auch Heilbehandlung, Hilfsmittel und Versehrtengeld jedenfalls

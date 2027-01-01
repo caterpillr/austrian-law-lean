@@ -154,7 +154,7 @@ theorem frage_bkuvg_kollegin :
 
 open BKUVG.VertragspartnerVerfahren Grundlagen.Wertung Grundlagen.Wertung.Wertung in
 /-- **Frage:** Die BVAEB entscheidet in Österreich über meine Versehrtenrente. Muss ich einen Bescheid verlangen?
-    **Antwort:** Nein, über die Versehrtenrente ist jedenfalls ein Bescheid zu erlassen. Bei Unfallheilbehandlung kommt er nur, wenn Sie ihn bei einer Ablehnung verlangen. -/
+    **Antwort:** Nein, über die Versehrtenrente ist jedenfalls ein Bescheid zu erlassen. Bei einer abgelehnten Unfallheilbehandlung sollten Sie ihn verlangen: Ob er auch dort von selbst kommen muss, lässt § 129 B-KUVG offen. -/
 theorem frage_bkuvg_bescheid_versehrtenrente :
     bescheid129 .versehrtenrente ⟨false, false, false⟩ = ja ∧ bescheid129 .unfallheilbehandlung ⟨false, true, false⟩ = nein ∧
     bescheid129 .unfallheilbehandlung ⟨false, true, true⟩ = ja := by

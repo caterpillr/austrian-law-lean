@@ -1,7 +1,7 @@
 ---
 titel: B-KUVG § 132 Abs 5 Z 1 verweist auf die falsche Ziffer des § 30a ASVG
 bestimmung: § 132 Abs 5 Z 1 Beamten-Kranken- und Unfallversicherungsgesetz
-art: Verweis auf falsche Ziffer
+art: Verweis auf das falsche Ziel
 issue: keines
 modul: AustrianLawLean/BKUVG/Verwaltungskoerper.lean
 kurz: § 132 Abs 5 Z 1 nennt für die Reisekosten die Richtlinien nach § 30a Abs 1 Z 33 ASVG; die Richtlinien zum Reisekostenersatz stehen in Z 31.
