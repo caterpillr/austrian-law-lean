@@ -57,8 +57,8 @@ open AustrianLawLean.BgldEUBAG.Vorwarnung in
 /-- **Frage:** Die Behörde im Burgenland hat andere EU-Staaten gewarnt, dass ich in meinem Beruf nicht arbeiten darf. Wie erfahre ich
     davon, und was kann ich dagegen tun?
     **Antwort:** Sie müssen unverzüglich schriftlich informiert werden. Sie können beantragen, dass die Meldung überprüft wird, und
-    zwar bei der Behörde, die gemeldet hat; hat das Landesverwaltungsgericht gemeldet, bei der im Verfahren belangten Behörde. Ist die
-    Meldung rechtswidrig, muss sie richtiggestellt oder zurückgezogen werden (§ 9 Abs 5 Bgld. EU-BA-G). -/
+    zwar bei der Behörde, die gemeldet hat; hat das Landesverwaltungsgericht gemeldet, bei der im Verfahren belangten Behörde. Darüber ist
+    mit Bescheid zu entscheiden. Ist die Meldung rechtswidrig, muss sie richtiggestellt oder zurückgezogen werden (§ 9 Abs 5 Bgld. EU-BA-G). -/
 theorem frage_bgld_ueberpruefung :
     pruefstelle false = .meldendeBehoerde ∧ pruefstelle true = .belangteBehoerde ∧ berichtigungPflicht .ja = .ja := by
   decide
