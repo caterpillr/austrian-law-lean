@@ -23,6 +23,8 @@ siehe dort; nicht modelliert.
 
 ## Annahmen und Lesarten
 
+* Alle Funktionen setzen voraus, dass das Gesetz nach § 2 Abs 1 bis 3 gilt; die Ausnahmen (etwa für Gebietskörperschaften
+  oder Lager nach dem MinroG) sind keine Eingaben.
 * Mengen sind Gramm; bei § 34 Abs 2 ist die ganze außerhalb bewilligter Lager an einem Ort gelagerte Menge an Schieß- und
   Sprengmitteln anzugeben (**Lesart**).
 * Die zehn Jahre laufen bis zum Ende des zehnten Jahrestags des letzten Eintrags (§ 32 Abs 2 AVG, **Lesart**).
@@ -35,8 +37,7 @@ Normsuchen im RIS am 1. 1. 2027 zu „SprengmG 2010“ §§ 33, 34 und 35 (Justi
 
 ## Befunde
 
-* **Lagern ohne Lager (`lagerung`):** Bis zehn Kilogramm genügt keine Lagerbewilligung, ein Gramm darüber braucht ein
-  bewilligtes Lager.
+* **Lagern ohne Lager (`lagerung`):** Bis zehn Kilogramm braucht es kein bewilligtes Lager, ein Gramm darüber schon.
 * **Lager (`hoechstbelagErlaubt`, `pruefAbstandJahre`):** Die Höchstbelagsmenge muss unter zehn Tonnen bleiben. Bis 500
   Kilogramm wird spätestens alle drei Jahre geprüft, darüber jedes Jahr.
 * **Verzeichnisse (`verzeichnisAufbewahrung`):** Bei Ende der Gewerbeberechtigung sind sie der Behörde zu übergeben, auch
@@ -131,19 +132,23 @@ inductive Schritt where
   deriving DecidableEq, Repr
 
 /-- § 35 Abs 6 Satz 1 und 2, § 33 Abs 5: Auftrag bei Mängeln; wird er nicht (fristgerecht) erfüllt, Entziehungsverfahren.
-    `auftragAbgelaufen` sagt, ob ein Auftrag erteilt wurde und seine Frist abgelaufen ist.
+    `mangel` meint den bei der Prüfung festgestellten Mangel, `auftragAbgelaufen` sagt, ob ein Auftrag erteilt wurde und seine
+    Frist abgelaufen ist, `erfuellt`, ob der Zustand inzwischen hergestellt ist, `fristgerecht`, ob das binnen der Frist geschah.
+    Wer erst nach Fristablauf erfüllt, dem Auftrag also nicht fristgerecht entsprochen hat, kommt ins Entziehungsverfahren.
+    § 12h Abs 3 (Aufzeichnungen der Händler, § 33 Abs 4 und 5 sinngemäß) ist nicht modelliert.
     @key 20006570/p35/abs6/satz1
     @key 20006570/p35/abs6/satz2
     @key 20006570/p33/abs5 -/
-def schritt (mangel auftragAbgelaufen erfuellt : Wertung) : Schritt :=
+def schritt (mangel auftragAbgelaufen erfuellt fristgerecht : Wertung) : Schritt :=
   match mangel with
   | .nein => .keiner
   | .offen => .offen
-  | .ja => match auftragAbgelaufen, erfuellt with
-    | _, .ja => .keiner
-    | .nein, _ => .auftrag
-    | .ja, .nein => .entziehungsverfahren
-    | _, _ => .offen
+  | .ja => match auftragAbgelaufen, erfuellt, fristgerecht with
+    | _, _, .ja => .keiner
+    | .nein, .ja, _ => .keiner
+    | .nein, _, _ => .auftrag
+    | .ja, _, .nein => .entziehungsverfahren
+    | _, _, _ => .offen
 
 /-- § 35 Abs 6 Satz 3: Bei einem festgestellten Mangel darf die Sicherstellung angeordnet werden, wenn Gefahr im Verzug ist und die weitere Lagerung eine
     unverhältnismäßige Gefährdung der öffentlichen Sicherheit darstellt (beides notwendig; eine Pflicht ist es nicht).
@@ -210,13 +215,15 @@ example : ueberpruefungGeboten ⟨2026, 3, 2⟩ 500000 ⟨2026, 4, 1⟩ .ja = so
 example : ueberpruefungGeboten ⟨2026, 3, 2⟩ 500000 ⟨2026, 4, 1⟩ .nein = some .nein := by decide +kernel
 example : ueberpruefungGeboten ⟨2009, 3, 2⟩ 500000 ⟨2026, 4, 1⟩ .ja = some .ja := by decide +kernel
 
-example : schritt .nein .nein .nein = .keiner := by decide
-example : schritt .ja .nein .nein = .auftrag := by decide
-example : schritt .ja .ja .nein = .entziehungsverfahren := by decide
-example : schritt .ja .ja .ja = .keiner := by decide
-example : schritt .ja .nein .ja = .keiner := by decide
-example : schritt .ja .ja .offen = .offen := by decide
-example : schritt .offen .nein .nein = .offen := by decide
+example : schritt .nein .nein .nein .nein = .keiner := by decide
+example : schritt .ja .nein .nein .nein = .auftrag := by decide
+example : schritt .ja .ja .nein .nein = .entziehungsverfahren := by decide
+example : schritt .ja .ja .ja .ja = .keiner := by decide
+/- Erfüllt, aber erst nach Ablauf der Frist: Entziehungsverfahren. -/
+example : schritt .ja .ja .ja .nein = .entziehungsverfahren := by decide
+example : schritt .ja .nein .ja .offen = .keiner := by decide
+example : schritt .ja .ja .ja .offen = .offen := by decide
+example : schritt .offen .nein .nein .nein = .offen := by decide
 
 example : sicherstellungDarfAngeordnet .ja .ja .ja = .ja := by decide
 example : sicherstellungDarfAngeordnet .ja .nein .ja = .nein := by decide

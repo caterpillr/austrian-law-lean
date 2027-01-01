@@ -31,13 +31,13 @@ theorem frage_erbe_antrag :
 theorem frage_erbe_versaeumt :
     nachTod ⟨2026, 3, 2⟩ none none ⟨2026, 3, 31⟩ .nein = some .sicherstellen := by decide +kernel
 
-/-- **Frage:** Sie haben in Österreich Sprengmittel gefunden, die offenbar niemandem gehören, und die Polizei hat sie am
+/-- **Frage:** Sie haben in Österreich Sprengmittel gefunden, die offenbar in niemandes Gewahrsam sind, und die Polizei hat sie am
     2. März 2026 sichergestellt. Gehören sie dem Bund, wenn sich bis 3. September 2026 kein Berechtigter gefunden hat, dem
     sie ausgefolgt werden konnten?
     **Antwort:** Ja, nach sechs Monaten ohne Ausfolgung geht das Eigentum auf den Bund über (§ 8 Abs 2
     Sprengmittelgesetz 2010). -/
 theorem frage_fund_bund :
-    eigentumBundNachFund ⟨2026, 3, 2⟩ none ⟨2026, 9, 3⟩ = some .ja := by decide +kernel
+    eigentumBundNachFund ⟨2026, 3, 2⟩ none .nein ⟨2026, 9, 3⟩ = some .ja := by decide +kernel
 
 /-- **Frage:** Die Polizei hat bei Ihnen in Österreich wegen Gefahr im Verzug Sprengmittel sichergestellt, die Behörde entzieht
     Ihnen die Bewilligung aber nicht. Bekommen Sie die Sprengmittel zurück?
@@ -54,8 +54,9 @@ theorem frage_entzogen :
   decide +kernel
 
 /-- **Frage:** Darf man in Österreich 11 Kilogramm Sprengstoff außerhalb eines bewilligten Lagers aufbewahren?
-    **Antwort:** Nein, außerhalb bewilligter Lager sind höchstens zehn Kilogramm erlaubt. Für Behörden im Dienst und für Lager nach dem Mineralrohstoff-,
-    Munitionslager- oder Gewerberecht gilt das Sprengmittelgesetz nicht (§§ 2, 34 Sprengmittelgesetz 2010). -/
+    **Antwort:** Nein, außerhalb bewilligter Lager sind höchstens zehn Kilogramm erlaubt. Ausgenommen vom Sprengmittelgesetz sind etwa die
+    Gebietskörperschaften, Lager nach dem Mineralrohstoffgesetz oder dem Munitionslagergesetz und bestimmte Erzeugungs- oder
+    Verarbeitungslager nach der Gewerbeordnung (§§ 2, 34 Sprengmittelgesetz 2010). -/
 theorem frage_elf_kilo : lagerung .nein 11000 = .verboten := by decide
 
 /-- **Frage:** Darf ein Sprengmittellager in Österreich für genau 10 Tonnen bewilligt werden?
@@ -78,7 +79,8 @@ theorem frage_verzeichnis_zehn : verzeichnisAufbewahrung ⟨2016, 3, 2⟩ ⟨202
 /-- **Frage:** Ihr Gewerbe in Österreich endet, und Sie haben Verzeichnisse über Sprengmittel, deren letzter Eintrag erst ein
     Jahr alt ist. Müssen Sie sie selbst zehn Jahre aufheben?
     **Antwort:** Nein, Sie müssen sie abschließen und unverzüglich der Behörde übergeben (§ 33 Abs 4
-    Sprengmittelgesetz 2010). -/
+    Sprengmittelgesetz 2010). Für die Daten des Kennzeichnungsverzeichnisses gilt eine eigene Aufbewahrung von zehn Jahren,
+    auch wenn der Betrieb eingestellt wird (§ 12 Abs 3). -/
 theorem frage_gewerbeende : verzeichnisAufbewahrung ⟨2025, 3, 2⟩ ⟨2026, 3, 2⟩ .ja = some .uebergeben := by decide
 
 /-- **Frage:** Der Beauftragte für Sprengmittel Ihrer Firma in Österreich scheidet am 2. März 2026 aus. Reicht es, wenn Sie

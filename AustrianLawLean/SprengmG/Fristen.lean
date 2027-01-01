@@ -19,6 +19,8 @@ Das Gesetz gilt seit 1. 1. 2010 (§ 47 Abs 1). Für ein auslösendes Ereignis vo
 
 ## Annahmen und Lesarten
 
+* Alle Funktionen setzen voraus, dass das Gesetz nach § 2 Abs 1 bis 3 gilt; die Ausnahmen (etwa für Gebietskörperschaften
+  oder Lager nach dem MinroG) sind keine Eingaben.
 * **Ende an einem freien Tag:** Das Gesetz schweigt. Für eine Handlung (Antrag, Überlassung, Namhaftmachung) rechnet das
   Modell mit beiden Regeln (§ 33 Abs 2 AVG, Art 5 EuFrÜb); sie gehen am Karfreitag und am 24. Dezember auseinander, dann
   `offen` (`GrundverkehrFrist.antragsfrist`). Für den Zeitablauf am Fund (§ 8 Abs 2) ist auch offen, ob ein Ende an einem
@@ -27,10 +29,12 @@ Das Gesetz gilt seit 1. 1. 2010 (§ 47 Abs 1). Für ein auslösendes Ereignis vo
   zum verlängerten Ende `offen` (COVID-19-VwBG); ob die Fristen dieses Gesetzes darunter fallen, ist nicht entschieden.
 * **§ 6 Abs 3 „oder“:** Das Modell liest den Satz so, dass der Antrag oder die Überlassung allein genügt (**Lesart**).
   Die Gegenlesart (schon eine der beiden Unterlassungen genügt) hieße, dass die Behörde bei jedem Erben vorgehen müsste, der nur eines von beiden tut, auch wenn er alles überlassen hat.
+* Beim Tag eines Antrags oder einer Namhaftmachung ist der Tag des Einlangens gemeint (Annahme; der Postlauf, § 33 Abs 3
+  AVG, ist nicht gerechnet).
 * Beim Antrag auf Entschädigung ist angenommen, dass ihn die
   berechtigte Person stellt (§ 42 Abs 3: der bisherige Eigentümer).
 * § 8 Abs 2 sagt ‚keinem Berechtigten ausgefolgt werden‘ können: Das Modell nimmt an, dass eine unterbliebene Ausfolgung
-  eine unmögliche war (**Lesart**).
+  eine unmögliche war, wenn `ausfolgbar` `nein` ist; sonst bleibt der Übergang `offen` (**Lesart**).
 * Braucht der Erbe keinen Antrag (Schießmittel nach § 23 Abs 2, vorhandener Schein), so ist statt der Sicherstellung `offen`
   (`besitzOhneAntrag`).
 * Eine Handlung vor dem auslösenden Ereignis (Antrag vor dem Eigentumserwerb) ist `offen`: Der Text nennt nur die Frist ab
@@ -137,7 +141,8 @@ def nachRechtskraft (rechtskraft : Datum) (ueberlassen : Option (Datum × Wertun
      | some (am, berechtigt) => Wertung.und (inVierWochen rechtskraft (some am)) berechtigt))
 
 /-- § 6 Abs 5 Satz 2 und § 42 Abs 3: Antrag auf angemessene Entschädigung binnen sechs Monaten ab Eigentumsübergang.
-    `none`: Übergang vor dem 1. 1. 2010. Ein Antrag vor dem Übergang ist `offen`.
+    `none`: Übergang vor dem 1. 1. 2010. Ein Antrag vor dem Übergang ist `offen`. Nach § 40 Abs 2 letzter Satz gilt § 42 Abs 3
+    auch bei Eigentumsübergang nach Entziehung.
     @key 20006570/p6/abs5/satz2
     @nicht-modelliert 20006570/p6/abs5/satz1: Eigentum geht mit der Sicherstellung auf den Bund, Zeitpunkt ist Eingabe `uebergang`
     @key 20006570/p42/abs3/satz1
@@ -149,10 +154,13 @@ def entschaedigungRechtzeitig (uebergang antrag : Datum) : Option Wertung :=
   else some (antragsfrist uebergang (uebergang.plusMonate 6) antrag)
 
 /-- § 8 Abs 2: Ist das Eigentum an einem sichergestellten Fund am Tag `tag` auf den Bund übergegangen? `ausgefolgt`: Tag der
-    Ausfolgung an einen Berechtigten, wenn sie stattfand.
+    Ausfolgung an einen Berechtigten, wenn sie stattfand. Der Text sagt ‚keinem Berechtigten ausgefolgt werden‘ können:
+    `ausfolgbar` fragt, ob eine Ausfolgung möglich gewesen wäre; ist das nicht ausgeschlossen und wurde nicht ausgefolgt,
+    ist der Übergang `offen`. Eine Ausfolgung vor der Sicherstellung ist eine unmögliche Eingabe (`offen`).
     @key 20006570/p8/abs2
     @nicht-modelliert 20006570/p8/abs1: unverzügliche Verständigung, Lagerung und Vernichtung, keine Rechenregel -/
-def eigentumBundNachFund (sichergestellt : Datum) (ausgefolgt : Option Datum) (tag : Datum) : Option Wertung :=
+def eigentumBundNachFund (sichergestellt : Datum) (ausgefolgt : Option Datum) (ausfolgbar : Wertung) (tag : Datum) :
+    Option Wertung :=
   if sichergestellt.lt inkrafttreten then none
   else if tag.lt sichergestellt then some .nein
   else
@@ -160,8 +168,11 @@ def eigentumBundNachFund (sichergestellt : Datum) (ausgefolgt : Option Datum) (t
     let fristOffen := behoerdenfrist sichergestellt ende tag
     let nichtAusgefolgt := Wertung.nicht fristOffen
     match ausgefolgt with
-    | none => some nichtAusgefolgt
+    | none => some (match ausfolgbar with
+      | .nein => nichtAusgefolgt
+      | _ => Wertung.und nichtAusgefolgt .offen)
     | some a =>
+      if a.lt sichergestellt then some .offen else
       some (Wertung.und nichtAusgefolgt (Wertung.nicht (behoerdenfrist sichergestellt ende a)))
 
 /-- Entscheidung der Behörde über die Entziehung nach § 40 Abs 2. -/
@@ -236,15 +247,20 @@ example : entschaedigungRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 1, 14⟩ = some .
 example : entschaedigungRechtzeitig ⟨2009, 6, 1⟩ ⟨2010, 1, 1⟩ = none := by decide +kernel
 
 /- § 8 Abs 2: Sicherstellung Montag, 2. 3. 2026, sechs Monate bis Mittwoch, 2. 9. 2026. -/
-example : eigentumBundNachFund ⟨2026, 3, 2⟩ none ⟨2026, 9, 2⟩ = some .nein := by decide +kernel
-example : eigentumBundNachFund ⟨2026, 3, 2⟩ none ⟨2026, 9, 3⟩ = some .ja := by decide +kernel
-example : eigentumBundNachFund ⟨2026, 3, 2⟩ (some ⟨2026, 5, 1⟩) ⟨2026, 12, 1⟩ = some .nein := by decide +kernel
-example : eigentumBundNachFund ⟨2026, 3, 2⟩ (some ⟨2026, 9, 3⟩) ⟨2026, 12, 1⟩ = some .ja := by decide +kernel
-example : eigentumBundNachFund ⟨2026, 3, 2⟩ none ⟨2026, 3, 1⟩ = some .nein := by decide +kernel
+example : eigentumBundNachFund ⟨2026, 3, 2⟩ none .nein ⟨2026, 9, 2⟩ = some .nein := by decide +kernel
+example : eigentumBundNachFund ⟨2026, 3, 2⟩ none .nein ⟨2026, 9, 3⟩ = some .ja := by decide +kernel
+example : eigentumBundNachFund ⟨2026, 3, 2⟩ (some ⟨2026, 5, 1⟩) .nein ⟨2026, 12, 1⟩ = some .nein := by decide +kernel
+example : eigentumBundNachFund ⟨2026, 3, 2⟩ (some ⟨2026, 9, 3⟩) .nein ⟨2026, 12, 1⟩ = some .ja := by decide +kernel
+example : eigentumBundNachFund ⟨2026, 3, 2⟩ none .nein ⟨2026, 3, 1⟩ = some .nein := by decide +kernel
 /- Sechs Monate enden am Sonntag, 6. 9. 2026: am Montag ist offen, ob das Eigentum schon übergegangen ist. -/
-example : eigentumBundNachFund ⟨2026, 3, 6⟩ none ⟨2026, 9, 7⟩ = some .offen := by decide +kernel
-example : eigentumBundNachFund ⟨2026, 3, 6⟩ none ⟨2026, 9, 8⟩ = some .ja := by decide +kernel
-example : eigentumBundNachFund ⟨2009, 7, 1⟩ none ⟨2010, 3, 1⟩ = none := by decide +kernel
+example : eigentumBundNachFund ⟨2026, 3, 6⟩ none .nein ⟨2026, 9, 7⟩ = some .offen := by decide +kernel
+example : eigentumBundNachFund ⟨2026, 3, 6⟩ none .nein ⟨2026, 9, 8⟩ = some .ja := by decide +kernel
+example : eigentumBundNachFund ⟨2009, 7, 1⟩ none .nein ⟨2010, 3, 1⟩ = none := by decide +kernel
+
+/- Die Ausfolgung wäre möglich gewesen, unterblieb aber: offen, nicht Eigentum des Bundes. -/
+example : eigentumBundNachFund ⟨2026, 3, 2⟩ none .ja ⟨2026, 9, 3⟩ = some .offen := by decide +kernel
+example : eigentumBundNachFund ⟨2026, 3, 2⟩ none .ja ⟨2026, 9, 2⟩ = some .nein := by decide +kernel
+example : eigentumBundNachFund ⟨2026, 3, 2⟩ (some ⟨2026, 3, 1⟩) .nein ⟨2026, 9, 3⟩ = some .offen := by decide +kernel
 
 /- § 40 Abs 2 und 3. -/
 example : verbleib .nichtEntzogen none ⟨2026, 3, 1⟩ = some .zurueck := by decide
@@ -280,7 +296,7 @@ example : nachRechtskraft ⟨2026, 3, 2⟩ none ⟨2026, 3, 15⟩ = some .laeuft
   keine_sicherstellung_in_der_frist _ _ (by decide) (by decide +kernel)
 
 /-- Ohne Entziehung bekommt der Bewilligungsinhaber die Mittel zurück, ob er jemanden benannt hat oder nicht (§ 40
-    Abs 3). -/
+    Abs 3). Ausgewiesen: entfaltet nur die Definition. -/
 theorem ohne_entziehung_zurueck (benannt : Option (Datum × Wertung)) (heute : Datum) :
     verbleib .nichtEntzogen benannt heute = some .zurueck := rfl
 

@@ -25,6 +25,8 @@ Abs 2, nicht modelliert).
 
 ## Annahmen und Lesarten
 
+* Alle Funktionen setzen voraus, dass das Gesetz nach § 2 Abs 1 bis 3 gilt; die Ausnahmen (etwa für Gebietskörperschaften
+  oder Lager nach dem MinroG) sind keine Eingaben.
 * **Ende an einem freien Tag:** Die Nachbestellung und Anzeige sind Handlungen: Das Modell rechnet mit § 33 Abs 2 AVG und
   Art 5 EuFrÜb (`GrundverkehrFrist.antragsfrist`); am Karfreitag und 24. Dezember `offen`. Die Meldung nach § 27 Abs 4 läuft
   rückwärts: Liegt der 28. Tag davor auf einem freien Tag, ist ein Tag zwischen dem vorangehenden nicht freien Tag
@@ -170,11 +172,13 @@ def nachbestellungRechtzeitig (ausgeschieden tag : Datum) : Option Wertung :=
 /-- § 27 Abs 4: Ist die Meldung am Tag `tag` spätestens vier Wochen vor dem Tag `aenderung` (Auflösung oder Sitzänderung)
     erstattet? Rückwärtsfrist an die Behörde: Fällt der 28. Tag davor auf einen freien Tag, ist zwischen dem vorangehenden
     nicht freien Tag und dem rechnerischen Tag `offen`; ein späterer Werktag genügt nicht (`Fristfunktion.rueckwaertsBehoerde`).
-    `none`: Änderung vor dem 1. 1. 2010. Ein Meldetag vor dem Jahr 2000 ist `offen`.
+    `none`: Änderung vor dem 1. 1. 2010. Liegt der 28. Tag davor noch vor dem Inkrafttreten, oder der Meldetag vor dem
+    Jahr 2000, ist das Ergebnis `offen`.
     @key 20006570/p27/abs4 -/
 def meldungVorAufloesung (aenderung tag : Datum) : Option Wertung :=
   if aenderung.lt inkrafttreten then none
   else if tag.lt ⟨2000, 1, 1⟩ then some .offen
+  else if aenderung.toTag - 28 < inkrafttreten.toTag then some .offen
   else some ((Fristfunktion.rueckwaertsBehoerde.ende (argKalender .offen) (aenderung.toTag - 28)).rechtzeitig tag.toTag)
 
 /-- §§ 14 Abs 2, 16 Abs 5, 20 Abs 2, 21 Abs 5 und 26 Abs 5: Muss die Behörde am Tag `tag` prüfen, weil seit der Erteilung
@@ -253,6 +257,7 @@ example : meldungVorAufloesung ⟨2026, 3, 28⟩ ⟨2026, 2, 27⟩ = some .ja :=
 example : meldungVorAufloesung ⟨2026, 3, 28⟩ ⟨2026, 2, 28⟩ = some .offen := by decide +kernel
 example : meldungVorAufloesung ⟨2026, 3, 28⟩ ⟨2026, 3, 2⟩ = some .nein := by decide +kernel
 example : meldungVorAufloesung ⟨2026, 3, 30⟩ ⟨1999, 3, 2⟩ = some .offen := by decide +kernel
+example : meldungVorAufloesung ⟨2010, 1, 5⟩ ⟨2009, 12, 1⟩ = some .offen := by decide +kernel
 example : meldungVorAufloesung ⟨2009, 12, 1⟩ ⟨2009, 11, 1⟩ = none := by decide +kernel
 
 example : ueberpruefungFaellig ⟨2021, 3, 2⟩ ⟨2026, 3, 1⟩ .nein = some .nein := by decide
@@ -280,14 +285,14 @@ theorem organ_genuegt (b : Wertung) (w n : Nat) (v a : Wertung) : stellungErfuel
 
 example : stellungErfuellt .ja .nein 0 2400 .nein .nein = .ja := organ_genuegt .nein 0 2400 .nein .nein
 
-/-- § 20 Abs 1 Z 5: Lehrabschluss und Studium sind austauschbar. -/
+/-- § 20 Abs 1 Z 5: Lehrabschluss und Studium sind austauschbar (ausgewiesen: nur die Vertauschbarkeit des „oder“). -/
 theorem ausbildung_austauschbar (g t : Datum) (v : Verlaesslichkeit) (w f k a b c z : Wertung) :
     handelsbefugnis g t v w f k a b c z = handelsbefugnis g t v w f k c b a z := by
   have h : Wertung.oder a (Wertung.oder b c) = Wertung.oder c (Wertung.oder b a) := by
     cases a <;> cases b <;> cases c <;> rfl
   simp only [handelsbefugnis, h]
 
-/-- § 20 Abs 1 Z 5: auch Lehrabschluss und Reifezeugnis der HTL sind austauschbar. -/
+/-- § 20 Abs 1 Z 5: auch Lehrabschluss und Reifezeugnis der HTL sind austauschbar (ausgewiesen). -/
 theorem ausbildung_austauschbar_htl (g t : Datum) (v : Verlaesslichkeit) (w f k a b c z : Wertung) :
     handelsbefugnis g t v w f k a b c z = handelsbefugnis g t v w f k b a c z := by
   have h : Wertung.oder a (Wertung.oder b c) = Wertung.oder b (Wertung.oder a c) := by
