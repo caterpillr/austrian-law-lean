@@ -194,17 +194,18 @@ def reisekostenImAusmass (pflichtleistungKrankheitOderMutterschaft notwendig : W
 def fahrtkostenZulaessig (notwendig nurStadtverkehr behandlungNachgewiesen : Wertung) (meter : Nat) : Wertung :=
   GSVG.KvGeld.fahrtkostenZulaessig notwendig nurStadtverkehr behandlungNachgewiesen meter
 
-/-- Der Anlass der Fahrt: für die Vorsorgeuntersuchung ordnet § 61a Abs 2 den Ersatz an, sonst ‚können‘ die Kosten ersetzt werden. -/
+/-- Der Anlass der Fahrt: für die Vorsorgeuntersuchung ordnet § 61a Abs 2 den Ersatz nach Maßgabe des § 83 Abs 1 an, sonst ‚können‘ die Kosten ersetzt werden. -/
 inductive Anlass where
   | behandlung
   | vorsorgeuntersuchung
   deriving DecidableEq, Repr
 
-/-- §§ 61a Abs 2, 83 Abs 1, 69 Abs 7: Ist Ersatz zu leisten? `ja`: Pflicht (nur Vorsorge), `nein`: Voraussetzungen fehlen, `offen`: Ersatz liegt nach der Satzung im Ermessen.
+/-- §§ 61a Abs 2, 83 Abs 1, 69 Abs 7: Ist Ersatz zu leisten? `satzungSiehtVor`: die Satzung sieht für diese Fahrt Ersatz vor (§ 83 Abs 1 verweist auf sie; die Satzung 2026
+    erst über 20 km). `ja`: Pflicht (nur Vorsorge), `nein`: Voraussetzungen fehlen, `offen`: Ersatz liegt im Ermessen oder die Satzung ist nicht geklärt.
     @key 10008215/p61a/abs2
     @key 10008215/p69/abs7 -/
-def fahrtersatzPflicht (a : Anlass) (notwendig nurStadtverkehr nachgewiesen : Wertung) (meter : Nat) : Wertung :=
-  match fahrtkostenZulaessig notwendig nurStadtverkehr nachgewiesen meter with
+def fahrtersatzPflicht (a : Anlass) (notwendig nurStadtverkehr nachgewiesen satzungSiehtVor : Wertung) (meter : Nat) : Wertung :=
+  match und (fahrtkostenZulaessig notwendig nurStadtverkehr nachgewiesen meter) satzungSiehtVor with
   | nein => nein
   | w => match a with
     | .vorsorgeuntersuchung => w
@@ -245,9 +246,9 @@ def freiwilligeReisekosten (satzungSiehtVor : Wertung) : Wertung := if satzungSi
 
 theorem bkuvg_fahrtkosten_fuenf_km :
     fahrtkostenZulaessig ja nein ja 5001 = ja ∧ fahrtkostenZulaessig ja nein ja 5000 = nein ∧ fahrtkostenZulaessig ja ja ja 9000 = nein ∧
-    fahrtkostenZulaessig ja nein nein 9000 = nein ∧ fahrtersatzPflicht .vorsorgeuntersuchung ja nein ja 5001 = ja ∧
-    fahrtersatzPflicht .behandlung ja nein ja 5001 = offen ∧ fahrtersatzPflicht .vorsorgeuntersuchung ja nein ja 5000 = nein ∧
-    fahrtersatzPflicht .behandlung ja nein ja 5000 = nein ∧ fahrtersatzPflicht .vorsorgeuntersuchung offen nein ja 9000 = offen := by
+    fahrtkostenZulaessig ja nein nein 9000 = nein ∧ fahrtersatzPflicht .vorsorgeuntersuchung ja nein ja ja 5001 = ja ∧ fahrtersatzPflicht .vorsorgeuntersuchung ja nein ja nein 5001 = nein ∧
+    fahrtersatzPflicht .behandlung ja nein ja ja 5001 = offen ∧ fahrtersatzPflicht .vorsorgeuntersuchung ja nein ja ja 5000 = nein ∧
+    fahrtersatzPflicht .behandlung ja nein ja ja 5000 = nein ∧ fahrtersatzPflicht .vorsorgeuntersuchung offen nein ja ja 9000 = offen := by
   decide
 
 theorem bkuvg_transport_beispiele :

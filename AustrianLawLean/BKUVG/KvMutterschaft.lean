@@ -114,11 +114,14 @@ def beistandKostenersatz (vertragspartnerOderEigene : Bool) : Bool := ASVG.Mutte
     @key 10008215/p78/t1 -/
 def entbindungspflege (zurEntbindung : Bool) : Wertung := if zurEntbindung then ja else offen
 
+private def ehe (eigenerSchutz : Bool) : Angehoerige.Sachverhalt :=
+  { verhaeltnis := .ehegatte, eigenerKrankenschutz := eigenerSchutz, ausbildungImAusland := false, abs9Ausschluss := .nein, auslandsErwerbAbs10 := .nein }
+
 /-- Anspruch nach § 74 Abs 1: Versicherte immer; eine angehörige Ehefrau mit Aufenthalt im Inland ohne eigenen Schutz; ein männlicher Angehöriger nicht. -/
 theorem bkuvg_mutterschaft_anspruch :
-    anspruchMutterschaft true false none = ja ∧ anspruchMutterschaft false true (some { verhaeltnis := .ehegatte }) = ja ∧
-    anspruchMutterschaft false false (some { verhaeltnis := .ehegatte }) = nein ∧
-    anspruchMutterschaft false true (some { verhaeltnis := .ehegatte, eigenerKrankenschutz := true }) = offen ∧
+    anspruchMutterschaft true false none = ja ∧ anspruchMutterschaft false true (some (ehe false)) = ja ∧
+    anspruchMutterschaft false false (some (ehe false)) = nein ∧
+    anspruchMutterschaft false true (some (ehe true)) = offen ∧
     anspruchMutterschaft false true none = offen := by
   decide
 

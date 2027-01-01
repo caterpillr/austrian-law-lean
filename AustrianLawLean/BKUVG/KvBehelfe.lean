@@ -1,6 +1,7 @@
 import AustrianLawLean.ASVG.Heilbehelfe137
 import AustrianLawLean.ASVG.RehaKur154a
 import AustrianLawLean.ASVG.Zahn153
+import AustrianLawLean.BKUVG.Kostenerstattung
 import AustrianLawLean.BKUVG.Leistungen
 import AustrianLawLean.BKUVG.Pflichtversicherung
 
@@ -49,7 +50,7 @@ Abgefragt beim OGH (Rechtssätze zu §§ 65 und 69, nicht an den Entscheidungste
 * Die Höchstbeitragsgrundlage ist der Tageswert des § 108 Abs 3 ASVG des Jahres (`ASVG.Heilbehelfe137.hbgTag`, belegt 2026 und 2027).
 * Die Aufzählung des § 65 Abs 4 lit a und b ist eine Aufzählung von Fällen, nicht eine Häufung: Jeder Fall allein befreit (wie § 137 Abs 4 ASVG).
 * Beim Höchstbetrag (§ 65 Abs 5) setzt der Aufrufer den Satzungsbetrag ein; er wird gegen die gesetzliche Grenze geprüft.
-* Bei § 69 Abs 6 gibt `zahnErstattungTarif` den Betrag des Vertragstarifs vor den Abzügen nach § 59 (Behandlungsbeitrag, Ausschluss bei Vertragspartner im selben Versicherungsfall).
+* § 69 Abs 6 rechnet `zahnErstattung` mit `Kostenerstattung.kostenersatz` (§ 59): Vertragstarif minus Behandlungsbeitrag, nichts bei einem Vertragspartner im selben Versicherungsfall, offen bei Kosten unter dem Tarif.
 
 ## Nicht modelliert
 
@@ -66,7 +67,6 @@ Abgefragt beim OGH (Rechtssätze zu §§ 65 und 69, nicht an den Entscheidungste
 * @nicht-modelliert 10008215/p69/abs3/satz2: Verweis auf die freie Wahl des § 63 Abs 2; Organisationspflicht.
 * @nicht-modelliert 10008215/p69/abs3/satz5: Kostendeckende Festsetzung und Veröffentlichung der Beiträge.
 * @nicht-modelliert 10008215/p69/abs3a/satz2: Anmerkung zum aufgehobenen Abs 4.
-* @nicht-modelliert 10008215/p69/abs6/satz2: Verweis auf § 59 (Abzug des Behandlungsbeitrags, Ausschluss); `zahnErstattungTarif` gibt den Tarif ohne diese Abzüge.
 * @nicht-modelliert 10008215/p69a/abs2: Regelung von Bedürftigkeit und Qualität in der Satzung.
 * @nicht-modelliert 10008215/p69a/abs4/satz1: Höhe und Voraussetzungen des Kostenzuschusses in der Satzung.
 * @nicht-modelliert 10008215/p70a/abs3/satz2: Zahlung im Voraus; Zeitpunkt der Zahlung.
@@ -159,13 +159,14 @@ def aufteilung (art : Art) (jahr kosten : Nat) (befreitAbs4 ersetztKoerperteil k
       ⟨min kasse satzungsBetrag, kosten - min kasse satzungsBetrag⟩)
   else none
 
-/-- § 65 Abs 6: Instandsetzung, wenn zweckentsprechend; Abs 2, 4 und 5 gelten entsprechend (also die 20-%-Regel auch bei Brillen).
+/-- § 65 Abs 6 und 8: Instandsetzung, wenn zweckentsprechend; Abs 2, 4 und 5 gelten entsprechend (also die 20-%-Regel auch bei Brillen). Die Kosten trägt die Anstalt nicht, wenn ein Anspruch
+    nach Abs 8 besteht (`ausgeschlossenNachAbs8`).
     @key 10008215/p65/abs6/satz1
     @key 10008215/p65/abs6/satz2 -/
-def instandsetzung (zweckentsprechend : Wertung) (jahr kosten : Nat) (befreitAbs4 ersetztKoerperteil krankenfahrstuhl : Bool) (satzungsBetrag : Nat) :
+def instandsetzung (zweckentsprechend : Wertung) (jahr kosten : Nat) (befreitAbs4 ersetztKoerperteil krankenfahrstuhl ausgeschlossenNachAbs8 : Bool) (satzungsBetrag : Nat) :
     Option Aufteilung :=
   match zweckentsprechend with
-  | ja => aufteilung .behelf jahr kosten befreitAbs4 ersetztKoerperteil krankenfahrstuhl false satzungsBetrag
+  | ja => aufteilung .behelf jahr kosten befreitAbs4 ersetztKoerperteil krankenfahrstuhl ausgeschlossenNachAbs8 satzungsBetrag
   | nein => some ⟨0, kosten⟩
   | offen => none
 
@@ -202,9 +203,10 @@ theorem bkuvg_dreistaerken_auch_befreite :
   decide
 
 theorem bkuvg_behelf_weitere_beispiele :
-    instandsetzung ja 2027 100000 false false false 100000 = some ⟨90000, 10000⟩ ∧
-    instandsetzung nein 2027 100000 false false false 100000 = some ⟨0, 100000⟩ ∧
-    instandsetzung offen 2027 100000 false false false 100000 = none ∧
+    instandsetzung ja 2027 100000 false false false false 100000 = some ⟨90000, 10000⟩ ∧
+    instandsetzung ja 2027 100000 false false false true 100000 = some ⟨0, 100000⟩ ∧
+    instandsetzung nein 2027 100000 false false false false 100000 = some ⟨0, 100000⟩ ∧
+    instandsetzung offen 2027 100000 false false false false 100000 = none ∧
     befreit ⟨2012, 3, 4⟩ ⟨2027, 3, 3⟩ false false = true ∧ befreit ⟨2012, 3, 4⟩ ⟨2027, 3, 4⟩ false false = false ∧
     leihersatzHoechstens 3000 2000 = 2000 ∧ ersatzVerlorenesHilfsmittel false false = false ∧ ersatzVerlorenesHilfsmittel false true = true ∧
     ersatzVerlorenesHilfsmittel true false = true ∧ gebrauchsdauerZulaessig true 35 = false ∧ gebrauchsdauerZulaessig true 36 = true ∧
@@ -309,11 +311,15 @@ def zahnBehandlungsbeitragPflicht (alsSachleistung : Bool) : Wertung := if alsSa
 def zahnBeitragZulaessig (metallOderKieferorthopaedie : Bool) (beitrag kosten : Nat) : Wertung :=
   if metallOderKieferorthopaedie then offen else ofBool (Leistungen.zulaessig beitrag kosten)
 
-/-- § 69 Abs 6 Satz 1: Wer nicht die Vertragspartner oder eigenen Einrichtungen nimmt, bekommt den Betrag, der bei ihnen aufzuwenden gewesen wäre (Cent); `none`, wenn er sie nahm
-    (dann Sachleistung).
-    @key 10008215/p69/abs6/satz1 -/
-def zahnErstattungTarif (vertragspartnerOderEigene : Bool) (vertragstarif : Nat) : Option Nat :=
-  if vertragspartnerOderEigene then none else some vertragstarif
+/-- § 69 Abs 6 mit § 59: Wer nicht die Vertragspartner oder eigenen Einrichtungen nimmt, bekommt den Betrag, der bei ihnen aufzuwenden gewesen wäre, ohne den Behandlungsbeitrag (Cent).
+    Zahnersatz nur, wenn er unentbehrlich ist (`unentbehrlichOderBehandlung`: Zahnbehandlung oder unentbehrlicher Zahnersatz). Ausschluss und offene Fälle wie § 59.
+    @key 10008215/p69/abs6/satz1
+    @key 10008215/p69/abs6/satz2 -/
+def zahnErstattung (unentbehrlichOderBehandlung vertragspartnerImSelbenFall vertragspartnerKoenntenErbringen : Bool) (kosten tarif behandlungsbeitrag : Nat) :
+    Kostenerstattung.Erstattung :=
+  if unentbehrlichOderBehandlung then
+    Kostenerstattung.kostenersatz true vertragspartnerImSelbenFall vertragspartnerKoenntenErbringen kosten tarif behandlungsbeitrag
+  else .ausgeschlossen
 
 theorem bkuvg_zahn_beispiele :
     zahnbehandlungInBetracht .chirurgisch nein = ja ∧ zahnbehandlungInBetracht .kieferregulierung nein = nein ∧
@@ -324,7 +330,8 @@ theorem bkuvg_zahn_beispiele :
     ambulatoriumDarf true true false = false ∧ ambulatoriumDarf true false false = true ∧
     zahnBehandlungsbeitragPflicht true = ja ∧ zahnBehandlungsbeitragPflicht false = offen ∧
     zahnBeitragZulaessig false 1000 5000 = ja ∧ zahnBeitragZulaessig false 1001 5000 = nein ∧ zahnBeitragZulaessig true 3000 5000 = offen ∧
-    zahnErstattungTarif false 2000 = some 2000 ∧ zahnErstattungTarif true 2000 = none := by
+    zahnErstattung true false true 3000 2000 400 = .betrag 1600 ∧ zahnErstattung true true true 3000 2000 400 = .ausgeschlossen ∧
+    zahnErstattung false false true 3000 2000 400 = .ausgeschlossen ∧ zahnErstattung true false false 3000 2000 400 = .nichtNachAbs1 := by
   decide
 
 /-! ## Kieferregulierungen für Kinder und Jugendliche (§ 69a) -/
@@ -405,8 +412,8 @@ theorem bkuvg_freiwillige_und_erweiterte :
 
 /-- § 65 Abs 5 bei der Instandsetzung: Ein Satzungsbetrag zwischen dem Zehn- und dem 25fachen der Höchstbeitragsgrundlage taugt nur bei Körperersatz und Krankenfahrstühlen. -/
 theorem bkuvg_instandsetzung_hoechstbetrag :
-    instandsetzung ja 2027 10000 false false false 500000 = none ∧
-    (instandsetzung ja 2027 10000 false true false 500000).map (·.versicherte) = some 4940 ∧
-    (instandsetzung ja 2027 10000 false false true 500000).map (·.versicherte) = some 4940 := by decide
+    instandsetzung ja 2027 10000 false false false false 500000 = none ∧
+    (instandsetzung ja 2027 10000 false true false false 500000).map (·.versicherte) = some 4940 ∧
+    (instandsetzung ja 2027 10000 false false true false 500000).map (·.versicherte) = some 4940 := by decide
 
 end AustrianLawLean.BKUVG.KvBehelfe

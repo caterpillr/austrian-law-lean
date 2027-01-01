@@ -57,7 +57,7 @@ Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`dec
 ## Nicht modelliert
 
 * Welche Fälle und welche Höhe die Satzung für den Behandlungsbeitrag vorsieht; Verzicht oder Rückerstattung bei besonderer sozialer Schutzbedürftigkeit; Eintreibung im Verwaltungsweg.
-* Rezeptgebühr und Heilmittel (§ 64 Abs 3: der Betrag 2026 steht nicht in den Anmerkungen des Gesetzes), Zahnbehandlung, Anstaltspflege, Reisekosten.
+* Rezeptgebühr, Zahnbehandlung, Anstaltspflege und Reisekosten stehen in `KvBehandlung`, `KvBehelfe` und `KvAnstalt`.
 * Das Ende des vollen Entgeltanspruchs und die Bestimmung des ‚letzten Monats mit vollem Entgeltanspruch‘ (der Aufrufer nennt die Beitragsgrundlage dieses Monats), Zuschläge für Sonderzahlungen nach dem ASVG, Rehabilitationsgeld.
 * Beginn der Frist bei Rentenraten im Einzelnen (Fälligkeit), Hindernisse im Einzelnen (unabwendbares Hindernis).
 

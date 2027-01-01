@@ -193,7 +193,7 @@ inductive UvRecht where
     @key 10008215/p86/abs1/satz2
     @key 10008215/p86/abs2 -/
 def uvLeistungsrecht (nr : Pflichtversicherung.Nr) (entsprechend : Option Nat) : UvRecht :=
-  let bereich (n : Nat) : UvRecht := if decide (25 ≤ n) && decide (n ≤ 37) then .p117bis117b else .p87bis116
+  let bereich (n : Nat) : UvRecht := if n == 38 then .offen else if decide (25 ≤ n) && decide (n ≤ 37) then .p117bis117b else .p87bis116
   match nr with
   | .z34ab | .z34c => .p117bis117b
   | .z14a | .z14b => .p87bis116
@@ -207,6 +207,7 @@ theorem bkuvg_uv_leistungsrecht :
     uvLeistungsrecht .z14a none = .p87bis116 := by
   decide
 
-theorem bkuvg_uv_entsprechend : uvLeistungsrecht .abs6 (some 38) = .p87bis116 ∧ uvLeistungsrecht .abs6 (some 37) = .p117bis117b := by decide
+/-- Ein Lehrling (Z 38) ist selbst kein entsprechender Dienstnehmer. -/
+theorem bkuvg_uv_entsprechend : uvLeistungsrecht .abs6 (some 38) = .offen ∧ uvLeistungsrecht .abs6 (some 39) = .p87bis116 ∧ uvLeistungsrecht .abs6 (some 37) = .p117bis117b := by decide
 
 end AustrianLawLean.BKUVG.Sonderrecht
