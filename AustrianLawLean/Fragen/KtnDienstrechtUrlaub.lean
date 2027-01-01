@@ -45,12 +45,12 @@ theorem frage_ktn_urlaub_frist :
     gibt es sie nicht (§ 80 Abs 1 Kärntner Dienstrechtsgesetz). Für eine Sterbebegleitung können Sie aber
     Familienhospizfreistellung verlangen (§ 79b). -/
 theorem frage_ktn_schwiegermutter :
-    Freistellungen.pflegeGrundLitA ⟨2027, 1, 5⟩ .sonstige false false = some false := by decide
+    Freistellungen.pflegeKreisLitA ⟨2027, 1, 5⟩ .sonstige false false = some false := by decide
 
 /-- **Frage:** Ihre Partnerin bekommt in Kärnten ein Kind und Sie sind Landesbeamtin. Haben Sie Anspruch auf Frühkarenz?
     **Antwort:** Ja, bis zu 31 Tage bis zum Ende des dritten Lebensmonats des Kindes, wenn Sie in Ehe, eingetragener Partnerschaft
-    oder Lebensgemeinschaft leben und mit Partnerin und Kind zusammenwohnen; bei Geburten bis 30. November 2025 war das noch
-    nicht geregelt (§ 79c Abs 2a Kärntner Dienstrechtsgesetz). -/
+    oder Lebensgemeinschaft leben und mit Partnerin und Kind zusammenwohnen. Das gilt für Geburten ab 1. Dezember 2025; für
+    frühere Geburten ist es offen (§ 79c Abs 2a Kärntner Dienstrechtsgesetz). -/
 theorem frage_ktn_fruehkarenz_partnerin :
     Freistellungen.fruehHoechstTage .mitPartnerin ⟨2027, 3, 10⟩ = some 31
       ∧ Freistellungen.fruehHoechstTage .mitPartnerin ⟨2025, 11, 30⟩ = none := by decide

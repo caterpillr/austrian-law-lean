@@ -10,7 +10,7 @@ ab 1. März 2021), § 75 (LKT40013459), § 76 (LKT40015359, ab 1. März 2021), �
 die früheren Fassungen LKT40018558 und LKT40013453 (§ 70), LKT40014608 und LKT40013456 (§ 73), LKT40013457 (§ 74),
 LKT40013460 (§ 76) und LKT40013461 (§ 77).
 
-Das Gesetz gilt für Beamte des Landes Kärnten, nicht für Vertragsbedienstete.
+Das Gesetz gilt für Beamte des Landes Kärnten, nicht für Vertragsbedienstete und nicht für Landeslehrer (§ 1 Abs 4).
 
 ## Geltungsbeginn
 
@@ -76,15 +76,17 @@ auf Erhöhung des Urlaubsausmaßes um 48 Stunden.“
 
 ## Befunde
 
-* Wer im Urlaub vier Tage krank ist, bekommt alle vier Tage zurück, nicht nur den vierten; bei drei Tagen bekommt er nichts
-  zurück.
+* Wer im Urlaub vier Tage krank ist, bekommt alle vier Tage zurück, nicht nur den vierten, wenn er nicht vorsätzlich oder
+  grob fahrlässig krank wurde, gemeldet und nachgewiesen hat und keine Erwerbstätigkeit die Krankheit verursacht hat; bei
+  drei Tagen bekommt er nichts zurück.
 * Das höhere Urlaubsausmaß von 264 Stunden zählt schon im laufenden Jahr, wenn die 28 Dienstjahre bis 30. September voll werden.
 
 ## Rechtsprechung
 
-Gesucht im RIS (Rechtssätze zu K-DRG §§ 70 bis 77): VwGH 21. Februar 2017, Ro 2016/12/0019 und Ro 2016/12/0029, zum
-Dienstalter nach § 70 in der Fassung 2011 und zum Vorrückungsstichtag. Zu den modellierten Rechenregeln ist keine Entscheidung
-im Bestand. Keine Entscheidung wird hier verwendet.
+Gesucht am 1. Jänner 2027 im RIS: Rechtssätze von VwGH und LVwG zu K-DRG §§ 70, 73, 74, 76 und 77 (je 0 Treffer) und
+Entscheidungstexte des VwGH zu ‚K-DRG‘ mit ‚Erholungsurlaub‘ (0 Treffer). VwGH Ro 2016/12/0019 und Ro 2016/12/0029 vom
+21. Februar 2017 nennen § 70 nur im Zusammenhang mit dem Vorrückungsstichtag und dem Dienstalter (§ 70 Abs 6); das Modell
+rechnet das Dienstalter nicht und stützt sich auf keine Entscheidung.
 
 ## Nicht modelliert
 
@@ -162,17 +164,18 @@ def anteilig (ausmass teil voll : Nat) : Option Nat :=
 def nachVertragsdienst (vollesAusmass schonVerbraucht : Nat) : Nat := vollesAusmass - schonVerbraucht
 
 /-- Darf in den ersten zwölf Monaten des Dienstverhältnisses oder im Jahr seines Endes so viel verbraucht werden
-    (§ 73 Abs 2)? `monate` sind die begonnenen Monate. Nach § 72 Abs 1 gilt die Grenze nicht für frühere
-    Vertragsbedienstete des Landes.
+    (§ 73 Abs 2)? `monate` sind die begonnenen Monate. Nach § 72 Abs 1 gilt die Grenze im ersten Kalenderjahr nicht für
+    Beamte, die unmittelbar vorher Vertragsbedienstete des Landes waren.
     @key 20000360/p73/abs2 -/
-def verbrauchGrenzeEingehalten (ausmass monate verbrauch : Nat) (vorherVertragsbediensteter : Bool) : Bool :=
-  vorherVertragsbediensteter || decide (verbrauch * 12 ≤ ausmass * monate)
+def verbrauchGrenzeEingehalten (ausmass monate verbrauch : Nat)
+    (vorherVertragsbediensteter erstesKalenderjahr : Bool) : Bool :=
+  (vorherVertragsbediensteter && erstesKalenderjahr) || decide (verbrauch * 12 ≤ ausmass * monate)
 
 /-! ## Verfall -/
 
 /-- Letzter Tag, an dem der Urlaub eines Urlaubsjahres verbraucht werden kann (§ 74 Abs 1): 31. Dezember des Folgejahres,
-    ein Jahr später, wenn der Verbrauch aus dienstlichen Gründen, Krankheit oder wegen eines Beschäftigungsverbots nicht
-    möglich war, und um die Tage einer Karenz hinausgeschoben. Vor dem Urlaubsjahr 2020 `none`.
+    ein Jahr später, wenn der Verbrauch aus dienstlichen Gründen, wegen Krankheit, Unfalls oder Gebrechens (§ 56 Abs 2) oder
+    wegen eines Beschäftigungsverbots nicht möglich war, und um die Tage einer Karenz hinausgeschoben. Vor dem Urlaubsjahr 2020 `none`.
     @key 20000360/p74/abs1 -/
 def verfallEnde (urlaubsjahr : Nat) (verbrauchNichtMoeglich : Bool) (karenzTage : Nat) : Option Datum :=
   if urlaubsjahr < 2020 then none
@@ -272,10 +275,12 @@ example : anteilig 224 41 40 = none := by decide
 
 example : nachVertragsdienst 224 80 = 144 := by decide
 
-/-- Bis zur Grenze des § 73 Abs 2 ja, eine Stunde darüber nein; für frühere Vertragsbedienstete gilt sie nicht. -/
+/-- Bis zur Grenze des § 73 Abs 2 ja, eine Stunde darüber nein; für frühere Vertragsbedienstete gilt sie nur im
+    ersten Kalenderjahr nicht. -/
 theorem verbrauch_grenze :
-    verbrauchGrenzeEingehalten 224 6 112 false = true ∧ verbrauchGrenzeEingehalten 224 6 113 false = false
-      ∧ verbrauchGrenzeEingehalten 224 6 113 true = true := by decide
+    verbrauchGrenzeEingehalten 224 6 112 false false = true ∧ verbrauchGrenzeEingehalten 224 6 113 false true = false
+      ∧ verbrauchGrenzeEingehalten 224 6 113 true true = true
+      ∧ verbrauchGrenzeEingehalten 224 6 113 true false = false := by decide
 
 /-- Der Urlaub eines Jahres verfällt frühestens mit Ende des Folgejahres: An jedem Tag bis dahin ist er nicht verfallen. -/
 theorem verfall_frueheste (u : Nat) (h : 2020 ≤ u) (w : Wertung) (s : Datum)
