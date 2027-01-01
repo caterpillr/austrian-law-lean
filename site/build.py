@@ -83,6 +83,7 @@ Das Verzeichnis von `--daten` wird bei jedem Lauf neu angelegt. Braucht die Pake
 """
 
 import argparse
+import base64
 import collections
 import functools
 import datetime
@@ -3749,12 +3750,25 @@ def dot_platzhalter(text: str) -> str:
     return re.sub(r"<!-- LEAN:([^ ]+) -->", lambda m: lean_auszug(m.group(1)), text)
 
 
+def schriften_einbetten(css: str) -> str:
+    """Die zwei Schriften des Textes (zusammen rund 80 KB) kommen in die Stildatei: Der Browser zeichnet erst, wenn sie da sind,
+    und tauscht keine Schrift nachträglich aus. Die übrigen Schriften bleiben eigene Dateien."""
+    for name in ("source-sans-3", "source-serif-4"):
+        stelle = f"url(schriften/{name}.woff2)"
+        if css.count(stelle) != 1:
+            raise SystemExit(f"style.css: {stelle} fehlt oder steht mehrfach")
+        daten = base64.b64encode((ROOT / "site" / "schriften" / f"{name}.woff2").read_bytes()).decode("ascii")
+        css = css.replace(stelle, f"url(data:font/woff2;base64,{daten})")
+    return css
+
+
 def statisch_kopieren(ziel: Path) -> None:
     """Dateien, die Astro unverändert übernimmt (`publicDir`: Stil, `modus.js`, Bilder, Schriften, Rechtsstand). Die Skripte
     der Seiten bündelt Vite aus `web/src/scripts/`."""
     ziel.mkdir(parents=True, exist_ok=True)
     for datei in ("style.css", "logo.svg", "favicon.svg", "modus.js", "auftrag.js", "mitarbeit.json"):
         shutil.copy(ROOT / "site" / datei, ziel / datei)
+    (ziel / "style.css").write_text(schriften_einbetten((ROOT / "site" / "style.css").read_text(encoding="utf-8")), encoding="utf-8")
     shutil.copytree(ROOT / "site" / "schriften", ziel / "schriften", dirs_exist_ok=True)
     # der Rechtsstand als eine Datei zum Herunterladen, wie vor der Aufteilung nach Gesetzen
     sys.path.insert(0, str(ROOT / "tools"))
