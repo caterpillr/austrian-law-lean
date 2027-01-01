@@ -1,0 +1,85 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000102",
+  "indizes": [
+    "93 Grundstücksordnung"
+  ],
+  "normen": [
+    {
+      "kurz": "Krnt. GTG 1985",
+      "gesetzesnummer": "10000102",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40009286",
+      "dateien": [
+        "AustrianLawLean/KrntGTG/Teilung.lean"
+      ],
+      "historisch": [
+        "LKT12000978"
+      ]
+    },
+    {
+      "kurz": "Krnt. GTG 1985",
+      "gesetzesnummer": "10000102",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40015871",
+      "dateien": [
+        "AustrianLawLean/KrntGTG/Teilung.lean"
+      ],
+      "historisch": [
+        "LKT40011709",
+        "LKT12000979"
+      ]
+    },
+    {
+      "kurz": "Krnt. GTG 1985",
+      "gesetzesnummer": "10000102",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT12000980",
+      "dateien": [
+        "AustrianLawLean/KrntGTG/Teilung.lean"
+      ]
+    },
+    {
+      "kurz": "Krnt. GTG 1985",
+      "gesetzesnummer": "10000102",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "LKT40009287",
+      "dateien": [
+        "AustrianLawLean/KrntGTG/Teilung.lean"
+      ],
+      "historisch": [
+        "LKT12001273"
+      ]
+    },
+    {
+      "kurz": "Krnt. GTG 1985",
+      "gesetzesnummer": "10000102",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT12000981",
+      "dateien": [
+        "AustrianLawLean/KrntGTG/Teilung.lean"
+      ]
+    },
+    {
+      "kurz": "Krnt. GTG 1985",
+      "gesetzesnummer": "10000102",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40009288",
+      "dateien": [
+        "AustrianLawLean/KrntGTG/Teilung.lean"
+      ]
+    }
+  ]
+}

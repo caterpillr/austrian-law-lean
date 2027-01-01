@@ -1,0 +1,130 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000221",
+  "indizes": [
+    "6145 Kulturflächenschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld Mindestabstände",
+      "gesetzesnummer": "10000221",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG12003379",
+      "dateien": [
+        "AustrianLawLean/BgldMindestabstaende/Pflanzabstand.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld Mindestabstände",
+      "gesetzesnummer": "10000221",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG12003380",
+      "dateien": [
+        "AustrianLawLean/BgldMindestabstaende/Pflanzabstand.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld Mindestabstände",
+      "gesetzesnummer": "10000221",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG12003381",
+      "dateien": [
+        "AustrianLawLean/BgldMindestabstaende/Pflanzabstand.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld Mindestabstände",
+      "gesetzesnummer": "10000221",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG12003382",
+      "dateien": [
+        "AustrianLawLean/BgldMindestabstaende/Pflanzabstand.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld Mindestabstände",
+      "gesetzesnummer": "10000221",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG12003383",
+      "dateien": [
+        "AustrianLawLean/BgldMindestabstaende/Pflanzabstand.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld Mindestabstände",
+      "gesetzesnummer": "10000221",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG12003384",
+      "dateien": [
+        "AustrianLawLean/BgldMindestabstaende/Pflanzabstand.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld Mindestabstände",
+      "gesetzesnummer": "10000221",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG40002141",
+      "dateien": [
+        "AustrianLawLean/BgldMindestabstaende/Pflanzabstand.lean"
+      ],
+      "notiz": "Fassung bis 31. 12. 2001 nicht gelesen",
+      "historisch": [
+        "LBG12003385"
+      ]
+    },
+    {
+      "kurz": "Bgld Mindestabstände",
+      "gesetzesnummer": "10000221",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG12003386",
+      "dateien": [
+        "AustrianLawLean/BgldMindestabstaende/Pflanzabstand.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld Mindestabstände",
+      "gesetzesnummer": "10000221",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG12003387",
+      "dateien": [
+        "AustrianLawLean/BgldMindestabstaende/Pflanzabstand.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Bgld Mindestabstände §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BgldMindestabstaende/Pflanzabstand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Bgld Mindestabstände §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BgldMindestabstaende/Pflanzabstand.lean"
+      ]
+    }
+  ]
+}

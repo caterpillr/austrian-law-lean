@@ -90,6 +90,7 @@ Strafrahmen) stehen unten mit Beispielen beider Seiten.
 
 ## Beispiele
 -/
+-- Modultabelle: §§ 1, 2, 6 Oö. Sammlungsgesetz 1996 (Ausnahmen, Bewilligung, Ausschluss, Höchststrafe) | `dreiJahre_grenze`, `strafe_seit_2002`
 
 namespace AustrianLawLean.OoeSammlG.Sammlung
 

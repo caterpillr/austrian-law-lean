@@ -93,6 +93,7 @@ Das Gesetz gilt seit 1. November 1959 (§ 9). Für eine Vermietung vor dem 1. Se
 
 ## Beispiele
 -/
+-- Modultabelle: §§ 2 bis 5, 7, 8 Tiroler Privatzimmervermietungsgesetz (Voraussetzungen, Untersagung, Strafrahmen, Löschfrist) | `mehr_als_zehn_betten_nein`, `untersagt_verhindert`
 
 namespace AustrianLawLean.TirPVG.Vermietung
 

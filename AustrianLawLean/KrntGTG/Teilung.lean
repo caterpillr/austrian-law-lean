@@ -81,6 +81,7 @@ Ermessensentscheidung), § 3 Abs 2 im Einzelfall (Straßenanlage), § 3a Abs 2 (
 (Teilverwendung: Frist ab Fertigstellung), § 5 (eigener Wirkungsbereich), § 6 (Verweise: LiegTeilG und VermG, nur im Text genannt).
 
 -/
+-- Modultabelle: §§ 1 bis 4 Kärntner Grundstücksteilungsgesetz (Genehmigungspflicht, Versagung, Grundabtretung, Erlöschen, Rückübereignung) | `gtg_beispiel_zwanzig_prozent`, `gtg_abtretung_hoechstens_zwanzig`
 
 namespace AustrianLawLean.KrntGTG
 

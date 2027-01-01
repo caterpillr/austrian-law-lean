@@ -62,6 +62,7 @@ Die Verordnung gilt für Bauten, die ab dem 1. März 2011 errichtet oder geände
 
 ## Beispiele
 -/
+-- Modultabelle: §§ 1 bis 3 Salzburger Kleingartengebietsverordnung (zulässige Bauten, Verbote, Stichtag) | `stichtag_2011`
 
 namespace AustrianLawLean.SbgKGV.Bauten
 

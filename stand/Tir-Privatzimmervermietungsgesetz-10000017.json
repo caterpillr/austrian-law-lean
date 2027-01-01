@@ -1,0 +1,100 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "10000017",
+  "indizes": [
+    "7040 Privatzimmervermietung"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. Privatzimmervermietungsgesetz",
+      "gesetzesnummer": "10000017",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40046109",
+      "hash": "sha256:9bcee586e5019e2f6696a19fedb766b0335b91d6e7f9f8257353eaad7a57b923",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirPVG/Vermietung.lean"
+      ],
+      "historisch": [
+        "LTI12000328"
+      ]
+    },
+    {
+      "kurz": "Tir. Privatzimmervermietungsgesetz",
+      "gesetzesnummer": "10000017",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI12000329",
+      "hash": "sha256:8e9b3536315daa2c610753970c002fe8d2818639fb914cc6c1e8495cf3ff5810",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirPVG/Vermietung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. Privatzimmervermietungsgesetz",
+      "gesetzesnummer": "10000017",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40046110",
+      "hash": "sha256:ffdccaeda486c81e5b7e035529a25ec3d0ad2010c0ae74cf78a1a1e61aa6eba3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirPVG/Vermietung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. Privatzimmervermietungsgesetz",
+      "gesetzesnummer": "10000017",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40034878",
+      "hash": "sha256:4898c118c059342d6d8485e7f9c6c0df613769fb25588d5367f65a1dc1b083e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirPVG/Vermietung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. Privatzimmervermietungsgesetz",
+      "gesetzesnummer": "10000017",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40046112",
+      "hash": "sha256:cabf0c9a483ed80568c03fcb372daad9e41d6899213f5f924dcc9c56752a3cbd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirPVG/Vermietung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. Privatzimmervermietungsgesetz",
+      "gesetzesnummer": "10000017",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40046113",
+      "hash": "sha256:52ccb917e9786ea29282dacfd053fb7e0b0b86bff15f7bd5da79b96213cdfae8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirPVG/Vermietung.lean"
+      ],
+      "historisch": [
+        "LTI12000334",
+        "LTI40039692"
+      ]
+    }
+  ]
+}

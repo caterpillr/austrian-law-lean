@@ -84,6 +84,7 @@ das der Kundmachungstag ist, steht im LGBl nicht im Modell (Lesart). Für Bauarb
 
 ## Beispiele
 -/
+-- Modultabelle: §§ 2, 3, 5, 6 Tiroler Baulärmverordnung 2016 (Bauzeiten nach Gebäudeart und Abstand, Samstag, Ruhetag, Ausnahme) | `grenze_50_offen`, `stichtag_2016`
 
 namespace AustrianLawLean.TirBLV.Bauzeiten
 

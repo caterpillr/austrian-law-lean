@@ -1,0 +1,59 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000529",
+  "indizes": [
+    "20 Sicherheitsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. Sammlungsgesetz 1996",
+      "gesetzesnummer": "10000529",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40022351",
+      "hash": "sha256:df265f07da16c42dc6e609acec7814b42399cb805d81413346461b0fbcd545d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeSammlG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. Sammlungsgesetz 1996",
+      "gesetzesnummer": "10000529",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40022352",
+      "hash": "sha256:b7e81b764a760e35944a588304a7f7c649ea8b29174493ef046d475d4f824539",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeSammlG/Sammlung.lean"
+      ],
+      "historisch": [
+        "LOO12007535"
+      ]
+    },
+    {
+      "kurz": "Oö. Sammlungsgesetz 1996",
+      "gesetzesnummer": "10000529",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40022353",
+      "hash": "sha256:92ce469c8489197c4f570926b1d5186350922f550ec61ebd386149996e0d8c01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeSammlG/Sammlung.lean"
+      ],
+      "historisch": [
+        "LOO12007539",
+        "LOO40002030",
+        "LOO40014525"
+      ]
+    }
+  ]
+}
