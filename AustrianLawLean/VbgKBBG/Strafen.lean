@@ -5,7 +5,9 @@ import AustrianLawLean.VbgKBBG.Besuchsausnahmen
 /-!
 # Vorarlberg KBBG § 46 und Kinder- und Jugendhilfegesetz § 47: Verwaltungsübertretungen und Strafrahmen
 
-**Stand 1. Jänner 2027:** § 47 Vbg. KJHG ist geändert; die neue Fassung ist nicht nachgezogen.
+**Stand 1. Jänner 2027:** § 47 KJH-G gilt in der Fassung des LGBl. Nr. 52/2026 (LVB40045896). Die Übertretung der
+Tagesbetreuung ohne Bewilligung (bisher § 47 Abs 1 lit d mit § 30) steht dort nicht mehr, und § 30 KJH-G führt das RIS ab
+2027 nicht mehr; sie steht jetzt in § 46 Abs 1 lit e KBBG. `tageselternUebertretung` rechnet beides nach dem Tag.
 
 Keine Rechtsauskunft. Siehe README.
 

@@ -1,13 +1,13 @@
 import AustrianLawLean.VStG.Strafverfahren
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Abfallwirtschaftsgesetz 2002: Verwaltungsstrafen und ihr Rahmen (§ 79 AWG 2002)
 
-**Stand 1. Jänner 2027:** § 79 hat ab 1. Jänner 2027 neue Tatbestände zur EU-Abfallverbringungsverordnung (`stand/`). Sie sind
-hier nicht modelliert.
-
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Abfallwirtschaftsgesetz 2002 (AWG 2002, Gesetzesnummer 20002086) § 79 (`NOR40253087`, ab 23. 6. 2023). Die Bestimmung lautet in der Fassung vom 1. Jänner 2031
-(Abfrage mit `--datum 2031-01-01`) gleich; eine kundgemachte künftige Fassung gibt es nicht. Die Beträge stehen im Wortlaut der Bestimmung und sind hier in Cent angegeben.
+Fassung: RIS, Abfallwirtschaftsgesetz 2002 (AWG 2002, Gesetzesnummer 20002086) § 79 in der ab 1. Jänner 2027 geltenden
+Fassung `NOR40282661` (bis 31. Dezember 2026: `NOR40253087`), abgefragt am 1. Jänner 2027, CC BY 4.0. Abs 1 bis 7 sind für die
+hier gerechneten Tatbestände gleich; neu ist Abs 8 (illegale Verbringung). Die Beträge stehen im Wortlaut der Bestimmung und
+sind hier in Cent angegeben.
 
 Zitate:
 * **§ 79 Abs 1 AWG (Schluss):** „begeht – sofern die Tat nicht den Tatbestand einer in die Zuständigkeit der Gerichte fallenden strafbaren Handlung bildet oder nach anderen Verwaltungsstrafbestimmungen mit strengerer Strafe bedroht ist – eine Verwaltungsübertretung, die mit Geldstrafe von 850 € bis 41 200 € zu bestrafen ist; wer jedoch gewerbsmäßig im Bereich der Abfallwirtschaft tätig ist, ist mit einer Mindeststrafe von 4 200 € bedroht.“ (Abs 1 betrifft vor allem gefährliche Abfälle: Z 1 „gefährliche Abfälle entgegen § 15 Abs. 1, 3, 4 oder 4b oder entgegen § 16 Abs. 1 sammelt, befördert, lagert, behandelt“, Z 9 „eine Behandlungsanlage errichtet, betreibt oder ändert, ohne im Besitz der nach § 37 erforderlichen Genehmigung zu sein“.)
@@ -18,6 +18,7 @@ Zitate:
 * **§ 79 Abs 5a AWG:** „Wer nicht gefährliche Abfälle, die in privaten Haushalten angefallen sind, entgegen § 15 oder § 16 bereithält oder übergibt oder im öffentlichen Raum, oder im unmittelbaren Nahebereich zum öffentlichen Raum, achtlos wegwirft oder zurücklässt (Littering), begeht eine Verwaltungsübertretung, die mit einer Geldstrafe bis zu 180 Euro zu bestrafen ist.“
 * **§ 79 Abs 6 AWG:** „Wer unter den Voraussetzungen des § 58 Abs. 1 nicht oder nicht fristgerecht ein Sanierungskonzept vorlegt, begeht – sofern die Tat nicht den Tatbestand einer in die Zuständigkeit der Gerichte fallenden strafbaren Handlung bildet oder nach anderen Verwaltungsstrafbestimmungen mit strengerer Strafe bedroht ist – eine Verwaltungsübertretung, die mit Geldstrafe bis zu 4 200 € zu bestrafen ist.“
 * **§ 79 Abs 7 Satz 1 AWG:** „Soweit Hersteller und Vertreiber Verpflichtungen nach § 14 Abs. 1 durch eine Beteiligung an einem Sammel- und Verwertungssystem (§ 29) zu erfüllen haben, kann ihnen für den Fall der ungerechtfertigten Unterlassung der Beteiligung an einem solchen System eine Geldstrafe bis zum Zweifachen jenes Entgeltes auferlegt werden, das der Beteiligung an einem bestehenden Sammel- und Verwertungssystem entspricht.“
+* **§ 79 Abs 8 AWG (ab 1. Jänner 2027):** „Wer Abfälle im Sinne des Art. 3 Z 26 Buchstabe a bis f der Verordnung (EU) 2024/1157“ … „illegal verbringt oder Abfälle im Rahmen einer solchen Verbringung übernimmt oder diese Verbringungen von Abfällen veranlasst, begeht – sofern die Tat nicht den Tatbestand einer in die Zuständigkeit der Gerichte fallenden strafbaren Handlung bildet oder nach anderen Verwaltungsstrafbestimmungen mit strengerer Strafe bedroht ist – eine Verwaltungsübertretung, die mit Geldstrafe von 850 € bis 50 000 € zu bestrafen ist; wer jedoch gewerbsmäßig im Bereich der Abfallwirtschaft tätig ist, ist mit einer Mindeststrafe von 6 000 € bedroht.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -27,13 +28,18 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "AWG 2002 §79" --gericht Vwgh --text
 
 ## Befunde
 
-* **Je schwerer die Pflicht, desto höher der Rahmen (`hoechststrafe_geordnet`):** Der Höchstbetrag fällt von 41 200 € (Abs 1) über 8 400 € (Abs 2), 4 200 € (Abs 6), 3 400 € (Abs 3), 360 € (Abs 4) und 180 € (Littering, Abs 5a) auf 70 € (Altspeisefette im Haushalt, Abs 5). Für Problemstoffe aus Haushalten (Abs 4), Altspeisefette (Abs 5) und Littering (Abs 5a) zahlen Haushalte höchstens 360 €; andere Verstöße von Haushalten (etwa gegen eine Verordnung nach § 14 Abs 1, Abs 3 Z 4) können bis 3 400 € kosten, sind aber nicht modelliert.
+* **Je schwerer die Pflicht, desto höher der Rahmen (`hoechststrafe_geordnet`):** In den Absätzen 1 bis 6 fällt der Höchstbetrag von 41 200 € (Abs 1) über 8 400 € (Abs 2), 4 200 € (Abs 6), 3 400 € (Abs 3), 360 € (Abs 4) und 180 € (Littering, Abs 5a) auf 70 € (Altspeisefette im Haushalt, Abs 5). Für Problemstoffe aus Haushalten (Abs 4), Altspeisefette (Abs 5) und Littering (Abs 5a) zahlen Haushalte höchstens 360 €; andere Verstöße von Haushalten (etwa gegen eine Verordnung nach § 14 Abs 1, Abs 3 Z 4) können bis 3 400 € kosten, sind aber nicht modelliert.
 * **Gewerbsmäßig Tätige haben eine höhere Mindeststrafe (`gewerbsmaessig_hoeher`)**, nur in Abs 1 und Abs 2: 4 200 € statt 850 € und 2 100 € statt 450 €. In den übrigen Absätzen gibt es keine Mindeststrafe im Wortlaut (`keine_mindeststrafe`).
 * **Der Betrag für das fehlende Mehrweg-Angebot hängt an der Größe des Unternehmens (`mehrweg_abgabe_staffel`):** bis 10 Verkaufsstellen höchstens 4 500 €, bis 500 höchstens 50 000 €, darüber höchstens 100 000 €; ist das ausreichende Angebot nach § 14b Abs 2 und 3 verfehlt, gilt dagegen der allgemeine Rahmen des Abs 2.
 * **Die Strafe nach Abs 7 ist an das Entgelt gebunden (`beteiligung_hoechstens_zweifach`):** höchstens das Zweifache des Entgelts einer Beteiligung an einem bestehenden System.
 
 **Annahmen:** (1) Die Zuordnung eines Verhaltens zu einem Absatz ist die Eingabe `Gruppe`; die Tatbestände `Tatbestand` ordnen nur die im Dateikopf angeführten Ziffern zu. (2) Ob die Tat gerichtlich strafbar ist oder nach einer anderen Bestimmung strenger bedroht ist, ist Eingabe (`nachrangig`). Ist das so, tritt die Verwaltungsübertretung zurück (Subsidiarität nach dem Wortlaut). (3) „Gewerbsmäßig im Bereich der Abfallwirtschaft tätig“ ist Eingabe.
 (4) Die Strafe selbst bemisst die Behörde nach § 19 VStG (Ermessen); das Modell prüft nur den Rahmen. (5) Abs 3 (bis 3 400 €), Abs 4 bis 6 haben im Wortlaut keinen Mindestbetrag; ein Mindestbetrag nach dem VStG (§ 10 VStG) wird nicht angewendet. (6) **Lesart:** Für die Mehrweg-Abgabe nach § 14b Abs 4 (Staffel nach Verkaufsstellen) nennt der letzte Halbsatz des Abs 2 nur Höchstbeträge; das Modell behält die Mindeststrafe des Abs 2 (450 €) bei, der Wortlaut ordnet das nicht ausdrücklich an (`beurteile (.mehrwegAbgabeFehlt n)` gibt `rahmenCent 45000 …`).
+
+## Geltungsbeginn
+
+`verbringungStrafe` rechnet Abs 8 ab dem 1. Jänner 2027 (`none` davor: den Absatz gab es nicht; ob die Tat davor nach Abs 1 oder 2
+strafbar war, sagt die Funktion nicht). Die übrigen Funktionen rechnen Abs 1 bis 7, die in beiden Fassungen gleich rechnen.
 
 ## Nicht modelliert
 
@@ -43,7 +49,7 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "AWG 2002 §79" --gericht Vwgh --text
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 79 AWG 2002 (Strafrahmen in Cent, Mehrweg-Staffel, Subsidiarität) | `hoechststrafe_geordnet`, `gewerbsmaessig_hoeher`, `mehrweg_staffel_monoton`, `beurteilung_beispiele`
+-- Modultabelle: § 79 AWG 2002 (Strafrahmen in Cent, Mehrweg-Staffel, Subsidiarität) | `hoechststrafe_geordnet`, `gewerbsmaessig_hoeher`, `mehrweg_staffel_monoton`, `beurteilung_beispiele`, `awg_verbringung_grenztag`
 
 namespace AustrianLawLean.AWG.Strafen
 
@@ -163,6 +169,26 @@ def beurteile (t : Tatbestand) (gewerbsmaessig strengereStrafeOderGericht : Bool
 def zulaessig (t : Tatbestand) (gewerbsmaessig : Bool) (strafeCent : Nat) : Bool :=
   decide (mindeststrafe t.gruppe gewerbsmaessig ≤ strafeCent) && decide (strafeCent ≤ t.hoechststrafe)
 
+/-- Seit diesem Tag gilt § 79 Abs 8 (`NOR40282661`). -/
+def verbringungAb : Grundlagen.Datum := ⟨2027, 1, 1⟩
+
+/-- § 79 Abs 8: Rahmen für die illegale Verbringung, das Übernehmen im Rahmen einer solchen und das Veranlassen (dass die
+    Verbringung illegal ist und Abfälle im Sinne des Art 3 Z 26 lit a bis f betrifft, ist vorausgesetzt). `none` vor dem
+    1. Jänner 2027. -/
+def verbringungStrafe (stichtag : Grundlagen.Datum) (gewerbsmaessig strengereStrafeOderGericht : Bool) : Option Beurteilung :=
+  if Grundlagen.Datum.lt stichtag verbringungAb then none
+  else if strengereStrafeOderGericht then some .nachrangig
+  else some (.rahmenCent (if gewerbsmaessig then 600000 else 85000) 5000000)
+
+/-- § 79 Abs 8 gilt ab dem 1. Jänner 2027: Tag davor nichts, am Tag 850 € bis 50 000 €, gewerbsmäßig ab 6 000 €, gegenüber
+    gerichtlicher oder strengerer Strafe nachrangig. -/
+theorem awg_verbringung_grenztag :
+    verbringungStrafe ⟨2026, 12, 31⟩ false false = none ∧
+    verbringungStrafe ⟨2027, 1, 1⟩ false false = some (.rahmenCent 85000 5000000) ∧
+    verbringungStrafe ⟨2027, 1, 1⟩ true false = some (.rahmenCent 600000 5000000) ∧
+    verbringungStrafe ⟨2027, 1, 1⟩ false true = some .nachrangig := by
+  decide +kernel
+
 /-- § 79 Abs 7: Die Strafe für die ungerechtfertigte Unterlassung der Beteiligung an einem Sammel- und Verwertungssystem beträgt höchstens das Zweifache des Entgelts. -/
 def beteiligungHoechststrafe (entgeltCent : Nat) : Nat := 2 * entgeltCent
 
@@ -226,6 +252,16 @@ theorem zulaessig_beispiele :
 /-- Anschluss an das VStG: Die Eurobeträge des Rahmens lassen sich mit `VStG.Strafverfahren.imStrafrahmen` (in Euro) prüfen; Littering mit 150 € liegt im Rahmen 0 bis 180 €, mit 200 € nicht. -/
 theorem littering_im_strafrahmen_euro :
     VStG.Strafverfahren.imStrafrahmen 0 180 150 = true ∧ VStG.Strafverfahren.imStrafrahmen 0 180 200 = false := by
+  decide
+
+/-- Zuordnung der Tatbestände zu den Absätzen, der Vorbehalt je Absatz und die untere Grenze der Zulässigkeit. -/
+theorem awg_zuordnung :
+    Tatbestand.gruppe .gefaehrlicheAbfaelleFalsch = .abs1 ∧ Tatbestand.gruppe .nichtGefaehrlicheAbfaelleFalsch = .abs2 ∧
+    Tatbestand.gruppe .mehrwegAngebotFehlt = .abs2 ∧ Tatbestand.gruppe (.mehrwegAbgabeFehlt 1) = .abs2 ∧
+    Tatbestand.gruppe .beauftragterFehlt = .abs3 ∧ Tatbestand.gruppe .auszeichnungFehlt = .abs3 ∧
+    Tatbestand.gruppe .problemstoffeHaushalt = .abs4 ∧ Tatbestand.gruppe .altspeisefetteHaushalt = .abs5 ∧
+    Gruppe.hatVorbehalt .abs2 = true ∧ Gruppe.hatVorbehalt .abs3 = true ∧ Gruppe.hatVorbehalt .abs6 = true ∧
+    zulaessig .behandlungsanlageOhneGenehmigung false 85000 = true := by
   decide
 
 end AustrianLawLean.AWG.Strafen
