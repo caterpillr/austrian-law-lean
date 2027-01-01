@@ -1,0 +1,47 @@
+{
+  "gesetzesnummer": "20010262",
+  "indizes": [
+    "80/05 Pflanzenschutz, Schädlingsbekämpfung"
+  ],
+  "normen": [
+    {
+      "kurz": "PflSchG 2018",
+      "gesetzesnummer": "20010262",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40204878",
+      "hash": "sha256:5c43e3f23e11285139c46580e77951f7fea1366490eef1502d4ea67ee8a43fb2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/PflSchG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "PflSchG 2018",
+      "gesetzesnummer": "20010262",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40219745",
+      "hash": "sha256:e3638dfdd99b0f5f7466cb45e8e5fbd49e07459560bd88bfbe2657e6ea57b154",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/PflSchG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "PflSchG 2018",
+      "gesetzesnummer": "20010262",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40204871",
+      "hash": "sha256:9621b0c557fd3d32bd9b61c05482f931b0f79ede3e5fa0c1820e246df621eba9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/PflSchG/Aufzeichnungen.lean"
+      ]
+    }
+  ]
+}
