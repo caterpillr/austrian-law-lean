@@ -35,14 +35,20 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-`ris.py judikatur`: § 31 (3), § 31a (0), § 32 (2). Volltext: OGH 4 Ob 178/09v (Kündigung eines Künstlervertrags; Optionen dürfen die zwingende Kündigung nicht aushebeln).
+`ris.py judikatur`: § 31 (3), § 31a (0), § 32 (2), alle als Rechtssatz gelesen. Volltext: OGH 4 Ob 178/09v (Kündigung eines Künstlervertrags; Optionen dürfen die zwingende Kündigung nicht aushebeln).
 
 * **RS0125546**: Das Kündigungsrecht nach § 31 Abs 2 kann nicht umgangen werden. **RS0125547**: Vollendet ist mit Abschluss der festgehaltenen Darbietung.
+* **RS0077682** (4 Ob 93/94): Die schenkweise Einräumung an einem erst zu schaffenden Werk braucht einen Notariatsakt, soweit nicht durch spätere Übergabe geheilt.
 * **RS0064453**, **RS0022064**: Tritt der Masseverwalter zurück, unterbleibt die weitere Erfüllung; bei Verlagsverträgen kehrt das Recht an den Urheber zurück.
 
 ## Zeitliche Geltung
 
 § 31a gilt für Verträge, die ab 1. Jänner 2022 geschlossen wurden (§ 116 Abs 16 Satz 1); die erste Frist läuft daher frühestens 2037 ab. § 32 in der Fassung seit 1. August 2010.
+
+## Zweifel
+
+* § 31a Abs 2 nennt nur den frühesten Zeitpunkt der Erstreckung. Ob nach Ablauf der fünfzehn Jahre, wenn das Recht schon zur Bewilligung geworden ist, noch erstreckt werden kann, ist offen.
+* § 31a Abs 1 Satz 4 verweist auf § 37a Satz 2 (Quelle angeben). Dieses Paket behandelt das bei § 31a als Nebenpflicht, beim Zweitverwertungsrecht des § 37a dagegen als Voraussetzung.
 
 ## Annahmen
 
@@ -123,12 +129,18 @@ def beginn (einraeumung : Datum) (ablieferung : Option Datum) : Datum :=
   | some a => if einraeumung.toTag < a.toTag then a else einraeumung
   | none => einraeumung
 
-/-- § 31a Abs 2: Ist die Ausschließlichkeit auf die ganze Dauer erstreckt? Nur schriftlich und frühestens nach fünf Jahren ab Fristbeginn vereinbart.
+/-- § 31a Abs 2: Ist die Ausschließlichkeit auf die ganze Dauer erstreckt? Nur schriftlich und frühestens nach fünf Jahren ab Fristbeginn vereinbart; nach fünfzehn Jahren vereinbart, `offen`.
     @key 10001848/p31a/abs2 -/
 def erstreckt (fristbeginn : Datum) (vereinbarung : Option (Datum × Wertung)) : Wertung :=
   match vereinbarung with
-  | some (tag, schriftlich) => und (Wertung.ofBool (decide ((fristbeginn.plusJahre 5).toTag < tag.toTag))) schriftlich
+  | some (tag, schriftlich) =>
+    let gueltig := und (Wertung.ofBool (decide ((fristbeginn.plusJahre 5).toTag < tag.toTag))) schriftlich
+    if (fristbeginn.plusJahre 15).toTag < tag.toTag ∧ gueltig ≠ nein then offen else gueltig
   | none => nein
+
+theorem urhg_erstreckung_grenzen :
+    erstreckt ⟨2022, 1, 1⟩ (some (⟨2036, 7, 1⟩, ja)) = ja ∧ erstreckt ⟨2022, 1, 1⟩ (some (⟨2037, 1, 1⟩, ja)) = ja ∧
+    erstreckt ⟨2022, 1, 1⟩ (some (⟨2037, 1, 2⟩, ja)) = offen := by decide
 
 /-- § 31a Abs 1 Satz 1, Abs 3: Darf der Urheber das Werk trotz des Werknutzungsrechts anderweitig verwerten? Nur bei pauschaler Vergütung, Verträgen ab 2022 (§ 116 Abs 16), nach Ablauf von
     fünfzehn Jahren, ohne Erstreckung und ohne Ausnahme. Dann ist das Werknutzungsrecht für die restliche Dauer eine Bewilligung (Satz 2).
@@ -166,19 +178,22 @@ theorem urhg_fuenfzehn_jahre_beispiele :
     anderweitigVerwertbar ⟨2022, 2, 1⟩ none ja ⟨nein, nein, nein, nein, nein, ja⟩ none ⟨2040, 1, 1⟩ = .nichtAusDieser ∧
     anderweitigVerwertbar ⟨2022, 2, 1⟩ none ja ohneAusnahme (some (⟨2027, 2, 2⟩, ja)) ⟨2040, 1, 1⟩ = .nichtAusDieser ∧
     anderweitigVerwertbar ⟨2022, 2, 1⟩ none ja ohneAusnahme (some (⟨2027, 2, 1⟩, ja)) ⟨2040, 1, 1⟩ = .besteht ∧
-    anderweitigVerwertbar ⟨2022, 2, 1⟩ none ja ohneAusnahme (some (⟨2027, 2, 2⟩, nein)) ⟨2040, 1, 1⟩ = .besteht := by decide
+    anderweitigVerwertbar ⟨2022, 2, 1⟩ none ja ohneAusnahme (some (⟨2027, 2, 2⟩, nein)) ⟨2040, 1, 1⟩ = .besteht ∧
+    anderweitigVerwertbar ⟨2022, 2, 1⟩ none ja ohneAusnahme (some (⟨2038, 1, 1⟩, ja)) ⟨2040, 1, 1⟩ = .offen ∧
+    anderweitigVerwertbar ⟨2022, 2, 1⟩ none ja ohneAusnahme (some (⟨2038, 1, 1⟩, nein)) ⟨2040, 1, 1⟩ = .besteht := by decide
 
 /-! ## Insolvenz des Werknutzungsberechtigten (§ 32) -/
 
 /-- § 32 Abs 1: Der Werknutzungsberechtigte ist insolvent, der Urheber hat ihm das ausschließliche Recht zum Vervielfältigen und Verbreiten eingeräumt. Ob § 21 IO gilt, hängt davon ab, ob einer
-    schon vollständig erfüllt hat; die frühe Übergabe des zu vervielfältigenden Werkstücks schließt das nicht aus und zählt daher nicht mit. Gilt für die Fassung seit 1. August 2010.
+    schon vollständig erfüllt hat; die frühe Übergabe des zu vervielfältigenden Werkstücks schließt das nicht aus und zählt daher nicht mit. Gilt für die Fassung seit 1. August 2010. `none`: Der
+    Absatz sagt dazu nichts.
     @key 10001848/p32/abs1 -/
-def verlagsWahlrecht (eroeffnung : Datum) (urheberFertig verlegerFertig _werkstueckUebergeben : Wertung) : Option AustrianLawLean.ZPO.Prozessfaehigkeit.Ausgang :=
-  if (Datum.mk 2010 8 1).toTag ≤ eroeffnung.toTag then
+def verlagsWahlrecht (eroeffnung : Datum) (ausschliesslichVervielfaeltigenUndVerbreiten urheberFertig verlegerFertig _werkstueckUebergeben : Wertung) : Option AustrianLawLean.ZPO.Prozessfaehigkeit.Ausgang :=
+  if (Datum.mk 2010 8 1).toTag ≤ eroeffnung.toTag ∧ ausschliesslichVervielfaeltigenUndVerbreiten = ja then
     some (AustrianLawLean.IO.Vertragserfuellung.wahlrecht .austausch urheberFertig verlegerFertig)
   else none
 
-theorem urhg_uebergabe_schliesst_ruecktritt_nicht_aus (t : Datum) (a b x y : Wertung) : verlagsWahlrecht t a b x = verlagsWahlrecht t a b y := rfl
+theorem urhg_uebergabe_schliesst_ruecktritt_nicht_aus (t : Datum) (k a b x y : Wertung) : verlagsWahlrecht t k a b x = verlagsWahlrecht t k a b y := rfl
 
 /-- § 32 Abs 2: Kann der Urheber vom Vertrag zurücktreten? Bei ausschließlichem Vervielfältigungs- und Verbreitungsrecht, wenn bei der Eröffnung mit der Vervielfältigung noch nicht begonnen war.
     `gerichtsfrist`: Tag, mit dem die vom Insolvenzgericht auf Antrag des Schuldners oder Verwalters gesetzte Frist endet; danach nicht mehr.
@@ -193,7 +208,8 @@ def ruecktrittUrheber (eroeffnung : Datum) (ausschliesslichVervielfaeltigenUndVe
   else .offen
 
 theorem urhg_insolvenz_beispiele :
-    verlagsWahlrecht ⟨2027, 1, 1⟩ nein nein ja = some .besteht ∧ verlagsWahlrecht ⟨2010, 7, 31⟩ nein nein ja = none ∧ verlagsWahlrecht ⟨2010, 8, 1⟩ nein nein ja = some .besteht ∧
+    verlagsWahlrecht ⟨2027, 1, 1⟩ ja nein nein ja = some .besteht ∧ verlagsWahlrecht ⟨2010, 7, 31⟩ ja nein nein ja = none ∧ verlagsWahlrecht ⟨2010, 8, 1⟩ ja nein nein ja = some .besteht ∧
+    verlagsWahlrecht ⟨2027, 1, 1⟩ nein nein nein ja = none ∧
     ruecktrittUrheber ⟨2027, 1, 1⟩ ja nein none ⟨2027, 3, 1⟩ = .besteht ∧ ruecktrittUrheber ⟨2027, 1, 1⟩ ja ja none ⟨2027, 3, 1⟩ = .nichtAusDieser ∧
     ruecktrittUrheber ⟨2027, 1, 1⟩ nein nein none ⟨2027, 3, 1⟩ = .nichtAusDieser ∧ ruecktrittUrheber ⟨2027, 1, 1⟩ ja offen none ⟨2027, 3, 1⟩ = .offen ∧
     ruecktrittUrheber ⟨2027, 1, 1⟩ ja nein (some ⟨2027, 3, 1⟩) ⟨2027, 3, 1⟩ = .besteht ∧ ruecktrittUrheber ⟨2027, 1, 1⟩ ja nein (some ⟨2027, 3, 1⟩) ⟨2027, 3, 2⟩ = .nichtAusDieser ∧

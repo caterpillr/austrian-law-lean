@@ -39,12 +39,15 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-`ris.py judikatur`: § 40a (2), § 40b (1), §§ 40c bis 40e keine. Volltext: OGH 4 Ob 182/20y; EuGH C-128/11 (UsedSoft), Tenor und Rn 69 bis 71 und 88.
+`ris.py judikatur`: § 40a (2), § 40b (1), §§ 40c bis 40e keine. Volltext: OGH 4 Ob 182/20y; EuGH C-128/11 (UsedSoft), Tenor und Rn 69 bis 71 und 88; EuGH C-166/15 (Sicherungskopie) und C-13/20 (Fehlerberichtigung), Tenor und tragende Gründe.
 
 * **RS0120097**, **RS0119862** (Individualität, Arbeitsergebnis nicht geschützt).
 * **RS0133442** (4 Ob 182/20y): § 40b gilt nur für Dienstnehmer; Organe ohne Weisungsbindung sind keine.
 * **EuGH C-128/11**: Das Verbreitungsrecht an einer mit Zustimmung heruntergeladenen Kopie ist erschöpft, wenn ein unbefristetes Nutzungsrecht gegen Entgelt eingeräumt wurde; der zweite Erwerber ist
   rechtmäßiger Erwerber; keine Aufspaltung, eigene Kopie unbrauchbar machen. Ergangen zu Art 4 und 5 RL 2009/24/EG.
+* **EuGH C-166/15**: Wer den Originaldatenträger beschädigt, zerstört oder verloren hat, darf die Sicherungskopie dem Zweiterwerber nicht ohne Zustimmung des Rechtsinhabers übergeben.
+* **EuGH C-13/20**: Der rechtmäßige Erwerber darf zur Berichtigung von Fehlern, die das Funktionieren beeinträchtigen, auch dekompilieren, ohne die Bedingungen der Interoperabilitätsausnahme; nur im
+  nötigen Ausmaß und gegebenenfalls unter Einhaltung vertraglich festgelegter Bedingungen. Ergangen zu Art 5 Abs 1 RL 91/250/EWG, hier auf § 40d Abs 2 übertragen (Lesart).
 
 ## Zeitliche Geltung
 
@@ -149,6 +152,8 @@ inductive Handlung where
   | benutzungOderAnpassung (notwendig : Wertung)
   /-- Sicherungskopie, soweit für die Benutzung notwendig. -/
   | sicherungskopie (notwendig : Wertung)
+  /-- Fehler berichtigen, die das Funktionieren beeinträchtigen, auch durch Dekompilieren, im nötigen Ausmaß (§ 40d Abs 2, EuGH C-13/20). -/
+  | fehlerberichtigung (erforderlich vertraglicheBedingungenEingehalten : Wertung)
   /-- Beobachten, Untersuchen, Testen zur Ermittlung der Ideen und Grundsätze durch Handlungen, zu denen man berechtigt ist. -/
   | beobachten (zurErmittlungDerIdeen durchBerechtigteHandlungen : Wertung)
   deriving DecidableEq, Repr
@@ -163,14 +168,15 @@ def freieNutzung (berechtigtZurBenutzung : Wertung) : Handlung → Anspruchsfolg
   | .privatkopie => .ausgeschlossen
   | .benutzungOderAnpassung n => folgtWenn (und berechtigtZurBenutzung n)
   | .sicherungskopie n => folgtWenn (und berechtigtZurBenutzung n)
+  | .fehlerberichtigung e v => folgtWenn (und berechtigtZurBenutzung (und e v))
   | .beobachten i b => folgtWenn (und berechtigtZurBenutzung (und i b))
 
-/-- § 40d Abs 4: Ist eine Klausel insoweit unwirksam? Ein Verzicht auf die Rechte nach Abs 2 und 3 ja; eine bloße Vereinbarung über den Umfang der bestimmungsgemäßen Benutzung nein.
+/-- § 40d Abs 4: Ist eine Klausel wegen dieses Absatzes unwirksam, die auf das Recht zu dieser Handlung verzichtet? Der Absatz schützt nur die Rechte nach Abs 2 und 3; für die private Kopie
+    sagt er nichts. Ob die Klausel ein Verzicht ist oder bloß den Umfang der bestimmungsgemäßen Benutzung regelt (was Abs 4 nicht ausschließt), entscheidet die Eingabe `verzichtet`.
     @key 10001848/p40d/abs4 -/
-def klauselUnwirksam (verzichtAufDieseRechte regeltNurDenUmfang : Wertung) : Wertung :=
-  match verzichtAufDieseRechte with
-  | .ja => ja
-  | _ => if regeltNurDenUmfang = ja then nein else offen
+def klauselUnwirksam (verzichtet : Wertung) : Handlung → Wertung
+  | .privatkopie => nein
+  | _ => verzichtet
 
 theorem urhg_programm_privatkopie (b : Wertung) : freieNutzung b .privatkopie = .ausgeschlossen := rfl
 
@@ -178,7 +184,11 @@ theorem urhg_sicherungskopie_beispiele :
     freieNutzung ja (.sicherungskopie ja) = .besteht ∧ freieNutzung ja (.sicherungskopie nein) = .nichtAusDieser ∧ freieNutzung nein (.sicherungskopie ja) = .nichtAusDieser ∧
     freieNutzung ja (.benutzungOderAnpassung ja) = .besteht ∧ freieNutzung ja (.benutzungOderAnpassung offen) = .offen ∧ freieNutzung ja (.beobachten ja ja) = .besteht ∧
     freieNutzung ja (.beobachten ja nein) = .nichtAusDieser ∧ freieNutzung ja (.beobachten nein ja) = .nichtAusDieser ∧
-    klauselUnwirksam ja nein = ja ∧ klauselUnwirksam ja ja = ja ∧ klauselUnwirksam nein ja = nein ∧ klauselUnwirksam nein nein = offen ∧ klauselUnwirksam offen ja = nein := by decide
+    freieNutzung ja (.fehlerberichtigung ja ja) = .besteht ∧ freieNutzung ja (.fehlerberichtigung ja nein) = .nichtAusDieser ∧ freieNutzung ja (.fehlerberichtigung nein ja) = .nichtAusDieser ∧
+    freieNutzung nein (.fehlerberichtigung ja ja) = .nichtAusDieser ∧
+    klauselUnwirksam ja (.sicherungskopie ja) = ja ∧ klauselUnwirksam ja (.benutzungOderAnpassung ja) = ja ∧ klauselUnwirksam ja (.beobachten ja ja) = ja ∧
+    klauselUnwirksam ja (.fehlerberichtigung ja ja) = ja ∧ klauselUnwirksam ja .privatkopie = nein ∧ klauselUnwirksam nein (.sicherungskopie ja) = nein ∧
+    klauselUnwirksam offen (.sicherungskopie ja) = offen := by decide
 
 /-- Die Bedingungen des § 40e Abs 1. -/
 structure Dekompilieren where
@@ -235,7 +245,7 @@ theorem urhg_dekompilieren_beispiele :
 
 /-! ## Gebrauchte Softwarelizenzen (EuGH C-128/11, UsedSoft) -/
 
-/-- Die Merkmale aus dem Urteil (Tenor und Rn 69 bis 71). -/
+/-- Die Merkmale aus C-128/11 (Tenor und Rn 69 bis 71) und C-166/15. -/
 structure Lizenzverkauf where
   /-- Der Rechtsinhaber hat dem Herunterladen oder Verbreiten im EWR zugestimmt. -/
   mitZustimmungImEwr : Wertung
@@ -245,18 +255,22 @@ structure Lizenzverkauf where
   eigeneKopieUnbrauchbarGemacht : Wertung
   /-- Eine für mehr Nutzer erworbene Lizenz wird aufgespalten weiterverkauft. -/
   lizenzAufgespalten : Wertung
+  /-- Statt des beschädigten, zerstörten oder verlorenen Originals wird ohne Zustimmung die Sicherungskopie übergeben (C-166/15). -/
+  sicherungskopieErsatzOhneZustimmung : Wertung
   deriving DecidableEq, Repr
 
 /-- EuGH C-128/11: Darf die heruntergeladene Programmkopie samt Lizenz weiterverkauft werden? Dann hat sich das Verbreitungsrecht erschöpft und der Erwerber ist rechtmäßiger Benutzer. Mit
-    Aufspalten einer Mehrplatzlizenz nicht; die eigene Kopie muss unbrauchbar gemacht werden. Für E-Books gilt anderes (`UrhG.Verwertungsrechte.urhg_ebook_keine_erschoepfung`). -/
+    Aufspalten einer Mehrplatzlizenz nicht; die eigene Kopie muss unbrauchbar gemacht werden, und die Sicherungskopie darf nicht ohne Zustimmung statt des Originals mitgegeben werden
+    (C-166/15). Für E-Books gilt anderes (`UrhG.Verwertungsrechte.urhg_ebook_keine_erschoepfung`). -/
 def gebrauchtverkauf (l : Lizenzverkauf) : Anspruchsfolge :=
-  folgtWenn (und l.mitZustimmungImEwr (und l.zeitlichUnbegrenzt (und l.gegenEinmaligesEntgelt (und l.eigeneKopieUnbrauchbarGemacht (nicht l.lizenzAufgespalten)))))
+  folgtWenn (und l.mitZustimmungImEwr (und l.zeitlichUnbegrenzt (und l.gegenEinmaligesEntgelt (und l.eigeneKopieUnbrauchbarGemacht (und (nicht l.lizenzAufgespalten) (nicht l.sicherungskopieErsatzOhneZustimmung))))))
 
-def unbefristetGekauft : Lizenzverkauf := ⟨ja, ja, ja, ja, nein⟩
+def unbefristetGekauft : Lizenzverkauf := ⟨ja, ja, ja, ja, nein, nein⟩
 
 theorem urhg_gebrauchtsoftware_beispiele :
     gebrauchtverkauf unbefristetGekauft = .besteht ∧ gebrauchtverkauf { unbefristetGekauft with zeitlichUnbegrenzt := nein } = .nichtAusDieser ∧
     gebrauchtverkauf { unbefristetGekauft with mitZustimmungImEwr := nein } = .nichtAusDieser ∧ gebrauchtverkauf { unbefristetGekauft with gegenEinmaligesEntgelt := nein } = .nichtAusDieser ∧
-    gebrauchtverkauf { unbefristetGekauft with eigeneKopieUnbrauchbarGemacht := nein } = .nichtAusDieser ∧ gebrauchtverkauf { unbefristetGekauft with lizenzAufgespalten := ja } = .nichtAusDieser := by decide
+    gebrauchtverkauf { unbefristetGekauft with eigeneKopieUnbrauchbarGemacht := nein } = .nichtAusDieser ∧ gebrauchtverkauf { unbefristetGekauft with lizenzAufgespalten := ja } = .nichtAusDieser ∧
+    gebrauchtverkauf { unbefristetGekauft with sicherungskopieErsatzOhneZustimmung := ja } = .nichtAusDieser := by decide
 
 end AustrianLawLean.UrhG.Computerprogramme

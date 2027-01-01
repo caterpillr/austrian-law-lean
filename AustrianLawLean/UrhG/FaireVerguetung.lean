@@ -66,6 +66,11 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 §§ 37b bis 37f, 37g gelten seit 1. Jänner 2022, § 37d seit 7. Juni 2022 (§ 116 Abs 13 und 16). § 37b gilt nur für Verträge ab 2022; §§ 37c, 37d, 37f und 37g auch für ältere Verträge bei Nutzungen danach
 (§ 116 Abs 16 Satz 2).
 
+## Computerprogramme
+
+§ 37g nimmt die Urheber von Computerprogrammen von §§ 37b bis 37f aus. Die Funktionen führen das als Eingabe `computerprogramm`: Bei Programmen sagt die Regel nichts (`offen`) oder gibt keinen
+Anspruch.
+
 ## Nicht modelliert
 
 * Wertungen wie angemessen, eindeutig unverhältnismäßig, nachrangig und unverhältnismäßig sind Eingaben.
@@ -89,23 +94,29 @@ open AustrianLawLean.MarkSchG.Ansprueche (Anspruchsfolge folgtWenn ausgeschlosse
 
 /-! ## Angemessene Vergütung (§ 37b) -/
 
+/-- § 37g: Für Urheber von Computerprogrammen gilt die Regel nicht; dann sagt sie nichts (`offen`). -/
+def beiProgrammOffen (computerprogramm ergebnis : Wertung) : Wertung :=
+  match computerprogramm with
+  | .nein => ergebnis
+  | _ => offen
+
 /-- § 37b Abs 2 Satz 2: Steht die Regel einer Pauschale entgegen? Nein, soweit wirtschaftlicher Wert, Beitrag des Urhebers und redliche Marktgegebenheiten berücksichtigt sind (`ja`: Pauschale
     zulässig). Sonst sagt der Satz nicht, dass die Pauschale unzulässig wäre (`offen`).
     @nicht-modelliert p37b/abs1/satz1: Zweck des Urheberrechts, ohne eigene Rechtsfolge.
     @nicht-modelliert p37b/abs1/satz2: Zweck des Urheberrechts, ohne eigene Rechtsfolge.
     @nicht-modelliert p37b/abs2/satz1: Programmsatz („soll erhalten“); der Anspruch folgt aus §§ 37c und 37d.
     @key 10001848/p37b/abs2/satz2 -/
-def pauschaleSteht (wertBeruecksichtigt beitragBeruecksichtigt marktgegebenheitenBeruecksichtigt : Wertung) : Wertung :=
-  match und wertBeruecksichtigt (und beitragBeruecksichtigt marktgegebenheitenBeruecksichtigt) with
+def pauschaleSteht (wertBeruecksichtigt beitragBeruecksichtigt marktgegebenheitenBeruecksichtigt computerprogramm : Wertung) : Wertung :=
+  beiProgrammOffen computerprogramm (match und wertBeruecksichtigt (und beitragBeruecksichtigt marktgegebenheitenBeruecksichtigt) with
   | .ja => ja
-  | _ => offen
+  | _ => offen)
 
 /-- § 37b Abs 2 Satz 3: Darf der Urheber die Nutzung unentgeltlich gestatten? Ja, wenn er noch nicht anderweitig darüber verfügt hat; sonst sagt der Satz nichts.
     @key 10001848/p37b/abs2/satz3 -/
-def gratisErlaubt (bereitsVerfuegt : Wertung) : Wertung :=
-  match bereitsVerfuegt with
+def gratisErlaubt (bereitsVerfuegt computerprogramm : Wertung) : Wertung :=
+  beiProgrammOffen computerprogramm (match bereitsVerfuegt with
   | .nein => ja
-  | _ => offen
+  | _ => offen)
 
 /-- Was ein Kollektivvertrag zur Vergütung sagt. -/
 inductive Kollektivvertrag where
@@ -122,21 +133,22 @@ inductive Kollektivvertrag where
     @key 10001848/p37b/abs4/satz1
     @key 10001848/p37b/abs4/satz2
     @key 10001848/p37b/abs4/satz3 -/
-def angemessen (vertragstag : Datum) (kv : Kollektivvertrag) (entsprichtGemeinsamerRegel ueblichUndRedlich : Wertung) : Wertung :=
-  if (Datum.mk 2022 1 1).toTag ≤ vertragstag.toTag then
+def angemessen (vertragstag : Datum) (kv : Kollektivvertrag) (entsprichtGemeinsamerRegel ueblichUndRedlich computerprogramm : Wertung) : Wertung :=
+  beiProgrammOffen computerprogramm (if (Datum.mk 2022 1 1).toTag ≤ vertragstag.toTag then
     match kv with
     | .entsprochen => ja
     | .keine => if entsprichtGemeinsamerRegel = ja then ja else ueblichUndRedlich
     | .abgewichen => ueblichUndRedlich
     | .offen => if ueblichUndRedlich = ja then ja else offen
-  else offen
+  else offen)
 
 theorem urhg_angemessen_beispiele :
-    angemessen ⟨2027, 1, 1⟩ .entsprochen nein nein = ja ∧ angemessen ⟨2027, 1, 1⟩ .keine ja nein = ja ∧ angemessen ⟨2027, 1, 1⟩ .keine nein nein = nein ∧
-    angemessen ⟨2027, 1, 1⟩ .keine offen ja = ja ∧ angemessen ⟨2027, 1, 1⟩ .abgewichen ja nein = nein ∧ angemessen ⟨2027, 1, 1⟩ .offen nein nein = offen ∧
-    angemessen ⟨2027, 1, 1⟩ .offen nein ja = ja ∧ angemessen ⟨2022, 1, 1⟩ .entsprochen nein nein = ja ∧ angemessen ⟨2021, 12, 31⟩ .entsprochen nein nein = offen ∧
-    pauschaleSteht ja ja ja = ja ∧ pauschaleSteht nein ja ja = offen ∧ pauschaleSteht ja nein ja = offen ∧ pauschaleSteht ja ja nein = offen ∧
-    gratisErlaubt nein = ja ∧ gratisErlaubt ja = offen := by decide
+    angemessen ⟨2027, 1, 1⟩ .entsprochen nein nein nein = ja ∧ angemessen ⟨2027, 1, 1⟩ .keine ja nein nein = ja ∧ angemessen ⟨2027, 1, 1⟩ .keine nein nein nein = nein ∧
+    angemessen ⟨2027, 1, 1⟩ .keine offen ja nein = ja ∧ angemessen ⟨2027, 1, 1⟩ .abgewichen ja nein nein = nein ∧ angemessen ⟨2027, 1, 1⟩ .offen nein nein nein = offen ∧
+    angemessen ⟨2027, 1, 1⟩ .offen nein ja nein = ja ∧ angemessen ⟨2022, 1, 1⟩ .entsprochen nein nein nein = ja ∧ angemessen ⟨2021, 12, 31⟩ .entsprochen nein nein nein = offen ∧
+    angemessen ⟨2027, 1, 1⟩ .keine nein nein ja = offen ∧ angemessen ⟨2027, 1, 1⟩ .entsprochen nein nein offen = offen ∧
+    pauschaleSteht ja ja ja nein = ja ∧ pauschaleSteht nein ja ja nein = offen ∧ pauschaleSteht ja nein ja nein = offen ∧ pauschaleSteht ja ja nein nein = offen ∧
+    pauschaleSteht ja ja ja ja = offen ∧ gratisErlaubt nein nein = ja ∧ gratisErlaubt ja nein = offen ∧ gratisErlaubt nein ja = offen := by decide
 
 /-- § 37b Abs 4 Satz 4: Ist eine Vereinigung repräsentativ? Wenn ihr Wirkungsbereich das ganze Bundesgebiet umfasst und ihre Mitglieder die weitaus überwiegende Mehrheit der Berufsgruppe.
     @key 10001848/p37b/abs4/satz4 -/
@@ -162,88 +174,99 @@ theorem urhg_repraesentativ_beispiele :
 
 /-- § 37c Abs 1 Satz 1 und Abs 2, § 37g, § 116 Abs 16 Satz 2: Kann der Urheber eine zusätzliche Vergütung verlangen? Wenn er eine Bewilligung oder ein Werknutzungsrecht eingeräumt hat und die
     vereinbarte Vergütung im Vergleich zu allen späteren einschlägigen Einnahmen eindeutig unverhältnismäßig niedrig ist. Keinen Anspruch hat er, wenn die Vergütung nach einer Vergütungsregel
-    oder einem Kollektivvertrag bestimmt ist, die für diesen Fall ausdrücklich eine weitere Vergütung vorsehen, und bei Computerprogrammen. Für Verträge vor 2022 gilt das für Nutzungen ab 2022;
+    oder einem Kollektivvertrag **bestimmt worden ist**, der für diesen Fall ausdrücklich eine weitere Vergütung vorsieht (`nachRegelMitWeitererVerguetungBestimmt`), und bei Computerprogrammen. Wer nach
+    Übertragung schuldet, rechnet `UrhG.Werknutzungsrechte.haftet`. Für Verträge vor 2022 gilt das für Nutzungen ab 2022;
     `nutzungstag` ist der Tag der Nutzung.
     @key 10001848/p37c/abs1/satz1
     @key 10001848/p37c/abs2
     @nicht-modelliert p37c/abs3: § 34 VerwGesG bleibt unberührt; Recht der Verwertungsgesellschaften. -/
-def nachverguetung (nutzungstag : Datum) (rechtEingeraeumt eindeutigUnverhaeltnismaessig regelSiehtWeitereVerguetungVor computerprogramm : Wertung) : Anspruchsfolge :=
+def nachverguetung (nutzungstag : Datum) (rechtEingeraeumt eindeutigUnverhaeltnismaessig nachRegelMitWeitererVerguetungBestimmt computerprogramm : Wertung) : Anspruchsfolge :=
   if (Datum.mk 2022 1 1).toTag ≤ nutzungstag.toTag then
-    match oder regelSiehtWeitereVerguetungVor computerprogramm with
+    match oder nachRegelMitWeitererVerguetungBestimmt computerprogramm with
     | .ja => .ausgeschlossen
     | x => folgtWenn (und rechtEingeraeumt (und eindeutigUnverhaeltnismaessig (nicht x)))
   else .nichtAusDieser
 
-/-- Wer schuldet die zusätzliche Vergütung? -/
-inductive Schuldner where
-  | vertragspartner
-  /-- Nach der Übertragung haftet der Erwerber unmittelbar, der Veräußerer nicht mehr (§ 37c Abs 1 Satz 2 und 3). -/
-  | erwerber
-  deriving DecidableEq, Repr
-
-/-- @key 10001848/p37c/abs1/satz2
-    @key 10001848/p37c/abs1/satz3 -/
-def schuldner (rechtUebertragen : Bool) : Schuldner := if rechtUebertragen then .erwerber else .vertragspartner
-
 theorem urhg_nachverguetung_beispiele :
     nachverguetung ⟨2027, 1, 1⟩ ja ja nein nein = .besteht ∧ nachverguetung ⟨2027, 1, 1⟩ ja nein nein nein = .nichtAusDieser ∧ nachverguetung ⟨2027, 1, 1⟩ nein ja nein nein = .nichtAusDieser ∧
     nachverguetung ⟨2027, 1, 1⟩ ja ja ja nein = .ausgeschlossen ∧ nachverguetung ⟨2027, 1, 1⟩ ja ja nein ja = .ausgeschlossen ∧ nachverguetung ⟨2027, 1, 1⟩ ja ja offen nein = .offen ∧
-    nachverguetung ⟨2022, 1, 1⟩ ja ja nein nein = .besteht ∧ nachverguetung ⟨2021, 12, 31⟩ ja ja nein nein = .nichtAusDieser ∧
-    schuldner true = .erwerber ∧ schuldner false = .vertragspartner := by decide
+    nachverguetung ⟨2022, 1, 1⟩ ja ja nein nein = .besteht ∧ nachverguetung ⟨2021, 12, 31⟩ ja ja nein nein = .nichtAusDieser := by decide
 
 /-! ## Auskunft (§ 37d) -/
 
-/-- § 37d Abs 1 bis 2, § 37g, § 116 Abs 16 Satz 3: Schuldet der Vertragspartner dem Urheber die jährliche Auskunft? Wer das Werk aufgrund einer Bewilligung oder eines Werknutzungsrechts
-    entgeltlich nutzt, ja. Nicht bei nachrangigem Beitrag (außer der Urheber macht glaubhaft, dass er sie für § 37c braucht), nicht, wenn die Inanspruchnahme sonst unverhältnismäßig ist, und
-    nicht bei Computerprogrammen. Ab 7. Juni 2022, auch für ältere Verträge.
+/-- § 37d Abs 1 bis 2, § 37g, § 116 Abs 16 Satz 2 und 3: Schuldet der Vertragspartner dem Urheber am Tag `auskunftstag` die jährliche Auskunft? Wer das Werk aufgrund einer Bewilligung oder eines
+    Werknutzungsrechts entgeltlich nutzt, ja. Nicht bei nachrangigem Beitrag (außer der Urheber macht glaubhaft, dass er sie für § 37c braucht), nicht, wenn die Inanspruchnahme sonst
+    unverhältnismäßig ist, und nicht bei Computerprogrammen. Ab 7. Juni 2022. Bei Verträgen von vor 2022 zählt zusätzlich der Tag der Nutzung: vor 2022 nichts, ab 7. Juni 2022 ja, dazwischen
+    `offen` (Lesart).
     @key 10001848/p37d/abs1/satz1
     @key 10001848/p37d/abs1/satz2
     @key 10001848/p37d/abs2/satz1
     @key 10001848/p37d/abs2/z1
     @key 10001848/p37d/abs2/z2 -/
-def auskunftGeschuldet (tag : Datum) (entgeltlicheNutzungAlsVertragspartner nachrangigerBeitrag glaubhaftFuer37c sonstUnverhaeltnismaessig computerprogramm : Wertung) : Anspruchsfolge :=
-  if (Datum.mk 2022 6 7).toTag ≤ tag.toTag then
-    match oder (und nachrangigerBeitrag (nicht glaubhaftFuer37c)) (oder sonstUnverhaeltnismaessig computerprogramm) with
-    | .ja => .ausgeschlossen
-    | x => folgtWenn (und entgeltlicheNutzungAlsVertragspartner (nicht x))
-  else .nichtAusDieser
+def auskunftGeschuldet (vertragstag nutzungstag auskunftstag : Datum) (entgeltlicheNutzungAlsVertragspartner nachrangigerBeitrag glaubhaftFuer37c sonstUnverhaeltnismaessig computerprogramm : Wertung) : Anspruchsfolge :=
+  let inZeit : Wertung :=
+    if auskunftstag.toTag < (Datum.mk 2022 6 7).toTag then nein
+    else if (Datum.mk 2022 1 1).toTag ≤ vertragstag.toTag then ja
+    else if (Datum.mk 2022 6 7).toTag ≤ nutzungstag.toTag then ja
+    else if nutzungstag.toTag < (Datum.mk 2022 1 1).toTag then nein
+    else offen
+  match oder (und nachrangigerBeitrag (nicht glaubhaftFuer37c)) (oder sonstUnverhaeltnismaessig computerprogramm), inZeit with
+  | _, .nein => .nichtAusDieser
+  | .ja, .ja => .ausgeschlossen
+  | x, t => folgtWenn (und t (und entgeltlicheNutzungAlsVertragspartner (nicht x)))
 
 /-- Umfang der Auskunft. -/
 inductive Umfang where
   | umfassend
   /-- Nur, was bei unverhältnismäßigem Aufwand nach billigem Ermessen erwartet werden kann. -/
   | beschraenkt
+  /-- Es ist keine Auskunft geschuldet. -/
+  | keine
   | offen
   deriving DecidableEq, Repr
 
-/-- § 37d Abs 3: @key 10001848/p37d/abs3 -/
-def auskunftsumfang (aufwandUnverhaeltnismaessig : Wertung) : Umfang :=
-  match aufwandUnverhaeltnismaessig with
-  | .ja => .beschraenkt
-  | .nein => .umfassend
-  | .offen => .offen
+/-- § 37d Abs 3: Umfang der geschuldeten Auskunft (`geschuldet` aus `auskunftGeschuldet`).
+    @key 10001848/p37d/abs3 -/
+def auskunftsumfang (geschuldet : Anspruchsfolge) (aufwandUnverhaeltnismaessig : Wertung) : Umfang :=
+  match geschuldet, aufwandUnverhaeltnismaessig with
+  | .besteht, .ja => .beschraenkt
+  | .besteht, .nein => .umfassend
+  | .ausgeschlossen, _ => .keine
+  | .nichtAusDieser, _ => .keine
+  | _, _ => .offen
 
 /-- § 37d Abs 4: Kann der Urheber auch von Dritten, die übertragene Rechte oder Bewilligungen ausüben, Auskunft verlangen? Soweit der Vertragspartner nicht alle nötigen Informationen hat; er
     muss dazu die Identität des Dritten offenlegen.
     @key 10001848/p37d/abs4/satz1
     @key 10001848/p37d/abs4/satz2 -/
-def auskunftVomDritten (uebertragenOderBewilligt dritterUebtAus partnerHatAlles : Wertung) : Anspruchsfolge :=
-  folgtWenn (und uebertragenOderBewilligt (und dritterUebtAus (nicht partnerHatAlles)))
+def auskunftVomDritten (uebertragenOderBewilligt dritterUebtAus partnerHatAlles computerprogramm : Wertung) : Anspruchsfolge :=
+  match computerprogramm with
+  | .ja => .ausgeschlossen
+  | p => folgtWenn (und (nicht p) (und uebertragenOderBewilligt (und dritterUebtAus (nicht partnerHatAlles))))
 
-/-- § 37d Abs 5: Kann wirksam Vertraulichkeit vereinbart werden? Soweit sie den Urheber nicht hindert, die Auskünfte für seine Rechte nach diesem Gesetz zu nutzen.
+/-- § 37d Abs 5: Bindet eine Vertraulichkeitsvereinbarung den Urheber? Wenn sie vereinbart ist und ihn nicht hindert, die Auskünfte für seine Rechte nach diesem Gesetz zu nutzen.
     @key 10001848/p37d/abs5
     @nicht-modelliert p37d/abs6: Für Verwertungsgesellschaften gilt § 41 VerwGesG. -/
-def vertraulichkeitWirksam (hindertRechtsausuebung : Wertung) : Wertung := nicht hindertRechtsausuebung
+def vertraulichkeitWirksam (vereinbart hindertRechtsausuebung : Wertung) : Wertung := und vereinbart (nicht hindertRechtsausuebung)
+
+theorem urhg_auskunft_stichtage :
+    auskunftGeschuldet ⟨2021, 12, 31⟩ ⟨2021, 12, 31⟩ ⟨2027, 1, 1⟩ ja nein nein nein nein = .nichtAusDieser ∧
+    auskunftGeschuldet ⟨2021, 1, 1⟩ ⟨2022, 6, 6⟩ ⟨2027, 1, 1⟩ ja nein nein nein nein = .offen := by decide
 
 theorem urhg_auskunft_beispiele_37d :
-    auskunftGeschuldet ⟨2027, 1, 1⟩ ja nein nein nein nein = .besteht ∧ auskunftGeschuldet ⟨2027, 1, 1⟩ nein nein nein nein nein = .nichtAusDieser ∧
-    auskunftGeschuldet ⟨2027, 1, 1⟩ ja ja nein nein nein = .ausgeschlossen ∧ auskunftGeschuldet ⟨2027, 1, 1⟩ ja ja ja nein nein = .besteht ∧
-    auskunftGeschuldet ⟨2027, 1, 1⟩ ja nein nein ja nein = .ausgeschlossen ∧ auskunftGeschuldet ⟨2027, 1, 1⟩ ja nein nein nein ja = .ausgeschlossen ∧
-    auskunftGeschuldet ⟨2027, 1, 1⟩ ja offen nein nein nein = .offen ∧ auskunftGeschuldet ⟨2022, 6, 7⟩ ja nein nein nein nein = .besteht ∧
-    auskunftGeschuldet ⟨2022, 6, 6⟩ ja nein nein nein nein = .nichtAusDieser ∧
-    auskunftsumfang ja = .beschraenkt ∧ auskunftsumfang nein = .umfassend ∧ auskunftsumfang offen = .offen ∧
-    auskunftVomDritten ja ja nein = .besteht ∧ auskunftVomDritten ja ja ja = .nichtAusDieser ∧ auskunftVomDritten nein ja nein = .nichtAusDieser ∧ auskunftVomDritten ja nein nein = .nichtAusDieser ∧
-    vertraulichkeitWirksam nein = ja ∧ vertraulichkeitWirksam ja = nein := by decide
+    auskunftGeschuldet ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ ja nein nein nein nein = .besteht ∧ auskunftGeschuldet ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ nein nein nein nein nein = .nichtAusDieser ∧
+    auskunftGeschuldet ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ ja ja nein nein nein = .ausgeschlossen ∧ auskunftGeschuldet ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ ja ja ja nein nein = .besteht ∧
+    auskunftGeschuldet ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ ja nein nein ja nein = .ausgeschlossen ∧ auskunftGeschuldet ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ ja nein nein nein ja = .ausgeschlossen ∧
+    auskunftGeschuldet ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ ja offen nein nein nein = .offen ∧ auskunftGeschuldet ⟨2022, 1, 1⟩ ⟨2022, 1, 1⟩ ⟨2022, 6, 7⟩ ja nein nein nein nein = .besteht ∧
+    auskunftGeschuldet ⟨2022, 1, 1⟩ ⟨2022, 1, 1⟩ ⟨2022, 6, 6⟩ ja nein nein nein nein = .nichtAusDieser ∧
+    auskunftGeschuldet ⟨2010, 1, 1⟩ ⟨2021, 12, 31⟩ ⟨2028, 1, 1⟩ ja nein nein nein nein = .nichtAusDieser ∧
+    auskunftGeschuldet ⟨2010, 1, 1⟩ ⟨2022, 1, 1⟩ ⟨2028, 1, 1⟩ ja nein nein nein nein = .offen ∧
+    auskunftGeschuldet ⟨2010, 1, 1⟩ ⟨2022, 6, 7⟩ ⟨2028, 1, 1⟩ ja nein nein nein nein = .besteht ∧
+    auskunftsumfang .besteht ja = .beschraenkt ∧ auskunftsumfang .besteht nein = .umfassend ∧ auskunftsumfang .besteht offen = .offen ∧ auskunftsumfang .ausgeschlossen ja = .keine ∧
+    auskunftsumfang .nichtAusDieser nein = .keine ∧ auskunftsumfang .offen nein = .offen ∧
+    auskunftVomDritten ja ja nein nein = .besteht ∧ auskunftVomDritten ja ja ja nein = .nichtAusDieser ∧ auskunftVomDritten nein ja nein nein = .nichtAusDieser ∧ auskunftVomDritten ja nein nein nein = .nichtAusDieser ∧
+    auskunftVomDritten ja ja nein ja = .ausgeschlossen ∧ auskunftVomDritten ja ja nein offen = .offen ∧
+    vertraulichkeitWirksam ja nein = ja ∧ vertraulichkeitWirksam ja ja = nein ∧ vertraulichkeitWirksam nein nein = nein := by decide
 
 /-! ## Unabdingbarkeit und Rechtswahl (§ 37f), Computerprogramme (§ 37g) -/
 
@@ -252,16 +275,20 @@ theorem urhg_auskunft_beispiele_37d :
     @key 10001848/p37f/abs1/satz1
     @nicht-modelliert p37e/t1/satz1: Der Schlichtungsausschuss kann als Vermittler angerufen werden; eine Möglichkeit ohne Rechtsfolge.
     @nicht-modelliert p37e/t1/satz2: Vertretung durch repräsentative Vereinigungen. -/
-def verzichtWirksam (imVoraus : Wertung) : Wertung :=
-  match imVoraus with
+def verzichtWirksam (imVoraus computerprogramm : Wertung) : Wertung :=
+  beiProgrammOffen computerprogramm (match imVoraus with
   | .ja => nein
-  | _ => offen
+  | _ => offen)
 
 /-- § 37f Abs 1 Satz 2 und 3: Wenden sich die §§ 37c bis 37e trotz allem an? Bei österreichischem Recht mangels Rechtswahl zwingend; bei Wahl eines Rechts außerhalb von EU und EWR, wenn alle
     anderen Elemente bei der Wahl in einem EU- oder EWR-Staat lagen. Sonst sagt der Absatz nichts.
     @key 10001848/p37f/abs1/satz2
     @key 10001848/p37f/abs1/satz3 -/
-def zwingendAnwendbar (rechtswahl oesterreichischesRechtOhneWahl gewaehltesRechtEuEwr alleAnderenElementeEuEwr : Wertung) : Wertung :=
+def zwingendAnwendbar (rechtswahl oesterreichischesRechtOhneWahl gewaehltesRechtEuEwr alleAnderenElementeEuEwr computerprogramm : Wertung) : Wertung :=
+  match computerprogramm with
+  | .ja => nein
+  | .offen => offen
+  | .nein =>
   match rechtswahl with
   | .nein => if oesterreichischesRechtOhneWahl = ja then ja else offen
   | .ja => if und (nicht gewaehltesRechtEuEwr) alleAnderenElementeEuEwr = ja then ja else offen
@@ -269,10 +296,10 @@ def zwingendAnwendbar (rechtswahl oesterreichischesRechtOhneWahl gewaehltesRecht
 
 /-- § 37f Abs 2: Kann die bloße Anwartschaft auf die zusätzliche Vergütung gepfändet oder wirksam übertragen werden? Nein; ein entstandener Anspruch ist davon nicht erfasst (`offen`).
     @key 10001848/p37f/abs2 -/
-def anwartschaftVerfuegbar (nurAnwartschaft : Wertung) : Wertung :=
-  match nurAnwartschaft with
+def anwartschaftVerfuegbar (nurAnwartschaft computerprogramm : Wertung) : Wertung :=
+  beiProgrammOffen computerprogramm (match nurAnwartschaft with
   | .ja => nein
-  | _ => offen
+  | _ => offen)
 
 /-- Die Paragrafen, die § 37g für Computerprogramme ausschließt. -/
 inductive Regel where
@@ -287,9 +314,10 @@ def ausgenommenNach37g : Regel → Bool
   | _ => true
 
 theorem urhg_zwingend_beispiele :
-    verzichtWirksam ja = nein ∧ verzichtWirksam nein = offen ∧ zwingendAnwendbar nein ja nein nein = ja ∧ zwingendAnwendbar nein nein nein nein = offen ∧
-    zwingendAnwendbar ja nein nein ja = ja ∧ zwingendAnwendbar ja nein ja ja = offen ∧ zwingendAnwendbar ja nein nein nein = offen ∧ zwingendAnwendbar offen ja nein ja = offen ∧
-    anwartschaftVerfuegbar ja = nein ∧ anwartschaftVerfuegbar nein = offen ∧
+    verzichtWirksam ja nein = nein ∧ verzichtWirksam nein nein = offen ∧ verzichtWirksam ja ja = offen ∧ zwingendAnwendbar nein ja nein nein nein = ja ∧
+    zwingendAnwendbar nein nein nein nein nein = offen ∧ zwingendAnwendbar ja nein nein ja nein = ja ∧ zwingendAnwendbar ja nein ja ja nein = offen ∧
+    zwingendAnwendbar ja nein nein nein nein = offen ∧ zwingendAnwendbar offen ja nein ja nein = offen ∧ zwingendAnwendbar nein ja nein nein ja = nein ∧
+    zwingendAnwendbar nein ja nein nein offen = offen ∧ anwartschaftVerfuegbar ja nein = nein ∧ anwartschaftVerfuegbar nein nein = offen ∧ anwartschaftVerfuegbar ja ja = offen ∧
     ausgenommenNach37g .p24a = true ∧ ausgenommenNach37g .p31a = true ∧ ausgenommenNach37g .p37b = true ∧ ausgenommenNach37g .p37c = true ∧ ausgenommenNach37g .p37d = true ∧
     ausgenommenNach37g .p37e = true ∧ ausgenommenNach37g .p37f = true ∧ ausgenommenNach37g .p24c = false ∧ ausgenommenNach37g .p37a = false := by decide
 

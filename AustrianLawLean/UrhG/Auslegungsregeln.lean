@@ -70,26 +70,26 @@ inductive Zusatzrecht where
   | aufzeichnungBeiSendung
   deriving DecidableEq, Repr
 
-/-- § 33 Abs 1: Ist das Zusatzrecht mitgewährt? Nur, wenn es vereinbart ist; bei `tontraeger` für andere Werke als Literatur und Tonkunst sagt die Regel nichts.
+/-- § 33 Abs 1: Ist das Zusatzrecht mitgewährt? Was ausdrücklich oder schlüssig vereinbart ist, ja. Ist nichts vereinbart, nein; bei `tontraeger` für andere Werke als Literatur und Tonkunst sagt
+    die Regel dann nichts. Zur Behandlung von `offen` siehe `UrhG.Lizenzen`, Zweifelsregeln.
     @key 10001848/p33/abs1 -/
 def mitgewaehrt (z : Zusatzrecht) (vereinbart : Wertung) : Wertung :=
-  match z with
-  | .tontraeger .ja => vereinbart
-  | .tontraeger _ => offen
-  | _ => vereinbart
+  match vereinbart, z with
+  | .ja, _ => ja
+  | .nein, .tontraeger .ja => nein
+  | .nein, .tontraeger _ => offen
+  | .nein, _ => nein
+  | .offen, _ => offen
 
-/-- § 33 Abs 2: Liegt in der Übertragung des Eigentums an einem Werkstück eine Werknutzungsbewilligung oder ein Werknutzungsrecht? Nur, wenn sie auch ausdrücklich oder schlüssig vereinbart
-    ist; im Zweifel nein.
+/-- § 33 Abs 2: Hat der Erwerber eines Werkstücks mit dem Eigentum auch eine Werknutzungsbewilligung oder ein Werknutzungsrecht? Die Übertragung des Eigentums enthält sie im Zweifel nicht; es
+    braucht eine Vereinbarung.
     @key 10001848/p33/abs2 -/
-def eigentumGibtNutzung (nutzungVereinbart : Wertung) : Wertung :=
-  match nutzungVereinbart with
-  | .ja => ja
-  | _ => nein
+def eigentumGibtNutzung (eigentumUebertragen nutzungVereinbart : Wertung) : Wertung := und eigentumUebertragen nutzungVereinbart
 
 theorem urhg_auslegung_beispiele :
-    mitgewaehrt .bearbeitung nein = nein ∧ mitgewaehrt .bearbeitung ja = ja ∧ mitgewaehrt (.tontraeger ja) nein = nein ∧ mitgewaehrt (.tontraeger nein) nein = offen ∧
-    mitgewaehrt (.tontraeger offen) ja = offen ∧ mitgewaehrt .aufzeichnungBeiSendung nein = nein ∧
-    eigentumGibtNutzung ja = ja ∧ eigentumGibtNutzung nein = nein ∧ eigentumGibtNutzung offen = nein := by decide
+    mitgewaehrt .bearbeitung nein = nein ∧ mitgewaehrt .bearbeitung ja = ja ∧ mitgewaehrt .bearbeitung offen = offen ∧ mitgewaehrt (.tontraeger ja) nein = nein ∧
+    mitgewaehrt (.tontraeger nein) nein = offen ∧ mitgewaehrt (.tontraeger nein) ja = ja ∧ mitgewaehrt (.tontraeger offen) nein = offen ∧ mitgewaehrt .aufzeichnungBeiSendung nein = nein ∧
+    eigentumGibtNutzung ja ja = ja ∧ eigentumGibtNutzung ja nein = nein ∧ eigentumGibtNutzung ja offen = offen ∧ eigentumGibtNutzung nein ja = nein := by decide
 
 /-! ## Vorbehalte (§§ 34, 35) -/
 
@@ -154,25 +154,32 @@ def verlegerVerpflichtet (zeitpunktVereinbart : Wertung) : Wertung :=
   | .nein => nein
   | _ => offen
 
-/-- § 37 Satz 2: Kann der Urheber das Recht des Herausgebers für erloschen erklären? Wenn nichts über den Zeitpunkt vereinbart ist und der Beitrag nicht binnen einem Jahr nach der Ablieferung
-    erscheint. Sein Entgelt bleibt; die Wirkung der Erklärung regelt § 29 Abs 4 entsprechend (`UrhG.Werknutzungsrechte.unbestreitbar`, Satz 3).
+/-- § 37 Satz 2: Kann der Urheber das Recht des Herausgebers am Tag `erklaertAm` für erloschen erklären? Wenn nichts über den Zeitpunkt vereinbart ist und der Beitrag nicht binnen einem Jahr nach der
+    Ablieferung erscheint (`erschienen`: Tag des Erscheinens). Erscheint er nach Fristablauf, aber vor der Erklärung, ist offen, ob das Recht noch besteht (Lesart). Sein Entgelt bleibt; die
+    Wirkung der Erklärung regelt § 29 Abs 4 entsprechend (`UrhG.Werknutzungsrechte.unbestreitbar`, Satz 3).
     @key 10001848/p37/t1/satz2
     @key 10001848/p37/t1/satz3 -/
-def erloschenErklaerbar (zeitpunktVereinbart : Wertung) (ablieferung : Datum) (erschienen : Option Datum) (heute : Datum) : Anspruchsfolge :=
+def erloschenErklaerbar (zeitpunktVereinbart : Wertung) (ablieferung : Datum) (erschienen : Option Datum) (erklaertAm : Datum) : Anspruchsfolge :=
   let frist := ablieferung.plusJahre 1
-  let innerhalb := match erschienen with
-    | some e => rechtzeitigMitOderOhneVerschiebung frist e
-    | none => rechtzeitigMitOderOhneVerschiebung frist heute
-  let versaeumt := match erschienen with
-    | some _ => nicht innerhalb
-    | none => nicht innerhalb
+  let versaeumt : Wertung :=
+    match rechtzeitigMitOderOhneVerschiebung frist erklaertAm with
+    | .ja => nein
+    | _ =>
+      match erschienen with
+      | none => nicht (rechtzeitigMitOderOhneVerschiebung frist erklaertAm)
+      | some e =>
+        match rechtzeitigMitOderOhneVerschiebung frist e with
+        | .ja => nein
+        | _ => if erklaertAm.toTag < e.toTag then nicht (rechtzeitigMitOderOhneVerschiebung frist erklaertAm) else offen
   folgtWenn (und (nicht zeitpunktVereinbart) versaeumt)
 
 theorem urhg_verlegerfrist_beispiele :
     verlegerVerpflichtet nein = nein ∧ verlegerVerpflichtet ja = offen ∧
     erloschenErklaerbar nein ⟨2027, 3, 1⟩ none ⟨2028, 3, 1⟩ = .nichtAusDieser ∧ erloschenErklaerbar nein ⟨2027, 3, 1⟩ none ⟨2028, 3, 2⟩ = .besteht ∧
-    erloschenErklaerbar nein ⟨2027, 3, 1⟩ (some ⟨2028, 3, 1⟩) ⟨2029, 1, 1⟩ = .nichtAusDieser ∧ erloschenErklaerbar nein ⟨2027, 3, 1⟩ (some ⟨2028, 3, 2⟩) ⟨2029, 1, 1⟩ = .besteht ∧
-    erloschenErklaerbar ja ⟨2027, 3, 1⟩ none ⟨2029, 1, 1⟩ = .nichtAusDieser := by decide
+    erloschenErklaerbar nein ⟨2027, 3, 1⟩ (some ⟨2028, 3, 1⟩) ⟨2029, 1, 1⟩ = .nichtAusDieser ∧ erloschenErklaerbar nein ⟨2027, 3, 1⟩ (some ⟨2028, 3, 2⟩) ⟨2029, 1, 1⟩ = .offen ∧
+    erloschenErklaerbar nein ⟨2027, 3, 1⟩ (some ⟨2029, 2, 1⟩) ⟨2029, 1, 1⟩ = .besteht ∧ erloschenErklaerbar nein ⟨2027, 3, 1⟩ (some ⟨2029, 2, 1⟩) ⟨2028, 2, 1⟩ = .nichtAusDieser ∧
+    erloschenErklaerbar ja ⟨2027, 3, 1⟩ none ⟨2029, 1, 1⟩ = .nichtAusDieser ∧
+    erloschenErklaerbar nein ⟨2027, 3, 1⟩ (some ⟨2028, 6, 1⟩) ⟨2028, 6, 1⟩ = .offen := by decide
 
 /-! ## Zweitverwertung wissenschaftlicher Beiträge (§ 37a) -/
 
@@ -198,7 +205,8 @@ structure Nutzung where
 /-- § 37a: Darf der Urheber den Beitrag öffentlich zugänglich machen, obwohl er dem Verlag ein Werknutzungsrecht eingeräumt hat? Wissenschaftlicher Beitrag als Angehöriger des
     wissenschaftlichen Personals einer mindestens zur Hälfte öffentlich finanzierten Forschungseinrichtung, erschienen in einer Sammlung mit mindestens zwei Ausgaben im Jahr, nach Ablauf
     von zwölf Monaten seit der Erstveröffentlichung, in der akzeptierten Manuskriptversion, ohne gewerblichen Zweck, mit Quellenangabe. Eine Vereinbarung zum Nachteil des Urhebers ist
-    unwirksam. Für Beiträge, die vor dem 1. Oktober 2015 erstmals erschienen sind, ist offen, ob die Regel gilt.
+    unwirksam. Die Quellenangabe (Satz 2) rechnet die Funktion als Voraussetzung der erlaubten Nutzung (Lesart; für § 31a Abs 1 Satz 4, der darauf verweist, gilt sie dort als Nebenpflicht,
+    `UrhG.PauschalUndInsolvenz`). Für Beiträge, die vor dem 1. Oktober 2015 erstmals erschienen sind, ist offen, ob die Regel gilt.
     @key 10001848/p37a/t1/satz1
     @key 10001848/p37a/t1/satz2
     @key 10001848/p37a/t1/satz3 -/

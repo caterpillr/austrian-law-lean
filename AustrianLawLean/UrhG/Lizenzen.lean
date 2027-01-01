@@ -40,12 +40,17 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-`ris.py judikatur` am 29. Dezember 2026 und 1. Jänner 2027: § 24 (30 Rechtssätze, alle gelesen), § 25 (3), §§ 24a bis 24c keine. Volltext: OGH 4 Ob 105/94 (»Anpfiff«).
+`ris.py judikatur` am 29. Dezember 2026 und 1. Jänner 2027: § 24 (30 Treffer, davon 10 als Rechtssatz gelesen), § 25 (3), §§ 24a bis 24c keine. Volltext: OGH 4 Ob 105/94 (»Anpfiff«).
 
 * **RS0106668**: Werknutzungsrecht und Bewilligung können auch schlüssig erteilt werden.
 * **RS0077654** (4 Ob 105/94): Wer beauftragt, darf das Werk zu dem Zweck verwenden; ist der Auftrag nur bei Alleinberechtigung sinnvoll, ist ein Werknutzungsrecht mitvereinbart.
 * **RS0077666**: Die Befugnisse reichen im Zweifel nicht weiter, als es der praktische Zweck verlangt (Zweckübertragung, vor § 24c).
 * **RS0119005**: Nutzung im Internet ist dem Urheber vorbehalten. **RS0124599** (4 Ob 242/08d): Entstandene Geldansprüche sind von den Verwertungsrechten verschieden.
+
+## Zweifelsregeln
+
+Wo eine Regel »im Zweifel« entscheidet oder einen Vorbehalt der Abrede kennt, gilt in diesem Paket: Was ausdrücklich vereinbart oder einzeln bezeichnet ist, gilt. `offen` bei einer Abrede heißt
+unbekannt, nicht »nicht vereinbart«; die Zweifelsregel greift erst, wenn feststeht, dass es keine Abrede gibt. Ein Ergebnis steht bei unbekannter Abrede nur fest, wenn es so und so herauskommt.
 
 ## Zeitliche Geltung
 
@@ -134,12 +139,19 @@ def umfasst (vertragstag : Datum) (einzelnBezeichnet vomVertragszweckErfasst arb
       | .nein => vomVertragszweckErfasst
       | _ => offen
     else vomVertragszweckErfasst
-  | .offen => if vomVertragszweckErfasst = ja then ja else offen
+  | .offen =>
+    let ohneBezeichnung : Wertung :=
+      if ab2022 vertragstag then
+        match oder arbeitsverhaeltnis nachrangigerBeitrag with
+        | .nein => vomVertragszweckErfasst
+        | _ => offen
+      else vomVertragszweckErfasst
+    if ohneBezeichnung = ja then ja else offen
 
 theorem urhg_zweckuebertragung_beispiele :
     umfasst ⟨2027, 1, 1⟩ ja nein ja ja = ja ∧ umfasst ⟨2027, 1, 1⟩ nein nein nein nein = nein ∧ umfasst ⟨2027, 1, 1⟩ nein ja nein nein = ja ∧
     umfasst ⟨2027, 1, 1⟩ nein nein ja nein = offen ∧ umfasst ⟨2027, 1, 1⟩ nein nein nein ja = offen ∧ umfasst ⟨2022, 1, 1⟩ nein nein ja nein = offen ∧
-    umfasst ⟨2021, 12, 31⟩ nein nein ja nein = nein ∧ umfasst ⟨2027, 1, 1⟩ offen ja nein nein = ja ∧ umfasst ⟨2027, 1, 1⟩ offen nein nein nein = offen := by decide
+    umfasst ⟨2021, 12, 31⟩ nein nein ja nein = nein ∧ umfasst ⟨2027, 1, 1⟩ offen ja nein nein = ja ∧ umfasst ⟨2027, 1, 1⟩ offen ja ja nein = offen ∧ umfasst ⟨2027, 1, 1⟩ offen nein nein nein = offen := by decide
 
 /-- § 24c Abs 2 Satz 1: Eine Rechtseinräumung für eine beim Abschluss unbekannte Verwertungsart ohne Schriftform ist (insoweit) unwirksam; die Schriftform allein macht sie nicht wirksam.
     Gilt für Verträge ab 2022.
@@ -251,12 +263,13 @@ inductive Gegenstand where
       bildenden Künste, vom Berechtigten zum Verkauf bereitgestellt (§ 25 Abs 4). -/
   | werkstueck (verkaufVerletzteVerbreitung verpfaendetMitEinwilligung kunstZumVerkaufBereit : Wertung)
   /-- Mittel, die ausschließlich zum Vervielfältigen oder (Filmwerk) Aufführen bestimmt sind und einem dazu Berechtigten gehören (§ 25 Abs 5 und 6). -/
-  | herstellungsmittel (ausschliesslichBestimmtUndGehoertBerechtigtem zusammenMitDemRecht : Wertung)
+  | herstellungsmittel (ausschliesslichBestimmtUndGehoertBerechtigtem zusammenMitDemRecht filmherstellerRecht : Wertung)
   deriving DecidableEq, Repr
 
 /-- § 25 mit § 40 Abs 1 Satz 1: Ist die Exekution wegen einer Geldforderung gesperrt? Verwertungsrechte ja (außer denen des Filmherstellers); Werkstücke, wenn ihr Verkauf das
     Verbreitungsrecht verletzte, außer sie wurden mit Einwilligung verpfändet oder das Kunstwerk steht zum Verkauf bereit; Herstellungsmittel, wenn sie allein, ohne das Recht,
-    gepfändet werden sollen.
+    gepfändet werden sollen. Mit dem Recht zusammen darf man sie pfänden, wenn das Recht selbst pfändbar ist (Filmhersteller); sonst ist das Recht nach Abs 1 entzogen, und Abs 5 erlaubt die
+    Pfändung nur »mit diesem« (`offen`). Für andere Gegenstände sagt Abs 5 nichts, Abs 2 kann trotzdem sperren (`offen`). Werknutzungsrechte nennt Abs 1 nicht (Lesart: nur Verwertungsrechte).
     @key 10001848/p25/abs1
     @key 10001848/p25/abs2
     @key 10001848/p25/abs3
@@ -267,12 +280,19 @@ inductive Gegenstand where
 def exekutionGesperrt : Gegenstand → Wertung
   | .verwertungsrecht f => nicht f
   | .werkstueck v p k => und v (nicht (oder p k))
-  | .herstellungsmittel b m => und b (nicht m)
+  | .herstellungsmittel b m f =>
+    match b with
+    | .ja =>
+      match m with
+      | .nein => ja
+      | .ja => if f = ja then nein else offen
+      | .offen => offen
+    | _ => offen
 
 theorem urhg_exekution_beispiele :
     exekutionGesperrt (.verwertungsrecht nein) = ja ∧ exekutionGesperrt (.verwertungsrecht ja) = nein ∧ exekutionGesperrt (.werkstueck ja nein nein) = ja ∧
     exekutionGesperrt (.werkstueck ja ja nein) = nein ∧ exekutionGesperrt (.werkstueck ja nein ja) = nein ∧ exekutionGesperrt (.werkstueck nein nein nein) = nein ∧
-    exekutionGesperrt (.werkstueck offen nein nein) = offen ∧ exekutionGesperrt (.herstellungsmittel ja nein) = ja ∧ exekutionGesperrt (.herstellungsmittel ja ja) = nein ∧
-    exekutionGesperrt (.herstellungsmittel nein nein) = nein := by decide
+    exekutionGesperrt (.werkstueck offen nein nein) = offen ∧ exekutionGesperrt (.herstellungsmittel ja nein nein) = ja ∧ exekutionGesperrt (.herstellungsmittel ja ja ja) = nein ∧
+    exekutionGesperrt (.herstellungsmittel ja ja nein) = offen ∧ exekutionGesperrt (.herstellungsmittel ja offen nein) = offen ∧ exekutionGesperrt (.herstellungsmittel nein nein nein) = offen := by decide
 
 end AustrianLawLean.UrhG.Lizenzen

@@ -42,7 +42,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-`ris.py judikatur`: § 26 (28), § 27 (3), § 28 (2), § 29 (10), § 30 (1), als Rechtssätze gelesen; Volltext: OGH 4 Ob 158/09b und 4 Ob 135/09w.
+`ris.py judikatur`: § 26 (28, davon 10 gelesen), § 27 (3), § 28 (2), § 29 (10), § 30 (1), als Rechtssätze gelesen; Volltext: OGH 4 Ob 158/09b und 4 Ob 135/09w.
 
 * **RS0077713**: Der Urheber muss sich der Benutzung enthalten, darf aber Verletzungen verfolgen. **RS0077656**: Nur der Inhaber eines Werknutzungsrechts klagt im eigenen Namen, nicht der bloß Berechtigte
   einer Bewilligung.
@@ -50,6 +50,17 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **RS0134578** (4 Ob 158/09b): Die 14 Tage des § 29 Abs 4 sind Fallfrist, auch wenn die Nachfrist noch läuft. **RS0077758**: auch ohne Nachfristsetzung. **RS0134579**: auch wenn der Berechtigte eine
   Ausnahme (§ 30 Abs 1, § 40 Abs 3) geltend macht. **RS0077747**: Der Rücktritt nach allgemeinem Recht bleibt.
 * **RS0125288** (4 Ob 135/09w): Bei Übertragung erfüllt der Erwerber die Pflichten; der Veräußerer haftet nur für Entgelt und Nichterfüllungsschaden.
+
+* **RS0112212** (4 Ob 159/99g): Wer ein Logo als Unternehmenszeichen zeichnen lässt, darf es mit dem Unternehmen weiterveräußern (§ 28 Abs 1); bestimmte Änderungen muss die Urheberin nicht hinnehmen.
+* **RS0124003**: Wie weit ein Werknutzungsrecht reicht, ist eine Rechtsfrage. **RS0077716**: Entgelt nach § 86 und Schadenersatz nach § 87 wegen eines eingeräumten Rechts macht nur der Berechtigte geltend.
+* **RS0134577**: Die Bestreitungsobliegenheit entfällt nicht, weil schon gestritten wird. **RS0077750**: Schon die Erklärung löst den Vertrag; maßgebend sind die Voraussetzungen in diesem Zeitpunkt.
+
+## Lesarten
+
+* § 29 Abs 1 verlangt beeinträchtigte wichtige Interessen sprachlich für den unzureichenden Gebrauch (»in so unzureichendem Maße, dass«). Ob sie auch beim völligen Nichtgebrauch nötig sind, sagt der
+  Satz nicht eindeutig: Ohne beeinträchtigte Interessen ist dort `offen`.
+* § 40c Satz 2 sperrt § 29 für Programme, die ab dem 1. März 1993 geschaffen wurden (Art II Abs 5 BGBl. Nr. 93/1993). Bei Datenbankwerken (§ 40f Abs 3; Art IV Abs 1 BGBl. I Nr. 25/1998) gilt
+  derselbe Stichtag; für ältere ist offen.
 
 ## Nicht modelliert
 
@@ -76,11 +87,11 @@ open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 /-! ## Wirkung des Werknutzungsrechts (§ 26) -/
 
 /-- § 26 Satz 2 und 3: Darf der Urheber selbst noch so nutzen, wie das ausschließliche Werknutzungsrecht reicht? Nein, solange es so weit reicht; ist es erloschen, hat das Verwertungsrecht
-    seine frühere Kraft.
+    seine frühere Kraft. Eine gesetzliche Vorbehaltsregel (§§ 31a, 34 bis 37a) lässt ihm die Nutzung trotzdem (`gesetzlichVorbehalten`).
     @nicht-modelliert p26/t1/satz1: Art, Mittel und Grenzen der Benutzung richten sich nach dem Vertrag.
     @key 10001848/p26/t1/satz2
     @key 10001848/p26/t1/satz3 -/
-def urheberDarfNutzen (rechtReichtDarueber erloschen : Wertung) : Wertung := oder erloschen (nicht rechtReichtDarueber)
+def urheberDarfNutzen (rechtReichtDarueber erloschen gesetzlichVorbehalten : Wertung) : Wertung := oder erloschen (oder gesetzlichVorbehalten (nicht rechtReichtDarueber))
 
 /-- Wer im eigenen Namen Verletzungen verfolgen will. -/
 inductive Klaeger where
@@ -97,7 +108,8 @@ def klagebefugt : Klaeger → Wertung
   | .inhaberBewilligung => nein
 
 theorem urhg_wirkung_beispiele :
-    urheberDarfNutzen ja nein = nein ∧ urheberDarfNutzen ja ja = ja ∧ urheberDarfNutzen nein nein = ja ∧ urheberDarfNutzen offen nein = offen ∧
+    urheberDarfNutzen ja nein nein = nein ∧ urheberDarfNutzen ja ja nein = ja ∧ urheberDarfNutzen ja nein ja = ja ∧ urheberDarfNutzen nein nein nein = ja ∧
+    urheberDarfNutzen offen nein nein = offen ∧
     klagebefugt .urheber = ja ∧ klagebefugt .inhaberWerknutzungsrecht = ja ∧ klagebefugt .inhaberBewilligung = nein := by decide
 
 /-! ## Übertragung (§§ 27, 28) -/
@@ -125,29 +137,34 @@ inductive Weg where
   | sorteDesAbs2 (z : Sorte)
   deriving DecidableEq, Repr
 
-/-- §§ 27 Abs 1, Abs 2 Satz 1 und 28: Braucht die Weitergabe die Einwilligung des Urhebers? Vererbung nein; Sondernachfolge ja, wenn nicht vorher anderes vereinbart ist (»in der Regel«,
-    RS0077736); mit dem Unternehmen oder nach § 28 Abs 2 nein, wenn nichts anderes vereinbart ist, sonst ja. Für Filmwerke (§ 40 Abs 2) und Computerprogramme (§ 40c) gelten eigene
-    Regeln (dort). `ausuebungspflicht` und `anderesVereinbart` sind, wie bei § 28, die Vereinbarung mit dem Urheber.
+/-- §§ 27 Abs 1, Abs 2 Satz 1 und 28: Braucht die Weitergabe die Einwilligung des Urhebers? Vererbung nein. Sonst nein, wenn freie Weitergabe vereinbart ist (»in der Regel«, RS0077736), oder wenn
+    eine Ausnahme greift: mit dem Unternehmen (§ 28 Abs 1) oder nach § 28 Abs 2 (keine Ausübungspflicht, Werk der Z 1 oder 2), jeweils soweit nicht die Einwilligung vorbehalten ist. Greift keine
+    Ausnahme, gilt § 27 Abs 2. Widersprechen sich die Abreden, `offen`. Für Filmwerke (§ 40 Abs 2) und Programme und Datenbankwerke (§§ 40c, 40f Abs 3) gelten eigene Regeln (dort).
     @key 10001848/p27/abs1
     @key 10001848/p27/abs2/satz1
     @key 10001848/p28/abs1
     @key 10001848/p28/abs2/satz1
     @key 10001848/p28/abs2/z1
     @key 10001848/p28/abs2/z2 -/
-def einwilligungNoetig (w : Weg) (anderesVereinbart ausuebungspflicht : Wertung) : Wertung :=
+def einwilligungNoetig (w : Weg) (freieWeitergabeVereinbart einwilligungVorbehalten ausuebungspflicht : Wertung) : Wertung :=
   match w with
   | .vererbung => nein
-  | .sondernachfolge => nicht anderesVereinbart
-  | .mitUnternehmen => anderesVereinbart
-  | .sorteDesAbs2 z => nicht (und (nicht ausuebungspflicht) (und (nicht anderesVereinbart) z.erfuellt))
+  | _ =>
+    let ausnahme : Wertung := match w with
+      | .mitUnternehmen => nicht einwilligungVorbehalten
+      | .sorteDesAbs2 z => und (nicht ausuebungspflicht) (und (nicht einwilligungVorbehalten) z.erfuellt)
+      | _ => nein
+    if freieWeitergabeVereinbart = ja ∧ einwilligungVorbehalten = ja then offen else nicht (oder freieWeitergabeVereinbart ausnahme)
 
 theorem urhg_uebertragung_beispiele :
-    einwilligungNoetig .vererbung nein nein = nein ∧ einwilligungNoetig .sondernachfolge nein nein = ja ∧ einwilligungNoetig .sondernachfolge ja nein = nein ∧
-    einwilligungNoetig .sondernachfolge offen nein = offen ∧ einwilligungNoetig .mitUnternehmen nein nein = nein ∧ einwilligungNoetig .mitUnternehmen ja nein = ja ∧
-    einwilligungNoetig (.sorteDesAbs2 (.sprachwerk ja nein)) nein nein = nein ∧ einwilligungNoetig (.sorteDesAbs2 (.sprachwerk nein ja)) nein nein = nein ∧
-    einwilligungNoetig (.sorteDesAbs2 (.sprachwerk nein nein)) nein nein = ja ∧ einwilligungNoetig (.sorteDesAbs2 (.sprachwerk ja nein)) nein ja = ja ∧
-    einwilligungNoetig (.sorteDesAbs2 (.sprachwerk ja nein)) ja nein = ja ∧ einwilligungNoetig (.sorteDesAbs2 (.lichtbildOderKunstgewerbe ja nein)) nein nein = nein ∧
-    einwilligungNoetig (.sorteDesAbs2 (.lichtbildOderKunstgewerbe nein ja)) nein nein = nein ∧ einwilligungNoetig (.sorteDesAbs2 (.lichtbildOderKunstgewerbe nein nein)) nein nein = ja := by
+    einwilligungNoetig .vererbung nein nein nein = nein ∧ einwilligungNoetig .sondernachfolge nein nein nein = ja ∧ einwilligungNoetig .sondernachfolge ja nein nein = nein ∧
+    einwilligungNoetig .sondernachfolge offen nein nein = offen ∧ einwilligungNoetig .sondernachfolge nein ja nein = ja ∧ einwilligungNoetig .sondernachfolge ja ja nein = offen ∧
+    einwilligungNoetig .mitUnternehmen nein nein nein = nein ∧ einwilligungNoetig .mitUnternehmen nein ja nein = ja ∧ einwilligungNoetig .mitUnternehmen ja nein nein = nein ∧
+    einwilligungNoetig (.sorteDesAbs2 (.sprachwerk ja nein)) nein nein nein = nein ∧ einwilligungNoetig (.sorteDesAbs2 (.sprachwerk nein ja)) nein nein nein = nein ∧
+    einwilligungNoetig (.sorteDesAbs2 (.sprachwerk nein nein)) nein nein nein = ja ∧ einwilligungNoetig (.sorteDesAbs2 (.sprachwerk nein nein)) ja nein nein = nein ∧
+    einwilligungNoetig (.sorteDesAbs2 (.sprachwerk ja nein)) nein nein ja = ja ∧ einwilligungNoetig (.sorteDesAbs2 (.sprachwerk ja nein)) nein ja nein = ja ∧
+    einwilligungNoetig (.sorteDesAbs2 (.lichtbildOderKunstgewerbe ja nein)) nein nein nein = nein ∧
+    einwilligungNoetig (.sorteDesAbs2 (.lichtbildOderKunstgewerbe nein ja)) nein nein nein = nein ∧ einwilligungNoetig (.sorteDesAbs2 (.lichtbildOderKunstgewerbe nein nein)) nein nein nein = ja := by
   decide
 
 /-- Wie eine Aufforderung zur Einwilligung ausgegangen ist (§ 27 Abs 2 Satz 2 und 3). -/
@@ -162,6 +179,8 @@ inductive Einwilligung where
   | ausstehend
   /-- Keine Fiktion (kein Hinweis auf die Wirkung oder keine schriftliche Aufforderung). -/
   | keineFiktion
+  /-- Nach Ablauf von zwei Monaten versagt, ohne dass eine Fiktion eingetreten war: die Versagung steht. -/
+  | versagtNachFristOhneFiktion
   | offen
   deriving DecidableEq, Repr
 
@@ -179,7 +198,7 @@ def einwilligungNachAufforderung (schriftlich hinweisAufWirkung wichtigerGrund :
     | .nein, _ =>
       match und schriftlich hinweisAufWirkung with
       | .ja => .gilt
-      | .nein => .keineFiktion
+      | .nein => .versagtNachFristOhneFiktion
       | .offen => .offen
     | _, _ => .offen
   | none =>
@@ -199,7 +218,7 @@ theorem urhg_einwilligungsfiktion_beispiele :
     einwilligungNachAufforderung ja ja ja ⟨2027, 3, 10⟩ (some ⟨2027, 5, 10⟩) ⟨2027, 6, 1⟩ = .versagt ∧
     einwilligungNachAufforderung ja ja nein ⟨2027, 3, 10⟩ (some ⟨2027, 5, 10⟩) ⟨2027, 6, 1⟩ = .versagtOhneWichtigenGrund ∧
     einwilligungNachAufforderung ja ja ja ⟨2027, 3, 10⟩ (some ⟨2027, 5, 11⟩) ⟨2027, 6, 1⟩ = .gilt ∧
-    einwilligungNachAufforderung ja nein ja ⟨2027, 3, 10⟩ (some ⟨2027, 5, 11⟩) ⟨2027, 6, 1⟩ = .keineFiktion ∧
+    einwilligungNachAufforderung ja nein ja ⟨2027, 3, 10⟩ (some ⟨2027, 5, 11⟩) ⟨2027, 6, 1⟩ = .versagtNachFristOhneFiktion ∧
     einwilligungNachAufforderung ja ja offen ⟨2027, 3, 10⟩ (some ⟨2027, 5, 10⟩) ⟨2027, 6, 1⟩ = .offen := by decide
 
 /-! ## Haftung nach der Übertragung (§ 27 Abs 3 bis 5) -/
@@ -211,6 +230,8 @@ inductive Forderung where
   | schadenDurchErwerber
   /-- Ein schon vor der Übernahme gegen den Veräußerer entstandener Schadenersatzanspruch. -/
   | schadenVorUebernahme
+  /-- Die zusätzliche Vergütung nach § 37c. -/
+  | zusatzverguetung
   deriving DecidableEq, Repr
 
 inductive Beteiligter where
@@ -220,7 +241,9 @@ inductive Beteiligter where
 
 /-- § 27 Abs 3 und 5: Haftet der Beteiligte dem Urheber? Der Erwerber erfüllt die Pflichten des Veräußerers; der Veräußerer haftet für Entgelt und Schaden aus Nichterfüllung durch den
     Erwerber wie ein Bürge und Zahler. Für früher entstandenen Schadenersatz richtet sich die Haftung des Erwerbers nach den allgemeinen Vorschriften (`offen`), die des Veräußerers
-    bleibt ungeregelt (`nichtAusDieser`).
+    bleibt ungeregelt (`nichtAusDieser`). Für die zusätzliche Vergütung nach § 37c haftet der Erwerber unmittelbar, der Veräußerer nicht mehr (§ 37c Abs 1 Satz 2 und 3).
+    @key 10001848/p37c/abs1/satz2
+    @key 10001848/p37c/abs1/satz3
     @key 10001848/p27/abs3/satz1
     @key 10001848/p27/abs3/satz2
     @key 10001848/p27/abs5 -/
@@ -228,6 +251,7 @@ def haftet (wer : Beteiligter) (f : Forderung) (anspruchEntstanden : Wertung) : 
   match wer, f with
   | .erwerber, .schadenVorUebernahme => .offen
   | .veraeusserer, .schadenVorUebernahme => .nichtAusDieser
+  | .veraeusserer, .zusatzverguetung => .ausgeschlossen
   | _, _ => folgtWenn anspruchEntstanden
 
 /-- § 27 Abs 4: Ist eine Vereinbarung zwischen Veräußerer und Erwerber dem Urheber gegenüber unwirksam? Ja, wenn sie Abs 3 zu seinem Nachteil widerspricht und er nicht eingewilligt hat.
@@ -236,7 +260,8 @@ def abredeUnwirksam (widersprichtZumNachteil urheberEingewilligt : Wertung) : An
 
 theorem urhg_erwerberhaftung_beispiele :
     haftet .erwerber .entgelt ja = .besteht ∧ haftet .veraeusserer .entgelt ja = .besteht ∧ haftet .veraeusserer .schadenDurchErwerber ja = .besteht ∧
-    haftet .veraeusserer .entgelt nein = .nichtAusDieser ∧ haftet .erwerber .schadenVorUebernahme ja = .offen ∧ haftet .veraeusserer .schadenVorUebernahme ja = .nichtAusDieser ∧
+    haftet .veraeusserer .entgelt nein = .nichtAusDieser ∧
+    haftet .veraeusserer .zusatzverguetung ja = .ausgeschlossen ∧ haftet .erwerber .zusatzverguetung ja = .besteht ∧ haftet .erwerber .zusatzverguetung nein = .nichtAusDieser ∧ haftet .erwerber .schadenVorUebernahme ja = .offen ∧ haftet .veraeusserer .schadenVorUebernahme ja = .nichtAusDieser ∧
     abredeUnwirksam ja nein = .ausgeschlossen ∧ abredeUnwirksam ja ja = .nichtAusDieser ∧ abredeUnwirksam nein nein = .nichtAusDieser ∧ abredeUnwirksam offen nein = .offen := by decide
 
 /-! ## Vorzeitige Auflösung (§§ 29, 30) -/
@@ -253,6 +278,13 @@ structure Nachfrist where
 def Nachfrist.genuegt (n : Nachfrist) : Wertung :=
   oder n.fruchtlosAbgelaufen (oder n.ausuebungUnmoeglich (oder n.ausuebungVerweigert n.nachfristGefaehrdetUeberwiegendeInteressen))
 
+/-- Wie das Werk genutzt wird. -/
+inductive Gebrauch where
+  | ueberhauptNicht
+  | unzureichend
+  | zweckentsprechend
+  deriving DecidableEq, Repr
+
 /-- Die Ausschlussgründe, die nicht in § 29 selbst stehen. -/
 structure Sonderfall where
   /-- § 30 Abs 1: ein Recht an einem in § 28 Abs 2 Z 1 oder 2 bezeichneten Werk. -/
@@ -260,45 +292,99 @@ structure Sonderfall where
   zurAusuebungVerpflichtet : Wertung
   /-- § 40c Satz 2. -/
   computerprogramm : Wertung
+  /-- § 40f Abs 3 mit § 40c Satz 2. -/
+  datenbankwerk : Wertung
   /-- § 40 Abs 3: gewerbsmäßig hergestelltes Filmwerk. -/
   filmwerk : Wertung
+  /-- Wann das Programm oder Datenbankwerk geschaffen wurde (Stichtag 1. März 1993). -/
+  geschaffen : Datum
   deriving DecidableEq, Repr
 
+/-- § 40c Satz 2 (und § 40f Abs 3): Sperrt die Programm- oder Datenbankregel § 29? Programme ab dem 1. März 1993 ja, ältere nein; Datenbankwerke ab diesem Tag ja, ältere `offen` (Lesart). -/
+def Sonderfall.programmSperre (s : Sonderfall) : Wertung :=
+  if (Datum.mk 1993 3 1).toTag ≤ s.geschaffen.toTag then oder s.computerprogramm s.datenbankwerk
+  else match s.datenbankwerk with
+    | .nein => nein
+    | _ => offen
+
 def Sonderfall.gesperrt (s : Sonderfall) : Wertung :=
-  oder s.computerprogramm (oder s.filmwerk (und s.sorteDesParagraf28 (nicht s.zurAusuebungVerpflichtet)))
+  oder s.programmSperre (oder s.filmwerk (und s.sorteDesParagraf28 (nicht s.zurAusuebungVerpflichtet)))
+
+/-- Ein im Voraus erklärter Verzicht auf die Auflösung. -/
+structure Verzicht where
+  erklaert : Wertung
+  beginn : Datum
+  /-- Vereinbarte Dauer in Monaten; `none`: unbefristet. -/
+  vereinbarteMonate : Option Nat
+  /-- Tage, in denen der Berechtigte durch Umstände auf der Seite des Urhebers an der Nutzung gehindert war. -/
+  hinderungstage : Nat
+  deriving DecidableEq, Repr
+
+def keinVerzicht : Verzicht := ⟨nein, ⟨2027, 1, 1⟩, none, 0⟩
+
+/-- § 29 Abs 3: Bindet der Verzicht am Tag `heute` noch? Nur ein erklärter, höchstens für die vereinbarte Zeit und höchstens drei Jahre ab `beginn`; die Hinderungszeit zählt nicht mit.
+    @key 10001848/p29/abs3/satz1
+    @key 10001848/p29/abs3/satz2 -/
+def verzichtBindet (v : Verzicht) (heute : Datum) : Wertung :=
+  let monate := match v.vereinbarteMonate with
+    | some m => if m < 36 then m else 36
+    | none => 36
+  und v.erklaert (Wertung.ofBool (decide (heute.toTag ≤ ((v.beginn.plusMonate monate).plusTage v.hinderungstage).toTag)))
+
+/-- Liegt der Gebrauchsmangel des § 29 Abs 1 vor? Beim völligen Nichtgebrauch ohne beeinträchtigte Interessen `offen` (Lesart). -/
+def gebrauchsmangel (g : Gebrauch) (wichtigeInteressenBeeintraechtigt : Wertung) : Wertung :=
+  match g with
+  | .ueberhauptNicht => if wichtigeInteressenBeeintraechtigt = ja then ja else offen
+  | .unzureichend => wichtigeInteressenBeeintraechtigt
+  | .zweckentsprechend => nein
 
 /-- § 29 Abs 1 und 2: Kann der Urheber das Werknutzungsrecht vorzeitig auflösen? Ja, wenn das Recht nicht oder so unzureichend genutzt wird, dass wichtige Interessen leiden, ihn kein
-    Verschulden daran trifft, eine Nachfrist fruchtlos abgelaufen ist oder nicht nötig ist und keine Sonderregel sperrt. Werknutzungsbewilligungen erfasst die Norm nicht. Fehlt eine
-    Voraussetzung, bleiben andere Rechte (§ 30 Abs 2).
+    Verschulden daran trifft, eine Nachfrist fruchtlos abgelaufen ist oder nicht nötig ist, keine Sonderregel sperrt und kein wirksamer Verzicht bindet. Werknutzungsbewilligungen erfasst die
+    Norm nicht. Fehlt eine Voraussetzung, bleiben andere Rechte (§ 30 Abs 2).
     @key 10001848/p29/abs1
     @key 10001848/p29/abs2/satz1
     @key 10001848/p29/abs2/satz2
     @key 10001848/p30/abs1
     @nicht-modelliert p30/abs2: Rücktritt, Erfüllung und Schadenersatz aus anderen Gründen bleiben unberührt; das sind die allgemeinen Regeln. -/
-def aufloesbar (werknutzungsrecht unzureichendGenutzt wichtigeInteressenBeeintraechtigt verschuldetVomUrheber : Wertung) (n : Nachfrist) (s : Sonderfall) : Anspruchsfolge :=
-  folgtWenn (und werknutzungsrecht (und unzureichendGenutzt (und wichtigeInteressenBeeintraechtigt (und (nicht verschuldetVomUrheber) (und n.genuegt (nicht s.gesperrt))))))
+def aufloesbar (werknutzungsrecht : Wertung) (g : Gebrauch) (wichtigeInteressenBeeintraechtigt verschuldetVomUrheber : Wertung) (n : Nachfrist) (s : Sonderfall) (v : Verzicht)
+    (heute : Datum) : Anspruchsfolge :=
+  folgtWenn (und werknutzungsrecht (und (gebrauchsmangel g wichtigeInteressenBeeintraechtigt) (und (nicht verschuldetVomUrheber)
+    (und n.genuegt (und (nicht s.gesperrt) (nicht (verzichtBindet v heute)))))))
 
 def nachfristGesetzt : Nachfrist := ⟨ja, nein, nein, nein⟩
-def sonderfallFrei : Sonderfall := ⟨nein, nein, nein, nein⟩
+def sonderfallFrei : Sonderfall := ⟨nein, nein, nein, nein, nein, ⟨2027, 1, 1⟩⟩
 
 theorem urhg_aufloesung_beispiele :
-    aufloesbar ja ja ja nein nachfristGesetzt sonderfallFrei = .besteht ∧ aufloesbar nein ja ja nein nachfristGesetzt sonderfallFrei = .nichtAusDieser ∧
-    aufloesbar ja nein ja nein nachfristGesetzt sonderfallFrei = .nichtAusDieser ∧ aufloesbar ja ja nein nein nachfristGesetzt sonderfallFrei = .nichtAusDieser ∧
-    aufloesbar ja ja ja ja nachfristGesetzt sonderfallFrei = .nichtAusDieser ∧ aufloesbar ja ja ja nein ⟨nein, nein, nein, nein⟩ sonderfallFrei = .nichtAusDieser ∧
-    aufloesbar ja ja ja nein ⟨nein, ja, nein, nein⟩ sonderfallFrei = .besteht ∧ aufloesbar ja ja ja nein ⟨nein, nein, ja, nein⟩ sonderfallFrei = .besteht ∧
-    aufloesbar ja ja ja nein ⟨nein, nein, nein, ja⟩ sonderfallFrei = .besteht ∧ aufloesbar ja ja ja nein nachfristGesetzt ⟨nein, nein, ja, nein⟩ = .nichtAusDieser ∧
-    aufloesbar ja ja ja nein nachfristGesetzt ⟨nein, nein, nein, ja⟩ = .nichtAusDieser ∧ aufloesbar ja ja ja nein nachfristGesetzt ⟨ja, nein, nein, nein⟩ = .nichtAusDieser ∧
-    aufloesbar ja ja ja nein nachfristGesetzt ⟨ja, ja, nein, nein⟩ = .besteht ∧ aufloesbar ja ja ja offen nachfristGesetzt sonderfallFrei = .offen := by decide
+    aufloesbar ja .unzureichend ja nein nachfristGesetzt sonderfallFrei keinVerzicht ⟨2027, 6, 1⟩ = .besteht ∧
+    aufloesbar nein .unzureichend ja nein nachfristGesetzt sonderfallFrei keinVerzicht ⟨2027, 6, 1⟩ = .nichtAusDieser ∧
+    aufloesbar ja .zweckentsprechend ja nein nachfristGesetzt sonderfallFrei keinVerzicht ⟨2027, 6, 1⟩ = .nichtAusDieser ∧
+    aufloesbar ja .unzureichend nein nein nachfristGesetzt sonderfallFrei keinVerzicht ⟨2027, 6, 1⟩ = .nichtAusDieser ∧
+    aufloesbar ja .ueberhauptNicht ja nein nachfristGesetzt sonderfallFrei keinVerzicht ⟨2027, 6, 1⟩ = .besteht ∧
+    aufloesbar ja .ueberhauptNicht nein nein nachfristGesetzt sonderfallFrei keinVerzicht ⟨2027, 6, 1⟩ = .offen ∧
+    aufloesbar ja .unzureichend ja ja nachfristGesetzt sonderfallFrei keinVerzicht ⟨2027, 6, 1⟩ = .nichtAusDieser ∧
+    aufloesbar ja .unzureichend ja offen nachfristGesetzt sonderfallFrei keinVerzicht ⟨2027, 6, 1⟩ = .offen ∧
+    aufloesbar ja .unzureichend ja nein ⟨nein, nein, nein, nein⟩ sonderfallFrei keinVerzicht ⟨2027, 6, 1⟩ = .nichtAusDieser ∧
+    aufloesbar ja .unzureichend ja nein ⟨nein, ja, nein, nein⟩ sonderfallFrei keinVerzicht ⟨2027, 6, 1⟩ = .besteht ∧
+    aufloesbar ja .unzureichend ja nein ⟨nein, nein, ja, nein⟩ sonderfallFrei keinVerzicht ⟨2027, 6, 1⟩ = .besteht ∧
+    aufloesbar ja .unzureichend ja nein ⟨nein, nein, nein, ja⟩ sonderfallFrei keinVerzicht ⟨2027, 6, 1⟩ = .besteht := by decide
 
-/-- § 29 Abs 3: Bindet ein im Voraus erklärter Verzicht auf die Auflösung am Tag `heute` noch? Höchstens drei Jahre ab `beginn`; die Zeit, in der der Berechtigte durch Umstände auf der Seite
-    des Urhebers an der Nutzung gehindert war (`hinderungstage`), zählt nicht mit. Über den vereinbarten Verzicht selbst sagt die Funktion nichts.
-    @key 10001848/p29/abs3/satz1
-    @key 10001848/p29/abs3/satz2 -/
-def verzichtBindet (beginn : Datum) (hinderungstage : Nat) (heute : Datum) : Bool := decide (heute.toTag ≤ ((beginn.plusJahre 3).plusTage hinderungstage).toTag)
+theorem urhg_aufloesung_sonderfaelle :
+    aufloesbar ja .unzureichend ja nein nachfristGesetzt ⟨nein, nein, ja, nein, nein, ⟨2027, 1, 1⟩⟩ keinVerzicht ⟨2027, 6, 1⟩ = .nichtAusDieser ∧
+    aufloesbar ja .unzureichend ja nein nachfristGesetzt ⟨nein, nein, ja, nein, nein, ⟨1993, 2, 28⟩⟩ keinVerzicht ⟨2027, 6, 1⟩ = .besteht ∧
+    aufloesbar ja .unzureichend ja nein nachfristGesetzt ⟨nein, nein, nein, ja, nein, ⟨1993, 3, 1⟩⟩ keinVerzicht ⟨2027, 6, 1⟩ = .nichtAusDieser ∧
+    aufloesbar ja .unzureichend ja nein nachfristGesetzt ⟨nein, nein, nein, ja, nein, ⟨1993, 2, 28⟩⟩ keinVerzicht ⟨2027, 6, 1⟩ = .offen ∧
+    aufloesbar ja .unzureichend ja nein nachfristGesetzt ⟨nein, nein, nein, nein, ja, ⟨2027, 1, 1⟩⟩ keinVerzicht ⟨2027, 6, 1⟩ = .nichtAusDieser ∧
+    aufloesbar ja .unzureichend ja nein nachfristGesetzt ⟨ja, nein, nein, nein, nein, ⟨2027, 1, 1⟩⟩ keinVerzicht ⟨2027, 6, 1⟩ = .nichtAusDieser ∧
+    aufloesbar ja .unzureichend ja nein nachfristGesetzt ⟨ja, ja, nein, nein, nein, ⟨2027, 1, 1⟩⟩ keinVerzicht ⟨2027, 6, 1⟩ = .besteht ∧
+    aufloesbar ja .unzureichend ja nein nachfristGesetzt sonderfallFrei ⟨ja, ⟨2027, 3, 1⟩, none, 0⟩ ⟨2029, 1, 1⟩ = .nichtAusDieser ∧
+    aufloesbar ja .unzureichend ja nein nachfristGesetzt sonderfallFrei ⟨ja, ⟨2027, 3, 1⟩, none, 0⟩ ⟨2030, 3, 2⟩ = .besteht := by decide
 
 theorem urhg_verzicht_hoechstens_drei_jahre :
-    verzichtBindet ⟨2027, 3, 1⟩ 0 ⟨2030, 3, 1⟩ = true ∧ verzichtBindet ⟨2027, 3, 1⟩ 0 ⟨2030, 3, 2⟩ = false ∧ verzichtBindet ⟨2027, 3, 1⟩ 10 ⟨2030, 3, 11⟩ = true ∧
-    verzichtBindet ⟨2027, 3, 1⟩ 10 ⟨2030, 3, 12⟩ = false := by decide
+    verzichtBindet ⟨ja, ⟨2027, 3, 1⟩, none, 0⟩ ⟨2030, 3, 1⟩ = ja ∧ verzichtBindet ⟨ja, ⟨2027, 3, 1⟩, none, 0⟩ ⟨2030, 3, 2⟩ = nein ∧
+    verzichtBindet ⟨ja, ⟨2027, 3, 1⟩, some 60, 10⟩ ⟨2030, 3, 11⟩ = ja ∧ verzichtBindet ⟨ja, ⟨2027, 3, 1⟩, some 60, 10⟩ ⟨2030, 3, 12⟩ = nein ∧
+    verzichtBindet ⟨ja, ⟨2027, 3, 1⟩, some 12, 0⟩ ⟨2028, 3, 1⟩ = ja ∧ verzichtBindet ⟨ja, ⟨2027, 3, 1⟩, some 12, 0⟩ ⟨2028, 3, 2⟩ = nein ∧
+    verzichtBindet ⟨nein, ⟨2027, 3, 1⟩, none, 0⟩ ⟨2027, 4, 1⟩ = nein ∧
+    verzichtBindet ⟨ja, ⟨2027, 3, 1⟩, some 35, 0⟩ ⟨2030, 2, 1⟩ = ja ∧ verzichtBindet ⟨ja, ⟨2027, 3, 1⟩, some 35, 0⟩ ⟨2030, 2, 2⟩ = nein := by decide
 
 /-- § 29 Abs 4 (auch über § 37 Satz 3): Kann der Werknutzungsberechtigte die Auflösungserklärung nicht mehr bestreiten? Ja, wenn er sie nicht binnen 14 Tagen nach ihrem Empfang
     zurückweist (Fallfrist, RS0134578); das gilt auch, wenn keine Nachfrist gesetzt war (RS0077758). Fristende am Wochenende: beide Lesarten.
