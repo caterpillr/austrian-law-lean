@@ -1,0 +1,335 @@
+import AustrianLawLean.BDG.Anlage1Schema
+import AustrianLawLean.BDG.Anlage1Verwaltung
+
+/-!
+# Bundesbeamte: Ernennungserfordernisse des Exekutiv-, Militär- und Wachdienstes (Anlage 1 Z 8 bis 17c und 55 bis 59)
+
+Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Beamten-Dienstrechtsgesetz 1979 (BDG 1979),
+Gesetzesnummer `10008470`: Anl 1 Z 8 (`NOR40265585`), Z 9 (`NOR40250426`), Z 10 (`NOR40133761`), Z 11 (`NOR40133762`),
+Z 12 (`NOR40274231`), Z 13 (`NOR40270947`), Z 14 (`NOR40250429`), Z 16 und 16a (`NOR40171945`), Z 17 bis 17c
+(`NOR40230127`), Z 55 (`NOR40103622`), Z 56 (`NOR40185530`), Z 58 (`NOR40047498`), Z 59 (`NOR40185531`).
+
+Personenkreis: Beamtinnen und Beamte des Bundes im Exekutiv-, militärischen und Wachdienst. Für andere sagt das Modell
+nichts.
+
+Zitate:
+* **Z 8.15:** „Der erfolgreiche Abschluss“ „der Grundausbildung für die Verwendungsgruppe E 2a und“ „der Grundausbildung für die
+  Verwendungsgruppe E 1.“
+* **Z 10.1:** „Die Erfüllung der Ernennungserfordernisse für die Verwendungsgruppe E 2c und der erfolgreiche Abschluß der
+  Grundausbildung für den Exekutivdienst.“
+* **Z 12.19 Satz 2:** „Sind die Gründe für das Fehlen der Voraussetzungen nach lit. a bis d nicht vom Bediensteten zu
+  vertreten, so steht dieses Fehlen einer Definitivstellung nicht entgegen.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Nicht abgefragt.
+
+## Spannungen
+
+**Wortlautfragen**
+* Z 8.18 lit a verweist auf „Z 1.12 oder 1.13“, Z 1.13 ist aber aufgehoben (BGBl. I Nr. 65/2015); das Modell rechnet nur
+  Z 1.12 (samt Z 1.12a).
+* Z 13.13 Abs 1 verbindet lit a bis d mit „und“, obwohl lit a auch die Matura genügen lässt und lit b die
+  Unteroffiziersausbildung verlangt. Liegt lit b nicht vor und alles andere schon, ist das Ergebnis offen.
+* Z 8.17 verlangt für die Funktionsgruppe 12 „neben der Erfüllung der Voraussetzungen nach Z 8.16“ das Führungskräftetraining
+  oder eine vergleichbare Ausbildung; die Ausbildung nach Z 8.15 bleibt nach Z 8.1 ohnehin nötig.
+
+## Annahmen und Lesarten
+
+* Z 8.18: Die Beamtin oder der Beamte des Allgemeinen Verwaltungsdienstes erfüllt statt Z 8.15 und 8.16 die drei Erfordernisse
+  der lit a bis c.
+* Z 12.19: Für die sechs Monate nach lit a oder c zählen die Zeiten nach lit a, b und c zusammen. Reichen Monate aus a und c
+  nicht, Übungstage nach lit b aber dazu vorliegen, ist offen, wie Tage in Monate umzurechnen sind. „Nicht vom Bediensteten zu
+  vertreten“ ist eine Beurteilung.
+
+## Nicht modelliert
+
+* Z 12.13 (aufgehoben), Richtverwendungen (Z 8.2 bis 8.12, 9.2 bis 9.9, 12.2 bis 12.11, 13.2 bis 13.11, 14.2 bis 14.9,
+  17c.2): Katalog.
+* Z 55.2 Abs 3 (Verordnung über die Art der praktischen Verwendung): nicht gelesen.
+* Z 59.4 Abs 2 (Musikoffiziere, die vor dem 1. Juli 1988 verwendet wurden): Übergang für einen abgeschlossenen Personenkreis.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: Anlage 1 Z 8 bis 17c, 55 bis 59 BDG (Exekutiv-, Militär- und Wachdienst) | `bdg_anlage_exekutive_beispiele`, `bdg_anlage_militaer_beispiele`, `bdg_anlage_definitiv_militaer_beispiele`, `bdg_anlage_wache_beispiele`
+
+namespace AustrianLawLean.BDG.Anlage1ExekutivMilitaer
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.BDG.Anlage1Schema
+open AustrianLawLean.BDG.Anlage1Verwaltung (hochschule matura)
+
+/-! ## Exekutivdienst (Z 8 bis 11) -/
+
+/-- Z 8.16: Zulassung zur Grundausbildung E 1: Matura nach Z 2.11 (auch Z 2.12) und ein Jahr Praxis als E 2a. -/
+def zulassungE1 : Erfordernis := zusaetzlich matura [[.zeit .praktischE2a 12]]
+
+/-- Z 8.15 bis 8.18, mit der Zulassung nach Z 8.16. `allgemeinerVerwaltungsdienst`: der Ersatz nach Z 8.18. -/
+def e1 : Sonder → Option Erfordernis
+  | .allgemein => some (zusaetzlich (weg [.grundausbildung .e2a, .grundausbildung .e1]) zulassungE1)
+  | .funktionsgruppe12 => some (zusaetzlich (zusaetzlich (weg [.grundausbildung .e2a, .grundausbildung .e1]) zulassungE1)
+      (weg [.fuehrungskraefteTraining]))
+  | .allgemeinerVerwaltungsdienst => some (zusaetzlich (zusaetzlich hochschule (weg [.grundausbildung .a1, .grundausbildung .exekutiv]))
+      [[.zeit .aussendienst 24], [.zeit .einsatzFuehrung 96]])
+  | _ => none
+
+/-- Z 9.11: Zulassung zur Grundausbildung E 2a: drei Jahre Praxis im Exekutivdienst nach Ernennung in E 2b, bei mit
+    Sondervertrag für Grenze und Fremdenpolizei Aufgenommenen fünf Jahre Gesamtdienstzeit mit 45 Monaten Praxis. -/
+def zulassungE2a : Sonder → Erfordernis
+  | .sondervertragGrenzdienst => [[.zeit .praktischE2b 36], [.zeit .gesamtdienstzeit 60, .zeit .exekutivPraktisch 45]]
+  | _ => [[.zeit .praktischE2b 36]]
+
+/-- Z 9.10 und 9.11 zusammen: Grundausbildungen und Zulassung. -/
+def e2aMit (s : Sonder) : Erfordernis := zusaetzlich (weg [.grundausbildung .exekutiv, .grundausbildung .e2a]) (zulassungE2a s)
+
+/-- Z 11: Aufnahmeprüfung, auf Verlangen der Dienstbehörde auch die Verpflichtung zur Kasernierung. -/
+def e2c (kasernierungVerlangt : Bool) : Erfordernis :=
+  weg (.aufnahmepruefung :: if kasernierungVerlangt then [.kasernierungVerpflichtung] else [])
+
+/-- Z 10.1: Erfordernisse der E 2c und Grundausbildung für den Exekutivdienst. -/
+def e2b (kasernierungVerlangt : Bool) : Erfordernis := zusaetzlich (e2c kasernierungVerlangt) (weg [.grundausbildung .exekutiv])
+
+/-- Z 10.2: Ein Jahr praktische Verwendung in E 2b oder drei Jahre als Vertragsbedienstete im Exekutivdienst. -/
+def definitivE2b : Erfordernis := [[.zeit .praktischE2b 12], [.zeit .vbExekutiv 36]]
+
+/-- Beispiele zum Exekutivdienst. -/
+theorem bdg_anlage_exekutive_beispiele :
+    let p (m : List Merkmal) (z : List (Zeitart × Nat)) : Person := ⟨m, z, .offen⟩
+    let ge : List Merkmal := [.grundausbildung .e2a, .grundausbildung .e1, .matura]
+    pruefe (e1 .allgemein) (p ge [(.praktischE2a, 12)]) = .ja ∧ pruefe (e1 .allgemein) (p ge [(.praktischE2a, 11)]) = .nein ∧
+    pruefe (e1 .allgemein) (p [.grundausbildung .e1, .matura] [(.praktischE2a, 12)]) = .nein ∧
+    pruefe (e1 .funktionsgruppe12) (p ge [(.praktischE2a, 12)]) = .nein ∧
+    pruefe (e1 .funktionsgruppe12) (p (.fuehrungskraefteTraining :: ge) [(.praktischE2a, 12)]) = .ja ∧
+    pruefe (e1 .allgemeinerVerwaltungsdienst)
+      (p [.hochschulbildung, .grundausbildung .a1, .grundausbildung .exekutiv] [(.aussendienst, 24)]) = .ja ∧
+    pruefe (e1 .allgemeinerVerwaltungsdienst)
+      (p [.hochschulbildung, .grundausbildung .a1, .grundausbildung .exekutiv] [(.einsatzFuehrung, 96)]) = .ja ∧
+    pruefe (e1 .allgemeinerVerwaltungsdienst)
+      (p [.hochschulbildung, .grundausbildung .a1, .grundausbildung .exekutiv] [(.aussendienst, 23), (.einsatzFuehrung, 95)]) = .nein ∧
+    pruefe (e1 .sport) (p ge []) = .offen ∧
+    wert (p [.grundausbildung .exekutiv, .grundausbildung .e2a] [(.praktischE2b, 36)]) (e2aMit .allgemein) = .ja ∧
+    wert (p [.grundausbildung .exekutiv, .grundausbildung .e2a] [(.praktischE2b, 35)]) (e2aMit .allgemein) = .nein ∧
+    wert (p [.grundausbildung .exekutiv, .grundausbildung .e2a] [(.gesamtdienstzeit, 60), (.exekutivPraktisch, 45)])
+      (e2aMit .sondervertragGrenzdienst) = .ja ∧
+    wert (p [.grundausbildung .exekutiv, .grundausbildung .e2a] [(.gesamtdienstzeit, 60), (.exekutivPraktisch, 44)])
+      (e2aMit .sondervertragGrenzdienst) = .nein ∧
+    wert (p [.grundausbildung .exekutiv, .grundausbildung .e2a] [(.gesamtdienstzeit, 60), (.exekutivPraktisch, 45)])
+      (e2aMit .allgemein) = .nein ∧
+    wert (p [.aufnahmepruefung] []) (e2c false) = .ja ∧ wert (p [.aufnahmepruefung] []) (e2c true) = .nein ∧
+    wert (p [.aufnahmepruefung, .grundausbildung .exekutiv] []) (e2b false) = .ja ∧
+    wert (p [.aufnahmepruefung] []) (e2b false) = .nein ∧
+    wert (p [] [(.praktischE2b, 12)]) definitivE2b = .ja ∧ wert (p [] [(.praktischE2b, 11)]) definitivE2b = .nein ∧
+    wert (p [] [(.vbExekutiv, 36)]) definitivE2b = .ja ∧ wert (p [] [(.vbExekutiv, 35)]) definitivE2b = .nein := by decide
+
+/-! ## Militärischer Dienst (Z 12 bis 17c und 58, 59) -/
+
+/-- Z 12.12 bis 12.18 (M BO 1 und M ZO 1); `dienstjahre`: Dienstzeit der Z 12.13a (8), 12.17 (2) und 12.18 (2), in der Gruppe
+    H 1 um drei Jahre länger und als Berufsoffizier H 2 (Z 58.1). -/
+def militaer1 (art : Zeitart) (zusatz : Nat) : Sonder → Option Erfordernis
+  | .allgemein => some (zusaetzlich hochschule (weg [.praesenzdienst]))
+  | .hoehereMilitaerischeFuehrung => some [[.m .fhMilitaerischeFuehrung, .zeit art (96 + zusatz), .m .praesenzdienst]]
+  | .arzt _ => some (zusaetzlich (zusaetzlich hochschule (weg [.praesenzdienst])) (weg [.aerzteberechtigung]))
+  | .apotheker _ => some (zusaetzlich (zusaetzlich hochschule (weg [.praesenzdienst])) (weg [.apothekerpruefung]))
+  | .seelsorger _ => some (zusaetzlich hochschule (weg [.seelsorgeErmaechtigung]))
+  | .intendanzdienst => some [[.zeit art (24 + zusatz), .m .rechtOderWirtschaftsstudium, .m .praesenzdienst]]
+  | .militaerfachlicherDienst => some (zusaetzlich (zusaetzlich hochschule (weg [.praesenzdienst])) [[.zeit art (24 + zusatz)]])
+  | _ => none
+
+/-- Z 12 (M BO 1). -/
+def mbo1 : Sonder → Option Erfordernis := militaer1 .berufsmilitaerMBO2 0
+
+/-- Z 58.1 (H 1). -/
+def h1 : Sonder → Option Erfordernis := militaer1 .berufsoffizierH2 36
+
+/-- Z 13.13 (M BO 2 und M ZO 2): lit a (Matura, Studienberechtigung oder Zusatzprüfung), b (Unteroffiziersausbildung), c
+    (Bachelor oder vor 2003 begonnene Ausbildung, Abs 2) und d. Fehlt nur lit b, ist es offen. -/
+def mbo2Grund : Erfordernis :=
+  zusaetzlich (matura ++ weg [.studienberechtigung] ++ weg [.zulassungOhneMatura])
+    (zusaetzlich (weg [.truppenoffiziersAuswahl] ++ [[.offen]])
+      (zusaetzlich (weg [.fhBachelorMilitaer] ++ weg [.truppenoffizierAltBegonnen]) (weg [.truppenoffizierslehrgang])))
+
+/-- Z 13.14: Musikoffiziere: Musikstudium statt lit a, Grundausbildung statt lit b bis d. -/
+def mbo2 : Sonder → Option Erfordernis
+  | .allgemein => some mbo2Grund
+  | .musikoffizier => some (weg [.musikstudium, .grundausbildung .musikoffizier])
+  | _ => none
+
+/-- Z 14.10 und 14.11 (M BUO): Präsenzdienst oder dreijähriger Dienst in einer Einheit mit hohem Bereitschaftsgrad, dazu
+    die Grundausbildung und 18 Monate Dienstleistung; Sanitätsunteroffiziere zusätzlich GuKG und entsprechender Arbeitsplatz. -/
+def mbuo : Sonder → Option Erfordernis
+  | .allgemein => some (zusaetzlich (weg [.praesenzdienst] ++ weg [.kioEinheit])
+      [[.m (.grundausbildung .mbuo), .zeit .ausbildungsdienstUeberschuss 18]])
+  | .sanitaetsunteroffizier => some (zusaetzlich (zusaetzlich (weg [.praesenzdienst] ++ weg [.kioEinheit])
+      [[.m (.grundausbildung .mbuo), .zeit .ausbildungsdienstUeberschuss 18]]) (weg [.gukgBerechtigung, .sanitaetsArbeitsplatz]))
+  | _ => none
+
+/-- Z 17.2 und 17.3 (M ZO 3): Matura und Milizoffiziersausbildung mit Leutnant; Musikoffiziere mit Musikstudium. -/
+def mzo3 : Sonder → Option Erfordernis
+  | .allgemein => some (zusaetzlich matura (weg [.milizoffizierAusbildung, .leutnant]))
+  | .musikoffizier => some (weg [.musikstudium, .milizoffizierAusbildung, .leutnant])
+  | _ => none
+
+/-- Z 17a.2 (M ZUO). -/
+def mzuo : Sonder → Option Erfordernis
+  | .allgemein => some (zusaetzlich (weg [.praesenzdienst] ++ weg [.kioEinheit])
+      (weg [.grundausbildung .mbuo] ++ weg [.grundausbildung .milizunteroffizier]))
+  | _ => none
+
+/-- Z 17c.1 (M ZCh): Präsenzdienst, oder drei Jahre in der Einheit, oder Leistungssport mit Behinderungen. -/
+def mzch : Sonder → Option Erfordernis
+  | .allgemein => some (weg [.praesenzdienst] ++ weg [.kioEinheit] ++ weg [.leistungssportBehindert])
+  | _ => none
+
+/-- Z 59.2 bis 59.4 (H 2): Stabsoffiziersausbildung für die Dienstklassen VI bis VIII; Musikoffiziere mit Musikstudium und
+    in den Dienstklassen VI und VII mit der Ausbildung zum Stabsoffizier des Milizstandes. Die Dienstklasse ist anzugeben. -/
+def h2 : Sonder → Option Erfordernis
+  | .dienstklasse n => some (if 6 ≤ n ∧ n ≤ 8 then weg [.stabsoffizierAusbildung] else [[]])
+  | .musikoffizier => some (weg [.musikstudium])
+  | _ => none
+
+/-- Z 59.3 und 59.4: Musikoffizier in der Dienstklasse `n`. -/
+def h2Musik (n : Nat) : Erfordernis :=
+  zusaetzlich (weg [.musikstudium]) (if n = 6 ∨ n = 7 then weg [.milizStabsoffizier]
+    else if n = 8 then weg [.stabsoffizierAusbildung] else [[]])
+
+/-- Beispiele zum militärischen Dienst. -/
+theorem bdg_anlage_militaer_beispiele :
+    let p (m : List Merkmal) (z : List (Zeitart × Nat)) : Person := ⟨m, z, .offen⟩
+    let h : List Merkmal := [.hochschulbildung, .praesenzdienst]
+    pruefe (mbo1 .allgemein) (p h []) = .ja ∧ pruefe (mbo1 .allgemein) (p [.hochschulbildung] []) = .nein ∧
+    pruefe (mbo1 .hoehereMilitaerischeFuehrung) (p [.fhMilitaerischeFuehrung, .praesenzdienst] [(.berufsmilitaerMBO2, 96)]) = .ja ∧
+    pruefe (mbo1 .hoehereMilitaerischeFuehrung) (p [.fhMilitaerischeFuehrung, .praesenzdienst] [(.berufsmilitaerMBO2, 95)]) = .nein ∧
+    pruefe (h1 .hoehereMilitaerischeFuehrung) (p [.fhMilitaerischeFuehrung, .praesenzdienst] [(.berufsoffizierH2, 132)]) = .ja ∧
+    pruefe (h1 .hoehereMilitaerischeFuehrung) (p [.fhMilitaerischeFuehrung, .praesenzdienst] [(.berufsoffizierH2, 131)]) = .nein ∧
+    pruefe (mbo1 (.arzt false)) (p h []) = .nein ∧ pruefe (mbo1 (.arzt false)) (p (.aerzteberechtigung :: h) []) = .ja ∧
+    pruefe (mbo1 (.apotheker false)) (p (.apothekerpruefung :: h) []) = .ja ∧
+    pruefe (mbo1 (.seelsorger false)) (p [.hochschulbildung, .seelsorgeErmaechtigung] []) = .ja ∧
+    pruefe (mbo1 .intendanzdienst) (p [.rechtOderWirtschaftsstudium, .praesenzdienst] [(.berufsmilitaerMBO2, 24)]) = .ja ∧
+    pruefe (mbo1 .intendanzdienst) (p [.rechtOderWirtschaftsstudium, .praesenzdienst] [(.berufsmilitaerMBO2, 23)]) = .nein ∧
+    pruefe (h1 .intendanzdienst) (p [.rechtOderWirtschaftsstudium, .praesenzdienst] [(.berufsoffizierH2, 60)]) = .ja ∧
+    pruefe (h1 .militaerfachlicherDienst) (p h [(.berufsoffizierH2, 59)]) = .nein ∧
+    pruefe (mbo1 .militaerfachlicherDienst) (p h [(.berufsmilitaerMBO2, 24)]) = .ja ∧ pruefe (mbo1 .sport) (p h []) = .offen ∧
+    pruefe (mbo2 .allgemein)
+      (p [.matura, .truppenoffiziersAuswahl, .fhBachelorMilitaer, .truppenoffizierslehrgang] []) = .ja ∧
+    pruefe (mbo2 .allgemein)
+      (p [.zulassungOhneMatura, .truppenoffiziersAuswahl, .truppenoffizierAltBegonnen, .truppenoffizierslehrgang] []) = .ja ∧
+    pruefe (mbo2 .allgemein) (p [.matura, .fhBachelorMilitaer, .truppenoffizierslehrgang] []) = .offen ∧
+    pruefe (mbo2 .allgemein) (p [.matura, .truppenoffiziersAuswahl, .truppenoffizierslehrgang] []) = .nein ∧
+    pruefe (mbo2 .musikoffizier) (p [.musikstudium, .grundausbildung .musikoffizier] []) = .ja ∧
+    pruefe (mbuo .allgemein) (p [.praesenzdienst, .grundausbildung .mbuo] [(.ausbildungsdienstUeberschuss, 18)]) = .ja ∧
+    pruefe (mbuo .allgemein) (p [.praesenzdienst, .grundausbildung .mbuo] [(.ausbildungsdienstUeberschuss, 17)]) = .nein ∧
+    pruefe (mbuo .allgemein) (p [.kioEinheit, .grundausbildung .mbuo] [(.ausbildungsdienstUeberschuss, 18)]) = .ja ∧
+    pruefe (mbuo .sanitaetsunteroffizier) (p [.praesenzdienst, .grundausbildung .mbuo] [(.ausbildungsdienstUeberschuss, 18)]) = .nein ∧
+    pruefe (mbuo .sanitaetsunteroffizier)
+      (p [.praesenzdienst, .grundausbildung .mbuo, .gukgBerechtigung, .sanitaetsArbeitsplatz] [(.ausbildungsdienstUeberschuss, 18)]) = .ja ∧
+    pruefe (mzo3 .allgemein) (p [.matura, .milizoffizierAusbildung, .leutnant] []) = .ja ∧
+    pruefe (mzo3 .allgemein) (p [.matura, .milizoffizierAusbildung] []) = .nein ∧
+    pruefe (mzo3 .musikoffizier) (p [.musikstudium, .milizoffizierAusbildung, .leutnant] []) = .ja ∧
+    pruefe (mzuo .allgemein) (p [.praesenzdienst, .grundausbildung .milizunteroffizier] []) = .ja ∧
+    pruefe (mzuo .allgemein) (p [.kioEinheit] []) = .nein ∧ pruefe (mzch .allgemein) (p [.leistungssportBehindert] []) = .ja ∧
+    pruefe (mzch .allgemein) (p [] []) = .nein ∧ pruefe (h2 (.dienstklasse 5)) (p [] []) = .ja ∧
+    pruefe (h2 (.dienstklasse 6)) (p [] []) = .nein ∧ pruefe (h2 (.dienstklasse 8)) (p [] []) = .nein ∧
+    pruefe (h2 (.dienstklasse 9)) (p [] []) = .ja ∧ pruefe (h2 (.dienstklasse 7)) (p [.stabsoffizierAusbildung] []) = .ja ∧
+    wert (p [.musikstudium, .milizStabsoffizier] []) (h2Musik 6) = .ja ∧ wert (p [.musikstudium] []) (h2Musik 7) = .nein ∧
+    wert (p [.musikstudium] []) (h2Musik 5) = .ja ∧ wert (p [.musikstudium] []) (h2Musik 8) = .nein ∧
+    wert (p [.musikstudium, .stabsoffizierAusbildung] []) (h2Musik 8) = .ja ∧ pruefe (h2 .musikoffizier) (p [] []) = .nein := by decide
+
+/-! ## Definitivstellung im militärischen Dienst (Z 12.19 bis 12.21) -/
+
+/-- Auslandsverwendungen und Bereitschaft nach Z 12.19. -/
+structure Ausland where
+  /-- lit a: Monate in Auslandseinsätzen. -/
+  einsatzMonate : Nat
+  /-- Für die Dauer wurde ein Einsatzzuschlag bezogen oder der Einsatz fand unter vergleichbaren Umständen statt. -/
+  zuschlag : Bool
+  /-- lit b: Tage in Übungen und Ausbildungsmaßnahmen. -/
+  uebungstage : Nat
+  /-- lit c: Monate sonstiger militärischer Auslandsverwendungen. -/
+  sonstigeMonate : Nat
+  /-- lit d: Monate in der Auslandseinsatzbereitschaft. -/
+  bereitschaftMonate : Nat
+  /-- Sind die Gründe für das Fehlen vom Bediensteten nicht zu vertreten? -/
+  unverschuldet : Wertung
+
+/-- Z 12.19 (auch Z 13.15 und 14.12): Ist das Auslandserfordernis erfüllt oder steht sein Fehlen nicht entgegen? -/
+def ausland (a : Ausland) : Wertung :=
+  let schwelle := if a.zuschlag then 3 else 6
+  if schwelle ≤ a.einsatzMonate ∨ 60 ≤ a.uebungstage ∨ 6 ≤ a.sonstigeMonate ∨ 36 ≤ a.bereitschaftMonate
+      ∨ 6 ≤ a.einsatzMonate + a.sonstigeMonate then .ja
+  else if a.unverschuldet = .ja then .ja
+  else if a.uebungstage > 0 ∧ a.einsatzMonate + a.sonstigeMonate > 0 then .offen
+  else a.unverschuldet
+
+/-- Z 12.20 und 12.21 und Z 58.2: Militärseelsorger brauchen zwei Jahre in diesem Dienst, sonst die Grundausbildung `g`
+    (nicht bei der Höheren Militärischen Führung). -/
+def definitivMilitaer (g : GA) : Sonder → Erfordernis
+  | .seelsorger _ => [[.zeit .bundesdienst 24]]
+  | .hoehereMilitaerischeFuehrung => [[]]
+  | _ => weg [.grundausbildung g]
+
+/-- Z 12.19 mit 12.20 und 12.21. -/
+def definitivMBO (g : GA) (s : Sonder) (a : Ausland) (p : Person) : Wertung :=
+  Wertung.und (ausland a) (wert p (definitivMilitaer g s))
+
+private def daheim : Ausland := ⟨0, false, 0, 0, 0, .nein⟩
+
+/-- Beispiele zur Definitivstellung. -/
+theorem bdg_anlage_definitiv_militaer_beispiele :
+    ausland { daheim with einsatzMonate := 6 } = .ja ∧ ausland { daheim with einsatzMonate := 5 } = .nein ∧
+    ausland { daheim with einsatzMonate := 3, zuschlag := true } = .ja ∧
+    ausland { daheim with einsatzMonate := 2, zuschlag := true } = .nein ∧ ausland { daheim with uebungstage := 60 } = .ja ∧
+    ausland { daheim with uebungstage := 59 } = .nein ∧ ausland { daheim with sonstigeMonate := 6 } = .ja ∧
+    ausland { daheim with bereitschaftMonate := 36 } = .ja ∧ ausland { daheim with bereitschaftMonate := 35 } = .nein ∧
+    ausland { daheim with einsatzMonate := 4, sonstigeMonate := 2 } = .ja ∧
+    ausland { daheim with einsatzMonate := 4, uebungstage := 30 } = .offen ∧
+    ausland { daheim with unverschuldet := .ja } = .ja ∧ ausland { daheim with unverschuldet := .offen } = .offen ∧
+    definitivMBO .mbo1 .allgemein { daheim with einsatzMonate := 6 } ⟨[.grundausbildung .mbo1], [], .ja⟩ = .ja ∧
+    definitivMBO .mbo1 .allgemein { daheim with einsatzMonate := 6 } ⟨[], [], .ja⟩ = .nein ∧
+    definitivMBO .mbo1 .hoehereMilitaerischeFuehrung { daheim with einsatzMonate := 6 } ⟨[], [], .ja⟩ = .ja ∧
+    definitivMBO .mbo1 (.seelsorger false) { daheim with einsatzMonate := 6 } ⟨[], [(.bundesdienst, 23)], .ja⟩ = .nein ∧
+    definitivMBO .mbo1 (.seelsorger false) { daheim with einsatzMonate := 6 } ⟨[], [(.bundesdienst, 24)], .ja⟩ = .ja ∧
+    definitivMBO .mbo1 .allgemein daheim ⟨[.grundausbildung .mbo1], [], .ja⟩ = .nein := by decide
+
+/-! ## Wachdienst (Z 55 und 56) -/
+
+/-- Z 55.2: Zulassung zur Grundausbildung W 1. Die Matura entfällt bei vier Jahren (Kriminalbeamte) oder drei Jahren
+    (übrige) praktischer Verwendung; höchstens 42 Jahre bei Beginn und ein Jahr als W 2. -/
+def zulassungW1 (kriminalbeamter : Bool) (alterBeiBeginn : Nat) (p : Person) : Wertung :=
+  if 42 < alterBeiBeginn then .nein
+  else wert p (zusaetzlich (matura ++ [[.zeit .wacheKriminal (if kriminalbeamter then 48 else 36)]]) [[.zeit .praktischW2 12]])
+
+/-- Z 55.1: W 1 verlangt beide Grundausbildungen. -/
+def w1 : Sonder → Option Erfordernis
+  | .allgemein => some (weg [.grundausbildung .w2, .grundausbildung .w1])
+  | _ => none
+
+/-- Z 56.2: Für eine über der Grundstufe liegende Dienststufe die Grundausbildung für dienstführende Wachebeamte oder für
+    Kriminalbeamte; für die Grundstufe nennt die Anlage nichts. -/
+def w2 : Sonder → Option Erfordernis
+  | .dienststufeUeberGrundstufe => some (weg [.grundausbildung .dienstfuehrende] ++ weg [.grundausbildung .kriminalbeamte])
+  | .allgemein => some [[]]
+  | _ => none
+
+/-- Z 56.3: drei Jahre praktische Verwendung im Exekutivdienst nach der Grundausbildung. -/
+def zulassungDienstfuehrend : Erfordernis := [[.zeit .exekutivPraktisch 36]]
+
+/-- Beispiele zum Wachdienst. -/
+theorem bdg_anlage_wache_beispiele :
+    let p (m : List Merkmal) (z : List (Zeitart × Nat)) : Person := ⟨m, z, .offen⟩
+    zulassungW1 false 42 (p [.matura] [(.praktischW2, 12)]) = .ja ∧ zulassungW1 false 43 (p [.matura] [(.praktischW2, 12)]) = .nein ∧
+    zulassungW1 false 30 (p [] [(.wacheKriminal, 36), (.praktischW2, 12)]) = .ja ∧
+    zulassungW1 false 30 (p [] [(.wacheKriminal, 35), (.praktischW2, 12)]) = .nein ∧
+    zulassungW1 true 30 (p [] [(.wacheKriminal, 47), (.praktischW2, 12)]) = .nein ∧
+    zulassungW1 true 30 (p [] [(.wacheKriminal, 48), (.praktischW2, 12)]) = .ja ∧
+    zulassungW1 true 30 (p [.matura] [(.praktischW2, 11)]) = .nein ∧
+    pruefe (w1 .allgemein) (p [.grundausbildung .w2, .grundausbildung .w1] []) = .ja ∧
+    pruefe (w1 .allgemein) (p [.grundausbildung .w1] []) = .nein ∧ pruefe (w1 .sport) (p [] []) = .offen ∧
+    pruefe (w2 .allgemein) (p [] []) = .ja ∧ pruefe (w2 .dienststufeUeberGrundstufe) (p [] []) = .nein ∧
+    pruefe (w2 .dienststufeUeberGrundstufe) (p [.grundausbildung .kriminalbeamte] []) = .ja ∧ pruefe (w2 .sport) (p [] []) = .offen ∧
+    wert (p [] [(.exekutivPraktisch, 36)]) zulassungDienstfuehrend = .ja ∧
+    wert (p [] [(.exekutivPraktisch, 35)]) zulassungDienstfuehrend = .nein := by decide
+
+end AustrianLawLean.BDG.Anlage1ExekutivMilitaer
