@@ -3736,6 +3736,7 @@ import AustrianLawLean.Fragen.Wehrpflicht
 import AustrianLawLean.Fragen.Wein
 import AustrianLawLean.Fragen.WeinStufen
 import AustrianLawLean.Fragen.Weiterbildung
+import AustrianLawLean.Fragen.WeiterverwendungLaender
 import AustrianLawLean.Fragen.WeiterverwendungSteiermark
 import AustrianLawLean.Fragen.Wertpapiere
 import AustrianLawLean.Fragen.Wertung
@@ -4619,6 +4620,7 @@ import AustrianLawLean.IO.Verwertungsgeschaefte
 import AustrianLawLean.IO.WirkungEroeffnung
 import AustrianLawLean.IO.ZahlungsplanAenderung
 import AustrianLawLean.IVFFondsG.Anspruch
+import AustrianLawLean.IWG.Gemeinsam
 import AustrianLawLean.Jagd
 import AustrianLawLean.JagdFischerei.DiagrammFischen
 import AustrianLawLean.JagdFischerei.Grundstueck
@@ -7518,6 +7520,7 @@ import AustrianLawLean.TirHPG.Anzeige
 import AustrianLawLean.TirHPG.Betrieb
 import AustrianLawLean.TirHPG.Hilfeleistung
 import AustrianLawLean.TirHPG.Kostenersatz
+import AustrianLawLean.TirIWG.Verfahren
 import AustrianLawLean.TirJagdG.Abschuss
 import AustrianLawLean.TirJagdG.Grund
 import AustrianLawLean.TirJagdG.Jagdgebiet
@@ -8577,6 +8580,8 @@ import AustrianLawLean.WHLKG.Strafen
 import AustrianLawLean.WHLKG.Ueberpruefung
 import AustrianLawLean.WienVergaberechtsschutz.Fristen
 import AustrianLawLean.WienVergaberechtsschutz.Rechtsfolgen
+import AustrianLawLean.WienWIWG.Ersuchen
+import AustrianLawLean.WienWIWG.Rechtsschutz
 import AustrianLawLean.WiEReG.Eigentuemer
 import AustrianLawLean.WKG.Grundumlage
 import AustrianLawLean.WKG.Kammerumlage
