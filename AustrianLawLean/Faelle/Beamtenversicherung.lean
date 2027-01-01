@@ -72,8 +72,8 @@ theorem beitrag_anton :
 open BKUVG.Dienstunfall in
 /-- Teil 2: Der Sturz im Homeoffice bei ausschließlich dienstlicher Tätigkeit ist ein Dienstunfall; beim privaten Mittagessen nicht. -/
 theorem sturz_im_homeoffice :
-    beurteilung { inWohnung := true, handlungstendenzDienstlich := true } = .dienstunfall .wohnungDienstlich ∧
-    beurteilung { inWohnung := true, handlungstendenzDienstlich := false } = .keinDienstunfall := by
+    beurteilung { musterUnfall with inWohnung := true, handlungstendenzDienstlich := true } = .dienstunfall .wohnungDienstlich ∧
+    beurteilung { musterUnfall with inWohnung := true, handlungstendenzDienstlich := false } = .keinDienstunfall := by
   decide
 
 open BKUVG.Versehrtenrente in

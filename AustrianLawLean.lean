@@ -466,6 +466,7 @@ import AustrianLawLean.Alltagsfristen.BgldWEG
 import AustrianLawLean.Alltagsfristen.BKUVG1
 import AustrianLawLean.Alltagsfristen.BKUVG2
 import AustrianLawLean.Alltagsfristen.BKUVG3
+import AustrianLawLean.Alltagsfristen.BKUVG4
 import AustrianLawLean.Alltagsfristen.BStatG
 import AustrianLawLean.Alltagsfristen.BStFG
 import AustrianLawLean.Alltagsfristen.BSVG1
@@ -645,6 +646,7 @@ import AustrianLawLean.Altersgrenzen.BaeckAG
 import AustrianLawLean.Altersgrenzen.BgldJagdG
 import AustrianLawLean.Altersgrenzen.BgldJFG
 import AustrianLawLean.Altersgrenzen.BKUVG2
+import AustrianLawLean.Altersgrenzen.BKUVG4
 import AustrianLawLean.Altersgrenzen.BSVG1
 import AustrianLawLean.Altersgrenzen.BSVG2
 import AustrianLawLean.Altersgrenzen.BSVG8
@@ -1691,6 +1693,11 @@ import AustrianLawLean.BKUVG.Pflichtversicherung
 import AustrianLawLean.BKUVG.Ruhen
 import AustrianLawLean.BKUVG.Sonderrecht
 import AustrianLawLean.BKUVG.Unfallbeitraege
+import AustrianLawLean.BKUVG.UvAllgemein
+import AustrianLawLean.BKUVG.UvBemessung
+import AustrianLawLean.BKUVG.UvHeilbehandlung
+import AustrianLawLean.BKUVG.UvHinterbliebene
+import AustrianLawLean.BKUVG.UvRenten
 import AustrianLawLean.BKUVG.Versehrtenrente
 import AustrianLawLean.BKUVG.Zeitraum
 import AustrianLawLean.BMSVG.Abfertigung
@@ -2959,6 +2966,7 @@ import AustrianLawLean.Fragen.DienstleistungLandesrecht
 import AustrianLawLean.Fragen.Dienstleistungsscheck
 import AustrianLawLean.Fragen.Dienstnehmerhaftung
 import AustrianLawLean.Fragen.Dienstrecht
+import AustrianLawLean.Fragen.Dienstunfall
 import AustrianLawLean.Fragen.Digitales
 import AustrianLawLean.Fragen.DPMG
 import AustrianLawLean.Fragen.DraussenUebersicht

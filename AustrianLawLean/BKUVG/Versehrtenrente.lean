@@ -1,9 +1,11 @@
+import AustrianLawLean.ASVG.Kindeseigenschaft
+import AustrianLawLean.ASVG.Rentenaenderung183
+
 /-!
 # Beamten-Kranken- und Unfallversicherung: Versehrtenrente, Zusatzrente, Kinderzuschuss und Abfindung (§§ 95, 101, 103, 104, 105 B-KUVG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Beamten-Kranken- und Unfallversicherungsgesetz (B-KUVG):
-§ 95 (`NOR12095575`), § 101 (`NOR12095587`), § 103 (`NOR12095589`), § 104 (`NOR40016206`), § 105 (`NOR40151015`). Eine kundgemachte künftige Fassung dieser Paragraphen gibt es nicht
-(Fassungen vom 2. Jänner 2027 und 1. Jänner 2030 abgefragt).
+Fassung: Gesetzesnummer `10008215`. RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Beamten-Kranken- und Unfallversicherungsgesetz (B-KUVG):
+§ 95 (`NOR12095575`), § 101 (`NOR12095587`), § 103 (`NOR12095589`), § 104 (`NOR40016206`), § 105 (`NOR40151015`). Personenkreis: nach diesem Gesetz Unfallversicherte; für § 1 Abs 1 Z 25 bis 37 gilt nach § 117 das ASVG.
 
 Zitate:
 * **§ 101 Abs 1:** „Anspruch auf Versehrtenrente besteht, wenn die Erwerbsfähigkeit des Versehrten durch die Folgen eines Dienstunfalles oder einer Berufskrankheit über drei Monate nach dem Eintritt des Versicherungsfalles hinaus um mindestens 20 v. H. vermindert ist;
@@ -45,21 +47,24 @@ Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`dec
 
 ## Nicht modelliert
 
-* Mehrere Versehrtenrenten (Abs 3: Hundertsätze zusammen 50), Zusammentreffen mit Renten nach einem anderen Bundesgesetz, vorläufige Rente und Gesamtvergütung (§ 107), Ruhen bei Anstaltspflege (§ 106), Versehrtengeld (§ 109), Neufeststellung (§ 94), Anfall (§ 102).
-* Berufskrankheiten im Einzelnen (§ 92); die Höhe des Abfindungskapitals (nach § 95 Abs 1 Satz 2 durch Verordnung), die Auswirkung der Abfindung auf Kinderzuschuss und Hinterbliebene (Abs 4), die Wiederaufnahme bei Verschlimmerung (Abs 3).
-* Kinderzuschuss über das 18. Lebensjahr hinaus (Abs 3: nur auf Antrag).
+* @nicht-modelliert 10008215/p95/abs1/satz2: Die Höhe des Abfindungskapitals bestimmt eine Verordnung; sie ist nicht gelesen.
+* @nicht-modelliert 10008215/p104/abs2: Die Bestimmungen über die Versehrtenrenten gelten für die Zusatzrente entsprechend (Anfall, Ruhen, Neufeststellung); die Funktionen dazu rechnen die Summe nicht getrennt.
+* Berufskrankheiten im Einzelnen (§ 92, `BKUVG.UvAllgemein`), Anfall, Ruhen, vorläufige Rente, Gesamtrente, Versehrtengeld (`BKUVG.UvRenten`) und Neufeststellung (`BKUVG.UvBemessung`).
+* Die Höhe der Zusatzrente bei mehreren Renten rechnet nur die Summe der Grade (`ASVG.Versehrtenrente.zusatzrente`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 95, 101, 103, 104, 105 B-KUVG (Versehrtenrente, Zusatzrente, Kinderzuschuss, Abfindung) | `vollrente_zwei_drittel`, `teilrente_hoechstens_vollrente`, `rente_plus_zusatz_hoechstens_bemessungsgrundlage`, `gesamt_hoechstens_bemessungsgrundlage`, `ohne_schwerversehrtheit_kein_zusatz`, `kinderzuschuss_gedeckelt`, `berufskrankheit_schwelle_50`, `abfindung_bis_25`, `abfindung_ueber_25`
+-- Modultabelle: §§ 95, 101, 103, 104, 105 B-KUVG (Versehrtenrente, Zusatzrente, Kinderzuschuss, Abfindung) | `vollrente_zwei_drittel`, `teilrente_hoechstens_vollrente`, `rente_plus_zusatz_hoechstens_bemessungsgrundlage`, `gesamt_hoechstens_bemessungsgrundlage`, `ohne_schwerversehrtheit_kein_zusatz`, `kinderzuschuss_gedeckelt`, `berufskrankheit_schwelle_50`, `abfindung_bis_25`, `abfindung_ueber_25`, `bkuvg_104_mehrere`, `bkuvg_105_kinder`, `bkuvg_105_alter`, `bkuvg_95_abfindung_folgen`
 
 namespace AustrianLawLean.BKUVG.Versehrtenrente
 
-/-- § 103 Abs 2 Z 1: die Vollrente, 66⅔ v. H. (zwei Drittel) der Bemessungsgrundlage `bgl` (Cent je Monat), abgerundet auf Cent (Lesart). -/
+/-- § 103 Abs 2 Z 1: die Vollrente, 66⅔ v. H. (zwei Drittel) der Bemessungsgrundlage `bgl` (Cent je Monat), abgerundet auf Cent (Lesart).
+    @key p103/abs2/satz1 @key p103/abs2/z1 -/
 def vollrente (bgl : Nat) : Nat := bgl * 2 / 3
 
-/-- § 103 Abs 2 Z 2: die Teilrente, der dem Grad `mde` (v. H., höchstens 100) der Minderung der Erwerbsfähigkeit entsprechende Hundertsatz der Vollrente, abgerundet (Lesart). -/
+/-- § 103 Abs 2 Z 2: die Teilrente, der dem Grad `mde` (v. H., höchstens 100) der Minderung der Erwerbsfähigkeit entsprechende Hundertsatz der Vollrente, abgerundet (Lesart).
+    @key p103/abs1 @key p103/abs2/z2 -/
 def teilrente (bgl mde : Nat) : Nat := vollrente bgl * (min mde 100) / 100
 
 /-- Befund: Die Vollrente beträgt zwei Drittel der Bemessungsgrundlage (nach unten gerundet): Dreimal die Vollrente übersteigt die doppelte Bemessungsgrundlage nie, ist ihr aber um höchstens 2 Cent unterlegen. -/
@@ -81,18 +86,22 @@ theorem teilrente_monoton (bgl m m' : Nat) (h : m ≤ m') : teilrente bgl m ≤ 
   have : vollrente bgl * min m 100 ≤ vollrente bgl * min m' 100 := Nat.mul_le_mul_left _ h1
   omega
 
-/-- § 103 Abs 3: Schwerversehrt ist, wer Anspruch auf eine Versehrtenrente von mindestens 50 v. H. hat (die Variante mehrerer Renten ist nicht modelliert). -/
+/-- § 103 Abs 3: Schwerversehrt ist, wer Anspruch auf eine Versehrtenrente von mindestens 50 v. H. hat (die Variante mehrerer Renten ist nicht modelliert).
+    @key p103/abs3 -/
 def schwerversehrt (mde : Nat) : Bool := decide (50 ≤ mde)
 
-/-- § 104 Abs 1: die Zusatzrente in Cent: bei Schwerversehrten mit unter 70 v. H. Minderung 20 % der Versehrtenrente `rente`, ab 70 v. H. 50 %; sonst keine. Abgerundet (Lesart). -/
+/-- § 104 Abs 1: die Zusatzrente in Cent: bei Schwerversehrten mit unter 70 v. H. Minderung 20 % der Versehrtenrente `rente`, ab 70 v. H. 50 %; sonst keine. Abgerundet (Lesart).
+    @key p104/abs1/satz1 @key p104/abs1/z1 @key p104/abs1/z2 @key p104/abs1/s1 -/
 def zusatzrente (mde rente : Nat) : Nat :=
   if mde < 50 then 0 else if mde < 70 then rente * 20 / 100 else rente * 50 / 100
 
-/-- § 105 Abs 1: der Kinderzuschuss je Kind in Cent: 10 v. H. der Summe aus Versehrtenrente und Zusatzrente, höchstens 76,31 € (7 631 Cent; Lesart: je Kind); nur bei Schwerversehrten. -/
+/-- § 105 Abs 1: der Kinderzuschuss je Kind in Cent: 10 v. H. der Summe aus Versehrtenrente und Zusatzrente, höchstens 76,31 € (7 631 Cent; Lesart: je Kind); nur bei Schwerversehrten.
+    @key p105/abs1/satz1 @key p105/abs1/satz3 -/
 def kinderzuschussJeKind (mde rente zusatz : Nat) : Nat :=
   if schwerversehrt mde then min ((rente + zusatz) * 10 / 100) 7631 else 0
 
-/-- § 105 Abs 1 letzter Satz: die Kinderzuschüsse für `kinder` Kinder in Cent, begrenzt so, dass Rente, Zusatzrente und Kinderzuschüsse zusammen die Bemessungsgrundlage nicht übersteigen. -/
+/-- § 105 Abs 1 letzter Satz: die Kinderzuschüsse für `kinder` Kinder in Cent, begrenzt so, dass Rente, Zusatzrente und Kinderzuschüsse zusammen die Bemessungsgrundlage nicht übersteigen.
+    @key p105/abs1/satz4 -/
 def kinderzuschussGesamt (bgl mde rente zusatz kinder : Nat) : Nat :=
   min (kinder * kinderzuschussJeKind mde rente zusatz) (bgl - (rente + zusatz))
 
@@ -169,7 +178,8 @@ inductive Ergebnis where
 /-- § 101 Abs 1 und 2: die Mindestminderung in v. H. (20, bei Berufskrankheit nach § 92 Abs 3: 50). -/
 def schwelle (berufskrankheitAbs3 : Bool) : Nat := if berufskrankheitAbs3 then 50 else 20
 
-/-- § 101 mit §§ 103 bis 105: Anspruch und Höhe. `ueberDreiMonate`: Die Minderung hält über drei Monate nach dem Eintritt des Versicherungsfalles hinaus an. -/
+/-- § 101 mit §§ 103 bis 105: Anspruch und Höhe. `ueberDreiMonate`: Die Minderung hält über drei Monate nach dem Eintritt des Versicherungsfalles hinaus an.
+    @key p101/abs1 @key p101/abs2 -/
 def entscheidung (bgl mde kinder : Nat) (ueberDreiMonate berufskrankheitAbs3 : Bool) : Ergebnis :=
   if ueberDreiMonate = false then .keineRente .nichtUeberDreiMonate
   else if mde < schwelle berufskrankheitAbs3 then .keineRente .minderungZuGering
@@ -195,7 +205,8 @@ inductive Abfindung where
   deriving DecidableEq, Repr
 
 /-- § 95 Abs 1 und 2: Welcher Weg der Abfindung ist offen? `mde` ist der Grad der Rente in v. H. der Vollrente; `zustimmung` die Zustimmung des Versehrten (Abs 1); `antrag` der Antrag des
-    Anspruchsberechtigten und `sicherung` die gewährleistete wirtschaftliche Sicherung (Abs 2). Dass die Anstalt abfinden „kann“ (Ermessen), liegt außerhalb der Funktion. -/
+    Anspruchsberechtigten und `sicherung` die gewährleistete wirtschaftliche Sicherung (Abs 2). Dass die Anstalt abfinden „kann“ (Ermessen), liegt außerhalb der Funktion.
+    @key p95/abs1/satz1 @key p95/abs2 -/
 def abfindung (mde : Nat) (zustimmung antrag sicherung : Bool) : Abfindung :=
   if mde ≤ 25 then (if zustimmung then .mitZustimmungAbs1 else .ausgeschlossen)
   else if antrag && sicherung then .aufAntragAbs2 else .ausgeschlossen
@@ -235,5 +246,110 @@ theorem beispiel_abfindung :
     abfindung 25 true false false = .mitZustimmungAbs1 ∧ abfindung 25 false true true = .ausgeschlossen ∧
     abfindung 30 false true true = .aufAntragAbs2 ∧ abfindung 30 true false true = .ausgeschlossen := by
   decide
+
+/-! ## Mehrere Versehrtenrenten (§ 103 Abs 3, § 104) -/
+
+/-- § 103 Abs 3: Schwerversehrt ist auch, wer Versehrtenrenten nach diesem oder einem anderen Bundesgesetz hat, deren Hundertsätze zusammen 50 erreichen. -/
+def schwerversehrtMehrere (grade : List Nat) : Bool := ASVG.Versehrtenrente.schwerversehrt grade
+
+/-- § 104 Abs 1 bei mehreren Renten: Zusatzrente (Cent) von der Summe der Renten `renten`, der Satz nach der Summe der Grade. -/
+def zusatzrenteMehrere (grade : List Nat) (renten : Nat) : Nat := ASVG.Versehrtenrente.zusatzrente grade renten
+
+/-- Befund: 25 und 25 v. H. ergeben Schwerversehrtheit und 20 % Zusatzrente, 40 und 30 v. H. 50 %, 20 und 25 nichts. -/
+theorem bkuvg_104_mehrere :
+    schwerversehrtMehrere [25, 25] = true ∧ schwerversehrtMehrere [20, 25] = false ∧ zusatzrenteMehrere [25, 25] 100000 = 20000 ∧
+    zusatzrenteMehrere [40, 30] 100000 = 50000 ∧ zusatzrenteMehrere [20, 25] 100000 = 0 ∧
+    zusatzrente 69 100000 = 20000 ∧ zusatzrente 70 100000 = 50000 ∧ kinderzuschussJeKind 50 50000 10000 = 6000 ∧
+    Leistung.summe ⟨10000, 2000, 500⟩ = 12500 ∧ schwelle false = 20 := by decide
+
+/-! ## Wer als Kind zählt (§ 105 Abs 1 Satz 2, Abs 2 und 3) -/
+
+/-- Die Kinder des § 105 Abs 2. -/
+inductive KindArt where
+  /-- Z 1: Kind oder Wahlkind. -/
+  | kindOderWahlkind
+  /-- Z 4: Stiefkind. -/
+  | stiefkind
+  /-- Z 5: Enkel. -/
+  | enkel
+  deriving DecidableEq, Repr
+
+/-- Tatsachen für Stiefkinder und Enkel. -/
+structure Hausgemeinschaft where
+  /-- Ständig in Hausgemeinschaft mit dem Versicherten (Schlussteil Satz 1). -/
+  staendig : Bool
+  /-- Nur vorübergehend, wegen Ausbildung oder zeitweilig wegen Heilbehandlung außerhalb (Satz 2). -/
+  voruebergehendAbwesend : Bool
+  /-- In Pflege eines Dritten auf Veranlassung und überwiegend auf Kosten des Versicherten oder auf Anordnung der Jugendfürsorge oder des Gerichts (Satz 3). -/
+  pflegeDurchDritte : Bool
+  /-- Enkel: gegenüber dem Versicherten im Sinne des § 232 ABGB unterhaltsberechtigt. -/
+  unterhaltsberechtigt : Bool
+  /-- Enkel: Wohnsitz des Enkels und des Versicherten im Inland. -/
+  beideInland : Bool
+
+/-- § 105 Abs 2: Besteht die Hausgemeinschaft im Sinne des Schlussteils? -/
+def hausgemeinschaft (h : Hausgemeinschaft) : Bool := h.staendig || h.voruebergehendAbwesend || h.pflegeDurchDritte
+
+/-- § 105 Abs 2: Gilt die Person als Kind?
+    @key p105/abs2/satz1 @key p105/abs2/z1 @key p105/abs2/z4 @key p105/abs2/z5 @key p105/abs2/s1/satz1 @key p105/abs2/s1/satz2 @key p105/abs2/s1/satz3 -/
+def giltAlsKind (art : KindArt) (h : Hausgemeinschaft) : Bool :=
+  match art with
+  | .kindOderWahlkind => true
+  | .stiefkind => hausgemeinschaft h
+  | .enkel => hausgemeinschaft h && h.unterhaltsberechtigt && h.beideInland
+
+/-- § 105 Abs 1 Satz 2: Für ein Kind, das sowohl als eigenes Kind als auch als Stiefkind oder Enkel gilt, gibt es nur einen Zuschuss.
+    @key p105/abs1/satz2 -/
+def zuschuesseFuerKind (alsEigenesKind alsStiefOderEnkel : Bool) : Nat := if alsEigenesKind || alsStiefOderEnkel then 1 else 0
+
+/-- § 105 Abs 3: Kinderzuschuss ab 18 nur auf besonderen Antrag, solange Ausbildung (bis 27, Studierende nur mit Familienbeihilfe oder zielstrebigem Studium), Freiwilligendienst (bis 27) oder Erwerbsunfähigkeit.
+    @key p105/abs3/satz1 @key p105/abs3/z1/satz1 @key p105/abs3/z1/lita @key p105/abs3/z1/litb @key p105/abs3/z2 @key p105/abs3/z3 -/
+def kinderzuschussAlter (k : ASVG.Kindeseigenschaft.Kind) (antrag : Bool) (freiwilligendienst : Grundlagen.Wertung.Wertung) : Grundlagen.Wertung.Wertung :=
+  ASVG.Kindeseigenschaft.waisenpension k false antrag freiwilligendienst
+
+/-- Befund: Stiefkinder brauchen die Hausgemeinschaft, Enkel zusätzlich Unterhaltsberechtigung und Inlandswohnsitz; doppelt zählt keines. -/
+theorem bkuvg_105_kinder :
+    giltAlsKind .kindOderWahlkind ⟨false, false, false, false, false⟩ = true ∧ giltAlsKind .stiefkind ⟨false, false, false, false, false⟩ = false ∧
+    giltAlsKind .stiefkind ⟨true, false, false, false, false⟩ = true ∧ giltAlsKind .stiefkind ⟨false, true, false, false, false⟩ = true ∧
+    giltAlsKind .stiefkind ⟨false, false, true, false, false⟩ = true ∧ giltAlsKind .enkel ⟨true, false, false, true, true⟩ = true ∧
+    giltAlsKind .enkel ⟨true, false, false, false, true⟩ = false ∧ giltAlsKind .enkel ⟨true, false, false, true, false⟩ = false ∧
+    giltAlsKind .enkel ⟨false, false, false, true, true⟩ = false ∧ zuschuesseFuerKind true true = 1 ∧ zuschuesseFuerKind false true = 1 ∧
+    zuschuesseFuerKind false false = 0 := by decide
+
+/-- Befund: Ab 18 braucht es Antrag und Grund, mit 27 trägt nur noch die Erwerbsunfähigkeit. -/
+theorem bkuvg_105_alter :
+    kinderzuschussAlter (ASVG.Kindeseigenschaft.lernend 26) true .nein = .ja ∧
+    kinderzuschussAlter (ASVG.Kindeseigenschaft.lernend 26) false .nein = .nein ∧
+    kinderzuschussAlter (ASVG.Kindeseigenschaft.lernend 27) true .nein = .nein ∧
+    kinderzuschussAlter (ASVG.Kindeseigenschaft.ohneGrund 17) false .nein = .ja ∧
+    kinderzuschussAlter (ASVG.Kindeseigenschaft.ohneGrund 18) true .nein = .nein ∧
+    kinderzuschussAlter (ASVG.Kindeseigenschaft.ohneGrund 26) true .ja = .ja ∧
+    kinderzuschussAlter (ASVG.Kindeseigenschaft.ohneGrund 27) true .ja = .nein := by decide
+
+/-! ## Nach der Abfindung (§ 95 Abs 3 und 4) -/
+
+/-- § 95 Abs 3: Rente (Cent je Monat) nach der Abfindung bei wesentlicher Verschlimmerung: die neue Teilrente, gekürzt um den Betrag der abgefundenen Minderung; ohne Verschlimmerung keine
+    Rente (`some 0`), `none`, wenn offen.
+    @key p95/abs3/satz1 @key p95/abs3/satz2 -/
+def renteNachAbfindung (bgl neu abgefunden : Nat) (wesentlicheVerschlimmerung : Grundlagen.Wertung.Wertung) : Option Nat :=
+  match wesentlicheVerschlimmerung with
+  | .ja => some (teilrente bgl neu - teilrente bgl abgefunden)
+  | .nein => some 0
+  | .offen => none
+
+/-- § 95 Abs 4: Welche Ansprüche berührt die Abfindung nicht? Heilbehandlung, Hilfsmittel, Kinderzuschuss und Hinterbliebene (`some false`); für die Versehrtenrente selbst
+    gilt Abs 3 (`none`), Berufsfürsorge nennt Abs 4 nicht.
+    @key p95/abs4 -/
+def beruehrtDurchAbfindung : ASVG.Rentenaenderung183.Anspruch → Option Bool
+  | .berufsfuersorge => none
+  | a => ASVG.Rentenaenderung183.beruehrt a
+
+/-- Befund: Die neue Rente wird um den abgefundenen Anteil gekürzt; Heilbehandlung und Hinterbliebene bleiben unberührt. -/
+theorem bkuvg_95_abfindung_folgen :
+    renteNachAbfindung 300000 50 25 .ja = some 50000 ∧ renteNachAbfindung 300000 50 25 .nein = some 0 ∧
+    renteNachAbfindung 300000 50 25 .offen = none ∧ beruehrtDurchAbfindung .heilbehandlung = some false ∧
+    beruehrtDurchAbfindung .hilfsmittel = some false ∧ beruehrtDurchAbfindung .kinderzuschuss = some false ∧
+    beruehrtDurchAbfindung .hinterbliebene = some false ∧ beruehrtDurchAbfindung .versehrtenrente = none ∧
+    beruehrtDurchAbfindung .berufsfuersorge = none := by decide
 
 end AustrianLawLean.BKUVG.Versehrtenrente
