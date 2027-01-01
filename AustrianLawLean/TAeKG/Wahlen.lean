@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Fristende
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Tierärztekammergesetz (TÄKG, Gesetzesnummer 20007942), geltende Fassung am 31. Dezember 2026: § 15
+Fassung: RIS, Tierärztekammergesetz (TÄKG, Gesetzesnummer `20007942`), geltende Fassung am 31. Dezember 2026: § 15
 (`NOR40233143`, seit 1. Juni 2021), § 16 (`NOR40141833`), § 20 (`NOR40141837`), § 21 (`NOR40141838`), § 23 (`NOR40141840`),
 § 25 (`NOR40233146`, seit 27. August 2021), § 26 (`NOR40141843`). Gelesen: diese Bestimmungen in der Gesamtfassung; die
 Tierärztekammer-Wahlordnung (20008103) ist nicht gelesen.
