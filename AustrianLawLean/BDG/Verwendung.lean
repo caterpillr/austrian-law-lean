@@ -1,9 +1,9 @@
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Bundesbeamte: Versetzung, Verwendungsänderung und Überstellung (§§ 38, 40, 41 BDG 1979)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Beamten-Dienstrechtsgesetz 1979 (BDG 1979)
+Fassung: Gesetzesnummer `10008470`. RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Beamten-Dienstrechtsgesetz 1979 (BDG 1979)
 § 38 (`NOR40145312`), § 40 (`NOR12107856`), § 41 (`NOR40139286`). Alle drei lauten in der Fassung vom 2. Jänner 2027 gleich;
 eine kundgemachte künftige Fassung gibt es nicht.
 
@@ -96,17 +96,25 @@ Abgefragt: `ris.py judikatur "BDG 1979 §38" --gericht Vwgh --text` (676 Treffer
   die Aufzählung („insbesondere“) nicht abschließend ist; ob ein sonstiges Interesse „wichtig“ ist, bleibt Wertung des Aufrufers.
 * „Keine neue Verwendung zugewiesen“ (Abs 2 Z 3) wird als ‚nicht spätestens zwei Monate nach der Abberufung zugewiesen‘ gelesen
   (Verbindung mit Abs 1); die Frist wird mit `Datum.plusMonate` gerechnet (Klemmregel am Monatsende). **Issue-Kandidat.**
-* Die Frist zur Einwendung (zwei Wochen nach Zustellung) wird als 14 Tage ab dem Zustelltag gerechnet; ein Einwand am letzten Tag
-  der Frist ist rechtzeitig. Die Anlehnung an die Fristberechnung im AVG ist nicht ausdrücklich geregelt. **Issue-Kandidat.**
+* Die Frist zur Einwendung (zwei Wochen nach Zustellung) wird als 14 Tage nach dem Zustelltag gerechnet. Nach § 1 Abs 1 DVG ist auf Verfahren in
+  Dienstrechtsangelegenheiten das AVG anzuwenden; das Ende wird deshalb nach § 33 Abs 2 AVG verschoben (Samstag, Sonntag, Feiertag,
+  Karfreitag, 24. Dezember). Der Postlauf (§ 33 Abs 3 AVG) ist nicht modelliert: Das Einwendungsdatum ist der Tag der Aufgabe oder
+  Einbringung.
 * ‚Abs 3 Z 5 ohne Rechtskraft‘ wird als eigener Fall `disziplinarOhneRechtskraft` geführt; ob dafür ein Disziplinarverfahren anhängig sein muss,
   sagt der Text nicht.
 
 ## Nicht modelliert
 
-* § 39 (Dienstzuteilung), § 38 Abs 7 Satz 1 und 3 (Bescheidform, Besetzungssperre), Abs 8 (Übersiedlungsfrist), Abs 9 (Überstellung auf
-  Antrag und das wichtige dienstliche Interesse bei der Überstellung von Amts wegen) und § 8 Abs 2 (Zustimmung) im Einzelnen, § 41 Abs 2 bis 4 sowie die Mitwirkung der Personalvertretung.
-* Die Wirkung des § 41 Abs 1 auf § 38 Abs 6 und 7 (Rechtsfolgen und Form der Versetzung) und auf § 40 Abs 2: Das Modell lässt bei
-  Dienstbereichen nur die Prüfung des Interesses und des Ortsverbots (§ 38 Abs 2 bis 4) entfallen.
+* § 39 (Dienstzuteilung, Modul `Zuteilung`), § 8 Abs 2 (Zustimmung) und die Mitwirkung der Personalvertretung.
+* Die Feststellung nach § 38 Abs 7 Satz 1, ob die Gründe zu vertreten sind (§§ 141a, 145b, 152c BDG).
+
+@nicht-modelliert p38/abs7/satz1: Form: Versetzung mit Bescheid, der feststellt, ob die Gründe zu vertreten sind; die Feststellung nach §§ 141a, 145b, 152c ist nicht modelliert
+@nicht-modelliert p38/abs7/satz2: die Beschwerde hat keine aufschiebende Wirkung; Folge ohne Voraussetzung
+@nicht-modelliert p38/abs7/satz3: keine dauernde Nachbesetzung vor Rechtskraft; keine Rechnung
+@nicht-modelliert p38/abs8: angemessene Übersiedlungsfrist bei anderem Dienstort; der Wortlaut nennt keine Dauer
+@nicht-modelliert p40/abs1/satz2: § 112 (Suspendierung) bleibt unberührt
+@nicht-modelliert p38/abs4/satz1: Berücksichtigungsgebot für die Verhältnisse bei anderem Dienstort; Abwägung ohne bestimmte Folge, das Verbot steht in Satz 2
+@nicht-modelliert p38/abs10/satz1: Einleitung der Zusammenfassung der Verwendungsgruppen
 * Gehaltsrechtliche Folgen von Versetzung und Verwendungsänderung (Verwendungszulage, Abzug nach § 40 GehG, AP 133).
 * Die Auswahl des „schonendsten Mittels“ (siehe oben) und der Rechtsschutz (Beschwerde, Feststellungsantrag).
 
@@ -177,7 +185,9 @@ def z4OderZ5 (as : List Versetzungsanlass) : Bool :=
   as.contains .arbeitserfolgNichtAufgewiesen || as.contains .disziplinarstrafeRechtskraeftig
 
 /-- § 38 Abs 2, 4, 5 BDG und § 41 Abs 1 BDG: Prüfung in der Reihenfolge Abs 5 (Nichtigkeit), § 41 (Entfall der Abs 2 bis 4),
-    Abs 2 (Interesse), Abs 4 (Ortsverbot). -/
+    Abs 2 (Interesse), Abs 4 (Ortsverbot).
+    @key p38/abs2/satz1 @key p38/abs2/satz2 @key p38/abs3/satz1 @key p38/abs3/z1 @key p38/abs3/z2 @key p38/abs3/z3 @key p38/abs3/z4
+    @key p38/abs3/z5 @key p38/abs4/satz2 @key p38/abs4/z1 @key p38/abs4/z2 @key p38/abs5 -/
 def pruefeVersetzung (v : Versetzung) : Versetzungspruefung :=
   if v.anderesRessort && !v.zustimmungAnderesRessort then .nichtigOhneZustimmungRessort
   else if v.dienstbereichNachParagraph41 then .zulaessig
@@ -226,6 +236,39 @@ example :
       .nichtigOhneZustimmungRessort := by
   decide
 
+/-- § 38 Abs 1: Eine Versetzung ist die Zuweisung zur dauernden Dienstleistung bei einer anderen Dienststelle. @key p38/abs1 -/
+def istVersetzung (andereDienststelle dauernd : Bool) : Bool := andereDienststelle && dauernd
+
+/-- § 38 Abs 9 und § 41 Abs 2: Überstellung in eine andere Besoldungs- oder Verwendungsgruppe auf Antrag oder von Amts wegen aus wichtigem
+    dienstlichem Interesse (Satz 2: Abs 2 letzter Satz und Abs 3 bis 8 sinngemäß). Ohne Antrag und Interesse nicht nach Abs 9.
+    @key p38/abs9/satz1 @key p38/abs9/satz2 -/
+def ueberstellungGrundlage (antrag wichtigesInteresse : Bool) : Bool := antrag || wichtigesInteresse
+
+/-- § 41 Abs 2: Aus einem Dienstbereich nach Abs 1 in ein anderes Ressort ist mit Bescheid zu versetzen. @key p41/abs2 -/
+def bescheidBeiRessortwechselAusDienstbereich (dienstbereich anderesRessort : Bool) : Bool := dienstbereich && anderesRessort
+
+/-- § 41 Abs 3 und 4: Welche Bereiche unter Abs 1 fallen, abgesehen von der Natur des Dienstes: Bundesheer-Einheiten mit hohem
+    Bereitschaftsgrad für Auslandseinsätze, und Beamte der Verwendungsgruppe E 2b in den ersten zwei Jahren ab der Ernennung im Bereich einer
+    Landespolizeidirektion.
+    @key p41/abs1 @key p41/abs3 @key p41/abs4/satz1 @key p41/abs4/z1 @key p41/abs4/z2 @key p41/abs4/s1 -/
+def dienstbereichParagraph41 (naturDesDienstes bereitschaftseinheitHeer verwendungsgruppeE2bInLpd : Bool)
+    (ernennungE2b : Datum) (versetzung : Datum) : Bool :=
+  naturDesDienstes || bereitschaftseinheitHeer || (verwendungsgruppeE2bInLpd && versetzung.lt (ernennungE2b.plusJahre 2))
+
+example : istVersetzung true true = true ∧ istVersetzung true false = false ∧ istVersetzung false true = false ∧
+    ueberstellungGrundlage true false = true ∧
+    ueberstellungGrundlage false true = true ∧ ueberstellungGrundlage false false = false ∧
+    bescheidBeiRessortwechselAusDienstbereich true true = true ∧ bescheidBeiRessortwechselAusDienstbereich true false = false ∧
+    bescheidBeiRessortwechselAusDienstbereich false true = false := by
+  decide
+
+example : dienstbereichParagraph41 true false false ⟨2027, 1, 1⟩ ⟨2030, 1, 1⟩ = true ∧
+    dienstbereichParagraph41 false true false ⟨2027, 1, 1⟩ ⟨2030, 1, 1⟩ = true ∧
+    dienstbereichParagraph41 false false true ⟨2027, 1, 15⟩ ⟨2029, 1, 14⟩ = true ∧
+    dienstbereichParagraph41 false false true ⟨2027, 1, 15⟩ ⟨2029, 1, 15⟩ = false ∧
+    dienstbereichParagraph41 false false false ⟨2027, 1, 15⟩ ⟨2027, 2, 1⟩ = false := by
+  decide +kernel
+
 /-- Ergebnis der Einwendung nach § 38 Abs 6 BDG. -/
 inductive Einwendungsfolge where
   /-- Rechtzeitig eingewendet: Es gilt keine Zustimmung. -/
@@ -234,10 +277,12 @@ inductive Einwendungsfolge where
   | zustimmungFingiert
   deriving DecidableEq, Repr
 
-/-- Letzter Tag der Einwendungsfrist: zwei Wochen nach Zustellung (14 Tage ab dem Zustelltag; Lesart, siehe oben). -/
-def einwendungsfristEnde (zustellung : Datum) : Datum := zustellung.plusTage 14
+/-- Letzter Tag der Einwendungsfrist: zwei Wochen nach Zustellung, nach § 33 Abs 2 AVG auf den nächsten Werktag verschoben (siehe oben). -/
+def einwendungsfristEnde (zustellung : Datum) : Datum := Fristende.fristendeAvg33 (zustellung.plusTage 14)
 
-/-- § 38 Abs 6 BDG: Einwendung am Tag `einwendung` (falls vorhanden) gegen die in Aussicht genommene Versetzung. -/
+/-- § 38 Abs 6 BDG: Einwendung am Tag `einwendung` (falls vorhanden) gegen die in Aussicht genommene Versetzung. Nicht bei Dienstbereichen
+    nach § 41 Abs 1, für die Abs 6 nicht gilt.
+    @key p38/abs6/satz1 @key p38/abs6/satz2 -/
 def einwendungsfolge (zustellung : Datum) (einwendung : Option Datum) : Einwendungsfolge :=
   match einwendung with
   | none => .zustimmungFingiert
@@ -248,7 +293,13 @@ example :
     einwendungsfolge ⟨2026, 12, 1⟩ (some ⟨2026, 12, 15⟩) = .rechtzeitigEingewendet ∧
     einwendungsfolge ⟨2026, 12, 1⟩ (some ⟨2026, 12, 16⟩) = .zustimmungFingiert ∧
     einwendungsfolge ⟨2026, 12, 1⟩ none = .zustimmungFingiert := by
-  decide
+  decide +kernel
+
+/-- Das Ende fällt auf Samstag, 12. Dezember 2026, und verschiebt sich auf Montag, 14. Dezember. -/
+example : einwendungsfristEnde ⟨2026, 11, 28⟩ = ⟨2026, 12, 14⟩ ∧
+    einwendungsfolge ⟨2026, 11, 28⟩ (some ⟨2026, 12, 14⟩) = .rechtzeitigEingewendet ∧
+    einwendungsfolge ⟨2026, 11, 28⟩ (some ⟨2026, 12, 15⟩) = .zustimmungFingiert := by
+  decide +kernel
 
 /-! ## Überstellung (§ 38 Abs 10 BDG) -/
 
@@ -268,7 +319,8 @@ inductive Verwendungsgruppe where
   | hilfsdienst
   deriving DecidableEq, Repr
 
-/-- Die Ziffer der Gruppe nach § 38 Abs 10 (1 bis 6). -/
+/-- Die Ziffer der Gruppe nach § 38 Abs 10 (1 bis 6).
+    @key p38/abs10/z1 @key p38/abs10/z2 @key p38/abs10/z3 @key p38/abs10/z4 @key p38/abs10/z5 @key p38/abs10/z6 -/
 def Verwendungsgruppe.ziffer : Verwendungsgruppe → Nat
   | .hoeherer => 1
   | .gehobener => 2
@@ -287,7 +339,8 @@ inductive Ueberstellung where
   deriving DecidableEq, Repr
 
 /-- § 38 Abs 10 BDG: Gruppenschranke der Überstellung von Amts wegen von der Gruppe `aktuell` in die Gruppe `neu`
-    (Abs 9 verlangt zusätzlich ein wichtiges dienstliches Interesse, das hier nicht geprüft wird). -/
+    (Abs 9 verlangt zusätzlich ein wichtiges dienstliches Interesse, das hier nicht geprüft wird).
+    @key p38/abs10/s1 -/
 def ueberstellung (aktuell neu : Verwendungsgruppe) : Ueberstellung :=
   if neu.ziffer ≤ aktuell.ziffer then .gruppenschrankeEingehalten else .nurMitZustimmungOderAntrag
 
@@ -315,7 +368,8 @@ example :
 structure Abberufung where
   /-- Tag der Abberufung. -/
   abberufung : Datum
-  /-- Tag, an dem eine neue Verwendung zugewiesen wurde (`none`: bisher nicht zugewiesen). -/
+  /-- Tag, an dem eine neue Verwendung zugewiesen wurde (`none`: auch bis zum Ablauf der zwei Monate des Abs 1 keine; vorher steht das
+      Ergebnis nicht fest). -/
   zuweisung : Option Datum
   /-- Gleiche Verwendungsgruppe (Abs 3). -/
   gleicheVerwendungsgruppe : Bool
@@ -331,6 +385,8 @@ structure Abberufung where
   endeVorlaeufigeHoehere : Bool
   /-- Ende des Zeitraums einer befristeten Ernennung ohne Weiterbestellung (Abs 4 Z 3). -/
   endeBefristeteErnennung : Bool
+  /-- Dienstbereich nach § 41 Abs 1, für den § 40 Abs 2 nicht anzuwenden ist. -/
+  dienstbereichNachParagraph41 : Bool
 
 /-- Ergebnis der Prüfung einer Abberufung. -/
 inductive Abberufungsfolge where
@@ -340,25 +396,28 @@ inductive Abberufungsfolge where
   | einerVersetzungGleichgehalten
   deriving DecidableEq, Repr
 
-/-- Abs 3: Gleichwertig bei gleicher Verwendungsgruppe und gleicher Funktions- oder Dienstzulagengruppe. -/
+/-- Abs 3: Gleichwertig bei gleicher Verwendungsgruppe und gleicher Funktions- oder Dienstzulagengruppe.
+    @key p40/abs3 -/
 def gleichwertig (a : Abberufung) : Bool := a.gleicheVerwendungsgruppe && a.gleicheZulagengruppe
 
-/-- Die neue Verwendung wurde spätestens zwei Monate nach der Abberufung zugewiesen (Abs 1 und Abs 2 Z 3, Lesart). -/
+/-- Die neue Verwendung wurde spätestens zwei Monate nach der Abberufung zugewiesen (Abs 1 und Abs 2 Z 3, Lesart).
+    @key p40/abs1/satz1 -/
 def rechtzeitigZugewiesen (a : Abberufung) : Bool :=
   match a.zuweisung with
   | none => false
   | some d => d.le (a.abberufung.plusMonate 2)
 
-/-- Abs 4: Ausnahmen von Abs 2. -/
+/-- Abs 4: Ausnahmen von Abs 2. @key p40/abs4/satz1 @key p40/abs4/z1 @key p40/abs4/z2 @key p40/abs4/z3 -/
 def ausnahmeAbs4 (a : Abberufung) : Bool :=
   (match a.voruebergehendMonate with
     | some m => decide (m ≤ 3) && a.anschliessendGleichwertig
     | none => false)
   || a.endeVorlaeufigeHoehere || a.endeBefristeteErnennung
 
-/-- § 40 Abs 2 bis 4 BDG: Ist die Abberufung einer Versetzung gleichzuhalten? -/
+/-- § 40 Abs 2 bis 4 BDG und § 41 Abs 1: Ist die Abberufung einer Versetzung gleichzuhalten?
+    @key p40/abs2/satz1 @key p40/abs2/z1 @key p40/abs2/z2 @key p40/abs2/z3 -/
 def pruefeAbberufung (a : Abberufung) : Abberufungsfolge :=
-  if ausnahmeAbs4 a then .keineVersetzung
+  if a.dienstbereichNachParagraph41 || ausnahmeAbs4 a then .keineVersetzung
   else if !gleichwertig a || a.verschlechterungBefoerderung || !rechtzeitigZugewiesen a then .einerVersetzungGleichgehalten
   else .keineVersetzung
 
@@ -370,37 +429,46 @@ theorem abberufung_gleichwertig_keine_versetzung (a : Abberufung) (h1 : a.gleich
   simp [pruefeAbberufung, gleichwertig, h1, h2, h3, h4]
 
 /-- Befund: Ohne (rechtzeitige) Zuweisung einer neuen Verwendung ist die Abberufung einer Versetzung gleichzuhalten,
-    sofern keine Ausnahme des Abs 4 vorliegt (Abs 2 Z 3). -/
+    sofern keine Ausnahme des Abs 4 vorliegt und kein Dienstbereich nach § 41 Abs 1 betroffen ist (Abs 2 Z 3). -/
 theorem abberufung_ohne_zuweisung_ist_versetzung (a : Abberufung) (h : rechtzeitigZugewiesen a = false)
-    (he : ausnahmeAbs4 a = false) : pruefeAbberufung a = .einerVersetzungGleichgehalten := by
-  simp [pruefeAbberufung, h, he]
+    (he : ausnahmeAbs4 a = false) (hd : a.dienstbereichNachParagraph41 = false) :
+    pruefeAbberufung a = .einerVersetzungGleichgehalten := by
+  simp [pruefeAbberufung, h, he, hd]
 
 /-- Befund: Ohne jede Zuweisung gilt keine Zuweisung als rechtzeitig. -/
 theorem keine_zuweisung_nicht_rechtzeitig (a : Abberufung) (h : a.zuweisung = none) : rechtzeitigZugewiesen a = false := by
   simp [rechtzeitigZugewiesen, h]
 
 /-- Beispiele (alle Ausgänge). Felder: Abberufung, Zuweisung, gleiche Gruppe, gleiche Zulagengruppe, Verschlechterung,
-    vorübergehend (Monate), anschließend gleichwertig, Ende vorläufig, Ende befristet. -/
+    vorübergehend (Monate), anschließend gleichwertig, Ende vorläufig, Ende befristet, Dienstbereich § 41. -/
 example :
     -- gleichwertig, gleichzeitig zugewiesen
-    pruefeAbberufung ⟨⟨2026, 12, 1⟩, some ⟨2026, 12, 1⟩, true, true, false, none, false, false, false⟩ = .keineVersetzung ∧
+    pruefeAbberufung ⟨⟨2026, 12, 1⟩, some ⟨2026, 12, 1⟩, true, true, false, none, false, false, false, false⟩ = .keineVersetzung ∧
     -- niedrigere Zulagengruppe
-    pruefeAbberufung ⟨⟨2026, 12, 1⟩, some ⟨2026, 12, 1⟩, true, false, false, none, false, false, false⟩ =
+    pruefeAbberufung ⟨⟨2026, 12, 1⟩, some ⟨2026, 12, 1⟩, true, false, false, none, false, false, false, false⟩ =
       .einerVersetzungGleichgehalten ∧
     -- erst nach zweieinhalb Monaten zugewiesen
-    pruefeAbberufung ⟨⟨2026, 12, 1⟩, some ⟨2027, 2, 16⟩, true, true, false, none, false, false, false⟩ =
+    pruefeAbberufung ⟨⟨2026, 12, 1⟩, some ⟨2027, 2, 16⟩, true, true, false, none, false, false, false, false⟩ =
       .einerVersetzungGleichgehalten ∧
     -- nach genau zwei Monaten zugewiesen
-    pruefeAbberufung ⟨⟨2026, 12, 1⟩, some ⟨2027, 2, 1⟩, true, true, false, none, false, false, false⟩ = .keineVersetzung ∧
+    pruefeAbberufung ⟨⟨2026, 12, 1⟩, some ⟨2027, 2, 1⟩, true, true, false, none, false, false, false, false⟩ = .keineVersetzung ∧
     -- nie zugewiesen
-    pruefeAbberufung ⟨⟨2026, 12, 1⟩, none, true, true, false, none, false, false, false⟩ = .einerVersetzungGleichgehalten ∧
+    pruefeAbberufung ⟨⟨2026, 12, 1⟩, none, true, true, false, none, false, false, false, false⟩ = .einerVersetzungGleichgehalten ∧
     -- vorübergehend drei Monate, danach gleichwertig (Ausnahme)
-    pruefeAbberufung ⟨⟨2026, 12, 1⟩, some ⟨2026, 12, 1⟩, false, false, false, some 3, true, false, false⟩ = .keineVersetzung ∧
+    pruefeAbberufung ⟨⟨2026, 12, 1⟩, some ⟨2026, 12, 1⟩, false, false, false, some 3, true, false, false, false⟩ = .keineVersetzung ∧
     -- vorübergehend vier Monate (keine Ausnahme)
-    pruefeAbberufung ⟨⟨2026, 12, 1⟩, some ⟨2026, 12, 1⟩, false, false, false, some 4, true, false, false⟩ =
+    pruefeAbberufung ⟨⟨2026, 12, 1⟩, some ⟨2026, 12, 1⟩, false, false, false, some 4, true, false, false, false⟩ =
       .einerVersetzungGleichgehalten ∧
+    -- Dienstbereich nach § 41 Abs 1
+    pruefeAbberufung ⟨⟨2026, 12, 1⟩, none, false, false, true, none, false, false, false, true⟩ = .keineVersetzung ∧
     -- Ende der befristeten Ernennung
-    pruefeAbberufung ⟨⟨2026, 12, 1⟩, none, false, false, false, none, false, false, true⟩ = .keineVersetzung := by
+    pruefeAbberufung ⟨⟨2026, 12, 1⟩, none, false, false, false, none, false, false, true, false⟩ = .keineVersetzung := by
+  decide
+
+/-- Alle Ziffern der Verwendungsgruppen und die zweite Ausnahme vom Ortsverbot. -/
+example : Verwendungsgruppe.hoeherer.ziffer = 1 ∧ Verwendungsgruppe.gehobener.ziffer = 2 ∧ Verwendungsgruppe.fachdienst.ziffer = 3 ∧
+    Verwendungsgruppe.qualifiziertMittlerer.ziffer = 4 ∧ Verwendungsgruppe.mittlerer.ziffer = 5 ∧ Verwendungsgruppe.hilfsdienst.ziffer = 6 ∧
+    z4OderZ5 [.disziplinarstrafeRechtskraeftig] = true := by
   decide
 
 end AustrianLawLean.BDG.Verwendung

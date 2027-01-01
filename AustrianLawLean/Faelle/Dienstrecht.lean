@@ -83,7 +83,7 @@ theorem urlaub_eintritt_juli : BDG.Urlaub.eintrittsjahrAusmass 200 ⟨2026, 7, 1
 def nachhilfe : BDG.Dienstpflichten.Nebenbeschaeftigung :=
   { blossesInnehaben := false, behindertDienst := false, vermutungBefangenheit := false, gefaehrdetInteressen := false,
     erwerbsmaessig := true, organEinerGewinngerichtetenPerson := false, herabgesetztOderKarenz := false,
-    widerstreitetGrundDerMassnahme := false }
+    widerstreitetGrundDerMassnahme := false, nebentaetigkeit := false }
 
 /-- Teil 2: In Vollzeit ist die Nachhilfe zu melden. -/
 theorem nachhilfe_meldepflichtig : BDG.Dienstpflichten.pruefeNebenbeschaeftigung nachhilfe = .meldepflichtig := by
@@ -139,7 +139,7 @@ theorem mdl_nicht_anerkannt :
 
 /-- Nicht ausgeglichene angeordnete Werktagsmehrdienstleistung wird mit Quartalsende zur Überstunde. -/
 theorem mdl_wird_ueberstunde :
-    BDG.Dienstzeit.folge .werktag false false = .werktagsueberstunde := by
+    BDG.Dienstzeit.folge .werktag false false false = .werktagsueberstunde := by
   decide
 
 /-- Teil 6: Bei 3 200 Euro (in Cent): 3 200 Euro ist noch Geldbuße, 3 200,01 Euro Geldstrafe, 16 000 Euro noch Geldstrafe, 16 000,01 Euro nichts mehr. -/
