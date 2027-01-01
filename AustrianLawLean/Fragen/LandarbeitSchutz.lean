@@ -71,7 +71,7 @@ theorem frage_ueberstunden_ablehnen :
     ArbeitszeitModelle.lag_ueberstundenAblehnbar true 12 40 = true ∧ ArbeitszeitModelle.lag_ueberstundenAblehnbar true 11 40 = false := by decide
 
 /-- **Frage:** Mein Kollege macht sich auf unserem Hof in Österreich immer wieder über mein Alter lustig. Nennt das Gesetz eine Frist, bis wann ich Schadenersatz einklagen muss?
-    **Antwort:** Nein. § 143 Abs 1 LAG nennt Fristen für sexuelle und geschlechtsbezogene Belästigung, aber nicht für Belästigung wegen des Alters. Nach dem Gleichbehandlungsgesetz, das für andere Betriebe gilt, wäre es ein Jahr. Welche Frist hier gilt, ist im Modell nicht entschieden; wer sicher gehen will, klagt früh. -/
+    **Antwort:** Nein. § 143 Abs 1 LAG nennt Fristen für sexuelle und geschlechtsbezogene Belästigung, aber nicht für Belästigung wegen des Alters. Nach dem Gleichbehandlungsgesetz, das für andere Betriebe gilt, wäre es ein Jahr. Welche Frist hier gilt, ist offen; wer sicher gehen will, klagt früh. -/
 theorem frage_frist_altersbelaestigung :
     GleichbehandlungFolgen.lag_frist (.belaestigung .andererGrund) = none ∧
       AustrianLawLean.GlBG.Fristen.Fristart.frist (.belaestigung .andererGrund) = some (.monate 12) := by decide

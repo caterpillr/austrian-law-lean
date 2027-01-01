@@ -150,7 +150,7 @@ Die Schlussbestimmungen des eigenen Gesetzes nach Befristungen, Außerkrafttrete
   (Ja, Nein oder ‚Das ist offen‘), höchstens fünf kurze Sätze, Alltagssprache mit den Begriffen des Gesetzes, Land
   genannt, nichts über das Modell, keine Geschäftszahlen, auch den Auslandsfall bedenken. Durch den Satz gedeckt (‚immer‘ braucht einen Allsatz, sonst ‚zum Beispiel‘). Neue Datei: Eintrag in `FRAGEN_GRUPPE` in
   `site/build.py`.
-* **Befunde** (`site/beitraege/befunde/<Gesetz>.md`, erste Zeile die Überschrift aus `site/befunde.md`): zwei bis drei kurze Aussagesätze ohne Lean-Namen, nicht mit „Ja:“ oder „Nein:“
+* **Befunde** (`site/beitraege/befunde/<Gesetz>.md`, erste Zeile die Überschrift aus `site/befunde.md`): je Paket höchstens drei kurze Aussagesätze ohne Lean-Namen, nicht mit „Ja:“ oder „Nein:“
   beginnend, nur Bewiesenes, mit Bedingungen und Lesart schon beim ersten Lesen.
   Ein Befund sagt etwas über das Recht, nie über das Projekt, seine Listen oder eine Frage aus einem Auftrag.
 * **Übersichtsseiten mitziehen** (A 3b/3c): Frist, Altersgrenze, Meldepflicht, Betrag oder Aufbewahrungsdauer, die

@@ -27,7 +27,7 @@ Die Vorschriften stehen im LAG selbst; gegenüber dem AZG wurde nur die Kernrege
 1. Stunden sind ganze Zahlen.
 2. § 154 Abs 1 Satz 2: Ein Durchrechnungszeitraum über einem Jahr ist nur mit dem Verbrauch in mehrwöchigen zusammenhängenden Zeiträumen zulässig. Die Zulassung kommt vom Kollektivvertrag, nach § 151 auch von einer Betriebsvereinbarung und nach § 154 Abs 2 von einer schriftlichen Vereinbarung. Ein übertragenes Zeitguthaben (Abs 1 letzter Satz) ist im Durchschnitt nicht abgezogen.
 3. § 160 Abs 6 Satz 3: Die Anfechtungsfrist von zwei Wochen beginnt mit dem Zugang der Kündigung (das Gesetz nennt den Beginn nicht). Fällt der letzte Tag auf ein Wochenende oder einen Feiertag, endet die Frist am nächsten Werktag wie sonst im Zivilrecht (`Grundlagen.Fristende`); am Karfreitag ist das offen, ebenso eine Klage vor dem Zugang.
-4. § 159 Abs 3 und § 160 Abs 6: Treffen ein Notfall und das Recht zur Ablehnung zusammen, sagt das Gesetz nicht, was vorgeht; das Ergebnis ist offen.
+4. § 159 Abs 3 und § 160 Abs 6: Treffen ein Notfall und das Recht zur Ablehnung zusammen, sagt das Gesetz nicht, was vorgeht; das Ergebnis ist offen. Ebenso, wenn im Notfall Überstunden verlangt werden, die sonst nicht zugelassen sind: § 159 Abs 3 Satz 2 nennt die Höchstgrenzen des § 160 nicht.
 
 ## Nicht modelliert
 
@@ -120,10 +120,10 @@ def lag_schichtTagesGrenze (betriebNachParagraf4Abs4 kvErlaubt : Bool) : Option 
     @key 20011524/p159/abs2 -/
 def lag_ueberstundenNachUebertrag (guthaben uebertragbar : Nat) : Nat := guthaben - uebertragbar
 
-/-- § 159 Abs 3, § 160 Abs 6: Muss Überstundenarbeit geleistet werden? In außergewöhnlichen Fällen (Wetter, Vieh, Verderben, Wald; `notfall`) ja. Sonst nein, wenn sie nicht zugelassen ist, berücksichtigungswürdige Interessen entgegenstehen oder sie nach § 160 Abs 6 abgelehnt werden darf (`ablehnbar`). In den übrigen Fällen ist sie nur erlaubt; ob sie geschuldet ist, sagt der Arbeitsvertrag (`offen`).
+/-- § 159 Abs 3, § 160 Abs 6: Muss Überstundenarbeit geleistet werden? In außergewöhnlichen Fällen (Wetter, Vieh, Verderben, Wald; `notfall`) ja, wenn sie zugelassen ist (etwa innerhalb der Höchstgrenzen des § 160) und nicht abgelehnt werden darf; sonst ist das im Notfall offen (Annahme 4). Ohne Notfall nein, wenn sie nicht zugelassen ist, berücksichtigungswürdige Interessen entgegenstehen oder sie nach § 160 Abs 6 abgelehnt werden darf (`ablehnbar`). In den übrigen Fällen ist sie nur erlaubt; ob sie geschuldet ist, sagt der Arbeitsvertrag (`offen`).
     @key 20011524/p159/abs3/satz1, 20011524/p159/abs3/satz2 -/
 def lag_ueberstundenPflicht (zugelassen interessenEntgegen notfall ablehnbar : Bool) : Wertung :=
-  if notfall then (if ablehnbar then .offen else .ja)
+  if notfall then (if ablehnbar || !zugelassen then .offen else .ja)
   else if !zugelassen || interessenEntgegen || ablehnbar then .nein
   else .offen
 
@@ -179,7 +179,7 @@ theorem lag_ueberstunden_ablehnbar_grenzen :
 
 /-- **Überstundenpflicht:** nur der Notfall verpflichtet von Gesetzes wegen; die Zulässigkeit allein tut es nicht. -/
 theorem lag_ueberstundenpflicht_faelle :
-    lag_ueberstundenPflicht true true false false = .nein ∧ lag_ueberstundenPflicht false false true false = .ja ∧
+    lag_ueberstundenPflicht true true false false = .nein ∧ lag_ueberstundenPflicht true true true false = .ja ∧ lag_ueberstundenPflicht false false true false = .offen ∧
       lag_ueberstundenPflicht true false false false = .offen ∧ lag_ueberstundenPflicht false false false false = .nein ∧
       lag_ueberstundenPflicht true false false true = .nein ∧ lag_ueberstundenPflicht true true true true = .offen := by decide
 

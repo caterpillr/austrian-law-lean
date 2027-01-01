@@ -86,22 +86,29 @@ def lag_kinderarbeitZulaessig (art : Kinderbeschaeftigung) (eigenesKind : Bool) 
     @key 20011524/p181/abs4/satz2 -/
 def lag_lastZuSchwerFuerKind (lastGramm koerpergewichtGramm : Nat) : Bool := decide (koerpergewichtGramm < 5 * lastGramm)
 
-/-- § 181 Abs 6: Ist die Beschäftigung eines eigenen Kindes zeitlich zulässig? Höchstens zwei Stunden, mit Unterricht höchstens sieben; eine Stunde Pause nach Unterrichtsschluss außer beim Botengang; nicht zwischen 19 und 6 Uhr (`beginn`, `ende` in Minuten).
+/-- § 181 Abs 6: Ist die Beschäftigung eines eigenen Kindes zeitlich zulässig? Höchstens zwei Stunden, mit Unterricht höchstens sieben; an Schultagen eine Stunde Pause nach Unterrichtsschluss außer beim Botengang (ohne Unterricht entfällt sie); nicht zwischen 19 und 6 Uhr (`beginn`, `ende` in Minuten).
     @key 20011524/p181/abs6/satz2, 20011524/p181/abs6/satz3, 20011524/p181/abs6/satz4 -/
 def lag_kindZeitZulaessig (arbeitsStunden unterrichtsStunden beginn ende minutenSeitUnterrichtsschluss : Nat) (nurBotengang : Bool) : Bool :=
   decide (arbeitsStunden ≤ 2) && decide (arbeitsStunden + unterrichtsStunden ≤ 7) &&
-    (nurBotengang || decide (60 ≤ minutenSeitUnterrichtsschluss)) && decide (360 ≤ beginn) && decide (ende ≤ 1140)
+    (nurBotengang || unterrichtsStunden == 0 || decide (60 ≤ minutenSeitUnterrichtsschluss)) && decide (360 ≤ beginn) && decide (ende ≤ 1140)
 
 /-- § 183 Abs 2: Ist die Arbeit für Jugendliche verboten? Jede der fünf Gefahren genügt.
     @key 20011524/p183/abs2/satz1, 20011524/p183/abs2/z1, 20011524/p183/abs2/z2, 20011524/p183/abs2/z3, 20011524/p183/abs2/z4, 20011524/p183/abs2/z5, 20011524/p183/abs2/s1 -/
 def lag_jugendarbeitVerboten (uebersteigtLeistung schadstoffe strahlen unfallgefahr extremeEinfluesse : Bool) : Bool :=
   uebersteigtLeistung || schadstoffe || strahlen || unfallgefahr || extremeEinfluesse
 
-/-- § 183 Abs 4: Darf zu Akkord- oder Prämienarbeit herangezogen werden? Nicht unter 16 oder in einer Lehre (auch über 18) bzw. Ausbildung von mindestens einem Jahr, außer bei der Anschlusslehre (unter 16 offen, Annahme 3) oder fallweise zu Ausbildungszwecken ab 16 ohne Leistungslohn.
+/-- Die Ausbildung im Sinn des § 183 Abs 4. -/
+inductive Ausbildung
+  | keine
+  | lehre
+  | sonstigeMindestensEinJahr
+  deriving DecidableEq, Repr
+
+/-- § 183 Abs 4: Darf zu Akkord- oder Prämienarbeit herangezogen werden? Nicht unter 16, in einer Lehre (nach § 182 Abs 1 Satz 2 auch über 18) oder bis 18 in einer sonstigen Ausbildung von mindestens einem Jahr, außer bei der Anschlusslehre (unter 16 offen, Annahme 3) oder fallweise zu Ausbildungszwecken ab 16 ohne Leistungslohn.
     @key 20011524/p183/abs4/satz1, 20011524/p183/abs4/satz2, 20011524/p183/abs4/satz3, 20011524/p182/abs1/satz2 -/
-def lag_akkordZulaessig (alter : Nat) (inAusbildung anschlusslehre fallweiseZurAusbildung leistungsbezogenerLohn : Bool) : Wertung :=
+def lag_akkordZulaessig (alter : Nat) (ausbildung : Ausbildung) (anschlusslehre fallweiseZurAusbildung leistungsbezogenerLohn : Bool) : Wertung :=
   if anschlusslehre then (if alter < 16 then .offen else .ja)
-  else if inAusbildung then .ofBool (decide (16 ≤ alter) && fallweiseZurAusbildung && !leistungsbezogenerLohn)
+  else if ausbildung = .lehre || (ausbildung = .sonstigeMindestensEinJahr && decide (alter < 18)) then .ofBool (decide (16 ≤ alter) && fallweiseZurAusbildung && !leistungsbezogenerLohn)
   else .ofBool (decide (16 ≤ alter))
 
 /-- § 183 Abs 7 bis 9: Verbotene Behandlung: Geldtransport außerhalb des Betriebes in eigener Verantwortung, körperliche Züchtigung, erhebliche wörtliche Beleidigung, Disziplinargeldstrafe.
@@ -130,7 +137,7 @@ theorem lag_kinderarbeit_grenzen :
     lag_kindZeitZulaessig 2 5 360 1140 60 false = true ∧ lag_kindZeitZulaessig 2 6 360 1140 60 false = false ∧
       lag_kindZeitZulaessig 3 0 360 600 60 false = false ∧ lag_kindZeitZulaessig 1 5 359 600 60 false = false ∧
       lag_kindZeitZulaessig 1 5 360 1141 60 false = false ∧ lag_kindZeitZulaessig 1 5 900 960 59 false = false ∧
-      lag_kindZeitZulaessig 1 5 900 960 0 true = true ∧ lag_kinderarbeitZulaessig .leichtImFamilienbetrieb true 13 true = true ∧
+      lag_kindZeitZulaessig 1 5 900 960 0 true = true ∧ lag_kindZeitZulaessig 2 0 900 960 0 false = true ∧ lag_kinderarbeitZulaessig .leichtImFamilienbetrieb true 13 true = true ∧
       lag_kinderarbeitZulaessig .leichtImFamilienbetrieb true 12 true = false ∧
       lag_kinderarbeitZulaessig .leichtImFamilienbetrieb true 13 false = false ∧
       lag_kinderarbeitZulaessig .sonstige true 14 true = false ∧ lag_kinderarbeitZulaessig .leichtImHaushalt false 14 true = false ∧
@@ -138,10 +145,12 @@ theorem lag_kinderarbeit_grenzen :
 
 /-- **Akkord:** ab 16 ohne Ausbildung erlaubt, in der Lehre nur fallweise ohne Leistungslohn. -/
 theorem lag_akkord_grenzen :
-    lag_akkordZulaessig 15 false false false false = .nein ∧ lag_akkordZulaessig 16 false false false false = .ja ∧
-      lag_akkordZulaessig 19 true false false false = .nein ∧ lag_akkordZulaessig 16 true false true false = .ja ∧
-      lag_akkordZulaessig 16 true false true true = .nein ∧ lag_akkordZulaessig 15 true false true false = .nein ∧
-      lag_akkordZulaessig 16 true true false true = .ja ∧ lag_akkordZulaessig 15 true true false true = .offen := by decide
+    lag_akkordZulaessig 15 .keine false false false = .nein ∧ lag_akkordZulaessig 16 .keine false false false = .ja ∧
+      lag_akkordZulaessig 19 .lehre false false false = .nein ∧ lag_akkordZulaessig 16 .lehre false true false = .ja ∧
+      lag_akkordZulaessig 16 .lehre false true true = .nein ∧ lag_akkordZulaessig 15 .lehre false true false = .nein ∧
+      lag_akkordZulaessig 16 .lehre true false true = .ja ∧ lag_akkordZulaessig 15 .lehre true false true = .offen ∧
+      lag_akkordZulaessig 17 .sonstigeMindestensEinJahr false false false = .nein ∧
+      lag_akkordZulaessig 18 .sonstigeMindestensEinJahr false false false = .ja := by decide
 
 /-- Eigenes Kind, Unterricht und die Verbote für Jugendliche: jede Gefahr genügt allein. -/
 theorem lag_jugend_verbote_einzeln :

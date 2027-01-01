@@ -10,7 +10,7 @@ import AustrianLawLean.LAG.ArbeitszeitModelle
 # Fristen aus dem Landarbeitsgesetz 2021 für die Übersicht (§§ 54, 100, 110, 114, 115, 143, 160 LAG)
 
 Die Zeilen der Fristen-Seite: Anfechtung der Kündigung oder Entlassung nach §§ 114 und 115 (`LAG.Schutz.anfechtungRechtzeitig`; ein freier letzter Tag ist `offen`), Schadenersatz wegen vorzeitiger Auflösung
-(`LAG.Kuendigung.schadenersatzFristAbgelaufen`), Austritt nach der Karenz nach § 54 (`LAG.Elternteilzeit.lag_austrittKarenz`) Verjährung des Urlaubs (`LAG.Urlaub.rechnerischAbgelaufen`; freie Tage und Hinweis des Betriebs in `LAG.Urlaub.verjaehrt`), Anfechtung und Ersatz bei diskriminierender Beendigung nach § 143 Abs 2 (`LAG.GleichbehandlungFolgen.lag_frist`) und Anfechtung nach abgelehnten Überstunden nach § 160 Abs 6 (`LAG.ArbeitszeitModelle.lag_ablehnungAnfechtungBis`).
+(`LAG.Kuendigung.schadenersatzFristAbgelaufen`), Austritt nach der Karenz nach § 54 (`LAG.Elternteilzeit.lag_austrittKarenz`), Verjährung des Urlaubs (`LAG.Urlaub.rechnerischAbgelaufen`; freie Tage und Hinweis des Betriebs in `LAG.Urlaub.verjaehrt`), Anfechtung und Ersatz bei diskriminierender Beendigung nach § 143 Abs 2 (`LAG.GleichbehandlungFolgen.lag_frist`) und Anfechtung nach abgelehnten Überstunden nach § 160 Abs 6 (`LAG.ArbeitszeitModelle.lag_ablehnungAnfechtungBis`).
 
 Keine Rechtsauskunft. Siehe README.
 -/

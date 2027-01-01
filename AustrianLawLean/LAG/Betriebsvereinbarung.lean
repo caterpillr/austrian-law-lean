@@ -25,7 +25,7 @@ RIS (Justiz), Abfragen „LAG §N“ zu den Paragraphen dieses Moduls am 1. Jän
 ## Annahmen und Lesarten
 
 1. Ob eine Angelegenheit der Betriebsvereinbarung vorbehalten ist, ob sie kundgemacht ist und ob die Schlichtungsstelle angerufen werden kann (erzwingbare Vereinbarung), sind Eingaben.
-2. Die Frist von einem Jahr des § 132 Abs 3 endet mit dem Jahrestag; an einem freien Tag ist offen, ob sie sich verschiebt.
+2. Das Jahr des § 132 Abs 3 endet mit dem Jahrestag. Es ist eine Sperre und keine Frist für eine Handlung; ein freier Tag am Ende verlängert sie daher nicht (Lesart).
 
 ## Nicht modelliert
 
@@ -124,7 +124,7 @@ def lag_bvNachwirkung (schlichtungsstelleAnrufbar : Wertung) (erloschen : BvErlo
 /-- § 132 Abs 3 Satz 3 LAG: Ist eine nachteilige Einzelvereinbarung nach Kündigung der Betriebsvereinbarung noch gesperrt? Nur nach einer betrieblichen Änderung und vor Ablauf eines Jahres.
     @key 20011524/p132/abs3/satz3 -/
 def lag_bvNachteiligGesperrt (nachBetrieblicherAenderung nachteilig : Bool) (ereignis abschluss : Datum) : Wertung :=
-  .und (.ofBool (nachBetrieblicherAenderung && nachteilig)) (Betriebsuebergang.abBis ereignis (ereignis.plusJahre 1) abschluss)
+  .und (.ofBool (nachBetrieblicherAenderung && nachteilig)) (if Datum.lt abschluss ereignis then .offen else .ofBool (Datum.le abschluss (ereignis.plusJahre 1)))
 
 /-- § 132 Abs 4 LAG: Beendigung wie in § 130 Abs 1 kundmachen und die Stellen des § 130 Abs 3 verständigen. Ein Vertauschen der beiden ersten Argumente ändert nichts (Aufliegen oder Anschlagen), dieser Mutant ist gleichwertig.
     @key 20011524/p132/abs4/satz1
@@ -165,14 +165,15 @@ theorem lag_bvAusfertigung_berufsvereinigungen :
     lag_bvAusfertigungOffen ⟨2026, 3, 3⟩ ⟨2026, 3, 3⟩ true false = true ∧ lag_bvAusfertigungOffen ⟨2026, 3, 3⟩ ⟨2026, 3, 3⟩ false true = true ∧
     lag_bvAusfertigungOffen ⟨2026, 3, 3⟩ ⟨2026, 3, 3⟩ true true = false ∧ lag_bvAusfertigungOffen ⟨2026, 3, 3⟩ ⟨2026, 3, 2⟩ false false = false := by decide +kernel
 
-/-- Übergang, Verselbständigung und Zusammenschluss lassen die Vereinbarung stehen, die Aufnahme nur bei Lücken; die nachteilige Einzelvereinbarung ist ein Jahr gesperrt. -/
+/-- Übergang, Verselbständigung und Zusammenschluss lassen die Vereinbarung stehen, die Aufnahme nur bei Lücken; die nachteilige Einzelvereinbarung ist ein Jahr gesperrt, auch wenn der Jahrestag ein Samstag ist (7. März 2026). -/
 theorem lag_bv_ereignisse :
     lag_bvBleibt .uebergang true = true ∧ lag_bvBleibt .verselbstaendigung true = true ∧ lag_bvBleibt .zusammenschlussZuNeuemBetrieb true = true ∧
     lag_bvBleibt .aufnahme true = false ∧ lag_bvBleibt .aufnahme false = true ∧
     lag_aufnahmeKuendigungsfristMonate true = some 1 ∧ lag_aufnahmeKuendigungsfristMonate false = none ∧
     lag_bvNachteiligGesperrt true true ⟨2025, 3, 2⟩ ⟨2026, 3, 2⟩ = .ja ∧ lag_bvNachteiligGesperrt true true ⟨2025, 3, 2⟩ ⟨2026, 3, 3⟩ = .nein ∧
     lag_bvNachteiligGesperrt true false ⟨2025, 3, 2⟩ ⟨2026, 3, 2⟩ = .nein ∧ lag_bvNachteiligGesperrt false true ⟨2025, 3, 2⟩ ⟨2026, 3, 2⟩ = .nein ∧
-    lag_bvNachteiligGesperrt true true ⟨2025, 3, 2⟩ ⟨2025, 3, 1⟩ = .offen ∧ lag_bvNachteiligGesperrt true true ⟨2025, 3, 2⟩ ⟨2025, 3, 2⟩ = .ja := by decide +kernel
+    lag_bvNachteiligGesperrt true true ⟨2025, 3, 2⟩ ⟨2025, 3, 1⟩ = .offen ∧ lag_bvNachteiligGesperrt true true ⟨2025, 3, 2⟩ ⟨2025, 3, 2⟩ = .ja ∧
+    lag_bvNachteiligGesperrt true true ⟨2025, 3, 7⟩ ⟨2026, 3, 9⟩ = .nein := by decide +kernel
 
 /-- Einzelvereinbarung, Ermächtigung, Überlassung und Kündigung an Beispielen. -/
 theorem lag_bv_ueberlassung_beispiele :

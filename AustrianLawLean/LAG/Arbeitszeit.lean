@@ -109,8 +109,8 @@ Abgefragt beim VwGH: `ris.py judikatur "LAG 2021" --gericht Vwgh` (7 Treffer am 
 * `@nicht-modelliert 20011524/p153/abs5/satz2: Schriftliche Vereinbarung der Viertagewoche ohne Betriebsrat.`
 
 * Durchrechnung, Gleitzeit, Nebenarbeiten, Schichtarbeit, Überstundenpflicht und die Absätze 4 bis 6 des § 160 stehen in
-  `LAG.ArbeitszeitModelle`, die Arbeitszeitaufzeichnungen (§ 168) in `LAG.FreizeitUndAufzeichnungen`. Nicht modelliert sind die
-  Mehrarbeit bei Teilzeit (§ 30) und die Arbeitszeit der Jugendlichen (§ 182).
+  `LAG.ArbeitszeitModelle`, die Arbeitszeitaufzeichnungen (§ 168) in `LAG.FreizeitUndAufzeichnungen`, die Arbeitszeit der
+  Jugendlichen (§ 182) in `LAG.JugendArbeitszeit`. Nicht modelliert ist die Mehrarbeit bei Teilzeit (§ 30).
 * Landesrecht: Ausführungsgesetze gibt es nicht (siehe oben). Die „sonstigen Feiertage“ der Länder (§ 163 Abs 8) sind in `LAG.Ruhezeit` modelliert; die Vollziehung
   durch die Landesregierung (§ 429 Z 2) und die fortgeltenden Verordnungen (§ 430 Abs 4) sind nicht modelliert.
 * Der Vierteljahreszeitraum „vier Monate“ des § 160 Abs 3 ist nicht kalendarisch gerechnet: der Aufrufer liefert die Wochen des Zeitraums.
