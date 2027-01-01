@@ -6,8 +6,8 @@ import AustrianLawLean.UrhG.Schutzdauer
 
 Fassung: RIS, Urheberrechtsgesetz (Gesetzesnummer `10001848`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 94 (`NOR12024502`), § 95 (`NOR12024503`), § 96 (`NOR12024504`), § 99b (`NOR12038428`), § 101 (`NOR12024510`).
 
-Ergänzend gelesen: Berner Übereinkunft, Pariser Fassung (Gesetzesnummer `10002575`), Art. 3 (`NOR12032923`), Art. 5 (`NOR12032925`), Art. 7 Abs 8 (`NOR12032928`), Art. 18 (`NOR12032945`), Ratifikationsliste in § 0 (`NOR40272415`);
-Welturheberrechtsabkommen, Pariser Fassung (Gesetzesnummer `10002576`), Art. IV (`NOR12032914`); EuGH 20. Oktober 1993, C-92/92 und C-326/92 (Phil Collins); EuGH 30. Juni 2005, C-28/04 (Tod's); 4 Ob 173/19y im Volltext.
+Ergänzend gelesen: Berner Übereinkunft, Pariser Fassung (Gesetzesnummer `10002575`), Art. 3, Art. 5, Art. 7 Abs 8, Art. 18 und die Ratifikationsliste in § 0;
+Welturheberrechtsabkommen, Pariser Fassung (Gesetzesnummer `10002576`), Art. IV; EuGH 20. Oktober 1993, C-92/92 und C-326/92 (Phil Collins); EuGH 30. Juni 2005, C-28/04 (Tod's); 4 Ob 173/19y im Volltext.
 
 Zitate:
 * **§ 94 UrhG:** „Ein Werk genießt ohne Rücksicht darauf, ob und wo es erschienen ist, den urheberrechtlichen Schutz dieses Gesetzes, wenn der Urheber (§ 10, Absatz 1) oder ein Miturheber österreichischer Staatsbürger ist.“
@@ -17,7 +17,7 @@ Zitate:
 * **§ 96 Abs 2 UrhG:** „Für die Berechnung der Dauer des Schutzes, den ausländische Urheber für ihre Werke in Österreich nach dem Welturheberrechtsabkommen vom 6. September 1952, BGBl. Nr. 108/1957, oder nach dem Welturheberrechtsabkommen, revidiert am 24. Juli 1971, BGBl. Nr. 293/1982, genießen, sind ihre Art. IV Z 4 Abs. 1 bzw. Art. IV Abs. 4 lit. a anzuwenden.“
 * **§ 99b UrhG:** „Für den Schutz nachgelassener Werke (§ 76b) gelten die Vorschriften der §§ 94 bis 96 entsprechend.“
 * **§ 101 Abs 3 UrhG:** „Der durch Verordnung gewährte Gegenseitigkeitsschutz im Verhältnis zu fremden Staaten erstreckt sich auch auf den Schutz nach diesem Gesetze.“
-* **Art. 7 Abs 8 Berner Übereinkunft:** „In allen Fällen richtet sich die Dauer nach dem Gesetz des Landes, in dem der Schutz beansprucht wird; jedoch überschreitet sie, sofern die Rechtsvorschriften dieses Landes nichts anderes bestimmen, nicht die im Ursprungsland des Werkes festgesetzte Dauer.“
+* **Art. 7 Abs 8 Berner Übereinkunft** (sinngemäß): Die Dauer richtet sich nach dem Recht des Schutzlandes; sofern dieses nichts anderes bestimmt, überschreitet sie nicht die Dauer im Ursprungsland.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
