@@ -6443,6 +6443,8 @@
 | [`TirAWG/Tarif.lean`](AustrianLawLean/TirAWG/Tarif.lean) | § 17 Abs 1, 2 und 6 Tiroler AWG | `genehmigung`, `befristungZulaessig`, `berichtFaellig`, `aufforderungEnde` |
 | [`TirBergwachtG/Befugnisse.lean`](AustrianLawLean/TirBergwachtG/Befugnisse.lean) | §§ 5, 24, 28 Tir. Bergwachtgesetz 2003 | `vorlaeufigeSicherheitErmaechtigung`, `sicherheitFrei`, `barauslagenGeltendmachen`, `amtsAufhebungMoeglich` |
 | [`TirBergwachtG/Bestellung.lean`](AustrianLawLean/TirBergwachtG/Bestellung.lean) | §§ 2, 8 Tir. Bergwachtgesetz 2003 | `bergwaechterVoraussetzungen`, `verzichtWirksam`, `dienstpruefungRechtzeitig` |
+| [`TirBKHGVG/Beitraege.lean`](AustrianLawLean/TirBKHGVG/Beitraege.lean) | §§ 11, 18 BKH-GVG (Verbandsbeiträge, Aufwandsentschädigung des Obmannes) | `beitragAnteil`, `hoechstbetrag_iff_doppelt` |
+| [`TirBKHGVG/Organe.lean`](AustrianLawLean/TirBKHGVG/Organe.lean) | §§ 3, 4, 5, 6, 7, 10, 12a BKH-GVG (Beschlüsse, Ausschuss, Wahlvorschläge, Obmann, Überprüfung) | `beispiel_mehrheit_nicht_einstimmig`, `wahl_zaehlt_anders`, `einstimmig_ist_mehrheit` |
 | [`TirBLV/Bauzeiten.lean`](AustrianLawLean/TirBLV/Bauzeiten.lean) | §§ 1 bis 3, 5, 6 Tiroler Baulärmverordnung 2016 (Bauzeiten nach Gebäudeart und Abstand, Samstag, Ruhetag, Ausnahme) | `grenze_50_offen`, `stichtag_2016` |
 | [`TirBQAnpV/Anpassung.lean`](AustrianLawLean/TirBQAnpV/Anpassung.lean) | Tiroler Anpassungslehrgang und Eignungsprüfung (§ 6 Dauer, § 8 Abs 5 und § 9 Abs 5 Wiederholung) | `dauer_monoton`, `nach_wiederholung_keine_weitere` |
 | [`TirBSFG/Aufsicht.lean`](AustrianLawLean/TirBSFG/Aufsicht.lean) | §§ 30 Abs 2, 36 Tiroler Bergsportführergesetz (Aufsicht über den Verband, Fristen) | `wahlanfechtung_zwei_wochen`, `aufhebung_fristgerecht_oder_spaet` |

@@ -3146,6 +3146,7 @@ import AustrianLawLean.Fragen.GemeindeOrganeOberoesterreich
 import AustrianLawLean.Fragen.Gemeinderat
 import AustrianLawLean.Fragen.GemeindeSitzung
 import AustrianLawLean.Fragen.Gemeindeverbaende
+import AustrianLawLean.Fragen.GemeindeverbaendeTirol
 import AustrianLawLean.Fragen.GemeindeVertragsbedienstete
 import AustrianLawLean.Fragen.GemeindeVolksrechte
 import AustrianLawLean.Fragen.Gemeindevorstand
@@ -7752,6 +7753,8 @@ import AustrianLawLean.TirAWG.Strafen
 import AustrianLawLean.TirAWG.Tarif
 import AustrianLawLean.TirBergwachtG.Befugnisse
 import AustrianLawLean.TirBergwachtG.Bestellung
+import AustrianLawLean.TirBKHGVG.Beitraege
+import AustrianLawLean.TirBKHGVG.Organe
 import AustrianLawLean.TirBLV.Bauzeiten
 import AustrianLawLean.TirBQAnpV.Anpassung
 import AustrianLawLean.TirBSFG.Aufsicht

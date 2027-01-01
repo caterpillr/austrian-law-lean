@@ -2457,6 +2457,7 @@ FRAGEN_GRUPPE = {
     "OoeGemeindeMandat": 7,  # AustrianLawLean/Fragen/OoeGemeindeMandat.lean (Landesrecht: Gemeindeorgane)
     "GemeindeOrganeOberoesterreich": 7,  # AustrianLawLean/Fragen/GemeindeOrganeOberoesterreich.lean (Landesrecht: Gemeindeorgane)
     "GemeindeSitzung": 7, "Gemeindehaushalt": 7, "GemeindeHaushaltSbgTir": 7, "TirGemeindeVerband": 7,  # AustrianLawLean/Fragen/GemeindeSitzung.lean (Landesrecht: Gemeindeorgane)
+    "GemeindeverbaendeTirol": 7,  # AustrianLawLean/Fragen/GemeindeverbaendeTirol.lean (Tirol: Organe, Beschlüsse, Wahlen, Beiträge des BKH-GVG)
     "GemeindeHaushaltsfuehrung": 7, "GemeindeAufsicht": 7,  # AustrianLawLean/Fragen/GemeindeAufsicht.lean (Landesrecht: Gemeindeaufsicht)
     "GemeindeVolksrechte": 7,  # AustrianLawLean/Fragen/GemeindeVolksrechte.lean (Landesrecht: Gemeindeorgane)
     "Verschollenheitsfristen": 1,  # AustrianLawLean/Fragen/Verschollenheitsfristen.lean
