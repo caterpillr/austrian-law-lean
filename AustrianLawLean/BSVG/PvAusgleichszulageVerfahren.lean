@@ -41,7 +41,7 @@ Abgefragt am 1. Jänner 2027 (Justiz): `BSVG §144` 5 Treffer, `§146` 7 Treffer
 **Wortlautfragen ohne eigenen Rechtssatz**
 * § 147a Abs 7 Z 1 nennt neben den Wehr- und Zivildienstzeiten des BSVG (‚dieses Bundesgesetzes‘) und des ASVG die „§§ 3
   Abs. 3 Z 1 und 2 oder 116 Abs. 1 Z 3 BSVG“. Nach der Parallele in § 156a Abs 7 Z 1 GSVG und nach Z 2, die dort das GSVG nennt,
-  ist offenbar das GSVG gemeint. Die Rechnung hängt davon nicht ab: Die Monate sind Eingabe.
+  ist offenbar das GSVG gemeint; so schon die Kundmachung BGBl. I Nr. 84/2019. Die Rechnung hängt davon nicht ab: Die Monate sind Eingabe.
 * § 146 Abs 1 nennt für die Anzeige nur Nettoeinkommen und Richtsatzumstände und verweist auf § 18; die Fristen dort (zwei
   Wochen, für Erwerbseinkommen während eines Pensionsbezugs sieben Tage) werden sinngemäß übernommen.
 

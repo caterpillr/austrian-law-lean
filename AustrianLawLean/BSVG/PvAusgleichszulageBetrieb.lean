@@ -12,9 +12,9 @@ Hundertsätze des § 23 Abs 2 für 2026 (Verordnung BGBl. II Nr. 263/2025) und 2
 Personenkreis: Bezieher einer Pension nach dem BSVG, die einen Betrieb führen oder geführt haben; kein Geburtsjahrgang.
 
 **Wortvergleich mit § 149 GSVG:** wörtlich gleich bis auf die Verweise. Die Regeln für Durchschnitt, Aufwertung und Stichtag
-kommen aus den GSVG-Modellen. **Eigens gerechnet** und im GSVG- und ASVG-Modell nicht enthalten: die Teilung nach Anteilen
-auch beim pauschalen Ausgedinge (Abs 7 letzter Satz: „Abs. 6 ist entsprechend anzuwenden“), die Bewirtschaftung durch mehrere,
-die schon im Versicherungswert berücksichtigt ist (Abs 6), und die Vorgänge, die nach der Rechtsprechung keine Überlassung sind.
+und die Teilung des pauschalen Ausgedinges nach Anteilen (Abs 7 letzter Satz: „Abs. 6 ist entsprechend anzuwenden“)
+kommen aus den GSVG-Modellen. **Eigens gerechnet** und im GSVG- und ASVG-Modell nicht enthalten: die Bewirtschaftung durch
+mehrere, die schon im Versicherungswert berücksichtigt ist (Abs 6), und die Vorgänge, die nach der Rechtsprechung keine Überlassung sind.
 
 Zitate:
 * **§ 140 Abs 5 BSVG:** „70 vH des Versicherungswertes (§ 23) dieses Betriebes zugrunde zu legen.“
@@ -202,9 +202,8 @@ def pauschale (vorgang : Betriebsvorgang) (eigentuemerOderVerpaechter einheitswe
     (jahr einheitswert : Nat) (paarImHaushalt hinterbliebenenpension : Bool) (anteil ganz : Nat)
     (ausgeschlossenOhneEinfluss ausgedingeMoeglichNichtVereinbart zugerechnet : Wertung) : Option Abs8 :=
   if vorgang ≠ .ueberlassen ∨ eigentuemerOderVerpaechter = false ∨ einheitswertFestgestellt = false ∨ anPartnerImHaushalt = true then some .nicht
-  else if ganz = 0 ∨ ganz < anteil then none
   else
-    (Richtsatz293.grundrichtsatz jahr (.eigene (paarImHaushalt && !hinterbliebenenpension))).map (fun r =>
+    (Richtsatz293.grundrichtsatz jahr (.eigene (paarImHaushalt && !hinterbliebenenpension))).bind (fun r =>
       let rechne (aus : Bool) : Abs8 :=
         GSVG.PvAusgleichszulage.uebergabeEinkommen uebergabe stichtag einheitswert (!paarImHaushalt) r aus zugerechnet
       let ergebnis : Abs8 :=
@@ -212,9 +211,7 @@ def pauschale (vorgang : Betriebsvorgang) (eigentuemerOderVerpaechter einheitswe
         | ja => rechne true
         | nein => rechne false
         | offen => if rechne true = rechne false then rechne false else .offenBleibt
-      match ergebnis with
-      | .pauschal c => .pauschal ((c * anteil + ganz / 2) / ganz)
-      | e => e)
+      GSVG.PvAusgleichszulage.uebergabeAnteil ergebnis anteil ganz)
 
 /-- Was aus einem übergebenen Betrieb als Einkommen zählt (Cent je Monat): ohne Pauschale die tatsächlichen Leistungen, sonst
     (§ 140 Abs 4 lit l) nur die Pauschale oder nichts; `none`: offen.

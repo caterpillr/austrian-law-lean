@@ -278,7 +278,7 @@ def einheitswertAbs7 (vorStichtag : Bool) (durchschnitt beiUebergabe : Nat) : Na
 
 /-- § 149 Abs 7 und 8: Pauschales Einkommen nach einer Übergabe binnen zehn Jahren vor dem Stichtag; 7,5 vH des Richtsatzes,
     bei Einheitswerten unter 5 600 (mit Partner) oder 3 900 Euro anteilig; bei ausgeschlossenem Ausgedinge unterbleibt es.
-    `alleinstehend` steht für die Personen nach Z 1 oder allein Lebende.
+    `alleinstehend` steht für die Personen nach Z 1 oder allein Lebende. Bei mehreren Eigentümern folgt `uebergabeAnteil`.
     @key p149/abs7/satz1
     @key p149/abs7/satz3
     @key p149/abs7/z1
@@ -288,6 +288,16 @@ def einheitswertAbs7 (vorStichtag : Bool) (durchschnitt beiUebergabe : Nat) : Na
 def uebergabeEinkommen (uebergabe stichtag : Datum) (einheitswert : Nat) (alleinstehend : Bool) (richtsatzCent : Nat)
     (ausgeschlossen : Bool) (zugerechnet : Wertung) : Nettoeinkommen292.Abs8 :=
   Nettoeinkommen292.uebergabeEinkommen uebergabe stichtag einheitswert alleinstehend richtsatzCent ausgeschlossen zugerechnet
+
+/-- § 149 Abs 7 letzter Satz mit Abs 6: Bei mehreren Eigentümern zählt vom pauschalen Betrag nur der eigene Anteil; `none` bei
+    unmöglichem Anteil.
+    @key p149/abs6
+    @key p149/abs7/s1 -/
+def uebergabeAnteil (ganzerBetrieb : Nettoeinkommen292.Abs8) (anteil ganz : Nat) : Option Nettoeinkommen292.Abs8 :=
+  Nettoeinkommen292.uebergabeAnteil ganzerBetrieb anteil ganz
+
+theorem gsvg_az_uebergabe_anteil :
+    uebergabeAnteil (uebergabeEinkommen ⟨2017, 1, 1⟩ ⟨2027, 1, 1⟩ 3900 true 135157 false nein) 1 2 = some (.pauschal 5069) := by decide
 
 theorem gsvg_az_uebergabe :
     uebergabeEinkommen ⟨2017, 1, 1⟩ ⟨2027, 1, 1⟩ 3900 true 135157 false nein = .pauschal 10137 ∧

@@ -369,7 +369,8 @@ inductive Abs8 where
     dem Stichtag), `alleinstehend`: Person nach Z 1 oder allein lebend (Schwelle 3 900 Euro, Richtsatz bb) statt mit Ehegatten
     im Haushalt (5 600 Euro, Richtsatz aa); `ausgeschlossen`: Ausgedingsleistungen aus Gründen ausgeschlossen, die der
     Werber nicht beeinflussen konnte; `zugerechnet`: ob ihm die Unterlassung trotzdem zuzurechnen ist. `richtsatz` ist der
-    jeweilige Richtsatz in Cent. Die 7,5 vH sind bei kleinerem Einheitswert anteilig, je auf Cent gerundet.
+    jeweilige Richtsatz in Cent. Die 7,5 vH sind bei kleinerem Einheitswert anteilig, je auf Cent gerundet. Das Ergebnis gilt
+    für den ganzen Betrieb; bei mehreren Eigentümern folgt `uebergabeAnteil`.
     @key 10008147/p292/abs8/satz1
     @key 10008147/p292/abs8/satz3
     @key 10008147/p292/abs8/z1
@@ -390,6 +391,22 @@ def uebergabeEinkommen (uebergabe stichtag : Grundlagen.Datum) (einheitswert : N
       | nein => .unterbleibt
       | offen => .offenBleibt
     else .pauschal betrag
+
+/-- § 292 Abs 8 Schlussteil letzter Satz mit Abs 7: Bei mehreren Eigentümern zählt vom pauschalen Betrag nur der eigene Anteil
+    (`anteil`/`ganz`), erst nach Abs 8 gedeckelt, dann geteilt (RS0085946, RS0109053 zu § 140 Abs 7 BSVG), kaufmännisch auf Cent
+    gerundet; `none` bei unmöglichem Anteil.
+    @key 10008147/p292/abs7
+    @key 10008147/p292/abs8/s1/satz2 -/
+def uebergabeAnteil (ganzerBetrieb : Abs8) (anteil ganz : Nat) : Option Abs8 :=
+  if ganz = 0 ∨ ganz < anteil then none
+  else match ganzerBetrieb with
+    | .pauschal c => some (.pauschal ((c * anteil + ganz / 2) / ganz))
+    | e => some e
+
+theorem asvg_uebergabe_anteil :
+    uebergabeAnteil (.pauschal 10137) 1 1 = some (.pauschal 10137) ∧ uebergabeAnteil (.pauschal 10137) 1 2 = some (.pauschal 5069) ∧
+    uebergabeAnteil (.pauschal 10137) 1 3 = some (.pauschal 3379) ∧ uebergabeAnteil (.pauschal 10137) 2 1 = none ∧
+    uebergabeAnteil (.pauschal 10137) 0 0 = none ∧ uebergabeAnteil .unterbleibt 1 2 = some .unterbleibt := by decide
 
 /-- § 292 Abs 8 Z 1 und 2: der Richtsatz, von dem 7,5 vH gerechnet werden. -/
 def richtsatzAbs8 (jahr : Nat) (alleinstehend : Bool) : Option Nat :=
