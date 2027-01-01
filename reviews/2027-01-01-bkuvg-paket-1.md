@@ -130,7 +130,7 @@ Nicht ergänzt: `beitragsbedarf` und `uvBeitragTraeger` (keine Alltagsfrist und 
 * § 26 Abs 1 Z 3: Gemeindevertreter und Ortsvorsteher (Z 10 lit b) haben keine Grundlage nach § 26, sondern den Jahresbeitrag.
 * Text: Z 2 des § 1 Abs 1 meint Dienstnehmer von Fonds, Stiftungen und Anstalten, nicht Vertragsbedienstete.
 
-**Mutation der geänderten Funktionen:** 87 Mutanten, davon 85 gültig; 84 getötet. Für den einen überlebenden kam ein Beispiel dazu (ein Cent Restbetrag), das ihn ausschließt; danach nicht neu gemessen.
+**Mutation der geänderten Funktionen:** 87 Mutanten, davon 85 gültig; 84 getötet. Für den einen überlebenden kam ein Beispiel dazu (ein Cent Restbetrag); nachgemessen: getötet.
 
 **Nicht nachgelesen:** Rechtssätze, Materialien, die verwiesenen Bestimmungen des ASVG, die Satzung der BVAEB.
 
