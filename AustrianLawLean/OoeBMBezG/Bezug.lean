@@ -32,7 +32,7 @@ andernfalls sind sie unberücksichtigt zu lassen.“
 * **Funktionsdauer:** Eingabe in ganzen Monaten (§ 13 Abs 2 und 3). Die Rechnung rundet nach dem Wortlaut: ein Bruchteil von
   mindestens sechs Monaten zählt als volles Jahr, sonst gar nicht.
 * **Rundung:** Das Gesetz regelt keine Rundung. Geht ein Betrag nicht ohne Rest in Cent auf, ist das Ergebnis `rundungOffen`.
-* **„Antrag“ und „kein anderer Beruf“ (§ 4 Abs 1):** Eingaben als Wertung, ohne Voreinstellung.
+* **‚Antrag‘ und ‚kein anderer Beruf‘ (§ 4 Abs 1):** Eingaben als Wertung, ohne Voreinstellung.
 * **Einmalige Entschädigung (§ 12 Abs 3):** Die Funktionsdauer wird nach § 13 Abs 3 ermittelt (Satz „Für die Ermittlung der
   Funktionsdauer gilt § 13 Abs. 3 sinngemäß“).
 
@@ -48,16 +48,16 @@ nicht unter § 1 fällt, für den liefern sie keine Aussage über dieses Gesetz.
 Die Fassungen der §§ 2, 4, 12, 13 und 14 gelten nach dem RIS-Index seit 1. Juli 1998. Die Sätze der §§ 2 und 4 sind in dieser
 Fassung gerechnet; für Stichtage davor ist nichts modelliert. Die Bemessung nach § 4 Abs 3 ist nicht modelliert
 (siehe unten), deshalb rechnet dieses Modul die laufende Entschädigung nur mit der Bemessungsgrundlage, die der Aufrufer
-einsetzt.
+einsetzt. Für die laufende Entschädigung nach Ausscheiden vor dem 1. Jänner 1989 gilt nach Art 2 Abs 3 des Übergangsrechts
+der WV LGBl. Nr. 89/1992 früheres Recht, vor 1973 die festen Beträge des § 34 Abs 2: `laufendeCent` gibt dort `none`.
 
 ## Befunde
 
-* Der Amtsbezug liegt für jede Einwohnerzahl zwischen 15 und 130 v.H. (`amtsbezugProzent_grenzen`); die Stufen sind nicht
-  monoton geprüft, sondern an den Grenzen (Beispiel unten).
-* Die Funktionsdauer zählt in ganzen Jahren, sodass ein Anspruch auf laufende Entschädigung schon ab 114 Monaten (9 Jahre
-  und 6 Monate) reicht für die laufende Entschädigung (`funktionsdauer_ab_114_monaten`; der Anspruch verlangt zusätzlich den Antrag). Das ist ein Befund über die Rechenregel: Die Prüfung nach Jahren allein
-  würde 9 Jahre und 6 Monate falsch behandeln.
-* Die laufende Entschädigung ist nie über 80 v.H. (`laufende_hoechstens_80`); sie erreicht 80 v.H. erst nach 25 Jahren.
+* Der Amtsbezug liegt für jede Einwohnerzahl zwischen 15 und 130 v.H. (`amtsbezugProzent_grenzen`). Dass er mit der
+  Einwohnerzahl nicht sinkt, ist nicht bewiesen; geprüft sind beide Seiten jeder Stufengrenze (Beispiel unten).
+* Die Funktionsdauer zählt in ganzen Jahren: Für die laufende Entschädigung reicht sie schon ab 114 Monaten (9 Jahre und
+  6 Monate) (`funktionsdauer_ab_114_monaten`); der Anspruch verlangt zusätzlich den Antrag.
+* Die laufende Entschädigung ist nie über 80 v.H. (`laufende_hoechstens_80`); sie erreicht 80 v.H. genau ab 25 Jahren (`laufende_80_ab_25`).
 
 ## Rechtsprechung
 
@@ -123,8 +123,9 @@ theorem amtsbezugProzent_grenzen (e : Nat) : 15 ≤ amtsbezugProzent e ∧ amtsb
   repeat' split
   all_goals omega
 
-example : amtsbezugProzent 500 = 15 ∧ amtsbezugProzent 501 = 25 ∧ amtsbezugProzent 2000 = 35 ∧
-    amtsbezugProzent 2001 = 45 ∧ amtsbezugProzent 20000 = 120 ∧ amtsbezugProzent 20001 = 130 := by
+example : [500, 501, 1000, 1001, 2000, 2001, 3000, 3001, 4000, 4001, 5000, 5001, 7000, 7001, 9000, 9001, 11000, 11001,
+    13000, 13001, 15000, 15001, 20000, 20001].map amtsbezugProzent =
+    [15, 25, 25, 35, 35, 45, 45, 50, 50, 55, 55, 60, 60, 70, 70, 80, 80, 100, 100, 110, 110, 120, 120, 130] := by
   decide
 
 /-- Amtsbezug in Cent bei dem Gehalt `gehaltCent` (Dienstklasse VII, Gehaltsstufe 7) und der Einwohnerzahl (§ 2 Abs 2). -/
@@ -142,13 +143,20 @@ example : amtsbezugCentStichtag 1997 12 100000 1000 = none ∧ amtsbezugCentStic
 
 /-- § 4 Abs 1: Bürgermeister einer Gemeinde mit mehr als 6.000 Einwohnern, ohne anderen Beruf mit Erwerbsabsicht, bekommen auf
     Antrag 125 v.H. des Gehaltes des Amtsleiters (höchste Dienstklasse, Gehaltsstufe 4). Ist die Gemeinde nicht größer als
-    6.000, gilt die Vorschrift nicht (`nichtAnwendbar`). Die Wertungen sind `antrag` und `keinAnderer`. -/
+    6.000, gilt die Vorschrift nicht (`nichtAnwendbar`). Die Wertungen sind `antrag` und `keinAnderer`.
+    **Lesart:** `gehaltAmtsleiterCent` enthält die Zulagen, die 125 v.H. gelten also auch für sie. Der Wortlaut („125% des …
+    Gehalts zuzüglich der entsprechenden … Zulagen“) lässt auch zu, die Zulagen unvervielfacht zuzuschlagen; der Satz
+    `lesart_zulagen` zeigt den Unterschied an einem Beispiel. -/
 def antragsBezugCent (einwohner gehaltAmtsleiterCent : Nat) (antrag keinAnderer : Wertung) : Geld :=
   if einwohner ≤ 6000 then .nichtAnwendbar
   else match Wertung.und antrag keinAnderer with
     | .ja => anteil gehaltAmtsleiterCent 12500
     | .nein => .nichtAnwendbar
     | .offen => .offen
+
+/-- Die zwei Lesarten des § 4 Abs 1 gehen bei Gehalt 1.000 Euro und Zulagen 100 Euro auseinander. -/
+theorem lesart_zulagen : antragsBezugCent 6001 (100000 + 10000) .ja .ja ≠ .cent (100000 * 12500 / 10000 + 10000) := by
+  decide
 
 /-- Die Sonderregel gilt nur für Gemeinden über 6.000 Einwohner: bei 6.000 gibt es keinen Antragsbezug. -/
 example : antragsBezugCent 6000 100000 .ja .ja = .nichtAnwendbar ∧ antragsBezugCent 6001 100000 .ja .ja = .cent 125000 ∧
@@ -194,23 +202,43 @@ theorem laufende_hoechstens_80 (j p : Nat) (h : laufendeProzent j = some p) : p 
   · cases h
     omega
 
+/-- Die Höchstgrenze von 80 v.H. ist genau ab 25 vollen Jahren erreicht. -/
+theorem laufende_80_ab_25 (j : Nat) : laufendeProzent j = some 80 ↔ 25 ≤ j := by
+  unfold laufendeProzent
+  split
+  · constructor
+    · intro h; cases h
+    · intro h; omega
+  · simp only [Option.some.injEq]
+    omega
+
+example : laufendeProzent 30 = some 80 := (laufende_80_ab_25 30).2 (by decide)
+
 example : laufendeProzent 9 = none ∧ laufendeProzent 10 = some 50 ∧ laufendeProzent 11 = some 52 ∧
     laufendeProzent 24 = some 78 ∧ laufendeProzent 25 = some 80 ∧ laufendeProzent 40 = some 80 := by
   decide
 
-/-- Laufende Entschädigung in Cent: der Prozentsatz des § 14 Abs 2 auf die Bemessungsgrundlage (Cent), geht sie nicht ohne
-    Rest auf, ist das Ergebnis `rundungOffen`. Die Bemessungsgrundlage ist eine Eingabe (§ 14 Abs 1; § 4 Abs 3 nicht modelliert). -/
-def laufendeCent (bemessungCent jahre : Nat) : Option Geld :=
-  (laufendeProzent jahre).map (fun p => anteil bemessungCent (p * 100))
+/-- Laufende Entschädigung in Cent: der Prozentsatz des § 14 Abs 2 auf die Bemessungsgrundlage; geht sie nicht ohne Rest
+    auf, `rundungOffen`; unter zehn Jahren `nichtAnwendbar`. Die Bemessungsgrundlage ist eine Eingabe (§ 14 Abs 1;
+    § 4 Abs 3 nicht modelliert). Bei Ausscheiden vor 1989 `none` (früheres Recht, siehe Kopf). -/
+def laufendeCent (ausscheidenJahr bemessungCent jahre : Nat) : Option Geld :=
+  if ausscheidenJahr < 1989 then none
+  else some (match laufendeProzent jahre with
+    | some p => anteil bemessungCent (p * 100)
+    | none => .nichtAnwendbar)
 
-example : laufendeCent 1000000 9 = none ∧ laufendeCent 1000000 10 = some (.cent 500000) ∧
-    laufendeCent 1000001 10 = some .rundungOffen := by
+example : laufendeCent 2027 1000000 9 = some .nichtAnwendbar ∧ laufendeCent 2027 1000000 10 = some (.cent 500000) ∧
+    laufendeCent 2027 1000001 10 = some .rundungOffen ∧ laufendeCent 1988 1000000 10 = none ∧
+    laufendeCent 1989 1000000 10 = some (.cent 500000) := by
   decide
 
 /-- § 12 Abs 1 und 3: einmalige Entschädigung nach dem Ausscheiden, wenn die Funktion mindestens sechs Jahre ununterbrochen
     ausgeübt wurde und sich keine laufende Entschädigung ergibt (`keinLaufenderAnspruch`, Wertung). Sechs Jahre bis zu acht
     Jahren: das Vierfache des Amtsbezuges im Monat des Ausscheidens; acht Jahre und mehr: das Sechsfache. `jahre` ist die
-    Funktionsdauer nach § 13 Abs 3 (`vollerJahreFunktion`). -/
+    ununterbrochene Funktionsdauer nach § 13 Abs 3 (`vollerJahreFunktion`). `amtsbezugCent` ist der maßgebende Amtsbezug:
+    Ein Amtsbezug nach § 4 Abs 1 zählt nach § 4 Abs 3 nur, wenn er bei Ausscheiden und insgesamt mindestens 72 Monate
+    bezogen wurde, auf Antrag schon ab 36 Monaten, darunter auf Antrag um 2 v.H. je fehlendem Monat vermindert; sonst der
+    Amtsbezug nach § 2 Abs 2. Das fasst § 4 Abs 3 zusammen; die Auswahl, besonders die Zählung der fehlenden Monate, trifft der Aufrufer. -/
 def einmaligeEntschaedigung (jahre amtsbezugCent : Nat) (keinLaufenderAnspruch : Wertung) : Geld :=
   if jahre < 6 then .nichtAnwendbar
   else match keinLaufenderAnspruch with

@@ -89,3 +89,20 @@ Die Befunde sind am Code oder am Text geprüft (Wortlaut des Gesamttextes). Die 
 | 22 | Behoben: Satz umbenannt in `funktionsdauer_ab_114_monaten`; Befund sagt, dass der Antrag zusätzlich nötig ist. |
 | 23 | Behoben: „§ 10 Abs 2 Satz 2“ durch § 10 Abs 2 ersetzt; Titel ohne Zusage der Modellierung von § 22. |
 | 24 | Offen: Befundprosa von `beitragGilt` nicht überarbeitet; die Aussage ist die Negation der Wertung. |
+
+## Nacharbeit
+
+Ein zweiter Durchgang (21 Befunde, davon 1 Klasse 1 und 12 Klasse 2) und die Prüfung der Nacharbeit (12 Befunde, davon 3 Klasse 1
+und 4 Klasse 2) haben die Module erneut geändert. Wo die Tabelle oben etwas als offen führt, gilt jetzt:
+
+| Gegenstand | Stand |
+| --- | --- |
+| § 26 Abs 4 und 6 NÖ | Stichtage als Eingaben: Bezug, Verkürzung und Fortzahlungsdauer ab 2024, Anrechnungsbetrag ab 2011. |
+| § 6 Abs 1, 1a, 2, 4 NÖ | `fortzahlung` liest Grundlage samt Sonderzahlungsanteil, Abzug, neue Geldansprüche und Verzicht. |
+| § 19 Abs 4b NÖ | `karenzBezugCent`; `nachVerhinderung` gilt nicht in der Karenzzeit. |
+| § 10 Abs 2 NÖ, NÖ Gemeinde-Bezügegesetz §§ 22 bis 24 | `pensionsBeitrag` und `anrechnungsbetrag` lesen beides (`nachAltfall`); nach einer Option `offen`. |
+| Art 2 Abs 3, § 34 Abs 2 Oö. | Laufende Entschädigung und Versorgungsbezüge vor 1989 `none`. |
+| § 15 Abs 5 Oö. | Zählung bis zum Monatsersten nach dem 65. Geburtstag; auf den Ruhebezug nach Abs 4 beschränkt. Nummer 2 oben (Tabellenstufe offen) ist damit überholt. |
+| § 4 Abs 1 und 3 Oö. | Lesart zu den Zulagen ausgewiesen (`lesart_zulagen`); Auswahl nach Abs 3 trifft der Aufrufer. |
+| § 13 Abs 2 Oö., § 1 Oö. | In Frage und Befundtext genannt. |
+| Stufengrenzen | Beide Seiten jeder Grenze von § 15 Abs 1 NÖ und § 2 Abs 2 Oö. als Beispiele; Monotonie des Oö. Amtsbezugs nicht bewiesen; 80 v.H. genau ab 25 Jahren (`laufende_80_ab_25`). |

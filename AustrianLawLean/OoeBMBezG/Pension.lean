@@ -28,15 +28,16 @@ von 10% zu leisten.“
 ## Annahmen
 
 * **Geburtsmonat (§ 15 Abs 4):** Eingabe als Jahr und Monat (1 bis 12) der Vollendung des 720. Lebensmonats, also des 60.
-  Geburtstags. Die Tabelle nennt Zeiträume in ganzen Monaten; der Tag spielt keine Rolle.
+  Geburtstags. Die Tabelle nennt Zeiträume in ganzen Monaten. Welcher Monat das bei Geburt an einem Monatsersten ist, hängt
+  an der Berechnung des Fristendes (nach § 903 ABGB der Vortag, also der Vormonat); das Modul entscheidet das nicht, der
+  Aufrufer gibt den Monat an.
 * **Ruhebezug und laufende Entschädigung (Lesart):** § 15 Abs 5 spricht vom Ruhebezug nach Abs 4, § 15 Abs 1 von der
   laufenden Entschädigung im Anfall mit 65. Das Modul nimmt beides als dieselbe Leistung. Der Wortlaut nennt keine
   Ausnahme; eine andere Lesart würde den Befund ändern.
-* **Zählung bis zum 65. Geburtstag (Wortlaut, offene Lesart):** § 15 Abs 5 zählt bis zum Monatsersten nach der Vollendung des
-  65. Lebensjahres. Die Tabelle des Abs 4 ersetzt nach ihrem Wortlaut nur das 65. Lebensjahr des Abs 1; ob sie auch für
-  Abs 5 gilt, ist eine Lesart, die hier nicht entschieden ist. Die Eingabe ist die Zahl der Monate bis zum 65. Geburtstag
-  (bei Tabellenpensionsalter unter 65 die Zahl bis zum Tabellenmonat, das ist die Lesart). Ob der Monat der Inanspruchnahme
-  mitzählt, sagt der Wortlaut („zwischen“) nicht.
+* **Zählung (§ 15 Abs 5):** Die Eingabe ist die Zahl der Monate zwischen der Inanspruchnahme und dem auf die Vollendung des
+  65. Lebensjahres folgenden Monatsersten, auch wenn das Pensionsalter nach Abs 4 darunter liegt: Die Tabelle ersetzt
+  nach ihrem Wortlaut das 65. Lebensjahr des Abs 1, nicht das des Abs 5. Ob der Monat der Inanspruchnahme mitzählt, sagt
+  „zwischen“ nicht; der Aufrufer zählt.
 * **Beträge:** Bezug und Beitragsgrundlagen sind Eingaben in Cent (siehe `OoeBMBezG/Bezug`).
 * **Rundung:** Das Gesetz regelt keine Rundung. Geht ein Betrag nicht ohne Rest in Cent auf, ist das Ergebnis `rundungOffen`.
 
@@ -51,9 +52,11 @@ Lebensmonat später vollenden, nennt der Text keinen anderen Lebensmonat; es gil
 * Das Pensionsalter ist für Personen, die ihren 720. Lebensmonat zwischen September 2004 und Dezember 2012 vollenden, kein
   festes Alter: Es steigt von 722 auf 780 Lebensmonate (`lebensmonat_beispiele`), also von 60 Jahren und 2 Monaten auf 65 Jahre.
   Die Stufen sind in Zeiträumen von drei Monaten gefasst; innerhalb eines Zeitraums gibt es keinen Unterschied.
-* Die Kürzung wegen früherer Inanspruchnahme ist bei 29 Monaten vor dem 65. Geburtstag gedeckelt (`kuerzung_deckel`):
+* Die Kürzung des § 15 Abs 5 (nur für den vorzeitigen Ruhebezug nach Abs 4, also bei Vollendung des 720. Lebensmonats bis
+  Dezember 2012; nicht die Kürzung bei Unfähigkeit nach Abs 3) ist ab 29 Monaten (gezählt bis zum Monatsersten nach dem 65. Geburtstag)
+  gedeckelt (`kuerzung_deckel`):
   0,35 v.H. je Monat, bis 10 v.H.; 28 Monate ergeben noch 9,80 v.H.
-* Die Kürzung nie über 10 v.H. (`kuerzung_hoechstens_10`).
+* Die Kürzung nach Abs 5 beträgt nie mehr als 10 v.H. (`kuerzung_hoechstens_10`).
 
 ## Rechtsprechung
 
@@ -105,12 +108,13 @@ example : lebensmonatStichtag 2003 2004 9 = none ∧ lebensmonatStichtag 2004 20
 
 /-- Beispiele an den Zeitraumgrenzen: bis einschließlich September 2004 gilt 722, im Oktober 2004 schon 724; im November 2005
     732; im Dezember 2012 780, und im Jänner 2013 (kein Eintrag mehr) 780 nach § 15 Abs 1. -/
-example : lebensmonat 2004 9 = 722 ∧ lebensmonat 2004 10 = 724 ∧ lebensmonat 2005 11 = 732 ∧
+theorem lebensmonat_beispiele : lebensmonat 2004 9 = 722 ∧ lebensmonat 2004 10 = 724 ∧ lebensmonat 2005 11 = 732 ∧
     lebensmonat 2010 12 = 772 ∧ lebensmonat 2011 1 = 773 ∧ lebensmonat 2012 12 = 780 ∧ lebensmonat 2013 1 = 780 := by
   decide
 
 /-- Kürzung nach § 15 Abs 5 in hundertstel Prozent: 0,35 v.H. für jeden Monat (35), höchstens 10 v.H. (1000). `monate` ist die
-    Zahl der Monate bis zum 65. Geburtstag (Eingabe, siehe Kopf). -/
+    Zahl der Monate bis zum Monatsersten nach dem 65. Geburtstag (Eingabe, siehe Kopf). Gilt nur für den Ruhebezug nach
+    Abs 4, nicht für die Kürzung bei Unfähigkeit (Abs 3). -/
 def kuerzungHundertstel (monate : Nat) : Nat :=
   min 1000 (35 * monate)
 
@@ -134,19 +138,26 @@ example : gekuerztCent 1000000 0 = .cent 1000000 ∧ gekuerztCent 1000000 28 = .
     gekuerztCent 1000000 29 = .cent 900000 ∧ gekuerztCent 1000001 28 = .rundungOffen := by
   decide
 
-/-- § 17 Abs 3: Versorgungsbezüge in Cent aus der laufenden Entschädigung `laufendeCent`: Witwe 60 v.H., Halbwaise 12 v.H.,
-    Vollwaise 30 v.H. -/
-def witwenBezugCent (laufendeCent : Nat) : Geld :=
-  anteil laufendeCent 6000
+/-- Anteil an der laufenden Entschädigung eines Bürgermeisters, der im Jahr `ausscheidenJahr` aus der Funktion ausgeschieden
+    ist. Vor 1989 `none`: Dort richtet sich die laufende Entschädigung nach früherem Recht (Art 2 Abs 3, § 34 Abs 2). -/
+def versorgungCent (ausscheidenJahr laufendeCent hundertstel : Nat) : Option Geld :=
+  if ausscheidenJahr < 1989 then none else some (anteil laufendeCent hundertstel)
 
-def halbwaisenBezugCent (laufendeCent : Nat) : Geld :=
-  anteil laufendeCent 1200
+/-- § 17 Abs 3: Witwenversorgungsbezug, 60 v.H. der laufenden Entschädigung. -/
+def witwenBezugCent (ausscheidenJahr laufendeCent : Nat) : Option Geld :=
+  versorgungCent ausscheidenJahr laufendeCent 6000
 
-def vollwaisenBezugCent (laufendeCent : Nat) : Geld :=
-  anteil laufendeCent 3000
+/-- § 17 Abs 3: Halbwaise, 12 v.H. -/
+def halbwaisenBezugCent (ausscheidenJahr laufendeCent : Nat) : Option Geld :=
+  versorgungCent ausscheidenJahr laufendeCent 1200
 
-example : witwenBezugCent 100000 = .cent 60000 ∧ halbwaisenBezugCent 100000 = .cent 12000 ∧
-    vollwaisenBezugCent 100000 = .cent 30000 ∧ witwenBezugCent 100001 = .rundungOffen := by
+/-- § 17 Abs 3: Vollwaise, 30 v.H. -/
+def vollwaisenBezugCent (ausscheidenJahr laufendeCent : Nat) : Option Geld :=
+  versorgungCent ausscheidenJahr laufendeCent 3000
+
+example : witwenBezugCent 2027 100000 = some (.cent 60000) ∧ halbwaisenBezugCent 2027 100000 = some (.cent 12000) ∧
+    vollwaisenBezugCent 2027 100000 = some (.cent 30000) ∧ witwenBezugCent 2027 100001 = some .rundungOffen ∧
+    witwenBezugCent 1988 100000 = none ∧ witwenBezugCent 1989 100000 = some (.cent 60000) := by
   decide
 
 /-- § 6 Abs 1: Beitrag des Bürgermeisters von 10 v.H. des Amtsbezuges und der Sonderzahlungen (`summeCent`). -/
