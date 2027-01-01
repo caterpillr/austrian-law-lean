@@ -79,3 +79,7 @@ Nach der Vorprüfung ergänzt: § 6 S.ObjG (`LSB40032314`) in `stand/` und als n
 **Nicht nachgelesen:** die Novelle BGBl. I Nr. 129/2026, die Suche in den Kärntner und Tiroler Landesgesetzblättern, das Salzburger Aufhebungsgesetz.
 
 Keine Rechtsauskunft.
+
+## Gate
+
+Volles Gate am 1. Jänner 2027 auf `63b50c890`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
