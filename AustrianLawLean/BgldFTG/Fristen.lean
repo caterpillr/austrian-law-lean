@@ -37,6 +37,8 @@ das heißt spätestens von da an. Was zwischen dem Inkrafttreten und diesen Tage
   Datierung im Text; die Zuordnung zum Jahr 2025 ist eine Lesart.
 * **Ausnahme des § 12 Abs 8.** Nur „sofern keine rechtliche Verpflichtung dem entgegensteht“ geht als Eingabe `ausnahme` ein. Die selektive
   frühere Löschung (§ 12 Abs 4 Z 6) nimmt nur die selektiv gelöschten Daten aus; die übrigen bleiben nach zehn Jahren zu löschen.
+* **Altfälle (offen).** § 14 enthält keine Übergangsregel dazu, ob § 12 Abs 8 auch Abwicklungen erfasst, die vor dem
+  Inkrafttreten (28. August 2025) beendet waren. Das Modell antwortet dort `offen`.
 * **Löschung nach Jahren:** wie im gemeinsamen Modul; am Jahrestag, der auf einen freien Tag fällt, ist die Pflicht `offen`.
 
 ## Rechtsprechung
@@ -48,7 +50,7 @@ erfolgt. Zu diesem Gesetz gibt es im Modell deshalb keine Entscheidung.
 
 * Die Leistungsmitteilung ist in Burgenland spätestens ab 28. Februar 2026 (Landesorgane) bzw. ab 28. August 2026 (vom Land verschiedene
   Rechtsträger) zu erfüllen (`jedenfalls ab`). Zwischen Inkrafttreten und diesem Tag stellt das Modell „offen“ fest, nicht „nein“.
-* Die Frist des § 10 Abs 1 Satz 2 endet spätestens am 14. Tag; auch eine unzumutbare Verzögerung des unverzüglichen Meldens verlängert sie nicht.
+* Die Frist des § 10 Abs 1 Satz 2 endet spätestens am 14. Tag; sie gilt auch dann, wenn das unverzügliche Melden unzumutbar ist.
   Eine Mitteilung innerhalb der Frist ist nur „ja“ bei der Eingabe `unverzueglich`.
 
 ## Spannungen
@@ -64,7 +66,9 @@ Keine belegten Spannungen.
 * § 9 Abs 1 und 2 (Abfrage vor Erlass eines Programms; Erfassung der Leistungsangebote „ehestmöglich“): Pflicht ohne Tagesfrist.
 * § 10 Abs 2 (Inhalt der Mitteilung nach § 25 TDBG 2012) und Abs 1 Satz 3 (Verantwortungsbereich): Verfahren, keine Frist.
 * § 10 Abs 1 Satz 1 (Ausnahme der Daten aus dem Dachverband): als Eingabe `ausgenommen` erfasst, nicht gerechnet.
-* § 12 Abs 8 Satz 2 (selektive frühere Löschung): nur die selektiv gelöschten Daten betreffend; nicht gerechnet.
+* § 12 Abs 8, Halbsatz zur selektiven Löschung: nur die selektiv gelöschten Daten betreffend; nicht gerechnet.
+* § 12 Abs 2 Z 5 und Abs 3 begrenzen die Speicherung schon früher (erforderliches Ausmaß, „soweit und solange“): keine Tagesfrist,
+  nicht gerechnet. Ein `nein` von `loeschungNachAbwicklungBgld` heißt nur, dass die Höchstfrist nicht abgelaufen ist.
 * § 10 Abs 3 (Richtigstellung „bis zum Ablauf des Monats“): welcher Monat gemeint ist, ist nicht gerechnet; offen.
 * § 11 (Transparenzportalabfrage „spätestens vor Gewährung“): Pflicht ohne Tagesfrist.
 * § 12 Abs 1 bis 7 und 9 (Datenkategorien, besondere Kategorien, Schutzmaßnahmen, Zwecke, Eintragung im Ergänzungsregister): keine Frist.
@@ -98,12 +102,6 @@ inductive Geltungsbereich where
 
 @key 20001529/p14/abs1 -/
 def inKrafttretenBgld : Datum := ⟨2025, 8, 28⟩
-
-/-- Spätester Beginn der Pflichten nach § 14 Abs 2 („jedenfalls ab“). -/
-def spaetestensAbBgld : Geltungsbereich → Datum
-  | .privatwirtschaft => ⟨2026, 2, 28⟩
-  | .hoheitlich => ⟨2026, 2, 28⟩
-  | .rechnungshofRechtstraeger => ⟨2026, 8, 28⟩
 
 /-- Spätester Beginn der Pflicht einer Landesstelle nach § 14 Abs 2 („jedenfalls ab“): Landesorgane und vom Land verschiedene Rechtsträger. -/
 def spaetFrist (g : Geltungsbereich) : Datum :=
@@ -145,7 +143,8 @@ def mitteilungRechtzeitigBgld (g : Geltungsbereich) (ereignis meldung : Datum) (
   | .ja => some (mitteilungRechtzeitig ereignis meldung unverzueglich)
 
 /-- Vollständigkeitserklärung für das Kalenderjahr `jahr` (§ 9 Abs 3 für die Leistungsangebote, § 10 Abs 4 für die Mitteilungen): „bis spätestens
-    1. März eines jeden Kalenderjahres für das jeweils vorangegangene Kalenderjahr“. Für Jahre vor 2025 `none` (Annahme oben). Für 2025 `offen`
+    1. März eines jeden Kalenderjahres für das jeweils vorangegangene Kalenderjahr“. Nach § 9 Abs 3 sind fehlende
+    Leistungsangebote außerdem anzuführen und zu begründen. Für Jahre vor 2025 `none` (Annahme oben). Für 2025 `offen`
     (Annahme oben). Das Jahr ist eine Kalenderzahl, keine Frist in Jahren.
 
 @key 20001529/p9/abs3
@@ -158,10 +157,14 @@ def vollstaendigkeitBgld (jahr : Nat) : Option (Wertung × Ende) :=
 /-- Löschung personenbezogener Daten nach § 12 Abs 8: zehn Jahre nach der Beendigung der vollständigen Abwicklung. `ausnahme` ist nur die
     rechtliche Verpflichtung, die dem Löschen entgegensteht (Eingabe). Die selektive frühere Löschung nach § 12 Abs 4 Z 6 betrifft nur die
     selektiv gelöschten Daten und nimmt die Pflicht für die übrigen nicht auf; sie ist deshalb keine Ausnahme dieses Satzes.
+    `nein` heißt nur, dass die Höchstfrist nicht abgelaufen ist; eine frühere Löschung kann geboten sein. Für Abwicklungen, die
+    vor dem Inkrafttreten beendet waren, `offen`.
 
 @key 20001529/p12/abs8 -/
 def loeschungNachAbwicklungBgld (beendet heute : Datum) (ausnahme : Wertung) : Wertung :=
-  loeschpflichtFaellig beendet heute 10 ausnahme
+  if beendet.jahr < 2025 then .offen
+  else if beendet.toTag < inKrafttretenBgld.toTag then .offen
+  else loeschpflichtFaellig beendet heute 10 ausnahme
 
 /-! ## Beispiele und Gegenbeispiele -/
 
@@ -191,11 +194,13 @@ example : vollstaendigkeitBgld 2025 = some (.offen, Ende.offen (AVG.Fristen.tagN
 example : vollstaendigkeitBgld 2024 = none := by decide +kernel
 example : vollstaendigkeitBgld 2026 = some (.ja, Ende.am (AVG.Fristen.tagNr 2027 3 1)) := by decide +kernel
 
-/-- Zehn Jahre nach dem 1. Juni 2016 ist der 1. Juni 2026 (Montag): am Tag selbst offen, am Tag danach fällig. -/
-example : loeschungNachAbwicklungBgld ⟨2016, 6, 1⟩ ⟨2026, 5, 31⟩ .nein = .nein := by decide +kernel
-example : loeschungNachAbwicklungBgld ⟨2016, 6, 1⟩ ⟨2026, 6, 1⟩ .nein = .offen := by decide +kernel
-example : loeschungNachAbwicklungBgld ⟨2016, 6, 1⟩ ⟨2026, 6, 2⟩ .nein = .ja := by decide +kernel
-example : loeschungNachAbwicklungBgld ⟨2016, 6, 1⟩ ⟨2026, 6, 2⟩ .ja = .nein := by decide +kernel
+/-- Zehn Jahre nach dem 1. Juni 2026 ist der 1. Juni 2036, ein Sonntag vor Pfingstmontag: bis 31. Mai nicht fällig, am 3. Juni offen,
+    am 4. Juni fällig. Eine Abwicklung aus 2016 bleibt offen. -/
+example : loeschungNachAbwicklungBgld ⟨2026, 6, 1⟩ ⟨2036, 5, 31⟩ .nein = .nein := by decide +kernel
+example : loeschungNachAbwicklungBgld ⟨2026, 6, 1⟩ ⟨2036, 6, 3⟩ .nein = .offen := by decide +kernel
+example : loeschungNachAbwicklungBgld ⟨2026, 6, 1⟩ ⟨2036, 6, 4⟩ .nein = .ja := by decide +kernel
+example : loeschungNachAbwicklungBgld ⟨2026, 6, 1⟩ ⟨2036, 6, 4⟩ .ja = .nein := by decide +kernel
+example : loeschungNachAbwicklungBgld ⟨2016, 6, 1⟩ ⟨2030, 1, 1⟩ .nein = .offen := by decide +kernel
 
 /-! ## Zuordnung der übrigen Stellen
 

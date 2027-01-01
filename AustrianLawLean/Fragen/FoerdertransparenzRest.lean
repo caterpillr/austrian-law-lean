@@ -20,8 +20,8 @@ open AustrianLawLean.Grundlagen.Fristende (Ende)
 /-- **Frage:** Das Land Burgenland zahlt Ihnen am 2. März 2026 eine Förderung aus. Es ist keine Entschädigung, sie wird nicht aus einer Datenbank
     des Dachverbands abgerufen, und sie wird nicht schon anders an die Transparenzdatenbank gemeldet. Ist eine Mitteilung des Landes am
     17. März 2026 noch rechtzeitig?
-    **Antwort:** Nein. Die Mitteilung ist spätestens innerhalb von 14 Tagen fällig, also bis 16. März 2026. Auch wenn die Meldung unzumutbar
-    wäre, gilt diese Grenze (§ 10 Abs 1 Bgld FTG). -/
+    **Antwort:** Nein. Zu melden ist unverzüglich; nur wenn das unzumutbar ist, bleiben höchstens 14 Tage, also bis 16. März 2026
+    (§ 10 Abs 1 Bgld FTG). -/
 theorem frage_bgld_mitteilung_vierzehn_tage :
     BgldFTG.Fristen.mitteilungRechtzeitigBgld .hoheitlich ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ .ja .nein .nein = some .nein ∧
     BgldFTG.Fristen.mitteilungRechtzeitigBgld .hoheitlich ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ .ja .nein .ja = some .ja ∧

@@ -64,7 +64,8 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Foerdertransparenz.Fristen
 
 /-- Löschung personenbezogener Daten nach dem Ende des Förderverfahrens `beendet`: sieben Jahre nach dem Ende, es sei denn, `ausnahme` (anhängiges
-    Verfahren oder längere Aufbewahrung) liegt vor. Für Verfahren, die vor 2015 endeten, `offen`: die frühere Fassung ist nicht gelesen.
+    Verfahren oder längere Aufbewahrung) liegt vor. `nein` heißt nur, dass die Höchstfrist nicht
+    abgelaufen ist; eine frühere Löschung kann geboten sein. Für Verfahren, die vor 2015 endeten, `offen`: die frühere Fassung ist nicht gelesen.
 
 @key 10000137/p12/abs4 -/
 def loeschungFoerderverfahren (beendet heute : Datum) (ausnahme : Wertung) : Wertung :=
@@ -105,7 +106,7 @@ example : loeschungFoerderverfahren ⟨2014, 6, 1⟩ ⟨2030, 1, 1⟩ .nein = .o
 @nicht-modelliert 10000137/p12/abs6: Erreichbarkeitsdaten (Begriff); keine Frist.
 @nicht-modelliert 10000137/p12/abs7: Daten über soziale Verhältnisse (Begriff); keine Frist.
 @nicht-modelliert 10000137/p13: Auskunftspflicht und Datenaustausch; keine Frist.
-@nicht-modelliert 10000137/p14: Richtlinien der Landesregierung für die Förderung (Abs 1 und 2 des § 14); keine Frist, nicht gelesen.
+@nicht-modelliert 10000137/p14: Richtlinien der Landesregierung für die Förderung (§ 14); ein Auftrag zu Richtlinien, keine Frist.
 @nicht-modelliert 10000137/p15: Inkrafttreten am 1. Februar 1992; nicht gerechnet.
 -/
 
