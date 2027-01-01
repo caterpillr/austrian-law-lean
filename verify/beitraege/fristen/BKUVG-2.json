@@ -1,0 +1,22 @@
+{
+ "modul": "AustrianLawLean/Alltagsfristen/BKUVG2.lean",
+ "ab_wann": {
+  "voraussetzungErfuellt": "Entstehen des Anspruchs",
+  "leistungOderAufwand": "Inanspruchnahme der Leistung",
+  "faelligkeit": "Fälligkeit der Rate"
+ },
+ "zeilen": [
+  {
+   "summe": "6c2a59a701",
+   "id": "leistungKranken"
+  },
+  {
+   "summe": "a6e0ae02cb",
+   "id": "kostenerstattung"
+  },
+  {
+   "summe": "d10bd6ef2a",
+   "id": "rentenrate"
+  }
+ ]
+}

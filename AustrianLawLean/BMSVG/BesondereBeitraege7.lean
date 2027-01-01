@@ -82,6 +82,15 @@ einen Beitrag durch den Bund „in derselben Höhe“. Für Z 6 und Z 8 steht da
 da, dass der Arbeitgeber daneben nicht mehr zahlt. Das Modell lässt das beim Arbeitgeber offen
 (`wehrdienstSchuldner`).
 
+### § 7 Abs 1: Ziffern des Wehrgesetzes in alter Zählung
+**Art:** Novelle
+Die Ziffern 5, 6, 8 und 9 passen zu § 19 Abs 1 WG 2001 in der bis 2013 geltenden Fassung
+(`NOR40065434`): Zeitsoldat, Einsatz-, Aufschub- und Auslandseinsatzpräsenzdienst. Seit 1. Jänner 2014
+(BGBl. I Nr. 181/2013, `NOR40155280`, heute `NOR40282377`) sind das Z 4, 5, 6 und 8; § 7 blieb
+unverändert. Das Modell liest § 7 mit der alten Zählung und fragt nach der Art des Dienstes
+(`Praesenzdienst`). § 87 LAG nennt dagegen Z 4, 5, 7 und 8 und damit nach heutiger Zählung die
+außerordentlichen Übungen statt des Aufschubpräsenzdienstes (`lag_wehrdienst_aufschub`).
+
 ### § 7 Abs 4: Sonderwochengeld und die Ausnahme für fortgezahlte Sonderzahlungen
 **Art:** Novelle
 Seit BGBl. I Nr. 64/2024 nennt der erste Halbsatz auch das Sonderwochengeld. Die Ausnahme am Ende
@@ -148,10 +157,27 @@ def kbgPauschalAltTagCent : Nat := 2660
     @key p7/abs1/satz1 -/
 def beitragAusTagsatzCent (tagesbetragCent tage : Nat) : Nat := laufenderBeitrag (tagesbetragCent * tage)
 
-/-- Art des Dienstes nach dem Wehrgesetz: Präsenzdienst mit Ziffer des § 19 Abs 1 WG 2001 oder
+/-- Präsenzdienstarten des § 19 Abs 1 WG 2001, soweit § 7 Abs 1 BMSVG oder § 87 LAG sie unterscheidet.
+    In Klammern die Ziffer bis 2013, mit der § 7 BMSVG rechnet, und die heutige. -/
+inductive Praesenzdienst where
+  /-- Wehrdienst als Zeitsoldat (Z 5, heute Z 4). -/
+  | zeitsoldat
+  /-- Einsatzpräsenzdienst (Z 6, heute Z 5). -/
+  | einsatz
+  /-- Aufschubpräsenzdienst bei vorläufigem Aufschub der Entlassung (Z 8, heute Z 6). -/
+  | aufschub
+  /-- Außerordentliche Übungen (Z 7, auch heute Z 7). -/
+  | ausserordentlicheUebungen
+  /-- Auslandseinsatzpräsenzdienst (Z 9, heute Z 8). -/
+  | auslandseinsatz
+  /-- Jede andere Art: Grundwehrdienst, Milizübungen, freiwillige Waffenübungen und Funktionsdienste. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- Art des Dienstes nach dem Wehrgesetz: Präsenzdienst (§ 19 Abs 1 WG 2001) oder
     Ausbildungsdienst (§§ 37 bis 39 WG). -/
 inductive Dienst where
-  | praesenz (ziffer : Nat)
+  | praesenz (art : Praesenzdienst)
   | ausbildung
   deriving DecidableEq, Repr
 
@@ -172,12 +198,11 @@ def wehrdienstSchuldner (d : Dienst) (monat : Nat) (aufrecht : Bool) : Schuldner
   else
     match d with
     | .ausbildung => { arbeitgeber := .nein, bund := .nein }
-    | .praesenz z =>
-      if z = 5 then { arbeitgeber := .nein, bund := .nein }
-      else if z = 9 then { arbeitgeber := .nein, bund := if aufrecht then .ja else .offen }
-      else if z = 6 ∨ z = 8 then
-        { arbeitgeber := if aufrecht then .offen else .nein, bund := if aufrecht then .ja else .offen }
-      else { arbeitgeber := Wertung.ofBool aufrecht, bund := .nein }
+    | .praesenz .zeitsoldat => { arbeitgeber := .nein, bund := .nein }
+    | .praesenz .auslandseinsatz => { arbeitgeber := .nein, bund := if aufrecht then .ja else .offen }
+    | .praesenz .einsatz | .praesenz .aufschub =>
+      { arbeitgeber := if aufrecht then .offen else .nein, bund := if aufrecht then .ja else .offen }
+    | .praesenz .ausserordentlicheUebungen | .praesenz .andere => { arbeitgeber := Wertung.ofBool aufrecht, bund := .nein }
 
 /-- § 7 Abs 2: Zivildienst (§ 6a ZDG) und Auslandsdienst (§ 12b ZDG): Beitrag des Arbeitgebers bei
     weiterhin aufrechtem Arbeitsverhältnis, gleiche Grundlage, keine Zwölf-Monats-Grenze.
@@ -357,8 +382,8 @@ def bemessung4 (stichtag : Datum) (vorHerabsetzungCent waehrendCent : Nat) (kurz
 
 /-- Ein Zeitsoldat hat ab dem 13. Monat keinen Beitrag, weder vom Arbeitgeber noch vom Bund. -/
 theorem bmsvg_zeitsoldat_nach_zwoelf :
-    wehrdienstSchuldner (.praesenz 5) 12 true = ⟨.ja, .nein⟩ ∧
-    wehrdienstSchuldner (.praesenz 5) 13 true = ⟨.nein, .nein⟩ := by decide
+    wehrdienstSchuldner (.praesenz .zeitsoldat) 12 true = ⟨.ja, .nein⟩ ∧
+    wehrdienstSchuldner (.praesenz .zeitsoldat) 13 true = ⟨.nein, .nein⟩ := by decide
 
 /-- Sonderwochengeld mit fortgezahlten Sonderzahlungen ist offen, Wochengeld nicht. -/
 theorem sonderwochengeld_offen :
@@ -389,10 +414,10 @@ example :
     sonderzahlungenInBasis ⟨2022, 8, 31⟩ true false false = .offen := by decide
 
 example :
-    wehrdienstSchuldner (.praesenz 6) 13 true = ⟨.offen, .ja⟩ ∧
-    wehrdienstSchuldner (.praesenz 9) 13 true = ⟨.nein, .ja⟩ ∧
+    wehrdienstSchuldner (.praesenz .einsatz) 13 true = ⟨.offen, .ja⟩ ∧
+    wehrdienstSchuldner (.praesenz .auslandseinsatz) 13 true = ⟨.nein, .ja⟩ ∧
     wehrdienstSchuldner .ausbildung 13 true = ⟨.nein, .nein⟩ ∧
-    wehrdienstSchuldner (.praesenz 1) 6 false = ⟨.nein, .nein⟩ ∧
+    wehrdienstSchuldner (.praesenz .andere) 6 false = ⟨.nein, .nein⟩ ∧
     zivildienstArbeitgeber true = .ja ∧ rechtstraegerSchuldet false = .offen ∧
     beitragAusTagsatzCent kbgAltTagCent 30 = 666 ∧ freistellungBeitragCent ⟨2026, 1, 1⟩ 30 = some 1220 ∧
     wochengeldBasis ⟨2026, 1, 1⟩ false 900000 150000 true = some 350000 ∧
@@ -418,9 +443,10 @@ example :
 
 example :
     kbgAltTagCent = 1453 ∧ kbgPauschalAltTagCent = 2660 ∧
-    wehrdienstSchuldner (.praesenz 9) 13 false = ⟨.nein, .offen⟩ ∧
-    wehrdienstSchuldner (.praesenz 8) 13 true = ⟨.offen, .ja⟩ ∧ wehrdienstSchuldner (.praesenz 8) 13 false = ⟨.nein, .offen⟩ ∧
-    wehrdienstSchuldner (.praesenz 7) 13 true = ⟨.ja, .nein⟩ ∧ wehrdienstSchuldner (.praesenz 7) 13 false = ⟨.nein, .nein⟩ ∧
+    wehrdienstSchuldner (.praesenz .auslandseinsatz) 13 false = ⟨.nein, .offen⟩ ∧
+    wehrdienstSchuldner (.praesenz .aufschub) 13 true = ⟨.offen, .ja⟩ ∧ wehrdienstSchuldner (.praesenz .aufschub) 13 false = ⟨.nein, .offen⟩ ∧
+    wehrdienstSchuldner (.praesenz .ausserordentlicheUebungen) 13 true = ⟨.ja, .nein⟩ ∧
+    wehrdienstSchuldner (.praesenz .andere) 13 true = ⟨.ja, .nein⟩ ∧ wehrdienstSchuldner (.praesenz .andere) 13 false = ⟨.nein, .nein⟩ ∧
     rechtstraegerSchuldet true = .ja ∧ sonderzahlungenInBasis ⟨2026, 1, 1⟩ false true false = .ja ∧
     sonderzahlungenInBasis ⟨2026, 1, 1⟩ false false false = .ja ∧
     wochengeldBasis ⟨2026, 1, 1⟩ false 3 0 false = some 1 ∧
