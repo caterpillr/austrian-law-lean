@@ -1205,6 +1205,499 @@
       "dateien": [
         "AustrianLawLean/BSVG/Auszahlung.lean"
       ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR40150974",
+      "hash": "sha256:6b73f7735f7833aa73caeba541e4a51f9191d7354415f81c49d014d323ef7299",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvAnspruch.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR40242784",
+      "hash": "sha256:474efa615744a733d193781d58a5b7898d00cdf42fd3e3122a91b644214c1d7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvAnspruch.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "75a",
+      "dokumentnummer": "NOR40006097",
+      "hash": "sha256:be31cb154bbc2874e1637a306930dfbb06201dc99a42120d612d4b2b545dc5a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvAnspruch.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40241535",
+      "hash": "sha256:eba39d1c8a0967df4197cd08c41773c68a91ae0946c963d1c35be558d9167e78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvAnspruch.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "76a",
+      "dokumentnummer": "NOR40178515",
+      "hash": "sha256:11a6341b01afbdc532288f75d392b605e0c624bb55bd595e24997c077161db2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvAnspruch.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40110713",
+      "hash": "sha256:67916b24ea30f1e1fa58a6a2452036c0c220baddc74fd22d9a332347fba81e2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvAnspruch.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40275090",
+      "hash": "sha256:3af2e2fc306c34d294fef3cf6faa241dc44b431516bbdf88cb278a41066b5900",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvAnspruch.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40006101",
+      "hash": "sha256:5478e0a7d00f8ecee1781410276a91e12a0acda876d2e40c428bd91052b9bb90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvAnspruch.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "80a",
+      "dokumentnummer": "NOR40061346",
+      "hash": "sha256:a5ba8ca80196b34851e6d5f54c27d6319752126af84283553e22289f98e99c19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvAnspruch.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40110716",
+      "hash": "sha256:256ce3c50523766b96128c688d6bcad2926528967635acff1281a89f22240372",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvAnspruch.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40264416",
+      "hash": "sha256:a82f121706a279fb591e52cefa99aab57398e272875f7c45aa1ad583c1f9a2c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvKostenanteil.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40269478",
+      "hash": "sha256:d4a7ebb241071ec9c32b1955ba41c42c04f0c4dd6d5b82660629c6b0bd68dde2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvKostenanteil.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR40242781",
+      "hash": "sha256:5ebbab0a6dab1c61fc675110e85f1ced55dbe75f436c67eac6870f1cf5178818",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvKostenanteil.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR40196070",
+      "hash": "sha256:82b9df2210bf1266fd60616ba83920325cb7f8e24f574c302b391067e447da8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvKostenanteil.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40176673",
+      "hash": "sha256:e9fa364872eb2e24416a0b809d18f56a4c956f10e852a016b7bb2410cc47525e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvLeistungen.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40211472",
+      "hash": "sha256:baa59452bc622861ffc02cec30205a3eeffc767c0759cc29c70c91683764ddf2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvLeistungen.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "82a",
+      "dokumentnummer": "NOR40006107",
+      "hash": "sha256:4bd467b72f7586b891e86ec94350ed728ae90fcd2f39d68cdfc636b3300071d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvLeistungen.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40006108",
+      "hash": "sha256:df948dfad3e62685cef890a6999a3cb49b362caf1939e516733cb21135e757ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvLeistungen.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40265306",
+      "hash": "sha256:6459686735c61dedf0276e2700d1886c544a191a821d97d0de34e74741792dc4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvLeistungen.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR40178518",
+      "hash": "sha256:5759a147c42b0c454801556e7669e627b9a01557bc00689330ae57111925b54f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvLeistungen.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR40062094",
+      "hash": "sha256:3b7558723c86494a47fb8c858c8deb34e2e51bf2e3c6db3bf1b02670d06617ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvLeistungen.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR40061354",
+      "hash": "sha256:05dc4c620c64ec6906fc27b15bf78a96c61d2c3473f431dc2da836dd0342b276",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvLeistungen.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR40174418",
+      "hash": "sha256:b54e9cee280a5e01554249af37661a28f9b8e52730e0d9815030ef29823875d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvLeistungen.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR40022606",
+      "hash": "sha256:b1463f40337c5e24ef9e5a279959d7ace52308c6d4df4e79a6bd6e4eaea2f1d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvLeistungen.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "93a",
+      "dokumentnummer": "NOR40006120",
+      "hash": "sha256:1d7823f5769cf4d9b534abc093ee1cf4b224261027108ed04d1e098c9eacb537",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvLeistungen.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR40006121",
+      "hash": "sha256:4b600ae0ae39b1e915624802bad742dacd8d2251f11daed0039a5695a7070d8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvLeistungen.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40146697",
+      "hash": "sha256:d29e9d00845ebbd6948e52e6cd390c9fe6bc393974b5c9c59a25b07c9952c81a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvZahnReha.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "95a",
+      "dokumentnummer": "NOR40161702",
+      "hash": "sha256:59209525ddbeac50b347c142a8f32c7e9276720aa39d9d54a0e158dba2c5933d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvZahnReha.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR40022070",
+      "hash": "sha256:cddfdebbcd86e6a72991516b467b3b0ec938cbc91afeeaf6455dbf3d39400c57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvZahnReha.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "96a",
+      "dokumentnummer": "NOR40211474",
+      "hash": "sha256:f3bdc79221d2ff49db733e9bbd72fe4cfd5bf24de25913989f12a230ea51df29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvZahnReha.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "96b",
+      "dokumentnummer": "NOR40150975",
+      "hash": "sha256:452bcfa71628127157965e01d026653ac6450904cada1608ffe9adabfb1054a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvZahnReha.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR40264420",
+      "hash": "sha256:b7ab6e9ddfb9e2248181c88a33f05bee95c6db545aa122ae6f241dc0df3c04fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvZahnReha.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "NOR40150976",
+      "hash": "sha256:319a6e777756aa02645ecc9616bee60b0d8350ad1083d8841e1ab146a425d872",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvZahnReha.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "101a",
+      "dokumentnummer": "NOR40061347",
+      "hash": "sha256:3a8f5dc161f19bb9788d323712acf79d8c3820a0d3abf9d99b9abd66d327e407",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvZahnReha.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR40264418",
+      "hash": "sha256:cc7b683fa0938cd15e8252c91d07703613789244169dfb5477014c3ff2a668fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvMutterschaft.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR40283210",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvMutterschaft.lean"
+      ],
+      "historisch": [
+        "NOR40241537"
+      ],
+      "gilt_ab": "2027-01-01"
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR40283212",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvMutterschaft.lean"
+      ],
+      "gilt_ab": "2027-01-01"
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "99b",
+      "dokumentnummer": "NOR40211463",
+      "hash": "sha256:dc250b4fb78c185e6d950de8543ef792b339c32815f4eb8f8d65c1bf5fb52cea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/KvMutterschaft.lean"
+      ]
     }
   ],
   "judikatur": [
