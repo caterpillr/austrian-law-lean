@@ -1684,6 +1684,11 @@
 | [`BSVG/KvZahnReha.lean`](AustrianLawLean/BSVG/KvZahnReha.lean) | §§ 95 bis 96b, 100 bis 101a BSVG, SVS-Satzung §§ 8, 10, OGH RS0085831, RS0119105 | `bsvg_spange`, `bsvg_reha_zuzahlung_2027` |
 | [`BSVG/Meldung.lean`](AustrianLawLean/BSVG/Meldung.lean) | §§ 16 bis 22 BSVG, VwGH 89/08/0206 | `anmeldung_ein_monat`, `pension_sieben_tage`, `saeumnis_hoechstbeitrag`, `bsvg_strafrahmen_440` |
 | [`BSVG/Pflicht.lean`](AustrianLawLean/BSVG/Pflicht.lean) | §§ 1a bis 2b BSVG, VwGH Ra 2026/08/0087, Ra 2022/08/0125, Ro 2022/08/0008 | `hobby_zaehlt`, `ausbildung_schliesst_aus`, `ehegatten_beide`, `einheitswert_grenzen`, `alter_fuenfzehn` |
+| [`BSVG/PvBemessung.lean`](AustrianLawLean/BSVG/PvBemessung.lean) | §§ 113, 114, 116 bis 118, 118c BSVG, OGH RS0111597 | `bsvg_grundlage_klassen`, `bsvg_zwei_grundlagen` |
+| [`BSVG/PvErstattung.lean`](AustrianLawLean/BSVG/PvErstattung.lean) | § 118b BSVG | `nur_bsvg_erstattung`, `ohne_bsvg_keine` |
+| [`BSVG/PvKinder.lean`](AustrianLawLean/BSVG/PvKinder.lean) | § 119 BSVG, OGH RS0111128 | `enkel_braucht_alle_drei`, `kind_ueber_27_nur_erwerbsunfaehig` |
+| [`BSVG/PvWartezeit.lean`](AustrianLawLean/BSVG/PvWartezeit.lean) | §§ 102 bis 104, 110 bis 112 BSVG, OGH RS0084524 | `bsvg_schule_und_kind_offen`, `neutral_nach_uebergabe` |
+| [`BSVG/PvZeiten.lean`](AustrianLawLean/BSVG/PvZeiten.lean) | §§ 105 bis 109 BSVG, OGH RS0085959, RS0110716 | `bsvg_freiwillig_monat_des_stichtags_unwirksam`, `verfolgung_ohne_drei_jahre` |
 | [`BSVG/Ruhen.lean`](AustrianLawLean/BSVG/Ruhen.lean) | §§ 54 bis 60 BSVG (Ruhen bei Haft, Ausland und Präsenzdienst, Erwerbseinkommen, Zusammentreffen, Änderungen) | `bsvg_ruhen_haft_beispiele`, `bsvg_ausland_nur_unfallversicherung`, `bsvg_zusammentreffen_beispiele` |
 | [`BTVG/Gesetzeskopf.lean`](AustrianLawLean/BTVG/Gesetzeskopf.lean) | § 0 BTVG (Kopf: Stammfassung, jüngste Novelle) | `novellen_inkraft` |
 | [`BTVG/Haftung.lean`](AustrianLawLean/BTVG/Haftung.lean) | §§ 14 Abs 2 und 3, 15, 16, 17 BTVG, OGH RS0132451, RS0131556 | `verjaehrung_grenze`, `keine_haftung_eigenstaendig`, `uebergang_mit_einlangen`, `strafrahmen_je_ziffer` |
