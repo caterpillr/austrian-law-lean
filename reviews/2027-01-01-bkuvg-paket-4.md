@@ -116,3 +116,7 @@ Alle neuen Funktionen gegen den Normtext der §§ 87 bis 117b gelesen, dazu die 
 * `Dienstunfall.Unfall`: alle Merkmale sind jetzt Pflichtfelder (vorher stille Voreinstellung `false`); Beispiele gehen ausdrücklich von `musterUnfall` aus.
 
 Mutation von `beurteilung`: 24 gültige Mutanten, alle getötet. Nicht nachgelesen: die Rechtssätze und die Materialien.
+
+## Gate
+
+Volles Gate am 1. Jänner 2027 auf `63743a0b6`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
