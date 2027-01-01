@@ -3930,6 +3930,7 @@ import AustrianLawLean.Fragen.WahlkammernRest
 import AustrianLawLean.Fragen.WaldBegriff
 import AustrianLawLean.Fragen.WaldFlaechen
 import AustrianLawLean.Fragen.WaldWeide
+import AustrianLawLean.Fragen.WaldWeideNoeKrnt
 import AustrianLawLean.Fragen.WaldWeideSbgStmk
 import AustrianLawLean.Fragen.WasserAnschluss
 import AustrianLawLean.Fragen.WasserPlanungUndHochwasserkarten
@@ -5198,6 +5199,8 @@ import AustrianLawLean.KrntIPPC.Geltung
 import AustrianLawLean.KrntIPPC.Strafen
 import AustrianLawLean.KrntKFSchG.Genehmigung
 import AustrianLawLean.KrntKJHKV.Kraefte
+import AustrianLawLean.KrntLFG.Teilung
+import AustrianLawLean.KrntLFG.Wildbach
 import AustrianLawLean.KrntLPMG.Ausbildung
 import AustrianLawLean.KrntLPMG.Strafen
 import AustrianLawLean.KrntLRH.Pruefung
@@ -6088,6 +6091,11 @@ import AustrianLawLean.NOeWLAG.Strafen
 import AustrianLawLean.NOeWLAG.WCSpuelung
 import AustrianLawLean.NOeWVTriesting.Gebuehren
 import AustrianLawLean.NOeWVTriesting.Strafen
+import AustrianLawLean.NOeWWSG.Ablosung
+import AustrianLawLean.NOeWWSG.Elementarholz
+import AustrianLawLean.NOeWWSG.Holzpreis
+import AustrianLawLean.NOeWWSG.Strafe
+import AustrianLawLean.NOeWWSG.Teilung
 import AustrianLawLean.NormG.Normengesetz2016
 import AustrianLawLean.NotariatsaktsG.Pflicht
 import AustrianLawLean.NotPG.Pruefung

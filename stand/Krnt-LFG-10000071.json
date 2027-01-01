@@ -1,0 +1,107 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000071",
+  "indizes": [
+    "77 Feldschutz und Forstrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Krnt LFG",
+      "gesetzesnummer": "10000071",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40019935",
+      "hash": "sha256:20530768ec4b2a7d8fb37fd9b16da1b30acd8142de20b23cadbe9411da0f88e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntLFG/Teilung.lean"
+      ]
+    },
+    {
+      "kurz": "Krnt LFG",
+      "gesetzesnummer": "10000071",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40019936",
+      "hash": "sha256:0e7a037259fcdb654093f22d0a0057f4010a71b916e372e698dc93166e79b23e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntLFG/Teilung.lean"
+      ]
+    },
+    {
+      "kurz": "Krnt LFG",
+      "gesetzesnummer": "10000071",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT12000528",
+      "hash": "sha256:8cb1f6c7f85ae1129f3aec1d3d80d94f6487053cb4517365a3663e28da403119",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntLFG/Wildbach.lean"
+      ]
+    },
+    {
+      "kurz": "Krnt LFG",
+      "gesetzesnummer": "10000071",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT12000539",
+      "hash": "sha256:0cda0371c44740ca8dd844afae8e8291d242b4e6ce24542d6e01990ddcd77873",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntLFG/Wildbach.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Krnt LFG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KrntLFG/Teilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Krnt LFG §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KrntLFG/Teilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Krnt LFG §1",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/KrntLFG/Teilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Krnt LFG §2",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/KrntLFG/Teilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Krnt LFG §4",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/KrntLFG/Wildbach.lean"
+      ]
+    }
+  ]
+}
