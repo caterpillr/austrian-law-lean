@@ -28,7 +28,7 @@ Suche nach dem Gesetzestitel „Wald- und Weideservituten-Landesgesetz“ in Vwg
 
 * „Nach Ablauf von zehn Jahren“ rechnet das Modell ab dem Tag des letzten Antrags (oder der letzten Preisfestsetzung): zehn Jahre
   später ist der Jahrestag. Welcher Tag als letzter Tag der Frist zählt, sagt der Text nicht.
-* Ob außerordentliche Verhältnisse vorliegen, ist eine Wertung (Eingabe).
+* Ob sich die Verhältnisse geändert haben und ob außerordentliche Verhältnisse vorliegen, ist eine Wertung (Eingabe).
 
 ## Lesarten
 
@@ -36,6 +36,7 @@ Suche nach dem Gesetzestitel „Wald- und Weideservituten-Landesgesetz“ in Vwg
    weil die Zählweise nicht geregelt ist; vor dem Jahrestag `nein`; nach dem Jahrestag ist sie erfüllt, die Zulässigkeit aber
    nicht gesagt.
 2. Bei außerordentlichen Verhältnissen entfällt die Grenze; das Modell sagt dann nur, dass die Grenze nicht entgegensteht.
+3. Ohne Änderung der Verhältnisse gibt es keinen Anlass zur Preisänderung: `nein`.
 
 ## Nicht modelliert
 
@@ -44,40 +45,50 @@ Suche nach dem Gesetzestitel „Wald- und Weideservituten-Landesgesetz“ in Vwg
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 9 NÖ WWSG (Preis für entgeltlichen Holz- und Streubezug, Antrag nach zehn Jahren) | `zehn_jahre_grenze`, `ausserordentlich_ohne_grenze`
+-- Modultabelle: § 9 NÖ WWSG (Preis für entgeltlichen Holz- und Streubezug, Antrag nach zehn Jahren) | `zehn_jahre_grenze`, `ohne_aenderung_nein`, `ausserordentlich_ohne_grenze`
 
 namespace AustrianLawLean.NOeWWSG.Holzpreis
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- Ist die Zehnjahresgrenze für den Antrag auf Preisänderung erfüllt? Vor dem 1. Jänner 2015 `offen`. Bei außerordentlichen
-    Verhältnissen (`ausserordentlich = ja`) entfällt die Grenze: `ja`. Sonst: vor dem Jahrestag `nein`, am Jahrestag `offen`,
-    danach `ja` (Lesart 1). `letzterAntrag` ist der Tag des letzten Antrags oder der letzten Festsetzung. @key p9 -/
-def preisantragZulaessig (stichtag : Datum) (ausserordentlich : Wertung) (letzterAntrag antrag : Datum) : Wertung :=
-  if Datum.lt stichtag ⟨2015, 1, 1⟩ then .offen
-  else match ausserordentlich with
-    | .ja => .ja
-    | .nein =>
-        let jahrestag := Datum.plusJahre letzterAntrag 10
-        if Datum.lt antrag jahrestag then .nein
-        else if Datum.le antrag jahrestag then .offen
-        else .ja
-    | .offen => .offen
+/-- Die Zehnjahresgrenze: bei außerordentlichen Verhältnissen (`ausserordentlich = ja`) entfällt sie (`ja`). Sonst: vor dem Jahrestag
+    des letzten Antrags `nein`, am Jahrestag `offen`, danach `ja` (Lesart 1). `letzterAntrag` ist der Tag des letzten Antrags oder der
+    letzten Festsetzung. -/
+def zehnJahreGrenze (ausserordentlich : Wertung) (letzterAntrag antrag : Datum) : Wertung :=
+  match ausserordentlich with
+  | .ja => .ja
+  | .nein =>
+      let jahrestag := Datum.plusJahre letzterAntrag 10
+      if Datum.lt antrag jahrestag then .nein
+      else if Datum.le antrag jahrestag then .offen
+      else .ja
+  | .offen => .offen
 
-/-- Zehn Jahre nach dem letzten Antrag: am Jahrestag `offen`, einen Tag vorher `nein`, einen Tag danach `ja`. -/
+/-- Ist der Antrag auf Preisänderung zulässig? Vor dem 1. Jänner 2015 `offen`. Ohne geänderte Verhältnisse `nein` (Lesart 3), sonst
+    die Zehnjahresgrenze. Die Änderung ist notwendig, die Grenze auch: `ja` nur, wenn beide `ja` sind (`und`). @key p9 -/
+def preisantragZulaessig (stichtag : Datum) (verhaeltnisseGeaendert ausserordentlich : Wertung) (letzterAntrag antrag : Datum) : Wertung :=
+  if Datum.lt stichtag ⟨2015, 1, 1⟩ then .offen
+  else Wertung.und verhaeltnisseGeaendert (zehnJahreGrenze ausserordentlich letzterAntrag antrag)
+
+/-- Zehn Jahre nach dem letzten Antrag (bei geänderten Verhältnissen): am Jahrestag `offen`, einen Tag vorher `nein`, einen Tag danach `ja`. -/
 theorem zehn_jahre_grenze :
-    preisantragZulaessig ⟨2027, 1, 2⟩ .nein ⟨2016, 3, 1⟩ ⟨2026, 2, 28⟩ = .nein ∧
-    preisantragZulaessig ⟨2027, 1, 2⟩ .nein ⟨2016, 3, 1⟩ ⟨2026, 3, 1⟩ = .offen ∧
-    preisantragZulaessig ⟨2027, 1, 2⟩ .nein ⟨2016, 3, 1⟩ ⟨2026, 3, 2⟩ = .ja := by
+    preisantragZulaessig ⟨2027, 1, 2⟩ .ja .nein ⟨2016, 3, 1⟩ ⟨2026, 2, 28⟩ = .nein ∧
+    preisantragZulaessig ⟨2027, 1, 2⟩ .ja .nein ⟨2016, 3, 1⟩ ⟨2026, 3, 1⟩ = .offen ∧
+    preisantragZulaessig ⟨2027, 1, 2⟩ .ja .nein ⟨2016, 3, 1⟩ ⟨2026, 3, 2⟩ = .ja := by
+  decide
+
+/-- Ohne geänderte Verhältnisse ist der Antrag auch nach zehn Jahren `nein`. -/
+theorem ohne_aenderung_nein :
+    preisantragZulaessig ⟨2027, 1, 2⟩ .nein .nein ⟨2016, 3, 1⟩ ⟨2026, 3, 2⟩ = .nein := by
   decide
 
 /-- Bei außerordentlichen Verhältnissen entfällt die Grenze, auch vor dem Jahrestag. -/
 theorem ausserordentlich_ohne_grenze :
-    preisantragZulaessig ⟨2027, 1, 2⟩ .ja ⟨2016, 3, 1⟩ ⟨2026, 2, 28⟩ = .ja := by
+    preisantragZulaessig ⟨2027, 1, 2⟩ .ja .ja ⟨2016, 3, 1⟩ ⟨2026, 2, 28⟩ = .ja := by
   decide
 
 /-- Beispiel: Ungeklärte außerordentliche Verhältnisse lassen die Grenze offen. -/
-example : preisantragZulaessig ⟨2027, 1, 2⟩ .offen ⟨2016, 3, 1⟩ ⟨2026, 2, 28⟩ = .offen := by decide
+example : preisantragZulaessig ⟨2027, 1, 2⟩ .ja .offen ⟨2016, 3, 1⟩ ⟨2026, 2, 28⟩ = .offen := by decide
 
 end AustrianLawLean.NOeWWSG.Holzpreis

@@ -17,7 +17,7 @@ zugrunde zu legen sind; sie werden hier nicht gerechnet.
 Zitate:
 * **§ 19 Abs 2 NÖ WWSG:** „Aus dem nichtbelasteten Besitz des Verpflichteten darf gegen seinen Willen ein Ablösungsgrundstück nur
   ausgewählt werden, wenn ein den Voraussetzungen des Abs. 1 entsprechendes Grundstück nicht vorhanden ist.“
-* **§ 19 Abs 3 Satz 3 und 4 NÖ WWSG:** „Das Ablösungsgrundstück ist so auszuwählen, daß die allenfalls erforderliche
+* **§ 19 Abs 3 Satz 3 NÖ WWSG:** „Das Ablösungsgrundstück ist so auszuwählen, daß die allenfalls erforderliche
   Geldausgleichung ein Viertel des Wertes des abgelösten Nutzungsrechtes nicht übersteigt, es sei denn, daß die Berechtigten einer
   höheren Geldausgleichung zustimmen.“
 * **§ 22 Abs 4 Satz 1 und 2 NÖ WWSG:** „Die Zustimmung des Berechtigten zur Ablösung ist erforderlich, wenn die in Geld zu
@@ -59,6 +59,8 @@ Suche nach dem Gesetzestitel „Wald- und Weideservituten-Landesgesetz“ in Vwg
   der Text nicht angibt.
 * § 22 Abs 2, Abs 3 (Einlösung der Restfläche) und Abs 4 Satz 3 (Geldentschädigung an den Verpflichteten).
 * § 27 (Ermittlung des Wertes: Tarifpreise, Stockpreis, Zinsfuß).
+* § 30 (Gewerbeholz): Abs 1 und 3 ordnen die Ablösung nach Abwägung oder auf Verlangen an, nicht nach den Nummern des § 26 Abs 1;
+  § 26 ist dort nicht als Voraussetzung gerechnet (Abwägung ist eine Wertung der Behörde).
 * § 40a Abs 6 und § 40b Abs 5 (Umweltverträglichkeitsprüfung vor dem Bescheid über eine Schaffung von Reinweide nach § 21, bei
   Rodungen über 20 ha): eine Voraussetzung des Bescheides, die der Text an dieser Stelle nennt. Sie ist hier nicht geprüft; die
   Ergebnisse dieses Moduls sagen nichts darüber, ob eine UVP nötig ist.

@@ -22,13 +22,13 @@ Zitate:
   entstehen können und die Beschädigung von Ufern, Brücken, Schutz- und Regulierungsbauten ausgeschlossen erscheint.“
 * **§ 15 Abs 1 K-LFG:** „Eine Verwaltungsübertretung begeht, wer a) gegen das Verbot des § 4 Abs 1 verstößt, b) die Bestimmungen des § 5 übertritt.“
 * **§ 15 Abs 2 K-LFG:** „Verwaltungsübertretungen sind von der Bezirksverwaltungsbehörde mit Geldstrafe bis zu 7260 Euro zu bestrafen.“
-* **§ 17 K-LFG (paraphrasiert, Wortlaut nicht im Zwischenspeicher):** die Vollziehung der Abschnitte 1 und 2 und des § 15 ist Bundessache.
+* **§ 17 K-LFG (paraphrasiert; Wortlaut in der Gesamtfassung, nicht als Einzeldokument zitiert):** die Vollziehung der Abschnitte 1 und 2 und des § 15 ist Bundessache.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 2. Jänner 2027 (RIS-Norm „ForstG Krnt 1979“, Vwgh 14 Treffer, Lvwg 2 Treffer). Zu § 4 und § 15 ist im gelesenen Text kein
+Abgefragt am 1. Jänner 2027 (RIS-Norm „ForstG Krnt 1979“, Vwgh 14 Treffer, Lvwg 2 Treffer). Zu § 4 und § 15 ist im gelesenen Text kein
 Rechtssatz gefunden. Der Beschluss LVwG Kärnten 23. 6. 2023, KLVwG-110-111/4/2023 (`ECLI:AT:LVWGKA:2023:KLVwG.110.111.4.2023`), betrifft
 den Auftrag nach § 6 Abs 2 (Übelstände im Wildbach); seine Normliste nennt auch § 4, der Text ist hier nicht verwertet. Zu § 4 und § 15 ist die Suche nach einzelnen Rechtssätzen nicht
 vollständig abgeschlossen: das ist offen.
