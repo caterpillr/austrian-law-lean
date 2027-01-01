@@ -39,7 +39,7 @@ Abgefragt am 1. Jänner 2027: `ris.py judikatur "VBG §5"` (8 Treffer, gelesen),
 
 ## Befunde
 
-* Vertragsbedienstete müssen den Dienstweg auch für Rechtsmittel in Dienstrechtssachen einhalten; § 54 Abs 3 BDG gilt nicht (`vbg_kein_dienstwegfrei_bei_rechtsmittel`).
+* Nur sonstige Anbringen zum Dienstverhältnis gehören in den Dienstweg; für Rechtsmittel und Klagen sagt das VBG nichts (`vbg_dienstweg_nur_fuer_sonstige_anbringen`).
 
 ## Nicht modelliert
 
@@ -54,7 +54,7 @@ Abgefragt am 1. Jänner 2027: `ris.py judikatur "VBG §5"` (8 Treffer, gelesen),
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5 bis 5d, 7, 7a VBG (Dienstpflichten mit BDG, Telearbeit, Nebentätigkeit, Dienstverhinderung) | `vbg_kein_dienstwegfrei_bei_rechtsmittel`, `vbg_teilzeit_nebentaetigkeit_genehmigung`, `vbg_bescheinigung_ab_viertem_tag`
+-- Modultabelle: §§ 5 bis 5d, 7, 7a VBG (Dienstpflichten mit BDG, Telearbeit, Nebentätigkeit, Dienstverhinderung) | `vbg_dienstweg_nur_fuer_sonstige_anbringen`, `vbg_teilzeit_nebentaetigkeit_genehmigung`, `vbg_bescheinigung_ab_viertem_tag`
 
 namespace AustrianLawLean.VBG.Dienstpflichten
 
@@ -103,18 +103,23 @@ example : nachParagraph5Anzuwenden .paragraph43oder43a = true ∧ nachParagraph5
     nachParagraph5Anzuwenden .paragraph54Abs1_2oder4 = true ∧ nachParagraph5Anzuwenden .paragraph54Abs3 = false ∧
     nachParagraph5Anzuwenden .paragraph55bis59 = true ∧ nachParagraph5Anzuwenden .andere = false := by decide
 
-/-- § 54 Abs 1, 2 und 4 BDG mit § 5 Abs 1 VBG: Muss der Dienstweg eingehalten werden? Abweichung: § 54 Abs 3 gilt nicht, die
-    Befreiung für Rechtsmittel, Säumnisbeschwerden und Höchstgerichte in Dienstrechtssachen also nicht.
+/-- § 54 Abs 1, 2 und 4 BDG mit § 5 Abs 1 VBG: Muss der Dienstweg eingehalten werden? § 54 Abs 3 BDG (Rechtsmittel,
+    Säumnisbeschwerden, Höchstgerichte ohne Dienstweg) ist nicht genannt. Daraus folgt nicht, dass solche Eingaben in den Dienstweg
+    gehören: Das Dienstverhältnis ist privatrechtlich, Ansprüche daraus werden mit Klage beim Arbeits- und Sozialgericht verfolgt,
+    und eine Klage ist kein Anbringen bei der oder dem Vorgesetzten. Für diese Eingaben deshalb `none`: Das VBG sagt dazu nichts.
     @key p5/abs1/satz1 -/
-def dienstwegErforderlich (e : BDG.Meldungen.Eingabe) (gefahrImVerzug unzumutbar meldungNach53a : Bool) : Bool :=
-  BDG.Meldungen.dienstwegErforderlich e false gefahrImVerzug unzumutbar meldungNach53a
+def dienstwegErforderlich (e : BDG.Meldungen.Eingabe) (gefahrImVerzug unzumutbar meldungNach53a : Bool) : Option Bool :=
+  if e = .sonstiges then some (BDG.Meldungen.dienstwegErforderlich e false gefahrImVerzug unzumutbar meldungNach53a) else none
 
-/-- Befund: Ein Rechtsmittel in einer Dienstrechtssache braucht beim Beamten keinen Dienstweg, bei der Vertragsbediensteten (ohne
-    Gefahr, Unzumutbarkeit oder Hinweisgebung) schon. -/
-theorem vbg_kein_dienstwegfrei_bei_rechtsmittel :
+/-- Befund: Sonstige Anbringen zum Dienstverhältnis gehören in den Dienstweg, außer bei Gefahr im Verzug, Unzumutbarkeit oder
+    Hinweisgebung. Für Rechtsmittel befreit das BDG die Beamten ausdrücklich; für Vertragsbedienstete sagt das VBG dazu nichts. -/
+theorem vbg_dienstweg_nur_fuer_sonstige_anbringen :
+    dienstwegErforderlich .sonstiges false false false = some true ∧ dienstwegErforderlich .sonstiges true false false = some false ∧
+    dienstwegErforderlich .sonstiges false true false = some false ∧ dienstwegErforderlich .sonstiges false false true = some false ∧
     BDG.Meldungen.dienstwegErforderlich .rechtsmittel true false false false = false ∧
-    dienstwegErforderlich .rechtsmittel false false false = true ∧ dienstwegErforderlich .rechtsmittel true false false = false ∧
-    dienstwegErforderlich .sonstiges false true false = false ∧ dienstwegErforderlich .sonstiges false false true = false := by
+    dienstwegErforderlich .rechtsmittel false false false = none ∧ dienstwegErforderlich .saeumnisOderFristsetzung false false false = none ∧
+    dienstwegErforderlich .wiederaufnahmeOderWiedereinsetzung false false false = none ∧
+    dienstwegErforderlich .hoechstgericht false false false = none := by
   decide
 
 /-- § 56 Abs 4 BDG mit § 5 Abs 1 Satz 2 VBG: Welche Herabsetzungen und Karenzen lösen die Genehmigungspflicht aus? Statt der
@@ -189,6 +194,7 @@ theorem vbg_teilzeit_nebentaetigkeit_genehmigung :
 @nicht-modelliert p5b/abs1/satz1: Aufsichtspflicht ohne bestimmte Rechtsfolge
 @nicht-modelliert p5b/abs1/satz2: Anleitung und Einhaltung der Dienstzeit; Organisationspflicht
 @nicht-modelliert p5b/abs1/satz3: Fürsorgepflicht ohne Zahl oder Frist
+@nicht-modelliert p5b/abs3/satz2: Verweis auf § 78 StPO, der Umfang der Anzeigepflicht dort wird hier nicht gerechnet
 @nicht-modelliert p5b/abs2: Zusammenwirken der Organisationseinheiten; Organisationspflicht der Leitung
 -/
 
@@ -218,7 +224,7 @@ example : urlaubHinwirkenPflicht true false = true ∧ urlaubHinwirkenPflicht fa
     urlaubHinwirkenPflicht false false = false := by decide
 
 /-- § 5b Abs 3 und 4: Anzeigepflicht der Dienststellenleitung. Abweichung zu § 45 BDG: Die Ausnahme für das Vorgehen nach § 109 Abs 1
-    BDG gibt es nicht. @key p5b/abs3/satz1 @key p5b/abs3/satz2 @key p5b/abs4/satz1 @key p5b/abs4/z1 @key p5b/abs4/z2 -/
+    BDG gibt es nicht. @key p5b/abs3/satz1 @key p5b/abs4/satz1 @key p5b/abs4/z1 @key p5b/abs4/z2 -/
 def anzeigepflicht (begruendeterVerdacht vonAmtsWegenImWirkungsbereich vertrauensverhaeltnis schadensgutmachungErwartet : Bool) : Bool :=
   BDG.Nebenpflichten.anzeigepflicht
     { begruendeterVerdacht, vonAmtsWegenImWirkungsbereich, verfahrenNach109 := false, vertrauensverhaeltnis, schadensgutmachungErwartet }
