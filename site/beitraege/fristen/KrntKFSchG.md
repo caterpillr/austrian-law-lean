@@ -1,0 +1,3 @@
+## Wohnen
+
+* **Kärnten, Christbäume oder Aufforstung neben fremden Feldern:** Brauchen Sie eine Genehmigung, holen Sie sie vor dem Pflanzen ein, bei Naturverjüngung bevor die Bäumchen im Durchschnitt einen Meter hoch sind. Sonst muss die Behörde einen freien Streifen vorschreiben. Das darf sie nicht mehr, wenn seit der Anlage zehn Jahre verstrichen sind, bei Naturverjüngung ab fünf Zehnteln Überschirmung ([§ 4](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT12004270/LKT12004270.html), [§ 7](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT12004273/LKT12004273.html) · [Modell](AustrianLawLean/KrntKFSchG/Genehmigung.lean)).
