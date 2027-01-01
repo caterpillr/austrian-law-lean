@@ -1,0 +1,133 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001100",
+  "indizes": [
+    "1 Landesverfassung und Landesverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "ObjV 2017",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001100",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40019835",
+      "hash": "sha256:8f2bbfe40425d960f6e418c19a54d8bac6c0cf92320dc8685adc775275b30dfc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgObjV/Auswahl.lean"
+      ]
+    },
+    {
+      "kurz": "ObjV 2017",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001100",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40019836",
+      "hash": "sha256:d885722980efb67f5b996a4a8668a8b6dbe11a20a2b49a7acb9d140ac54df3ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgObjV/Auswahl.lean"
+      ]
+    },
+    {
+      "kurz": "ObjV 2017",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001100",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40029941",
+      "hash": "sha256:49308f31b51915c259970e356509849fe59a83596c47344479646eba1c5dbdff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgObjV/Auswahl.lean"
+      ],
+      "historisch": [
+        "LSB40024503",
+        "LSB40019837"
+      ]
+    },
+    {
+      "kurz": "ObjV 2017",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001100",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40020261",
+      "hash": "sha256:13d72eb7d21b1070a4f51e39c2e536e412ad26a9a4ab66bc35f7f590ffd6ca3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgObjV/Auswahl.lean"
+      ],
+      "historisch": [
+        "LSB40019838"
+      ]
+    },
+    {
+      "kurz": "ObjV 2017",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001100",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40029942",
+      "hash": "sha256:9b2010073f789ae1ac4d376c41d11a02edd05dcac4d624eb41a9e770f6c49000",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgObjV/Auswahl.lean"
+      ]
+    },
+    {
+      "kurz": "ObjV 2017",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001100",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40019840",
+      "hash": "sha256:6e356eab571a8e2be8d112cf1ed374016095322bf36e5afa6089a8ae27dd0540",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgObjV/Auswahl.lean"
+      ]
+    },
+    {
+      "kurz": "ObjV 2017",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001100",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40029943",
+      "hash": "sha256:631ccccb253cadde27e8538c8d9303d98a42f0b419b4cca113cbb9a8a94291de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgObjV/Auswahl.lean"
+      ],
+      "historisch": [
+        "LSB40024505",
+        "LSB40020262",
+        "LSB40019841"
+      ]
+    },
+    {
+      "kurz": "ObjV 2017",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001100",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40029944",
+      "hash": "sha256:46bf62cd49146ce2a656eac6841581ef325c5e4841819a15c7714769b3a5b0b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgObjV/Auswahl.lean"
+      ]
+    }
+  ]
+}

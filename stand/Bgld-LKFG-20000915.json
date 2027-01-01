@@ -1,0 +1,65 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000915",
+  "indizes": [
+    "0011 Landtagsklubs"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld LKFG",
+      "gesetzesnummer": "20000915",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40014053",
+      "hash": "sha256:4377aff98ef3c4d076181b60ae33e7cd01e105ccc9a6cbcd38d6a8c8a96a411d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldLKFG/Klubfinanzierung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld LKFG",
+      "gesetzesnummer": "20000915",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40028282",
+      "hash": "sha256:d5cb7ce422bbdca3e2783de44892347771d3826b3a8aa70d09d0bc5becd77b9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldLKFG/Klubfinanzierung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld LKFG",
+      "gesetzesnummer": "20000915",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40014055",
+      "hash": "sha256:18af039b6d18f1bc33d14d4c1468d2e523ee96ff8d5d6dd3f1e9c8954c227d78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldLKFG/Klubfinanzierung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld LKFG",
+      "gesetzesnummer": "20000915",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40028283",
+      "hash": "sha256:20921bc2a359488ca63b87b0ce10a8d06a8220e5795fc6a77001defcd77e0301",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BgldLKFG/Klubfinanzierung.lean"
+      ]
+    }
+  ]
+}

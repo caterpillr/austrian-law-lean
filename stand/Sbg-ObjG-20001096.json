@@ -1,0 +1,23 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001096",
+  "indizes": [
+    "1 Landesverfassung und Landesverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg ObjG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001096",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40032313",
+      "hash": "sha256:7cdfccd54b4ab3440cfc958225c02b6a11098a9997b7a44596e1e9924263d17c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgObjG/Bewerbungsfrist.lean"
+      ]
+    }
+  ]
+}
