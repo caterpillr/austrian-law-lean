@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 # NÖ Wald- und Weideservituten-Landesgesetz 1980: Verwaltungsübertretungen (§ 50)
 
 Fassung: RIS, geltende Fassung am 2. Jänner 2027, CC BY 4.0. Wald- und Weideservituten-Landesgesetz 1980 – NÖ WWSG,
-Gesetzesnummer `20000590`: § 50 (`LNO40029798`), seit 6. Juni 2018 (vorher § 50 in `LNO40004393`, 1. Jänner 2015 bis
+Gesetzesnummer `20000590`: § 50 (`LNO40029798`), seit 6. Juni 2018 (vorher § 50 in einer Fassung vom 1. Jänner 2015 bis
 5. Juni 2018; diese Fassung ist nicht gelesen).
 
 ## Geltungsbeginn

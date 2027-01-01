@@ -6,8 +6,8 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, geltende Fassung am 2. Jänner 2027, CC BY 4.0. Kärntner Landes-Forstgesetz 1979 – K-LFG, Gesetzesnummer `10000071`:
 § 1 (`LKT40019935`) und § 2 (`LKT40019936`), beide seit 29. November 2024. Frühere Fassungen nicht gelesen: § 1 vom
-18. Dezember 2014 bis 28. November 2024 (`LKT40010013`) und davor (`LKT12000525`); § 2 vom 1. April 2020 bis 28. November 2024
-(`LKT40014579`), davor 2014 (`LKT40009406`) und 2010 (`LKT12000526`).
+18. Dezember 2014 bis 28. November 2024 und davor (1979); § 2 vom 1. April 2020 bis 28. November 2024
+und davor (2014 und 2010).
 
 ## Geltungsbeginn
 
