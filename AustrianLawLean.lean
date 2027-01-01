@@ -3297,6 +3297,7 @@ import AustrianLawLean.Fragen.NotarAmt
 import AustrianLawLean.Fragen.Notargebuehren
 import AustrianLawLean.Fragen.Notariatstarif
 import AustrianLawLean.Fragen.NotariatstarifWeitere
+import AustrianLawLean.Fragen.NotfallplaeneLaender
 import AustrianLawLean.Fragen.Notifikation
 import AustrianLawLean.Fragen.NotstandshilfeAllaussagen
 import AustrianLawLean.Fragen.NsVerfolgte
@@ -4233,6 +4234,7 @@ import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 import AustrianLawLean.Grundlagen.Hoechstdauer
 import AustrianLawLean.Grundlagen.Jugendschutz
 import AustrianLawLean.Grundlagen.Kuendigungstermin
+import AustrianLawLean.Grundlagen.LandesNotfallplan
 import AustrianLawLean.Grundlagen.LandesWebzugang
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Lesarten
@@ -5675,6 +5677,7 @@ import AustrianLawLean.NOeKGG.Besuch
 import AustrianLawLean.NOeKGG.Pflichtjahr
 import AustrianLawLean.NOeKGG.Strafe
 import AustrianLawLean.NOeKHG.Entschaedigung
+import AustrianLawLean.NOeKHG.Notfallplaene
 import AustrianLawLean.NOeKHG.Strafen
 import AustrianLawLean.NOeLAKWO.Wahl
 import AustrianLawLean.NOeLTWO.Wahlrecht
@@ -6921,6 +6924,7 @@ import AustrianLawLean.StmkKBBG.Gruppen
 import AustrianLawLean.StmkKBBG.Personal
 import AustrianLawLean.StmkKBBG.Tageseltern
 import AustrianLawLean.StmkKSG.Entschaedigung
+import AustrianLawLean.StmkKSG.Notfallplaene
 import AustrianLawLean.StmkKSG.Strafen
 import AustrianLawLean.StmkKuKuFG.Foerderung
 import AustrianLawLean.StmkLBG.Angehoerige
@@ -8673,7 +8677,9 @@ import AustrianLawLean.WrKGG.Personal
 import AustrianLawLean.WrKGG.Raeume
 import AustrianLawLean.WrKGG.Verordnung
 import AustrianLawLean.WrKHG.Entschaedigung
+import AustrianLawLean.WrKHG.Notfallplaene
 import AustrianLawLean.WrKHG.Strafen
+import AustrianLawLean.WrKHG.Unterkunft
 import AustrianLawLean.WrLAOG.Geschaeftsfuehrung
 import AustrianLawLean.WrLBG.Bestattung
 import AustrianLawLean.WrLBG.Obduktion
