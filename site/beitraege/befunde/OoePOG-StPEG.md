@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Pflichtschulen in Oberösterreich und der Steiermark: Versagungsgründe und Zuschussgrenzen.** In Oberösterreich ist der sprengelfremde Schulbesuch bei den Gründen des § 47 Abs 4 zu versagen, auch wenn die Vorteile für das Kind überwiegen. Der steirische Zweckzuschuss für ganztägige Schulformen liegt je Gruppe zwischen 600 und 3.000 Euro; zählt man die Öffnungstage eines Schuljahres (der Text sagt es nicht), ist der Höchstbetrag schon bei 100 Schüler-Tagen erreicht.

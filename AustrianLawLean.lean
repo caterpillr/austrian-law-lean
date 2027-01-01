@@ -3389,6 +3389,7 @@ import AustrianLawLean.Fragen.PflegeverhaeltnisseWienKaernten
 import AustrianLawLean.Fragen.Pflichten
 import AustrianLawLean.Fragen.Pflichtexemplare
 import AustrianLawLean.Fragen.PflichtschulenLaender
+import AustrianLawLean.Fragen.PflichtschulenOoeStmk
 import AustrianLawLean.Fragen.Pflichtversicherung
 import AustrianLawLean.Fragen.Pickerl
 import AustrianLawLean.Fragen.PickerlUndAusland
@@ -4267,6 +4268,7 @@ import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.Grundlagen.Meldefrist
 import AustrianLawLean.Grundlagen.Mindestabstand
 import AustrianLawLean.Grundlagen.Pflichtschablone
+import AustrianLawLean.Grundlagen.Pflichtschulcluster
 import AustrianLawLean.Grundlagen.Pruefabstand
 import AustrianLawLean.Grundlagen.Rechtssatz
 import AustrianLawLean.Grundlagen.Richtlinie
@@ -6001,6 +6003,9 @@ import AustrianLawLean.OoeLWKWO.Wahl
 import AustrianLawLean.OoeMSchG.Foerderung
 import AustrianLawLean.OoeMSchG.Schulgeld
 import AustrianLawLean.OoeNSchG.Baeume
+import AustrianLawLean.OOePflichtschulorgG.Erhaltungsbeitraege
+import AustrianLawLean.OOePflichtschulorgG.Organisation
+import AustrianLawLean.OOePflichtschulorgG.Sprengelfremd
 import AustrianLawLean.OOePflichtschulorgG.Tagesbetreuung
 import AustrianLawLean.OoePolStG.Strafrahmen
 import AustrianLawLean.OoePolStG.Tatbestaende
@@ -6992,7 +6997,9 @@ import AustrianLawLean.StmkOeffnV.Offenhaltezeiten
 import AustrianLawLean.StmkParteienfoerderung.Foerderung
 import AustrianLawLean.StmkPatEG.Entschaedigung
 import AustrianLawLean.StmkPflSchErhG.Beitraege
+import AustrianLawLean.StmkPflSchErhG.Cluster
 import AustrianLawLean.StmkPflSchErhG.Gastschulbeitraege
+import AustrianLawLean.StmkPflSchErhG.Schulliegenschaften
 import AustrianLawLean.StmkProstG.Betrieb
 import AustrianLawLean.StmkProstG.Querschnitt
 import AustrianLawLean.StmkProstG.Verfahren

@@ -49,6 +49,81 @@
         "AustrianLawLean/StmkPflSchErhG/Beitraege.lean"
       ],
       "notiz": "Vorschreibung, Abrechnung, Teilbeträge; Fassung seit 5. 10. 2023"
+    },
+    {
+      "kurz": "PflSchErhG Stmk 2004",
+      "gesetzesnummer": "20000173",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "LST40031290",
+      "hash": "sha256:28834b8d90e675e1a96618837d71408ed240181a2188de86d1b1600deebaa0cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkPflSchErhG/Cluster.lean"
+      ],
+      "notiz": "Pflichtschulcluster."
+    },
+    {
+      "kurz": "PflSchErhG Stmk 2004",
+      "gesetzesnummer": "20000173",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LST40031285",
+      "hash": "sha256:007e35eb54765c3a626c44f3c2f58cd5c25965a8e61832ce97111b70e578ee8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkPflSchErhG/Cluster.lean"
+      ],
+      "notiz": "Schulinfrastrukturvorhaben."
+    },
+    {
+      "kurz": "PflSchErhG Stmk 2004",
+      "gesetzesnummer": "20000173",
+      "art": "§",
+      "nummer": "37a",
+      "dokumentnummer": "LST40022925",
+      "hash": "sha256:6cf82a423c4d84c79aa1be3fd8e77b7ccc7f9d7f1894123df087c881cdd009db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkPflSchErhG/Cluster.lean"
+      ],
+      "notiz": "Zweckzuschüsse für ganztägige Schulformen."
+    },
+    {
+      "kurz": "PflSchErhG Stmk 2004",
+      "gesetzesnummer": "20000173",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LST40024410",
+      "hash": "sha256:1920c8e6bb5f7e726bb0ac4b4a38993beb1df390d55f950c72d83f78e38032c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkPflSchErhG/Cluster.lean"
+      ],
+      "notiz": "Schulausschüsse."
+    },
+    {
+      "kurz": "PflSchErhG Stmk 2004",
+      "gesetzesnummer": "20000173",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LST40022929",
+      "hash": "sha256:d17180defe25f22bf41250e51de8c1a4e0d6760a9510c6e6f74a4513fe600939",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkPflSchErhG/Schulliegenschaften.lean"
+      ],
+      "notiz": "Widmung und Mitverwendung."
     }
   ]
 }
