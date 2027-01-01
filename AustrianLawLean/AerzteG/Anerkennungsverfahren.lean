@@ -24,7 +24,7 @@ Zitate:
 
 ## Rechtsprechung
 
-OGH (Rechtssätze): „ÄrzteG §28“ 0 Treffer (1. Jänner 2027). VwGH und VfGH: siehe Bericht.
+OGH (Rechtssätze): „ÄrzteG §28“ 0 Treffer (1. Jänner 2027). VwGH und VfGH zu § 28 nicht abgefragt.
 
 ## Annahmen
 
@@ -117,13 +117,15 @@ def fortsetzungsTag (ersuchen : Datum) (auskunft : Option Datum) : Datum :=
 
 /-- @key 10011138/p28/abs4/s1/satz1
     § 28 Abs 4: Letzter Tag der Entscheidungsfrist ab Einlangen der vollständigen Unterlagen, verlängert um die
-    Hemmung durch ein Ersuchen nach § 27 Abs 6. Ein Ersuchen vor dem Einlangen wird nicht gerechnet (offen). -/
+    Hemmung durch ein Ersuchen nach § 27 Abs 6. Ein Ersuchen vor dem Einlangen wird nicht gerechnet (offen); eines nach
+    dem Ende der Frist verlängert sie nicht mehr. -/
 def entscheidungEnde (automatisch : Bool) (vollstaendig : Datum) (ersuchen auskunft : Option Datum) : Option Datum :=
   let ende := Datum.plusMonate vollstaendig (entscheidungsfristMonate automatisch)
   match ersuchen with
   | none => some ende
   | some e =>
     if Datum.lt e vollstaendig then none
+    else if Datum.lt ende e then some ende
     else some (ende.plusTage ((fortsetzungsTag e auskunft).toTag - e.toTag))
 
 /-- @key 10011138/p28/abs4/s1/satz1
@@ -194,6 +196,8 @@ theorem aerzteg_hemmung_hoechstens_drei_monate :
     entscheidungEnde true ⟨2027, 3, 2⟩ (some ⟨2027, 3, 10⟩) (some ⟨2027, 4, 9⟩) = some ⟨2027, 7, 2⟩ ∧
     entscheidungEnde true ⟨2027, 3, 2⟩ (some ⟨2027, 3, 2⟩) (some ⟨2027, 3, 12⟩) = some ⟨2027, 6, 12⟩ ∧
     entscheidungEnde true ⟨2027, 3, 2⟩ (some ⟨2027, 3, 1⟩) none = none ∧
+    entscheidungEnde true ⟨2027, 3, 2⟩ (some ⟨2027, 6, 2⟩) (some ⟨2027, 6, 12⟩) = some ⟨2027, 6, 12⟩ ∧
+    entscheidungEnde true ⟨2027, 3, 2⟩ (some ⟨2027, 6, 3⟩) (some ⟨2027, 6, 13⟩) = some ⟨2027, 6, 2⟩ ∧
     entscheidungRechtzeitig true ⟨2027, 3, 2⟩ (some ⟨2027, 3, 1⟩) none ⟨2027, 4, 1⟩ = .offen := by
   decide +kernel
 

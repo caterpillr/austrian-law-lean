@@ -23,10 +23,15 @@ Zitate:
 
 * **OGH RS0133608** (2Ob49/21a, 2Ob57/23f): »Der Patient hat aus dem Behandlungsvertrag ein Recht auf Behandlung nach den
   anerkannten Methoden der medizinischen Wissenschaft.« Nicht modelliert (Vertragsrecht).
+* VwGH zu § 49 („ÄrzteG 1998 §49“): 40 Rechtssätze, die zehn neuesten angesehen; sie betreffen die Sorgfalts- und
+  Fortbildungspflicht des Abs 1, die hier nicht gerechnet ist. Zu § 50 nichts verzeichnet.
 
 ## Annahmen
 
 * „Rechtzeitig“, „gewissenhaft“ und die Abwägung nach § 49a Abs 2 sind Wertungen.
+* § 49 Abs 7 Schlussteil nimmt aus, was durch einen Widerspruch nach §§ 15, 16 GTelG 2012 „ausgeschlossen ist“. Speichern
+  und Erheben der erfassten ELGA-Daten fallen dann weg; ob der Widerspruch auch die Verwendung der e-card und den
+  Impfeintrag ausschließt, steht im GTelG 2012 (nicht modelliert) und ist offen.
 * Die fünf Jahre der Glaubhaftmachung werden ab dem Ende des letzten nachgewiesenen Zeitraums gezählt.
 
 ## Nicht modelliert
@@ -76,11 +81,11 @@ def evaluierungPflicht (arztOderGruppenpraxis : Bool) : Wertung :=
   if arztOderGruppenpraxis then .ja else .offen
 
 /-- @key 10011138/p49/abs2b
-    § 49 Abs 2b: Unmittelbare Gesundheitsgefährdung oder eine von der Ärztin zu vertretende Unterlassung sind
+    § 49 Abs 2b: Unmittelbare Gesundheitsgefährdung oder eine von der Ärztin zu vertretende Unterlassung der Evaluierung sind
     schwerwiegende Berufspflichtverletzungen; ein Kündigungsgrund nach § 343 Abs 4 ASVG nur, wenn die Prozess- oder
     Strukturqualitätsstandards betroffen sind. -/
-def kassenKuendigungsgrund (unmittelbareGefahr unterbliebenVertretbar prozessOderStrukturBetroffen : Bool) : Bool :=
-  (unmittelbareGefahr || unterbliebenVertretbar) && prozessOderStrukturBetroffen
+def kassenKuendigungsgrund (unmittelbareGefahr unterbliebenZuVertreten prozessOderStrukturBetroffen : Bool) : Bool :=
+  (unmittelbareGefahr || unterbliebenZuVertreten) && prozessOderStrukturBetroffen
 
 /-- @key 10011138/p49/abs2c/satz1
     § 49 Abs 2c Satz 1: Selbständig Berechtigte machen die Fortbildung zumindest alle fünf Jahre glaubhaft. Letzter Tag,
@@ -104,21 +109,40 @@ inductive EcardLage where
   | andere
   deriving DecidableEq, Repr
 
+/-- Die Vorgaben des § 49 Abs 7 Z 1 bis 3. -/
+inductive Vorgabe where
+  /-- Z 1: e-card, ELGA und eImpfpass verwenden. -/
+  | verwenden
+  /-- Z 2: ELGA-Gesundheitsdaten speichern. -/
+  | speichern
+  /-- Z 3: ELGA-Gesundheitsdaten erheben, soweit für die Berufspflichten notwendig. -/
+  | erheben
+  deriving DecidableEq, Repr
+
 /-- @key 10011138/p49/abs7/satz1, 10011138/p49/abs7/z1, 10011138/p49/abs7/z2, 10011138/p49/abs7/z3, 10011138/p49/abs8/satz1, 10011138/p49/abs8/z1-3
     § 49 Abs 7 und 8: Müssen e-card, ELGA und eImpfpass verwendet (Z 1), ELGA-Daten gespeichert (Z 2) und erhoben (Z 3)
     werden? Ausgenommen sind Gutachter, Arbeitsmediziner und Wohnsitzärzte außer bei Vertretung in Ordinationen.
-    Vor 2026 offen (Verwendungspflicht spätestens mit 1. Jänner 2026). -/
-def elgaPflicht (heute : Datum) : EcardLage → Wertung
-  | .andere => .offen
-  | .gutachten | .arbeitsmedizin => .nein
-  | .wohnsitz v => if !v then .nein else if Datum.lt heute ⟨2026, 1, 1⟩ then .offen else .ja
-  | .freiberuflichOderDortAngestellt => if Datum.lt heute ⟨2026, 1, 1⟩ then .offen else .ja
+    Vor 2026 offen (Verwendungspflicht spätestens mit 1. Jänner 2026). `widerspruch`: Ein Widerspruch der Patientin
+    erfasst diese Daten; dann wird nicht gespeichert und erhoben, zur Verwendung offen. Nur soweit technisch mit
+    verhältnismäßigem Aufwand möglich. -/
+def elgaPflicht (heute : Datum) (v : Vorgabe) (widerspruch : Bool) (l : EcardLage) : Wertung :=
+  let erfasst : Wertung := match l with
+    | .andere => .offen
+    | .gutachten | .arbeitsmedizin => .nein
+    | .wohnsitz vertretung => Wertung.ofBool vertretung
+    | .freiberuflichOderDortAngestellt => .ja
+  if erfasst != .ja then erfasst
+  else if Datum.lt heute ⟨2026, 1, 1⟩ then .offen
+  else if !widerspruch then .ja
+  else match v with
+    | .verwenden => .offen
+    | .speichern | .erheben => .nein
 
 /-- @key 10011138/p49/abs7/z4, 10011138/p49/abs7/s1/satz1
-    § 49 Abs 7 Z 4 und Satz 1 des Schlussteils: Impfangaben sind im eImpfpass zu speichern, außer ein Widerspruchsrecht
-    wird ausgeübt. Die Ausnahmen des Abs 8 betreffen Z 4 nicht. -/
+    § 49 Abs 7 Z 4 und Satz 1 des Schlussteils: Impfangaben sind im eImpfpass zu speichern. Wird ein Widerspruchsrecht
+    ausgeübt, ist offen, ob es den Impfeintrag ausschließt (GTelG 2012). Die Ausnahmen des Abs 8 betreffen Z 4 nicht. -/
 def impfeintragPflicht (freiberuflichOderDortAngestellt widerspruchAusgeuebt : Bool) : Wertung :=
-  if !freiberuflichOderDortAngestellt then .offen else Wertung.ofBool (!widerspruchAusgeuebt)
+  if freiberuflichOderDortAngestellt && !widerspruchAusgeuebt then .ja else .offen
 
 /-- @key 10011138/p49/abs7/s1/satz2
     § 49 Abs 7: Wird eine Vorgabe nicht angewendet, ist die Patientin vor der Leistung zu informieren. -/
@@ -158,11 +182,17 @@ def ruecktrittOrdnungsgemaess (angezeigtAnKrankeOderPflege : Bool) (gemeindeErfo
     (rechtzeitig : Wertung) : Wertung :=
   (Wertung.ofBool (angezeigtAnKrankeOderPflege && (!gemeindeErforderlich || angezeigtAnGemeinde))).und rechtzeitig
 
-/-- @key 10011138/p50/abs2, 10011138/p50/abs3
-    § 50 Abs 2 und 3: Werden mehrere gerufen und entscheidet die Kranke nicht und gibt es kein Einvernehmen, übernimmt
-    die zuerst Eingetroffene; wer bereit war, darf trotzdem Vergütung beanspruchen. -/
-def uebernimmtBehandlung (mehrereGerufen kranke_entscheidet einvernehmen zuerstEingetroffen : Bool) : Wertung :=
-  if mehrereGerufen && !kranke_entscheidet && !einvernehmen then Wertung.ofBool zuerstEingetroffen else .offen
+/-- @key 10011138/p50/abs2
+    § 50 Abs 2: Werden in einem dringenden Fall gleichzeitig mehrere gerufen, entscheidet die Kranke nicht und gibt es kein
+    Einvernehmen, übernimmt die zuerst Eingetroffene. Sonst sagt die Stelle nichts. -/
+def uebernimmtBehandlung (dringendMehrereGerufen krankeEntscheidet einvernehmen zuerstEingetroffen : Bool) : Wertung :=
+  if dringendMehrereGerufen && !krankeEntscheidet && !einvernehmen then Wertung.ofBool zuerstEingetroffen else .offen
+
+/-- @key 10011138/p50/abs3
+    § 50 Abs 3: In den Fällen des Abs 2 kann eine Vergütung auch verlangen, wer zur Behandlung bereit war, ohne dass eine
+    stattfand. -/
+def verguetungOhneBehandlung (dringendMehrereGerufen bereit : Bool) : Wertung :=
+  if dringendMehrereGerufen && bereit then .ja else .offen
 
 /-! ## Befunde -/
 
@@ -194,25 +224,38 @@ example :
     kassenKuendigungsgrund true true false = false ∧ kassenKuendigungsgrund false false true = false ∧
     naechsteGlaubhaftmachungBis ⟨2027, 3, 2⟩ true = some ⟨2032, 3, 2⟩ ∧
     naechsteGlaubhaftmachungBis ⟨2027, 3, 2⟩ false = none ∧
-    elgaPflicht ⟨2027, 1, 1⟩ .freiberuflichOderDortAngestellt = .ja ∧
-    elgaPflicht ⟨2026, 1, 1⟩ .freiberuflichOderDortAngestellt = .ja ∧
-    elgaPflicht ⟨2025, 12, 31⟩ .freiberuflichOderDortAngestellt = .offen ∧
-    elgaPflicht ⟨2027, 1, 1⟩ .gutachten = .nein ∧ elgaPflicht ⟨2027, 1, 1⟩ .arbeitsmedizin = .nein ∧
-    elgaPflicht ⟨2027, 1, 1⟩ (.wohnsitz false) = .nein ∧ elgaPflicht ⟨2027, 1, 1⟩ (.wohnsitz true) = .ja ∧
-    elgaPflicht ⟨2025, 12, 31⟩ (.wohnsitz true) = .offen ∧ elgaPflicht ⟨2027, 1, 1⟩ .andere = .offen ∧
-    impfeintragPflicht true false = .ja ∧ impfeintragPflicht true true = .nein ∧ impfeintragPflicht false false = .offen ∧
+    elgaPflicht ⟨2027, 1, 1⟩ .verwenden false .freiberuflichOderDortAngestellt = .ja ∧
+    elgaPflicht ⟨2026, 1, 1⟩ .verwenden false .freiberuflichOderDortAngestellt = .ja ∧
+    elgaPflicht ⟨2025, 12, 31⟩ .verwenden false .freiberuflichOderDortAngestellt = .offen ∧
+    elgaPflicht ⟨2027, 1, 1⟩ .verwenden false .gutachten = .nein ∧ elgaPflicht ⟨2027, 1, 1⟩ .verwenden false .arbeitsmedizin = .nein ∧
+    elgaPflicht ⟨2027, 1, 1⟩ .verwenden false (.wohnsitz false) = .nein ∧ elgaPflicht ⟨2027, 1, 1⟩ .verwenden false (.wohnsitz true) = .ja ∧
+    elgaPflicht ⟨2025, 12, 31⟩ .verwenden false (.wohnsitz true) = .offen ∧ elgaPflicht ⟨2027, 1, 1⟩ .verwenden false .andere = .offen ∧
+    impfeintragPflicht true false = .ja ∧ impfeintragPflicht true true = .offen ∧ impfeintragPflicht false false = .offen ∧
     informationVorLeistungNoetig true = .ja ∧ informationVorLeistungNoetig false = .offen ∧
     turnusVertretungZulaessig true = .ja ∧ turnusVertretungZulaessig false = .nein ∧
     wieStudierendeBehandelt true = .ja ∧ wieStudierendeBehandelt false = .offen ∧
     aufsichtEntfaellt true false = .ja ∧ aufsichtEntfaellt true true = .nein ∧
     aufsichtEntfaellt false false = .offen ∧
     uebernimmtBehandlung true false false true = .ja ∧ uebernimmtBehandlung true false false false = .nein ∧
-    uebernimmtBehandlung true true false true = .offen ∧ uebernimmtBehandlung false false false true = .offen := by
+    uebernimmtBehandlung true true false true = .offen ∧ uebernimmtBehandlung false false false true = .offen ∧
+    uebernimmtBehandlung true false true true = .offen ∧
+    verguetungOhneBehandlung true true = .ja ∧ verguetungOhneBehandlung true false = .offen ∧
+    verguetungOhneBehandlung false true = .offen := by
   decide +kernel
 
 /-- Die ELGA-Pflicht des Wohnsitzarztes gilt ab dem 1. Jänner 2026. -/
 example :
-    elgaPflicht ⟨2025, 12, 31⟩ (.wohnsitz true) = .offen ∧ elgaPflicht ⟨2026, 1, 1⟩ (.wohnsitz true) = .ja := by
+    elgaPflicht ⟨2025, 12, 31⟩ .verwenden false (.wohnsitz true) = .offen ∧ elgaPflicht ⟨2026, 1, 1⟩ .verwenden false (.wohnsitz true) = .ja := by
+  decide +kernel
+
+/-- Ein Widerspruch der Patientin nimmt das Speichern und Erheben aus; die Ausnahmen nach Abs 8 bleiben. -/
+theorem aerzteg_elga_widerspruch_schliesst_speichern_aus :
+    elgaPflicht ⟨2027, 1, 1⟩ .speichern false .freiberuflichOderDortAngestellt = .ja ∧
+    elgaPflicht ⟨2027, 1, 1⟩ .speichern true .freiberuflichOderDortAngestellt = .nein ∧
+    elgaPflicht ⟨2027, 1, 1⟩ .erheben true .freiberuflichOderDortAngestellt = .nein ∧
+    elgaPflicht ⟨2027, 1, 1⟩ .verwenden true .freiberuflichOderDortAngestellt = .offen ∧
+    elgaPflicht ⟨2027, 1, 1⟩ .speichern true (.wohnsitz false) = .nein ∧
+    elgaPflicht ⟨2027, 1, 1⟩ .speichern true .andere = .offen := by
   decide +kernel
 
 end AustrianLawLean.AerzteG.Behandlungspflichten

@@ -237,9 +237,10 @@ def verlaengerungZulaessig (urspruenglich verlaengertBisher monateNeu : Nat) (bi
   else .offen
 
 /-- @key 10011138/p35/abs3/satz2
-    § 35 Abs 3: Eine neue Bewilligung ist frühestens fünf Jahre nach Ablauf der früheren möglich. -/
-def neueBewilligungMoeglich (ablaufFrueher antrag : Datum) : Bool :=
-  Datum.le (Datum.plusJahre ablaufFrueher 5) antrag
+    § 35 Abs 3: Eine neue Bewilligung kann frühestens nach Ablauf von fünf Jahren seit dem letzten Tag der früheren erteilt
+    werden, also ab dem Tag danach. Gemessen wird der Tag der Erteilung, nicht der des Antrags. -/
+def neueBewilligungMoeglich (ablaufFrueher erteilung : Datum) : Bool :=
+  Datum.lt (Datum.plusJahre ablaufFrueher 5) erteilung
 
 /-- @key 10011138/p35/abs6
     § 35 Abs 6: Außerhalb der Einrichtung oder über die zugewiesenen Obliegenheiten hinaus ist nichts erlaubt; innerhalb
@@ -294,10 +295,12 @@ def auslandsMeldungOrdnungsgemaess (gemeldet : Bool) (krise36b vorAufnahme : Boo
 /-- @key 10011138/p36a/abs1/satz1
     § 36a Abs 1: Ärzte mit Sitz, Dienstort oder Hauptwohnsitz im Ausland dürfen, sofern nicht § 37 gilt, in
     österreichischen Krankenanstalten in einer grenzüberschreitenden dislozierten Führung von Abteilungen tätig
-    werden. -/
-def dislozierteFuehrungErlaubt (sitzImAusland paragraph37Anwendbar inKrankenanstalt dislozierteAbteilung : Bool) :
-    Wertung :=
-  if sitzImAusland && !paragraph37Anwendbar && inKrankenanstalt && dislozierteAbteilung then .ja else .offen
+    werden. Nachgesehen werden nur § 4 Abs 2 Z 5 und die besonderen Erfordernisse; `uebrigeErfordernisse`: die allgemeinen
+    des § 4 Abs 2 Z 1 bis 4 sind erfüllt. Fehlt etwas, hilft diese Ausnahme nicht (offen: §§ 36, 36b, 37 oder § 4). -/
+def dislozierteFuehrungErlaubt (sitzImAusland paragraph37Anwendbar inKrankenanstalt dislozierteAbteilung
+    uebrigeErfordernisse : Bool) : Wertung :=
+  if sitzImAusland && !paragraph37Anwendbar && inKrankenanstalt && dislozierteAbteilung && uebrigeErfordernisse then .ja
+  else .offen
 
 /-- @key 10011138/p36a/abs1/satz2, 10011138/p36a/abs1/satz3
     § 36a Abs 1: Die Anmeldung zur Ärzteliste ist spätestens vier Wochen ab Aufnahme der Tätigkeit zu erstatten. -/
@@ -355,8 +358,8 @@ theorem aerzteg_professor_fiktion_nach_drei_monaten :
 /-- Neue Studienbewilligung frühestens fünf Jahre nach Ablauf der früheren; Verlängerung nur im Rahmen der drei
     Jahre. -/
 theorem aerzteg_studienbewilligung_fuenf_jahre_pause :
-    neueBewilligungMoeglich ⟨2027, 3, 2⟩ ⟨2032, 3, 2⟩ = true ∧
-    neueBewilligungMoeglich ⟨2027, 3, 2⟩ ⟨2032, 3, 1⟩ = false ∧
+    neueBewilligungMoeglich ⟨2027, 3, 2⟩ ⟨2032, 3, 3⟩ = true ∧
+    neueBewilligungMoeglich ⟨2027, 3, 2⟩ ⟨2032, 3, 2⟩ = false ∧
     verlaengerungZulaessig 12 0 12 false = .ja ∧ verlaengerungZulaessig 12 12 12 false = .ja ∧
     verlaengerungZulaessig 12 24 12 false = .offen ∧ verlaengerungZulaessig 12 25 12 false = .nein ∧
     verlaengerungZulaessig 12 0 13 false = .nein ∧ verlaengerungZulaessig 12 0 13 true = .ja ∧
@@ -395,9 +398,12 @@ example :
     auslandsarzt36 true .sonstiger = .dieseAusnahmeHilftNicht ∧
     auslandsMeldungOrdnungsgemaess true false false = true ∧ auslandsMeldungOrdnungsgemaess true true false = false ∧
     auslandsMeldungOrdnungsgemaess true true true = true ∧ auslandsMeldungOrdnungsgemaess false false true = false ∧
-    dislozierteFuehrungErlaubt true false true true = .ja ∧ dislozierteFuehrungErlaubt false false true true = .offen ∧
-    dislozierteFuehrungErlaubt true true true true = .offen ∧ dislozierteFuehrungErlaubt true false false true = .offen ∧
-    dislozierteFuehrungErlaubt true false true false = .offen ∧
+    dislozierteFuehrungErlaubt true false true true true = .ja ∧
+    dislozierteFuehrungErlaubt false false true true true = .offen ∧
+    dislozierteFuehrungErlaubt true true true true true = .offen ∧
+    dislozierteFuehrungErlaubt true false false true true = .offen ∧
+    dislozierteFuehrungErlaubt true false true false true = .offen ∧
+    dislozierteFuehrungErlaubt true false true true false = .offen ∧
     krisenTaetigkeitErlaubt false true true true true true = .offen ∧
     krisenTaetigkeitErlaubt true true true true true true = .ja ∧
     krisenTaetigkeitErlaubt true false true true true true = .nein ∧

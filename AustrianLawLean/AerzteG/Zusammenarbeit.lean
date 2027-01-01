@@ -20,13 +20,22 @@ Zitate:
 
 ## Rechtsprechung
 
-Nicht gesucht.
+* **VwGH Ro 2014/11/0092** (`ECLI:AT:VWGH:2016:RO2014110092.J02`): »Einer Gruppenpraxis dürfen als Gesellschafter nur
+  zur selbständigen Berufsausübung berechtigte Ärzte angehören, andere Personen daher nicht an Umsatz und Gewinn beteiligt
+  werden (§ 52a Abs. 3 Z 1 und 2 ÄrzteG 1998)«. Passt zu `gesellschafterZulaessig`.
+* **VwGH 2011/11/0222** (2015-03-26): »Da es sich bei der Tätigkeit im Rahmen einer (Ordinations- bzw.
+  Apparate-)Gemeinschaft gemäß § 52 Abs. 1 ÄrzteG 1998 zwingend um (freiberufliche) ärztliche Tätigkeit handelt«, sind die
+  Einnahmen daraus selbständige. Passt zu `gemeinschaftZulaessig`.
+* OGH zu §§ 52, 52a nichts verzeichnet; zu §§ 52b und 52c nicht eigens gesucht.
 
 ## Annahmen
 
 * Die Verhältniszahl 1:5 ist überschritten, wenn die Vollzeitäquivalente größer als das Fünffache der Zahl der
   Gesellschafter sind; die 30 zählt Personen.
 * „Bei Sonderfächern mit hohem Technisierungsgrad“: die Nennung ist beispielhaft; ob das Fach dazugehört, ist Eingabe.
+* Gruppenpraxen, die beim Inkrafttreten des BGBl. I Nr. 61/2010 schon eingetragen waren, sind von § 52b Abs 1 bis 3 und
+  § 52c ausgenommen, auch bei einem Wechsel der Rechtsform, der dem Landeshauptmann anzuzeigen ist (§ 230 Abs 3): Weg
+  `altbestand`.
 * Bei Einstellung oder Untersagung über sechs Monate sagt § 52a Abs 5 nichts; das Modell gibt offen.
 
 ## Nicht modelliert
@@ -116,12 +125,13 @@ def ambulatoriumVermutet (gesellschafter zehntelVzae personen : Nat) (hochTechni
 
 /-- @key 10011138/p52a/abs4/satz1, 10011138/p52a/abs4/satz2, 10011138/p52a/abs4/z1-4
     § 52a Abs 4: Nur ein Berufssitz; Vertragsgruppenpraxen dürfen weitere Standorte, höchstens so viele wie Gesellschafter,
-    wenn jeder Gesellschafter, der an allen arbeitet, sonst keinen Sitz hat und das Angebot wesentlich besser wird
-    (Wertung). -/
+    wenn einer davon zum Berufssitz erklärt ist, jeder Gesellschafter, der an allen arbeitet, sonst keinen Sitz hat und
+    das Angebot wesentlich besser wird (Wertung). -/
 def standorteZulaessig (vertragsgruppenpraxis : Bool) (standorte gesellschafter : Nat)
-    (keinSonstigerSitzBeiTaetigkeitAnAllen : Bool) (wesentlicheVerbesserung : Wertung) : Wertung :=
+    (einerZumBerufssitzErklaert keinSonstigerSitzBeiTaetigkeitAnAllen : Bool) (wesentlicheVerbesserung : Wertung) : Wertung :=
   if standorte ≤ 1 then .ja
-  else if !vertragsgruppenpraxis || gesellschafter < standorte || !keinSonstigerSitzBeiTaetigkeitAnAllen then .nein
+  else if !vertragsgruppenpraxis || gesellschafter < standorte || !einerZumBerufssitzErklaert ||
+      !keinSonstigerSitzBeiTaetigkeitAnAllen then .nein
   else wesentlicheVerbesserung
 
 /-- @key 10011138/p52a/abs5/satz1, 10011138/p52a/abs5/satz2
@@ -145,13 +155,17 @@ inductive Zulassungsweg where
   | verordnet
   /-- Sonst: Zulassung durch den Landeshauptmann nach § 52c. -/
   | zulassungNoetig
+  /-- § 230 Abs 3: beim Inkrafttreten des BGBl. I Nr. 61/2010 schon eingetragene Gruppenpraxis. -/
+  | altbestand
   deriving DecidableEq, Repr
 
 /-- @key 10011138/p52b/abs1/z2/satz1, 10011138/p52b/abs1/z2/lita, 10011138/p52b/abs1/z2/litb, 10011138/p52b/abs1/z2/litc, 10011138/p52b/abs1/s1
-    § 52b Abs 1 Z 2: Wann braucht es keine Zulassung? Für lit a müssen auch die Voraussetzungen des Abs 2 vorliegen. -/
-def zulassungsweg (alleMitOegkOderImStellenplan abs2Erfuellt nurNichtErstattungsfaehig inVerordnungGeregelt : Bool) :
+    § 52b Abs 1 Z 2: Wann braucht es keine Zulassung? Für lit a müssen auch die Voraussetzungen des Abs 2 vorliegen.
+    `altbestand`: § 230 Abs 3. -/
+def zulassungsweg (altbestand alleMitOegkOderImStellenplan abs2Erfuellt nurNichtErstattungsfaehig inVerordnungGeregelt : Bool) :
     Zulassungsweg :=
-  if alleMitOegkOderImStellenplan && abs2Erfuellt then .oegkVertrag
+  if altbestand then .altbestand
+  else if alleMitOegkOderImStellenplan && abs2Erfuellt then .oegkVertrag
   else if nurNichtErstattungsfaehig then .nurPrivat
   else if inVerordnungGeregelt then .verordnet
   else .zulassungNoetig
@@ -161,23 +175,30 @@ def zulassungsweg (alleMitOegkOderImStellenplan abs2Erfuellt nurNichtErstattungs
 def praxisDarfTaetigSein (firmenbuch zulassungOderAusnahme aerzteliste : Bool) : Bool :=
   firmenbuch && zulassungOderAusnahme && aerzteliste
 
-/-- @key 10011138/p52b/abs2/satz1, 10011138/p52b/abs2/satz3, 10011138/p52b/abs5/satz1
-    § 52b Abs 2 und 5: Bei lit a und c ist die schriftliche Anzeige an den Landeshauptmann mit wechselseitiger Zusage
-    nötig; Stellenplan-Gründer ohne eigenen Einzelvertrag zeigen auch der Vertretung privater Krankenanstalten an. -/
+/-- @key 10011138/p52b/abs2/satz1, 10011138/p52b/abs5/satz1
+    § 52b Abs 2 und 5: Braucht die Gründung eine schriftliche Anzeige an den Landeshauptmann über die wechselseitige Zusage
+    mit der Österreichischen Gesundheitskasse? Ja bei lit a und c. Bei der Zulassung tritt der Antrag nach § 52c an ihre
+    Stelle; die nur private Gruppenpraxis braucht beides nicht. -/
+def anzeigeAnLandeshauptmann : Zulassungsweg → Wertung
+  | .oegkVertrag | .verordnet => .ja
+  | .nurPrivat | .zulassungNoetig | .altbestand => .nein
+
+/-- @key 10011138/p52b/abs2/satz3
+    § 52b Abs 2 Satz 3: Gründungen im Stellenplan, deren Gesellschafter noch keinen Einzelvertrag haben, sind auch der
+    gesetzlichen Interessenvertretung privater Krankenanstalten anzuzeigen; andere Gründungen nicht. -/
 def anzeigeAnInteressenvertretung (weg : Zulassungsweg) (imStellenplanOhneEigenenVertrag : Bool) : Wertung :=
   match weg with
   | .oegkVertrag => Wertung.ofBool imStellenplanOhneEigenenVertrag
-  | .verordnet => .offen
-  | _ => .offen
+  | .verordnet | .nurPrivat | .zulassungNoetig | .altbestand => .nein
 
 /-- @key 10011138/p52b/abs4/satz1, 10011138/p52b/abs4/satz2
     § 52b Abs 4: Erbringt eine nur private oder eine über ihr zugelassenes Angebot hinaus tätige Gruppenpraxis
-    erstattungsfähige Leistungen, ist das Honorar dafür nichtig. -/
+    erstattungsfähige Leistungen, ist das Honorar dafür nichtig. Lit c und den Altbestand nennt Abs 4 nicht (offen). -/
 def honorarNichtig (weg : Zulassungsweg) (erstattungsfaehig ueberZugelassenesAngebot : Bool) : Wertung :=
   match weg with
   | .nurPrivat => Wertung.ofBool erstattungsfaehig
   | .oegkVertrag | .zulassungNoetig => Wertung.ofBool (erstattungsfaehig && ueberZugelassenesAngebot)
-  | .verordnet => .offen
+  | .verordnet | .altbestand => .offen
 
 /-- @key 10011138/p52c/abs1/satz1, 10011138/p52c/abs1/z1-2, 10011138/p52c/abs1/s1/satz1, 10011138/p52c/abs1/s1/satz2
     § 52c Abs 1: Der Landeshauptmann lässt bei Vorliegen der Voraussetzungen des Abs 2 mit Bescheid und Auflagen zu. -/
@@ -216,9 +237,10 @@ theorem aerzteg_ambulatorium_ab_eins_zu_fuenf_oder_dreissig :
 
 /-- Nur ein Berufssitz; mehr Standorte nur für Vertragsgruppenpraxen, höchstens je Gesellschafter einer. -/
 theorem aerzteg_gruppenpraxis_hoechstens_ein_sitz :
-    standorteZulaessig false 1 2 false .nein = .ja ∧ standorteZulaessig false 2 2 true .ja = .nein ∧
-    standorteZulaessig true 2 2 true .ja = .ja ∧ standorteZulaessig true 3 2 true .ja = .nein ∧
-    standorteZulaessig true 2 2 false .ja = .nein ∧ standorteZulaessig true 2 2 true .offen = .offen := by
+    standorteZulaessig false 1 2 false false .nein = .ja ∧ standorteZulaessig false 2 2 true true .ja = .nein ∧
+    standorteZulaessig true 2 2 true true .ja = .ja ∧ standorteZulaessig true 3 2 true true .ja = .nein ∧
+    standorteZulaessig true 2 2 true false .ja = .nein ∧ standorteZulaessig true 2 2 false true .ja = .nein ∧
+    standorteZulaessig true 2 2 true true .offen = .offen := by
   decide
 
 example :
@@ -232,16 +254,21 @@ example :
     gesellschaftsvertragTaugt true true true false = false ∧
     darfBehandlungsvertragSchliessen true = .ja ∧ darfBehandlungsvertragSchliessen false = .offen ∧
     vertretungTrotzRuhen 6 = .nein ∧ vertretungTrotzRuhen 7 = .offen ∧ vertretungTrotzRuhen 0 = .offen ∧
-    zulassungsweg true true true true = .oegkVertrag ∧ zulassungsweg true false true false = .nurPrivat ∧
-    zulassungsweg false true false true = .verordnet ∧ zulassungsweg false true false false = .zulassungNoetig ∧
+    zulassungsweg false true true true true = .oegkVertrag ∧ zulassungsweg false true false true false = .nurPrivat ∧
+    zulassungsweg false false true false true = .verordnet ∧
+    zulassungsweg false false true false false = .zulassungNoetig ∧ zulassungsweg true true true true true = .altbestand ∧
+    anzeigeAnLandeshauptmann .oegkVertrag = .ja ∧ anzeigeAnLandeshauptmann .verordnet = .ja ∧
+    anzeigeAnLandeshauptmann .nurPrivat = .nein ∧ anzeigeAnLandeshauptmann .zulassungNoetig = .nein ∧
+    anzeigeAnLandeshauptmann .altbestand = .nein ∧
     praxisDarfTaetigSein true true true = true ∧ praxisDarfTaetigSein false true true = false ∧
     praxisDarfTaetigSein true false true = false ∧ praxisDarfTaetigSein true true false = false ∧
     anzeigeAnInteressenvertretung .oegkVertrag true = .ja ∧ anzeigeAnInteressenvertretung .oegkVertrag false = .nein ∧
-    anzeigeAnInteressenvertretung .verordnet true = .offen ∧
-    anzeigeAnInteressenvertretung .nurPrivat true = .offen ∧
+    anzeigeAnInteressenvertretung .verordnet true = .nein ∧ anzeigeAnInteressenvertretung .nurPrivat true = .nein ∧
+    anzeigeAnInteressenvertretung .zulassungNoetig true = .nein ∧ anzeigeAnInteressenvertretung .altbestand true = .nein ∧
     honorarNichtig .nurPrivat true false = .ja ∧ honorarNichtig .nurPrivat false false = .nein ∧
     honorarNichtig .zulassungNoetig true true = .ja ∧ honorarNichtig .zulassungNoetig true false = .nein ∧
     honorarNichtig .oegkVertrag true true = .ja ∧ honorarNichtig .verordnet true true = .offen ∧
+    honorarNichtig .altbestand true true = .offen ∧
     zulassungErteilen true .offen = .offen ∧ zulassungErteilen false .ja = .nein ∧
     neueZulassungNoetig true false = .ja ∧ neueZulassungNoetig false true = .nein ∧ neueZulassungNoetig false false = .offen ∧
     bescheidZurueckzunehmen true false false false = true ∧ bescheidZurueckzunehmen false true false false = true ∧

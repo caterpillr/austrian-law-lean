@@ -35,7 +35,7 @@ Zitate:
 
 **Art:** Wortlaut. **Wortlaut:** § 27 Abs 2 Satz 1 nennt „Arzt für Allgemeinmedizin, Facharzt, Arzt mit partiellem
 Berufszugang (§ 5a Abs. 1a) oder Turnusarzt“, nicht die approbierte Ärztin; § 4 Abs 1 verlangt die Eintragung auch von
-ihr. **Modell:** Auch sie muss sich vor der Tätigkeit anmelden (`anmeldungVorTaetigkeit`), weil ohne Anmeldung keine
+ihr. **Modell:** Auch sie muss sich vor der Tätigkeit anmelden (`anmeldungRechtzeitig`), weil ohne Anmeldung keine
 Eintragung zustande kommt.
 
 ### Klammerzusätze bei den öffentlichen Daten

@@ -18,7 +18,7 @@ Zitate:
 
 ## Rechtsprechung
 
-Nicht gesucht.
+Zu § 52d im RIS nichts verzeichnet („ÄrzteG 1998 §52d“ und „ÄrzteG §52d“, OGH und VwGH, Rechtssätze, 1. Jänner 2027).
 
 ## Annahmen
 

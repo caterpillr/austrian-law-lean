@@ -92,9 +92,10 @@ def neueEinladungZulaessig (beendet einladung : Datum) : Bool :=
 
 /-- @key 10011138/p43/abs1, 10011138/p43/abs2, 10011138/p44/abs1
     § 43 Abs 2 und § 44 Abs 1: Berufsbezeichnungen darf führen, wer die Voraussetzungen (§§ 4, 27, 44) erfüllt, und zwar
-    die, mit der er in die Ärzteliste eingetragen ist. -/
-def bezeichnungZulaessig (voraussetzungenErfuellt istEingetrageneBezeichnung : Bool) : Bool :=
-  voraussetzungenErfuellt && istEingetrageneBezeichnung
+    die, mit der er in die Ärzteliste eingetragen ist. `ausgenommen`: Abs 5 greift (`auslandsaufenthaltAusgenommen`); dann
+    gelten Abs 1 und 2 nicht, das Täuschungsverbot des Abs 3 bleibt (offen). -/
+def bezeichnungZulaessig (voraussetzungenErfuellt istEingetrageneBezeichnung ausgenommen : Bool) : Wertung :=
+  if ausgenommen then .offen else Wertung.ofBool (voraussetzungenErfuellt && istEingetrageneBezeichnung)
 
 /-- @key 10011138/p43/abs2a
     § 43 Abs 2a: Beim partiellen Berufszugang ist die Bezeichnung des Herkunftsstaats mit Hinweis auf den partiellen
@@ -241,8 +242,8 @@ theorem aerzteg_facharzt_allgfam_bis_mai_2032 :
 example :
     gesetzAnwendbar .amtlich = false ∧ gesetzAnwendbar .militaerSachverstaendig = false ∧
     gesetzAnwendbar .polizeilichKurativ = true ∧ gesetzAnwendbar .privat = true ∧
-    bezeichnungZulaessig true true = true ∧ bezeichnungZulaessig false true = false ∧
-    bezeichnungZulaessig true false = false ∧
+    bezeichnungZulaessig true true false = .ja ∧ bezeichnungZulaessig false true false = .nein ∧
+    bezeichnungZulaessig true false false = .nein ∧ bezeichnungZulaessig false false true = .offen ∧
     partielleBezeichnungKorrekt true true false false = true ∧ partielleBezeichnungKorrekt true true true false = false ∧
     partielleBezeichnungKorrekt true true true true = true ∧ partielleBezeichnungKorrekt false true false false = false ∧
     partielleBezeichnungKorrekt true false false false = false ∧

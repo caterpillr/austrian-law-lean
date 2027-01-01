@@ -26,15 +26,17 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-! ## Werbung und Zuweisung -/
 
 /-- **Frage:** In Österreich: Ein Arzt wirbt mit einer Behauptung über seine Behandlung, die nicht stimmt. Darf er das?
-    **Antwort:** Nein. Unwahre, unsachliche oder das Ansehen des Standes schädigende Informationen sind verboten (§ 53 Abs 1). Das gilt auch für
-    Gruppenpraxen und andere Personen (Abs 3). Näheres über Art und Form darf die Ärztekammer festlegen (Abs 4). -/
+    **Antwort:** Nein. Unwahre, unsachliche oder das Ansehen des Standes schädigende Informationen sind verboten, auch für Gruppenpraxen
+    und andere Personen (§ 53 Abs 1 und 3). Wer Berufspflichten verletzt, begeht ein Disziplinarvergehen (§ 136 Abs 1). Melden Sie die
+    Werbung der Ärztekammer; hat Sie die Behauptung Geld gekostet, lassen Sie sich beraten, etwa bei der Patientenanwaltschaft. -/
 theorem frage_aerzteg_werbung :
     Ordinationspflichten.informationVerboten .nein .ja .nein = .ja := by
   decide
 
 /-- **Frage:** In Österreich: Darf eine Ärztin Geld dafür verlangen, dass sie Sie an eine bestimmte Praxis oder ein Labor weiterschickt?
     **Antwort:** Nein. Für die Zuweisung von Kranken darf sie weder für sich noch für andere eine Vergütung nehmen oder versprechen lassen
-    (§ 53 Abs 2). Ein solches Geschäft ist nichtig, und was darauf gezahlt wurde, kann zurückgefordert werden. -/
+    (§ 53 Abs 2). Ein solches Geschäft ist nichtig, und was darauf gezahlt wurde, kann zurückgefordert werden. Verlangen Sie das
+    Geld schriftlich zurück und melden Sie den Fall der Ärztekammer. Ihr normales Honorar für die Behandlung ist damit nicht gemeint. -/
 theorem frage_aerzteg_zuweisungsverguetung :
     Ordinationspflichten.zuweisungsverguetungVerboten true = .ja ∧
     Ordinationspflichten.zurueckforderbar true true = .ja := by
@@ -60,9 +62,10 @@ theorem frage_aerzteg_hilfsperson :
   decide
 
 /-- **Frage:** In Österreich: Sie leben zu Hause. Darf Ihre Hausärztin Ihrer Tochter zeigen, wie sie Ihnen Insulin spritzt, und ihr das übertragen?
-    **Antwort:** Ja. Sie muss Ihre Tochter vorher anleiten, sich von ihren Fähigkeiten überzeugen und gesondert darauf hinweisen, dass sie ablehnen kann
-    (§ 50a Abs 1). Berufsmäßig darf die Tochter die Tätigkeit nicht ausüben (Abs 2). In einem Heim oder einer anderen Einrichtung geht
-    es grundsätzlich nicht. Bitten Sie die Ärztin um die Anleitung. -/
+    **Antwort:** Ja, außer in einem Heim oder einer anderen Einrichtung (dort grundsätzlich nicht). Die Ärztin muss Ihre Tochter vorher anleiten,
+    sich von ihren Fähigkeiten überzeugen und gesondert darauf hinweisen, dass sie ablehnen kann (§ 50a Abs 1); berufsmäßig darf die
+    Tochter es nicht tun (Abs 2). Haben Sie eine 24-Stunden-Betreuung, kann die Ärztin es auch der Betreuungskraft schriftlich und
+    befristet übertragen (§ 50b), daneben kommt Hauskrankenpflege in Betracht (§ 49 Abs 3). Bitten Sie die Ärztin um die Anleitung. -/
 theorem frage_aerzteg_angehoerige_insulin :
     LaienUebertragung.anNahepersonErlaubt .angehoerige false false ⟨true, true, true⟩ = true := by
   decide
@@ -71,7 +74,9 @@ theorem frage_aerzteg_angehoerige_insulin :
 
 /-- **Frage:** In Österreich: Darf Ihr Hausarzt die Behandlung beenden?
     **Antwort:** Ja. Er muss den Rücktritt Ihnen oder den Pflegenden rechtzeitig mitteilen, wenn nötig auch Ihrer Aufenthaltsgemeinde
-    (§ 50 Abs 1). Bei drohender Lebensgefahr darf er die Erste Hilfe nicht verweigern (§ 48). Suchen Sie gleich eine andere Praxis. -/
+    (§ 50 Abs 1). Bei drohender Lebensgefahr darf er die Erste Hilfe nicht verweigern (§ 48). Hat er einen Kassenvertrag, kann
+    dieser ihn stärker binden; fragen Sie dann bei Ihrer Krankenkasse nach. Suchen Sie gleich eine andere Praxis und verlangen Sie eine
+    Kopie Ihrer Unterlagen (§ 51 Abs 1). -/
 theorem frage_aerzteg_ruecktritt :
     Behandlungspflichten.ruecktrittOrdnungsgemaess true false false .ja = .ja := by
   decide

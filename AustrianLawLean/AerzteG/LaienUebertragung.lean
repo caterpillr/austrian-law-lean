@@ -18,6 +18,7 @@ Zitate:
 
 * **OGH RS0130338** (9Ob48/15x): »Die im ÄrzteG 1998 geregelte Übertragung einzelner ärztlicher Tätigkeiten im Einzelfall an
   Laien (§ 50a) lässt familien- und pflegschaftsrechtlich gebotene Maßnahmen ausdrücklich unberührt.«
+* VwGH zu § 50a nichts verzeichnet („ÄrzteG 1998 §50a“, Rechtssätze).
 
 ## Annahmen
 
@@ -70,7 +71,8 @@ def vorbereitet (v : Vorbereitung) : Bool := v.unterwiesen && v.faehigkeitGeprue
 /-- @key 10011138/p50a/abs1/satz1, 10011138/p50a/abs1/z1-3, 10011138/p50a/abs1/s1/satz1
     § 50a Abs 1: Übertragung an Angehörige und Nahepersonen nur, wenn die Patientin nicht in einer Einrichtung der
     Behandlung, Pflege oder Betreuung ist (ausgenommen jene nach § 3a Abs 3 GuKG) und vorbereitet wurde. Ob im
-    Einzelfall übertragen wird, entscheidet die Ärztin; `.ja` heißt: erlaubt. -/
+    Einzelfall übertragen wird, entscheidet die Ärztin. `false` heißt nur: nicht nach § 50a; daneben gibt es die
+    Übertragung an Betreuungskräfte und Assistenz (§ 50b) und an Gesundheitsberufe (§ 49 Abs 3). -/
 def anNahepersonErlaubt (wem : Naheperson) (inEinrichtung einrichtungNach3aAbs3 : Bool) (v : Vorbereitung) : Bool :=
   wem != .andere && (!inEinrichtung || einrichtungNach3aAbs3) && vorbereitet v
 
@@ -147,10 +149,33 @@ def formKorrekt (befristet nichtUeberBetreuungHinaus : Bool) : Form → Bool
 def widerrufGeboten (qualitaetssicherungErfordert zustandGeaendertErfordert : Bool) : Wertung :=
   if qualitaetssicherungErfordert || zustandGeaendertErfordert then .ja else .nein
 
-/-- @key 10011138/p50b/abs6, 10011138/p50b/abs7
-    § 50b Abs 6 und 7: Beauftragte melden Relevantes unverzüglich; nur Betreuungskräfte nach Abs 1 müssen die Durchführung
-    dokumentieren und zugänglich machen. -/
-def dokumentationDerBeauftragten (nachAbs1 : Bool) : Wertung := if nachAbs1 then .ja else .offen
+/-- Nach welcher Bestimmung übertragen wurde. -/
+inductive Grundlage where
+  /-- § 50b Abs 1: Personenbetreuung. -/
+  | personenbetreuung
+  /-- § 50b Abs 3: persönliche Assistenz. -/
+  | assistenz
+  /-- § 50a Abs 1: Angehörige und Nahepersonen; `einrichtungNach3aAbs3`: in einer Einrichtung nach § 3a Abs 3 GuKG. -/
+  | naheperson (einrichtungNach3aAbs3 : Bool)
+  deriving DecidableEq, Repr
+
+/-- @key 10011138/p50b/abs6
+    § 50b Abs 6, § 50a Abs 3: Müssen die Beauftragten der Ärztin unverzüglich alles mitteilen, was für die Anordnung
+    wichtig sein kann, etwa einen geänderten Zustand oder eine Unterbrechung der Betreuung? Für Nahepersonen außerhalb
+    der Einrichtungen nach § 3a Abs 3 GuKG sagt das Gesetz das nicht. -/
+def informationspflichtDerBeauftragten (g : Grundlage) : Wertung :=
+  match g with
+  | .personenbetreuung | .assistenz => .ja
+  | .naheperson e => if e then .ja else .offen
+
+/-- @key 10011138/p50b/abs7
+    § 50b Abs 7, § 50a Abs 3: Müssen sie die Durchführung dokumentieren und den Gesundheitsberufen zugänglich machen?
+    Abs 7 nennt nur Personen nach Abs 1, nicht die persönliche Assistenz. -/
+def dokumentationDerBeauftragten (g : Grundlage) : Wertung :=
+  match g with
+  | .personenbetreuung => .ja
+  | .assistenz => .offen
+  | .naheperson e => if e then .ja else .offen
 
 /-- @key 10011138/p50b/abs5/satz5
     § 50b Abs 5: Übertragung und Widerruf sind nach § 51 zu dokumentieren. -/
@@ -202,7 +227,11 @@ example :
     formKorrekt true true (.muendlich false true (some 1)) = false ∧
     formKorrekt true true (.muendlich true false (some 1)) = false ∧
     widerrufGeboten true false = .ja ∧ widerrufGeboten false true = .ja ∧ widerrufGeboten false false = .nein ∧
-    dokumentationDerBeauftragten true = .ja ∧ dokumentationDerBeauftragten false = .offen ∧
+    dokumentationDerBeauftragten .personenbetreuung = .ja ∧ dokumentationDerBeauftragten .assistenz = .offen ∧
+    dokumentationDerBeauftragten (.naheperson true) = .ja ∧ dokumentationDerBeauftragten (.naheperson false) = .offen ∧
+    informationspflichtDerBeauftragten .personenbetreuung = .ja ∧ informationspflichtDerBeauftragten .assistenz = .ja ∧
+    informationspflichtDerBeauftragten (.naheperson true) = .ja ∧
+    informationspflichtDerBeauftragten (.naheperson false) = .offen ∧
     aerztlichZuDokumentieren true = .ja ∧ aerztlichZuDokumentieren false = .offen := by
   decide
 

@@ -24,8 +24,18 @@ Zitate:
 
 ## Rechtsprechung
 
-OGH (Rechtssätze): „ÄrzteG §37“ nur ein Treffer zur Klagebefugnis der Ärztekammer, nicht einschlägig. VwGH: siehe
-Bericht.
+OGH (Rechtssätze): „ÄrzteG §37“ nur ein Treffer zur Klagebefugnis der Ärztekammer, nicht einschlägig. VwGH:
+„ÄrzteG 1998 §37“ 0 Treffer.
+
+## Spannungen
+
+### Wann der Feststellungsbescheid zu erlassen ist
+
+**Art:** Wortlaut. **Wortlaut:** § 37 Abs 10 Satz 3: „Wenn der Dienstleistungserbringer die Tätigkeit nicht auf das
+Ausmaß einer Dienstleistungserbringung gemäß Abs. 1 reduziert und zugleich die Eintragung in die Ärzteliste gemäß § 27
+beantragt“. Das „nicht“ kann nur das Reduzieren verneinen oder beides zusammen; nach Satz 2 soll sich gerade eintragen
+lassen, wer im selben Ausmaß weiterarbeiten will. **Modell:** Wer reduziert hat, bekommt den Bescheid nicht; wer nicht
+reduziert, bei dem ist es offen, ob mit oder ohne Antrag (`feststellungsbescheidUnzulaessig`).
 
 ## Annahmen
 
@@ -98,7 +108,8 @@ def meldungVollstaendig (u : Meldeurkunden) : Bool :=
 
 /-- @key 10011138/p37/abs3/satz1
     § 37 Abs 3: Vor der erstmaligen Dienstleistung mit vorübergehendem Aufenthalt ist zu melden; ohne Aufenthalt in
-    Österreich sagt die Stelle nichts (offen). -/
+    Österreich sagt die Stelle nichts (offen). `.nein` heißt nur: keine Erstmeldung; die jährliche Erneuerung nach Abs 4
+    rechnet `erneuerungRechtzeitig`. -/
 def meldepflichtVorBeginn (erstmalig aufenthaltErforderlich : Bool) : Wertung :=
   if aufenthaltErforderlich then Wertung.ofBool erstmalig else .offen
 
@@ -140,7 +151,7 @@ inductive Nachpruefung where
   | keine
   /-- Positive Entscheidung. -/
   | positiv
-  /-- Negative Entscheidung. -/
+  /-- Negative Entscheidung; eine bestandene Eignungsprüfung (Abs 7) ist danach eine positive. -/
   | negativ
   /-- Keine Entscheidung; `fristenAbgelaufen`: die Fristen der Abs 6 und 7 sind abgelaufen. -/
   | ohneEntscheidung (fristenAbgelaufen : Bool)
@@ -148,20 +159,21 @@ inductive Nachpruefung where
 
 /-- @key 10011138/p37/abs8/z1, 10011138/p37/abs8/z2, 10011138/p37/abs8/s1, 10011138/p37/abs8/satz1
     § 37 Abs 8: Ab wann darf begonnen werden? Im Fall des Abs 5 nach positiver Entscheidung oder ohne Entscheidung nach
-    Ablauf der Fristen; sonst nach Meldung und Eingang vollständiger Unterlagen. -/
+    Ablauf der Fristen; sonst nach Meldung und Eingang vollständiger Unterlagen. Die Meldung braucht es immer (Abs 3);
+    ohne sie laufen auch die Fristen der Abs 6 und 7 nicht. -/
 def aufnahmeErlaubt (n : Nachpruefung) (meldungMitUnterlagenEingegangen : Bool) : Wertung :=
   match n with
   | .keine => Wertung.ofBool meldungMitUnterlagenEingegangen
-  | .positiv => .ja
+  | .positiv => Wertung.ofBool meldungMitUnterlagenEingegangen
   | .negativ => .nein
-  | .ohneEntscheidung f => Wertung.ofBool f
+  | .ohneEntscheidung f => Wertung.ofBool (f && meldungMitUnterlagenEingegangen)
 
 /-- @key 10011138/p37/abs10/satz2, 10011138/p37/abs10/satz3
-    § 37 Abs 10: Ist die Tätigkeit nicht mehr vorübergehend und gelegentlich, reduziert der Dienstleister sie nicht und
-    beantragt zugleich die Eintragung nach § 27, stellt die Ärztekammer fest, dass die weitere Tätigkeit unter den
-    gegebenen Bedingungen nicht zulässig ist. -/
-def feststellungsbescheidUnzulaessig (voruebergehendGelegentlich : Bool) (reduziert eintragungBeantragt : Bool) : Bool :=
-  !voruebergehendGelegentlich && !reduziert && eintragungBeantragt
+    § 37 Abs 10: Stellt die Ärztekammer mit Bescheid fest, dass die weitere Tätigkeit unter den gegebenen Bedingungen
+    nicht zulässig ist? Nicht, wenn die Tätigkeit vorübergehend und gelegentlich ist oder darauf reduziert wurde; sonst
+    offen (siehe Spannungen). Wer im selben Ausmaß weiterarbeiten will, braucht die Eintragung nach § 27. -/
+def feststellungsbescheidUnzulaessig (voruebergehendGelegentlich reduziert : Bool) : Wertung :=
+  if voruebergehendGelegentlich || reduziert then .nein else .offen
 
 /-! ## Befunde -/
 
@@ -176,10 +188,11 @@ theorem aerzteg_dienstleistung_jaehrlich_erneuern :
     erneuerungRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 2⟩ = .ja ∧ erneuerungRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = .offen := by
   decide +kernel
 
-/-- Entscheidet die Kammer nicht, darf nach Ablauf der Fristen begonnen werden, vorher nicht. -/
+/-- Entscheidet die Kammer nicht, darf nach Ablauf der Fristen begonnen werden, vorher nicht; ohne Meldung nie. -/
 theorem aerzteg_keine_entscheidung_beginn_nach_fristablauf :
-    aufnahmeErlaubt (.ohneEntscheidung true) false = .ja ∧ aufnahmeErlaubt (.ohneEntscheidung false) true = .nein ∧
-    aufnahmeErlaubt .negativ true = .nein ∧ aufnahmeErlaubt .positiv false = .ja := by
+    aufnahmeErlaubt (.ohneEntscheidung true) true = .ja ∧ aufnahmeErlaubt (.ohneEntscheidung false) true = .nein ∧
+    aufnahmeErlaubt (.ohneEntscheidung true) false = .nein ∧ aufnahmeErlaubt .negativ true = .nein ∧
+    aufnahmeErlaubt .positiv true = .ja ∧ aufnahmeErlaubt .positiv false = .nein := by
   decide
 
 example :
@@ -198,8 +211,8 @@ example :
     meldepflichtVorBeginn true false = .offen ∧
     nachpruefungErforderlich .ja false = .ja ∧ nachpruefungErforderlich .ja true = .nein ∧
     nachpruefungErforderlich .nein false = .nein ∧ nachpruefungErforderlich .offen false = .offen ∧
-    feststellungsbescheidUnzulaessig false false true = true ∧ feststellungsbescheidUnzulaessig true false true = false ∧
-    feststellungsbescheidUnzulaessig false true true = false ∧ feststellungsbescheidUnzulaessig false false false = false := by
+    feststellungsbescheidUnzulaessig false false = .offen ∧ feststellungsbescheidUnzulaessig true false = .nein ∧
+    feststellungsbescheidUnzulaessig false true = .nein := by
   decide
 
 /-- Beispiele (§ 37 Abs 6 und 7): vollständig am 2. März 2027: Unterrichtung bis 2. April, Entscheidung der Nachprüfung

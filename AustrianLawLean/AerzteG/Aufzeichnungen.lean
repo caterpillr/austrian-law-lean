@@ -18,6 +18,11 @@ Zitate:
 
 OGH zu § 51 siehe `AerzteG.Dokumentation`.
 
+* **VwGH Ro 2019/04/0221** (`ECLI:AT:VWGH:2022:RO2019040221.J07`): »§ 51 Abs. 4 ÄrzteG 1998 bezeichnet mit dem Begriff des
+  Ordinationsstättennachfolgers diejenige Person, die als ärztlicher Nachfolger in derselben Ordinationsstätte seines
+  Vorgängers praktiziert.« Dazu (`.J08`): Die Übernahme durch ihn ist »subsidiär zu der des Kassenplanstellennachfolgers«.
+  Passt zu `verwahrer`.
+
 ## Annahmen
 
 * Die Nachfolge hat die Rangfolge: Kassenplanstellennachfolger vor Ordinationsstättennachfolger (Wortlaut „sofern ein
@@ -66,18 +71,19 @@ inductive Empfaenger where
   deriving DecidableEq, Repr
 
 /-- @key 10011138/p51/abs2/satz1, 10011138/p51/abs2/z1-2, 10011138/p51/abs2/s1
-    § 51 Abs 2: Übermittlung an Träger, soweit wesentlich, und an Behandelnde mit Einwilligung. Andere Empfänger sind
-    hier nicht erfasst (offen: § 54 und Datenschutzrecht). -/
+    § 51 Abs 2: Übermittlung an Träger, soweit wesentlich, und an Behandelnde mit Einwilligung. Sonst gibt diese Stelle
+    keine Erlaubnis; ob eine andere besteht, sagen § 54 Abs 2 (etwa Entbindung, Schutz höherwertiger Interessen) und das
+    Datenschutzrecht (offen). Ohne solche Grundlage gilt die Verschwiegenheit, `AerzteG.Verschwiegenheit`. -/
 def uebermittlungErlaubt : Empfaenger → Wertung
-  | .traeger w => Wertung.ofBool w
-  | .behandler b e => Wertung.ofBool (b && e)
+  | .traeger w => if w then .ja else .offen
+  | .behandler b e => if b && e then .ja else .offen
   | .andere => .offen
 
 /-- Wer die Dokumentation aufbewahrt (§ 51 Abs 4 und 5). -/
 inductive Verwahrer where
   /-- Kassenplanstellennachfolger. -/
   | kassenNachfolger
-  /-- Ordinationsstättennachfolger. -/
+  /-- Ordinationsstättennachfolger: wer als Arzt in denselben Räumen weiterarbeitet. -/
   | ordinationsNachfolger
   /-- Bisheriger Inhaber (Auflösung ohne Nachfolger) oder Wohnsitzarzt selbst. -/
   | bisheriger
@@ -127,9 +133,9 @@ theorem aerzteg_kein_nachfolger_bleibt_beim_inhaber :
 example :
     verdachtAufzuzeichnen true = .ja ∧ verdachtAufzuzeichnen false = .offen ∧
     rechnungGeschuldet true true = .ja ∧ rechnungGeschuldet true false = .offen ∧ rechnungGeschuldet false true = .offen ∧
-    uebermittlungErlaubt (.traeger true) = .ja ∧ uebermittlungErlaubt (.traeger false) = .nein ∧
-    uebermittlungErlaubt (.behandler true true) = .ja ∧ uebermittlungErlaubt (.behandler true false) = .nein ∧
-    uebermittlungErlaubt (.behandler false true) = .nein ∧ uebermittlungErlaubt .andere = .offen ∧
+    uebermittlungErlaubt (.traeger true) = .ja ∧ uebermittlungErlaubt (.traeger false) = .offen ∧
+    uebermittlungErlaubt (.behandler true true) = .ja ∧ uebermittlungErlaubt (.behandler true false) = .offen ∧
+    uebermittlungErlaubt (.behandler false true) = .offen ∧ uebermittlungErlaubt .andere = .offen ∧
     nachfolgerDarfVerwenden true = .offen ∧ nachfolgerDarfVerwenden false = .nein ∧
     zuLoeschen true true = .ja ∧ zuLoeschen true false = .offen ∧ zuLoeschen false true = .offen := by
   decide

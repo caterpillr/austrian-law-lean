@@ -5,7 +5,8 @@ import AustrianLawLean.Grundlagen.Wertung
 # Ärztegesetz 1998: Arbeitsmedizin und Notarzt (§§ 38 bis 40b)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Ärztegesetz 1998 (ÄrzteG 1998, Gesetzesnummer `10011138`):
-§ 38 (`NOR40250633`), § 39 (`NOR40114441`), § 40 (`NOR40211900`), § 40a (`NOR40211901`), § 40b (`NOR40211902`).
+§ 38 (`NOR40250633`), § 39 (`NOR40114441`), § 40 (`NOR40211900`), § 40a (`NOR40211901`), § 40b (`NOR40211902`); ergänzend § 241 Abs 1 und 2
+(ältere Lehrgänge und Berechtigungen).
 
 Zitate:
 * **§ 40 Abs 2** (Auszug): „haben im Rahmen einer zumindest 33monatigen ärztlichen Berufsausübung als notärztliche
@@ -22,7 +23,7 @@ Zitate:
 
 ## Rechtsprechung
 
-OGH (Rechtssätze): zu §§ 38 bis 40b unter „ÄrzteG §N“ nichts Einschlägiges.
+OGH (Rechtssätze): zu §§ 38 bis 40b unter „ÄrzteG §N“ nichts Einschlägiges. VwGH: „ÄrzteG 1998 §40“ 0 Treffer.
 
 ## Spannungen
 
@@ -38,6 +39,8 @@ Lesart gilt für die 48 Monate des § 40a Abs 4, dessen Text nur den Monat nennt
 
 * Die Lehreinheiten sind je mindestens 45 Minuten lang; kürzere zählen nicht (Eingabe: Anzahl der vollen Einheiten).
 * „Zumindest dreijährige Tätigkeit“ wird in Monaten eingegeben.
+* Ist die Fortbildung versäumt, ist die Abschlussprüfung zu wiederholen (§ 40 Abs 8). Ob die Berechtigung bis dahin ruht,
+  sagt das Gesetz nicht; `notarzttaetigkeitErlaubt` ist dann offen.
 
 ## Nicht modelliert
 
@@ -73,9 +76,11 @@ inductive Arztgruppe where
   deriving DecidableEq, Repr
 
 /-- @key 10011138/p38/abs1, 10011138/p38/abs2/satz1
-    § 38 Abs 1 und 2: Arbeitsmediziner besuchen einen anerkannten Lehrgang von mindestens zwölf Wochen. -/
-def arbeitsmedizinQualifiziert (g : Arztgruppe) (lehrgangAnerkannt : Bool) (wochen : Nat) : Bool :=
-  g == .selbststaendigBerechtigt && lehrgangAnerkannt && 12 ≤ wochen
+    § 38 Abs 1 und 2: Arbeitsmediziner besuchen einen anerkannten Lehrgang von mindestens zwölf Wochen. `gleichgestellt`:
+    Es genügt auch ein alter Lehrgang nach § 39 Abs 1 (`altlehrgangGilt`) oder eine von der Ärztekammer nach § 39 Abs 2 als
+    gleichwertig anerkannte ausländische Ausbildung. -/
+def arbeitsmedizinQualifiziert (g : Arztgruppe) (lehrgangAnerkannt : Bool) (wochen : Nat) (gleichgestellt : Bool) : Bool :=
+  g == .selbststaendigBerechtigt && (gleichgestellt || (lehrgangAnerkannt && 12 ≤ wochen))
 
 /-- @key 10011138/p38/abs2/satz3
     § 38 Abs 2: Nach dem Lehrgang ist der regelmäßige Besuch zu bestätigen. -/
@@ -118,6 +123,11 @@ def zumErwerbBerechtigt : Erwerber → Bool
   | .turnusKlinisch a | .facharztKlinisch a => !a
   | .andere => false
 
+/-- Ist es ein Turnusarzt nach § 40 Abs 3 Z 1? -/
+def istTurnusarzt : Erwerber → Bool
+  | .turnusAllgemeinmedizin | .turnusKlinisch _ => true
+  | .allgemeinmedizin | .facharztKlinisch _ | .andere => false
+
 /-- Der Stand der Voraussetzungen des § 40 Abs 2. -/
 structure Qualifikation where
   /-- Monate ärztlicher Berufsausübung. -/
@@ -130,16 +140,17 @@ structure Qualifikation where
   einsaetze : Nat
   /-- Z 3: Turnusärzte: unter Supervision im Rahmen krankenanstaltenangebundener Dienste. -/
   supervisionEingehalten : Bool
-  /-- Z 4: Abschlussprüfung bestanden. -/
+  /-- Z 4: Abschlussprüfung nach den Voraussetzungen der Z 1 bis 3 bestanden. -/
   pruefung : Bool
   deriving DecidableEq, Repr
 
 /-- @key 10011138/p40/abs2/satz1, 10011138/p40/abs2/z1-4
-    § 40 Abs 2: 33 Monate Berufsausübung, Kompetenzen, Lehrgang mit 80 Einheiten, 20 Einsätze (Turnusärzte supervidiert),
-    Abschlussprüfung. -/
-def qualifikationErfuellt (turnus : Bool) (q : Qualifikation) : Bool :=
-  33 ≤ q.berufsMonate && q.kompetenzen && 80 ≤ q.lehreinheiten && 20 ≤ q.einsaetze &&
-    (!turnus || q.supervisionEingehalten) && q.pruefung
+    § 40 Abs 2 und 3: Wer zum Erwerb berechtigt ist, braucht 33 Monate Berufsausübung, Kompetenzen, Lehrgang mit 80
+    Einheiten, 20 Einsätze (Turnusärzte supervidiert) und danach die Abschlussprüfung. Die Anrechnung ausländischer
+    Qualifikationen (Abs 9) steckt in den Eingaben. -/
+def qualifikationErfuellt (wer : Erwerber) (q : Qualifikation) : Bool :=
+  zumErwerbBerechtigt wer && 33 ≤ q.berufsMonate && q.kompetenzen && 80 ≤ q.lehreinheiten && 20 ≤ q.einsaetze &&
+    (!istTurnusarzt wer || q.supervisionEingehalten) && q.pruefung
 
 /-- @key 10011138/p40/abs5/satz1, 10011138/p40/abs5/z1-2
     § 40 Abs 5: Ein Turnusarzt darf ohne Anleitung und Aufsicht einer Notärztin an Einsätzen krankenanstaltenangebundener
@@ -147,11 +158,28 @@ def qualifikationErfuellt (turnus : Bool) (q : Qualifikation) : Bool :=
 def turnusOhneAufsicht (alleVoraussetzungen schriftlicheBestaetigung angebunden : Bool) : Bool :=
   alleVoraussetzungen && schriftlicheBestaetigung && angebunden
 
+/-- Worauf sich jemand für die notärztliche Tätigkeit stützt. -/
+inductive Grundlage where
+  /-- § 40 Abs 6: selbständig berechtigt, qualifiziert, mit notärztlichem Diplom. -/
+  | diplom (selbststaendigBerechtigt qualifiziert diplomAusgestellt : Bool)
+  /-- § 40 Abs 5: Turnusarzt; Eingabe ist das Ergebnis von `turnusOhneAufsicht`. -/
+  | turnusarzt (ohneAufsicht : Bool)
+  /-- § 241 Abs 1 und 2: alter Lehrgang, bis 30. Juni 2022 begonnen, oder Berechtigung, die bei Inkrafttreten des BGBl. I
+      Nr. 20/2019 schon bestand. -/
+  | altberechtigt
+  deriving DecidableEq, Repr
+
 /-- @key 10011138/p40/abs6/satz1
-    § 40 Abs 6: Selbständig Berechtigte mit Qualifikation dürfen nach dem notärztlichen Diplom in organisierten
-    Notarztdiensten tätig sein. -/
-def notarzttaetigkeitErlaubt (selbststaendigBerechtigt qualifiziert diplom : Bool) : Bool :=
-  selbststaendigBerechtigt && qualifiziert && diplom
+    § 40 Abs 6: Darf diese Person in organisierten Notarztdiensten tätig sein? Selbständig Berechtigte mit Qualifikation und
+    Diplom, Turnusärzte nach Abs 5 und Altberechtigte nach § 241. `fortbildung`: Ist die letzte Fortbildung rechtzeitig
+    (`fortbildungRechtzeitig`) oder ihre Frist noch offen (`.ja`)? Ist sie versäumt oder unklar, bleibt es offen: Dann ist
+    die Prüfung zu wiederholen (Abs 8). -/
+def notarzttaetigkeitErlaubt (g : Grundlage) (fortbildung : Wertung) : Wertung :=
+  let grund := match g with
+    | .diplom s q d => s && q && d
+    | .turnusarzt o => o
+    | .altberechtigt => true
+  if !grund then .nein else if fortbildung == .ja then .ja else .offen
 
 /-- @key 10011138/p40/abs6/satz2, 10011138/p40/abs6/satz3
     § 40 Abs 6: Notärzte, auch Turnusärzte nach Abs 3 Z 1, tragen im Einsatz Schutzkleidung mit der Aufschrift
@@ -206,14 +234,18 @@ def leitendeFortbildungBis (abschluss : Datum) : Datum := monatsEndeNach abschlu
 
 /-- Vollständig nur mit allen Voraussetzungen; ein Turnusarzt braucht auch die Supervision. -/
 theorem aerzteg_notarzt_braucht_alle_voraussetzungen :
-    qualifikationErfuellt false ⟨33, true, 80, 20, false, true⟩ = true ∧
-    qualifikationErfuellt true ⟨33, true, 80, 20, false, true⟩ = false ∧
-    qualifikationErfuellt true ⟨33, true, 80, 20, true, true⟩ = true ∧
-    qualifikationErfuellt false ⟨32, true, 80, 20, true, true⟩ = false ∧
-    qualifikationErfuellt false ⟨33, false, 80, 20, true, true⟩ = false ∧
-    qualifikationErfuellt false ⟨33, true, 79, 20, true, true⟩ = false ∧
-    qualifikationErfuellt false ⟨33, true, 80, 19, true, true⟩ = false ∧
-    qualifikationErfuellt false ⟨33, true, 80, 20, true, false⟩ = false := by
+    qualifikationErfuellt .allgemeinmedizin ⟨33, true, 80, 20, false, true⟩ = true ∧
+    qualifikationErfuellt .turnusAllgemeinmedizin ⟨33, true, 80, 20, false, true⟩ = false ∧
+    qualifikationErfuellt .turnusAllgemeinmedizin ⟨33, true, 80, 20, true, true⟩ = true ∧
+    qualifikationErfuellt .allgemeinmedizin ⟨32, true, 80, 20, true, true⟩ = false ∧
+    qualifikationErfuellt .allgemeinmedizin ⟨33, false, 80, 20, true, true⟩ = false ∧
+    qualifikationErfuellt .allgemeinmedizin ⟨33, true, 79, 20, true, true⟩ = false ∧
+    qualifikationErfuellt .allgemeinmedizin ⟨33, true, 80, 19, true, true⟩ = false ∧
+    qualifikationErfuellt .allgemeinmedizin ⟨33, true, 80, 20, true, false⟩ = false ∧
+    qualifikationErfuellt .andere ⟨33, true, 80, 20, true, true⟩ = false ∧
+    qualifikationErfuellt (.turnusKlinisch false) ⟨33, true, 80, 20, false, true⟩ = false ∧
+    qualifikationErfuellt (.facharztKlinisch false) ⟨33, true, 80, 20, false, true⟩ = true ∧
+    qualifikationErfuellt (.facharztKlinisch true) ⟨33, true, 80, 20, true, true⟩ = false := by
   decide
 
 /-- Abschlussprüfung am 10. März 2027: Fortbildung bis 10. März 2030 rechtzeitig, ab 1. April 2030 zu spät,
@@ -235,10 +267,11 @@ theorem aerzteg_turnusarzt_allein_mit_bestaetigung :
   decide
 
 example :
-    arbeitsmedizinQualifiziert .selbststaendigBerechtigt true 12 = true ∧
-    arbeitsmedizinQualifiziert .selbststaendigBerechtigt true 11 = false ∧
-    arbeitsmedizinQualifiziert .andere true 12 = false ∧
-    arbeitsmedizinQualifiziert .selbststaendigBerechtigt false 12 = false ∧
+    arbeitsmedizinQualifiziert .selbststaendigBerechtigt true 12 false = true ∧
+    arbeitsmedizinQualifiziert .selbststaendigBerechtigt true 11 false = false ∧
+    arbeitsmedizinQualifiziert .andere true 12 true = false ∧
+    arbeitsmedizinQualifiziert .selbststaendigBerechtigt false 12 false = false ∧
+    arbeitsmedizinQualifiziert .selbststaendigBerechtigt false 4 true = true ∧
     besuchsbestaetigungAuszustellen true true = true ∧ besuchsbestaetigungAuszustellen true false = false ∧
     besuchsbestaetigungAuszustellen false true = false ∧
     lehrgangAnerkennungBesteht true false false = true ∧ lehrgangAnerkennungBesteht true true false = false ∧
@@ -249,8 +282,14 @@ example :
     zumErwerbBerechtigt .turnusAllgemeinmedizin = true ∧ zumErwerbBerechtigt (.turnusKlinisch false) = true ∧
     zumErwerbBerechtigt (.turnusKlinisch true) = false ∧ zumErwerbBerechtigt .allgemeinmedizin = true ∧
     zumErwerbBerechtigt (.facharztKlinisch true) = false ∧ zumErwerbBerechtigt .andere = false ∧
-    notarzttaetigkeitErlaubt true true true = true ∧ notarzttaetigkeitErlaubt false true true = false ∧
-    notarzttaetigkeitErlaubt true false true = false ∧ notarzttaetigkeitErlaubt true true false = false ∧
+    notarzttaetigkeitErlaubt (.diplom true true true) .ja = .ja ∧
+    notarzttaetigkeitErlaubt (.diplom false true true) .ja = .nein ∧
+    notarzttaetigkeitErlaubt (.diplom true false true) .ja = .nein ∧
+    notarzttaetigkeitErlaubt (.diplom true true false) .ja = .nein ∧
+    notarzttaetigkeitErlaubt (.diplom true true true) .nein = .offen ∧
+    notarzttaetigkeitErlaubt (.diplom true true true) .offen = .offen ∧
+    notarzttaetigkeitErlaubt (.turnusarzt true) .ja = .ja ∧ notarzttaetigkeitErlaubt (.turnusarzt false) .ja = .nein ∧
+    notarzttaetigkeitErlaubt .altberechtigt .ja = .ja ∧ notarzttaetigkeitErlaubt .altberechtigt .nein = .offen ∧
     schutzkleidungPflicht true true = true ∧ schutzkleidungPflicht false true = false ∧
     fortbildungUmfangAusreichend 16 = true ∧ fortbildungUmfangAusreichend 15 = false ∧
     weiterbildungZugang 36 true = true ∧ weiterbildungZugang 35 true = false ∧ weiterbildungZugang 36 false = false ∧

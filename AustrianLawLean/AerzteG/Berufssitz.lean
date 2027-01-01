@@ -19,16 +19,22 @@ Zitate:
 
 * **OGH RS0131108** (10ObS109/16a, 10ObS21/24x, 10ObS54/24z): »Der Kostenersatzanspruch für die Leistung eines Wahlarztes
   ist auch daran gebunden, dass dieser nach dem ÄrzteG zulässigerweise als Wahlarzt tätig sein kann.« (Zu § 45 Abs 4; die
-  Kostenerstattung ist nicht Gegenstand dieses Moduls.) Zum Begriff der Wanderpraxis selbst ist kein Rechtssatz
-  eingearbeitet.
+  Kostenerstattung ist nicht Gegenstand dieses Moduls.)
+* **VwGH Ro 2024/11/0015** (`ECLI:AT:VWGH:2026:RO2024110015.J01`): »Bei ärztlichen Tätigkeiten, die weder eine
+  Ordinationsstätte erfordern noch in einem Angestelltenverhältnis ausgeübt werden, handelt es sich um wohnsitzärztliche
+  Tätigkeiten iSd. § 47 Abs. 1 ÄrzteG 1998; werden wohnsitzärztliche Tätigkeiten von einem niedergelassenen oder
+  angestellten Arzt ausgeübt, ist dieser gemäß § 47 Abs. 2 ÄrzteG 1998 als solcher, und nicht als Wohnsitzarzt in die
+  Ärzteliste einzutragen«. Passt zu `wohnsitzarzt` und `wanderpraxis`.
+* Zu § 47a im RIS nichts verzeichnet („ÄrzteG 1998 §47a“, OGH und VwGH, Rechtssätze).
 
 ## Annahmen
 
-* Bruchteile von Vollzeitäquivalenten werden in Wochenstunden gerechnet: 40 Stunden je Vollzeitäquivalent. Ein
-  Teil eines Vollzeitäquivalents berechtigt zur Anstellung so vieler Personen, dass je angefangenem Vollzeitäquivalent
-  höchstens zwei angestellt sind (Lesart).
-* In einer Gruppenpraxis ist die Obergrenze die Zahl der Gesellschafter-Vollzeitäquivalente, höchstens zwei; die
-  Zahl der Personen höchstens zwei je Vollzeitäquivalent.
+* Vollzeitäquivalente werden in Wochenstunden gerechnet: 40 Stunden je Vollzeitäquivalent.
+* Die Zahl der Personen hängt an den zulässigen, nicht an den genutzten Vollzeitäquivalenten („berechtigt zur
+  Anstellung von höchstens zwei“): In der Einzelordination sind zwei mit zusammen 20 Stunden erlaubt.
+* Hat eine Gruppenpraxis Gesellschafter-Vollzeitäquivalente mit Bruchteil (etwa 60 Stunden), sagt das Gesetz nicht, wie viele
+  Personen der Bruchteil trägt. Sicher sind zwei je vollem Vollzeitäquivalent (mindestens eine), ausgeschlossen mehr als
+  der aufgerundete Anteil; dazwischen offen.
 
 ## Nicht modelliert
 
@@ -75,9 +81,11 @@ def berufssitzeZulaessig (orte : List Ort) : Bool := (orte.map zaehlt).sum ≤ 2
 
 /-- @key 10011138/p45/abs2/satz1, 10011138/p45/abs4
     § 45 Abs 2 und 4: Freiberuflich nur mit bestimmtem Berufssitz; ohne ist die Tätigkeit als Wanderpraxis verboten.
-    Für Nicht-Freiberufliches sagt die Stelle nichts. -/
-def wanderpraxis (freiberuflich berufssitzBestimmt : Bool) : Wertung :=
-  if freiberuflich then Wertung.ofBool (!berufssitzBestimmt) else .offen
+    `keineOrdinationNoetig`: nur Tätigkeiten, die weder Ordination noch Anstellung erfordern, wie Vertretungen, Not- und
+    Bereitschaftsdienste oder Aktengutachten; die sind ohne Berufssitz erlaubt (§ 47 Abs 1, § 47a Abs 4 und 5). Für
+    Nicht-Freiberufliches sagt die Stelle nichts. -/
+def wanderpraxis (freiberuflich berufssitzBestimmt keineOrdinationNoetig : Bool) : Wertung :=
+  if freiberuflich then Wertung.ofBool (!berufssitzBestimmt && !keineOrdinationNoetig) else .offen
 
 /-- @key 10011138/p46/t1
     § 46: Wer angestellt arbeitet, gibt bei der Anmeldung den Dienstort bekannt. -/
@@ -90,21 +98,19 @@ def dienstortAnzugeben (selbstaendigBerechtigt angestellt : Bool) : Wertung :=
 def wohnsitzarzt (ausschliesslichOhneOrdinationUndAnstellung niedergelassenOderAngestellt : Bool) : Bool :=
   ausschliesslichOhneOrdinationUndAnstellung && !niedergelassenOderAngestellt
 
-/-- @key 10011138/p47a/abs1/satz1, 10011138/p47a/abs1/z1-2, 10011138/p47a/abs1/s1/satz1, 10011138/p47a/abs1/s1/satz2, 10011138/p47a/abs1/s1/satz3, 10011138/p47a/abs2
-    § 47a Abs 1 und 2: Anstellung von Ärztinnen in Ordination oder Gruppenpraxis. `stunden`: Wochenstunden der
-    Angestellten zusammen, `personen`: ihre Zahl, `gesellschafterVzae`: Gesellschafter-Vollzeitäquivalente (in
+/-- @key 10011138/p47a/abs1/satz1, 10011138/p47a/abs1/z1-2, 10011138/p47a/abs1/s1/satz1, 10011138/p47a/abs1/s1/satz2, 10011138/p47a/abs1/s1/satz3, 10011138/p47a/abs2, 10011138/p47a/abs3/satz1
+    § 47a Abs 1 bis 3: Anstellung von Ärztinnen in Ordination oder Gruppenpraxis. `stunden`: Wochenstunden der
+    Angestellten zusammen, `personen`: ihre Zahl, `gesellschafterStunden`: Gesellschafter-Vollzeitäquivalente (in
     Stunden, nur Gruppenpraxis). Eine Primärversorgungseinheit darf mehr, wenn sie die Planungsvorgaben einhält
-    (sonst gilt die Grenze). -/
+    (sonst gilt die Grenze). Angestellt werden darf nur im Fachgebiet der Inhaberin oder der Gesellschafter (Abs 3). -/
 def anstellungZulaessig (gruppenpraxis : Bool) (gesellschafterStunden stunden personen : Nat)
-    (primaerversorgungseinheit planungEingehalten : Bool) : Bool :=
+    (primaerversorgungseinheit planungEingehalten imFachgebiet : Bool) : Wertung :=
   let grenze := if gruppenpraxis then Nat.min gesellschafterStunden 80 else 40
-  (primaerversorgungseinheit && planungEingehalten) ||
-    (stunden ≤ grenze && personen ≤ 2 * ((stunden + 39) / 40))
-
-/-- @key 10011138/p47a/abs3/satz1
-    § 47a Abs 3: Die Anstellung nur im Fachgebiet der Inhaberin oder der Gesellschafter. -/
-def fachgebietPasst (imFachgebietDerInhaber : Bool) : Wertung :=
-  if imFachgebietDerInhaber then .offen else .nein
+  if !imFachgebiet then .nein
+  else if primaerversorgungseinheit && planungEingehalten then .ja
+  else if grenze < stunden || (2 * grenze + 39) / 40 < personen then .nein
+  else if personen ≤ Nat.max 1 (2 * (grenze / 40)) then .ja
+  else .offen
 
 /-- @key 10011138/p47a/abs4, 10011138/p47a/abs5
     § 47a Abs 4 und 5: Vertretung und Not- und Bereitschaftsdienste sind freiberuflich; die Vertretung nur, wenn Vertreter
@@ -123,27 +129,33 @@ theorem aerzteg_hoechstens_zwei_berufssitze :
     berufssitzeZulaessig [.ordination, .ordination, .besondereEinrichtung] = true ∧ berufssitzeZulaessig [] = true := by
   decide
 
-/-- Ohne bestimmten Berufssitz ist freiberufliche Tätigkeit verboten. -/
+/-- Ohne bestimmten Berufssitz ist freiberufliche Tätigkeit verboten, außer sie erfordert keine Ordination. -/
 theorem aerzteg_wanderpraxis_verboten :
-    wanderpraxis true false = .ja ∧ wanderpraxis true true = .nein ∧ wanderpraxis false false = .offen := by
+    wanderpraxis true false false = .ja ∧ wanderpraxis true true false = .nein ∧ wanderpraxis true false true = .nein ∧
+    wanderpraxis false false false = .offen := by
   decide
 
-/-- In der Einzelordination höchstens 40 Wochenstunden und zwei Personen. -/
+/-- In der Einzelordination höchstens 40 Wochenstunden und zwei Personen, in der Gruppenpraxis höchstens 80 und vier; bei
+    Bruchteilen ist die Zahl der Personen zum Teil offen. -/
 theorem aerzteg_ein_vollzeitaequivalent_in_der_ordination :
-    anstellungZulaessig false 0 40 2 false false = true ∧ anstellungZulaessig false 0 41 2 false false = false ∧
-    anstellungZulaessig false 0 40 3 false false = false ∧ anstellungZulaessig false 0 20 2 false false = true ∧
-    anstellungZulaessig false 0 20 3 false false = false ∧ anstellungZulaessig true 120 80 4 false false = true ∧
-    anstellungZulaessig true 120 81 4 false false = false ∧ anstellungZulaessig true 60 60 4 false false = true ∧
-    anstellungZulaessig true 60 61 4 false false = false ∧ anstellungZulaessig false 0 100 9 true true = true ∧
-    anstellungZulaessig false 0 100 9 true false = false ∧ anstellungZulaessig false 0 100 9 false true = false ∧
-    anstellungZulaessig true 80 41 3 false false = true ∧ anstellungZulaessig true 80 40 3 false false = false := by
+    anstellungZulaessig false 0 40 2 false false true = .ja ∧ anstellungZulaessig false 0 41 2 false false true = .nein ∧
+    anstellungZulaessig false 0 40 3 false false true = .nein ∧ anstellungZulaessig false 0 20 2 false false true = .ja ∧
+    anstellungZulaessig false 0 20 3 false false true = .nein ∧ anstellungZulaessig false 0 40 2 false false false = .nein ∧
+    anstellungZulaessig true 120 80 4 false false true = .ja ∧ anstellungZulaessig true 120 81 4 false false true = .nein ∧
+    anstellungZulaessig true 120 80 5 false false true = .nein ∧ anstellungZulaessig true 80 40 4 false false true = .ja ∧
+    anstellungZulaessig true 60 60 2 false false true = .ja ∧ anstellungZulaessig true 60 60 3 false false true = .offen ∧
+    anstellungZulaessig true 60 60 4 false false true = .nein ∧ anstellungZulaessig true 60 61 2 false false true = .nein ∧
+    anstellungZulaessig true 20 20 1 false false true = .ja ∧ anstellungZulaessig true 20 20 2 false false true = .nein ∧
+    anstellungZulaessig true 21 20 2 false false true = .offen ∧ anstellungZulaessig true 39 39 2 false false true = .offen ∧
+    anstellungZulaessig false 0 100 9 true true true = .ja ∧ anstellungZulaessig false 0 100 9 true true false = .nein ∧
+    anstellungZulaessig false 0 100 9 true false true = .nein ∧
+    anstellungZulaessig false 0 100 9 false true true = .nein := by
   decide
 
 example :
     bundesweitBerechtigt false = .ja ∧ bundesweitBerechtigt true = .offen ∧
     dienstortAnzugeben true true = .ja ∧ dienstortAnzugeben true false = .offen ∧ dienstortAnzugeben false true = .offen ∧
     wohnsitzarzt true false = true ∧ wohnsitzarzt true true = false ∧ wohnsitzarzt false false = false ∧
-    fachgebietPasst true = .offen ∧ fachgebietPasst false = .nein ∧
     freiberuflicheTaetigkeit false false true = .ja ∧ freiberuflicheTaetigkeit true false false = .ja ∧
     freiberuflicheTaetigkeit true true false = .offen ∧ freiberuflicheTaetigkeit false false false = .offen := by
   decide
