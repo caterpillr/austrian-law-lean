@@ -1,0 +1,233 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000131",
+  "indizes": [
+    "10 Organisation der Gemeindeverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ GBezG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40002057",
+      "hash": "sha256:9367bd5ff4a2f7ad92e75792209b975603a8ed7643669aae336e3a36e9d31dda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeGBezG/Amtsbezug.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GBezG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40002064",
+      "hash": "sha256:106e5db0faa0b031969baf009cb06fdb9ad9819c694f01f7c6c56ef06eccc42d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeGBezG/Amtsbezug.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GBezG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LNO40002065",
+      "hash": "sha256:1c69c88a0d82d6e1fda629cb8cb21ade9c14163fb6a971cbd2127d93388de261",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeGBezG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GBezG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40002066",
+      "hash": "sha256:8951b94b52047d75a718211a273915b05b4c5b4c03bbff39b261d154460d4e02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeGBezG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GBezG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LNO40002067",
+      "hash": "sha256:ff1884a61acb26d09551be8d40edf6a10e2de523a46aaba163abaaa540f48a1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeGBezG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GBezG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LNO40002074",
+      "hash": "sha256:d725ab03b1526cf6604d67dc08884353d34e0db06daf3aeb1195fb6bbaeac82e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeGBezG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GBezG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "14c",
+      "dokumentnummer": "LNO40002071",
+      "hash": "sha256:cc49c7ddc62fd56f374d82d3e676a35b365444ad0b3466a63022a5e3f7c65fc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeGBezG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GBezG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LNO40002073",
+      "hash": "sha256:e7c3d360e2dcb4ff628c7394aca2baa8c4c4db77f719a7aa3e733041a552ec12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeGBezG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GBezG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LNO40002077",
+      "hash": "sha256:50141bc44f550276ee0c78895dbf8f4984329365a0e5c515583b1c52e8b41937",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeGBezG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GBezG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LNO40002086",
+      "hash": "sha256:cd2ec92ee7f6d86d6e5b0a8d9f03afe975dd5b4ddff7ba3f0182f7240c9795c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeGBezG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GBezG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LNO40002068",
+      "hash": "sha256:f960a0f2449ce07181f24027326a81c981e2f359e7dcfcdf1584e1e01c378c5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeGBezG/Option.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GBezG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LNO40002078",
+      "hash": "sha256:b811e5fa2ccbe366d71e4a668f61dc7a67fa5e79624853addc9f012c35ace6c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeGBezG/Option.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GBezG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LNO40002080",
+      "hash": "sha256:229f743cb1a2b1f66752b810e2623228f345a864a1f11f1e67a2b1e8c53dd3ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeGBezG/Option.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GBezG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LNO40002081",
+      "hash": "sha256:d5f245b243870555fbc2e5f103ffb05205dc890db879dcd97c46144f23552af6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeGBezG/Option.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GBezG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LNO40002082",
+      "hash": "sha256:9537aef764c8b2f84feb26867e661af07cf13fd01d4240dce9ceb41df506b117",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeGBezG/Option.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GBezG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LNO40002083",
+      "hash": "sha256:67b3b1e1e70bf293b81bfef49fe01e2a68559199a1639fa5243bc399a3f7efb1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/NOeGBezG/Option.lean"
+      ]
+    }
+  ]
+}

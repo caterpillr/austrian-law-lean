@@ -590,7 +590,7 @@ THEMA_GESETZ = {
     2: "StmkBSG KtnOG SbgLehrerPVWO NOeSBG SbgSBG TirBSFG BgldLBetrG KGrvG NOeGrvG OOeGrvG SbgGrvG StmkGrvG TirGrvG HSchG SBBG AMPFG AMSG SUG UeberbrG KliBG WHKZG GebBremseG APG APSG APflG ARG ARGV ASVG ASchG AUeG AVRAG AZG AlVG AngG ArbVG AuslBG BAG BBG BEinstG BMSVG BPGG BSVG "
        "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchVG SchUGBKV SchZG SchOG StudFG SchBG UG FHG HG HSG UrlG SHGG WMG LWAG SOHAG NOeKGG OoeKBBG FreiwG DLSG "
        "WrKGG WrJSchG OoeLVBG NOeLVBG SbgMBG BaeckAG KAAZG BZG BgldJSchG KOVG KGEG OFG HOG WFBG BDG GehG VBG PG1965 FeiertagsruheG DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG BRPG HbG HeimarbG BSchEG FSVG JournG KSVFG NSchG TRDG KtnHG TirHPG WrWWPG Heimrecht "
-       "UFGAE Jugendschutz KJSG NOeJG OoeJSchG SJG StJG TJG VbgKJG KKBBG TKBG VbgKBBG GemVBG SbgGVBG StmkGVBG TirGVBG BgldSHG KtnSHG NOeSHAG OoeSHG SbgSHG TMSG",
+       "UFGAE Jugendschutz KJSG NOeJG OoeJSchG SJG StJG TJG VbgKJG KKBBG TKBG VbgKBBG GemVBG SbgGVBG StmkGVBG TirGVBG BgldSHG KtnSHG NOeSHAG OoeSHG SbgSHG TMSG KrntKWG2020 NOeWeinbauG",
     3: "BgldHKG EnergiearmutsG KWKG LPachtG StartWG TGVG MRG RichtWG WEG BTVG WGG WrBaumSchG WWFSG BgldFLG KtnFLG OoeFLG SbgSERG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG BauRG "
        "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung BgldRPG EAVG EWG EAG LiegTeilG WKlG KlGG NOeCPG KtnCPG SbgCampG TirCampG VbgCampG BgldCampG SbgGVG StmkGVG VGVG WrAGEG SbgGSG TirGrStBG KtnGrStBG "
        "Bauordnung WrAufzG KtnAG TirAufzHG OoeAufzG NOeAufzO BglGVG KGVG NoeGVG OoeGVG BgldWFG KtnWBFG OoeWBFG SbgWFG StmkWFG TirWFG VbgWBFG KtnStrG OoeStrG StmkStrG TirStrG NOeStrG VbgStrG SbgStrG BgldStrG StudHG",
@@ -2671,6 +2671,11 @@ FRAGEN_GRUPPE = {
     "BerufsanerkennungVoraussetzungenKrntOoe": 7,  # AustrianLawLean/Fragen/BerufsanerkennungVoraussetzungenKrntOoe.lean (Berufsanerkennung Kärnten und Oberösterreich: Voraussetzungen)
     "Rechtshilfe": 6,  # AustrianLawLean/Fragen/Rechtshilfe.lean (ARHG)
     "StmkHKanl": 9,  # AustrianLawLean/Fragen/StmkHKanl.lean (Heizungs- und Klimaanlagen Steiermark)
+    "NOeGBezG": 4,  # AustrianLawLean/Fragen/NOeGBezG.lean
+    "PflanzenschutzSalzburgKaernten": 7,  # AustrianLawLean/Fragen/PflanzenschutzSalzburgKaernten.lean
+    "KulturFoerderung": 5,  # AustrianLawLean/Fragen/KulturFoerderung.lean (Kulturförderung Tirol, Vorarlberg, Oberösterreich: Immunität, Kunst am Bau, Beiräte)
+    "GeodatenLaender": 2,  # AustrianLawLean/Fragen/GeodatenLaender.lean
+    "PersonalvertretungVorarlberg": 2,  # AustrianLawLean/Fragen/PersonalvertretungVorarlberg.lean (LPVG und GPVG Vorarlberg: Wahlen)
 }
 
 

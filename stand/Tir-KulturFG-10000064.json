@@ -1,0 +1,65 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "10000064",
+  "indizes": [
+    "5301 Kulturförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. KulturFG",
+      "land": "Tirol",
+      "gesetzesnummer": "10000064",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40029226",
+      "hash": "sha256:ce5e36026538a2cd09d846f656742aadf8635839d9e34250ac8327477964455a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirKulturFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. KulturFG",
+      "land": "Tirol",
+      "gesetzesnummer": "10000064",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40049798",
+      "hash": "sha256:561470bf4b3efb5703adab98db7447b423bf3e86967b2e3ddc34644d5fec22a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirKulturFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. KulturFG",
+      "land": "Tirol",
+      "gesetzesnummer": "10000064",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "LTI40042328",
+      "hash": "sha256:5a4373414b9f89d47dbd8c3bf8a746b830a56608f2c863502064a41b529e7af0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirKulturFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. KulturFG",
+      "land": "Tirol",
+      "gesetzesnummer": "10000064",
+      "art": "§",
+      "nummer": "14b",
+      "dokumentnummer": "LTI40052614",
+      "hash": "sha256:ccaa000da12f7a060575453715832d5d55602a17fb25c8bf6b4af634a714309b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirKulturFG/Foerderung.lean"
+      ]
+    }
+  ]
+}

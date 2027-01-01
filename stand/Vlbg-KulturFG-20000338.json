@@ -1,0 +1,65 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000338",
+  "indizes": [
+    "32 Kulturförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "Vlbg. KulturFG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000338",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LVB40004759",
+      "hash": "sha256:8bd22ade37e385093a5b115bed29ce442033b4d26c60996cd68e15521d9ad103",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgKulturFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg. KulturFG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000338",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40042275",
+      "hash": "sha256:1ebc35c9db098e6c2d5434126497c543557d97913360ed01c9add04d62e9f8ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgKulturFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg. KulturFG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000338",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40037727",
+      "hash": "sha256:d3339af819fc2d19aa790249e5fe90eb0c0cc2ac07199557f1ca07265aebe976",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgKulturFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg. KulturFG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000338",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40037726",
+      "hash": "sha256:cc5b1e6ded272db447e26c289ff7a1eb087a1c7b22fb4b2e926b5729f66b12ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgKulturFG/Foerderung.lean"
+      ]
+    }
+  ]
+}

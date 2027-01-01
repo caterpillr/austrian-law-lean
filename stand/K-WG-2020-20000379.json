@@ -1,0 +1,247 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000379",
+  "indizes": [
+    "74 Pflanzen- und Tierzucht"
+  ],
+  "normen": [
+    {
+      "kurz": "K-WG 2020",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000379",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40015105",
+      "hash": "sha256:e7c80c3ed60afa7006ffdf278935b07ab61dccc5edce377b7dd8cc341987ca14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKWG2020/Weinbau.lean"
+      ]
+    },
+    {
+      "kurz": "K-WG 2020",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000379",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40015106",
+      "hash": "sha256:58c600eaed85470f9cc392d8855eccbc4e3c7a691a14b0f5cd93b9ef136fb62c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKWG2020/Weinbau.lean"
+      ]
+    },
+    {
+      "kurz": "K-WG 2020",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000379",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "LKT40015107",
+      "hash": "sha256:3047ed10b591a7e7ccbeeab9261a98a6eb4595dd949a25da6e2751f667aaf5c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKWG2020/Weinbau.lean"
+      ]
+    },
+    {
+      "kurz": "K-WG 2020",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000379",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40015108",
+      "hash": "sha256:81c5c88479b6dce2c9c40feb6c69bf8600181f59eaf56a9efc053bd26409e4b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKWG2020/Weinbau.lean"
+      ]
+    },
+    {
+      "kurz": "K-WG 2020",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000379",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40015109",
+      "hash": "sha256:f41df9f83804fcf24b55f518799707b4d9dfeb65b8ffc2ca0ce7d5ceac458545",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKWG2020/Weinbau.lean"
+      ]
+    },
+    {
+      "kurz": "K-WG 2020",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000379",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40015110",
+      "hash": "sha256:ef4cb8a65378e25e04e345683a63a9be51c7d17250d1fe4bd621b763e97bfda5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKWG2020/Weinbau.lean"
+      ]
+    },
+    {
+      "kurz": "K-WG 2020",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000379",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40015111",
+      "hash": "sha256:4d39b7dd4837fe03d8da3691d89107afd36146b4b44a4d5b9f62f3b9455d05e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKWG2020/Weinbau.lean"
+      ]
+    },
+    {
+      "kurz": "K-WG 2020",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000379",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40015112",
+      "hash": "sha256:d77ad289209810c35eea0a3ba39aaa8fd7b40e3380be153241b25379a8d8d358",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKWG2020/Weinbau.lean"
+      ]
+    },
+    {
+      "kurz": "K-WG 2020",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000379",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40015113",
+      "hash": "sha256:17f32049e19119a2b15859b5e3afa09d0a5d8753f869bf73b68c078a5b504f35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKWG2020/Weinbau.lean"
+      ]
+    },
+    {
+      "kurz": "K-WG 2020",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000379",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40015114",
+      "hash": "sha256:53d09dac67e1ef360546b821ebc4323838875f032943a238093eb3c461f38ae2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKWG2020/Weinbau.lean"
+      ]
+    },
+    {
+      "kurz": "K-WG 2020",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000379",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40015115",
+      "hash": "sha256:bdd4927f45dfe5abdd49e55ae83ca8c15e79f1665db1af71564f02628a77f9dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKWG2020/Weinbau.lean"
+      ]
+    },
+    {
+      "kurz": "K-WG 2020",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000379",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LKT40015116",
+      "hash": "sha256:a119f57c126530910bd4ba3571f4c3da78627412dd81eed7d696c47b2dd97024",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKWG2020/Weinbau.lean"
+      ]
+    },
+    {
+      "kurz": "K-WG 2020",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000379",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40015117",
+      "hash": "sha256:8e7e837e943a38a00321db59f9f2e40597e01733cddd944db1da3c3679ac5601",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKWG2020/Weinbau.lean"
+      ]
+    },
+    {
+      "kurz": "K-WG 2020",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000379",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40015118",
+      "hash": "sha256:a472e4deede6315a0e52a7147128f87f4698556431a5ee16f114fd28a38ea7cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKWG2020/Weinbau.lean"
+      ]
+    },
+    {
+      "kurz": "K-WG 2020",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000379",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40015119",
+      "hash": "sha256:97da1799c4efafe3e36c3d29e78bd931e1ffb29cbc3235dd11ac4215d404ca3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKWG2020/Weinbau.lean"
+      ]
+    },
+    {
+      "kurz": "K-WG 2020",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000379",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40015120",
+      "hash": "sha256:7baad8ec8c0fce15af2f6edf4f61f70d76a125cc4fa677856af5c6a1977becfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKWG2020/Weinbau.lean"
+      ]
+    },
+    {
+      "kurz": "K-WG 2020",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000379",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40015121",
+      "hash": "sha256:643b358215d6066fc3cdadb99c7993b4b5f76bda2f4b334fdbdb9de987f182f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntKWG2020/Weinbau.lean"
+      ]
+    }
+  ]
+}
