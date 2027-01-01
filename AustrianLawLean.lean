@@ -463,6 +463,7 @@ import AustrianLawLean.Alltagsfristen.BgldMindestabstaende
 import AustrianLawLean.Alltagsfristen.BgldRPG
 import AustrianLawLean.Alltagsfristen.BgldRPGPlanung
 import AustrianLawLean.Alltagsfristen.BgldWEG
+import AustrianLawLean.Alltagsfristen.BKUVG1
 import AustrianLawLean.Alltagsfristen.BStatG
 import AustrianLawLean.Alltagsfristen.BStFG
 import AustrianLawLean.Alltagsfristen.BSVG1
@@ -1406,6 +1407,7 @@ import AustrianLawLean.Betraege.BeschG
 import AustrianLawLean.Betraege.BgldJagdG
 import AustrianLawLean.Betraege.BgldKAG
 import AustrianLawLean.Betraege.BgldLBetrG
+import AustrianLawLean.Betraege.BKUVG1
 import AustrianLawLean.Betraege.BSVG1
 import AustrianLawLean.Betraege.BSVG2
 import AustrianLawLean.Betraege.BSVG4
@@ -1665,12 +1667,17 @@ import AustrianLawLean.BKJHG.Mitteilung
 import AustrianLawLean.BKJHG.Verfahren
 import AustrianLawLean.BKUVG.Angehoerige
 import AustrianLawLean.BKUVG.Beitraege
+import AustrianLawLean.BKUVG.BeitraegeKrankenversicherung
 import AustrianLawLean.BKUVG.Dienstunfall
+import AustrianLawLean.BKUVG.FreiwilligeVersicherung
 import AustrianLawLean.BKUVG.Hinterbliebenenrente
 import AustrianLawLean.BKUVG.HinterbliebenenrenteAllaussagen
 import AustrianLawLean.BKUVG.Leistungen
+import AustrianLawLean.BKUVG.Meldungen
 import AustrianLawLean.BKUVG.Pflichtversicherung
+import AustrianLawLean.BKUVG.Unfallbeitraege
 import AustrianLawLean.BKUVG.Versehrtenrente
+import AustrianLawLean.BKUVG.Zeitraum
 import AustrianLawLean.BMSVG.Abfertigung
 import AustrianLawLean.BMSVG.AlteAbfertigung46
 import AustrianLawLean.BMSVG.AuszahlungFaellig15
@@ -5534,6 +5541,7 @@ import AustrianLawLean.Meldepflichten.BgldHKG
 import AustrianLawLean.Meldepflichten.BgldJagdG
 import AustrianLawLean.Meldepflichten.BgldKJHEV
 import AustrianLawLean.Meldepflichten.BgldLBetrG
+import AustrianLawLean.Meldepflichten.BKUVG1
 import AustrianLawLean.Meldepflichten.BSVG1
 import AustrianLawLean.Meldepflichten.BSVG7
 import AustrianLawLean.Meldepflichten.DevG

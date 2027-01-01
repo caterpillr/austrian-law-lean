@@ -1,4 +1,6 @@
 import AustrianLawLean.BKUVG.Beitraege
+import AustrianLawLean.BKUVG.FreiwilligeVersicherung
+import AustrianLawLean.BKUVG.Pflichtversicherung
 import AustrianLawLean.BKUVG.Leistungen
 import AustrianLawLean.BKUVG.Versehrtenrente
 import AustrianLawLean.NVG.Beitrag
@@ -7,7 +9,7 @@ import AustrianLawLean.NVG.Pension
 /-!
 # Fragen: Sozialversicherung der Beamten und der Notare
 
-Beispielfragen an die Module von AP 156 (Beamten-Kranken- und Unfallversicherungsgesetz, B-KUVG; Notarversorgungsgesetz, NVG 2020). Die Antworten gelten im Modell (siehe Dateikopf der Module); der Stand ist der 9. Dezember 2026.
+Beispielfragen an die Module von AP 156 (Beamten-Kranken- und Unfallversicherungsgesetz, B-KUVG; Notarversorgungsgesetz, NVG 2020). Die Antworten gelten im Modell (siehe Dateikopf der Module); der Stand ist der 9. Dezember 2026 (der Abschnitt über Versicherung und Weiterversicherung: 1. Jänner 2027).
 Die Eurobeträge des NVG sind die Werte des Gesetzestextes von 2020; die jährlichen Anpassungsfaktoren stehen nicht im RIS und fehlen deshalb. Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -63,5 +65,28 @@ theorem frage_alterspension_2027 :
     alterspensionBetrag .ab2027 .vorzeitigeAlter (betraege []) 280 0 500000 804 = 236413 ∧
     alterspension .ab2027 .vorzeitigeAlter (betraege []) 280 0 500000 804 ⟨2027, 10, 1⟩ = .betrag 236413 := by
   decide +kernel
+
+/-! ## B-KUVG: wer versichert ist und wie lange -/
+
+open BKUVG.Pflichtversicherung AustrianLawLean.Grundlagen.Wertung.Wertung in
+/-- **Frage:** Ich bin Vertragsbedienstete oder Vertragsbediensteter des Bundes in Österreich. Bin ich bei der BVAEB versichert?
+    **Antwort:** Das hängt vom Beginn ab: Ja, wenn das Dienstverhältnis nach dem 31. Dezember 1998 begründet wurde. Wurde es früher begründet, erfasst dieses Gesetz Sie nicht über diesen Tatbestand. -/
+theorem frage_vertragsbedienstete_bund :
+    erfasst { beispielPerson with nr := .z 17, begruendetJahr := 1999 } = ja ∧
+    erfasst { beispielPerson with nr := .z 17, begruendetJahr := 1998 } = nein := by decide
+
+open BKUVG.FreiwilligeVersicherung AustrianLawLean.Grundlagen.Wertung.Wertung in
+/-- **Frage:** Meine Pflichtversicherung als Beamtin oder Beamter in Österreich ist zu Ende. Wie lange kann ich mich weiterversichern?
+    **Antwort:** Sechs Monate ab der Zustellung der Verständigung der BVAEB. Fällt das Ausscheiden in eine Anstaltspflege, eine Pflege auf Kosten eines Trägers oder einen Präsenzdienst, beginnt die Frist erst mit deren Ende. Nötig sind außerdem Wohnsitz im Inland, keine andere Pflichtversicherung in der Krankenversicherung und vorher 26 Wochen in zwölf Monaten oder sechs Wochen durchgehend. -/
+theorem frage_weiterversicherung_frist :
+    antragsfristEnde ⟨2027, 1, 15⟩ none = ⟨2027, 7, 15⟩ ∧ antragsfristEnde ⟨2027, 1, 15⟩ (some ⟨2027, 3, 1⟩) = ⟨2027, 9, 1⟩ ∧
+    weiterversicherbar ⟨true, true, false, 26, 0⟩ = true ∧ weiterversicherbar ⟨true, true, false, 25, 5⟩ = false := by decide +kernel
+
+open BKUVG.FreiwilligeVersicherung AustrianLawLean.Grundlagen.Wertung.Wertung in
+/-- **Frage:** Ich versichere mich 2027 nach dem Dienstaustritt in Österreich weiter. Von welchem Betrag wird der Beitrag bemessen?
+    **Antwort:** Ohne Antrag von der Höchstbeitragsgrundlage, das sind 7 410 Euro im Monat. Auf Antrag kann sie herabgesetzt werden, wenn Ihre wirtschaftlichen Verhältnisse das rechtfertigen, aber nicht unter 1 134 Euro (30 mal 37,80 Euro). -/
+theorem frage_weiterversicherung_grundlage :
+    weiterGrundlage 2027 none ja = some 741000 ∧ weiterGrundlage 2027 (some 50000) ja = some 113400 ∧
+    weiterGrundlage 2027 (some 300000) nein = some 741000 := by decide
 
 end AustrianLawLean.Fragen.Beamtenversicherung

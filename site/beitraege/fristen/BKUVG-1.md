@@ -1,0 +1,2 @@
+## Versicherung
+| Sich nach dem Ende der Pflichtversicherung als Beamtin oder Beamter (BVAEB) in der Krankenversicherung weiterversichern; nötig sind Wohnsitz im Inland, keine andere Pflichtversicherung und genug Vorversicherung | 6 Monate | Zustellung der Verständigung der BVAEB über das Ende der Pflichtversicherung | nicht sicher, früher handeln | Das Recht auf Weiterversicherung ist verloren | [§ 7b B-KUVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40211629/NOR40211629.html) · [Modell](AustrianLawLean/BKUVG/FreiwilligeVersicherung.lean) |
