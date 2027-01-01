@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Bundesbeamte: Dienstzeit, Höchstgrenzen, Ruhepausen und Mehrdienstleistung (§§ 48, 48a, 48b, 49, 50 BDG 1979)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Beamten-Dienstrechtsgesetz 1979 (BDG 1979)
+Fassung: Gesetzesnummer `10008470`. RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Beamten-Dienstrechtsgesetz 1979 (BDG 1979)
 § 48 (`NOR40274164`), § 48a (`NOR40145313`), § 48b (`NOR12112452`), § 49 (`NOR40250341`), § 50 (`NOR12112458`). Alle fünf lauten in der
 Fassung vom 2. Jänner 2027 gleich; eine kundgemachte künftige Fassung gibt es nicht. Die Abgeltung nach „besoldungsrechtlichen
 Vorschriften“ (GehG 1956) wird nicht gerechnet (AP 133).
@@ -83,7 +83,8 @@ Abgefragt: `ris.py judikatur "BDG 1979 §49" --gericht Vwgh --text` (176 Treffer
   ausgeglichen wurde, wird mit Ablauf des Quartals zur Überstunde; an Sonn- und Feiertagen ist sie es sofort (`sonntag_immer_ueberstunde`).
 * **Ausgleich 1 : 1,5 (`freizeit_mindestens_anderthalbfach`):** Bei Freizeitausgleich nach Abs 4 Z 1 sind es 1,5 Minuten je Minute; bei
   ungerader Minutenzahl wird aufgerundet (Lesart, siehe unten).
-* **Höchstgrenzen (`tagesdienstzeit_ueber_13_ohne_ausnahme_unzulaessig`):** Über 13 Stunden täglich nur im Rahmen der Ausnahmen des Abs 2 oder Abs 5; im Schnitt über 48 Stunden
+* **Höchstgrenzen (`tagesdienstzeit_ueber_13_ohne_ausnahme_unzulaessig`):** Über 13 Stunden täglich nur im Rahmen der Ausnahmen des Abs 2 oder Abs 5 (bei Abs 2 nur,
+  wenn eine Ruhezeit binnen 14 Tagen verlängert wird); im Schnitt über 48 Stunden
   in 17 Wochen nur mit Zustimmung des Beamten (`mehr_als_48_nur_mit_zustimmung`).
 * **Ruhepause (`ruhepause_ab_sechs_stunden`):** Bei mehr als sechs Stunden Tagesdienstzeit ist eine Ruhepause nötig; genau sechs Stunden genügen nicht.
 * **Rufbereitschaft (`rufbereitschaft_keine_dienstzeit`):** Rufbereitschaft zählt nicht als Dienstzeit. Für die übrigen Bereitschaftsformen sagt § 50 das nicht.
@@ -102,11 +103,29 @@ Abgefragt: `ris.py judikatur "BDG 1979 §49" --gericht Vwgh --text` (176 Treffer
 
 ## Nicht modelliert
 
-* Gleitende Dienstzeit im Einzelnen (§ 48 Abs 3 bis 3b), Schicht- und Wechseldienst (Abs 4), Sonn- und Feiertagsdienst und Ersatzruhezeit (Abs 5),
-  verlängerter Dienstplan (Abs 6), Normaldienstplan (Abs 2a).
-* Die Abgeltung der Überstunden nach GehG 1956 und die Ausnahme der Mehrdienstleistung nach § 47a Z 2 lit b (AP 133).
-* Dienststellenbereitschaft, Journaldienst und Wohnungsbereitschaft (§ 50 Abs 1 und 2) als Dienstzeit; Herabsetzung der Wochendienstzeit (§§ 50a ff.).
-* Die Ausnahmen des § 48a Abs 2 Z 2 lit b bis e im Einzelnen (das Modell kennt `ausnahmeAbs2` als einen Parameter).
+* Die Gestaltung der Dienstpläne (Normaldienstplan, Gleitzeitrahmen, Blockzeit) und der Inhalt der Verordnung zum verlängerten Dienstplan.
+* Die Abgeltung der Überstunden nach GehG 1956 (AP 133).
+* Die Tätigkeiten des § 48a Abs 2 Z 2 lit a bis e im Einzelnen (das Modell kennt `taetigkeitAbs2` als einen Parameter).
+* Ob die Höchstgrenzen für eine Person überhaupt gelten, entscheidet § 48f (Modul `Ruhezeit`).
+
+@nicht-modelliert p48/abs2/satz3: Vorgabe an den Dienstplan (Ausmaß der Über- und Unterschreitung); die Zahl steht im Dienstplan
+@nicht-modelliert p48/abs2a/satz1: Gestaltungsvorgabe für den Dienstplan (möglichst gleichmäßig) mit Abwägung; keine Zahl
+@nicht-modelliert p48/abs2a/satz2: Ermessen zur unregelmäßigen Verteilung unter Vorbehalt öffentlicher Interessen
+@nicht-modelliert p48/abs3/satz1: Pflicht zur Einführung der Gleitzeit unter Vorbehalt wichtiger Interessen; Organisationsakt ohne Anspruch der einzelnen Person
+@nicht-modelliert p48/abs3/satz2: Begriffsbestimmung der gleitenden Dienstzeit; Beginn und Ende im Gleitzeitrahmen bestimmt die Person selbst
+@nicht-modelliert p48/abs3/satz3: Ermessen zur Festlegung einer Blockzeit; die Zeiten stehen im Dienstplan
+@nicht-modelliert p48/abs3/satz4: Berechnungsbasis bei Abwesenheit (fiktiver Normaldienstplan); die Zeiten stehen im Dienstplan
+@nicht-modelliert p48/abs3/satz7: Einleitung der Angaben des Gleitzeitdienstplans
+@nicht-modelliert p48/abs3/z1: Inhalt des Gleitzeitdienstplans (Rahmen und fiktiver Plan); keine gesetzliche Zahl
+@nicht-modelliert p48/abs3/z2: Inhalt des Gleitzeitdienstplans (Blockzeit); keine gesetzliche Zahl
+@nicht-modelliert p48/abs3/s1: Schlusswort der Aufzählung („festzulegen“)
+@nicht-modelliert p48/abs4/satz1: Pflicht zur Erstellung eines Schicht- oder Wechseldienstplans; Organisationsakt
+@nicht-modelliert p48/abs6/satz1: Verordnungsermächtigung für den verlängerten Dienstplan (die Verordnung liefert die Zahl)
+@nicht-modelliert p48a/abs4/satz3: Pflicht der Dienststellenleitung zu Listen; ohne Wirkung auf die Zulässigkeit
+@nicht-modelliert p48a/abs4/satz4: Vorlage der Listen an die Dienstbehörde; ohne Wirkung auf die Zulässigkeit
+
+@nicht-modelliert p48/abs1/satz2: Pflicht zur automationsunterstützten Zeiterfassung, soweit nicht wichtige dienstliche Interessen entgegenstehen; Abwägung im Einzelfall
+@nicht-modelliert p48/abs2a/satz3: Dienstfreiheit an Sonntagen, Feiertagen und Samstagen, soweit nicht zwingende dienstliche oder öffentliche Interessen entgegenstehen; Abwägung im Einzelfall
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -119,7 +138,8 @@ open AustrianLawLean.Grundlagen
 
 /-! ## Regelmäßige Wochendienstzeit (§ 48 Abs 2 BDG) -/
 
-/-- Regelmäßige Wochendienstzeit in Minuten: 40 Stunden (§ 48 Abs 2). -/
+/-- Regelmäßige Wochendienstzeit in Minuten: 40 Stunden (§ 48 Abs 2).
+    @key p48/abs2/satz1 -/
 def wochendienstzeitMinuten : Nat := 40 * 60
 
 /-- Saldo gegenüber dem Soll im Kalenderjahr. -/
@@ -133,7 +153,8 @@ inductive Jahressaldo where
   deriving DecidableEq, Repr
 
 /-- § 48 Abs 2: Im Kalenderjahr hat die Wochendienstzeit im Durchschnitt 40 Stunden zu betragen. `ist` sind die erbrachten Minuten,
-    `wochen` die Wochen des Jahres, auf die das Soll anzuwenden ist (z. B. nach Abzug von Zeiten mit Herabsetzung). -/
+    `wochen` die Wochen des Jahres, auf die das Soll anzuwenden ist (z. B. nach Abzug von Zeiten mit Herabsetzung). Gleitzeit und Schichtdienst haben dasselbe Jahresmittel.
+    @key p48/abs2/satz2 @key p48/abs3/satz5 @key p48/abs4/satz2 -/
 def jahressaldo (ist wochen : Nat) : Jahressaldo :=
   let soll := wochendienstzeitMinuten * wochen
   if ist > soll then .guthaben (ist - soll)
@@ -159,28 +180,32 @@ inductive Tagespruefung where
   | unzulaessig
   deriving DecidableEq, Repr
 
-/-- § 48a Abs 1, 2 und 5 BDG: `ausnahmeAbs2` heißt, dass eine Tätigkeit nach Abs 2 Z 1 bis 3 vorliegt (bei Z 3 mit verlängerter
-    Ruhezeit binnen 14 Tagen); `ausnahmeAbs5` heißt, dass außergewöhnliche Ereignisse oder nicht vorhersehbare Umstände die
-    Abweichung gebieten. -/
-def pruefeTagesdienstzeit (minuten : Nat) (ausnahmeAbs2 ausnahmeAbs5 : Bool) : Tagespruefung :=
+/-- § 48a Abs 1, 2 und 5 BDG: `taetigkeitAbs2` heißt, dass eine Tätigkeit nach Abs 2 Z 1 bis 3 vorliegt. Der Schlussteil („wenn dem
+    betroffenen Beamten innerhalb der nächsten 14 Kalendertage eine Ruhezeit verlängert wird“) steht nach der Aufzählung und gilt
+    deshalb für alle drei Ziffern (`ruhezeitVerlaengert`). `ausnahmeAbs5`: außergewöhnliche Ereignisse oder nicht vorhersehbare Umstände
+    gebieten die Abweichung. Ob § 48a für die Person gilt, entscheidet § 48f (`Ruhezeit.schutzgeltung`).
+    @key p48a/abs1 @key p48a/abs2/satz1 @key p48a/abs2/z1 @key p48a/abs2/z2/satz1 @key p48a/abs2/z2/lita @key p48a/abs2/z2/litb
+    @key p48a/abs2/z2/litc @key p48a/abs2/z2/litd @key p48a/abs2/z2/lite @key p48a/abs2/z3 @key p48a/abs2/s1/satz1 @key p48a/abs5 -/
+def pruefeTagesdienstzeit (minuten : Nat) (taetigkeitAbs2 ruhezeitVerlaengert ausnahmeAbs5 : Bool) : Tagespruefung :=
   if minuten ≤ hoechstTagesdienstzeit then .innerhalbGrenze
-  else if ausnahmeAbs2 || ausnahmeAbs5 then .ueberschrittenAberZulaessig
+  else if (taetigkeitAbs2 && ruhezeitVerlaengert) || ausnahmeAbs5 then .ueberschrittenAberZulaessig
   else .unzulaessig
 
 /-- Befund: Über 13 Stunden ohne Ausnahme ist die Tagesdienstzeit unzulässig. -/
 theorem tagesdienstzeit_ueber_13_ohne_ausnahme_unzulaessig (m : Nat) (h : hoechstTagesdienstzeit < m) :
-    pruefeTagesdienstzeit m false false = .unzulaessig := by
+    pruefeTagesdienstzeit m false false false = .unzulaessig := by
   unfold pruefeTagesdienstzeit
   have : ¬ m ≤ hoechstTagesdienstzeit := by omega
   simp [this]
 
 /-- Um wie viele Minuten der verlängerte Dienst 13 Stunden überstiegen hat; um so viel ist die Ruhezeit zu verlängern
-    (Abs 2 Z 3 Satz 2). -/
+    (Abs 2 Schlussteil Satz 2). @key p48a/abs2/s1/satz2 -/
 def ruhezeitVerlaengerung (minuten : Nat) : Nat := minuten - hoechstTagesdienstzeit
 
 example :
-    pruefeTagesdienstzeit 780 false false = .innerhalbGrenze ∧ pruefeTagesdienstzeit 781 true false = .ueberschrittenAberZulaessig ∧
-    pruefeTagesdienstzeit 781 false true = .ueberschrittenAberZulaessig ∧ pruefeTagesdienstzeit 781 false false = .unzulaessig ∧
+    pruefeTagesdienstzeit 780 false false false = .innerhalbGrenze ∧ pruefeTagesdienstzeit 781 true true false = .ueberschrittenAberZulaessig ∧
+    pruefeTagesdienstzeit 781 true false false = .unzulaessig ∧ pruefeTagesdienstzeit 781 false true false = .unzulaessig ∧
+    pruefeTagesdienstzeit 781 false false true = .ueberschrittenAberZulaessig ∧ pruefeTagesdienstzeit 781 false false false = .unzulaessig ∧
     ruhezeitVerlaengerung 840 = 60 := by
   decide
 
@@ -198,7 +223,8 @@ inductive Durchschnittspruefung where
 def hoechstWochendurchschnitt : Nat := 48 * 60
 
 /-- § 48a Abs 3 und 4 BDG: Die Gesamtminuten im Durchrechnungszeitraum (17 Wochen, abzüglich der Wochen nach Satz 2) gegen
-    48 Stunden je verbleibender Woche; exakt, ohne Rundung. -/
+    48 Stunden je verbleibender Woche; exakt, ohne Rundung.
+    @key p48a/abs3/satz1 @key p48a/abs3/satz2 @key p48a/abs4/satz1 -/
 def pruefeDurchschnitt (gesamtMinuten wochen : Nat) (zustimmung : Bool) : Durchschnittspruefung :=
   if gesamtMinuten ≤ hoechstWochendurchschnitt * wochen then .innerhalbGrenze
   else if zustimmung then .ueberschrittenMitZustimmung
@@ -247,7 +273,7 @@ inductive Ruhepausenpruefung where
   deriving DecidableEq, Repr
 
 /-- § 48b BDG: `aufteilungGedeckt` heißt, dass die Aufteilung im Interesse der Bediensteten der Dienststelle gelegen oder
-    dienstlich notwendig ist. -/
+    dienstlich notwendig ist. @key p48b/t1/satz1 @key p48b/t1/satz2 -/
 def pruefeRuhepause (tagesMinuten : Nat) (plan : Ruhepausenplan) (aufteilungGedeckt : Bool) : Ruhepausenpruefung :=
   if tagesMinuten ≤ 360 then .nichtErforderlich
   else match plan with
@@ -304,7 +330,8 @@ def rechtzeitigGemeldet (g : Gleichhaltung) : Bool :=
   | some d => d.le (meldefristEnde g.erbracht g.verhinderungTage)
 
 /-- § 49 Abs 1 BDG: Anerkennung. `angeordnet` heißt, dass die Mehrdienstleistung ausdrücklich oder konkludent angeordnet wurde
-    (VwGH Ra 2025/12/0101; Wertung des Aufrufers). -/
+    (VwGH Ra 2025/12/0101; Wertung des Aufrufers).
+    @key p49/abs1/satz1 @key p49/abs1/satz2 @key p49/abs1/z1 @key p49/abs1/z2 @key p49/abs1/z3 @key p49/abs1/z4 -/
 def anerkennung (angeordnet : Bool) (g : Gleichhaltung) : Anerkennung :=
   if angeordnet then .angeordnet
   else if g.befugterNichtErreichbar && g.schadensabwehr && g.nichtVermeidbar && rechtzeitigGemeldet g then .gleichgehalten
@@ -346,23 +373,40 @@ inductive Mdlfolge where
   | sonntagsueberstunde
   /-- Keine Überstunde nach Abs 9 (Einarbeitung oder Gleitzeitguthaben bis zur Obergrenze): ausschließlich 1 : 1 in Freizeit. -/
   | keineUeberstunde
+  /-- Journaldienstteil mit Tätigkeit an einem Werktag: vom Freizeitausgleich ausgenommen, Weiteres in § 49 nicht geregelt. -/
+  | journaldienstOffen
   deriving DecidableEq, Repr
 
-/-- § 49 Abs 2, 3 und 9 BDG. `abs9` heißt: Einarbeitung (Z 1) oder Gleitzeitguthaben bis zur Obergrenze (Z 2). -/
-def folge (tag : Tagesart) (ausgeglichenImQuartal abs9 : Bool) : Mdlfolge :=
+/-- § 49 Abs 2, 3 und 9 BDG. `abs9` heißt: Einarbeitung (Z 1) oder Gleitzeitguthaben bis zur Obergrenze (Z 2). `journaldienstTeil`:
+    Teile des Journaldienstes mit dienstlicher Tätigkeit (§ 47a Z 2 lit b) nimmt Abs 2 Satz 1 vom Freizeitausgleich aus; was sonst für sie gilt,
+    sagt § 49 nicht.
+    @key p49/abs2/satz1 @key p49/abs2/satz3 @key p49/abs3/satz1 @key p49/abs3/satz2 @key p49/abs9/satz1 @key p49/abs9/z1
+    @key p49/abs9/z2 @key p49/abs9/s1 -/
+def folge (tag : Tagesart) (ausgeglichenImQuartal abs9 journaldienstTeil : Bool) : Mdlfolge :=
   if abs9 then .keineUeberstunde
   else match tag with
     | .sonnOderFeiertag => .sonntagsueberstunde
-    | .werktag => if ausgeglichenImQuartal then .inFreizeitAusgeglichen else .werktagsueberstunde
+    | .werktag =>
+      if journaldienstTeil then .journaldienstOffen
+      else if ausgeglichenImQuartal then .inFreizeitAusgeglichen else .werktagsueberstunde
 
 /-- Befund: Nicht ausgeglichene Werktagsmehrdienstleistung wird mit Quartalsende Überstunde. -/
 theorem werktag_nicht_ausgeglichen_wird_ueberstunde :
-    folge .werktag false false = .werktagsueberstunde ∧ folge .werktag true false = .inFreizeitAusgeglichen := by
+    folge .werktag false false false = .werktagsueberstunde ∧ folge .werktag true false false = .inFreizeitAusgeglichen ∧
+    folge .werktag false false true = .journaldienstOffen ∧ folge .werktag false true false = .keineUeberstunde := by
   decide
 
 /-- Befund: An Sonn- und Feiertagen ist jede Mehrdienstleistung Überstunde, ob ausgeglichen oder nicht (außer Abs 9). -/
-theorem sonntag_immer_ueberstunde (b : Bool) : folge .sonnOderFeiertag b false = .sonntagsueberstunde := by
+theorem sonntag_immer_ueberstunde (b j : Bool) : folge .sonnOderFeiertag b false j = .sonntagsueberstunde := by
   simp [folge]
+
+/-- § 49 Abs 2 Satz 2 und Abs 7: Außerhalb der Nachtzeit (22 bis 6 Uhr) Geleistetes ist vor Geleistetem in der Nachtzeit auszugleichen. Von
+    zwei Posten wird der in der Nachtzeit geleistete zuletzt ausgeglichen. `true`: Der erste ist vorzuziehen.
+    @key p49/abs2/satz2 @key p49/abs7 -/
+def vorrangig (ersterInNachtzeit zweiterInNachtzeit : Bool) : Bool := !ersterInNachtzeit && zweiterInNachtzeit
+
+example : vorrangig false true = true ∧ vorrangig true false = false ∧ vorrangig false false = false ∧ vorrangig true true = false := by
+  decide
 
 /-- Abgeltungsarten der Werktagsüberstunden (Abs 4). -/
 inductive Abgeltungsart where
@@ -374,7 +418,8 @@ inductive Abgeltungsart where
   | freizeitEinsZuEinsUndBesoldungsrecht
   deriving DecidableEq, Repr
 
-/-- Freizeitausgleich in Minuten für `m` Minuten Werktagsüberstunden (aufgerundet bei 1 : 1,5; Lesart). -/
+/-- Freizeitausgleich in Minuten für `m` Minuten Werktagsüberstunden (aufgerundet bei 1 : 1,5; Lesart).
+    @key p49/abs4/satz1 @key p49/abs4/z1 @key p49/abs4/z2 @key p49/abs4/z3 -/
 def freizeitMinuten (art : Abgeltungsart) (m : Nat) : Nat :=
   match art with
   | .freizeitEinsKommaFuenf => (3 * m + 1) / 2
@@ -406,11 +451,12 @@ def monatsendeNachQuartal (jahr q n : Nat) : Datum :=
   let m := index % 12 + 1
   ⟨j, m, Datum.tageImMonat j m⟩
 
-/-- § 49 Abs 6: Letzter Tag der Frist zur Mitteilung der Abgeltungsart: Ende des auf das Quartal folgenden Kalendermonats. -/
+/-- § 49 Abs 6: Letzter Tag der Frist zur Mitteilung der Abgeltungsart: Ende des auf das Quartal folgenden Kalendermonats.
+    @key p49/abs6 -/
 def mitteilungsfristEnde (jahr q : Nat) : Datum := monatsendeNachQuartal jahr q 1
 
 /-- § 49 Abs 8: Letzter Tag, bis zu dem ein Freizeitausgleich für Werktagsüberstunden zulässig ist: Ende des sechsten auf das
-    Quartal folgenden Monats. -/
+    Quartal folgenden Monats. @key p49/abs8 -/
 def ausgleichsfristEnde (jahr q : Nat) : Datum := monatsendeNachQuartal jahr q 6
 
 example :
@@ -439,7 +485,7 @@ inductive Dienstzeitwirkung where
   | nichtAusdruecklichGeregelt
   deriving DecidableEq, Repr
 
-/-- § 50 Abs 3 Satz 2 BDG. -/
+/-- § 50 Abs 3 Satz 2 BDG. @key p50/abs3/satz2 -/
 def dienstzeitwirkung : Bereitschaft → Dienstzeitwirkung
   | .rufbereitschaft => .keineDienstzeit
   | _ => .nichtAusdruecklichGeregelt
@@ -449,6 +495,112 @@ theorem rufbereitschaft_keine_dienstzeit :
     dienstzeitwirkung .rufbereitschaft = .keineDienstzeit ∧
     dienstzeitwirkung .dienststellenbereitschaft = .nichtAusdruecklichGeregelt ∧
     dienstzeitwirkung .wohnungsbereitschaft = .nichtAusdruecklichGeregelt := by
+  decide
+
+/-! ## Bereitschaften (§ 50 Abs 1 bis 3 Satz 1) -/
+
+/-- § 50 Abs 1 bis 3: Wozu kann aus dienstlichen Gründen verpflichtet werden? Rufbereitschaft nur, soweit dienstliche Rücksichten es zwingend
+    erfordern, und nur fallweise. `false` heißt: Diese Grundlage trägt nicht.
+    @key p50/abs1 @key p50/abs2 @key p50/abs3/satz1 -/
+def bereitschaftAnordenbar (b : Bereitschaft) (dienstlicheGruende zwingend fallweise : Bool) : Bool :=
+  match b with
+  | .dienststellenbereitschaft | .wohnungsbereitschaft => dienstlicheGruende
+  | .rufbereitschaft => zwingend && fallweise
+
+example : bereitschaftAnordenbar .dienststellenbereitschaft true false false = true ∧
+    bereitschaftAnordenbar .wohnungsbereitschaft true false false = true ∧
+    bereitschaftAnordenbar .dienststellenbereitschaft false true true = false ∧
+    bereitschaftAnordenbar .rufbereitschaft true true true = true ∧ bereitschaftAnordenbar .rufbereitschaft true false true = false ∧
+    bereitschaftAnordenbar .rufbereitschaft true true false = false := by
+  decide
+
+/-! ## Dienstplan, Gleitzeit, Schicht- und Wechseldienst, Sonn- und Feiertagsdienst (§ 48) -/
+
+/-- § 48 Abs 1: Die im Dienstplan vorgeschriebenen Dienststunden sind einzuhalten, außer bei Befreiung, Enthebung oder gerechtfertigter Abwesenheit.
+    @key p48/abs1/satz1 -/
+def dienststundenEinzuhalten (befreit enthoben gerechtfertigtAbwesend : Bool) : Bool := !(befreit || enthoben || gerechtfertigtAbwesend)
+
+/-- § 48 Abs 3 Satz 6: In der Blockzeit kann der Vorgesetzte den Verbrauch von Gleitzeitguthaben nur gestatten, wenn er zur Erreichung der
+    Wochendienstzeit erforderlich ist und dienstliche Interessen nicht entgegenstehen.
+    @key p48/abs3/satz6 -/
+def verbrauchInBlockzeitGestattbar (erforderlich interessenEntgegen : Bool) : Bool := erforderlich && !interessenEntgegen
+
+/-- § 48 Abs 3 Z 3: Der Folgezeitraum für die Übertragung von Guthaben oder Schulden darf ein Jahr nicht übersteigen (Monate).
+    @key p48/abs3/z3 -/
+def folgezeitraumZulaessig (monate : Nat) : Bool := decide (monate ≤ 12)
+
+/-- Besoldungsrechtliche Abgeltung der Mehrleistungen, an die § 48 Abs 3a anknüpft. -/
+inductive Mehrleistungsabgeltung where
+  /-- Zulage (Z 1). -/
+  | zulage
+  /-- Fixgehalt (Z 2). -/
+  | fixgehalt
+  deriving DecidableEq, Repr
+
+/-- § 48 Abs 3a und 3b: Aus dem im Monat aufgebauten Gleitzeitguthaben (Sekunden) darf nur das übertragen werden, was 11 (Zulage) bzw. 18 Stunden
+    (Fixgehalt) übersteigt. Bei herabgesetzter Dienstzeit, Teilzeit oder Dienstfreistellung sinken die Stunden im selben Verhältnis
+    (`wochenstunden` von 40; 40 ohne Kürzung). In Sekunden gerechnet, damit ohne Rundung: 11 h · wochenstunden / 40 = 990 · wochenstunden Sekunden.
+    @key p48/abs3a/satz1 @key p48/abs3a/z1 @key p48/abs3a/z2 @key p48/abs3a/s1 @key p48/abs3b/satz1 @key p48/abs3b/z1
+    @key p48/abs3b/z2 @key p48/abs3b/z3 @key p48/abs3b/s1 -/
+def uebertragbarSekunden (art : Mehrleistungsabgeltung) (guthabenSekunden wochenstunden : Nat) : Nat :=
+  guthabenSekunden - (match art with | .zulage => 990 * wochenstunden | .fixgehalt => 1620 * wochenstunden)
+
+/-- Beispiele: Vollzeit mit 15 Stunden Guthaben: bei Zulage 4 Stunden übertragbar, beim Fixgehalt nichts; bei 20 Wochenstunden 5,5 Stunden. -/
+example : uebertragbarSekunden .zulage 54000 40 = 14400 ∧ uebertragbarSekunden .fixgehalt 54000 40 = 0 ∧
+    uebertragbarSekunden .zulage 39600 40 = 0 ∧ uebertragbarSekunden .zulage 39601 40 = 1 ∧ uebertragbarSekunden .fixgehalt 64801 40 = 1 ∧
+    uebertragbarSekunden .zulage 54000 20 = 34200 ∧ uebertragbarSekunden .fixgehalt 54000 20 = 21600 := by
+  decide
+
+/-- Form eines Dienstes, der über den Normaldienstplan hinausgeht (§ 48 Abs 4). -/
+inductive Dienstform where
+  /-- Ablösung ohne wesentliche zeitliche Überschneidung. -/
+  | schicht
+  /-- Ablösung mit wesentlicher Überschneidung. -/
+  | wechsel
+  /-- Keines von beiden. -/
+  | keine
+  deriving DecidableEq, Repr
+
+/-- § 48 Abs 4 Satz 3 und 4: Schichtdienst, wenn aus organisatorischen Gründen über die Normaldienstzeit hinaus betrieben wird und ein Beamter den
+    anderen ohne wesentliche Überschneidung ablöst; bei wesentlicher Überschneidung Wechseldienst.
+    @key p48/abs4/satz3 @key p48/abs4/satz4 -/
+def dienstform (ueberNormalplanAusOrganisation abloesung wesentlicheUeberschneidung : Bool) : Dienstform :=
+  if ueberNormalplanAusOrganisation && abloesung then (if wesentlicheUeberschneidung then .wechsel else .schicht) else .keine
+
+/-- § 48 Abs 5 Satz 1: Regelmäßiger Sonn- oder Feiertagsdienst nach Dienstplan und Einteilung: Es ist eine Ersatzruhezeit festzusetzen.
+    @key p48/abs5/satz1 -/
+def ersatzruhezeitFestzusetzen (regelmaessigSonntagsdienst eingeteilt : Bool) : Bool := regelmaessigSonntagsdienst && eingeteilt
+
+/-- § 48 Abs 5 Satz 2 und 3: Wie ein Dienst zählt. Ein planmäßiger Sonn- oder Feiertagsdienst gilt als Werktagsdienst, ein Dienst während der
+    Ersatzruhezeit als Sonntagsdienst. Außerhalb dieses Rahmens bleibt es beim Kalendertag (`none`).
+    @key p48/abs5/satz2 @key p48/abs5/satz3 -/
+def diensttagNachAbs5 (kalender : Tagesart) (planmaessigEingeteilt waehrendErsatzruhe : Bool) : Option Tagesart :=
+  if waehrendErsatzruhe then some .sonnOderFeiertag
+  else if planmaessigEingeteilt && kalender = .sonnOderFeiertag then some .werktag
+  else none
+
+/-- § 48 Abs 6 Satz 2: Im verlängerten Dienstplan gilt die Zeit über 40 Stunden (Abs 2 oder 4) nicht als Dienstzeit dieses Abschnitts (Minuten).
+    @key p48/abs6/satz2 -/
+def dienstzeitImSinnDesAbschnitts (planMinuten : Nat) : Nat := min planMinuten wochendienstzeitMinuten
+
+/-- § 48a Abs 4 Satz 2: Wer nicht bereit ist, länger zu dienen, darf daraus keinen Nachteil haben. `true`: die Benachteiligung ist unzulässig.
+    @key p48a/abs4/satz2 -/
+def benachteiligungUnzulaessig (nichtBereit nachteilDeshalb : Bool) : Bool := nichtBereit && nachteilDeshalb
+
+example : dienststundenEinzuhalten false false false = true ∧ dienststundenEinzuhalten true false false = false ∧
+    dienststundenEinzuhalten false true false = false ∧ dienststundenEinzuhalten false false true = false ∧
+    verbrauchInBlockzeitGestattbar true false = true ∧ verbrauchInBlockzeitGestattbar false false = false ∧
+    verbrauchInBlockzeitGestattbar true true = false ∧ folgezeitraumZulaessig 12 = true ∧ folgezeitraumZulaessig 13 = false ∧
+    dienstform true true false = .schicht ∧ dienstform true true true = .wechsel ∧ dienstform false true false = .keine ∧
+    dienstform true false true = .keine ∧ ersatzruhezeitFestzusetzen true true = true ∧ ersatzruhezeitFestzusetzen false true = false ∧
+    ersatzruhezeitFestzusetzen true false = false ∧ diensttagNachAbs5 .sonnOderFeiertag true false = some .werktag ∧
+    diensttagNachAbs5 .sonnOderFeiertag true true = some .sonnOderFeiertag ∧ diensttagNachAbs5 .werktag false true = some .sonnOderFeiertag ∧
+    diensttagNachAbs5 .werktag true false = none ∧ diensttagNachAbs5 .sonnOderFeiertag false false = none ∧
+    dienstzeitImSinnDesAbschnitts 3000 = 2400 ∧ dienstzeitImSinnDesAbschnitts 2000 = 2000 ∧
+    benachteiligungUnzulaessig true true = true ∧ benachteiligungUnzulaessig false true = false ∧ benachteiligungUnzulaessig true false = false := by
+  decide
+
+example : besoldungsrechtlichAbzugelten .freizeitEinsZuEinsUndBesoldungsrecht = true := by
   decide
 
 end AustrianLawLean.BDG.Dienstzeit
