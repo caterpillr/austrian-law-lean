@@ -7,8 +7,8 @@ Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Landesrecht Niederösterreich, Gesetzesnummer 20000052, Gesamttext in Kraft am 1. Jänner 2027
 (Zwischenspeicher `.ris-cache/GF_LrNO_20000052_2027-01-01.html`).
-Fassung (Dokumentnummern): § 10 `LNO40000717` (seit 1. Jänner 2015), § 11 `LNO40000718` (seit 1. Jänner 2015), § 22 `LNO40000729`
-(seit 1. Jänner 2015).
+Fassung (Dokumentnummern): § 10 `LNO40000717`, § 11 `LNO40000718`, § 22 `LNO40000729`; die Daten „seit 1. Jänner 2015“ sind
+nur der Erfassungsstichtag des RIS-Index, nicht geprüft als Inkrafttreten.
 
 Wörtlich (§ 10 Abs 1): „Das Landesorgan hat für jeden Kalendermonat seiner Funktion oder der Bezugsfortzahlung gemäß § 6 im voraus
 einen monatlichen Pensionsversicherungsbeitrag in der Höhe von 11,75 % des Bezuges (einschließlich der Sonderzahlung) oder einer
@@ -21,7 +21,7 @@ Tabelle angeführten Geburtsjahrgänge die sich aus folgender Tabelle ergebenden
 Wörtlich (§ 11 Abs 3): „Der Anrechnungsbetrag beträgt 22,8 % der Beitragsgrundlage gemäß § 10 für jeden Monat des Anspruches auf
 Bezug oder auf Bezugsfortzahlung.“
 
-Wörtlich (§ 22 Abs 1): „Für die Pensionsversicherung des Bürgermeisters und der Organe gemäß § 14 Abs 2 Z 1 gelten die
+Wörtlich (§ 22 Abs 1): „Für die Pensionsversicherung des Bürgermeisters und der Organe gemäß § 14 Abs. 2 Z 1 gelten die
 Bestimmungen der §§ 10 bis 12 sinngemäß.“
 
 ## Annahmen
@@ -38,9 +38,8 @@ Bestimmungen der §§ 10 bis 12 sinngemäß.“
 
 ## Geltungsbeginn
 
-Die Fassungen seit 1. Jänner 2015 sind nach dem RIS-Index die Grundlage (§ 10 und § 11). Ältere Fassungen sind nicht modelliert;
-die Tabelle des § 10 Abs 1a ist in der Fassung der 8. Novelle (§ 26 Abs 4, 1. Jänner 2011) geprüft nur als Text, nicht gegen
-den Vorläufer.
+Gerechnet wird der Wortlaut des Gesamttextes 2027. Ältere Fassungen, und ob die Tabelle des § 10 Abs 1a seit einer früheren
+Novelle unverändert ist, sind nicht geprüft; Stichtage davor geben `none` (`beitragSatzStichtag`).
 
 ## Befunde
 
@@ -59,7 +58,9 @@ den Vorläufer.
 
 ## Nicht modelliert
 
-* § 10 Abs 2 Satz 2 (Pensionsversicherungsfreiheit als Ausnahme für den Beitrag nach § 10 Abs 1 und 1a) ist als Wertung eingebaut,
+* § 10 Abs 1 Satz 2 (§§ 45 und 54 ASVG: Höchstbeitragsgrundlage und Beitragsgrundlage): Die Beitragsgrundlage ist eine Eingabe;
+  eine Begrenzung auf die Höchstbeitragsgrundlage rechnet das Modul nicht. Bei Bezügen über der Grenze ist die Eingabe zu begrenzen.
+* § 10 Abs 2 (pensionsversicherungsfreies Dienstverhältnis) ist als Wertung eingebaut,
   aber nicht die Frage, wann Pensionsversicherungsfreiheit vorliegt.
 * § 11 Abs 1 (Anrechnungsbetrag an den Pensionsversicherungsträger, Zuständigkeit), Abs 2 (Pensionsversicherungsanstalt der
   Angestellten, wenn keine andere Pflichtversicherung besteht), Abs 4 (Nachberechnung 2008): Zuständigkeiten und Überweisung,
@@ -91,8 +92,8 @@ def beitragSatz (geburtsjahr : Nat) : Nat :=
 theorem beitragSatz_ab_1985 (y : Nat) (h : 1985 ≤ y) : beitragSatz y = 1035 := by
   unfold beitragSatz
   simp [h]
-/-- Satz für einen Stichtag: die Fassung gilt seit 1. Jänner 2015 (RIS-Index). Stichtage davor geben `none`, weil die früheren
-    Fassungen hier nicht modelliert sind. `stichtagJahr` ist das Jahr des Anfalls (Beginn der Beitragspflicht). -/
+/-- Satz für einen Stichtag: die Fassung nach dem RIS-Index gilt seit 1. Jänner 2015. Stichtage davor geben `none`, weil die früheren
+    Fassungen hier nicht modelliert sind. `stichtagJahr` ist das Jahr des Beitragsmonats (§ 10 Abs 1: Beitrag für jeden Kalendermonat). -/
 def beitragSatzStichtag (stichtagJahr geburtsjahr : Nat) : Option Nat :=
   if stichtagJahr < 2015 then none else some (beitragSatz geburtsjahr)
 
@@ -113,7 +114,7 @@ theorem beitragSatz_sprung_1955 : beitragSatz 1954 < beitragSatz 1955 := by
   decide
 
 /-- Pensionsversicherungsbeitrag für einen Monat in Cent: der Satz des Geburtsjahrgangs auf die Beitragsgrundlage
-    (Bezug einschließlich der Sonderzahlung, § 10 Abs 1). Geht er nicht ohne Rest in Cent auf: `rundungOffen`. -/
+    (Bezug einschließlich der Sonderzahlung, § 10 Abs 1; schon nach §§ 45 und 54 ASVG begrenzt, siehe Kopf). Geht er nicht ohne Rest in Cent auf: `rundungOffen`. -/
 def pensionsBeitrag (beitragsgrundlageCent geburtsjahr : Nat) : Geld :=
   anteil beitragsgrundlageCent (beitragSatz geburtsjahr)
 

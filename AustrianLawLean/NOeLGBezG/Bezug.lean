@@ -30,7 +30,7 @@ Städte mit eigenem Statut (§ 14) sind getrennt behandelt (`statutProzentFestse
 
 ## Annahmen
 
-* **Ausgangsbetrag (§ 2):** Der Betrag ist eine Eingabe in Cent. Der Text nennt 7.267,3 Euro als Ausgangswert der Fassung bei
+* **Ausgangsbetrag (§ 2):** Der Betrag ist eine Eingabe in Cent. Die Anpassungen des § 26 Abs 3 und 10 bis 13 (Übergangsregeln für bestimmte Jahre) sind nicht gerechnet; der Aufrufer setzt den Betrag ein, der gilt. Der Text nennt 7.267,3 Euro als Ausgangswert der Fassung bei
   Inkrafttreten; die jährliche Anpassung nach § 2 Abs 2 und die Kundmachung nach Abs 3 sind nicht im Gesamttext. Der
   Aufrufer setzt den Betrag ein, der am Stichtag gilt.
 * **Einwohnerzahl (§ 15 Abs 2):** Eingabe, die der Summe aus Haupt- und weiteren Wohnsitzen am 30. November entspricht.
@@ -41,14 +41,14 @@ Städte mit eigenem Statut (§ 14) sind getrennt behandelt (`statutProzentFestse
   Monatsbezüge ergibt sich die Hälfte eines Monatsbezuges; die Rechnung selbst verlangt das Gesetz.
 * **„länger als zwei Monate“ (§ 19 Abs 4):** Die Zählweise ist nicht geregelt. Die Eingabe ist deshalb eine Wertung, ohne
   Voreinstellung.
-* **Bezugsfortzahlung (§ 17 Abs 3):** „je vollem Jahr der zusammenhängenden Funktionsausübung“ zählt nur ganze Jahre; ein
+* **Bezugsfortzahlung (§ 17 Abs 3, mit § 6):** „je vollem Jahr der zusammenhängenden Funktionsausübung“ zählt nur ganze Jahre; ein
   Bruchteil eines Jahres zählt nicht (anders als in § 13 Abs 3 des OÖ Bürgermeisterbezügegesetzes, hier nicht modelliert).
 
 ## Befunde
 
-* Der Bürgermeisterbezug steigt mit der Einwohnerzahl nicht (`bezugProzent_monoton`).
+* Der Bürgermeisterbezug sinkt mit der Einwohnerzahl nie (`bezugProzent_monoton`): eine größere Gemeinde hat nie einen kleineren Prozentsatz.
 * Die Sonderzahlung ist bei ungeraden Monatsbeträgen ohne Rundungsregel nicht bestimmt (`sonderzahlung_drei_ungerade`).
-* Die Bezugsfortzahlung reicht nie über sechs Monate (`fortzahlungMonate_grenzen`), auch nicht bei langer Funktionsdauer.
+* Die Bezugsfortzahlung ist eine Höchstdauer: drei Monate, je volles Jahr ein Monat mehr, höchstens sechs (§ 17 Abs 3, `fortzahlungMonate_grenzen`). Eine Untergrenze nennt der Text nicht.
 
 ## Rechtsprechung
 
@@ -64,13 +64,13 @@ Städte mit eigenem Statut (§ 14) sind getrennt behandelt (`statutProzentFestse
 ## Nicht modelliert
 
 * § 2 Abs 1 bis 3 (Höhe und Anpassung des Ausgangsbetrages): Eingabe, siehe Annahmen.
-* § 14 Abs 2 und 3 (Vize- und Stadtratsbezüge in Städten mit eigenem Statut) und § 15 Abs 3 bis 4 (Vizebürgermeister,
-  Stadt- und Gemeinderat, Sitzungsgeld): Höchstgrenzen als Prozent des Bürgermeisterbezuges; nicht in diesem Modul.
-* § 18 (Festsetzung durch Verordnung) und § 15 Abs 1 für Verordnungen vor der Fassung 2024 (§ 26 Abs 7).
+* § 14 Abs 2 und 3 (Vize- und Stadtratsbezüge in Städten mit eigenem Statut) und § 15 Abs 3 bis 4 (Vize-, Stadtrats- und
+  Gemeinderatsentschädigungen und Sitzungsgeld, Prozentsätze des Ausgangsbetrages, und Höchstgrenzen zum Bürgermeisterbezug): nicht in diesem Modul.
+* § 18 (Festsetzung durch Verordnung) und § 26 Abs 7 (Verordnungen vor der Fassung 2024, nicht gerechnet).
 * § 19 Abs 1 bis 3 (aliquote Anteile bei Beginn und Ende der Funktion), Abs 4 Satz 2 (Vertretungsentschädigung), Abs 4a bis 4b
   (Mutterschutz, Karenzzeit mit Kürzung auf 50 v.H.).
 * § 6 Abs 1a (Anrechnung anderer Einkünfte und Bezüge auf die Fortzahlung), Abs 2 (Ende der Fortzahlung bei neuer Funktion
-  oder Pension), Abs 4 (Verzicht, Antragsfrist im Einzelfall), Abs 5 (Anrechnung früherer Leistungen).
+  oder Pension), Abs 4 (Ausschluss bei Verzicht oder unterlassenem Pensionsantrag), Abs 5 (Anrechnung früherer Leistungen).
 * § 16 (Kommissionsgebühr), § 17 Abs 1 (Vorrang des höchsten Bezuges).
 -/
 
@@ -187,7 +187,7 @@ example : statutProzentFestsetzbar 65 = .ja ∧ statutProzentFestsetzbar 140 = .
 def fortzahlungMonate (vollerJahre : Nat) : Nat :=
   min 6 (3 + vollerJahre)
 
-/-- Die Bezugsfortzahlung dauert nie kürzer als drei und nie länger als sechs Monate, bei jeder Funktionsdauer. -/
+/-- Die Höchstdauer der Bezugsfortzahlung liegt bei jeder Funktionsdauer zwischen drei und sechs Monaten (§ 17 Abs 3: „höchstens drei Monate“, je Jahr einen mehr, „höchstens jedoch … auf die Dauer von sechs Monaten“). Eine Untergrenze ist das nicht. -/
 theorem fortzahlungMonate_grenzen (j : Nat) : 3 ≤ fortzahlungMonate j ∧ fortzahlungMonate j ≤ 6 := by
   unfold fortzahlungMonate
   omega
@@ -195,7 +195,8 @@ theorem fortzahlungMonate_grenzen (j : Nat) : 3 ≤ fortzahlungMonate j ∧ fort
 example : fortzahlungMonate 0 = 3 ∧ fortzahlungMonate 2 = 5 ∧ fortzahlungMonate 3 = 6 ∧ fortzahlungMonate 10 = 6 := by
   decide
 
-/-- Bezugsfortzahlung in Höhe von 75 v.H. des monatlichen Bezuges nach § 6 Abs 1 (für Gemeindeorgane mit § 17 Abs 3 anwendbar).
+/-- Bezugsfortzahlung in Höhe von 75 v.H. des monatlichen Bezuges nach § 6 Abs 1 (für Bürgermeister über § 17 Abs 3). Die anteiligen
+    Sonderzahlungen (§ 6 Abs 1) sind nicht in `bezugCentWert` enthalten; der Aufrufer setzt den Bezug ein, der gilt.
     Voraussetzungen, alle als Wertung: kein Anspruch auf die Fortsetzung einer Erwerbstätigkeit (§ 6 Abs 1), Antrag
     rechtzeitig bei Beendigung der Funktion (Verfallsfrist, siehe Rechtsprechung). Ist eine Voraussetzung `nein`, gibt es
     keine Fortzahlung (`nichtAnwendbar`); ist sie offen, bleibt das Ergebnis offen. -/
