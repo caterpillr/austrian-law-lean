@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Bundesbeamte: Dienstpflichten, Weisungen, Geheimhaltung, Befangenheit und Nebenbeschäftigung (§§ 43, 44, 46, 47, 56 BDG 1979)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Beamten-Dienstrechtsgesetz 1979 (BDG 1979)
+Fassung: Gesetzesnummer `10008470`. RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Beamten-Dienstrechtsgesetz 1979 (BDG 1979)
 § 43 (`NOR40265547`), § 44 (`NOR12116757`), § 46 (`NOR40270940`, in Kraft seit 1. September 2025: „Geheimhaltung“
 statt der früheren „Amtsverschwiegenheit“), § 47 (`NOR40185493`), § 56 (`NOR40274165`). Alle fünf Bestimmungen lauten in der
 Fassung vom 2. Jänner 2027 gleich; eine kundgemachte künftige Fassung gibt es nicht. Die Folgen einer Verletzung stehen im
@@ -102,12 +102,23 @@ weitergegeben werden“: Datenschutz, andere Verschwiegenheitspflichten und Info
 
 ## Nicht modelliert
 
-* Die übrigen Dienstpflichten (§ 43 Abs 1, 3, 4, § 43a Mobbingverbot, § 45 Dienststellenleiter, §§ 48 ff. Dienstzeit), die
-  Verfassungsschranken für Weisungen (Art 20 B-VG) und die Remonstration im Einzelnen.
-* Die Verordnung nach § 56 Abs 7, welche Nebenbeschäftigungen jedenfalls unzulässig sind, und die Nebentätigkeit (§ 37).
-* § 46 Abs 3 Satz 3 und 4 (Abwägung durch die Dienstbehörde, Ausschluss der Öffentlichkeit), Abs 5 (Disziplinarverfahren),
-  Informationssicherheitsgesetz und Geheimschutz.
+* § 43a und § 45 (Modul `Nebenpflichten`), die Dienstzeit (`Dienstzeit`), die Nebentätigkeit (§ 37, Modul `Zuteilung`).
+* Die Verfassungsschranken für Weisungen (Art 20 B-VG).
+* Eine Verordnung nach § 56 Abs 7 (welche Nebenbeschäftigungen jedenfalls unzulässig sind) wurde in der RIS-Volltextsuche nicht gefunden.
+* Informationssicherheitsgesetz und Geheimschutz.
+
+@nicht-modelliert p43/abs1: allgemeine Treue- und Sorgfaltspflicht ohne bestimmte Schwelle; eine Verletzung beurteilt die Disziplinarbehörde am Einzelfall
+@nicht-modelliert p43/abs3: Unterstützung und Information der Parteien „soweit vereinbar“; Abwägung ohne Zahl
+@nicht-modelliert p44/abs1/satz2: Begriff des Vorgesetzten; die Reaktion auf die Weisung ist als Eingabe ‚unzuständig‘ erfasst
+@nicht-modelliert p46/abs3/satz3: Abwägungsmaßstab für die Entbindung; das Ergebnis ist Ermessen der Dienstbehörde
+@nicht-modelliert p46/abs4/satz3: Verweis auf Abs 3 Satz 2 bis 4 (Entscheidung über die Entbindung)
+@nicht-modelliert p46/abs6/satz2: Beachtung der Geheimschutzvorschriften bei klassifizierten Informationen (InfoSiG), außerhalb dieses Moduls
+@nicht-modelliert p47/t1/satz3: Unberührtheit des § 7 AVG und anderer Befangenheitsregeln
+@nicht-modelliert p56/abs7: Verordnungsermächtigung
 * Gehaltsfolgen und Disziplinarstrafen bei einer Pflichtverletzung (siehe `Disziplinar` und AP 133).
+
+@nicht-modelliert p46/abs3/satz4: die Bedingung des Ausschlusses der Öffentlichkeit steht im Ermessen der Dienstbehörde
+@nicht-modelliert p46/abs4/satz2: die Erforderlichkeit der Aussage beurteilt die vernehmende Behörde; daran hängt allein die Antragspflicht
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -128,14 +139,15 @@ inductive Interessenkonflikt where
   | vermeintlich
   deriving DecidableEq, Repr
 
-/-- § 43 Abs 2: Ein tatsächlicher Konflikt geht dem vermeintlichen vor. `kannUnvoreingenommenHandeln` und `anscheinMoeglich` sind
+/-- § 43 Abs 2: Ein tatsächlicher Konflikt geht dem vermeintlichen vor. @key p43/abs2/satz1 @key p43/abs2/satz3 `kannUnvoreingenommenHandeln` und `anscheinMoeglich` sind
     Wertungen des Aufrufers. -/
 def konfliktart (kannUnvoreingenommenHandeln anscheinMoeglich : Bool) : Interessenkonflikt :=
   if !kannUnvoreingenommenHandeln then .tatsaechlich
   else if anscheinMoeglich then .vermeintlich
   else .keiner
 
-/-- § 43 Abs 2 Satz 2: Tatsächliche und vermeintliche Interessenkonflikte sind zu vermeiden, soweit zumutbar. -/
+/-- § 43 Abs 2 Satz 2: Tatsächliche und vermeintliche Interessenkonflikte sind zu vermeiden, soweit zumutbar.
+    @key p43/abs2/satz2 -/
 def zuVermeiden (k : Interessenkonflikt) (zumutbar : Bool) : Bool :=
   decide (k ≠ .keiner) && zumutbar
 
@@ -159,7 +171,7 @@ inductive Weisungsreaktion where
   deriving DecidableEq, Repr
 
 /-- § 44 Abs 1 bis 3 BDG: Die Reaktion auf eine Weisung. `sonstRechtswidrig` heißt: Der Beamte hält die Weisung aus einem
-    anderen als den Gründen des Abs 2 für rechtswidrig. -/
+    anderen als den Gründen des Abs 2 für rechtswidrig. @key p44/abs1/satz1 @key p44/abs2 @key p44/abs3/satz1 -/
 def weisungsreaktion (unzustaendig strafgesetzwidrig sonstRechtswidrig gefahrImVerzug : Bool) : Weisungsreaktion :=
   if unzustaendig || strafgesetzwidrig then .ablehnenZulaessig
   else if sonstRechtswidrig then
@@ -194,7 +206,7 @@ inductive Weisungslage where
   deriving DecidableEq, Repr
 
 /-- § 44 Abs 3 Satz 2 BDG: Nach den Bedenken des Beamten ist die Weisung schriftlich zu erteilen, sonst gilt sie als
-    zurückgezogen. -/
+    zurückgezogen. @key p44/abs3/satz2 -/
 def weisungNachBedenken (schriftlichErteilt : Bool) : Weisungslage :=
   if schriftlichErteilt then .zuBefolgen else .giltAlsZurueckgezogen
 
@@ -246,7 +258,9 @@ inductive Geheimhaltung where
   deriving DecidableEq, Repr
 
 /-- § 46 Abs 1 und 6 BDG: Besteht die Pflicht zur Geheimhaltung gegenüber dem Empfänger? `dienstverhaeltnisBeendet` ändert
-    nichts (Abs 2). -/
+    nichts (Abs 2).
+    @key p46/abs1/satz1 @key p46/abs1/z1 @key p46/abs1/z2 @key p46/abs1/z3 @key p46/abs1/z4 @key p46/abs1/z5 @key p46/abs1/z6
+    @key p46/abs1/z7 @key p46/abs1/s1 @key p46/abs2 @key p46/abs6/satz1 -/
 def geheimhaltung (t : Tatsache) (_dienstverhaeltnisBeendet : Bool) : Geheimhaltung :=
   if !t.hinweisgebungNach53a && t.ausschliesslichAusAmtlicherTaetigkeit && !t.amtlicheMitteilungAnEmpfaenger
       && !t.gruende.isEmpty && t.erforderlichUndVerhaeltnismaessig then .geheimzuhalten
@@ -284,7 +298,8 @@ inductive Aussagevorgehen where
   deriving DecidableEq, Repr
 
 /-- § 46 Abs 3 und 4: `unterliegtGeheimhaltung` heißt, der Gegenstand der Aussage könnte der Geheimhaltung unterliegen;
-    `ausLadungErkennbar`, dass sich das schon aus der Ladung erkennen lässt. -/
+    `ausLadungErkennbar`, dass sich das schon aus der Ladung erkennen lässt.
+    @key p46/abs3/satz1 @key p46/abs3/satz2 @key p46/abs4/satz1 -/
 def aussagevorgehen (unterliegtGeheimhaltung ausLadungErkennbar : Bool) : Aussagevorgehen :=
   if !unterliegtGeheimhaltung then .keineBesonderePflicht
   else if ausLadungErkennbar then .meldenUndEntbindungAbwarten
@@ -293,6 +308,45 @@ def aussagevorgehen (unterliegtGeheimhaltung ausLadungErkennbar : Bool) : Aussag
 example :
     aussagevorgehen false false = .keineBesonderePflicht ∧ aussagevorgehen true true = .meldenUndEntbindungAbwarten ∧
     aussagevorgehen true false = .weitereFragenVerweigern := by
+  decide
+
+/-- § 46 Abs 5: Im Disziplinarverfahren besteht für Beschuldigte, Disziplinarbehörde und Disziplinaranwalt keine Geheimhaltungspflicht.
+    @key p46/abs5 -/
+def geheimhaltungImDisziplinarverfahren (beschuldigtBehoerdeOderAnwalt : Bool) : Option Bool :=
+  if beschuldigtBehoerdeOderAnwalt then some false else none
+
+example : geheimhaltungImDisziplinarverfahren true = some false ∧ geheimhaltungImDisziplinarverfahren false = none := by
+  decide
+
+/-! ## Diskriminierungsverbot (§ 43 Abs 4 BDG) -/
+
+/-- Die im § 43 Abs 4 genannten Merkmale. -/
+inductive Merkmal where
+  /-- Geschlecht (insbesondere Personenstand und Elternschaft). -/
+  | geschlecht
+  /-- Ethnische Zugehörigkeit. -/
+  | ethnischeZugehoerigkeit
+  /-- Religion. -/
+  | religion
+  /-- Weltanschauung. -/
+  | weltanschauung
+  /-- Behinderung. -/
+  | behinderung
+  /-- Alter. -/
+  | alter
+  /-- Sexuelle Orientierung. -/
+  | sexuelleOrientierung
+  /-- Anderes Merkmal. -/
+  | anderes
+  deriving DecidableEq, Repr
+
+/-- § 43 Abs 4: Verbot, in dienstlicher Tätigkeit wegen eines genannten Merkmals zu diskriminieren. Für andere Merkmale sagt Abs 4 nichts.
+    @key p43/abs4 -/
+def diskriminierungsverbot (dienstlich : Bool) (m : Merkmal) : Option Bool :=
+  if dienstlich && m != .anderes then some true else none
+
+example : diskriminierungsverbot true .alter = some true ∧ diskriminierungsverbot true .geschlecht = some true ∧
+    diskriminierungsverbot true .anderes = none ∧ diskriminierungsverbot false .religion = none := by
   decide
 
 /-! ## Befangenheit (§ 47 BDG) -/
@@ -308,7 +362,7 @@ inductive Befangenheitspflicht where
   deriving DecidableEq, Repr
 
 /-- § 47 BDG. `wichtigeGruende` heißt: Es liegen wichtige Gründe vor, die geeignet sind, die volle Unbefangenheit in Zweifel zu
-    setzen (Wertung). -/
+    setzen (Wertung). @key p47/t1/satz1 @key p47/t1/satz2 -/
 def befangenheit (wichtigeGruende gefahrImVerzug vertretungSogleichMoeglich : Bool) : Befangenheitspflicht :=
   if !wichtigeGruende then .keine
   else if gefahrImVerzug && !vertretungSogleichMoeglich then .unaufschiebbaresSelbstVornehmen
@@ -343,6 +397,8 @@ structure Nebenbeschaeftigung where
   herabgesetztOderKarenz : Bool
   /-- Sie widerstreitet dem Grund der Maßnahme nach Abs 4 Z 1 bis 3 (Wertung). -/
   widerstreitetGrundDerMassnahme : Bool
+  /-- Es ist eine Nebentätigkeit (§ 37), die Abs 1 ausdrücklich nicht zur Nebenbeschäftigung zählt. -/
+  nebentaetigkeit : Bool
 
 /-- Ergebnis der Prüfung einer Nebenbeschäftigung nach § 56. -/
 inductive Nebenbeschaeftigungspruefung where
@@ -360,9 +416,12 @@ inductive Nebenbeschaeftigungspruefung where
   | frei
   deriving DecidableEq, Repr
 
-/-- § 56 Abs 1 bis 5 BDG: Prüfung in der Reihenfolge Abs 1, Abs 2 (unzulässig), Abs 4 (Genehmigung), Abs 3 und 5 (Meldung). -/
+/-- § 56 Abs 1 bis 6 BDG: Prüfung in der Reihenfolge Abs 1, Abs 2 (unzulässig), Abs 4 (Genehmigung), Abs 3 und 5 (Meldung). Abs 3 verlangt
+    die Meldung auch jeder Änderung.
+    @key p56/abs1 @key p56/abs2 @key p56/abs3/satz1 @key p56/abs3/satz2 @key p56/abs4/satz1 @key p56/abs4/z1 @key p56/abs4/z2
+    @key p56/abs4/z3 @key p56/abs4/s1/satz1 @key p56/abs4/s1/satz2 @key p56/abs5 @key p56/abs6 -/
 def pruefeNebenbeschaeftigung (n : Nebenbeschaeftigung) : Nebenbeschaeftigungspruefung :=
-  if n.blossesInnehaben then .keineNebenbeschaeftigung
+  if n.blossesInnehaben || n.nebentaetigkeit then .keineNebenbeschaeftigung
   else if n.behindertDienst || n.vermutungBefangenheit || n.gefaehrdetInteressen then .unzulaessigUntersagen
   else if n.erwerbsmaessig && n.herabgesetztOderKarenz then
     (if n.widerstreitetGrundDerMassnahme then .genehmigungZuVersagen else .genehmigungErforderlich)
@@ -370,19 +429,19 @@ def pruefeNebenbeschaeftigung (n : Nebenbeschaeftigung) : Nebenbeschaeftigungspr
   else .frei
 
 /-- Befund: Jeder der drei Tatbestände des Abs 2 macht die Nebenbeschäftigung für sich allein unzulässig (VwGH Ra 2020/12/0044). -/
-theorem nebenbeschaeftigung_unzulaessig_je_tatbestand (n : Nebenbeschaeftigung) (hb : n.blossesInnehaben = false)
+theorem nebenbeschaeftigung_unzulaessig_je_tatbestand (n : Nebenbeschaeftigung) (hb : n.blossesInnehaben = false) (hn : n.nebentaetigkeit = false)
     (h : n.behindertDienst = true ∨ n.vermutungBefangenheit = true ∨ n.gefaehrdetInteressen = true) :
     pruefeNebenbeschaeftigung n = .unzulaessigUntersagen := by
-  rcases h with h | h | h <;> simp [pruefeNebenbeschaeftigung, hb, h]
+  rcases h with h | h | h <;> simp [pruefeNebenbeschaeftigung, hb, hn, h]
 
 /-- Befund: Die Unzulässigkeit geht der Genehmigungs- und der Meldepflicht vor, auch bei erwerbsmäßiger Tätigkeit eines
     Beamten in Teilzeit oder eines Organs einer auf Gewinn gerichteten juristischen Person. -/
-theorem unzulaessig_geht_vor (n : Nebenbeschaeftigung) (hb : n.blossesInnehaben = false)
+theorem unzulaessig_geht_vor (n : Nebenbeschaeftigung) (hb : n.blossesInnehaben = false) (hn : n.nebentaetigkeit = false)
     (h : n.behindertDienst = true) :
     pruefeNebenbeschaeftigung
       { n with erwerbsmaessig := true, herabgesetztOderKarenz := true, organEinerGewinngerichtetenPerson := true } =
       .unzulaessigUntersagen := by
-  simp [pruefeNebenbeschaeftigung, hb, h]
+  simp [pruefeNebenbeschaeftigung, hb, hn, h]
 
 /-- Befund: Eine Genehmigung ist nur für erwerbsmäßige Nebenbeschäftigungen nötig: Ohne Erwerb ist das Ergebnis weder
     „Genehmigung erforderlich“ noch „zu versagen“. -/
@@ -391,25 +450,26 @@ theorem genehmigung_nur_bei_erwerbsmaessiger (n : Nebenbeschaeftigung) (h : n.er
   unfold pruefeNebenbeschaeftigung
   cases hb : n.blossesInnehaben <;> cases hd : n.behindertDienst <;> cases hv : n.vermutungBefangenheit <;>
     cases hi : n.gefaehrdetInteressen <;> cases ho : n.organEinerGewinngerichtetenPerson <;>
-    cases hk : n.herabgesetztOderKarenz <;> cases hw : n.widerstreitetGrundDerMassnahme <;> simp [h]
+    cases hk : n.herabgesetztOderKarenz <;> cases hw : n.widerstreitetGrundDerMassnahme <;> cases hn : n.nebentaetigkeit <;> simp [h]
 
 /-- Befund: Wer in einem Organ einer auf Gewinn gerichteten juristischen Person des privaten Rechts tätig ist (und die Tätigkeit
     nicht schon unzulässig oder bloßes Innehaben ist), hat das zu melden, auch ohne Einkünfte. -/
-theorem organ_immer_meldepflichtig (n : Nebenbeschaeftigung) (hb : n.blossesInnehaben = false)
+theorem organ_immer_meldepflichtig (n : Nebenbeschaeftigung) (hb : n.blossesInnehaben = false) (hn : n.nebentaetigkeit = false)
     (hu : n.behindertDienst = false) (hv : n.vermutungBefangenheit = false) (hi : n.gefaehrdetInteressen = false)
     (ho : n.organEinerGewinngerichtetenPerson = true) (he : n.erwerbsmaessig = false) :
     pruefeNebenbeschaeftigung n = .meldepflichtig := by
-  simp [pruefeNebenbeschaeftigung, hb, hu, hv, hi, ho, he]
+  simp [pruefeNebenbeschaeftigung, hb, hn, hu, hv, hi, ho, he]
 
 /-- Beispiele (alle sechs Ausgänge). Die Felder: bloßes Innehaben, behindert, Befangenheit, Gefährdung, erwerbsmäßig, Organ,
-    Teilzeit oder Karenz, widerstreitet. -/
+    Teilzeit oder Karenz, widerstreitet, Nebentätigkeit. -/
 example :
-    pruefeNebenbeschaeftigung ⟨true, false, false, false, false, false, false, false⟩ = .keineNebenbeschaeftigung ∧
-    pruefeNebenbeschaeftigung ⟨false, true, false, false, true, false, false, false⟩ = .unzulaessigUntersagen ∧
-    pruefeNebenbeschaeftigung ⟨false, false, false, false, true, false, true, false⟩ = .genehmigungErforderlich ∧
-    pruefeNebenbeschaeftigung ⟨false, false, false, false, true, false, true, true⟩ = .genehmigungZuVersagen ∧
-    pruefeNebenbeschaeftigung ⟨false, false, false, false, true, false, false, false⟩ = .meldepflichtig ∧
-    pruefeNebenbeschaeftigung ⟨false, false, false, false, false, false, false, false⟩ = .frei := by
+    pruefeNebenbeschaeftigung ⟨true, false, false, false, false, false, false, false, false⟩ = .keineNebenbeschaeftigung ∧
+    pruefeNebenbeschaeftigung ⟨false, true, false, false, true, false, false, false, false⟩ = .unzulaessigUntersagen ∧
+    pruefeNebenbeschaeftigung ⟨false, false, false, false, true, false, true, false, false⟩ = .genehmigungErforderlich ∧
+    pruefeNebenbeschaeftigung ⟨false, false, false, false, true, false, true, true, false⟩ = .genehmigungZuVersagen ∧
+    pruefeNebenbeschaeftigung ⟨false, false, false, false, true, false, false, false, false⟩ = .meldepflichtig ∧
+    pruefeNebenbeschaeftigung ⟨false, false, false, false, false, false, false, false, false⟩ = .frei ∧
+    pruefeNebenbeschaeftigung ⟨false, true, false, false, true, false, false, false, true⟩ = .keineNebenbeschaeftigung := by
   decide
 
 end AustrianLawLean.BDG.Dienstpflichten
