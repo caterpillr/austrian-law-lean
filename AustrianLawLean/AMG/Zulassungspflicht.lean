@@ -198,11 +198,7 @@ def haeufigkeitDokumentieren (bescheidBesteht : Bool) (monateSeitLetzterDokument
 /-! ## § 7 Abs 2: Apothekenherstellung -/
 
 /-- § 7 Abs 2 Satz 2: Wer in der Apotheke nach Abs 2 herstellt, muss kennzeichnen (§ 17) und eine Gebrauchsinformation beigeben (§ 16).
-    * @key p7/abs2/satz1
-    * @key p7/abs2/satz2
-    * @key p7/abs3
-    * @key p7/abs12
-    * @key p7/abs1 -/
+    * @key p7/abs2/satz2 -/
 def apothekenKennzeichnungUndGebrauchsinformation (s : Zulassung.Spezialitaet) : Bool := Zulassung.apothekenherstellungGreift s
 
 /-! ## Gesamtprüfung -/
@@ -227,7 +223,11 @@ inductive Ergebnis where
   | offen
   deriving DecidableEq, Repr
 
-/-- §§ 7, 8, 8a, 10c: Darf die Arzneispezialität am Tag `tag` im Inland abgegeben oder bereitgehalten werden? Die Reihenfolge ist nur die der Prüfung. Nicht geprüft sind hier das Arzneiwareneinfuhrgesetz, §§ 3 und 4, die Schutzfrist für Generika (§ 10 Abs 2) und beim Parallelimport zentral zugelassener Ware die Meldung nach § 10c Abs 4. -/
+/-- §§ 7, 8, 8a, 10c: Darf die Arzneispezialität am Tag `tag` im Inland abgegeben oder bereitgehalten werden? Die Reihenfolge ist nur die der Prüfung. Nicht geprüft sind hier das Arzneiwareneinfuhrgesetz, §§ 3 und 4, die Schutzfrist für Generika (§ 10 Abs 2) und beim Parallelimport zentral zugelassener Ware die Meldung nach § 10c Abs 4.
+    * @key p7/abs1
+    * @key p7/abs2/satz1
+    * @key p7/abs3
+    * @key p7/abs12 -/
 def abgabe (tag : Datum) (s : Zulassung.Spezialitaet) (f : Ausnahmefaelle) (p : Programm) (x : Sonderfall) : Ergebnis :=
   if !Begriff.heutigeFassung tag then .offen
   else match Zulassung.pruefeZulassung s with
