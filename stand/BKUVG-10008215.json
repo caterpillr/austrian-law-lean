@@ -159,6 +159,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BKUVG/Krankenversicherung.lean",
         "AustrianLawLean/BKUVG/Leistungen.lean"
       ],
       "notiz": "Abs 1a: Leistungsanspruch sechs Wochen nach Ende der Anspruchsberechtigung (Nachwirkung)"
@@ -891,6 +892,396 @@
       "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BKUVG/Zeitraum.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR12095501",
+      "hash": "sha256:d563bd2d15a181cd61b82bcd2790fcf6fd04f3f210ffe1a2fcc99740eee161a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40050213",
+      "hash": "sha256:6c0c0b068383dcb115dd7fe637c137a83d8cabfee5aa71629c9396de78b4f129",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR12095503",
+      "hash": "sha256:aeebc3a570b7c7849011a66611a22c999b0f116185c05a63a0ddb64c82a5ab06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR12095506",
+      "hash": "sha256:a4beee30d4e1f908918385fbd6ac47bdd776243077251c61325acafe1540ad86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR12095507",
+      "hash": "sha256:70806f7cf7245c8b387a613660a6bb64920e90b599f97e2a96547297c0b19c75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR12095512",
+      "hash": "sha256:50d0d65b0b3a23845017c3822508d84c47bb57fcfbf0ac0050f35eda9cd44b24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR12095504",
+      "hash": "sha256:14a16e533a14133a6d10f6e08c4cf54c06fdfe2f3124e851ec24bde88cabd3eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Ruhen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40264447",
+      "hash": "sha256:fd7dcc88db8dd599db862981d541d17103a599de6d22c342e8d2eb07a8e161ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Ruhen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR12095508",
+      "hash": "sha256:6152163fb83784af78ef0cf0e69d2e74a77f300daf9da221ca464ea96d80759e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Ruhen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR12095509",
+      "hash": "sha256:08289a59bd713518604d0641e7ff14cf6cc220dc59ef2952fb7abf2030bb58ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Ruhen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR12095510",
+      "hash": "sha256:cdc469a488850d10e38d38ca7b83e58c104735b477bf9e46ed83f6714fbac932",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Ruhen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40114673",
+      "hash": "sha256:b5b7267ab63371822057fe0c8703fd9dabdd7aa2403633c82af881ce60cd04f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Ruhen.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40242804",
+      "hash": "sha256:a9008e4ddc04679a0c22d92807894611e2b8df4595c69f98397083529718234a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40114674",
+      "hash": "sha256:8ff46d7a434af02e41f5716cdfb063c9761f21b0cfdd4019b549bc46a485bab0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR12095516",
+      "hash": "sha256:6b7bbe71591c4793dd14a767a46cf61ecbb6001b909185f63b5f7cb0b3e3d871",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40206262",
+      "hash": "sha256:6a9425d825b3f7e1bed7d8c614983cb1a5d9c2b7b87fd7fae0d5ac44ff5025d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40228050",
+      "hash": "sha256:06598d3c9236da0c864d3397d26a6a26abfda6f0028c8315de9ee87eabb1c32a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40114675",
+      "hash": "sha256:b4f49fca6b59c327c4470a16e8fbe2dd5183b4535909798746f4458990287fb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40150980",
+      "hash": "sha256:11b9f17a6eb5178b75f64f3c8b5b8ddc45a0fb04c7e8f01d1bfbf2aa460b84f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Krankenversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40264448",
+      "hash": "sha256:8143ebc544e61924fd7e6303bfd8caca24f36abed267bc96037c4b31789488c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Krankenversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40196078",
+      "hash": "sha256:1a6b459481b265622305ab57d8150c6880b607375bcf7b610766cfd7cb23d4d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Krankenversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "53a",
+      "dokumentnummer": "NOR40178550",
+      "hash": "sha256:91670104e2d21774ffe2a69acc73c9f71a7d1b50f9c6b1fe16678b1030ac22b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Krankenversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR12095525",
+      "hash": "sha256:637b85d11a0be18beb520d6ea9b57ff68016f74954057ac667ac27a7d13f9fcf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Krankenversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "55a",
+      "dokumentnummer": "NOR40211589",
+      "hash": "sha256:94d9a05e2ffb32c209971b99f9b19101798f5a839467befeb17d9824e76adfb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Krankenversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40062246",
+      "hash": "sha256:a5ba8ca80196b34851e6d5f54c27d6319752126af84283553e22289f98e99c19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Krankenversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40094920",
+      "hash": "sha256:6e9093dd2cc7fc98cc536ebf8141f6fc20b193805efc3b0842ae51715ac16e23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Kostenerstattung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40230083",
+      "hash": "sha256:799cdb296cf0ecdbd630b6a6a69efb9e9fcd126b77c7b4823297f0669c82ca47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Kostenerstattung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40071324",
+      "hash": "sha256:232f66f08f5af643cd041b9154d9042b9cd830f14681a7c99059ff689dec666b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Kostenerstattung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "60a",
+      "dokumentnummer": "NOR40062247",
+      "hash": "sha256:6093ea0df457425e2fb0ecefb1dab7cb7a27477b79fcf6e96fc006679091eee4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Kostenerstattung.lean"
+      ]
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR12095534",
+      "hash": "sha256:38789c379c67cffa5992adcf4b16b8247baf93ebcfaf601a906c2e1804d72349",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Kostenerstattung.lean"
       ]
     }
   ],

@@ -1,13 +1,14 @@
 import AustrianLawLean.BKUVG.Beitraege
 import AustrianLawLean.ASVG.Krankengeld
+import AustrianLawLean.ASVG.Auszahlung104
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Beamten-Kranken- und Unfallversicherung: Krankenbehandlung, Krankengeld und Fristen (§§ 43, 55 Abs 1a, 63 Abs 4, 85 B-KUVG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Beamten-Kranken- und Unfallversicherungsgesetz (B-KUVG):
+Fassung: Gesetzesnummer `10008215`. RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Beamten-Kranken- und Unfallversicherungsgesetz (B-KUVG):
 § 43 (`NOR12095513`), § 55 (`NOR40125164`), § 63 (`NOR40276457`), § 85 (`NOR40167915`). Eine kundgemachte künftige Fassung dieser Paragraphen gibt es nicht
-(Fassungen vom 2. Jänner 2027 und 1. Jänner 2030 abgefragt). Die Höhe des Behandlungsbeitrags setzt die Satzung der Versicherungsanstalt fest (Parameter).
+(Liste zum 1. Jänner 2030 abgefragt). Die Höhe des Behandlungsbeitrags setzt die Satzung der Versicherungsanstalt fest (Parameter).
 
 Zitate:
 * **§ 43 Abs 1:** „Der Anspruch auf Leistungen aus der Krankenversicherung, mit Ausnahme eines Anspruches auf Kostenerstattung (Kostenersatz) oder auf einen Kostenzuschuß, ist vom Anspruchsberechtigten bei sonstigem Verlust binnen zwei Jahren
@@ -45,8 +46,8 @@ Abgefragt: `ris.py judikatur "B-KUVG §43"`, `"B-KUVG §55"`, `"B-KUVG §63"`, `
 Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`decide` oder Umformung der Definition); sie sind keine zusätzliche Aussage über das Gesetz. Die Beispiele rechnen Zahlen vor.
 
 **Annahmen und Lesarten:**
-* **Fristenden (Lesart):** § 43 sagt „binnen zwei Jahren“, „binnen 42 Monaten“ und „nach Ablauf eines Jahres“. Das Modell nimmt als letzten Tag der Frist den Tag, der nach der Zahl dem Tag des Ereignisses entspricht, mit Klemmregel am Monatsende
-  (`Datum.plusMonate`). Das B-KUVG ordnet weder § 902 ABGB noch §§ 32, 33 AVG für diese Frist an; eine Entscheidung dazu wurde nicht gefunden. Für die Frist des § 63 Abs 4 („innerhalb eines Monates nach erfolgter Vorschreibung“) und für die sechs Wochen des § 55 Abs 1a gilt dasselbe.
+* **Fristenden:** § 43 sagt „binnen zwei Jahren“, „binnen 42 Monaten“ und „nach Ablauf eines Jahres“. Der Wortlaut entspricht § 102 ASVG; `rechtzeitig` und `rentenrateRechtzeitig` rechnen wie `ASVG.Auszahlung104`: Liegt
+  das rechnerische Ende an einem freien Tag, bleibt die Zeit bis zum nächsten Werktag offen. `verfallsende` und `rentenrateVerfallsende` nennen den rechnerisch letzten Tag. Für die Frist des § 63 Abs 4 („innerhalb eines Monates nach erfolgter Vorschreibung“) und für die sechs Wochen des § 55 Abs 1a gilt dasselbe.
 * **Mehrere Verfallsregeln (Abs 2 Satz 2):** „frühestens nach Ablauf von zwei Jahren nach Rechtskraft“ liest das Modell als das Spätere von 42 Monaten nach Inanspruchnahme und zwei Jahren nach Rechtskraft.
 * **Hemmung (Abs 3 Satz 2):** Das Modell verlängert die Frist um die Dauer des Hindernisses in Tagen (Parameter `hemmungTage`); der Wortlaut sagt „gehemmt“ und beschreibt die Wirkung nicht näher.
 * **Rundung beim Krankengeld (Lesart):** Das Modell rundet die Tagesgrundlage auf ganze Cent ab, wie `ASVG.BemessungKrankengeld.bglTag`; der Wortlaut des § 85 sagt nichts zur Rundung. Es rechnet in einem Schritt (`bgl * 7 / 180`).
@@ -57,8 +58,12 @@ Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`dec
 
 * Welche Fälle und welche Höhe die Satzung für den Behandlungsbeitrag vorsieht; Verzicht oder Rückerstattung bei besonderer sozialer Schutzbedürftigkeit; Eintreibung im Verwaltungsweg.
 * Rezeptgebühr und Heilmittel (§ 64 Abs 3: der Betrag 2026 steht nicht in den Anmerkungen des Gesetzes), Zahnbehandlung, Anstaltspflege, Reisekosten.
-* Das Ende des vollen Entgeltanspruchs und die Bestimmung des „letzten Monats mit vollem Entgeltanspruch“ (der Aufrufer nennt die Beitragsgrundlage dieses Monats), Zuschläge für Sonderzahlungen nach dem ASVG, Rehabilitationsgeld.
+* Das Ende des vollen Entgeltanspruchs und die Bestimmung des ‚letzten Monats mit vollem Entgeltanspruch‘ (der Aufrufer nennt die Beitragsgrundlage dieses Monats), Zuschläge für Sonderzahlungen nach dem ASVG, Rehabilitationsgeld.
 * Beginn der Frist bei Rentenraten im Einzelnen (Fälligkeit), Hindernisse im Einzelnen (unabwendbares Hindernis).
+
+## Mutationsprüfung
+
+50 gültige Mutanten, 48 getötet. Beide Überlebende sind gleichbedeutend (`spaeter` mit echtem Kleiner, vertauschte Argumente des Späteren).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -69,6 +74,7 @@ namespace AustrianLawLean.BKUVG.Leistungen
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.BKUVG.Beitraege
+open AustrianLawLean.Grundlagen.Wertung
 
 /-! ## Verfall von Leistungsansprüchen (§ 43) -/
 
@@ -94,14 +100,24 @@ def verfallsende (art : Anspruchsart) (ausgangstag : Datum) (rechtskraft : Optio
   | .kostenerstattung, none => Datum.plusMonate ausgangstag 42
   | .kostenerstattung, some rk => spaeter (Datum.plusMonate ausgangstag 42) (Datum.plusMonate rk 24)
 
-/-- § 43 Abs 1 und 2: Ist der Anspruch am Tag `geltendgemacht` noch rechtzeitig geltend gemacht (nicht verfallen)? -/
-def rechtzeitig (art : Anspruchsart) (ausgangstag : Datum) (rechtskraft : Option Datum) (geltendgemacht : Datum) : Bool :=
-  Datum.le geltendgemacht (verfallsende art ausgangstag rechtskraft)
+/-- § 43 Abs 1 und 2: Ist der Anspruch am Tag `geltendgemacht` noch rechtzeitig geltend gemacht (nicht verfallen)? Wie § 102 ASVG, mit und ohne Verschiebung an einem freien Tag, dazwischen offen.
+    @key p43/abs1
+    @key p43/abs2/satz1
+    @key p43/abs2/satz2 -/
+def rechtzeitig (art : Anspruchsart) (ausgangstag : Datum) (rechtskraft : Option Datum) (geltendgemacht : Datum) : Wertung :=
+  match art with
+  | .leistung => ASVG.Auszahlung104.kvRechtzeitig ausgangstag rechtskraft geltendgemacht
+  | .kostenerstattung => ASVG.Auszahlung104.erstattungRechtzeitig ausgangstag rechtskraft geltendgemacht
 
 /-- § 43 Abs 3: der letzte Tag, an dem eine bereits fällig gewordene Rate einer zuerkannten Rente geltend zu machen ist: ein Jahr nach der Fälligkeit, verlängert um die Tage
     eines unabwendbaren Hindernisses (`hemmungTage`, Lesart zur Hemmung). -/
 def rentenrateVerfallsende (faellig : Datum) (hemmungTage : Nat) : Datum :=
   Datum.plusTage (Datum.plusJahre faellig 1) hemmungTage
+
+/-- § 43 Abs 3: Ist die Rate am `tag` noch geltend zu machen? Wie § 102 Abs 3 ASVG.
+    @key p43/abs3/satz1
+    @key p43/abs3/satz2 -/
+def rentenrateRechtzeitig (faellig : Datum) (hemmungTage : Nat) (tag : Datum) : Wertung := ASVG.Auszahlung104.rateNichtVerfallen faellig hemmungTage tag
 
 /-- Befund: Ohne nachträgliche Feststellung der Versicherungspflicht endet die Frist für Kostenerstattung (42 Monate) stets nach der Frist für andere Leistungen (zwei Jahre), ausgehend
     vom selben Tag. -/
@@ -113,34 +129,44 @@ theorem kostenerstattung_laenger_als_sachleistung (d : Datum) :
 
 /-- Beispiel (Leistung): Entstanden am 15. März 2025, geltend gemacht am 15. März 2027 (letzter Tag): rechtzeitig; am 16. März 2027: verfallen. -/
 theorem beispiel_leistung :
-    rechtzeitig .leistung ⟨2025, 3, 15⟩ none ⟨2027, 3, 15⟩ = true ∧ rechtzeitig .leistung ⟨2025, 3, 15⟩ none ⟨2027, 3, 16⟩ = false := by
-  decide
+    rechtzeitig .leistung ⟨2025, 3, 15⟩ none ⟨2027, 3, 15⟩ = .ja ∧ rechtzeitig .leistung ⟨2025, 3, 15⟩ none ⟨2027, 3, 16⟩ = .nein := by
+  decide +kernel
 
-/-- Beispiel (Kostenerstattung): Arztrechnung bezahlt am 10. Jänner 2024; Antrag auf Kostenerstattung am 10. Juli 2027 (letzter Tag der 42 Monate): rechtzeitig; am 11. Juli 2027: verfallen. -/
+/-- Beispiel (Kostenerstattung): Arztrechnung bezahlt am 10. Jänner 2024; die 42 Monate enden am Samstag, dem 10. Juli 2027: Antrag am 10. Juli rechtzeitig, am Montag, dem 12. Juli, offen, am 13. Juli verfallen. -/
 theorem beispiel_kostenerstattung :
-    rechtzeitig .kostenerstattung ⟨2024, 1, 10⟩ none ⟨2027, 7, 10⟩ = true ∧ rechtzeitig .kostenerstattung ⟨2024, 1, 10⟩ none ⟨2027, 7, 11⟩ = false := by
-  decide
+    rechtzeitig .kostenerstattung ⟨2024, 1, 10⟩ none ⟨2027, 7, 10⟩ = .ja ∧ rechtzeitig .kostenerstattung ⟨2024, 1, 10⟩ none ⟨2027, 7, 12⟩ = .offen ∧
+    rechtzeitig .kostenerstattung ⟨2024, 1, 10⟩ none ⟨2027, 7, 13⟩ = .nein := by
+  decide +kernel
 
 /-- Beispiel (nachträgliche Feststellung): Inanspruchnahme am 10. Jänner 2022 (42 Monate enden am 10. Juli 2025); wird die Versicherungspflicht am 1. März 2025 rechtskräftig festgestellt,
     verfällt der Anspruch frühestens am 1. März 2027: Ein Antrag am 20. Dezember 2026 ist rechtzeitig, am 2. März 2027 nicht mehr (bis dahin ist auch der 10. Juli 2025 verstrichen). -/
 theorem beispiel_nachtraegliche_feststellung :
     verfallsende .kostenerstattung ⟨2022, 1, 10⟩ (some ⟨2025, 3, 1⟩) = ⟨2027, 3, 1⟩ ∧
-    rechtzeitig .kostenerstattung ⟨2022, 1, 10⟩ (some ⟨2025, 3, 1⟩) ⟨2026, 12, 20⟩ = true ∧
-    rechtzeitig .kostenerstattung ⟨2022, 1, 10⟩ (some ⟨2025, 3, 1⟩) ⟨2027, 3, 2⟩ = false := by
-  decide
+    rechtzeitig .kostenerstattung ⟨2022, 1, 10⟩ (some ⟨2025, 3, 1⟩) ⟨2026, 12, 20⟩ = .ja ∧
+    rechtzeitig .kostenerstattung ⟨2022, 1, 10⟩ (some ⟨2025, 3, 1⟩) ⟨2027, 3, 2⟩ = .nein := by
+  decide +kernel
 
 set_option maxRecDepth 20000 in
 /-- Beispiel (Rentenrate): Fällig am 1. Februar 2026: letzter Tag der Geltendmachung ohne Hindernis ist der 1. Februar 2027; war die Inanspruchnahme 30 Tage durch ein unabwendbares
     Hindernis nicht möglich, der 3. März 2027. -/
 theorem beispiel_rentenrate :
-    rentenrateVerfallsende ⟨2026, 2, 1⟩ 0 = ⟨2027, 2, 1⟩ ∧ rentenrateVerfallsende ⟨2026, 2, 1⟩ 30 = ⟨2027, 3, 3⟩ := by
-  decide
+    rentenrateVerfallsende ⟨2026, 2, 1⟩ 0 = ⟨2027, 2, 1⟩ ∧ rentenrateVerfallsende ⟨2026, 2, 1⟩ 30 = ⟨2027, 3, 3⟩ ∧
+    rentenrateRechtzeitig ⟨2026, 2, 1⟩ 0 ⟨2027, 2, 1⟩ = .ja ∧ rentenrateRechtzeitig ⟨2026, 2, 1⟩ 0 ⟨2027, 2, 2⟩ = .nein ∧
+    rentenrateRechtzeitig ⟨2026, 2, 1⟩ 30 ⟨2027, 3, 3⟩ = .ja := by
+  decide +kernel
+
+/-- Bei nachträglicher Feststellung: Leistungen zwei Jahre ab Rechtskraft; die Kostenerstattung nie vor dem Ende der 42 Monate. -/
+theorem bkuvg_verfallsende_rechtskraft :
+    verfallsende .leistung ⟨2022, 1, 10⟩ (some ⟨2025, 3, 1⟩) = ⟨2027, 3, 1⟩ ∧
+    verfallsende .kostenerstattung ⟨2024, 1, 10⟩ (some ⟨2025, 3, 1⟩) = ⟨2027, 7, 10⟩ := by
+  decide +kernel
 
 /-! ## Nachwirkung nach dem Ende der Anspruchsberechtigung (§ 55 Abs 1a) -/
 
 /-- § 55 Abs 1a: Besteht Anspruch auf Leistungen aus dem Versicherungsfall der Krankheit, wenn die Erkrankung nach dem Ende der Anspruchsberechtigung (`ende`: letzter Tag) eintritt?
     Voraussetzungen: Versicherungsschutz hat bestanden (Parameter), die Erkrankung tritt höchstens sechs Wochen (42 Tage, Lesart) nach dem Ende ein, und es gibt keinen anderen Anspruch
-    einer gesetzlichen Krankenversicherung oder Krankenfürsorgeeinrichtung (Parameter). -/
+    einer gesetzlichen Krankenversicherung oder Krankenfürsorgeeinrichtung (Parameter).
+    @key p55/abs1a -/
 def nachwirkungAnspruch (versicherungsschutzBestand : Bool) (ende erkrankung : Datum) (andererAnspruch : Bool) : Bool :=
   versicherungsschutzBestand && Datum.lt ende erkrankung && Datum.le erkrankung (Datum.plusTage ende 42) && !andererAnspruch
 
@@ -151,7 +177,8 @@ theorem beispiel_nachwirkung :
     nachwirkungAnspruch true ⟨2026, 12, 31⟩ ⟨2027, 2, 11⟩ false = true ∧
     nachwirkungAnspruch true ⟨2026, 12, 31⟩ ⟨2027, 2, 12⟩ false = false ∧
     nachwirkungAnspruch true ⟨2026, 12, 31⟩ ⟨2027, 1, 15⟩ true = false ∧
-    nachwirkungAnspruch false ⟨2026, 12, 31⟩ ⟨2027, 1, 15⟩ false = false := by
+    nachwirkungAnspruch false ⟨2026, 12, 31⟩ ⟨2027, 1, 15⟩ false = false ∧
+    nachwirkungAnspruch true ⟨2026, 12, 31⟩ ⟨2026, 12, 31⟩ false = false := by
   decide
 
 /-! ## Behandlungsbeitrag (§ 63 Abs 4) -/
@@ -165,7 +192,7 @@ inductive BehandlungsbeitragSchuldner where
 /-- § 63 Abs 4: Ist der Betrag `beitrag` für Kosten `kosten` (beide in Cent) zulässig, das heißt höchstens 20 % der dem Versicherungsträger erwachsenden Kosten? -/
 def zulaessig (beitrag kosten : Nat) : Bool := decide (5 * beitrag ≤ kosten)
 
-/-- Befund: Die Zulässigkeit ist genau die Ungleichung „Beitrag mal fünf höchstens Kosten“ (ausgewiesen: Das ist die Definition des Fünftels). -/
+/-- Befund: Die Zulässigkeit ist genau die Ungleichung ‚Beitrag mal fünf höchstens Kosten‘ (ausgewiesen: Das ist die Definition des Fünftels). -/
 theorem zulaessig_iff (beitrag kosten : Nat) : zulaessig beitrag kosten = true ↔ 5 * beitrag ≤ kosten := by
   simp [zulaessig]
 
