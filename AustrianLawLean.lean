@@ -2968,6 +2968,7 @@ import AustrianLawLean.Fragen.FlurverfassungSalzburg
 import AustrianLawLean.Fragen.FlurverfassungWirkungen
 import AustrianLawLean.Fragen.FMedGVerfahren
 import AustrianLawLean.Fragen.FoerdertransparenzFristen
+import AustrianLawLean.Fragen.FoerdertransparenzLaender
 import AustrianLawLean.Fragen.FoerderungKaernten
 import AustrianLawLean.Fragen.Formvorschriften
 import AustrianLawLean.Fragen.ForstgVerfahren
@@ -6973,6 +6974,7 @@ import AustrianLawLean.StmkFischG.Fangregeln
 import AustrianLawLean.StmkFischG.Fischerkarte
 import AustrianLawLean.StmkFleischUGG.Gesetz
 import AustrianLawLean.StmkFleischUGV.Gebuehren
+import AustrianLawLean.StmkFTG.Fristen
 import AustrianLawLean.StmkFwG.Dienstpflicht
 import AustrianLawLean.StmkFwG.Funktionen
 import AustrianLawLean.StmkFwG.Mitglieder
@@ -7553,6 +7555,7 @@ import AustrianLawLean.TirFischG.Revier
 import AustrianLawLean.TirFischG.Schutz
 import AustrianLawLean.TirFischG.Verband
 import AustrianLawLean.TirFischG.Versagung
+import AustrianLawLean.TirFTG.Fristen
 import AustrianLawLean.TirGemKUFG.Fristen
 import AustrianLawLean.TirGemKUFG.Hinterbliebene
 import AustrianLawLean.TirGemKUFG.Versehrtenrente
