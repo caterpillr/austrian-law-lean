@@ -11323,6 +11323,9 @@
       "dokumentnummer": "NOR40264384",
       "dateien": [
         "AustrianLawLean/ASVG/Berufskrankheitenliste.lean"
+      ],
+      "historisch": [
+        "NOR40146969"
       ]
     },
     {

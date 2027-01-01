@@ -1,11 +1,12 @@
+import AustrianLawLean.ASVG.HinterbliebeneUnfall214
+import AustrianLawLean.BKUVG.Versehrtenrente
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Beamten-Kranken- und Unfallversicherung: Hinterbliebenenleistungen aus der Unfallversicherung (§§ 111, 112, 115, 116 B-KUVG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Beamten-Kranken- und Unfallversicherungsgesetz (B-KUVG):
-§ 111 (`NOR40114677`), § 112 (`NOR12095598`), § 115 (`NOR12095601`), § 116 (`NOR12095602`). Eine kundgemachte künftige Fassung dieser Paragraphen gibt es nicht
-(Fassungen vom 2. Jänner 2027 und 1. Jänner 2030 abgefragt).
+Fassung: Gesetzesnummer `10008215`. RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Beamten-Kranken- und Unfallversicherungsgesetz (B-KUVG):
+§ 111 (`NOR40114677`), § 112 (`NOR12095598`), § 115 (`NOR12095601`), § 116 (`NOR12095602`). Personenkreis: nach diesem Gesetz Unfallversicherte; für § 1 Abs 1 Z 25 bis 37 gilt nach § 117 das ASVG.
 
 Zitate:
 * **§ 111 Abs 1 und 2:** „Wurde durch einen Dienstunfall oder eine Berufskrankheit der Tod des Versehrten verursacht, gebührt ein Teilersatz der Bestattungskosten aus der Unfallversicherung.“
@@ -51,13 +52,15 @@ Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`dec
 
 ## Nicht modelliert
 
-* Anrechnung von Unterhalt und Einkünften auf die wiederaufgelebte Witwenrente (Abs 6 und 7), Voraussetzungen des Wiederauflebens (Abs 4: Verschulden an der Scheidung).
-* Elternrente und Rente für Geschwister (§§ 113, 114), Überführungskosten (§ 111 Abs 5, Ermessen), Erlöschen der Waisenrente und Weitergewährung (§ 105 Abs 3).
+* @nicht-modelliert 10008215/p111/abs5: Zuschuss zur Überführung oder Übernahme der Kosten liegt im Ermessen der Anstalt; sie ist eine Kann-Leistung ohne Anspruch.
+* @nicht-modelliert 10008215/p112/abs6/satz3: Ermittlung des Einkommens aus einem land(forst)wirtschaftlichen Betrieb nach § 292 Abs 5 und 7 ASVG; die Einkünfte sind Eingabe.
+* Renten der früheren Ehegatten, Eheschließung nach dem Versicherungsfall und eingetragene Partner (§§ 113 bis 114a, `BKUVG.UvHinterbliebene`).
+* Erlöschen der Waisenrente und Ruhen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 111, 112, 115, 116 B-KUVG (Bestattungskosten, Witwen(Witwer)rente, Waisenrente, Höchstausmaß) | `witwenrente_zwanzig_oder_vierzig`, `witwe_fuenf_jahre_frueher`, `erhoehung_braucht_drei_monate`, `abfertigung_35_fache`, `wiederaufleben_nach_30_monaten`, `waisenrente_einfach_doppelt`, `kuerzung_nie_mehr`, `kuerzung_innerhalb_hoechstausmass`, `bestattung_teilersatz`
+-- Modultabelle: §§ 111, 112, 115, 116 B-KUVG (Bestattungskosten, Witwen(Witwer)rente, Waisenrente, Höchstausmaß) | `witwenrente_zwanzig_oder_vierzig`, `witwe_fuenf_jahre_frueher`, `erhoehung_braucht_drei_monate`, `abfertigung_35_fache`, `wiederaufleben_nach_30_monaten`, `waisenrente_einfach_doppelt`, `kuerzung_nie_mehr`, `kuerzung_innerhalb_hoechstausmass`, `bestattung_teilersatz`, `bkuvg_115_anspruch`, `bkuvg_111_rang`, `bkuvg_112_wiederaufleben`
 
 namespace AustrianLawLean.BKUVG.Hinterbliebenenrente
 
@@ -76,19 +79,23 @@ def altersgrenze : Hinterbliebener → Nat
   | .witwe => 60
   | .witwer => 65
 
-/-- § 112 Abs 1: die Witwen(Witwer)rente in Cent je Monat: 20 v. H. der Bemessungsgrundlage `bgl`, abgerundet (Lesart). -/
+/-- § 112 Abs 1: die Witwen(Witwer)rente in Cent je Monat: 20 v. H. der Bemessungsgrundlage `bgl`, abgerundet (Lesart).
+    @key p112/abs1 -/
 def witwenrenteBasis (bgl : Nat) : Nat := bgl * 20 / 100
 
 /-- § 112 Abs 2: Ist die erhöhte Rente von 40 v. H. zu gewähren? `alter` ganze Lebensjahre, `mdeHaelfte` Erwerbsfähigkeit um mindestens die Hälfte verloren,
-    `laengerAlsDreiMonate` diese Minderung bestand länger als drei Monate (nur dann gilt die Erhöhung). -/
+    `laengerAlsDreiMonate` diese Minderung bestand länger als drei Monate (nur dann gilt die Erhöhung).
+    @key p112/abs2/satz2 -/
 def erhoeht (h : Hinterbliebener) (alter : Nat) (mdeHaelfte laengerAlsDreiMonate : Bool) : Bool :=
   decide (altersgrenze h ≤ alter) || (mdeHaelfte && laengerAlsDreiMonate)
 
-/-- § 112 Abs 1 und 2: die laufende Witwen(Witwer)rente in Cent je Monat: 20 v. H., bei erhöhter Rente 40 v. H. der Bemessungsgrundlage (abgerundet, Lesart). -/
+/-- § 112 Abs 1 und 2: die laufende Witwen(Witwer)rente in Cent je Monat: 20 v. H., bei erhöhter Rente 40 v. H. der Bemessungsgrundlage (abgerundet, Lesart).
+    @key p112/abs2/satz1 -/
 def witwenrente (bgl : Nat) (h : Hinterbliebener) (alter : Nat) (mdeHaelfte laengerAlsDreiMonate : Bool) : Nat :=
   if erhoeht h alter mdeHaelfte laengerAlsDreiMonate then bgl * 40 / 100 else witwenrenteBasis bgl
 
-/-- § 112 Abs 3: die Abfertigung bei Wiederverheiratung, das 35-fache der Rente nach Abs 1 (nicht der erhöhten Rente). -/
+/-- § 112 Abs 3: die Abfertigung bei Wiederverheiratung, das 35-fache der Rente nach Abs 1 (nicht der erhöhten Rente).
+    @key p112/abs3 -/
 def abfertigung (bgl : Nat) : Nat := 35 * witwenrenteBasis bgl
 
 /-- Befund (ausgewiesen: entfaltet die Definition): Die Witwen(Witwer)rente beträgt 20 oder 40 v. H. der Bemessungsgrundlage. -/
@@ -121,7 +128,8 @@ theorem abfertigung_35_fache (bgl : Nat) :
   unfold abfertigung witwenrenteBasis
   refine ⟨rfl, ?_, ?_⟩ <;> omega
 
-/-- § 112 Abs 5 (Lesart): frühester Zeitpunkt des Wiederauflebens: zweieinhalb Jahre (30 Monate) nach dem Erlöschen des Anspruchs (Klemmregel für den Monatsletzten). -/
+/-- § 112 Abs 5 (Lesart): frühester Zeitpunkt des Wiederauflebens: zweieinhalb Jahre (30 Monate) nach dem Erlöschen des Anspruchs (Klemmregel für den Monatsletzten).
+    @key p112/abs5 -/
 def wiederauflebenFruehestens (erloschen : Datum) : Datum := erloschen.plusMonate 30
 
 /-- Befund: Das Wiederaufleben liegt immer 30 Monate nach dem Erlöschen oder später (Lesart: Datum plus 30 Monate): Beispiel Erlöschen am 31. Oktober 2024: frühestens 30. April 2027; am 29. Februar 2024: 29. August 2026. -/
@@ -149,7 +157,8 @@ theorem wiederaufleben_nicht_frueher (erloschen aufloesung : Datum) :
     simp [Datum.le] at h' ⊢
     omega
 
-/-- § 115 Abs 2: die Waisenrente je Kind in Cent je Monat: 20 v. H. der Bemessungsgrundlage beim einfach verwaisten, 30 v. H. beim doppelt verwaisten Kind (abgerundet, Lesart). -/
+/-- § 115 Abs 2: die Waisenrente je Kind in Cent je Monat: 20 v. H. der Bemessungsgrundlage beim einfach verwaisten, 30 v. H. beim doppelt verwaisten Kind (abgerundet, Lesart).
+    @key p115/abs2 -/
 def waisenrente (bgl : Nat) (doppeltVerwaist : Bool) : Nat :=
   if doppeltVerwaist then bgl * 30 / 100 else bgl * 20 / 100
 
@@ -161,13 +170,15 @@ theorem waisenrente_einfach_doppelt (bgl : Nat) :
   simp
   omega
 
-/-- § 116: das Höchstausmaß in Cent: 80 v. H. der Bemessungsgrundlage `bgl`; bei Hinterbliebenen eines Versehrtenrentenbeziehers zusätzlich höchstens die Versehrtenrente samt Zusatzrente (`versehrtenrente`). -/
+/-- § 116: das Höchstausmaß in Cent: 80 v. H. der Bemessungsgrundlage `bgl`; bei Hinterbliebenen eines Versehrtenrentenbeziehers zusätzlich höchstens die Versehrtenrente samt Zusatzrente (`versehrtenrente`).
+    @key p116/t1/satz1 @key p116/t1/satz2 -/
 def hoechstausmass (bgl : Nat) (versehrtenrente : Option Nat) : Nat :=
   match versehrtenrente with
   | none => bgl * 80 / 100
   | some v => min (bgl * 80 / 100) v
 
-/-- § 116 Satz 3: die einzelne Rente nach verhältnismäßiger Kürzung: Übersteigt die Summe `summe` aller Hinterbliebenenrenten das Höchstausmaß `hoechst`, wird jede Rente im Verhältnis `hoechst : summe` gekürzt (abgerundet, Lesart); sonst bleibt sie. -/
+/-- § 116 Satz 3: die einzelne Rente nach verhältnismäßiger Kürzung: Übersteigt die Summe `summe` aller Hinterbliebenenrenten das Höchstausmaß `hoechst`, wird jede Rente im Verhältnis `hoechst : summe` gekürzt (abgerundet, Lesart); sonst bleibt sie.
+    @key p116/t1/satz3 -/
 def gekuerzt (hoechst summe rente : Nat) : Nat :=
   if summe ≤ hoechst then rente else rente * hoechst / summe
 
@@ -203,10 +214,12 @@ theorem kuerzung_innerhalb_hoechstausmass (hoechst a b : Nat) :
       omega
     exact Nat.le_of_mul_le_mul_left h3 hlt
 
-/-- § 111 Abs 2: der Teilersatz der Bestattungskosten in Cent: in der Höhe der Bemessungsgrundlage. -/
+/-- § 111 Abs 2: der Teilersatz der Bestattungskosten in Cent: in der Höhe der Bemessungsgrundlage.
+    @key p111/abs2 -/
 def teilersatzBestattung (bgl : Nat) : Nat := bgl
 
-/-- § 111 Abs 3: Aufteilung: Der Träger der Bestattungskosten erhält höchstens seine tatsächlichen Kosten `kosten`, ein Überschuss geht an die bezugsberechtigten Angehörigen (oder bleibt der Anstalt). -/
+/-- § 111 Abs 3: Aufteilung: Der Träger der Bestattungskosten erhält höchstens seine tatsächlichen Kosten `kosten`, ein Überschuss geht an die bezugsberechtigten Angehörigen (oder bleibt der Anstalt).
+    @key p111/abs3/satz1 -/
 def anTraegerDerKosten (bgl kosten : Nat) : Nat := min (teilersatzBestattung bgl) kosten
 
 /-- Der Überschuss nach Abs 3 Satz 2 und 3 in Cent. -/
@@ -242,5 +255,120 @@ theorem beispiel_bestattung :
     anTraegerDerKosten 300000 800000 = 300000 ∧ ueberschuss 300000 800000 = 0 ∧
     anTraegerDerKosten 300000 100000 = 100000 ∧ ueberschuss 300000 100000 = 200000 := by
   decide
+
+/-! ## Anspruch bei Tod (§§ 111 Abs 1, 115 Abs 1) -/
+
+/-- § 111 Abs 1: Teilersatz der Bestattungskosten, wenn der Tod durch einen Dienstunfall oder eine Berufskrankheit verursacht wurde (`some bgl` nach Abs 2); sonst `some 0`, `none` bei offenem Zusammenhang.
+    @key p111/abs1 -/
+def teilersatzBeiTod (todDurchVersicherungsfall : Grundlagen.Wertung.Wertung) (bgl : Nat) : Option Nat :=
+  match todDurchVersicherungsfall with
+  | .ja => some (teilersatzBestattung bgl)
+  | .nein => some 0
+  | .offen => none
+
+/-- § 115 Abs 1: Waisenrente für die Kinder des § 105 Abs 2 Z 1 bis 4 (ohne Enkel), unter 18; ab 18 nach § 105 Abs 3 auf Antrag.
+    @key p115/abs1 -/
+def waisenAnspruch (todDurchVersicherungsfall : Grundlagen.Wertung.Wertung) (art : Versehrtenrente.KindArt) (h : Versehrtenrente.Hausgemeinschaft)
+    (k : ASVG.Kindeseigenschaft.Kind) (antrag : Bool) (freiwilligendienst : Grundlagen.Wertung.Wertung) : Grundlagen.Wertung.Wertung :=
+  if art = .enkel || !Versehrtenrente.giltAlsKind art h then .nein
+  else Grundlagen.Wertung.Wertung.und todDurchVersicherungsfall (Versehrtenrente.kinderzuschussAlter k antrag freiwilligendienst)
+
+/-- Befund: Enkel bekommen keine Waisenrente, Stiefkinder nur bei Hausgemeinschaft, Kinder unter 18 ohne Antrag. -/
+theorem bkuvg_115_anspruch :
+    waisenAnspruch .ja .kindOderWahlkind ⟨false, false, false, false, false⟩ (ASVG.Kindeseigenschaft.ohneGrund 17) false .nein = .ja ∧
+    waisenAnspruch .ja .enkel ⟨true, false, false, true, true⟩ (ASVG.Kindeseigenschaft.ohneGrund 17) false .nein = .nein ∧
+    waisenAnspruch .ja .stiefkind ⟨false, false, false, false, false⟩ (ASVG.Kindeseigenschaft.ohneGrund 17) false .nein = .nein ∧
+    waisenAnspruch .ja .stiefkind ⟨true, false, false, false, false⟩ (ASVG.Kindeseigenschaft.ohneGrund 17) false .nein = .ja ∧
+    waisenAnspruch .nein .kindOderWahlkind ⟨false, false, false, false, false⟩ (ASVG.Kindeseigenschaft.ohneGrund 17) false .nein = .nein ∧
+    waisenAnspruch .offen .kindOderWahlkind ⟨false, false, false, false, false⟩ (ASVG.Kindeseigenschaft.ohneGrund 17) false .nein = .offen ∧
+    waisenAnspruch .ja .kindOderWahlkind ⟨false, false, false, false, false⟩ (ASVG.Kindeseigenschaft.lernend 20) false .nein = .nein ∧
+    waisenAnspruch .ja .kindOderWahlkind ⟨false, false, false, false, false⟩ (ASVG.Kindeseigenschaft.lernend 20) true .nein = .ja ∧
+    teilersatzBeiTod .ja 300000 = some 300000 ∧ teilersatzBeiTod .nein 300000 = some 0 ∧ teilersatzBeiTod .offen 300000 = none := by decide
+
+/-! ## Bestattung: Wer den Überschuss bekommt (§ 111 Abs 3 und 4) -/
+
+/-- Personen des § 111 Abs 4 in der angeführten Reihenfolge. -/
+inductive Angehoeriger where
+  | partner
+  | leiblichesKind
+  | wahlkind
+  | stiefkind
+  | vater
+  | mutter
+  | geschwister
+  deriving DecidableEq, Repr
+
+/-- § 111 Abs 3 Satz 2 und Abs 4: der erste der Reihenfolge, der mit der verstorbenen Person in häuslicher Gemeinschaft lebte (`haushalt`).
+    @key p111/abs3/satz2 -/
+def ersterImHaushalt (haushalt : List Angehoeriger) : Option Angehoeriger :=
+  [.partner, .leiblichesKind, .wahlkind, .stiefkind, .vater, .mutter, .geschwister].find? (fun a => a ∈ haushalt)
+
+/-- Wer den Teilersatz oder den Überschuss bekommt. -/
+inductive Empfaenger where
+  | zahler
+  | angehoeriger (a : Angehoeriger)
+  | anstalt
+  deriving DecidableEq, Repr
+
+/-- § 111 Abs 3: Empfänger des Überschusses: der erste Berechtigte in häuslicher Gemeinschaft, sonst die Anstalt.
+    @key p111/abs3/satz3 -/
+def empfaengerUeberschuss (haushalt : List Angehoeriger) : Empfaenger :=
+  match ersterImHaushalt haushalt with
+  | some a => .angehoeriger a
+  | none => .anstalt
+
+/-- § 111 Abs 4: Haben andere als die Angehörigen die Kosten auf Grund Gesetz, Satzung oder Vertrag getragen, gebührt der Teilersatz zur Gänze den Angehörigen in häuslicher Gemeinschaft, sonst an den Zahler (Abs 3 Satz 1).
+    @key p111/abs4 -/
+def empfaengerBeiFremderPflicht (zahlerAusPflicht : Bool) (haushalt : List Angehoeriger) : Empfaenger :=
+  if zahlerAusPflicht then (match ersterImHaushalt haushalt with | some a => .angehoeriger a | none => .zahler) else .zahler
+
+/-- Befund: Der Überschuss geht in der Reihenfolge des Abs 4 an den Haushalt, sonst an die Anstalt; Vater vor Mutter. -/
+theorem bkuvg_111_rang :
+    empfaengerUeberschuss [.mutter, .vater] = .angehoeriger .vater ∧ empfaengerUeberschuss [.geschwister, .stiefkind] = .angehoeriger .stiefkind ∧
+    empfaengerUeberschuss [.geschwister, .mutter] = .angehoeriger .mutter ∧ empfaengerUeberschuss [.stiefkind, .wahlkind] = .angehoeriger .wahlkind ∧
+    empfaengerUeberschuss [.wahlkind, .leiblichesKind] = .angehoeriger .leiblichesKind ∧ empfaengerUeberschuss [.leiblichesKind, .partner] = .angehoeriger .partner ∧
+    empfaengerUeberschuss [] = .anstalt ∧ empfaengerUeberschuss [.geschwister] = .angehoeriger .geschwister ∧ empfaengerBeiFremderPflicht true [.mutter] = .angehoeriger .mutter ∧
+    empfaengerBeiFremderPflicht true [] = .zahler ∧ empfaengerBeiFremderPflicht false [.mutter] = .zahler := by decide
+
+/-! ## Wiederaufleben und Anrechnung (§ 112 Abs 4, 6 und 7) -/
+
+/-- Wie die neue Ehe endete. -/
+inductive Aufloesung where
+  | tod
+  /-- Scheidung oder Aufhebung; `verschuldet`: allein oder überwiegend verschuldet. -/
+  | scheidung (verschuldet : Grundlagen.Wertung.Wertung)
+  /-- Nichtigerklärung; `schuldlos`: die Person ist als schuldlos anzusehen. -/
+  | nichtig (schuldlos : Grundlagen.Wertung.Wertung)
+  deriving DecidableEq, Repr
+
+/-- § 112 Abs 4: Lebt die Rente wieder auf? Bei Nichtigerklärung ohne Schuldlosigkeit ist der Wortlaut mehrdeutig (Z 1 ‚nicht … geschieden oder aufgehoben‘ träfe zu, Z 2 nicht): `offen`.
+    @key p112/abs4/satz1 @key p112/abs4/z1 @key p112/abs4/z2 -/
+def lebtWiederAuf : Aufloesung → Grundlagen.Wertung.Wertung
+  | .tod => .ja
+  | .scheidung s => Grundlagen.Wertung.Wertung.nicht s
+  | .nichtig s => if s = .ja then .ja else .offen
+
+/-- § 112 Abs 6 Satz 1 und 2: Anzurechnender Betrag je Monat (Cent): ein Vierzehntel der jährlichen Unterhaltsleistungen samt den Einkünften, soweit sie den wiederaufgelebten Versorgungsbezug übersteigen (abgerundet).
+    @key p112/abs6/satz1 @key p112/abs6/satz2 -/
+def anrechnung (unterhaltJahr einkuenfteMonat versorgungsbezug : Nat) : Nat :=
+  ASVG.HinterbliebeneUnfall214.anrechnung unterhaltJahr einkuenfteMonat versorgungsbezug
+
+/-- § 112 Abs 6 Satz 4 und 5: Bei Kapitalabfindung ein Vierzehntel des Jahresertrags von 4 vH; ist das Kapital ohne vorsätzliches Verschulden untergegangen, entfällt die Anrechnung.
+    @key p112/abs6/satz4 @key p112/abs6/satz5 -/
+def anrechnungKapital (kapital : Nat) (ohneVorsatzUntergegangen : Bool) : Nat :=
+  ASVG.HinterbliebeneUnfall214.anrechnungKapital kapital ohneVorsatzUntergegangen
+
+/-- § 112 Abs 7: Ab wann wird angerechnet? Schon beim Wiederaufleben bezogen: ab dann; sonst ab dem folgenden Monatsbeginn.
+    @key p112/abs7 -/
+def anrechnungAb (aufleben grundEintritt : Datum) (bezogenBeiAufleben : Bool) : Datum :=
+  ASVG.HinterbliebeneUnfall214.anrechnungAb aufleben grundEintritt bezogenBeiAufleben
+
+/-- Befund: Die Rente lebt nach Tod oder schuldloser Auflösung auf; Unterhalt und Einkünfte über dem Versorgungsbezug werden angerechnet. -/
+theorem bkuvg_112_wiederaufleben :
+    lebtWiederAuf .tod = .ja ∧ lebtWiederAuf (.scheidung .nein) = .ja ∧ lebtWiederAuf (.scheidung .ja) = .nein ∧
+    lebtWiederAuf (.scheidung .offen) = .offen ∧ lebtWiederAuf (.nichtig .ja) = .ja ∧ lebtWiederAuf (.nichtig .nein) = .offen ∧
+    anrechnung 1680000 0 50000 = 70000 ∧ anrechnung 1680000 10000 200000 = 0 ∧ anrechnungKapital 35000000 false = 100000 ∧
+    anrechnungKapital 35000000 true = 0 ∧ anrechnungAb ⟨2027, 3, 5⟩ ⟨2027, 5, 10⟩ false = ⟨2027, 6, 1⟩ ∧
+    anrechnungAb ⟨2027, 3, 5⟩ ⟨2027, 5, 10⟩ true = ⟨2027, 3, 5⟩ := by decide
 
 end AustrianLawLean.BKUVG.Hinterbliebenenrente
