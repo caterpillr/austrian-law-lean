@@ -125,7 +125,7 @@ example : entziehung ⟨true, false, .nein, false, .nein⟩ = .muss := antrag_ge
 
 /-- § 33 Abs 6 Satz 1 bis 3: Ist eine Räumungsfrist von `monate` Monaten zulässig? `dienstlich`: dienstliche Interessen erfordern die
     Verkürzung, `glaubhaft`: der Lehrer macht glaubhaft, keine andere Wohnmöglichkeit erhalten zu haben. Drei Monate sind immer zulässig;
-    darunter (bis ein Monat) nur bei `dienstlich`, darüber (bis zwölf) nur bei `glaubhaft`.
+    darunter (bis ein Monat) nur bei `dienstlich`, darüber (bis zwölf) nur bei `glaubhaft`; dreizehn bis fünfzehn sind `offen`.
     @key 20000562/p33@LTI40054394/abs6 -/
 def raeumungsfristZulaessig (monate : Nat) (dienstlich glaubhaft : Wertung) : Wertung :=
   if monate == 3 then .ja
@@ -134,7 +134,7 @@ def raeumungsfristZulaessig (monate : Nat) (dienstlich glaubhaft : Wertung) : We
   else if monate < 3 then dienstlich
   else glaubhaft
 
-/-- Ausgewiesen: Ein Monat nur dienstlich, ein Jahr nur glaubhaft, dreizehn Monate und null Monate nie. -/
+/-- Ausgewiesen: Ein Monat nur dienstlich, ein Jahr nur glaubhaft, dreizehn Monate offen, sechzehn Monate und null Monate nie. -/
 example : raeumungsfristZulaessig 1 .ja .nein = .ja ∧ raeumungsfristZulaessig 2 .nein .ja = .nein ∧ raeumungsfristZulaessig 12 .nein .ja = .ja ∧
     raeumungsfristZulaessig 13 .ja .ja = .offen ∧ raeumungsfristZulaessig 16 .ja .ja = .nein ∧ raeumungsfristZulaessig 0 .ja .ja = .nein := by decide
 
