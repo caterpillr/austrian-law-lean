@@ -129,7 +129,8 @@ inductive Treugeber where
   | zuUebermitteln
   /-- Satz 3: Treugeber müssen nicht gemeldet werden. -/
   | nichtNoetig
-  /-- Vor der Inbetriebnahme angelegt: Satz 1 ordnet keine Übermittlung der Namen an. -/
+  /-- Vor der Inbetriebnahme angelegt: Satz 1 ordnet keine Übermittlung der Namen an. Eine Pflicht nach § 2 Abs 1 Z 3 KontRegG
+      ist damit nicht verneint. -/
   | nichtAngeordnet
   /-- Am Tag der Inbetriebnahme angelegt: ‚nach Inbetriebnahme‘ lässt den Tag selbst offen. -/
   | offen
@@ -138,7 +139,7 @@ inductive Treugeber where
 /-- § 3 Abs 6 Z 1: Inbetriebnahme des Kontenregisters.
 
     @nicht-modelliert 20009517/p2/abs1/satz1: wer Teilnehmer ist
-    @nicht-modelliert 20009517/p2/abs1/satz2: Namhaftmachung eines Dienstleisters, ohne Termin
+    @nicht-modelliert 20009517/p2/abs1/satz2: Namhaftmachung eines Dienstleisters: eine Pflicht ohne Termin und ohne im Text genannte Folge, hier nicht gerechnet
     @nicht-modelliert 20009517/p3/abs3/satz2: Anzahl der Altanderkonten bis 31. 1. 2017, vergangen
     @nicht-modelliert 20009517/p3/abs6/satz1: Einleitungssatz
     @nicht-modelliert 20009517/p3/abs6/z1: Inbetriebnahme, nur als Datum in `inbetriebnahme` verwendet

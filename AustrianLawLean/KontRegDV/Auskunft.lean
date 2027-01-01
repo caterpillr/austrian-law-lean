@@ -26,8 +26,9 @@ deshalb nicht; `information` liefert nur vor der Verordnung (27. 4. 2016) `offen
 ## Befunde
 
 * **Befund:** Die Abfrage der eigenen Daten nach § 4 Abs 2 steht nur dem Teilnehmer an FinanzOnline im Sinn des § 2 Abs 1 FonV 2006 zu
-  und findet ausschließlich in FinanzOnline statt. Wer nicht teilnimmt, hat diese Abfrage nicht (`eigeneAbfrage` gibt `nein`); ob ein
-  anderer Weg nach dem KontRegG besteht, sagt die Verordnung nicht.
+  und findet ausschließlich in FinanzOnline statt. Wer nicht teilnimmt, hat diese Abfrage nicht (`eigeneAbfrage` gibt `nein`); das
+  `nein` meint nur diese Abfrage. Das Recht auf Auskunft haben nach § 4 Abs 4 KontRegG alle betroffenen Personen und
+  Unternehmer; dort ist FinanzOnline nur ein möglicher Weg.
 
 ## Rechtsprechung
 
@@ -58,7 +59,7 @@ inductive Abfrager where
   | parteienvertreter
   /-- Anderer Teilnehmer an FinanzOnline. -/
   | andererTeilnehmer
-  /-- Nimmt nicht an FinanzOnline teil. -/
+  /-- Nimmt nicht an FinanzOnline teil. Das Auskunftsrecht nach § 4 Abs 4 KontRegG bleibt davon unberührt. -/
   | keinTeilnehmer
   deriving DecidableEq, Repr
 
