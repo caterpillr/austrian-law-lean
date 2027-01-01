@@ -13,3 +13,7 @@ Nicht geändert: `tools/stellen.py` liest aus der Fassungszeile nur Bundesdokume
 zugeordnete Stellen in 99 Gruppen älterer Landesmodule dazu. Diese Lücken sind ein eigenes Paket; erst danach wird die Erkennung erweitert.
 
 Geprüft: beide Testdateien, `tools/stellen.py` (0 Fehler, 192 Warnungen wie vorher), `verify/zitate_gate.py` ohne Befund.
+
+## Gate
+
+Volles Gate am 1. Jänner 2027 auf `6592879ae` (gemeinsam mit BDG Paket 5 (§§ 136 bis 200l), BDG Paket 6 (§§ 201 bis 231c)): alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
