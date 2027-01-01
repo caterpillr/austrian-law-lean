@@ -1,0 +1,2 @@
+## Haus und Wohnung
+| An einem Aufzug oder einer anderen Hebeanlage in Salzburg, die unter das Hebeanlagengesetz fällt, ist ein Unfall oder außergewöhnlicher Vorfall passiert. | Behörde und Inspektionsstelle | Pflicht: unverzüglich. | Betreiberin oder Betreiber | [§ 8 Abs 1 Salzburger Hebeanlagengesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40018219/LSB40018219.html) · [Modell](AustrianLawLean/SalzburgHebeanlagen/Hebeanlagen.lean) |
