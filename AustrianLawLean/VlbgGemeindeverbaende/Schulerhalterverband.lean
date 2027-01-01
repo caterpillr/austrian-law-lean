@@ -1,5 +1,6 @@
 import AustrianLawLean.VlbgGemeindeverbaende.Beschluesse
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Schulerhalterverband Hauptschule Sulz-Röthis: Kostenschlüssel, Organe, Vergabe (Verordnung 20000780)
@@ -7,7 +8,7 @@ import AustrianLawLean.Grundlagen.Datum
 Gesetzesnummer `20000780` (Vorarlberg, „Verordnung der Landesregierung über die Bildung des Gemeindeverbandes
 ‚Schulerhalterverband Hauptschule Sulz-Röthis‘“). Die Verordnung bildet den Verband aus Sulz und Röthis.
 Quelle: RIS, Gesamtfassung (Abruf 1. Jänner 2027, Geltung 2. Jänner 2027), Dokumentnummern: `LVB40010175` (§ 2),
-`LVB40010176` (§ 4), `LVB40010178` (§ 9), `LVB40010184` (§ 3), `LVB40010185` (§ 6, seit 2002-01-01), `LVB40010186` (§ 7, seit 2002-01-01),
+`LVB40010176` (§ 4), `LVB40010178` (§ 9), `LVB40010181` (§ 12), `LVB40010182` (§ 13), `LVB40010184` (§ 3), `LVB40010185` (§ 6, seit 2002-01-01), `LVB40010186` (§ 7, seit 2002-01-01),
 `LVB40010187` (§ 8, seit 2002-01-01). § 2 stammt in dieser Fassung von 1983.
 
 Wörtlich (Auszüge):
@@ -42,57 +43,79 @@ Nicht abgefragt für die einzelnen Bestimmungen. Die Suche nach dem Titel der Ve
 Keine belegte Spannung.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* § 2 Abs 1 und Abs 2 (`investitionsGrundlage`): Für Investitionen nach dem 1. Jänner 1980 nennen beide Absätze einen Schlüssel. Abs 1 kennt keine zeitliche Grenze, Abs 2 nennt die Zeit ausdrücklich. Das Modell gibt dort `offen`.
-* § 6 Abs 5 und § 7 Abs 7 („einfache Stimmenmehrheit“): ob Stimmenthaltungen zählen, sagt der Text nicht. Das Modell vergleicht beide Lesarten und gibt `none`, wenn sie auseinandergehen.
-* Vergabegrenzen 725 Euro und 14.530 Euro: § 7 Abs 2 („zwischen“) und § 8 Abs 3 („bis zu“) treffen bei 725 Euro zusammen (`offen`). Bei 14.530 Euro ist „zwischen“ die einzige Vorschrift (Lesart: einschließlich); der Ausschuss (§ 6 Abs 6 lit e, „übersteigt“) beginnt erst darüber.
+* § 2 Abs 1 und Abs 2 (`investitionsGrundlage`): Für Investitionen nach dem 1. Jänner 1980 nennt Abs 2 den Einwohnerschlüssel; Abs 1
+  erfasst nur, was nicht durch den Beitrag nach Abs 2 gedeckt ist. Das Modell folgt Abs 2. Ob auch der Kapitaldienst für eine solche
+  Investition nach Einwohnern geteilt wird, sagt der Text nicht (`offen`), denn Abs 2 nennt nur Investitionen.
+* § 6 Abs 5 und § 7 Abs 7 („einfache Stimmenmehrheit“): ob Stimmenthaltungen zählen, sagt der Text nicht. Das Modell vergleicht beide
+  Lesarten und gibt `none`, wenn sie auseinandergehen.
+* 725 Euro: § 8 Abs 3 lit e („bis zu“) nennt den Obmann, § 7 Abs 2 lit e („zwischen“) den Vorstand. Das Modell gibt den Obmann, weil der
+  Vorstand nur zuständig ist, soweit eine Aufgabe nicht ausdrücklich einem anderen Organ vorbehalten ist (Lesart).
+* § 9 Abs 1 nennt auch die Gemeindevertretung von Viktorsberg, obwohl Viktorsberg dem Verband nicht angehört; das Modell folgt dem Text.
 
 ## Befunde
 
-* **Der Verwaltungsausschuss hat eine absolute Mehrheit bei Sulz (`sulzAbsolutMehrheit`):** Sulz stellt fünf von neun Mitgliedern. Sind alle neun anwesend und stimmen die fünf Sulzer Mitglieder gleich, entscheidet Sulz allein, gleich wie Röthis stimmt.
-* **Vergabe über 725 Euro und 14.530 Euro (`vergabeZustaendigkeit`):** Bis 724,99 Euro entscheidet der Obmann, über 725 Euro und unter 14.530 Euro der Vorstand, über 14.530 Euro der Verwaltungsausschuss bei Planung, Erweiterung, Einrichtung und Erhaltung der Schule, sonst der Vorstand als Auffang (§ 7 Abs 2 Eingang). Bei 725 Euro ist es `offen`.
-* **Amounts since 2002 (`vergabeZustaendigkeit`):** Die Eurobeträge stehen seit 2002-01-01 im Text (RIS-Geltung der §§ 6 bis 8). Für davor gibt die Funktion `nichtGeregelt`.
+* **Sulz stellt fünf der neun Mitglieder des Verwaltungsausschusses (`sulzAbsolutMehrheit`, `vlbgSulzEntscheidetAllein`):** Sind alle
+  neun anwesend und stimmen die fünf aus Sulz zu und die vier aus Röthis dagegen, ist der Beschluss gefasst.
+* **Vergaben (`vergabeZustaendigkeit`):** Bis einschließlich 725 Euro der Obmann, darüber bis einschließlich 14.530 Euro der Vorstand,
+  darüber der Verwaltungsausschuss bei Planung, Erweiterung, Einrichtung und Erhaltung der Schule, sonst der Vorstand. In dringenden
+  Fällen darf das nachgeordnete Organ handeln (`darfVergeben`).
 
 ## Annahmen
 
 * Der Aufteilungsschlüssel in § 2 Abs 1 steht im RIS-Text als Tabelle, in der die Werte hinter „Gemeinde Sulz“ stehen. Das Modell liest Sulz 53,24 v.H. und Röthis 46,76 v.H.; der Text ist an dieser Stelle verzerrt, die Reihenfolge ist die des Satzes.
-* Beträge in Cent (72 500 Cent für 725 Euro, 1 453 000 Cent für 14.530 Euro), ganzzahlig.
-* Einladungsfristen in Tagen: zwei Wochen sind 14 Tage, acht Tage sind 8.
+* Beträge in Cent (72 500 Cent für 725 Euro, 1 453 000 Cent für 14.530 Euro), ganzzahlig. Betriebs- und Investitionsaufwand sind der
+  durch eigene Einnahmen nicht gedeckte Teil; die Einwohnerzahlen sind der Durchschnitt nach § 2 Abs 2 (Eingabe).
+* Einladungsfristen in Tagen: zwei Wochen sind 14 Tage, acht Tage sind 8. Verschiebungen wegen eines Wochenendes rechnet das Modell nicht.
 * Die Verhältnisanteile (§ 2 Abs 2, § 3, § 4 Abs 2) gehen nur auf, wenn sie ohne Rest sind. Das Gesetz nennt keine Rundung.
 
 ## Geltungsbeginn
 
-Die Beträge der §§ 6 bis 8 in Euro gelten seit 2002-01-01 (Fassung LGBl. Nr. 60/2001 im RIS). Der Kostenschlüssel (§ 2) und die Organe (§ 5) stammen aus 1983, § 2 Abs 2 gilt für Investitionen nach dem 1. Jänner 1980.
+§§ 6 bis 8 stehen im RIS in der Fassung LGBl. Nr. 60/2001 seit 2002-01-01 (Beträge in Euro); eine frühere Fassung führt das RIS nicht,
+`vergabeZustaendigkeit` gibt davor `nichtModelliert`. Die übrigen Bestimmungen stehen seit 1983-07-22 unverändert. § 2 Abs 2 gilt für
+Investitionen nach dem 1. Jänner 1980.
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20000780/p1: Name und Sitz des Verbandes; Bezeichnung, kein Rechenwert.
-* @nicht-modelliert 20000780/p2/abs3: Unentgeltliche Grundüberlassung und Wasseranschlussgebühr der Gemeinde Sulz; Leistung ohne Betrag im Modell.
-* @nicht-modelliert 20000780/p4/abs1: Verwaltungsaufwand nach dem Maßstab des § 3 (Schülerzahl); derselbe Baustein `betriebsbeitrag` wird nicht gesondert auf den Verwaltungsaufwand angewendet.
-* @nicht-modelliert 20000780/p5: Liste der Organe, ohne Rechnung.
-* @nicht-modelliert 20000780/p6/abs2-4: Bestellung, Ersatzmitglieder, Einberufung; die Einladungsfrist von zwei Wochen ist als `einladungFrist` in `Beschluesse` modelliert, die Verlangensregel (drei Mitglieder, vier Wochen) nicht.
-* @nicht-modelliert 20000780/p6/abs3: Nicht verbandsangehörige Sprengelgemeinden mit beratender Stimme; eine Entscheidung des Ausschusses, keine Rechnung.
-* @nicht-modelliert 20000780/p7/abs1: Wahl des Vorstands, zwei Wahlgänge und Losentscheid; Verfahren, kein Rechenwert außer dem Los.
-* @nicht-modelliert 20000780/p7/abs3: Fristen für Voranschlag (15. Oktober) und Rechnungsabschluss (31. März, 15. Mai); Fristen stehen im Fristenbestand, hier nicht gerechnet.
-* @nicht-modelliert 20000780/p8/abs2-5: Stimmrecht des Obmannes und Dringlichkeitsrecht; Verfahrensregeln.
-* @nicht-modelliert 20000780/p9/abs1: Rechnungsprüfer aus den Gemeindevertretungen von Sulz, Röthis und Viktorsberg; der Text nennt Viktorsberg, das nicht verbandsangehörig ist. Dazu eine offene Frage im PR.
-* @nicht-modelliert 20000780/p10: Kanzlei- und Sitzungsräume; keine Rechnung.
-* @nicht-modelliert 20000780/p11: Sachverständige; Verfahren.
-* @nicht-modelliert 20000780/p12: Urkunden mit Unterschrift des Obmannes und eines weiteren Mitglieds; Form, keine Rechnung.
-* @nicht-modelliert 20000780/p7/abs4: Dringlichkeitsrecht des Vorstandes und Mitteilung an den Ausschuss; Verfahren, keine Rechnung.
-* @nicht-modelliert 20000780/p7/abs5: Mitteilung der Dringlichkeitsverfügungen; Verfahren.
-* @nicht-modelliert 20000780/p7/abs6: Einberufung des Vorstandes binnen zwei Wochen und Einladung mit acht Tagen Frist (`einladungFrist` im Baustein Beschluesse); die Rechtsfolge einer verspäteten Einladung ist nicht geregelt und nicht gerechnet.
-* @nicht-modelliert 20000780/p7/abs2/litc: Personal des Gemeindeverbandes; Zuständigkeit ohne Rechnung.
-* @nicht-modelliert 20000780/p7/abs2/litd: Überwachung der Schulerhaltung; Aufgabe ohne Rechnung.
-* @nicht-modelliert 20000780/p7/abs2/litf: Vorbereitung einer Schulerweiterung; Aufgabe ohne Rechnung.
-* @nicht-modelliert 20000780/p7/abs2/litg: Benützung der Schulräume für schulfremde Zwecke; Aufgabe ohne Rechnung.
-* @nicht-modelliert 20000780/p8/abs1: Wahl des Obmannes für die Funktionsperiode; Verfahren.
-* @nicht-modelliert 20000780/p9/abs2: Prüfung der Gebarung und schriftlicher Bericht; Verfahren, keine Rechnung.
-* @nicht-modelliert 20000780/p13: Vermögensaufteilung bei Auflösung nach dem Kostenschlüssel von § 2; Verweis, keine Rechnung.
+* @nicht-modelliert 20000780/p1: Bildung, Name und Sitz des Verbandes; keine Rechnung.
+* @nicht-modelliert 20000780/p2/abs3: Grund und Wasseranschlussgebühr trägt Sulz; Leistung ohne Betrag.
+* @nicht-modelliert 20000780/p5: Aufzählung der Organe.
+* @nicht-modelliert 20000780/p6/abs2: Bestellung der Mitglieder und Ersatzmitglieder auf die Funktionsperiode.
+* @nicht-modelliert 20000780/p6/abs3: Beratende Mitglieder aus Sprengelgemeinden nach Beschluss des Ausschusses.
+* @nicht-modelliert 20000780/p6/abs6/lita: Wahlen, Voranschlag, Rechnungsabschluss; Zuständigkeit ohne Rechnung.
+* @nicht-modelliert 20000780/p6/abs6/litb: Wahlen, Voranschlag, Rechnungsabschluss; Zuständigkeit ohne Rechnung.
+* @nicht-modelliert 20000780/p6/abs6/litc: Wahlen, Voranschlag, Rechnungsabschluss; Zuständigkeit ohne Rechnung.
+* @nicht-modelliert 20000780/p6/abs6/litd: Wahlen, Voranschlag, Rechnungsabschluss; Zuständigkeit ohne Rechnung.
+* @nicht-modelliert 20000780/p6/abs6/litf: Grundstücke, Darlehen, Entschädigungen, Geschäftsordnung; Zuständigkeit ohne Rechnung.
+* @nicht-modelliert 20000780/p6/abs6/litg: Grundstücke, Darlehen, Entschädigungen, Geschäftsordnung; Zuständigkeit ohne Rechnung.
+* @nicht-modelliert 20000780/p6/abs6/lith: Grundstücke, Darlehen, Entschädigungen, Geschäftsordnung; Zuständigkeit ohne Rechnung.
+* @nicht-modelliert 20000780/p6/abs6/liti: Grundstücke, Darlehen, Entschädigungen, Geschäftsordnung; Zuständigkeit ohne Rechnung.
+* @nicht-modelliert 20000780/p7/abs1: Zusammensetzung und Wahl des Vorstandes, zweiter Wahlgang und Los; Wahlverfahren.
+* @nicht-modelliert 20000780/p7/abs2/lita: Aufgaben ohne Betrag.
+* @nicht-modelliert 20000780/p7/abs2/litb: Aufgaben ohne Betrag.
+* @nicht-modelliert 20000780/p7/abs2/litc: Aufgaben ohne Betrag.
+* @nicht-modelliert 20000780/p7/abs2/litd: Aufgaben ohne Betrag.
+* @nicht-modelliert 20000780/p7/abs2/litf: Aufgaben ohne Betrag.
+* @nicht-modelliert 20000780/p7/abs2/litg: Aufgaben ohne Betrag.
+* @nicht-modelliert 20000780/p7/abs3: Vorlagefristen für Voranschlag (15. Oktober, 15. November) und Rechnungsabschluss (31. März, 15. Mai)
+  und zwei Wochen für Einwendungen; Verfahren innerhalb des Verbandes, hier nicht gerechnet.
+* @nicht-modelliert 20000780/p7/abs5: Form und Mitteilung der Dringlichkeitsverfügungen des Vorstandes.
+* @nicht-modelliert 20000780/p8/abs1: Wahl des Obmannes.
+* @nicht-modelliert 20000780/p8/abs2: Kein Stimmrecht des Obmannes, der nicht Mitglied des Ausschusses ist.
+* @nicht-modelliert 20000780/p8/abs3/lita: Aufgaben des Obmannes ohne Betrag.
+* @nicht-modelliert 20000780/p8/abs3/litb: Aufgaben des Obmannes ohne Betrag.
+* @nicht-modelliert 20000780/p8/abs3/litc: Aufgaben des Obmannes ohne Betrag.
+* @nicht-modelliert 20000780/p8/abs3/litd: Aufgaben des Obmannes ohne Betrag.
+* @nicht-modelliert 20000780/p8/abs3/litf: Aufgaben des Obmannes ohne Betrag.
+* @nicht-modelliert 20000780/p8/abs3/litg: Aufgaben des Obmannes ohne Betrag.
+* @nicht-modelliert 20000780/p8/abs5: Form und Mitteilung der Dringlichkeitsverfügungen des Obmannes.
+* @nicht-modelliert 20000780/p9/abs2: Jährliche Prüfung und Bericht; Verfahren.
+* @nicht-modelliert 20000780/p10: Räume stellt Sulz; Verwaltungsjahr gleich dem Rechnungsjahr.
+* @nicht-modelliert 20000780/p11: Beiziehung von Sachverständigen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3, 4, 6, 7, 8 Schulerhalterverband Sulz-Röthis (Kostenschlüssel, Ausschuss, Vergabe) | `sulzAbsolutMehrheit`, `vergabeZustaendigkeit`
+-- Modultabelle: §§ 2, 3, 4, 6, 7, 8, 9, 12, 13 Schulerhalterverband Sulz-Röthis (Kosten, Ausschuss, Vergabe, Urkunden) | `investitionsBeitrag`, `vergabeZustaendigkeit`, `vlbgSulzEntscheidetAllein`
 
 set_option autoImplicit false
 
@@ -100,124 +123,239 @@ namespace AustrianLawLean.VlbgGemeindeverbaende.Schulerhalterverband
 
 open AustrianLawLean.VlbgGemeindeverbaende.Beschluesse
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- Anteil Sulz am Investitionsaufwand (§ 2 Abs 1), in Hundertstel Prozent: 53,24 v.H. ergibt 5324. -/
-def anteilSulz : Nat := 5324
+/-- Die zwei Gemeinden des Verbandes (§ 1 Abs 1). -/
+inductive SvGemeinde where
+  | sulz
+  | roethis
+  deriving DecidableEq, Repr
 
-/-- Anteil Röthis am Investitionsaufwand (§ 2 Abs 1), in Hundertstel Prozent: 46,76 v.H. ergibt 4676.
+/-- Aufteilungsschlüssel (§ 2 Abs 1) in Hundertstel Prozent: 53,24 v.H. Sulz, 46,76 v.H. Röthis.
     @key 20000780/p2/abs1 -/
-def anteilRoethis : Nat := 4676
+def schluesselAnteil : SvGemeinde → Nat
+  | .sulz => 5324
+  | .roethis => 4676
 
-/-- Welche Grundlage gilt für einen Investitionsaufwand (§ 2 Abs 1 und Abs 2): vor dem 1. Jänner 1980 der Aufteilungsschlüssel;
-    danach nennt Abs 2 die speziellere Regel (Einwohner); Abs 1 bleibt für frühere Investitionen. Das ist eine Lesart. -/
+/-- Aufwand nach § 2: eine Investition oder Kapitaldienst für eine Investition, je mit dem Tag der Investition. -/
+inductive Aufwandsart where
+  | investition (getaetigt : Datum)
+  | kapitaldienst (investiert : Datum)
+  deriving Repr
+
+/-- Welcher Maßstab gilt. -/
 inductive Investitionsgrundlage where
   | schluessel
   | einwohner
   | offen
   deriving DecidableEq, Repr
 
-/-- Grundlage eines Investitionsaufwandes. Eingabe: ob die Investition nach dem 1. Jänner 1980 getätigt wurde.
+/-- § 2: Investitionen „nach dem 1. Jänner 1980“ gehen nach Einwohnern (Abs 2), frühere nach dem Schlüssel (Abs 1); der 1. Jänner 1980
+    selbst ist nicht „nach“ diesem Tag. Kapitaldienst für eine spätere Investition ist `offen` (Abs 2 nennt ihn nicht).
     @key 20000780/p2/abs2 -/
-def investitionsGrundlage (nachDem1Jaenner1980 : Bool) : Investitionsgrundlage :=
-  if nachDem1Jaenner1980 then .einwohner else .schluessel
+def investitionsGrundlage : Aufwandsart → Investitionsgrundlage
+  | .investition t => if Datum.lt ⟨1980, 1, 1⟩ t then .einwohner else .schluessel
+  | .kapitaldienst t => if Datum.lt ⟨1980, 1, 1⟩ t then .offen else .schluessel
 
-/-- Anteil einer Gemeinde am Betriebsaufwand (§ 3): Betriebsaufwand mal Schülerzahl der Gemeinde, geteilt durch die
-    Gesamtzahl der Schüler (Kopfquote mal Schüler). Eingabe: Stand am 1. Februar. Ohne Rest, sonst `none`.
-    @key 20000780/p3/t1 -/
+/-- Beitrag einer Gemeinde zum ungedeckten Aufwand in Cent (§ 2 Abs 1 und 2). `einwohner` sind die Einwohner mit österreichischer
+    Staatsbürgerschaft (Durchschnitt). `none`, wenn der Maßstab offen ist oder die Teilung nicht in ganzen Cent aufgeht.
+    @key 20000780/p2/abs1
+    @key 20000780/p2/abs2 -/
+def investitionsBeitrag (art : Aufwandsart) (aufwandCent : Nat) (einwohner : SvGemeinde → Nat) (g : SvGemeinde) : Option Nat :=
+  match investitionsGrundlage art with
+  | .schluessel => verhaeltnisAnteil aufwandCent (schluesselAnteil g) 10000
+  | .einwohner => verhaeltnisAnteil aufwandCent (einwohner g) (einwohner .sulz + einwohner .roethis)
+  | .offen => none
+
+/-- Anteil einer Gemeinde am Betriebsaufwand (§ 3): Aufwand durch die Gesamtzahl der Schüler aus den Verbandsgemeinden, mal Zahl der
+    Schüler der Gemeinde (Stand am 1. Februar). Ebenso beim Verwaltungsaufwand und beim Bauschbetrag („gilt sinngemäß“, § 4).
+    @key 20000780/p3
+    @key 20000780/p4/abs1 -/
 def betriebsbeitrag (aufwandCent schuelerGesamt schuelerGemeinde : Nat) : Option Nat :=
   verhaeltnisAnteil aufwandCent schuelerGemeinde schuelerGesamt
 
-/-- Bauschbetrag der Geschäftsstelle in Cent (§ 4 Abs 2): 3 v.H. des Betriebsaufwandes der Schule. Ohne Rest, sonst `none`.
+/-- Bauschbetrag für die Geschäftsstelle (§ 4 Abs 2): 3 v.H. des Betriebsaufwandes der Schule; `none`, wenn das keine ganzen Cent sind.
     @key 20000780/p4/abs2 -/
 def bauschbetrag (betriebsaufwandCent : Nat) : Option Nat :=
-  if (betriebsaufwandCent * 3) % 100 = 0 then some (betriebsaufwandCent * 3 / 100) else none
+  verhaeltnisAnteil betriebsaufwandCent 3 100
 
-/-- Sitze des Verwaltungsausschusses (§ 6 Abs 1): Sulz 5, Röthis 4; zusammen 9. -/
-def sitzeSulz : Nat := 5
-def sitzeRoethis : Nat := 4
+/-- Was die Gemeinde, deren Gemeindeamt Geschäftsstelle ist, vom Aufwand der Geschäftsstelle allein trägt: den durch den Bauschbetrag
+    nicht gedeckten Teil (§ 4 Abs 2 Satz 1). Deckt der Bauschbetrag alles, ist es null.
+    @key 20000780/p4/abs2/satz1 -/
+def geschaeftsstelleAllein (geschaeftsstelleCent betriebsaufwandCent : Nat) : Option Nat :=
+  (bauschbetrag betriebsaufwandCent).map (geschaeftsstelleCent - ·)
+
+/-- Sitze im Verwaltungsausschuss (§ 6 Abs 1).
+    @key 20000780/p6/abs1 -/
+def sitze : SvGemeinde → Nat
+  | .sulz => 5
+  | .roethis => 4
+
+/-- Mitglieder des Verwaltungsausschusses. -/
 def ausschussGroesse : Nat := 9
 
-/-- Sulz hat mehr als die Hälfte der Sitze des Verwaltungsausschusses: fünf von neun.
-    @key 20000780/p6/abs1
-    Sind alle Mitglieder anwesend und stimmen die Sulzer Mitglieder gleich, entscheidet Sulz allein nach der einfachen
-    Mehrheit der anwesenden Mitglieder (Befund, nicht als Rechtsfolge geprüft). -/
-def sulzAbsolutMehrheit : Bool := decide (ausschussGroesse < 2 * sitzeSulz)
+/-- Sulz hat mehr als die Hälfte der Sitze. -/
+def sulzAbsolutMehrheit : Bool := decide (ausschussGroesse < 2 * sitze .sulz)
 
-/-- Beschlussfähigkeit des Verwaltungsausschusses (§ 6 Abs 5): alle Mitglieder ordnungsgemäß eingeladen und mindestens die
-    Hälfte anwesend. Das Einladen ist eine Eingabe.
-    @key 20000780/p6/abs5 -/
-def ausschussBeschlussfaehig (alleEingeladen : Bool) (anwesend : Nat) : Bool :=
-  alleEingeladen && halbeAnwesend ausschussGroesse anwesend
+/-- Einladung zum Verwaltungsausschuss (§ 6 Abs 4 Satz 3): spätestens zwei Wochen vor der Sitzung.
+    @key 20000780/p6/abs4 -/
+def ausschussEinladungGewahrt (tageVorDerSitzung : Nat) : Bool := einladungFrist tageVorDerSitzung 14
 
-/-- Beschlussfähigkeit des Vorstandes (§ 7 Abs 7): mindestens zwei Drittel der vier Mitglieder (Obmann, Obmannstellvertreter
-    und zwei weitere). Bei vier Mitgliedern genügen drei.
-    @key 20000780/p7/abs7 -/
-def vorstandBeschlussfaehig (anwesend : Nat) : Bool := zweiDrittelAnwesend 4 anwesend
+/-- Beschlussfähigkeit des Verwaltungsausschusses (§ 6 Abs 5 Satz 1); `none` bei mehr Anwesenden als Mitgliedern.
+    @key 20000780/p6/abs5/satz1 -/
+def ausschussBeschlussfaehig (alleEingeladen : Bool) (anwesend : Nat) : Option Bool :=
+  if ausschussGroesse < anwesend then none else some (alleEingeladen && halbeAnwesend ausschussGroesse anwesend)
 
-/-- Vergabe-Organ nach dem Auftragswert (§ 7 Abs 2 e, § 8 Abs 3 e, § 6 Abs 6 e). -/
+/-- Beschluss des Verwaltungsausschusses (§ 6 Abs 5 Satz 2); `none` auch, wenn die zwei Lesarten auseinandergehen.
+    @key 20000780/p6/abs5/satz2 -/
+def ausschussStimmen (anwesend ja nein : Nat) : Option Bool :=
+  if ausschussGroesse < anwesend then none else beschlussStimmenmehrheit anwesend ja nein
+
+/-- Einladung zum Vorstand (§ 7 Abs 6): mindestens acht Tage vor der Sitzung, und die Sitzung binnen zwei Wochen nach der Einladung.
+    @key 20000780/p7/abs6 -/
+def vorstandEinladungGewahrt (tageVorDerSitzung : Nat) : Bool :=
+  einladungFrist tageVorDerSitzung 8 && decide (tageVorDerSitzung ≤ 14)
+
+/-- Beschlussfähigkeit des Vorstandes (§ 7 Abs 7 Satz 1): zwei Drittel der vier Mitglieder; `none` bei mehr als vier.
+    @key 20000780/p7/abs7/satz1 -/
+def vorstandBeschlussfaehig (anwesend : Nat) : Option Bool :=
+  if 4 < anwesend then none else some (zweiDrittelAnwesend 4 anwesend)
+
+/-- Beschluss des Vorstandes (§ 7 Abs 7 Satz 2).
+    @key 20000780/p7/abs7/satz2 -/
+def vorstandStimmen (anwesend ja nein : Nat) : Option Bool :=
+  if 4 < anwesend then none else beschlussStimmenmehrheit anwesend ja nein
+
+/-- Organ, das eine Vergabe entscheidet. -/
 inductive Vergabeorgan where
   | obmann
   | vorstand
   | ausschuss
-  | offen
-  | nichtGeregelt
+  | nichtModelliert
   deriving DecidableEq, Repr
 
-/-- Wer eine Vergabe entscheidet, nach dem Betrag in Cent und dem Jahr der Fassung. Vor 2002 steht dort `nichtGeregelt`.
-    Für Beträge über 14.530 Euro (1 453 000 Cent) entscheidet der Verwaltungsausschuss bei Planung, Erweiterung,
-    Einrichtung oder Erhaltung der Schule (Eingabe `schulbezogen`); sonst ist es der Vorstand nach der Auffangzuständigkeit des
-    § 7 Abs 2. Bei 725 Euro überschneiden sich Obmann und Vorstand (`offen`); bei genau 14.530 Euro entscheidet der Vorstand,
-    weil „zwischen … und 14.530 Euro“ diesen Betrag einschließt (Lesart).
+/-- Wer im Regelfall eine Vergabe entscheidet (§ 8 Abs 3 lit e, § 7 Abs 2, § 6 Abs 6 lit e). `schulbezogen`: Planung, Lieferungen oder
+    Leistungen für Erweiterungsbauten, Einrichtung oder Erhaltung der Schule. Vor 2002 `nichtModelliert`.
     @key 20000780/p6/abs6/lite
     @key 20000780/p7/abs2/lite
     @key 20000780/p8/abs3/lite -/
 def vergabeZustaendigkeit (stichtag : Datum) (wertCent : Nat) (schulbezogen : Bool) : Vergabeorgan :=
-  if Datum.lt stichtag ⟨2002, 1, 1⟩ then .nichtGeregelt
-  else if wertCent < 72500 then .obmann
-  else if wertCent = 72500 then .offen
-  else if wertCent < 1453000 then .vorstand
-  else if wertCent = 1453000 then .vorstand
+  if Datum.lt stichtag ⟨2002, 1, 1⟩ then .nichtModelliert
+  else if wertCent ≤ 72500 then .obmann
+  else if wertCent ≤ 1453000 then .vorstand
   else if schulbezogen then .ausschuss
   else .vorstand
 
+/-- Darf `handelnd` die Vergabe vornehmen, für die im Regelfall `regulaer` zuständig ist? `dringlich`: der Beschluss kann nicht ohne
+    Nachteil oder Gefahr eines Schadens abgewartet werden. Dann handelt der Vorstand für den Ausschuss (§ 7 Abs 4) und der Obmann für
+    den Vorstand (§ 8 Abs 4). Ob der Obmann so auch für den Ausschuss handeln darf, sagt der Text nicht (`offen`).
+    @key 20000780/p7/abs4
+    @key 20000780/p8/abs4 -/
+def darfVergeben (handelnd regulaer : Vergabeorgan) (dringlich : Wertung) : Wertung :=
+  if regulaer = .nichtModelliert then .offen
+  else if handelnd = regulaer then .ja
+  else if (handelnd = .vorstand ∧ regulaer = .ausschuss) ∨ (handelnd = .obmann ∧ regulaer = .vorstand) then dringlich
+  else if handelnd = .obmann ∧ regulaer = .ausschuss then
+    (match dringlich with
+     | .nein => .nein
+     | _ => .offen)
+  else .nein
+
+/-- Woher ein Rechnungsprüfer kommt. -/
+inductive Gemeindevertretung where
+  | sulz
+  | roethis
+  | viktorsberg
+  | andere
+  deriving DecidableEq, Repr
+
+/-- Wählbar als Rechnungsprüfer (§ 9 Abs 1): aus einer der drei genannten Gemeindevertretungen, weder im Ausschuss noch im Vorstand.
+    @key 20000780/p9/abs1 -/
+def rechnungsprueferWaehlbar (aus : Gemeindevertretung) (imAusschuss imVorstand : Bool) : Bool :=
+  decide (aus ≠ .andere) && !imAusschuss && !imVorstand
+
+/-- Unterschriften einer verpflichtenden Urkunde gegenüber Dritten (§ 12): Obmann und ein weiteres Mitglied des Verwaltungsausschusses
+    aus einer anderen Gemeinde als der Obmann.
+    @key 20000780/p12 -/
+def urkundeFormGewahrt (obmannUnterschreibt mitgliedUnterschreibt gleicheGemeindeWieObmann : Bool) : Bool :=
+  obmannUnterschreibt && mitgliedUnterschreibt && !gleicheGemeindeWieObmann
+
+/-- Vermögensaufteilung bei Auflösung (§ 13): im Verhältnis der Beteiligung an den Kosten im Sinne des § 2.
+    @key 20000780/p13 -/
+def aufloesungsAnteil (vermoegenCent : Nat) (kostenbeitrag : SvGemeinde → Nat) (g : SvGemeinde) : Option Nat :=
+  verhaeltnisAnteil vermoegenCent (kostenbeitrag g) (kostenbeitrag .sulz + kostenbeitrag .roethis)
+
 /-! ## Sätze -/
 
-/-- Sulz hat eine Mehrheit der Sitze im Verwaltungsausschuss: fünf von neun. -/
-theorem vlbgSulzMehrheitSitze : sulzAbsolutMehrheit = true := by decide
+/-- Der Schlüssel und die Sitze sind vollständig verteilt. -/
+theorem vlbgSchluesselSumme :
+    schluesselAnteil .sulz + schluesselAnteil .roethis = 10000 ∧ sitze .sulz + sitze .roethis = ausschussGroesse := by decide
 
-/-- Die Sitze sind vollständig verteilt: 5 + 4 = 9. -/
-theorem vlbgAusschussSitzeSumme : sitzeSulz + sitzeRoethis = ausschussGroesse := by decide
+/-- Bei voller Besetzung genügen die fünf Stimmen aus Sulz gegen die vier aus Röthis. -/
+theorem vlbgSulzEntscheidetAllein :
+    ausschussStimmen ausschussGroesse (sitze .sulz) (sitze .roethis) = some true := by decide
 
-/-- Der Aufteilungsschlüssel ergibt hundert Prozent: 53,24 + 46,76 = 100 (in Hundertstel Prozent 10 000). -/
-theorem vlbgSchluesselSumme : anteilSulz + anteilRoethis = 10000 := by decide
-
-/-- Zwischen 725 Euro und 14.530 Euro ist der Vorstand zuständig, bei jedem Betrag dazwischen. -/
+/-- Über 725 Euro und bis 14.530 Euro entscheidet seit 2002 der Vorstand, bei jedem Betrag dazwischen. -/
 theorem vlbgVorstandZwischen (st : Datum) (w : Nat) (e : Bool) (hj : Datum.lt st ⟨2002, 1, 1⟩ = false)
-    (h1 : 72500 < w) (h2 : w < 1453000) :
+    (h1 : 72500 < w) (h2 : w ≤ 1453000) :
     vergabeZustaendigkeit st w e = .vorstand := by
-  unfold vergabeZustaendigkeit
-  have hw1 : ¬ w < 72500 := by omega
-  have hw2 : ¬ w = 72500 := by omega
-  simp [hj, hw1, hw2, h2]
+  have hw : ¬ w ≤ 72500 := by omega
+  simp [vergabeZustaendigkeit, hj, hw, h2]
 
-/-- Beispiele für die Grenzen: 724,99 Euro beim Obmann, 725 Euro offen, 14.530 Euro beim Vorstand, 14.530,01 Euro beim Ausschuss nur bei Schulbezug, sonst beim Vorstand. -/
-example : vergabeZustaendigkeit ⟨2024, 1, 1⟩ 72499 false = .obmann := by decide
-example : vergabeZustaendigkeit ⟨2024, 1, 1⟩ 72500 false = .offen := by decide
-example : vergabeZustaendigkeit ⟨2024, 1, 1⟩ 1453000 false = .vorstand := by decide
-example : vergabeZustaendigkeit ⟨2024, 1, 1⟩ 1453001 true = .ausschuss := by decide
-example : vergabeZustaendigkeit ⟨2024, 1, 1⟩ 1453001 false = .vorstand := by decide
-
-/-- Beispiel vor 2002: kein Betrag nach diesem Text. -/
-example : vergabeZustaendigkeit ⟨2001, 12, 31⟩ 10000 true = .nichtGeregelt := by decide
+example : vergabeZustaendigkeit ⟨2027, 1, 1⟩ 72501 true = .vorstand :=
+  vlbgVorstandZwischen ⟨2027, 1, 1⟩ 72501 true (by decide) (by decide) (by decide)
+example : vergabeZustaendigkeit ⟨2027, 1, 1⟩ 72500 false = .obmann := by decide
+example : vergabeZustaendigkeit ⟨2027, 1, 1⟩ 1453000 true = .vorstand := by decide
+example : vergabeZustaendigkeit ⟨2027, 1, 1⟩ 1453001 true = .ausschuss := by decide
+example : vergabeZustaendigkeit ⟨2027, 1, 1⟩ 1453001 false = .vorstand := by decide
+example : vergabeZustaendigkeit ⟨2001, 12, 31⟩ 10000 true = .nichtModelliert := by decide
 example : vergabeZustaendigkeit ⟨2002, 1, 1⟩ 10000 true = .obmann := by decide
 
-/-- Beispiel Kostenanteil: 90 000 Cent im Verhältnis 1 zu 3 ergibt 30 000; bei 2 von 5 Schülern: 40 % von 100 000 = 40 000. -/
-example : betriebsbeitrag 100000 5 2 = some 40000 := by decide
-example : bauschbetrag 10000 = some 300 := by decide
+example : darfVergeben .vorstand .ausschuss .ja = .ja := by decide
+example : darfVergeben .vorstand .ausschuss .nein = .nein := by decide
+example : darfVergeben .obmann .vorstand .ja = .ja := by decide
+example : darfVergeben .obmann .ausschuss .ja = .offen := by decide
+example : darfVergeben .obmann .ausschuss .nein = .nein := by decide
+example : darfVergeben .ausschuss .obmann .ja = .nein := by decide
+example : darfVergeben .obmann .obmann .nein = .ja := by decide
+example : darfVergeben .obmann .nichtModelliert .ja = .offen := by decide
 
-/-- Beispiele Ausschuss: sechs von neun anwesend beschlussfähig, vier nicht. -/
-example : ausschussBeschlussfaehig true 4 = false := by decide
-example : ausschussBeschlussfaehig true 5 = true := by decide
-example : ausschussBeschlussfaehig false 9 = false := by decide
+example : investitionsGrundlage (.investition ⟨1980, 1, 1⟩) = .schluessel := by decide
+example : investitionsGrundlage (.investition ⟨1980, 1, 2⟩) = .einwohner := by decide
+example : investitionsGrundlage (.kapitaldienst ⟨1980, 1, 1⟩) = .schluessel := by decide
+example : investitionsGrundlage (.kapitaldienst ⟨1990, 5, 1⟩) = .offen := by decide
+example : investitionsBeitrag (.investition ⟨1975, 1, 1⟩) 1000000 (fun _ => 1) .sulz = some 532400 := by decide
+example : investitionsBeitrag (.investition ⟨2000, 1, 1⟩) 1000000 (fun g => match g with | .sulz => 3 | .roethis => 2) .sulz
+    = some 600000 := by decide
+
+example : betriebsbeitrag 100000 5 2 = some 40000 := by decide
+example : betriebsbeitrag 100000 3 1 = none := by decide
+example : bauschbetrag 10000 = some 300 := by decide
+example : bauschbetrag 101 = none := by decide
+example : geschaeftsstelleAllein 500 10000 = some 200 := by decide
+example : geschaeftsstelleAllein 200 10000 = some 0 := by decide
+example : ausschussEinladungGewahrt 14 = true := by decide
+example : ausschussEinladungGewahrt 13 = false := by decide
+example : ausschussBeschlussfaehig true 4 = some false := by decide
+example : ausschussBeschlussfaehig true 5 = some true := by decide
+example : ausschussBeschlussfaehig false 9 = some false := by decide
+example : ausschussBeschlussfaehig true 10 = none := by decide
+example : ausschussStimmen 6 3 1 = none := by decide
+example : vorstandEinladungGewahrt 7 = false := by decide
+example : vorstandEinladungGewahrt 8 = true := by decide
+example : vorstandEinladungGewahrt 14 = true := by decide
+example : vorstandEinladungGewahrt 15 = false := by decide
+example : vorstandBeschlussfaehig 2 = some false := by decide
+example : vorstandBeschlussfaehig 3 = some true := by decide
+example : vorstandStimmen 3 2 1 = some true := by decide
+example : vorstandStimmen 5 3 2 = none := by decide
+example : rechnungsprueferWaehlbar .viktorsberg false false = true := by decide
+example : rechnungsprueferWaehlbar .sulz true false = false := by decide
+example : rechnungsprueferWaehlbar .roethis false true = false := by decide
+example : rechnungsprueferWaehlbar .andere false false = false := by decide
+example : urkundeFormGewahrt true true false = true := by decide
+example : urkundeFormGewahrt true true true = false := by decide
+example : urkundeFormGewahrt true false false = false := by decide
+example : aufloesungsAnteil 900 (fun g => match g with | .sulz => 2 | .roethis => 1) .roethis = some 300 := by decide
 
 end AustrianLawLean.VlbgGemeindeverbaende.Schulerhalterverband
