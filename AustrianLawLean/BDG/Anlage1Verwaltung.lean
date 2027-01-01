@@ -344,13 +344,13 @@ theorem bdg_anlage_a3_beispiele :
 def a4 : Sonder → Option Erfordernis
   | .allgemein => some [[.eignung]]
   | .gebaeudeaufsicht => some [[.eignung, .m .lehrberufEinschlaegig]]
-  | .berufskraftfahrer => some (weg [.fuehrerscheinC, .lehrberufBerufskraftfahrer, .berufskraftfahrerVerwendung])
+  | .berufskraftfahrer => some (zusaetzlich [[.eignung]] (weg [.fuehrerscheinC, .lehrberufBerufskraftfahrer, .berufskraftfahrerVerwendung]))
   | .facharbeiter => some (zusaetzlich [[.eignung, .m .verwendungImLehrberuf]] lehrberuf)
   | .leitenderFacharbeiter => some
-      [[.m .verwendungImLehrberuf, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf],
-       [.m .verwendungImLehrberuf, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf]]
+      [[.eignung, .m .verwendungImLehrberuf, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf],
+       [.eignung, .m .verwendungImLehrberuf, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf]]
   | .militaerLuftfahrt => some (weg [.luftfahrtBefaehigung])
-  | .munitionsfacharbeiter => some (weg [.munitionsLehrgang, .facharbeiterAufstieg, .verwendungImLehrberuf])
+  | .munitionsfacharbeiter => some (zusaetzlich [[.eignung]] (weg [.munitionsLehrgang, .facharbeiterAufstieg, .verwendungImLehrberuf]))
   | .facharbeiterSchifffahrt => some [[.eignung, .m .schiffsfuehrerPatentA, .m .funkZeugnis]]
   | _ => none
 
@@ -393,17 +393,18 @@ theorem bdg_anlage_a4_bis_7_beispiele :
     let p (m : List Merkmal) (z : List (Zeitart × Nat)) (e : Wertung) : Person := ⟨m, z, e⟩
     pruefe (a4 .allgemein) (p [] [] .ja) = .ja ∧ pruefe (a4 .allgemein) (p [] [] .offen) = .offen ∧
     pruefe (a4 .gebaeudeaufsicht) (p [] [] .ja) = .nein ∧
-    pruefe (a4 .berufskraftfahrer) (p [.fuehrerscheinC, .lehrberufBerufskraftfahrer, .berufskraftfahrerVerwendung] [] .nein) = .ja ∧
+    pruefe (a4 .berufskraftfahrer) (p [.fuehrerscheinC, .lehrberufBerufskraftfahrer, .berufskraftfahrerVerwendung] [] .ja) = .ja ∧
+    pruefe (a4 .berufskraftfahrer) (p [.fuehrerscheinC, .lehrberufBerufskraftfahrer, .berufskraftfahrerVerwendung] [] .nein) = .nein ∧
     pruefe (a4 .berufskraftfahrer) (p [.fuehrerscheinC] [] .ja) = .nein ∧
     pruefe (a4 .facharbeiter) (p [.verwendungImLehrberuf, .facharbeiterAufstieg] [] .ja) = .ja ∧
     pruefe (a4 .facharbeiter) (p [.verwendungImLehrberuf, .lehrberufErlernt] [] .nein) = .nein ∧
     pruefe (a4 .leitenderFacharbeiter)
-      (p [.verwendungImLehrberuf, .leitungsfunktion, .arbeitsplatzDerGruppeImLehrberuf] [] .nein) = .ja ∧
+      (p [.verwendungImLehrberuf, .leitungsfunktion, .arbeitsplatzDerGruppeImLehrberuf] [] .ja) = .ja ∧
     pruefe (a4 .leitenderFacharbeiter)
-      (p [.verwendungImLehrberuf, .besondersQualifiziert, .arbeitsplatzDerGruppeImLehrberuf] [] .nein) = .ja ∧
+      (p [.verwendungImLehrberuf, .besondersQualifiziert, .arbeitsplatzDerGruppeImLehrberuf] [] .ja) = .ja ∧
     pruefe (a4 .militaerLuftfahrt) (p [.luftfahrtBefaehigung] [] .nein) = .ja ∧
     pruefe (a4 .munitionsfacharbeiter)
-      (p [.munitionsLehrgang, .facharbeiterAufstieg, .verwendungImLehrberuf] [] .nein) = .ja ∧
+      (p [.munitionsLehrgang, .facharbeiterAufstieg, .verwendungImLehrberuf] [] .ja) = .ja ∧
     pruefe (a4 .facharbeiterSchifffahrt) (p [.schiffsfuehrerPatentA, .funkZeugnis] [] .ja) = .ja ∧
     pruefe (a4 .spezialarbeiterWasserbau) (p [] [] .ja) = .offen ∧
     pruefe (a5Mit .a5 .allgemein) (p [] [] .ja) = .ja ∧ pruefe (a5Mit .a5 .facharbeiter) (p [] [] .ja) = .nein ∧

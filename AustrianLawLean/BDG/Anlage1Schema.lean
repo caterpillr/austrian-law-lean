@@ -95,6 +95,7 @@ inductive Sonder
   | spezialfahrzeug | strassenwaerter | taucher | kurierPraesidentschaft
   -- Militär, Wache, Exekutive
   | hoehereMilitaerischeFuehrung | intendanzdienst | militaerfachlicherDienst | musikoffizier | sanitaetsunteroffizier
+  | garageWerkmeister | unteroffiziersfunktion
   | funktionsgruppe12 | allgemeinerVerwaltungsdienst | sondervertragGrenzdienst | dienstklasse (nummer : Nat)
   | dienststufeUeberGrundstufe
   -- Universität, PH, Schule
@@ -113,7 +114,7 @@ inductive Sonder
 /-- Grundausbildungen und vergleichbare Ausbildungen. -/
 inductive GA
   | a1 | a2 | a3 | a4 | a5 | e1 | e2a | exekutiv | wachebeamte | mbo1 | mbuo | milizunteroffizier | musikoffizier | mzo
-  | i | ii | iii | iv | a | b | c | d | dienstfuehrende | kriminalbeamte | w1 | w2 | h1 | h2 | p3
+  | i | ii | iii | iv | a | b | c | d | dienstfuehrende | kriminalbeamte | w1 | w2 | h1 | h2 | h3 | p3
   deriving DecidableEq, Repr
 
 /-- Nachweise, die eine Person hat (Angaben des Aufrufers; was nicht angegeben ist, fehlt). -/
@@ -168,7 +169,7 @@ inductive Zeitart
   | ausbildungsdienstUeberschuss | praktischW2 | wacheKriminal | hochschullehrperson | lehrpraxis | berufspraxis
   | berufsOderLehrpraxis | sechsjahreBerufspraxis | zivildienstvertragExekutiv | vbExekutiv | assistent | pt2oder3 | pt3oder4Post
   | pt4 | pt5bis6 | pt6bis9 | pt8 | pt9 | mittlererPta | einschlaegigProbeFachdienst | technischerDienst
-  | ptaProbe | zollmagazin | zollagerE | unteroffizier | einsatzpraesenz
+  | ptaProbe | lehrberufVerwendung | unteroffizier
   deriving DecidableEq, Repr
 
 /-- Ein Baustein eines Weges. -/
