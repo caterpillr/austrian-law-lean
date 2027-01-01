@@ -16,7 +16,7 @@ erzeugte Hilfssätze der Kernbibliothek (`….induct_unfolding` u. ä.), die Lea
 
 open Lean
 
-/-- Die Namen der Module, die `wurzel` direkt oder mittelbar importiert, samt ihren Daten (Importe zuerst). -/
+/-- Gibt das Modul `mod` und alle direkt oder mittelbar importierten Module mit ihren Deklarationen aus, jedes einmal. -/
 partial def besuche (gesehen : IO.Ref NameSet) (out : IO.FS.Stream) (mod : Name) : IO Unit := do
   if (← gesehen.get).contains mod then return
   gesehen.modify (·.insert mod)
