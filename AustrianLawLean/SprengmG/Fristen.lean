@@ -26,11 +26,13 @@ Das Gesetz gilt seit 1. 1. 2010 (§ 47 Abs 1). Für ein auslösendes Ereignis vo
 * **Frühjahr 2020:** Eine Handlung oder Frist, die den 22. März bis 30. April 2020 berührt und sonst verspätet wäre, ist bis
   zum verlängerten Ende `offen` (COVID-19-VwBG); ob die Fristen dieses Gesetzes darunter fallen, ist nicht entschieden.
 * **§ 6 Abs 3 „oder“:** Das Modell liest den Satz so, dass der Antrag oder die Überlassung allein genügt (**Lesart**).
-  Wörtlich gelesen (‚nicht innerhalb von vier Wochen beantragt oder nicht überlassen‘) müsste die Behörde bei jedem
-  Erben vorgehen, der nur eines von beiden tut, auch wenn er alles überlassen hat.
-* Wer als Erbe schon einen Schein hat und deshalb besitzen darf, ist nicht ausdrücklich ausgenommen; die Funktionen
-  gehen davon aus, dass die Bestimmung anwendbar ist. Beim Antrag auf Entschädigung ist angenommen, dass ihn die
+  Die Gegenlesart (schon eine der beiden Unterlassungen genügt) hieße, dass die Behörde bei jedem Erben vorgehen müsste, der nur eines von beiden tut, auch wenn er alles überlassen hat.
+* Beim Antrag auf Entschädigung ist angenommen, dass ihn die
   berechtigte Person stellt (§ 42 Abs 3: der bisherige Eigentümer).
+* § 8 Abs 2 sagt ‚keinem Berechtigten ausgefolgt werden‘ können: Das Modell nimmt an, dass eine unterbliebene Ausfolgung
+  eine unmögliche war (**Lesart**).
+* Braucht der Erbe keinen Antrag (Schießmittel nach § 23 Abs 2, vorhandener Schein), so ist statt der Sicherstellung `offen`
+  (`besitzOhneAntrag`).
 * Eine Handlung vor dem auslösenden Ereignis (Antrag vor dem Eigentumserwerb) ist `offen`: Der Text nennt nur die Frist ab
   dem Ereignis.
 
@@ -41,7 +43,7 @@ Rechtssatz.
 
 ## Befunde
 
-* **Erben (`nachTod`, `nachAbweisung`):** Vier Wochen ab dem Eigentumserwerb, nicht ab dem Tod. Nach einem rechtskräftig
+* **Erben (`nachTod`, `nachRechtskraft`):** Vier Wochen ab dem Eigentumserwerb, nicht ab dem Tod. Nach einem rechtskräftig
   ab- oder zurückgewiesenen Antrag laufen vier Wochen ab der Rechtskraft, und dann hilft nur noch das Überlassen.
 * **Fund (`eigentumBundNachFund`):** Nach sechs Monaten ohne Ausfolgung an einen Berechtigten gehört der Fund dem Bund.
 * **Vorläufig sichergestellt (`verbleib`):** Ohne Entziehung bekommt der Bewilligungsinhaber alles zurück; nach der
@@ -96,6 +98,13 @@ def folge (ereignis heute : Datum) (gewahrt : Wertung) : Folge :=
     | .offen => .offen
     | .nein => if g = .nein then .sicherstellen else .offen
 
+/-- Steht nicht fest, dass der Erbe einen Antrag braucht (Schießmittel nach § 23 Abs 2, vorhandener Schein), wird aus
+    der Sicherstellung `offen`. -/
+def ohneAntragPflicht : Wertung → Folge → Folge
+  | .nein, f => f
+  | _, .sicherstellen => .offen
+  | _, f => f
+
 /-- § 6 Abs 3: Der Erbe oder Vermächtnisnehmer beantragt binnen vier Wochen ab Eigentumserwerb einen Schieß- und
     Sprengmittelschein (`antrag`) oder überlässt die Mittel einem Berechtigten (`ueberlassen`, mit der Wertung, ob der
     Empfänger berechtigt ist).
@@ -103,20 +112,20 @@ def folge (ereignis heute : Datum) (gewahrt : Wertung) : Folge :=
     @nicht-modelliert 20006570/p6/abs1: unverzügliche Anzeige durch den Besitzer, keine Rechenregel
     @nicht-modelliert 20006570/p6/abs2: Anordnungen der Behörde zur Sicherung
     @nicht-modelliert 20006570/p6/abs6: Besitz in der Obhut und durch Erben, in `Besitz` als Eingabe `besitzAusnahme` -/
-def nachTod (erwerb : Datum) (antrag : Option Datum) (ueberlassen : Option (Datum × Wertung)) (heute : Datum) :
-    Option Folge :=
+def nachTod (erwerb : Datum) (antrag : Option Datum) (ueberlassen : Option (Datum × Wertung)) (heute : Datum)
+    (besitzOhneAntrag : Wertung) : Option Folge :=
   if erwerb.lt inkrafttreten then none
-  else some (folge erwerb heute (Wertung.oder (inVierWochen erwerb antrag)
+  else some (ohneAntragPflicht besitzOhneAntrag (folge erwerb heute (Wertung.oder (inVierWochen erwerb antrag)
     (match ueberlassen with
      | none => .nein
-     | some (am, berechtigt) => Wertung.und (inVierWochen erwerb (some am)) berechtigt)))
+     | some (am, berechtigt) => Wertung.und (inVierWochen erwerb (some am)) berechtigt))))
 
 /-- § 6 Abs 4 und § 42 Abs 2: binnen vier Wochen ab Rechtskraft (der Ab- oder Zurückweisung bzw. des Entziehungsbescheids)
     an einen Berechtigten überlassen, sonst sicherstellen.
     @key 20006570/p6/abs4
     @key 20006570/p42/abs2/satz1
     @key 20006570/p42/abs2/satz2
-    @key 20006570/p42/abs2/satz4
+    @nicht-modelliert 20006570/p42/abs2/satz4: Eigentumsübergang mit der Sicherstellung; die Funktion sagt nur, ob sicherzustellen ist
     @nicht-modelliert 20006570/p42/abs2/satz3: § 50 SPG für die Organe, eigenes Recht
     @nicht-modelliert 20006570/p42/abs1: wann die Bewilligung zu entziehen ist, Tatfrage der Behörde
     @nicht-modelliert 20006570/p42/abs4: Verschulden nach § 76 Abs 2 AVG für die Kosten -/
@@ -193,21 +202,22 @@ def verbleib (e : Entziehung) (benannt : Option (Datum × Wertung)) (heute : Dat
 /-! ## Beispiele -/
 
 /- § 6 Abs 3: Erwerb Montag, 2. 3. 2026, vier Wochen bis Montag, 30. 3. 2026. -/
-example : nachTod ⟨2026, 3, 2⟩ (some ⟨2026, 3, 30⟩) none ⟨2026, 5, 1⟩ = some .gewahrt := by decide +kernel
-example : nachTod ⟨2026, 3, 2⟩ (some ⟨2026, 3, 31⟩) none ⟨2026, 5, 1⟩ = some .sicherstellen := by decide +kernel
-example : nachTod ⟨2026, 3, 2⟩ none (some (⟨2026, 3, 30⟩, .ja)) ⟨2026, 5, 1⟩ = some .gewahrt := by decide +kernel
-example : nachTod ⟨2026, 3, 2⟩ none (some (⟨2026, 3, 20⟩, .nein)) ⟨2026, 5, 1⟩ = some .sicherstellen := by
+example : nachTod ⟨2026, 3, 2⟩ (some ⟨2026, 3, 30⟩) none ⟨2026, 5, 1⟩ .nein = some .gewahrt := by decide +kernel
+example : nachTod ⟨2026, 3, 2⟩ (some ⟨2026, 3, 31⟩) none ⟨2026, 5, 1⟩ .nein = some .sicherstellen := by decide +kernel
+example : nachTod ⟨2026, 3, 2⟩ none (some (⟨2026, 3, 30⟩, .ja)) ⟨2026, 5, 1⟩ .nein = some .gewahrt := by decide +kernel
+example : nachTod ⟨2026, 3, 2⟩ none (some (⟨2026, 3, 20⟩, .nein)) ⟨2026, 5, 1⟩ .nein = some .sicherstellen := by
   decide +kernel
-example : nachTod ⟨2026, 3, 2⟩ none none ⟨2026, 3, 30⟩ = some .laeuft := by decide +kernel
-example : nachTod ⟨2026, 3, 2⟩ none none ⟨2026, 3, 31⟩ = some .sicherstellen := by decide +kernel
+example : nachTod ⟨2026, 3, 2⟩ none none ⟨2026, 3, 30⟩ .nein = some .laeuft := by decide +kernel
+example : nachTod ⟨2026, 3, 2⟩ none none ⟨2026, 3, 31⟩ .nein = some .sicherstellen := by decide +kernel
 /- Antrag vor dem Eigentumserwerb: offen. -/
-example : nachTod ⟨2026, 3, 2⟩ (some ⟨2026, 3, 1⟩) none ⟨2026, 5, 1⟩ = some .offen := by decide +kernel
+example : nachTod ⟨2026, 3, 2⟩ (some ⟨2026, 3, 1⟩) none ⟨2026, 5, 1⟩ .nein = some .offen := by decide +kernel
 /- Ende am Samstag, 2. 5. 2026: der Montag, 4. 5., genügt noch, der Dienstag nicht mehr. -/
-example : nachTod ⟨2026, 4, 4⟩ (some ⟨2026, 5, 4⟩) none ⟨2026, 6, 1⟩ = some .gewahrt := by decide +kernel
-example : nachTod ⟨2026, 4, 4⟩ (some ⟨2026, 5, 5⟩) none ⟨2026, 6, 1⟩ = some .sicherstellen := by decide +kernel
+example : nachTod ⟨2026, 4, 4⟩ (some ⟨2026, 5, 4⟩) none ⟨2026, 6, 1⟩ .nein = some .gewahrt := by decide +kernel
+example : nachTod ⟨2026, 4, 4⟩ (some ⟨2026, 5, 5⟩) none ⟨2026, 6, 1⟩ .nein = some .sicherstellen := by decide +kernel
 /- Ende am Donnerstag, 24. 12. 2026: nach dem AVG frei, nach Art 5 nicht; der 28. 12. ist offen. -/
-example : nachTod ⟨2026, 11, 26⟩ (some ⟨2026, 12, 28⟩) none ⟨2027, 2, 1⟩ = some .offen := by decide +kernel
-example : nachTod ⟨2009, 12, 31⟩ none none ⟨2010, 5, 1⟩ = none := by decide +kernel
+example : nachTod ⟨2026, 11, 26⟩ (some ⟨2026, 12, 28⟩) none ⟨2027, 2, 1⟩ .nein = some .offen := by decide +kernel
+example : nachTod ⟨2026, 3, 2⟩ none none ⟨2026, 3, 31⟩ .ja = some .offen := by decide +kernel
+example : nachTod ⟨2009, 12, 31⟩ none none ⟨2010, 5, 1⟩ .nein = none := by decide +kernel
 
 /- § 6 Abs 4 / § 42 Abs 2: Rechtskraft Montag, 2. 3. 2026. -/
 example : nachRechtskraft ⟨2026, 3, 2⟩ (some (⟨2026, 3, 30⟩, .ja)) ⟨2026, 5, 1⟩ = some .gewahrt := by decide +kernel
@@ -251,13 +261,14 @@ example : verbleib (.entzogen ⟨2009, 3, 2⟩) none ⟨2010, 5, 1⟩ = none := 
 /-! ## Sätze -/
 
 /-- § 6 Abs 3: Ein rechtzeitiger Antrag wahrt die Frist, was immer mit der Überlassung ist (Lesart „oder“). -/
-theorem erben_antrag_genuegt (erwerb antrag heute : Datum) (u : Option (Datum × Wertung)) (hb : erwerb.lt inkrafttreten = false)
+theorem erben_antrag_genuegt (erwerb antrag heute : Datum) (u : Option (Datum × Wertung)) (o : Wertung)
+    (hb : erwerb.lt inkrafttreten = false)
     (h : inVierWochen erwerb (some antrag) = .ja) :
-    nachTod erwerb (some antrag) u heute = some .gewahrt := by
-  simp [nachTod, hb, h, Wertung.oder, folge]
+    nachTod erwerb (some antrag) u heute o = some .gewahrt := by
+  cases o <;> simp [nachTod, hb, h, Wertung.oder, folge, ohneAntragPflicht]
 
-example : nachTod ⟨2026, 3, 2⟩ (some ⟨2026, 3, 16⟩) (some (⟨2026, 3, 20⟩, .nein)) ⟨2026, 6, 1⟩ = some .gewahrt :=
-  erben_antrag_genuegt _ _ _ _ (by decide) (by decide +kernel)
+example : nachTod ⟨2026, 3, 2⟩ (some ⟨2026, 3, 16⟩) (some (⟨2026, 3, 20⟩, .nein)) ⟨2026, 6, 1⟩ .nein = some .gewahrt :=
+  erben_antrag_genuegt _ _ _ _ _ (by decide) (by decide +kernel)
 
 /-- Solange die Vierwochenfrist nach Rechtskraft am Tag `heute` noch offen ist und niemand gehandelt hat, ist nicht
     sicherzustellen (§ 6 Abs 4, § 42 Abs 2). -/

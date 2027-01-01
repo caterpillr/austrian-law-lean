@@ -30,10 +30,11 @@ Abs 2, nicht modelliert).
   rückwärts: Liegt der 28. Tag davor auf einem freien Tag, ist ein Tag zwischen dem vorangehenden nicht freien Tag
   und diesem Tag `offen`; Art 5 EuFrÜb gilt rückwärts nicht.
 * **Frühjahr 2020:** wie in `GrundverkehrFrist.antragsfrist` (verlängertes Ende `offen`).
-* Am fünften Jahrestag ist `offen`, ob „fünf Jahre vergangen sind“.
+* Am fünften Jahrestag sind die fünf Jahre noch nicht vergangen: Die Frist läuft bis zum Ende dieses Tages (§ 32 Abs 2 AVG,
+  **Lesart**).
 * Die ‚zumindest zweijährige Tätigkeit‘ ist eine Tatfrage (Eingabe `zweiJahreTaetigkeit`): Wie Unterbrechungen zählen,
   sagt der Text nicht.
-* „vollendet“ ist das Lebensjahr mit dem Beginn des Geburtstags (§ 902 Abs 2 ABGB, Geburtstag am 29. Februar: 28. Februar).
+* „vollendet“ ist das Lebensjahr mit dem Beginn des Geburtstags (§ 903 Satz 1 ABGB; Geburt am 29. Februar: 28. Februar).
 * Die Erklärungen über Verlässlichkeit nach § 5 stehen in `Besitz.verlaesslichkeit`.
 
 ## Rechtsprechung
@@ -45,8 +46,8 @@ Suche zum Sprengmittelgesetz 2010 ergab insgesamt keine Rechtssätze.
 
 * **Handelsbefugnis (`handelsbefugnis`):** Alle sechs Voraussetzungen sind kumulativ; bei der Ausbildung (Z 5) genügt eine
   der genannten.
-* **Stellung im Betrieb (`stellungErfuellt`):** Das Organ der Gesellschaft kann Verantwortlicher sein, ohne die halbe
-  Arbeitszeit und Versicherung; ein Arbeitnehmer braucht beides und die Anordnungsbefugnis.
+* **Stellung im Betrieb (`stellungErfuellt`):** Wer dem Organ der Gesellschaft angehört, braucht dafür weder die halbe
+  Arbeitszeit noch die Versicherung; ein im Betrieb beschäftigter Arbeitnehmer braucht beides und die Anordnungsbefugnis.
 * **Nachbestellung (`nachbestellungRechtzeitig`):** Vier Monate ab dem Ausscheiden.
 * **Mischladegerät (`bedienungZulaessig`):** Zwei geeignete Personen, eine allein nur mit automatischer Abschaltung.
 
@@ -93,9 +94,8 @@ def herstellerbefugnis (pruefung : Verlaesslichkeit) (wohnsitzInland kenntnisse 
       (Wertung.und kenntnisse (Wertung.und studiumChemie zweiJahreTaetigkeit)))
 
 /-- § 20 Abs 1: Voraussetzungen der Handelsbefugnis einer natürlichen Person.
-    `fachkundeSprengarbeiten`: Nachweis nach §§ 62 f ASchG; `ausbildung`: die drei Alternativen der Z 5 (Lehrabschluss
-    Waffen- und Munitionshändler oder Büchsenmacher, Reife- oder Diplomzeugnis der genannten HTL, Studium oder
-    Fachhochschul-Studiengang Chemie); `gesetzeskenntnisse`: Z 4 Halbsatz 2.
+    `fachkundeSprengarbeiten`: Nachweis nach §§ 62 f ASchG; `lehrabschluss`, `htlZeugnis`, `studium`: die Alternativen
+    der Z 5 (Waffen- und Munitionshändler oder Büchsenmacher; genannte HTL; Studium oder Fachhochschul-Studiengang); `gesetzeskenntnisse`: Z 4 Halbsatz 2.
     @key 20006570/p20/abs1
     @nicht-modelliert 20006570/p20/abs2: Überprüfung und Entziehung, Zeitpunkt in `ueberpruefungFaellig`
     @nicht-modelliert 20006570/p20/abs3: Handelsbefugnis juristischer Personen, Verantwortlicher in `verantwortlicherBestellbar` -/
@@ -109,17 +109,18 @@ def handelsbefugnis (geburt tag : Datum) (pruefung : Verlaesslichkeit)
           (Wertung.und (Wertung.oder lehrabschluss (Wertung.oder htlZeugnis studium))
             zweiJahreTaetigkeit))))
 
-/-- §§ 16 Abs 4 und 21 Abs 4: Organ der Gesellschaft, oder Arbeitnehmer mit mindestens der halben wöchentlichen
+/-- §§ 16 Abs 4 und 21 Abs 4: Organ der Gesellschaft, oder im Betrieb beschäftigter Arbeitnehmer mit mindestens der halben wöchentlichen
     Normalarbeitszeit (Minuten), vollversichert nach § 4 ASVG und mit selbstverantwortlicher Anordnungsbefugnis.
     Ohne Normalarbeitszeit (0) ist die halbe nicht bestimmbar: `offen` für den Arbeitnehmerzweig.
     @key 20006570/p16/abs4
     @key 20006570/p21/abs4 -/
-def stellungErfuellt (organ : Wertung) (wochenMinuten normalMinuten : Nat) (vollversichert anordnungsbefugnis : Wertung) :
-    Wertung :=
+def stellungErfuellt (organ arbeitnehmerImBetrieb : Wertung) (wochenMinuten normalMinuten : Nat)
+    (vollversichert anordnungsbefugnis : Wertung) : Wertung :=
   Wertung.oder organ
-    (Wertung.und
-      (if normalMinuten = 0 then .offen else Wertung.ofBool (decide (normalMinuten ≤ 2 * wochenMinuten)))
-      (Wertung.und vollversichert anordnungsbefugnis))
+    (Wertung.und arbeitnehmerImBetrieb
+      (Wertung.und
+        (if normalMinuten = 0 then .offen else Wertung.ofBool (decide (normalMinuten ≤ 2 * wochenMinuten)))
+        (Wertung.und vollversichert anordnungsbefugnis)))
 
 /-- §§ 16 Abs 3 und 4, 21 Abs 3 und 4: Die Behörde bewilligt die Bestellung, wenn die natürliche Person die
     Voraussetzungen des § 14 Abs 1 (Herstellung) bzw. § 20 Abs 1 (Handel) erfüllt, nachweislich zustimmt und die Stellung hat.
@@ -178,14 +179,13 @@ def meldungVorAufloesung (aenderung tag : Datum) : Option Wertung :=
 
 /-- §§ 14 Abs 2, 16 Abs 5, 20 Abs 2, 21 Abs 5 und 26 Abs 5: Muss die Behörde am Tag `tag` prüfen, weil seit der Erteilung
     oder letzten Überprüfung fünf Jahre vergangen sind oder Anhaltspunkte gegen die Verlässlichkeit vorliegen? Welche
-    Voraussetzungen sie prüft, sagt die jeweilige Vorschrift. `none`: Ausgangstag vor dem 1. 1. 2010.
+    Voraussetzungen sie prüft, sagt die jeweilige Vorschrift. Bei Anhaltspunkten `ja`; sonst `none` für einen
+    Ausgangstag vor dem 1. 1. 2010.
     @key 20006570/p26/abs5/satz1 -/
 def ueberpruefungFaellig (seit tag : Datum) (anhaltspunkte : Wertung) : Option Wertung :=
-  if seit.lt inkrafttreten then none
-  else
-    let grenze := seit.plusJahre 5
-    some (Wertung.oder anhaltspunkte
-      (if tag.lt grenze then .nein else if grenze.lt tag then .ja else .offen))
+  if anhaltspunkte = .ja then some .ja
+  else if seit.lt inkrafttreten then none
+  else some (Wertung.oder anhaltspunkte (Wertung.ofBool ((seit.plusJahre 5).lt tag)))
 
 /-- § 37 Abs 1: Darf der Betreiber die Person zur Bedienung eines Mischladegeräts heranziehen? Notwendige
     Voraussetzungen; `ja` heißt, § 37 Abs 1 steht nicht entgegen.
@@ -218,10 +218,12 @@ example : handelsbefugnis ⟨1990, 3, 2⟩ ⟨2026, 3, 2⟩ .verlaesslich .ja .j
   decide +kernel
 
 /- Halbe Normalarbeitszeit: 20 von 40 Stunden genügen, eine Minute weniger nicht. -/
-example : stellungErfuellt .nein 1200 2400 .ja .ja = .ja := by decide
-example : stellungErfuellt .nein 1199 2400 .ja .ja = .nein := by decide
-example : stellungErfuellt .ja 0 2400 .nein .nein = .ja := by decide
-example : stellungErfuellt .nein 1200 0 .ja .ja = .offen := by decide
+example : stellungErfuellt .nein .ja 1200 2400 .ja .ja = .ja := by decide
+example : stellungErfuellt .nein .ja 1199 2400 .ja .ja = .nein := by decide
+/- Versichert und befugt, aber kein im Betrieb beschäftigter Arbeitnehmer. -/
+example : stellungErfuellt .nein .nein 1200 2400 .ja .ja = .nein := by decide
+example : stellungErfuellt .ja .nein 0 2400 .nein .nein = .ja := by decide
+example : stellungErfuellt .nein .ja 1200 0 .ja .ja = .offen := by decide
 example : verantwortlicherBestellbar .ja .ja .ja .ja = .ja := by decide
 example : verantwortlicherBestellbar .ja .ja .nein .ja = .nein := by decide
 example : verantwortlicherBestellbar .ja .offen .ja .ja = .offen := by decide
@@ -254,10 +256,11 @@ example : meldungVorAufloesung ⟨2026, 3, 30⟩ ⟨1999, 3, 2⟩ = some .offen 
 example : meldungVorAufloesung ⟨2009, 12, 1⟩ ⟨2009, 11, 1⟩ = none := by decide +kernel
 
 example : ueberpruefungFaellig ⟨2021, 3, 2⟩ ⟨2026, 3, 1⟩ .nein = some .nein := by decide
-example : ueberpruefungFaellig ⟨2021, 3, 2⟩ ⟨2026, 3, 2⟩ .nein = some .offen := by decide
+example : ueberpruefungFaellig ⟨2021, 3, 2⟩ ⟨2026, 3, 2⟩ .nein = some .nein := by decide
 example : ueberpruefungFaellig ⟨2021, 3, 2⟩ ⟨2026, 3, 3⟩ .nein = some .ja := by decide
 example : ueberpruefungFaellig ⟨2021, 3, 2⟩ ⟨2022, 1, 1⟩ .ja = some .ja := by decide
 example : ueberpruefungFaellig ⟨2009, 3, 2⟩ ⟨2026, 1, 1⟩ .nein = none := by decide
+example : ueberpruefungFaellig ⟨2009, 3, 2⟩ ⟨2026, 1, 1⟩ .ja = some .ja := by decide
 
 example : heranziehbar ⟨2005, 3, 2⟩ ⟨2026, 3, 2⟩ .ja .ja .ja = .ja := by decide +kernel
 example : heranziehbar ⟨2005, 3, 3⟩ ⟨2026, 3, 2⟩ .ja .ja .ja = .nein := by decide +kernel
@@ -272,17 +275,28 @@ example : bedienungZulaessig 0 .ja = .nein := by decide
 
 /-- §§ 16 Abs 4 Z 1, 21 Abs 4 Z 1: Wer dem vertretungsberufenen Organ angehört, erfüllt die Stellung unabhängig von
     Arbeitszeit, Versicherung und Anordnungsbefugnis. -/
-theorem organ_genuegt (w n : Nat) (v a : Wertung) : stellungErfuellt .ja w n v a = .ja := by
+theorem organ_genuegt (b : Wertung) (w n : Nat) (v a : Wertung) : stellungErfuellt .ja b w n v a = .ja := by
   simp [stellungErfuellt, Wertung.oder]
 
-example : stellungErfuellt .ja 0 2400 .nein .nein = .ja := organ_genuegt 0 2400 .nein .nein
+example : stellungErfuellt .ja .nein 0 2400 .nein .nein = .ja := organ_genuegt .nein 0 2400 .nein .nein
 
-/-- § 20 Abs 1 Z 5: Jede der drei Ausbildungen zählt gleich; ein Lehrabschluss und ein Studium sind austauschbar. -/
+/-- § 20 Abs 1 Z 5: Lehrabschluss und Studium sind austauschbar. -/
 theorem ausbildung_austauschbar (g t : Datum) (v : Verlaesslichkeit) (w f k a b c z : Wertung) :
     handelsbefugnis g t v w f k a b c z = handelsbefugnis g t v w f k c b a z := by
   have h : Wertung.oder a (Wertung.oder b c) = Wertung.oder c (Wertung.oder b a) := by
     cases a <;> cases b <;> cases c <;> rfl
   simp only [handelsbefugnis, h]
+
+/-- § 20 Abs 1 Z 5: auch Lehrabschluss und Reifezeugnis der HTL sind austauschbar. -/
+theorem ausbildung_austauschbar_htl (g t : Datum) (v : Verlaesslichkeit) (w f k a b c z : Wertung) :
+    handelsbefugnis g t v w f k a b c z = handelsbefugnis g t v w f k b a c z := by
+  have h : Wertung.oder a (Wertung.oder b c) = Wertung.oder b (Wertung.oder a c) := by
+    cases a <;> cases b <;> cases c <;> rfl
+  simp only [handelsbefugnis, h]
+
+example : handelsbefugnis ⟨1990, 3, 2⟩ ⟨2026, 3, 2⟩ .verlaesslich .ja .ja .ja .ja .nein .nein .ja
+    = handelsbefugnis ⟨1990, 3, 2⟩ ⟨2026, 3, 2⟩ .verlaesslich .ja .ja .ja .nein .ja .nein .ja :=
+  ausbildung_austauschbar_htl _ _ _ _ _ _ _ _ _ _
 
 example : handelsbefugnis ⟨1990, 3, 2⟩ ⟨2026, 3, 2⟩ .verlaesslich .ja .ja .ja .ja .nein .nein .ja
     = handelsbefugnis ⟨1990, 3, 2⟩ ⟨2026, 3, 2⟩ .verlaesslich .ja .ja .ja .nein .nein .ja .ja :=

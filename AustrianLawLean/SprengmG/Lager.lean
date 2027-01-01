@@ -18,13 +18,14 @@ bewilligter Lager (zehn Kilogramm), die Höchstbelagsmenge unter zehn Tonnen, di
 ## Geltungsbeginn
 
 Das Gesetz gilt seit 1. 1. 2010 (§ 47 Abs 1). `ueberpruefungVersaeumt` und `verzeichnisAufbewahrung` geben für ein
-Ausgangsdatum vor diesem Tag `none`. Für Lager, die vorher bewilligt wurden, gilt § 48 Abs 5 und 6 (nicht modelliert).
+Ausgangsdatum vor diesem Tag `none`. Zur Änderung früher bewilligter Lager (§ 48 Abs 5) und zur Bewilligung von Lagern bis zur neuen Verordnung (§ 48 Abs 6)
+siehe dort; nicht modelliert.
 
 ## Annahmen und Lesarten
 
 * Mengen sind Gramm; bei § 34 Abs 2 ist die ganze außerhalb bewilligter Lager an einem Ort gelagerte Menge an Schieß- und
   Sprengmitteln anzugeben (**Lesart**).
-* Am zehnten Jahrestag des letzten Eintrags ist `offen`, ob „mindestens zehn Jahre“ erfüllt sind.
+* Die zehn Jahre laufen bis zum Ende des zehnten Jahrestags des letzten Eintrags (§ 32 Abs 2 AVG, **Lesart**).
 * Die Überprüfungsfrist der Behörde (§ 35 Abs 5) an einem freien Tag und im Frühjahr 2020 ist `offen`
   (`GrundverkehrFrist.behoerdenfrist`, **Lesart**: wie eine Frist, die der Behörde läuft).
 
@@ -45,6 +46,7 @@ Normsuchen im RIS am 1. 1. 2027 zu „SprengmG 2010“ §§ 33, 34 und 35 (Justi
 
 * Die Verordnung nach § 35 Abs 2 und 3 (Bauweise, Behältnisse, Betriebsvorschriften), die Muster der Anlage H,
   § 2 Abs 3 (ausgenommene Lager), § 48 Abs 3 bis 6 (Übergang).
+* Aufzeichnungen der Händler ohne Verzeichnispflicht (§ 12h Abs 3).
 * § 33 Abs 3 (gesondertes Verzeichnis bei Mischladegeräten) und § 41 (Verfall).
 * Die örtliche Zuständigkeit (§ 35 Abs 1 Satz 2) und Überprüfungen bei Anhaltspunkten außerhalb der Frist sind Eingaben.
 
@@ -114,7 +116,8 @@ def ueberpruefungVersaeumt (letzte : Datum) (hoechstbelagGramm : Nat) (tag : Dat
     @key 20006570/p35/abs5/satz2 -/
 def ueberpruefungGeboten (letzte : Datum) (hoechstbelagGramm : Nat) (tag : Datum) (anhaltspunkte : Wertung) :
     Option Wertung :=
-  (ueberpruefungVersaeumt letzte hoechstbelagGramm tag).map (Wertung.oder anhaltspunkte)
+  if anhaltspunkte = .ja then some .ja
+  else (ueberpruefungVersaeumt letzte hoechstbelagGramm tag).map (Wertung.oder anhaltspunkte)
 
 /-- Was die Behörde nach einer Überprüfung oder bei Mängeln der Verzeichnisse tut. -/
 inductive Schritt where
@@ -137,19 +140,20 @@ def schritt (mangel auftragAbgelaufen erfuellt : Wertung) : Schritt :=
   | .nein => .keiner
   | .offen => .offen
   | .ja => match auftragAbgelaufen, erfuellt with
-    | .nein, _ => .auftrag
     | _, .ja => .keiner
+    | .nein, _ => .auftrag
     | .ja, .nein => .entziehungsverfahren
     | _, _ => .offen
 
-/-- § 35 Abs 6 Satz 3: Die Sicherstellung darf angeordnet werden, wenn Gefahr im Verzug ist und die weitere Lagerung eine
+/-- § 35 Abs 6 Satz 3: Bei einem festgestellten Mangel darf die Sicherstellung angeordnet werden, wenn Gefahr im Verzug ist und die weitere Lagerung eine
     unverhältnismäßige Gefährdung der öffentlichen Sicherheit darstellt (beides notwendig; eine Pflicht ist es nicht).
     @key 20006570/p35/abs6/satz3 -/
 def sicherstellungDarfAngeordnet (mangel gefahrImVerzug unverhaeltnismaessig : Wertung) : Wertung :=
   Wertung.und mangel (Wertung.und gefahrImVerzug unverhaeltnismaessig)
 
 /-- § 33 Abs 1 und 2: Besitzer führen Verzeichnisse; Besitzer nur von Schießmitteln nicht, wenn und soweit deren Lagerung
-    keine Bewilligung braucht.
+    keine Bewilligung braucht. `ja` heißt, dass ein Verzeichnis zu führen ist, nicht für welche Mengen (‚wenn und
+    soweit‘).
     @key 20006570/p33/abs1/satz1
     @key 20006570/p33/abs2
     @nicht-modelliert 20006570/p33/abs1/satz2: Muster der Anlage H
@@ -177,8 +181,7 @@ def verzeichnisAufbewahrung (letzterEintrag tag : Datum) (gewerbeEndet : Wertung
     | .ja => .uebergeben
     | .offen => .offen
     | .nein =>
-      let grenze := letzterEintrag.plusJahre 10
-      if tag.lt grenze then .aufbewahren else if grenze.lt tag then .fristVorbei else .offen)
+      if (letzterEintrag.plusJahre 10).lt tag then .fristVorbei else .aufbewahren)
 
 /-! ## Beispiele -/
 
@@ -205,11 +208,13 @@ example : ueberpruefungVersaeumt ⟨2026, 3, 14⟩ 600000 ⟨2027, 3, 15⟩ = so
 example : ueberpruefungVersaeumt ⟨2009, 3, 14⟩ 600000 ⟨2027, 3, 15⟩ = none := by decide +kernel
 example : ueberpruefungGeboten ⟨2026, 3, 2⟩ 500000 ⟨2026, 4, 1⟩ .ja = some .ja := by decide +kernel
 example : ueberpruefungGeboten ⟨2026, 3, 2⟩ 500000 ⟨2026, 4, 1⟩ .nein = some .nein := by decide +kernel
+example : ueberpruefungGeboten ⟨2009, 3, 2⟩ 500000 ⟨2026, 4, 1⟩ .ja = some .ja := by decide +kernel
 
 example : schritt .nein .nein .nein = .keiner := by decide
 example : schritt .ja .nein .nein = .auftrag := by decide
 example : schritt .ja .ja .nein = .entziehungsverfahren := by decide
 example : schritt .ja .ja .ja = .keiner := by decide
+example : schritt .ja .nein .ja = .keiner := by decide
 example : schritt .ja .ja .offen = .offen := by decide
 example : schritt .offen .nein .nein = .offen := by decide
 
@@ -220,9 +225,9 @@ example : verzeichnisZuFuehren .ja .ja .nein = .ja := by decide
 example : verzeichnisZuFuehren .ja .nein .ja = .ja := by decide
 example : verzeichnisZuFuehren .nein .nein .nein = .nein := by decide
 
-/- Letzter Eintrag 2. 3. 2016: bis 1. 3. 2026 aufbewahren, am 2. 3. 2026 offen, ab 3. 3. 2026 vorbei. -/
+/- Letzter Eintrag 2. 3. 2016: bis einschließlich 2. 3. 2026 aufbewahren, ab 3. 3. 2026 vorbei. -/
 example : verzeichnisAufbewahrung ⟨2016, 3, 2⟩ ⟨2026, 3, 1⟩ .nein = some .aufbewahren := by decide
-example : verzeichnisAufbewahrung ⟨2016, 3, 2⟩ ⟨2026, 3, 2⟩ .nein = some .offen := by decide
+example : verzeichnisAufbewahrung ⟨2016, 3, 2⟩ ⟨2026, 3, 2⟩ .nein = some .aufbewahren := by decide
 example : verzeichnisAufbewahrung ⟨2016, 3, 2⟩ ⟨2026, 3, 3⟩ .nein = some .fristVorbei := by decide
 example : verzeichnisAufbewahrung ⟨2016, 3, 2⟩ ⟨2017, 1, 1⟩ .ja = some .uebergeben := by decide
 example : verzeichnisAufbewahrung ⟨2016, 3, 2⟩ ⟨2017, 1, 1⟩ .offen = some .offen := by decide

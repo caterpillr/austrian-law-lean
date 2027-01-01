@@ -21,14 +21,15 @@ open AustrianLawLean.Grundlagen.Wertung
     **Antwort:** Ja, damit ist die Frist von vier Wochen ab dem Eigentumserwerb gewahrt. Wird der Antrag abgewiesen, müssen Sie
     die Sprengmittel binnen vier Wochen ab Rechtskraft einem Berechtigten überlassen (§ 6 Sprengmittelgesetz 2010). -/
 theorem frage_erbe_antrag :
-    nachTod ⟨2026, 3, 2⟩ (some ⟨2026, 3, 30⟩) none ⟨2026, 5, 1⟩ = some .gewahrt := by decide +kernel
+    nachTod ⟨2026, 3, 2⟩ (some ⟨2026, 3, 30⟩) none ⟨2026, 5, 1⟩ .nein = some .gewahrt ∧
+      nachRechtskraft ⟨2026, 6, 1⟩ none ⟨2026, 6, 30⟩ = some .sicherstellen := by decide +kernel
 
-/-- **Frage:** Sie haben am 2. März 2026 in Österreich Sprengmittel geerbt und weder einen Schein beantragt noch sie
+/-- **Frage:** Sie haben am 2. März 2026 in Österreich Sprengmittel geerbt, haben keinen Schein und weder einen Schein beantragt noch sie
     jemandem überlassen. Muss die Behörde am 31. März 2026 einschreiten?
     **Antwort:** Ja, die Frist von vier Wochen ist vorbei, und die Behörde muss die Sprengmittel sicherstellen
     (§ 6 Abs 3 Sprengmittelgesetz 2010). -/
 theorem frage_erbe_versaeumt :
-    nachTod ⟨2026, 3, 2⟩ none none ⟨2026, 3, 31⟩ = some .sicherstellen := by decide +kernel
+    nachTod ⟨2026, 3, 2⟩ none none ⟨2026, 3, 31⟩ .nein = some .sicherstellen := by decide +kernel
 
 /-- **Frage:** Sie haben in Österreich Sprengmittel gefunden, die offenbar niemandem gehören, und die Polizei hat sie am
     2. März 2026 sichergestellt. Gehören sie dem Bund, wenn sich bis 3. September 2026 kein Berechtigter gefunden hat, dem
@@ -47,7 +48,7 @@ theorem frage_zurueck : verbleib .nichtEntzogen none ⟨2026, 3, 1⟩ = some .zu
     rechtskräftig. Dürfen Sie die Sprengmittel bis zum 30. März 2026 einfach behalten und danach noch an eine berechtigte
     Person weitergeben?
     **Antwort:** Nein, übergeben müssen Sie sie binnen vier Wochen ab Rechtskraft; geschieht das erst am 31. März, werden sie
-    sichergestellt und gehen in das Eigentum des Bundes über (§ 42 Abs 2 Sprengmittelgesetz 2010). -/
+    sichergestellt (§ 42 Abs 2 Sprengmittelgesetz 2010). -/
 theorem frage_entzogen :
     nachRechtskraft ⟨2026, 3, 2⟩ (some (⟨2026, 3, 31⟩, .ja)) ⟨2026, 5, 1⟩ = some .sicherstellen := by
   decide +kernel
@@ -65,7 +66,8 @@ theorem frage_zehn_tonnen : hoechstbelagErlaubt 10000000 = false := by decide
     Überprüfung alle drei Jahre?
     **Antwort:** Ja, spätestens drei Jahre nach der letzten Überprüfung; bei größeren Lagern schon nach einem Jahr. Liegen
     Anhaltspunkte für Verstöße vor, prüft sie auch früher (§ 35 Abs 5 Sprengmittelgesetz 2010). -/
-theorem frage_pruefung_klein : pruefAbstandJahre 500000 = 3 ∧ pruefAbstandJahre 500001 = 1 := by decide
+theorem frage_pruefung_klein : pruefAbstandJahre 500000 = 3 ∧ pruefAbstandJahre 500001 = 1 ∧
+      ueberpruefungGeboten ⟨2026, 3, 2⟩ 500000 ⟨2026, 4, 1⟩ .ja = some .ja := by decide +kernel
 
 /-- **Frage:** Sie führen in Österreich Verzeichnisse über Sprengmittel und Ihr letzter Eintrag ist vom 2. März 2016. Müssen Sie
     sie am 1. März 2026 noch aufbewahren, wenn Ihr Gewerbe nicht beendet ist?
