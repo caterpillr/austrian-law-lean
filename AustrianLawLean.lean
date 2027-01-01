@@ -3310,6 +3310,7 @@ import AustrianLawLean.Fragen.NationalratswahlBehoerden
 import AustrianLawLean.Fragen.NationalratswahlVorgang
 import AustrianLawLean.Fragen.Naturabgaben
 import AustrianLawLean.Fragen.NoeElternkarenz
+import AustrianLawLean.Fragen.NOeGBezG
 import AustrianLawLean.Fragen.NoeGemeindeabgaben
 import AustrianLawLean.Fragen.NOeLandesbedienstete
 import AustrianLawLean.Fragen.NOeLvbgRegeln
@@ -5670,6 +5671,8 @@ import AustrianLawLean.NOeFwG.Mitglieder
 import AustrianLawLean.NOeFwG.Pflichten
 import AustrianLawLean.NOeFwG.Rauchfang
 import AustrianLawLean.NOeFwG.Strafen
+import AustrianLawLean.NOeGBezG.Amtsbezug
+import AustrianLawLean.NOeGBezG.Pension
 import AustrianLawLean.NoeGemeindeAbgabentarif.Berechnung
 import AustrianLawLean.NoeGemeindeAbgabentarif.Tarif
 import AustrianLawLean.NoeGemeindeAbgabentarif.Totenbeschau
