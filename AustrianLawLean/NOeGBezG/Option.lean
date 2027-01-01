@@ -1,0 +1,236 @@
+import AustrianLawLean.NOeGBezG.Pension
+
+/-!
+# NÖ Gemeinde-Bezügegesetz: wer nach 1998 noch unter dieses Gesetz fällt, Optionsrecht und Hinterbliebene (§§ 14 Abs 1, 20 Abs 5, 21 bis 25)
+
+Keine Rechtsauskunft. Siehe README.
+
+Quelle: RIS, Landesrecht Niederösterreich, Gesetzesnummer 20000131, Gesamttext in Kraft am 1. Jänner 2027.
+Fassung (Dokumentnummern): § 14 `LNO40002068`, § 20 `LNO40002078`, § 22 `LNO40002080`, § 23 `LNO40002081`,
+§ 24 `LNO40002082`, § 25 `LNO40002083`.
+
+Wörtlich (§ 22 Abs 1): „Einen Anspruch auf Bürgermeisterpension nach diesem Gesetz können nur mehr Bürgermeister erwerben, die
+mit Ablauf des 30. Juni 1998 zehn Jahre einer Amtszeit im Sinne des § 12 Abs. 1 aufweisen.“
+Wörtlich (§ 24 Abs 2 Satz 2): „Für die Bemessung der Bürgermeisterpension zählen diese Zeiten jedoch nur, soweit sie vor dem
+1. Juli 1998 liegen.“
+Wörtlich (§ 20 Abs 5): „Hinterbliebenen eines Bürgermeisters, der vor dem 9. März 1991 verstorben oder für tot erklärt worden
+ist, gebührt keine Hinterbliebenenpension.“
+
+## Annahmen
+
+* **Tatsachen:** ob jemand am 30. Juni 1998 im Amt war, erstmals danach betraut wurde, die Amtszeit bis zu diesem Tag in
+  Monaten und der Tag der schriftlichen Erklärung sind Eingaben. Die Erklärung ist „bis zum Ablauf des 31. Dezember 1998“
+  fristgerecht (§ 23); das war ein Donnerstag, eine Verschiebung stellt sich nicht.
+* **Zehn Jahre nach § 22 Abs 1 und § 24 Abs 2:** mit der Rundung des § 12 Abs 1 (ab 114 Monaten).
+* **Optionssatz (§ 24 Abs 3):** Die „ganzzahlige Anzahl“ der Monate vor dem 1. Juli 1998 ist eine Eingabe. Ob der in Abs 3
+  genannte § 12 Abs 1 letzte Satz (Rundung ganzer Jahre) auf diese Monate einwirkt, ist offen; gerechnet wird mit den Monaten.
+* **Optionsbeitrag (§ 24 Abs 6 und 7):** Abs 7 sagt nur „zu runden“, nicht wie. `optionsBeitragssatz` rundet kaufmännisch
+  (**Lesart**); `optionsBeitragssatzAbgerundet` ist die Gegenlesart, beide fallen bei 60 Monaten auseinander.
+* **Ende der Beitragspflicht (§ 24 Abs 5):** „die im Abs. 2 angeführte Gesamtsumme“ von zehn Jahren kann 120 Monate oder, mit
+  der Rundung, 114 Monate sein. Bis zum 114. Monat besteht die Pflicht, ab dem 121. nicht mehr, dazwischen `offen`.
+
+## Befunde
+
+* Wer am 30. Juni 1998 keine zehn Jahre hatte, nicht rechtzeitig optiert hat oder erst später Bürgermeister wurde, fällt
+  nicht unter dieses Gesetz, sondern unter das NÖ Landes- und Gemeindebezügegesetz 1997 (§ 25 Abs 1).
+* Wer optiert, kann mit zehn Jahren insgesamt eine Pension nach diesem Gesetz erwerben, deren Satz aber nur die Monate bis
+  Juni 1998 zählt und deshalb stets unter 50 v.H. liegt (`optionsPromille_unter_50`).
+* Bei 60 Monaten sind das 24,96 v.H. und ein Beitragssatz von 5,88 v.H. (kaufmännisch gerundet).
+
+## Rechtsprechung
+
+* VwGH 2010/12/0176 vom 20. Oktober 2014, ECLI:AT:VWGH:2014:2010120176.X01 (zum GdBezügeG NÖ 1975): Nach § 23 optierende
+  Bürgermeister brauchen zehn Jahre Amtszeit, für die Bemessung zählen nur die Zeiten vor dem 1. Juli 1998, die
+  späteren Beiträge zählen nicht, obwohl sie zu leisten sind.
+* VwGH 2010/12/0176, ECLI:AT:VWGH:2014:2010120176.X02: Auf Optierende ist das NÖ Landes- und Gemeindebezügegesetz 1997 nicht
+  wie bei § 22 Abs 3 Z 1 anzuwenden.
+* VwGH 94/12/0077 vom 19. März 1997, ECLI:AT:VWGH:1997:1994120077.X01: Die Hinterbliebenenpension nach § 14 Abs 1 setzt voraus,
+  dass der Bürgermeister nach dem Inkrafttreten der vierten Novelle (9. März 1991) verstorben ist. Für den 9. März 1991 selbst
+  sagt § 20 Abs 5 („vor dem“) nichts Ausschließendes, der Rechtssatz spricht von „nach“: `offen`.
+
+## Nicht modelliert
+
+* § 22 Abs 3 Z 1 und 2 lit b (die anzuwendenden Bestimmungen des Gesetzes von 1997 und des Abschnitts V), § 22 Abs 4 (der
+  Bezug als Bemessungsgrundlage ist die Eingabe).
+* § 24 Abs 8 (Anteil der Gemeinde und Kürzung der Bezüge nach dem Gesetz von 1997).
+* § 25 Abs 2 bis 4 (Aufzinsung und Überweisungsbeträge).
+* § 14 Abs 2 bis 6 (wer Hinterbliebener ist, Verweise auf die GBDO, Beginn).
+-/
+
+-- Modultabelle: §§ 14 Abs 1, 20 Abs 5, 22, 23, 24, 25 Abs 1 NÖ GBezG | `stellung`, `beginn`, `optionsPromille_unter_50`
+
+namespace AustrianLawLean.NOeGBezG.Option
+
+open AustrianLawLean.NOeGBezG.Amtsbezug AustrianLawLean.NOeGBezG.Pension AustrianLawLean.Grundlagen Grundlagen.Wertung
+
+/-- Wie ein Bürgermeister nach dem Übergangsrecht steht (§§ 22 bis 25). -/
+inductive Stellung where
+  /-- § 22 Abs 1: zehn Jahre Amtszeit mit Ablauf des 30. Juni 1998. -/
+  | altfall
+  /-- §§ 23, 24: weniger als zehn Jahre, am 30. Juni 1998 im Amt, fristgerecht erklärt. -/
+  | optiert
+  /-- § 25 Abs 1 Z 1 oder 2: das Gesetz von 1997 tritt an die Stelle dieses Gesetzes. -/
+  | gesetz1997
+  /-- Weder noch (etwa vor dem 30. Juni 1998 mit weniger als zehn Jahren ausgeschieden): §§ 22 bis 25 sagen dazu nichts. -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- Der letzte Tag der Erklärungsfrist nach § 23. -/
+def fristOption : Datum := ⟨1998, 12, 31⟩
+
+/-- Wurde die Erklärung nach § 23 fristgerecht abgegeben? `none`: keine Erklärung. -/
+def fristgerecht : Option Datum → Bool
+  | none => false
+  | some d => d.le fristOption
+
+/-- Stellung nach §§ 22, 23 und 25 Abs 1. `ersteBetrauungNach1998` ist die erstmalige Betrauung nach dem 30. Juni 1998,
+    `imAmtAm30Juni1998` die Ausübung des Amtes an diesem Tag, `monateBis1998` die Amtszeit bis dahin. Die Widerspruchsfälle
+    (neu betraut und zugleich damals im Amt) sind unmöglich und geben `none`. -/
+def stellung (ersteBetrauungNach1998 imAmtAm30Juni1998 : Bool) (monateBis1998 : Nat) (erklaerung : Option Datum) :
+    Option Stellung :=
+  if ersteBetrauungNach1998 then
+    (if imAmtAm30Juni1998 || monateBis1998 != 0 then none else some .gesetz1997)
+  else if 10 ≤ amtsjahre monateBis1998 then some .altfall
+  else if imAmtAm30Juni1998 then (if fristgerecht erklaerung then some .optiert else some .gesetz1997)
+  else some .nichtGeregelt
+
+/-- Fristgerecht ist die Erklärung vom 31. Dezember 1998, nicht mehr die vom 1. Jänner 1999; ohne Erklärung oder ohne Amt am
+    Stichtag gibt es keine Option. -/
+example : stellung false true 60 (some ⟨1998, 12, 31⟩) = some .optiert ∧
+    stellung false true 60 (some ⟨1999, 1, 1⟩) = some .gesetz1997 ∧ stellung false true 60 none = some .gesetz1997 ∧
+    stellung false false 60 (some ⟨1998, 7, 1⟩) = some .nichtGeregelt ∧ stellung false true 114 none = some .altfall ∧
+    stellung false true 113 none = some .gesetz1997 ∧ stellung true false 0 none = some .gesetz1997 ∧
+    stellung true true 0 none = none := by
+  decide
+
+/-- Ergebnis für die Pension nach diesem Gesetz. -/
+inductive Anspruch where
+  /-- Anspruch dem Grunde nach, mit dem Beginn nach dem Alter. -/
+  | besteht (ab : Beginn)
+  /-- Nach diesem Gesetz kein Anspruch (weniger als zehn Jahre oder § 19). -/
+  | keiner
+  /-- § 25 Abs 1: das Gesetz von 1997 gilt anstelle dieses Gesetzes. -/
+  | nach1997
+  /-- Das Übergangsrecht sagt zu dieser Lage nichts. -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- Anspruch und Beginn: § 12 Abs 1 mit § 22 Abs 1 und § 24 Abs 2, §§ 19 und 27. `monate` ist die gesamte Amtszeit bis zum
+    Ausscheiden (höchstens mit `monateBis1998` unmöglich kleiner: `none`). Z 3 (Unfähigkeit) ist nicht geprüft. -/
+def beginn (s : Stellung) (monateBis1998 monate : Nat) (ausscheiden : Datum) (lebensmonate : Nat) : Option Anspruch :=
+  if monate < monateBis1998 then none
+  else match s with
+    | .gesetz1997 => some .nach1997
+    | .nichtGeregelt => some .nichtGeregelt
+    | .altfall | .optiert =>
+      if amtsjahre monate < 10 then some .keiner
+      else match beginnNachAlter ausscheiden lebensmonate with
+        | .keinAnspruch => some .keiner
+        | b => some (.besteht b)
+
+/-- Wer unter das Gesetz von 1997 fällt, hat nach diesem Gesetz keinen Pensionsbeginn, gleich wie lange er im Amt war. -/
+theorem beginn_gesetz1997 (mb m l : Nat) (d : Datum) (h : mb ≤ m) :
+    beginn .gesetz1997 mb m d l = some .nach1997 := by
+  have h' : ¬ m < mb := by omega
+  simp [beginn, h']
+
+example : beginn .gesetz1997 60 400 ⟨2010, 1, 31⟩ 800 = some .nach1997 := beginn_gesetz1997 _ _ _ _ (by decide)
+
+example : beginn .optiert 60 120 ⟨2008, 1, 31⟩ 738 = some (.besteht .monatNachAusscheiden) ∧
+    beginn .optiert 60 113 ⟨2008, 1, 31⟩ 738 = some .keiner ∧
+    beginn .optiert 60 114 ⟨2008, 1, 31⟩ 737 = some (.besteht .mitVollendung) ∧
+    beginn .altfall 120 119 ⟨2008, 1, 31⟩ 738 = none ∧ beginn .altfall 120 120 ⟨1974, 6, 30⟩ 738 = some .keiner := by
+  decide
+
+/-- Abfindung nach § 11 Abs 1: nur für Ausscheiden nach dem 30. Juni 1974 (§ 19) und vor dem 1. Juli 1998 (§ 22 Abs 3 Z 2
+    lit a nimmt § 11 für die Zeit danach aus). `none`: keine Abfindung nach dieser Bestimmung. -/
+def abfindung (ausscheiden : Datum) (monate : Nat) : Option Nat :=
+  if ausscheiden.le grenze1974 || (⟨1998, 7, 1⟩ : Datum).le ausscheiden then none else abfindungsFaktor monate
+
+example : abfindung ⟨1974, 7, 1⟩ 60 = some 4 ∧ abfindung ⟨1974, 6, 30⟩ 60 = none ∧ abfindung ⟨1998, 6, 30⟩ 60 = some 4 ∧
+    abfindung ⟨1998, 7, 1⟩ 60 = none := by
+  decide
+
+/-- Prozentsatz der Optionspension in Tausendstel-Prozent (§ 24 Abs 3): ganzzahlige Monate vor dem 1. Juli 1998 mal 0,416. -/
+def optionsPromille (monateBis1998 : Nat) : Nat := monateBis1998 * 416
+
+/-- Wer optiert, hatte weniger als zehn Jahre; sein Satz liegt stets unter 50 v.H. -/
+theorem optionsPromille_unter_50 (m : Nat) (h : amtsjahre m < 10) : optionsPromille m < 50000 := by
+  have h' : ¬ 114 ≤ m := fun hm => by
+    have := (amtsjahre_zehn_genau_ab_114 m).mpr hm
+    omega
+  unfold optionsPromille
+  omega
+
+example : optionsPromille 113 < 50000 := optionsPromille_unter_50 113 (by decide)
+
+/-- 60 Monate geben 24,96 v.H. -/
+example : optionsPromille 60 = 24960 := by decide
+
+/-- Optionspension in Cent: Bemessungsgrundlage mal Satz nach § 24 Abs 3, `rundungOffen`, wenn es nicht aufgeht. -/
+def optionsPension (bemessungCent monateBis1998 : Nat) : Geld :=
+  if (bemessungCent * optionsPromille monateBis1998) % 100000 = 0 then
+    .cent (bemessungCent * optionsPromille monateBis1998 / 100000)
+  else .rundungOffen
+
+example : optionsPension 100000 60 = .cent 24960 ∧ optionsPension 100001 60 = .rundungOffen := by
+  decide
+
+/-- Beitragssatz nach § 24 Abs 6 und 7 in Hundertstel-Prozent: 11,75 v.H. mal Monate vor dem 1. Juli 1998 durch 120,
+    kaufmännisch gerundet (Lesart). -/
+def optionsBeitragssatz (monateBis1998 : Nat) : Nat := (1175 * monateBis1998 + 60) / 120
+
+/-- Gegenlesart: abgerundet. -/
+def optionsBeitragssatzAbgerundet (monateBis1998 : Nat) : Nat := 1175 * monateBis1998 / 120
+
+/-- Bei 60 Monaten 5,88 v.H. gegen 5,87 v.H.; bei 113 Monaten 11,06 v.H. -/
+example : optionsBeitragssatz 60 = 588 ∧ optionsBeitragssatzAbgerundet 60 = 587 ∧ optionsBeitragssatz 113 = 1106 ∧
+    optionsBeitragssatz 0 = 0 := by
+  decide
+
+/-- Der Optionsbeitragssatz liegt bei weniger als zehn Jahren unter den 11,75 v.H. des § 17 Abs 1. -/
+theorem optionsBeitragssatz_unter_regel (m : Nat) (h : amtsjahre m < 10) : optionsBeitragssatz m < 1175 := by
+  have h' : ¬ 114 ≤ m := fun hm => by
+    have := (amtsjahre_zehn_genau_ab_114 m).mpr hm
+    omega
+  unfold optionsBeitragssatz
+  omega
+
+example : optionsBeitragssatz 100 < 1175 := optionsBeitragssatz_unter_regel 100 (by decide)
+
+/-- Besteht für den `n`-ten Monat der ruhegenussfähigen Gesamtzeit (nach dem 30. Juni 1998) noch Beitragspflicht
+    (§ 24 Abs 5)? Bis 114 ja, ab 121 nein, dazwischen offen (Kopf). -/
+def beitragspflichtig (n : Nat) : Wertung :=
+  if n ≤ 114 then .ja else if n ≤ 120 then .offen else .nein
+
+example : beitragspflichtig 114 = .ja ∧ beitragspflichtig 115 = .offen ∧ beitragspflichtig 120 = .offen ∧
+    beitragspflichtig 121 = .nein := by
+  decide
+
+/-- Der Tag der vierten Novelle (§ 20 Abs 5 und VwGH 94/12/0077). -/
+def tag1991 : Datum := ⟨1991, 3, 9⟩
+
+/-- Der erste Tag, für den §§ 22 bis 25 gelten (§ 21). -/
+def tag1998 : Datum := ⟨1998, 7, 1⟩
+
+/-- Hinterbliebenenpension nach § 14 Abs 1: der Bürgermeister hatte am Sterbetag Anspruch auf die Pension oder die dafür
+    erforderliche Amtszeit (`amtszeitOderAnspruch`); Tod oder Todeserklärung nicht vor dem 9. März 1991 (§ 20 Abs 5). Am
+    9. März 1991 selbst `offen` (Rechtssatz: „nach“). Bei Tod ab dem 1. Juli 1998 zählt zusätzlich die Stellung nach
+    §§ 22 bis 25 (§ 22 Abs 2, § 24 Abs 4): unter dem Gesetz von 1997 `nein` nach diesem Gesetz, ohne Regelung `offen`. -/
+def hinterbliebeneNachTod (tod : Datum) (s : Stellung) (amtszeitOderAnspruch : Bool) : Wertung :=
+  if !amtszeitOderAnspruch || tod.lt tag1991 then .nein
+  else if tod = tag1991 then .offen
+  else if tod.lt tag1998 then .ja
+  else match s with
+    | .altfall | .optiert => .ja
+    | .gesetz1997 => .nein
+    | .nichtGeregelt => .offen
+
+example : hinterbliebeneNachTod ⟨1991, 3, 8⟩ .altfall true = .nein ∧ hinterbliebeneNachTod ⟨1991, 3, 9⟩ .altfall true = .offen ∧
+    hinterbliebeneNachTod ⟨1991, 3, 10⟩ .gesetz1997 true = .ja ∧ hinterbliebeneNachTod ⟨1998, 6, 30⟩ .gesetz1997 true = .ja ∧
+    hinterbliebeneNachTod ⟨1998, 7, 1⟩ .gesetz1997 true = .nein ∧ hinterbliebeneNachTod ⟨1998, 7, 1⟩ .optiert true = .ja ∧
+    hinterbliebeneNachTod ⟨1998, 7, 1⟩ .nichtGeregelt true = .offen ∧
+    hinterbliebeneNachTod ⟨2000, 1, 1⟩ .altfall false = .nein := by
+  decide
+
+end AustrianLawLean.NOeGBezG.Option
