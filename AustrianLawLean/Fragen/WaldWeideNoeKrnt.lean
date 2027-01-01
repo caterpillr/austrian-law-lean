@@ -35,11 +35,18 @@ theorem frage_ablosung_zustimmung :
     NOeWWSG.Ablosung.zustimmungHalberWert ⟨2027, 1, 2⟩ 1000 500 = .offen := by
   decide
 
+/-- **Frage:** In Niederösterreich ist im Juni 2026 das Wohnhaus auf unserem Heimgut durch ein Unwetter beschädigt worden. Wir haben noch nicht gemeldet und auch keinen Holzanspruch erhoben. Bis wann müssen wir das tun?
+    **Antwort:** Den Anspruch auf Elementarholz müssen Sie bis zum Ende des Kalenderjahres erheben, das auf das Ereignisjahr folgt, also bis 31. Dezember 2027 (§ 38 Abs 1 Z 2 NÖ WWSG). Ist das Gebäude vor der Meldung ganz oder teilweise wiederhergestellt worden, erlischt der Anspruch schon früher (Z 1). Fällt das Jahresende auf ein Wochenende, ist ein Erheben in den zwei folgenden Tagen offen. -/
+theorem frage_elementarholz_jahresende :
+    Elementarholz.anspruchNochMoeglich ⟨2027, 1, 2⟩ ⟨true, ⟨2026, 6, 1⟩, ⟨2026, 6, 1⟩, false⟩ ⟨2027, 12, 31⟩ = .ja ∧
+    Elementarholz.anspruchNochMoeglich ⟨2027, 1, 2⟩ ⟨true, ⟨2026, 6, 1⟩, ⟨2026, 6, 1⟩, true⟩ ⟨2027, 3, 1⟩ = .nein := by
+  decide
+
 /-- **Frage:** In Niederösterreich ist nach einem Sturm das Wohnhaus auf unserem Heimgut beschädigt. Wir haben einen Anspruch auf Holz aus dem Wald. Wie lange haben wir Zeit, die Meldung zu machen?
     **Antwort:** Vier Wochen ab dem Elementarereignis, wenn das Heimgut selbst betroffen ist (§ 37 Abs 1 NÖ WWSG). Bei anderen Gebäuden, etwa abgelegenen Bauten, laufen die vier Wochen ab dem Tag, an dem Sie vom Schaden erfahren. Was eine verspätete Meldung nach sich zieht, sagt das Gesetz nicht: das ist offen. -/
 theorem frage_elementarholz_meldung :
-    Elementarholz.meldungRechtzeitig ⟨2027, 1, 2⟩ ⟨true, ⟨2027, 1, 1⟩, ⟨2027, 1, 20⟩⟩ ⟨2027, 1, 29⟩ = .ja ∧
-    Elementarholz.meldungRechtzeitig ⟨2027, 1, 2⟩ ⟨true, ⟨2027, 1, 1⟩, ⟨2027, 1, 20⟩⟩ ⟨2027, 1, 30⟩ = .offen := by
+    Elementarholz.meldungRechtzeitig ⟨2027, 1, 2⟩ ⟨true, ⟨2027, 1, 1⟩, ⟨2027, 1, 20⟩, false⟩ ⟨2027, 1, 29⟩ = .ja ∧
+    Elementarholz.meldungRechtzeitig ⟨2027, 1, 2⟩ ⟨true, ⟨2027, 1, 1⟩, ⟨2027, 1, 20⟩, false⟩ ⟨2027, 1, 30⟩ = .offen := by
   decide
 
 /-- **Frage:** Ich habe in Niederösterreich ein Grenzzeichen einer Servitutsgrenze versetzt. Wie hoch kann die Strafe sein?

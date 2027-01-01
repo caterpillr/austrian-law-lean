@@ -59,6 +59,9 @@ Suche nach dem Gesetzestitel „Wald- und Weideservituten-Landesgesetz“ in Vwg
   der Text nicht angibt.
 * § 22 Abs 2, Abs 3 (Einlösung der Restfläche) und Abs 4 Satz 3 (Geldentschädigung an den Verpflichteten).
 * § 27 (Ermittlung des Wertes: Tarifpreise, Stockpreis, Zinsfuß).
+* § 40a Abs 6 und § 40b Abs 5 (Umweltverträglichkeitsprüfung vor dem Bescheid über eine Schaffung von Reinweide nach § 21, bei
+  Rodungen über 20 ha): eine Voraussetzung des Bescheides, die der Text an dieser Stelle nennt. Sie ist hier nicht geprüft; die
+  Ergebnisse dieses Moduls sagen nichts darüber, ob eine UVP nötig ist.
 
 Keine Rechtsauskunft. Siehe README.
 -/
