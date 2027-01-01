@@ -1,21 +1,20 @@
 import AustrianLawLean.GebG.Reisedokumente
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Konsulargebühren (KGG 1992 und Konsulargebührentarif)
 
-**Stand 1. Jänner 2027:** Die Anlage 1 hat ab 1. Jänner 2027 neue Tarifposten. Das Modul rechnet nur die hier zitierten
-Posten; die neuen sind nicht modelliert.
-
-Fassung: RIS, geltende Fassung am 7. Dezember 2026. Konsulargebührengesetz 1992 (Gesetzesnummer 10001162): § 1
-(`NOR40269416`), § 2 (`NOR40269450`), § 3 (`NOR12013765`), § 4 (`NOR12013766`), § 7 (`NOR40269418`), § 10 (`NOR12013772`), § 11
-(`NOR12013773`) und die Anlage zu § 1, der Konsulargebührentarif (`NOR40273611`, gültig ab 1. Jänner 2026, zuletzt geändert durch
-BGBl. I Nr. 97/2025). Eine künftige Fassung ist nicht kundgemacht: `--datum 2027-06-01` liefert dieselben Dokumente für § 2 und die
-Anlage.
+Fassung: RIS, abgefragt am 1. Jänner 2027. Konsulargebührengesetz 1992 (Gesetzesnummer 10001162): § 1
+(`NOR40269416`), § 2 (`NOR40282584`), § 3 (`NOR12013765`), § 4 (`NOR12013766`), § 7 (`NOR40269418`), § 10 (`NOR12013772`), § 11
+(`NOR12013773`) und die Anlage zu § 1, der Konsulargebührentarif (`NOR40282587`, ab 1. Jänner 2027, BGBl. I Nr. 129/2026).
+Bis 31. Dezember 2026: § 2 `NOR40269450`, Anlage `NOR40273611`. § 17 Abs 21 KGG: § 2 Abs 1 Z 4, Tarifpost 5 und Tarifpost 7 Abs 1
+und Abs 2 Z 3 in der neuen Fassung sind auf alle Vorgänge anzuwenden, für die der Abgabenanspruch ab dem 1. Jänner 2027
+entsteht; Tarifpost 14 tritt außer Kraft.
 
 Zitate (Auslassungen mit […]):
 * **§ 1 Abs 1 KGG:** „Für Amtshandlungen österreichischer Vertretungsbehörden in konsularischen Angelegenheiten sind Konsulargebühren
   gemäß diesem Bundesgesetz und dem einen Bestandteil dieses Bundesgesetzes bildenden Konsulargebührentarif (Anlage) zu entrichten.“
-* **§ 2 Abs 1 KGG:** „Von den Konsulargebühren sind befreit: 1. Amtshandlungen, bei denen im Einzelfall die Erhebung einer Gebühr dem
+* **§ 2 Abs 1 KGG (bis 31. Dezember 2026; ab 2027 lautet Z 4 nur ‚Amtshandlungen nach dem Asylgesetz 2005‘):** „Von den Konsulargebühren sind befreit: 1. Amtshandlungen, bei denen im Einzelfall die Erhebung einer Gebühr dem
   österreichischen öffentlichen Interesse erheblich zuwiderliefe; 2. Amtshandlungen, die den Schutz österreichischer Staatsbürger oder
   die Wahrung ihrer Interessen bei völkerrechtswidrigem Verhalten ausländischer Behörden betreffen; dasselbe gilt bei einem
   allgemeinen Ausnahme- oder Notzustand in dem Gebiet, in dem sich der Betroffene aufhält; diese Befreiung gilt nicht, wenn § 1 Abs. 3
@@ -56,7 +55,16 @@ Zitate (Auslassungen mit […]):
   (Vidimierung) für jeden Bogen […] 40 Euro (3) Bestätigung, dass es sich bei einem auf einer Urkunde angegebenen Übersetzer um einen im
   Amtsbereich der Vertretungsbehörde staatlich anerkannten Übersetzer handelt […] 80 Euro […] (5) Ausstellung einer Apostille […] 40
   Euro“
-* **Tarifpost 5:** „(1) In Staatsbürgerschaftsangelegenheiten 1. Staatsbürgerschaftsnachweis 71 Euro 2. sonstige Bestätigungen 62 Euro
+* **Tarifpost 5 ab 1. Jänner 2027:** „Antrag auf Ausstellung einer Strafregisterbescheinigung gemäß § 10 Abs. 1
+  Strafregistergesetz 1968, BGBl. Nr. 277/1968 26 Euro“; die Bescheinigungen „Kinder- und Jugendfürsorge“, „Pflege und Betreuung“ und
+  „terroristische und staatsfeindliche Strafsachen sowie Völkermord, Verbrechen gegen die Menschlichkeit, Kriegsverbrechen“ je „29 Euro“;
+  „Antrag auf Ausstellung eines neuen Führerscheins (Duplikat) gemäß § 15 FSG 73 Euro“. „Die Gebührenbefreiungen des § 14 Tarifpost
+  26 Abs. 7 und 10 GebG sind sinngemäß anzuwenden.“ Staatsbürgerschaftsnachweis 71, sonstige Bestätigung 62, Personenstandsurkunde
+  62, Ehefähigkeitszeugnis 193 und Bestätigung in anderen Angelegenheiten 62 Euro bleiben.
+* **Tarifpost 7 Abs 1 ab 1. Jänner 2027:** „Aufenthaltsvisum (Visum für den längerfristigen Aufenthalt, Visum D) für Personen ab sechs
+  Jahren 195 Euro“ und „für Kinder unter sechs Jahren 97 Euro“; die beiden Einreisetitel für Angehörige von Schutzberechtigten stehen
+  nicht mehr darin. Abs 2 Z 3 nennt jetzt auch Familienangehörige österreichischer Staatsbürgerinnen und Staatsbürger.
+* **Tarifpost 5 bis 31. Dezember 2026:** „(1) In Staatsbürgerschaftsangelegenheiten 1. Staatsbürgerschaftsnachweis 71 Euro 2. sonstige Bestätigungen 62 Euro
   (2) Personenstandsurkunden und Registerauszüge […] 62 Euro (3) Ehefähigkeitszeugnis und Bestätigung der Fähigkeit eine Partnerschaft
   zu begründen […] 193 Euro (4) In anderen Angelegenheiten […] 62 Euro (5) Gebührenfrei sind Lebensbestätigungen zum Bezug von Ruhe- oder
   Versorgungsgenüssen, Erziehungsbeiträgen, Pensionen oder Renten sowie Bescheinigungen, die für Zwecke der Verleihung der
@@ -95,7 +103,13 @@ Entscheidung eines Höchstgerichts; das Modell setzt nur den Wortlaut um.
 
 ## Anwendungsdatum
 
-Die Tarifposten in der Fassung des Bundesgesetzes BGBl. I Nr. 20/2025 (unter anderem Tarifposten 1, 2 Abs 1, 5, 6, 7 Abs 1 und 4, 9 Abs 1) und § 2 Abs 1 Z 5 gelten ab 1. Juli 2025 und sind auf alle Vorgänge anzuwenden, für die der Abgabenanspruch ab diesem Zeitpunkt entstanden ist (§ 17 Abs 19 KGG; Abs 20 für Tarifpost 1a ab 1. Jänner 2026). Das Modul hat keinen Zeitparameter und rechnet nur mit den heutigen Beträgen; für Amtshandlungen, deren Abgabenanspruch (§ 3: Beginn der Amtshandlung) vor dem 1. Juli 2025 entstanden ist, sind die Ergebnisse nicht gültig.
+`entstanden` ist der Tag, an dem der Abgabenanspruch entsteht (§ 3: Beginn der Amtshandlung). Ab dem 1. Jänner 2027 rechnet
+`gebuehr` die neue Fassung (§ 17 Abs 21), davor die alte; vor dem 1. Juli 2025 gibt es keine Antwort (`nichtGerechnet`). Eine
+Amtshandlung, die die Anlage an diesem Tag nicht als eigene Post nennt (Strafregisterbescheinigungen und Führerschein-Duplikat
+bis 2026, die beiden Einreisetitel für Angehörige ab 2027), ergibt `nichtImTarif`; ob eine andere Post greift, ist nicht
+gerechnet.
+
+Die Tarifposten in der Fassung des Bundesgesetzes BGBl. I Nr. 20/2025 (unter anderem Tarifposten 1, 2 Abs 1, 5, 6, 7 Abs 1 und 4, 9 Abs 1) und § 2 Abs 1 Z 5 gelten ab 1. Juli 2025 und sind auf alle Vorgänge anzuwenden, für die der Abgabenanspruch ab diesem Zeitpunkt entstanden ist (§ 17 Abs 19 KGG; Abs 20 für Tarifpost 1a ab 1. Jänner 2026). 
 
 ## Modellannahmen
 
@@ -124,9 +138,10 @@ Die Tarifposten in der Fassung des Bundesgesetzes BGBl. I Nr. 20/2025 (unter and
   Der Expresspass nach § 17 Abs 2 erster Satz Passgesetz (148 Euro) hat in der Konsulartarifpost 6 kein Gegenstück.
 * **Staatsbürgerschaft ist gebührenfrei in Teilen:** Zustellung, Protokoll, Abschrift und Bescheinigung für Zwecke der Verleihung kosten
   nichts (Tarifposten 1 Abs 5, 2 Abs 3, 3 Abs 3, 5 Abs 5); Anbringen nach Tarifpost 1 Abs 1 nicht.
-* **Befreiungen nach § 2 haben Rückausnahmen:** Asylverfahren sind befreit, aber nicht die Visa nach Tarifpost 7 Abs 1 Z 3 und 4
-  (Familienangehörige von Schutzberechtigten); die Geburtsbefreiung gilt nicht für den Ein-Tages-Expresspass nach Tarifpost 6 Abs 9
-  (`asyl_visum_nicht_befreit`, `express_kind_nicht_geburtsbefreit`).
+* **Befreiungen nach § 2 haben Rückausnahmen:** Die Geburtsbefreiung gilt nicht für den Ein-Tages-Expresspass nach Tarifpost 6
+  Abs 9 (`express_kind_nicht_geburtsbefreit`). Bis 31. Dezember 2026 waren Asylverfahren befreit, aber nicht die Visa nach Tarifpost 7
+  Abs 1 Z 3 und 4 (Familienangehörige von Schutzberechtigten); ab 1. Jänner 2027 hat die Asylbefreiung keine Ausnahme mehr und die
+  Posten sind gestrichen (`kgg_asyl_grenztag`).
 
 ## Nicht modelliert
 
@@ -134,9 +149,10 @@ Die Tarifposten in der Fassung des Bundesgesetzes BGBl. I Nr. 20/2025 (unter and
   Pensionen oder Renten (das Modell kennt nur den Teil für Zwecke der Verleihung der Staatsbürgerschaft, `staatsbuergerschaftszweck`),
   die Gebührenfreiheit nach Tarifpost 2 Abs 2 (Quittungen und Verpflichtungserklärungen zu Unterstützungs- und Heimsendungsdarlehen,
   die das Modell nicht als Amtshandlung kennt) und nach Tarifpost 7 Abs 2 (Visum D für Forscher aus Drittstaaten, Vertreter
-  gemeinnütziger Organisationen bis 18 Jahre und begünstigte Drittstaatsangehörige; `visumD` kostet im Modell immer 195 Euro, auch für
-  diese Gruppen).
-* Die Tarifposten 10 bis 14 (Vernehmung, Verwahrnisse, Amtshandlungen außerhalb des Amtes, Depoterrichtungen, Rechtshilfeersuchen), die
+  gemeinnütziger Organisationen bis 18 Jahre, begünstigte Drittstaatsangehörige und ab 2027 Familienangehörige österreichischer
+  Staatsangehöriger): ob eine dieser Gruppen vorliegt, ist Eingabe (`visumGebuehrenfrei`).
+* Die Tarifposten 10 bis 14 (Vernehmung, Verwahrnisse, Amtshandlungen außerhalb des Amtes, Depoterrichtungen, Rechtshilfeersuchen;
+  Tarifpost 14 ist ab 2027 aufgehoben), die Weiterleitungsregeln der Tarifpost 5 zum GebG, die
   Tarifpost 1a (Aufenthaltstitel), Tarifpost 7 Abs 3 (Abstandnahme im Einzelfall) und die Auslagenersätze (§ 1 Abs 2 bis 5, Tarifpost 4
   Abs 4, Tarifpost 6 Abs 7).
 * Die Überschreitung des Bogens nach § 7 Abs 1, die Rechtsgemeinschaft nach § 7 Abs 2, die Abstandnahme nach § 9, die Umrechnung in
@@ -146,11 +162,18 @@ Die Tarifposten in der Fassung des Bundesgesetzes BGBl. I Nr. 20/2025 (unter and
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: KGG 1992 und Konsulargebührentarif (Tarifposten 1 bis 7 und 9, Befreiungen nach § 2, Zuschlag von 50 Prozent außerhalb der Dienstzeit), keine Rechtsprechung | `gebuehr_beispiele`, `gebuehr_grenzfaelle`, `zuschlag_exakt`, `asyl_visum_nicht_befreit`, `express_kind_nicht_geburtsbefreit`, `passgebuehr_wie_gebG`, `grundbetrag_durch_100_teilbar`
+-- Modultabelle: KGG 1992 und Konsulargebührentarif (Tarifposten 1 bis 7 und 9, Befreiungen nach § 2, Zuschlag von 50 Prozent außerhalb der Dienstzeit, Fassungen vor und ab 2027), keine Rechtsprechung | `gebuehr_beispiele`, `gebuehr_grenzfaelle`, `zuschlag_exakt`, `kgg_asyl_grenztag`, `express_kind_nicht_geburtsbefreit`, `passgebuehr_wie_gebG`, `grundbetrag_durch_100_teilbar`
 
 namespace AustrianLawLean.KGG.Konsulargebuehren
 
 open AustrianLawLean.GebG.Reisedokumente
+open AustrianLawLean.Grundlagen (Datum)
+
+/-- § 17 Abs 21 KGG: Ab diesem Tag des Abgabenanspruchs gelten § 2 Abs 1 Z 4, Tarifpost 5 und 7 in der neuen Fassung. -/
+def neuAb : Datum := ⟨2027, 1, 1⟩
+
+/-- Ab diesem Tag rechnet das Modul (§ 17 Abs 19 KGG: Tarif in der Fassung BGBl. I Nr. 20/2025). -/
+def modellAb : Datum := ⟨2025, 7, 1⟩
 
 /-- Die Amtshandlungen der modellierten Tarifposten 1 bis 7 und 9. -/
 inductive Amtshandlung where
@@ -182,8 +205,15 @@ inductive Amtshandlung where
   | personenstandsurkunde
   /-- Tarifpost 5 Abs 3: Ehefähigkeitszeugnis. -/
   | ehefaehigkeitszeugnis
-  /-- Tarifpost 5 Abs 4: Bestätigung in anderen Angelegenheiten. -/
+  /-- Tarifpost 5 (ab 2027 letzte Ziffer; davor Abs 4): Bestätigung in anderen Angelegenheiten. -/
   | sonstigeBestaetigung
+  /-- Tarifpost 5 ab 2027: Strafregisterbescheinigung nach § 10 Abs 1 StRegG. -/
+  | strafregisterbescheinigung
+  /-- Tarifpost 5 ab 2027: Strafregisterbescheinigung nach § 10 Abs 1a, 1c oder 1e StRegG (Kinder- und Jugendfürsorge, Pflege und
+      Betreuung, Terrorismus und Völkermord). -/
+  | strafregisterbescheinigungBesondere
+  /-- Tarifpost 5 ab 2027: Antrag auf ein Führerschein-Duplikat (§ 15 FSG). -/
+  | fuehrerscheinDuplikat
   /-- Tarifpost 6 Abs 1: Reisepass, Fremdenpass, Konventionsreisepass, Notpass. -/
   | reisepass
   /-- Tarifpost 6 Abs 2: Reisepass für Kinder unter 12 Jahren. -/
@@ -202,13 +232,13 @@ inductive Amtshandlung where
   | einTagesExpresspass
   /-- Tarifpost 6 Abs 9: Ein-Tages-Expresspass bis zur Vollendung des zwölften Lebensjahres. -/
   | einTagesExpresspassKind
-  /-- Tarifpost 7 Abs 1 Z 1: Visum D für Personen über sechs Jahren. -/
+  /-- Tarifpost 7 Abs 1 Z 1: Visum D für Personen über sechs Jahren (ab 2027: ab sechs Jahren). -/
   | visumD
   /-- Tarifpost 7 Abs 1 Z 2: Visum D für Kinder unter sechs Jahren. -/
   | visumDKind
-  /-- Tarifpost 7 Abs 1 Z 3: Einreisetitel für Familienangehörige von Schutzberechtigten über sechs Jahren. -/
+  /-- Tarifpost 7 Abs 1 Z 3 bis 2026: Einreisetitel für Familienangehörige von Schutzberechtigten über sechs Jahren. -/
   | einreisetitelFamilie
-  /-- Tarifpost 7 Abs 1 Z 4: Einreisetitel für Kinder unter sechs Jahren von Schutzberechtigten. -/
+  /-- Tarifpost 7 Abs 1 Z 4 bis 2026: Einreisetitel für Kinder unter sechs Jahren von Schutzberechtigten. -/
   | einreisetitelFamilieKind
   /-- Tarifpost 7 Abs 4: Wiedereinreisebewilligung. -/
   | wiedereinreisebewilligung
@@ -233,6 +263,9 @@ def grundbetrag : Amtshandlung → Nat
   | .personenstandsurkunde => 6200
   | .ehefaehigkeitszeugnis => 19300
   | .sonstigeBestaetigung => 6200
+  | .strafregisterbescheinigung => 2600
+  | .strafregisterbescheinigungBesondere => 2900
+  | .fuehrerscheinDuplikat => 7300
   | .reisepass => 11200
   | .reisepassKind => 4400
   | .aenderungReisepass => 4200
@@ -269,16 +302,30 @@ inductive Befreiung where
   | gebietskoerperschaft
   /-- Abs 2: bewilligte Verfahrenshilfe für eine bestimmte Rechtssache. -/
   | verfahrenshilfe
+  /-- Tarifpost 5 ab 2027: Gebührenbefreiung nach § 14 Tarifpost 26 Abs 7 oder 10 GebG, sinngemäß (nur Strafregisterbescheinigungen). -/
+  | strafregisterGebG
   deriving DecidableEq, Repr
 
-/-- Ob die Befreiung für die Amtshandlung wirkt: Asyl nicht für die Visa der Tarifpost 7 Abs 1 Z 3 und 4; Geburt nur innerhalb von
-24 Monaten und nicht für den Ein-Tages-Expresspass der Tarifpost 6 Abs 9. -/
-def Befreiung.wirkt : Befreiung → Amtshandlung → Bool
-  | .asyl, .einreisetitelFamilie => false
-  | .asyl, .einreisetitelFamilieKind => false
-  | .geburt _, .einTagesExpresspassKind => false
-  | .geburt m, _ => decide (m ≤ 24)
-  | _, _ => true
+/-- Ob die Befreiung für die Amtshandlung wirkt, wenn der Anspruch am Tag `entstanden` entsteht: Asyl bis 2026 nicht für die Visa der
+Tarifpost 7 Abs 1 Z 3 und 4; Geburt nur innerhalb von 24 Monaten und nicht für den Ein-Tages-Expresspass der Tarifpost 6 Abs 9;
+die GebG-Befreiung nur für Strafregisterbescheinigungen ab 2027. -/
+def Befreiung.wirkt : Befreiung → Amtshandlung → Datum → Bool
+  | .asyl, .einreisetitelFamilie, d => Datum.le neuAb d
+  | .asyl, .einreisetitelFamilieKind, d => Datum.le neuAb d
+  | .geburt _, .einTagesExpresspassKind, _ => false
+  | .geburt m, _, _ => decide (m ≤ 24)
+  | .strafregisterGebG, .strafregisterbescheinigung, d => Datum.le neuAb d
+  | .strafregisterGebG, .strafregisterbescheinigungBesondere, d => Datum.le neuAb d
+  | .strafregisterGebG, _, _ => false
+  | _, _, _ => true
+
+/-- Nennt die Anlage am Tag `d` eine eigene Post für die Amtshandlung? Strafregisterbescheinigungen und Führerschein-Duplikat erst ab
+2027, die Einreisetitel für Angehörige nur bis 2026. -/
+def imTarif (a : Amtshandlung) (d : Datum) : Bool :=
+  match a with
+  | .strafregisterbescheinigung | .strafregisterbescheinigungBesondere | .fuehrerscheinDuplikat => Datum.le neuAb d
+  | .einreisetitelFamilie | .einreisetitelFamilieKind => Datum.lt d neuAb
+  | _ => true
 
 /-- Der Sachverhalt. -/
 structure Fall where
@@ -293,6 +340,8 @@ structure Fall where
   visumGebuehrenfrei : Bool
   /-- Tarifpost 15: Die Amtshandlung ist außerhalb der regulären Dienstzeiten erforderlich. -/
   ausserhalbDienstzeit : Bool
+  /-- § 3: Tag, an dem die Amtshandlung beginnt und der Abgabenanspruch entsteht. -/
+  entstanden : Datum
   deriving DecidableEq, Repr
 
 /-- Nach dem Tarif gebührenfrei (Staatsbürgerschaftszweck, Visum-Gruppen). -/
@@ -301,7 +350,8 @@ def tarifFrei (f : Fall) : Bool :=
     (match f.amtshandlung with
      | .zustellung _ | .protokoll _ | .abschrift _ | .vervielfaeltigung _ => true
      | .staatsbuergerschaftsnachweis | .bestaetigungStaatsbuergerschaft | .personenstandsurkunde
-     | .ehefaehigkeitszeugnis | .sonstigeBestaetigung => true
+     | .ehefaehigkeitszeugnis | .sonstigeBestaetigung | .strafregisterbescheinigung
+     | .strafregisterbescheinigungBesondere => true
      | _ => false)) ||
   (f.visumGebuehrenfrei && (f.amtshandlung == .visumD || f.amtshandlung == .visumDKind))
 
@@ -313,28 +363,33 @@ inductive Ergebnis where
   | gebuehrenfrei
   /-- Gebühr in Cent (mit Zuschlag nach Tarifpost 15, falls einschlägig). -/
   | gebuehr (cent : Nat)
+  /-- Die Anlage nennt an diesem Tag keine eigene Post dafür; ob eine andere greift, ist nicht gerechnet. -/
+  | nichtImTarif
+  /-- Der Anspruch ist vor dem 1. Juli 2025 entstanden: nicht gerechnet. -/
+  | nichtGerechnet
   deriving DecidableEq, Repr
 
 /-- Der Zuschlag von 50 Prozent nach Tarifpost 15: auf den Betrag der Tarifpost, in Cent. -/
 def mitZuschlag (cent : Nat) (ausserhalb : Bool) : Nat :=
   if ausserhalb then cent + cent / 2 else cent
 
-/-- Die Konsulargebühr: zuerst die Befreiung nach § 2 (soweit sie für die Amtshandlung wirkt), dann die Freiheit nach dem Tarif, sonst
-der Betrag der Tarifpost, bei Amtshandlungen außerhalb der Dienstzeit mit Zuschlag. -/
+/-- Die Konsulargebühr: vor dem 1. Juli 2025 nicht gerechnet; sonst zuerst die Befreiung nach § 2 (soweit sie für die Amtshandlung
+wirkt), dann die Frage, ob die Anlage die Post nennt, dann die Freiheit nach dem Tarif, sonst der Betrag der Tarifpost, bei
+Amtshandlungen außerhalb der Dienstzeit mit Zuschlag. -/
 def gebuehr (f : Fall) : Ergebnis :=
-  match f.befreiung with
-  | some b =>
-    if b.wirkt f.amtshandlung then .befreit b
-    else if tarifFrei f then .gebuehrenfrei
-    else .gebuehr (mitZuschlag (grundbetrag f.amtshandlung) f.ausserhalbDienstzeit)
-  | none =>
-    if tarifFrei f then .gebuehrenfrei
-    else .gebuehr (mitZuschlag (grundbetrag f.amtshandlung) f.ausserhalbDienstzeit)
+  if Datum.lt f.entstanden modellAb then .nichtGerechnet
+  else
+    match f.befreiung.bind (fun b => if b.wirkt f.amtshandlung f.entstanden then some b else none) with
+    | some b => .befreit b
+    | none =>
+      if !imTarif f.amtshandlung f.entstanden then .nichtImTarif
+      else if tarifFrei f then .gebuehrenfrei
+      else .gebuehr (mitZuschlag (grundbetrag f.amtshandlung) f.ausserhalbDienstzeit)
 
 /-! ## Beispiele (jeder Ausgang kommt vor) -/
 
-/-- Ein Fall ohne Befreiung, ohne besondere Umstände. -/
-def regulaer (a : Amtshandlung) : Fall := ⟨a, none, false, false, false⟩
+/-- Ein Fall ohne Befreiung, ohne besondere Umstände, Anspruch am Tag `d`. -/
+def regulaer (a : Amtshandlung) (d : Datum) : Fall := ⟨a, none, false, false, false, d⟩
 
 /-- Beispiel (Beträge): Ein Reisepass kostet 112 Euro, ein Anbringen mit zwei Ansuchen und einer Beilage 81 Euro (2 mal 36 und 9),
 ein Protokoll mit drei Bogen 134 Euro (62 und 2 mal 36), eine Beglaubigung 80 Euro. -/
@@ -346,22 +401,62 @@ theorem grundbetrag_beispiele :
 /-- Beispiel (alle drei Ausgänge): Ein Reisepass kostet 112 Euro; mit Befreiung nach § 2 Abs 1 Z 7 (Wahlen) nichts; die Zustellung für die
 Staatsbürgerschaftsverleihung ist nach dem Tarif frei. -/
 theorem gebuehr_beispiele :
-    gebuehr (regulaer .reisepass) = .gebuehr 11200 ∧
-    gebuehr ⟨.reisepass, some .wahlen, false, false, false⟩ = .befreit .wahlen ∧
-    gebuehr ⟨.zustellung 0, none, true, false, false⟩ = .gebuehrenfrei := by
-  decide
+    gebuehr (regulaer .reisepass ⟨2027, 1, 1⟩) = .gebuehr 11200 ∧
+    gebuehr ⟨.reisepass, some .wahlen, false, false, false, ⟨2027, 1, 1⟩⟩ = .befreit .wahlen ∧
+    gebuehr ⟨.zustellung 0, none, true, false, false, ⟨2027, 1, 1⟩⟩ = .gebuehrenfrei := by
+  decide +kernel
 
-/-- Beispiel (Grenzfälle): Das Visum für Familienangehörige von Schutzberechtigten ist trotz Asylbefreiung gebührenpflichtig (260 Euro);
-die Geburtsbefreiung gilt im 24. Monat noch, im 25. nicht mehr, und nie für den Ein-Tages-Expresspass für Kinder; außerhalb der
-Dienstzeit kostet ein Leichenpass 186 Euro (124 und 62). -/
+/-- Beispiel (Grenzfälle): Die Geburtsbefreiung gilt im 24. Monat noch, im 25. nicht mehr, und nie für den Ein-Tages-Expresspass für
+Kinder; außerhalb der Dienstzeit kostet ein Leichenpass 186 Euro (124 und 62). -/
 theorem gebuehr_grenzfaelle :
-    gebuehr ⟨.einreisetitelFamilie, some .asyl, false, false, false⟩ = .gebuehr 26000 ∧
-    gebuehr ⟨.reisepassKind, some (.geburt 24), false, false, false⟩ = .befreit (.geburt 24) ∧
-    gebuehr ⟨.reisepassKind, some (.geburt 25), false, false, false⟩ = .gebuehr 4400 ∧
-    gebuehr ⟨.einTagesExpresspassKind, some (.geburt 3), false, false, false⟩ = .gebuehr 24500 ∧
-    gebuehr ⟨.leichenpass, none, false, false, true⟩ = .gebuehr 18600 ∧
-    gebuehr ⟨.visumD, none, false, true, false⟩ = .gebuehrenfrei := by
-  decide
+    gebuehr ⟨.reisepassKind, some (.geburt 24), false, false, false, ⟨2027, 1, 1⟩⟩ = .befreit (.geburt 24) ∧
+    gebuehr ⟨.reisepassKind, some (.geburt 25), false, false, false, ⟨2027, 1, 1⟩⟩ = .gebuehr 4400 ∧
+    gebuehr ⟨.einTagesExpresspassKind, some (.geburt 3), false, false, false, ⟨2027, 1, 1⟩⟩ = .gebuehr 24500 ∧
+    gebuehr ⟨.leichenpass, none, false, false, true, ⟨2027, 1, 1⟩⟩ = .gebuehr 18600 ∧
+    gebuehr ⟨.visumD, none, false, true, false, ⟨2027, 1, 1⟩⟩ = .gebuehrenfrei := by
+  decide +kernel
+
+/-- Asyl und die Einreisetitel für Angehörige: bis 31. Dezember 2026 trotz Asylbefreiung 260 bzw. 130 Euro, ab 1. Jänner 2027 befreit;
+ohne Befreiung nennt die Anlage ab 2027 keine Post mehr. -/
+theorem kgg_asyl_grenztag :
+    gebuehr ⟨.einreisetitelFamilie, some .asyl, false, false, false, ⟨2026, 12, 31⟩⟩ = .gebuehr 26000 ∧
+    gebuehr ⟨.einreisetitelFamilie, some .asyl, false, false, false, ⟨2027, 1, 1⟩⟩ = .befreit .asyl ∧
+    gebuehr ⟨.einreisetitelFamilieKind, some .asyl, false, false, false, ⟨2026, 12, 31⟩⟩ = .gebuehr 13000 ∧
+    gebuehr ⟨.einreisetitelFamilieKind, some .asyl, false, false, false, ⟨2027, 1, 1⟩⟩ = .befreit .asyl ∧
+    gebuehr (regulaer .einreisetitelFamilie ⟨2026, 12, 31⟩) = .gebuehr 26000 ∧
+    gebuehr (regulaer .einreisetitelFamilie ⟨2027, 1, 1⟩) = .nichtImTarif ∧
+    gebuehr ⟨.visumD, some .asyl, false, false, false, ⟨2026, 12, 31⟩⟩ = .befreit .asyl := by
+  decide +kernel
+
+/-- Strafregisterbescheinigungen und Führerschein-Duplikat stehen ab 2027 im Tarif (26, 29 und 73 Euro), die GebG-Befreiung wirkt nur
+bei den Bescheinigungen; vor dem 1. Juli 2025 gibt es keine Antwort. -/
+theorem kgg_strafregister_grenztag :
+    gebuehr (regulaer .strafregisterbescheinigung ⟨2026, 12, 31⟩) = .nichtImTarif ∧
+    gebuehr (regulaer .strafregisterbescheinigung ⟨2027, 1, 1⟩) = .gebuehr 2600 ∧
+    gebuehr (regulaer .strafregisterbescheinigungBesondere ⟨2027, 1, 1⟩) = .gebuehr 2900 ∧
+    gebuehr (regulaer .fuehrerscheinDuplikat ⟨2027, 1, 1⟩) = .gebuehr 7300 ∧
+    gebuehr (regulaer .fuehrerscheinDuplikat ⟨2026, 12, 31⟩) = .nichtImTarif ∧
+    gebuehr ⟨.strafregisterbescheinigung, some .strafregisterGebG, false, false, false, ⟨2027, 1, 1⟩⟩ = .befreit .strafregisterGebG ∧
+    gebuehr ⟨.strafregisterbescheinigungBesondere, some .strafregisterGebG, false, false, false, ⟨2027, 1, 1⟩⟩ =
+      .befreit .strafregisterGebG ∧
+    gebuehr ⟨.fuehrerscheinDuplikat, some .strafregisterGebG, false, false, false, ⟨2027, 1, 1⟩⟩ = .gebuehr 7300 ∧
+    gebuehr ⟨.strafregisterbescheinigung, none, true, false, false, ⟨2027, 1, 1⟩⟩ = .gebuehrenfrei ∧
+    gebuehr ⟨.strafregisterbescheinigungBesondere, none, true, false, false, ⟨2027, 1, 1⟩⟩ = .gebuehrenfrei ∧
+    gebuehr (regulaer .reisepass ⟨2025, 6, 30⟩) = .nichtGerechnet ∧
+    gebuehr (regulaer .reisepass ⟨2025, 7, 1⟩) = .gebuehr 11200 := by
+  decide +kernel
+
+/-- Grenzfälle der Tarife: Beilage bei der Zustellung, Protokoll ohne Bogen und mit einem, Staatsbürgerschaftszweck und Visumfreiheit
+nur für die genannten Posten, GebG-Befreiung erst ab 2027. -/
+theorem kgg_tarif_grenzfaelle :
+    grundbetrag (.zustellung 1) = 3600 ∧ grundbetrag (.protokoll 0) = 0 ∧ grundbetrag (.protokoll 1) = 6200 ∧
+    gebuehr ⟨.reisepass, none, true, false, false, ⟨2027, 1, 1⟩⟩ = .gebuehr 11200 ∧
+    gebuehr ⟨.reisepass, none, false, true, false, ⟨2027, 1, 1⟩⟩ = .gebuehr 11200 ∧
+    gebuehr (regulaer .visumD ⟨2027, 1, 1⟩) = .gebuehr 19500 ∧
+    gebuehr ⟨.visumDKind, none, false, true, false, ⟨2027, 1, 1⟩⟩ = .gebuehrenfrei ∧
+    gebuehr ⟨.strafregisterbescheinigung, some .strafregisterGebG, false, false, false, ⟨2026, 12, 31⟩⟩ = .nichtImTarif ∧
+    gebuehr ⟨.strafregisterbescheinigungBesondere, some .strafregisterGebG, false, false, false, ⟨2026, 12, 31⟩⟩ = .nichtImTarif := by
+  decide +kernel
 
 /-! ## Sätze -/
 
@@ -381,25 +476,21 @@ theorem zuschlag_exakt (a : Amtshandlung) :
   simp only [mitZuschlag, ↓reduceIte]
   omega
 
-/-- Asylverfahren: Die Befreiung nach § 2 Abs 1 Z 4 gilt nicht für die Visa der Tarifpost 7 Abs 1 Z 3 und 4. -/
-theorem asyl_visum_nicht_befreit :
-    Befreiung.wirkt .asyl .einreisetitelFamilie = false ∧ Befreiung.wirkt .asyl .einreisetitelFamilieKind = false ∧
-    Befreiung.wirkt .asyl .visumD = true := by
-  decide
-
 /-- Die Geburtsbefreiung gilt nicht für den Ein-Tages-Expresspass der Tarifpost 6 Abs 9, auch innerhalb der zwei Jahre. -/
-theorem express_kind_nicht_geburtsbefreit (m : Nat) : Befreiung.wirkt (.geburt m) .einTagesExpresspassKind = false := by
+theorem express_kind_nicht_geburtsbefreit (m : Nat) (d : Datum) :
+    Befreiung.wirkt (.geburt m) .einTagesExpresspassKind d = false := by
   rfl
 
-/-- Ein Fall ohne Befreiung und ohne Tarifbefreiung kostet den Betrag der Tarifpost (ohne Zuschlag). -/
-theorem regulaer_kostet_tarif (a : Amtshandlung) (h : tarifFrei (regulaer a) = false) :
-    gebuehr (regulaer a) = .gebuehr (grundbetrag a) := by
+/-- Ein Fall ohne Befreiung und ohne Tarifbefreiung kostet ab dem 1. Juli 2025 den Betrag der Tarifpost (ohne Zuschlag), wenn die
+Anlage die Post an diesem Tag nennt. -/
+theorem regulaer_kostet_tarif (a : Amtshandlung) (d : Datum) (hd : Datum.lt d modellAb = false) (ht : imTarif a d = true)
+    (h : tarifFrei (regulaer a d) = false) : gebuehr (regulaer a d) = .gebuehr (grundbetrag a) := by
   unfold regulaer at h ⊢
-  simp [gebuehr, h, mitZuschlag]
+  simp [gebuehr, hd, ht, h, mitZuschlag]
 
 /-- Nicht-Leerheit des Hauptsatzes: Es gibt einen gebührenpflichtigen Fall mit 112 Euro. -/
 theorem gebuehr_nicht_leer : ∃ f, gebuehr f = .gebuehr 11200 :=
-  ⟨regulaer .reisepass, by decide⟩
+  ⟨regulaer .reisepass ⟨2027, 1, 1⟩, by decide +kernel⟩
 
 /-- Die Passgebühren des Konsulartarifs stimmen mit denen des § 14 Tarifpost 9 GebG überein. -/
 theorem passgebuehr_wie_gebG :
