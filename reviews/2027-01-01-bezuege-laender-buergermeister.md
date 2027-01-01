@@ -58,3 +58,34 @@ Zählung: Klasse 1: 4; Klasse 2: 7; Klasse 3: 11; Klasse 4: 2.
 * Offene Wertungen bleiben offen; Rundung wird nicht erfunden.
 * Nicht prüfbar mit den vorgegebenen Quellen: die Angaben zu LVwG-AV-1030/001-2020, VwGH 2010/12/0176 und die ergebnislosen
   Rechtsprechungssuchen.
+
+## Erledigung
+
+Die Befunde sind am Code oder am Text geprüft (Wortlaut des Gesamttextes). Die Zahl in Klammern ist die Nummer im Bericht oben.
+
+| Nr | Erledigung |
+| --- | --- |
+| 1 | Behoben: `OoeBMBezG/Bezug.lean` hat einen Abschnitt „Geltungsbereich“ mit § 1; die Fragen nennen die Voraussetzung „nach § 1“. |
+| 2 | Behoben: Kürzung des § 15 Abs 5 zählt nach dem Wortlaut bis zum 65. Geburtstag; die Frage der Tabellenstufe ist als offen benannt (`OoeBMBezG/Pension.lean`, Kopf und Annahmen). |
+| 3 | Behoben: Befund in `NOeLGBezG/Bezug.lean` wieder richtig formuliert (sinkt nie). |
+| 4 | Behoben: `fortzahlungMonate` ist eine Höchstdauer; Docstring und Befund präzisiert. |
+| 5 | Offen im Modul benannt: § 10 Abs 1 Satz 2 (§§ 45, 54 ASVG) wird nicht gerechnet; Eingabe ist zu begrenzen (`NOeLGBezG/Pension.lean`, Nicht modelliert). |
+| 6 | Offen benannt: anteilige Sonderzahlungen bei der Fortzahlung (`NOeLGBezG/Bezug.lean`, `fortzahlung`). |
+| 7 | Offen benannt: neue Dauer nur für Beendigungen ab 2024 (§ 26 Abs 6); der Stichtag ist nicht geprüft. |
+| 8 | Ergänzt: Voraussetzungen des § 6 in der Frage-Antwort (`Fragen/BezuegeBuergermeisterLaender.lean`). |
+| 9 | Ergänzt: pensionsversicherungsfreies Dienstverhältnis (§ 10 Abs 2) in der Antwort. |
+| 10 | Offen benannt: § 34 Oö. (feste Euro-Beträge vor 1973) nicht gerechnet (`OoeBMBezG/Bezug.lean`). |
+| 11 | Behoben: `amtsbezugCentStichtag` nimmt Jahr und Monat (Stichtag 1. Juli 1998). |
+| 12 | Behoben: Formulierung „Gemeindeorgane“ durch Bürgermeister ersetzt (§ 17 Abs 3). |
+| 13 | Behoben: Nicht-modelliert-Liste korrigiert (§ 15 Abs 3, § 6 Abs 4). |
+| 14 | Behoben: § 26 Abs 7 nur für Entschädigungen, nicht § 15 Abs 1. |
+| 15 | Behoben: Sonderregeln § 26 Abs 3 und 10 bis 13 sind benannt, nicht gerechnet. |
+| 16 | Behoben: „seit 1. Jänner 2015“ als Erfassungsstichtag des RIS-Index gekennzeichnet. |
+| 17 | Behoben: Zuschreibung an die 8. Novelle entfernt. |
+| 18 | Behoben: Stichtag ist das Jahr des Beitragsmonats. |
+| 19 | Behoben: Zitate an den Wortlaut angeglichen („Abs. 2 Z 1“, „Ruhebezugs“); Einzelbegriffe in ‚…‘. |
+| 20 | Behoben: § 15 Abs 3 Oö. ausdrücklich als nicht gerechnet benannt. |
+| 21 | Behoben: Nicht-modelliert-Liste Oö. § 2, § 12 Abs 4 und 5 korrigiert. |
+| 22 | Behoben: Satz umbenannt in `funktionsdauer_ab_114_monaten`; Befund sagt, dass der Antrag zusätzlich nötig ist. |
+| 23 | Behoben: „§ 10 Abs 2 Satz 2“ durch § 10 Abs 2 ersetzt; Titel ohne Zusage der Modellierung von § 22. |
+| 24 | Offen: Befundprosa von `beitragGilt` nicht überarbeitet; die Aussage ist die Negation der Wertung. |
