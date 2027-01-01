@@ -180,7 +180,7 @@ theorem aerzteg_teilzeit_mindestens_zwoelf :
     teilzeitVereinbarungZulaessig true 11 .ja = .nein ∧ teilzeitVereinbarungZulaessig true 12 .ja = .ja ∧
     teilzeitDauerErreicht 72 20 40 36 = true ∧ teilzeitDauerErreicht 71 20 40 36 = false ∧
     teilzeitDauerErreicht 35 60 40 36 = false ∧ teilzeitDauerErreicht 36 40 40 36 = true ∧
-    teilzeitDauerErreicht 36 40 0 36 = false := by
+    teilzeitDauerErreicht 36 40 0 36 = false ∧ teilzeitDauerErreicht 36 1 1 36 = true := by
   decide
 
 /-- Eine Spezialisierung darf höchstens 36 Monate dauern. -/
