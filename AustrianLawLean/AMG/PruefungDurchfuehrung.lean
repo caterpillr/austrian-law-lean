@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Klinische Prüfungen: Prüfer, Sponsor, Kennzeichnung, nichtinterventionelle Studien (§§ 43 bis 45, 48a, 48b AMG)
 
-Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 43 (`NOR40241767`), § 44 (`NOR40241768`), § 45 (`NOR40241769`), § 48a (`NOR40259208`), § 48b (`NOR40259209`).
+Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 43 (`NOR40241767`), § 44 (`NOR40241768`), § 45 (`NOR40241769`), § 48a (`NOR40241790`), § 48b (`NOR40256822`).
 
 * **Prüfer:** Ein in Österreich zur selbständigen Berufsausübung berechtigter Arzt oder Zahnarzt mit Kenntnissen der klinischen Prüfung und des Indikationsgebiets; fehlen ihm Kenntnisse der nichtklinischen Medizin, zieht er Fachkräfte mitverantwortlich bei (§ 43 Abs 1 bis 3).
 * **Meldung:** Der Sponsor meldet Beginn und Ende einer Prüfung an einer Krankenanstalt dem ärztlichen Leiter, den Beginn vorher (§ 44).

@@ -3,7 +3,7 @@ import AustrianLawLean.AMG.Zulassung
 /-!
 # Nach der Zulassung: Einstellung, Aufhebung, Änderung, Rechtsübergang, Abverkauf (§§ 21, 23 bis 25a AMG)
 
-Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 21 (`NOR40256814`), § 23 (`NOR40256864`), § 24 (`NOR40256817`), § 24a (`NOR40256818`), § 24b (`NOR40256819`), § 25 (`NOR40153267`), § 25a (`NOR40259206`). Ergänzend gelesen ist die Fassung des § 25a am 31. Dezember 2023 (`NOR40153277`); die heutige gilt ab 1. Jänner 2024.
+Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 21 (`NOR40256814`), § 23 (`NOR40256864`), § 24 (`NOR40256817`), § 24a (`NOR40256818`), § 24b (`NOR40256819`), § 25 (`NOR40153267`), § 25a (`NOR40259206`). Ergänzend gelesen ist die Fassung des § 25a am 31. Dezember 2023; die heutige gilt ab 1. Jänner 2024.
 
 * **Einstellung:** Die Meldung hat „sofern nicht besondere Umstände vorliegen, spätestens vier Monate vor der Einstellung des Inverkehrbringens zu erfolgen“ (§ 21 Abs 2).
 * **Aufhebung und Ruhen:** § 23 zählt je Art der Zulassung oder Registrierung eigene Gründe auf.

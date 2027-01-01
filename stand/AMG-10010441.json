@@ -1132,32 +1132,6 @@
       "kurz": "AMG",
       "gesetzesnummer": "10010441",
       "art": "§",
-      "nummer": "48a",
-      "dokumentnummer": "NOR40259208",
-      "hash": "sha256:f6939db4ee856dc060954a7e9692060f2d38ff9226e7120e86f15e8a453961d0",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2027-01-01",
-      "dateien": [
-        "AustrianLawLean/AMG/PruefungDurchfuehrung.lean"
-      ]
-    },
-    {
-      "kurz": "AMG",
-      "gesetzesnummer": "10010441",
-      "art": "§",
-      "nummer": "48b",
-      "dokumentnummer": "NOR40259209",
-      "hash": "sha256:7c04763e627c2363c7ed31045d93c840d8d46f522f03b6a2dc86c6da43336dec",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2027-01-01",
-      "dateien": [
-        "AustrianLawLean/AMG/PruefungDurchfuehrung.lean"
-      ]
-    },
-    {
-      "kurz": "AMG",
-      "gesetzesnummer": "10010441",
-      "art": "§",
       "nummer": "49",
       "dokumentnummer": "NOR40107406",
       "hash": "sha256:08013bfeb2598c6593a45c7aab63f3583f7ab1f635f20052e4f486427a080fe7",
@@ -1178,6 +1152,32 @@
       "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/AMG/Beiraete.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "48a",
+      "dokumentnummer": "NOR40241790",
+      "hash": "sha256:f6939db4ee856dc060954a7e9692060f2d38ff9226e7120e86f15e8a453961d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/PruefungDurchfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "48b",
+      "dokumentnummer": "NOR40256822",
+      "hash": "sha256:7c04763e627c2363c7ed31045d93c840d8d46f522f03b6a2dc86c6da43336dec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/PruefungDurchfuehrung.lean"
       ]
     }
   ],
