@@ -31,6 +31,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfragen am 1. Jänner 2027 beim RIS nach der Norm ‚Steiermärkisches Katastrophenschutzgesetz‘ bei VwGH, Landesverwaltungsgerichten, VfGH und Justiz: kein Treffer
 (bei VwGH, VfGH und Justiz nur in den Rechtssätzen gesucht). Das Modul stützt sich auf keine Entscheidung.
 
+## Lesarten
+
+* **Informationen drei Monate vorher (`informationenRechtzeitig`)**: zurückgerechnete Frist (`DatumZurueck.monateZurueck` in
+  `LandesNotfallplan`). Auf einen späteren Tag rückt sie nie; zwischen dem vorangehenden Werktag und einem freien Stichtag ist
+  das Ergebnis `offen`, ebenso zwischen dem gleich bezifferten Tag und dem Monatsletzten, wenn die Inbetriebnahme auf einen
+  Monatsletzten fällt.
+
 ## Befunde
 
 * **Worauf die zwei Jahre zählen (`planRechtzeitig`)**: § 8 Abs 1 zählt ‚nach dem im Abs. 4 genannten Zeitpunkt‘. Abs 4 nennt
