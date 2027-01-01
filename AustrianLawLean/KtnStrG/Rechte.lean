@@ -69,7 +69,7 @@ def ab23 : Datum := ⟨2022, 1, 1⟩
 /-- **§ 2 Abs 3 Satz 2**: Ist ein als öffentliches Gut eingetragenes Grundstück eine öffentliche Straße? Nur dann, wenn es dem
     allgemeinen öffentlichen Verkehr dient: Fehlt das, nein; sonst sagt die Eintragung nichts Weiteres (`offen`, die übrigen
     Voraussetzungen des § 2 Abs 1 entscheiden).
-    @key 20000303/p2/abs3/satz2 -/
+    @key 20000303/p2@LKT40011335/abs3/satz2 -/
 def oeffentlichesGutIstStrasse (tag : Datum) (dientAllgemeinemVerkehr : Bool) : Option Wertung :=
   seit ab2017 tag (if dientAllgemeinemVerkehr then .offen else .nein)
 
@@ -87,7 +87,7 @@ inductive Zustimmung where
 
 /-- **§ 2 Abs 5**: Braucht eine Benützung die Zustimmung der Straßenverwaltung, und liegt sie vor? Nur bei ausdrücklich gewidmeten
     Straßen (lit a).
-    @key 20000303/p2/abs5 -/
+    @key 20000303/p2@LKT40011335/abs5 -/
 def zustimmungNachAbs5 (tag : Datum) (w : Widmung) (zweckfremd zustimmung : Bool) : Option Zustimmung :=
   seit ab2017 tag (match w with
     | .stillschweigend => .nichtGeregelt
@@ -96,7 +96,7 @@ def zustimmungNachAbs5 (tag : Datum) (w : Widmung) (zweckfremd zustimmung : Bool
 
 /-- **§ 2 Abs 5 letzter Halbsatz**: Darf zugestimmt werden? Nur soweit der bestimmungsgemäße Verkehr nicht beeinträchtigt wird.
     `ja` heißt nur, dass dieser Halbsatz nicht entgegensteht.
-    @key 20000303/p2/abs5 -/
+    @key 20000303/p2@LKT40011335/abs5 -/
 def zustimmungNichtAusgeschlossen (tag : Datum) (beeintraechtigtVerkehr : Wertung) : Option Wertung :=
   seit ab2017 tag (Wertung.nicht beeintraechtigtVerkehr)
 
@@ -147,13 +147,13 @@ def abschlussNichtAusgeschlossen (tag : Datum) (v : Vereinbarung) : Option Wertu
 /-- **§ 6 Abs 1 Satz 2**: Wird ein Teil einer Landesstraße mit Bescheid aufgelassen? Wenn er durch Umlegung oder Umbau entbehrlich
     wurde; für andere Gruppen sagt der Satz nichts (`none` innen). `nein` heißt nur: diese Stelle verpflichtet nicht; § 6 Abs 1
     Satz 1 bleibt daneben.
-    @key 20000303/p6/abs1/satz2 -/
+    @key 20000303/p6@LKT40018175/abs1/satz2 -/
 def teilstueckAufzulassen (tag : Datum) (g : Gruppe) (entbehrlichDurchUmbau : Wertung) : Option (Option Wertung) :=
   seit ab2023 tag (if g == .landesstrasse then some entbehrlichDurchUmbau else none)
 
 /-- **§ 6 Abs 2 Satz 2**: Ist der Teil in einem der künftigen Benützung entsprechenden Zustand zu übergeben? Wenn er als Landesstraße
     oder Eisenbahnzufahrtsstraße aufgelassen und an den Träger einer niedriger gereihten Straße übertragen wird; sonst nichts.
-    @key 20000303/p6/abs2/satz2 -/
+    @key 20000303/p6@LKT40018175/abs2/satz2 -/
 def zustandBeiUebergabe (tag : Datum) (aufgelassenAls : Gruppe) (anNiedrigerGereihten : Bool) : Option (Option Bool) :=
   seit ab2023 tag (
     if (aufgelassenAls == .landesstrasse || aufgelassenAls == .eisenbahnzufahrtsstrasse) && anNiedrigerGereihten then some true
@@ -161,7 +161,7 @@ def zustandBeiUebergabe (tag : Datum) (aufgelassenAls : Gruppe) (anNiedrigerGere
 
 /-- **§ 6 Abs 3**: Muss der bisherige Straßenerhalter rekultivieren? Wenn die aufgelassene Straße nicht mehr Verkehrszwecken dienen soll.
     `false` heißt: diese Stelle verpflichtet nicht.
-    @key 20000303/p6/abs3 -/
+    @key 20000303/p6@LKT40018175/abs3 -/
 def rekultivierungNoetig (tag : Datum) (aufgelassen sollVerkehrDienen : Bool) : Option Bool :=
   seit ab2023 tag (aufgelassen && !sollVerkehrDienen)
 

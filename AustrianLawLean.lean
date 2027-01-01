@@ -350,6 +350,7 @@ import AustrianLawLean.AerzteG.Berufsberechtigung
 import AustrianLawLean.AerzteG.Berufspflichten
 import AustrianLawLean.AerzteG.Dokumentation
 import AustrianLawLean.AerzteG.Heilbehandlung
+import AustrianLawLean.AerzteG.Verjaehrungshemmung
 import AustrianLawLean.AerzteG.Verschwiegenheit
 import AustrianLawLean.AesthOpG.Altersgrenze
 import AustrianLawLean.AGesVG.Gesetzeskopf
@@ -436,6 +437,7 @@ import AustrianLawLean.AktG.Zweigniederlassung254
 import AustrianLawLean.AlkStG.Steuer
 import AustrianLawLean.AlkStG.Steuerschuld
 import AustrianLawLean.Alltagsfristen.ADBG
+import AustrianLawLean.Alltagsfristen.AerzteG
 import AustrianLawLean.Alltagsfristen.ARG
 import AustrianLawLean.Alltagsfristen.ASVG11
 import AustrianLawLean.Alltagsfristen.ASVG12
@@ -448,6 +450,7 @@ import AustrianLawLean.Alltagsfristen.ASVG25
 import AustrianLawLean.Alltagsfristen.AtomHG
 import AustrianLawLean.Alltagsfristen.AVG
 import AustrianLawLean.Alltagsfristen.AVRAG
+import AustrianLawLean.Alltagsfristen.AZHG
 import AustrianLawLean.Alltagsfristen.BAO
 import AustrianLawLean.Alltagsfristen.BauprodG
 import AustrianLawLean.Alltagsfristen.BEinstG
@@ -569,6 +572,7 @@ import AustrianLawLean.Alltagsfristen.StLGBG
 import AustrianLawLean.Alltagsfristen.StmkBJPV
 import AustrianLawLean.Alltagsfristen.StmkBSG
 import AustrianLawLean.Alltagsfristen.StmkDWG
+import AustrianLawLean.Alltagsfristen.StmkEinfG
 import AustrianLawLean.Alltagsfristen.StmkGPVG
 import AustrianLawLean.Alltagsfristen.StmkKSG
 import AustrianLawLean.Alltagsfristen.StmkPflSchErhG
@@ -584,6 +588,7 @@ import AustrianLawLean.Alltagsfristen.TirEUBAG
 import AustrianLawLean.Alltagsfristen.TirFeldSchG
 import AustrianLawLean.Alltagsfristen.TirGemKUFG
 import AustrianLawLean.Alltagsfristen.TirKKMG
+import AustrianLawLean.Alltagsfristen.TirLDHG
 import AustrianLawLean.Alltagsfristen.TirolRGV
 import AustrianLawLean.Alltagsfristen.TirStrG
 import AustrianLawLean.Alltagsfristen.TirVergNG
@@ -1229,6 +1234,8 @@ import AustrianLawLean.AZG.UnionsLenkzeiten13a
 import AustrianLawLean.AZG.Zeitguthaben19e
 import AustrianLawLean.AZG.Zugpersonal18f
 import AustrianLawLean.AZHG.Auslandszulage
+import AustrianLawLean.AZHG.Bereitschaft
+import AustrianLawLean.AZHG.Funktionserhoehung
 import AustrianLawLean.BaeckAG.Arbeitszeit
 import AustrianLawLean.BaeckAG.Verwaltung
 import AustrianLawLean.BAG.Aufloesung
@@ -2742,6 +2749,7 @@ import AustrianLawLean.Fragen.Aufzugsbetrieb
 import AustrianLawLean.Fragen.Ausgleichszulage
 import AustrianLawLean.Fragen.AusgleichszulageSelbstversicherung
 import AustrianLawLean.Fragen.AuslandBeglaubigung
+import AustrianLawLean.Fragen.AuslandseinsatzBereitschaft
 import AustrianLawLean.Fragen.AuslBGPunkte
 import AustrianLawLean.Fragen.Auslegung
 import AustrianLawLean.Fragen.Auslegungsquellen
@@ -2866,6 +2874,7 @@ import AustrianLawLean.Fragen.Eherecht
 import AustrianLawLean.Fragen.EhrungenStmk
 import AustrianLawLean.Fragen.EhrungenSymbole
 import AustrianLawLean.Fragen.EigentumErwerbFreizuegigkeit
+import AustrianLawLean.Fragen.EinforstungElementarholz
 import AustrianLawLean.Fragen.Einfuhrabgaben
 import AustrianLawLean.Fragen.EingetragenePartnerschaft
 import AustrianLawLean.Fragen.Eisenbahn
@@ -3401,6 +3410,7 @@ import AustrianLawLean.Fragen.ParteienSpendenGrenzen
 import AustrianLawLean.Fragen.PatientenEntschaedigungAnwaltschaften
 import AustrianLawLean.Fragen.PatientenEntschaedigungLaender
 import AustrianLawLean.Fragen.PatientenLaender
+import AustrianLawLean.Fragen.PatientenPflegeLaender
 import AustrianLawLean.Fragen.Patientenrechte
 import AustrianLawLean.Fragen.PensionImHeimUndRegress
 import AustrianLawLean.Fragen.Pensionskasse
@@ -3654,6 +3664,7 @@ import AustrianLawLean.Fragen.TirGVBGBesoldung
 import AustrianLawLean.Fragen.TirGVBGDienst
 import AustrianLawLean.Fragen.TirGVBGEntlohnungssystem
 import AustrianLawLean.Fragen.TirGVBGTeilzeit
+import AustrianLawLean.Fragen.TirLehrerDienst
 import AustrianLawLean.Fragen.TirMindestsicherungVerfahren
 import AustrianLawLean.Fragen.TirolRGV
 import AustrianLawLean.Fragen.TirWFGAlt
@@ -3682,6 +3693,7 @@ import AustrianLawLean.Fragen.Unternehmensabgaben
 import AustrianLawLean.Fragen.Unternehmenssteuern
 import AustrianLawLean.Fragen.Urheberrecht
 import AustrianLawLean.Fragen.UrheberrechtAusnahmen
+import AustrianLawLean.Fragen.UrheberrechtDurchsetzung
 import AustrianLawLean.Fragen.Urlaub
 import AustrianLawLean.Fragen.UrlaubImAlltag
 import AustrianLawLean.Fragen.Urlaubskarenz
@@ -5028,6 +5040,7 @@ import AustrianLawLean.KrntLPMG.Strafen
 import AustrianLawLean.KrntLRH.Pruefung
 import AustrianLawLean.KrntLSG.Landessymbole
 import AustrianLawLean.KrntLWG.Alm
+import AustrianLawLean.KrntPPAG.Anwaltschaft
 import AustrianLawLean.KrntSeveso.Pflichten
 import AustrianLawLean.KrntSpAG.Ausspielbewilligung
 import AustrianLawLean.KrntSpAG.Massnahmen
@@ -6928,6 +6941,9 @@ import AustrianLawLean.StmkDWG.Entgelt
 import AustrianLawLean.StmkDWG.Verfahren
 import AustrianLawLean.StmkEhrenzG.Ehrenzeichen
 import AustrianLawLean.StmkEinfG.Ablosung
+import AustrianLawLean.StmkEinfG.Bezuege
+import AustrianLawLean.StmkEinfG.Elementarholz
+import AustrianLawLean.StmkEinfG.Verfahren
 import AustrianLawLean.StmkFischG.Fangregeln
 import AustrianLawLean.StmkFischG.Fischerkarte
 import AustrianLawLean.StmkFleischUGG.Gesetz
@@ -7036,6 +7052,7 @@ import AustrianLawLean.StmkParteienfoerderung.Foerderung
 import AustrianLawLean.StmkPatEG.Entschaedigung
 import AustrianLawLean.StmkPflSchErhG.Beitraege
 import AustrianLawLean.StmkPflSchErhG.Gastschulbeitraege
+import AustrianLawLean.StmkPPOG.Vertretung
 import AustrianLawLean.StmkProstG.Betrieb
 import AustrianLawLean.StmkProstG.Querschnitt
 import AustrianLawLean.StmkProstG.Verfahren
@@ -7584,7 +7601,13 @@ import AustrianLawLean.TirKKMG.Notfallplaene
 import AustrianLawLean.TirKKMG.Strafen
 import AustrianLawLean.TirKKMG.Stufen
 import AustrianLawLean.TirKKMG.Verguetung
+import AustrianLawLean.TirLDHG.Daten
+import AustrianLawLean.TirLDHG.Gleichbehandlung
 import AustrianLawLean.TirLDHG.Kommissionen
+import AustrianLawLean.TirLDHG.Naturalwohnungen
+import AustrianLawLean.TirLDHG.Rechtsstellung
+import AustrianLawLean.TirLDHG.Sicherheit
+import AustrianLawLean.TirLDHG.Stellvertretung
 import AustrianLawLean.TirLFG.Kosten
 import AustrianLawLean.TirLFG.Mitglieder
 import AustrianLawLean.TirLPG.Draussen
@@ -7644,6 +7667,7 @@ import AustrianLawLean.TirWFG.Mietzins
 import AustrianLawLean.TirWFG.Nutzung
 import AustrianLawLean.TirWFG.Sanierungsmiete
 import AustrianLawLean.TirWWSG.Ablosung
+import AustrianLawLean.TirWWSG.Bestand
 import AustrianLawLean.TirWWSG.Holzbezug
 import AustrianLawLean.TirWWSG.Verfahren
 import AustrianLawLean.TJG.Aufenthalt
@@ -8024,6 +8048,7 @@ import AustrianLawLean.URG.Haftung
 import AustrianLawLean.URG.Reorganisation
 import AustrianLawLean.URG.Verfahren
 import AustrianLawLean.URG.Wirkungen
+import AustrianLawLean.UrhG.Auskunft
 import AustrianLawLean.UrhG.BarrierefreiUndDataMining
 import AustrianLawLean.UrhG.Bildnis
 import AustrianLawLean.UrhG.BildUndKunst
@@ -8031,9 +8056,12 @@ import AustrianLawLean.UrhG.Briefschutz
 import AustrianLawLean.UrhG.Darbietungen
 import AustrianLawLean.UrhG.DarbietungenFrei
 import AustrianLawLean.UrhG.Datenbank
+import AustrianLawLean.UrhG.Durchsetzung
+import AustrianLawLean.UrhG.Geldansprueche
 import AustrianLawLean.UrhG.Lichtbild
 import AustrianLawLean.UrhG.NachrichtenUndTitel
 import AustrianLawLean.UrhG.Nutzung
+import AustrianLawLean.UrhG.Plattformen
 import AustrianLawLean.UrhG.Presseveroeffentlichung
 import AustrianLawLean.UrhG.Quellenangabe
 import AustrianLawLean.UrhG.RedenPresseUndMusik
@@ -8042,6 +8070,9 @@ import AustrianLawLean.UrhG.SchalltraegerHersteller
 import AustrianLawLean.UrhG.SchalltraegerUndRundfunk
 import AustrianLawLean.UrhG.Schutzdauer
 import AustrianLawLean.UrhG.Speichermedienverguetung
+import AustrianLawLean.UrhG.Strafen
+import AustrianLawLean.UrhG.TechnischeMassnahmen
+import AustrianLawLean.UrhG.Unterlassung
 import AustrianLawLean.UrhG.Unterricht
 import AustrianLawLean.UrhG.VeranstalterUndSendung
 import AustrianLawLean.UrhG.Vervielfaeltigung
@@ -8780,6 +8811,7 @@ import AustrianLawLean.WrLDHG.Kommissionen
 import AustrianLawLean.WrLSRG.Landessanitaetsrat
 import AustrianLawLean.WrNSchG.Campieren
 import AustrianLawLean.WrParkG.Parkometer
+import AustrianLawLean.WrPPAG.Anwaltschaft
 import AustrianLawLean.WrProstG.Betrieb
 import AustrianLawLean.WrProstG.Querschnitt
 import AustrianLawLean.WrProstG.Verfahren

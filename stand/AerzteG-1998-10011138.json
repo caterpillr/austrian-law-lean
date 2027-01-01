@@ -154,6 +154,19 @@
       "dateien": [
         "AustrianLawLean/GewO/Personenbetreuung159.lean"
       ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "58a",
+      "dokumentnummer": "NOR40190744",
+      "hash": "sha256:133a9f29feb49009a2e83c1231ddb4e92a2d94489197206f1a89ddbbd3bc7b8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Verjaehrungshemmung.lean"
+      ]
     }
   ],
   "judikatur": [

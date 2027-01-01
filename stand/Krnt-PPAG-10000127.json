@@ -1,0 +1,93 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000127",
+  "indizes": [
+    "41 Sanitätsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Krnt-PPAG",
+      "gesetzesnummer": "10000127",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40020478",
+      "hash": "sha256:22e97bc9f6f527b80ba12932a2f77c22c98a4531f70f7612b6bf3831ad934efb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntPPAG/Anwaltschaft.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "Krnt-PPAG",
+      "gesetzesnummer": "10000127",
+      "art": "§",
+      "nummer": "2b",
+      "dokumentnummer": "LKT40009841",
+      "hash": "sha256:cf682429cb3408664b8639e95ff0aa1ae9def4587a76320a6ee2113ca47d9d52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntPPAG/Anwaltschaft.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "Krnt-PPAG",
+      "gesetzesnummer": "10000127",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40020479",
+      "hash": "sha256:a1657632a8be8835168674e87ff556a6e6fe993e2837804fb49c00736bd42a20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntPPAG/Anwaltschaft.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "Krnt-PPAG",
+      "gesetzesnummer": "10000127",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40009843",
+      "hash": "sha256:cfee608482d587f126b8910211a4f333d328c11dfb4e3d1d43e9a95593efe76b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntPPAG/Anwaltschaft.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "Krnt-PPAG",
+      "gesetzesnummer": "10000127",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40017364",
+      "hash": "sha256:3ba6f1a43bcf0852e528049649fef782f01283cf198abee744a1f2b18f456012",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntPPAG/Anwaltschaft.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "Krnt-PPAG",
+      "gesetzesnummer": "10000127",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40009846",
+      "hash": "sha256:2e32d4e4c3f6700c88b0619626e147f4cc7cc59c636abdf5641bb8ef46645b57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KrntPPAG/Anwaltschaft.lean"
+      ],
+      "land": "Kärnten"
+    }
+  ]
+}

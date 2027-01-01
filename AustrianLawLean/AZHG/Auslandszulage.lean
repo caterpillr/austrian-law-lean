@@ -17,12 +17,6 @@ import AustrianLawLean.GehG.Gehaltsschema
 @nicht-modelliert p6: Klimazuschlag als Eingabe `klima`; die Werteinheiten stecken in `zuschlagWE`
 @nicht-modelliert p7/abs3: mehrere Voraussetzungen: Eingabe ist die höchste Einsatzlage
 @nicht-modelliert p8/abs2: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Höchstdauer der Anlaufphase; Eingabe `ersteinsatz`
-@nicht-modelliert p9/abs2: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Erhöhung für Vorgesetzte
-@nicht-modelliert p9/abs3: nicht gerechnet, offen (siehe Bericht der Nacharbeit): weitere Funktionen
-@nicht-modelliert p9/abs4: nicht gerechnet, offen (siehe Bericht der Nacharbeit): höchste Funktion
-@nicht-modelliert p9/abs5: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Beobachtertätigkeit
-@nicht-modelliert p9/abs6: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Vorgesetzte eines Kontingents
-@nicht-modelliert p9/abs7: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Stellvertretung minus zwei Werteinheiten
 @nicht-modelliert p12/abs1: monatliche Auszahlung im Nachhinein, kein Tag bestimmt
 @nicht-modelliert p12/abs2: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Einkommensteuerfreiheit
 @nicht-modelliert p12/abs3: nicht gerechnet, offen (siehe Bericht der Nacharbeit): unpfändbare Teile
@@ -69,10 +63,9 @@ Verwendungsgruppen-Tabelle des § 3 Abs 2 (Eingabe ist die Zulagengruppe); § 7 
 Einsatzlage erfüllt; der verhältnismäßige Teil je Bestandteil (§ 13 Z 2: ein Zuschlag, der nur einen Teil des Monats gebührt, etwa
 das Ende der Anlaufphase am 10.; das Modell hat einen Anteil für Sockelbetrag und alle Zuschläge zusammen); Entsendungen vor dem
 1. Jänner 2012, die noch laufen (§ 34); § 8 Abs 2 (Dauer der Anlaufphase: Eingabe, ob der Einsatz in der Anlaufphase liegt); § 9 Abs 2 bis 7
-(weitere Funktionen und Erhöhungen; nur Abs 1 und Abs 8 sind modelliert); § 11 (Unterkunfts- und Verpflegszuschlag,
-Festsetzung durch Verordnung); § 14 (Vorschuss); § 15 bis § 15a (Vertragsbedienstete, Dienstverhältnis aus Anlass der
-Entsendung); § 25 bis § 26 und § 29 (Auslandseinsatzbereitschaft, Pflichten, Rückerstattung); § 31a (Verjährung);
-§ 32 bis § 35 (Inkrafttreten, Außerkrafttreten, Vollziehung). Die Fassungen vor dem 1. Juli 2018 rechnet das Modell nicht.
+(weitere Funktionen und Erhöhungen) sowie § 14 (Vorschuss) und § 15 (Vertragsbedienstete) stehen in `AZHG.Funktionserhoehung`; § 11
+(Unterkunfts- und Verpflegszuschlag, Festsetzung durch Verordnung); § 15a (Zuständigkeit); § 25, § 29 und
+§ 31a stehen in `AZHG.Bereitschaft`; § 26 (Pflichten in der Auslandseinsatzbereitschaft); § 32 bis § 35 (Inkrafttreten, Außerkrafttreten, Vollziehung). Die Fassungen vor dem 1. Juli 2018 rechnet das Modell nicht.
 
 ## Rechtsprechung
 
@@ -95,10 +88,8 @@ VwGH-Rechtssätze, abgefragt je Paragraph für §§ 1 bis 10, 12, 13 und 27 bis 
   Verwendung im Ausland, nicht ein fiktiver Arbeitsplatz, den jemand im Einsatz gehabt hätte. Eingabe `gruppe`.
 * VwGH 14. 10. 2013, 2013/12/0068 (ECLI:AT:VWGH:2013:2013120068.X01; zu § 3 Abs 1 und 2): Welche Aufgaben der Arbeitsplatz stellt,
   ist zuerst als Tatsachenfrage mit einem Sachverständigen zu klären. Nicht modelliert (Eingabe `gruppe`).
-* Zu § 1 Abs 2 bis 6 (Nebengebühren, Zuwendungen Dritter) und zu §§ 25 bis 29 (Rückerstattung der Bereitstellungsprämie) gibt es
-  weitere Rechtssätze; diese Teile sind nicht modelliert. Darunter VwGH 9. 12. 2020, Ro 2020/12/0003
-  (ECLI:AT:VWGH:2020:RO2020120003.J01 und .J02; zu § 29 und § 31a): Die Rückerstattung richtet sich nach § 29 Abs 1, nicht nach
-  § 29 Abs 2; § 31a Abs 2 erfasst sie nicht.
+* Zu § 1 Abs 2 bis 6 (Nebengebühren, Zuwendungen Dritter) gibt es weitere Rechtssätze; dieser Teil ist nicht modelliert. Die
+  Rechtsprechung zu § 25, § 29 und § 31a (darunter VwGH 9. 12. 2020, Ro 2020/12/0003) steht in `AZHG.Bereitschaft`.
 
 ## Befunde
 

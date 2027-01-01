@@ -2046,6 +2046,7 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "UrheberrechtDurchsetzung": 7,  # AustrianLawLean/Fragen/UrheberrechtDurchsetzung.lean
     "DienstleistungBerufe2": 2,  # AustrianLawLean/Fragen/DienstleistungBerufe2.lean
     "UmwelthaftungAnlagen": 5,  # AustrianLawLean/Fragen/UmwelthaftungAnlagen.lean
     "PatientenLaender": 2,  # AustrianLawLean/Fragen/PatientenLaender.lean
@@ -2093,6 +2094,7 @@ FRAGEN_GRUPPE = {
     "LandesverwaltungsrichterBezuege": 2,  # AustrianLawLean/Fragen/LandesverwaltungsrichterBezuege.lean
     "LandesverwaltungsrichterRuhestand": 2,  # AustrianLawLean/Fragen/LandesverwaltungsrichterRuhestand.lean
     "LehrerDiensthoheit": 2,  # AustrianLawLean/Fragen/LehrerDiensthoheit.lean (Wien, Burgenland)
+    "TirLehrerDienst": 2,  # AustrianLawLean/Fragen/TirLehrerDienst.lean (Tiroler Lehrer: Stellvertretung, Gleichbehandlung, Sicherheit, Dienstwohnung, Daten)
     "WeiterverwendungSteiermark": 7,  # AustrianLawLean/Fragen/WeiterverwendungSteiermark.lean (StDWG)
     "GanztagsschuleOOe": 2,  # AustrianLawLean/Fragen/GanztagsschuleOOe.lean (Oö. POG §§ 3a, 37)
     "Berufsjaeger": 2,  # AustrianLawLean/Fragen/Berufsjaeger.lean (K-BJPG Kärnten, Berufsjägergesetz Salzburg: Zulassung, Termin, Wiederholung)
@@ -2138,6 +2140,7 @@ FRAGEN_GRUPPE = {
     "HeizungBurgenland": 3,  # AustrianLawLean/Fragen/HeizungBurgenland.lean (Heizungen: Überprüfung, Mängel, Strafen)
     "EnergiearmutKwk": 3,  # AustrianLawLean/Fragen/EnergiearmutKwk.lean (Energiearmuts-Definitions-Gesetz, KWK-Gesetz)
     "WaldWeide": 3,  # AustrianLawLean/Fragen/WaldWeide.lean (Vorarlberg und Tirol: Ablösung von Wald- und Weiderechten)
+    "EinforstungElementarholz": 3,  # AustrianLawLean/Fragen/EinforstungElementarholz.lean (Steiermark, Tirol: Holzbezug nach Schäden, Verfahren)
     "ServitutenTirVlbg": 3,  # AustrianLawLean/Fragen/ServitutenTirVlbg.lean (Tirol und Vorarlberg: Holzbezug, UVP, Fristen)
     "DPMG": 5,  # AustrianLawLean/Fragen/DPMG.lean (Digitale Plattformen-Meldepflichtgesetz)
     "ArbeitBesondereBerufeAusbau": 2,  # AustrianLawLean/Fragen/ArbeitBesondereBerufeAusbau.lean (KA-AZG, BäckAG)
@@ -2158,6 +2161,7 @@ FRAGEN_GRUPPE = {
     "WohnbeihilfeKaernten": 3,  # AustrianLawLean/Fragen/WohnbeihilfeKaernten.lean (K-WBHG, Oö. Wohnbeihilfen-VO)
     "WohnenBoden2": 3,  # AustrianLawLean/Fragen/WohnenBoden2.lean (WohnInsG, LBewG)
     "ZulagenBundRest": 3,  # AustrianLawLean/Fragen/ZulagenBundRest.lean (Auslandszulage und Bereitstellungsprämie des Bundes)
+    "AuslandseinsatzBereitschaft": 3,  # AustrianLawLean/Fragen/AuslandseinsatzBereitschaft.lean (AZHG: Bereitschaft, Prämien, Zuschläge)
     "AntiSlapp": 7,  # AustrianLawLean/Fragen/AntiSlapp.lean (§§ 62a, 73c, 408, 422, 423 ZPO, Art 4 ASRUN)
     "Baulaerm": 2,  # AustrianLawLean/Fragen/Baulaerm.lean (Wr BaulärmG 1973 §§ 2 bis 4, 6; Kärnten Wegfreiheit § 2 Abs 1)
     "StiftungUmwelthaftung": 4,  # AustrianLawLean/Fragen/StiftungUmwelthaftung.lean (BUHG §§ 2 bis 18, BStFG §§ 8 bis 27)
@@ -2361,7 +2365,7 @@ FRAGEN_GRUPPE = {
     "VolksrechteLaender": 7,  # AustrianLawLean/Fragen/VolksrechteLaender.lean (Kärnten, Salzburg, Wien)
     "LandesOeffnungszeiten": 2,  # AustrianLawLean/Fragen/LandesOeffnungszeiten.lean (Landesrecht: Öffnungszeiten)
     "BergsportSalzburg": 2,  # AustrianLawLean/Fragen/BergsportSalzburg.lean
-    "RettungsdienstBurgenland": 2, "Bergfuehrer": 2, "BergsportVorarlbergRest": 2, "BergwanderSchulen": 2, "Ortsbild": 2, "OrtsbildVerfahren": 2, "Rettungsdienst3": 2, "RettungsdienstVertiefung": 2, "Rettungsdienst4": 2, "KrankenanstaltenBewilligung": 1, "Krankenanstalten": 1, "KrankenanstaltenPatienten": 1, "KrankenanstaltenOoe": 1, "KrankenanstaltenTirol": 1, "SchischulenPflichten": 2, "SchischulenBegleiter": 2,  # Landesrecht: Bergführer, Ortsbildschutz, Rettungsdienst; Spital wie KAKuG
+    "RettungsdienstBurgenland": 2, "Bergfuehrer": 2, "BergsportVorarlbergRest": 2, "BergwanderSchulen": 2, "Ortsbild": 2, "OrtsbildVerfahren": 2, "Rettungsdienst3": 2, "RettungsdienstVertiefung": 2, "Rettungsdienst4": 2, "KrankenanstaltenBewilligung": 1, "Krankenanstalten": 1, "KrankenanstaltenPatienten": 1, "PatientenPflegeLaender": 1, "KrankenanstaltenOoe": 1, "KrankenanstaltenTirol": 1, "SchischulenPflichten": 2, "SchischulenBegleiter": 2,  # Landesrecht: Bergführer, Ortsbildschutz, Rettungsdienst; Spital wie KAKuG
     "LandesOeffnungszeitenWoche": 2,  # AustrianLawLean/Fragen/LandesOeffnungszeitenWoche.lean (Landesrecht: Wochenzeit)
     "OoeKinderbetreuung": 2,  # AustrianLawLean/Fragen/OoeKinderbetreuung.lean
     "KinderbetreuungSteiermark": 2,  # AustrianLawLean/Fragen/KinderbetreuungSteiermark.lean (Steiermark: Aufsicht, Aufnahme, Tageseltern, Räume)
