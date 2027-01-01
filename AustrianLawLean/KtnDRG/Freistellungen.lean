@@ -165,7 +165,7 @@ def karenzurlaubNichtAusgeschlossen (stichtag : Datum) (entgeltlichAnderswo : Bo
     (Wertung.und (Wertung.nicht zwingendeGruende) (if entgeltlichAnderswo then oeffentlichesInteresse else .ja))
 
 /-- Wann ein Karenzurlaub spätestens endet. -/
-inductive Ende where
+inductive Hoechstende where
   | spaetestens (tag : Datum)
   | keineHoechstdauer
   | offen
@@ -187,13 +187,13 @@ def frueher (a b : Datum) : Datum := if Datum.le a b then a else b
     @key 20000360/p79/abs1d
     @key 20000360/p79a/abs2/satz1 -/
 def karenzEnde (beginn geburt zehnJahre : Datum) (ausgenommen pflegeBehindertesKind : Bool)
-    (oeffentlicheArbeit : Wertung) : Ende :=
+    (oeffentlicheArbeit : Wertung) : Hoechstende :=
   if beginn.jahr < 2020 then .offen
   else if ausgenommen then .keineHoechstdauer
   else if geburt.monat = 1 ∧ geburt.tag = 1 then .offen
   else
     let alter : Datum := ⟨geburt.jahr + 64, 12, 31⟩
-    let beide := Ende.spaetestens (frueher (monatsende zehnJahre) alter)
+    let beide := Hoechstende.spaetestens (frueher (monatsende zehnJahre) alter)
     if pflegeBehindertesKind then .spaetestens alter
     else if beginn.jahr < 2024 then
       if oeffentlicheArbeit = .nein ∨ Datum.lt (monatsende zehnJahre) ⟨2023, 12, 1⟩ ∨

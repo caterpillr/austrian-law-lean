@@ -97,3 +97,7 @@ Kein `sorry`, `axiom` oder `native_decide`, keine Bool-Voreinstellungen in Struk
 | 13, 14 | „davor `offen`“ eingeschränkt; Docstring nennt vier Fälle. |
 | 15 | `example` für `planNoetig_nein_gdw` und `stmklpvg_freistellung_monoton`. |
 | 16 | `planNoetig_abfall` als Entfaltung ausgewiesen. |
+
+## Hinweis
+
+Das geprüfte Paket zum NÖ Gemeinde-Bezügegesetz ist nicht Teil dieses Beitrags; die Punkte zu `NOeGBezG` betreffen keine Datei hier.
