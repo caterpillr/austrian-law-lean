@@ -161,8 +161,8 @@ example :
 /-- § 7 Abs 1 und Abs 2: Ein Wanderbienenstand steht mindestens 200 m (Luftlinie) von anderen Bienenständen, außer alle Nachbarn
     haben einer Abweichung zugestimmt (Tatsache `alleVereinbart`, gilt nur für den Zeitpunkt der Prüfung).
 
-@key 20000612/p7/abs1
-@key 20000612/p7/abs2 -/
+@key 20000612/p7@LNO40004728/abs1
+@key 20000612/p7@LNO40004728/abs2 -/
 def wanderstandAbstandGenuegt (luftlinieM : Nat) (alleVereinbart : Bool) : Bool :=
   decide (200 ≤ luftlinieM) || alleVereinbart
 

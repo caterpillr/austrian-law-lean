@@ -1,0 +1,77 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000137",
+  "indizes": [
+    "49 Sonstiges (Finanzrecht, Vergabewesen, Wohnbauförderung)"
+  ],
+  "normen": [
+    {
+      "kurz": "Ooe Vertragsschablonen",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000137",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LOO30000139",
+      "ohne_normtext": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/Vertragsschablonen/Schema.lean"
+      ]
+    },
+    {
+      "kurz": "Ooe Vertragsschablonen",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000137",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40001970",
+      "hash": "sha256:5c3219a0b7737161ac42073dcbd8a8ab54c026e226427583fa4599c075a5701d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/Vertragsschablonen/Schema.lean"
+      ]
+    },
+    {
+      "kurz": "Ooe Vertragsschablonen",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000137",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40019270",
+      "hash": "sha256:802b1acab028aaed97846c10b39d04487fedadc66a6f10fa1792af4668f6c516",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/Vertragsschablonen/Schema.lean"
+      ]
+    },
+    {
+      "kurz": "Ooe Vertragsschablonen",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000137",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40001972",
+      "hash": "sha256:1145d821aa130288c08fc5f54492f0c8b885210ab9e771360c3186d055106de2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/Vertragsschablonen/Schema.lean"
+      ]
+    },
+    {
+      "kurz": "Ooe Vertragsschablonen",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000137",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO40001973",
+      "hash": "sha256:8b3bec59c859392f540b00a9fa707c144e7246f421378f5919799cc531c047e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/Vertragsschablonen/Schema.lean"
+      ]
+    }
+  ]
+}

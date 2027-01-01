@@ -2050,6 +2050,7 @@ FRAGEN_GRUPPE = {
     "UrheberrechtVertraege": 7,  # AustrianLawLean/Fragen/UrheberrechtVertraege.lean
     "UrheberrechtWerkUndUrheber": 7,  # AustrianLawLean/Fragen/UrheberrechtWerkUndUrheber.lean
     "UrheberrechtVerwerten": 7,  # AustrianLawLean/Fragen/UrheberrechtVerwerten.lean
+    "LandtagsklubsFinanzierung": 2,  # AustrianLawLean/Fragen/LandtagsklubsFinanzierung.lean (Landtagsklubs BgldLKFG, NOeLKFG, OoeLKFG)
     "DienstleistungBerufe2": 2,  # AustrianLawLean/Fragen/DienstleistungBerufe2.lean
     "UmwelthaftungAnlagen": 5,  # AustrianLawLean/Fragen/UmwelthaftungAnlagen.lean
     "PatientenLaender": 2,  # AustrianLawLean/Fragen/PatientenLaender.lean
@@ -2135,6 +2136,7 @@ FRAGEN_GRUPPE = {
     "StiftungenLaender": 3,  # AustrianLawLean/Fragen/StiftungenLaender.lean (Stiftungsfristen Kärnten und Wien, Prüfgrenze)
     "Kultur": 5,  # AustrianLawLean/Fragen/Kultur.lean (Kulturförderung, Archive und Museen: Steiermark, Kärnten)
     "SanitaetsratWien": 6,  # AustrianLawLean/Fragen/SanitaetsratWien.lean (Wiener Landessanitätsrat: Wiederbestellung, Beschluss, Einberufung)
+    "ArchivSbgTirVlbg": 5,  # AustrianLawLean/Fragen/ArchivSbgTirVlbg.lean (Archivgesetze Salzburg, Tirol, Vorarlberg)
     "Landesarchive": 5,  # AustrianLawLean/Fragen/Landesarchive.lean (Schutzfristen: Kärnten, Niederösterreich, Oberösterreich, Wien)
     "PflichtschulenLaender": 3,  # AustrianLawLean/Fragen/PflichtschulenLaender.lean (Salzburg: sprengelfremder Besuch, Schulsachaufwand; Steiermark: Gastschulbeiträge, Schulerhaltungsbeiträge)
     "SalzburgPflichtschulen": 3,  # AustrianLawLean/Fragen/SalzburgPflichtschulen.lean
@@ -2144,6 +2146,7 @@ FRAGEN_GRUPPE = {
     "Grundversorgung2": 7,  # AustrianLawLean/Fragen/Grundversorgung2.lean (Grundversorgung in Wien, der Steiermark und Salzburg)
     "StatistikRegisterBund": 7,  # AustrianLawLean/Fragen/StatistikRegisterBund.lean (Schadloshaltung, Straferkenntnis, Löschfristen)
     "Objektivierung": 2,  # AustrianLawLean/Fragen/Objektivierung.lean (K-OG Kärnten: Aufnahme in den Landesdienst)
+    "StellenbesetzungLaender": 2,  # Leitungsfunktionen in Salzburg, Kärnten, Oberösterreich, Steiermark, Burgenland
     "SbgLehrerPVWO": 2,  # AustrianLawLean/Fragen/SbgLehrerPVWO.lean (Lehrer-Personalvertretungswahl Salzburg)
     "HeizungBurgenland": 3,  # AustrianLawLean/Fragen/HeizungBurgenland.lean (Heizungen: Überprüfung, Mängel, Strafen)
     "EnergiearmutKwk": 3,  # AustrianLawLean/Fragen/EnergiearmutKwk.lean (Energiearmuts-Definitions-Gesetz, KWK-Gesetz)
@@ -2160,6 +2163,7 @@ FRAGEN_GRUPPE = {
     "BerufsanerkennungKrntOoe": 7,  # AustrianLawLean/Fragen/BerufsanerkennungKrntOoe.lean (Berufsanerkennung Kärnten und Oberösterreich: Fristen)
     "SozialbetreuungsberufeTirol": 2,  # AustrianLawLean/Fragen/SozialbetreuungsberufeTirol.lean (Tiroler Sozialbetreuungsberufe)
     "StatistikGeodaten1": 7,  # AustrianLawLean/Fragen/StatistikGeodaten1.lean (Umweltinformation in Salzburg: Fristen)
+    "WeiterverwendungLaender": 7,  # AustrianLawLean/Fragen/WeiterverwendungLaender.lean (Informationsweiterverwendung Wien und Tirol: Fristen)
     "AnlagenStrafen": 6,  # AustrianLawLean/Fragen/AnlagenStrafen.lean (IPPC-Anlagengesetze Burgenland, Kärnten, Wien: Strafen)
     "BauprodukteLaender": 6,  # AustrianLawLean/Fragen/BauprodukteLaender.lean (Bauprodukte-Strafen Burgenland, Niederösterreich)
     "BauprodukteZulassung": 6,  # AustrianLawLean/Fragen/BauprodukteZulassung.lean
@@ -2522,7 +2526,7 @@ FRAGEN_GRUPPE = {
     "Behindertengremien": 2,  # AustrianLawLean/Fragen/Behindertengremien.lean
     "Genossenschaften": 5,  # AustrianLawLean/Fragen/Genossenschaften.lean
     "GenVerschG": 5,  # AustrianLawLean/Fragen/GenVerschG.lean (GenVG §§ 1, 2, 4 Abs 3, 9 bis 12)
-    "OoeUferschutz": 4, "WasserAnschluss": 4, "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "RechenzentrenBgld": 3, "BgldPlanverfahren": 3, "GrundversorgungBgld2027": 7, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "GewerblichVersichert": 2, "GewerblichBeitraege": 2, "GewerblichKrank": 2, "GewerblichBehandlung": 2, "Bauernbeitraege": 2, "Bauernrueckstaende": 2, "Bauernversicherung": 2, "Bauernleistungen": 2, "Bauernkrankenversicherung": 2, "Bauernpensionszeiten": 2, "Bauernpensionsleistungen": 2, "Bauernausgleichszulage": 2, "Arbeitslosenversicherung": 2, "AltersteilzeitUebergang": 2, "KontrollmeldungAllaussagen": 2, "KrankenversicherungLeistungsbezugAllaussagen": 2, "LeistungshoeheAllaussagen": 2, "NotstandshilfeAllaussagen": 2, "PensionsleistungenAllaussagen": 2, "PflegekarenzVersicherung": 2, "RueckforderungAllaussagen": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2, "PaedagogischeHochschule": 2, "PaedagogischeHochschuleStudium": 2, "Integration": 7, "FischereiSteiermark": 4, "FreieBerufeZugang": 5, "Fachhochschule": 2, "FHGOrganisation": 2, "Schischulen": 2, "OehBeitrag": 2, "Schuelerbeihilfe": 2, "SchuelerbeihilfeBezuege": 2, "SchuelerbeihilfeVerfahren": 2, "Berufsreifepruefung": 2, "BerufsreifepruefungAnerkennung": 2, "Zeitkarte": 4, "BauenGrenzen": 3, "Gesundheitsberufe": 1, "GesundheitsberufePflichten": 1, "ErstattungGesamt": 2, "MietAltvertraege": 3,
+    "OoeUferschutz": 4, "WasserAnschluss": 4, "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "RechenzentrenBgld": 3, "BgldPlanverfahren": 3, "GrundversorgungBgld2027": 7, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "GewerblichVersichert": 2, "GewerblichBeitraege": 2, "GewerblichKrank": 2, "GewerblichBehandlung": 2, "Bauernbeitraege": 2, "Bauernrueckstaende": 2, "Bauernversicherung": 2, "Bauernleistungen": 2, "Bauernkrankenversicherung": 2, "Bauernpensionszeiten": 2, "Bauernpensionsleistungen": 2, "Bauernausgleichszulage": 2, "Bauernunfallversicherung": 2, "Bauernrehabilitation": 2, "Arbeitslosenversicherung": 2, "AltersteilzeitUebergang": 2, "KontrollmeldungAllaussagen": 2, "KrankenversicherungLeistungsbezugAllaussagen": 2, "LeistungshoeheAllaussagen": 2, "NotstandshilfeAllaussagen": 2, "PensionsleistungenAllaussagen": 2, "PflegekarenzVersicherung": 2, "RueckforderungAllaussagen": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2, "PaedagogischeHochschule": 2, "PaedagogischeHochschuleStudium": 2, "Integration": 7, "FischereiSteiermark": 4, "FreieBerufeZugang": 5, "Fachhochschule": 2, "FHGOrganisation": 2, "Schischulen": 2, "OehBeitrag": 2, "Schuelerbeihilfe": 2, "SchuelerbeihilfeBezuege": 2, "SchuelerbeihilfeVerfahren": 2, "Berufsreifepruefung": 2, "BerufsreifepruefungAnerkennung": 2, "Zeitkarte": 4, "BauenGrenzen": 3, "Gesundheitsberufe": 1, "GesundheitsberufePflichten": 1, "ErstattungGesamt": 2, "MietAltvertraege": 3,
     "GesundheitsberuferegisterZeugnis": 1,  # AustrianLawLean/Fragen/GesundheitsberuferegisterZeugnis.lean (Register, Fristen, Zeugnisse der Masseure)
     "GesundheitsberufeSanKardio": 1,  # AustrianLawLean/Fragen/GesundheitsberufeSanKardio.lean (Sanitäter, Kardiotechniker: Befristung, Ausbildung, Strafen)
     "GesundheitsAnerkennung": 1,  # AustrianLawLean/Fragen/GesundheitsAnerkennung.lean (Anerkennung und Nostrifikation: Musiktherapie, Sanitäter, Masseure)
