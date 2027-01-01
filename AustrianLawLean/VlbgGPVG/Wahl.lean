@@ -55,6 +55,8 @@ Gesetz. Das Modul stützt sich nur auf den Wortlaut.
 
 ## Nicht modelliert
 
+* § 1 Abs 1 (Personalvertretung nur bei dauernd mindestens fünf Dienstnehmern der Gemeinde): Voraussetzung, die das Modell nicht prüft.
+* § 43 (sinngemäße Anwendung auf Gemeindeverbände): nicht modelliert.
 * § 22 Abs 2 (Zuweisung durch Verordnung): nicht gerechnet.
 * § 21, § 23 bis § 28, § 34, § 34a, § 35, § 36 (Ruhen, Erlöschen, Ersatzmitglieder, Wählerliste, Ausschreibung): nicht modelliert.
   § 36 Abs 1 verweist auf § 33 Abs 4 GPVG, nicht § 33 Abs 5 wie im LPVG.
@@ -74,7 +76,8 @@ inductive Wahlkoerper where
   | eigener (zuWaehlen : Nat)
   deriving DecidableEq, Repr
 
-/-- § 22 Abs 2 und 3 GPVG: die Stufen je Wahlkörper. -/
+/-- § 22 Abs 2 und 3 GPVG: die Stufen je Wahlkörper. Vorausgesetzt ist, dass die Gemeinde dauernd mindestens fünf Dienstnehmer beschäftigt (§ 1 Abs 1);
+    sonst gibt es keine Personalvertretung und auch keine Zuweisung. -/
 def zuWaehlen (n : Nat) : Wahlkoerper :=
   if n < 5 then .zuweisung
   else if n ≤ 10 then .eigener 1

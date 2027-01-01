@@ -45,6 +45,8 @@ Gesetz. Das Modul stützt sich nur auf den Wortlaut.
 
 ## Nicht modelliert
 
+* § 1 Abs 3 (nicht erfasst: Landesbedienstete in Betrieben, Lehrer an öffentlichen Pflichtschulen und an land- und forstwirtschaftlichen
+  Berufs- und Fachschulen): Voraussetzung, die das Modell nicht prüft.
 * § 22 Abs 2 (Zuweisung durch Verordnung und die Auswahl der Dienststelle): eine Verordnung, nicht gerechnet.
 * § 21 (Wahlgrundsätze, Briefwahl), § 23 (Wahlvorstand mit fünf Mitgliedern), § 24 (Wahlkommission mit drei Mitgliedern), §§ 25 bis 27
   (Wahlrecht, Wählerliste, Ausschreibung), § 34 (Kundmachung), § 34a (Anfechtung), § 35 und § 36 (Ruhen, Erlöschen, Ersatzmitglieder; § 36 hat
@@ -64,7 +66,8 @@ inductive Wahlkoerper where
   | eigener (zuWaehlen : Nat)
   deriving DecidableEq, Repr
 
-/-- § 22 Abs 2 und 3 LPVG: die Stufen je Wahlkörper. -/
+/-- § 22 Abs 2 und 3 LPVG: die Stufen je Wahlkörper. Vorausgesetzt ist, dass das Gesetz gilt (§ 1 Abs 3 nimmt Betriebe und bestimmte Lehrer
+    aus). -/
 def zuWaehlen (n : Nat) : Wahlkoerper :=
   if n < 5 then .zuweisung
   else if n ≤ 30 then .eigener 1

@@ -30,7 +30,7 @@ der Personalvertretungen bis 1. Jänner 1980) ist erledigt und nicht gerechnet. 
   der einzelnen freien Wahlwerber werden, nach ihrer Größe geordnet, nebeneinander geschrieben. Nach Bedarf wird unter jede Zahl …
   die Hälfte geschrieben, darunter das Drittel, das Viertel usw.“ „Wenn nach dieser Berechnung mehrere Wählergruppen oder freie Wahlwerber
   auf das letzte Mandat denselben Anspruch haben, entscheidet zwischen ihnen das Los.“
-* **§ 33 Abs 2 GPVG (Z 20000304):** wortgleich, mit „Abs. 2“ statt „Abs. 3“ in den Verweisen.
+* **§ 33 Abs 2 GPVG (Z 20000304):** wortgleich.
 * **§ 28 Abs 2 (beide):** „Die Wahlvorschläge müssen von mindestens doppelt so vielen Wahlberechtigten des betreffenden Wahlkörpers unterstützt
   sein, als im Wahlkörper Personalvertreter zu wählen sind. Die Wahlvorschläge müssen überdies die Zustimmungserklärung der Wahlwerber zur
   Aufnahme in den Wahlvorschlag enthalten. In die Wahlvorschläge dürfen nicht mehr Wahlwerber aufgenommen werden als die dreifache Anzahl der vom
@@ -126,14 +126,15 @@ def zahlenGenuegen (k unterstuetzer kandidaten : Nat) : Bool :=
 
 /-- § 28 Abs 2 insgesamt. Die Zahlen genügen nicht: `.nein`, auch wenn Zustimmung und Wählerliste offen sind. Sonst gilt `und` aus
     der Zustimmungserklärung (Abs 2 zweiter Satz) und der Eintragung in die Wählerliste (Abs 2 erster Satz). Die beiden letzten sind
-    Eingaben. Ein `.nein` heißt: erfüllt Abs 2 jetzt nicht; ein Mangel nach Abs 3 kann noch behoben werden. -/
+    Eingaben. `.ja` heißt nur: Abs 2 ist erfüllt, nicht, dass der Vorschlag wirksam ist (die Einbringungsfrist
+    nach Abs 1 wird nicht geprüft). Ein `.nein` heißt: erfüllt Abs 2 jetzt nicht; ein Mangel nach Abs 3 kann noch behoben werden. -/
 def wahlvorschlagWirksam (k unterstuetzer kandidaten : Nat) (zustimmung waehlerliste : Wertung) : Wertung :=
   if zahlenGenuegen k unterstuetzer kandidaten then Wertung.und zustimmung waehlerliste else .nein
 
 /-- § 37 Abs 1 LPVG und GPVG: eine Nachwahl ist in dem Wahlkörper durchzuführen, wenn die Zahl der gewählten Personalvertreter und
     Ersatzmitglieder zusammen durch Erlöschen der Mitgliedschaft unter die Hälfte sinkt. Die Ursache (Erlöschen, nicht Ruhen) ist Sache der
-    Eingabe: das Modul prüft sie nicht. Es wird angenommen, dass die Ersatzmitglieder vollzählig gewählt waren. `gewaehlt` ist die Zahl bei der Wahl (Personalvertreter und Ersatzmitglieder
-    zusammen, also das Doppelte nach § 22 Abs 3), `verbleibend` die Zahl danach. Kein Verhältniswert, sondern `2 · verbleibend < gewaehlt`. -/
+    Eingabe: das Modul prüft sie nicht. `gewaehlt` ist die Zahl der tatsächlich vom Wahlkörper Gewählten
+    (Personalvertreter und Ersatzmitglieder zusammen), `verbleibend` die Zahl danach. Kein Verhältniswert, sondern `2 · verbleibend < gewaehlt`. -/
 def nachwahlNoetig (gewaehlt verbleibend : Nat) : Bool := 2 * verbleibend < gewaehlt
 
 /-- § 17 Abs 1 (beide Gesetze): Schulungszeit ohne Kürzung der Bezüge bis zu sieben Tagen je Funktionsdauer. Die fachliche Eignung
@@ -142,7 +143,7 @@ def nachwahlNoetig (gewaehlt verbleibend : Nat) : Bool := 2 * verbleibend < gewa
     (Einheit wie in der Eingabe, siehe Lesarten). -/
 def schulungAnspruch (genommen beantragt : Nat) : Nat := min beantragt (7 - genommen)
 
-/-- Beispiel: Mandate bei 40 Bediensteten (zwei zu wählende, Gruppen mit 30 und 10 Stimmen): die erste Gruppe bekommt beide. -/
+/-- Beispiel: Mandate bei 40 Bediensteten nach dem LPVG (zwei zu wählende, Gruppen mit 30 und 10 Stimmen): die erste Gruppe bekommt beide. -/
 theorem beispiel_mandate_zwei : mandate 2 [30, 10] = some [2, 0] := by decide
 
 /-- Beispiel: drei Mandate bei den Stimmen 10, 6 und 2 (zusammen drei Sitze). -/
