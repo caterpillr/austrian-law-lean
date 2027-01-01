@@ -467,6 +467,7 @@
 | [`Alltagsfristen/BSVG2.lean`](AustrianLawLean/Alltagsfristen/BSVG2.lean) | Übersichtsseite Fristen: Option, Mahnung und Rückforderung bei den Bauernbeiträgen (§§ 23, 34, 40 BSVG) | `bsvg2_option_frist`, `bsvg2_mahnung_frist`, `bsvg2_rueckforderung_frist` |
 | [`Alltagsfristen/BSVG3.lean`](AustrianLawLean/Alltagsfristen/BSVG3.lean) | Übersichtsseite Fristen: Antrag und Verfall bei Leistungen der Bauernversicherung (§§ 51, 66 BSVG) | `bsvg3_antrag_frist`, `bsvg3_verfall_frist` |
 | [`Alltagsfristen/BSVG4.lean`](AustrianLawLean/Alltagsfristen/BSVG4.lean) | Übersichtsseite Fristen: Schwangerschaft bei der Bauernversicherung melden (§ 98 BSVG) | `bsvg4_schwangerschaft_frist` |
+| [`Alltagsfristen/BSVG5.lean`](AustrianLawLean/Alltagsfristen/BSVG5.lean) | Übersichtsseite Fristen: Nachkauf und Pensionsbeiträge der Bauern (§§ 106, 107 BSVG) | `bsvg5_fristen_pension` |
 | [`Alltagsfristen/DHG.lean`](AustrianLawLean/Alltagsfristen/DHG.lean) | Übersichtsseite Fristen: Ansprüche zwischen Dienstgeber und Dienstnehmer binnen sechs Monaten (§ 6 DHG) | `dhg_sechs_monate` |
 | [`Alltagsfristen/DPMG.lean`](AustrianLawLean/Alltagsfristen/DPMG.lean) | Übersichtsseite Fristen: fehlende Angaben nach der zweiten Mahnung nachreichen (§ 20 Abs 3 DPMG) | `dpmg_mahnung_frist` |
 | [`Alltagsfristen/DVG.lean`](AustrianLawLean/Alltagsfristen/DVG.lean) | Übersichtsseite Fristen: Vorstellung gegen ein Dienstrechtsmandat (§ 9 Abs 3 DVG) | `dvg_vorstellung_zwei_wochen` |
