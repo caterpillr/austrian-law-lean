@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Fristende
 /-!
 # Traditionelle pflanzliche Arzneispezialitäten: Registrierung (§§ 12 bis 13 AMG)
 
-Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 12 (`NOR40071219`), § 12a (`NOR40071220`), § 13 (`NOR40256804`).
+Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 1 (`NOR40256788`), § 12 (`NOR40071219`), § 12a (`NOR40071220`), § 13 (`NOR40256804`).
 
 * **Nur registriert:** „Traditionelle pflanzliche Arzneispezialitäten dürfen im Inland nur abgegeben oder für die Abgabe bereitgehalten werden, wenn sie beim Bundesamt für Sicherheit im Gesundheitswesen angemeldet und gemäß § 27 Abs. 1 Z 3 registriert wurden.“ (§ 12 Abs 1)
 * **Fünf Bedingungen:** Anwendungsgebiete ohne Verschreibung, bestimmte Stärke und Dosierung, oral, äußerlich oder Inhalation, Tradition abgelaufen und ausreichend belegt (§ 12 Abs 2).
