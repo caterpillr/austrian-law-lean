@@ -60,6 +60,73 @@
       "dateien": [
         "AustrianLawLean/WrKHG/Strafen.lean"
       ]
+    },
+    {
+      "kurz": "Wr. KHKMG",
+      "land": "Wien",
+      "gesetzesnummer": "20000075",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40010451",
+      "dateien": [
+        "AustrianLawLean/WrKHG/Notfallplaene.lean"
+      ],
+      "notiz": "Externe Notfallpläne, seit 1. 6. 2015.",
+      "historisch": [
+        "LWI40001614"
+      ],
+      "hash": "sha256:fffbaa626e55ad1d8bdbf8f9c973a9a23814dce5535ebc37c2b3b1113eaa9f83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "Wr. KHKMG",
+      "land": "Wien",
+      "gesetzesnummer": "20000075",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "LWI40001615",
+      "dateien": [
+        "AustrianLawLean/WrKHG/Notfallplaene.lean"
+      ],
+      "notiz": "Abfallentsorgungseinrichtungen der Kategorie A.",
+      "hash": "sha256:4ad37c4d17fca67cf599fd6066d2891e207762213623c02aa5f29aa565927974",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "Wr. KHKMG",
+      "land": "Wien",
+      "gesetzesnummer": "20000075",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LWI40001626",
+      "dateien": [
+        "AustrianLawLean/WrKHG/Unterkunft.lean"
+      ],
+      "notiz": "Inanspruchnahme von Unterkünften.",
+      "hash": "sha256:90948266194794676a4b511ec83aa4534d9fda8e4fb3ffaad5a06bb8ef930349",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "Wr. KHKMG",
+      "land": "Wien",
+      "gesetzesnummer": "20000075",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LWI40017451",
+      "dateien": [
+        "AustrianLawLean/WrKHG/Unterkunft.lean"
+      ],
+      "notiz": "Löschfristen (Abs 6).",
+      "historisch": [
+        "LWI40012920",
+        "LWI40001630"
+      ],
+      "hash": "sha256:6f7fdf26ced9e4fe3821fdbaa5d4b3b9d90e1216f6652ab07a60ecc50b8ca560",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
     }
   ]
 }

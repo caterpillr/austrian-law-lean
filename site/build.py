@@ -2047,8 +2047,10 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "UrheberrechtDurchsetzung": 7,  # AustrianLawLean/Fragen/UrheberrechtDurchsetzung.lean
+    "UrheberrechtVertraege": 7,  # AustrianLawLean/Fragen/UrheberrechtVertraege.lean
     "UrheberrechtWerkUndUrheber": 7,  # AustrianLawLean/Fragen/UrheberrechtWerkUndUrheber.lean
     "UrheberrechtVerwerten": 7,  # AustrianLawLean/Fragen/UrheberrechtVerwerten.lean
+    "LandtagsklubsFinanzierung": 2,  # AustrianLawLean/Fragen/LandtagsklubsFinanzierung.lean (Landtagsklubs BgldLKFG, NOeLKFG, OoeLKFG)
     "DienstleistungBerufe2": 2,  # AustrianLawLean/Fragen/DienstleistungBerufe2.lean
     "UmwelthaftungAnlagen": 5,  # AustrianLawLean/Fragen/UmwelthaftungAnlagen.lean
     "PatientenLaender": 2,  # AustrianLawLean/Fragen/PatientenLaender.lean
@@ -2134,6 +2136,7 @@ FRAGEN_GRUPPE = {
     "StiftungenLaender": 3,  # AustrianLawLean/Fragen/StiftungenLaender.lean (Stiftungsfristen Kärnten und Wien, Prüfgrenze)
     "Kultur": 5,  # AustrianLawLean/Fragen/Kultur.lean (Kulturförderung, Archive und Museen: Steiermark, Kärnten)
     "SanitaetsratWien": 6,  # AustrianLawLean/Fragen/SanitaetsratWien.lean (Wiener Landessanitätsrat: Wiederbestellung, Beschluss, Einberufung)
+    "ArchivSbgTirVlbg": 5,  # AustrianLawLean/Fragen/ArchivSbgTirVlbg.lean (Archivgesetze Salzburg, Tirol, Vorarlberg)
     "Landesarchive": 5,  # AustrianLawLean/Fragen/Landesarchive.lean (Schutzfristen: Kärnten, Niederösterreich, Oberösterreich, Wien)
     "PflichtschulenLaender": 3,  # AustrianLawLean/Fragen/PflichtschulenLaender.lean (Salzburg: sprengelfremder Besuch, Schulsachaufwand; Steiermark: Gastschulbeiträge, Schulerhaltungsbeiträge)
     "SalzburgPflichtschulen": 3,  # AustrianLawLean/Fragen/SalzburgPflichtschulen.lean
@@ -2143,6 +2146,7 @@ FRAGEN_GRUPPE = {
     "Grundversorgung2": 7,  # AustrianLawLean/Fragen/Grundversorgung2.lean (Grundversorgung in Wien, der Steiermark und Salzburg)
     "StatistikRegisterBund": 7,  # AustrianLawLean/Fragen/StatistikRegisterBund.lean (Schadloshaltung, Straferkenntnis, Löschfristen)
     "Objektivierung": 2,  # AustrianLawLean/Fragen/Objektivierung.lean (K-OG Kärnten: Aufnahme in den Landesdienst)
+    "StellenbesetzungLaender": 2,  # Leitungsfunktionen in Salzburg, Kärnten, Oberösterreich, Steiermark, Burgenland
     "SbgLehrerPVWO": 2,  # AustrianLawLean/Fragen/SbgLehrerPVWO.lean (Lehrer-Personalvertretungswahl Salzburg)
     "HeizungBurgenland": 3,  # AustrianLawLean/Fragen/HeizungBurgenland.lean (Heizungen: Überprüfung, Mängel, Strafen)
     "EnergiearmutKwk": 3,  # AustrianLawLean/Fragen/EnergiearmutKwk.lean (Energiearmuts-Definitions-Gesetz, KWK-Gesetz)
@@ -2159,6 +2163,7 @@ FRAGEN_GRUPPE = {
     "BerufsanerkennungKrntOoe": 7,  # AustrianLawLean/Fragen/BerufsanerkennungKrntOoe.lean (Berufsanerkennung Kärnten und Oberösterreich: Fristen)
     "SozialbetreuungsberufeTirol": 2,  # AustrianLawLean/Fragen/SozialbetreuungsberufeTirol.lean (Tiroler Sozialbetreuungsberufe)
     "StatistikGeodaten1": 7,  # AustrianLawLean/Fragen/StatistikGeodaten1.lean (Umweltinformation in Salzburg: Fristen)
+    "WeiterverwendungLaender": 7,  # AustrianLawLean/Fragen/WeiterverwendungLaender.lean (Informationsweiterverwendung Wien und Tirol: Fristen)
     "AnlagenStrafen": 6,  # AustrianLawLean/Fragen/AnlagenStrafen.lean (IPPC-Anlagengesetze Burgenland, Kärnten, Wien: Strafen)
     "BauprodukteLaender": 6,  # AustrianLawLean/Fragen/BauprodukteLaender.lean (Bauprodukte-Strafen Burgenland, Niederösterreich)
     "BauprodukteZulassung": 6,  # AustrianLawLean/Fragen/BauprodukteZulassung.lean
@@ -2389,6 +2394,10 @@ FRAGEN_GRUPPE = {
     "LohnkontoEinbehaltungAllaussagen": 2, "LohnsteuerBesondereAllaussagen": 2, "KapitalertragsteuerAbfuhr": 5,
     "UStGSonderregelungenAllaussagen": 5, "VeranlagungAllaussagen": 5,
     "Mediation": 4, "Grundstuecksteilung": 3, "Journalisten": 2, "JournalistenVertraege": 2, "Katastrophenfonds": 5, "KatFGFeuerwehr": 5, "Katastrophenhilfe": 5, "KatastrophenhilfeLaender": 5,  # AustrianLawLean/Fragen/Katastrophenhilfe.lean
+    "NotfallplaeneLaender": 5,  # AustrianLawLean/Fragen/NotfallplaeneLaender.lean
+    "PersonalvertretungLand": 2,  # AustrianLawLean/Fragen/PersonalvertretungLand.lean (Steiermark, § 22 LPVG 1999)
+    "KtnDienstrechtUrlaub": 2,  # AustrianLawLean/Fragen/KtnDienstrechtUrlaub.lean
+    "PflichtschulenOoeStmk": 3,  # AustrianLawLean/Fragen/PflichtschulenOoeStmk.lean
     "Register": 6,  # AustrianLawLean/Fragen/Register.lean (Strafregister, Strafrecht)
     # Fragen.lean (Abschnitte)
     "Wahlrecht": 7, "Eigentum": 4, "Verfassungsgesetze": 7, "Jugendschutz": 2, "Einkommensteuer": 5,

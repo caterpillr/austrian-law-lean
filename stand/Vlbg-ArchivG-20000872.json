@@ -1,0 +1,49 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000872",
+  "indizes": [],
+  "normen": [
+    {
+      "kurz": "Vlbg. ArchivG",
+      "gesetzesnummer": "20000872",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40045211",
+      "hash": "sha256:2d27c8e2bdedbf8152623b7f5920cba029fd5aa1c4019a7ad23d440e72b5d86f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgArchivG/Schutzfrist.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg. ArchivG",
+      "gesetzesnummer": "20000872",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40045215",
+      "hash": "sha256:a16e78a960f8f2d310e61a826f920bd2d2fd546ea9a466048b0ab62186e5ed08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgArchivG/Schutzfrist.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg. ArchivG",
+      "gesetzesnummer": "20000872",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LVB40045217",
+      "hash": "sha256:0c215ad14bb5993773a663de0eb56bbcd2d76e50eda0e036b2ee5260da8d0456",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgArchivG/Schutzfrist.lean"
+      ]
+    }
+  ]
+}

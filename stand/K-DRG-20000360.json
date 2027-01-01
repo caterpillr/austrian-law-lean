@@ -18,6 +18,248 @@
       "dateien": [
         "AustrianLawLean/KtnLVwG/Bezuege.lean"
       ]
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LKT40013452",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Erholungsurlaub.lean"
+      ],
+      "hash": "sha256:dad559ccea8910ad5cbed188e4beda84483f3c9cd818381e098512375972dcb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "LKT40020605",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Erholungsurlaub.lean"
+      ],
+      "historisch": [
+        "LKT40018558",
+        "LKT40013453"
+      ],
+      "hash": "sha256:8028a97506abd63e2aa098f8372a69b2cc3e5716be28d7102bd3f5b88e499830",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "LKT40013454",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Erholungsurlaub.lean"
+      ],
+      "hash": "sha256:99d3640b7173e116aa3caa6ee4268c6286f44fcdac6ff32463fae7ab1176b004",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "LKT40013455",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Erholungsurlaub.lean"
+      ],
+      "hash": "sha256:ec1935c65428f718dd8d0405545b283cee196c44c551065d738356390c8dab16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "LKT40017414",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Erholungsurlaub.lean"
+      ],
+      "historisch": [
+        "LKT40014608",
+        "LKT40013456"
+      ],
+      "hash": "sha256:5813440d6a794403c75317bf83b71b77b2926c939073fb42075cc5a681f30b84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "LKT40015355",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Erholungsurlaub.lean"
+      ],
+      "historisch": [
+        "LKT40013457"
+      ],
+      "hash": "sha256:e78355ef106995ad4fcf1c0f2322ad2fd88942bbe9481462cbdb410c43ce9351",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "LKT40013459",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Erholungsurlaub.lean"
+      ],
+      "hash": "sha256:89c8eef237eced9614c864f084fee9b5916c9f3936f6d29b0b0b8f9a91622fad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "LKT40015359",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Erholungsurlaub.lean"
+      ],
+      "historisch": [
+        "LKT40013460"
+      ],
+      "hash": "sha256:70d97b881acf5ea5201c74541478d6522a7647962ef56b87bd5621362cff767d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "LKT40015357",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Erholungsurlaub.lean"
+      ],
+      "historisch": [
+        "LKT40013461"
+      ],
+      "hash": "sha256:d9fef2e1f506af0f5d1f94c191460144a467344cfc603941d803d5d6b7b0faab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "LKT40018559",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Freistellungen.lean"
+      ],
+      "historisch": [
+        "LKT40014609",
+        "LKT40013463"
+      ],
+      "hash": "sha256:c8a28d6d2bcda8fde149fac6661ee0615e8b78563341b69d2e1d9af2817fdda5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "79a",
+      "dokumentnummer": "LKT40013464",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Freistellungen.lean"
+      ],
+      "hash": "sha256:939b2ab8c0efea9a3c030494aa4da02ca45b8ba951caf456cf7bee22daefa5e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "79b",
+      "dokumentnummer": "LKT40013465",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Freistellungen.lean"
+      ],
+      "hash": "sha256:7ebd2bc1cc4e9b930ef6d92609eddccaae0c9b364783cd2adbf30760cd847fbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "79c",
+      "dokumentnummer": "LKT40020606",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Freistellungen.lean"
+      ],
+      "historisch": [
+        "LKT40015358",
+        "LKT40013466"
+      ],
+      "hash": "sha256:b5bd905d3aaea9ad4b78c9fd038f025da7752a9c74db9fdeb8093b876f81e0f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "LKT40020607",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Freistellungen.lean"
+      ],
+      "historisch": [
+        "LKT40017415",
+        "LKT40013468"
+      ],
+      "hash": "sha256:15cc6fee2820fc6ba264024cbc43066dd651549a244ffc5efb6f1fe0993cec5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "LKT40018560",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Freistellungen.lean"
+      ],
+      "historisch": [
+        "LKT40013470"
+      ],
+      "hash": "sha256:99bdb9c2d0ed93a3db30761c0bb9459b68b6b8ddc729dc5bdac9900a07ef48c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01"
     }
   ]
 }

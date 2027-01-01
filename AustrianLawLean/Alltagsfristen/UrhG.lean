@@ -3,18 +3,19 @@ import AustrianLawLean.UrhG.SammlungenUndBetriebe
 import AustrianLawLean.UrhG.Durchsetzung
 import AustrianLawLean.UrhG.Auskunft
 import AustrianLawLean.UrhG.Strafen
+import AustrianLawLean.UrhG.Werknutzungsrechte
 
 /-!
-# Fristen aus dem Urheberrechtsgesetz für die Übersicht (§§ 56d, 87b, 90, 93 UrhG)
+# Fristen aus dem Urheberrechtsgesetz für die Übersicht (§§ 27, 29, 56d, 87b, 90, 93 UrhG)
 
-Die Zeilen der Fristen-Seite: Film im Beherbergungsbetrieb (`UrhG.SammlungenUndBetriebe.hotelfilmGreift`; eine Wartezeit, sie rückt nicht auf einen Werktag, am
+Die Zeilen der Fristen-Seite: Einwilligung in die Weitergabe eines Werknutzungsrechts (`UrhG.Werknutzungsrechte.einwilligungNachAufforderung`), Zurückweisung der Auflösung (`unbestreitbar`), Film im Beherbergungsbetrieb (`UrhG.SammlungenUndBetriebe.hotelfilmGreift`; eine Wartezeit, sie rückt nicht auf einen Werktag, am
 zweiten Jahrestag ist es offen), Klage auf Geld wegen einer Urheberrechtsverletzung (`UrhG.Durchsetzung.klageNach90Rechtzeitig`), Auskunft beim Folgerecht nach der Weiterveräußerung
 (`UrhG.Auskunft.folgerechtAuskunftRechtzeitig`), Ansprüche gegen die Verwertungsgesellschaft (`UrhG.Durchsetzung.klageGegenVerwertungsgesellschaft`) und Beschwerde
 gegen eine Beschlagnahme (`UrhG.Strafen.beschwerdeRechtzeitig`, Beginn mit der Zustellung samt Rechtsmittelbelehrung, § 88 Abs 1 StPO).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Fristen: Film für Gäste, Geldklage, Folgerechtsauskunft, Verwertungsgesellschaft und Beschlagnahmebeschwerde (§§ 56d, 87b, 90, 93 UrhG) | `urhg_film_im_gasthof_ab_zwei_jahren`, `urhg_geldklage_drei_jahre`, `urhg_folgerechtsauskunft_drei_jahre`, `urhg_verwertungsgesellschaft_drei_jahre`, `urhg_beschlagnahme_14_tage`
+-- Modultabelle: Übersichtsseite Fristen: Film für Gäste, Geldklage, Folgerechtsauskunft, Verwertungsgesellschaft und Beschlagnahmebeschwerde (§§ 27, 29, 56d, 87b, 90, 93 UrhG) | `urhg_einwilligung_zwei_monate`, `urhg_aufloesung_zurueckweisen_14_tage`, `urhg_film_im_gasthof_ab_zwei_jahren`, `urhg_geldklage_drei_jahre`, `urhg_folgerechtsauskunft_drei_jahre`, `urhg_verwertungsgesellschaft_drei_jahre`, `urhg_beschlagnahme_14_tage`
 
 namespace AustrianLawLean.Alltagsfristen.UrhG
 
@@ -23,6 +24,10 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- Die Zeilen dieses Gesetzes. -/
 inductive Zeile where
+  /-- Einwilligung in die Weitergabe eines Werknutzungsrechts versagen (§ 27 Abs 2 Satz 3). -/
+  | urheberWeitergabeVersagen
+  /-- Die Auflösungserklärung des Urhebers zurückweisen (§ 29 Abs 4). -/
+  | aufloesungZurueckweisen
   /-- Film im Beherbergungsbetrieb (§ 56d Abs 1 Z 1). -/
   | filmImGasthof
   /-- Entgelt, Schadenersatz, Gewinn oder Rechnungslegung einklagen (§ 90 Abs 1). -/
@@ -36,11 +41,15 @@ inductive Zeile where
   deriving DecidableEq, Repr
 
 def dauer : Zeile → Dauer
+  | .urheberWeitergabeVersagen => .monate 2
+  | .aufloesungZurueckweisen => .tage 14
   | .filmImGasthof => .jahre 2
   | .urheberGeld | .urheberFolgerechtAuskunft | .urheberVerwertungsgesellschaft => .jahre 3
   | .urheberBeschlagnahme => .tage 14
 
 def beginn : Zeile → Beginn
+  | .urheberWeitergabeVersagen => .anforderung
+  | .aufloesungZurueckweisen => .zugangBeendigung
   | .filmImGasthof => .eintrittEreignis
   | .urheberGeld => .kenntnisSchaden
   | .urheberFolgerechtAuskunft => .vertragsabschluss
@@ -48,8 +57,21 @@ def beginn : Zeile → Beginn
   | .urheberBeschlagnahme => .zustellung
 
 def frei : Zeile → Frei
+  | .urheberWeitergabeVersagen | .aufloesungZurueckweisen => .offen
   | .filmImGasthof => .keine
   | .urheberGeld | .urheberFolgerechtAuskunft | .urheberVerwertungsgesellschaft | .urheberBeschlagnahme => .ohneHeiligabend
+
+/-- Zwei Monate nach Empfang der schriftlichen Aufforderung: Schweigen bis zum letzten Tag steht noch aus, am Tag danach gilt die Einwilligung als erteilt. -/
+theorem urhg_einwilligung_zwei_monate :
+    dauer .urheberWeitergabeVersagen = .monate 2 ∧
+    AustrianLawLean.UrhG.Werknutzungsrechte.einwilligungNachAufforderung .ja .ja .ja ⟨2027, 3, 10⟩ none ⟨2027, 5, 10⟩ = .ausstehend ∧
+    AustrianLawLean.UrhG.Werknutzungsrechte.einwilligungNachAufforderung .ja .ja .ja ⟨2027, 3, 10⟩ none ⟨2027, 5, 11⟩ = .gilt := by decide +kernel
+
+/-- 14 Tage ab Empfang der Auflösungserklärung: am vierzehnten Tag noch bestreitbar, am fünfzehnten nicht mehr. -/
+theorem urhg_aufloesung_zurueckweisen_14_tage :
+    dauer .aufloesungZurueckweisen = .tage 14 ∧
+    AustrianLawLean.UrhG.Werknutzungsrechte.unbestreitbar ⟨2027, 3, 1⟩ none ⟨2027, 3, 15⟩ = nein ∧
+    AustrianLawLean.UrhG.Werknutzungsrechte.unbestreitbar ⟨2027, 3, 1⟩ none ⟨2027, 3, 16⟩ = ja := by decide +kernel
 
 /-- Zwei Jahre nach der Erstaufführung: davor nicht, am Jahrestag offen, danach ja. -/
 theorem urhg_film_im_gasthof_ab_zwei_jahren :
