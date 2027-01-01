@@ -62,7 +62,7 @@ Zuordnung der übrigen Stellen:
 * @nicht-modelliert 20010262/p7/abs3/z7: Zusammenarbeit: keine Zahl.
 -/
 
--- Modultabelle: § 7 Abs 3 Z 2 Pflanzenschutzgesetz 2018 (Aufbewahrung mindestens ein Jahr bis zum Jahrestag) | `aufbewahrung_vor_jahrestag_nein`, `aufbewahrung_nach_jahrestag_ja`
+-- Modultabelle: § 7 Abs 3 Z 2 Pflanzenschutzgesetz 2018 (Aufbewahrung mindestens ein Jahr bis zum Jahrestag) | `pflschg_aufbewahrung_vor_jahrestag_nein`, `pflschg_aufbewahrung_nach_jahrestag_ja`
 
 namespace AustrianLawLean.PflSchG.Aufzeichnungen
 
@@ -86,12 +86,12 @@ def aufbewahrungAm (stichtag beginn ende : Datum) : Option Wertung.Wertung :=
   if stichtag.gueltig && Datum.le inkraft stichtag then some (aufbewahrungStehtNichtEntgegen beginn ende) else none
 
 /-- **Satz (vor dem Jahrestag):** Endet die Aufbewahrung vor dem Jahrestag des Beginns, verletzt sie § 7 Abs 3 Z 2. -/
-theorem aufbewahrung_vor_jahrestag_nein (beginn ende : Datum) (h : Datum.lt ende (Datum.plusJahre beginn 1) = true) :
+theorem pflschg_aufbewahrung_vor_jahrestag_nein (beginn ende : Datum) (h : Datum.lt ende (Datum.plusJahre beginn 1) = true) :
     aufbewahrungStehtNichtEntgegen beginn ende = .nein := by
   simp [aufbewahrungStehtNichtEntgegen, h]
 
 /-- **Satz (nach dem Jahrestag):** Endet die Aufbewahrung nach dem Jahrestag, steht die Dauer der Pflicht nicht entgegen. -/
-theorem aufbewahrung_nach_jahrestag_ja (beginn ende : Datum)
+theorem pflschg_aufbewahrung_nach_jahrestag_ja (beginn ende : Datum)
     (h1 : Datum.lt ende (Datum.plusJahre beginn 1) = false)
     (h2 : Datum.schluessel ende ≠ Datum.schluessel (Datum.plusJahre beginn 1)) :
     aufbewahrungStehtNichtEntgegen beginn ende = .ja := by

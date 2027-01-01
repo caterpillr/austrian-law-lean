@@ -69,8 +69,8 @@ Verordnung auslegt. Es gibt also keinen Rechtssatz zu den Formblättern.
   endet er nur im Inland, ist es das Begleitpapier (`transportbescheinigung_nur_wenn_inland_beginnt_und_endet`).
 * **Bei Behältnissen bis einschließlich 60 Liter verlangt § 2 Abs 2 das Geschäftspapier, bei mehr als 60 Litern das Begleitpapier oder die
   Transportbescheinigung** (`geschaeftspapier_bis_60_liter`). Die Grenze ist beidseitig scharf: 60 Liter und 61 Liter.
-* **Die Aufbewahrung von sieben Jahren rechnet ab dem 1. Jänner nach dem Ausgabejahr** (`aufbewahrung_vor_jahrestag_nein`,
-  `aufbewahrung_nach_jahrestag_ja`). Am Tag, an dem die sieben Jahre voll sind (1. Jänner des achten Jahres), ist das Ergebnis
+* **Die Aufbewahrung von sieben Jahren rechnet ab dem 1. Jänner nach dem Ausgabejahr** (`weingformularv_aufbewahrung_vor_jahrestag_nein`,
+  `weingformularv_aufbewahrung_nach_jahrestag_ja`). Am Tag, an dem die sieben Jahre voll sind (1. Jänner des achten Jahres), ist das Ergebnis
   `ja` (Lesart: die sieben Jahre enden mit dem 31. Dezember).
 * **Die Wochenfrist ist eine Frist mit Werktagsrand.** Ein Eingang nach dem Ende, aber vor dem nächsten Werktag, ist `offen`.
 
@@ -290,13 +290,13 @@ def aufbewahrungAm (stichtag vernichtung : Datum) : Option Wertung.Wertung :=
   else none
 
 /-- **Satz (vor dem Jahrestag):** Eine Vernichtung vor dem Jahrestag verletzt § 4 Abs 8. -/
-theorem aufbewahrung_vor_jahrestag_nein (ausgabe vernichtung : Datum)
+theorem weingformularv_aufbewahrung_vor_jahrestag_nein (ausgabe vernichtung : Datum)
     (h : Datum.lt vernichtung (aufbewahrungsJahrestag ausgabe) = true) :
     aufbewahrungStehtNichtEntgegen ausgabe vernichtung = .nein := by
   simp [aufbewahrungStehtNichtEntgegen, h]
 
 /-- **Satz (nach dem Jahrestag):** Eine Vernichtung nach dem Jahrestag steht § 4 Abs 8 nicht entgegen. -/
-theorem aufbewahrung_nach_jahrestag_ja (ausgabe vernichtung : Datum)
+theorem weingformularv_aufbewahrung_nach_jahrestag_ja (ausgabe vernichtung : Datum)
     (h1 : Datum.lt vernichtung (aufbewahrungsJahrestag ausgabe) = false) :
     aufbewahrungStehtNichtEntgegen ausgabe vernichtung = .ja := by
   simp [aufbewahrungStehtNichtEntgegen, h1]
