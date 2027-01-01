@@ -6,12 +6,13 @@ import AustrianLawLean.WMG.Mindeststandards
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Wiener Wohnbeihilfegesetz (Gesetzesnummer 20000697;
 im Modell `WWBG`) § 3 (`LWI40017897`), § 4 (`LWI40017898`), § 5 (`LWI40017471`), § 6
 (`LWI40017472`), § 7 (`LWI40017899`), § 8 (`LWI40017474`). Die Wohnbeihilfe ist nach § 2 Abs 5 des
-Sozialhilfe-Grundsatzgesetzes (`NOR40214601`) eine Leistung, die ausschließlich der Minderung des
+Sozialhilfe-Grundsatzgesetzes (Fassung bis 29. Dezember 2026, `NOR40214601`; seither ist der Ausschluss nur mehr zulässig, nicht
+zwingend) eine Leistung, die ausschließlich der Minderung des
 Wohnaufwandes dient und nicht den Bestimmungen des Grundsatzgesetzes unterliegt, solange sie nicht
 gleichzeitig mit den monatlichen Leistungen nach § 5 SHG-G bezogen wird.
 
 Zitate:
-* **§ 2 Abs 5 Satz 2 SHG-G:** „Die Landesgesetzgebung hat sicherzustellen, dass ein gleichzeitiger Bezug
+* **§ 2 Abs 5 Satz 2 SHG-G** (Fassung bis 29. Dezember 2026): „Die Landesgesetzgebung hat sicherzustellen, dass ein gleichzeitiger Bezug
   dieser Leistungen (mit Ausnahme von Heizkostenzuschüssen) und monatlicher Leistungen gemäß § 5
   ausgeschlossen ist.“
 * **§ 3 Abs 5 WWBG:** „Kein Anspruch auf Wohnbeihilfe besteht für Personen, die Mieterin oder Mieter in einem
@@ -91,7 +92,7 @@ Treffer (die RIS-Abkürzung des Gesetzes ist dabei geraten). Keine Rechtsprechun
   höhere Grenze erlaubt mehr anrechnungsfreies Einkommen.
 * **Wohnbeihilfe und Mindestsicherung schließen einander aus (`mindestsicherung_schliesst_aus`):** Wer
   Leistungen nach dem Wiener Mindestsicherungsgesetz bezieht, hat in diesem Zeitraum keinen Anspruch
-  auf Wohnbeihilfe (§ 3 Abs 5 WWBG), wie es § 2 Abs 5 SHG-G verlangt.
+  auf Wohnbeihilfe (§ 3 Abs 5 WWBG), wie es § 2 Abs 5 SHG-G bis 29. Dezember 2026 verlangte.
 * **Flächengrenzen (`flaeche_grenzwerte`):** 60, 75, 85 und 95 Quadratmeter für eine bis vier Personen.
 
 **Annahmen:** (1) Beträge in Cent, Mindeststandard nach Z 1 (`ms`), der Wiener Richtwert (`richtwert`, Cent

@@ -1,0 +1,2 @@
+## Familie
+| Steiermark, Schulerhalter: Zweckzuschuss des Landes zum Aufwand für ganztägige Schulformen, auf Antrag mit Nachweis bis Ende des Unterrichtsjahres | 30 € je Schüler und Öffnungstag; je Gruppe mindestens 600 €, höchstens 3 000 € | unverändert | [§ 37a StPEG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40022925/LST40022925.html) · [Modell](AustrianLawLean/StmkPflSchErhG/Cluster.lean) |

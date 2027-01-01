@@ -1,0 +1,17 @@
+{
+ "modul": "AustrianLawLean/Betraege/LWAG.lean",
+ "zeilen": [
+  {
+   "summe": "917800db7f",
+   "id": "lwagZuwendungJeKind"
+  },
+  {
+   "summe": "2e7751fd92",
+   "id": "lwagEinkommensgrenzen"
+  },
+  {
+   "summe": "4e7e466765",
+   "id": "lwagSchulstartpaket"
+  }
+ ]
+}

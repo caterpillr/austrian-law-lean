@@ -1,2 +1,4 @@
 ## Schaden und Verjährung
 | Steiermark: nach einem Katastropheneinsatz Entschädigung schriftlich beim Land oder bei der Gemeinde anmelden | 6 Monate | Kenntnis (wovon, sagt das Gesetz nicht) | nicht sicher, früher handeln | Der Anspruch geht verloren | [§ 15 Stmk. KatSchG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40004950/LST40004950.html) · [Modell](AustrianLawLean/StmkKSG/Entschaedigung.lean) |
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Steiermark: Als Betreiber eines Betriebs der oberen Klasse nach dem Seveso-Recht die Informationen für den externen Notfallplan vor der Inbetriebnahme oder vor einer Änderung des Gefahrstoffverzeichnisses liefern | 3 Monate | rückwärts vom Beginn des Betriebs | nicht sicher, früher handeln | Die Lieferung ist verspätet | [§ 8 Stmk. KatSchG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40021080/LST40021080.html) · [Modell](AustrianLawLean/StmkKSG/Notfallplaene.lean) |

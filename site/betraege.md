@@ -82,7 +82,7 @@ Zum Kinderbetreuungsgeld gehören Zuverdienstgrenzen: Beim Konto 18 000 € im J
 **Ausgleichszulage:** Bezahlt wird die Differenz bis zum Richtsatz. Angerechnet werden die Pension, Ihr übriges Nettoeinkommen, Unterhaltsansprüche und das Nettoeinkommen Ihres Ehe- oder eingetragenen Partners im gemeinsamen Haushalt;
 es gibt sie nur bei rechtmäßigem, gewöhnlichem Aufenthalt in Österreich ([§ 292 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270819/NOR40270819.html)).
 Die Sonderzahlungen im April und Oktober enthalten sie ebenfalls ([§ 105 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270808/NOR40270808.html)).
-Die Sozialhilfe für Alleinstehende ist höchstens so hoch wie dieser Richtsatz nach Abzug des Krankenversicherungsbeitrags; die Länder weichen ab ([§ 5 SH-GG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269821/NOR40269821.html)).
+Die Sozialhilfe für Alleinstehende darf seit 30. Dezember 2026 nicht höher sein als dieser Richtsatz nach Abzug des Krankenversicherungsbeitrags und nur in drei Fällen niedriger; die Länder haben zwölf Monate für ihr Gesetz, bis dahin gilt das bisherige ([§ 5 SH-GG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282944/NOR40282944.html)).
 Im Burgenland müssen Sie für die Hilfe zum Lebensunterhalt Ersparnisse bis zum Sechsfachen des Höchstsatzes nach dem burgenländischen
 Sozialunterstützungsgesetz nicht verbrauchen, seit dem 30. Dezember 2025
 ([§ 10 Abs 3 Bgld. SHG 2024](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40028979/LBG40028979.html), [Modell](AustrianLawLean/BgldSHG/Anspruch.lean)).
