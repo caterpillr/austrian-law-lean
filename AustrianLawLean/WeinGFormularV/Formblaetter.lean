@@ -42,6 +42,17 @@ Lesarten (nicht im Gesetz entschieden):
 * **Wiederverkaufszweck (§ 1 Abs 3):** Das Modell liest den Zweck „zum Zweck des Wiederverkaufes“ für beide Fälle des
   Handelsbetriebs (Zukauf ab 60 Litern und Erzeugung aus zugekauften Trauben).
 
+* **Eingang:** Maßgeblich ist der Tag, an dem die Unterlage bei der Behörde eingeht, nicht der Tag der Absendung (Lesart).
+* **Datenblatt (§ 3):** Das Ende ist der rechnerische Endtag. Seine Verschiebung auf einen Werktag ist wie bei der Wochenfrist
+  `offen` (Lesart); das Modell verschiebt es nicht still.
+* **Beginn der Frist in § 4 Abs 5 und 6:** Die Woche beginnt mit der Ausfuhr bzw. Einfuhr (Lesart).
+* **Jahr der Ausgabe (§ 4 Abs 8):** Eingabe ist das Jahr, auf das der Text abstellt (Ausgabe oder Weiterleitung).
+* **Vorlauf (§ 4 Abs 4):** Fällt der Tag der Verständigung oder des Versands auf einen Samstag, Sonntag oder Feiertag,
+  ändert der Text nichts. Das Modell rechnet kalendarisch ohne Verschiebung (Lesart, Gegenlesart: Werktagsregel).
+* **Verfahrensfristen (§ 33 Abs 2 AVG):** Gilt für die Verordnung ein Verfahren vor einer Behörde, verschiebt das AVG ein
+  Fristende auf den nächsten Werktag; dann wäre ein Eingang am Werktag rechtzeitig. Das Modell lässt das offen, weil die
+  Geltung des AVG hier nicht geprüft ist.
+
 ## Geltungsbeginn
 
 Die Verordnung gilt in dieser Fassung seit 13. Jänner 2012. Für ein Datum davor geben die Funktionen mit Datum `none` bzw.
@@ -49,18 +60,18 @@ Die Verordnung gilt in dieser Fassung seit 13. Jänner 2012. Für ein Datum davo
 
 ## Rechtsprechung
 
-Abgefragt im RIS (Vwgh, Vfgh, Lvwg, Justiz) zur Weingesetz-Formularverordnung: keine Entscheidung, die den Wortlaut dieser
+Titelsuche im RIS (Vwgh, Lvwg, Vfgh; Ergebnis des Readers, INDEX vom 31. 12. 2026): keine Entscheidung, die den Wortlaut dieser
 Verordnung auslegt. Es gibt also keinen Rechtssatz zu den Formblättern.
 
 ## Befunde
 
-* **Ein Transport braucht ein Transportdokument nur, wenn er auf beiden Seiten im Inland liegt (§ 2 Abs 1 Z 2).** Beginnt oder
+* **Eine Transportbescheinigung braucht es nur, wenn die Beförderung im Inland beginnt und endet (§ 2 Abs 1 Z 2).** Beginnt oder
   endet er nur im Inland, ist es das Begleitpapier (`transportbescheinigung_nur_wenn_inland_beginnt_und_endet`).
-* **Bis einschließlich 60 Liter verlangt § 2 Abs 2 das Geschäftspapier, ab 61 Liter das Begleitpapier oder die
+* **Bei Behältnissen bis einschließlich 60 Liter verlangt § 2 Abs 2 das Geschäftspapier, bei mehr als 60 Litern das Begleitpapier oder die
   Transportbescheinigung** (`geschaeftspapier_bis_60_liter`). Die Grenze ist beidseitig scharf: 60 Liter und 61 Liter.
 * **Die Aufbewahrung von sieben Jahren rechnet ab dem 1. Jänner nach dem Ausgabejahr** (`aufbewahrung_vor_jahrestag_nein`,
   `aufbewahrung_nach_jahrestag_ja`). Am Tag, an dem die sieben Jahre voll sind (1. Jänner des achten Jahres), ist das Ergebnis
-  `offen`: ob dieser Tag noch zur Frist zählt, sagt der Text nicht.
+  `ja` (Lesart: die sieben Jahre enden mit dem 31. Dezember).
 * **Die Wochenfrist ist eine Frist mit Werktagsrand.** Ein Eingang nach dem Ende, aber vor dem nächsten Werktag, ist `offen`.
 
 ## Nicht modelliert
@@ -79,11 +90,11 @@ Zuordnung der übrigen Stellen:
 
 @nicht-modelliert 20007648/p1/abs1: Rechtsgrundlage der Mengenkontrolle und Formblätter: keine Rechtsfolge, die zu rechnen ist.
 @nicht-modelliert 20007648/p1/abs2: Zuständige Stelle Bundeskellereiinspektion: Zuständigkeit ohne Zahl.
-@nicht-modelliert 20007648/p2/abs3: Unterschriften von Versender und Empfänger: keine Frist, keine Zahl.
+@nicht-modelliert 20007648/p2/abs3: Unterschrift als Form von Versender und Empfänger: keine Frist, keine Zahl, keine Rechtsfolge im Modell.
 @nicht-modelliert 20007648/p1/abs4: Betriebsadresse und Zustelladresse: keine Frist, keine Zahl.
 @nicht-modelliert 20007648/p4/abs1: Ausgabe der Formblätter durch vergebende Betriebe und Betriebskataster: keine Frist.
 @nicht-modelliert 20007648/p4/abs2/satz1: Aufzeichnungen über die Weitergabe von Formblättern: keine Frist, keine Zahl.
-@nicht-modelliert 20007648/p4/abs7: Transportbescheinigung bei Eigentumswechsel: keine Frist, keine Zahl.
+@nicht-modelliert 20007648/p4/abs7: Transportbescheinigung ohne Transport bei Eigentumswechsel: auslösende Tatsache ohne Zahl, nicht als Eingabe modelliert.
 @nicht-modelliert 20007648/p5: Erntemeldung zum 30. November: Frist in § 29 Weingesetz 2009, siehe `WeinG.Meldungen`.
 @nicht-modelliert 20007648/p6: Bestandsmeldung zum 31. Juli: Frist in § 29 Weingesetz 2009, siehe `WeinG.Meldungen`.
 @nicht-modelliert 20007648/p7: Absichtsmeldung und Mostwäger-Bestätigung: Formblatt, keine Frist im Text.
@@ -164,8 +175,8 @@ theorem transportbescheinigung_nur_wenn_inland_beginnt_und_endet (liter : Nat) (
       · simp_all
       · split at h <;> simp_all
 
-/-- **Satz (bis 60 Liter):** Bis einschließlich 60 Liter ist ohne die Ausnahme des Art. 25 lit. b das Geschäftspapier
-    das Dokument (§ 2 Abs 2). Bei 61 Litern kommt es darauf nicht an. -/
+/-- **Satz (bis 60 Liter):** Bei Behältnissen bis einschließlich 60 Liter ist ohne die Ausnahme des Art. 25 lit. b das Geschäftspapier
+    das Dokument (§ 2 Abs 2). Ein Fall mit mehr als 60 Litern wird hier nicht beurteilt. -/
 theorem geschaeftspapier_bis_60_liter (liter : Nat) (b e a4 : Bool) (h : liter ≤ 60) :
     begleitdokument liter b e a4 false = .geschaeftspapier := by
   simp [begleitdokument, h]
@@ -184,8 +195,8 @@ example : begleitdokument 61 true false false false = .begleitpapier ∧
 /-! ## § 1 Abs 3: Wer erfasst ist -/
 
 /-- @key 20007648/p1/abs3/satz1
-    Weinbaubetrieb oder Weingartenbewirtschafter (§ 1 Abs 3 erster Satz). Innerhalb des Bereichs eines Landesweinbaugesetzes
-    zählt nur, wer dort Weinbaubetrieb im Sinn des Gesetzes ist; außerhalb dieses Bereichs zählt die Fläche: mindestens
+    Weinbaubetrieb oder Bewirtschafter von Weingärten (§ 1 Abs 3 erster Satz). Innerhalb des Bereichs eines Landesweinbaugesetzes
+    zählt nur, wer dort Weinbaubetrieb oder Bewirtschafter im Sinn des Gesetzes ist; außerhalb dieses Bereichs zählt die Fläche: mindestens
     500 m² Gesamtrebfläche. -/
 def erfasstWeinbau (imLandesweinbaugesetzBereich weinbaubetriebImSinnLWG : Bool) (rebflaecheM2 : Nat) : Bool :=
   if imLandesweinbaugesetzBereich then weinbaubetriebImSinnLWG else decide (500 ≤ rebflaecheM2)
@@ -204,6 +215,10 @@ def imAnwendungsbereich (imLandesweinbaugesetzBereich weinbaubetriebImSinnLWG : 
 
 /-- Beispiel (500-m²-Grenze außerhalb eines Landesweinbaugesetzes): 499 m² sind nicht erfasst, 500 m² sind erfasst. -/
 example : erfasstWeinbau false false 499 = false ∧ erfasstWeinbau false false 500 = true := by
+  decide +kernel
+
+/-- Beispiel (Handel): Ohne den Zweck des Wiederverkaufs ist der Handelsbetrieb nicht erfasst (Lesart, siehe Kopf). -/
+example : erfasstHandel true false true = true ∧ erfasstHandel false true true = false := by
   decide +kernel
 
 /-- Beispiel (Bereich eines Landesweinbaugesetzes): dort zählt die Fläche nicht, nur die Eigenschaft als Weinbaubetrieb.
@@ -235,7 +250,7 @@ def wochenfristEnde (ereignis : Datum) : Datum := Datum.plusTage ereignis 7
     @key 20007648/p4/abs6
     Ausgang der Wochenfrist des § 4 Abs 3 bis 6 (Kopie nach Empfang, Versendung, Ausfuhr und Einfuhr), bei Ereignis am oder nach dem Fassungsbeginn. -/
 def wochenfristAusgang (ereignis eingang : Datum) : Ausgang :=
-  fristAusgangAb fassungBeginn (wochenfristEnde ereignis) eingang
+  if Datum.lt ereignis fassungBeginn then .offen else fristAusgang (wochenfristEnde ereignis) eingang
 
 /-- **Satz (Wochenfrist über das Wochenende):** Endet die Wochenfrist an einem Samstag und kommt die Kopie am Montag danach,
     ist das Ergebnis `offen`, weil das Gesetz die Verschiebung nicht regelt. Am Dienstag danach ist es `verspaetet`. -/
@@ -264,11 +279,9 @@ def aufbewahrungsJahrestag (ausgabe : Datum) : Datum :=
 
 /-- @key 20007648/p4/abs8
     Ob eine Vernichtung am Tag `vernichtung` nach § 4 Abs 8 mit der Aufbewahrungspflicht vereinbar ist.
-    `nein`: vor dem Jahrestag. `offen`: am Jahrestag selbst (Lesart, siehe Kopf). `ja`: danach. -/
+    `nein`: vor dem Jahrestag. `ja`: ab dem Jahrestag, dem ersten Tag ohne Pflicht (Lesart, siehe Kopf). -/
 def aufbewahrungStehtNichtEntgegen (ausgabe vernichtung : Datum) : Wertung.Wertung :=
-  let jahrestag := aufbewahrungsJahrestag ausgabe
-  if Datum.lt vernichtung jahrestag then .nein
-  else if Datum.schluessel vernichtung == Datum.schluessel jahrestag then .offen
+  if Datum.lt vernichtung (aufbewahrungsJahrestag ausgabe) then .nein
   else .ja
 
 /-- Wie `aufbewahrungStehtNichtEntgegen`, aber nur für Formblätter, deren Stichtag (Ausgabetag) am oder nach dem Fassungsbeginn liegt. -/
@@ -284,15 +297,13 @@ theorem aufbewahrung_vor_jahrestag_nein (ausgabe vernichtung : Datum)
 
 /-- **Satz (nach dem Jahrestag):** Eine Vernichtung nach dem Jahrestag steht § 4 Abs 8 nicht entgegen. -/
 theorem aufbewahrung_nach_jahrestag_ja (ausgabe vernichtung : Datum)
-    (h1 : Datum.lt vernichtung (aufbewahrungsJahrestag ausgabe) = false)
-    (h2 : Datum.schluessel vernichtung ≠ Datum.schluessel (aufbewahrungsJahrestag ausgabe)) :
+    (h1 : Datum.lt vernichtung (aufbewahrungsJahrestag ausgabe) = false) :
     aufbewahrungStehtNichtEntgegen ausgabe vernichtung = .ja := by
-  simp [aufbewahrungStehtNichtEntgegen, h1, h2]
+  simp [aufbewahrungStehtNichtEntgegen, h1]
 
-/-- Beispiel (Ausgabe 2027): der Jahrestag ist der 1. Jänner 2035. Am 31. Dezember 2034 vernichtet: `nein`; am 1. Jänner 2035:
-    `offen`; am 2. Jänner 2035: `ja`. -/
+/-- Beispiel (Ausgabe 2027): der Jahrestag ist der 1. Jänner 2035. Am 31. Dezember 2034 vernichtet: `nein`; ab 1. Jänner 2035: `ja`. -/
 example : aufbewahrungStehtNichtEntgegen ⟨2027, 6, 1⟩ ⟨2034, 12, 31⟩ = .nein ∧
-    aufbewahrungStehtNichtEntgegen ⟨2027, 6, 1⟩ ⟨2035, 1, 1⟩ = .offen ∧
+    aufbewahrungStehtNichtEntgegen ⟨2027, 6, 1⟩ ⟨2035, 1, 1⟩ = .ja ∧
     aufbewahrungStehtNichtEntgegen ⟨2027, 6, 1⟩ ⟨2035, 1, 2⟩ = .ja := by
   decide +kernel
 
@@ -309,7 +320,7 @@ def weitergabeKopieFrist (jahr : Nat) : Datum := ⟨jahr, 7, 31⟩
 /-- @key 20007648/p4/abs2/satz2
     Ausgang der jährlichen Kopie des § 4 Abs 2 Satz 2 im Jahr `jahr` bei Eingang am Tag `eingang`. -/
 def weitergabeKopieAusgang (jahr : Nat) (eingang : Datum) : Ausgang :=
-  fristAusgangAb fassungBeginn (weitergabeKopieFrist jahr) eingang
+  if jahr < fassungBeginn.jahr then .offen else fristAusgang (weitergabeKopieFrist jahr) eingang
 
 /-- Stammdatenerhebungsblatt: bis zum 15. Dezember an die Gemeinde (§ 9). -/
 def stammdatenFrist (jahr : Nat) : Datum := ⟨jahr, 12, 15⟩
@@ -317,7 +328,7 @@ def stammdatenFrist (jahr : Nat) : Datum := ⟨jahr, 12, 15⟩
 /-- @key 20007648/p9
     Ausgang des Stammdatenerhebungsblatts im Jahr `jahr` bei Abgabe am Tag `eingang`. -/
 def stammdatenAusgang (jahr : Nat) (eingang : Datum) : Ausgang :=
-  fristAusgangAb fassungBeginn (stammdatenFrist jahr) eingang
+  if jahr < fassungBeginn.jahr then .offen else fristAusgang (stammdatenFrist jahr) eingang
 
 /-- Beispiel (§ 9): am 15. Dezember 2027 (Mittwoch) rechtzeitig, am 16. Dezember 2027 verspätet. -/
 example : stammdatenAusgang 2027 ⟨2027, 12, 15⟩ = .rechtzeitig ∧

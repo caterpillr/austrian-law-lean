@@ -22,10 +22,9 @@ Lesarten (nicht im Gesetz entschieden):
 * **Formel für Abs 5:** Der Zuckergehalt ist der Gesamtzucker (Glucose und Fructose); der zuckersäurefreie Extrakt ist der
   Extrakt aus Abs 4 Z 1 lit. f (zuckerfreier Extrakt). Die Eingaben sind g/l, exakt gerechnet.
 * **Rundung:** Der Text sagt nichts zur Rundung des Brennwerts. Das Modell rundet nicht; der Wert ist exakt.
-* **Fassungen:** Die Fassung bis 16. September 2024 (`NOR40117417`) ist nicht gelesen. Für Stichtage davor gibt
-  `brennwertAm` `none` aus.
+* **Fassungen:** Die Fassung bis 16. September 2024 (`NOR40117417`) enthält nach dem Zwischenspeicher keinen Brennwert. Für Stichtage davor gibt `brennwertAm` `none` aus.
 * **COVID-19 (2020):** Ein Einspruch ist ein Schritt in einem Verfahren vor dem Bundesminister. Eine Frist, die in die Hemmung
-  vom 22. März bis 30. April 2020 (COVID-19-VwBG) reicht, ist `offen`, weil die Hemmung nicht geprüft ist.
+  vom 22. März bis 30. April 2020 (COVID-19-VwBG) reicht und der Eingang auf oder nach dem 22. März 2020 liegt, ist `offen`, weil die Hemmung nicht geprüft ist. Ein Eingang davor ist rechtzeitig, wenn er vor dem Fristende liegt.
 * **Zählweise der Frist (§ 5 Abs 4):** Die Frist endet am Tag des zweiten Monats, der dem Erscheinungstag entspricht. Ob der
   Tag des Erscheinens mitzählt, sagt der Text nicht (Lesart: er zählt nicht mit). Fällt das Ende auf einen Samstag, Sonntag
   oder gesetzlichen Feiertag, ist das Ergebnis `offen` (Verschiebung nicht geregelt, siehe `WeinGFormularV.Formblaetter`).
@@ -37,9 +36,7 @@ nur für Stichtage ab 17. September 2024 aus.
 
 ## Rechtsprechung
 
-Im RIS (Vwgh, Vfgh, Lvwg, Justiz) zur Weingesetz-Kontrollverordnung abgefragt: Treffer zu § 31 und § 6 des Weingesetzes 1985 und
-seinen Vorgängern, aber keiner zu den §§ 1 Abs 5 und 6 oder § 5 Abs 4 dieser Verordnung. Es gibt also keinen Rechtssatz zu
-diesen Stellen.
+Der Reader hat das Stammgesetz abgefragt (WeinG 1985 und WeinG 1961, INDEX vom 31. 12. 2026: Vwgh, Vfgh, Justiz, Lvwg), nicht die Verordnung. Die Treffer betreffen Paragraphen des Weingesetzes. Zu den §§ 1 Abs 5, 6 und § 5 Abs 4 dieser Verordnung gibt es keine Abfrage und keinen Rechtssatz.
 
 ## Befunde
 
@@ -143,7 +140,7 @@ def einspruchFrist (erscheinen : Datum) : Datum := Datum.plusMonate erscheinen 2
     Ausgang des Einspruchs: `rechtzeitig` bis zum Fristende, `offen` am Werktagsrand, sonst `verspaetet`. Bei einem Eingang vor
     dem Fassungsbeginn 30. April 2010 `offen`. -/
 def einspruchAusgang (erscheinen eingang : Datum) : Ausgang :=
-  if Datum.le erscheinen ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (einspruchFrist erscheinen) then .offen
+  if Datum.le ⟨2020, 3, 22⟩ eingang && Datum.le erscheinen ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (einspruchFrist erscheinen) then .offen
   else fristAusgangAb fassungBeginn (einspruchFrist erscheinen) eingang
 
 /-- Beispiel (§ 5 Abs 4): Erscheinen am 1. März 2027. Das Fristende ist der 1. Mai 2027, ein Samstag, und der nächste Werktag der
