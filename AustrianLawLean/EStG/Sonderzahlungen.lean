@@ -3,7 +3,7 @@ import AustrianLawLean.EStG.Tarif
 /-!
 # Sonderzahlungen, Jahressechstel und Abfertigungen (§ 67 EStG 1988)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026. EStG 1988 (Gesetzesnummer `10004570`): § 67 (`NOR40280879`); für 2027
+Fassung: RIS, geltende Fassung seit 1. Jänner 2027. EStG 1988 (Gesetzesnummer `10004570`): § 67 (`NOR40282689`; Vorfassung `NOR40280879`); für 2027
 Inflationsanpassungsverordnung 2027, BGBl. II Nr. 260/2026, § 3 (`NOR40280617`).
 
 Ab 1. Jänner 2028 gilt § 67 in der Fassung `NOR40283076` (BGBl. I Nr. 88/2026, § 124b Z 502): Abs 8
@@ -118,7 +118,6 @@ structure Werte where
 def werte2026 : Werte := { jahr := 2026, freigrenzeEuro := 2615, grenze30Euro := 2490 }
 
 /-- Werte für 2027 laut § 3 Inflationsanpassungsverordnung 2027 (BGBl. II Nr. 260/2026).
-    @key p67/abs12/satz2
     @key 20013291/p3/t1
     @key 20013291/p3/t1/satz2 -/
 def werte2027 : Werte := { jahr := 2027, freigrenzeEuro := 2675, grenze30Euro := 2547 }
@@ -209,8 +208,7 @@ def begruenstigt (w : Werte) (laufendJahrCent : Nat) : Bool :=
     festen Sätze; vom Rest dieses Teils wird der SV-Abzug abgezogen und die Grenze von 83 333 Euro
     angelegt. Alles darüber wird nach Abs 10 besteuert (Abs 2 Satz 2).
     @key p67/abs2/satz2
-    @key p67/abs12
-    @key p67/abs12/satz1 -/
+    @key p67/abs12 -/
 def aufteilen (w : Werte) (s : Sonderzahlung) : Aufteilung :=
   if begruenstigt w s.laufendJahrCent then
     let innerhalb := min s.sonstigeCent (jahressechstel s.laufendJahrCent)

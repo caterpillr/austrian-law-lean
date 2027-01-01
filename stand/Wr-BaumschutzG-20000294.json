@@ -29,19 +29,20 @@
       "gesetzesnummer": "20000294",
       "art": "§",
       "nummer": "9",
-      "dokumentnummer": "LWI40016883",
+      "dokumentnummer": "LWI40018471",
+      "hash": "sha256:8fc3c6878f591e9fffb9dc74e0f2a61e505073008fea3f48f0aa30262a62b5ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean",
         "AustrianLawLean/WrBaumSchG/Abgabe.lean",
         "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
       ],
       "land": "Wien",
-      "notiz": "Künftige Fassung LWI40018471 ab 2027-01-01 (Abl. Nr. 49/2026, Einheitssatz 5.230 Euro) im RIS kundgemacht; in WrBaumSchG/Bewilligung nachgezogen (einheitssatz), GemeindeAbg/Ausgleichsabgaben nimmt den Einheitssatz als Eingabe und zitiert den Wortlaut bis 31. 12. 2026.",
-      "bekannt": [
-        "LWI40018471"
-      ],
+      "notiz": "Seit 1. 1. 2027 gilt LWI40018471 (vorher LWI40016883). Notiz davor: Künftige Fassung LWI40018471 ab 2027-01-01 (Abl. Nr. 49/2026, Einheitssatz 5.230 Euro) im RIS kundgemacht; in WrBaumSchG/Bewilligung nachgezogen (einheitssatz), GemeindeAbg/Ausgleichsabgaben nimmt den Einheitssatz als Eingabe und zitiert den Wortlaut bis 31. 12. 2026.",
       "historisch": [
-        "LWI40005409"
+        "LWI40005409",
+        "LWI40016883"
       ]
     },
     {

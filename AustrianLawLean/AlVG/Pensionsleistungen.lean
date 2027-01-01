@@ -6,10 +6,10 @@ import AustrianLawLean.Grundlagen.Fristende
 /-!
 # Pension und Arbeitslosengeld: Ausschluss, Vorschuss und Legalzession (Art. 2 §§ 22 und 23 AlVG)
 
-Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, Arbeitslosenversicherungsgesetz 1977 (AlVG, Gesetzesnummer `10008407`): Art. 2 § 22 (`NOR40144548`), Art. 2 § 23 (`NOR40210700`).
+Fassung: RIS, geltende Fassung seit 1. Jänner 2027, CC BY 4.0, Arbeitslosenversicherungsgesetz 1977 (AlVG, Gesetzesnummer `10008407`): Art. 2 § 22 (`NOR40280221`), Art. 2 § 23 (`NOR40210700`).
 
-Zum 1. Jänner 2027 (BGBl. I Nr. 62/2026, RIS-Fassung vom 1. Jänner 2027, `NOR40280221`): § 22 Abs 1 Satz 2 (Korridorausnahme)
-entfällt, Abs 3 ist neu; die Funktionen rechnen nach dem Tag. Die Übergangsregel steht in § 80 Abs 20 (`NOR40280227`),
+Seit 1. Jänner 2027 (BGBl. I Nr. 62/2026): § 22 Abs 1 Satz 2 (Korridorausnahme, Vorfassung `NOR40144548`) ist
+entfallen, Abs 3 ist neu; die Funktionen rechnen nach dem Tag. Die Übergangsregel steht in § 80 Abs 20 (`NOR40280227`),
 in Kraft nach § 79 Abs 193 (`NOR40280226`):
   * § 22 Abs 3 ab 2027: „Der Ausschluss des Anspruches gemäß Abs. 1 gilt auch bei Erfüllung der Anspruchsvoraussetzungen oder
     bei Bezug vergleichbarer ausländischer Pensionsleistungen oder vergleichbarer Pensionsleistungen internationaler
@@ -113,7 +113,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-- Abs 1 Satz 1: Wer eine Leistung aus einem Versicherungsfall des Alters (APG, ASVG, GSVG, BSVG, FSVG), ein Sonderruhegeld nach dem NSchG oder einen
     Ruhegenuss aus einem Dienstverhältnis zu einer öffentlich-rechtlichen Körperschaft bezieht oder die Anspruchsvoraussetzungen für eine solche Pension
     erfüllt, hat keinen Anspruch auf Arbeitslosengeld. Hier: ob der Ausschluss besteht (vor Ausnahmen).
-    @key art2p22/abs1/satz1 -/
+    @key art2p22/abs1 -/
 def ausgeschlossen (altersleistungBezug sonderruhegeldBezug ruhegenussBezug anspruchsvoraussetzungenErfuellt : Bool) : Bool :=
   altersleistungBezug || sonderruhegeldBezug || ruhegenussBezug || anspruchsvoraussetzungenErfuellt
 
@@ -137,7 +137,7 @@ inductive Beendigung where
 
 /-- Abs 1 Satz 2 Z 1 bis 6: Ob die Art der Beendigung zu den begünstigten gehört. Die Aufzählung ist abschließend: Was nicht aufgezählt ist, gehört
     nicht dazu.
-    @key art2p22/abs1/z1, art2p22/abs1/z2, art2p22/abs1/z3, art2p22/abs1/z4, art2p22/abs1/z5, art2p22/abs1/z6/satz1, art2p22/abs1/z6/lita, art2p22/abs1/z6/litb, art2p22/abs1/s1 -/
+    Vorfassung bis 31. Dezember 2026 (für Altfälle nach § 80 Abs 20 weiter), im geltenden Text ohne Stelle. -/
 def beendigungBegruenstigt : Beendigung → Wertung
   | .kuendigungArbeitgeber => .ja
   | .berechtigterAustritt => .ja
@@ -159,8 +159,8 @@ def korridorNochAnwendbar (tag : Datum) (altfall : Bool) : Bool := Datum.le tag 
 /-- Abs 1 Satz 2 (bis 31. Dezember 2026, für Altfälle nach § 80 Abs 20 weiter): Die Erfüllung der Anspruchsvoraussetzungen für eine Korridorpension steht dem Anspruch für den Zeitraum von einem Jahr nicht entgegen,
     längstens bis zur Erreichung der Anspruchsvoraussetzungen für eine vorzeitige Alterspension bei langer Versicherungsdauer, wenn die letzte
     Beschäftigung auf eine der Arten der Z 1 bis 6 beendet wurde. `beginn` ist der Beginn des Jahres (der Text nennt ihn nicht), `langeVersicherung` der Tag,
-    an dem die Voraussetzungen der langen Versicherungsdauer erreicht werden (falls bekannt).
-    @key art2p22/abs1/satz2 -/
+    an dem die Voraussetzungen der langen Versicherungsdauer erreicht werden (falls bekannt). Vorfassung, im geltenden
+    Text ohne Stelle. -/
 def korridorAusnahme (beendigung : Beendigung) (beginn : Datum) (langeVersicherung : Option Datum) (tag : Datum) (altfall : Bool) :
     Wertung :=
   Wertung.und (beendigungBegruenstigt beendigung)

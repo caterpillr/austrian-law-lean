@@ -60,7 +60,7 @@ theorem frage_auskunftsbescheid :
 
 open FSchStG.Steuer in
 /-- **Frage:** Ich bin Versicherer und habe im Dezember 2026 für eine Feuerversicherung eines Hauses im Inland 1 000 Euro Prämie entgegengenommen. Schulde ich 80 Euro Feuerschutzsteuer?
-    **Antwort:** Ja: Die Steuer beträgt 8 vH des Versicherungsentgelts (§ 4 FSchStG), in der Fassung bis 2026 wie ab 2027. Liegen die versicherten Gegenstände nicht im Inland, unterliegt die Entgegennahme der Steuer nicht. -/
+    **Antwort:** Ja: Die Steuer beträgt 8 vH des Versicherungsentgelts (§ 4 FSchStG), in der Fassung bis 2026 wie 2027 und ab 2028. Liegen die versicherten Gegenstände nicht im Inland, unterliegt die Entgegennahme der Steuer nicht. -/
 theorem frage_feuerschutzsteuer :
     steuer (fassung ⟨2026, 12, 15⟩) true false (.ganz 100000) = .steuer 8000 ∧
     steuer (fassung ⟨2027, 1, 15⟩) true false (.ganz 100000) = .steuer 8000 ∧

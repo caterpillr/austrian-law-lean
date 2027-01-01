@@ -3,10 +3,10 @@ import AustrianLawLean.Energieabgaben.Gemeinsam
 /-!
 # Erdgasabgabe: Steuergegenstand, Befreiungen, Vergütung und Sätze 2022 bis 2027 (§§ 1 bis 6, 8 ErdgasAbgG)
 
-Fassung: RIS, geltende Fassung vom 7. Dezember 2026 (unverändert gegenüber der Fassung vom 3. Jänner 2024), CC BY 4.0.
+Fassung: RIS, Fassung vom 7. Dezember 2026 für Vorgänge bis 2026 und Fassung vom 1. Jänner 2027 (§ 5 in der Fassung BGBl. I Nr. 129/2026, `NOR40282503`; § 8 `NOR40282504`), CC BY 4.0.
 Erdgasabgabegesetz (ErdgasAbgG, BGBl. Nr. 201/1996, Art 61 des Strukturanpassungsgesetzes 1996) § 1 (`NOR40254822`), § 2
-(`NOR40254823`), § 3 (`NOR40254824`), § 4 (`NOR40254825`), § 5 (`NOR40218273`), § 6 (`NOR40258751`), § 7 (`NOR40043844`), § 8
-(`NOR40258752`), zuletzt geändert durch BGBl. I Nr. 201/2023. Kundmachung BGBl. II Nr. 440/2019 (Zeitpunkt der Anwendbarkeit von
+(`NOR40254823`), § 3 (`NOR40254824`), § 4 (`NOR40254825`), § 5 (bis 2026 `NOR40218273`, ab 2027 `NOR40282503`), § 6 (`NOR40258751`), § 7 (`NOR40043844`), § 8
+(`NOR40282504`), zuletzt geändert durch BGBl. I Nr. 201/2023. Kundmachung BGBl. II Nr. 440/2019 (Zeitpunkt der Anwendbarkeit von
 § 2 Abs 1 und § 3 Abs 2 Z 3 des Erdgasabgabegesetzes).
 
 ## Zitate
@@ -31,7 +31,10 @@ Erdgasabgabegesetz (ErdgasAbgG, BGBl. Nr. 201/1996, Art 61 des Strukturanpassung
   Abs. 1 Z 43 GWG 2011 gegen Entgelt verwendet, so hat jener Netzbetreiber, aus dessen Leitungsnetz das Erdgas vom Empfänger der
   Lieferung oder vom Verbraucher entnommen wird, die auf diese Lieferung bzw. den Verbrauch entfallende Erdgasabgabe als Haftender
   für Rechnung des Abgabenschuldners zu entrichten.“
-* **§ 5 Abs 1 bis 4 ErdgasAbgG:** „Bemessungsgrundlage der Erdgasabgabe ist 1. im Falle des § 1 Abs. 1 Z 1 die gelieferte Menge
+* **§ 5 Abs 2 ErdgasAbgG, ab 1. Jänner 2027** (`NOR40282503`): „für Wasserstoff 5,932 Euro je MWh,“ „sonst 5,722 Euro je MWh.“ Nach
+  § 8 anzuwenden auf Erdgas und Wasserstoff, für die die Steuerschuld nach dem 31. Dezember 2026 entsteht. Bemessungsgrundlage ist die
+  Menge in MWh (§ 5 Abs 1).
+* **§ 5 Abs 1 bis 4 ErdgasAbgG, bis 31. Dezember 2026:** „Bemessungsgrundlage der Erdgasabgabe ist 1. im Falle des § 1 Abs. 1 Z 1 die gelieferte Menge
   Erdgas in m 3 , 2. im Falle des § 1 Abs. 1 Z 2 die verbrauchte Menge Erdgas in m 3 .“ „Die Abgabe beträgt 0,066 Euro je m 3 .“
   „Kubikmeter (m 3 ) im Sinne dieses Bundesgesetzes ist der Kubikmeter (m 3 ) bei einer Temperatur von 0 ºC und einem Druck von 1,01325
   bar.“ „Für Wasserstoff beträgt die Abgabe 0,021 Euro je m 3 .“
@@ -76,10 +79,11 @@ ErdgasAbgG im engeren Sinn. Alles Weitere ist Wortlaut.
   zu § 8 nennt als Fundstelle irrig „BGBl. II Nr. 440/2020“; Nr. 440/2020 ist eine andere Verordnung). Eine spätere Kundmachung über
   den Beginn wurde im RIS nicht gefunden. Das Modell führt daher den Parameter `kundmachung` (false = Biogas und Wasserstoff
   nicht steuerbar, so der RIS-Stand vom 7. Dezember 2026).
-* **Der Satz ist 2026 und 2027 der gesetzliche (`satz_ab_2025`):** 0,066 Euro je m³ (6 600 Millicent) für Vorgänge nach dem
-  31. Dezember 2024; für Vorgänge nach dem 30. April 2022 und vor dem 1. Jänner 2025 galten 0,01196 Euro (§ 8 Abs 6), das sind rund
-  18 Prozent des vollen Satzes, etwas weniger als ein Fünftel (`satz_2022_2024`). Für Vorgänge vor dem 1. Mai 2022 rechnet das Modell nicht (`none`). Das RIS kennt (7. Dezember 2026)
-  keine Absenkung für Haushalte, anders als bei der Elektrizitätsabgabe: Haushalte zahlen den vollen Satz (`haushalt_voller_satz`).
+* **Der Satz bis 2026 ist 0,066 Euro je m³, ab 2027 5,722 Euro je MWh (`satz_ab_2025`, `haushalt_voller_satz`):** Für Vorgänge nach dem
+  30. April 2022 und vor dem 1. Jänner 2025 galten 0,01196 Euro (§ 8 Abs 6), das sind rund 18 Prozent des vollen Satzes
+  (`satz_2022_2024`). Für Vorgänge vor dem 1. Mai 2022 rechnet das Modell nicht (`none`). Ab 2027 ist die Menge in MWh zu messen
+  (`satz` liefert dann `none`, `satzMWh` den Satz); die Umrechnung von m³ in kWh über den Brennwert rechnet das Modell nicht. Eine
+  Absenkung für Haushalte gibt es nicht, anders als bei der Elektrizitätsabgabe.
 * **Heizen mit Erdgas ist nie befreit und nie vergütungsfähig (`heizen_weder_befreit_noch_verguetet`):** Die Vergütung nach Abs 2
   Z 1 gilt für „andere Zwecke als“ Treibstoff und Verheizen; die Befreiungen des Abs 1 nur für Herstellung, Transport und Speicherung
   von Erdgas und für Transport und Verarbeitung von Mineralöl. Wer Erdgas zur Stromerzeugung einsetzt, erhält die Vergütung nach
@@ -222,15 +226,24 @@ def verguetungsgruende (kundmachung : Bool) (t : Energietraeger) (v : Verwendung
 
 /-! ## Sätze (§ 5, § 8 Abs 6) -/
 
-/-- Der Satz in Millicent je m³ (`0,066 Euro` sind 6 600, `0,01196 Euro` 1 196, `0,021 Euro` 2 100, `0,0038 Euro` 380 Millicent) für
+/-- Der Satz bis 2026 in Millicent je m³ (`0,066 Euro` sind 6 600, `0,01196 Euro` 1 196, `0,021 Euro` 2 100, `0,0038 Euro` 380 Millicent) für
     einen Vorgang im Monat `z`: nach dem 30. April 2022 und vor 2025 gilt § 8 Abs 6, sonst § 5 Abs 2 (Erdgas, Biogas) und Abs 4
-    (Wasserstoff). `none`: vor dem 1. Mai 2022 (nicht modelliert). -/
+    (Wasserstoff). `none`: vor dem 1. Mai 2022 (nicht modelliert) und ab 2027 (dann je MWh, `satzMWh`). -/
 def satz (z : Zeitpunkt) (t : Energietraeger) : Option Nat :=
-  if z.nichtVor 2025 1 then
+  if z.nichtVor 2027 1 then none
+  else if z.nichtVor 2025 1 then
     some (match t with | .wasserstoff => 2100 | _ => 6600)
   else if z.nichtVor 2022 5 then
     some (match t with | .wasserstoff => 380 | _ => 1196)
   else none
+
+/-- § 5 Abs 2 in der Fassung ab 2027: der Satz in Millicent je MWh (5,722 Euro sind 572 200, 5,932 Euro 593 200) für Vorgänge ab dem
+    1. Jänner 2027 (§ 8: Steuerschuld nach dem 31. Dezember 2026); davor `none` (der Satz ist dann je m³, `satz`). -/
+def satzMWh (z : Zeitpunkt) (t : Energietraeger) : Option Nat :=
+  if z.nichtVor 2027 1 then some (match t with | .wasserstoff => 593200 | _ => 572200) else none
+
+/-- Die Abgabe ab 2027 in Millicent für eine Menge in kWh (1 MWh sind 1 000 kWh; Bruchteile eines Millicent werden abgeschnitten). -/
+def abgabeKwh (kwh satzJeMWh : Nat) : Millicent := kwh * satzJeMWh / 1000
 
 /-- Die Abgabe in Millicent: Bemessungsgrundlage (gelieferte oder verbrauchte Menge in m³, § 5 Abs 1) mal Satz. -/
 def abgabe (kubikmeter satz : Nat) : Millicent := kubikmeter * satz
@@ -246,8 +259,14 @@ example :
 /-- Die Sätze: vor Mai 2022 nicht modelliert, 2022 bis 2024 rund 18 Prozent (etwas weniger als ein Fünftel), ab 2025 voll; Wasserstoff 0,021 Euro. -/
 example :
     satz ⟨2022, 4⟩ .erdgas = none ∧ satz ⟨2022, 5⟩ .erdgas = some 1196 ∧ satz ⟨2024, 12⟩ .erdgas = some 1196 ∧
-    satz ⟨2025, 1⟩ .erdgas = some 6600 ∧ satz ⟨2026, 12⟩ .biogas = some 6600 ∧ satz ⟨2027, 1⟩ .wasserstoff = some 2100 ∧
+    satz ⟨2025, 1⟩ .erdgas = some 6600 ∧ satz ⟨2026, 12⟩ .biogas = some 6600 ∧ satz ⟨2027, 1⟩ .wasserstoff = none ∧
     satz ⟨2023, 6⟩ .wasserstoff = some 380 := by
+  decide
+
+/-- Ab 2027 je MWh (beidseitig der Grenze); 15 000 kWh Erdgas kosten 85,83 Euro Abgabe, Wasserstoff 88,98 Euro. -/
+example :
+    satzMWh ⟨2026, 12⟩ .erdgas = none ∧ satzMWh ⟨2027, 1⟩ .erdgas = some 572200 ∧ satzMWh ⟨2027, 1⟩ .wasserstoff = some 593200 ∧
+    inCentGerundet (abgabeKwh 15000 572200) = 8583 ∧ inCentGerundet (abgabeKwh 15000 593200) = 8898 := by
   decide
 
 /-- 1 000 m³ Erdgas im Jahr 2026: 66,00 Euro Abgabe (6 600 Cent); 2023 wären es 11,96 Euro. -/
@@ -278,13 +297,14 @@ example : haftender true = some .netzbetreiber ∧ haftender false = none := by 
 
 /-! ## Sätze -/
 
-/-- Befund: Für Vorgänge nach dem 31. Dezember 2024 gilt der Satz des § 5, 0,066 Euro je m³ bei Erdgas und Biogas, 0,021 Euro bei
-    Wasserstoff, für jeden Monat. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
-theorem satz_ab_2025 (z : Zeitpunkt) (t : Energietraeger) (h : 2025 ≤ z.jahr) (hm : 1 ≤ z.monat) :
+/-- Befund: Für Vorgänge nach dem 31. Dezember 2024 und vor 2027 gilt der Satz des § 5, 0,066 Euro je m³ bei Erdgas und Biogas, 0,021 Euro
+    bei Wasserstoff, für jeden Monat. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
+theorem satz_ab_2025 (z : Zeitpunkt) (t : Energietraeger) (h : 2025 ≤ z.jahr) (hm : 1 ≤ z.monat) (h27 : z.jahr * 12 + z.monat < 2027 * 12 + 1) :
     satz z t = some (match t with | .wasserstoff => 2100 | _ => 6600) := by
   unfold satz Zeitpunkt.nichtVor Zeitpunkt.index
+  have c : decide (2027 * 12 + 1 ≤ z.jahr * 12 + z.monat) = false := by simp; omega
   have : decide (2025 * 12 + 1 ≤ z.jahr * 12 + z.monat) = true := by simp; omega
-  simp [this]
+  simp [c, this]
 
 /-- Befund: Für Vorgänge nach dem 30. April 2022 und vor dem 1. Jänner 2025 gilt nach § 8 Abs 6 der abgesenkte Satz (1 196
     Millicent bei Erdgas und Biogas, 380 bei Wasserstoff): rund 18 Prozent des Satzes ab 2025, etwas weniger als ein Fünftel (5 mal 1 196 ist 5 980, unter 6 600). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
@@ -292,18 +312,19 @@ theorem satz_2022_2024 (z : Zeitpunkt) (t : Energietraeger) (h1 : 2022 * 12 + 5 
     (h2 : z.jahr * 12 + z.monat < 2025 * 12 + 1) :
     satz z t = some (match t with | .wasserstoff => 380 | _ => 1196) := by
   unfold satz Zeitpunkt.nichtVor Zeitpunkt.index
+  have c : decide (2027 * 12 + 1 ≤ z.jahr * 12 + z.monat) = false := by simp; omega
   have a : decide (2025 * 12 + 1 ≤ z.jahr * 12 + z.monat) = false := by simp; omega
   have b : decide (2022 * 12 + 5 ≤ z.jahr * 12 + z.monat) = true := by simp; omega
-  simp [a, b]
+  simp [c, a, b]
 
 /-- Beispiel zu `satz_2022_2024`: Der abgesenkte Satz liegt unter einem Fünftel des vollen Satzes: der volle Satz ist mehr als das
     Fünffache, aber weniger als das Sechsfache des abgesenkten (6 600 gegen 1 196). -/
 example : 1196 * 5 < 6600 ∧ 6600 < 1196 * 6 := by decide
 
 /-- Befund: Haushalte zahlen den vollen Satz. Das ErdgasAbgG kennt (anders als § 7 Abs 16 ElAbgG) keine Absenkung nach der Person des
-    Abnehmers: Für Dezember 2026 und Jänner 2027 gilt derselbe Satz. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
+    Abnehmers: Bis 2026 je m³, ab 2027 je MWh (5,722 Euro). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem haushalt_voller_satz :
-    satz ⟨2026, 12⟩ .erdgas = some 6600 ∧ satz ⟨2027, 1⟩ .erdgas = some 6600 ∧
+    satz ⟨2026, 12⟩ .erdgas = some 6600 ∧ satz ⟨2027, 1⟩ .erdgas = none ∧ satzMWh ⟨2027, 1⟩ .erdgas = some 572200 ∧
     befreiungen { Verwendung.keine with nachweislichVersteuert := true, zweck := .verheizen } = [] := by
   decide
 

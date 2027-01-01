@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Landesrecht Salzburg, Stichtag 27. Dezember 2026 (CC BY 4.0), Gesetzesnummer 10000206.
 Geltende Dokumente: § 7 `LSB40002891` (seit 1. 10. 2001), § 8 `LSB12002270` (seit 12. 12. 1972), § 10 `LSB40002892` (seit 1. 10. 2001),
-§ 28 `LSB40002898` (seit 1. 10. 2001), § 40 `LSB40029694` (seit 1. 8. 2025), § 47 `LSB40029695`.
+§ 28 `LSB40002898` (seit 1. 10. 2001), § 40 `LSB40029694` (seit 1. 8. 2025), § 47 `LSB40032332` (Abs 3 und 10 gleich geblieben).
 Zitate (RIS, Landesrecht Salzburg, Gesetzesnummer 10000206):
 * **§ 7 Abs 4:** „so hat die Unternehmung der Straßenverwaltung die Mehrkosten spätestens bei Beginn der Benutzung zu vergüten.“
 * **§ 7 Abs 6 Satz 1:** „Dieser Beitrag ist nach dem Verhältnis des Erhaltungsaufwandes für die außergewöhnliche Abnutzung der Straße zu jenem für die gewöhnliche Abnutzung zu bemessen.“

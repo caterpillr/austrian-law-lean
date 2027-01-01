@@ -27,9 +27,9 @@ Nicht abgefragt.
 
 * Antrag im Dienstweg und Terminfestlegung (Abs 1 Sätze 2 und 3): keine Rechtsfolge im Modell.
 * Die Höchstzahl der Antritte rechnet `TirGVBG.Grundausbildung.antrittImRahmen` (§ 36 Abs 4 G-VBG).
-* @nicht-modelliert 20000727/p10/abs1/satz2: Zulassungsantrag.
-* @nicht-modelliert 20000727/p10/abs1/satz3: Terminfestlegung.
-* @nicht-modelliert 20000727/p10/abs2: wie § 36 Abs 4 G-VBG.
+* @nicht-modelliert 20000727/p10@LTI40041025/abs1/satz2: Zulassungsantrag.
+* @nicht-modelliert 20000727/p10@LTI40041025/abs1/satz3: Terminfestlegung.
+* @nicht-modelliert 20000727/p10@LTI40041025/abs2: wie § 36 Abs 4 G-VBG.
 * @nicht-modelliert 20000727/p19/abs1/satz2: Zulassungsantrag.
 * @nicht-modelliert 20000727/p19/abs1/satz3: Terminfestlegung.
 * @nicht-modelliert 20000727/p19/abs2: wie § 36 Abs 4 G-VBG.
@@ -50,7 +50,7 @@ open Grundlagen (Datum)
 open Grundlagen.Wertung (Wertung)
 
 /-- Darf am Tag `tag` eine am `nichtBestanden` nicht bestandene Teilprüfung wiederholt werden? Nur die Wartefrist.
-    @key 20000727/p10/abs1/satz1
+    @key 20000727/p10@LTI40041025/abs1/satz1
     @key 20000727/p19/abs1/satz1
     @key 20000727/p28/abs1/satz1 -/
 def wiederholungFruehestensErreicht (nichtBestanden tag : Datum) : Wertung :=

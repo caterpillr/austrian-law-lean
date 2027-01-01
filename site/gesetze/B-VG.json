@@ -1,4 +1,4 @@
-{"kurz": "B-VG", "gesetzesnummer": "10000138", "titel": "Bundes-Verfassungsgesetz", "stand": "2026-12-14", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 223,"eintraege":[
+{"kurz": "B-VG", "gesetzesnummer": "10000138", "titel": "Bundes-Verfassungsgesetz", "stand": "2027-01-01", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 223,"eintraege":[
 ["§ 0","NOR11001371","Norm","",[]],
 ["Art. 1","NOR12015119","Paragraph","",[["g1","Erstes Hauptstück"],["g2","Allgemeine Bestimmungen. Europäische Union"],["art","A. Allgemeine Bestimmungen"]]],
 ["Art. 2","NOR40094592","Paragraph","",[]],
@@ -166,7 +166,7 @@
 ["Art. 120a","NOR40094632","Paragraph","",[["g1","B. Sonstige Selbstverwaltung"]]],
 ["Art. 120b","NOR40094633","Paragraph","",[]],
 ["Art. 120c","NOR40094634","Paragraph","",[]],
-["Art. 121","NOR40260256","Paragraph","",[["g1","Siebentes Hauptstück"],["g2","Rechnungs- und Gebarungskontrolle"]]],
+["Art. 121","NOR40283228","Paragraph","",[["g1","Siebentes Hauptstück"],["g2","Rechnungs- und Gebarungskontrolle"]]],
 ["Art. 122","NOR40245776","Paragraph","",[]],
 ["Art. 123","NOR40245777","Paragraph","",[]],
 ["Art. 123a","NOR40094636","Paragraph","",[]],
@@ -219,7 +219,7 @@
 ["Art. 148j","NOR40262610","Paragraph","",[]],
 ["Art. 149","NOR40197306","Paragraph","",[["g1","Zehntes Hauptstück"],["g2","Schlussbestimmungen"]]],
 ["Art. 150","NOR12015145","Paragraph","",[]],
-["Art. 151","NOR40277967","Paragraph","",[]],
+["Art. 151","NOR40283229","Paragraph","",[]],
 ["Art. 152","NOR12013625","Paragraph","",[]],
 ["Anl. 1","NOR40139720","Paragraph","",[["anlage","Anlage"],["g1","Aufgelöste unabhängige Verwaltungsbehörden"],["g2","A. Bund"],["g2","B. Land Burgenland"],["g2","C. Land Kärnten"],["g2","D. Land Niederösterreich"],["g2","E. Land Oberösterreich"],["g2","F. Land Salzburg"],["g2","G. Land Steiermark"],["g2","H. Land Tirol"],["g2","I. Land Vorarlberg"],["g2","J. Land Wien"]]]
 ]}

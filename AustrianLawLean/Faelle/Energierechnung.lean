@@ -32,7 +32,8 @@ Der Fall führt durch die Module `ElAbgG.Abgabe`, `ErdgasAbgG.Abgabe`, `EnAbgVer
   einschließlich dieser Umsatzsteuer beträgt 115,08 Euro.
 * **Jänner 2027 (`strom_2027`):** Ab 1. Jänner 2027 gilt wieder der Satz von 0,015 Euro je kWh (§ 4 Abs 2 ElAbgG): 52,50 Euro für
   3 500 kWh statt 3,50 Euro, brutto 1 323 Euro statt 1 264,20 Euro, also 58,80 Euro mehr (bei gleichem Preis und gleichem
-  Verbrauch). Das Gas bleibt gleich.
+  Verbrauch). Beim Gas ändert sich die Bemessung: ab 2027 5,722 Euro je MWh statt 0,066 Euro je m³ (§ 5 Abs 2 ErdgasAbgG); für Annas
+  1 400 m³ lässt sich der Betrag ohne den Brennwert nicht rechnen.
 * **Ohne die Voraussetzungen (`strom_ohne_skzg`):** Wäre Anna keine natürliche Person (etwa ein Verein) oder hätte der Zähler ein anderes
   Lastprofil, gälte 2026 der Satz von 0,0082 Euro je kWh: 28,70 Euro Abgabe, brutto 1 294,44 Euro.
 * **Energieabgabenvergütung (`keine_verguetung`):** Anna ist kein Betrieb mit Schwerpunkt in der Herstellung körperlicher Wirtschaftsgüter;
@@ -130,11 +131,11 @@ theorem gesamt_2026 :
     strom2026.abgabeCent + gas2026.abgabeCent + UStG.Steuersatz.steuer .normal (strom2026.abgabeCent + gas2026.abgabeCent) = 11508 := by
   decide
 
-/-- Der Strom ab Jänner 2027: Abgabe 52,50 Euro, brutto 1 323 Euro, das sind 58,80 Euro mehr als 2026; das Gas ist gleich (der Satz ändert
-    sich nicht). -/
+/-- Der Strom ab Jänner 2027: Abgabe 52,50 Euro, brutto 1 323 Euro, das sind 58,80 Euro mehr als 2026; beim Gas gibt es keinen Satz je m³
+    mehr, sondern einen je MWh. -/
 theorem strom_2027 :
     strom2027.abgabeCent = 5250 ∧ strom2027.bruttoCent = 132300 ∧ strom2027.bruttoCent = strom2026.bruttoCent + 5880 ∧
-    (ErdgasAbgG.Abgabe.satz ⟨2027, 1⟩ .erdgas) = (ErdgasAbgG.Abgabe.satz ⟨2026, 6⟩ .erdgas) := by
+    ErdgasAbgG.Abgabe.satz ⟨2027, 1⟩ .erdgas = none ∧ ErdgasAbgG.Abgabe.satzMWh ⟨2027, 1⟩ .erdgas = some 572200 := by
   decide
 
 /-- Ohne die Voraussetzungen des SKZG (etwa als Verein oder mit anderem Lastprofil): Abgabe 28,70 Euro, brutto 1 294,44 Euro. -/

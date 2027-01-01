@@ -10,28 +10,34 @@
       "gesetzesnummer": "20000248",
       "art": "§",
       "nummer": "2",
-      "dokumentnummer": "LSB40019621",
+      "dokumentnummer": "LSB40032036",
+      "hash": "sha256:b5d8f62714c6fe2a6cdd2dd097b4b13535e79c26c2933686bd07c97943624b9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
       ],
       "land": "Salzburg",
-      "bekannt": [
-        "LSB40032036"
-      ],
-      "notiz": "ab 1. 1. 2027 Ausnahme bei Unterschreiten des Schwellenwerts"
+      "notiz": "Seit 1. 1. 2027 gilt LSB40032036 (vorher LSB40019621). Notiz davor: ab 1. 1. 2027 Ausnahme bei Unterschreiten des Schwellenwerts",
+      "historisch": [
+        "LSB40019621"
+      ]
     },
     {
       "kurz": "Sbg. TourismusG 2003",
       "gesetzesnummer": "20000248",
       "art": "§",
       "nummer": "30",
-      "dokumentnummer": "LSB40027726",
+      "dokumentnummer": "LSB40032037",
+      "hash": "sha256:559429ece241255171b98cb4b673440a75887a98299dc56f5ade30e1bd6b943b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
       ],
       "land": "Salzburg",
-      "bekannt": [
-        "LSB40032037"
+      "historisch": [
+        "LSB40027726"
       ]
     },
     {
@@ -67,15 +73,18 @@
       "gesetzesnummer": "20000248",
       "art": "§",
       "nummer": "39",
-      "dokumentnummer": "LSB40019118",
+      "dokumentnummer": "LSB40032041",
+      "hash": "sha256:c3fe229c4090e1a4b4e0fa9985ef51dab31a4031414879bcac4f6d4041212109",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
       ],
       "land": "Salzburg",
-      "bekannt": [
-        "LSB40032041"
-      ],
-      "notiz": "Promillesätze, Mindestbetrag; ab 1. 1. 2027 Schwellenwert 50 Euro"
+      "notiz": "Seit 1. 1. 2027 gilt LSB40032041 (vorher LSB40019118). Notiz davor: Promillesätze, Mindestbetrag; ab 1. 1. 2027 Schwellenwert 50 Euro",
+      "historisch": [
+        "LSB40019118"
+      ]
     }
   ]
 }

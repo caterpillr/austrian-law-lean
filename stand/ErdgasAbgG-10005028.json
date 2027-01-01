@@ -71,16 +71,19 @@
       "gesetzesnummer": "10005028",
       "art": "§",
       "nummer": "5",
-      "dokumentnummer": "NOR40218273",
-      "hash": "sha256:ab4a9fe3408bb350d104ce5294ab286d24ec71acc3c690f6cba01efa8533b818",
+      "dokumentnummer": "NOR40282503",
+      "hash": "sha256:6fa7de6bad517c1ffab885b8c254f8fb8cc66d48a31e4e6835397a8cd0f3d285",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/ErdgasAbgG/Abgabe.lean",
         "AustrianLawLean/ErdgasAbgG/AbgabeAllaussagen.lean",
         "AustrianLawLean/Faelle/Energierechnung.lean"
       ],
-      "notiz": "Vergütung bei Stromerzeugung"
+      "notiz": "Vergütung bei Stromerzeugung",
+      "historisch": [
+        "NOR40218273"
+      ]
     },
     {
       "kurz": "ErdgasAbgG",
@@ -118,15 +121,18 @@
       "gesetzesnummer": "10005028",
       "art": "§",
       "nummer": "8",
-      "dokumentnummer": "NOR40258752",
-      "hash": "sha256:aa5154e72619c6374a0afbc97a0ac30fd194a771ae261bd1d57e0857e9f30311",
+      "dokumentnummer": "NOR40282504",
+      "hash": "sha256:f4e82da9a8a04396c1d197474b2783386906d75b26ed374a628b180662907ef5",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/ErdgasAbgG/Abgabe.lean",
         "AustrianLawLean/ErdgasAbgG/AbgabeAllaussagen.lean"
       ],
-      "notiz": "In-Kraft-Treten; Vorbehalt Beihilfe (Abs 5, 8)"
+      "notiz": "In-Kraft-Treten; Vorbehalt Beihilfe (Abs 5, 8)",
+      "historisch": [
+        "NOR40258752"
+      ]
     }
   ],
   "judikatur": [

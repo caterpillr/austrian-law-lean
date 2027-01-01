@@ -187,9 +187,6 @@ nichts; Satz 2 (ähnliche Fälle) ist nicht ausgeschlossen: `offen`.
 @key p11@LST40013597/abs1/satz1
 @nicht-modelliert p11@LST40013597/abs1/satz2: „ähnliche Fälle“, ob mit derselben Grenze, ist nicht ausdrücklich gesagt; Hartbauweise; die Bewilligung ist eine Ermessensfrage.
 @nicht-modelliert p11@LST40013597/abs1/satz3: Veräußerung der Vorausbezüge zur Deckung der Kosten.
-@nicht-modelliert p11@LST40013597/abs1/satz4: Brennholz bis zu drei Jahren in besonders berücksichtigungswürdigen Fällen.
-@nicht-modelliert p11@LST40013597/abs3: Abzug bei Unzulänglichkeit ohne Verschulden des Verpflichteten; Wertung. 
-@nicht-modelliert p11@LST40013597/abs1/satz5: Vorausbezug aus Schadholz (Abs 1a); Eingaben ohne Zahl.
 -/
 def dachholzVorausbezug (stichtag : Datum) (feuersicher : Wertung) (monate : Nat) : Option Wertung :=
   if Datum.le modellBeginnVorausbezug stichtag then

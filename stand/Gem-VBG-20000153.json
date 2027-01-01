@@ -728,18 +728,16 @@
       "land": "Salzburg",
       "art": "§",
       "nummer": "104",
-      "dokumentnummer": "LSB40026967",
-      "hash": "sha256:f0113a9c820ea492e65b307cca4d082920e6166b586ed6a0ea2a4d0da9bb5400",
+      "dokumentnummer": "LSB40031474",
+      "hash": "sha256:5e9830c678681aceb8ec9054ef314136342b1bd4b2b19a4842254ad1c764bba3",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-28",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/SbgGVBG/Nebengebuehren.lean"
       ],
       "historisch": [
-        "LSB40016149"
-      ],
-      "bekannt": [
-        "LSB40031474"
+        "LSB40016149",
+        "LSB40026967"
       ]
     },
     {

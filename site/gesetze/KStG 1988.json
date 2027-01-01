@@ -1,4 +1,4 @@
-{"kurz": "KStG 1988", "gesetzesnummer": "10004569", "titel": "Körperschaftsteuergesetz 1988", "stand": "2026-12-30", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 52,"eintraege":[
+{"kurz": "KStG 1988", "gesetzesnummer": "10004569", "titel": "Körperschaftsteuergesetz 1988", "stand": "2027-01-01", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 52,"eintraege":[
 ["§ 0","NOR40219032","Norm","",[]],
 ["§ 1","NOR40254333","Paragraph","Unbeschränkte und beschränkte Steuerpflicht",[["g1","1. TEIL"],["g2","PERSÖNLICHE STEUERPFLICHT"],["g1min","1. ABSCHNITT"],["g2","Arten der Steuerpflicht"]]],
 ["§ 2","NOR40218457","Paragraph","Betriebe gewerblicher Art von Körperschaften des öffentlichen Rechts",[]],
@@ -8,9 +8,9 @@
 ["§ 6","NOR40195517","Paragraph","Pensions-, Unterstützungs- und Betriebliche Vorsorgekassen",[]],
 ["§ 6a","NOR40268789","Paragraph","Gemeinnützige Bauvereinigungen",[]],
 ["§ 6b","NOR40219034","Paragraph","Mittelstandsfinanzierungsgesellschaften",[]],
-["§ 7","NOR40254334","Paragraph","Einkommen, Einkommensermittlung",[["g1","2. TEIL"],["g2","EINKOMMEN"],["g1min","3. ABSCHNITT"],["g2","Allgemeine Vorschriften"]]],
+["§ 7","NOR40282424","Paragraph","Einkommen, Einkommensermittlung",[["g1","2. TEIL"],["g2","EINKOMMEN"],["g1min","3. ABSCHNITT"],["g2","Allgemeine Vorschriften"]]],
 ["§ 8","NOR40279874","Paragraph","Einlagen, Entnahmen und Einkommensverwendung",[]],
-["§ 9","NOR40263406","Paragraph","Unternehmensgruppen",[]],
+["§ 9","NOR40282425","Paragraph","Unternehmensgruppen",[]],
 ["§ 10","NOR40218459","Paragraph","Befreiung für Beteiligungserträge und internationale Schachtelbeteiligungen",[]],
 ["§ 10a","NOR40273495","Paragraph","Passiveinkünfte niedrigbesteuerter Körperschaften",[]],
 ["§ 11","NOR40246110","Paragraph","Abzugsfähige Aufwendungen und Ausgaben",[]],

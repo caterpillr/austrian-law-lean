@@ -571,7 +571,8 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/Veranlagung28.lean"
-      ]
+      ],
+      "ausser_kraft": "2027-12-31"
     },
     {
       "kurz": "BMSVG",
@@ -1066,7 +1067,8 @@
       "dokumentnummer": "NOR40094155",
       "dateien": [
         "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
-      ]
+      ],
+      "ausser_kraft": "2027-12-31"
     },
     {
       "kurz": "BMSVG",
@@ -1076,7 +1078,8 @@
       "dokumentnummer": "NOR40094156",
       "dateien": [
         "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
-      ]
+      ],
+      "ausser_kraft": "2027-12-31"
     },
     {
       "kurz": "BMSVG",

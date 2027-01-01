@@ -339,18 +339,18 @@
       "gesetzesnummer": "10000930",
       "art": "§",
       "nummer": "64",
-      "dokumentnummer": "LSB40030151",
-      "hash": "sha256:386634807b7aeed90016262247e8869073d91086090f207f5e3aa5b17a6fd609",
+      "dokumentnummer": "LSB40032150",
+      "hash": "sha256:5af2ba1452872143fc05a5fcab621a1af910621ab6432dbd7b5b0aa3baad754d",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-27",
+      "hash_stand": "2027-01-01",
       "land": "Salzburg",
       "dateien": [
         "AustrianLawLean/SbgJagdG/Abschuss.lean"
       ],
-      "bekannt": [
-        "LSB40032150"
-      ],
-      "notiz": "LSB40032150 gilt ab 1.1.2027: in Abs 1a kommen die Jährlinge zur Grünvorlage; das Modul rechnet beide Fassungen nach dem Tag der Erlegung."
+      "notiz": "Seit 1. 1. 2027 gilt LSB40032150 (vorher LSB40030151). Notiz davor: LSB40032150 gilt ab 1.1.2027: in Abs 1a kommen die Jährlinge zur Grünvorlage; das Modul rechnet beide Fassungen nach dem Tag der Erlegung.",
+      "historisch": [
+        "LSB40030151"
+      ]
     },
     {
       "kurz": "Sbg. Jagdgesetz 1993",

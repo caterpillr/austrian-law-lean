@@ -76,7 +76,6 @@ abgerundet. (3) Fristenden an freien Tagen sind offen (`Grundlagen.MaterielleFri
 @nicht-modelliert p102a/abs2/satz1: Betriebshilfe nach Maßgabe verfügbarer Personen; die Leistungsart hängt von der Verfügbarkeit beim Träger ab
 @nicht-modelliert p102a/abs2/satz2: Umfang der Arbeit des Betriebshelfers auf unaufschiebbare Betriebsarbeit; kein Anspruchsbetrag
 @nicht-modelliert p102a/abs1/satz2: Berechnung der Achtwochenfrist auf Grund eines ärztlichen Zeugnisses; die Daten sind Eingaben
-@nicht-modelliert p102a/abs5/satz5: Auszahlung eines Teilbetrags nur mit Bestätigung des Einsatzes einer Hilfe; Verfahrensvoraussetzung der Auszahlung neben Abs 3
 @nicht-modelliert p102d/t1: Beitrag des Familienlastenausgleichsfonds (70 Prozent) zu den Aufwendungen nach § 102a; Finanzierung, ändert keinen Anspruch
 @nicht-modelliert p103/abs1: Grundsatz, dass Reise- und Transportkosten zu übernehmen sind; die Voraussetzungen rechnen die Funktionen zu Abs 2 bis 5
 @nicht-modelliert p103/abs2/s1/satz2: Maßstab für die Höhe (billigstes öffentliches Verkehrsmittel), Höhe in der Satzung, nicht berechnet
@@ -90,7 +89,6 @@ abgerundet. (3) Fristenden an freien Tagen sind offen (`Grundlagen.MaterielleFri
 @nicht-modelliert p106/abs6/satz2: Vorgabe an die Satzung, das Beitragsaufkommen nicht zu übersteigen
 @nicht-modelliert p106/abs6/satz3: Anmerkung des RIS zu früheren Kundmachungen
 @nicht-modelliert p102a/abs6/satz2: Anmerkung des RIS
-@nicht-modelliert p102a/abs8/satz2: Anmerkung des RIS zu den Kundmachungen
 
 Keine Rechtsauskunft. Siehe README.
 

@@ -1,4 +1,4 @@
-{"land": "Salzburg", "kurz": "Sbg. Jagdgesetz 1993", "gesetzesnummer": "10000930", "titel": "Jagdgesetz 1993", "stand": "2026-12-23", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation LrKons, Fassung.FassungVom", "anzahl": 193,"eintraege":[
+{"land": "Salzburg", "kurz": "Sbg. Jagdgesetz 1993", "gesetzesnummer": "10000930", "titel": "Jagdgesetz 1993", "stand": "2027-01-01", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation LrKons, Fassung.FassungVom", "anzahl": 193,"eintraege":[
 ["§ 0","LSB40030147","Norm","",[]],
 ["§ 1","LSB12008326","Paragraph","Zielsetzung und allgemeine Verpflichtung",[["g1","1. Hauptstück"],["g2","Allgemeine Bestimmungen"]]],
 ["§ 2","LSB12008327","Paragraph","Inhalt des Jagdrechtes",[]],
@@ -70,7 +70,7 @@
 ["§ 61","LSB40023019","Paragraph","Erfüllung des Mindestabschusses",[]],
 ["§ 62","LSB12010643","Paragraph","Einhaltung des Höchstabschusses",[]],
 ["§ 63","LSB40019253","Paragraph","Abschußliste",[]],
-["§ 64","LSB40030151","Paragraph","Abschußkontrolle",[]],
+["§ 64","LSB40032150","Paragraph","Abschußkontrolle",[]],
 ["§ 65","LSB12013170","Paragraph","Verbesserung der Einstands- und Äsungsverhältnisse, Wildfütterung",[["g1","3. Abschnitt"],["g2","Wildhege"]]],
 ["§ 66","LSB40030152","Paragraph","Futterplätze",[]],
 ["§ 66a","LSB40030153","Paragraph","Kirrfütterungen",[]],
@@ -170,7 +170,7 @@
 ["§ 144","LSB40015773","Paragraph","Wiederaufnahme und Wiedereinsetzung",[]],
 ["§ 145","LSB12008470","Paragraph","Kostentragung",[]],
 ["§ 146","LSB12008471","Paragraph","Hegeschau",[["g1","3. Abschnitt"],["g2","Hegeschau und Beurteilungskommission"]]],
-["§ 147","LSB12008472","Paragraph","Beurteilungskommission",[]],
+["§ 147","LSB40032151","Paragraph","Beurteilungskommission",[]],
 ["§ 148","LSB40015774","Paragraph","Jagdbehörden",[["g1","9. Hauptstück"],["g2","Behörden und Verfahren"]]],
 ["§ 149","LSB40016939","Paragraph","Anhörung des Salzburger Nationalparkfonds",[]],
 ["§ 150","LSB40028888","Paragraph","",[]],
@@ -191,5 +191,5 @@
 ["§ 161","LSB12013185","Paragraph","In- und Außerkrafttreten, Übergangsbestimmungen",[]],
 ["§ 162","LSB40009166","Paragraph","Inkrafttreten novellierter Bestimmungen und Übergangsbestimmungen hiezu",[]],
 ["§ 163","LSB40025946","Paragraph","",[]],
-["§ 164","LSB40030539","Paragraph","",[]]
+["§ 164","LSB40032152","Paragraph","",[]]
 ]}

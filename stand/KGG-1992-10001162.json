@@ -23,14 +23,17 @@
       "gesetzesnummer": "10001162",
       "art": "§",
       "nummer": "2",
-      "dokumentnummer": "NOR40269450",
-      "hash": "sha256:af3cf6902089fc8e924964f37ab00f2e3d3a6711813644a69d36ab094b304350",
+      "dokumentnummer": "NOR40282584",
+      "hash": "sha256:912ebd1c68f1b8c70bad3d9941310efa2f013a8274969353f5b149d7653455d7",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/KGG/Konsulargebuehren.lean"
       ],
-      "notiz": "Befreiungen"
+      "notiz": "Befreiungen",
+      "historisch": [
+        "NOR40269450"
+      ]
     },
     {
       "kurz": "KGG 1992",
@@ -107,11 +110,14 @@
       "gesetzesnummer": "10001162",
       "art": "Anl.",
       "nummer": "1",
-      "dokumentnummer": "NOR40273611",
+      "dokumentnummer": "NOR40282587",
       "dateien": [
         "AustrianLawLean/KGG/Konsulargebuehren.lean"
       ],
-      "notiz": "Konsulargebührentarif, Tarifposten 1 bis 7, 9 und 15, gültig ab 1. 1. 2026"
+      "notiz": "Konsulargebührentarif, Tarifposten 1 bis 7, 9 und 15, gültig ab 1. 1. 2026",
+      "historisch": [
+        "NOR40273611"
+      ]
     }
   ],
   "judikatur": [

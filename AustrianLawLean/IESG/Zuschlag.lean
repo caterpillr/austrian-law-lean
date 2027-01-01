@@ -4,8 +4,8 @@ import AustrianLawLean.Grundlagen.Lesarten
 /-!
 # IESG-Zuschlag zum Arbeitslosenversicherungsbeitrag (§ 12 IESG)
 
-Fassung: RIS, geltende Fassung am 7. Dezember 2026, CC BY 4.0. IESG § 12 bis 31. Dezember 2026 (`NOR40248364`) und ab
-1. Jänner 2027 (`NOR40280192`); IESG-Zuschlagsverordnung BGBl. II Nr. 580/2021 (Zuschlag ab 1. Jänner 2022) und
+Fassung: RIS, geltende Fassung seit 1. Jänner 2027, CC BY 4.0. IESG § 12 bis 31. Dezember 2026 (`NOR40248364`) und ab
+1. Jänner 2027 (`NOR40282824`, BGBl. I Nr. 140/2026; die kundgemachte Zwischenfassung `NOR40280192` galt nie); IESG-Zuschlagsverordnung BGBl. II Nr. 580/2021 (Zuschlag ab 1. Jänner 2022) und
 BGBl. II Nr. 338/2026 (Zuschlag ab 1. Jänner 2027, ausgegeben am 2. Dezember 2026). Beide Rechtslagen sind modelliert (Muster
 `Aenderungen`). Die beiden Verordnungen sind Bundesgesetzblätter ohne Dokumentnummer im Bundesrecht (RIS `BgblAuth`, wie
 `BEinstG.Beschaeftigungspflicht`); ihre Zitate sind von Hand mit dem Bundesgesetzblatt verglichen und werden von
@@ -19,9 +19,10 @@ Zitate:
   diese Personen keinen Zuschlag gemäß Abs. 1 Z 4 zu entrichten. Für Lehrlinge ist für die gesamte Lehrzeit kein Zuschlag zu
   entrichten. Für Personen, die das 63. Lebensjahr vollendet haben, ist ab Beginn des folgenden Kalendermonates kein Zuschlag
   zu entrichten.“
-* **§ 12 Abs 2 IESG ab 1. Jänner 2027 (`NOR40280192`):** „Die Arbeitgeber von Personen im Sinne des § 1 Abs. 6 haben für diese
+* **§ 12 Abs 2 IESG ab 1. Jänner 2027 (`NOR40282824`):** „Die Arbeitgeber von Personen im Sinne des § 1 Abs. 6 haben für diese
   Personen keinen Zuschlag gemäß Abs. 1 Z 4 zu entrichten. Für Lehrlinge ist für die gesamte Lehrzeit kein Zuschlag zu
-  entrichten.“ (Der Satz zu den Personen ab dem vollendeten 63. Lebensjahr fehlt.)
+  entrichten. Für Personen, die gemäß § 1 Abs. 2 lit. e AlVG von der Arbeitslosenversicherungspflicht ausgenommen sind, ist
+  weiterhin der Zuschlag gemäß Abs. 1 Z 4 zu entrichten.“ (Der Satz zu den Personen ab dem vollendeten 63. Lebensjahr fehlt.)
 * **§ 12 Abs 3 Satz 1 IESG (beide Fassungen):** „Der Zuschlag gemäß Abs. 1 Z 4 beträgt ab dem Beitragsjahr 2015 0,45 vH.“ Satz 2
   Z 1 und 2 verpflichten den zuständigen Bundesminister, den Zuschlag zu erhöhen oder zu senken, damit die Gebarung des
   Insolvenz-Entgelt-Fonds ausgeglichen ist.
@@ -53,7 +54,9 @@ Keine aus Rechtsprechung oder Materialien belegt. Zur Bezugsgröße des Zuschlag
   Verordnung nach Abs 3 Satz 2 Z 1 bis 2 ersetzt; das Modell verwendet den Verordnungssatz (`saetze_unter_gesetz`).
 * **Ausgenommen sind Lehrlinge und Personen nach § 1 Abs 6 (`lehrling_frei`):** Bis 31. Dezember 2026 auch Personen, die das
   63. Lebensjahr vollendet haben, ab dem folgenden Kalendermonat; ab 1. Jänner 2027 fehlt diese Ausnahme, der Zuschlag fällt dann auch
-  für sie an (`ab63_2027`).
+  für sie an (`ab63_2027`). Seit 2027 sagt Satz 3 auch: Wer nach § 1 Abs 2 lit e AlVG nicht arbeitslosenversichert ist (Personen, denen
+  eine Leistung nach § 22 Abs 1 AlVG zuerkannt wurde oder die deren Anspruchsvoraussetzungen erfüllen), zählt weiterhin zum Zuschlag.
+  Das Modell prüft die Arbeitslosenversicherungspflicht nicht und gibt für diese Personen ohnehin den Zuschlag aus.
 * **Der Zuschlag steigt nie, wenn die Beitragsgrundlage sinkt (`zuschlag_monoton`).** Nach dem Wortlaut ist er „vom Arbeitgeber zu
   tragen“, kein Teil des Beitrags der Dienstnehmer. Aus der Entrichtung folgt kein Anspruch auf Insolvenz-Entgelt und aus dem
   Unterbleiben kein Ausschluss (VwGH 98/11/0011).

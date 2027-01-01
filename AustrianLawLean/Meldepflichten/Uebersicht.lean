@@ -51,6 +51,10 @@ import AustrianLawLean.EFZG.Krankenstand
 import AustrianLawLean.EFZG.Meldung
 import AustrianLawLean.ASchG.Arbeitnehmerpflichten
 import AustrianLawLean.ASchG.Sicherheitsvertrauenspersonen
+import AustrianLawLean.ASchG.ArbeitsstoffeErsetzen
+import AustrianLawLean.ASchG.Arbeitsschutzausschuss
+import AustrianLawLean.ASchG.Fachkenntnisse
+import AustrianLawLean.ASchG.Meldungen
 import AustrianLawLean.BPGG.AnrechnungRuhenRueckforderung
 import AustrianLawLean.StudFG.Meldung
 import AustrianLawLean.SchUG.Eltern
@@ -386,9 +390,37 @@ theorem arbeit_unfall :
 theorem arbeit_unfallversicherung :
     ASchG.Arbeitnehmerpflichten.unfallVersicherungMelden true 0 = .ja ∧ ASchG.Arbeitnehmerpflichten.unfallVersicherungMelden false 4 = .ja ∧ ASchG.Arbeitnehmerpflichten.unfallVersicherungMelden false 2 = .nein ∧ ASchG.Arbeitnehmerpflichten.unfallmeldungSicherBis ⟨2027, 3, 10⟩ = ⟨2027, 3, 15⟩ := by decide +kernel
 
-/-- Namen der Sicherheitsvertrauenspersonen dem Arbeitsinspektorat mitteilen (ASchG § 10 Abs 8); zu bestellen sind sie ab elf Beschäftigten (Abs 2 und 4). -/
+/-- Namen der Sicherheitsvertrauenspersonen dem Arbeitsinspektorat mitteilen (ASchG § 10 Abs 8); zu bestellen sind sie ab elf Beschäftigten (Abs 2 und 4). Nach einer Betriebsübergabe genügt die Mitteilung innerhalb von zwei Jahren (§ 101a Z 1). -/
 theorem arbeit_sicherheitsvertrauensperson :
-    ASchG.Sicherheitsvertrauenspersonen.pflicht ⟨11, false⟩ = true ∧ ASchG.Sicherheitsvertrauenspersonen.pflicht ⟨10, false⟩ = false := by decide
+    ASchG.Sicherheitsvertrauenspersonen.pflicht ⟨11, false⟩ = true ∧ ASchG.Sicherheitsvertrauenspersonen.pflicht ⟨10, false⟩ = false ∧ ASchG.Arbeitsschutzausschuss.vertrauenspersonMeldenBis ⟨2027, 3, 1⟩ = ⟨2029, 2, 28⟩ := by decide +kernel
+
+/-- Krebserzeugende Stoffe vor dem Beginn, Keime der Gruppen 2 bis 4 mindestens 30 Tage vorher dem Arbeitsinspektorat (ASchG § 42 Abs 5 und 6). -/
+theorem arbeit_gefaehrliche_stoffe :
+    ASchG.ArbeitsstoffeErsetzen.meldung .krebserzeugend true true = .vorBeginn ∧ ASchG.ArbeitsstoffeErsetzen.meldung (.biologisch .zwei) true true = .dreissigTageVorher ∧ ASchG.ArbeitsstoffeErsetzen.meldenBis ⟨2027, 3, 1⟩ = ⟨2027, 1, 30⟩ := by decide +kernel
+
+/-- Arbeiten mit Asbeststaub vor jedem Beginn dem Arbeitsinspektorat melden, mit Ausnahmen für geringe Belastung (Grenzwerteverordnung § 22). -/
+theorem arbeit_asbest :
+    ASchG.ArbeitsstoffeErsetzen.asbestMelden .nein .ja .ja = .ja ∧ ASchG.ArbeitsstoffeErsetzen.asbestMelden .ja .ja .ja = .nein := by decide
+
+/-- Zwischenfälle, durch die Beschäftigte Keimen der Gruppen 3 oder 4 deutlich stärker ausgesetzt waren (Verordnung biologische Arbeitsstoffe § 11 Abs 4). -/
+theorem arbeit_keime_zwischenfall :
+    ASchG.ArbeitsstoffeErsetzen.zwischenfallMelden .drei .ja = .ja ∧ ASchG.ArbeitsstoffeErsetzen.zwischenfallMelden .vier .ja = .ja ∧ ASchG.ArbeitsstoffeErsetzen.zwischenfallMelden .zwei .ja = .nein := by decide
+
+/-- Neue Meldung nach wesentlichen Änderungen bei Keimen (ASchG § 42 Abs 6) und bei deutlich mehr Asbeststaub (Grenzwerteverordnung § 22 Abs 2). -/
+theorem arbeit_stoffe_neu_melden :
+    ASchG.ArbeitsstoffeErsetzen.neuMelden .ja .ja = .ja ∧ ASchG.ArbeitsstoffeErsetzen.neuMelden .ja .nein = .nein ∧ ASchG.ArbeitsstoffeErsetzen.asbestNeuMelden .ja .ja = .ja := by decide
+
+/-- Umstände, die zum Entzug eines Nachweises führen könnten, etwa des Staplerscheins (ASchG § 63 Abs 5). Eine Frist nennt das Gesetz nicht. -/
+theorem arbeit_nachweis_entzug :
+    ASchG.Fachkenntnisse.melden true .ja = .ja ∧ ASchG.Fachkenntnisse.melden true .nein = .nein ∧ ASchG.Fachkenntnisse.melden false .ja = .nein := by decide
+
+/-- Bauarbeiten über fünf Arbeitstage: eine Woche vorher, bei schwach gebundenem Asbest unabhängig von der Dauer (ASchG § 97). -/
+theorem arbeit_baustelle :
+    ASchG.Meldungen.zuMelden ⟨6, .anderes, false, .keine, .nein⟩ = .ja ∧ ASchG.Meldungen.zuMelden ⟨5, .anderes, false, .keine, .nein⟩ = .nein ∧ ASchG.Meldungen.zuMelden ⟨1, .anderes, false, .keine, .ja⟩ = .ja ∧ ASchG.Meldungen.zuMelden ⟨20, .maler, true, .keine, .nein⟩ = .nein ∧ ASchG.Meldungen.meldenBis ⟨2027, 4, 12⟩ false = ⟨2027, 4, 5⟩ := by decide +kernel
+
+/-- Tödlicher oder schwerer Arbeitsunfall: sofort dem Arbeitsinspektorat, außer die Sicherheitsbehörden werden verständigt (ASchG § 98 Abs 1). -/
+theorem arbeit_schwerer_unfall :
+    ASchG.Meldungen.unverzueglichMelden .schwererArbeitsunfall false = true ∧ ASchG.Meldungen.unverzueglichMelden .toedlicherArbeitsunfall false = true ∧ ASchG.Meldungen.unverzueglichMelden .schwererArbeitsunfall true = false := by decide
 
 /-- Schwangerschaft: sobald bekannt (MSchG § 3 Abs 4). -/
 theorem arbeit_schwanger : MSchG.Meldungen.schwangerschaftsFrist = .unverzueglich := by decide

@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Erdgasabgabe: Sätze, Rundung, Vergütung und Fristen für alle Eingaben (§§ 1 bis 6, 8 ErdgasAbgG)
 
-Fassung: wie `AustrianLawLean.ErdgasAbgG.Abgabe` (RIS, geltende Fassung vom 7. Dezember 2026, am 17. Dezember 2026 gegen den Zwischenspeicher gelesen, Text unverändert, CC BY 4.0). ErdgasAbgG (Gesetzesnummer `10005028`): § 1 (`NOR40254822`), § 2 (`NOR40254823`), § 3 (`NOR40254824`), § 4 (`NOR40254825`), § 5 (`NOR40218273`), § 6 (`NOR40258751`), § 8 (`NOR40258752`). Dieses Modul ändert keine Definition;
+Fassung: wie `AustrianLawLean.ErdgasAbgG.Abgabe` (RIS, Fassung vom 7. Dezember 2026 für Vorgänge bis 2026; die Sätze je MWh ab 2027 stehen dort, die Allsätze hier betreffen die Sätze je m³ bis 2026, CC BY 4.0). ErdgasAbgG (Gesetzesnummer `10005028`): § 1 (`NOR40254822`), § 2 (`NOR40254823`), § 3 (`NOR40254824`), § 4 (`NOR40254825`), § 5 (`NOR40218273`), § 6 (`NOR40258751`), § 8 (`NOR40258752`). Dieses Modul ändert keine Definition;
 es beweist für alle Zeitpunkte, Mengen und Verwendungen, was `Abgabe` nur an einzelnen Werten mit `decide` prüft.
 
 Wortlaut (wie im Kopf von `Abgabe`): § 5 Abs 2: „Die Abgabe beträgt 0,066 Euro je m 3 .“ § 8 Abs 6: „Abweichend von § 5 Abs. 2 und 4,
@@ -83,9 +83,10 @@ open Grundlagen (Datum)
 
 /-- § 8 Abs 6 mit § 5: Vor dem 1. Mai 2022 ist der Satz nicht modelliert (`none`), ab diesem Monat gibt es einen Satz, und zwar für jeden
     Zeitpunkt und jeden Energieträger. -/
-theorem satz_none_gdw (z : Zeitpunkt) (t : Energietraeger) : satz z t = none ↔ z.index < 2022 * 12 + 5 := by
+theorem satz_none_gdw (z : Zeitpunkt) (t : Energietraeger) : satz z t = none ↔ z.index < 2022 * 12 + 5 ∨ 2027 * 12 + 1 ≤ z.index := by
   unfold satz Zeitpunkt.nichtVor
-  by_cases h1 : 2025 * 12 + 1 ≤ z.index <;> by_cases h2 : 2022 * 12 + 5 ≤ z.index <;> simp [h1, h2] <;> omega
+  by_cases h0 : 2027 * 12 + 1 ≤ z.index <;> by_cases h1 : 2025 * 12 + 1 ≤ z.index <;> by_cases h2 : 2022 * 12 + 5 ≤ z.index <;>
+    simp [h0, h1, h2] <;> omega
 
 /-- Beispiel zu `satz_none_gdw`: April 2022 nicht modelliert, Mai 2022 ja (beidseitig der Grenze). -/
 example : satz ⟨2022, 4⟩ .erdgas = none ∧ satz ⟨2022, 5⟩ .erdgas ≠ none := by decide
@@ -95,7 +96,9 @@ example : satz ⟨2022, 4⟩ .erdgas = none ∧ satz ⟨2022, 5⟩ .erdgas ≠ n
 theorem satz_nur_vier_werte (z : Zeitpunkt) (t : Energietraeger) (a : Nat) (h : satz z t = some a) :
     (t = .wasserstoff ∧ (a = 380 ∨ a = 2100)) ∨ (t ≠ .wasserstoff ∧ (a = 1196 ∨ a = 6600)) := by
   unfold satz at h
-  by_cases p : z.nichtVor 2025 1 = true <;> by_cases q : z.nichtVor 2022 5 = true <;> cases t <;> simp [p, q] at h ⊢ <;> omega
+  by_cases o : z.nichtVor 2027 1 = true
+  · simp [o] at h
+  by_cases p : z.nichtVor 2025 1 = true <;> by_cases q : z.nichtVor 2022 5 = true <;> cases t <;> simp [o, p, q] at h ⊢ <;> omega
 
 /-- Beispiel zu `satz_nur_vier_werte`: ein Wert aus jedem der vier Fälle. -/
 example : satz ⟨2023, 1⟩ .erdgas = some 1196 ∧ satz ⟨2026, 1⟩ .erdgas = some 6600 ∧
@@ -106,21 +109,26 @@ example : satz ⟨2023, 1⟩ .erdgas = some 1196 ∧ satz ⟨2026, 1⟩ .erdgas 
 theorem satz_monoton_zeit (z1 z2 : Zeitpunkt) (t : Energietraeger) (h : z1.index ≤ z2.index) (a b : Nat)
     (h1 : satz z1 t = some a) (h2 : satz z2 t = some b) : a ≤ b := by
   unfold satz Zeitpunkt.nichtVor at h1 h2
+  by_cases o2 : 2027 * 12 + 1 ≤ z2.index
+  · simp [o2] at h2
+  have o1 : ¬ 2027 * 12 + 1 ≤ z1.index := by omega
   by_cases p : 2025 * 12 + 1 ≤ z1.index <;> by_cases q : 2025 * 12 + 1 ≤ z2.index <;>
     by_cases r : 2022 * 12 + 5 ≤ z1.index <;> by_cases s : 2022 * 12 + 5 ≤ z2.index <;>
-    cases t <;> simp [p, q, r, s] at h1 h2 <;> omega
+    cases t <;> simp [o1, o2, p, q, r, s] at h1 h2 <;> omega
 
 /-- Beispiel zu `satz_monoton_zeit`: Dezember 2024 (1 196) vor Jänner 2025 (6 600), mit dem Sprung dazwischen. -/
 example : satz ⟨2024, 12⟩ .erdgas = some 1196 ∧ satz ⟨2025, 1⟩ .erdgas = some 6600 ∧ 1196 ≤ 6600 := by decide
 
-/-- Zwischen Mai 2022 und Dezember 2024 ist der Satz derselbe (kein Wechsel im Lauf der Absenkung), und ab Jänner 2025 ebenfalls. -/
+/-- Zwischen Mai 2022 und Dezember 2024 ist der Satz derselbe (kein Wechsel im Lauf der Absenkung), und von Jänner 2025 bis Dezember 2026 ebenfalls. -/
 theorem satz_konstant_zwischen (z1 z2 : Zeitpunkt) (t : Energietraeger)
-    (h : (2022 * 12 + 5 ≤ z1.index ∧ z1.index ≤ z2.index ∧ z2.index < 2025 * 12 + 1) ∨ 2025 * 12 + 1 ≤ z1.index ∧ z1.index ≤ z2.index) :
+    (h : (2022 * 12 + 5 ≤ z1.index ∧ z1.index ≤ z2.index ∧ z2.index < 2025 * 12 + 1) ∨ 2025 * 12 + 1 ≤ z1.index ∧ z1.index ≤ z2.index ∧ z2.index < 2027 * 12 + 1) :
     satz z1 t = satz z2 t := by
   unfold satz Zeitpunkt.nichtVor
   have p : (2025 * 12 + 1 ≤ z1.index) ↔ (2025 * 12 + 1 ≤ z2.index) := by omega
   have r : (2022 * 12 + 5 ≤ z1.index) ∧ (2022 * 12 + 5 ≤ z2.index) := by omega
-  simp [p, r.1, r.2]
+  have o1 : ¬ 2027 * 12 + 1 ≤ z1.index := by omega
+  have o2 : ¬ 2027 * 12 + 1 ≤ z2.index := by omega
+  simp [o1, o2, p, r.1, r.2]
 
 /-- Beispiel zu `satz_konstant_zwischen`: Mai 2022 und Dezember 2024 gleich; Dezember 2024 und Jänner 2025 verschieden (Grenze). -/
 example : satz ⟨2022, 5⟩ .erdgas = satz ⟨2024, 12⟩ .erdgas ∧ satz ⟨2024, 12⟩ .erdgas ≠ satz ⟨2025, 1⟩ .erdgas := by decide
@@ -128,13 +136,15 @@ example : satz ⟨2022, 5⟩ .erdgas = satz ⟨2024, 12⟩ .erdgas ∧ satz ⟨2
 /-- Biogas hat zu jedem Zeitpunkt denselben Satz wie Erdgas (§ 5 Abs 2 gilt für Erdgas im Sinn des § 2 Abs 1, Z 1 und 2). -/
 theorem satz_biogas_wie_erdgas (z : Zeitpunkt) : satz z .biogas = satz z .erdgas := by
   unfold satz
-  by_cases p : z.nichtVor 2025 1 = true <;> by_cases q : z.nichtVor 2022 5 = true <;> simp [p, q]
+  by_cases o : z.nichtVor 2027 1 = true <;> by_cases p : z.nichtVor 2025 1 = true <;> by_cases q : z.nichtVor 2022 5 = true <;> simp [o, p, q]
 
 /-- (Ausgewiesen: entfaltet die Satztabelle `satz`.) Wasserstoff hat zu jedem Zeitpunkt einen niedrigeren Satz als Erdgas (0,021 gegen 0,066 Euro, 0,0038 gegen 0,01196 Euro). -/
 theorem satz_wasserstoff_unter_erdgas (z : Zeitpunkt) (w e : Nat) (hw : satz z .wasserstoff = some w) (he : satz z .erdgas = some e) :
     w < e := by
   unfold satz at hw he
-  by_cases p : z.nichtVor 2025 1 = true <;> by_cases q : z.nichtVor 2022 5 = true <;> simp [p, q] at hw he <;> omega
+  by_cases o : z.nichtVor 2027 1 = true
+  · simp [o] at hw
+  by_cases p : z.nichtVor 2025 1 = true <;> by_cases q : z.nichtVor 2022 5 = true <;> simp [o, p, q] at hw he <;> omega
 
 /-- Beispiel zu `satz_wasserstoff_unter_erdgas`: 2026 und 2023. -/
 example : satz ⟨2026, 1⟩ .wasserstoff = some 2100 ∧ satz ⟨2026, 1⟩ .erdgas = some 6600 ∧

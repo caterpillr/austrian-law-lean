@@ -24,13 +24,13 @@
       "gesetzesnummer": "20000965",
       "art": "Anl.",
       "nummer": "1",
-      "dokumentnummer": "LBG40023472",
+      "dokumentnummer": "LBG40029960",
       "dateien": [
         "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
       ],
       "land": "Burgenland",
-      "bekannt": [
-        "LBG40029960"
+      "historisch": [
+        "LBG40023472"
       ]
     }
   ]

@@ -17,7 +17,8 @@
       "hash_stand": "2010-01-01",
       "dateien": [
         "AustrianLawLean/StmkWFG/Beguenstigte.lean"
-      ]
+      ],
+      "ausser_kraft": "2019-10-07"
     },
     {
       "kurz": "Einkommensgrenzenanpassungsverordnung 2008",
@@ -31,7 +32,8 @@
       "hash_stand": "2010-01-01",
       "dateien": [
         "AustrianLawLean/StmkWFG/Beguenstigte.lean"
-      ]
+      ],
+      "ausser_kraft": "2019-10-07"
     }
   ]
 }

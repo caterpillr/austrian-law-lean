@@ -19,7 +19,8 @@
         "AustrianLawLean/Faelle/Behindertenquote.lean"
       ],
       "notiz": "Verordnung BGBl. II Nr. 280/2025, gilt bis 2026-12-31; Verordnung für 2027: BGBl. II Nr. 360/2026 (kundgemacht 2026-12-04; 356, 501, 529 Euro), am 2026-12-07 im konsolidierten RIS noch ohne NOR-Nummer (RIS-Id BGBLA_2026_II_360), im Modell satzEuro 2027; Beträge ab 2028 noch nicht kundgemacht, nie hochgerechnet",
-      "befristet": "2026-12-31"
+      "befristet": "2026-12-31",
+      "ausser_kraft": "2026-12-31"
     }
   ]
 }

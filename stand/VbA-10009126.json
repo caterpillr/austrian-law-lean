@@ -1,0 +1,60 @@
+{
+  "gesetzesnummer": "10009126",
+  "indizes": [
+    "60/02 Arbeitnehmerschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "VbA",
+      "gesetzesnummer": "10009126",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40172372",
+      "hash": "sha256:9479724e0479d05d5f031dce1597b3328a071d5f815c0276e08eec6348f79dfa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeErsetzen.lean"
+      ]
+    },
+    {
+      "kurz": "VbA",
+      "gesetzesnummer": "10009126",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12115744",
+      "hash": "sha256:95deeb9ab2235002f8202bf1df169acd9d650bd19899bd4293bb9746aeb79de2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeSchutz.lean"
+      ]
+    },
+    {
+      "kurz": "VbA",
+      "gesetzesnummer": "10009126",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12115750",
+      "hash": "sha256:4150c1c524b92100eccad8fbce7da5d7a4f8411ea8bd5e524431155a475c8559",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsstoffeErsetzen.lean"
+      ]
+    },
+    {
+      "kurz": "VbA",
+      "gesetzesnummer": "10009126",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "NOR40266071",
+      "hash": "sha256:935762ec8c2498f235c6f7220d47f704464f45e8a68ad353f181e749f51b6b10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/Arbeitsstoffverzeichnis.lean"
+      ]
+    }
+  ]
+}

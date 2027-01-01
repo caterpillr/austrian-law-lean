@@ -11,13 +11,16 @@
       "land": "Salzburg",
       "art": "§",
       "nummer": "25",
-      "dokumentnummer": "LSB40002340",
-      "hash": "sha256:5ef405bd518077f8230463739324d5f745966f761df68affe2572bd094383e17",
+      "dokumentnummer": "LSB40032330",
+      "hash": "sha256:fe70002698988d3029fa13fedaa5467f21e9b047d373633f1877617de425dc81",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-23",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/SbgStrG/Bauabstand.lean",
         "AustrianLawLean/Fragen/StrassenRest.lean"
+      ],
+      "historisch": [
+        "LSB40002340"
       ]
     },
     {
@@ -97,73 +100,88 @@
       "gesetzesnummer": "10000206",
       "art": "§",
       "nummer": "47",
-      "dokumentnummer": "LSB40029695",
-      "hash": "sha256:0e3c7e1846055c4f2be579f2df27f86c68d245f504c03b731a2bd7ed0322fb82",
+      "dokumentnummer": "LSB40032332",
+      "hash": "sha256:ed7aaa6dacc5a986f995e2a8e0fd5d6522c1527fbf6c721a5506d7a41f3d4fb3",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/SbgStrG/Benuetzung.lean",
         "AustrianLawLean/SbgStrG/Enteignung.lean"
       ],
-      "land": "Salzburg"
+      "land": "Salzburg",
+      "historisch": [
+        "LSB40029695"
+      ]
     },
     {
       "kurz": "LStG Sbg 1972",
       "gesetzesnummer": "10000206",
       "art": "§",
       "nummer": "20",
-      "dokumentnummer": "LSB12002282",
-      "hash": "sha256:c80618cffe94d12dd8fb54be93cbe67f56c4365d6832f9ac45dbda338c63b08f",
+      "dokumentnummer": "LSB40032325",
+      "hash": "sha256:13ebd7df6a4d4fb4ccc775d59e988f612165600d4c3290efbb16e59554387fb8",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/SbgStrG/Anrainer.lean"
       ],
-      "land": "Salzburg"
+      "land": "Salzburg",
+      "historisch": [
+        "LSB12002282"
+      ]
     },
     {
       "kurz": "LStG Sbg 1972",
       "gesetzesnummer": "10000206",
       "art": "§",
       "nummer": "21",
-      "dokumentnummer": "LSB40002896",
-      "hash": "sha256:70ae8d9cc68de4fc977da65b9cf77c0924b071a94832f0ac855215d010ce83ac",
+      "dokumentnummer": "LSB40032326",
+      "hash": "sha256:4e530f42bc0ad301756f4a5fffecae0efb7eb0000b0f05b1bcca80a5a7dd3a52",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/SbgStrG/Anrainer.lean"
       ],
-      "land": "Salzburg"
+      "land": "Salzburg",
+      "historisch": [
+        "LSB40002896"
+      ]
     },
     {
       "kurz": "LStG Sbg 1972",
       "gesetzesnummer": "10000206",
       "art": "§",
       "nummer": "22",
-      "dokumentnummer": "LSB12002284",
-      "hash": "sha256:ccfcb5a4f72228b850346fc2d3ddd184fe322a6cb906e68ccbf5542f20c46e55",
+      "dokumentnummer": "LSB40032327",
+      "hash": "sha256:58e7e97c73658955dc79155265edacd9952b615d22ae5c2878d43de438432519",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/SbgStrG/Anrainer.lean"
       ],
-      "land": "Salzburg"
+      "land": "Salzburg",
+      "historisch": [
+        "LSB12002284"
+      ]
     },
     {
       "kurz": "LStG Sbg 1972",
       "gesetzesnummer": "10000206",
       "art": "§",
       "nummer": "26",
-      "dokumentnummer": "LSB40002897",
-      "hash": "sha256:6b1d5d2e5db9012c79d1a26cf188626571524312296d9e00b1dea9abdb024e91",
+      "dokumentnummer": "LSB40032331",
+      "hash": "sha256:8f504f9beffbc568f432cbe3bba4e03b3b0cc42706f7132f4061e963b0e3a825",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Fragen/StrassengesetzeAnrainer.lean",
         "AustrianLawLean/SbgStrG/Anrainer.lean",
         "AustrianLawLean/SbgStrG/Einmuendungen.lean"
       ],
-      "land": "Salzburg"
+      "land": "Salzburg",
+      "historisch": [
+        "LSB40002897"
+      ]
     },
     {
       "kurz": "LStG Sbg 1972",

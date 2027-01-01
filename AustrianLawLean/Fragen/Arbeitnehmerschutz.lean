@@ -71,11 +71,13 @@ theorem frage_praeventionszeit_60_buero :
 
 open ASchG.Bildschirmarbeit in
 /-- **Frage:** Ich sitze den ganzen Tag am Bildschirm und brauche laut Augenuntersuchung eine
-    Bildschirmbrille für 150 Euro. Muss ich etwas dazuzahlen? **Antwort:** Nein, die Untersuchungen und
-    notwendige spezielle Sehhilfen dürfen nach § 68 Abs 4 ASchG in keinem Fall zu einer finanziellen
-    Mehrbelastung der Arbeitnehmer führen. -/
+    Bildschirmbrille für 150 Euro. Muss ich etwas dazuzahlen? **Antwort:** Nein, wenn eine normale Brille
+    am Bildschirm nicht genügt und die 150 Euro für den Schutz nötig sind. Der Arbeitgeber zahlt, was die
+    Sozialversicherung nicht übernimmt (§ 68 Abs 4 ASchG, § 12 der Bildschirmarbeitsverordnung). Eine
+    teurere Fassung auf eigenen Wunsch zahlen Sie selbst. -/
 theorem frage_bildschirmbrille :
-    sehhilfeAnspruch true true = true ∧ (kosten 15000).2 = 0 := by
+    bildschirmbrille true .ja .nein = .ja ∧ bildschirmbrille true .ja .ja = .nein ∧
+    brillenkosten 15000 15000 3000 = ⟨12000, 3000, 0⟩ ∧ (brillenkosten 25000 15000 3000).beschaeftigter = 10000 := by
   decide
 
 open ASchG.Strafbestimmungen in

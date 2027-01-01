@@ -18,7 +18,8 @@
         "AustrianLawLean/HGG/Familienunterhalt.lean",
         "AustrianLawLean/Faelle/Einrueckung.lean"
       ],
-      "notiz": "Beträge ab 1. 7. 2026 (BGBl. II Nr. 220/2026); Vorgängerin BGBl. II Nr. 84/2025 (nur als BGBl. im RIS) im Modul als feststellung2025"
+      "notiz": "Beträge ab 1. 7. 2026 (BGBl. II Nr. 220/2026); Vorgängerin BGBl. II Nr. 84/2025 (nur als BGBl. im RIS) im Modul als feststellung2025",
+      "ausser_kraft": "2027-07-31"
     },
     {
       "kurz": "Finanzielle Ansprüche der Anspruchsberechtigten 2026",
@@ -31,7 +32,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/HGG/Bezuege.lean"
-      ]
+      ],
+      "ausser_kraft": "2027-07-31"
     }
   ]
 }

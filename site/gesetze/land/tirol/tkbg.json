@@ -1,4 +1,4 @@
-{"land": "Tirol", "kurz": "TKBG", "gesetzesnummer": "20000439", "titel": "Kinderbildungs- und Kinderbetreuungsgesetz, Tiroler", "stand": "2026-12-21", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation LrKons, Fassung.FassungVom", "anzahl": 65,"eintraege":[
+{"land": "Tirol", "kurz": "TKBG", "gesetzesnummer": "20000439", "titel": "Kinderbildungs- und Kinderbetreuungsgesetz, Tiroler", "stand": "2027-01-01", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation LrKons, Fassung.FassungVom", "anzahl": 65,"eintraege":[
 ["§ 0","LTI30000441","Norm","",[]],
 ["§ 1","LTI40047722","Paragraph","Geltungsbereich",[["g1","1. Abschnitt"],["g2","Allgemeine Bestimmungen"]]],
 ["§ 2","LTI40049360","Paragraph","Begriffsbestimmungen",[]],
@@ -47,7 +47,7 @@
 ["§ 36","LTI40052626","Paragraph","Aufsichts-, Melde- und Verschwiegenheitspflicht",[]],
 ["§ 37","LTI40029302","Paragraph","Hospitieren, Praktizieren",[]],
 ["§ 38","LTI40053192","Paragraph","Förderungen durch das Land Tirol",[["g1","5. Abschnitt"],["g2","Finanzierung von Kinderbetreuungseinrichtungen"]]],
-["§ 38a","LTI40047747","Paragraph","Förderung des gesetzlich vorgeschriebenen Personalaufwandes",[]],
+["§ 38a","LTI40053193","Paragraph","Förderung des gesetzlich vorgeschriebenen Personalaufwandes",[]],
 ["§ 38b","LTI40050770","Paragraph","Zusätzliche Förderungen",[]],
 ["§ 39","LTI40038821","Paragraph","Entgelt für die Kinderbetreuung, sonstige Entgelte",[]],
 ["§ 40","LTI40047749","Paragraph","Entgeltfreie Kindergartenjahre",[]],

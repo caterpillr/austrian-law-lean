@@ -118,7 +118,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [
-        "AustrianLawLean/AZHG/Auslandszulage.lean"
+        "AustrianLawLean/AZHG/Auslandszulage.lean",
+        "AustrianLawLean/AZHG/Funktionserhoehung.lean"
       ]
     },
     {
@@ -185,6 +186,89 @@
       "dateien": [
         "AustrianLawLean/AZHG/Auslandszulage.lean"
       ]
+    },
+    {
+      "kurz": "AZHG",
+      "gesetzesnummer": "10001585",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40048827",
+      "hash": "sha256:7879835ea2e0dd84c465f3f2bedff279794cf81015732e45dbd2e90dbe0fc715",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AZHG/Bereitschaft.lean"
+      ]
+    },
+    {
+      "kurz": "AZHG",
+      "gesetzesnummer": "10001585",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40134226",
+      "hash": "sha256:8f150330cd4793c34ecdc9d68c37febdd9eb12ac789eeba197d703dad4d622b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AZHG/Bereitschaft.lean"
+      ],
+      "historisch": [
+        "NOR40048833",
+        "NOR40067156",
+        "NOR40088926"
+      ]
+    },
+    {
+      "kurz": "AZHG",
+      "gesetzesnummer": "10001585",
+      "art": "§",
+      "nummer": "31a",
+      "dokumentnummer": "NOR40172086",
+      "hash": "sha256:d6125945ef2df9ea050b389e9e42bb29b0b5c37965679357356b6d3f6a1a35e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AZHG/Bereitschaft.lean"
+      ]
+    },
+    {
+      "kurz": "AZHG",
+      "gesetzesnummer": "10001585",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40134228",
+      "hash": "sha256:c7c2e880d06abdb24dba32a476b156d72599818780923d01d0d1b96a13e20f25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AZHG/Bereitschaft.lean"
+      ]
+    },
+    {
+      "kurz": "AZHG",
+      "gesetzesnummer": "10001585",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40017127",
+      "hash": "sha256:f00983f1ee1dc3d94fcc7cdae171c5f3a7f7a8a7f56b27172a4f98f3a36ee1a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AZHG/Funktionserhoehung.lean"
+      ]
+    },
+    {
+      "kurz": "AZHG",
+      "gesetzesnummer": "10001585",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40229866",
+      "hash": "sha256:4edf023326c42074bfe1f1f5497b36ec5e659ecfde7096c4dfd385bd7ada8851",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AZHG/Funktionserhoehung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -217,7 +301,8 @@
       "norm": "AZHG §9",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/AZHG/Auslandszulage.lean"
+        "AustrianLawLean/AZHG/Auslandszulage.lean",
+        "AustrianLawLean/AZHG/Funktionserhoehung.lean"
       ]
     },
     {
@@ -226,6 +311,30 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AZHG §25",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AZHG/Bereitschaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AZHG §29",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AZHG/Bereitschaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AZHG §31a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AZHG/Bereitschaft.lean"
       ]
     }
   ]

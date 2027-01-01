@@ -74,16 +74,16 @@
       "gesetzesnummer": "10008423",
       "art": "§",
       "nummer": "8",
-      "dokumentnummer": "NOR40060190",
-      "hash": "sha256:f5dbf43146abdf6bd24708330a4c60b5086e3593214852eaedb4dfbc7eccde15",
+      "dokumentnummer": "NOR40280819",
+      "hash": "sha256:a0c701cd3642c86a1cc6f9c88603bd2c01b079e1a1257da84358998cacd982e4",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-16",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/FSVG/Beitrag.lean",
         "AustrianLawLean/FSVG/BeitragAllaussagen.lean"
       ],
-      "bekannt": [
-        "NOR40280819"
+      "historisch": [
+        "NOR40060190"
       ]
     },
     {

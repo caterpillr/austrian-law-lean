@@ -166,6 +166,15 @@ import AustrianLawLean.BMSVG.Abfertigung
 import AustrianLawLean.ASchG.Arbeitnehmerpflichten
 import AustrianLawLean.ASchG.Arbeitsraeume
 import AustrianLawLean.ASchG.Mitsprache
+import AustrianLawLean.ASchG.ArbeitsmittelPruefung
+import AustrianLawLean.ASchG.Grenzwerte
+import AustrianLawLean.ASchG.Bildschirmarbeit
+import AustrianLawLean.ASchG.Arbeitsstaettenbewilligung
+import AustrianLawLean.ASchG.Betreuungswahl
+import AustrianLawLean.ASchG.Praeventivdienste
+import AustrianLawLean.ASchG.Praeventivpflichten
+import AustrianLawLean.ASchG.Gesundheitsuntersuchungen
+import AustrianLawLean.ASchG.Schutzausruestung
 import AustrianLawLean.BMSVG.KassenAuswahl9
 import AustrianLawLean.BMSVG.AuszahlungFaellig15
 import AustrianLawLean.BMSVG.Selbstaendigenvorsorge49
@@ -504,6 +513,20 @@ inductive Zeile
   | sozialversicherungMahnung
   | sozialversicherungZurueckfordern
   | ersthelferAuffrischung
+  | arbeitsmittelPruefen
+  | elektrogeraetePruefen
+  | grenzwertKontrollmessung
+  | augenuntersuchungAnbieten
+  | schutzausruestungUnterweisen
+  | pflichtuntersuchungWiederholen
+  | hoertestWiederholen
+  | absturzUebung
+  | absturzAusruestungPruefen
+  | begehungArbeitsstaette
+  | unternehmermodellWeiterbildung
+  | stellungnahmePraeventivfachkraft
+  | arbeitsstaetteEroeffnen
+  | arbeitsstaetteWiederEroeffnen
   | abfertigungTod
   | selbstKasseWaehlen
   | selbstBeitragWeiter
@@ -798,6 +821,20 @@ def dauer : Zeile → Dauer
   | .sozialversicherungMahnung => .wochen 2
   | .sozialversicherungZurueckfordern => .jahre 5
   | .ersthelferAuffrischung => .jahre 4
+  | .arbeitsmittelPruefen => .monate 15
+  | .elektrogeraetePruefen => .jahre 5
+  | .grenzwertKontrollmessung => .monate 15
+  | .augenuntersuchungAnbieten => .jahre 3
+  | .schutzausruestungUnterweisen => .jahre 1
+  | .pflichtuntersuchungWiederholen => .jahre 1
+  | .hoertestWiederholen => .jahre 5
+  | .absturzUebung => .jahre 1
+  | .absturzAusruestungPruefen => .jahre 1
+  | .begehungArbeitsstaette => .jahre 1
+  | .unternehmermodellWeiterbildung => .jahre 3
+  | .stellungnahmePraeventivfachkraft => .wochen 4
+  | .arbeitsstaetteEroeffnen => .jahre 5
+  | .arbeitsstaetteWiederEroeffnen => .jahre 5
   | .abfertigungTod => .monate 3
   | .selbstKasseWaehlen => .monate 6
   | .selbstBeitragWeiter => .monate 1
@@ -1020,6 +1057,13 @@ inductive Beginn
   | ausscheidenFachverwendung
   | erteilungBewilligung
   | letztePruefung
+  | letzteMessung
+  | letzteUntersuchung
+  | letzteUnterweisung
+  | letzteUebung
+  | letzteBegehung
+  | mitteilungArbeitsinspektorat
+  | beginnUnterbrechung
   | ausscheidenSicherheitsvertrauensperson
   | arbeitsunfall
   | letzteAuffrischung
@@ -1347,6 +1391,20 @@ def beginn : Zeile → Beginn
   | .sozialversicherungMahnung => .mahnung
   | .sozialversicherungZurueckfordern => .zahlungBeitraege
   | .ersthelferAuffrischung => .letzteAuffrischung
+  | .arbeitsmittelPruefen => .letztePruefung
+  | .elektrogeraetePruefen => .letztePruefung
+  | .grenzwertKontrollmessung => .letzteMessung
+  | .augenuntersuchungAnbieten => .letzteUntersuchung
+  | .schutzausruestungUnterweisen => .letzteUnterweisung
+  | .pflichtuntersuchungWiederholen => .letzteUntersuchung
+  | .hoertestWiederholen => .letzteUntersuchung
+  | .absturzUebung => .letzteUebung
+  | .absturzAusruestungPruefen => .letztePruefung
+  | .begehungArbeitsstaette => .letzteBegehung
+  | .unternehmermodellWeiterbildung => .letzteAuffrischung
+  | .stellungnahmePraeventivfachkraft => .mitteilungArbeitsinspektorat
+  | .arbeitsstaetteEroeffnen => .erteilungBewilligung
+  | .arbeitsstaetteWiederEroeffnen => .beginnUnterbrechung
   | .abfertigungTod => .todAnwartschaft
   | .selbstKasseWaehlen => .beginnPflichtversicherung
   | .selbstBeitragWeiter => .verstaendigungBeitragsende
@@ -1488,7 +1546,7 @@ def frei : Zeile → Frei
   | .bgldRettungEntschaedigung => .offen
   | .schulwiderspruch | .schugbkvWiderspruch | .schugbkvFernbleiben | .jagdKautionSbg => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .stmkWohnbelege | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsunfallMelden | .sozialversicherungEinzahlen | .sozialversicherungMahnung | .sozialversicherungZurueckfordern | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .spitalZinsen | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld | .jagdWiderspruchSbg | .witwenpensionWeitergewaehrung => .offen
+  | .stmkWohnbelege | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsmittelPruefen | .elektrogeraetePruefen | .grenzwertKontrollmessung | .augenuntersuchungAnbieten | .schutzausruestungUnterweisen | .pflichtuntersuchungWiederholen | .hoertestWiederholen | .absturzUebung | .absturzAusruestungPruefen | .begehungArbeitsstaette | .unternehmermodellWeiterbildung | .stellungnahmePraeventivfachkraft | .arbeitsstaetteEroeffnen | .arbeitsstaetteWiederEroeffnen | .arbeitsunfallMelden | .sozialversicherungEinzahlen | .sozialversicherungMahnung | .sozialversicherungZurueckfordern | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .spitalZinsen | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld | .jagdWiderspruchSbg | .witwenpensionWeitergewaehrung => .offen
   | .baoAnzeige | .schenkungsmeldung | .abrechnungsbescheid | .alvgBescheidEinstellung | .alvgBescheidAnspruch | .alvgMeldung | .nagVerspaetet => .auchHeiligabend
   | .grestEhewohnung | .dsgBeschwerde | .gewoRuhen | .gewoGeschaeftsfuehrer | .ioEroeffnung | .ioZahlungsplan | .ioRekurs | .tkgRufnummer | .abgbRueckgriff | .versPolizze | .versGruppe | .versHaftpflicht | .mrgGemeinde | .mrgUntermiete | .mrgEintritt | .mrgVeraenderung | .heizNachzahlung | .heizEinwendungen | .wggKaufangebot | .wggErsatz | .avragWiderspruch | .sbgGemVordienstMitteilen | .sbgGemVordienstNachweis | .sbgGemAnspruch | .sbgGemKlage | .glbgBewerbung | .glbgSexBelaestigung | .glbgBelaestigung | .glbgKuendigung | .alvgSteuerbescheid | .alvgUmschulungsgeld | .alvgPensionsvorschuss | .kbggWahl | .kbggDauer | .kbggMeldung | .bpggMeldung | .bpggRuhen | .bpggNachlass | .bpggKarenzgeld | .bpggBescheid | .studMeldung | .studAusland | .abgbNichtabstammung | .abgbObsorgeWiderruf | .eheAufhebung | .epgAufteilung | .meldeAnmeldung | .meldeAbmeldung | .meldeUmmeldung | .nagAnmeldung | .nagAufenthaltskarte | .nagBehebung | .stbgAnzeige | .vogAntrag | .ugbEinspruch | .gmbhAnfechtung => .offen
   | .karenzVerlaengern => .offen
@@ -1982,6 +2040,82 @@ theorem wirkt_pensionAntrag :
 /-- Ersthelfer: Auffrischung alle vier Jahre (§ 40 Abs 3 der Arbeitsstättenverordnung). -/
 theorem wirkt_ersthelferAuffrischung :
     ASchG.Arbeitsraeume.auffrischungBis ⟨2027, 1, 11⟩ false = (dauer .ersthelferAuffrischung).ab ⟨2027, 1, 11⟩ := by
+  decide +kernel
+
+/-- Arbeitsmittel prüfen: 15 Monate, aber nie über das nächste Jahresende hinaus (§ 8 der Arbeitsmittelverordnung). -/
+theorem wirkt_arbeitsmittelPruefen :
+    ASchG.ArbeitsmittelPruefung.naechstePruefungBis ⟨2027, 1, 11⟩ = (dauer .arbeitsmittelPruefen).ab ⟨2027, 1, 11⟩ ∧
+    ASchG.ArbeitsmittelPruefung.naechstePruefungBis ⟨2027, 11, 5⟩ = ⟨2028, 12, 31⟩ := by
+  decide +kernel
+
+/-- Bewegliche Elektrogeräte mit Schutzleiter: fünf Jahre (§ 9 Abs 2 der Elektroschutzverordnung 2012). -/
+theorem wirkt_elektrogeraetePruefen :
+    (⟨2027, 1, 11⟩ : Grundlagen.Datum).plusMonate (ASchG.ArbeitsmittelPruefung.elektrischMonate .gewoehnlich) = (dauer .elektrogeraetePruefen).ab ⟨2027, 1, 11⟩ := by
+  decide +kernel
+
+/-- Kontrollmessung zwischen halbem und ganzem Grenzwert: 15 Monate, aber nie über das nächste Jahresende hinaus (§ 29 Abs 4 der Grenzwerteverordnung). -/
+theorem wirkt_grenzwertKontrollmessung :
+    ASchG.Grenzwerte.nachMessung false 15 20 = .jaehrlich ∧
+    ASchG.Grenzwerte.kontrollmessungBis ⟨2027, 1, 11⟩ = (dauer .grenzwertKontrollmessung).ab ⟨2027, 1, 11⟩ := by
+  decide +kernel
+
+/-- Augenuntersuchung bei Bildschirmarbeit: wieder nach drei Jahren, am Tag davor noch nicht (§ 11 Abs 1 der Bildschirmarbeitsverordnung). -/
+theorem wirkt_augenuntersuchungAnbieten :
+    ASchG.Bildschirmarbeit.augenuntersuchung true (.regelmaessig ⟨2027, 1, 11⟩ ((dauer .augenuntersuchungAnbieten).ab ⟨2027, 1, 11⟩)) = .ja ∧
+    ASchG.Bildschirmarbeit.augenuntersuchung true (.regelmaessig ⟨2027, 1, 11⟩ (Datum.ofTag (((dauer .augenuntersuchungAnbieten).ab ⟨2027, 1, 11⟩).toTag - 1))) = .nein := by
+  decide +kernel
+
+/-- Unterweisung zur Schutzausrüstung: zwölf Monate, wenn der Betrieb nichts anderes festgelegt hat (§ 7 Abs 1 der Verordnung Persönliche Schutzausrüstung). -/
+theorem wirkt_schutzausruestungUnterweisen :
+    (⟨2027, 1, 11⟩ : Grundlagen.Datum).plusMonate (ASchG.Schutzausruestung.unterweisungMonate false true none) = (dauer .schutzausruestungUnterweisen).ab ⟨2027, 1, 11⟩ := by
+  decide +kernel
+
+/-- Pflichtuntersuchung: ein Jahr etwa bei Blei und Benzol, zwei Jahre etwa bei Schweißrauch, vier Wochen oder drei Monate bei manchen Arbeiten (Anlage 1 der Verordnung über die Gesundheitsüberwachung). -/
+theorem wirkt_pflichtuntersuchungWiederholen :
+    [ASchG.Gesundheitsuntersuchungen.Stoff.blei, .benzol, .anderer].map (fun s => ASchG.Gesundheitsuntersuchungen.faellig ⟨2027, 1, 11⟩ (ASchG.Gesundheitsuntersuchungen.stoffAbstand s)) =
+      List.replicate 3 ((dauer .pflichtuntersuchungWiederholen).ab ⟨2027, 1, 11⟩) ∧
+    [ASchG.Gesundheitsuntersuchungen.Stoff.schweissrauch, .quarzfeinstaub, .asbestOderHartmetall, .bleiRostschutz, .bleiGlasAkku, .quecksilberRecycling, .benzolKokerei].map ASchG.Gesundheitsuntersuchungen.stoffAbstand =
+      [.monate 24, .monate 24, .monate 24, .tage 28, .monate 3, .monate 3, .monate 3] := by
+  decide +kernel
+
+/-- Hörtest bei Lärm über 85 Dezibel: wieder nach fünf Jahren (§ 50 Abs 2 ASchG, Anlage 1 der Verordnung über die Gesundheitsüberwachung). -/
+theorem wirkt_hoertestWiederholen :
+    ASchG.Gesundheitsuntersuchungen.faellig ⟨2027, 1, 11⟩ ASchG.Gesundheitsuntersuchungen.hoertestAbstand = (dauer .hoertestWiederholen).ab ⟨2027, 1, 11⟩ := by
+  decide +kernel
+
+/-- Ausrüstung gegen Absturz: Übung und Prüfung nach zwölf Monaten, die Übung bei regelmäßiger Verwendung spätestens nach 36 (§ 7 Abs 7 und § 14 Abs 6 und 7 der Verordnung Persönliche Schutzausrüstung). -/
+theorem wirkt_absturzAusruestung :
+    (⟨2027, 1, 11⟩ : Grundlagen.Datum).plusMonate (ASchG.Schutzausruestung.uebungMonate true none) = (dauer .absturzUebung).ab ⟨2027, 1, 11⟩ ∧ ASchG.Schutzausruestung.uebungMonate true (some 48) = 36 ∧
+    (⟨2027, 1, 11⟩ : Grundlagen.Datum).plusMonate (ASchG.Schutzausruestung.absturzPruefungMonate none) = (dauer .absturzAusruestungPruefen).ab ⟨2027, 1, 11⟩ := by
+  decide +kernel
+
+/-- Begehung: einmal in jedem Kalenderjahr ab 11 Beschäftigten, einmal in zwei bis 10, einmal in drei nur mit Büroplätzen (§ 77a Abs 2 ASchG). Wer ein Jahr nach der letzten wieder begeht, hält das Kalenderjahr ein. -/
+theorem wirkt_begehungArbeitsstaette :
+    [11, 50].map (fun n => ASchG.Praeventivdienste.begehungsintervall { regelmaessig := n }) = [some 1, some 1] ∧
+    ASchG.Praeventivdienste.begehungsintervall { regelmaessig := 10 } = some 2 ∧ ASchG.Praeventivdienste.begehungsintervall { regelmaessig := 10, nurBuero := true } = some 3 ∧
+    ASchG.Praeventivdienste.begehungRechtzeitig 1 2027 ((dauer .begehungArbeitsstaette).ab ⟨2027, 1, 11⟩).jahr = true := by
+  decide +kernel
+
+/-- Weiterbildung im Unternehmermodell: spätestens nach drei Jahren (§ 78b Abs 3 Z 2 ASchG). -/
+theorem wirkt_unternehmermodellWeiterbildung :
+    ASchG.Betreuungswahl.weiterbildungBis ⟨2027, 1, 11⟩ = (dauer .unternehmermodellWeiterbildung).ab ⟨2027, 1, 11⟩ := by
+  decide +kernel
+
+/-- Stellungnahme an das Arbeitsinspektorat: vier Wochen (§ 87 Abs 4 ASchG). -/
+theorem wirkt_stellungnahmePraeventivfachkraft :
+    ASchG.Praeventivpflichten.reaktion false ⟨2027, 1, 11⟩ = .stellungnahmeBis ((dauer .stellungnahmePraeventivfachkraft).ab ⟨2027, 1, 11⟩) := by
+  decide +kernel
+
+/-- Arbeitsstättenbewilligung: Am letzten Tag der fünf Jahre gilt sie noch, am Tag danach ist sie erloschen (§ 92 Abs 4 ASchG). -/
+theorem wirkt_arbeitsstaetteEroeffnen :
+    ASchG.Arbeitsstaettenbewilligung.erloschen ⟨⟨2027, 1, 11⟩, none, none, false, false⟩ ((dauer .arbeitsstaetteEroeffnen).ab ⟨2027, 1, 11⟩) = .nein ∧
+    ASchG.Arbeitsstaettenbewilligung.erloschen ⟨⟨2027, 1, 11⟩, none, none, false, false⟩ (Datum.ofTag (((dauer .arbeitsstaetteEroeffnen).ab ⟨2027, 1, 11⟩).toTag + 1)) = .ja := by
+  decide +kernel
+
+/-- Arbeitsstättenbewilligung bei unterbrochenem Betrieb: Am letzten Tag der fünf Jahre gilt sie noch, am Tag danach ist sie erloschen (§ 92 Abs 4 ASchG). -/
+theorem wirkt_arbeitsstaetteWiederEroeffnen :
+    ASchG.Arbeitsstaettenbewilligung.erloschen ⟨⟨2020, 1, 13⟩, some ⟨2020, 6, 1⟩, some ⟨2027, 1, 11⟩, false, false⟩ ((dauer .arbeitsstaetteWiederEroeffnen).ab ⟨2027, 1, 11⟩) = .nein ∧
+    ASchG.Arbeitsstaettenbewilligung.erloschen ⟨⟨2020, 1, 13⟩, some ⟨2020, 6, 1⟩, some ⟨2027, 1, 11⟩, false, false⟩ (Datum.ofTag (((dauer .arbeitsstaetteWiederEroeffnen).ab ⟨2027, 1, 11⟩).toTag + 1)) = .ja := by
   decide +kernel
 
 /-- Selbständigenvorsorge: Kassenwahl, Weiterzahlen neben der Pension, freiwilliger Beitritt und die Erklärung
