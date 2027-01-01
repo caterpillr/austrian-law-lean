@@ -36,6 +36,13 @@ andernfalls sind sie unberücksichtigt zu lassen.“
 * **Einmalige Entschädigung (§ 12 Abs 3):** Die Funktionsdauer wird nach § 13 Abs 3 ermittelt (Satz „Für die Ermittlung der
   Funktionsdauer gilt § 13 Abs. 3 sinngemäß“).
 
+## Geltungsbereich
+
+Nach § 1 gilt das Gesetz nur für Bürgermeister, für die § 13 des Oö. Gemeinde-Bezügegesetzes 1998 gilt, für Bürgermeister, die
+eine Erklärung nach § 14 dieses Gemeinde-Bezügegesetzes abgegeben haben, und für Personen, die am 1. Juli 1998 eine laufende
+Entschädigung oder einen Versorgungsbezug nach diesem Gesetz beziehen. Die Funktionen prüfen diese Zugehörigkeit nicht; wer
+nicht unter § 1 fällt, für den liefern sie keine Aussage über dieses Gesetz.
+
 ## Geltungsbeginn
 
 Die Fassungen der §§ 2, 4, 12, 13 und 14 gelten nach dem RIS-Index seit 1. Juli 1998. Die Sätze der §§ 2 und 4 sind in dieser
@@ -48,7 +55,7 @@ einsetzt.
 * Der Amtsbezug liegt für jede Einwohnerzahl zwischen 15 und 130 v.H. (`amtsbezugProzent_grenzen`); die Stufen sind nicht
   monoton geprüft, sondern an den Grenzen (Beispiel unten).
 * Die Funktionsdauer zählt in ganzen Jahren, sodass ein Anspruch auf laufende Entschädigung schon ab 114 Monaten (9 Jahre
-  und 6 Monate) besteht (`anspruch_ab_114_monaten`). Das ist ein Befund über die Rechenregel: Die Prüfung nach Jahren allein
+  und 6 Monate) reicht für die laufende Entschädigung (`funktionsdauer_ab_114_monaten`; der Anspruch verlangt zusätzlich den Antrag). Das ist ein Befund über die Rechenregel: Die Prüfung nach Jahren allein
   würde 9 Jahre und 6 Monate falsch behandeln.
 * Die laufende Entschädigung ist nie über 80 v.H. (`laufende_hoechstens_80`); sie erreicht 80 v.H. erst nach 25 Jahren.
 
@@ -62,15 +69,16 @@ einsetzt.
 * § 4 Abs 3 (Bemessungsgrundlage aus dem Antragsamtsbezug: 72 Monate oder 36 Monate mit Abzug von zwei v.H. für jeden fehlenden
   Monat): Die Bezugszeit „auf diese Funktionsdauer fehlenden Monat“ ist nicht eindeutig; deshalb keine Rechnung (die Lesart
   bleibt offen).
-* § 2 Abs 1 und 3 Satz 2 (Änderung der Stufe nach der Angelobung), § 5 und § 3 (entfallen), § 6 Abs 2 (Abführung an den
-  Gemeindeverband), § 12 Abs 4 und 5 (Unverzichtbarkeit, Vergleich).
+* § 2 Abs 1 (entfallen) und § 2 Abs 3 Satz 2 (Änderung der Stufe mit der Angelobung): nicht gerechnet. § 3, § 5, § 7 bis § 11 (entfallen bzw. Übergangsrecht ohne eigene Rechnung).
+* § 12 Abs 4 (Anweisung an die Verlassenschaft bei Tod) und § 12 Abs 5 (kein Verzicht auf die einmalige Entschädigung): nicht gerechnet, weil sie keine Höhe bestimmen.
+* § 34 (Übergangsrecht für ein Ausscheiden vor 1973 mit festen Eurobeträgen und Stichtagen 1975): nicht gerechnet.
 * § 13 Abs 1 Satz 2 und § 13 Abs 2 (Anrechnung früherer einmaliger Entschädigungen bei der Funktionsdauer): Eingabe der
   bereinigten Monate durch den Aufrufer.
 * § 14 Abs 1 (Bemessungsgrundlage: Amtsbezug der Einwohnerzahl der letzten Gemeinde) und § 16 (neuerliche Wahl): Eingabe.
 * § 15 (Anfall mit 65 Jahren, Unfähigkeit) und § 17 (Hinterbliebene): in `OoeBMBezG/Pension.lean`, nur teilweise.
 -/
 
--- Modultabelle: § 2 Abs 2, § 4 Abs 1, § 12 Abs 3, § 13 Abs 1 und 3, § 14 Abs 2 OÖ BürgermeisterbezügeG 1992 | `amtsbezugProzent_grenzen`, `anspruch_ab_114_monaten`, `laufende_hoechstens_80`
+-- Modultabelle: § 2 Abs 2, § 4 Abs 1, § 12 Abs 3, § 13 Abs 1 und 3, § 14 Abs 2 OÖ BürgermeisterbezügeG 1992 | `amtsbezugProzent_grenzen`, `funktionsdauer_ab_114_monaten`, `laufende_hoechstens_80`
 
 namespace AustrianLawLean.OoeBMBezG.Bezug
 
@@ -124,11 +132,12 @@ def amtsbezugCent (gehaltCent einwohner : Nat) : Geld :=
   anteil gehaltCent (amtsbezugProzent einwohner * 100)
 
 /-- Amtsbezug für einen Stichtag: die Fassung des § 2 gilt seit 1. Juli 1998 (RIS-Index). Davor gibt es kein Ergebnis (`none`),
-    weil die früheren Fassungen hier nicht modelliert sind. `stichtagJahr` ist das Jahr des Anspruchs. -/
-def amtsbezugCentStichtag (stichtagJahr gehaltCent einwohner : Nat) : Option Geld :=
-  if stichtagJahr < 1998 then none else some (amtsbezugCent gehaltCent einwohner)
+    weil die früheren Fassungen hier nicht modelliert sind. `stichtagJahr` und `stichtagMonat` (1 bis 12) sind der Stichtag. -/
+def amtsbezugCentStichtag (stichtagJahr stichtagMonat gehaltCent einwohner : Nat) : Option Geld :=
+  if stichtagJahr < 1998 || (stichtagJahr = 1998 && stichtagMonat < 7) then none else some (amtsbezugCent gehaltCent einwohner)
 
-example : amtsbezugCentStichtag 1997 100000 1000 = none ∧ amtsbezugCentStichtag 1998 100000 1000 = some (.cent 25000) := by
+example : amtsbezugCentStichtag 1997 12 100000 1000 = none ∧ amtsbezugCentStichtag 1998 6 100000 1000 = none ∧
+    amtsbezugCentStichtag 1998 7 100000 1000 = some (.cent 25000) := by
   decide
 
 /-- § 4 Abs 1: Bürgermeister einer Gemeinde mit mehr als 6.000 Einwohnern, ohne anderen Beruf mit Erwerbsabsicht, bekommen auf
@@ -161,7 +170,7 @@ example : vollerJahreFunktion 113 = 9 ∧ vollerJahreFunktion 114 = 10 ∧ volle
   decide
 
 /-- Die Funktionsdauer von zehn Jahren reicht ab 114 Monaten (9 Jahre und 6 Monate), nicht erst ab 120 Monaten. -/
-theorem anspruch_ab_114_monaten (m : Nat) : funktionsdauerReicht m = .ja ↔ 114 ≤ m := by
+theorem funktionsdauer_ab_114_monaten (m : Nat) : funktionsdauerReicht m = .ja ↔ 114 ≤ m := by
   unfold funktionsdauerReicht vollerJahreFunktion
   by_cases h : 6 ≤ m % 12
   · simp only [h, ite_true]

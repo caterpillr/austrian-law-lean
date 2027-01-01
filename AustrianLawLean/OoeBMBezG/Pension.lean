@@ -29,12 +29,14 @@ von 10% zu leisten.“
 
 * **Geburtsmonat (§ 15 Abs 4):** Eingabe als Jahr und Monat (1 bis 12) der Vollendung des 720. Lebensmonats, also des 60.
   Geburtstags. Die Tabelle nennt Zeiträume in ganzen Monaten; der Tag spielt keine Rolle.
-* **Ruhebezug und laufende Entschädigung (Lesart):** § 15 Abs 5 spricht vom „Ruhebezug nach Abs. 4“, § 15 Abs 1 von der
-  „laufenden Entschädigung“ im Anfall mit 65. Das Modul nimmt beides als dieselbe Leistung. Der Wortlaut nennt keine
+* **Ruhebezug und laufende Entschädigung (Lesart):** § 15 Abs 5 spricht vom Ruhebezug nach Abs 4, § 15 Abs 1 von der
+  laufenden Entschädigung im Anfall mit 65. Das Modul nimmt beides als dieselbe Leistung. Der Wortlaut nennt keine
   Ausnahme; eine andere Lesart würde den Befund ändern.
-* **Monate vor dem Pensionsalter (Lesart):** Die Zahl der Monate zwischen Inanspruchnahme und Pensionsalter ist die Differenz der
-  Lebensmonate. Ob der Monat der Inanspruchnahme selbst mitzählt, sagt der Wortlaut („zwischen“) nicht; das Modul zählt die
-  Differenz, die Eingabe ist die Zahl der Monate.
+* **Zählung bis zum 65. Geburtstag (Wortlaut, offene Lesart):** § 15 Abs 5 zählt bis zum Monatsersten nach der Vollendung des
+  65. Lebensjahres. Die Tabelle des Abs 4 ersetzt nach ihrem Wortlaut nur das 65. Lebensjahr des Abs 1; ob sie auch für
+  Abs 5 gilt, ist eine Lesart, die hier nicht entschieden ist. Die Eingabe ist die Zahl der Monate bis zum 65. Geburtstag
+  (bei Tabellenpensionsalter unter 65 die Zahl bis zum Tabellenmonat, das ist die Lesart). Ob der Monat der Inanspruchnahme
+  mitzählt, sagt der Wortlaut („zwischen“) nicht.
 * **Beträge:** Bezug und Beitragsgrundlagen sind Eingaben in Cent (siehe `OoeBMBezG/Bezug`).
 * **Rundung:** Das Gesetz regelt keine Rundung. Geht ein Betrag nicht ohne Rest in Cent auf, ist das Ergebnis `rundungOffen`.
 
@@ -49,7 +51,7 @@ Lebensmonat später vollenden, nennt der Text keinen anderen Lebensmonat; es gil
 * Das Pensionsalter ist für Personen, die ihren 720. Lebensmonat zwischen September 2004 und Dezember 2012 vollenden, kein
   festes Alter: Es steigt von 722 auf 780 Lebensmonate (`lebensmonat_beispiele`), also von 60 Jahren und 2 Monaten auf 65 Jahre.
   Die Stufen sind in Zeiträumen von drei Monaten gefasst; innerhalb eines Zeitraums gibt es keinen Unterschied.
-* Die Kürzung wegen früherer Inanspruchnahme ist bei 29 Monaten vor dem Pensionsalter gedeckelt (`kuerzung_deckel`):
+* Die Kürzung wegen früherer Inanspruchnahme ist bei 29 Monaten vor dem 65. Geburtstag gedeckelt (`kuerzung_deckel`):
   0,35 v.H. je Monat, bis 10 v.H.; 28 Monate ergeben noch 9,80 v.H.
 * Die Kürzung nie über 10 v.H. (`kuerzung_hoechstens_10`).
 
@@ -62,8 +64,7 @@ Lebensmonat später vollenden, nennt der Text keinen anderen Lebensmonat; es gil
 
 * § 15 Abs 1 (Anfall der laufenden Entschädigung mit dem Ausscheiden, Antrag innerhalb von sechs Monaten, Ruhen bei
   Wiedergenesung; Abs 2, 3): Fristen und Voraussetzungen, Eingaben des Aufrufers.
-* § 15 Abs 3 (Unfähigkeit zur weiteren Funktionsausübung, Kürzung nach dem Landesbeamten-Pensionsgesetz): hier nur als Satz des
-  Abs 5, nicht als eigene Rechnung.
+* § 15 Abs 3 (Ausscheiden wegen Unfähigkeit, eigene Kürzung um 0,35 v.H. je Monat, höchstens 72 Dreihundertzwanzigstel): nicht gerechnet.
 * § 16 (Neuwahl), § 18 (Ermessen: außerordentliche Entschädigung), § 17 Abs 1, 2, 4 bis 5 (Antrag, Anfall, Partnerschaft).
 * § 20 bis § 33 (Gemeindeverband für die Entschädigungen ausgeschiedener Bürgermeister): Organe und Verfahren. § 6 Abs 2 (Abführung)
   und § 29 Abs 2 nur der Betrag.
@@ -109,7 +110,7 @@ example : lebensmonat 2004 9 = 722 ∧ lebensmonat 2004 10 = 724 ∧ lebensmonat
   decide
 
 /-- Kürzung nach § 15 Abs 5 in hundertstel Prozent: 0,35 v.H. für jeden Monat (35), höchstens 10 v.H. (1000). `monate` ist die
-    Zahl der Monate vor dem Pensionsalter (Lesart, siehe Kopf). -/
+    Zahl der Monate bis zum 65. Geburtstag (Eingabe, siehe Kopf). -/
 def kuerzungHundertstel (monate : Nat) : Nat :=
   min 1000 (35 * monate)
 
