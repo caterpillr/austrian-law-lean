@@ -459,6 +459,7 @@ import AustrianLawLean.Alltagsfristen.BDG3
 import AustrianLawLean.Alltagsfristen.BDG4
 import AustrianLawLean.Alltagsfristen.BDG6
 import AustrianLawLean.Alltagsfristen.BEinstG
+import AustrianLawLean.Alltagsfristen.BgldForstAusfG
 import AustrianLawLean.Alltagsfristen.BgldGemVerbG
 import AustrianLawLean.Alltagsfristen.BgldGrStBG
 import AustrianLawLean.Alltagsfristen.BgldHKG
@@ -555,6 +556,7 @@ import AustrianLawLean.Alltagsfristen.NOeSportG
 import AustrianLawLean.Alltagsfristen.NOeStrG
 import AustrianLawLean.Alltagsfristen.NoeVergNG
 import AustrianLawLean.Alltagsfristen.NOeWVTriesting
+import AustrianLawLean.Alltagsfristen.NOeWWSG
 import AustrianLawLean.Alltagsfristen.OoeAbgG
 import AustrianLawLean.Alltagsfristen.OoeBeamteG
 import AustrianLawLean.Alltagsfristen.OoeGO
@@ -5742,6 +5744,7 @@ import AustrianLawLean.Meldepflichten.SanG
 import AustrianLawLean.Meldepflichten.SbgFischG
 import AustrianLawLean.Meldepflichten.SbgGSG
 import AustrianLawLean.Meldepflichten.SbgLVBG
+import AustrianLawLean.Meldepflichten.SbgMBG
 import AustrianLawLean.Meldepflichten.SchFG
 import AustrianLawLean.Meldepflichten.SERG2027
 import AustrianLawLean.Meldepflichten.SlbgBautenGrStBG
