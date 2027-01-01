@@ -1,0 +1,66 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000089",
+  "indizes": [
+    "09 Sonstiges"
+  ],
+  "normen": [
+    {
+      "kurz": "GeoDIG",
+      "gesetzesnummer": "20000089",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LVB40035883",
+      "hash": "sha256:bcce58575abfbfd3c99782eac0becd1aa01b3cdf2add0166b4f0ad377c63e73b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgGeoDIG/Zugang.lean"
+      ]
+    },
+    {
+      "kurz": "GeoDIG",
+      "gesetzesnummer": "20000089",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40041852",
+      "hash": "sha256:90bd82f2bbca0ca350311eaeec57f9998de5d31062e35e3903fb1fc8dd349d66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgGeoDIG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "GeoDIG",
+      "gesetzesnummer": "20000089",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LVB40035884",
+      "hash": "sha256:a7dd7deec3f5d44cb24de984ba45ce8e2e74d05000a1419f9764c9b49d1fd13e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgGeoDIG/Zugang.lean",
+        "AustrianLawLean/VlbgGeoDIG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "GeoDIG",
+      "gesetzesnummer": "20000089",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LVB40001263",
+      "hash": "sha256:fa59cdad39c82dabfcc6f040e597d588c36a2f25a2533a89bb47c00edc87983d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/GeoDIG/Gemeinsam.lean"
+      ]
+    }
+  ]
+}

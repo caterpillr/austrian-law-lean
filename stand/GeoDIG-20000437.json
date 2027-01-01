@@ -1,0 +1,68 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000437",
+  "indizes": [
+    "8050 Umweltschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "GeoDIG",
+      "gesetzesnummer": "20000437",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40029244",
+      "hash": "sha256:425bb3e8560ae58b3d1ca500e3fb403d4c63a284336ba751e56c685abadea701",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/GeoDIG/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "GeoDIG",
+      "gesetzesnummer": "20000437",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40043283",
+      "hash": "sha256:3e5b35635cbd5e4678f55f5d6e4cf533cd4531309f8dbe70d08679f29ff83292",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirGeoDIG/Zugang.lean"
+      ]
+    },
+    {
+      "kurz": "GeoDIG",
+      "gesetzesnummer": "20000437",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40029248",
+      "hash": "sha256:a852b71efb4b4792b4a70e6a920efc8da985e5d94bfad09ad22229f3e7acc2ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirGeoDIG/Entgelt.lean",
+        "AustrianLawLean/GeoDIG/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "GeoDIG",
+      "gesetzesnummer": "20000437",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40043284",
+      "hash": "sha256:602c7ca4e4a9c61660891fd8428ef5843923253ddb66bd32537380cda073c529",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirGeoDIG/Zugang.lean",
+        "AustrianLawLean/TirGeoDIG/Entgelt.lean",
+        "AustrianLawLean/GeoDIG/Gemeinsam.lean"
+      ]
+    }
+  ]
+}

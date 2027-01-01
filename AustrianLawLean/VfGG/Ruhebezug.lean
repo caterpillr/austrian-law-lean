@@ -88,7 +88,8 @@ wurde **nicht abgefragt**. Aus dem Wortlaut selbst:
 * **Verweis „nach § 5b Abs. 2 letzter Satz“ (§ 5c Abs 1 Satz 4):** Der letzte Satz des § 5b Abs 2 ist heute die Übergangsregel für bis 31. 12. 2003 erworbene Anwartschaften (Schlussteil Satz 3), die keine
   Kürzung enthält. Das Modell liest den Verweis als Kürzung nach Satz 2 Z 2 (die einzige Kürzung des Absatzes); der Verweis stammt vermutlich aus einer früheren Fassung und ist beim Einfügen
   der Schlusssätze nicht angepasst worden (Annahme).
-* **Maßgebliches Lebensjahr (§ 5b Abs 2 Schlussteil Satz 2):** Auf das „nach Z 1 und 2 jeweils in Betracht kommende Lebensjahr“ ist § 236c Abs 1 BDG anzuwenden. § 236c wurde nicht gelesen; ob er das
+* **Maßgebliches Lebensjahr (§ 5b Abs 2 Schlussteil Satz 2):** Auf das „nach Z 1 und 2 jeweils in Betracht kommende Lebensjahr“ ist § 236c Abs 1 BDG anzuwenden. § 236c ist seit 2. September 2017
+  außer Kraft (§ 284 Abs 91 Z 6 BDG, `NOR40277171`), der Verweis geht heute ins Leere; die frühere Fassung wurde nicht gelesen, ob sie das
   Alter von 65 Jahren ändert, ist offen. Das Modell nimmt 65 an (`monateBis65`), das Lebensjahr ist aber ein Parameter (`monateBisLebensjahr`).
 * **Zeiten, die „nicht zur Auswirkung gelangen“ (§ 5c Abs 1 Satz 3):** Der Satz rechnet sie der nächst niedrigeren Funktion zu. Welche Zeiten das sind (wegen
   der Höchstgrenze nach Satz 2 oder wegen eines unvollen Jahres), sagt der Text nicht; deshalb ist Satz 3 nicht modelliert.

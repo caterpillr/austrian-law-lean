@@ -1,0 +1,2 @@
+## Ab 30 Jahren
+| 62 | Geld und Pension | Beamtinnen und Beamte des Bundes, die nach 1953 geboren sind und 42 beitragsgedeckte Dienstjahre haben, können frühestens mit Ablauf dieses Geburtstagsmonats in den Ruhestand gehen (durch schriftliche Erklärung). | Monatsende | [§ 236d Beamten-Dienstrechtsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40220046/NOR40220046.html) · [Modell](AustrianLawLean/BDG/Langzeitruhestand.lean) |

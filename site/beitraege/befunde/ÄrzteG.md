@@ -1,0 +1,4 @@
+## Neu, noch nicht eingeordnet
+- **Wer die Basisausbildung für den Facharzt für Allgemeinmedizin zwischen Juni 2026 und Mai 2027 beginnt, braucht nur sechs Monate Schwerpunktausbildung.** Regulär sind es 18 Monate, für spätere Beginne bis Mai 2030 steigt die Dauer auf neun, zwölf und 15 Monate (§ 257 Ärztegesetz 1998). Das Gesetz nennt daneben weiterhin eine Gesamtdauer von 51 Monaten, die sich damit nicht ausgeht (§ 7 Abs 1).
+- **Bei den Sonderfächern reichen die Mindestteile der Ausbildung allein nicht.** Grund- und Schwerpunktausbildung verlangen je mindestens 27 Monate, zusammen also 54, insgesamt sind aber 63 Monate vorgeschrieben, wenn die Verordnung nichts anderes bestimmt (§ 8 Abs 1 Ärztegesetz 1998).
+- **Ohne Aufsicht darf ein Turnusarzt nie zwei Abteilungen gleichzeitig betreuen.** Die Ausnahme für vorübergehendes Arbeiten ohne Aufsicht gilt nur für eine Abteilung oder Organisationseinheit (§ 3 Abs 3 Ärztegesetz 1998); Notarzteinsätze haben eigene Regeln.
