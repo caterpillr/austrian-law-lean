@@ -8,9 +8,9 @@ import AustrianLawLean.Grundlagen.Fristende
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Tierärztekammergesetz (TÄKG, Gesetzesnummer `20007942`), geltende Fassung am 31. Dezember 2026: § 9
-(`NOR40237570`, seit 27. August 2021), § 10 (`NOR40233141`, seit 1. Juni 2021), § 35 (`NOR40150271`, seit 1. Jänner 2014).
-Gelesen: diese Bestimmungen im Wortlaut, §§ 11 bis 18 und §§ 25, 26 in der Gesamtfassung; frühere Fassungen des § 9
-(`NOR40141826`, `NOR40150270`, `NOR40237568`) im Vergleich.
+(`NOR40237570`), § 10 (`NOR40233141`), § 35 (`NOR40150271`); in Kraft seit 27. August 2021, 1. Juni 2021 und 1. Jänner 2014.
+Gelesen: diese Bestimmungen im Wortlaut, §§ 11 bis 18 und §§ 25, 26 in der Gesamtfassung; im Vergleich die früheren Fassungen
+`NOR40141826`, `NOR40150270` und `NOR40237568` des § 9.
 
 Zitate (wörtlich, Auszug):
 * § 9 Abs 1: „in die von der Tierärztekammer geführte Tierärzteliste eingetragen worden sind“
