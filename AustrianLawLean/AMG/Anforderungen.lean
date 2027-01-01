@@ -12,7 +12,13 @@ Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fass
 
 ## Rechtsprechung
 
-Gesucht am 1. Jänner 2027 über die Normen `AMG §3`, `§4`, `§6` bei OGH (Justiz) und VwGH; nichts daraus ist hier tragend übernommen. Zu abgelaufener Ware siehe `AMG.Zulassungspflicht`.
+Gesucht am 1. Jänner 2027 über die Normen `AMG §3`, `§4`, `§6` bei OGH (Justiz) und VwGH, Rechtssätze zu § 6 alle gelesen:
+
+* **Nicht belegte Wirkung:** »Gesundheitsbezogene Angaben sind dann irreführend, wenn Wirkungen behauptet werden, die nach dem jeweiligen Stand der wissenschaftlichen Erkenntnis nicht hinreichend belegt sind« (OGH RS0051518, zuletzt 4 Ob 58/22s, mit Hinweis auf § 6 Abs 3 Z 1).
+* **Nur Beispiele:** § 6 Abs 3 zählt nur beispielsweise auf (RS0118492, zuletzt 4 Ob 136/17d). `irrefuehrend` prüft deshalb auch die Grundregel.
+* **Strenger Maßstab**, auch bei Werbung gegenüber Fachleuten (RS0121785, zuletzt 4 Ob 200/19v). Einen zivilrechtlichen Anspruch auf Unterlassung gibt § 6 nicht, wohl aber § 2 UWG (RS0051513, zuletzt 4 Ob 136/17d).
+
+Zu §§ 3 und 4 ist nichts tragend übernommen. Zu abgelaufener Ware siehe `AMG.Zulassungspflicht`.
 
 ## Spannungen
 

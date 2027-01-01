@@ -7,7 +7,7 @@ Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fass
 
 * **Wann:** Über Arzneispezialitäten, die der Zulassung (§ 7) oder der Registrierung (§ 12) unterliegen, ist den Fachleuten eine Fachinformation in deutscher Sprache zugänglich zu machen, „sofern es sich nicht um Arzneispezialitäten gemäß § 9c handelt“ (§ 15 Abs 1).
 * **Traditionell pflanzlich:** Die pharmakologischen Eigenschaften (Abs 2 Z 5) fallen weg (Abs 3).
-* **Generika:** Was sich auf noch patentgeschützte Anwendungsgebiete oder Dosierungen bezieht, darf nicht enthalten sein (Abs 4).
+* **Generika:** Was sich auf noch patentgeschützte Anwendungsgebiete oder Dosierungen bezieht, muss nicht enthalten sein (Abs 4).
 * **Seit wann:** § 15 Abs 1 und Abs 3 bis 6 sowie Abs 2 Z 14 in dieser Fassung seit 1. Jänner 2024.
 
 ## Rechtsprechung
@@ -69,9 +69,9 @@ def angabeVerlangt (ziffer : Nat) (traditionell radioaktiv aufUeberwachungsliste
    else if ziffer == 13 then aufUeberwachungsliste
    else true)
 
-/-- § 15 Abs 4: Darf ein Teil der Fachinformation des Referenzarzneimittels in die eines Generikums nach § 10 übernommen werden? Nein, wenn er sich auf einen Gegenstand eines Patents bezieht, der beim Inverkehrbringen noch unter Patentrecht fiel; sonst sagt Abs 4 nichts dagegen.
+/-- § 15 Abs 4: Muss ein Teil der Fachinformation des Referenzarzneimittels auch in der eines Generikums nach § 10 stehen? Nein, wenn er sich auf einen Gegenstand eines Patents bezieht, der beim Inverkehrbringen noch unter Patentrecht fiel; sonst sagt Abs 4 nichts. Ob er stehen darf, sagt Abs 4 auch nicht.
     * @key p15/abs4 -/
-def teilUebernehmbar (zulassungNachP10 bezugAufPatentgegenstand beimInverkehrbringenNochGeschuetzt : Bool) : Wertung :=
+def teilNoetig (zulassungNachP10 bezugAufPatentgegenstand beimInverkehrbringenNochGeschuetzt : Bool) : Wertung :=
   if zulassungNachP10 && bezugAufPatentgegenstand && beimInverkehrbringenNochGeschuetzt then .nein else .offen
 
 /-- Pflicht zur Fachinformation. -/
@@ -79,7 +79,7 @@ theorem amg_fachinformation_beispiele :
     zugaenglichZuMachen true false false .arzt = .ja ∧ zugaenglichZuMachen false true false .hebamme = .ja ∧ zugaenglichZuMachen true false false .zahnarzt = .ja ∧
     zugaenglichZuMachen true false false .dentist = .ja ∧ zugaenglichZuMachen true false false .apotheker = .ja ∧ zugaenglichZuMachen true false false .gewerbetreibenderNachP59Abs3 = .ja ∧
     zugaenglichZuMachen true false false .andere = .offen ∧ zugaenglichZuMachen true false true .arzt = .nein ∧ zugaenglichZuMachen false false false .arzt = .offen ∧
-    teilUebernehmbar true true true = .nein ∧ teilUebernehmbar false true true = .offen ∧ teilUebernehmbar true false true = .offen ∧ teilUebernehmbar true true false = .offen := by
+    teilNoetig true true true = .nein ∧ teilNoetig false true true = .offen ∧ teilNoetig true false true = .offen ∧ teilNoetig true true false = .offen := by
   decide
 
 /-- **Traditionell ohne Pharmakologie:** Die pharmakologischen Eigenschaften entfallen nur bei traditionellen pflanzlichen Spezialitäten. -/

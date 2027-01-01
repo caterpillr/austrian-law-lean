@@ -48,7 +48,7 @@ theorem amg_frage_abgelaufen :
 
 /-! ## Generika -/
 
-/-- **Frage:** Die erste Zulassung des Originals in Österreich war am 15. März 2017. Darf ich mein Generikum schon am 15. März 2027 verkaufen? **Antwort:** Nein, die zehn Jahre laufen erst mit Ablauf des 15. März 2027 ab, ab dem 16. März 2027 steht diese Frist nicht mehr entgegen. Das setzt voraus, dass das Original nach dem 30. Oktober 2005 beantragt wurde und kein neues Anwendungsgebiet die Frist auf elf Jahre verlängert. Eine Zustimmung des Inhabers ändert an dieser Frist nichts. -/
+/-- **Frage:** Ich will in Österreich ein Generikum verkaufen. Das Original wurde im EWR erstmals am 15. März 2017 zugelassen. Darf ich schon am 15. März 2027 verkaufen? **Antwort:** Nein, die zehn Jahre laufen erst mit Ablauf des 15. März 2027 ab, ab dem 16. März 2027 steht diese Frist nicht mehr entgegen. Das setzt voraus, dass das Original nach dem 30. Oktober 2005 beantragt wurde und kein neues Anwendungsgebiet die Frist auf elf Jahre verlängert. Eine Zustimmung des Inhabers ändert an dieser Frist nichts. -/
 theorem amg_frage_generikum_zehn_jahre :
     Generika.schutzfristAbgelaufen ⟨2010, 1, 1⟩ ⟨2017, 3, 15⟩ ⟨2027, 3, 15⟩ Generika.ohneNeuesGebiet = .nein ∧
     Generika.schutzfristAbgelaufen ⟨2010, 1, 1⟩ ⟨2017, 3, 15⟩ ⟨2027, 3, 16⟩ Generika.ohneNeuesGebiet = .ja := by

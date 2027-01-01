@@ -12,7 +12,7 @@ Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fass
 
 ## Rechtsprechung
 
-Zu §§ 9 bis 9e wurde keine Rechtsprechung abgefragt: Die berechneten Regeln sind Formvorschriften zum Antrag.
+VwGH zu §§ 9 und 9a abgefragt (1. Jänner 2027): zu § 9 ein Rechtssatz zu einer früheren Fassung mit anderem Inhalt (85/10/0034), zu § 9a keiner. OGH nicht abgefragt.
 
 ## Annahmen
 
@@ -34,6 +34,8 @@ Zu §§ 9 bis 9e wurde keine Rechtsprechung abgefragt: Die berechneten Regeln si
 * @nicht-modelliert p9a/abs4: Beilagen, die es nur gibt, wenn die genannte Genehmigung, Entscheidung oder Ausweisung vorliegt; ihr Bestand ist Tatsache.
 * @nicht-modelliert p9a/abs5: Erklärungspflicht bei reinem Export, allein die Abgabe einer Erklärung.
 * @nicht-modelliert p9a/abs6: Verantwortung des Antragstellers für Richtigkeit, ohne eigene Rechtsfolge in diesem Abschnitt.
+* @nicht-modelliert p9b/abs1/z1-2: Unterlagen zur Toxikologie und zur homöopathischen oder anthroposophischen Wirksamkeit, die statt der Zusammenfassungen anzuschließen sind; Inhalt.
+* @nicht-modelliert p9b/abs1/s1: Schlussteil zu diesen beiden Ziffern.
 * @nicht-modelliert p9e: Zusätzliche Unterlagen für Generatoren, Inhalt von Beschreibungen.
 * @nicht-modelliert p11a/abs1/satz2: Einleitung der Aufzählung der zusätzlichen Beilagen.
 * @nicht-modelliert p11a/abs1/z1-2: Zusätzliche Angaben zur Registrierung apothekeneigener Spezialitäten (Spezifikation und Zusammenfassungen), Inhalt von Beilagen.
@@ -185,16 +187,14 @@ def entfaellt : Art → Ziffer → Bool
 /-- § 9a Abs 1 mit den Erleichterungen: Ist die Unterlage zu dieser Ziffer beizulegen? Es zählt nur die Ziffer, nicht ihr Inhalt. -/
 def unterlageVerlangt (art : Art) (e : Eigenschaften) (z : Ziffer) : Bool := !entfaellt art z && bedingungErfuellt e z
 
-/-- § 9a Abs 2: Die wissenschaftlichen Zusammenfassungen entfallen bei homöopathischen und apothekeneigenen Spezialitäten (§ 9b, § 11a); bei Generika und bibliographischen Anträgen bleiben sie.
+/-- § 9a Abs 2: Die wissenschaftlichen Zusammenfassungen entfallen bei homöopathischen (§ 9b) und apothekeneigenen Spezialitäten (§ 11a), bei Injektionen und Spülflüssigkeiten nach Monographie, für die § 9a nicht gilt (§ 9d), und bei traditionellen pflanzlichen (§ 12a verweist nicht darauf). §§ 9b, 11a und 12a verlangen dafür eigene Unterlagen. Bei Generika und bibliographischen Anträgen bleiben sie.
     * @key p9b/abs1/satz2
-    * @key p9b/abs1/z1
-    * @key p9b/abs1/z2
-    * @key p9b/abs1/s1
     * @key p11a/abs1/satz1 -/
 def zusammenfassungenVerlangt : Art → Bool
   | .homoeopathisch => false
   | .apothekeneigen _ _ => false
   | .traditionell => false
+  | .injektionOderSpuelMonographie => false
   | _ => true
 
 /-- § 9b Abs 2: Für homöopathische Spezialitäten aus nur einem Stoff genügt ein Antrag für den Stoff und seine Verdünnungen.
@@ -248,7 +248,7 @@ theorem amg_ziffer_11a_und_zusammenfassungen :
     entfaellt .voll .z11a = false ∧ entfaellt .homoeopathisch .z11a = false ∧ entfaellt (.monographie false) .z11a = false ∧
     entfaellt .injektionOderSpuelMonographie .z11a = true ∧ entfaellt .bezugnehmendOderBibliographisch .z11a = false ∧
     entfaellt (.apothekeneigen false false) .z11a = false ∧ entfaellt .traditionell .z11a = false ∧
-    zusammenfassungenVerlangt .traditionell = false ∧ zusammenfassungenVerlangt (.monographie true) = true := by
+    zusammenfassungenVerlangt .traditionell = false ∧ zusammenfassungenVerlangt .injektionOderSpuelMonographie = false ∧ zusammenfassungenVerlangt .bezugnehmendOderBibliographisch = true ∧ zusammenfassungenVerlangt (.monographie true) = true := by
   decide
 
 example : keineBesonderheit = ⟨false, false, false, false, false⟩ := rfl

@@ -18,7 +18,12 @@ Gesucht über die Norm `AMG §12` bei OGH und VwGH (1. Jänner 2027); die Treffe
 
 ## Spannungen
 
-**Vitamine und der Begriff des pflanzlichen Arzneimittels (§ 1 Abs 22, § 12 Abs 3).** Pflanzliche Arzneimittel enthalten nach § 1 Abs 22 als Wirkstoffe „ausschließlich“ pflanzliche Stoffe und Zubereitungen. § 12 Abs 3 lässt eine Registrierung als traditionelle pflanzliche Arzneispezialität auch mit Vitaminen und Mineralstoffen zu, wenn sie die Wirkung ergänzen. Das Modell folgt § 12 Abs 3.
+### Vitamine in § 12 Abs 3 und der Begriff des § 1 Abs 22
+
+* **Art:** Wortlaut.
+* **Wortlaut:** Pflanzliche Arzneimittel sind nach § 1 Abs 22 Arzneimittel, „die als Wirkstoffe ausschließlich“ pflanzliche Stoffe oder Zubereitungen enthalten. § 12 Abs 3 lässt die Registrierung „auch“ zu, wenn die Spezialität „Vitamine oder Mineralstoffe enthält“, die die Wirkung ergänzen.
+* **Rechtsprechung:** Keine gefunden.
+* **Modell:** `vitamineUndMineralstoffeMoeglich` folgt § 12 Abs 3 als der besonderen Regel.
 
 ## Annahmen
 

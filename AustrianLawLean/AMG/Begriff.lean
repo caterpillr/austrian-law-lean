@@ -17,8 +17,11 @@ Ob ein Produkt eine Wirkung hat, ob es für etwas bestimmt ist oder ob es unter 
 
 ## Rechtsprechung
 
-Gesucht am 1. Jänner 2027 über die Norm `AMG §1` bei OGH (Justiz) und VwGH; nur ein Teil der Treffer ist gelesen.
+Gesucht am 1. Jänner 2027 über die Norm `AMG §1` bei OGH (Justiz) und VwGH; nur ein Teil der Treffer ist gelesen, alle genannten als Rechtssatz.
 
+* **Bezeichnung (Abs 1 Z 1):** »Die Formulierung "dazu bestimmt" in § 1 Abs 1 AMG ist im Sinne einer "Präsentation" zu verstehen« (OGH RS0126741, zuletzt 4 Ob 80/22a). Maßgebend ist die allgemeine Verkehrsauffassung nach dem Gesamteindruck der Angaben, nicht, wie der Anbieter sie verstanden wissen will; Zweifel gehen zu dessen Lasten (RS0051461, zuletzt 4 Ob 80/22a). Danach ist `bestimmtAlsHeilmittel` zu beurteilen.
+* **Ohne Wirkung:** Auch ein Mittel, das keine arzneilichen Wirkungen entfalten kann, aber als Arzneimittel bezeichnet ist, ist ein Arzneimittel (RS0051388, RS0051393, beide zuletzt 4 Ob 30/19v). `praesentation` verlangt daher keine Wirkung.
+* **Medizinprodukte:** »Ein Produkt kann nicht zugleich Arzneimittel und Medizinprodukt sein.« (OGH 4 Ob 190/17w, RS0131916).
 * **Ein Weg genügt:** »Das Vorliegen einer dieser beiden Definitionen bedingt unabhängig davon, ob auch die andere bejaht werden kann, schon für sich allein die Einstufung des Produkts als Arzneimittel« (VwGH Ra 2023/10/0366, 11. April 2024, ECLI:AT:VWGH:2024:RA2023100366.L01).
 * **Zweifel:** Bei Zweifeln an der Einordnung gebührt dem Arzneimittelrecht der Union der Vorrang, für beide Arten (VwGH, ECLI:AT:VWGH:2024:RA2023100366.L02, mit EuGH C-760/21 Kwizda; das Urteil des EuGH ist nicht selbst gelesen). `anwendbaresRechtBeiZweifel`.
 
@@ -268,15 +271,15 @@ theorem amg_zweifel_beispiele :
     anwendbaresRechtBeiZweifel .nein true true = .keinArzneimittel ∧ anwendbaresRechtBeiZweifel .ja true true = .nurAmg ∧ anwendbaresRechtBeiZweifel .ja false false = .amg := by
   decide
 
-/-- § 1 Abs 3b Satz 1: Muss das Bundesamt auf Antrag feststellen, ob ein Produkt Arzneimittel ist? `ja` nur, wenn ein Antrag einer Person vorliegt, die es in Verkehr bringen will. Von Amts wegen darf es (Satz 2), das entscheidet hier nichts.
+/-- § 1 Abs 3b Satz 1: Muss das Bundesamt auf Antrag feststellen, ob ein Produkt Arzneimittel ist? `ja` nur, wenn ein Antrag einer Person vorliegt, die es in Verkehr bringen will. Von Amts wegen darf es das immer (Satz 2), muss aber nicht.
     * @key p1/abs3b/satz1 -/
 def feststellungspflicht (antrag willInVerkehrBringen : Bool) : Wertung :=
-  if antrag && willInVerkehrBringen then .ja else .offen
+  ofBool (antrag && willInVerkehrBringen)
 
 /-- Vorrang und Feststellungspflicht. -/
 theorem amg_vorrang_beispiele :
     anwendbaresRecht .ja true = .nurAmg ∧ anwendbaresRecht .ja false = .amg ∧ anwendbaresRecht .nein true = .keinArzneimittel ∧
-    anwendbaresRecht .offen true = .offen ∧ feststellungspflicht true true = .ja ∧ feststellungspflicht true false = .offen ∧ feststellungspflicht false true = .offen := by
+    anwendbaresRecht .offen true = .offen ∧ feststellungspflicht true true = .ja ∧ feststellungspflicht true false = .nein ∧ feststellungspflicht false true = .nein := by
   decide
 
 /-! ## § 1 Abs 5, 6, 19: Arzneispezialität, apothekeneigene Spezialität, Referenzarzneimittel -/

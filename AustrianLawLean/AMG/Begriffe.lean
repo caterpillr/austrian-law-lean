@@ -12,7 +12,10 @@ Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fass
 
 ## Rechtsprechung
 
-Für §§ 2 bis 2b wurde keine Rechtsprechung abgefragt: Die berechneten Merkmale sind Begriffsbestimmungen ohne eigene Wertung.
+Abgefragt über `AMG §2` (OGH) und `AMG 1983 §2` (VwGH) am 1. Jänner 2027, alle Rechtssätze gelesen; zu §§ 2a und 2b nicht abgefragt.
+
+* **Anwenden ist keine Abgabe:** Abgabe ist die Einräumung der körperlichen Verfügungsgewalt; die Verabreichung durch den behandelnden Arzt ist keine (VwGH Ro 2024/11/0015, 26. Februar 2026, ECLI:AT:VWGH:2026:RO2024110015.J04; ebenso OGH 4 Ob 139/08g, RS0124010). Im Modell ist sie `Handlung.andere`.
+* **Zum Verkauf bereitgehalten** wird ein Arzneimittel, wenn ein Kaufvertrag durch Übergabe ohne besondere weitere Maßnahme erfüllt werden kann; wer es erst importieren muss, hält es nicht bereit (OGH RS0107778, zuletzt 3 Ob 113/03v).
 
 ## Nicht modelliert
 
@@ -79,7 +82,7 @@ inductive Handlung where
   | vorraetighalten
   | feilhalten
   | abgabe
-  /-- Etwas anderes, etwa nur herstellen. -/
+  /-- Etwas anderes, etwa nur herstellen oder am Patienten anwenden. -/
   | andere
   deriving DecidableEq, Repr
 

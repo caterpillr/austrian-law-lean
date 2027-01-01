@@ -7,7 +7,7 @@ import AustrianLawLean.AMG.Zulassung
 Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 7 (`NOR40256794`), § 7a (`NOR40153259`), § 7b (`NOR40256795`), § 8 (`NOR40256796`), § 8a (`NOR40107482`).
 
 * **Grundregel:** „Arzneispezialitäten dürfen im Inland erst abgegeben oder für die Abgabe im Inland bereitgehalten werden, wenn sie vom Bundesamt für Sicherheit im Gesundheitswesen zugelassen sind, es sei denn, es handelt sich um“ zentral zugelassene oder nach dem Arzneiwareneinfuhrgesetz verbrachte Ware (§ 7 Abs 1). Die Prüfung dieser Gründe steht in `AMG.Zulassung`.
-* **Ohne Zulassung:** Arzneimittel für neuartige Therapien für einen bestimmten Patienten, lebende Tiere, Blut zur direkten Transfusion, neuverblisterte Arzneimittel, auf Bescheid bestimmte radioaktive Präparate (§ 7 Abs 4, 7 bis 9, 11).
+* **Ohne Zulassung:** Arzneimittel für neuartige Therapien für einen bestimmten Patienten, lebende Tiere, Blut zur direkten Transfusion, neuverblisterte Arzneimittel, auf Bescheid bestimmte radioaktive Präparate (§ 7 Abs 4, 7 bis 9, 11). Eine eigene Genehmigung genügt bei Gewebe (Abs 6) und im Parallelimport (§ 10c).
 * **Ärztliche Bescheinigung:** Eine Ärztin oder ein Zahnarzt mit Berufsberechtigung in Österreich bescheinigt, dass das Mittel „zur Abwehr einer Lebensbedrohung oder schweren gesundheitlichen Schädigung dringend benötigt wird und dieser Erfolg mit einer zugelassenen und verfügbaren Arzneispezialität nach dem Stand der Wissenschaft voraussichtlich nicht erzielt werden kann“ (§ 8 Abs 1 Z 2).
 * **Weitere Ausnahmen:** klinische Prüfung, Bundesheer und Auslandsentsendung, Katastrophen, nationale Großereignisse (§ 8 Abs 1) und das Programm für schwerkranke Patienten (§ 8a).
 * **Nur die Zulassung:** Die Ausnahmen der §§ 8 und 8a nehmen die Zulassungspflicht weg. Die Verbote der §§ 3 und 4 (`AMG.Anforderungen`) und das Arzneiwareneinfuhrgesetz gelten weiter.
@@ -114,7 +114,7 @@ def weiterversorgen (genehmigungErteilt tatsaechlichInVerkehr : Bool) : Bool := 
 
 /-! ## § 7 Abs 4 bis 11: nicht zulassungspflichtig -/
 
-/-- Fälle des § 7 Abs 4 und 7 bis 9 sowie der Bescheid nach Abs 11. -/
+/-- Fälle des § 7 Abs 4, 6 und 7 bis 9, der Bescheid nach Abs 11 und die Genehmigung nach § 10c. -/
 structure Sonderfall where
   /-- Abs 4: Arzneimittel für neuartige Therapien. -/
   neuartigeTherapie : Bool
@@ -132,9 +132,13 @@ structure Sonderfall where
   neuverblistert : Bool
   /-- Abs 11: ein Bescheid stellt fest, dass die radioaktive Spezialität keiner Zulassung bedarf. -/
   radioaktivBescheid : Bool
+  /-- Abs 6: aus menschlichen Zellen oder Gewebe, nicht im Voraus stets gleich hergestellt, Verarbeitungsverfahren nach § 23 Gewebesicherheitsgesetz genehmigt (`gewebeInVerkehr`). -/
+  gewebeGenehmigt : Bool
+  /-- § 10c Abs 1: Genehmigung für den Vertrieb im Parallelimport (`AMG.Parallelimport.vertriebErlaubt`). -/
+  parallelimportGenehmigt : Bool
 
 /-- Kein Sonderfall. -/
-def keinSonderfall : Sonderfall := ⟨false, false, false, false, false, false, false, false⟩
+def keinSonderfall : Sonderfall := ⟨false, false, false, false, false, false, false, false, false, false⟩
 
 /-- § 7 Abs 4: neuartige Therapie nur mit allen Merkmalen.
     * @key p7/abs4 -/
@@ -209,6 +213,10 @@ inductive Ergebnis where
   | grund (g : Zulassung.Grund)
   /-- Keine zulassungspflichtige Spezialität nach § 7 Abs 4, 7 bis 9 oder Bescheid nach Abs 11. -/
   | sonderfall
+  /-- Gewebe mit genehmigtem Verarbeitungsverfahren (§ 7 Abs 6). -/
+  | gewebeVerfahren
+  /-- Genehmigter Vertrieb im Parallelimport (§ 10c Abs 1). -/
+  | parallelimport
   /-- Ausnahme des § 8 Abs 1. -/
   | ausnahmeP8
   /-- Genehmigtes Programm nach § 8a. -/
@@ -219,13 +227,15 @@ inductive Ergebnis where
   | offen
   deriving DecidableEq, Repr
 
-/-- §§ 7, 8, 8a: Darf die Arzneispezialität am Tag `tag` im Inland abgegeben oder bereitgehalten werden? Die Reihenfolge ist nur die der Prüfung. Das Arzneiwareneinfuhrgesetz und §§ 3, 4 sind hier nicht geprüft. -/
+/-- §§ 7, 8, 8a, 10c: Darf die Arzneispezialität am Tag `tag` im Inland abgegeben oder bereitgehalten werden? Die Reihenfolge ist nur die der Prüfung. Nicht geprüft sind hier das Arzneiwareneinfuhrgesetz, §§ 3 und 4, die Schutzfrist für Generika (§ 10 Abs 2) und beim Parallelimport zentral zugelassener Ware die Meldung nach § 10c Abs 4. -/
 def abgabe (tag : Datum) (s : Zulassung.Spezialitaet) (f : Ausnahmefaelle) (p : Programm) (x : Sonderfall) : Ergebnis :=
   if !Begriff.heutigeFassung tag then .offen
   else match Zulassung.pruefeZulassung s with
     | .erlaubt g => .grund g
     | .verbotenOhneZulassung =>
       if sonderfallGreift x then .sonderfall
+      else if x.gewebeGenehmigt then .gewebeVerfahren
+      else if x.parallelimportGenehmigt then .parallelimport
       else if ausnahmeNachP8 f then .ausnahmeP8
       else if compassionateUse p then .programmP8a
       else .verboten
@@ -273,17 +283,19 @@ theorem amg_zulassung_ausnahme_beispiele :
 
 /-- Sonderfälle und Gesamtprüfung mit jedem Ausgang. -/
 theorem amg_sonderfall_beispiele :
-    neuartigeAusgenommen ⟨true, true, true, true, false, false, false, false⟩ = true ∧
-    neuartigeAusgenommen ⟨false, true, true, true, false, false, false, false⟩ = false ∧
-    neuartigeAusgenommen ⟨true, false, true, true, false, false, false, false⟩ = false ∧
-    neuartigeAusgenommen ⟨true, true, false, true, false, false, false, false⟩ = false ∧
-    neuartigeAusgenommen ⟨true, true, true, false, false, false, false, false⟩ = false ∧
+    neuartigeAusgenommen ⟨true, true, true, true, false, false, false, false, false, false⟩ = true ∧
+    neuartigeAusgenommen ⟨false, true, true, true, false, false, false, false, false, false⟩ = false ∧
+    neuartigeAusgenommen ⟨true, false, true, true, false, false, false, false, false, false⟩ = false ∧
+    neuartigeAusgenommen ⟨true, true, false, true, false, false, false, false, false, false⟩ = false ∧
+    neuartigeAusgenommen ⟨true, true, true, false, false, false, false, false, false, false⟩ = false ∧
     sonderfallGreift { keinSonderfall with lebendesTier := true } = true ∧ sonderfallGreift { keinSonderfall with blutTransfusion := true } = true ∧
     sonderfallGreift { keinSonderfall with neuverblistert := true } = true ∧ sonderfallGreift { keinSonderfall with radioaktivBescheid := true } = true ∧
     sonderfallGreift keinSonderfall = false ∧
     alsRadioaktiveSpezialitaet false true = true ∧ alsRadioaktiveSpezialitaet true false = true ∧ alsRadioaktiveSpezialitaet false false = false ∧
     abgabe ⟨2027, 1, 1⟩ { zugelassen := true } keinFall keinProgramm keinSonderfall = .grund .zulassung ∧
     abgabe ⟨2027, 1, 1⟩ ohneGrund keinFall keinProgramm { keinSonderfall with neuverblistert := true } = .sonderfall ∧
+    abgabe ⟨2027, 1, 1⟩ ohneGrund keinFall keinProgramm { keinSonderfall with gewebeGenehmigt := true } = .gewebeVerfahren ∧
+    abgabe ⟨2027, 1, 1⟩ ohneGrund keinFall keinProgramm { keinSonderfall with parallelimportGenehmigt := true } = .parallelimport ∧
     abgabe ⟨2027, 1, 1⟩ ohneGrund keinFall ⟨true, true⟩ keinSonderfall = .programmP8a ∧
     abgabe ⟨2023, 12, 31⟩ ohneGrund keinFall keinProgramm keinSonderfall = .offen ∧
     abgabe ⟨2024, 1, 1⟩ ohneGrund keinFall keinProgramm keinSonderfall = .verboten ∧
@@ -364,7 +376,7 @@ theorem amg_zulassung_weitere_beispiele :
   decide
 
 example : keinFall = ⟨false, ⟨false, false, false⟩, false, false, false, false, false, false⟩ := rfl
-example : keinSonderfall = ⟨false, false, false, false, false, false, false, false⟩ := rfl
+example : keinSonderfall = ⟨false, false, false, false, false, false, false, false, false, false⟩ := rfl
 example : keinProgramm = ⟨false, false⟩ := rfl
 
 end AustrianLawLean.AMG.Zulassungspflicht

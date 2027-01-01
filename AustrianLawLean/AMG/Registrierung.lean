@@ -17,7 +17,12 @@ Gesucht über die Norm `AMG §11` bei OGH und VwGH (1. Jänner 2027). Die Treffe
 
 ## Spannungen
 
-**Zwei Grenzen mit ‚oder‘ (§ 11 Abs 1 Z 3).** Der Satz nennt zwei Höchstmaße mit „oder“: höchstens ein Teil pro Zehntausend der Urtinktur, „oder“ höchstens ein Hundertstel der kleinsten Dosis eines rezeptpflichtigen Stoffes. Er kann so gelesen werden, dass beide gelten, oder so, dass eines genügt. Das Modell sagt `ja`, wenn beide eingehalten sind, `nein`, wenn beide überschritten sind, und `offen`, wenn nur eines überschritten ist.
+### Zwei Höchstmaße mit „oder“ in § 11 Abs 1 Z 3
+
+* **Art:** Wortlaut.
+* **Wortlaut:** „nicht mehr als einen Teil pro Zehntausend der Urtinktur enthalten, oder nicht mehr als ein Hundertstel der gegebenenfalls in der Allopathie verwendeten kleinsten Dosis“. Das kann heißen, dass beide Grenzen gelten, oder dass eine genügt.
+* **Rechtsprechung:** Keine gefunden.
+* **Modell:** `grenzenEingehalten` ergibt `ja`, wenn beide Grenzen eingehalten sind, `nein`, wenn beide überschritten sind, sonst `offen`.
 
 ## Annahmen
 

@@ -71,7 +71,7 @@ structure NeuesAnwendungsgebiet where
 def verlaengertAufElf (erstzulassung : Datum) (n : NeuesAnwendungsgebiet) : Wertung :=
   und (ofBool (Datum.le erstzulassung n.zugelassenAm && Datum.le n.zugelassenAm (erstzulassung.plusJahre 8))) n.bedeutenderNutzen
 
-/-- § 10 Abs 2 und 3: Ist die Schutzfrist am Tag `heute` abgelaufen, sodass das bezugnehmend zugelassene Generikum in Verkehr gebracht werden darf? `ja` heißt nur, dass diese Frist nicht mehr entgegensteht. Die Zustimmung nach Abs 1 Z 2 ändert daran nichts.
+/-- § 10 Abs 2 und 3: Ist die Schutzfrist am Tag `heute` abgelaufen, sodass das bezugnehmend zugelassene Generikum in Verkehr gebracht werden darf? `ja` heißt nur, dass diese Frist nicht mehr entgegensteht; die Zulassung selbst prüft `AMG.Zulassungspflicht.abgabe`, das umgekehrt die Schutzfrist nicht prüft. Die Zustimmung nach Abs 1 Z 2 ändert daran nichts.
     * @key p10/abs2 -/
 def schutzfristAbgelaufen (antragReferenz erstzulassung heute : Datum) (n : NeuesAnwendungsgebiet) : Wertung :=
   if !neuesRecht antragReferenz then .offen
