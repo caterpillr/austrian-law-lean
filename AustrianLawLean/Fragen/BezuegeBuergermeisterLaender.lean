@@ -23,25 +23,34 @@ theorem frage_noe_bezug_stufe :
     AustrianLawLean.NOeLGBezG.Bezug.bezugProzent 1000 = 36 ∧ AustrianLawLean.NOeLGBezG.Bezug.bezugProzent 1001 = 42 := by
   decide
 
-/-- **Frage (NÖ):** Sind Sie als Bürgermeister länger als zwei Monate verhindert, wird Ihr Bezug dann auf 80 v.H. gekürzt?
-    **Antwort:** Ja, auf 80 v.H. des Bezuges (§ 19 Abs 4 NÖ LBG 1997). Ob die Verhinderung länger als zwei Monate dauert,
-    wird nach dem Gesetz nicht näher gezählt; dieser Umstand ist hier vorausgesetzt. -/
+/-- **Frage (NÖ):** Sie sind Bürgermeister in Niederösterreich und seit mehr als zwei Monaten verhindert, ohne in Karenz zu sein.
+    Wird Ihr Bezug gekürzt?
+    **Antwort:** Ja, auf 80 v.H. In einer Karenzzeit zur Kinderbetreuung sind es 50 v.H. oder weniger. (§ 19 Abs 4 und 4b
+    NÖ Landes- und Gemeindebezügegesetz 1997) -/
 theorem frage_noe_verhinderung :
-    AustrianLawLean.NOeLGBezG.Bezug.nachVerhinderung 100000 .ja = .cent 80000 := by
+    AustrianLawLean.NOeLGBezG.Bezug.nachVerhinderung 2027 100000 false .ja = some (.cent 80000) ∧
+      AustrianLawLean.NOeLGBezG.Bezug.karenzBezugCent 2027 100000 none = some (.cent 50000) := by
   decide
 
-/-- **Frage (NÖ):** Ist die Bezugsfortzahlung nach acht vollen Jahren als Bürgermeister auf sechs Monate begrenzt?
-    **Antwort:** Ja. Die Fortzahlung dauert drei Monate und je volles Jahr der Funktion einen Monat mehr, höchstens sechs Monate
-    (§ 17 Abs 3 NÖ LBG 1997). Eine Fortzahlung setzt einen rechtzeitigen Antrag voraus (LVwG NÖ 2021, Verfallsfrist). Ob die Fortzahlung nach § 6 überhaupt zusteht (kein Anspruch auf Erwerbstätigkeit), ist hier vorausgesetzt. -/
+/-- **Frage (NÖ):** Sie hören in Niederösterreich nach acht vollen, zusammenhängenden Jahren als Bürgermeister auf. Bekommen Sie
+    höchstens sechs Monate lang weiter Geld?
+    **Antwort:** Ja, höchstens sechs Monate lang 75 v.H. Ihres Bezugs samt anteiliger Sonderzahlungen. Das gibt es nur auf
+    rechtzeitigen Antrag und wenn Sie keinen Anspruch haben, eine Erwerbstätigkeit fortzusetzen. Andere Einkünfte oder
+    Bezüge werden abgezogen oder beenden den Anspruch. (§§ 6 und 17 Abs 3 NÖ Landes- und Gemeindebezügegesetz 1997) -/
 theorem frage_noe_fortzahlung :
-    AustrianLawLean.NOeLGBezG.Bezug.fortzahlungMonate 8 = 6 ∧ AustrianLawLean.NOeLGBezG.Bezug.fortzahlungMonate 2 = 5 := by
+    AustrianLawLean.NOeLGBezG.Bezug.fortzahlungMonateStichtag 2027 8 = some 6 ∧
+      AustrianLawLean.NOeLGBezG.Bezug.fortzahlung 100000 0 .ja .ja .ja .ja = .cent 75000 ∧
+      AustrianLawLean.NOeLGBezG.Bezug.fortzahlung 100000 0 .ja .ja .nein .ja = .nichtAnwendbar := by
   decide
 
-/-- **Frage (NÖ):** Sind Sie 1980 geboren: Beträgt Ihr Pensionsversicherungsbeitrag als Bürgermeister 10,59 v.H. des Bezuges
-    einschließlich der Sonderzahlung?
-    **Antwort:** Ja (§ 10 Abs 1a NÖ LBG 1997), sofern Sie nicht in einem pensionsversicherungsfreien Dienstverhältnis stehen (§ 10 Abs 2). Für Geburtsjahrgänge ab 1985 sind es 10,35 v.H. (§ 10 Abs 1a). -/
+/-- **Frage (NÖ):** Sie sind 1980 geboren und erstmals nach Juni 1998 Bürgermeister in Niederösterreich. Zahlen Sie 10,59 v.H. Ihres
+    Bezugs als Pensionsbeitrag?
+    **Antwort:** Ja, vom Bezug samt Sonderzahlung, aber nur bis zur Höchstbeitragsgrundlage der Sozialversicherung. In einem
+    pensionsversicherungsfreien Dienstverhältnis zahlen Sie diesen Beitrag nicht. (§§ 10 und 22 Abs 1 NÖ Landes- und
+    Gemeindebezügegesetz 1997) -/
 theorem frage_noe_beitrag_1980 :
-    AustrianLawLean.NOeLGBezG.Pension.beitragSatz 1980 = 1059 ∧ AustrianLawLean.NOeLGBezG.Pension.beitragSatz 1985 = 1035 := by
+    AustrianLawLean.NOeLGBezG.Pension.pensionsBeitrag 2027 100000 1980 .keiner .nein = some (.cent 10590) ∧
+      AustrianLawLean.NOeLGBezG.Pension.pensionsBeitrag 2027 100000 1980 .keiner .ja = some .nichtAnwendbar := by
   decide
 
 /-- **Frage (OÖ, Bürgermeister nach § 1):** Sie sind Bürgermeister einer oberösterreichischen Gemeinde mit 2.000 Einwohnern. Beträgt Ihr Amtsbezug
@@ -52,10 +61,11 @@ theorem frage_ooe_amtsbezug :
     AustrianLawLean.OoeBMBezG.Bezug.amtsbezugProzent 2000 = 35 ∧ AustrianLawLean.OoeBMBezG.Bezug.amtsbezugProzent 2001 = 45 := by
   decide
 
-/-- **Frage (OÖ, Bürgermeister nach § 1):** Waren Sie neun Jahre und sechs Monate Bürgermeister, erfüllen Sie dann die Funktionsdauer von zehn Jahren
-    für die laufende Entschädigung?
-    **Antwort:** Ja, wenn Sie unter § 1 fallen. Ein Bruchteil von mindestens sechs Monaten zählt als volles Jahr (§ 13 Abs 3). Ein Anspruch besteht nur,
-    wenn Sie ihn beantragen (§ 13 Abs 1); mit neun Jahren und fünf Monaten reicht die Funktionsdauer nicht. -/
+/-- **Frage (OÖ, Bürgermeister nach § 1):** Waren Sie neun Jahre und sechs Monate Bürgermeister, erfüllen Sie dann die
+    Funktionsdauer von zehn Jahren für die laufende Entschädigung?
+    **Antwort:** Ja, wenn Sie unter § 1 fallen: Ein Bruchteil von mindestens sechs Monaten zählt als volles Jahr. Zeiten, für
+    die Sie schon eine einmalige Entschädigung bekommen haben, zählen aber nur, wenn Sie diese zurückzahlen. Das Geld gibt
+    es nur auf Antrag. (§ 13 Oö. Bürgermeisterbezügegesetz 1992) -/
 theorem frage_ooe_funktionsdauer :
     AustrianLawLean.OoeBMBezG.Bezug.funktionsdauerReicht 114 = .ja ∧ AustrianLawLean.OoeBMBezG.Bezug.funktionsdauerReicht 113 = .nein := by
   decide
@@ -68,9 +78,10 @@ theorem frage_ooe_pensionsalter :
     AustrianLawLean.OoeBMBezG.Pension.lebensmonat 2005 11 = 732 ∧ AustrianLawLean.OoeBMBezG.Pension.lebensmonat 2004 9 = 722 := by
   decide
 
-/-- **Frage (OÖ, Bürgermeister nach § 1):** Gehen Sie 28 Monate vor Ihrem 65. Geburtstag in den Ruhestand: Ist Ihr Ruhebezug dann um 9,80 v.H. gekürzt?
-    **Antwort:** Ja, wenn Sie unter § 1 fallen, nach § 15 Abs 5 (Wortlaut): je Monat 0,35 v.H., hier 28 Monate, also 9,80 v.H. Ab 29 Monaten sind es höchstens
-    10 v.H. Ob der Monat des Antritts mitzählt, sagt das Gesetz nicht ausdrücklich, und ob die Tabelle des § 15 Abs 4 an die Stelle des 65. Geburtstags tritt, ist offen. -/
+/-- **Frage (OÖ, Bürgermeister nach § 1):** Sie wurden in Oberösterreich bis 1952 geboren und haben Ihren Ruhebezug so früh
+    genommen, dass bis zum Monatsersten nach Ihrem 65. Geburtstag noch 28 Monate fehlten. Wird er um 9,80 v.H. gekürzt?
+    **Antwort:** Ja, wenn Sie unter § 1 fallen: je Monat 0,35 v.H., ab 29 Monaten 10 v.H. Wer wegen Unfähigkeit ausgeschieden
+    ist, für den gilt eine eigene Kürzung. (§ 15 Abs 3 bis 5 Oö. Bürgermeisterbezügegesetz 1992) -/
 theorem frage_ooe_kuerzung :
     AustrianLawLean.OoeBMBezG.Pension.kuerzungHundertstel 28 = 980 ∧ AustrianLawLean.OoeBMBezG.Pension.kuerzungHundertstel 29 = 1000 := by
   decide

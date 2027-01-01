@@ -34,12 +34,18 @@ Bestimmungen der §§ 10 bis 12 sinngemäß.“
   `rundungOffen`.
 * **Satz für Geburtsjahre vor 1955 (Lesart):** Die Tabelle nennt keinen Satz für diese Jahrgänge. § 10 Abs 1 (11,75 v.H.) gilt dann
   nach dem Wortlaut „Abweichend von Abs. 1“. Das ist die Lesart des Modells, kein Wortlaut.
-* **Pensionsversicherungsfreie Dienstverhältnisse (§ 10 Abs 2):** Eingabe als Wertung. Ist sie `ja`, gilt § 10 und § 11 nicht.
+* **Pensionsversicherungsfreie Dienstverhältnisse (§ 10 Abs 2):** Eingabe als Wertung. Ist sie `ja`, gelten § 10 Abs 1 und 1a
+  und § 11 nicht.
+* **Altfälle und Optanten (`Altfall`):** Für Bürgermeister mit zehn Jahren Amtszeit bis 30. Juni 1998 gilt dieses Gesetz
+  ohne seinen § 22 (NÖ Gemeinde-Bezügegesetz, Gesetzesnummer 20000131, § 22 Abs 3 Z 1), also ohne den Verweis auf die
+  §§ 10 bis 12. Wer nach § 23 dort optiert hat, zahlt Beiträge nach dem älteren Gesetz (§ 24 Abs 5 bis 7); ob daneben
+  § 22 Abs 1 dieses Gesetzes gilt, sagt § 24 nicht (`offen`). Die Beiträge nach dem älteren Gesetz werden nicht gerechnet.
 
 ## Geltungsbeginn
 
 Gerechnet wird der Wortlaut des Gesamttextes 2027. Ältere Fassungen, und ob die Tabelle des § 10 Abs 1a seit einer früheren
-Novelle unverändert ist, sind nicht geprüft; Stichtage davor geben `none` (`beitragSatzStichtag`).
+Novelle unverändert ist, sind nicht geprüft; Stichtage vor 2015 geben `none` (`beitragSatzStichtag`, `pensionsBeitrag`).
+§ 11 in der Fassung der 8. Novelle gilt seit 1. Jänner 2011 (§ 26 Abs 4); davor gibt `anrechnungsbetrag` `none`.
 
 ## Befunde
 
@@ -48,7 +54,7 @@ Novelle unverändert ist, sind nicht geprüft; Stichtage davor geben `none` (`be
 * Der Übergang bei 1955 ist nicht stetig: Die Tabelle nennt 11,82 v.H. für 1955, der Abs 1 für frühere Jahrgänge 11,75 v.H. Der
   Satz steigt also von 1954 auf 1955 um 0,07 Prozentpunkte, obwohl der Satz mit dem Alter sonst steigt (`beitragSatz_sprung_1955`).
   Ob das so gewollt ist, sagt der Text nicht; der Befund gilt nur nach dem Wortlaut.
-* Der Anrechnungsbetrag ist 22,8 v.H. der Beitragsgrundlage, ohne Rest nur bei passender Centzahl (`anrechnung_gerade`).
+* Der Anrechnungsbetrag ist 22,8 v.H. der Beitragsgrundlage; bei einer durch 250 teilbaren Centzahl geht er ohne Rest auf (`anrechnung_gerade`).
 
 ## Rechtsprechung
 
@@ -62,6 +68,7 @@ Novelle unverändert ist, sind nicht geprüft; Stichtage davor geben `none` (`be
   eine Begrenzung auf die Höchstbeitragsgrundlage rechnet das Modul nicht. Bei Bezügen über der Grenze ist die Eingabe zu begrenzen.
 * § 10 Abs 2 (pensionsversicherungsfreies Dienstverhältnis) ist als Wertung eingebaut,
   aber nicht die Frage, wann Pensionsversicherungsfreiheit vorliegt.
+* Der Pensionsbeitrag der Altfälle und Optanten nach dem NÖ Gemeinde-Bezügegesetz.
 * § 11 Abs 1 (Anrechnungsbetrag an den Pensionsversicherungsträger, Zuständigkeit), Abs 2 (Pensionsversicherungsanstalt der
   Angestellten, wenn keine andere Pflichtversicherung besteht), Abs 4 (Nachberechnung 2008): Zuständigkeiten und Überweisung,
   kein Betrag.
@@ -92,8 +99,8 @@ def beitragSatz (geburtsjahr : Nat) : Nat :=
 theorem beitragSatz_ab_1985 (y : Nat) (h : 1985 ≤ y) : beitragSatz y = 1035 := by
   unfold beitragSatz
   simp [h]
-/-- Satz für einen Stichtag: die Fassung nach dem RIS-Index gilt seit 1. Jänner 2015. Stichtage davor geben `none`, weil die früheren
-    Fassungen hier nicht modelliert sind. `stichtagJahr` ist das Jahr des Beitragsmonats (§ 10 Abs 1: Beitrag für jeden Kalendermonat). -/
+/-- Satz für einen Stichtag. 2015 ist der Erfassungsstichtag des RIS-Index, nicht geprüft als Inkrafttreten; Stichtage davor
+    geben `none`, weil frühere Fassungen hier nicht modelliert sind. `stichtagJahr` ist das Jahr des Beitragsmonats (§ 10 Abs 1: Beitrag für jeden Kalendermonat). -/
 def beitragSatzStichtag (stichtagJahr geburtsjahr : Nat) : Option Nat :=
   if stichtagJahr < 2015 then none else some (beitragSatz geburtsjahr)
 
@@ -113,36 +120,63 @@ example : beitragSatz 1955 = 1182 ∧ beitragSatz 1956 = 1177 ∧ beitragSatz 19
 theorem beitragSatz_sprung_1955 : beitragSatz 1954 < beitragSatz 1955 := by
   decide
 
-/-- Pensionsversicherungsbeitrag für einen Monat in Cent: der Satz des Geburtsjahrgangs auf die Beitragsgrundlage
-    (Bezug einschließlich der Sonderzahlung, § 10 Abs 1; schon nach §§ 45 und 54 ASVG begrenzt, siehe Kopf). Geht er nicht ohne Rest in Cent auf: `rundungOffen`. -/
-def pensionsBeitrag (beitragsgrundlageCent geburtsjahr : Nat) : Geld :=
-  anteil beitragsgrundlageCent (beitragSatz geburtsjahr)
+/-- Stellung nach dem NÖ Gemeinde-Bezügegesetz (20000131): `keiner` (auch Landesorgane und erstmals nach dem 30. Juni 1998
+    Betraute, § 25 Abs 1), `zehnJahre` (§ 22 Abs 1), `option` (§ 23). -/
+inductive Altfall where
+  | keiner
+  | zehnJahre
+  | option
+  deriving DecidableEq, Repr
 
-example : pensionsBeitrag 100000 1980 = .cent 10590 ∧ pensionsBeitrag 100000 1985 = .cent 10350 ∧
-    pensionsBeitrag 100001 1985 = .rundungOffen := by
+/-- Gemeinsame Anwendung der §§ 10 und 11: `nichtAnwendbar` im pensionsversicherungsfreien Dienstverhältnis (§ 10 Abs 2)
+    und bei zehn Jahren Amtszeit vor Juli 1998; nach einer Option `offen`. -/
+def nachAltfall (altfall : Altfall) (pensionsversicherungsfrei : Wertung) (ergebnis : Geld) : Geld :=
+  match pensionsversicherungsfrei, altfall with
+  | .ja, _ => .nichtAnwendbar
+  | _, .zehnJahre => .nichtAnwendbar
+  | .nein, .keiner => ergebnis
+  | _, _ => .offen
+
+/-- Pensionsversicherungsbeitrag für einen Monat des Jahres `stichtagJahr` in Cent: der Satz des Geburtsjahrgangs auf die
+    Beitragsgrundlage (Bezug einschließlich der Sonderzahlung, § 10 Abs 1; schon nach §§ 45 und 54 ASVG begrenzt, siehe
+    Kopf). Ausnahmen: `nachAltfall`. Vor 2015 `none`. -/
+def pensionsBeitrag (stichtagJahr beitragsgrundlageCent geburtsjahr : Nat) (altfall : Altfall)
+    (pensionsversicherungsfrei : Wertung) : Option Geld :=
+  (beitragSatzStichtag stichtagJahr geburtsjahr).map fun satz =>
+    nachAltfall altfall pensionsversicherungsfrei (anteil beitragsgrundlageCent satz)
+
+example : pensionsBeitrag 2027 100000 1980 .keiner .nein = some (.cent 10590) ∧
+    pensionsBeitrag 2027 100000 1985 .keiner .nein = some (.cent 10350) ∧
+    pensionsBeitrag 2027 100001 1985 .keiner .nein = some .rundungOffen ∧
+    pensionsBeitrag 2027 100000 1980 .keiner .ja = some .nichtAnwendbar ∧
+    pensionsBeitrag 2027 100000 1980 .keiner .offen = some .offen ∧
+    pensionsBeitrag 2027 100000 1980 .zehnJahre .nein = some .nichtAnwendbar ∧
+    pensionsBeitrag 2027 100000 1980 .option .nein = some .offen ∧
+    pensionsBeitrag 2014 100000 1980 .keiner .nein = none := by
   decide
 
-/-- § 10 Abs 2: Die Beiträge nach § 10 Abs 1 und 1a (und die §§ 11 und 12) gelten nicht für Landesorgane in einem
-    pensionsversicherungsfreien Dienstverhältnis. `pensionsversicherungsfrei` ist eine Wertung (Eingabe); `ja` heißt
-    „gilt nicht“, `nein` „gilt“. -/
-def beitragGilt (pensionsversicherungsfrei : Wertung) : Wertung :=
-  Wertung.nicht pensionsversicherungsfrei
-
-example : beitragGilt .ja = .nein ∧ beitragGilt .nein = .ja ∧ beitragGilt .offen = .offen := by
-  decide
-
-/-- § 11 Abs 3: Anrechnungsbetrag in Cent, 22,8 v.H. der Beitragsgrundlage für den Monat (2.280 hundertstel Prozent). -/
-def anrechnungsbetrag (beitragsgrundlageCent : Nat) : Geld :=
-  anteil beitragsgrundlageCent 2280
+/-- § 11 Abs 3: Anrechnungsbetrag in Cent, 22,8 v.H. der Beitragsgrundlage für einen Monat (2.280 hundertstel Prozent).
+    Ausnahmen: `nachAltfall` (§ 10 Abs 2 schließt auch § 11 aus). Vor 2011 `none` (§ 26 Abs 4). -/
+def anrechnungsbetrag (stichtagJahr beitragsgrundlageCent : Nat) (altfall : Altfall)
+    (pensionsversicherungsfrei : Wertung) : Option Geld :=
+  if stichtagJahr < 2011 then none
+  else some (nachAltfall altfall pensionsversicherungsfrei (anteil beitragsgrundlageCent 2280))
 
 /-- Ist die Beitragsgrundlage durch 250 teilbar, geht 22,8 v.H. in Cent ohne Rest auf (2.280 = 2³·3·5·19 braucht 2 und 125). -/
-theorem anrechnung_gerade (b : Nat) (h : b % 250 = 0) : anrechnungsbetrag b = .cent (b * 2280 / 10000) := by
-  unfold anrechnungsbetrag anteil
+theorem anrechnung_gerade (b : Nat) (h : b % 250 = 0) :
+    anrechnungsbetrag 2027 b .keiner .nein = some (.cent (b * 2280 / 10000)) := by
   have h1 : (b * 2280) % 10000 = 0 := by omega
-  simp [h1]
+  simp [anrechnungsbetrag, nachAltfall, anteil, h1]
 
-example : anrechnungsbetrag 125000 = .cent 28500 ∧ anrechnungsbetrag 100000 = .cent 22800 ∧
-    anrechnungsbetrag 100001 = .rundungOffen := by
+example : anrechnungsbetrag 2027 125000 .keiner .nein = some (.cent 28500) :=
+  anrechnung_gerade 125000 (by decide)
+
+example : anrechnungsbetrag 2027 100001 .keiner .nein = some .rundungOffen ∧
+    anrechnungsbetrag 2027 100000 .keiner .ja = some .nichtAnwendbar ∧
+    anrechnungsbetrag 2027 100000 .zehnJahre .nein = some .nichtAnwendbar ∧
+    anrechnungsbetrag 2027 100000 .option .nein = some .offen ∧
+    anrechnungsbetrag 2027 100000 .keiner .offen = some .offen ∧
+    anrechnungsbetrag 2010 100000 .keiner .nein = none := by
   decide
 
 end AustrianLawLean.NOeLGBezG.Pension
