@@ -12,6 +12,9 @@
       "art": "§",
       "nummer": "1",
       "dokumentnummer": "LBG12003379",
+      "hash": "sha256:2dc594ee902e9218cd86f3222034fc70843ac3e1d1f1242e6a1bfde6594dd75f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldMindestabstaende/Pflanzabstand.lean"
       ]
@@ -23,6 +26,9 @@
       "art": "§",
       "nummer": "2",
       "dokumentnummer": "LBG12003380",
+      "hash": "sha256:29fabba4f5858d0b50c9e7a21b7396b3d2d03dd3cab77e9e60c0256d3e4676c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldMindestabstaende/Pflanzabstand.lean"
       ]
@@ -34,6 +40,9 @@
       "art": "§",
       "nummer": "3",
       "dokumentnummer": "LBG12003381",
+      "hash": "sha256:fdb62f4ab9f79a3a23aded77af0516a9b93076c08e160cfb24d4901f04698a30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldMindestabstaende/Pflanzabstand.lean"
       ]
@@ -45,6 +54,9 @@
       "art": "§",
       "nummer": "4",
       "dokumentnummer": "LBG12003382",
+      "hash": "sha256:322df135dcc9d2f5e4ce962ddf78edbb892b3a7a2e9191b819be587bbfa7956e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldMindestabstaende/Pflanzabstand.lean"
       ]
@@ -56,6 +68,9 @@
       "art": "§",
       "nummer": "5",
       "dokumentnummer": "LBG12003383",
+      "hash": "sha256:969dbf0476e04bba3d331f0d9ea857623a5fd029b377c0ae832cc5096167d188",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldMindestabstaende/Pflanzabstand.lean"
       ]
@@ -67,6 +82,9 @@
       "art": "§",
       "nummer": "6",
       "dokumentnummer": "LBG12003384",
+      "hash": "sha256:f59d56b5287b9aed13d90c8eaf3465c3853473da2af4a3606dc7d5c4a513c694",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldMindestabstaende/Pflanzabstand.lean"
       ]
@@ -78,6 +96,9 @@
       "art": "§",
       "nummer": "7",
       "dokumentnummer": "LBG40002141",
+      "hash": "sha256:c53ab001c1c31b7c6ec6d9f1048ed66ed76d3965a4ffc97ff586a7bda029b81e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldMindestabstaende/Pflanzabstand.lean"
       ],
@@ -93,6 +114,9 @@
       "art": "§",
       "nummer": "8",
       "dokumentnummer": "LBG12003386",
+      "hash": "sha256:6938f99e94959d506aa971902d3eb7ab38025e3e5141aec52f6dbd85548c2e9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldMindestabstaende/Pflanzabstand.lean"
       ]
@@ -104,6 +128,9 @@
       "art": "§",
       "nummer": "9",
       "dokumentnummer": "LBG12003387",
+      "hash": "sha256:52c692c34931dfc11d23086072779c6a8203fe3470126a7097161419214244c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/BgldMindestabstaende/Pflanzabstand.lean"
       ]

@@ -10,6 +10,9 @@
       "art": "§",
       "nummer": "1",
       "dokumentnummer": "NOR40018704",
+      "hash": "sha256:7bfd3b127d0f2df426206feb4701ed0c49217eef2e2b1a18c8c4a24bcbfcc25c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/TrAufG/Aufenthalt.lean"
       ]
@@ -20,6 +23,9 @@
       "art": "§",
       "nummer": "2",
       "dokumentnummer": "NOR40218252",
+      "hash": "sha256:8992963749305477ffd6d4c67de5716058a71d13db769f64b1ce00c2d1281b47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/TrAufG/Aufenthalt.lean"
       ]
@@ -30,6 +36,9 @@
       "art": "§",
       "nummer": "3",
       "dokumentnummer": "NOR40155577",
+      "hash": "sha256:d0a8d9a0965bd599f114465f3b8867d3d141f0c30ff4d38f540200943ea97953",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/TrAufG/Aufenthalt.lean"
       ]
