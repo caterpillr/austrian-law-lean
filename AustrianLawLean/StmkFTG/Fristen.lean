@@ -33,7 +33,7 @@ das heißt spätestens von da an. Was zwischen dem Inkrafttreten und diesen Tage
   Zeitpunkt nennt, nicht den frühesten.
 * **Vollständigkeit ab 2025 (Lesart).** Der Text nennt kein erstes Kalenderjahr. Das Modell verlangt die Erklärung für 2025 (das erste Jahr, in dem
   das Gesetz gilt) und nicht für frühere Jahre.
-* **Löschung nach Jahren:** wie im gemeinsamen Modul; am Jahrestag, der auf einen freien Tag fällt, ist die Pflicht `offen`.
+* **Löschung nach Jahren:** wie im gemeinsamen Modul; Am Jahrestag selbst ist die Pflicht `offen`, an freien Tagen bis zum nächsten Werktag.
 
 ## Rechtsprechung
 
@@ -107,7 +107,8 @@ def zeitlichePflicht (g : Geltungsbereich) (t : Datum) : Wertung :=
   else .ja
 
 /-- Pflicht zur Leistungsmitteilung nach § 12 Abs 1: der zeitliche Teil und keine Ausnahme `ausgenommen` (Entschädigung nach § 3 Abs 1 Z 6
-    oder Übermittlung nach § 23 Abs 1 Z 3 TDBG 2012, § 12 Abs 1).
+    oder Übermittlung nach § 23 Abs 1 Z 3 TDBG 2012, § 12 Abs 1; ebenso die vom Gesetz nicht erfassten Zahlungen des § 2 Abs 2:
+    Gesellschafterzuschüsse, Krankenanstaltenfinanzierung, Zahlungen nach dem Finanz-Verfassungsgesetz 1948).
 
 @key 20001891/p12@LST40034586/abs1/satz1 -/
 def leistungsmitteilungPflicht (g : Geltungsbereich) (t : Datum) (ausgenommen : Wertung) : Wertung :=
@@ -134,17 +135,22 @@ def vollstaendigkeitStmk (jahr : Nat) : Option (Wertung × Ende) :=
   else if jahr = 2025 then some (.offen, vollstaendigkeitEnde jahr)
   else some (.ja, vollstaendigkeitEnde jahr)
 
-/-- Höchstdauer der Veröffentlichung im Förderungsbericht: „für eine Dauer von maximal zehn Jahren“ (§ 13 Abs 3). -/
+/-- Höchstdauer der Veröffentlichung im Förderungsbericht: „für eine Dauer von maximal zehn Jahren“ (§ 13 Abs 3).
+
+@key 20001891/p13@LST40034587/abs3 -/
 def berichtDauerEingehalten (veroeffentlicht heute : Datum) : Wertung :=
   hoechstdauerEingehalten veroeffentlicht heute 10
 
-/-- Eine der fünf Ausnahmen des § 13 Abs 4 (Z 1 bis Z 5) liegt vor: Gesundheitsdaten, Fortkommen, geringes Einkommen oder Integrität, Geheimhaltung,
+/-- Eine der fünf Ausnahmen des § 13 Abs 4 (Z 1 bis Z 5) liegt vor: Daten nach Art 9 und 10 DSGVO (etwa Gesundheitsdaten), Fortkommen, geringes Einkommen oder Integrität, Geheimhaltung,
     Zahlung nicht an den Begünstigten. Jede Eingabe ist eine Wertung; `ja` bei einer von ihnen. -/
 def berichtsausnahme (z1 z2 z3 z4 z5 : Wertung) : Wertung :=
   Wertung.oder z1 (Wertung.oder z2 (Wertung.oder z3 (Wertung.oder z4 z5)))
 
 /-- Werden Empfänger namentlich im Förderungsbericht genannt (§ 13 Abs 2 Z 1 bis 3)? `nein` für Entschädigungen, die nicht in den Bericht gehören
-    (§ 13 Abs 1); `nein`, wenn eine Ausnahme des § 13 Abs 4 vorliegt; dann steht nur die Summe je Programm. -/
+    (§ 13 Abs 1); `nein`, wenn eine Ausnahme des § 13 Abs 4 vorliegt; dann steht nur die Summe je Programm. Vorausgesetzt ist, dass das Gesetz nach § 2 gilt (nicht bei Zahlungen des § 2 Abs 2).
+
+@key 20001891/p13@LST40034587/abs4
+@key 20001891/p13@LST40034587/abs2 -/
 def namensnennungImBericht (entschaedigung ausnahme : Wertung) : Wertung :=
   Wertung.und (Wertung.nicht entschaedigung) (Wertung.nicht ausnahme)
 
@@ -195,10 +201,19 @@ example : loeschungNachAbwicklung ⟨2016, 6, 1⟩ ⟨2026, 6, 1⟩ .nein = .off
 example : loeschungNachAbwicklung ⟨2016, 6, 1⟩ ⟨2026, 6, 2⟩ .nein = .ja := by decide +kernel
 example : loeschungNachAbwicklung ⟨2016, 6, 1⟩ ⟨2026, 6, 2⟩ .ja = .nein := by decide +kernel
 
+/-- Die spätere „jedenfalls“-Frist gilt nur für Z 3; auch in der Privatwirtschaft wird die Pflicht ab dem 28. Februar 2026 sicher. -/
+example : zeitlichePflicht .privatwirtschaft ⟨2026, 2, 27⟩ = .offen := by decide +kernel
+example : zeitlichePflicht .privatwirtschaft ⟨2026, 2, 28⟩ = .ja := by decide +kernel
+example : zeitlichePflicht .privatwirtschaft ⟨1999, 12, 31⟩ = .nein := by decide +kernel
+example : vollstaendigkeitStmk 2026 = some (.ja, Ende.am (AVG.Fristen.tagNr 2027 3 1)) := by decide +kernel
+example : berichtsausnahme .nein .ja .nein .nein .nein = .ja := by decide +kernel
+example : berichtsausnahme .nein .nein .nein .ja .nein = .ja := by decide +kernel
+
 /-! ## Zuordnung der übrigen Stellen
 
 @nicht-modelliert 20001891/p10/abs1: Pflicht zur Abfrage der Leistungsangebote vor Erlassung eines Programms; keine Tagesfrist.
 @nicht-modelliert 20001891/p10/abs2: Erfassung der Leistungsangebote „ehestmöglich“; keine Tagesfrist.
+@nicht-modelliert 20001891/p13/abs1: jährlicher Förderungsbericht; kein Fristtag im Text.
 @nicht-modelliert 20001891/p12/abs2: Verweis auf § 25 und §§ 28 bis 29 TDBG 2012 für die Mitteilungen; Verfahren, keine Frist.
 @nicht-modelliert 20001891/p12/abs3: Richtigstellung „bis zum Ablauf des Monats“; welcher Monat gemeint ist, ist offen, nicht gerechnet.
 @nicht-modelliert 20001891/p15/abs1: Datenkategorien der Abwicklung; keine Frist.
