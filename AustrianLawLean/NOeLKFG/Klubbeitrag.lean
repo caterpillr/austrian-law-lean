@@ -7,7 +7,7 @@ import AustrianLawLean.Landtagsklubs.Bausteine
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: § 1 (`LNO40000112`), § 2 (`LNO40000113`), § 3 (`LNO40000114`), § 4 (`LNO40000115`), § 5 (`LNO40000116`);
-Gesetzesnummer 20000017; geltende Fassung am 1. Jänner 2027 (RIS-Abruf 31. Dezember 2026). Das Gesetz gilt seit
+Gesetzesnummer `20000017`; geltende Fassung am 1. Jänner 2027 (RIS-Abruf 31. Dezember 2026). Das Gesetz gilt seit
 1. Jänner 2015 in dieser Fassung; § 5 Satz 2 hebt das Gesetz vom 18. Juli 1972 auf.
 
 ## Geltungsbeginn
@@ -63,7 +63,7 @@ Keine Rechtssatzaussage ist in dieses Modul übernommen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 1, 2, 3, 4 NÖ LKFG | `klubBildet`, `klubAnteilCent?`, `foerderBeginn`, `letzterFoerdertag`, `klubraten_summe`
+-- Modultabelle: §§ 1, 2, 3, 4 NÖ LKFG | `klubBildet`, `klubBildetAm`, `klubAnteilCent?`, `foerderBeginn`, `letzterFoerdertag`, `klubraten_summe`
 
 namespace AustrianLawLean.NOeLKFG
 
@@ -98,6 +98,16 @@ example : klubAnteilCent? 1000000 700000 70001 = none := by decide
 
 /-- Beispiel: Mehr Klubstimmen als gültige Stimmen insgesamt ist unmöglich: `none`. -/
 example : klubAnteilCent? 1000000 700000 700001 = none := by decide
+
+/-- Die Klubbildung am Stichtag: die Fassung gilt seit 1. Jänner 2015 (RIS); vor dem Stichtag `none`. -/
+def klubBildetAm (stichtag : Datum) (abgeordnete : Nat) : Option Bool :=
+  if stichtag.jahr < 2015 then none else some (klubBildet abgeordnete)
+
+/-- Beispiel: Am 31. Dezember 2014 gilt die Fassung noch nicht. -/
+example : klubBildetAm ⟨2014, 12, 31⟩ 4 = none := by decide
+
+/-- Beispiel: Am 1. Jänner 2015 gilt sie: vier Abgeordnete bilden einen Klub. -/
+example : klubBildetAm ⟨2015, 1, 1⟩ 4 = some true := by decide
 
 /-- Der nächste Quartalsbeginn nach dem Tag `d`: der erste Tag des Quartals, das auf das Quartal von `d` folgt. -/
 def naechsterQuartalsbeginn (d : Datum) : Datum :=

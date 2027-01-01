@@ -6,7 +6,7 @@ import AustrianLawLean.Landtagsklubs.Bausteine
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: § 1 (`LBG40014053`), § 2 (`LBG40028282`), § 3 (`LBG40014055`), § 4 (`LBG40028283`); Gesetzesnummer 20000915;
+Fassung: § 1 (`LBG40014053`), § 2 (`LBG40028282`), § 3 (`LBG40014055`), § 4 (`LBG40028283`); Gesetzesnummer `20000915`;
 geltende Fassung am 1. Jänner 2027 (RIS-Abruf 31. Dezember 2026). § 2 Abs 1 und Abs 3 stehen in den Fassungen seit
 2020 beziehungsweise 2025 (§ 4 Abs 2 und Abs 3); ältere Fassungen sind nicht modelliert.
 

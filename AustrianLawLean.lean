@@ -1524,6 +1524,7 @@ import AustrianLawLean.BgldLBG.Strafen
 import AustrianLawLean.BgldLBG.Totenbeschau
 import AustrianLawLean.BgldLBG.Ueberfuehrung
 import AustrianLawLean.BgldLDHG.Kommissionen
+import AustrianLawLean.BgldLKFG.Klubfinanzierung
 import AustrianLawLean.BgldLSG.Draussen
 import AustrianLawLean.BgldLSG.Hundehaltung
 import AustrianLawLean.BgldLTWO.Mandate
@@ -3245,6 +3246,7 @@ import AustrianLawLean.Fragen.LandesverwaltungsrichterRuhestand
 import AustrianLawLean.Fragen.LandesVolksbegehren
 import AustrianLawLean.Fragen.Landtag
 import AustrianLawLean.Fragen.LandtagAnfragen
+import AustrianLawLean.Fragen.LandtagsklubsFinanzierung
 import AustrianLawLean.Fragen.Landtagswahl
 import AustrianLawLean.Fragen.LandtagswahlSalzburg
 import AustrianLawLean.Fragen.LandtagswahlVerfahren
@@ -5282,6 +5284,7 @@ import AustrianLawLean.LandesVergabe.Verfuegung
 import AustrianLawLean.LandesVergabe.Vertragskern
 import AustrianLawLean.Landtag.Fristen
 import AustrianLawLean.Landtag.Mehrheit
+import AustrianLawLean.Landtagsklubs.Bausteine
 import AustrianLawLean.LBewG.Kern
 import AustrianLawLean.LDG.Berufsschule
 import AustrianLawLean.LDG.BerufsschuleAllaussagen
@@ -5709,6 +5712,7 @@ import AustrianLawLean.NOeKGG.Strafe
 import AustrianLawLean.NOeKHG.Entschaedigung
 import AustrianLawLean.NOeKHG.Strafen
 import AustrianLawLean.NOeLAKWO.Wahl
+import AustrianLawLean.NOeLKFG.Klubbeitrag
 import AustrianLawLean.NOeLTWO.Wahlrecht
 import AustrianLawLean.NOeLVBG.Arbeitszeit
 import AustrianLawLean.NOeLVBG.Aufnahme
@@ -5957,6 +5961,7 @@ import AustrianLawLean.OoeLBG.Strafen
 import AustrianLawLean.OoeLBG.Totenbeschau
 import AustrianLawLean.OoeLBG.Ueberfuehrung
 import AustrianLawLean.OoeLDHG.Kommissionen
+import AustrianLawLean.OoeLKFG.Landesbeitrag
 import AustrianLawLean.OoeLRH.Pruefung
 import AustrianLawLean.OoeLSG.Landessymbole
 import AustrianLawLean.OoeLTWO.Wahlrecht

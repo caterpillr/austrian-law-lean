@@ -1,0 +1,79 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000338",
+  "indizes": [
+    "02 Landtag"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö LKFG",
+      "gesetzesnummer": "10000338",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40018133",
+      "hash": "sha256:fe4ce3e031fa17b26841b32c2b1b7efee6276cbe55e00e23d85b24be56b63a59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeLKFG/Landesbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "Oö LKFG",
+      "gesetzesnummer": "10000338",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40026628",
+      "hash": "sha256:e58f16e0c30212fbe997b0bedca35587b4127a5917374d20d4e0ad6d7d85ae0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeLKFG/Landesbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "Oö LKFG",
+      "gesetzesnummer": "10000338",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40014560",
+      "hash": "sha256:a69bb82bafaee007c54e7803917d1db27812dfa026e43fd73470ba7f35a3142b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeLKFG/Landesbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "Oö LKFG",
+      "gesetzesnummer": "10000338",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO12008256",
+      "hash": "sha256:40773df520a00015534af833162d0b6e4d79787d396cf019997092c7829b92f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeLKFG/Landesbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "Oö LKFG",
+      "gesetzesnummer": "10000338",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO12004470",
+      "hash": "sha256:dafb81929593926fca8c727907b9d03ba41c13c46fe3a6c63bc34d7a0c17c1bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeLKFG/Landesbeitrag.lean"
+      ]
+    }
+  ]
+}

@@ -1501,6 +1501,7 @@
 | [`BgldLBG/Strafen.lean`](AustrianLawLean/BgldLBG/Strafen.lean) | § 41 BgldLBG (Burgenland), Verwaltungsstrafen | `gericht_geht_vor_bgld`, `versuch_strafbar` |
 | [`BgldLBG/Totenbeschau.lean`](AustrianLawLean/BgldLBG/Totenbeschau.lean) | §§ 1 bis 3, 5 bis 9, 11 bis 16 Bgld. LBwG 2019 | `angehoerige_zuerst`, `befund_wartet_auf_freigabe`, `ohne_willen_und_einverstaendnis_nie` |
 | [`BgldLBG/Ueberfuehrung.lean`](AustrianLawLean/BgldLBG/Ueberfuehrung.lean) | §§ 17 bis 26 Bgld. LBwG 2019 | `keine_ueberfuehrung_vor_befund`, `gruft_nur_metall`, `mischen_nur_ausnahmen` |
+| [`BgldLKFG/Klubfinanzierung.lean`](AustrianLawLean/BgldLKFG/Klubfinanzierung.lean) | §§ 2, 3, 4 Bgld LKFG | `zaehlend_plus_regierung`, `teilbetrag_exakt`, `zahlungstermineAm` |
 | [`BgldLSG/Draussen.lean`](AustrianLawLean/BgldLSG/Draussen.lean) | Lärm (§ 3), Betteln (§ 5) und Verordnungen (§ 6) im Bgld. LSG | `bgld_stilles_betteln` |
 | [`BgldLSG/Hundehaltung.lean`](AustrianLawLean/BgldLSG/Hundehaltung.lean) | §§ 16, 19, 26 Bgld. Landessicherheitsgesetz | `bgld_keine_allgemeine_leinenpflicht` |
 | [`BgldLTWO/Mandate.lean`](AustrianLawLean/BgldLTWO/Mandate.lean) | §§ 3, 75 bis 86 LTWO Burgenland: Wahlkreismandate, Wahlzahl, vier Prozent, Restmandate, Vorzugsstimmen, Einspruch | `restmandat_bleibt`, `vierProzent_grenze` |
@@ -4481,6 +4482,7 @@
 | [`NOeKHG/Entschaedigung.lean`](AustrianLawLean/NOeKHG/Entschaedigung.lean) | § 20 Abs 3 und 4, § 21 NÖ Katastrophenhilfegesetz 2016 | `anspruch`, `geltendmachungRechtzeitig`, `gerichtsweg`, `kostenersatz` |
 | [`NOeKHG/Strafen.lean`](AustrianLawLean/NOeKHG/Strafen.lean) | § 22 NÖ Katastrophenhilfegesetz 2016 | `strafbar`, `hoechstbetrag` |
 | [`NOeLAKWO/Wahl.lean`](AustrianLawLean/NOeLAKWO/Wahl.lean) | §§ 19, 23, 28, 31, 32, 33, 60, 61, 63, 64, 69 NÖ LAK-WO | `wahlvorschlag_frist_ja`, `berichtigung_grenze_noe_lak`, `anfechtung_ostermontag` |
+| [`NOeLKFG/Klubbeitrag.lean`](AustrianLawLean/NOeLKFG/Klubbeitrag.lean) | §§ 1, 2, 3, 4 NÖ LKFG | `klubBildet`, `klubBildetAm`, `klubAnteilCent?`, `foerderBeginn`, `letzterFoerdertag`, `klubraten_summe` |
 | [`NOeLTWO/Wahlrecht.lean`](AustrianLawLean/NOeLTWO/Wahlrecht.lean) | §§ 21, 41 NÖ LWO, § 3 NÖ LEvG (Wahlrecht, Auslandsniederösterreicher) | `ausland_mit_eintragung`, `ausland_ohne_eintragung_nicht` |
 | [`NOeLVBG/Arbeitszeit.lean`](AustrianLawLean/NOeLVBG/Arbeitszeit.lean) | §§ 14, 14a Abs 1, 14b bis 14g NÖ LVBG (Dienstzeitgrenzen, Pausen, Ruhezeiten, Nachtarbeit), ein Rechtssatz des OGH | `tagesgrenze_beispiele`, `ruhezeit_mindestens`, `wochenschnitt_beispiel`, `betrieb_nicht_geregelt` |
 | [`NOeLVBG/Aufnahme.lean`](AustrianLawLean/NOeLVBG/Aufnahme.lean) | §§ 4, 7 Abs 3 bis 5, 10 Abs 5 und 6 NÖ LVBG (Aufnahme, Befristung, Tätigkeit nach dem Ausscheiden) | `befristung_dritte_verlaengerung`, `verbot_nie_bei_befristet` |
@@ -4722,6 +4724,7 @@
 | [`OoeLBG/Totenbeschau.lean`](AustrianLawLean/OoeLBG/Totenbeschau.lean) | §§ 2, 3, 5 bis 8, 10 bis 14 Oö. Leichenbestattungsgesetz 1985 | `frueher_genannte_entlasten`, `uneinigkeit_gleichen_grades`, `obduktion_erst_nach_beschau` |
 | [`OoeLBG/Ueberfuehrung.lean`](AustrianLawLean/OoeLBG/Ueberfuehrung.lean) | §§ 18 bis 20, 22 bis 25, 27, 29 Oö. Leichenbestattungsgesetz 1985 | `ueberfuehrung_bewilligung`, `gebeine_frei` |
 | [`OoeLDHG/Kommissionen.lean`](AustrianLawLean/OoeLDHG/Kommissionen.lean) | §§ 7a, 10 Oö. Lehrpersonen-Diensthoheitsgesetz | `waehlbar_nie_ja` |
+| [`OoeLKFG/Landesbeitrag.lean`](AustrianLawLean/OoeLKFG/Landesbeitrag.lean) | §§ 1, 2, 3, 4, 5 Oö LKFG | `antragsfrist`, `gesamtbetragAm`, `ohne_zuschlag`, `veroeffentlichungsfrist` |
 | [`OoeLRH/Pruefung.lean`](AustrianLawLean/OoeLRH/Pruefung.lean) | § 2 Abs 2 (Prüfprogramm, drei Gemeindeprüfungen), § 4 Abs 8 (Klubaufträge, sechs Monate), § 6 Abs 5 (Stellungnahme sechs Wochen oder drei Monate), § 8 Abs 1 (Tätigkeitsbericht 15. April), § 9 Abs 2 (Folgeprüfung zwölf Monate), § 11 Abs 4 und 5 (Amtsperiode sechs Jahre, Altersende, 14 Monate) des Oö. Landesrechnungshofgesetzes 2013 | `beispiel_ooe_initiativ`, `beispiel_ooe_klub`, `beispiel_ooe_stellungnahme`, `beispiel_ooe_direktor`, `beispiel_ooe_folgepruefung`, `beispiel_ooe_taetigkeitsbericht` |
 | [`OoeLSG/Landessymbole.lean`](AustrianLawLean/OoeLSG/Landessymbole.lean) | §§ 7, 8, 9, 13 LSG OÖ (Landessymbole Oberösterreich) | `ooeLSG_fuehrung_ohne_grundlage`, `ooeLSG_verleihung_kann`, `ooeLSG_geldstrafe_grenze` |
 | [`OoeLTWO/Wahlrecht.lean`](AustrianLawLean/OoeLTWO/Wahlrecht.lean) | §§ 1, 20, 27 Oö. LWO (Wahlrecht, Stichtag) | `ooe_lt_ohne_hauptwohnsitz_nichts` |
