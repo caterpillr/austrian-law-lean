@@ -2416,6 +2416,7 @@ FRAGEN_GRUPPE = {
     "FeuerwehrLaender": 6, "FeuerwehrVertiefung": 6, "FeuerwehrFunktionen": 6,  # AustrianLawLean/Fragen/FeuerwehrLaender.lean
     "GemeindeVertragsbedienstete": 2,  # AustrianLawLean/Fragen/GemeindeVertragsbedienstete.lean
     "GemeindedienstUrlaubAufloesung": 2,  # AustrianLawLean/Fragen/GemeindedienstUrlaubAufloesung.lean
+    "PersonalvertretungLand": 2,  # AustrianLawLean/Fragen/PersonalvertretungLand.lean (Steiermark: Landespersonalvertretung, § 22 LPVG 1999)
     "PersonalvertretungGemeinde": 2,  # AustrianLawLean/Fragen/PersonalvertretungGemeinde.lean (Gemeinde-Personalvertretung Steiermark)
     "PersonalvertretungGemeindeBetrieb": 2,  # AustrianLawLean/Fragen/PersonalvertretungGemeindeBetrieb.lean (StmkGPVG: Versammlung, Mitwirkung)
     "GemeindedienstStmkAufnahme": 2,  # AustrianLawLean/Fragen/GemeindedienstStmkAufnahme.lean

@@ -3351,6 +3351,7 @@ import AustrianLawLean.Fragen.PensionUebergang745
 import AustrianLawLean.Fragen.PensionZeiten
 import AustrianLawLean.Fragen.PersonalvertretungGemeinde
 import AustrianLawLean.Fragen.PersonalvertretungGemeindeBetrieb
+import AustrianLawLean.Fragen.PersonalvertretungLand
 import AustrianLawLean.Fragen.Personenstand
 import AustrianLawLean.Fragen.Pflanzenschutz
 import AustrianLawLean.Fragen.PflanzenschutzBescheinigung
@@ -6938,6 +6939,7 @@ import AustrianLawLean.StmkLGlBG.Foerderung
 import AustrianLawLean.StmkLGlBG.Fristen
 import AustrianLawLean.StmkLGlBG.Organe
 import AustrianLawLean.StmkLKlubFinVG.Zuwendung
+import AustrianLawLean.StmkLPVG.Freistellung
 import AustrianLawLean.StmkLSportG.Foerderung
 import AustrianLawLean.StmkLSportG.Helmpflicht
 import AustrianLawLean.StmkLSRG.Landessanitaetsrat
