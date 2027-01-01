@@ -18,7 +18,7 @@ Zitate (wörtlich, Auszug):
 * § 64 Abs 7: „höchstens für die Dauer von drei Jahren verhängt werden“
 * § 64 Abs 9: „nur zu verhängen, wenn der bzw. dem Beschuldigten ein Disziplinarvergehen gemäß § 61 Abs. 2 zur Last gelegt
   wird“
-* § 82 Abs 1: „mit einer Geldstrafe bis zu 2.500,-- Euro zu bestrafen“
+* § 82 Abs 1: „mit einer Geldstrafe bis zu 2.500“ (Euro)
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
