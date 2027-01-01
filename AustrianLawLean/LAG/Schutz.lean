@@ -9,7 +9,7 @@ Fassung: RIS, geltende Fassung am 1. Jänner 2027, Landarbeitsgesetz 2021 (LAG, 
 § 112 (`NOR40232731`), § 113 (`NOR40273798`), § 114 (`NOR40232733`), § 115 (`NOR40245763`), § 116 (`NOR40232735`).
 
 Zeitliche Geltung: § 113 Z 1 und 2 gelten seit 28. März 2024 (§ 430 Abs 11, BGBl. I Nr. 11/2024). Z 3 (zwingendes Entgelt) kam erst mit BGBl. I Nr. 111/2025 dazu
-und gilt seit 30. Dezember 2025; die Fassung davor (`NOR40260847`) hat nur Z 1 und 2. Vor dem 28. März 2024 schützte § 113 (`NOR40232732`) nur Beschwerden und
+und gilt seit 30. Dezember 2025; die Fassung davor hat nur Z 1 und 2. Vor dem 28. März 2024 schützte § 113 nur Beschwerden und
 Verfahren zur Freizügigkeit, das ist nicht gerechnet. § 111a seit 1. Jänner 2026 (§ 430 Abs 18), die übrigen seit 1. Juli 2021.
 
 Zitate:
