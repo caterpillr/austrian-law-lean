@@ -1,0 +1,380 @@
+{
+  "gesetzesnummer": "20009186",
+  "indizes": [
+    "82/03 Ärzte, sonstiges Sanitätspersonal"
+  ],
+  "normen": [
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40267413",
+      "hash": "sha256:6317f7f7f6d462c41984bb27a9b7969c19f24952437e7712a6ec559d28dd4147",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40280333",
+      "hash": "sha256:c5cdb29846f8b668b5cdf3f00827f1b6bd79df922badceb73c28e038f08d86e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40280335",
+      "hash": "sha256:9704cfcb31d44be491ac9a305781a87d051d3f976447ae2bef51e66afcb59754",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "§",
+      "nummer": "38c",
+      "dokumentnummer": "NOR40280368",
+      "hash": "sha256:e4fd3833732a5f06149f8abe60b2c34f50628fbf18cda4e10170e5b885fb162f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40280337",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40280338",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "3",
+      "dokumentnummer": "NOR40170873",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "4",
+      "dokumentnummer": "NOR40280339",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "5",
+      "dokumentnummer": "NOR40280340",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "6",
+      "dokumentnummer": "NOR40280341",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "7",
+      "dokumentnummer": "NOR40280342",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "8",
+      "dokumentnummer": "NOR40280343",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "9",
+      "dokumentnummer": "NOR40280344",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "10",
+      "dokumentnummer": "NOR40280345",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "11",
+      "dokumentnummer": "NOR40280346",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "12",
+      "dokumentnummer": "NOR40280347",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "13",
+      "dokumentnummer": "NOR40280348",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "14",
+      "dokumentnummer": "NOR40280349",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "15",
+      "dokumentnummer": "NOR40280350",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "16",
+      "dokumentnummer": "NOR40280351",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "17",
+      "dokumentnummer": "NOR40280352",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "18",
+      "dokumentnummer": "NOR40280353",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "19",
+      "dokumentnummer": "NOR40280354",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "20",
+      "dokumentnummer": "NOR40280355",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "21",
+      "dokumentnummer": "NOR40280356",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "22",
+      "dokumentnummer": "NOR40280357",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "23",
+      "dokumentnummer": "NOR40280358",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "24",
+      "dokumentnummer": "NOR40280359",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "25",
+      "dokumentnummer": "NOR40280360",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "26",
+      "dokumentnummer": "NOR40280361",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "27",
+      "dokumentnummer": "NOR40280362",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "28",
+      "dokumentnummer": "NOR40280363",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "29",
+      "dokumentnummer": "NOR40280364",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "30",
+      "dokumentnummer": "NOR40280365",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "31",
+      "dokumentnummer": "NOR40280366",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "Ärztinnen-/Ärzte-Ausbildungsordnung 2015",
+      "gesetzesnummer": "20009186",
+      "art": "Anl.",
+      "nummer": "32",
+      "dokumentnummer": "NOR40280367",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Facharztausbildung.lean"
+      ]
+    }
+  ]
+}
