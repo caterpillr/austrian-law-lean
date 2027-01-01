@@ -1389,6 +1389,7 @@
 | [`Betraege/BgldLBetrG.lean`](AustrianLawLean/Betraege/BgldLBetrG.lean) | Übersichtsseite Beträge: Burgenland, Freibetrag in der Grundversorgung (§ 2 Grundversorgungs-Verordnung) | `zeileGrundversorgungFreibetrag` |
 | [`Betraege/BSVG4.lean`](AustrianLawLean/Betraege/BSVG4.lean) | Übersichtsseite Beträge: Behandlungsbeitrag und Wochengeld der Bauernversicherung (§§ 80, 98 BSVG) | `bsvg4_betraege_wie_modell` |
 | [`Betraege/BSVG8.lean`](AustrianLawLean/Betraege/BSVG8.lean) | Übersichtsseite Beträge: Unfallversicherung der Bauern (§§ 148f, 149g BSVG) | `zeileVersehrtengeldBsvg`, `zeileBemessungsgrundlageUvBsvg` |
+| [`Betraege/BSVG9.lean`](AustrianLawLean/Betraege/BSVG9.lean) | Übersichtsseite Beträge: Familiengeld bei Kur der Bauern (§ 162 BSVG) | `zeileFamiliengeldGrenzeBsvg` |
 | [`Betraege/EKHG.lean`](AustrianLawLean/Betraege/EKHG.lean) | Übersichtsseite Beträge: Höchstbeträge nach §§ 15, 16 EKHG | `zeileHoechstbetraege` |
 | [`Betraege/EStG.lean`](AustrianLawLean/Betraege/EStG.lean) | Übersichtsseite Beträge: Aktivitätsfreibetrag (§ 105a Abs 4 EStG) | `zeileAktivitaetsfreibetrag` |
 | [`Betraege/EUVollstrAHG.lean`](AustrianLawLean/Betraege/EUVollstrAHG.lean) | Übersichtsseite Beträge: Schwelle der Vollstreckungsamtshilfe in der EU (§ 15 Abs 3 EU-VollstrAHG) | `zeileAmtshilfeSchwelle` |
@@ -1727,6 +1728,7 @@
 | [`BSVG/Einheitswert.lean`](AustrianLawLean/BSVG/Einheitswert.lean) | §§ 23 Abs 1 bis 3b und 5, 23c BSVG (Art der Grundlage, Einheitswert, Pacht, Vermutung, Zuschläge), VwGH Ro 2022/08/0008 | `pacht_zwei_drittel`, `aenderung_wirksam`, `zuschlag_rollen` |
 | [`BSVG/Eintreibung.lean`](AustrianLawLean/BSVG/Eintreibung.lean) | §§ 34 bis 40 BSVG (Beitragszuschlag, Mahnung, Eintreibung, Haftung, Verjährung, Nachentrichtung, Rückforderung), VwGH 2003/08/0204, 88/08/0002, 97/08/0652 | `mahnzuschlag_grenzen`, `erwerber_zwoelf_monate`, `bsvg_rueckforderung_fuenf_jahre`, `bsvg_nachentrichtung` |
 | [`BSVG/Entziehung.lean`](AustrianLawLean/BSVG/Entziehung.lean) | §§ 61 bis 67 BSVG (Übertragung, Entziehung, Erlöschen, Berichtigung, Verfall, Aufrechnung), OGH RS0118869, RS0110623 | `bsvg_verfall_beispiele`, `bsvg_aufrechnung_beispiele`, `bsvg_entziehung_beispiele` |
+| [`BSVG/Ersatz.lean`](AustrianLawLean/BSVG/Ersatz.lean) | §§ 172 bis 180 BSVG (Sozialhilfeersatz, Pension im Heim, Schadenersatz, Verjährung), OGH RS0085258, RS0131969 | `bsvg_ersatz_schaden`, `bsvg_ersatz_heim`, `bsvg_ersatz_abzug` |
 | [`BSVG/Faelligkeit.lean`](AustrianLawLean/BSVG/Faelligkeit.lean) | §§ 32 bis 33d BSVG (Beitragsmonate, Quartalsvorschreibung, Fälligkeit, Differenzbeitragsgrundlagen, Erstattungen), VwGH 2008/08/0271, Ra 2017/08/0084 | `quartals_termine`, `abmeldung_hoechstens_drei`, `beginn_fuenfzehnter`, `erstattung_bsvg_beispiel` |
 | [`BSVG/Freiwillig.lean`](AustrianLawLean/BSVG/Freiwillig.lean) | §§ 8 bis 12 BSVG, OGH RS0083752 | `kv_frist`, `formal_nicht_bei_teilversicherung`, `uv_selbst_grenzen` |
 | [`BSVG/Grundlage.lean`](AustrianLawLean/BSVG/Grundlage.lean) | §§ 23 Abs 1a, 1b, 4 bis 4e, 6 bis 12, 23a, 23b BSVG (Option, Einkünfte, Angehörige, Höchst- und Mindestgrundlage, Zurechnung) | `option_frist`, `angehoerige_teile`, `zurechnung_grenzen`, `mindest_2026_2027` |
@@ -1744,13 +1746,17 @@
 | [`BSVG/PvBemessung.lean`](AustrianLawLean/BSVG/PvBemessung.lean) | §§ 113, 114, 116 bis 118, 118c BSVG, OGH RS0111597 | `bsvg_grundlage_klassen`, `bsvg_zwei_grundlagen` |
 | [`BSVG/PvErstattung.lean`](AustrianLawLean/BSVG/PvErstattung.lean) | § 118b BSVG | `nur_bsvg_erstattung`, `ohne_bsvg_keine` |
 | [`BSVG/PvErwerbsunfaehigkeit.lean`](AustrianLawLean/BSVG/PvErwerbsunfaehigkeit.lean) | §§ 122 bis 124b BSVG, OGH RS0086458, RS0085925 | `bsvg_kein_betriebsschutz_ab_50`, `bsvg_haertefall_ohne_arbeitslosigkeit` |
+| [`BSVG/PvGesundheitsvorsorge.lean`](AustrianLawLean/BSVG/PvGesundheitsvorsorge.lean) | §§ 161 bis 163 BSVG (Gesundheitsvorsorge, Zuzahlung, Familiengeld und Taggeld) | `bsvg_gv_vorsorge`, `bsvg_gv_geld_faelle` |
 | [`BSVG/PvHinterbliebene.lean`](AustrianLawLean/BSVG/PvHinterbliebene.lean) | §§ 126 bis 129, 137 BSVG, OGH RS0085188 | `bsvg_witwe_befristet`, `bsvg_waisen_kreis` |
 | [`BSVG/PvHinterbliebenenAusmass.lean`](AustrianLawLean/BSVG/PvHinterbliebenenAusmass.lean) | §§ 136, 138, 139a BSVG | `bsvg_waisen_40_60`, `bsvg_witwenpension_beispiele` |
 | [`BSVG/PvKinder.lean`](AustrianLawLean/BSVG/PvKinder.lean) | § 119 BSVG, OGH RS0111128 | `enkel_braucht_alle_drei`, `kind_ueber_27_nur_erwerbsunfaehig` |
+| [`BSVG/PvRehabilitation.lean`](AustrianLawLean/BSVG/PvRehabilitation.lean) | §§ 150 bis 160 BSVG (Rehabilitation: Anspruch, Angehörige, medizinisch, Übergangsgeld, Versagung), OGH RS0086009 | `bsvg_reha_uebergangsgeld_neunte_woche`, `bsvg_reha_alterspension`, `bsvg_reha_anspruch_nach_122` |
+| [`BSVG/PvUeberweisung.lean`](AustrianLawLean/BSVG/PvUeberweisung.lean) | §§ 164 bis 169 BSVG (Überweisungsbetrag, Erstattung, Rückzahlung) | `bsvg_ueberweisung_satz`, `bsvg_ueberweisung_erstattung`, `bsvg_ueberweisung_rueckzahlung` |
 | [`BSVG/PvWanderversicherung.lean`](AustrianLawLean/BSVG/PvWanderversicherung.lean) | § 120 BSVG, OGH RS0085037 | `bsvg_mehrzahl_vor_letzter`, `bsvg_monate_werden_eigene` |
 | [`BSVG/PvWartezeit.lean`](AustrianLawLean/BSVG/PvWartezeit.lean) | §§ 102 bis 104, 110 bis 112 BSVG, OGH RS0084524 | `bsvg_schule_und_kind_offen`, `neutral_nach_uebergabe` |
 | [`BSVG/PvZeiten.lean`](AustrianLawLean/BSVG/PvZeiten.lean) | §§ 105 bis 109 BSVG, OGH RS0085959, RS0110716 | `bsvg_freiwillig_monat_des_stichtags_unwirksam`, `verfolgung_ohne_drei_jahre` |
 | [`BSVG/Ruhen.lean`](AustrianLawLean/BSVG/Ruhen.lean) | §§ 54 bis 60 BSVG (Ruhen bei Haft, Ausland und Präsenzdienst, Erwerbseinkommen, Zusammentreffen, Änderungen) | `bsvg_ruhen_haft_beispiele`, `bsvg_ausland_nur_unfallversicherung`, `bsvg_zusammentreffen_beispiele` |
+| [`BSVG/TraegerBeziehungen.lean`](AustrianLawLean/BSVG/TraegerBeziehungen.lean) | §§ 163a, 169a bis 171 BSVG (Vertrauensperson, Ersatz zwischen Kranken- und Unfallversicherung, Fristen, Verwaltungshilfe) | `bsvg_traeger_wochen`, `bsvg_traeger_fristen` |
 | [`BSVG/UvBehandlung.lean`](AustrianLawLean/BSVG/UvBehandlung.lean) | §§ 148o bis 149c BSVG, OGH RS0153188, RS0131107 | `bsvg_uv_heilbehandlung_subsidiaer`, `bsvg_uv_uebergangsgeld` |
 | [`BSVG/UvGeld.lean`](AustrianLawLean/BSVG/UvGeld.lean) | §§ 149g, 149h, 149m BSVG, OGH RS0118067, RS0118068 | `bsvg_uv_vg_einmal`, `bsvg_uv_vg_tagsatz` |
 | [`BSVG/UvRente.lean`](AustrianLawLean/BSVG/UvRente.lean) | §§ 148f bis 149l BSVG, OGH RS0088972 | `bsvg_uv_anfall`, `bsvg_uv_vollrente`, `bsvg_uv_wegfall` |
