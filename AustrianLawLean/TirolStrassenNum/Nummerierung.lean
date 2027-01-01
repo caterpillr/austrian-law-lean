@@ -13,7 +13,6 @@ Fassung: § 4 (`LTI40049604`), § 5 (`LTI40049605`), § 9 (`LTI40049606`), seit 
 16. November 2023) und `LTI40043285` (1. Jänner 2020 bis 30. Dezember 2021, ohne Abs 7 und 8); § 9 `LTI40046984` (31. Dezember 2021 bis
 16. November 2023) und `LTI40039733` (1. Mai 2017 bis 30. Dezember 2021, ohne lit b und c). Die Fassung von § 4 Abs 7 und 8 von 2021 bis 2023 ist
 nicht im Wortlaut geprüft; § 9 verweist in der Fassung 2022 darauf.
-ohne lit b und c).
 
 Zitate (wörtlich, gekürzt):
 * **§ 4 Abs 1:** „Nebengebäude, wie Garagen, Gartenhäuser und dergleichen, sowie sonstige Gebäude, deren Bezeichnung auf Grund ihres
@@ -41,14 +40,20 @@ Annahmen (Lesarten, im Modell ausdrücklich):
 
 * § 4 Abs 2 (Reihenfolge nach der Errichtung) und Abs 4 (anderes System durch Verordnung): Verwaltungsermessen, keine Rechnung.
 * § 4 Abs 5 (Buchstabenzusatz), Abs 6 (Umnummerierung), Abs 7 (Verordnung über die Bezeichnung von Wohnungen): Ermessen oder Verordnungsinhalt.
-* § 5 Abs 1 bis 4 (Anbringung der Nummernschilder, Mitteilung, Duldung): ohne Frist und ohne Rechtsfolge außer § 2 Abs 3 sinngemäß.
-* § 6 (Erneuerung und Entfernung) und § 7 (Verständigung der Behörden, Vermessungsamt, Finanzamt): Pflichten ohne Frist.
+* § 5 Abs 1 bis 4 (Anbringung der Nummernschilder, Mitteilung, Duldung): ohne Frist; § 2 Abs 3 gilt sinngemäß.
+* § 6 (Erneuerung, Austausch, Entfernung): Abs 3 gibt dem Eigentümer ein Entfernungsrecht mit unverzüglicher Anzeigepflicht, nicht modelliert. § 7 (Verständigung der Behörden, Vermessungsamt, Finanzamt): Pflichten ohne Frist.
+* § 9 Abs 1 lit c, zweiter Teil (Aufforderung der Gemeinde nach § 4 Abs 8 Satz 2), und die Verordnung nach § 4 Abs 7 als Voraussetzung der Kenntlichmachung (lit b, lit c): nicht modelliert; `versaeumt` und `verordnung` sind die Eingaben dafür. Die Kenntlichmachung selbst und ihr Zeitpunkt sind keine Eingabe des Modells (die Frist beginnt mit der Eingabe `kenntlich`).
+* Vorbehaltene Nummern (§ 4 Abs 3 letzter Satz), die Reihe für Plätze nach Lage und die Voraussetzung einer benannten Verkehrsfläche (§ 4 Abs 3 Satz 1): nicht modelliert; `seitenNummer` setzt eine benannte Verkehrsfläche mit fortlaufender Reihe voraus.
 * § 9 Abs 2 (Zufluss der Geldstrafe an die Gemeinde) und die Verwaltungsstrafverfahren nach dem VStG (Verjährung, Strafbemessung):
   nicht in diesem Modul; die Obergrenze gilt „bis zu“.
 
+## Rechtsprechung
+
+Keine Treffer in den RIS-Suchen vom 1. Jänner 2027 (Lvwg, Vwgh; Stichworte Hausnummer, Straßentafel, Gebäudenummerierung). Es ist kein Rechtssatz zugeschrieben.
+
 ## Geltungsbeginn
 
-Die Regeln gelten für die Fassung in Kraft am 1. Jänner 2027. Die Gebäudenummern-Reihen nach § 4 Abs 3 sind seit 1992 gleich,
+Die Regeln gelten für die Fassung in Kraft am 1. Jänner 2027. Die Nummernreihen nach § 4 Abs 3 sind in den Fassungen 2020 und 2024 gleich,
 die Wohnungsregeln nach § 4 Abs 7 und 8 seit 31. Dezember 2021, die Strafobergrenze von 720 Euro seit 1. Mai 2017.
 
 Keine Rechtsauskunft. Siehe README.
@@ -60,7 +65,7 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Fristende
 
-/-- § 4 Abs 1: Gebäude sind zu bezeichnen. Nebengebäude und sonstige Gebäude, deren Bezeichnung nach dem Verwendungszweck nicht
+/-- § 4 Abs 1 (Satz 1 und Satz 4): Gebäude sind zu bezeichnen. Nebengebäude und sonstige Gebäude, deren Bezeichnung nach dem Verwendungszweck nicht
     erforderlich ist, sind nicht zu bezeichnen: dann `nein`. Sonst gilt die Wertung des Aufrufers. -/
 def nummerPflicht (nebengebaeude : Bool) (bezeichnungErforderlich : Wertung) : Wertung :=
   if nebengebaeude then .nein else bezeichnungErforderlich
@@ -73,6 +78,7 @@ inductive Seite where
   | gerade
 
 /-- § 4 Abs 3 Satz 2: Auf der einen Seite fortlaufend ungerade, auf der anderen fortlaufend gerade Nummern, beginnend mit 1 bzw. 2.
+    Vorbehaltene Nummern (letzter Satz des Absatzes) und die Reihe nach Lage für Plätze sind nicht erfasst.
     `k` ist der Platz des Gebäudes auf seiner Seite, von 1 an gezählt. -/
 def seitenNummer : Seite → Nat → Nat
   | .ungerade, k => 2 * k - 1
@@ -98,7 +104,8 @@ theorem seiten_nummern_verschieden (a b : Nat) (ha : 1 ≤ a) :
   rw [seitenNummer_ungerade, seitenNummer_gerade]
   omega
 
-/-- Auf einer Seite ist die Zuordnung Platz zu Nummer umkehrbar: keine Nummer wird zweimal vergeben. -/
+/-- Auf der ungeraden Seite ist die Zuordnung Platz zu Nummer umkehrbar: keine ungerade Nummer wird zweimal vergeben. (Für die gerade Seite
+    gilt dasselbe mit `2 * k`; der Satz ist hier nicht eigens bewiesen.) -/
 theorem seitenNummer_ungerade_injektiv (a b : Nat)
     (h : seitenNummer .ungerade a = seitenNummer .ungerade b) : a = b := by
   rw [seitenNummer_ungerade, seitenNummer_ungerade] at h
