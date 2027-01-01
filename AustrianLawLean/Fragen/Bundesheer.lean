@@ -24,18 +24,18 @@ theorem frage_sperrg_tourist_betreten :
   decide
 
 /-- **Frage:** Sie sind kein österreichischer Staatsbürger, Organ des Rechnungshofes und haben in Österreich in einem Sperrgebiet eine Prüfung vorzunehmen. Dürfen Sie dort auch fotografieren?
-    **Antwort:** Nach dem Wortlaut nein. Der Rechnungshof steht in § 3 Abs 2 Z 2 für das Betreten, in § 4 Abs 2 Z 2 für das Fotografieren aber
+    **Antwort:** Nein, nach dem Wortlaut nicht ohne Gestattung. Der Rechnungshof steht in § 3 Abs 2 Z 2 für das Betreten, in § 4 Abs 2 Z 2 für das Fotografieren aber
     nicht. Dafür braucht es eine Gestattung nach § 4 Abs 3 Sperrgebietsgesetz 2002. -/
 theorem frage_sperrg_rechnungshof_fotografieren :
     fotografierenErgebnis true ⟨false, .nein, true, false⟩ none ⟨2027, 7, 1⟩ = .verboten := by
   decide
 
 /-- **Frage:** Sie haben in Österreich die Erlaubnis, ein Sperrgebiet bis 31. März 2027 zu fotografieren. Dürfen Sie am 1. April 2027 noch fotografieren?
-    **Antwort:** Nein. Die Gestattung gilt nur bis zu der Befristung; eine Verletzung der Befristung ist eine Verwaltungsübertretung
-    (§ 4 Abs 3 und § 5 Abs 1 Z 3 Sperrgebietsgesetz 2002). -/
+    **Antwort:** Nein. Die Gestattung gilt nur bis zum Ende der Befristung; danach fotografieren Sie unbefugt, und das ist eine
+    Verwaltungsübertretung (§ 4 Abs 3 und § 5 Abs 1 Z 2 Sperrgebietsgesetz 2002). -/
 theorem frage_sperrg_befristung_foto :
     fotografierenErgebnis true ⟨false, .nein, false, false⟩ (some ⟨true, false, some ⟨2027, 3, 31⟩⟩) ⟨2027, 4, 1⟩ = .verboten ∧
-      uebertretung false false .verboten .verboten true ⟨2027, 4, 1⟩ = .ja := by
+      uebertretung false true .verboten .verboten false ⟨2027, 4, 1⟩ = .ja := by
   decide
 
 /-- **Frage:** Darf der Bundesminister für Landesverteidigung den Aufenthalt einer ausländischen Truppe gestatten, die Kriegsmaterial mit sich führt,

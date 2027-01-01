@@ -2,7 +2,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
-# Tiroler Privatzimmervermietungsgesetz: Voraussetzungen, Anzeige, Untersagung und Strafe (§ 2 bis § 5, § 8)
+# Tiroler Privatzimmervermietungsgesetz: Voraussetzungen, Untersagung, Löschfrist und Strafe (§ 2 bis § 5, § 8)
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -37,14 +37,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfrage ‚PrivatzimmervermietungsG Tir 1959‘: VwGH 13 Treffer, LVwG 15 Treffer (Stand 1. Jänner 2027). Zu § 2 Abs 1 lit a:
 
 * **VwGH Ra 2023/06/0095 (L01, 29. 6. 2023, ECLI:AT:VWGH:2023:RA2023060095.L01):** »genügt es nicht, wenn sich die vermietete Wohnung in demselben Haus wie die Wohnung des Vermieters befindet, sondern es müssen darüber hinaus die Gäste im Rahmen des Wohnungsverbandes des Vermieters aufgenommen werden.« Der Rechtssatz zitiert den heutigen Wortlaut (Wohnungsverband, in demselben Haus) und stammt aus einer
-  Entscheidung nach dem 1. 9. 2021. Das Modell folgt ihm: „in demselben Haus“ allein reicht nicht; `wohnungsverband` ist deshalb eine
-  Wertung, Voreinstellung `offen`.
+  Entscheidung nach dem 1. 9. 2021. Das Modell folgt ihm: dasselbe Haus allein reicht nicht; `gemeinsamerHausstand` ist eine Wertung
+  (Pflichteingabe).
 * **VwGH Ra 2025/06/0157 (21. 7. 2025, ECLI:AT:VWGH:2025:RA2025060157.L01):** Bei Abwesenheit des Vermieters im Zeitraum der Vermietung
   und fehlender Haushaltsführung »nicht vom Vorliegen eines Wohnungsverbandes des Vermieters, in dessen Rahmen die Gäste hätten aufgenommen werden können, ausgegangen werden kann«. Die Entscheidung wendet denselben
   lit a an und verweist auf Ra 2023/06/0095. Sie ist Auslegung, kein Satz über eine Zahl; eine Abwesenheit verschiebt die Wertung auf `nein`
   nur bei feststehenden Tatsachen (im Modell als Eingabe, nicht berechnet).
 * **VwGH 97/06/0078 (20. 5. 1998, ECLI:AT:VWGH:1998:1997060078.X01):** Es genügt nicht, dass die Räume Teil einer von mehreren Wohnungen
-  sind; der Vermieter muss „tatsächlich wohnen“. Dieser Satz betrifft die frühere Fassung („Bestandteile der Wohnung“) und gilt für die
+  sind; der Vermieter muss ‚tatsächlich wohnen‘. Dieser Satz betrifft die frühere Fassung („Bestandteile der Wohnung“) und gilt für die
   heutige nur als Analogie.
 
 Die beiden Entscheidungen von 2023 und 2025 wenden den heutigen Wortlaut an; die Sätze aus 1998 gelten für die heutige Fassung nur als
@@ -52,7 +52,7 @@ Analogie. Nicht einzeln gelesen: weitere VwGH-Treffer (Ra 2024/06/0127, Ra 2025/
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit 1. November 1959 (§ 9). Für eine Vermietung vor dem 1. September 2021 gibt `stehtNichtEntgegenMitStichtag`
+Das Gesetz gilt seit 1. November 1959 (§ 9). Für einen Beurteilungstag vor dem 1. September 2021 gibt `stehtNichtEntgegenMitStichtag`
 `none` aus, weil lit a und lit d der früheren Fassung anders lauteten (eigene Wertung nötig, nicht modelliert). Die Strafe
 `hoechststrafeEuro` gibt für Taten vor dem 31. März 2017 `none` aus (Schilling und Arrest), und für Taten vom 31. März 2017 bis
 31. August 2021 300 Euro, ab 1. September 2021 600 Euro.
@@ -65,7 +65,7 @@ Das Gesetz gilt seit 1. November 1959 (§ 9). Für eine Vermietung vor dem 1. Se
 * **Untersagung (§ 5):** Liegt ein Bescheid vor, steht die Vermietung entgegen, bis der Mangel behoben ist (`nein`).
 * **Betten (lit b):** Die Zahl der bereitgestellten Betten ist eine ganze Zahl; zehn Betten sind noch zulässig.
 * **Hausstand (lit c):** Die Frage, wer die Dienste besorgt, ist eine Tatsache (Pflichtfeld).
-* **Verläßlichkeit (§ 3):** Wertung, Voreinstellung `offen`; das Modell entscheidet sie nicht.
+* **Verläßlichkeit (§ 3):** Wertung (Pflichteingabe); das Modell entscheidet sie nicht.
 
 ## Nicht modelliert
 
@@ -87,8 +87,8 @@ Das Gesetz gilt seit 1. November 1959 (§ 9). Für eine Vermietung vor dem 1. Se
 * **Eine Untersagung nach § 5 schlägt alles andere (`untersagt_verhindert`):** Der Bescheid macht die Vermietung `nein`, gleich
   welche Wertungen sonst gelten.
 * **Die Strafe von 600 Euro gilt erst seit dem 1. September 2021 (`strafe_seit_2021`):** Davor 300 Euro (31. 3. 2017 bis 31. 8. 2021) oder
-  Schilling (vor 2017). Der Versuch ist nach der Fassung 2021 strafbar (§ 8 Abs 2); in der Fassung 2017 bis 2021 fehlt er.
-* **Die Löschfrist ist eine Obergrenze (`loeschung_spaetestens`):** Die Daten sind längstens dreißig Jahre nach der letzten Bearbeitung zu
+  Schilling (vor 2017). Der Versuch ist nach der Fassung 2021 strafbar (§ 8 Abs 2); in der Fassung 2017 bis 2021 fehlt er (nicht gerechnet).
+* **Die Löschfrist ist eine Obergrenze (`loeschung_spaetestens_beispiel`):** Die Daten sind längstens dreißig Jahre nach der letzten Bearbeitung zu
   löschen; das Datum ist der Tag, der dreißig Jahre später liegt.
 
 ## Beispiele
@@ -103,8 +103,10 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- Tatsachen und Wertungen einer beabsichtigten Vermietung (§ 2 bis § 5). Tatsachen sind Pflichtfelder ohne Voreinstellung. -/
 structure Vermietung where
-  /-- § 2 Abs 1 lit a (Fassung seit 2021): die Gäste werden im Rahmen des Wohnungsverbandes des Vermieters aufgenommen. -/
-  wohnungsverband : Wertung
+  /-- § 2 Abs 1 lit a (Fassung seit 2021): die Räume gehören zum gemeinsamen Hausstand des Vermieters. Das ist jedenfalls der Fall, wenn die
+      Gäste im Rahmen seines Wohnungsverbandes in demselben Haus aufgenommen werden; dasselbe Haus allein reicht nicht (VwGH
+      Ra 2023/06/0095). -/
+  gemeinsamerHausstand : Wertung
   /-- § 2 Abs 1 lit b: Zahl der für Gäste bereitgestellten Betten. -/
   betten : Nat
   /-- § 2 Abs 1 lit c: die Dienste werden nur durch die gewöhnlichen Mitglieder des Hausstands besorgt. -/
@@ -122,12 +124,12 @@ structure Vermietung where
 def stehtNichtEntgegen (v : Vermietung) : Wertung :=
   if v.untersagt then nein
   else und (ofBool (decide (v.betten ≤ 10)))
-    (und v.wohnungsverband (und (ofBool v.dienstleistungenDurchHausstand) (und v.bauLichGeeignet v.verlaesslich)))
+    (und v.gemeinsamerHausstand (und (ofBool v.dienstleistungenDurchHausstand) (und v.bauLichGeeignet v.verlaesslich)))
 
 /-- **Vor dem 1. September 2021 keine Antwort (Stichtag):** Die frühere Fassung von § 2 lit a und lit d ist nicht modelliert, daher
-    `none` für eine Vermietung, die vor diesem Tag beginnt. -/
-def stehtNichtEntgegenMitStichtag (beginn : Datum) (v : Vermietung) : Option Wertung :=
-  if Datum.lt beginn ⟨2021, 9, 1⟩ then none else some (stehtNichtEntgegen v)
+    `none` für einen Beurteilungstag davor. -/
+def stehtNichtEntgegenMitStichtag (stichtag : Datum) (v : Vermietung) : Option Wertung :=
+  if Datum.lt stichtag ⟨2021, 9, 1⟩ then none else some (stehtNichtEntgegen v)
 
 /-- **§ 8 Abs 1 und 2 (Strafrahmen):** Geldstrafe für Taten ab 31. März 2017 (300 Euro, Fassung 2017 bis 2021) und ab 1. September 2021
     (600 Euro); davor `none`. -/
@@ -154,7 +156,7 @@ theorem untersagt_verhindert (v : Vermietung) (h : v.untersagt = true) : stehtNi
   unfold stehtNichtEntgegen
   simp [h]
 
-/-- **Strafe seit 2021 (§ 8 Abs 1):** Für eine Tat am 1. September 2021 gilt 600 Euro, am 31. August 2021 300 Euro, vor 2017 nichts. -/
+/-- **Strafe seit 2021 (§ 8 Abs 1):** Für eine Tat am 1. September 2021 gilt 600 Euro, am 31. August 2021 300 Euro; für den 30. März 2017 ist kein Euro-Betrag gerechnet. -/
 theorem strafe_seit_2021 :
     hoechststrafeEuro ⟨2021, 9, 1⟩ = some 600 ∧ hoechststrafeEuro ⟨2021, 8, 31⟩ = some 300 ∧
     hoechststrafeEuro ⟨2017, 3, 30⟩ = none := by
@@ -169,7 +171,7 @@ Jede Grenze wird an beiden Seiten gezeigt: zehn Betten sind zulässig, das elfte
 
 /-- Eine Vermietung mit allen Voraussetzungen erfüllt und vier Betten. -/
 def beispielVermietung : Vermietung :=
-  { wohnungsverband := ja, betten := 4, dienstleistungenDurchHausstand := true, bauLichGeeignet := ja,
+  { gemeinsamerHausstand := ja, betten := 4, dienstleistungenDurchHausstand := true, bauLichGeeignet := ja,
     verlaesslich := ja, untersagt := false }
 
 example : stehtNichtEntgegen beispielVermietung = ja := by decide
@@ -179,10 +181,10 @@ example : stehtNichtEntgegen { beispielVermietung with betten := 10 } = ja := by
 example : stehtNichtEntgegen { beispielVermietung with betten := 11 } = nein := by decide
 
 /-- Die Wertung zum Wohnungsverband bleibt offen, wenn nichts anderes feststeht. -/
-example : stehtNichtEntgegen { beispielVermietung with wohnungsverband := offen } = offen := by decide
+example : stehtNichtEntgegen { beispielVermietung with gemeinsamerHausstand := offen } = offen := by decide
 
 /-- Eine Untersagung macht die Vermietung auch dann `nein`, wenn der Wohnungsverband offen ist. -/
-example : stehtNichtEntgegen { beispielVermietung with wohnungsverband := offen, untersagt := true } = nein := by decide
+example : stehtNichtEntgegen { beispielVermietung with gemeinsamerHausstand := offen, untersagt := true } = nein := by decide
 
 /-- Vor dem 1. September 2021 gibt es keine Antwort, danach schon. -/
 example : stehtNichtEntgegenMitStichtag ⟨2021, 8, 31⟩ beispielVermietung = none := by decide

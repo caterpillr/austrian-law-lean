@@ -42,7 +42,8 @@ Die Verordnung gilt für Bauten, die ab dem 1. März 2011 errichtet oder geände
 * **Notwendigkeit (Eingabe):** Ob der Bau für die Nutzung notwendig ist, zeigt die Art des Baus (`Art`); andere Bauten sind nach § 1
   nicht zulässig.
 * **Standfläche und Veranda in Quadratzentimetern:** Die Grenzen 14 m² und 10 m² sind in cm² (140 000 und 100 000) gerechnet. Die
-  Standfläche ohne Veranda ist die Eingabe `standflaecheCm2`; eine Veranda zählt nicht hinein.
+  Standfläche ohne Veranda ist die Eingabe `standflaecheCm2`. Den Abzug der Veranda nennt nur Z 3; beim Gewächshaus (Z 4) ignoriert das
+  Modell `verandaCm2` (Lesart: ein Gewächshaus hat keine Veranda, eine angebaute Fläche zählt der Anwender zur Standfläche).
 * **„Über“ und „mehr als“ sind echte Obergrenzen:** Ein Wert genau auf der Grenze ist zulässig; erst darüber greift das Verbot.
 * **Verbote gelten auch für zugelassene Bauten:** Die Liste des § 2 Abs 1 gilt nach § 1 ebenso für die in § 1 genannten Bauten.
 
@@ -56,9 +57,9 @@ Die Verordnung gilt für Bauten, die ab dem 1. März 2011 errichtet oder geände
 
 * **Ein Bau mit mehr als einem Geschoß oder mit Heizung ist nie zulässig (`geschosse_heizung_verbot`):** Das gilt für beide Arten nach § 1
   und für die Änderung.
-* **Die Holzbauweise gilt nur für Aufenthaltsbauten (`holzbau_nur_aufenthalt`):** Ein Gewächshaus braucht keine Holzbauweise; die
+* **Die Holzbauweise wird nur bei Aufenthaltsbauten verlangt (`holzbau_nur_aufenthalt`, `holzbau_bei_gewaechshaus_ohne_wirkung`):** Ein Gewächshaus braucht keine Holzbauweise; die
   Grenze der Standfläche von 10 m² gilt aber für Gewächshäuser (§ 2 Abs 1 Z 4).
-* **Vor dem 1. März 2011 gibt es keine Antwort aus dieser Verordnung (`stichtag_2011`).**
+* **Vor dem 1. März 2011 gibt es keine Antwort aus dieser Verordnung (`stichtag_2011`, geprüft am 28. Februar 2011).**
 
 ## Beispiele
 -/

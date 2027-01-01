@@ -34,7 +34,7 @@ Die Auslegung der Erfordernisse steht damit allein im Wortlaut; das Modell setzt
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit der Kundmachung (§ 8 Abs 1), das Modell für die Fassung ab 1. Jänner 2027. Die Fassung der Bestimmungen
+Das Gesetz gilt seit dem Ablauf des Tages seiner Kundmachung (§ 8 Abs 1), das Modell für die Fassung ab 1. Jänner 2027. Die Fassung der Bestimmungen
 wechselte am 1. Jänner 2002 (Euro), am 1. Jänner 2014 (Wegfall der Subsidiaritätsklausel in § 6 Abs 1) und am 29. Juni 2021
 (§ 2 neu gefasst). `hoechststrafeEuro` gibt für Taten vor dem 1. Jänner 2002 `none` aus, weil die Strafe dann in Schilling
 galt. `subsidiaritaetFrei` nimmt für Taten vor dem 1. Jänner 2014 die Subsidiaritätsklausel der Fassung 2002 bis 2013 ernst.
@@ -51,7 +51,7 @@ verglichen mit `LOO12007535`).
 * **Zurechnung (Abs 8):** Ist der Veranstalter eine natürliche Person und hat sie maßgeblichen Einfluss auf eine juristische Person
   mit Konkurs, gilt Abs 7 auch für sie; die Zurechnung trägt der Aufrufer in `konkursEroeffnet` (Z 1) und in den Daten der Z 2 und 3.
 * **Tatsachen sind Eingaben:** Konkurs, Beendigung, Abweisung und Verurteilung sind Pflichtfelder ohne Voreinstellung. Ob der Zweck gemeinnützig oder
-  mildtätig ist (Abs 4 und 5) und ob die Verlässlichkeit besteht (Abs 3 Z 2), ist eine Wertung (`Wertung`, Voreinstellung `offen`).
+  mildtätig ist (Abs 4 und 5) und ob die Verlässlichkeit besteht (Abs 3 Z 2), ist eine Wertung (`Wertung`, Pflichteingabe).
   Verurteilung nach Abs 6 macht die Verlässlichkeit nicht anzunehmen: dann ist das Ergebnis `nein`.
   Der Zweck nach Z 1 in Abs 4 und 5 bleibt Eingabe.
 * **Veranstalter (§ 1 Abs 2):** Z 1 (Bund, Land, Gemeinde, Gemeindeverband) nimmt ohne Zweckbindung aus. Z 2 bis 5 nehmen nur aus,
@@ -84,9 +84,8 @@ Strafrahmen) stehen unten mit Beispielen beider Seiten.
   ist es `offen`, dahinter `ja` (innerhalb) oder `nein` (außerhalb).
 * **Die Strafhöhe von 2 200 Euro gilt erst ab 1. Jänner 2002 (`strafe_schilling_ohne_euro`):** Für Taten davor gibt es keinen
   Eurobetrag im Modell; der Schillingbetrag wird nicht umgerechnet.
-* **Die Subsidiaritätsklausel fiel am 1. Jänner 2014 (`subsidiaritaet_bis_2013`):** Bis dahin steht einer Verwaltungsübertretung
-  entgegen, was gerichtlich strafbar ist oder einer strengeren Strafe unterliegt; danach nicht mehr. Das folgt aus dem Wortlaut
-  der Fassungen, nicht aus Rechtsprechung.
+* **Die eigene Subsidiaritätsklausel fiel am 1. Jänner 2014 (`subsidiaritaet_bis_2013`):** Bis dahin steht auch eine strengere
+  Strafdrohung anderswo entgegen, danach nicht mehr. Eine gerichtlich strafbare Tat bleibt nach § 22 Abs 1 VStG ausgeschlossen.
 
 ## Beispiele
 -/
@@ -136,11 +135,12 @@ def dreiJahreInnerhalb (stichtag : Datum) (ereignis : Option Datum) : Wertung :=
     else nein
 
 /-- Tatsachen und Wertungen eines Antrags auf Bewilligung (§ 2 Abs 2 bis 8). Tatsachen sind Pflichtfelder ohne Voreinstellung.
-    Wertungen haben nur `offen` als Voreinstellung (sichtbar im Feld) und sind sonst ausdrücklich zu setzen. -/
+    Wertungen sind ebenfalls Pflichteingaben. -/
 structure Antrag where
   /-- § 2 Abs 3 Z 1, Abs 4 und 5: die Sammlung dient ausschließlich gemeinnützigen oder mildtätigen Zwecken. -/
   zweck : Wertung
-  /-- § 2 Abs 3 Z 2 und Abs 6: die erforderliche Verläßlichkeit des Veranstalters oder des Verantwortlichen. -/
+  /-- § 2 Abs 3 Z 2 und Abs 6: die erforderliche Verläßlichkeit des Veranstalters; bei juristischen Personen die des namhaft gemachten
+      Verantwortlichen mit maßgeblichem Einfluss (Teil dieser Wertung). -/
   verlaesslich : Wertung
   /-- § 2 Abs 7 Z 1 (mit Abs 8 zugerechnet): über das Vermögen des Veranstalters ist ein Ausgleichs- oder Konkursverfahren eröffnet.
       Der Wortlaut nennt dafür keine Frist; ob ein längst beendetes Verfahren noch unter Z 1 fällt, ist offen (Eingabe). -/
@@ -174,10 +174,14 @@ def subsidiaritaetGilt (tat : Datum) : Bool :=
   Datum.lt tat ⟨2014, 1, 1⟩
 
 /-- **§ 6 Abs 1 Eingangssatz (Subsidiarität, Ergebnis):** `ja`, wenn die Klausel der Verwaltungsübertretung nicht entgegensteht:
-    ab 1. Jänner 2014 immer, bis dahin nur, wenn die Tat weder gerichtlich strafbar noch nach anderen Vorschriften strenger bedroht ist.
-    Ein feststehender Gegengrund schlägt eine offene Wertung. -/
+    bis 31. Dezember 2013 nur, wenn die Tat weder gerichtlich strafbar noch nach anderen Vorschriften strenger bedroht ist. Ab 1. Jänner
+    2014 gilt für gerichtlich strafbare Taten die allgemeine Regel des § 22 Abs 1 VStG (`NOR40147707`); nur der Vorrang der strengeren
+    Strafe entfällt. Vor dem 1. Jänner 2002 ist die Fassung nicht gerechnet (`offen`). Ein feststehender Gegengrund schlägt eine offene
+    Wertung. -/
 def subsidiaritaetFrei (tat : Datum) (gerichtlichStrafbar strengereStrafe : Wertung) : Wertung :=
-  if subsidiaritaetGilt tat then und (nicht gerichtlichStrafbar) (nicht strengereStrafe) else ja
+  if Datum.lt tat ⟨2002, 1, 1⟩ then offen
+  else if subsidiaritaetGilt tat then und (nicht gerichtlichStrafbar) (nicht strengereStrafe)
+  else nicht gerichtlichStrafbar
 
 /-! ## Sätze -/
 
@@ -203,12 +207,14 @@ theorem strafe_schilling_ohne_euro : hoechststrafeEuro ⟨2001, 12, 31⟩ = none
 theorem strafe_seit_2002 : hoechststrafeEuro ⟨2002, 1, 1⟩ = some 2200 ∧ hoechststrafeEuro ⟨2020, 6, 1⟩ = some 2200 := by
   decide
 
-/-- **Subsidiarität endet mit 2013 (§ 6 Abs 1):** Eine Tat am 31. Dezember 2013, die nicht gerichtlich strafbar ist, bleibt eine
-    Verwaltungsübertretung; am 1. Jänner 2014 entfällt die Klausel, eine gerichtlich strafbare Tat ist dann nicht mehr ausgeschlossen. -/
+/-- **Die eigene Klausel endet mit 2013 (§ 6 Abs 1):** Eine strengere Strafdrohung anderswo steht bis 31. Dezember 2013 entgegen, ab
+    1. Jänner 2014 nicht mehr; eine gerichtlich strafbare Tat ist auch danach keine Verwaltungsübertretung (§ 22 Abs 1 VStG). -/
 theorem subsidiaritaet_bis_2013 :
     subsidiaritaetFrei ⟨2013, 12, 31⟩ nein nein = ja ∧
     subsidiaritaetFrei ⟨2013, 12, 31⟩ ja nein = nein ∧
-    subsidiaritaetFrei ⟨2014, 1, 1⟩ ja nein = ja := by
+    subsidiaritaetFrei ⟨2014, 1, 1⟩ ja nein = nein ∧
+    subsidiaritaetFrei ⟨2013, 12, 31⟩ nein ja = nein ∧
+    subsidiaritaetFrei ⟨2014, 1, 1⟩ nein ja = ja := by
   decide
 
 /-! ## Beispiele
@@ -228,7 +234,8 @@ theorem dreiJahre_grenze :
     dreiJahreInnerhalb ⟨2027, 1, 1⟩ none = nein := by
   decide
 
-/-- Die Bewilligung ist `ja`, wenn alles erfüllt ist (Beispiel). -/
+/-- Die Bewilligung ist `ja`, wenn alles erfüllt ist (Beispiel; `konkursEroeffnet := nein` setzt voraus, dass auch kein früheres Verfahren
+    unter Z 1 fällt). -/
 example : bewilligungAusgang beispielAntrag ⟨2027, 1, 1⟩ = ja := by decide
 
 /-- Ein offener Zweck gibt `offen`, kein `nein`. -/
@@ -238,7 +245,8 @@ example : bewilligungAusgang { beispielAntrag with zweck := offen } ⟨2027, 1, 
 example :
     bewilligungAusgang { beispielAntrag with konkursBeendetAm := some ⟨2024, 1, 1⟩ } ⟨2027, 1, 1⟩ = offen := by decide
 
-/-- Ein Konkurs, der zwei Tage vor der Grenze endete, schließt nicht aus: die Bewilligung bleibt `ja`. -/
+/-- Ein Konkurs, der zwei Tage vor der Grenze endete, schließt nach Z 2 nicht aus: die Bewilligung bleibt `ja`. Lesart des Beispiels: Z 1 erfasst ein beendetes
+    Verfahren nicht (sonst wäre `konkursEroeffnet` `ja` oder `offen`). -/
 example :
     bewilligungAusgang { beispielAntrag with konkursBeendetAm := some ⟨2023, 12, 30⟩ } ⟨2027, 1, 1⟩ = ja := by decide
 

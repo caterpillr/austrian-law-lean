@@ -31,7 +31,7 @@ theorem gtg_frage_zwanzig_prozent :
     imRahmen gtg_beispielFlaechen 21 = false ∧ lageGrenze .neuMitVorteil gtg_beispielFlaechen 20 = false :=
   ⟨by decide, by decide⟩
 
-/-- **Frage:** Die Gemeinde in Kärnten hat vor sechs Jahren eine Teilung genehmigt, und mein Grund wurde für eine Straße abgetreten, aber dort
+/-- **Frage:** Die Gemeinde in Kärnten hat vor etwas mehr als fünf Jahren eine Teilung genehmigt, und mein Grund wurde für eine Straße abgetreten, aber dort
     wurde nie begonnen. Kann ich den Grund zurückverlangen?
     **Antwort:** Ja, wenn keine Verlängerung der Durchführungsfrist durch Bescheid erfolgt ist, die Frist von fünf Jahren nach Rechtskraft
     abgelaufen ist und der Zeitraum von fünf Jahren danach noch nicht vorbei ist (§ 3a Abs 1). Beispiel: Rechtskraft 1. März 2020, Abfrage am

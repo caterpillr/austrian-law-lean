@@ -7,8 +7,7 @@ import AustrianLawLean.Grundlagen.Fassungsstichtag
 
 Keine Rechtsauskunft. Siehe README.
 
-Bund, Gesetzesnummer 20001369 (TrAufG). Modelliert ist der am 1. Jänner 2027 geltende Wortlaut (Abruf 2026-12-31; Gesamttext im Thema
-`heer-2`). Die Stichtage (`stichtagPar…`) sind die Tage, ab denen der Wortlaut der aktuellen Dokumentnummer gilt; davor antwortet jede Funktion
+Bund, Gesetzesnummer 20001369 (TrAufG). Modelliert ist der am 1. Jänner 2027 geltende Wortlaut (Abruf 2026-12-31; Gesamttext). Die Stichtage (`stichtagPar…`) sind die Tage, ab denen der Wortlaut der aktuellen Dokumentnummer gilt; davor antwortet jede Funktion
 mit `offen`, weil die früheren Fassungen nicht gelesen sind.
 
 Dokumentnummern der aktuellen Fassungen: § 1 `NOR40018704` (seit 2001-07-01), § 2 `NOR40218252` (seit 2019-12-01), § 3 `NOR40155577`
@@ -20,7 +19,9 @@ Dokumentnummern der aktuellen Fassungen: § 1 `NOR40018704` (seit 2001-07-01), �
 * § 2 Abs 1 und 2 (Ermächtigung des Bundesministers, Gestattung des Aufenthalts; Kriegsmaterial): `gestattenErgebnis`.
 * § 2 Abs 1 Einvernehmen mit dem Bundesminister für Europa, Integration und Äußeres (Tatsache, `einvernehmen`).
 * § 3 Abs 1 (Gesetze, die auf Aufenthalt und Material keine Anwendung finden, außer ein Übereinkommen nach § 4 sieht anderes vor): `ausgeschlossen`.
-* § 3 Abs 2 (Kraftfahrrecht und Lkw-Fahrverbot nur, soweit sie für Bundesheerfahrzeuge gelten): `kfzVorschriftAnwendbar`.
+* § 3 Abs 2 (kraftfahrrechtliche Zulassungsvorschriften und Lkw-Fahrverbot nur, soweit sie für Bundesheerfahrzeuge gelten):
+  `zulassungOderLkwFahrverbotAnwendbar`.
+* § 1 Abs 2 (Aufenthalt als Grenzübertritt, Verweilen und Verlassen) ist nicht modelliert.
 
 ## Nicht modelliert
 
@@ -30,8 +31,9 @@ Dokumentnummern der aktuellen Fassungen: § 1 `NOR40018704` (seit 2001-07-01), �
 * § 2 Abs 6 (Verständigung des Innenministers): eine Pflicht ohne Rechtsfolge für die Gestattung.
 * § 4 (Stellung der Truppen; Übereinkommen BGBl. III Nr. 136/1998 und 135/1998 bleibt unberührt): Staatsvertrag. Die Ziffern 1 bis 18 nennen,
   was ein Übereinkommen enthalten kann (Ausweis, Meldepflicht, Waffen, Strafgerichtsbarkeit, Disziplin, Haftung, Steuern, Zoll). Sie sind keine
-  unmittelbar geltenden Regeln für den Aufenthalt und fallen unter die Ausnahme für Staatsverträge. Für § 3 Abs 1 bedeutsam sind allein Z 4
-  (Meldepflicht nach dem Meldegesetz) und Z 5 (Waffen, Kriegsmaterial, Außenwirtschaft), und zwar als Eingabe `uebereinkommenAnders`.
+  unmittelbar geltenden Regeln für den Aufenthalt und fallen unter die Ausnahme für Staatsverträge. Ausdrücklich nennen Z 4
+  (Meldepflicht nach dem Meldegesetz) und Z 5 (Waffen, Kriegsmaterial, Außenwirtschaft) Gegenstände des § 3 Abs 1; was ein
+  Übereinkommen anderes vorsieht, ist die Eingabe `uebereinkommenAnders`.
 * § 5 (diplomatischer Weg) und § 5a (Verarbeitung personenbezogener Daten): Verfahren und Befugnis ohne Rechtsfolge.
 * § 6 (Verweisungen auf die jeweils geltende Fassung) und § 8 (Vollziehung): keine eigene Rechtsfolge.
 * § 7 Abs 1 bis 4 (Inkrafttreten): die Stichtage stehen oben, die Übergangsbestimmungen sind nicht gerechnet.
@@ -42,16 +44,15 @@ Jede Funktion mit einem Datum gibt `offen` vor dem Stichtag ihrer Vorschrift. Di
 
 ## Rechtsprechung
 
-Suche im RIS am 2027-01-01: „Truppenaufenthaltsgesetz“ ohne Rechtssatz (Justiz); der Index des Themas (Vwgh, Lvwg, Vfgh) findet unter dem Titel
+Suche im RIS am 2027-01-01: „Truppenaufenthaltsgesetz“ ohne Rechtssatz (Justiz); die Suche bei VwGH, LVwG und VfGH findet unter dem Titel
 keinen Rechtssatz. Die Lesarten sind damit nicht durch Rechtsprechung bestätigt.
 
 ## Befunde
 
 * Kriegsmaterial, dessen Herstellung, Entwicklung oder Einsatz nach österreichischem Recht unzulässig ist, schließt die Gestattung aus, auch wenn
   die Gestattung sonst zulässig wäre (§ 2 Abs 2, `gestattenErgebnis`).
-* Die Ausnahme des § 3 Abs 1 Z 7 (Waffengesetz) und Z 8 (Kriegsmaterialgesetz) hängt an einem Übereinkommen: Sieht ein Übereinkommen nach § 4 Z 5
-  vor, dass diese Gesetze für mitgeführte Waffen und Kriegsmaterial gelten, gelten sie. Ohne ein solches Übereinkommen ist der Ausschluss
-  ein Ergebnis des Gesetzes selbst.
+* Jeder Ausschluss des § 3 Abs 1 (Z 1 bis 8) steht unter dem Vorbehalt eines Übereinkommens nach § 4: Sieht es etwa vor, dass das
+  Waffengesetz für mitgeführte Waffen gilt, gilt es. Ohne ein solches Übereinkommen schließt das Gesetz selbst aus.
 
 ## Lesarten
 
@@ -59,7 +60,7 @@ keinen Rechtssatz. Die Lesarten sind damit nicht durch Rechtsprechung bestätigt
 * `ja` in `gestattenErgebnis` heißt nur, dass der Bundesminister gestatten darf (Befugnis); ob er gestattet, ist eine Verwaltungsentscheidung,
   die das Modell nicht trifft.
 * Ein Gesetz, das § 3 Abs 1 nicht nennt, fällt nicht unter den Ausschluss: `offen`, weil der Text dazu schweigt.
-* Das Truppenstatut der Partnerschaft für den Frieden (BGBl. III Nr. 136/1998) gilt nach § 4 unberührt. Ob es ein Übereinkommen nach § 4 im Sinne des § 3 Abs 1 ist, ist offen: das Modell zählt es nicht als solches. Wer `uebereinkommenAnders` nach diesem Statut setzt, entscheidet das selbst.
+* Das Truppenstatut der Partnerschaft für den Frieden (BGBl. III Nr. 136/1998) gilt nach § 4 unberührt. Ob es ein Übereinkommen nach § 4 im Sinne des § 3 Abs 1 ist, entscheidet das Modell nicht; die Eingabe `uebereinkommenAnders` setzt der Anwender.
 
 ## Zitate
 
@@ -102,7 +103,10 @@ def istTruppe (auslaendischeStreitkraft imDienstInOesterreich : Bool) (tag : Dat
 
 /-! ## § 2 und § 3: Gestattung, Kriegsmaterial, Ausschluss anderer Gesetze -/
 
-/-- § 2 Abs 1 und 2: der Bundesminister für Landesverteidigung „ist … ermächtigt“, im Einvernehmen mit dem Bundesminister für Europa, Integration
+/-- `entgegen` fasst die beiden Hindernisse des § 2 Abs 1 (völkerrechtliche Verpflichtungen oder überwiegende außenpolitische Interessen)
+    zu einer Wertung zusammen; ein fehlendes Einvernehmen ergibt `nein`.
+
+    § 2 Abs 1 und 2: der Bundesminister für Landesverteidigung „ist … ermächtigt“, im Einvernehmen mit dem Bundesminister für Europa, Integration
     und Äußeres den Aufenthalt von Truppen zu gestatten (`einvernehmen`, Tatsache), „soweit nicht“
     völkerrechtliche Verpflichtungen oder überwiegende außenpolitische Interessen entgegenstehen (`entgegen`, Wertung ohne Voreinstellung).
     Nicht zu gestatten ist der Aufenthalt, wenn die Truppe Kriegsmaterial mit sich führt, dessen Entwicklung, Herstellung oder Einsatz nach
@@ -154,7 +158,7 @@ def ausgeschlossen (g : Gesetz) (uebereinkommenAnders : Wertung) (tag : Datum) :
 
 /-- § 3 Abs 2: kraftfahrrechtliche Zulassungsvorschriften und das Lkw-Fahrverbot gelten für Truppen „nur insoweit“, als sie auch für Fahrzeuge
     des Bundesheeres gelten. Eingabe: die Tatsache, dass die Vorschrift für Bundesheerfahrzeuge gilt. -/
-def kfzVorschriftAnwendbar (auchFuerBundesheer : Bool) (tag : Datum) : Wertung :=
+def zulassungOderLkwFahrverbotAnwendbar (auchFuerBundesheer : Bool) (tag : Datum) : Wertung :=
   seit stichtagPar3 tag (ofBool auchFuerBundesheer)
 
 /-! ## Beispiele und Sätze -/
@@ -165,12 +169,12 @@ theorem trauf_kriegsmaterial_nie_gestattet (e u : Wertung) :
     gestattenErgebnis e .ja u ⟨2027, 1, 1⟩ = .nein := by
   cases e <;> cases u <;> decide
 
-/-- Ein Übereinkommen, das für ein genanntes Gesetz etwas anderes vorsieht, hebt den Ausschluss auf. -/
+/-- Ausgewiesen (entfaltet die Definition): Ein Übereinkommen, das für ein genanntes Gesetz etwas anderes vorsieht, hebt den Ausschluss auf. -/
 theorem trauf_abkommen_hebt_ausschluss_auf (g : Gesetz) (h : g ≠ .anderes) :
     ausgeschlossen g .ja ⟨2027, 1, 1⟩ = .nein := by
   cases g <;> first | exact absurd rfl h | decide
 
-/-- Ein Gesetz, das § 3 Abs 1 nicht nennt, ist nicht schon deshalb ausgeschlossen oder anwendbar: der Text schweigt. -/
+/-- Ausgewiesen (entfaltet die Definition): Ein Gesetz, das § 3 Abs 1 nicht nennt, ist nicht schon deshalb ausgeschlossen oder anwendbar: der Text schweigt. -/
 theorem trauf_nicht_genannt_offen (u : Wertung) :
     ausgeschlossen .anderes u ⟨2027, 1, 1⟩ = .offen := by
   cases u <;> decide
@@ -187,7 +191,7 @@ example : gestattenErgebnis .nein .nein .nein ⟨2027, 1, 1⟩ = .nein := by dec
 
 example : gestattenErgebnis .offen .nein .ja ⟨2027, 1, 1⟩ = .offen := by decide
 
-example : kfzVorschriftAnwendbar false ⟨2027, 1, 1⟩ = .nein := by decide
+example : zulassungOderLkwFahrverbotAnwendbar false ⟨2027, 1, 1⟩ = .nein := by decide
 
 example : istTruppe true true ⟨2027, 1, 1⟩ = .ja := by decide
 

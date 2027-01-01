@@ -27,7 +27,11 @@ Der Wortlaut hat in § 7 »zu betrafen« (so im RIS; gelesen, nicht geändert).
   verlangt dann mindestens die halbe Reihenentfernung zur Grenze, gemessen von der Randreihe (Lesart der Randreihe als Messpunkt).
 * § 8 Abs 2 (Jahresfrist für den Auftrag, eine Frist der Behörde): der Jahrestag der Beendigung ist noch rechnerisch in der
   Frist. Ob das Fristende an einem Samstag, Sonntag oder Feiertag rückt (§ 33 AVG, § 903 ABGB), und die Hemmung vom 22. März bis
-  30. April 2020 (COVID-19-VwBG) rechnet `GrundverkehrFrist.behoerdenfrist`; zwischen dem rechnerischen und dem spätesten Ende ist es `offen`.
+  30. April 2020 (COVID-19-VwBG) samt dem Zuschlag für Entscheidungsfristen rechnet `GrundverkehrFrist.behoerdenfrist` (ob die
+  Jahresfrist eine solche Frist ist, ist nicht entschieden); zwischen dem rechnerischen und dem spätesten Ende ist es `offen`.
+
+* **Zaun am Fahrweg (§ 5 Abs 2):** „Umzäunungen nach Abs. 1“ wird als Zaun neben landwirtschaftlich gewidmeten Grundstücken gelesen
+  (`zaunFahrweg` verlangt die Eingabe `landw`). Ob Abs 2 jeden Zaun am Fahrweg meint, sagt der Wortlaut nicht eindeutig.
 
 ## Rechtsprechung
 
@@ -50,12 +54,13 @@ Der Wortlaut hat in § 7 »zu betrafen« (so im RIS; gelesen, nicht geändert).
   reichen 100 cm (`wein_240_120`, `wein_200_100`, `wein_201_100`).
 * Ein Zaun in einer Grünfläche neben landwirtschaftlich gewidmeten Grundstücken braucht 50 cm; ein Zaun entlang eines Fahrweges
   wird ab Fahrwegmitte mit 3 m gemessen (`zaun_49`, `zaun_50`, `zaun_fahrweg_299`).
-* Ein zu geringer Abstand ist nur über § 3 zulässig: gleicher Eigentümer (Ehegatte eingeschlossen) oder eine Bewilligung mit
-  Antrag, schriftlicher Zustimmung und ohne erwartete Beeinträchtigung (`ausnahme_gleich`, `ausnahme_offen`).
-* Eine Pflanzung, deren Einstufung offen ist, ist nie als zulässig ausgewiesen (`nicht_geregelt_nie_erlaubt`).
+* Einen zu geringen Abstand lässt § 3 zu: gleicher Eigentümer (Ehegatte eingeschlossen) oder eine Bewilligung mit Antrag,
+  schriftlicher Zustimmung und ohne erwartete Beeinträchtigung (`ausnahme_gleich`, `ausnahme_offen`). Daneben nimmt § 6 bestimmte
+  Auspflanzungen ganz vom Gesetz aus (Böschungen und Verkehrsanlagen, längs von Forstflächen, Grenzbäume; `anwendung`).
+* Steht die Landwirtschaft des Nachbargrundstücks nicht mit `ja` fest, weist `pflanzung` nie ‚zulässig‘ aus (`nicht_geregelt_nie_erlaubt`).
 * Der Auftrag nach § 8 hängt an einer Jahresfrist. Am Jahrestag der Beendigung (1. Juni 2027) ist die Kenntnis noch rechtzeitig,
   am folgenden Tag nicht mehr (`frist_jahrestag`, `frist_nach`), sofern kein freier Tag das Ende verschiebt.
-* Die Strafe nach § 7 (bis 1.090 Euro) gilt seit 1. 1. 2002; für frühere Tage ist die Höhe nicht gelesen (`strafrahmen_vorher`).
+* Die Strafe nach § 7 (bis 1.090 Euro) gilt seit 1. 1. 2002; für frühere Tage ist die Höhe nicht gelesen (`bgld_strafrahmen_vorher`).
 
 ## Nicht modelliert
 
@@ -222,7 +227,7 @@ def mitAusnahme (gleicherEigentuemer bewilligt : Wertung) (grund : Pflanzung) : 
   match grund with
   | .zulaessig => .zulaessig
   | .nichtGeregelt => .nichtGeregelt
-  | .offen => .offen
+  | .offen => if gleicherEigentuemer = ja ∨ bewilligt = ja then .zulaessig else .offen
   | .unzulaessig =>
     if gleicherEigentuemer = ja ∨ bewilligt = ja then .zulaessig
     else if gleicherEigentuemer = nein ∧ bewilligt = nein then .unzulaessig
@@ -262,7 +267,8 @@ def anwendung (ausnahme : Wertung) (p : Pflanzung) : Pflanzung :=
     | _ => .offen
 
 /-- Wann eine Pflanzung oder ein Zaun ein Verstoß ist (§ 7 Abs 1 lit a bis c, § 8 Abs 1 Voraussetzung). `nichtGeregelt` ist
-    nicht ‚kein Verstoß‘, sondern offen (Schweigen des Textes ist kein Nein). -/
+    nicht ‚kein Verstoß‘, sondern offen: Ob daneben anderes Recht den Fall erfasst, prüft das Modell nicht (vorsichtige Lesart; bei
+    einer Ausnahme nach § 6 sagt der Text dagegen selbst, dass das Gesetz nicht gilt, dort `nein`). -/
 def verstoss (p : Pflanzung) : Wertung :=
   match p with
   | .unzulaessig => ja
@@ -312,7 +318,7 @@ theorem wein_monoton {r a b : Nat} (h : a ≤ b) (hr : weinAbstandReicht r a = t
   unfold weinAbstandReicht at *
   split at hr <;> split <;> simp_all <;> omega
 
-/-- Ohne Grund nach § 3 (gleicher Eigentümer und keine Bewilligung) bleibt eine unzulässige Pflanzung unzulässig. -/
+/-- Ohne Grund nach § 3 (weder gleicher Eigentümer noch Bewilligung) bleibt eine unzulässige Pflanzung unzulässig. -/
 theorem ausnahme_beide_nein : mitAusnahme nein nein .unzulaessig = .unzulaessig := by
   simp [mitAusnahme]
 
@@ -347,12 +353,26 @@ theorem ausnahme_offen : mitAusnahme offen nein .unzulaessig = .offen := by deci
 
 theorem frist_innerhalb : kenntnisInFrist ⟨2026, 6, 1⟩ ⟨2027, 5, 31⟩ = ja := by decide
 theorem frist_jahrestag : kenntnisInFrist ⟨2026, 6, 1⟩ ⟨2027, 6, 1⟩ = ja := by decide
-theorem frist_nach : kenntnisInFrist ⟨2026, 6, 1⟩ ⟨2027, 6, 3⟩ = nein := by decide
+theorem frist_nach : kenntnisInFrist ⟨2026, 6, 1⟩ ⟨2027, 6, 2⟩ = nein := by decide
 
 theorem bgld_strafrahmen_vorher : strafrahmenCent ⟨2001, 12, 31⟩ = none := by decide
 theorem bgld_strafrahmen_nachher : strafrahmenCent ⟨2002, 1, 1⟩ = some 109000 := by decide
 theorem pflanzung_am_1988 : pflanzungAm ⟨1988, 12, 31⟩ ja .freistehend .nuesse 0 = none := by decide
 theorem alt_1988 : altAnlage ⟨1988, 12, 31⟩ = true := by decide
 theorem alt_fassungBeginn : altAnlage fassungBeginn = false := by decide
+
+example : bewilligungMoeglich ja ja ja = ja := by decide
+example : bewilligungMoeglich ja nein ja = nein := by decide
+example : fahrwegPflanzung ja .spalier (.apfel .stark) 150 = .zulaessig := by decide
+example : fahrwegPflanzung ja .spalier (.apfel .stark) 149 = .unzulaessig := by decide
+example : ausgenommen nein nein ja = ja := by decide
+example : ausgenommen nein nein nein = nein := by decide
+example : anwendung ja .unzulaessig = .nichtGeregelt := by decide
+example : anwendung offen .zulaessig = .offen := by decide
+example : verstoss .unzulaessig = ja := by decide
+example : verstoss .zulaessig = nein := by decide
+example : verstossNachAusnahme ja .unzulaessig = nein := by decide
+example : auftrag nein .unzulaessig ⟨2026, 6, 1⟩ ⟨2027, 1, 1⟩ = ja := by decide
+example : auftrag nein .zulaessig ⟨2026, 6, 1⟩ ⟨2027, 1, 1⟩ = nein := by decide
 
 end AustrianLawLean.BgldMindestabstaende

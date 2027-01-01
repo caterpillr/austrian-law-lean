@@ -29,6 +29,10 @@ Annahmen (Lesarten, im Modell ausdrücklich):
 * **Verschiebung von Fristenden (`sicherNach`, `sicherVor`):** Das K-GTG sagt nicht, ob ein Fristende auf einen Samstag, Sonntag oder
   Feiertag rückt. Das Modell nimmt als Obergrenze der Verschiebung sieben Tage an (eigene Rechnung mit `Datum.plusTage`, nicht der
   Kalender aus `Grundlagen/Fristende`). Zwischen dem rechnerischen Ende und diesem Tag ist das Ergebnis `offen`.
+* **Frühjahr 2020:** Berührt das Fenster für das Begehren die Zeit vom 22. März bis 30. April 2020, ist nach dem Ende noch
+  bis zu 47 Tage `offen` (40 nicht eingerechnete Tage nach dem COVID-19-VwBG und sieben Tage Verschiebung), weil nicht entschieden ist,
+  ob das Begehren ein solcher Antrag ist. Die Erlöschensfrist des § 1 Abs 6 ist als Frist des materiellen Rechts ohne Hemmung
+  gerechnet (Lesart).
 * **Verlängerung (§ 3a Abs 1 zweiter Satz):** Die Verlängerung „höchstens um weitere fünf Jahre“ ist eine Eingabe in ganzen Jahren
   (`verlaengerung`); Werte über fünf wirken wie fünf (`min verlaengerung 5`). Eine Verlängerung in Monaten ist nicht modelliert.
 * **Bescheinigung nach § 39 Abs 3 VermG (§ 1 Abs 6 zweiter Teil):** Der Text setzt keine Frist für die Bescheinigung. Fehlt sie,
@@ -58,22 +62,23 @@ Annahmen (Lesarten, im Modell ausdrücklich):
 
 Die Regeln gelten für Teilungen nach der geltenden Fassung. Frühere Fassungen von § 1 (LKT12000978, bis 31. Dezember 2013),
 § 2 (LKT40011709, 2017 bis 2021; LKT12000979, 2010 bis 2017) und § 3a (LKT12001273, bis 2013) sind nicht gelesen.
-`fassungW` liefert für einen Stichtag vor dem 1. Jänner 2022 `offen`. Die übrigen Funktionen prüfen den Stichtag nicht: Ihre
-Aussagen gelten nur für Fälle, die unter der geltenden Fassung liegen; für ältere Fälle ist das Ergebnis `offen`, bis die Fassung
-gelesen ist.
+`fassungW` liefert für einen Stichtag vor dem 1. Jänner 2022 `offen`. Die übrigen Funktionen prüfen den Stichtag nicht und rechnen
+auch für ältere Daten nach dem geltenden Wortlaut: Wer einen älteren Fall beurteilt, muss zuerst `fassungW` fragen.
 
 ## Rechtsprechung
 
-Abfrage am Zwischenspeicher: `GrundstücksteilungG Krnt 1985`, Vwgh 15 Treffer, Lvwg 8, Vfgh 3, Justiz 0. Zu § 2 Z 3 lit b wurde
-LVwG Kärnten 14. Dezember 2021, KLVwG-1335/8/2021 (ECLI:AT:LVWGKA:2021:KLVwG.1335.8.2021) gelesen: ein Fallbezug zu einer Erschließung
-des Bauland-Grundstücks über eine zu schmale Straße; keine Rechtssatzaussage. Die übrigen Treffer zu § 3 sind nicht gelesen. § 3a
+Abfrage am Zwischenspeicher: `GrundstücksteilungG Krnt 1985`, Vwgh 15 Treffer, Lvwg 8, Vfgh 3, Justiz 0. Zu § 2 wurde
+LVwG Kärnten 14. Dezember 2021, KLVwG-1335/8/2021 (ECLI:AT:LVWGKA:2021:KLVwG.1335.8.2021) gelesen: Abgewiesen wurde
+wegen des Widerspruchs zum Bebauungsplan (Straßenbreite, § 2 Z 2); Z 3 lit b wird dort nur wiedergegeben. Keine Rechtssatzaussage. Die übrigen Treffer zu § 3 sind nicht gelesen. § 3a
 und § 1 Abs 6 sind nicht je Paragraph abgefragt.
 
 ## Befunde
 
-* Die Grenzen der Grundabtretung nach § 3 Abs 3 bis 8 sind ganzzahlig und exakt; jede Lage hat ein Beispiel an der Grenze.
+* Die Grenzen der Grundabtretung nach § 3 Abs 3 bis 8 sind ganzzahlig und exakt; Beispiele an der Grenze gibt es für die neue Straße und die Verbreiterung mit Vorteil.
 * § 3a: Der Anspruch auf Rückübereignung endet bei fünf Jahren nach dem Ablauf der Durchführungsfrist, die sich um höchstens fünf
   Jahre verlängern lässt. Die Verschiebung dieser Enden ist nicht geregelt und bleibt als Bereich `offen`.
+
+## Nicht modelliert
 
 Nicht modelliert: § 1 Abs 3 (Antragsberechtigte, siehe oben), § 1 Abs 4 (Form des Antrags, Plan nach § 39 Abs 2 VermG,
 Bestätigung des Planverfassers), § 1 Abs 5 (§ 13 Abs 3 AVG bei fehlenden Belegen), § 3 Abs 1 (Auflage ist eine
@@ -81,7 +86,7 @@ Ermessensentscheidung), § 3 Abs 2 im Einzelfall (Straßenanlage), § 3a Abs 2 (
 (Teilverwendung: Frist ab Fertigstellung), § 5 (eigener Wirkungsbereich), § 6 (Verweise: LiegTeilG und VermG, nur im Text genannt).
 
 -/
--- Modultabelle: §§ 1 bis 4 Kärntner Grundstücksteilungsgesetz (Genehmigungspflicht, Versagung, Grundabtretung, Erlöschen, Rückübereignung) | `gtg_beispiel_zwanzig_prozent`, `gtg_abtretung_hoechstens_zwanzig`
+-- Modultabelle: §§ 1 bis 4 Kärntner Grundstücksteilungsgesetz (Genehmigungspflicht, Versagung, Grundabtretung, Erlöschen, Rückübereignung) | `gtg_beispiel_zwanzig_prozent`, `gtg_z4_allein_versagt`
 
 namespace AustrianLawLean.KrntGTG
 
@@ -119,7 +124,7 @@ def unterliegtGesetz : Ausnahme → Bool
   | .keine => true
   | _ => false
 
-/-- Ausgewiesen: Ein Fall unter einer Ausnahme braucht keine Genehmigung nach diesem Gesetz (Umkehrung von `unterliegtGesetz`). -/
+/-- Ausgewiesen: Ein Fall unter einer Ausnahme braucht keine Genehmigung nach diesem Gesetz (dieselbe Funktion wie `unterliegtGesetz`). -/
 def brauchtGenehmigung (a : Ausnahme) : Bool := unterliegtGesetz a
 
 theorem gtg_keine_ausnahme_unterliegt : unterliegtGesetz .keine = true := rfl
@@ -150,7 +155,7 @@ danach `ja`). Ist bis `heute` nicht durchgeführt, gilt dasselbe für `heute`. -
 def erloeschenGrundbuchW (rechtskraft heute : Datum) (durchgefuehrtAm : Option Datum) : Wertung :=
   let E := erloeschenFrist rechtskraft
   match durchgefuehrtAm with
-  | some d => nicht (sicherVor E d)
+  | some d => if heute.lt d then nicht (sicherVor E heute) else nicht (sicherVor E d)
   | none => nicht (sicherVor E heute)
 
 /-- § 1 Abs 6 zweiter Teil: „keine Bescheinigung des Vermessungsamtes“. Der Text setzt keine Frist; fehlt die Bescheinigung, ist
@@ -222,7 +227,7 @@ def z5 (f : Versagungsfakten) : Wertung :=
 def versagung (f : Versagungsfakten) : Wertung :=
   oder (oder (oder (oder (z1 f) (z2 f)) (z3 f)) (z4 f)) (z5 f)
 
-/-- Die Genehmigung ist nicht zu versagen (Gegenstück zu `versagung`). -/
+/-- Kein Versagungsgrund nach § 2 (Gegenstück zu `versagung`); Antragsberechtigung, Form und Auflagen sind damit nicht geprüft. -/
 def erteilbar (f : Versagungsfakten) : Wertung := nicht (versagung f)
 
 /-- § 2 Z 2 Ausnahme: Besteht der Widerspruch allein in der Verringerung im Bestand, kann Z 2 die Versagung nicht tragen. -/
@@ -262,6 +267,10 @@ def gtg_muster_abstand : Versagungsfakten :=
 
 theorem gtg_muster_abstand_z2 : z2 gtg_muster_abstand = .nein :=
   gtg_z2_ausnahme_nein gtg_muster_abstand rfl
+
+/-- Ein Antrag, gegen den kein Versagungsgrund spricht. -/
+def gtg_muster_keinGrund : Versagungsfakten :=
+  { gtg_muster_abstand with bebauungsplanWiderspruch := .nein }
 
 /-! ## § 3: Grundabtretung -/
 
@@ -336,18 +345,19 @@ theorem gtg_beispiel_verbreiterung_halb :
   decide
 
 /-- Feststehend schlägt offen: Eine neue Straße ohne Festlegung scheidet aus, auch wenn die Wertung offen ist. -/
-theorem gtg_abs2_ohne_festlegung_nein (w : Wertung) : abs2W .neuOhneVorteil false w = .nein := by
-  cases w <;> simp [abs2W, und, ofBool, Lage.neu]
+theorem gtg_abs2_ohne_festlegung_nein (l : Lage) (h : l.neu = true) (w : Wertung) : abs2W l false w = .nein := by
+  cases l <;> simp [Lage.neu] at h <;> cases w <;> simp [abs2W, und, ofBool, Lage.neu]
 
-/-- Ausgewiesen (entfaltet nur `imRahmen`): Eine nach Abs 3 zulässige Abtretung bleibt unter zwanzig Prozent des Grundstückes. -/
+/-- Ausgewiesen (entfaltet nur `imRahmen`): Eine nach Abs 3 zulässige Abtretung beträgt höchstens zwanzig Prozent des Grundstückes. -/
 theorem gtg_abtretung_hoechstens_zwanzig (f : Flaechen) (a : Nat) (h : imRahmen f a = true) :
     5 * a ≤ f.grundstueck := by
   simpa [imRahmen] using h
 
-/-- Beispiel: Mit dem Zwanzig-Prozent-Rahmen allein wäre 20 m² zulässig; die Straße mit Vorteil erlaubt aber nur 10 m² bis zur Achse,
-also ist 20 m² auch bei festgelegter Straße und unerfülltem Abs 2 nicht zulässig. -/
-theorem gtg_beispiel_abtretung_20_nein :
-    abtretungW .neuMitVorteil gtg_beispielFlaechen 20 true .nein = .nein := by decide
+/-- Beispiel zu Abs 4 bei festgelegter Straße und fehlender Aufschließung: 10 m² bis zur Achse dürfen aufgetragen werden, 11 m² nicht,
+obwohl der Zwanzig-Prozent-Rahmen 20 m² zuließe. -/
+theorem gtg_beispiel_abtretung_achse :
+    abtretungW .neuMitVorteil gtg_beispielFlaechen 10 true .ja = .ja ∧
+    abtretungW .neuMitVorteil gtg_beispielFlaechen 11 true .ja = .nein := by decide
 
 /-! ## § 3a: Rückübereignung -/
 
@@ -366,8 +376,12 @@ modelliert ist. -/
 def rueckuebereignungW (begonnenVorAblauf : Bool) (rechtskraft heute : Datum) (verlaengerung : Nat) : Wertung :=
   if begonnenVorAblauf then .offen
   else
-    und (sicherNach (durchfuehrungsEnde rechtskraft verlaengerung) heute)
-      (sicherVor (rueckuebereignungsEnde rechtskraft verlaengerung) heute)
+    let anfang := durchfuehrungsEnde rechtskraft verlaengerung
+    let ende := rueckuebereignungsEnde rechtskraft verlaengerung
+    let beruehrt2020 : Bool := anfang.le ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende
+    let bisEnde : Wertung :=
+      if beruehrt2020 && ende.lt heute && heute.le (ende.plusTage 47) then .offen else sicherVor ende heute
+    und (sicherNach anfang heute) bisEnde
 
 /-- Beispiel: Rechtskraft am 1. März 2020, ohne Verlängerung. Durchführungsfrist bis 1. März 2025, Zeitraum bis 1. März 2030. -/
 theorem gtg_beispiel_rueckuebereignung_ja :
@@ -377,7 +391,7 @@ theorem gtg_beispiel_rueckuebereignung_ja :
 theorem gtg_beispiel_rueckuebereignung_vor_ablauf :
     rueckuebereignungW false ⟨2020, 3, 1⟩ ⟨2025, 2, 1⟩ 0 = .nein := by decide
 
-/-- Am dritten Tag nach dem Ablauf (4. März 2025) liegt der Beginn im Verschiebungsbereich: `offen`. Der 1. März 2025 ist ein Samstag. -/
+/-- Drei Tage nach dem Ablauf (4. März 2025) liegt noch in den sieben Tagen, die das Modell für eine Verschiebung offen lässt. -/
 theorem gtg_beispiel_rueckuebereignung_verschiebung :
     rueckuebereignungW false ⟨2020, 3, 1⟩ ⟨2025, 3, 4⟩ 0 = .offen := by decide
 
@@ -393,6 +407,14 @@ theorem gtg_beispiel_rueckuebereignung_abgelaufen :
 noch kein Anspruch da. -/
 theorem gtg_beispiel_rueckuebereignung_verlaengert :
     rueckuebereignungW false ⟨2020, 3, 1⟩ ⟨2026, 6, 1⟩ 5 = .nein := by decide
+
+/-- Fristende 1. März 2024, das Fenster berührt das Frühjahr 2020: am 1. April 2024 `offen`, am 1. Juni 2024 `nein`. -/
+theorem gtg_beispiel_rueckuebereignung_2020 :
+    rueckuebereignungW false ⟨2014, 3, 1⟩ ⟨2024, 4, 1⟩ 0 = .offen ∧
+    rueckuebereignungW false ⟨2014, 3, 1⟩ ⟨2024, 6, 1⟩ 0 = .nein := by decide
+
+example : erloschenW ⟨2027, 3, 1⟩ ⟨2028, 1, 1⟩ (some ⟨2027, 6, 1⟩) true = .nein := by decide
+example : erteilbar gtg_muster_keinGrund = .ja := by decide
 
 /-! ## § 4: Grundbuch -/
 

@@ -40,14 +40,13 @@ den Bestimmungen der Verordnung ist nicht erfolgt; der Stand bleibt `offen`. Das
 
 ## Geltungsbeginn
 
-Die Verordnung gilt für Bauarbeiten vom Tag nach der Kundmachung an (§ 6). Der RIS-Stand nennt den 16. Dezember 2016 als Beginn; ob
-das der Kundmachungstag ist, steht im LGBl nicht im Modell (Lesart). Für Bauarbeiten bis einschließlich 16. Dezember 2016 gibt
-`ergebnis` `none` aus, nie die Regel der Fassung 2016.
+Die Verordnung tritt mit dem Ablauf des Tages der Kundmachung in Kraft (§ 6). Das RIS nennt den 16. Dezember 2016 als Beginn; den
+Kundmachungstag haben wir nicht im LGBl nachgesehen. Vor diesem Tag gibt `ergebnis` `none` aus, an ihm selbst `offen`.
 
 ## Annahmen
 
 * **Stunden (Eingabe):** Die Stunde ist die Stunde, in der die Arbeit beginnt (`stunde`, 0 bis 23). Ob eine Arbeit innerhalb einer Stunde
-  die Grenze überschreitet (etwa von 18.30 bis 19.30 Uhr), ist nicht geregelt; das Modell rechnet die Stunde nach ihrem Beginn.
+  die Grenze überschreitet (etwa von 18.30 bis 19.30 Uhr), rechnet das Modell nicht: Jede berührte Stunde ist einzeln zu fragen.
 * **Abstand in Zentimetern:** Die Tabellen nennen Meter. Das Modell rechnet in Zentimetern, damit „0-50“ und „50-100“ an der Grenze 50 m
   gemeinsam treffen. Auf der Grenze entscheidet ein Treffer in beiden Zeilen nur, wenn beide dieselbe Zeichen geben; sonst ist es `offen`.
 * **Ruhetag-Fenster (Lesart):** § 3 Abs 3 nennt als Fenster „beginnend … 22.00 Uhr des Vortages und endend mit 6.00 Uhr des Folgetages“ für
@@ -55,13 +54,14 @@ das der Kundmachungstag ist, steht im LGBl nicht im Modell (Lesart). Für Bauarb
   (`ruhetag`). Die Gegenlesart, nur die Nachtstunden, würde den ganzen Sonntag unter § 3 Abs 1 bis 2 stellen; sie ist nicht gerechnet.
 * **Gebäudeempfindlichkeit (Eingabe):** Ob ein Gebäude besonders hoch, hoch oder niedrig empfindlich ist, ist eine Tatsache nach § 2 Abs 3 bis 5;
   die Zuordnung eines Gebäudes mit gemischter Nutzung ist nicht geregelt und wird als Eingabe gesetzt.
-* **Keine dauerhaften Personen (§ 5, Wertung):** Der Nachweis ist eine Wertung, Voreinstellung `offen`. Ein Ja wirkt nur auf die Maßnahmen und die
+* **Keine dauerhaften Personen (§ 5, Wertung):** Der Nachweis ist eine Wertung (Pflichteingabe). Ein Ja wirkt nur auf die Maßnahmen und die
   Ausnahme, also auf die Zeichen `o` und `-`; ein `+` bleibt `+`.
 * **§ 5 Abs 2 auch für das Ruhetag-Fenster (Lesart):** Der Wortlaut sagt „entfällt weiters das Erfordernis einer Ausnahmebewilligung“ ohne Einschränkung
   auf § 3 Abs 1; das Modell wendet es auch auf das Ruhetag-Fenster an. Der Gegenschluss ist nicht gezogen.
 
 ## Nicht modelliert
 
+* § 1 Abs 2 (Verantwortung).
 * § 1 (Geltungsbereich: Gebäude mit Aufenthaltsräumen im Umkreis): nur als Eingabe, nicht als Rechenregel.
 * **§ 3 Abs 4 (Abschlussarbeiten, die über die Fenster hinausgehen dürfen, wenn rechtzeitig begonnen):** nicht eingegeben. Das ist kein
   bloßer Hinweis: innerhalb eines Fensters mit `o` oder `-` kann diese Arbeit zulässig sein, das Modell sagt es nicht.
@@ -75,12 +75,13 @@ das der Kundmachungstag ist, steht im LGBl nicht im Modell (Lesart). Für Bauarb
 
 * **An einem Sonntag ist die ganze Zeit nur mit Ausnahme zulässig (`ruhetag_nur_ausnahme`):** Das folgt aus dem Fenster des § 3 Abs 3
   als Lesart (siehe Annahmen); für Feiertage gilt dasselbe, ist aber nicht eigens bewiesen. Abschlussarbeiten nach Abs 4 sind nicht
-  eingegeben (siehe Nicht modelliert).
+  eingegeben (siehe Nicht modelliert). Halten sich nachweislich keine Personen dauerhaft dort auf, entfällt die Ausnahme (§ 5 Abs 2,
+  `mitKeinePersonen`).
 * **Ein Grenzfall an 50 m, 100 m oder 200 m ist `offen`, wenn die beiden Zeilen verschieden zulassen (`grenze_50_offen`):** Die Tabelle
   nennt „0-50“ und „50-100“ und „100-200“ und damit beide Zeilen auf der Grenze; das Modell gibt dort nicht das günstigere Ergebnis aus.
-* **Der Samstag um 22 Uhr hängt am Sonntag danach (`samstag_vor_sonntag`):** Der Abs 2 nennt 22 bis 24 Uhr nicht; das Sonntagsfenster
-  des Abs 3 beginnt am Samstag um 22 Uhr. Ohne Sonntag am Folgetag bleibt es `offen`.
-* **Eine Vorgabe, die vor dem 16. Dezember 2016 galt, gibt die Funktion nicht aus (`stichtag_2016`).**
+* **Samstag um 22 Uhr (`samstag_vor_sonntag`):** Der Abs 2 nennt 22 bis 24 Uhr nicht; diese Stunden deckt das Sonntagsfenster des
+  Abs 3, das am Samstag um 22 Uhr beginnt.
+* **Eine Vorgabe, die vor dem 16. Dezember 2016 galt, gibt die Funktion nicht aus (`stichtag_2016`, geprüft am 15. Dezember 2016).**
 
 ## Beispiele
 -/
@@ -193,9 +194,11 @@ structure Zeitpunkt where
   ruhetagMorgen : Bool
 
 /-- **§ 3 Abs 3 (Ruhetag-Fenster):** `true`, wenn die Stunde im Fenster liegt: der Ruhetag selbst, ab 22 Uhr des Vortags eines Ruhetags, und
-    bis 6 Uhr am Morgen nach einem Ruhetag (Lesart, siehe Annahmen). -/
+    bis 6 Uhr am Morgen nach einem Ruhetag (Lesart, siehe Annahmen). Der Samstag ist stets Vortag, der Montag stets Folgetag eines
+    Sonntags; die beiden Eingaben tragen die Feiertage. -/
 def ruhetag (z : Zeitpunkt) : Bool :=
-  z.wochentag == 6 || z.feiertag || (22 ≤ z.stunde && z.ruhetagMorgen) || (z.stunde ≤ 5 && z.ruhetagGestern)
+  z.wochentag == 6 || z.feiertag || (22 ≤ z.stunde && (z.ruhetagMorgen || z.wochentag == 5)) ||
+    (z.stunde ≤ 5 && (z.ruhetagGestern || z.wochentag == 0))
 
 /-- **§ 3 Abs 1 bis 3 (Zeichen je Zeitpunkt):** Im Ruhetag-Fenster `nurAusnahme`; sonst an Samstagen die Spalte des Abs 2 (`offen`
     ohne Spalte), an Werktagen die Spalte des Abs 1. -/
@@ -218,16 +221,17 @@ def mitKeinePersonen (w : Wertung) (z : Zulassung) : Zulassung :=
   | _, Wertung.offen => .offen
 
 /-- **Anwendung der Verordnung (Ergebnis):** `none`, wenn kein Gebäude mit Aufenthaltsräumen im Umkreis betroffen ist (§ 1) oder die Arbeit vor
-    dem Inkrafttreten (bis 16. Dezember 2016 einschließlich) liegt; sonst das Zeichen der Tabelle mit § 5. -/
+    dem 16. Dezember 2016 liegt; am 16. Dezember 2016 selbst `offen` (Kundmachungstag nicht geprüft); sonst das Zeichen der Tabelle mit § 5. -/
 def ergebnis (umkreisBetroffen : Bool) (stichtag : Datum) (e : Empfindlichkeit) (z : Zeitpunkt) (cm : Nat) (keinePersonen : Wertung) :
     Option Zulassung :=
   if !umkreisBetroffen then none
-  else if Datum.le stichtag ⟨2016, 12, 16⟩ then none
+  else if Datum.lt stichtag ⟨2016, 12, 16⟩ then none
+  else if stichtag == ⟨2016, 12, 16⟩ then some .offen
   else some (mitKeinePersonen keinePersonen (zulassungZeit e z cm))
 
 /-! ## Sätze -/
 
-/-- **Ruhetag ohne Ausnahme gibt es nicht (§ 3 Abs 3):** Für jede Stunde eines Sonntags ist die Zulassung `nurAusnahme`, auch
+/-- **Am Sonntag nur mit Ausnahme (§ 3 Abs 3):** Für jede Stunde eines Sonntags ist die Zulassung `nurAusnahme`, auch
     tagsüber und unabhängig von der Gebäudeempfindlichkeit (Lesart, siehe Annahmen). -/
 theorem ruhetag_nur_ausnahme (e : Empfindlichkeit) (z : Zeitpunkt) (h : z.wochentag = 6) (cm : Nat) :
     zulassungZeit e z cm = .nurAusnahme := by
@@ -238,20 +242,19 @@ theorem ruhetag_nur_ausnahme (e : Empfindlichkeit) (z : Zeitpunkt) (h : z.wochen
     am Abend bei genau 50 m ist die Zelle `offen`. -/
 theorem grenze_50_offen : zelle .hoch .abend 5000 = .offen := by decide
 
-/-- **Samstag ab 22 Uhr vor einem Sonntag (§ 3 Abs 2 und 3):** Der Abs 2 nennt 22 bis 24 Uhr nicht; das Sonntagsfenster beginnt aber am
-    Samstag um 22 Uhr, daher ist die Zulassung `nurAusnahme`. Ohne Sonntag am Folgetag (Eingabe `ruhetagMorgen = false`) bleibt es
-    `offen` (Befund zur Lücke im Modul). -/
-theorem samstag_vor_sonntag (e : Empfindlichkeit) (cm : Nat) :
-    zulassungZeit e ⟨5, false, 22, false, true⟩ cm = .nurAusnahme ∧
-    zulassungZeit e ⟨5, false, 22, false, false⟩ cm = .offen := by
+/-- **Samstag ab 22 Uhr (§ 3 Abs 2 und 3):** Der Abs 2 nennt 22 bis 24 Uhr nicht; das Sonntagsfenster des Abs 3 beginnt am Samstag um
+    22 Uhr, daher ist die Zulassung `nurAusnahme`, gleich was die Kalendereingaben sagen. -/
+theorem samstag_vor_sonntag (e : Empfindlichkeit) (cm : Nat) (f g h : Bool) :
+    zulassungZeit e ⟨5, f, 22, g, h⟩ cm = .nurAusnahme := by
   unfold zulassungZeit ruhetag
-  simp [samstagSpalte]
+  simp
 
-/-- **Vor dem Inkrafttreten gibt es keine Antwort (§ 6):** Eine Arbeit am 16. Dezember 2016 ist `none`. -/
+/-- **Vor dem Inkrafttreten gibt es keine Antwort (§ 6), zum Beispiel:** Eine Arbeit am 15. Dezember 2016 ist `none`, eine am
+    16. Dezember 2016 `offen`. -/
 theorem stichtag_2016 (z : Zeitpunkt) (e : Empfindlichkeit) (cm : Nat) (w : Wertung) :
-    ergebnis true ⟨2016, 12, 16⟩ e z cm w = none := by
+    ergebnis true ⟨2016, 12, 15⟩ e z cm w = none ∧ ergebnis true ⟨2016, 12, 16⟩ e z cm w = some .offen := by
   unfold ergebnis
-  simp [Datum.le]
+  simp [Datum.lt]
 
 /-! ## Beispiele
 
@@ -284,7 +287,7 @@ example : werktagSpalte 5 = .nacht ∧ werktagSpalte 6 = .tag ∧ werktagSpalte 
 example : samstagSpalte 14 = some .tag ∧ samstagSpalte 15 = some .abend ∧ samstagSpalte 19 = some .nacht ∧
     samstagSpalte 22 = none := by decide
 
-/-- Der Stichtag: am 17. Dezember 2016 gilt die Verordnung (Dienstag, Abstand 60 m, Tagesstunden, keine Personen-Angabe). -/
-example : ergebnis true ⟨2016, 12, 17⟩ .hoch ⟨1, false, 10, false, false⟩ 6000 Wertung.nein = some .uneingeschraenkt := by decide
+/-- Nach dem Stichtag, am Dienstag, dem 20. Dezember 2016, gilt die Verordnung ( Abstand 60 m, Tagesstunden, keine Personen-Angabe). -/
+example : ergebnis true ⟨2016, 12, 20⟩ .hoch ⟨1, false, 10, false, false⟩ 6000 Wertung.nein = some .uneingeschraenkt := by decide
 
 end AustrianLawLean.TirBLV.Bauzeiten

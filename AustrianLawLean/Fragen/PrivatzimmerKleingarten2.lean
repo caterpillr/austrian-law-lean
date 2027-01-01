@@ -18,12 +18,10 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 /-! ## Sammeln in Oberösterreich -/
 
 open AustrianLawLean.OoeSammlG.Sammlung in
-/-- **Frage:** Darf ich in Oberösterreich ohne Bewilligung auf der Straße Geld für einen guten Zweck sammeln, wenn ich kein Verein
-    oder Amt bin?
-    **Antwort:** Nein. Eine Sammlung, die Sie persönlich von Person zu Person oder von Haus zu Haus erbitten, braucht eine
-    Bewilligung der Behörde (§ 2 Abs 1 Oö. Sammlungsgesetz 1996). Ausgenommen sind nur die Sammlungen des Bundes, des Landes,
-    einer Gemeinde oder eines Gemeindeverbandes, sowie Sammlungen von Parteien, Kirchen, Rettungsorganisationen und
-    Feuerwehren für ihre Aufgaben (§ 1 Abs 2 Z 1 bis 5). -/
+/-- **Frage:** Darf ich in Oberösterreich als Privatperson ohne Bewilligung von Haus zu Haus Geld für einen guten Zweck sammeln?
+    **Antwort:** Nein. Dafür brauchen Sie eine Bewilligung (§ 2 Abs 1 Oö. Sammlungsgesetz 1996). Ohne Bewilligung dürfen das nur
+    bestimmte Stellen wie Gemeinden, Parteien, Kirchen, Rettungsorganisationen oder Feuerwehren, und für Schulen gilt eine eigene
+    Ausnahme (§ 1 Abs 2). -/
 theorem frage_sammeln_ohne_bewilligung :
     ausgenommen .andere offen = nein ∧ ausgenommen .oeffentlich offen = ja := by decide
 
@@ -38,9 +36,8 @@ theorem frage_konkurs_drei_jahre :
     dreiJahreInnerhalb ⟨2027, 1, 1⟩ (some ⟨2023, 12, 31⟩) = nein := by decide
 
 open AustrianLawLean.OoeSammlG.Sammlung in
-/-- **Frage:** Wie hoch kann die Strafe sein, wenn jemand in Oberösterreich ohne Bewilligung sammelt?
-    **Antwort:** Bis zu 2 200 Euro für Taten ab dem 1. Jänner 2002 (§ 6 Abs 2). Für frühere Taten galt der Betrag in Schilling
-    und wird hier nicht umgerechnet. -/
+/-- **Frage:** Kann eine Sammlung ohne Bewilligung in Oberösterreich mehr als 2 200 Euro Strafe kosten?
+    **Antwort:** Nein. Nach § 6 Abs 2 sind es bis zu 2 200 Euro (seit 2002). -/
 theorem frage_strafe_oe :
     hoechststrafeEuro ⟨2020, 6, 1⟩ = some 2200 ∧ hoechststrafeEuro ⟨2001, 6, 1⟩ = none := by decide
 
@@ -56,9 +53,9 @@ theorem frage_huette_salzburg :
     zulaessig beispielAufenthalt = true := by decide
 
 open AustrianLawLean.SbgKGV.Bauten in
-/-- **Frage:** Darf ich im Salzburger Kleingartengebiet ein Gewächshaus mit 10 m² Grundfläche aufstellen, aber nicht mit mehr?
-    **Antwort:** Ja, bis einschließlich 10 m² Standfläche. Ein größeres Gewächshaus ist nicht erlaubt (§ 2 Abs 1 Z 4). Die
-    Verordnung gilt nur für Bauten ab dem 1. März 2011 und nur in einem als Kleingartengebiet ausgewiesenen Gebiet. -/
+/-- **Frage:** Darf ich im Salzburger Kleingartengebiet ein Gewächshaus mit 10 m² Grundfläche aufstellen?
+    **Antwort:** Ja, wenn es eingeschoßig und nicht beheizt ist. Mehr als 10 m² sind nicht erlaubt (§ 2 Abs 1
+    Kleingartengebietsverordnung); daneben kann anderes Baurecht gelten. -/
 theorem frage_gewaechshaus_salzburg :
     zulaessig beispielGewaechshaus = true ∧
     zulaessig { beispielGewaechshaus with standflaecheCm2 := 100001 } = false ∧
@@ -75,35 +72,35 @@ theorem frage_zehn_betten :
     stehtNichtEntgegen { beispielVermietung with betten := 10 } = ja := by decide
 
 open AustrianLawLean.TirPVG.Vermietung in
-/-- **Frage:** Muss ich meine Privatzimmervermietung in Tirol dem Bürgermeister anzeigen? Was droht, wenn ich es nicht tue?
-    **Antwort:** Ja. Die beabsichtigte Vermietung ist vorher schriftlich anzuzeigen (§ 4 Abs 1). Wer nicht oder zu spät anzeigt,
-    begeht eine Verwaltungsübertretung mit Geldstrafe bis zu 600 Euro (§ 8 Abs 1, seit dem 1. September 2021). Vom 31. März 2017
-    bis 31. August 2021 waren es 300 Euro. -/
+/-- **Frage:** Kann es in Tirol mehr als 300 Euro kosten, wenn Sie eine Privatzimmervermietung nicht anzeigen?
+    **Antwort:** Ja. Die Vermietung ist vorher dem Bürgermeister schriftlich anzuzeigen; seit 1. September 2021 reicht die Geldstrafe bis
+    600 Euro (§§ 4 und 8 Privatzimmervermietungsgesetz). -/
 theorem frage_anzeige_tirol :
     hoechststrafeEuro ⟨2022, 1, 1⟩ = some 600 ∧ hoechststrafeEuro ⟨2019, 1, 1⟩ = some 300 := by decide
 
 /-! ## Baulärm in Tirol -/
 
 open AustrianLawLean.TirBLV.Bauzeiten in
-/-- **Frage:** Darf in Tirol am Sonntag um 10 Uhr auf einer Baustelle gearbeitet werden, die laut ist?
-    **Antwort:** Nein, nicht ohne Ausnahmebewilligung. An Sonn- und Feiertagen sind Bauarbeiten, die Lärm verursachen, nur aufgrund einer
-    Ausnahmebewilligung zulässig (§ 3 Abs 3 Baulärmverordnung 2016). Das gilt nach der hier gewählten Lesart für den ganzen Tag. -/
+/-- **Frage:** Darf in Tirol am Sonntag um 10 Uhr neben Wohnhäusern laut gebaut werden?
+    **Antwort:** Nein, nicht ohne Ausnahmebewilligung. Das entfällt nur, wenn sich in den betroffenen Gebäuden nachweislich niemand
+    dauerhaft aufhält; außerdem gibt es eine Regel für das Fertigstellen begonnener Arbeiten (§§ 3 und 5 Baulärmverordnung 2016). -/
 theorem frage_sonntag_tirol :
     zulassungZeit .hoch ⟨6, false, 10, false, false⟩ 6000 = .nurAusnahme := by decide
 
 open AustrianLawLean.TirBLV.Bauzeiten in
 /-- **Frage:** Ich habe in Tirol eine Baustelle 60 Meter von einem Wohnhaus entfernt. Darf dort an einem Werktag um 20 Uhr gebaut werden?
     **Antwort:** Ja, aber nur mit Maßnahmen zur Lärmminderung. Für Wohngebäude gilt am Abend bei 50 bis 100 Meter Abstand, dass Bauarbeiten
-    nur mit Lärmminderung zulässig sind (§ 3 Abs 1 lit b Baulärmverordnung 2016); ist niemand dort dauerhaft, entfällt diese
+    nur mit Lärmminderung zulässig sind (§ 3 Abs 1 lit b Baulärmverordnung 2016); hält sich dort nachweislich niemand dauerhaft auf, entfällt diese
     Pflicht (§ 5). -/
 theorem frage_abend_tirol :
     zulassungZeit .hoch ⟨1, false, 20, false, false⟩ 6000 = .mitLaermminderung ∧
     mitKeinePersonen ja .mitLaermminderung = .uneingeschraenkt := by decide
 
 open AustrianLawLean.TirBLV.Bauzeiten in
-/-- **Frage:** Darf am Samstag um 22 Uhr in Tirol gebaut werden?
-    **Antwort:** Nein, nicht ohne Ausnahmebewilligung. Die Sonntagsregel beginnt am Vorabend des Sonntags um 22 Uhr
-    (§ 3 Abs 3), also schon am Samstag um 22 Uhr. Die Verordnung nennt diese Stunden am Samstag nicht eigens (§ 3 Abs 2). -/
+/-- **Frage:** Darf in Tirol am Samstag um 22 Uhr neben Wohnhäusern laut gebaut werden?
+    **Antwort:** Nein, nicht ohne Ausnahmebewilligung: Die Sonntagsregel beginnt schon am Samstag um 22 Uhr. Das entfällt nur, wenn sich
+    dort nachweislich niemand dauerhaft aufhält, und für das Fertigstellen begonnener Arbeiten gibt es eine eigene Regel (§§ 3 und 5
+    Baulärmverordnung 2016). -/
 theorem frage_samstag_22_tirol :
     zulassungZeit .hoch ⟨5, false, 22, false, true⟩ 6000 = .nurAusnahme := by decide
 
