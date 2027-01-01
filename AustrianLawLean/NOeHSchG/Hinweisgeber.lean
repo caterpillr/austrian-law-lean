@@ -164,8 +164,8 @@ inductive Rechtstraeger where
   | gemeindeverband (arbeitnehmer : Nat)
   /-- Ein durch Landesgesetz eingerichteter Selbstverwaltungskörper (Z 4), mit Zahl der Arbeitnehmer. -/
   | selbstverwaltung (arbeitnehmer : Nat)
-  /-- Sonstige juristische Personen (Z 5), mit Zahl der Arbeitnehmer und der Angabe, ob sie privatrechtlich sind (für § 22 Abs 2). -/
-  | sonstige (arbeitnehmer : Nat) (privat : Bool)
+  /-- Sonstige juristische Personen (Z 5), mit Zahl der Arbeitnehmer. -/
+  | sonstige (arbeitnehmer : Nat)
 
 /-- § 9 Abs 1: Ist der Rechtsträger verpflichtet, ein internes Hinweisgebersystem einzurichten? Gemeinden müssen beide Schwellen erreichen
     (10 000 Einwohner und 50 Arbeitnehmer), die übrigen Rechtsträger die Zahl der Arbeitnehmer. `nein` nur, wenn eine Schwelle unterschritten ist.
@@ -176,7 +176,7 @@ def internePflicht : Rechtstraeger → Wertung
   | .gemeinde e a => if e < 10000 ∨ a < 50 then .nein else .ja
   | .gemeindeverband a => if a < 50 then .nein else .ja
   | .selbstverwaltung a => if a < 50 then .nein else .ja
-  | .sonstige a _ => if a < 50 then .nein else .ja
+  | .sonstige a => if a < 50 then .nein else .ja
 
 /-- Schwellen des § 9 Abs 1: Eine Gemeinde mit 9 999 Einwohnern oder 49 Arbeitnehmern ist frei, 10 000 und 50 nicht. Gemeindeverbände und sonstige
     Stellen haben nur die Arbeitnehmerschwelle. -/
@@ -188,8 +188,8 @@ theorem noe_gemeinde_grenze :
     internePflicht (.gemeindeverband 50) = .ja ∧
     internePflicht (.selbstverwaltung 49) = .nein ∧
     internePflicht (.selbstverwaltung 50) = .ja ∧
-    internePflicht (.sonstige 49 true) = .nein ∧
-    internePflicht (.sonstige 50 true) = .ja := by decide +kernel
+    internePflicht (.sonstige 49) = .nein ∧
+    internePflicht (.sonstige 50) = .ja := by decide +kernel
 
 /-! ## Eingang, Bestätigung und Rückmeldung -/
 

@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Kärnten: Kärntner Alm- und Weideschutz-Gesetz (K-AWSG): Vergrämung, letale Entnahme eines Wolfs, Verständigung, Vorhaltung
@@ -16,9 +17,10 @@ Zwischenspeicher `.ris-cache/GF_LrK_20000931_2027-01-01.html`). Dokumentnummern 
 * § 5 Abs 1 Z 2 lit a („sich innerhalb einer Frist von vier Wochen … aufhält“): die Frist beginnt mit dem Schadensereignis; der Tag
   des Ereignisses zählt nicht, das Ende ist der 28. Tag danach, eingeschlossen. Die Entnahme selbst muss in dieser Frist liegen (Lesart:
   § 6 Abs 1 und 3 knüpfen die Erlaubnis an das Ende der Frist).
-* Ob eine Frist, die auf einen Samstag, Sonntag oder Feiertag fällt, sich verschiebt, sagt der Text nicht. Der Rahmen (§ 33 AVG,
-  § 903 ABGB) ist eine offene Lesart: Am Tag nach dem rechnerischen Ende ist die Entnahme `offen`; die harte Lesart (kein
-  Verschieben) gibt `innerhalbVierWochenHart`.
+* Ob sich das Ende der Frist verschiebt, wenn es auf einen Samstag, Sonntag oder Feiertag fällt, sagt der Text nicht. Das ist eine offene
+  Lesart (Rahmen: § 33 Abs 2 AVG, `fristendeAvg33`): Zwischen dem rechnerischen und dem verschobenen Ende ist das Ergebnis `offen`, danach
+  `nein`. Fällt das Ende auf keinen freien Tag, ist schon der 29. Tag `nein`. Die harte Lesart ohne Verschiebung gibt
+  `innerhalbVierWochenHart`.
 * § 6 Abs 2 Z 2 („wobei dies in Almschutzgebieten vermutet wird“): in einem Almschutzgebiet gilt die fehlende andere Lösung als
   vermutet; nur ein Nachweis des Gegenteils (`ja`) hebt die Vermutung auf. Ist der Nachweis `offen`, bleibt die Vermutung bestehen
   (Lesart der Vermutung im Verwaltungsverfahren).
@@ -31,8 +33,9 @@ Hinweis, dass die Anwendung auf Fälle nach dem 15. Mai 2024 noch nicht durch Ge
 
 ## Befunde
 
-* Eine Entnahme am 28. Tag nach einem Schadensereignis liegt innerhalb der Frist; am 29. Tag ist sie `offen`, weil die Verschiebung
-  nicht festgelegt ist. Die harte Lesart gibt am 29. Tag `nein` (`frist_28_ja`, `frist_29_offen`, `frist_hart_29`).
+* Eine Entnahme am 28. Tag nach einem Schadensereignis liegt innerhalb der Frist, am 29. Tag nicht mehr, wenn die Frist an keinem freien
+  Tag endet (`frist_28_ja`, `frist_29_nein`, `frist_ende_kein_freier_tag`). Endet sie an einem Samstag, ist die Entnahme bis zum Montag
+  danach `offen` und ab Dienstag `nein` (`frist_samstag_offen`).
 * Die Vorhaltung eines entnommenen Wolfs innerhalb von 24 Stunden nach der Meldung ist rechtzeitig, 24 Stunden genau eingeschlossen
   (`vorhaltung_24`, `vorhaltung_25`).
 * In einem Almschutzgebiet ist die fehlende andere Lösung vermutet, solange ihr Vorhandensein nicht nachgewiesen ist
@@ -79,7 +82,7 @@ Nicht modelliert: § 1, § 2, § 3, § 4 Abs 3, § 5 Abs 3 bis 5, § 6 Abs 1 (nu
 
 namespace AustrianLawLean.KrntAWSG
 
--- Modultabelle: §§ 4 bis 8 und § 10 K-AWSG (Gesetzesnummer 20000931) | `frist_29_offen`, `vorhaltung_25`, `vergraemung_schuss_ohne_jagdkarte`
+-- Modultabelle: §§ 4 bis 8 und § 10 K-AWSG (Gesetzesnummer 20000931) | `frist_samstag_offen`, `vorhaltung_25`, `vergraemung_schuss_ohne_jagdkarte`
 
 
 open AustrianLawLean.Grundlagen
@@ -95,11 +98,13 @@ def gilt (stichtag : Datum) : Bool := Datum.le gesetzBeginn stichtag
 /-- § 5 Abs 1 Z 2 lit a: Die Frist von vier Wochen nach dem Schadensereignis (Lesart: der 28. Tag danach, eingeschlossen). -/
 def fristEnde (ereignis : Datum) : Datum := Datum.plusTage ereignis 28
 
-/-- § 5 Abs 1 Z 2 lit a, offene Lesart: innerhalb der Frist `ja`; am Tag nach dem rechnerischen Ende `offen` (Verschiebung
-    nicht festgelegt); danach ebenfalls `offen`, weil auch eine längere Verschiebung denkbar ist. -/
+/-- § 5 Abs 1 Z 2 lit a: bis zum rechnerischen Ende der Frist `ja`; fällt es auf einen freien Tag, bis zum verschobenen Ende `offen`
+    (ob es sich verschiebt, sagt der Text nicht); danach `nein`, weil keine der beiden Lesarten so weit reicht. Vor dem Ereignis `nein`. -/
 def innerhalbVierWochen (ereignis entnahme : Datum) : Wertung :=
   if Datum.lt entnahme ereignis then nein
-  else if Datum.le entnahme (fristEnde ereignis) then ja else offen
+  else if Datum.le entnahme (fristEnde ereignis) then ja
+  else if Datum.le entnahme (Fristende.fristendeAvg33 (fristEnde ereignis)) then offen
+  else nein
 
 /-- Harte Lesart (keine Verschiebung): nach dem Ereignis und innerhalb der Frist wahr, sonst falsch. -/
 def innerhalbVierWochenHart (ereignis entnahme : Datum) : Bool :=
@@ -174,19 +179,24 @@ theorem frist_28_ja : innerhalbVierWochen ⟨2026, 6, 1⟩ ⟨2026, 6, 29⟩ = j
 /-- Vor dem Schadensereignis ist die Entnahme nie innerhalb der Frist (§ 5 Abs 1 Z 2: „nach Eintritt eines Schadensereignisses“). -/
 theorem frist_vor_ereignis : innerhalbVierWochen ⟨2026, 6, 1⟩ ⟨2026, 5, 31⟩ = nein := by decide
 
-/-- Am 29. Tag ist die Entnahme nach der offenen Lesart `offen`. -/
-theorem frist_29_offen : innerhalbVierWochen ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = offen := by decide
+/-- Am 29. Tag ist die Entnahme nicht mehr innerhalb der Frist, wenn der 28. Tag ein Werktag ist (Montag, 29. Juni 2026). -/
+theorem frist_29_nein : innerhalbVierWochen ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = nein := by decide +kernel
+
+/-- Endet die Frist an einem Samstag (4. Juli 2026), ist die Entnahme bis Montag, 6. Juli, `offen` und am Dienstag `nein`. -/
+theorem frist_samstag_offen :
+    innerhalbVierWochen ⟨2026, 6, 6⟩ ⟨2026, 7, 4⟩ = ja ∧
+    innerhalbVierWochen ⟨2026, 6, 6⟩ ⟨2026, 7, 6⟩ = offen ∧
+    innerhalbVierWochen ⟨2026, 6, 6⟩ ⟨2026, 7, 7⟩ = nein := by decide +kernel
 
 /-- Nach der harten Lesart ist die Entnahme am 29. Tag nicht mehr innerhalb der Frist. -/
 theorem frist_hart_29 : innerhalbVierWochenHart ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = false := by decide
 
-/-- Die offene Lesart verneint nach dem Ereignis nie: wo die harte Lesart `false` gibt, ist das Ergebnis `offen`, nie `nein`. -/
-theorem frist_offen_nie_nein (e n : Datum) (hvor : Datum.lt n e = false) (h : Datum.le n (fristEnde e) = false) :
-    innerhalbVierWochen e n = offen := by
+/-- Verschiebt sich das Ende nicht, weil es auf keinen freien Tag fällt, ist jede Entnahme nach dem 28. Tag `nein`. -/
+theorem frist_ende_kein_freier_tag (e n : Datum) (hfrei : Fristende.fristendeAvg33 (fristEnde e) = fristEnde e)
+    (h : Datum.le n (fristEnde e) = false) : innerhalbVierWochen e n = nein := by
   unfold innerhalbVierWochen
-  have hv : ¬ (Datum.lt n e = true) := by simp [hvor]
-  have hle : ¬ (Datum.le n (fristEnde e) = true) := by simp [h]
-  simp [hv, hle]
+  rw [hfrei]
+  simp [h]
 
 /-- Ein Jagdgebiet in 10 000 m Entfernung liegt noch im Umkreis (Grenze eingeschlossen; Lesart). -/
 theorem umgebung_10000 : inUmgebung false 10000 = true := by decide

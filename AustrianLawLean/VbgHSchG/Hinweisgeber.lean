@@ -154,8 +154,8 @@ inductive Rechtstraeger where
   | gemeinde (einwohner dienstnehmer : Nat)
   /-- Ein Gemeindeverband (lit c), mit Zahl der Dienstnehmer. -/
   | gemeindeverband (dienstnehmer : Nat)
-  /-- Sonstige landesgesetzlich eingerichtete juristische Personen (lit d), mit Zahl der Arbeitnehmer und der Angabe, ob sie privatrechtlich sind. -/
-  | sonstige (arbeitnehmer : Nat) (privat : Bool)
+  /-- Sonstige landesgesetzlich eingerichtete juristische Personen (lit d), mit Zahl der Arbeitnehmer. -/
+  | sonstige (arbeitnehmer : Nat)
 
 /-- § 4 Abs 1: Ist der Rechtsträger verpflichtet, einen internen Meldekanal einzurichten? Gemeinden sind ausgenommen, wenn sie weniger als 10 000
     Einwohner *oder* weniger als 50 Dienstnehmer haben; Gemeindeverbände und sonstige Stellen nur bei weniger als 50 Dienstnehmern beziehungsweise
@@ -165,7 +165,7 @@ def internePflicht : Rechtstraeger → Wertung
   | .land b => if b then .nein else .ja
   | .gemeinde e d => if e < 10000 ∨ d < 50 then .nein else .ja
   | .gemeindeverband d => if d < 50 then .nein else .ja
-  | .sonstige a _ => if a < 50 then .nein else .ja
+  | .sonstige a => if a < 50 then .nein else .ja
 
 /-- Schwellen des § 4 Abs 1: Eine Gemeinde mit 9 999 Einwohnern ist frei, eine mit 10 000 Einwohnern und 50 Dienstnehmern nicht. Organe des Landtages
     sind frei. -/
@@ -175,7 +175,7 @@ theorem vbg_pflicht_grenzen :
     internePflicht (.gemeinde 10000 50) = .ja ∧
     internePflicht (.gemeindeverband 49) = .nein ∧
     internePflicht (.gemeindeverband 50) = .ja ∧
-    internePflicht (.sonstige 49 true) = .nein ∧
+    internePflicht (.sonstige 49) = .nein ∧
     internePflicht (.land true) = .nein ∧
     internePflicht (.land false) = .ja := by decide +kernel
 

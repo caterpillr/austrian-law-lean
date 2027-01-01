@@ -95,3 +95,8 @@ Keine Rechtsauskunft.
 | 11 | Sätze ergänzt, auch der Feiertagsfall |
 | 12 | Prüfblatt berichtigt |
 | 13 | berichtigt |
+
+## Nachtrag aus der Schlussdurchsicht
+
+* `Rechtstraeger.sonstige` trug in beiden Modulen die Angabe ‚privatrechtlich‘, die `internePflicht` nicht las; sie ist gestrichen. Den
+  Übergang für private Stellen rechnen `uebergangPrivat` und `abschnitt2Zeitlich` mit eigener Eingabe.

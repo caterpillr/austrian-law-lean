@@ -59,8 +59,8 @@ theorem frage_sbg_klaerschlamm_dezember :
 
 open AustrianLawLean.SbgKlaerschlamm in
 /-- **Frage:** Sie bekommen im Juli Qualitätsklärschlammkompost der Klasse A direkt vom Hersteller für Ihr Ackerland in Salzburg.
-Die Höchstmengen halten Sie ein, auf dem Feld werden weder jetzt noch in den folgenden vier Jahren Nahrungsmittel erzeugt, der
-Ort fällt unter kein Verbot des § 4 Z 3, und keine andere Vorschrift verbietet es. Dürfen Sie das ausbringen? **Antwort:** Ja
+Die Höchstmengen halten Sie ein, auf dem Feld werden weder jetzt noch in den folgenden vier Jahren Nahrungsmittel oder Futter
+erzeugt, der Ort fällt unter kein Verbot des § 4 Z 3, und keine andere Vorschrift verbietet es. Dürfen Sie das ausbringen? **Antwort:** Ja
 (§ 5 Abs 1 Klärschlamm-Bodenschutzverordnung), wenn alle diese Angaben stimmen. -/
 theorem frage_sbg_klaerschlamm_juli :
     kompostErlaubt ⟨2026, 7, 1⟩ nein nein (zulaessigLandwirtschaft ja ja ja nein nein) = ja := by decide

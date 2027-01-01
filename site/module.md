@@ -3759,7 +3759,7 @@
 | [`Krankenanstalten/Vergleich.lean`](AustrianLawLean/Krankenanstalten/Vergleich.lean) | § 74 StKAG, § 52 Oö. KAG 1997, § 62 SKAG, § 41a Tir KAG (Vergleich 2026) | `ooe_le_tirol`, `stmk_teurer_als_ooe` |
 | [`KrMatG/Bewilligung.lean`](AustrianLawLean/KrMatG/Bewilligung.lean) | §§ 1 Abs 2, 3 Abs 5, 4 Abs 2, 5 Abs 2a und 3 KMG (Verbringung, Ausnahmen, Globalbewilligung, Aufbewahrung) | `beispielEinfuhrEU`, `beispielGlobal` |
 | [`KrMatG/Strafen.lean`](AustrianLawLean/KrMatG/Strafen.lean) | §§ 7 und 8 KMG (Strafrahmen gerichtlich und verwaltungsrechtlich, Subsidiarität) | `beispielGewerbsmaessig`, `beispielVerwaltungsgeld` |
-| [`KrntAWSG/Wolf.lean`](AustrianLawLean/KrntAWSG/Wolf.lean) | §§ 4 bis 8 und § 10 K-AWSG (Gesetzesnummer 20000931) | `frist_29_offen`, `vorhaltung_25`, `vergraemung_schuss_ohne_jagdkarte` |
+| [`KrntAWSG/Wolf.lean`](AustrianLawLean/KrntAWSG/Wolf.lean) | §§ 4 bis 8 und § 10 K-AWSG (Gesetzesnummer 20000931) | `frist_samstag_offen`, `vorhaltung_25`, `vergraemung_schuss_ohne_jagdkarte` |
 | [`KrntBJPG/Zulassung.lean`](AustrianLawLean/KrntBJPG/Zulassung.lean) | §§ 4, 7, 9 und 11 K-BJPG (Kärnten): Termin, Zulassung und Nachsicht, Fachkurse, Wiederholung | `zulassung_feststehend_schlaegt_offen`, `praxis_unter_zehn_jahren_nein` |
 | [`KrntFleischUG/Gesetz.lean`](AustrianLawLean/KrntFleischUG/Gesetz.lean) | §§ 8, 11, 12, 14 und 16 Kärntner Fleischuntersuchungsgebührengesetz 2015 | `abrechnung_bei_rechtzeitig`, `abrechnung_ohne_antrag`, `vorschuss_nie_ohne_rueckstand` |
 | [`KrntFleischUG/Tarif.lean`](AustrianLawLean/KrntFleischUG/Tarif.lean) | §§ 1 bis 6 Kärntner Fleischuntersuchungsgebührenverordnung | `gebuehr_ist_summe`, `kontrolle_hoechstens`, `ueberpruefung_unbestaetigt` |

@@ -90,3 +90,10 @@ Treffer, wie im Prüfblatt. Die offenen Punkte 4, 5, 6, 8, 12 und 19 des ersten 
 | 14 | als Lesart im Kopf |
 | 15 | Verweis berichtigt, `gesetzGilt` gestrichen |
 | 16 | Prüfblatt berichtigt |
+
+## Nachtrag aus der Schlussdurchsicht
+
+* K-AWSG, Vier-Wochen-Frist: `innerhalbVierWochen` gab nach dem 28. Tag ohne Ende `offen`. Jetzt `offen` nur zwischen dem rechnerischen und
+  dem auf den nächsten Werktag verschobenen Ende, danach `nein` (`frist_29_nein`, `frist_samstag_offen`, `frist_ende_kein_freier_tag`).
+* Befundzeile zu Kärnten: Der Fall der gegenwärtigen oder unmittelbaren Gefahr (§ 5 Abs 1 Z 1 K-AWSG) ist genannt.
+* Frage zum Klärschlammkompost im Juli: auch Futterflächen ausgeschlossen (§ 5 Abs 1 Z 1 lit. b).

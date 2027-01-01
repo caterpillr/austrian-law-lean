@@ -19,7 +19,7 @@ aus dem heutigen Abs 1, und § 3 Abs 4 enthielt den Werktagssatz schon. Material
 5. Session, Zu Art XVIII, Zu Z 1: ‚Der sachliche und persönliche Geltungsbereich wird bei den landesgesetzlich reglementierten Berufen
 gemäß den Vorgaben der Richtlinie 2013/55/EU auf die Verfahren und die Informationspflicht des einheitlichen Ansprechpartners ausgedehnt.‘
 
-Fassungen (Wortlaut in Kraft am 1. 1. 2027): § 1 LSB40019500 (seit 1. 7. 2017), § 3 LSB40021726 (seit 23. 11. 2018), § 10 LSB40013017
+Fassungen (Wortlaut in Kraft am 1. 1. 2027): § 1 LSB40019500 (seit 1. 7. 2017), § 3 LSB40021726 (seit 23. 11. 2018), § 10 LSB40013017,
 § 13 LSB40013020 und § 17 LSB40013024 (seit 16. 11. 2011). Rechenregeln und Lesarten: `LandesDLG.Fristen`.
 
 ## Geltungsbeginn
