@@ -108,9 +108,9 @@ auf Erhöhung des Urlaubsausmaßes um 48 Stunden.“
 * **Art:** Unionsrecht.
 * **Wortlaut:** § 71 Abs 2 rechnet das Ausmaß ‚für das jeweilige Kalenderjahr‘ nach dem durchschnittlichen
   Beschäftigungsausmaß des ganzen Jahres neu; unberührt bleiben nur nicht verfallene Ansprüche aus früheren Jahren.
-* **Rechtsprechung:** EuGH 22. April 2010, C-486/08 (Zentralbetriebsrat der Landeskrankenhäuser Tirols). Nach Tenor 1 steht
-  das Unionsrecht (Rahmenvereinbarung über Teilzeitarbeit, Richtlinie 97/81) einer Regelung entgegen, nach der der
-  ECLI:EU:C:2010:215: »erworbene Anspruch auf bezahlten Jahresurlaub, dessen Ausübung dem Arbeitnehmer während dieser Zeit nicht möglich war, reduziert wird«. EuGH
+* **Rechtsprechung:** EuGH 22. April 2010, C-486/08 (Zentralbetriebsrat der Landeskrankenhäuser Tirols),
+  ECLI:EU:C:2010:215. Nach Tenor 1 steht das Unionsrecht (Rahmenvereinbarung über Teilzeitarbeit, Richtlinie 97/81) einer
+  Regelung entgegen, nach der beim Wechsel von Vollzeit zu Teilzeit der in der Vollzeit »erworbene Anspruch auf bezahlten Jahresurlaub, dessen Ausübung dem Arbeitnehmer während dieser Zeit nicht möglich war, reduziert wird«. EuGH
   11. November 2015, C-219/14 (Greenfield), Rn 35 und Tenor: Ansprüche sind für jeden Zeitraum getrennt nach dem damaligen
   Arbeitsrhythmus zu berechnen; bei einer Erhöhung der Stunden ist nur der Zeitraum danach nachzurechnen.
 * **Modell:** `anteilig` rechnet den Durchschnitt des Jahres nach dem Wortlaut. Ob für die im selben Jahr vor der
