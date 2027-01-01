@@ -589,6 +589,7 @@ import AustrianLawLean.Alltagsfristen.SbgUUIG
 import AustrianLawLean.Alltagsfristen.SchFG
 import AustrianLawLean.Alltagsfristen.SERG2027
 import AustrianLawLean.Alltagsfristen.SOHAG
+import AustrianLawLean.Alltagsfristen.SprengmG
 import AustrianLawLean.Alltagsfristen.StEG
 import AustrianLawLean.Alltagsfristen.StHebAG
 import AustrianLawLean.Alltagsfristen.StHKanlG
@@ -3129,6 +3130,7 @@ import AustrianLawLean.Fragen.FlurverfassungSalzburg
 import AustrianLawLean.Fragen.FlurverfassungWirkungen
 import AustrianLawLean.Fragen.FMedGVerfahren
 import AustrianLawLean.Fragen.FoerdertransparenzFristen
+import AustrianLawLean.Fragen.FoerdertransparenzLaender
 import AustrianLawLean.Fragen.FoerderungKaernten
 import AustrianLawLean.Fragen.Formvorschriften
 import AustrianLawLean.Fragen.ForstgVerfahren
@@ -3740,6 +3742,7 @@ import AustrianLawLean.Fragen.ServitutenTirVlbg
 import AustrianLawLean.Fragen.Seuchen
 import AustrianLawLean.Fragen.SFBG
 import AustrianLawLean.Fragen.SicherAmArbeitsplatz
+import AustrianLawLean.Fragen.SlbgBauprodG
 import AustrianLawLean.Fragen.Sonderabgaben
 import AustrianLawLean.Fragen.SonntagsarbeitBranchen
 import AustrianLawLean.Fragen.SonntagsarbeitImAlltag
@@ -3774,6 +3777,7 @@ import AustrianLawLean.Fragen.SpitalPatientenUndKontrolle
 import AustrianLawLean.Fragen.SpitalsalltagUndLeitung
 import AustrianLawLean.Fragen.SpitalUndAmbulatorium
 import AustrianLawLean.Fragen.SpitalUndBundesgeld
+import AustrianLawLean.Fragen.SprengmittelFristen
 import AustrianLawLean.Fragen.Staatsbuergerschaft
 import AustrianLawLean.Fragen.Stadtrechte
 import AustrianLawLean.Fragen.StadtrechteRest
@@ -5753,6 +5757,7 @@ import AustrianLawLean.Meldepflichten.SlbgFiakerG
 import AustrianLawLean.Meldepflichten.SlbgTZG
 import AustrianLawLean.Meldepflichten.SlbgWettUG
 import AustrianLawLean.Meldepflichten.SOHAG
+import AustrianLawLean.Meldepflichten.SprengmG
 import AustrianLawLean.Meldepflichten.StHebAG
 import AustrianLawLean.Meldepflichten.StmkBZG
 import AustrianLawLean.Meldepflichten.TirBSFG
@@ -6924,6 +6929,8 @@ import AustrianLawLean.SKAG.Dienste
 import AustrianLawLean.SKAG.Gebuehren
 import AustrianLawLean.SKAG.Kostenbeitrag
 import AustrianLawLean.SKAG.Patient
+import AustrianLawLean.SlbgBauprodG.Strafen
+import AustrianLawLean.SlbgBauprodG.Zulassung
 import AustrianLawLean.SlbgBautenGrStBG.Befreiung
 import AustrianLawLean.SlbgBJG.Zulassung
 import AustrianLawLean.SlbgFiakerG.Unternehmen
@@ -7032,6 +7039,10 @@ import AustrianLawLean.SPG.VorbeugenderSchutz
 import AustrianLawLean.SPG.Wegweisung
 import AustrianLawLean.SPG.Zwang
 import AustrianLawLean.SprengmG.Besitz
+import AustrianLawLean.SprengmG.Fristen
+import AustrianLawLean.SprengmG.Kleinmenge
+import AustrianLawLean.SprengmG.Lager
+import AustrianLawLean.SprengmG.Verantwortliche
 import AustrianLawLean.StabAbgG.Abgabe
 import AustrianLawLean.StAGDV.Aufbewahrung
 import AustrianLawLean.StartWG.Kern
@@ -7263,6 +7274,7 @@ import AustrianLawLean.StmkFischG.Fangregeln
 import AustrianLawLean.StmkFischG.Fischerkarte
 import AustrianLawLean.StmkFleischUGG.Gesetz
 import AustrianLawLean.StmkFleischUGV.Gebuehren
+import AustrianLawLean.StmkFTG.Fristen
 import AustrianLawLean.StmkFwG.Dienstpflicht
 import AustrianLawLean.StmkFwG.Funktionen
 import AustrianLawLean.StmkFwG.Mitglieder
@@ -7849,6 +7861,7 @@ import AustrianLawLean.TirFischG.Revier
 import AustrianLawLean.TirFischG.Schutz
 import AustrianLawLean.TirFischG.Verband
 import AustrianLawLean.TirFischG.Versagung
+import AustrianLawLean.TirFTG.Fristen
 import AustrianLawLean.TirGemKUFG.Fristen
 import AustrianLawLean.TirGemKUFG.Hinterbliebene
 import AustrianLawLean.TirGemKUFG.Versehrtenrente
