@@ -54,11 +54,11 @@ Abfragen am 1. Jänner 2027 beim RIS nach der Norm ‚Steiermärkisches Katastro
 
 /-! ## Stellen ohne Modell
 
-@nicht-modelliert 20000308/p8/abs2-3: Ziele und Beteiligung
-@nicht-modelliert 20000308/p8/abs5: Inhalt des Plans
-@nicht-modelliert 20000308/p8/abs8: Anwendung im Ernstfall, keine Frist
-@nicht-modelliert 20000308/p8/abs10: Verordnungsermächtigung
-@nicht-modelliert 20000308/p8b: Beteiligung und Anhörung; Auflage und Überprüfung stimmen mit § 8 überein
+@nicht-modelliert 20000308/p8@LST40021080/abs2-3: Ziele und Beteiligung
+@nicht-modelliert 20000308/p8@LST40021080/abs5: Inhalt des Plans
+@nicht-modelliert 20000308/p8@LST40021080/abs8: Anwendung im Ernstfall, keine Frist
+@nicht-modelliert 20000308/p8@LST40021080/abs10: Verordnungsermächtigung
+@nicht-modelliert 20000308/p8b@LST40004943: Beteiligung und Anhörung; Auflage und Überprüfung stimmen mit § 8 überein
 -/
 
 -- Modultabelle: §§ 8, 8a Steiermärkisches Katastrophenschutzgesetz | `planNoetig`, `planRechtzeitig`, `nachbarInformieren`
@@ -76,9 +76,9 @@ def stichtag : Datum := ⟨2017, 7, 7⟩
 (§ 8a Abs 1). Für die Abfalleinrichtung gilt § 8 sinngemäß (§ 8a Abs 2); eine Entscheidung nach Abs 9 stützt sich auf den
 Sicherheitsbericht, den es dort nicht ebenso gibt: `offen`.
 
-@key 20000308/p8/abs1
-@key 20000308/p8/abs9
-@key 20000308/p8a -/
+@key 20000308/p8@LST40021080/abs1
+@key 20000308/p8@LST40021080/abs9
+@key 20000308/p8a@LST40021081 -/
 def planNoetig (obereKlasse abfallA : Bool) (absehen : Absehen) : Wertung :=
   if obereKlasse then LandesNotfallplan.planNoetig absehen
   else if abfallA then
@@ -94,19 +94,19 @@ def planRechtzeitig (inbetriebnahme geliefert erstellt : Datum) : Wertung :=
 
 /-- § 8 Abs 4: Sind die Informationen drei Monate vor der Inbetriebnahme oder Änderung geliefert?
 
-@key 20000308/p8/abs4 -/
+@key 20000308/p8@LST40021080/abs4 -/
 def informationenRechtzeitig (inbetriebnahme geliefert : Datum) : Wertung :=
   LandesNotfallplan.informationenRechtzeitig stichtag inbetriebnahme geliefert
 
 /-- § 8 Abs 6: sechs Wochen Auflage.
 
-@key 20000308/p8/abs6 -/
+@key 20000308/p8@LST40021080/abs6 -/
 def auflageReicht (erster letzter : Datum) : Wertung :=
   LandesNotfallplan.auflageReicht stichtag erster letzter
 
 /-- § 8 Abs 7: Muss der Plan jetzt überprüft werden?
 
-@key 20000308/p8/abs7 -/
+@key 20000308/p8@LST40021080/abs7 -/
 def ueberpruefungFaellig (letzte heute : Datum) (wesentlicheAenderung : Wertung) : Wertung :=
   LandesNotfallplan.ueberpruefungFaellig stichtag letzte heute wesentlicheAenderung
 

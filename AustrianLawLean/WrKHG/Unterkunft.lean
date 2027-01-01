@@ -65,7 +65,7 @@ bzw. `none`.
 
 /-! ## Stellen ohne Modell
 
-@nicht-modelliert 20000075/p24/abs1-5: Ermächtigung zur Verarbeitung und Übermittlung, keine Frist
+@nicht-modelliert 20000075/p24@LWI40017451/abs1-5: Ermächtigung zur Verarbeitung und Übermittlung, keine Frist
 -/
 
 -- Modultabelle: §§ 20, 24 Wiener Katastrophenhilfe- und Krisenmanagementgesetz | `zulaessig`, `besteht`, `loeschungUeberfaellig`
@@ -91,8 +91,8 @@ werden bzw. es stehen den Einsatzkräften keine geeigneten Liegenschaften der Ge
 (unbedingt notwendiger Umfang) und `zumutbar` (Beschränkung der Nutzung) sind Wertungen. `mitBescheid` (§ 20 Abs 1) oder
 `gefahrImVerzug` (Abs 3) ist die Form. `ja` heißt nur, dass § 20 nicht entgegensteht.
 
-@key 20000075/p20/abs1
-@key 20000075/p20/abs3 -/
+@key 20000075/p20@LWI40001626/abs1
+@key 20000075/p20@LWI40001626/abs3 -/
 def zulaessig (tag : Datum) (ereignis : Bool) (keineAndereMoeglichkeit geeignet notwendig zumutbar : Wertung)
     (mitBescheid : Bool) (gefahrImVerzug : Wertung) : Wertung :=
   if Datum.lt tag stichtag then .offen
@@ -109,7 +109,7 @@ inductive Art where
 /-- Ist die Höchstdauer am Tag `tag` noch nicht überschritten? `beendigung` ist der Tag, an dem die Einsatzmaßnahmen beendet
 wurden (`none`: noch nicht). Vor dem Geltungsbeginn `offen`.
 
-@key 20000075/p20/abs4 -/
+@key 20000075/p20@LWI40001626/abs4 -/
 def besteht (art : Art) (beendigung : Option Datum) (tag : Datum) : Wertung :=
   if Datum.lt tag stichtag then .offen
   else match beendigung with
@@ -120,7 +120,7 @@ def besteht (art : Art) (beendigung : Option Datum) (tag : Datum) : Wertung :=
 
 /-- § 20 Abs 2 Satz 2: Darf der Anschlag des Bescheides am Tag `heute` abgenommen werden (angebracht am Tag `anschlag`)?
 
-@key 20000075/p20/abs2 -/
+@key 20000075/p20@LWI40001626/abs2 -/
 def anschlagAbnehmbar (anschlag heute : Datum) : Wertung :=
   if Datum.lt anschlag stichtag then .offen
   else if Datum.le (anschlag.plusTage 42) heute then .ja else .nein
@@ -145,7 +145,7 @@ def loeschfristJahre (heute : Datum) (d : Daten) (s : Stelle) : Option Nat :=
 /-- Ist die Löschung am Tag `heute` überfällig (Ereignisbeginn `beginn`)? `andereVerpflichtung`: Eine andere gesetzliche
 Aufbewahrungspflicht steht der Löschung entgegen.
 
-@key 20000075/p24/abs6 -/
+@key 20000075/p24@LWI40017451/abs6 -/
 def loeschungUeberfaellig (beginn heute : Datum) (d : Daten) (s : Stelle) (andereVerpflichtung : Wertung) : Wertung :=
   match loeschfristJahre heute d s with
   | none => .offen
