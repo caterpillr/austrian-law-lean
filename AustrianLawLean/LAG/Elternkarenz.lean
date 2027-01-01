@@ -23,11 +23,11 @@ Abgefragt wurde „LAG §34“ bis „LAG §43“ (Justiz, erste 10 Treffer). Tr
 
 ## Vergleich mit VKG und MSchG
 
-§§ 35 und 36 stimmen mit §§ 2 und 3 VKG in Dauer, Mindestdauer, Teilung, gleichzeitigem Monat und Meldefristen überein; die Planprüfung ist `VKG.Karenz.pruefung`, die Meldefristen sind `MSchG.Meldungen`. Abweichend: § 40 Abs 2 LAG lässt nach dem ersten Lebensjahr eine Kündigung mit vorheriger Zustimmung des Gerichts zu (`lag_kuendigung_karenz`); § 38 Abs 4 und 5 LAG regelt die späte Adoption mit sechs Monaten.
+§§ 35 und 36 stimmen mit §§ 2 und 3 VKG in Dauer, Mindestdauer, Teilung, gleichzeitigem Monat und Meldefristen überein; die Planprüfung ist `VKG.Karenz.pruefung`, die Meldefristen sind `MSchG.Meldungen`. § 40 Abs 2 LAG (Kündigung bei Karenz nach dem ersten Lebensjahr mit vorheriger Zustimmung des Gerichts) hat ein Gegenstück in § 10 Abs 4 MSchG (`MSchG.BefristungEntgelt10.zustimmungNachAbs4`). Abweichend: Bei Karenz im ersten Lebensjahr schließt § 40 Abs 1 LAG die Kündigung ohne Ausnahme aus (`lag_kuendigung_karenz`); § 10 Abs 3 MSchG lässt sie mit Zustimmung des Gerichts zu, etwa bei einer Stilllegung des Betriebs (`MSchG.Mutterschutz.gerichtlicheZustimmungErteilbar`).
 
 ## Annahmen und Lesarten
 
-1. **Alte Fälle:** Für Kinder, die vor dem 1. 11. 2023 geboren (adoptiert, in Pflege genommen) wurden, gibt das Modell zu § 35 Abs 1, 1a und 8, § 36 Abs 1 und 2, § 37 Abs 1, 3, 4 und 7 und § 43 Abs 1 und 1a keine Antwort; die ältere Fassung ist nicht modelliert.
+1. **Alte Fälle:** Für Kinder, die vor dem 1. 11. 2023 geboren (adoptiert, in Pflege genommen) wurden, gibt das Modell zu § 35 Abs 1, 1a und 8, § 36 Abs 1 und 2, § 37 Abs 1 und § 43 Abs 1 und 1a keine Antwort; die ältere Fassung ist nicht modelliert. Die Fristen des § 37 Abs 3, 4 und 7 (`lag_zustimmungFingiert`, `lag_aufschubAntritt`, `lag_begruendungFristgerecht`) fragen nicht nach dem Kind; sie gelten nur für Kinder ab diesem Tag.
 2. **Fristen zwischen Privaten:** Die Fristen von Tagen und Wochen nach § 37 und § 34 werden mit der Verschiebung eines freien letzten Tages als offen gerechnet (`Grundlagen/Fristende`).
 3. **„errechneter Geburtstermin“, ‚Ende der Schutzfrist nach § 172‘, Haushalt, Alleinerziehen, Gründe** sind Eingaben.
 
@@ -50,7 +50,7 @@ Abgefragt wurde „LAG §34“ bis „LAG §43“ (Justiz, erste 10 Treffer). Tr
 * `@nicht-modelliert p37/abs7/satz6: fehlende Begründung berührt die Beendigung nicht`
 * `@nicht-modelliert p38/abs3/satz2: Vereinbarung nach Fristablauf möglich, Vertragsfreiheit`
 * `@nicht-modelliert p38/abs6: Verweis auf §§ 35 bis 37 und 39 bis 43, in den jeweiligen Funktionen`
-* `@nicht-modelliert p39/abs3: Bekanntgabe unverzüglich mit Nachweis, Meldepflicht ohne Rechtsfolge hier`
+* `@nicht-modelliert p39/abs3: Bekanntgabe unverzüglich mit Nachweis; welche Folge eine verspätete Meldung hat, sagt das Gesetz nicht`
 * `@nicht-modelliert p39/abs4/satz1: Anspruch auch nach verbrauchter Karenz, Teilzeit oder späterer Anmeldung; `lag_verhinderungskarenz` nimmt diese Umstände deshalb nicht als Eingabe`
 * `@nicht-modelliert p39/abs4/satz2: Verweis auf §§ 40 bis 43`
 * `@nicht-modelliert p40/abs4: Ablaufhemmung der Beschäftigungsbewilligung nach dem AuslBG, Ausländerbeschäftigungsrecht`
@@ -108,11 +108,11 @@ def lag_antrittMeldungRechtzeitig (geburt am : Datum) : Wertung :=
 def lag_freistellungBeginn (geburt beginn : Datum) (andereFreistellungTage monatTage : Nat) : Option Nat :=
   if Datum.lt geburt beginn then some (monatTage + andereFreistellungTage) else none
 
-/-- § 34 Abs 5: Karenz nach § 39 im unmittelbaren Anschluss, wenn die Verhinderung der Mutter während der Freistellung eintritt und über ihr Ende andauert.
+/-- § 34 Abs 5: Karenz nach § 39 im unmittelbaren Anschluss, wenn die Verhinderung der Mutter während der Freistellung eintritt und über ihr Ende andauert. Fehlen Bekanntgabe oder Nachweis (Satz 2), ist die Antwort `offen`: Das Gesetz nennt keine Folge.
     @key 20011524/p34/abs5/satz1
     @key 20011524/p34/abs5/satz2 -/
-def lag_karenzNachFreistellung (verhinderungWaehrend dauertUeberEnde bekanntUndNachgewiesen : Bool) : Bool :=
-  verhinderungWaehrend && dauertUeberEnde && bekanntUndNachgewiesen
+def lag_karenzNachFreistellung (verhinderungWaehrend dauertUeberEnde bekanntUndNachgewiesen : Bool) : Wertung :=
+  if verhinderungWaehrend && dauertUeberEnde then (if bekanntUndNachgewiesen then .ja else .offen) else .nein
 
 /-- § 34 Abs 6: Besteht am `tag` Kündigungs- und Entlassungsschutz? Er beginnt mit der Vorankündigung, einer späteren Vereinbarung oder (Frühgeburt) der Meldung des Antritts, frühestens vier Monate vor dem errechneten Geburtstermin, und endet vier Wochen nach dem Ende der Freistellung.
     @key 20011524/p34/abs6/satz1
@@ -186,13 +186,13 @@ def lag_beginnMutter : BeginnMutter → Wertung
   | .spaeter => .offen
   | _ => .ja
 
-/-- § 35 Abs 3 und 4: Hat die Mutter Anspruch auf Karenz, beginnt die des Vaters frühestens mit Ablauf ihres Beschäftigungsverbots; sonst nach 8 oder 12 Wochen, mit der GSVG/BSVG-Verkürzung `none`.
+/-- § 35 Abs 3 und 4: Erster möglicher Tag der Karenz des Vaters. Hat die Mutter Anspruch auf Karenz, beginnt sie frühestens „mit dem Ablauf“ ihres Beschäftigungsverbots, also am Tag nach dessen letztem Tag `endeVerbot`; sonst am Tag nach dem Ablauf von 8 oder 12 Wochen ab der Geburt. Mit der GSVG/BSVG-Verkürzung `none`.
     @key 20011524/p35/abs3
     @key 20011524/p35/abs4/satz1
     @key 20011524/p35/abs4/satz2 -/
 def lag_vaterFruehestensTag (mutterHatAnspruch besondereGeburt betriebshilfeVerkuerzt : Bool) (geburt endeVerbot : Datum) : Option Datum :=
-  if mutterHatAnspruch then some endeVerbot
-  else (lag_freistellungFristWochen besondereGeburt betriebshilfeVerkuerzt).map fun w => geburt.plusTage (7 * w)
+  if mutterHatAnspruch then some (endeVerbot.plusTage 1)
+  else (lag_freistellungFristWochen besondereGeburt betriebshilfeVerkuerzt).map fun w => geburt.plusTage (7 * w + 1)
 
 /-- § 35 Abs 5, § 36 Abs 1 Satz 1 und 3: Prüfung eines Karenzplans in Lebensmonaten (zweimal teilbar, jeder Teil mindestens zwei Monate, gleichzeitiger Wechselmonat), wie § 3 VKG. `none`: Kind vor dem 1. 11. 2023.
     @key 20011524/p35/abs5
@@ -235,11 +235,11 @@ def lag_wechselFrist (nachSchutzfrist : Bool) (monateDesAnderen : Nat) : Austria
 def lag_aufschub (kindTag : Datum) (karenzEndeMonat : Nat) (verlaengert beideSchiebenAuf : Bool) : Option Bool :=
   if neuesKarenzrecht kindTag then some (AustrianLawLean.VKG.Karenz.aufschiebenMoeglich karenzEndeMonat verlaengert beideSchiebenAuf) else none
 
-/-- § 37 Abs 1 Satz 1 und Abs 2 Satz 1: Bis wann darf der aufgeschobene Teil verbraucht werden? Bis zum Ablauf des siebenten Lebensjahres; ist die Karenz länger als der Rest ab Schuleintritt oder liegt der Schuleintritt später, kann aus Anlass des Schuleintritts vereinbart werden.
+/-- § 37 Abs 1 Satz 1 und Abs 2 Satz 1: Bis wann darf der aufgeschobene Teil verbraucht werden? Bis zum Ablauf des siebenten Lebensjahres; danach kann der Verbrauch aus Anlass des Schuleintritts nur vereinbart werden (`offen`), wenn der Rest länger ist als die Zeit vom Schuleintritt bis zum siebenten Geburtstag oder der Schuleintritt später liegt. Ist der Rest genau so lang, reicht das nicht („länger als“).
     @key p37/abs2/satz1, p37/abs2/satz2 -/
 def lag_aufschubVerbrauch (geburt tag schuleintritt : Datum) (restMonate : Nat) : Wertung :=
   if Datum.lt tag (geburt.plusJahre 7) then .ja
-  else if Datum.lt (schuleintritt.plusMonate restMonate) (geburt.plusJahre 7) then .nein else .offen
+  else if Datum.le (schuleintritt.plusMonate restMonate) (geburt.plusJahre 7) && Datum.lt schuleintritt (geburt.plusJahre 7) then .nein else .offen
 
 /-- § 37 Abs 3 Satz 2: Die Zustimmung gilt als erteilt, wenn binnen zwei Wochen keine Einigung und binnen weiterer zwei Wochen keine Klage der Arbeitgeberseite kommt. `klage`: Tag der Klage.
     @key p37/abs3/satz1, p37/abs3/satz2 -/
@@ -284,10 +284,10 @@ def lag_adoptionStufe (geburt aufnahme : Datum) : AdoptionStufe :=
   else if Datum.lt aufnahme (Datum.geburtstag geburt 7) then .bis7Jahre
   else .keine
 
-/-- § 38 Abs 2: Die Karenz beginnt mit dem Tag der Annahme oder Übernahme oder im Anschluss an die Karenz des anderen.
+/-- § 38 Abs 2: Die Karenz beginnt mit dem Tag der Annahme oder Übernahme oder im Anschluss an die Karenz des anderen; hat der andere keinen Anspruch (§ 35 Abs 7), auch später.
     @key p38/abs2 -/
-def lag_adoptionBeginn (aufnahme beginn : Datum) (endeAnderer : Option Datum) : Bool :=
-  decide (beginn = aufnahme) || endeAnderer.any (fun e => decide (beginn = e.plusTage 1))
+def lag_adoptionBeginn (aufnahme beginn : Datum) (endeAnderer : Option Datum) (andererOhneAnspruch : Bool) : Bool :=
+  decide (beginn = aufnahme) || (andererOhneAnspruch && Datum.lt aufnahme beginn) || endeAnderer.any (fun e => decide (beginn = e.plusTage 1))
 
 /-- § 38 Abs 3 Satz 1: Bei Antritt zum frühestmöglichen Zeitpunkt sind Beginn und Dauer unverzüglich bekannt zu geben.
     @key p38/abs3/satz1 -/
@@ -298,8 +298,10 @@ theorem lag_adoption_grenzen :
     lag_adoptionStufe ⟨2024, 1, 10⟩ ⟨2025, 7, 9⟩ = .bis18Monate ∧ lag_adoptionStufe ⟨2024, 1, 10⟩ ⟨2025, 7, 10⟩ = .bis2Jahre ∧
     lag_adoptionStufe ⟨2024, 1, 10⟩ ⟨2026, 1, 9⟩ = .bis2Jahre ∧ lag_adoptionStufe ⟨2024, 1, 10⟩ ⟨2026, 1, 10⟩ = .bis7Jahre ∧
     lag_adoptionStufe ⟨2024, 1, 10⟩ ⟨2031, 1, 9⟩ = .bis7Jahre ∧ lag_adoptionStufe ⟨2024, 1, 10⟩ ⟨2031, 1, 10⟩ = .keine ∧
-    lag_adoptionBeginn ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ none = true ∧ lag_adoptionBeginn ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ (some ⟨2026, 5, 31⟩) = true ∧
-    lag_adoptionBeginn ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ (some ⟨2026, 5, 31⟩) = false := by decide +kernel
+    lag_adoptionBeginn ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ none false = true ∧ lag_adoptionBeginn ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ (some ⟨2026, 5, 31⟩) false = true ∧
+    lag_adoptionBeginn ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ (some ⟨2026, 5, 31⟩) false = false ∧
+    lag_adoptionBeginn ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ none true = true ∧ lag_adoptionBeginn ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ none false = false ∧
+    lag_adoptionBeginn ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ none true = false ∧ lag_adoptionBeginn ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ none true = true := by decide +kernel
 
 /-- Die Ereignisse des § 39 Abs 2; nur diese („liegt nur vor bei“). -/
 inductive Ereignis where
@@ -405,7 +407,8 @@ theorem lag_elternkarenz_raender :
     lag_vorankuendigungRechtzeitig ⟨2027, 6, 15⟩ ⟨2027, 3, 15⟩ = true ∧ lag_vorankuendigungRechtzeitig ⟨2027, 6, 15⟩ ⟨2027, 3, 16⟩ = false ∧
     lag_antrittMeldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = .ja ∧ lag_antrittMeldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = .nein ∧
     lag_freistellungBeginn ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ 5 30 = some 35 ∧ lag_freistellungBeginn ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ 5 30 = none ∧
-    lag_karenzNachFreistellung true true true = true ∧ lag_karenzNachFreistellung true false true = false ∧
+    lag_karenzNachFreistellung true true true = .ja ∧ lag_karenzNachFreistellung true false true = .nein ∧
+    lag_karenzNachFreistellung true true false = .offen ∧ lag_karenzNachFreistellung false true true = .nein ∧
     lag_freistellungSchutz ⟨2026, 9, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ ⟨2026, 10, 31⟩ = .nein ∧
     lag_freistellungSchutz ⟨2026, 9, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ ⟨2026, 11, 1⟩ = .ja ∧
     lag_freistellungSchutz ⟨2026, 9, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ ⟨2027, 4, 30⟩ = .ja ∧
@@ -416,9 +419,9 @@ theorem lag_fristen_karenz_raender :
     lag_karenzAnspruch true true false false = true ∧ lag_karenzAnspruch true true true false = false ∧
     lag_karenzAnspruch true true true true = true ∧ lag_karenzAnspruch true false false false = false ∧
     lag_beginnMutter .nachUrlaub = .ja ∧ lag_beginnMutter .spaeter = .offen ∧
-    lag_vaterFruehestensTag true false false ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = some ⟨2027, 4, 26⟩ ∧
-    lag_vaterFruehestensTag false false false ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = some ⟨2027, 4, 26⟩ ∧
-    lag_vaterFruehestensTag false true false ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = some ⟨2027, 5, 24⟩ ∧
+    lag_vaterFruehestensTag true false false ⟨2027, 3, 1⟩ ⟨2027, 5, 3⟩ = some ⟨2027, 5, 4⟩ ∧
+    lag_vaterFruehestensTag false false false ⟨2027, 3, 1⟩ ⟨2027, 5, 3⟩ = some ⟨2027, 4, 27⟩ ∧
+    lag_vaterFruehestensTag false true false ⟨2027, 3, 1⟩ ⟨2027, 5, 3⟩ = some ⟨2027, 5, 25⟩ ∧
     lag_karenzMeldung false ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ ⟨2027, 4, 26⟩ = .ja ∧
     lag_karenzMeldung false ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ ⟨2027, 4, 27⟩ = .nein ∧
     lag_karenzMeldung true ⟨2027, 3, 1⟩ ⟨2027, 5, 7⟩ ⟨2027, 5, 7⟩ = .ja ∧
@@ -467,7 +470,11 @@ theorem lag_karenz_schutz_und_aufschub_raender :
     lag_karenzSchutz ⟨2026, 1, 1⟩ ⟨2026, 1, 10⟩ ⟨2026, 9, 1⟩ ⟨2027, 3, 31⟩ ⟨2026, 4, 30⟩ false = .nein ∧
     lag_karenzSchutz ⟨2026, 1, 1⟩ ⟨2026, 1, 10⟩ ⟨2026, 9, 1⟩ ⟨2027, 3, 31⟩ ⟨2026, 5, 1⟩ false = .ja ∧
     lag_wechselFrist true 1 = .bisEndeSchutzfrist ∧ lag_wechselFrist false 1 = .monateVorEnde 3 ∧
-    lag_aufschubVerbrauch ⟨2027, 1, 1⟩ ⟨2034, 1, 2⟩ ⟨2033, 9, 1⟩ 4 = .offen ∧
+    lag_aufschubVerbrauch ⟨2027, 1, 1⟩ ⟨2034, 1, 2⟩ ⟨2033, 9, 1⟩ 4 = .nein ∧
+    lag_aufschubVerbrauch ⟨2027, 1, 1⟩ ⟨2034, 1, 2⟩ ⟨2033, 9, 1⟩ 5 = .offen ∧
+    lag_aufschubVerbrauch ⟨2027, 1, 1⟩ ⟨2034, 1, 2⟩ ⟨2034, 1, 1⟩ 0 = .offen ∧
+    lag_aufschubVerbrauch ⟨2027, 1, 1⟩ ⟨2034, 1, 2⟩ ⟨2033, 12, 31⟩ 0 = .nein ∧
+    lag_aufschubVerbrauch ⟨2027, 1, 1⟩ ⟨2034, 10, 1⟩ ⟨2034, 9, 1⟩ 1 = .offen ∧
     lag_aufschubAntritt ⟨2027, 6, 1⟩ ⟨2027, 10, 1⟩ false (some ⟨2027, 6, 29⟩) = .nein ∧
     lag_aufschubAntritt ⟨2027, 6, 1⟩ ⟨2027, 10, 1⟩ false (some ⟨2027, 6, 30⟩) = .ja ∧
     lag_aufschubAntritt ⟨2027, 6, 1⟩ ⟨2027, 10, 1⟩ true (some ⟨2027, 6, 29⟩) = .ja ∧

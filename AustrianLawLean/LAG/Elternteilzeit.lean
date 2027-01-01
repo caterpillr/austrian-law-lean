@@ -21,7 +21,7 @@ Abgefragt wurde „LAG §44“ bis „LAG §56“ (Justiz, erste 10 Treffer). Ei
 
 ## Vergleich mit MSchG und VKG
 
-Das Verfahren nach §§ 47 und 48 (Fristen, gerichtlicher Vergleich, Klagen) ist in `MSchG.TeilzeitVerfahren15k` gerechnet und wird hier wiederverwendet; die Schutz- und Anfechtungsregeln in `MSchG.KarenzSchutz`. Abweichend: Der Austritt nach § 54 LAG ist anders befristet als § 15r MSchG (dort vor dem Ende der Karenz bzw. während der Schutzfrist).
+Das Verfahren nach §§ 47 und 48 (Fristen, gerichtlicher Vergleich, Klagen) ist in `MSchG.TeilzeitVerfahren15k` gerechnet und wird hier wiederverwendet; die Schutz- und Anfechtungsregeln in `MSchG.KarenzSchutz`. Abweichend ist der Austritt nach § 54 LAG befristet: bis sechs Wochen **nach** dem Ende der Karenz und drei Monate ab Geburt oder Annahme. Nach § 15r MSchG (`MSchG.KarenzErsatzAustritt15m`) geht er nur während der Schutzfrist nach der Geburt, bis acht Wochen nach der Annahme und bis drei Monate **vor** dem Ende der Karenz (zwei Monate, wenn sie kürzer als drei Monate dauert).
 
 ## Annahmen und Lesarten
 
@@ -101,28 +101,26 @@ def lag_bandbreite (vorher nachher : Nat) : Bool := decide (5 * nachher ≤ 4 * 
 inductive Teilzeitrecht where
   /-- § 44 Abs 1: Anspruch. -/
   | anspruch
-  /-- § 44 Abs 4: Bis 20 Beschäftigte, die Betriebsvereinbarung kann den Anspruch geben. -/
-  | nurBetriebsvereinbarung
   /-- § 45: Kein Anspruch, nur Vereinbarung. -/
   | nurVereinbarung
   deriving DecidableEq, Repr
 
 /-- § 44 Abs 1 und 4, § 45: Welches Recht auf Teilzeit besteht, bei einer Bekanntgabe ab dem 1. 11. 2023? `none`: ältere Bekanntgabe. `betriebsvereinbarung`: eine Betriebsvereinbarung nach § 345 Abs 1 Z 26 gibt den Anspruch.
-    Mehrheit der Voraussetzungen: drei Jahre Dienstzeit, Betriebsgröße, Bandbreite, kein Lehrverhältnis.
+    Nötig sind drei Jahre Dienstzeit, mehr als 20 Beschäftigte oder die Betriebsvereinbarung, die Bandbreite und kein Lehrverhältnis. Ohne Anspruch bleibt die Vereinbarung nach § 45, auch im kleinen Betrieb; auch sie muss die Bandbreite einhalten.
     @key p44/abs1/satz1, p44/abs1/z1, p44/abs1/s1/satz2, p44/abs4/satz1, p44/abs4/satz2, p45/t1 -/
 def lag_teilzeitrecht (bekanntgabe : Datum) (l : Lage) (betriebsvereinbarung : Bool) : Option Teilzeitrecht :=
   if neuesTeilzeitrecht bekanntgabe then
-    some (if decide (36 ≤ l.dienstMonate) && !l.lehrling && lag_bandbreite l.vorherZehntel l.nachherZehntel then
-      (if lag_betriebGross l then .anspruch
-       else if betriebsvereinbarung then .anspruch else .nurBetriebsvereinbarung)
-    else .nurVereinbarung)
+    some (if decide (36 ≤ l.dienstMonate) && !l.lehrling && lag_bandbreite l.vorherZehntel l.nachherZehntel &&
+        (lag_betriebGross l || betriebsvereinbarung) then .anspruch else .nurVereinbarung)
   else none
 
 /-- Befund (§ 44 Abs 1 Z 1 bis 3, Abs 3, 4): 36 Monate, mehr als 20 oder Saisonschnitt über 20, mindestens 20 % weniger und 12 Stunden; 20 Beschäftigte geben nur mit Betriebsvereinbarung einen Anspruch. -/
 theorem lag_teilzeit_betrieb :
     lag_teilzeitrecht ⟨2027, 1, 1⟩ ⟨36, 21, none, 400, 320, false⟩ false = some .anspruch ∧
     lag_teilzeitrecht ⟨2027, 1, 1⟩ ⟨35, 21, none, 400, 320, false⟩ false = some .nurVereinbarung ∧
-    lag_teilzeitrecht ⟨2027, 1, 1⟩ ⟨36, 20, none, 400, 320, false⟩ false = some .nurBetriebsvereinbarung ∧
+    lag_teilzeitrecht ⟨2027, 1, 1⟩ ⟨36, 20, none, 400, 320, false⟩ false = some .nurVereinbarung ∧
+    lag_teilzeitrecht ⟨2027, 1, 1⟩ ⟨36, 20, none, 400, 320, false⟩ true = some .anspruch ∧
+    lag_teilzeitrecht ⟨2027, 1, 1⟩ ⟨35, 20, none, 400, 320, false⟩ true = some .nurVereinbarung ∧
     lag_teilzeitrecht ⟨2027, 1, 1⟩ ⟨36, 20, some 21, 400, 320, false⟩ false = some .anspruch ∧
     lag_teilzeitrecht ⟨2027, 1, 1⟩ ⟨36, 20, some 20, 400, 320, false⟩ true = some .anspruch ∧
     lag_teilzeitrecht ⟨2027, 1, 1⟩ ⟨36, 21, none, 400, 321, false⟩ false = some .nurVereinbarung ∧
@@ -134,7 +132,7 @@ theorem lag_teilzeit_betrieb :
 /-- § 44 Abs 1 Satz 1 bis 3: Höchstausmaß in Monaten: sieben Jahre, abzüglich der Zeit von der Geburt bis zum frühesten Beginn und der Elternkarenz beider, zuzüglich der Zeit zwischen siebtem Geburtstag und späterem Schuleintritt.
     @key p44/abs1/satz2, p44/abs1/satz3 -/
 def lag_hoechstausmassMonate (bisFruehestens karenzBeider nachSiebtemBisSchule : Nat) : Nat :=
-  84 - (bisFruehestens + karenzBeider) + nachSiebtemBisSchule
+  84 + nachSiebtemBisSchule - (bisFruehestens + karenzBeider)
 
 /-- § 44 Abs 1 Satz 1: Anspruch nur bis zum Ablauf des achten Lebensjahres des Kindes. -/
 def lag_imZeitraum (geburt tag : Datum) : Bool := Datum.lt tag (geburt.plusJahre 8)
@@ -146,7 +144,7 @@ def lag_imZeitraum (geburt tag : Datum) : Bool := Datum.lt tag (geburt.plusJahre
 def lag_teilzeitZulaessig (haushaltOderObsorge andererInKarenz schonGenutzt : Bool) (dauerMonate : Nat) : Bool :=
   haushaltOderObsorge && !andererInKarenz && !schonGenutzt && decide (2 ≤ dauerMonate)
 
-/-- § 46 Abs 3: Frühester Antritt: nach dem Beschäftigungsverbot der Mutter (`endeVerbot`); ist die Mutter nicht Arbeitnehmerin, für den Vater nach 8 oder 12 Wochen (`lag_vaterFruehestensTag`).
+/-- § 46 Abs 3: Erster möglicher Tag: nach dem Beschäftigungsverbot der Mutter (`endeVerbot`); ist die Mutter nicht Arbeitnehmerin, für den Vater nach 8 oder 12 Wochen (`lag_vaterFruehestensTag`).
     @key p46/abs3/satz1, p46/abs3/z1, p46/abs3/z2, p46/abs3/s1/satz1 -/
 def lag_teilzeitFruehestens (vater mutterArbeitnehmerin besondereGeburt betriebshilfeVerkuerzt : Bool) (geburt endeVerbot : Datum) : Option Datum :=
   AustrianLawLean.LAG.Elternkarenz.lag_vaterFruehestensTag (!vater || mutterArbeitnehmerin) besondereGeburt betriebshilfeVerkuerzt geburt endeVerbot
@@ -162,7 +160,6 @@ def lag_bekanntgabeRechtzeitig (mutter fruehesterAntritt : Bool) (geburt endeSch
     @key p46/abs5/satz2, p46/abs6/satz2 -/
 def lag_aenderungVorlaufMonate (teilzeitMonate : Nat) : Nat := if teilzeitMonate < 3 then 2 else 3
 
-
 /-- § 46 Abs 7: Sonderzahlungen im Kalenderjahr mit Teilzeit im Verhältnis von Voll- und Teilzeit (Zähler, Nenner); `teilzeitMonate` ≤ 12.
     @key p46/abs7 -/
 def lag_sonderzahlungen (voll teilzeitPromille teilzeitMonate : Nat) : Option (Nat × Nat) :=
@@ -172,10 +169,10 @@ def lag_sonderzahlungen (voll teilzeitPromille teilzeitMonate : Nat) : Option (N
 theorem lag_elternteilzeit_raender :
     lag_teilzeitZulaessig true false false 2 = true ∧ lag_teilzeitZulaessig true false false 1 = false ∧
     lag_teilzeitZulaessig false false false 6 = false ∧ lag_teilzeitZulaessig true true false 6 = false ∧
-    lag_teilzeitZulaessig true false true 6 = false ∧ lag_hoechstausmassMonate 3 12 5 = 74 ∧
+    lag_teilzeitZulaessig true false true 6 = false ∧ lag_hoechstausmassMonate 3 12 5 = 74 ∧ lag_hoechstausmassMonate 40 46 5 = 3 ∧
     lag_imZeitraum ⟨2025, 4, 1⟩ ⟨2033, 3, 31⟩ = true ∧ lag_imZeitraum ⟨2025, 4, 1⟩ ⟨2033, 4, 1⟩ = false ∧
-    lag_teilzeitFruehestens true false true false ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = some ⟨2027, 5, 24⟩ ∧
-    lag_teilzeitFruehestens false false true false ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = some ⟨2027, 4, 26⟩ ∧
+    lag_teilzeitFruehestens true false true false ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = some ⟨2027, 5, 25⟩ ∧
+    lag_teilzeitFruehestens false false true false ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = some ⟨2027, 4, 27⟩ ∧
     lag_aenderungVorlaufMonate 2 = 2 ∧ lag_aenderungVorlaufMonate 3 = 3 ∧ lag_sonderzahlungen 1200 500 6 = some (10800000, 12000) ∧
     lag_sonderzahlungen 1200 500 13 = none ∧ lag_sonderzahlungen 1200 1001 6 = none ∧
     lag_bekanntgabeRechtzeitig false false ⟨2027, 3, 1⟩ ⟨2027, 5, 10⟩ ⟨2027, 12, 1⟩ ⟨2027, 9, 1⟩ = .ja ∧
@@ -351,10 +348,10 @@ theorem lag_teilzeit_weitere_raender :
     lag_lageAnspruch ⟨2027, 1, 1⟩ ⟨36, 21, none, 1, 1, false⟩ false = some .anspruch := by
   decide +kernel
 
-/-- Karenz statt Teilzeit: der siebente Tag zählt noch. Die Lage der Arbeitszeit: bei 20 Beschäftigten nur mit Betriebsvereinbarung. -/
+/-- Karenz statt Teilzeit: der siebente Tag zählt noch. Die Lage der Arbeitszeit: bei 20 Beschäftigten ein Anspruch nur mit Betriebsvereinbarung. -/
 theorem lag_teilzeit_lage_raender :
     lag_karenzStattTeilzeit ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 8⟩ = some .ja ∧
-    lag_lageAnspruch ⟨2027, 1, 1⟩ ⟨36, 20, none, 1, 1, false⟩ false = some .nurBetriebsvereinbarung ∧
+    lag_lageAnspruch ⟨2027, 1, 1⟩ ⟨36, 20, none, 1, 1, false⟩ false = some .nurVereinbarung ∧
     lag_lageAnspruch ⟨2027, 1, 1⟩ ⟨36, 20, none, 1, 1, false⟩ true = some .anspruch := by
   decide +kernel
 

@@ -26,7 +26,7 @@ Gleich: § 82 Abs 1 und 2 (`AVRAG.Betriebsuebergang.eintritt`), § 83 (`gesperrt
 ## Annahmen und Lesarten
 
 1. Fristen rücken nach § 903 ABGB an freien Tagen.
-2. Eine Erklärung am Tag des Übergangs oder danach fällt unter § 82 Abs 5, eine davor unter Abs 4.
+2. Eine Erklärung am Tag des Übergangs oder danach fällt unter § 82 Abs 5, eine davor unter Abs 4. Liegt der Übergang mindestens einen Monat nach der Verständigung, passt Abs 5 seinem Wortlaut nach nicht; läuft die Monatsfrist wegen eines Wochenendes oder Feiertags dann noch, ist die Antwort `offen`.
 3. § 85 Abs 2: Die Fünf-Jahres- und die Ein-Jahres-Grenze sind als Zeitraum gelesen, in dem der Anspruch entstehen muss.
 
 ## Nicht modelliert
@@ -54,7 +54,7 @@ Gleich: § 82 Abs 1 und 2 (`AVRAG.Betriebsuebergang.eintritt`), § 83 (`gesperrt
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 82 bis 85 | `lag_ablehnung_grenzen`, `lag_widerspruch_laenger`, `lag_haftung_grenzen`
+-- Modultabelle: §§ 82 bis 85 LAG (Betriebsübergang: Eintritt, Ablehnung, Widerspruch, Kollektivvertrag, Pensionszusage, Haftung) | `lag_ablehnung_grenzen`, `lag_widerspruch_laenger`, `lag_haftung_grenzen`
 
 namespace AustrianLawLean.LAG.Betriebsuebergang
 
@@ -80,11 +80,11 @@ theorem lag_eintritt_beispiele :
 /-! ### § 82 Abs 4 und 5: Ablehnung -/
 
 /-- § 82 Abs 4 Satz 1 und Abs 5 Satz 1: Ob die Erklärung, nicht mit der Erwerberin fortzusetzen, rechtzeitig ist: innerhalb eines Monats nach der
-    Verständigung; ab dem Übergangstag nur, wenn zwischen Verständigung und Übergang weniger als ein Monat lag.
+    Verständigung; ab dem Übergangstag sicher nur, wenn zwischen Verständigung und Übergang weniger als ein Monat lag (sonst höchstens `offen`, Annahme 2).
 
     @key p82/abs4/satz1, p82/abs5/satz1 -/
 def lag_ablehnungWirksam (verstaendigung uebergang erklaerung : Datum) : Wertung :=
-  (Wertung.ofBool (Datum.lt erklaerung uebergang || Datum.lt uebergang (verstaendigung.plusMonate 1))).und
+  (if Datum.lt erklaerung uebergang || Datum.lt uebergang (verstaendigung.plusMonate 1) then Wertung.ja else .offen).und
     (Elternkarenz.bisZum (verstaendigung.plusMonate 1) erklaerung)
 
 /-- § 82 Abs 4 Satz 2 und Abs 5 Satz 2: Bei Erklärung vor dem Übergang endet das Arbeitsverhältnis mit dem Übergangstag, sonst mit der Erklärung.
@@ -101,7 +101,7 @@ structure Folge where
   kuendigungsentschaedigung : Bool
   deriving DecidableEq, Repr
 
-/-- § 82 Abs 4 Satz 3 und 4, Abs 5 Satz 3 und 4: Ansprüche wie bei einer Arbeitgeberkündigung, aber keine Kündigungsentschädigung.
+/-- § 82 Abs 4 Satz 3 und 4, Abs 5 Satz 3 und 4: Ansprüche wie bei einer Arbeitgeberkündigung, aber keine Kündigungsentschädigung. `none`, solange die Ablehnung nicht feststeht.
 
     @key p82/abs4/satz3, p82/abs4/satz4, p82/abs5/satz3, p82/abs5/satz4 -/
 def lag_folgeDerAblehnung (wirksam : Wertung) : Option Folge :=
@@ -110,7 +110,7 @@ def lag_folgeDerAblehnung (wirksam : Wertung) : Option Folge :=
   | _ => none
 
 /-- Grenztage: Verständigung am 10. März 2027, Übergang am 1. Juni: rechtzeitig bis 12. April (der 10. ist ein Samstag). Übergang am 1. April: auch nach dem
-    Übergang bis 12. April. Übergang erst am 1. Juni: eine Erklärung ab dem Übergang zählt nicht. -/
+    Übergang bis 12. April. Nach dem 12. April ist es in beiden Fällen zu spät. -/
 theorem lag_ablehnung_grenzen :
     lag_ablehnungWirksam ⟨2027, 3, 10⟩ ⟨2027, 6, 1⟩ ⟨2027, 4, 12⟩ = .ja ∧
     lag_ablehnungWirksam ⟨2027, 3, 10⟩ ⟨2027, 6, 1⟩ ⟨2027, 4, 13⟩ = .nein ∧
@@ -223,11 +223,11 @@ theorem lag_pension_faelle :
 def lag_haftungVeraeusserin (uebergang entstehung : Datum) (fiktiv tatsaechlich : Nat) : Nat :=
   Betriebsuebergang.veraeussererHaftungAbfertigung uebergang entstehung fiktiv tatsaechlich
 
-/-- § 85 Abs 2 Satz 3: Sind Sicherungsmittel übertragen, haftet sie nur für die Differenz zum fiktiven Anspruch und nur ein Jahr.
+/-- § 85 Abs 2 Satz 3: Sind Sicherungsmittel übertragen, haftet sie nur für die Differenz zum fiktiven Anspruch und nur ein Jahr, nie für mehr als den Anspruch selbst (`tatsaechlich`).
 
     @key p85/abs2/satz3 -/
-def lag_haftungMitSicherung (uebergang entstehung : Datum) (fiktiv sicherungsmittel : Nat) : Nat :=
-  if Datum.le entstehung (Datum.plusJahre uebergang 1) then fiktiv - sicherungsmittel else 0
+def lag_haftungMitSicherung (uebergang entstehung : Datum) (fiktiv sicherungsmittel tatsaechlich : Nat) : Nat :=
+  if Datum.le entstehung (Datum.plusJahre uebergang 1) then min tatsaechlich (fiktiv - sicherungsmittel) else 0
 
 /-- § 85 Abs 3: Nach Ablehnung gemäß § 82 Abs 5 haftet die Erwerberin für die Abfertigung nur mit dem, was bei ihr entstanden oder gewachsen ist (Cent).
 
@@ -240,17 +240,19 @@ def lag_haftungErwerberinNachAblehnung (anspruchGesamt anspruchBeimUebergang : N
 theorem lag_haftung_grenzen :
     lag_haftungVeraeusserin ⟨2027, 3, 1⟩ ⟨2032, 3, 1⟩ 1000000 1500000 = 1000000 ∧
     lag_haftungVeraeusserin ⟨2027, 3, 1⟩ ⟨2032, 3, 2⟩ 1000000 1500000 = 0 ∧
-    lag_haftungMitSicherung ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ 1000000 600000 = 400000 ∧
-    lag_haftungMitSicherung ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ 1000000 600000 = 0 ∧
-    lag_haftungMitSicherung ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ 600000 1000000 = 0 ∧
+    lag_haftungMitSicherung ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ 1000000 600000 1500000 = 400000 ∧
+    lag_haftungMitSicherung ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ 1000000 600000 300000 = 300000 ∧
+    lag_haftungMitSicherung ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ 1000000 600000 1500000 = 0 ∧
+    lag_haftungMitSicherung ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ 600000 1000000 1500000 = 0 ∧
     lag_haftungErwerberinNachAblehnung 1200000 1000000 = 200000 := by decide
 
 /-- Ränder der Ablehnung: Erklärung am Übergangstag, Übergang genau einen Monat nach der Verständigung. -/
 theorem lag_ablehnung_uebergangstag :
-    lag_ablehnungWirksam ⟨2027, 3, 10⟩ ⟨2027, 4, 10⟩ ⟨2027, 4, 12⟩ = .nein ∧
+    lag_ablehnungWirksam ⟨2027, 3, 10⟩ ⟨2027, 4, 10⟩ ⟨2027, 4, 12⟩ = .offen ∧
     lag_ablehnungWirksam ⟨2027, 3, 10⟩ ⟨2027, 4, 9⟩ ⟨2027, 4, 12⟩ = .ja ∧
     lag_ablehnungWirksam ⟨2027, 3, 10⟩ ⟨2027, 4, 1⟩ ⟨2027, 4, 1⟩ = .ja ∧
-    lag_ablehnungWirksam ⟨2027, 3, 10⟩ ⟨2027, 4, 11⟩ ⟨2027, 4, 11⟩ = .nein ∧
+    lag_ablehnungWirksam ⟨2027, 3, 10⟩ ⟨2027, 4, 11⟩ ⟨2027, 4, 11⟩ = .offen ∧
+    lag_ablehnungWirksam ⟨2027, 3, 10⟩ ⟨2027, 4, 11⟩ ⟨2027, 4, 13⟩ = .nein ∧
     lag_endeNachAblehnung ⟨2027, 4, 1⟩ ⟨2027, 4, 1⟩ = ⟨2027, 4, 1⟩ ∧
     lag_kvEntgelt 200000 180000 = 200000 ∧ lag_kvEntgelt 180000 200000 = 200000 ∧
     lag_haftungVeraeusserin ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ 1000000 400000 = 400000 ∧

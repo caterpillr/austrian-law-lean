@@ -83,7 +83,7 @@ Abgefragt wurde „LAG §69“ bis „LAG §81“ (Justiz, erste 10 Treffer): ke
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 69 bis 81 | `lag_bewilligung_schweiz`, `lag_ohne_durchschnitt`, `lag_meldung_grenze`
+-- Modultabelle: §§ 69 bis 81 LAG (Überlassung: Begriff, Zustimmung, Bewilligung, Entgelt, Urlaub, Meldung, Untersagung) | `lag_bewilligung_schweiz`, `lag_ohne_durchschnitt`, `lag_meldung_grenze`
 
 namespace AustrianLawLean.LAG.Ueberlassung
 
@@ -99,7 +99,7 @@ open AustrianLawLean.AUeG
 def lag_ueberlassungAbs1 (anDritteZurVerfuegung fuerDritte unterDerenKontrolle : Bool) : Bool :=
   anDritteZurVerfuegung && fuerDritte && unterDerenKontrolle
 
-/-- § 69 Abs 5: Werkvertrag im Betrieb der Werkbestellerin, geprüft wie nach § 4 Abs 2 AÜG.
+/-- § 69 Abs 5: Werkvertrag im Betrieb der Werkbestellerin, geprüft wie nach § 4 Abs 2 AÜG. Der Absatz gilt neben Abs 1 („insbesondere auch“): Trifft eine der Ziffern zu, liegt eine Überlassung vor, auch wenn `lag_ueberlassungAbs1` allein `false` gibt.
 
     @key p69/abs5/satz1, p69/abs5/z1, p69/abs5/z2, p69/abs5/z3, p69/abs5/z4 -/
 def lag_werkvertragBeurteilung (w : Begriff.Werkvertrag) : Begriff.Beurteilung :=
@@ -219,8 +219,6 @@ theorem lag_ohne_durchschnitt :
     lag_bezahlteStunden true 20 0 = some 20 ∧ Entgelt.entgeltstunden 20 30 10 true false = 30 ∧
     lag_bezahlteStunden false 20 0 = none ∧ lag_bezahlteStunden true 20 20 = none := by decide
 
-
-
 /-- § 73 Abs 6: Ob ein Kollektivvertrag Ausnahmen von Abs 1 vorsehen kann: nicht derselbe Kollektivvertrag in beiden Betrieben, diese Überlassung höchstens
     eine Woche und die Überlassungen im Kalenderjahr insgesamt höchstens drei Wochen. Ob er es tut, sagt der Kollektivvertrag.
 
@@ -289,15 +287,16 @@ theorem lag_untersagung_faelle :
     lag_untersagung .ja true false true = .nein ∧ lag_untersagung .ja true true false = .nein ∧
     lag_untersagung .offen false true true = .offen ∧ lag_untersagung .nein false true true = .nein := by decide
 
-/-- § 78 Abs 2 Satz 2: Die Untersagung ist binnen drei Monaten ab Kenntnis ein wichtiger Grund für den Austritt (§ 109 Abs 1).
+/-- § 78 Abs 2 Satz 2: Die Untersagung ist binnen drei Monaten ab Kenntnis ein wichtiger Grund für den Austritt (§ 109 Abs 1). Eine Erklärung vor der Kenntnis ist `offen`.
 
     @key p78/abs2/satz2 -/
 def lag_austrittUntersagung (kenntnis erklaerung : Datum) : Wertung :=
-  Elternkarenz.bisZum (kenntnis.plusMonate 3) erklaerung
+  if Datum.lt erklaerung kenntnis then .offen else Elternkarenz.bisZum (kenntnis.plusMonate 3) erklaerung
 
 /-- Grenztage: Kenntnis am 15. März 2027, rechtzeitig bis 15. Juni, am 16. nicht mehr. Kenntnis am 30. November 2027: Ende Februar 2028 (Schaltjahr). -/
 theorem lag_austritt_grenzen :
     lag_austrittUntersagung ⟨2027, 3, 15⟩ ⟨2027, 6, 15⟩ = .ja ∧ lag_austrittUntersagung ⟨2027, 3, 15⟩ ⟨2027, 6, 16⟩ = .nein ∧
+    lag_austrittUntersagung ⟨2027, 3, 15⟩ ⟨2027, 3, 14⟩ = .offen ∧ lag_austrittUntersagung ⟨2027, 3, 15⟩ ⟨2027, 3, 15⟩ = .ja ∧
     lag_austrittUntersagung ⟨2027, 11, 30⟩ ⟨2028, 2, 29⟩ = .ja ∧ lag_austrittUntersagung ⟨2027, 11, 30⟩ ⟨2028, 3, 1⟩ = .nein := by
   decide +kernel
 

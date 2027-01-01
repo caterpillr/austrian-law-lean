@@ -31,12 +31,13 @@ theorem frage_lag_austritt_nach_karenz :
     Elternteilzeit.lag_austrittKarenz ⟨2026, 1, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 5, 13⟩ = .nein := by
   decide +kernel
 
-/-- **Frage:** Unser Betrieb in Österreich hat das ganze Jahr 18 Leute, im Saisonschnitt aber mehr als 20. Habe ich nach drei Jahren Anspruch auf Elternteilzeit?
-    **Antwort:** Ja, wenn auch die übrigen Voraussetzungen erfüllt sind. Bei Saisonbetrieben zählt der Durchschnitt des Vorjahres (§ 44 Abs 3 LAG). Die Arbeitszeit muss um mindestens
-    ein Fünftel sinken und darf zwölf Wochenstunden nicht unterschreiten. Ohne den höheren Saisonschnitt hätten Sie den Anspruch hier nicht. -/
+/-- **Frage:** Unser Hof in Österreich hat im Winter 18 Beschäftigte und zur Ernte viel mehr, im Durchschnitt des letzten Jahres 21. Habe ich nach drei Jahren Anspruch auf Elternteilzeit?
+    **Antwort:** Ja, wenn auch die übrigen Voraussetzungen erfüllt sind. Bei schwankender Zahl genügt es, wenn im Jahr vor dem Antritt durchschnittlich mehr als 20 Personen beschäftigt waren (§ 44 Abs 3 LAG). Die Arbeitszeit muss um mindestens
+    ein Fünftel sinken und darf zwölf Wochenstunden nicht unterschreiten. Liegt der Durchschnitt nicht über 20, können Sie die Teilzeit nur mit dem Betrieb vereinbaren, außer eine
+    Betriebsvereinbarung gibt den Anspruch. -/
 theorem frage_lag_elternteilzeit_saison :
     Elternteilzeit.lag_teilzeitrecht ⟨2027, 1, 1⟩ ⟨36, 18, some 21, 400, 320, false⟩ false = some .anspruch ∧
-    Elternteilzeit.lag_teilzeitrecht ⟨2027, 1, 1⟩ ⟨36, 18, none, 400, 320, false⟩ false ≠ some .anspruch := by
+    Elternteilzeit.lag_teilzeitrecht ⟨2027, 1, 1⟩ ⟨36, 18, some 20, 400, 320, false⟩ false = some .nurVereinbarung := by
   decide +kernel
 
 /-- **Frage:** Ich arbeite auf einem Hof in Österreich, und die Frau meines Sohnes wird pflegebedürftig. Zählt sie für die Pflegekarenz als nahe Angehörige?

@@ -46,7 +46,6 @@ Bildungskarenz und Bildungsteilzeit (§ 58 Abs 1, 2, 5, 7, 9) entsprechen §§ 1
 * `@nicht-modelliert p58/abs1/satz5: Beiziehung des Betriebsrats auf Verlangen`
 * `@nicht-modelliert p58/abs1/satz7: Mitteilung des Arbeitsmarktservice zur Kenntnis bringen, Handlungspflicht`
 * `@nicht-modelliert p58/abs3: Verweis auf § 43 Abs 1 und 2 (`LAG.Elternkarenz`), mit „Bildungskarenz“ statt „Karenz“`
-* `@nicht-modelliert p58/abs7/satz5: sinngemäße Anwendung des Abs 1 vorletzter und letzter Satz`
 * `@nicht-modelliert p58/abs8/satz1: Inhalt der Vereinbarung`
 * `@nicht-modelliert p58/abs8/satz2: Beiziehung des Betriebsrats auf Verlangen`
 * `@nicht-modelliert p58/abs11: sinngemäße Anwendung von Abs 2, 4 und 6 auf die Bildungsteilzeit`
@@ -76,7 +75,7 @@ structure Wiedereingliederung where
   nachherZehntel : Nat
   monate : Nat
   monatsentgeltCent : Nat
-  /-- Betrag nach § 5 Abs 2 ASVG (Geringfügigkeitsgrenze) im Jahr. -/
+  /-- Monatlicher Betrag nach § 5 Abs 2 ASVG (Geringfügigkeitsgrenze). -/
   geringfuegigkeitsgrenzeCent : Nat
   bestaetigungArbeitsfaehig : Bool
   /-- Beratung im Case Management erfolgt. -/
@@ -178,7 +177,7 @@ def lag_bildungsteilzeit (vereinbartAm : Datum) (v : Vereinbarung) (z : Zeit) (s
   if Datum.le ⟨2026, 1, 1⟩ vereinbartAm then some (AustrianLawLean.AVRAG.Weiterbildung.teilzeit v z schriftlich) else none
 
 /-- § 58 Abs 1 Satz 6, Abs 7 Satz 5: Wirksam frühestens am Tag nach Zustellung der Zuerkennung der Weiterbildungsbeihilfe.
-    @key p58/abs1/satz6 -/
+    @key p58/abs1/satz6, p58/abs7/satz5 -/
 def lag_bildungWirksamFruehestens (zustellung : Datum) : Datum := zustellung.plusTage 1
 
 /-- § 58 Abs 5 Satz 2 bis 4: Wechsel von Bildungskarenz zu Bildungsteilzeit.

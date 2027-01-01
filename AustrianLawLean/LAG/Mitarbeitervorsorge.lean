@@ -99,7 +99,7 @@ Abs 1 Satz 2 nimmt nur Zeitsoldaten (Z 4), Auslandseinsatz (Z 8) und Ausbildungs
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 86 bis 94, 97 | `lag_wehrdienst_zaehlung`, `lag_ergebnis_grenzen`, `lag_freie_ausnahmen`
+-- Modultabelle: §§ 86 bis 94, 97 LAG (Betriebliche Mitarbeitervorsorge: Beiträge, Kassenwahl, Anspruch, Auszahlung, freie Dienstverhältnisse) | `lag_wehrdienst_zaehlung`, `lag_ergebnis_grenzen`, `lag_freie_ausnahmen`
 
 namespace AustrianLawLean.LAG.Mitarbeitervorsorge
 
@@ -212,9 +212,6 @@ theorem lag_ohneEntgelt_beispiele :
     (lag_wehrdienstSchuldner (.praesenz 8) 13 false).bund = .offen ∧ lag_dienstBeitragCent 30 = 666 ∧ lag_pflegeBeitragCent 30 = 1220 ∧
     lag_krankengeldBeitrag true 200000 = some 1530 ∧ lag_krankengeldBeitrag false 200000 = none := by
   decide +kernel
-
-/-! ### § 88: Abtretung -/
-
 
 /-! ### § 89: Auswahl der Kasse -/
 

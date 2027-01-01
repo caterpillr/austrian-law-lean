@@ -22,7 +22,7 @@ Abgefragt wurde „LAG §62“ bis „LAG §68“ (Justiz, erste 10 Treffer). Ei
 
 ## Vergleich mit dem AVRAG
 
-§§ 62, 63 entsprechen §§ 14c, 14d AVRAG (Pflegegeldstufe, Dauer, Wiederholung, Rückkehr, Rechtsanspruch); dort gerechnet und hier verwendet. Abweichend ist der Angehörigenkreis: § 65 Abs 2 zählt ihn selbst auf (`lag_naheAngehoerige`). §§ 65, 66 entsprechen §§ 14a, 14b AVRAG (Höchstdauer), § 67 dem § 15a AVRAG; der Schutz nach § 67 gilt nicht für die Pflegekarenz.
+§§ 62, 63 entsprechen §§ 14c, 14d AVRAG (Pflegegeldstufe, Dauer, Wiederholung, Rückkehr, Rechtsanspruch); dort gerechnet und hier verwendet. Den Angehörigenkreis zählt § 65 Abs 2 selbst auf (`lag_naheAngehoerige`); § 14a Abs 1 AVRAG verweist dafür auf § 16 UrlG und ergänzt die Liste. Der Kreis ist fast derselbe. §§ 65, 66 entsprechen §§ 14a, 14b AVRAG (Höchstdauer), § 67 dem § 15a AVRAG; der Schutz nach § 67 gilt nicht für die Pflegekarenz.
 
 ## Annahmen und Lesarten
 
@@ -138,7 +138,6 @@ def lag_erneutVereinbar (bisher : Nat) (stufeErhoeht : Bool) : Bool := erneutVer
     @key p62/abs1/satz5, p63/abs1/satz5 -/
 def lag_wechselZulaessig (andereAngetreten dieselbePerson : Bool) : Bool := wechselZulaessig andereAngetreten dieselbePerson
 
-
 /-- § 62 Abs 3, § 63 Abs 3: Vorzeitige Rückkehr nach Heimaufnahme, dauerhafter Übernahme oder Tod, frühestens zwei Wochen nach der Meldung. `none`: keiner dieser Gründe.
     @key p62/abs3/satz1, p62/abs3/z1, p62/abs3/z2, p62/abs3/z3, p62/abs3/s1/satz1, p62/abs3/s1/satz2, p63/abs3/satz1, p63/abs3/z1, p63/abs3/z2, p63/abs3/z3, p63/abs3/s1/satz1, p63/abs3/s1/satz2 -/
 def lag_rueckkehrPflege (meldung : Datum) (heim dauerhaftUebernommen tod : Bool) : Option Datum :=
@@ -235,11 +234,11 @@ def lag_hospizErneut (ausgeschoepft : Bool) (bisherErneut : Nat) (weitereTherapi
   if Datum.lt beginn ⟨2023, 11, 1⟩ then .offen
   else AustrianLawLean.AVRAG.Familienhospiz14a.erneutMoeglich ausgeschoepft bisherErneut weitereTherapie
 
-/-- § 65 Abs 4: Frühester Beginn in Arbeitstagen nach Zugang (5, Verlängerung 10); wirksam, wenn der Betrieb nicht binnen derselben Tage klagt.
+/-- § 65 Abs 4: Frühester Beginn in Arbeitstagen nach Zugang (5, Verlängerung 10); klagt der Betrieb rechtzeitig, darf die Maßnahme bis zur Entscheidung trotzdem beginnen, außer das Gericht untersagt sie mit einstweiliger Verfügung (Abs 5 Satz 3, `lag_hospizVorlaeufig`). Erster Teil: Darf die Person jetzt beginnen?
     @key p65/abs4/satz1, p65/abs4/satz2 -/
-def lag_hospizBeginn (verlaengerung : Bool) (arbeitstageSeitZugang : Nat) (klageBetrieb : Bool) : Bool × Nat :=
+def lag_hospizBeginn (verlaengerung : Bool) (arbeitstageSeitZugang : Nat) (klageBetrieb einstweiligUntersagt : Bool) : Bool × Nat :=
   let n := AustrianLawLean.AVRAG.Familienhospiz14a.arbeitstage verlaengerung
-  (decide (n ≤ arbeitstageSeitZugang) && !klageBetrieb, n)
+  (decide (n ≤ arbeitstageSeitZugang) && (!klageBetrieb || AustrianLawLean.AVRAG.Familienhospiz14a.vorlaeufigZulaessig einstweiligUntersagt), n)
 
 /-- § 65 Abs 5 Satz 3: Bis zur Entscheidung darf die Maßnahme genommen werden, außer das Gericht untersagt sie mit einstweiliger Verfügung.
     @key p65/abs5/satz3 -/
@@ -273,8 +272,9 @@ theorem lag_hospiz_beispiele :
     lag_hospizDauerZulaessig true false 5 0 ⟨2027, 1, 1⟩ = some true ∧ lag_hospizDauerZulaessig true false 6 0 ⟨2027, 1, 1⟩ = some false ∧
     lag_hospizDauerZulaessig true true 0 9 ⟨2027, 1, 1⟩ = some true ∧ lag_hospizDauerZulaessig true true 0 10 ⟨2027, 1, 1⟩ = some false ∧
     lag_hospizErneut true 1 .ja ⟨2027, 1, 1⟩ = .ja ∧ lag_hospizErneut true 2 .ja ⟨2027, 1, 1⟩ = .nein ∧ lag_hospizErneut false 0 .ja ⟨2027, 1, 1⟩ = .nein ∧
-    lag_hospizBeginn false 5 false = (true, 5) ∧ lag_hospizBeginn false 4 false = (false, 5) ∧
-    lag_hospizBeginn true 10 false = (true, 10) ∧ lag_hospizBeginn true 10 true = (false, 10) ∧
+    lag_hospizBeginn false 5 false false = (true, 5) ∧ lag_hospizBeginn false 4 false false = (false, 5) ∧
+    lag_hospizBeginn true 10 false false = (true, 10) ∧ lag_hospizBeginn true 10 true false = (true, 10) ∧
+    lag_hospizBeginn true 10 true true = (false, 10) ∧ lag_hospizBeginn true 9 true false = (false, 10) ∧
     lag_hospizVorlaeufig false = true ∧ lag_hospizVorlaeufig true = false ∧
     lag_hospizRueckkehr ⟨2027, 3, 1⟩ false .offen = (⟨2027, 3, 15⟩, .ja) ∧ lag_hospizRueckkehr ⟨2027, 3, 1⟩ true .ja = (⟨2027, 3, 15⟩, .nein) ∧
     lag_urlaubFreistellung 30 182 365 0 = some 16 ∧ lag_sonderzahlungenFreistellung 365000 182 365 0 = some (365000 * 183, 365) ∧
@@ -289,11 +289,11 @@ def lag_rehaAnspruch (tag : Datum) (alter : Nat) (bewilligt : Bool) (schonWochen
   if Datum.lt tag ⟨2024, 3, 28⟩ then none
   else some (AustrianLawLean.AVRAG.Familienhospiz14a.rehaAnspruch alter bewilligt && decide (schonWochen + wochen ≤ 4))
 
-/-- § 66a Abs 2 Satz 1 bis 3: Gleichzeitig nur, wenn therapeutisch notwendig (dann zusammen höchstens vier Wochen); geteilt mindestens eine Woche je Teil.
+/-- § 66a Abs 2 Satz 1 bis 3: Gleichzeitig nur, wenn therapeutisch notwendig (dann zusammen höchstens vier Wochen); geteilt mindestens eine Woche je Teil. Jede Person höchstens vier Wochen (Abs 1); kommen zwei nacheinander zusammen auf mehr als vier, ist das `offen`: Die gemeinsame Grenze nennt Satz 2 nur für die gleichzeitige Freistellung.
     @key p66a/abs2/satz1, p66a/abs2/satz3 -/
 def lag_rehaWochen (beideZugleich : Bool) (notwendig : Wertung) (wochen gesamt : Nat) : Wertung :=
   Wertung.und (AustrianLawLean.AVRAG.Familienhospiz14a.gleichzeitigZulaessig beideZugleich notwendig)
-    (Wertung.ofBool (decide (1 ≤ wochen ∧ gesamt ≤ 4)))
+    (if wochen < 1 ∨ 4 < wochen then .nein else if gesamt ≤ 4 then .ja else if beideZugleich then .nein else .offen)
 
 /-- § 66a Abs 2 Satz 4: Für denselben Anlass keine Freistellung nach § 28.
     @key p66a/abs2/satz4 -/
@@ -309,7 +309,8 @@ theorem lag_reha_beispiele :
     lag_rehaAnspruch ⟨2027, 1, 1⟩ 13 false 0 1 = some false ∧ lag_rehaAnspruch ⟨2027, 1, 1⟩ 13 true 1 4 = some false ∧
     lag_rehaAnspruch ⟨2024, 3, 27⟩ 13 true 0 1 = none ∧ lag_rehaAnspruch ⟨2024, 3, 28⟩ 13 true 0 1 = some true ∧
     lag_rehaWochen true .ja 2 4 = .ja ∧ lag_rehaWochen true .nein 2 4 = .nein ∧ lag_rehaWochen false .nein 1 4 = .ja ∧
-    lag_rehaWochen false .ja 0 4 = .nein ∧ lag_rehaWochen false .ja 1 5 = .nein ∧ lag_pflegefreistellungZulaessig true = .nein ∧
+    lag_rehaWochen false .ja 0 4 = .nein ∧ lag_rehaWochen false .ja 1 5 = .offen ∧ lag_rehaWochen true .ja 1 5 = .nein ∧
+    lag_rehaWochen false .ja 4 4 = .ja ∧ lag_rehaWochen false .ja 5 5 = .nein ∧ lag_rehaWochen false .ja 4 8 = .offen ∧ lag_pflegefreistellungZulaessig true = .nein ∧
     lag_pflegefreistellungZulaessig false = .offen ∧ lag_rehaVorlage ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = .ja ∧
     lag_rehaVorlage ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = .nein ∧ lag_rehaVorlage ⟨2027, 3, 1⟩ ⟨2027, 2, 27⟩ = .ja := by decide +kernel
 
