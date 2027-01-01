@@ -634,6 +634,7 @@
 | [`Altersgrenzen/BgldJFG.lean`](AustrianLawLean/Altersgrenzen/BgldJFG.lean) | Übersichtsseite Altersgrenzen: Jugendförderung im Burgenland (§ 2 Bgld. JFG) | `bgld_jfg_alter` |
 | [`Altersgrenzen/BSVG1.lean`](AustrianLawLean/Altersgrenzen/BSVG1.lean) | Übersichtsseite Altersgrenzen: Kinder am Hof ab 15 pflichtversichert (§ 2 Abs 4 BSVG) | `bsvg_kinder_ab_15` |
 | [`Altersgrenzen/BSVG2.lean`](AustrianLawLean/Altersgrenzen/BSVG2.lean) | Übersichtsseite Altersgrenzen: halbe Beiträge für mitarbeitende Kinder unter 18 (§ 24 Abs 3 BSVG) | `bsvg2_kinder_halbe_beitraege` |
+| [`Altersgrenzen/BSVG8.lean`](AustrianLawLean/Altersgrenzen/BSVG8.lean) | Übersichtsseite Altersgrenzen: Waisenrente der Unfallversicherung der Bauern nach 18 nur auf Antrag (§ 149r BSVG) | `bsvg8_waisenrente_antrag` |
 | [`Altersgrenzen/EStG.lean`](AustrianLawLean/Altersgrenzen/EStG.lean) | Übersichtsseite Altersgrenzen: Einkommensteuer (§ 37 Abs 5 Z 3, § 105a) | `estg_betriebsaufgabe_alter_zeile`, `estg_aktivitaetsfreibetrag_alter_zeile` |
 | [`Altersgrenzen/GSVG1.lean`](AustrianLawLean/Altersgrenzen/GSVG1.lean) | Übersichtsseite Altersgrenzen: Kleinunternehmer-Ausnahme ab 57 (§ 4 Abs 1 Z 7 GSVG) | `gsvg_kleinunternehmer_ab_57` |
 | [`Altersgrenzen/GSVG3.lean`](AustrianLawLean/Altersgrenzen/GSVG3.lean) | Übersichtsseite Altersgrenzen: Mitversicherung in der Ausbildung bei Selbständigen bis 27 (§ 83 Abs 4 GSVG) | `gsvg_mitversicherung_ausbildung_27` |
@@ -1393,6 +1394,7 @@
 | [`Betraege/BgldKAG.lean`](AustrianLawLean/Betraege/BgldKAG.lean) | Übersichtsseite Beträge: Kostenbeitrag im Spital im Burgenland (§ 57 Bgld. KAG 2000) | `zeileSpitalBgld` |
 | [`Betraege/BgldLBetrG.lean`](AustrianLawLean/Betraege/BgldLBetrG.lean) | Übersichtsseite Beträge: Burgenland, Freibetrag in der Grundversorgung (§ 2 Grundversorgungs-Verordnung) | `zeileGrundversorgungFreibetrag` |
 | [`Betraege/BSVG4.lean`](AustrianLawLean/Betraege/BSVG4.lean) | Übersichtsseite Beträge: Behandlungsbeitrag und Wochengeld der Bauernversicherung (§§ 80, 98 BSVG) | `bsvg4_betraege_wie_modell` |
+| [`Betraege/BSVG8.lean`](AustrianLawLean/Betraege/BSVG8.lean) | Übersichtsseite Beträge: Unfallversicherung der Bauern (§§ 148f, 149g BSVG) | `zeileVersehrtengeldBsvg`, `zeileBemessungsgrundlageUvBsvg` |
 | [`Betraege/EKHG.lean`](AustrianLawLean/Betraege/EKHG.lean) | Übersichtsseite Beträge: Höchstbeträge nach §§ 15, 16 EKHG | `zeileHoechstbetraege` |
 | [`Betraege/EStG.lean`](AustrianLawLean/Betraege/EStG.lean) | Übersichtsseite Beträge: Aktivitätsfreibetrag (§ 105a Abs 4 EStG) | `zeileAktivitaetsfreibetrag` |
 | [`Betraege/EUVollstrAHG.lean`](AustrianLawLean/Betraege/EUVollstrAHG.lean) | Übersichtsseite Beträge: Schwelle der Vollstreckungsamtshilfe in der EU (§ 15 Abs 3 EU-VollstrAHG) | `zeileAmtshilfeSchwelle` |
@@ -1757,6 +1759,11 @@
 | [`BSVG/PvWartezeit.lean`](AustrianLawLean/BSVG/PvWartezeit.lean) | §§ 102 bis 104, 110 bis 112 BSVG, OGH RS0084524 | `bsvg_schule_und_kind_offen`, `neutral_nach_uebergabe` |
 | [`BSVG/PvZeiten.lean`](AustrianLawLean/BSVG/PvZeiten.lean) | §§ 105 bis 109 BSVG, OGH RS0085959, RS0110716 | `bsvg_freiwillig_monat_des_stichtags_unwirksam`, `verfolgung_ohne_drei_jahre` |
 | [`BSVG/Ruhen.lean`](AustrianLawLean/BSVG/Ruhen.lean) | §§ 54 bis 60 BSVG (Ruhen bei Haft, Ausland und Präsenzdienst, Erwerbseinkommen, Zusammentreffen, Änderungen) | `bsvg_ruhen_haft_beispiele`, `bsvg_ausland_nur_unfallversicherung`, `bsvg_zusammentreffen_beispiele` |
+| [`BSVG/UvBehandlung.lean`](AustrianLawLean/BSVG/UvBehandlung.lean) | §§ 148o bis 149c BSVG, OGH RS0153188, RS0131107 | `bsvg_uv_heilbehandlung_subsidiaer`, `bsvg_uv_uebergangsgeld` |
+| [`BSVG/UvGeld.lean`](AustrianLawLean/BSVG/UvGeld.lean) | §§ 149g, 149h, 149m BSVG, OGH RS0118067, RS0118068 | `bsvg_uv_vg_einmal`, `bsvg_uv_vg_tagsatz` |
+| [`BSVG/UvRente.lean`](AustrianLawLean/BSVG/UvRente.lean) | §§ 148f bis 149l BSVG, OGH RS0088972 | `bsvg_uv_anfall`, `bsvg_uv_vollrente`, `bsvg_uv_wegfall` |
+| [`BSVG/UvTod.lean`](AustrianLawLean/BSVG/UvTod.lean) | §§ 149n bis 149t BSVG | `bsvg_uv_witwenrente`, `bsvg_uv_hoechstausmass` |
+| [`BSVG/UvVersicherungsfall.lean`](AustrianLawLean/BSVG/UvVersicherungsfall.lean) | §§ 148a bis 148e BSVG, OGH RS0143762 | `bsvg_uv_nachbarschaft`, `bsvg_uv_urlaub`, `bsvg_uv_haut` |
 | [`BTVG/Gesetzeskopf.lean`](AustrianLawLean/BTVG/Gesetzeskopf.lean) | § 0 BTVG (Kopf: Stammfassung, jüngste Novelle) | `novellen_inkraft` |
 | [`BTVG/Haftung.lean`](AustrianLawLean/BTVG/Haftung.lean) | §§ 14 Abs 2 und 3, 15, 16, 17 BTVG, OGH RS0132451, RS0131556 | `verjaehrung_grenze`, `keine_haftung_eigenstaendig`, `uebergang_mit_einlangen`, `strafrahmen_je_ziffer` |
 | [`BTVG/Ratenplan.lean`](AustrianLawLean/BTVG/Ratenplan.lean) | §§ 1, 4 Abs 4, 7 Abs 4, 9 Abs 4, 10, 14 BTVG, OGH RS0129938, RS0134756, RS0129152, RS0132450 | `rest_zwei_prozent`, `ohne_anmerkung_nichts_faellig`, `b_nie_mehr_als_a`, `zusatzsicherheit_deckt_vorsprung`, `konform_b_dann_konform_a`, `vor_baubeginn_feststehender_mangel`, `rechtsprechung_faellig_heisst_nicht_zahlen` |

@@ -2438,6 +2438,630 @@
       "dateien": [
         "AustrianLawLean/BSVG/PvAusgleichszulageVerfahren.lean"
       ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148",
+      "dokumentnummer": "NOR40006199",
+      "hash": "sha256:e17d1b70e7de955c31346ee585bff6cea979d441ba129d3bba3dfbf7059d31da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvVersicherungsfall.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148a",
+      "dokumentnummer": "NOR40178523",
+      "hash": "sha256:e0f65761e111b1ec5b186ed816bf6ced72a2a5beae3eecb82ab8bd75f979fde3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvVersicherungsfall.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148b",
+      "dokumentnummer": "NOR40006201",
+      "hash": "sha256:f0db939566ffb59948323a7a7021faec3b928884ba795eff0f715662ed547927",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvVersicherungsfall.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148c",
+      "dokumentnummer": "NOR40146699",
+      "hash": "sha256:20876b8fb02df2f465cbbed627645044123186826bd540753a0e70a47b220b6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvVersicherungsfall.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148d",
+      "dokumentnummer": "NOR40006203",
+      "hash": "sha256:29f5aea70d2eb7fe4240cc6a7ed4bd2851d4ad76b15a46206c7d36d5a8c5288d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvVersicherungsfall.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148e",
+      "dokumentnummer": "NOR40006204",
+      "hash": "sha256:e62832ffb64c9a6a292497778ddd94ba4a85bf49dcc0618bb76d15b81348f1d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvVersicherungsfall.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148k",
+      "dokumentnummer": "NOR40006210",
+      "hash": "sha256:999c3176412d66c5cf21c7da35d2952bfdc755a7836e4e4193ef0d0fa12974cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148l",
+      "dokumentnummer": "NOR40006211",
+      "hash": "sha256:0976f9386993976355cc768cbb9427db6f408ba37d1cfd75dcc372de919e567c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148m",
+      "dokumentnummer": "NOR40006212",
+      "hash": "sha256:032650ec30427a214761ea6b65ff4c871ea27be43cf16f8b7f658bead7558ba0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148n",
+      "dokumentnummer": "NOR40006213",
+      "hash": "sha256:fc92eab20f22d5f39c1354b979d6fc913948c6ead5f95b4ad5e25022f9efd2f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148o",
+      "dokumentnummer": "NOR40006214",
+      "hash": "sha256:98143751ee1c0a0ace37f51e08b31349268a4e0038d2239de3bc456f559e7848",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148p",
+      "dokumentnummer": "NOR40146700",
+      "hash": "sha256:9e633e96200b4dd061e615969dd50fc9847f3bdec13844fd3b915b6b9c61708d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148q",
+      "dokumentnummer": "NOR40006216",
+      "hash": "sha256:26cc0df2b7f8338090f80f0dd99bd333bc53304fc31c7fd3b7e230659304359b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148r",
+      "dokumentnummer": "NOR40006217",
+      "hash": "sha256:f47ad9dd2b3daeef8c4395e946add31ade0626aa77998561d3b3729bdea80ef8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148s",
+      "dokumentnummer": "NOR40006218",
+      "hash": "sha256:48d5b6373d2991160cb5fc58d57d48c5029a18202f59466fdcf7c75e5c6ee074",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148t",
+      "dokumentnummer": "NOR40006219",
+      "hash": "sha256:73badd066754b8acb0be6e22c6f7db1f1ea5d825924b3a4edb6412765cb316a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148u",
+      "dokumentnummer": "NOR40066247",
+      "hash": "sha256:7781c7fd8124d2bfcb90968685082cf10b8311d880c8b4a6c21774b0131fd5f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148v",
+      "dokumentnummer": "NOR40006221",
+      "hash": "sha256:53af3086b85c7078872d1db901950dce0cf1d67a72f44cc4bd658c7c160cae43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148w",
+      "dokumentnummer": "NOR40006222",
+      "hash": "sha256:297021945be2bec3109b4d14dec1b4c63b877a0f13758faebbfc5e957f07695d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148x",
+      "dokumentnummer": "NOR40006223",
+      "hash": "sha256:1c65cae9b7c052e4f9cb4859423dc1a222fcf1f60a125c34ea9267e21c46c089",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148y",
+      "dokumentnummer": "NOR40006224",
+      "hash": "sha256:fbc5a04ec921ed6c928082dc069c51446878afa2ab33f5632cce46b876326646",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148z",
+      "dokumentnummer": "NOR40088300",
+      "hash": "sha256:60eb038ee6a20cad1376cec78f9659196b10996b6a59a0e8727e41d3dcbf1187",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "149",
+      "dokumentnummer": "NOR40006226",
+      "hash": "sha256:83e16d3e54b55f0f1c33220cc980ff2f00e6aa0d0ad8e6e0cef6bb6361b59f2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "149a",
+      "dokumentnummer": "NOR40080833",
+      "hash": "sha256:251b6a9e3f91ba05bf4bdb4ddb21746a0279972d55c270ed8575126e85447790",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "149b",
+      "dokumentnummer": "NOR40006228",
+      "hash": "sha256:4bcc4ef52bc2a2415c7f29712595f75311aa0ba2f3713cc5919e422546cab158",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "149c",
+      "dokumentnummer": "NOR40006229",
+      "hash": "sha256:42c2e11e66e4441ff7cfaadc2637cab25c18a9bcf55e15761eefa8552bbf8416",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvBehandlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148f",
+      "dokumentnummer": "NOR40088292",
+      "hash": "sha256:4cb03243b37634735bb5450ac495bd7540ab4edb1c5c9dda80035d8e5132ae11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvRente.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148g",
+      "dokumentnummer": "NOR40006206",
+      "hash": "sha256:0c080fb0e94010c6b80b737bfa7686eb4764f354cb527cdf133ab846d7ab0b2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvRente.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148h",
+      "dokumentnummer": "NOR40006207",
+      "hash": "sha256:0427aa07a981173d6178c39a68af306ad48db2afbe4c24cf8257babd47aa9264",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvRente.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148i",
+      "dokumentnummer": "NOR40088298",
+      "hash": "sha256:78adaff7b4a4647ba163bba4791bdace8230363c5416eeef40646d02c3f8c102",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvRente.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "148j",
+      "dokumentnummer": "NOR40241538",
+      "hash": "sha256:9d50ab7b029c8ba0dd5da761f540eb17e8edfc6da2a1a344c2e3ee4ad937cc3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvRente.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "149d",
+      "dokumentnummer": "NOR40105293",
+      "hash": "sha256:e92cac9c97d74a8bb4018ff542090d3a9829f4687a072f40cf8c5f8eabd1e0fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvRente.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "149e",
+      "dokumentnummer": "NOR40006231",
+      "hash": "sha256:8158da178d351611f7d776b89c875a1eed2d9cbc550041b5c207aed9444edfb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvRente.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "149f",
+      "dokumentnummer": "NOR40015902",
+      "hash": "sha256:000401e8e6a6ca4095cd8b396d6c6ec0dcdc5d00e5adc2c763bd286feee96c9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvRente.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "149i",
+      "dokumentnummer": "NOR40006235",
+      "hash": "sha256:878034997d0ea796a7092c57d35e4c40d59b9c1daf9184f501606ff8e2c827ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvRente.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "149j",
+      "dokumentnummer": "NOR40006236",
+      "hash": "sha256:ff701e493c566ac92499951645d9aae791d9571be135f6292fdf654d9a0c145d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvRente.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "149k",
+      "dokumentnummer": "NOR40066249",
+      "hash": "sha256:3247f314af6b155a214ef5f051edb9875cacb8c2983a13bb0958d1761f3c5ba4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvRente.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "149l",
+      "dokumentnummer": "NOR40211478",
+      "hash": "sha256:1b01296e18e807795809159545f08b43056fa79b4dd147e2d0ff1e06eddfa95b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvRente.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "149g",
+      "dokumentnummer": "NOR40088303",
+      "hash": "sha256:b3618f7339f695d0cb08dd22b25fe3db52c03a89214b19005832bbab5b211bf0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvGeld.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "149h",
+      "dokumentnummer": "NOR40006234",
+      "hash": "sha256:5a89a705ecb000ccdd211f154dcf066577919b074ee1e7647b3ef8152738523d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvGeld.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "149m",
+      "dokumentnummer": "NOR40211479",
+      "hash": "sha256:1184997a9364d2dbb48031aad9da3f0f510ce45df083dfe693cd9183dddb9535",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvGeld.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "149n",
+      "dokumentnummer": "NOR40114628",
+      "hash": "sha256:f18bc5a1dd447c85d8e0e78d96b090b968e4f822e98088da5a16c04672749ee5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvTod.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "149o",
+      "dokumentnummer": "NOR40154190",
+      "hash": "sha256:9a635b99bf1a97829d1278defec7f64bc6c2c12fb7db8f07a766a5345e7d6c93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvTod.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "149p",
+      "dokumentnummer": "NOR40006242",
+      "hash": "sha256:483e59f229af496a2feb93f92f003ecd0b876a76ba0fad98fb195da81dc92c8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvTod.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "149q",
+      "dokumentnummer": "NOR40264425",
+      "hash": "sha256:b4326a74ff67d2d09c94dfbc2afaa672bd9bd6b0c50dfef8bbf7c33fc095f465",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvTod.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "149r",
+      "dokumentnummer": "NOR40006243",
+      "hash": "sha256:fdb1c3dc55558d6b70f89571381ad30492b7cb188856c6b30c0a4c3e1ad95f91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvTod.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "149s",
+      "dokumentnummer": "NOR40088310",
+      "hash": "sha256:562fde67f4b4a1647592fa7ba3e475dbe98f7c758d17ad8137ffe72dad5c6318",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvTod.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "149t",
+      "dokumentnummer": "NOR40264426",
+      "hash": "sha256:58dec9c4e05a26aaef11c96660d04d17606a4522142f53b4c628d9660e6ac960",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/BSVG/UvTod.lean"
+      ]
     }
   ],
   "judikatur": [
