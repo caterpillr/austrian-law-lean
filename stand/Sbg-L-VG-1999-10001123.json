@@ -10,15 +10,18 @@
       "gesetzesnummer": "10001123",
       "art": "Art",
       "nummer": "13",
-      "dokumentnummer": "LSB12014064",
-      "hash": "sha256:2b3894e30e47d1934e3aefe791a3dde6d4dcd678a362a4b42baeab132693a104",
+      "dokumentnummer": "LSB40032351",
+      "hash": "sha256:24bb95e302089005c64880ae1c6475637283495f989406cb33ca59db9bec7b21",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Landesverfassung/Organe.lean"
       ],
       "land": "Salzburg",
-      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 27. 4. 1999)"
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 27. 4. 1999)",
+      "historisch": [
+        "LSB12014064"
+      ]
     },
     {
       "kurz": "Sbg. L-VG 1999",

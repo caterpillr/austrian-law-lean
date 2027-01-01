@@ -18,7 +18,7 @@
       "dateien": [
         "AustrianLawLean/VbgKBBG/Strafen.lean"
       ],
-      "notiz": "Fassung bis 31. 12. 2026",
+      "notiz": "§ 30 KJH-G entfällt mit LGBl. Nr. 52/2026; die Bewilligung für Tageseltern steht ab 2027 in § 37c KBBG",
       "ausser_kraft": "2026-12-31"
     },
     {
@@ -27,14 +27,17 @@
       "land": "Vorarlberg",
       "art": "§",
       "nummer": "47",
-      "dokumentnummer": "LVB40042989",
-      "hash": "sha256:38e6c17e8713070ff292679edf2041b328fc35d906ca7d15f2e9dc106a24b9c2",
+      "dokumentnummer": "LVB40045896",
+      "hash": "sha256:62939a3ebbf3d44514a9879b0b12d51af8de532795ce9dbb9867c4459f60ad0d",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/VbgKBBG/Strafen.lean"
       ],
-      "notiz": "Fassung bis 31. 12. 2026"
+      "notiz": "Fassung bis 31. 12. 2026",
+      "historisch": [
+        "LVB40042989"
+      ]
     }
   ]
 }
