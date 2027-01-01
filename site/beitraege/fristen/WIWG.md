@@ -1,0 +1,2 @@
+### Bescheide und Strafen
+| Wien: nach einer Ablehnung oder einem Vertragsangebot zu Ihrem Ersuchen um Weiterverwendung von Dokumenten einen Bescheid beantragen | 4 Wochen | Zugang der Mitteilung oder des Angebots | nächster Werktag, auch nach dem 24.12. | Der Antrag ist verspätet | [§ 15 WIWG 2022](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40015369/LWI40015369.html) · [§ 16 WIWG 2022](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40015370/LWI40015370.html) · [Modell](AustrianLawLean/WienWIWG/Rechtsschutz.lean) |

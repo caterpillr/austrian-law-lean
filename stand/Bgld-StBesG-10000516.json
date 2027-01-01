@@ -1,0 +1,65 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000516",
+  "indizes": [
+    "2200 LBedienstete"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld StBesG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000516",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG12007124",
+      "hash": "sha256:8cbd6cac43171af0de5a6e6237ff5148d9458323e2ea4f892cbfd4141b096c58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StBesG/Geltungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld StBesG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000516",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG12007125",
+      "hash": "sha256:80400cbf36166e3b5c6232990d170021f888dc63696d88989b53515002c7832e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StBesG/Geltungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld StBesG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000516",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG12007126",
+      "hash": "sha256:a3e3aa0ca0d967b281ca82be092cd333f4c436335df36e382456f6385be313f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StBesG/Geltungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld StBesG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000516",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG12007127",
+      "hash": "sha256:57bf9f37666b66a900aeb8e194a0d8c10514bf313925ed1fc9b86bdc2a6e7ba1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StBesG/Geltungsbereich.lean"
+      ]
+    }
+  ]
+}

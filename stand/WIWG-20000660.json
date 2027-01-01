@@ -1,0 +1,152 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000660",
+  "indizes": [
+    "40 Innere Verwaltung, Veranstaltungs- und Schulrecht (I)",
+    "40/10 Angelegenheiten der inneren Verwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "WIWG",
+      "gesetzesnummer": "20000660",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40015358",
+      "hash": "sha256:037425b5fe865cf7001c076a6fffbc13465fdd4e5c7f761e8a03ecb956e2f7be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/IWG/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "WIWG",
+      "gesetzesnummer": "20000660",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40015360",
+      "hash": "sha256:72ed57d6dba2e5f0b0de56aa1772ade3162575008fa4aa400a674e48f1ddc0c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WienWIWG/Ersuchen.lean",
+        "AustrianLawLean/IWG/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "WIWG",
+      "gesetzesnummer": "20000660",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40015361",
+      "hash": "sha256:0b950e6ee4c8bf89f9bfa8c5e6f07f48b678b36ac6351227f7bd66d57c18b251",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WienWIWG/Ersuchen.lean",
+        "AustrianLawLean/IWG/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "WIWG",
+      "gesetzesnummer": "20000660",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40015362",
+      "hash": "sha256:01e976668512926adb3bd502c4461a09a1d7e417650228492803db37a0f89f8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/IWG/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "WIWG",
+      "gesetzesnummer": "20000660",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40015367",
+      "hash": "sha256:fe1244f295ea4a6f8eba04d76f15042bf6030a930afca7c705641587127c7b4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/IWG/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "WIWG",
+      "gesetzesnummer": "20000660",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40015368",
+      "hash": "sha256:0d8b76726de3060e1703b8c0a063fa460ede0f6ff8e98973fa5d30bec6d3a7b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/IWG/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "WIWG",
+      "gesetzesnummer": "20000660",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LWI40015369",
+      "hash": "sha256:259451fa77983b89bf8fabf25b41052083f0e093951ae576f7462f57885f4cb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WienWIWG/Rechtsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "WIWG",
+      "gesetzesnummer": "20000660",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LWI40015370",
+      "hash": "sha256:d4f9490aa082e1468d97a37781b7e730eca990ab1221d66f2f904814ffd63eb2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WienWIWG/Rechtsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "WIWG",
+      "gesetzesnummer": "20000660",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LWI40015371",
+      "hash": "sha256:2be993b6aa92965b0219ce72c4876f02ca39f7cdd01483f4f2f7037701ee32a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WienWIWG/Rechtsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "WIWG",
+      "gesetzesnummer": "20000660",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LWI40015372",
+      "hash": "sha256:8ee468bffc552b2c7ad850f5aeeb64695c7dabf5d67ffc9b134f9e9c63cfc950",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/WienWIWG/Ersuchen.lean"
+      ]
+    }
+  ]
+}

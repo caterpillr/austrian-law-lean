@@ -1,0 +1,78 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000537",
+  "indizes": [
+    "2250 Stellenbesetzung, landesnahe Unternehmen"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk Vertragsschablonen",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000537",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LST40008757",
+      "ohne_normtext": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/Vertragsschablonen/Schema.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk Vertragsschablonen",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000537",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40008753",
+      "hash": "sha256:7c59361dc5813e4ba8970ec8a5451032522b06dfe5f738c63ef2ffe4116cc999",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/Vertragsschablonen/Schema.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk Vertragsschablonen",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000537",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40008754",
+      "hash": "sha256:ba87c26ba55d59f319aa3b5ee4dd33c3f466c304eb1318f632afd97b2525ee47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/Vertragsschablonen/Schema.lean",
+        "AustrianLawLean/Vertragsschablonen/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk Vertragsschablonen",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000537",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40008755",
+      "hash": "sha256:0332fb76fcabb92333779a6f172e989ca044e556a9c53c6ce80f91b6affbf343",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/Vertragsschablonen/Schema.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk Vertragsschablonen",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000537",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40008756",
+      "hash": "sha256:0cedfc74871244ae623d61bbc6230af574072e45a4873e7f7bce4da6edb7cfbc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/Vertragsschablonen/Schema.lean"
+      ]
+    }
+  ]
+}

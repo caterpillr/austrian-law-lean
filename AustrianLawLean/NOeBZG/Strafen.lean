@@ -56,8 +56,8 @@ LVwG-S-235/001-2025 (§ 5 und § 12 Abs 1 Z 4; dieser Tatbestand ist nicht model
 * § 12 Abs 4 (Verfall bei erschwerenden Umständen): Wertung.
 * § 12 Abs 1 Z 8 alt: die Alternative ‚ohne im Besitz einer Wanderkarte‘ (Fassung bis 2025) ist nicht modelliert; die Fassung ab 2026 ist allein dargestellt.
 
-@nicht-modelliert 20000612/p14/abs1: Außerkrafttreten des früheren Gesetzes, ohne eigene Rechtsfolge
-@nicht-modelliert 20000612/p14/abs2/satz1: Inkrafttreten der geänderten Bestimmungen; die Stichtage stehen in den jeweiligen Funktionen
+@nicht-modelliert 20000612/p14@LNO40082346/abs1: Außerkrafttreten des früheren Gesetzes, ohne eigene Rechtsfolge
+@nicht-modelliert 20000612/p14@LNO40082346/abs2/satz1: Inkrafttreten der geänderten Bestimmungen; die Stichtage stehen in den jeweiligen Funktionen
 @nicht-modelliert 20000612/p12/abs1/satz1: Vorrang der gerichtlichen Strafbarkeit; ob die Tat eine gerichtlich strafbare Handlung bildet, ist nicht geprüft
 @nicht-modelliert 20000612/p12/abs1/z1: Abstand nicht eingehalten (§§ 2 und 7); Folge Geldstrafe bis 2 500 Euro (Abs 2), Tatbestand in `NOeBZG.Abstand`
 @nicht-modelliert 20000612/p12/abs1/z2-5: Kennzeichnung, Räuberei, Aufbewahrung und Transport (§§ 3 bis 5); Geldstrafe bis 2 500 Euro, Tatbestände nicht gerechnet
@@ -98,7 +98,7 @@ theorem noe_beispiel_hoechststrafe :
     Übertretung nicht: `some false` (der Tatbestand fehlt). Für Taten davor `none` (Lesart Nr. 2).
 
 @key 20000612/p12/abs1/z6
-@key 20000612/p14/abs2/satz2 -/
+@key 20000612/p14@LNO40082346/abs2/satz2 -/
 def wanderkarteUebertretung (tat : Datum) : Option Bool :=
   if tat.jahr < 2000 || tat.toTag < stichtag2026.toTag then none else some false
 

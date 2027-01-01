@@ -1,0 +1,94 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000612",
+  "indizes": [
+    "0900 Datenschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "TIWG",
+      "gesetzesnummer": "20000612",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40046123",
+      "hash": "sha256:ca1b2a4eaebd9ec8ed8a550136959362dc26fefda657892640b9d6e2a9cab26c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/IWG/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "TIWG",
+      "gesetzesnummer": "20000612",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40037749",
+      "hash": "sha256:497f3fd7a056884506866c1e7dfd5dda127764a7a20cc7f8ccc7f0844a3d2338",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirIWG/Verfahren.lean",
+        "AustrianLawLean/IWG/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "TIWG",
+      "gesetzesnummer": "20000612",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40046125",
+      "hash": "sha256:7d40f43f1dcb373cd90d145beff345b7707bb019e0fac687cc0098b6c8b58e82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/IWG/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "TIWG",
+      "gesetzesnummer": "20000612",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LTI40046129",
+      "hash": "sha256:6b8013ae451de66a0e70ff0e670748a5d4473ebececd3b83a5770f19401247b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/IWG/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "TIWG",
+      "gesetzesnummer": "20000612",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LTI40037758",
+      "hash": "sha256:a7b5e88a93e88005d8f81d92fe93471663c4509dfb3b2d62437588e75f16c4fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirIWG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "TIWG",
+      "gesetzesnummer": "20000612",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LTI40046134",
+      "hash": "sha256:96e70d4c5083b773f528b5a6c0f0e4f02bca2da3b5f1ba7eeb87741bfa866686",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/IWG/Gemeinsam.lean"
+      ]
+    }
+  ]
+}
