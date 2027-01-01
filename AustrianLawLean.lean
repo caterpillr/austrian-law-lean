@@ -1605,6 +1605,7 @@ import AustrianLawLean.BgldVolksabstG.Abstimmung
 import AustrianLawLean.BgldVolksbefragungsG.Verfahren
 import AustrianLawLean.BgldVolksbegehrensG.Verfahren
 import AustrianLawLean.BgldWEG.Eintragung
+import AustrianLawLean.BgldWeinbauSchutzG.Weinbaukulturen
 import AustrianLawLean.BgldWettGebG.Gebuehren
 import AustrianLawLean.BgldWettGebG.Sorgfalt
 import AustrianLawLean.BgldWettGebG.Strafen
@@ -3417,6 +3418,7 @@ import AustrianLawLean.Fragen.Personenstand
 import AustrianLawLean.Fragen.Pflanzenschutz
 import AustrianLawLean.Fragen.PflanzenschutzBescheinigung
 import AustrianLawLean.Fragen.PflanzenschutzLaender
+import AustrianLawLean.Fragen.PflanzenschutzSalzburgKaernten
 import AustrianLawLean.Fragen.PflanzenschutzSteiermark
 import AustrianLawLean.Fragen.Pflege
 import AustrianLawLean.Fragen.Pflegegeld
@@ -5025,6 +5027,7 @@ import AustrianLawLean.KrntIPPC.Betreiberpflichten
 import AustrianLawLean.KrntIPPC.Geltung
 import AustrianLawLean.KrntIPPC.Strafen
 import AustrianLawLean.KrntKJHKV.Kraefte
+import AustrianLawLean.KrntKWG2020.Weinbau
 import AustrianLawLean.KrntLPMG.Ausbildung
 import AustrianLawLean.KrntLPMG.Strafen
 import AustrianLawLean.KrntLRH.Pruefung
@@ -5833,6 +5836,7 @@ import AustrianLawLean.NOeVKG.Karenzurlaub
 import AustrianLawLean.NOeVKG.Teilzeit
 import AustrianLawLean.NOeWBV1990.Tabelle
 import AustrianLawLean.NOeWBV1990.Wohnbeihilfe
+import AustrianLawLean.NOeWeinbauG.Weinbau
 import AustrianLawLean.NOeWettG.Strafen
 import AustrianLawLean.NOeWettG.Wettschutz
 import AustrianLawLean.NOeWettG.Wettterminalabgabe
@@ -6425,6 +6429,7 @@ import AustrianLawLean.SbgPatEG.Entschaedigung
 import AustrianLawLean.SbgPFG.Foerderung
 import AustrianLawLean.SbgPFG.Fraktionen
 import AustrianLawLean.SbgPFG.Verwendung
+import AustrianLawLean.SbgPSGPruefV.Ueberpruefung
 import AustrianLawLean.SbgPSMG.Aufzeichnungen
 import AustrianLawLean.SbgPSMG.Bescheinigung
 import AustrianLawLean.SbgPSMG.Strafen
@@ -8555,6 +8560,7 @@ import AustrianLawLean.WEG.Verwaltervertrag
 import AustrianLawLean.WEG.Verwaltung
 import AustrianLawLean.WEG.VorlaeufigesWohnungseigentum
 import AustrianLawLean.WEG.Vorzugspfandrecht
+import AustrianLawLean.WeinbauLaender.Gemeinsam
 import AustrianLawLean.WeinG.Hoechstmenge
 import AustrianLawLean.WeinG.Lese
 import AustrianLawLean.WeinG.Meldungen
