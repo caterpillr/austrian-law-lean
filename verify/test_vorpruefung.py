@@ -72,6 +72,13 @@ class Vorpruefung(unittest.TestCase):
                             "theorem grenze : True := trivial\nprivate theorem nur_hier : True := trivial\n")
         self.assertEqual(self.arten(rel), ["satzname"])
 
+    def test_stellen(self):
+        kopf = "/-!\nFassung: § 1 (`LNO40000001`).\n-/\n"
+        rel = self.schreibe("AustrianLawLean/A/B.lean", kopf + "def a : Nat := 1\n")
+        self.assertEqual(self.arten(rel), ["stellen"])
+        self.schreibe(rel, kopf + "/-- § 1. @key p1 -/\ndef a : Nat := 1\n")
+        self.assertEqual(self.arten(rel), [])
+
 
 if __name__ == "__main__":
     unittest.main()

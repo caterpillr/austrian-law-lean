@@ -247,7 +247,7 @@ SOLL = [
     ("witwerUnfallrente", "§ 215 ASVG", "NOR40154301", "ASVG/HinterbliebeneUnfall214", "bd5eca0457"),
     ("geschworeneEnde", "§ 1 Geschworenen- und Schöffengesetz", "NOR12035404", "GSchG/Berufung", "d2b9eadd39"),
     ("laienrichterArbeitEnde", "§ 24 Arbeits- und Sozialgerichtsgesetz", "NOR40078768", "ASGG/Laienrichter15", "808dd0cf69"),
-    ("beamteRuhestand", "§ 13 Beamten-Dienstrechtsgesetz", "NOR40185489", "BDG/Ruhestand", "0466c6cd8d"),
+    ("beamteRuhestand", "§ 13 Beamten-Dienstrechtsgesetz", "NOR40185489", "BDG/Ruhestand", "ce14c969c9"),
     ("reserveOoe", "§ 23 Oö. Feuerwehrgesetz", "LOO40025506", "OoeFwG/Dienstpflicht", "2d072485ec"),
     ("zugskommandantStmk", "§ 8 Steiermärkisches Feuerwehrgesetz", "LST40036514", "StmkFwG/Funktionen", "680bb1b6a6"),
     ("reserveKaernten", "§ 9 Kärntner Feuerwehrgesetz", "LKT40015520", "KtnFwG/Funktionen", "1fea9559fe"),
