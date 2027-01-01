@@ -6,7 +6,7 @@ import AustrianLawLean.GSVG.Leistungsrecht
 # Fragen: Selbständig und krank
 
 Beispielfragen an die Module zu den §§ 55 bis 107 GSVG. Die Antworten gelten im Modell (siehe Dateikopf der Module; Lesarten
-sind dort ausgewiesen), Stand 31.12.2026. Keine Rechtsauskunft. Siehe README.
+sind dort ausgewiesen), Stand 31.12.2026, die Fragen ab „Kein Geld oder weniger Geld“ Stand 1.1.2027. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.GewerblichKrank
@@ -83,5 +83,37 @@ open GSVG.Leistungsrecht in
 theorem frage_gsvg_arztrechnung :
     geltendKostenersatz ⟨2022, 12, 1⟩ none ⟨2026, 12, 1⟩ = nein ∧ geltendKostenersatz ⟨2023, 1, 9⟩ none ⟨2026, 7, 9⟩ = ja := by
   decide +kernel
+
+/-! ## Kein Geld oder weniger Geld -/
+
+open GSVG.Leistungsrecht in
+/-- **Frage:** Ich habe mich in Österreich bei einer vorsätzlichen Straftat verletzt und beziehe Leistungen der SVS. Bei Abwesenheit
+    kann kein Strafurteil gefällt werden. Ist mein Geld damit verwirkt?
+    **Antwort:** Nur, wenn die Tat vorsätzlich war, den Versicherungsfall veranlasst hat, nicht im Zustand der
+    Zurechnungsunfähigkeit begangen wurde (so zum ASVG entschieden) und zu mehr als einem Jahr Freiheitsstrafe geführt hätte.
+    Es entfällt nur das Urteil, nicht die Schwelle (§ 57 GSVG). -/
+theorem frage_gsvg_verwirkung_ohne_urteil :
+    verwirkt nein nein ja ja nein (.unmoeglich ja) = ja ∧ verwirkt nein nein ja ja nein (.unmoeglich nein) = nein := by decide
+
+open GSVG.Leistungsrecht in
+/-- **Frage:** Meine Pension der SVS läuft schon, dann wird mein Krankengeld in Österreich versagt. Ruht die Pension trotzdem?
+    **Antwort:** Deswegen nicht. Das Ruhen trotz versagtem oder verwirktem Krankengeld tritt nur ein, wenn die Pension in
+    dieser Zeit anfällt oder wieder auflebt (§ 61a GSVG). -/
+theorem frage_gsvg_krankengeld_versagt :
+    krankengeldGiltAlsBezogen false true false = false ∧ krankengeldGiltAlsBezogen false true true = true := by decide
+
+open GSVG.Leistungsrecht in
+/-- **Frage:** Die SVS stimmt in Österreich zu, dass ich über meine Pension zugunsten einer Bank verfüge. Darf ich sie verpfänden?
+    **Antwort:** Nein. Mit Zustimmung darf man nur übertragen; verpfänden geht nur zur Deckung bestimmter Vorschüsse oder von
+    gesetzlichem Unterhalt (§ 65 GSVG). -/
+theorem frage_gsvg_pension_verpfaenden :
+    uebertragbar ja nein ja ja true = nein ∧ uebertragbar ja nein ja ja false = ja := by decide
+
+open GSVG.Leistungsrecht in
+/-- **Frage:** Ich schulde der SVS in Österreich alte Beiträge, deren Einforderung verjährt ist. Zieht sie die von meiner Pension ab?
+    **Antwort:** Nein. Aufrechnen darf sie nur fällige Beiträge, soweit das Recht auf Einforderung nicht verjährt ist (§ 71 GSVG). -/
+theorem frage_gsvg_alte_beitraege :
+    aufrechnungsbetrag .beitraege true true 1000 200000 0 100000 false = 0 ∧
+    aufrechnungsbetrag .beitraege true false 1000 200000 0 100000 false = 1000 := by decide
 
 end AustrianLawLean.Fragen.GewerblichKrank

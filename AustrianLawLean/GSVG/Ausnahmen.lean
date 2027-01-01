@@ -294,9 +294,10 @@ def pvVerordnet (k : Kammer) (taetigkeitNachZ4 : Bool) (tag : Datum) : Wertung :
 
 /-- Pflichtversicherung nach § 2 in einem Zweig: Ein Tatbestand des § 2 Abs 1 und keine Ausnahme. Ohne Tatbestand folgt aus
     § 2 keine Pflichtversicherung (§ 3 und § 14b sind eigene Wege); greift eine Ausnahme, ist sie ausgeschlossen; ist eine
-    Ausnahme offen, ist das Ergebnis offen. -/
-def pflichtNachP2 (tatbestandErfuellt : Bool) (ausnahmen : List Wertung) : Wertung :=
-  (Wertung.ofBool tatbestandErfuellt).und (ausnahmen.foldl Wertung.oder .nein).nicht
+    Ausnahme offen, ist das Ergebnis offen. `altbestand`: Fortdauer der Krankenversicherung aus den Übergangsartikeln
+    (`GSVG.UebergangArtikel`, `altbestandKv`); sie bleibt trotz Ausnahme bestehen. Für die Pensionsversicherung ist sie nein. -/
+def pflichtNachP2 (tatbestandErfuellt : Bool) (ausnahmen : List Wertung) (altbestand : Wertung) : Wertung :=
+  altbestand.oder ((Wertung.ofBool tatbestandErfuellt).und (ausnahmen.foldl Wertung.oder .nein).nicht)
 
 /-! ## Sätze -/
 
@@ -367,8 +368,9 @@ theorem verordnungen_stichtage :
 
 /-- Befund: Eine greifende Ausnahme schließt aus, eine offene lässt offen, ohne Tatbestand folgt aus § 2 nichts. -/
 theorem pflicht_dreiwertig :
-    pflichtNachP2 true [] = .ja ∧ pflichtNachP2 true [.nein, .ja] = .nein ∧ pflichtNachP2 true [.nein, .offen] = .offen ∧
-    pflichtNachP2 false [] = .nein := by decide
+    pflichtNachP2 true [] .nein = .ja ∧ pflichtNachP2 true [.nein, .ja] .nein = .nein ∧
+    pflichtNachP2 true [.nein, .offen] .nein = .offen ∧ pflichtNachP2 false [] .nein = .nein ∧
+    pflichtNachP2 true [.ja] .ja = .ja ∧ pflichtNachP2 false [] .offen = .offen := by decide
 
 example : ordensangehoerige true false = true ∧ ordensangehoerige false true = true ∧
     ordensangehoerige false false = false := by decide
