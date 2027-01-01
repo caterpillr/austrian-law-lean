@@ -297,7 +297,7 @@ structure Teilnahme where
   sicherheitsfachkraft : Bool
   arbeitsmediziner : Bool
   /-- Arbeitsmedizinischer Fachdienst (§ 82c). -/
-  fachdienst : Bool := false
+  fachdienst : Bool
   deriving DecidableEq, Repr
 
 /-- § 77a Abs 2 und 3a, § 78a Abs 2a: War die regelmäßige Begehung richtig besetzt? Nötig sind Sicherheitsfachkraft und

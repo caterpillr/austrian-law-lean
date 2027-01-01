@@ -64,13 +64,13 @@ structure Betrieb where
   /-- Alle Beschäftigten des Arbeitgebers in allen Arbeitsstätten zusammen. -/
   gesamt : Nat
   /-- Fachkundiges Personal, das eigene Sicherheitsfachkraft sein kann (§ 73 Abs 1 Z 1). -/
-  eigeneSicherheitsfachkraft : Bool := false
+  eigeneSicherheitsfachkraft : Bool
   /-- Fachkundiges Personal, das eigener Arbeitsmediziner sein kann (§ 79 Abs 1 Z 1). -/
-  eigenerArbeitsmediziner : Bool := false
+  eigenerArbeitsmediziner : Bool
   /-- Das Präventionszentrum hat die Betreuung abgelehnt (§ 78a Abs 2). -/
-  zentrumLehntAb : Bool := false
+  zentrumLehntAb : Bool
   /-- Zweimal rechtskräftig bestraft nach § 130 Abs 1 Z 27b. -/
-  zweimalBestraft : Bool := false
+  zweimalBestraft : Bool
   kenntnisse : Kenntnisse := .keine
   deriving DecidableEq, Repr
 
@@ -187,7 +187,7 @@ def vorschlaegeWeitergeben (v : Vertretung) : Weitergabe → Bool
   | .auflegen => !v.sicherheitsvertrauensperson
 
 /-- Ein Betrieb mit einer Arbeitsstätte und so vielen Beschäftigten. -/
-def einBetrieb (n : Nat) (k : Kenntnisse := .keine) : Betrieb := { staette := { regelmaessig := n }, gesamt := n, kenntnisse := k }
+def einBetrieb (n : Nat) (k : Kenntnisse := .keine) : Betrieb := { staette := { regelmaessig := n }, gesamt := n, eigeneSicherheitsfachkraft := false, eigenerArbeitsmediziner := false, zentrumLehntAb := false, zweimalBestraft := false, kenntnisse := k }
 
 /-- **Präventionszentrum:** Es steht Betrieben mit bis zu 50 Beschäftigten je Arbeitsstätte und höchstens 250 insgesamt offen. Bei 51 in der Arbeitsstätte oder 251 insgesamt nicht mehr. -/
 theorem zentrum_bis_250 :

@@ -119,12 +119,16 @@ structure Sperre where
   /-- Tag, an dem der Bescheid erlassen wurde. -/
   erlassen : Datum
   /-- Letzter Tag nach dem Bescheid, wenn er kürzer befristet ist. -/
-  befristetBis : Option Datum := none
+  befristetBis : Option Datum
   /-- Tag, ab dem die Behörde die Sperre aufgehoben hat. -/
-  aufgehobenAb : Option Datum := none
+  aufgehobenAb : Option Datum
   /-- Der Betrieb hat Beschwerde erhoben, das Gericht hat noch nicht entschieden. -/
-  beschwerde : Bool := false
+  beschwerde : Bool
   deriving DecidableEq, Repr
+
+/-- Muster für Beispiele: eine Sperre ohne kürzere Frist, nicht aufgehoben und ohne Beschwerde. -/
+def sperreOhneBesonderes (erlassen : Datum) : Sperre :=
+  { erlassen := erlassen, befristetBis := none, aufgehobenAb := none, beschwerde := false }
 
 /-- § 96 Abs 3 und 4: Wirkt die Sperre an diesem Tag? Die Beschwerde ändert nichts. Nach einem Jahr ist Schluss, der Jahrestag selbst ist `offen`.
     * @key 10008910/p96/abs3
@@ -163,12 +167,12 @@ theorem sperre_bei_gefahr : sperren .ja false = .ja ∧ sperren .nein false = .n
 
 /-- **Höchstens ein Jahr:** Eine Sperre vom 1. März 2027 wirkt sicher bis 29. Februar 2028. Am 1. März 2028 ist es offen, danach ist sie vorbei. Der Bescheid kann sie kürzer befristen. -/
 theorem sperre_hoechstens_ein_jahr :
-    wirkt { erlassen := ⟨2027, 3, 1⟩ } ⟨2027, 3, 1⟩ = .ja ∧ wirkt { erlassen := ⟨2027, 3, 1⟩ } ⟨2028, 2, 29⟩ = .ja ∧ wirkt { erlassen := ⟨2027, 3, 1⟩ } ⟨2028, 3, 1⟩ = .offen ∧ wirkt { erlassen := ⟨2027, 3, 1⟩ } ⟨2028, 3, 2⟩ = .nein ∧ wirkt { erlassen := ⟨2027, 3, 1⟩ } ⟨2027, 2, 28⟩ = .nein ∧
-    wirkt { erlassen := ⟨2027, 3, 1⟩, befristetBis := some ⟨2027, 4, 1⟩ } ⟨2027, 4, 1⟩ = .ja ∧ wirkt { erlassen := ⟨2027, 3, 1⟩, befristetBis := some ⟨2027, 4, 1⟩ } ⟨2027, 4, 2⟩ = .nein := by decide +kernel
+    wirkt (sperreOhneBesonderes ⟨2027, 3, 1⟩) ⟨2027, 3, 1⟩ = .ja ∧ wirkt (sperreOhneBesonderes ⟨2027, 3, 1⟩) ⟨2028, 2, 29⟩ = .ja ∧ wirkt (sperreOhneBesonderes ⟨2027, 3, 1⟩) ⟨2028, 3, 1⟩ = .offen ∧ wirkt (sperreOhneBesonderes ⟨2027, 3, 1⟩) ⟨2028, 3, 2⟩ = .nein ∧ wirkt (sperreOhneBesonderes ⟨2027, 3, 1⟩) ⟨2027, 2, 28⟩ = .nein ∧
+    wirkt { sperreOhneBesonderes ⟨2027, 3, 1⟩ with befristetBis := some ⟨2027, 4, 1⟩ } ⟨2027, 4, 1⟩ = .ja ∧ wirkt { sperreOhneBesonderes ⟨2027, 3, 1⟩ with befristetBis := some ⟨2027, 4, 1⟩ } ⟨2027, 4, 2⟩ = .nein := by decide +kernel
 
 /-- **Beschwerde hilft nicht sofort:** Die Sperre wirkt weiter, bis das Gericht entscheidet oder die Behörde sie aufhebt. -/
 theorem beschwerde_hebt_sperre_nicht_auf :
-    wirkt { erlassen := ⟨2027, 3, 1⟩, beschwerde := true } ⟨2027, 5, 1⟩ = .ja ∧ wirkt { erlassen := ⟨2027, 3, 1⟩, aufgehobenAb := some ⟨2027, 4, 15⟩ } ⟨2027, 4, 14⟩ = .ja ∧ wirkt { erlassen := ⟨2027, 3, 1⟩, aufgehobenAb := some ⟨2027, 4, 15⟩ } ⟨2027, 4, 15⟩ = .nein := by decide +kernel
+    wirkt { sperreOhneBesonderes ⟨2027, 3, 1⟩ with beschwerde := true } ⟨2027, 5, 1⟩ = .ja ∧ wirkt { sperreOhneBesonderes ⟨2027, 3, 1⟩ with aufgehobenAb := some ⟨2027, 4, 15⟩ } ⟨2027, 4, 14⟩ = .ja ∧ wirkt { sperreOhneBesonderes ⟨2027, 3, 1⟩ with aufgehobenAb := some ⟨2027, 4, 15⟩ } ⟨2027, 4, 15⟩ = .nein := by decide +kernel
 
 /-- **Katastrophe und Notfall:** Im Katastrophendienst gelten die Regeln, soweit die Arbeit das zulässt. In akuter Gefahr darf der Betrieb abweichen, wenn es die Beschäftigten schützt. -/
 theorem notfall_nur_zum_schutz :

@@ -94,7 +94,7 @@ theorem frage_buero_eroeffnen : bewilligungNoetig (.anderer false) [] false = .n
 open ASchG.Ausnahmen in
 /-- **Frage:** Die Behörde hat unsere Werkstatt in Österreich wegen Gefahr gesperrt. Dürfen wir weiterarbeiten, bis über die Beschwerde entschieden ist? **Antwort:** Nein, die Beschwerde schiebt die Sperre nicht auf. Sie gilt höchstens ein Jahr (§ 96 ASchG). Ist die Gefahr beseitigt, muss die Behörde sie auf Antrag aufheben. -/
 theorem frage_werkstatt_gesperrt :
-    wirkt { erlassen := ⟨2027, 3, 1⟩, beschwerde := true } ⟨2027, 4, 1⟩ = .ja ∧ wirkt { erlassen := ⟨2027, 3, 1⟩ } ⟨2028, 3, 2⟩ = .nein := by decide +kernel
+    wirkt { sperreOhneBesonderes ⟨2027, 3, 1⟩ with beschwerde := true } ⟨2027, 4, 1⟩ = .ja ∧ wirkt (sperreOhneBesonderes ⟨2027, 3, 1⟩) ⟨2028, 3, 2⟩ = .nein := by decide +kernel
 
 open ASchG.Praeventivpflichten in
 /-- **Frage:** Das Arbeitsinspektorat hat mir in Österreich geschrieben, dass unser Arbeitsmediziner seine Aufgaben nicht erfüllt. Was muss ich tun? **Antwort:** Binnen vier Wochen schriftlich Stellung nehmen. Haben Sie einen Arbeitsschutzausschuss, müssen Sie ihn stattdessen sofort einberufen (§ 87 ASchG). -/
