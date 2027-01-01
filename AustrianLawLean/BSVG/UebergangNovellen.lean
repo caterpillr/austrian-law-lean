@@ -82,7 +82,7 @@ def zuzahlung378 (tag : Datum) : Wertung :=
 
 /-! ## § 406 Abs 3 mit § 24g in der Fassung 2025: Beitragsübernahme für Pensionsbezieher 2024 und 2025 -/
 
-/-- § 406 Abs 3 mit § 24g alt: Vom Bund übernommener Teil des Pensionsversicherungsbeitrags eines Jahres in Cent; für 2024 und 2025
+/-- § 406 Abs 3 mit § 24g alt: Vom Bund übernommener Teil des Pensionsversicherungsbeitrags eines Monats in Cent; für 2024 und 2025
     auch dann, wenn die Pflichtversicherung erst nach 2025 festgestellt wird. Wortgleich mit § 27g GSVG, von dort. `none` vor 2024.
     @key p406/abs3
  -/

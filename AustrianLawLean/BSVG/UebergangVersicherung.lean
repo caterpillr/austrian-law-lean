@@ -125,13 +125,14 @@ def ausnahmeBleibt263 (bsvgPension ausgenommen1999 sachverhaltUnveraendert : Boo
 /-! ## § 279 Abs 3 und 4: Versicherungsgrenze von 2001 -/
 
 /-- § 279 Abs 3 und 4: Wie steht die Pflichtversicherung, solange der Sachverhalt vom 31. Dezember 2001 unverändert ist?
-    `some true`: nach der alten Grenze versichert (Abs 4). `some false`: würde nur nach der neuen Grenze von 1 500 Euro
-    einbezogen (Abs 3, Kranken- und Pensionsversicherung). `none`: nach Änderung oder in anderen Fällen gilt die allgemeine Regel.
+    Abs 4 betrifft die Grenze des § 3 Abs 2 und damit nur die Unfallversicherung (`unfall`): `some true`, wer nach der alten Grenze
+    versichert war. Abs 3 betrifft nur die Kranken- und Pensionsversicherung: `some false`, wer erst durch die Grenze von
+    1 500 Euro einbezogen würde. `none`: nach einer Änderung oder in anderen Fällen gilt die allgemeine Regel.
     @key p279/abs3
     @key p279/abs4 -/
-def altstand279 (versichert2001 wuerdeNeuEinbezogen sachverhaltUnveraendert : Bool) : Option Bool :=
+def altstand279 (unfall versichert2001 wuerdeNeuEinbezogen sachverhaltUnveraendert : Bool) : Option Bool :=
   if !sachverhaltUnveraendert then none
-  else if versichert2001 then some true
+  else if unfall then (if versichert2001 then some true else none)
   else if wuerdeNeuEinbezogen then some false
   else none
 
@@ -259,8 +260,10 @@ theorem bsvg_uebergang_versicherung_beispiele :
     angehoerigeBleibt307 true true false = some false ∧ angehoerigeBleibt307 false true true = none ∧
     angehoerigeBleibt307 true false true = none ∧ erhoehungWirkt247 true false true = true ∧
     erhoehungWirkt247 false false true = false ∧ erhoehungWirkt247 true true true = false ∧
-    erhoehungWirkt247 true false false = false ∧ altstand279 true false true = some true ∧
-    altstand279 false true true = some false ∧ altstand279 false false true = none ∧ altstand279 true true false = none ∧
+    erhoehungWirkt247 true false false = false ∧ altstand279 true true false true = some true ∧
+    altstand279 false true true true = some false ∧ altstand279 true false true true = none ∧
+    altstand279 false true false true = none ∧ altstand279 true true true false = none ∧
+    altstand279 false true true false = none ∧
     altstand363 true true true true = some false ∧ altstand363 true true false true = some true ∧
     altstand363 false true true true = none ∧ altstand363 true false true true = none ∧
     altstand363 true true true false = none ∧
