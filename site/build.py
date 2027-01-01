@@ -2634,6 +2634,7 @@ FRAGEN_GRUPPE = {
     "FlurFristenKtn": 2,  # AustrianLawLean/Fragen/FlurFristenKtn.lean (Landesrecht: Zusammenlegung in Kärnten)
     "Schuelervertretung": 2,  # AustrianLawLean/Fragen/Schuelervertretung.lean (wie Schulrecht)
     "SchulNebengesetze": 2,  # AustrianLawLean/Fragen/SchulNebengesetze.lean (Schülervertretung, Schulen für Berufstätige; wie Kindergarten)
+    "VlbgSchulerhaltung": 2,  # AustrianLawLean/Fragen/VlbgSchulerhaltung.lean
     "SchuleFuerBerufstaetige": 2,  # AustrianLawLean/Fragen/SchuleFuerBerufstaetige.lean (wie Schulrecht)
     "NOeLandesbedienstete": 2,  # AustrianLawLean/Fragen/NOeLandesbedienstete.lean (wie Vertragsbedienstete)
     "NOeLvbgRegeln": 2,  # AustrianLawLean/Fragen/NOeLvbgRegeln.lean (NÖ Landes-Vertragsbedienstete)

@@ -3923,6 +3923,7 @@ import AustrianLawLean.Fragen.Verwaltungsstrafverfahren
 import AustrianLawLean.Fragen.Verwaltungsverfahren
 import AustrianLawLean.Fragen.Verwaltungsvollstreckung
 import AustrianLawLean.Fragen.VlbgKontrolle
+import AustrianLawLean.Fragen.VlbgSchulerhaltung
 import AustrianLawLean.Fragen.VolksabstimmungVorarlbergStimmrecht
 import AustrianLawLean.Fragen.Volksanwaltschaft
 import AustrianLawLean.Fragen.VolksanwaltschaftAllaussagen
@@ -8738,6 +8739,8 @@ import AustrianLawLean.VlbgPflSchG.Strafen
 import AustrianLawLean.VlbgPKSG.Entschaedigung
 import AustrianLawLean.VlbgSAG.Ablosung
 import AustrianLawLean.VlbgSAG.Verfahren
+import AustrianLawLean.VlbgSchulerhaltungsG.Beitraege
+import AustrianLawLean.VlbgSchulerhaltungsG.Verfahren
 import AustrianLawLean.VlbgSpitalG.Kostenbeitrag
 import AustrianLawLean.VlbgSportbeirat.Statut
 import AustrianLawLean.VlbgTZG.Besamung
