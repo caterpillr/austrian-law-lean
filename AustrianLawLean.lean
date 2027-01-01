@@ -3146,6 +3146,7 @@ import AustrianLawLean.Fragen.GemeindeOrganeOberoesterreich
 import AustrianLawLean.Fragen.Gemeinderat
 import AustrianLawLean.Fragen.GemeindeSitzung
 import AustrianLawLean.Fragen.Gemeindeverbaende
+import AustrianLawLean.Fragen.GemeindeverbaendeVorarlberg
 import AustrianLawLean.Fragen.GemeindeVertragsbedienstete
 import AustrianLawLean.Fragen.GemeindeVolksrechte
 import AustrianLawLean.Fragen.Gemeindevorstand
@@ -8698,6 +8699,9 @@ import AustrianLawLean.VKG.Meldungen
 import AustrianLawLean.VKrG.Verbraucherkredit
 import AustrianLawLean.VKrG.Vertragsform
 import AustrianLawLean.VlbgArchivG.Schutzfrist
+import AustrianLawLean.VlbgGemeindeverbaende.Beschluesse
+import AustrianLawLean.VlbgGemeindeverbaende.Krankenhausverband
+import AustrianLawLean.VlbgGemeindeverbaende.Schulerhalterverband
 import AustrianLawLean.VlbgGrStBG.Befreiung
 import AustrianLawLean.VlbgLRH.Berichte
 import AustrianLawLean.VlbgLSG.Landessymbole
