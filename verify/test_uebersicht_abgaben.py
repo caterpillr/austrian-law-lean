@@ -23,7 +23,7 @@ KOEPFE = [
 ZEILEN_LAENDER = [LAENDER, LAENDER, LAENDER, LAENDER, ORF, LAENDER]
 
 # SHA-256 (10 Stellen) je Tabellenzeile in Seitenreihenfolge. Wer eine Zeile ändert, ändert sie hier mit (nach neuem Lesen am RIS).
-SOLL_ZEILEN: list[str] = ["37e8afa320", "9e1783e524", "5846922187", "b9b83108a4", "66723ca039", "8999af5b27", "1c39899039", "90771f4a8a", "8a5bd74550", "3dedb4cb1d", "7eb577a936", "f110d96dfc", "68aee7cc2a", "056d5df0f3", "53a4fc045a", "096fc4cafe", "125c979f4d", "f28b1a7e69", "c678cbd68b", "9cf2ccda48", "4a1b2864ef", "7584f709d3", "ba11ed535d", "9c95bcceca", "88a5665071", "fab21b669c", "009381e61d", "2e86d70080", "cf4b60efc2", "9201937096", "205908b2c0", "0ce62f1429", "a14198eef6", "3010fabd98", "c7976c7104", "4bd6c00df0", "e35f07b189", "8ce3b465cf", "1733c0aef4", "0a387e5a25", "a2906f4891", "08a69ae8c9", "e1642f1234", "150d0a333a", "c39b4c3e48", "384f92bad2", "a7db96ed84", "9b25e31601", "e73e7aca6f"]
+SOLL_ZEILEN: list[str] = ["37e8afa320", "9e1783e524", "b25a223877", "b9b83108a4", "66723ca039", "8999af5b27", "1c39899039", "90771f4a8a", "8a5bd74550", "3dedb4cb1d", "7eb577a936", "f110d96dfc", "68aee7cc2a", "056d5df0f3", "53a4fc045a", "096fc4cafe", "125c979f4d", "f28b1a7e69", "c678cbd68b", "a0a64d0786", "4a1b2864ef", "7584f709d3", "ba11ed535d", "95ffd7c863", "88a5665071", "fab21b669c", "009381e61d", "2e86d70080", "cf4b60efc2", "9201937096", "205908b2c0", "0ce62f1429", "a14198eef6", "3010fabd98", "c7976c7104", "a025d598f8", "e35f07b189", "8ce3b465cf", "1733c0aef4", "0a387e5a25", "a2906f4891", "08a69ae8c9", "e1642f1234", "150d0a333a", "c39b4c3e48", "384f92bad2", "a7db96ed84", "9b25e31601", "e73e7aca6f"]
 # SHA-256 des Textes außerhalb der Tabellen.
 SOLL_REST = "8aec6abc96"
 
@@ -108,7 +108,6 @@ def befreit(funktion: str) -> str:
 # --- Übernachten ---------------------------------------------------------------------------------------------------------------
 NACHT: dict[str, tuple[str, str]] = {}
 kb, kc = nacht("kaernten", 202612, "beherbergung"), nacht("kaernten", 202612, "camping")
-n26, k26 = nacht("niederoesterreich", 202612, "beherbergung")[1], nacht("niederoesterreich", 202612, "kurortgemeinde")[1]
 n27, k27 = nacht("niederoesterreich", 202701, "beherbergung")[1], nacht("niederoesterreich", 202701, "kurortgemeinde")[1]
 assert zahl(r"niederoesterreich 202612 \.beherbergung\)\.map \(·\.erhoehungsfaktor\) = some (\d+)") == 2
 assert zahl(r"oberoesterreich 202612 \.beherbergung\)\.map \(·\.erhoehungsfaktor\) = some (\d+)") == 3
@@ -122,7 +121,7 @@ RIS = "https://www.ris.bka.gv.at/Dokumente/Landesnormen"
 for land, abgabe in (
     ("Burgenland", f"Ortstaxe: {d(nacht('burgenland', 202612, 'beherbergung')[0])} Euro (wertgesichert)"),
     ("Kärnten", f"Aufenthaltsabgabe samt Beitrag: {d(kb[1])} plus {d(kb[2])} Euro; Camping mit eigener Unterkunft {d(kc[1])} plus {d(kc[2])} Euro"),
-    ("Niederösterreich", f"{d(n26)} Euro, in Kurorten {d(k26)} (2027: {d(n27)} und {d(k27)}); durch Verordnung des Landes bis zum Doppelten"),
+    ("Niederösterreich", f"{d(n27)} Euro, in Kurorten {d(k27)}; durch Verordnung des Landes bis zum Doppelten"),
     ("Oberösterreich", f"{d(nacht('oberoesterreich', 202612, 'beherbergung')[1])} Euro, in vielen Tourismusgemeinden mehr ([Beispiel]({RIS}/LOO40026868/LOO40026868.html))"),
     ("Salzburg", f"der Ort legt fest: höchstens {d(s1[0])} oder {d(s2[0])} Euro, mindestens {mind} % davon; plus {d(s1[2])} Euro Mobilitätsbeitrag (ab Mai 2027 {d(mob27)} Euro)"),
     ("Steiermark", f"{d(st)} Euro; Camping {d(sc)}, Schutzhütten {d(sh)} Euro"),
@@ -171,18 +170,17 @@ b1, b2 = zahl(r"bgldPauschale 2026 1 100 true = \.betrag (\d+)"), zahl(r"bgldPau
 bm = zahl(r"bgldMobilie 2026 1 = \.betrag (\d+)")
 p1, p2 = zahl(r"kaerntenPauschale 30 = (\d+)"), zahl(r"kaerntenPauschale 91 = (\d+)")
 f40, f131 = zahl(r"sbgFaktor 40 = (\d+)"), zahl(r"sbgFaktor 131 = (\d+)")
-stp = zahl(r"stmkPauschale 202612 = \(\d+, some (\d+)\)")
 stp27 = zahl(r"stmkPauschale 202701 = \(\d+, some (\d+)\)")
 nae = [zahl(rf"tirolNaechte {q} = (\d+)") for q in (30, 31, 101)]
 tp1, tp2 = zahl(r"tirolPauschale 30 260 0 = (\d+)"), zahl(r"tirolPauschale 101 260 0 = (\d+)")
 PAUSCHALE: dict[str, tuple[str, str]] = {
     "Burgenland": ("Eigentümer, nur auf Flächen für Erholung oder Tourismus", f"2026: {e(b1)} Euro bis 100 m², sonst {e(b2)}; Mobilheime und Boote über 6 m: {e(bm)} Euro"),
-    "Kärnten": ("Eigentümer der Ferienwohnung", f"ab 2027 {e(p1)} bis {e(p2)} Euro nach Fläche; bezahlte Abgaben der Gäste werden abgezogen"),
+    "Kärnten": ("Eigentümer der Ferienwohnung", f"{e(p1)} bis {e(p2)} Euro nach Fläche; bezahlte Abgaben der Gäste werden abgezogen"),
     "Niederösterreich": ("nicht gefunden", "im Abgabengesetz nicht gefunden"),
     "Oberösterreich": ("Eigentümer, wenn mehr als 26 Wochen ohne Hauptwohnsitz und zur Freizeit genutzt",
                        f"{oof1}- (bis 50 m²) oder {oof2}-mal die Ortstaxe des Ortes; Zuschlag der Gemeinde bis {ooz1} oder {ooz2} %"),
     "Salzburg": ("Eigentümer oder dauernder Nutzer", f"das {f40}- bis {f131}-Fache der Nächtigungsabgabe samt Beitrag nach Fläche, mindestens die Hälfte davon"),
-    "Steiermark": ("wer einen Wohnwagen oder ein Mobilheim dauernd abstellt", f"{e(stp)} Euro (ab 2027 {d(stp27)} Euro)"),
+    "Steiermark": ("wer einen Wohnwagen oder ein Mobilheim dauernd abstellt", f"{d(stp27)} Euro"),
     "Tirol": ("wer über den Freizeitwohnsitz verfügt", f"Abgabe je Nacht mal {nae[0]}, {nae[1]} oder {nae[2]} nach Fläche; bei {d(ort)} Euro {e(tp1)} bis {e(tp2)} Euro"),
     "Vorarlberg": ("wer die Wohnung innehat", "Gästetaxe kann pauschal festgesetzt werden; nicht, wenn eine Zweitwohnungsabgabe anfällt"),
     "Wien": ("nicht gefunden", "im Abgabengesetz nicht gefunden"),
@@ -196,7 +194,6 @@ for land, soll in (("kaernten", (0, None)), ("oberoesterreich", (0, None))):
     assert grenze(land, "gewoehnlich") == soll, land
 assert grenze("niederoesterreich", "gewoehnlich") == ("2 * n", None)
 assert grenze("tirol", "gewoehnlich") is None
-w1a, w2a = zahl(r"hoechstbetrag \.bis2026 1 false = (\d+)"), zahl(r"hoechstbetrag \.bis2026 2 false = (\d+)")
 w1n, w2n = zahl(r"hoechstbetrag \.ab2027 1 false = (\d+)"), zahl(r"hoechstbetrag \.ab2027 2 false = (\d+)")
 wl = zahl(r"hoechstbetrag \.ab2027 1 true = (\d+)")
 # Salzburg und Vorarlberg: keine Befreiung aus einem Landesgesetz (leere Liste im Modul); die Zelle stützt sich auf § 17 Abs 3 Z 2 FAG 2024.
@@ -214,7 +211,7 @@ HUND: dict[str, tuple[str, str, str]] = {
                    befreit("befreiungen .steiermark")),
     "Tirol": ("im Landesgesetz nicht geregelt", f"höchstens {e(tn[1])} Euro", befreit("befreiungen .tirol")),
     "Vorarlberg": (KEIN, KEIN, FAG_ASSISTENZ),
-    "Wien": ("Höhe legt die Stadt fest", f"höchstens {d(w1a)} Euro, weitere je {e(w2a)} Euro; ab 2027 {e(w1n)} und {e(w2n)}, Listenhunde {e(wl)} Euro",
+    "Wien": ("Höhe legt die Stadt fest", f"höchstens {e(w1n)} Euro, weitere je {e(w2n)} Euro, Listenhunde {e(wl)} Euro",
              befreit("HAG.Hundeabgabe.befreiungenVerordnung")),
 }
 
