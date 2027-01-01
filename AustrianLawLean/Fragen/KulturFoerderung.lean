@@ -33,14 +33,14 @@ theorem frage_kf_tir_dauer :
   decide +kernel
 
 /-- **Frage (Vorarlberg):** Ein Museum in Bregenz möchte ein Werk aus Frankreich zeigen. Das Museum hat den Antrag gestellt, aber die
-    schriftliche Erklärung mit Nachweisen, dass keine Dritten Ansprüche erheben, fehlt. Kann das Land trotzdem zusagen?
+    schriftliche Erklärung mit Nachweisen, dass Ihnen keine Gründe Dritter gegen den Rückgabeanspruch bekannt sind, fehlt. Kann das Land trotzdem zusagen?
     **Antwort:** Nein, ohne diese Erklärung darf das Land nicht zusagen (Kulturförderungsgesetz Vorarlberg, § 12 Abs 1 lit c). -/
 theorem frage_kf_vlbg_erklaerung :
     VlbgKulturFG.zusageMoeglich { VlbgKulturFG.beispielImmunitaet with erklaerungMitNachweisen := false } = .nein := by
   decide +kernel
 
-/-- **Frage (Vorarlberg):** Ein Mitglied einer Kunstkommission war schon zwei Funktionsperioden dabei. Darf es noch einmal bestellt werden?
-    **Antwort:** Nein, nach zwei Funktionsperioden darf niemand mehr Mitglied dieser Kommission werden (Kulturförderungsgesetz
+/-- **Frage (Vorarlberg):** Ein Mitglied einer Kunstkommission (kein Vorsitz) war schon zwei Funktionsperioden dabei. Darf es noch einmal bestellt werden?
+    **Antwort:** Nein, nach zwei Funktionsperioden darf ein solches Mitglied nicht mehr bestellt werden (Kulturförderungsgesetz
     Vorarlberg, § 8 Abs 5). -/
 theorem frage_kf_vlbg_kommission :
     VlbgKulturFG.bestellungZulaessig ⟨2026, 12, 30⟩ 0 2 = some false := by
