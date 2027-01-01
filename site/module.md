@@ -4845,7 +4845,7 @@
 | [`NOeWVTriesting/Gebuehren.lean`](AustrianLawLean/NOeWVTriesting/Gebuehren.lean) | §§ 5, 21 bis 25, 27 Triestingtal-Verband | `stimmen_minimum`, `verrechnungsgroesse_monoton` |
 | [`NOeWVTriesting/Strafen.lean`](AustrianLawLean/NOeWVTriesting/Strafen.lean) | §§ 29, 33 und 33a Triestingtal-Verband | `anzeige_versaeumt_gdw` |
 | [`NOeWWSG/Ablosung.lean`](AustrianLawLean/NOeWWSG/Ablosung.lean) | §§ 19, 22, 26 NÖ WWSG (Ablösung durch Grund, Zustimmung, Geldablösung) | `auswahl_viertel`, `zustimmung_halber_wert`, `geldablosung_nie_ja` |
-| [`NOeWWSG/Elementarholz.lean`](AustrianLawLean/NOeWWSG/Elementarholz.lean) | §§ 37, 38 NÖ WWSG (Meldung eines Elementarschadens, vier Wochen, Erlöschen des Anspruchs) | `meldung_heimgut_vier_wochen`, `anspruch_jahresende`, `meldung_nie_nein` |
+| [`NOeWWSG/Elementarholz.lean`](AustrianLawLean/NOeWWSG/Elementarholz.lean) | §§ 37, 38 NÖ WWSG (Meldung eines Elementarschadens, vier Wochen, Erlöschen des Anspruchs) | `meldung_heimgut_vier_wochen`, `anspruch_jahresende`, `meldung_andere_bauten` |
 | [`NOeWWSG/Holzpreis.lean`](AustrianLawLean/NOeWWSG/Holzpreis.lean) | § 9 NÖ WWSG (Preis für entgeltlichen Holz- und Streubezug, Antrag nach zehn Jahren) | `preisantrag_zehn_jahre`, `ohne_aenderung_nein`, `ausserordentlich_ohne_grenze` |
 | [`NOeWWSG/Strafe.lean`](AustrianLawLean/NOeWWSG/Strafe.lean) | § 50 NÖ WWSG (Verwaltungsübertretungen, Geldstrafe bis 2 150 Euro, gerichtliche Tat) | `uebertretung_nur_ohne_gericht`, `strafrahmen_vor_2018`, `strafe_bis_2150` |
 | [`NOeWWSG/Teilung.lean`](AustrianLawLean/NOeWWSG/Teilung.lean) | § 3 NÖ WWSG (Übertragung auf Trennstücke, Genehmigung bei Abschreibung von Grundflächen) | `grenze_2000_m2`, `grenze_ein_fuenftel`, `bauflaeche_braucht_genehmigung` |
