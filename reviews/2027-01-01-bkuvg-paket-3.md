@@ -110,3 +110,22 @@ Killer sind genau diese symmetrischen Durchreichungen.
 * „Nicht modelliert“ in `BKUVG/Leistungen.lean` nennt noch Rezeptgebühr, Zahnbehandlung, Anstaltspflege und Reisekosten; veraltet, nicht geändert, weil
   die Datei zu Paket 2 gehört.
 * Beim Zusammenführen mit Paket 2 sind Konflikte in `stand/`, der Modulliste und den Seitendateien möglich (erzeugte Dateien neu erzeugen).
+
+## Endkontrolle
+
+Normtext der §§ 61a bis 86 gelesen und mit den fünf Modulen, den Fragen, den Übersichtszeilen und den Befunden verglichen; dazu §§ 293 und 298
+sowie in der Satzung (AVSV Nr. 73/2025 und 31/2026) die Hundertsätze der Zahnbehandlung, der Wirksamkeitsbeginn und § 25 Abs 3 (20 km).
+
+Geändert:
+
+* `KvAnstalt.fahrtersatzPflicht` gab bei der Vorsorgeuntersuchung ab mehr als 5 km `ja`. § 61a Abs 2 verweist auf § 83 Abs 1 und dieser auf die
+  Satzung, die erst über 20 km zahlt. Neue Eingabe `satzungSiehtVor`.
+* `KvBehelfe.instandsetzung`: § 65 Abs 8 (Anspruch aus Unfallversicherung oder Versorgungsgesetz) schließt auch die Kosten der Instandsetzung aus;
+  die Eingabe fehlte.
+* `KvBehelfe.zahnErstattung` (früher `zahnErstattungTarif`) rechnet jetzt § 59 mit: Abzug des Behandlungsbeitrags und Ausschluss.
+* `Sonderrecht.uvLeistungsrecht`: Ein Lehrling (Z 38) als „entsprechender Dienstnehmer“ ergab §§ 87 bis 116, jetzt `offen`.
+* Fragen: Rezeptgebühr (Obergrenze genannt, „für jedes verordnete Medikament“), Heilbehelf (erhöhte Familienbeihilfe ohne Altersgrenze).
+* `KvMutterschaft` an die neuen Eingaben von `Angehoerige` (Paket 2) angepasst; „Nicht modelliert“ in `Leistungen` nachgezogen.
+
+Mutation der geänderten Funktionen: 31 von 32 gültigen Mutanten getötet; der überlebende ist gleichbedeutend (Obergrenze 38 statt 37, Z 38 ist
+vorher abgefangen). Nicht nachgelesen: Rechtssätze, die verwiesenen Bestimmungen des ASVG, die Ausnahmen des § 16 Abs 2 der Satzung.

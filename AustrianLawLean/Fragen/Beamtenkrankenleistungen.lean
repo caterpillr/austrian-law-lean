@@ -27,16 +27,17 @@ theorem frage_behandlungsbeitrag_beamte :
 
 open BKUVG.KvBehandlung in
 /-- **Frage:** Sie sind bei der österreichischen Beamtenkasse versichert. Zahlen Sie 2027 für ein Medikament auf Rezept 7,90 Euro?
-    **Antwort:** Ja, je Packung 7,90 Euro, wenn das Medikament nicht billiger ist. Nichts zahlen Sie bei einer meldepflichtigen ansteckenden Krankheit und wenn die Kasse Sie als besonders bedürftig befreit. -/
+    **Antwort:** Ja, für jedes verordnete Medikament 7,90 Euro. Ist es billiger, zahlen Sie nur seinen Preis. Keine Gebühr gibt es bei einer meldepflichtigen ansteckenden Krankheit, wenn die Kasse Sie als besonders bedürftig befreit, und sobald die Obergrenze für das Jahr erreicht ist. -/
 theorem frage_rezeptgebuehr_beamte :
     rezeptgebuehrZuZahlen 2027 2000 true true {} = some 790 ∧
     rezeptgebuehrZuZahlen 2027 500 true true {} = some 0 ∧
     rezeptgebuehrZuZahlen 2027 2000 true true { uebertragbareKrankheit := true } = some 0 ∧
-    rezeptgebuehrZuZahlen 2027 2000 true true { schutzbeduerftig := true } = some 0 := by decide
+    rezeptgebuehrZuZahlen 2027 2000 true true { schutzbeduerftig := true } = some 0 ∧
+    rezeptgebuehrZuZahlen 2027 2000 true true { obergrenzeErreicht := true } = some 0 := by decide
 
 open BKUVG.KvBehelfe in
 /-- **Frage:** Ein Heilbehelf kostet 2027 in Österreich 100 Euro. Übernimmt die Beamtenkasse alles?
-    **Antwort:** Nein, Sie zahlen mindestens 49,40 Euro selbst. Kinder unter 15, Kinder mit erhöhter Familienbeihilfe und besonders Bedürftige zahlen diesen Anteil nicht. -/
+    **Antwort:** Nein, Sie zahlen mindestens 49,40 Euro selbst. Kinder unter 15, Personen mit Anspruch auf erhöhte Familienbeihilfe und besonders Bedürftige zahlen diesen Anteil nicht. -/
 theorem frage_heilbehelf_beamte :
     (aufteilung .behelf 2027 10000 false false false false 100000).map (·.versicherte) = some 4940 ∧
     (aufteilung .behelf 2027 10000 true false false false 100000).map (·.versicherte) = some 0 := by decide

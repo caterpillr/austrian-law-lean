@@ -110,3 +110,7 @@ daran anknüpft; `anspruch_beispiele` und `zulaessig_iff` gab es schon; die Hinw
 Normtext der §§ 31 bis 61 gelesen und mit allen sieben Modulen, den Fragen und den Übersichtszeilen verglichen. Kein falsches Ergebnis
 gefunden. Geändert: In der Frage zum Wahlarzt entfällt „nicht mehr als Ihre Kosten“, weil die Höhe bei Kosten unter dem Vertragstarif
 offen ist. Nicht nachgelesen: die Rechtssätze und die verwiesenen Bestimmungen des ASVG.
+
+## Gate
+
+Volles Gate am 1. Jänner 2027 auf `62152266e`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
