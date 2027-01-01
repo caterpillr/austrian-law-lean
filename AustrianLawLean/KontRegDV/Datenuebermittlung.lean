@@ -16,7 +16,7 @@ Keine Rechtsauskunft. Siehe README.
 
 * Die Verordnung wurde im April 2016 kundgemacht (BGBl. II Nr. 92/2016). Das Kontenregister ging am 10. 8. 2016 in Betrieb (§ 3 Abs 6 Z 1).
 * Die Folgeübermittlung am 25. (§ 3 Abs 6 Z 3) wird für Änderungen ab Oktober 2016 gerechnet. Für August und September 2016 gelten
-  eigene Termine (Satz 4 und 5), davor die Erstübermittlung (Z 2); dort liefert `folgeuebermittlungAm` `none`. Oktober ist die Grenze
+  eigene Termine (Satz 3 und 4), davor die Erstübermittlung (Z 2); dort liefert `folgeuebermittlungAm` `none`. Oktober ist die Grenze
   des Modells, nicht die des Gesetzes: Z 3 erfasst die Änderungen ‚nach dem 31. Juli 2016‘.
 * Die Unterbrechung verfahrensrechtlicher Fristen im Frühjahr 2020 ist nicht berücksichtigt: Der Termin ist eine Meldepflicht der
   Kreditinstitute aus der Verordnung und keine Frist in einem anhängigen Verfahren (Lesart, nicht an Rechtsprechung geprüft).
@@ -25,7 +25,9 @@ Keine Rechtsauskunft. Siehe README.
 
 * **Satz:** Wirtschaftliche Eigentümer von Gemeinschaftskonten der Miteigentumsgemeinschaften und von Konten der
   Wohnungseigentümergemeinschaften sind nur bei einem Anteil von mehr als 25 % zu melden (`eigentuemerMeldung`, § 3 Abs 2); genau 25 %
-  genügen nicht (`grenze_25_nicht_26_schon`). Für andere Konten sagt Abs 2 nichts.
+  genügen nicht (`grenze_25_nicht_26_schon`). Für andere Konten sagt Abs 2 nichts. Abs 2 nennt nur eine notwendige Bedingung (‚nur …
+  wenn‘); dass über 25 % zu melden ist, setzt voraus, dass die Person wirtschaftlicher Eigentümer ist, den § 2 Abs 1 Z 3 KontRegG in
+  das Register aufnimmt (Annahme).
 * **Satz:** Bei einem nach der Inbetriebnahme neu angelegten Anderkonto sind auch die Namen aller Treugeber zu übermitteln
   (`treugeberMeldung`, § 3 Abs 3); bei Sammelanderkonten der Rechtsanwälte, Notare und Wirtschaftstreuhänder und bei Verlassenschafts-,
   Pflegschafts- und Insolvenzanderkonten nicht.
@@ -57,7 +59,7 @@ Verordnung (Vwgh, Lvwg, Vfgh) am 31. 12. 2026 ergab ebenfalls keinen Rechtssatz.
 * § 3 Abs 3 Satz 2 (Anzahl der Altanderkonten, Meldung bis 31. 1. 2017, vergangen).
 * § 3 Abs 4 (Identität der Vorleger von Dispositionsscheinen): verweist auf § 40 Abs 5 BWG, nicht gelesen.
 * § 3 Abs 5 (Strukturen der Datenübermittlung im Internet veröffentlichen).
-* § 3 Abs 6 Z 1 und 2 (Inbetriebnahme, Erstübermittlung) und Z 3 Satz 3 bis 5 (Termine 2016, vergangen).
+* § 3 Abs 6 Z 1 und 2 (Inbetriebnahme, Erstübermittlung) und Z 3 Satz 3 und 4 (Termine 2016, vergangen).
 -/
 
 -- Modultabelle: §§ 2 Abs 1, 3 Abs 2, 3 und 6 KontReg-DV (Meldungen an das Kontenregister) | `grenze_25_nicht_26_schon`, `sammelanderkonto_nie`, `folgeuebermittlungTag_nicht_frueher`
@@ -95,7 +97,8 @@ inductive Meldung where
 def fassungAb : Datum := ⟨2016, 4, 27⟩
 
 /-- § 3 Abs 2 Satz 1 und 2: „wenn ihr jeweiliger Anteil mehr als 25 % beträgt“, auch wenn das Konto dieser Gemeinschaft ein
-    Anderkonto ist. Der Anteil ist `zaehler / nenner`; unmögliche Anteile (Nenner 0, mehr als das Ganze) geben `none`, ebenso ein Stichtag vor der Verordnung.
+    Anderkonto ist. Annahme: Die Person ist wirtschaftlicher Eigentümer nach § 2 Abs 1 Z 3 KontRegG; `zuMelden` heißt, dass § 3 Abs 2
+    der Meldung dann nicht entgegensteht. Der Anteil ist `zaehler / nenner`; unmögliche Anteile (Nenner 0, mehr als das Ganze) geben `none`, ebenso ein Stichtag vor der Verordnung.
     @key 20009517/p3/abs2 -/
 def eigentuemerMeldung (stichtag : Datum) (konto : KontoTyp) (zaehler nenner : Nat) : Option Meldung :=
   if !(Datum.le fassungAb stichtag) then none
@@ -131,6 +134,14 @@ inductive Treugeber where
 
 /-- § 3 Abs 6 Z 1: Inbetriebnahme des Kontenregisters.
 
+    @nicht-modelliert 20009517/p2/abs1/satz1: wer Teilnehmer ist
+    @nicht-modelliert 20009517/p2/abs1/satz2: Namhaftmachung eines Dienstleisters, ohne Termin
+    @nicht-modelliert 20009517/p3/abs3/satz2: Anzahl der Altanderkonten bis 31. 1. 2017, vergangen
+    @nicht-modelliert 20009517/p3/abs6/satz1: Einleitungssatz
+    @nicht-modelliert 20009517/p3/abs6/z1: Inbetriebnahme, nur als Datum in `inbetriebnahme` verwendet
+    @nicht-modelliert 20009517/p3/abs6/z2: Erstübermittlung 2016, vergangen
+    @nicht-modelliert 20009517/p3/abs6/z3/satz3: Termin für August 2016, vergangen
+    @nicht-modelliert 20009517/p3/abs6/z3/satz4: Termine für August und September 2016, vergangen
     @nicht-modelliert 20009517/p2/abs2: Ablehnung und Ausschluss des Dienstleisters im Einzelfall, Ermessen
     @nicht-modelliert 20009517/p3/abs1: Inhalt der Datensätze, Verweis auf das KontRegG
     @nicht-modelliert 20009517/p3/abs4: Vorleger von Dispositionsscheinen, Verweis auf § 40 Abs 5 BWG nicht gelesen
