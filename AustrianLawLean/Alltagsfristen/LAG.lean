@@ -2,16 +2,17 @@ import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.LAG.Schutz
 import AustrianLawLean.LAG.Kuendigung
 import AustrianLawLean.LAG.Urlaub
+import AustrianLawLean.LAG.Elternteilzeit
 
 /-!
-# Fristen aus dem Landarbeitsgesetz 2021 für die Übersicht (§§ 100, 110, 114, 115 LAG)
+# Fristen aus dem Landarbeitsgesetz 2021 für die Übersicht (§§ 54, 100, 110, 114, 115 LAG)
 
 Die Zeilen der Fristen-Seite: Anfechtung der Kündigung oder Entlassung nach §§ 114 und 115 (`LAG.Schutz.anfechtungRechtzeitig`; ein freier letzter Tag ist `offen`), Schadenersatz wegen vorzeitiger Auflösung
-(`LAG.Kuendigung.schadenersatzFristAbgelaufen`) und Verjährung des Urlaubs (`LAG.Urlaub.rechnerischAbgelaufen`; freie Tage und Hinweis des Betriebs in `LAG.Urlaub.verjaehrt`).
+(`LAG.Kuendigung.schadenersatzFristAbgelaufen`), Austritt nach der Karenz nach § 54 (`LAG.Elternteilzeit.lag_austrittKarenz`) und Verjährung des Urlaubs (`LAG.Urlaub.rechnerischAbgelaufen`; freie Tage und Hinweis des Betriebs in `LAG.Urlaub.verjaehrt`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Fristen: Landarbeit, Anfechtung, Schadenersatz bei vorzeitiger Auflösung und Urlaubsverjährung (§§ 100, 110, 114, 115 LAG) | `lag_fristen_anfechtung`, `lag_fristen_schadenersatz`, `lag_fristen_urlaub`
+-- Modultabelle: Übersichtsseite Fristen: Landarbeit, Anfechtung, Schadenersatz bei vorzeitiger Auflösung und Urlaubsverjährung (§§ 54, 100, 110, 114, 115 LAG) | `lag_fristen_austritt`, `lag_fristen_anfechtung`, `lag_fristen_schadenersatz`, `lag_fristen_urlaub`
 
 namespace AustrianLawLean.Alltagsfristen.LAG
 
@@ -26,21 +27,25 @@ inductive Zeile where
   | landarbeitSchadenersatz
   /-- Verjährung des Urlaubs (§ 100 Abs 7). -/
   | landarbeitUrlaub
+  /-- Austritt aus Anlass der Karenz (§ 54). -/
+  | landarbeitAustrittKarenz
   deriving DecidableEq, Repr
 
 def dauer : Zeile → Dauer
   | .landarbeitAnfechtung => .wochen 2
   | .landarbeitSchadenersatz => .monate 6
   | .landarbeitUrlaub => .jahre 2
+  | .landarbeitAustrittKarenz => .wochen 6
 
 def beginn : Zeile → Beginn
   | .landarbeitAnfechtung => .zugangKuendigung
   | .landarbeitSchadenersatz => .anspruchErhebbar
   | .landarbeitUrlaub => .urlaubsjahrEnde
+  | .landarbeitAustrittKarenz => .karenzEnde
 
 def frei : Zeile → Frei
   | .landarbeitAnfechtung | .landarbeitSchadenersatz => .offen
-  | .landarbeitUrlaub => .ohneHeiligabend
+  | .landarbeitUrlaub | .landarbeitAustrittKarenz => .ohneHeiligabend
 
 /-- Zwei Wochen ab Zugang: am vierzehnten Tag rechtzeitig, am fünfzehnten nicht. -/
 theorem lag_fristen_anfechtung :
@@ -59,5 +64,11 @@ theorem lag_fristen_urlaub :
     dauer .landarbeitUrlaub = .jahre 2 ∧
     AustrianLawLean.LAG.Urlaub.rechnerischAbgelaufen ⟨2027, 3, 31⟩ ⟨2029, 3, 31⟩ 0 = false ∧
     AustrianLawLean.LAG.Urlaub.rechnerischAbgelaufen ⟨2027, 3, 31⟩ ⟨2029, 4, 1⟩ 0 = true := by decide +kernel
+
+/-- Sechs Wochen ab dem Ende der Karenz: am 12. Mai noch rechtzeitig, am 13. nicht mehr (Karenz bis 31. März 2027). -/
+theorem lag_fristen_austritt :
+    dauer .landarbeitAustrittKarenz = .wochen 6 ∧
+    AustrianLawLean.LAG.Elternteilzeit.lag_austrittKarenz ⟨2026, 1, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 5, 12⟩ = .ja ∧
+    AustrianLawLean.LAG.Elternteilzeit.lag_austrittKarenz ⟨2026, 1, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 5, 13⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.LAG

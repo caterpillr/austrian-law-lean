@@ -108,7 +108,7 @@ Die Selbstkündigung nach Abs 7 Z 4 und die Erklärung nach § 95 Abs 2 sind Erk
 
 * § 903 Satz 3 ABGB (fällt das Fristende auf einen Sonntag oder anerkannten Feiertag, gilt der nächste Werktag; Issue #177): `verfuegungsfristEnde` rechnet ohne diese Verschiebung und nennt dann ein um Tage zu frühes Ende; Kalender und Feiertage sind nicht modelliert.
 * Teilzeit und geringfügige Beschäftigung (Abs 9), die Bewertung der Naturalbezüge (Abs 4), die einzelnen Fälle des Abs 7 und ihre Voraussetzungen, die Anrechnung von Lehrzeiten und Vordienstzeiten,
-  Kollektivvertragsregeln, der Übertritt in die betriebliche Mitarbeitervorsorge (§ 96) und die Beitragszahlung (§§ 93, 94), die Voraussetzungen des § 93 Abs 2 und 4 (hier Parameter), die
+  Kollektivvertragsregeln, der Übertritt in die betriebliche Mitarbeitervorsorge (§ 96) und die Beitragszahlung (`LAG.Mitarbeitervorsorge`), die Voraussetzungen des § 93 Abs 2 und 4 (hier Parameter, gerechnet in `LAG.Mitarbeitervorsorge`), die
   Zeitpunkte nach § 93 Abs 4 Z 1 oder 3 und die Einzelheiten der Verfügungen (Pensionszusatzversicherung, Pensionskasse, Pflichten nach § 19c PKG).
 
 * `@nicht-modelliert 20011524/p111/abs9: Bemessung bei Teilzeit: Zeiten nach § 42 Abs 1 außer Betracht (Z 1), volle Arbeitszeit bei Beendigung durch die Arbeitgeberseite und Ähnlichem (Z 2), Durchschnitt der letzten fünf Jahre bei Selbstkündigung (Z 3); das Jahresentgelt ist Eingabe`
@@ -132,7 +132,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 inductive System where
   /-- § 111 Abs 3 bis 10 LAG (Abfertigung alt). -/
   | abfertigungAlt
-  /-- Betriebliche Mitarbeitervorsorge nach §§ 93 ff LAG (Abfertigung neu), nicht modelliert. -/
+  /-- Betriebliche Mitarbeitervorsorge nach §§ 93 ff LAG (Abfertigung neu), siehe `LAG.Mitarbeitervorsorge`. -/
   | mitarbeitervorsorge
   deriving DecidableEq, Repr
 
