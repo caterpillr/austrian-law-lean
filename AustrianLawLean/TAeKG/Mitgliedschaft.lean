@@ -23,8 +23,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 § 9 gilt in der geltenden Fassung seit 27. August 2021 (die Gesellschafter-Regel des Schlussteils kam mit ihr), § 10 seit
-1. Juni 2021, § 35 seit 1. Jänner 2014. `ordentlichAm` und `umlagebefreit` geben für frühere Tage `none`. Das Ende der
-Mitgliedschaft und die Meldefrist setzen den Tag der Erklärung bzw. Änderung im Geltungszeitraum voraus (`none` davor).
+1. Juni 2021, § 35 seit 1. Jänner 2014. `ordentlichAm` und `umlagebefreit` rechnen ab dem 27. August 2021,
+für frühere Tage geben sie `none`. `letzterTag` und `meldungRechtzeitig` prüfen kein Fassungsdatum; sie gelten für Erklärungen und
+Änderungen ab dem 27. August 2021 bzw. 1. Juni 2021.
 
 ## Rechtsprechung
 
@@ -36,7 +37,7 @@ aus; die Treffer zum Vorgängergesetz (TierärztekammerG 1949) werden nicht übe
 
 * **Pflichtmitglied auch ohne Berufsausübung:** Wer befristet die Berufsausübung untersagt bekam, als Angestellter
   stellenlos und arbeitssuchend gemeldet ist oder durch eine Kammerfunktion oder ein öffentliches Amt verhindert ist, bleibt
-  Mitglied (§ 9 Abs 2 letzter Satz), obwohl Abs 1 Z 2 die Berufsausübung verlangt (`bleibt_trotz_untaetigkeit`).
+  Mitglied (§ 9 Abs 2 letzter Satz), obwohl Abs 1 Z 2 und Z 3 Berufsausübung und Berufssitz oder Dienstort verlangen (`bleibt_trotz_untaetigkeit`).
 * **Kein Ende vor dem Zugang:** Eine Erklärung mit früherem Tag wirkt frühestens mit Ablauf des Tages nach dem Zugang
   (`ende_nie_vor_zugang`).
 
@@ -45,7 +46,8 @@ aus; die Treffer zum Vorgängergesetz (TierärztekammerG 1949) werden nicht übe
 (1) „Bereich der Tierärztekammer“ ist die Eingabe `sitzImBereich`. (2) Die Amts-, Grenz- und Militärtierärzte nach Abs 3 sind
 mit einer weiteren tierärztlichen Tätigkeit Mitglied (`weitereTaetigkeit`), und für diese Tätigkeit gelten die übrigen
 Merkmale des Abs 1. (3) Die Wochenfrist des § 10 Abs 4 endet eine Woche nach der Änderung; fällt das Ende auf einen freien Tag,
-bleibt es zwischen ihm und dem nächsten Werktag `offen` (Gegenlesart: § 33 Abs 2 AVG gilt nur im Verfahren). (4) Die
+bleibt es zwischen ihm und dem nächsten Werktag `offen` (Gegenlesart: § 33 Abs 2 AVG gilt nur im Verfahren). (4) „Bleiben“
+setzt eine frühere Pflichtmitgliedschaft voraus (`warPflichtmitglied`) und die Eintragung in die Liste. (5) Die
 Befreiung nach § 35 Abs 2 setzt Pflichtmitgliedschaft und Antrag voraus; die Untersagung muss durch Erkenntnis der
 Disziplinarkommission ausgesprochen sein.
 
@@ -67,9 +69,6 @@ open AustrianLawLean.Grundlagen.Fristende
 /-- § 9 gilt in dieser Fassung seit dem 27. August 2021. -/
 def fassung9 : Datum := ⟨2021, 8, 27⟩
 
-/-- § 35 gilt in dieser Fassung seit dem 1. Jänner 2014. -/
-def fassung35 : Datum := ⟨2014, 1, 1⟩
-
 /-- Tatsachen zur Mitgliedschaft nach § 9. -/
 structure Person where
   /-- In der Tierärzteliste eingetragen (Abs 1 Z 1). -/
@@ -90,12 +89,16 @@ structure Person where
   arbeitssuchend : Bool
   /-- An der Ausübung durch Kammerfunktion, öffentliches Amt oder Mandat verhindert (Abs 2). -/
   durchAmtVerhindert : Bool
+  /-- War vor dem Eintritt dieser Umstände Pflichtmitglied (Abs 2: „bleiben“). -/
+  warPflichtmitglied : Bool
 
 /-- § 9 Abs 2 letzter Satz: Umstände, unter denen die Pflichtmitgliedschaft trotz fehlender Ausübung bleibt. -/
 def Person.bleibt (p : Person) : Bool := p.befristetEntzogen || p.arbeitssuchend || p.durchAmtVerhindert
 
 /-- § 9 Abs 1 bis 3: ordentliches Mitglied. Der Ausschluss nach Abs 3 gilt nicht für eine weitere tierärztliche Tätigkeit;
-    der Schlussteil erfasst Gesellschafter mit Ordination oder Tierklinik im Bereich.
+    der Schlussteil erfasst eingetragene Gesellschafter mit Ordination oder Tierklinik im Bereich. Wer Pflichtmitglied war, bleibt
+    es unter den Umständen des Abs 2 auch ohne Ausübung, Berufssitz oder Dienstort, solange er in der Liste steht (eine
+    Streichung beendet die Mitgliedschaft, Abs 2 Z 2).
 @key 20007942/p9/abs1
 @key 20007942/p9/abs3
 @nicht-modelliert 20007942/p9/abs5: Gliederung in zwei Abteilungen, Organisationsnorm.
@@ -103,20 +106,21 @@ def Person.bleibt (p : Person) : Bool := p.befristetEntzogen || p.arbeitssuchend
 @nicht-modelliert 20007942/p9/abs7: Zuordnung zur Abteilung der Angestellten.
 @nicht-modelliert 20007942/p9/abs8: Streitfälle über die Abteilung entscheidet der Vorstand; Verfahren. -/
 def ordentlich (p : Person) : Bool :=
-  (p.eingetragen && (p.ausuebt || p.bleibt) && p.sitzImBereich && (!p.amtlich || p.weitereTaetigkeit))
-    || p.gesellschafterMitOrdination
+  p.eingetragen &&
+    ((p.ausuebt && p.sitzImBereich && (!p.amtlich || p.weitereTaetigkeit)) || (p.warPflichtmitglied && p.bleibt)
+      || p.gesellschafterMitOrdination)
 
 /-- § 9 in dieser Fassung am Tag `stichtag`; `none` vor dem 27. August 2021. -/
 def ordentlichAm (stichtag : Datum) (p : Person) : Option Bool :=
   if Datum.le fassung9 stichtag then some (ordentlich p) else none
 
-/-- § 9 Abs 2 letzter Satz: Wer befristet nicht ausüben darf, stellenlos und arbeitssuchend oder amtlich verhindert ist,
-    bleibt Mitglied, auch wenn er nicht ausübt.
+/-- § 9 Abs 2 letzter Satz: Wer Pflichtmitglied war und befristet nicht ausüben darf, stellenlos und arbeitssuchend oder amtlich
+    verhindert ist, bleibt Mitglied, auch ohne Ausübung und ohne Berufssitz.
 @key 20007942/p9/abs2 -/
-theorem bleibt_trotz_untaetigkeit (p : Person) (h : p.eingetragen = true) (hs : p.sitzImBereich = true)
-    (ha : p.amtlich = false) (hb : p.bleibt = true) : ordentlich p = true := by
+theorem bleibt_trotz_untaetigkeit (p : Person) (h : p.eingetragen = true) (hw : p.warPflichtmitglied = true)
+    (hb : p.bleibt = true) : ordentlich p = true := by
   unfold ordentlich
-  simp [h, hs, ha, hb]
+  simp [h, hw, hb]
 
 /-- § 9 Abs 4: außerordentliches Mitglied durch Erklärung: nicht ordentlich, in der Liste, Wohnsitz im Bereich.
 @key 20007942/p9/abs4 -/
@@ -130,9 +134,11 @@ def letzterTag (genannt zugang : Datum) : Datum :=
 
 /-- Das Ende liegt nie vor dem Tag nach dem Zugang. -/
 theorem ende_nie_vor_zugang (genannt zugang : Datum) :
-    letzterTag genannt zugang = genannt ∨ letzterTag genannt zugang = zugang.plusTage 1 := by
+    Datum.le (zugang.plusTage 1) (letzterTag genannt zugang) = true := by
   unfold letzterTag
-  split <;> simp
+  split
+  · assumption
+  · simp [Datum.le]
 
 /-- § 10 Abs 4: Meldung an die Kammer binnen einer Woche ab der Änderung; am freien Tag zwischen Ende und nächstem Werktag
     `offen` (Annahme 3).
@@ -151,7 +157,8 @@ def meldungRechtzeitig (aenderung meldung : Datum) : Wertung :=
   | w => w
 
 /-- § 35 Abs 2 letzter Satz: Auf Antrag jedenfalls zu befreien: Pflichtmitglieder mit befristeter Untersagung und stellenlos
-    gewordene, als arbeitssuchend gemeldete Pflichtmitglieder, für die Dauer dieser Umstände. `none` vor dem 1. 1. 2014.
+    gewordene, als arbeitssuchend gemeldete Pflichtmitglieder, für die Dauer dieser Umstände. `none` vor dem 27. 8. 2021, weil die
+    Pflichtmitgliedschaft davor nach anderen Fassungen des § 9 zu beurteilen ist.
     Eine Befreiung aus anderem Grund nach der Umlagenordnung bleibt unberührt (`nein` heißt nur: nicht nach diesem Satz).
 @key 20007942/p35/abs2
 @nicht-modelliert 20007942/p35/abs1: Einhebung der Umlage; keine Rechenregel.
@@ -159,14 +166,15 @@ def meldungRechtzeitig (aenderung meldung : Datum) : Wertung :=
 @nicht-modelliert 20007942/p35/abs4: Bescheid des Vorstands und Beschwerde an das Verwaltungsgericht.
 @nicht-modelliert 20007942/p35/abs5: Einbringung rückständiger Umlagen im Verwaltungsweg. -/
 def umlagebefreit (stichtag : Datum) (p : Person) (antrag : Bool) : Option Bool :=
-  if Datum.le fassung35 stichtag then some (ordentlich p && (p.befristetEntzogen || p.arbeitssuchend) && antrag) else none
+  if Datum.le fassung9 stichtag then some (ordentlich p && (p.befristetEntzogen || p.arbeitssuchend) && antrag) else none
 
 /-! ## Beispiele -/
 
 /-- Muster: eingetragene, ausübende Tierärztin mit Sitz im Bereich. -/
 def musterPerson : Person :=
   { eingetragen := true, ausuebt := true, sitzImBereich := true, amtlich := false, weitereTaetigkeit := false,
-    gesellschafterMitOrdination := false, befristetEntzogen := false, arbeitssuchend := false, durchAmtVerhindert := false }
+    gesellschafterMitOrdination := false, befristetEntzogen := false, arbeitssuchend := false, durchAmtVerhindert := false,
+    warPflichtmitglied := true }
 
 example : ordentlich musterPerson = true := by decide
 example : ordentlich { musterPerson with amtlich := true } = false := by decide
@@ -174,11 +182,15 @@ example : ordentlich { musterPerson with amtlich := true, weitereTaetigkeit := t
 example : ordentlich { musterPerson with eingetragen := false } = false := by decide
 example : ordentlich { musterPerson with sitzImBereich := false } = false := by decide
 example : ordentlich { musterPerson with ausuebt := false } = false := by decide
-example : ordentlich { musterPerson with eingetragen := false, gesellschafterMitOrdination := true } = true := by decide
+example : ordentlich { musterPerson with ausuebt := false, sitzImBereich := false, gesellschafterMitOrdination := true } = true := by
+  decide
+example : ordentlich { musterPerson with eingetragen := false, gesellschafterMitOrdination := true } = false := by decide
+example : ordentlich { musterPerson with ausuebt := false, sitzImBereich := false, arbeitssuchend := true } = true := by decide
+example : ordentlich { musterPerson with ausuebt := false, arbeitssuchend := true, warPflichtmitglied := false } = false := by decide
 example : ordentlich { musterPerson with ausuebt := false, arbeitssuchend := true } = true := by decide
 /-- Beispiel zu `bleibt_trotz_untaetigkeit`: befristet entzogen, sie übt nicht aus und bleibt Mitglied. -/
 example : ordentlich { musterPerson with ausuebt := false, befristetEntzogen := true } = true :=
-  bleibt_trotz_untaetigkeit _ (by decide) (by decide) (by decide) (by decide)
+  bleibt_trotz_untaetigkeit _ (by decide) (by decide) (by decide)
 example : ordentlich { musterPerson with ausuebt := false, durchAmtVerhindert := true } = true := by decide
 example : ausserordentlichMoeglich { musterPerson with sitzImBereich := false, ausuebt := false } true true = true := by decide
 example : ausserordentlichMoeglich musterPerson true true = false := by decide
@@ -207,6 +219,6 @@ example : umlagebefreit ⟨2027, 1, 1⟩ { musterPerson with ausuebt := false, b
 example : umlagebefreit ⟨2027, 1, 1⟩ { musterPerson with ausuebt := false, arbeitssuchend := true } false = some false := by decide +kernel
 example : umlagebefreit ⟨2027, 1, 1⟩ musterPerson true = some false := by decide +kernel
 example : umlagebefreit ⟨2027, 1, 1⟩ { musterPerson with eingetragen := false, arbeitssuchend := true } true = some false := by decide +kernel
-example : umlagebefreit ⟨2013, 12, 31⟩ musterPerson true = none := by decide +kernel
+example : umlagebefreit ⟨2021, 8, 26⟩ musterPerson true = none := by decide +kernel
 
 end AustrianLawLean.TAeKG.Mitgliedschaft

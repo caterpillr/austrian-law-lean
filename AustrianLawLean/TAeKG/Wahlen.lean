@@ -36,16 +36,16 @@ Die Treffer zum Vorgängergesetz werden nicht übertragen.
 
 * **Beschluss braucht zwei Mehrheiten:** Gewichtete Stimmen und Köpfe; eine Mehrheit nur eines Maßstabs genügt nicht
   (`beschluss_braucht_beide`).
-* **Stichtag der Wahl:** Bei einem Wahltermin am Montag zählen beide Lesarten der „12. Woche vor dem Wahltermin“ gleich, sonst
-  gibt das Modell `none` (`stichtag_montag`).
+* **Stichtag der Wahl:** Die beiden Lesarten der „12. Woche vor dem Wahltermin“ decken sich zum Beispiel bei einem Wahltermin am
+  Montag (`stichtag_montag`); weichen sie ab, gibt das Modell `none`.
 
 ## Annahmen (Lesarten)
 
 (1) Der Faktor ist in Zehntausendstel angegeben; gerundet wird kaufmännisch, ein genauer halber Zehntausendstel ergibt `none`.
 (2) Die „12. Woche vor dem Wahltermin“: Lesart A Montag der Woche, die zwölf Kalenderwochen vor der Wahlwoche liegt; Lesart B
 Montag im Siebentageblock, der 78 bis 84 Tage vor dem Termin liegt. Beide decken sich nur bei einem Montag als Wahltermin.
-(3) Beschlüsse: „einfache Stimmenmehrheit“ heißt mehr Ja als Nein der abgegebenen Stimmen; nach Köpfen: mehr als die Hälfte der
-Delegiertenstimmen. (4) Die Sitzung über den Misstrauensantrag „frühestens sechs und spätestens acht Wochen“ liegt 42 bis 56
+(3) Beschlüsse: „einfache Stimmenmehrheit“ heißt mehr Ja als Nein der abgegebenen Stimmen. Ob „die Mehrzahl der
+Delegiertenstimmen nach Köpfen“ alle Delegierten oder die abgegebenen Stimmen meint, ist offen (`offen`, wo beides abweicht). (4) Die Sitzung über den Misstrauensantrag „frühestens sechs und spätestens acht Wochen“ liegt 42 bis 56
 Tage nach dem Einlangen; am Rand eines freien Tags wird nichts verschoben.
 
 ## Nicht modelliert
@@ -99,15 +99,19 @@ structure Stimmen where
   koepfeJa : Nat
   koepfeNein : Nat
 
-/-- § 15 Abs 8: einfache Mehrheit der gewichteten Stimmen und zugleich der Köpfe.
+/-- § 15 Abs 8: einfache Mehrheit der gewichteten Stimmen und „die Mehrzahl der Delegiertenstimmen nach Köpfen“. Ob das die
+    Mehrheit aller `delegierte` oder der abgegebenen Stimmen ist, lässt der Text offen: `ja` bei beidem, `nein` bei keinem,
+    sonst `offen`.
 @key 20007942/p15/abs8 -/
-def angenommen (s : Stimmen) : Bool :=
-  decide (s.gewichtNein < s.gewichtJa) && decide (s.koepfeNein < s.koepfeJa)
+def angenommen (s : Stimmen) (delegierte : Nat) : Wertung :=
+  if s.gewichtJa ≤ s.gewichtNein ∨ s.koepfeJa ≤ s.koepfeNein then .nein
+  else if delegierte < 2 * s.koepfeJa then .ja else .offen
 
 /-- § 15 Abs 8 letzter Satz: Die Kammerumlage einer Abteilung braucht zusätzlich die Mehrheit der Delegiertenstimmen dieser
-    Abteilung. -/
-def umlageAngenommen (s : Stimmen) (abteilungJa abteilungNein : Nat) : Bool :=
-  angenommen s && decide (abteilungNein < abteilungJa)
+    Abteilung (`abteilung` Delegierte); dieselben zwei Lesarten. -/
+def umlageAngenommen (s : Stimmen) (delegierte abteilungJa abteilungNein abteilung : Nat) : Wertung :=
+  Wertung.und (angenommen s delegierte)
+    (if abteilungJa ≤ abteilungNein then .nein else if abteilung < 2 * abteilungJa then .ja else .offen)
 
 /-- § 15 Abs 9: Umlaufbeschluss nur, wenn sämtliche Delegierte sich mit der Bestimmung und dem schriftlichen Weg einverstanden
     erklären.
@@ -115,11 +119,15 @@ def umlageAngenommen (s : Stimmen) (abteilungJa abteilungNein : Nat) : Bool :=
 def umlaufZulaessig (einverstanden delegierte : Nat) : Bool := decide (einverstanden = delegierte)
 
 /-- Eine Mehrheit der Köpfe allein oder der Gewichte allein genügt nicht. -/
-theorem beschluss_braucht_beide (s : Stimmen) (h : angenommen s = true) :
+theorem beschluss_braucht_beide (s : Stimmen) (d : Nat) (h : angenommen s d = .ja) :
     s.gewichtNein < s.gewichtJa ∧ s.koepfeNein < s.koepfeJa := by
-  simpa [angenommen] using h
+  unfold angenommen at h
+  split at h
+  · cases h
+  · omega
 
-/-- § 16 Abs 3: Der Vorstand ist bei Anwesenheit von mindestens drei Mitgliedern beschlussfähig.
+/-- § 16 Abs 3: Der Vorstand ist bei Anwesenheit von mindestens drei Mitgliedern beschlussfähig. Vom Absatz ist nur das
+    modelliert (nicht die Mehrheit, das Stimmrecht und die Stimmengleichheit).
 @key 20007942/p16/abs3
 @key 20007942/p16/abs1
 @nicht-modelliert 20007942/p16/abs2: Zuständigkeit und Verantwortung des Vorstands.
@@ -127,9 +135,11 @@ theorem beschluss_braucht_beide (s : Stimmen) (h : angenommen s = true) :
 @nicht-modelliert 20007942/p16/abs6: Teilnahme an der Delegiertenversammlung. -/
 def vorstandBeschlussfaehig (anwesend : Nat) : Bool := decide (3 ≤ anwesend)
 
-/-- § 16 Abs 4: Beschlüsse im Umlaufweg bedürfen der Einstimmigkeit.
+/-- § 16 Abs 4: Beschlüsse im Umlaufweg bedürfen der Einstimmigkeit. Ob die Stimme des Vorsitzenden, der in Sitzungen nicht
+    mitstimmt (Abs 3), dazu zählt, ist offen: fehlt nur eine Stimme, `none`.
 @key 20007942/p16/abs4 -/
-def vorstandUmlauf (ja mitglieder : Nat) : Bool := decide (ja = mitglieder)
+def vorstandUmlauf (ja mitglieder : Nat) : Option Bool :=
+  if ja = mitglieder then some true else if ja + 1 = mitglieder then none else some false
 
 /-- § 20 Abs 2 mit Annahme 2: der Stichtag für die Ausübung des Wahlrechts; `none`, wenn die beiden Lesarten abweichen.
 @key 20007942/p20/abs2
@@ -159,42 +169,43 @@ def passiv (ordentlich inEvidenz befristetEntzogen : Bool) : Bool := ordentlich 
 def listeZulaessig (kandidaten ersatz unterstuetzer : Nat) (alleWaehlbar : Bool) : Bool :=
   decide (kandidaten = 5) && decide (3 ≤ ersatz) && decide (5 ≤ unterstuetzer) && alleWaehlbar
 
-/-- § 23 Abs 3 Satz 1: Eine Liste gilt als Team gewählt bei mindestens fünf Sechsteln der gültigen Stimmen (gewichtet). `none`,
-    wenn es keine gültige Stimme gibt oder die Liste mehr als alle hat.
+/-- § 23 Abs 3 Satz 1: Eine Liste gilt als Team gewählt bei mindestens fünf Sechsteln der gültigen Stimmen (gewichtet,
+    § 15 Abs 7 und 8). Abs 8 verlangt daneben die Mehrheit nach Köpfen: Ist die gewichtete Grenze erreicht, aber nicht die
+    Mehrheit der `delegierte` nach Köpfen, ist offen, ob das Team gewählt ist (`none`). `none` auch bei unmöglichen Zahlen.
 @key 20007942/p23/abs3
 @nicht-modelliert 20007942/p23/abs1: Wahl durch die Delegiertenversammlung.
 @nicht-modelliert 20007942/p23/abs4: Funktionsperiode von vier Jahren (Nachbarregel `amtsende`).
 @nicht-modelliert 20007942/p23/abs5: Ruhen einer anderen Funktion. -/
-def teamGewaehlt (stimmen gueltig : Nat) : Option Bool :=
-  if gueltig = 0 || gueltig < stimmen then none else some (decide (5 * gueltig ≤ 6 * stimmen))
+def teamGewaehlt (stimmen gueltig koepfeJa delegierte : Nat) : Option Bool :=
+  if gueltig = 0 || gueltig < stimmen || delegierte < koepfeJa then none
+  else if !decide (5 * gueltig ≤ 6 * stimmen) then some false
+  else if delegierte < 2 * koepfeJa then some true else none
 
-/-- Fünf Sechstel sind eine Grenze: genau fünf Sechstel genügen, eine Stimme weniger nicht. -/
+/-- Fünf Sechstel sind eine Grenze: genau fünf Sechstel genügen (mit Kopfmehrheit), eine Stimme weniger nicht. -/
 theorem team_genau (k : Nat) (hk : 0 < k) :
-    teamGewaehlt (5 * k) (6 * k) = some true ∧ teamGewaehlt (5 * k - 1) (6 * k) = some false := by
+    teamGewaehlt (5 * k) (6 * k) 27 27 = some true ∧ teamGewaehlt (5 * k - 1) (6 * k) 27 27 = some false := by
   have h6 : ¬ (6 * k = 0) := by omega
   have h1 : ¬ (6 * k < 5 * k) := by omega
   have h2 : ¬ (6 * k < 5 * k - 1) := by omega
-  constructor
-  · simp only [teamGewaehlt, h6, h1, decide_false, Bool.or_self, Bool.false_eq_true, ↓reduceIte, Option.some.injEq,
-      decide_eq_true_eq]
-    omega
-  · simp only [teamGewaehlt, h6, h2, decide_false, Bool.or_self, Bool.false_eq_true, ↓reduceIte, Option.some.injEq,
-      decide_eq_false_iff_not]
-    omega
+  have h3 : 5 * (6 * k) ≤ 6 * (5 * k) := by omega
+  have h4 : ¬ (5 * (6 * k) ≤ 6 * (5 * k - 1)) := by omega
+  constructor <;> simp [teamGewaehlt, h6, h1, h2, h3, h4]
 
 /-- Das Fassungsdatum des § 25 (27. August 2021). -/
 def fassung25 : Datum := ⟨2021, 8, 27⟩
 
-/-- § 25 Abs 1: Die Funktionsperiode dauert vier Jahre ab dem Wahltag, jedenfalls aber bis zur Angelobung der neuen Organe.
-    Rückgabe: das Ende (`none`, solange die Angelobung fehlt und die vier Jahre abgelaufen sein könnten, oder bei einem Wahltag
-    vor dem 27. August 2021).
+/-- § 25 Abs 1: Die Funktionsperiode eines bei der allgemeinen Wahl gewählten Organs dauert vier Jahre ab dem Wahltag, jedenfalls
+    aber bis zur Angelobung der neuen Organe. `none`, solange die Angelobung fehlt, bei einem Wahltag vor dem 27. August 2021 und
+    für Organe, die nicht regulär gewählt wurden (`regulaerGewaehlt := false`: nach Abberufung oder Ergänzungswahl endet die
+    Funktion mit der ursprünglichen Periode, § 26 Abs 3, § 27 Abs 1). Vorzeitiges Ausscheiden: `scheidetAus`.
 @key 20007942/p25/abs1 -/
-def amtsende (wahltag : Datum) (angelobung : Option Datum) : Option Datum :=
-  if !Datum.le fassung25 wahltag then none else
+def amtsende (regulaerGewaehlt : Bool) (wahltag : Datum) (angelobung : Option Datum) : Option Datum :=
+  if !regulaerGewaehlt || !Datum.le fassung25 wahltag then none else
   angelobung.map (fun a => if Datum.le (wahltag.plusJahre 4) a then a else wahltag.plusJahre 4)
 
 /-- § 25 Abs 2 und 6: Ein Mitglied scheidet aus, wenn es das passive Wahlrecht verliert; ein Vorstandsmitglied auch, wenn es
     voraussichtlich länger als ein Jahr verhindert ist (`dauerhaftVerhindert` als Wertung der Prognose).
+    `nein` heißt nur: nicht nach Abs 2 oder 6; Verzicht, Tod, Abberufung und Mandatsverlust (Abs 3, 4, § 26) sind nicht erfasst.
 @key 20007942/p25/abs2
 @key 20007942/p25/abs6
 @nicht-modelliert 20007942/p25/abs3: Verzicht durch schriftliche Erklärung.
@@ -218,10 +229,11 @@ def antragZulaessig (weitereUnterstuetzer : Nat) (schriftlich begruendet : Bool)
 def sitzungstagZulaessig (einlangen sitzung : Datum) : Bool :=
   Datum.le (einlangen.plusTage 42) sitzung && Datum.le sitzung (einlangen.plusTage 56)
 
-/-- § 26 Abs 2: Die Einladung ist unverzüglich, spätestens einen Monat nach Einlangen auszusenden; am freien Tag zwischen dem
+/-- § 26 Abs 2: Höchstfrist der Einladung: „unverzüglich, spätestens jedoch einen Monat nach Einlangen“. `ja` heißt nur: innerhalb
+    der Höchstfrist; ob unverzüglich eingeladen wurde, ist nicht geprüft. am freien Tag zwischen dem
     Ende und dem nächsten Werktag `offen` (Abs 2 nennt nur den Höchstzeitraum, die Unverzüglichkeit ist Wertung und nicht
     gerechnet). -/
-def einladungRechtzeitig (einlangen einladung : Datum) : Wertung :=
+def einladungInHoechstfrist (einlangen einladung : Datum) : Wertung :=
   match rechtzeitigMitOderOhneVerschiebung (einlangen.plusMonate 1) einladung with
   | .nein =>
     if Datum.le einlangen ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (einlangen.plusMonate 1) && Datum.le einladung ⟨2020, 6, 8⟩
@@ -250,19 +262,25 @@ example : faktorLand 5 0 = none := by decide
 example : faktorAbteilung 1200 3000 8 = some 500 := by decide
 example : faktorAbteilung 1200 3000 0 = none := by decide
 /-- Beispiel zu `beschluss_braucht_beide`. -/
-example : angenommen ⟨6000, 4000, 15, 12⟩ = true := by decide
-example : angenommen ⟨6000, 4000, 12, 15⟩ = false := by decide
-example : angenommen ⟨4000, 6000, 20, 7⟩ = false := by decide
-example : angenommen ⟨5000, 5000, 20, 7⟩ = false := by decide
-example : angenommen ⟨6000, 4000, 13, 13⟩ = false := by decide
-example : umlageAngenommen ⟨6000, 4000, 15, 12⟩ 5 4 = true := by decide
-example : umlageAngenommen ⟨6000, 4000, 15, 12⟩ 4 4 = false := by decide
+example : angenommen ⟨6000, 4000, 15, 12⟩ 27 = .ja := by decide
+example : angenommen ⟨6000, 4000, 10, 3⟩ 27 = .offen := by decide
+example : angenommen ⟨6000, 4000, 12, 15⟩ 27 = .nein := by decide
+example : angenommen ⟨4000, 6000, 20, 7⟩ 27 = .nein := by decide
+example : angenommen ⟨5000, 5000, 20, 7⟩ 27 = .nein := by decide
+example : angenommen ⟨6000, 4000, 13, 13⟩ 27 = .nein := by decide
+example : umlageAngenommen ⟨6000, 4000, 15, 12⟩ 27 5 4 9 = .ja := by decide
+example : umlageAngenommen ⟨6000, 4000, 15, 12⟩ 27 4 3 9 = .offen := by decide
+example : umlageAngenommen ⟨6000, 4000, 15, 12⟩ 27 4 4 9 = .nein := by decide
+/-- Beispiel zu `beschluss_braucht_beide`. -/
+example : (6000 : Nat) > 4000 ∧ (15 : Nat) > 12 :=
+  beschluss_braucht_beide ⟨6000, 4000, 15, 12⟩ 27 (by decide)
 example : umlaufZulaessig 27 27 = true := by decide
 example : umlaufZulaessig 26 27 = false := by decide
 example : vorstandBeschlussfaehig 3 = true := by decide
 example : vorstandBeschlussfaehig 2 = false := by decide
-example : vorstandUmlauf 5 5 = true := by decide
-example : vorstandUmlauf 4 5 = false := by decide
+example : vorstandUmlauf 5 5 = some true := by decide
+example : vorstandUmlauf 4 5 = none := by decide
+example : vorstandUmlauf 3 5 = some false := by decide
 /-- Beispiel: Wahltermin Montag, 12. April 2027: Stichtag Montag, 18. Jänner 2027. -/
 theorem stichtag_montag : stichtag ⟨2027, 4, 12⟩ = some ⟨2027, 1, 18⟩ := by decide +kernel
 /-- Beispiel: Wahltermin Sonntag, 11. April 2027: die Lesarten weichen ab. -/
@@ -282,13 +300,17 @@ example : listeZulaessig 5 2 5 true = false := by decide
 example : listeZulaessig 5 3 4 true = false := by decide
 example : listeZulaessig 5 3 5 false = false := by decide
 /-- Beispiel zu `team_genau`: 25 von 30 Stimmen. -/
-example : teamGewaehlt (5 * 5) (6 * 5) = some true ∧ teamGewaehlt (5 * 5 - 1) (6 * 5) = some false := team_genau 5 (by decide)
-example : teamGewaehlt 0 0 = none := by decide
-example : teamGewaehlt 7 6 = none := by decide
-example : amtsende ⟨2022, 5, 10⟩ (some ⟨2026, 3, 1⟩) = some ⟨2026, 5, 10⟩ := by decide +kernel
-example : amtsende ⟨2022, 5, 10⟩ (some ⟨2026, 6, 1⟩) = some ⟨2026, 6, 1⟩ := by decide +kernel
-example : amtsende ⟨2022, 5, 10⟩ none = none := by decide +kernel
-example : amtsende ⟨2021, 8, 26⟩ (some ⟨2026, 6, 1⟩) = none := by decide +kernel
+example : teamGewaehlt (5 * 5) (6 * 5) 27 27 = some true ∧ teamGewaehlt (5 * 5 - 1) (6 * 5) 27 27 = some false :=
+  team_genau 5 (by decide)
+example : teamGewaehlt 0 0 0 27 = none := by decide
+example : teamGewaehlt 7 6 20 27 = none := by decide
+example : teamGewaehlt 9 10 13 27 = none := by decide
+example : teamGewaehlt 9 10 28 27 = none := by decide
+example : amtsende true ⟨2022, 5, 10⟩ (some ⟨2026, 3, 1⟩) = some ⟨2026, 5, 10⟩ := by decide +kernel
+example : amtsende true ⟨2022, 5, 10⟩ (some ⟨2026, 6, 1⟩) = some ⟨2026, 6, 1⟩ := by decide +kernel
+example : amtsende true ⟨2022, 5, 10⟩ none = none := by decide +kernel
+example : amtsende true ⟨2021, 8, 26⟩ (some ⟨2026, 6, 1⟩) = none := by decide +kernel
+example : amtsende false ⟨2022, 5, 10⟩ (some ⟨2026, 3, 1⟩) = none := by decide +kernel
 example : scheidetAus true false .nein = .ja := by decide
 example : scheidetAus false true .ja = .ja := by decide
 example : scheidetAus false true .offen = .offen := by decide
@@ -301,9 +323,9 @@ example : sitzungstagZulaessig ⟨2027, 3, 1⟩ ⟨2027, 4, 12⟩ = true := by d
 example : sitzungstagZulaessig ⟨2027, 3, 1⟩ ⟨2027, 4, 11⟩ = false := by decide +kernel
 example : sitzungstagZulaessig ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = true := by decide +kernel
 example : sitzungstagZulaessig ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = false := by decide +kernel
-example : einladungRechtzeitig ⟨2020, 3, 2⟩ ⟨2020, 4, 10⟩ = .offen := by decide +kernel
-example : einladungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .ja := by decide +kernel
-example : einladungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = .nein := by decide +kernel
+example : einladungInHoechstfrist ⟨2020, 3, 2⟩ ⟨2020, 4, 10⟩ = .offen := by decide +kernel
+example : einladungInHoechstfrist ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .ja := by decide +kernel
+example : einladungInHoechstfrist ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = .nein := by decide +kernel
 example : misstrauenAngenommen 2 3 14 27 = some true := by decide
 example : misstrauenAngenommen 2 3 13 27 = some false := by decide
 example : misstrauenAngenommen 6666 10000 20 27 = some false := by decide
