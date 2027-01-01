@@ -7,8 +7,8 @@ import AustrianLawLean.NOeGBezG.Amtsbezug
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Landesrecht Niederösterreich, Gesetzesnummer 20000131, Gesamttext in Kraft am 1. Jänner 2027.
-Fassung (Dokumentnummern): § 11 `LNO40002065`, § 12 `LNO40002066`, § 13 `LNO40002067`, § 14c `LNO40002071`,
-§ 16 `LNO40002073`, § 17 `LNO40002074`, § 19 `LNO40002077`, § 27 `LNO40002086`.
+Fassung: § 11 (`LNO40002065`), § 12 (`LNO40002066`), § 13 (`LNO40002067`), § 14c (`LNO40002071`),
+§ 16 (`LNO40002073`), § 17 (`LNO40002074`), § 19 (`LNO40002077`), § 27 (`LNO40002086`).
 
 ## Geltungsbereich
 

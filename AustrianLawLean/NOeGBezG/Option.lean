@@ -6,8 +6,8 @@ import AustrianLawLean.NOeGBezG.Pension
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Landesrecht Niederösterreich, Gesetzesnummer 20000131, Gesamttext in Kraft am 1. Jänner 2027.
-Fassung (Dokumentnummern): § 14 `LNO40002068`, § 20 `LNO40002078`, § 22 `LNO40002080`, § 23 `LNO40002081`,
-§ 24 `LNO40002082`, § 25 `LNO40002083`.
+Fassung: § 14 (`LNO40002068`), § 20 (`LNO40002078`), § 22 (`LNO40002080`), § 23 (`LNO40002081`),
+§ 24 (`LNO40002082`), § 25 (`LNO40002083`).
 
 Wörtlich (§ 22 Abs 1): „Einen Anspruch auf Bürgermeisterpension nach diesem Gesetz können nur mehr Bürgermeister erwerben, die
 mit Ablauf des 30. Juni 1998 zehn Jahre einer Amtszeit im Sinne des § 12 Abs. 1 aufweisen.“
