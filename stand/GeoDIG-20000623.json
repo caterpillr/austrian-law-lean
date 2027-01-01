@@ -1,0 +1,70 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000623",
+  "indizes": [
+    "09 Sonstiges (Verfassung, Organisationsrecht, Wahlen)"
+  ],
+  "normen": [
+    {
+      "kurz": "GeoDIG",
+      "gesetzesnummer": "20000623",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40010830",
+      "hash": "sha256:aa1eb2f2a36883dd2ffc50a46019a73a9eb1ed73a52db37c85af74723d61c18a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeGeoDIG/Zugang.lean",
+        "AustrianLawLean/GeoDIG/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "GeoDIG",
+      "gesetzesnummer": "20000623",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO40010833",
+      "hash": "sha256:1ff17bd1c9ead06469c28f678aad1cb0e02783cd2d93fe476edb6c8ddd4d2758",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeGeoDIG/Zugang.lean",
+        "AustrianLawLean/GeoDIG/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "GeoDIG",
+      "gesetzesnummer": "20000623",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LOO40010834",
+      "hash": "sha256:ec12bac9df9183eca6c6d058e007d0b25711caaf3153fe8ca5fbbce80f953fac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeGeoDIG/Entgelt.lean",
+        "AustrianLawLean/GeoDIG/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "GeoDIG",
+      "gesetzesnummer": "20000623",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO40010835",
+      "hash": "sha256:6350cdac8d46dfd7614274d5214e2e3b8d2ac44bcd7d1af80ad4a90b65120184",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/OoeGeoDIG/Zugang.lean",
+        "AustrianLawLean/OoeGeoDIG/Entgelt.lean",
+        "AustrianLawLean/GeoDIG/Gemeinsam.lean"
+      ]
+    }
+  ]
+}
