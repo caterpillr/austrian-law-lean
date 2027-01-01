@@ -56,6 +56,8 @@ UEBERGANGSPARAGRAPHEN = {
     (None, "10001697", "§", "16"): {"NOR40243721", "NOR12160151"},
     # AußStrG § 207s: 2025 zweimal vergeben (BGBl. I Nr. 25/2025 zu § 128 Abs 3, BGBl. I Nr. 50/2025 zu § 146 Abs 4), beide in Geltung
     (None, "20003047", "§", "207s"): {"NOR40270044", "NOR40271291"},
+    # B-KUVG § 222: zweimal vergeben, beide in Geltung
+    (None, "10008215", "§", "222"): {"NOR40106827", "NOR40114680"},
 }
 
 
