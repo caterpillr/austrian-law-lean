@@ -473,6 +473,7 @@
 | [`Alltagsfristen/BSVG4.lean`](AustrianLawLean/Alltagsfristen/BSVG4.lean) | Übersichtsseite Fristen: Schwangerschaft bei der Bauernversicherung melden (§ 98 BSVG) | `bsvg4_schwangerschaft_frist` |
 | [`Alltagsfristen/BSVG5.lean`](AustrianLawLean/Alltagsfristen/BSVG5.lean) | Übersichtsseite Fristen: Nachkauf und Pensionsbeiträge der Bauern (§§ 106, 107 BSVG) | `bsvg5_fristen_pension` |
 | [`Alltagsfristen/BSVG6.lean`](AustrianLawLean/Alltagsfristen/BSVG6.lean) | Übersichtsseite Fristen: Weitergewährung befristeter BSVG-Pensionen (§§ 124b, 127 BSVG) | `bsvg6_fristen_weitergewaehrung` |
+| [`Alltagsfristen/BSVG7.lean`](AustrianLawLean/Alltagsfristen/BSVG7.lean) | Übersichtsseite Fristen: Jahresausgleich und Meldeaufforderung zur BSVG-Ausgleichszulage (§§ 144, 146 BSVG) | `bsvg7_frist_jahresausgleich`, `bsvg7_frist_meldeaufforderung` |
 | [`Alltagsfristen/DHG.lean`](AustrianLawLean/Alltagsfristen/DHG.lean) | Übersichtsseite Fristen: Ansprüche zwischen Dienstgeber und Dienstnehmer binnen sechs Monaten (§ 6 DHG) | `dhg_sechs_monate` |
 | [`Alltagsfristen/DPMG.lean`](AustrianLawLean/Alltagsfristen/DPMG.lean) | Übersichtsseite Fristen: fehlende Angaben nach der zweiten Mahnung nachreichen (§ 20 Abs 3 DPMG) | `dpmg_mahnung_frist` |
 | [`Alltagsfristen/DVG.lean`](AustrianLawLean/Alltagsfristen/DVG.lean) | Übersichtsseite Fristen: Vorstellung gegen ein Dienstrechtsmandat (§ 9 Abs 3 DVG) | `dvg_vorstellung_zwei_wochen` |
@@ -1738,6 +1739,9 @@
 | [`BSVG/Meldung.lean`](AustrianLawLean/BSVG/Meldung.lean) | §§ 16 bis 22 BSVG, VwGH 89/08/0206 | `anmeldung_ein_monat`, `pension_sieben_tage`, `saeumnis_hoechstbeitrag`, `bsvg_strafrahmen_440` |
 | [`BSVG/Pflicht.lean`](AustrianLawLean/BSVG/Pflicht.lean) | §§ 1a bis 2b BSVG, VwGH Ra 2026/08/0087, Ra 2022/08/0125, Ro 2022/08/0008 | `hobby_zaehlt`, `ausbildung_schliesst_aus`, `ehegatten_beide`, `einheitswert_grenzen`, `alter_fuenfzehn` |
 | [`BSVG/PvAlterspension.lean`](AustrianLawLean/BSVG/PvAlterspension.lean) | §§ 121, 125, 130 bis 135a BSVG, OGH RS0085850 | `bsvg_hinzurechnung_ohne_drei_jahre`, `bsvg_ausmass_grenzen` |
+| [`BSVG/PvAusgleichszulage.lean`](AustrianLawLean/BSVG/PvAusgleichszulage.lean) | §§ 140 bis 142 BSVG (Ausgleichszulage: Anspruch, Richtsatz, Nettoeinkommen, Unterhalt, Partner), OGH RS0106543 | `bsvg_az_partner_hbg`, `bsvg_az_anspruch_faelle`, `bsvg_az_richtsaetze` |
+| [`BSVG/PvAusgleichszulageBetrieb.lean`](AustrianLawLean/BSVG/PvAusgleichszulageBetrieb.lean) | § 140 Abs 5 bis 12 BSVG (Betrieb, Versicherungswert, Übergabe, Ausgedinge), OGH RS0085395 | `bsvg_az_pauschale_zehn_jahre`, `bsvg_az_pauschale_statt_leistung`, `bsvg_az_pauschale_anteil` |
+| [`BSVG/PvAusgleichszulageVerfahren.lean`](AustrianLawLean/BSVG/PvAusgleichszulageVerfahren.lean) | §§ 143 bis 147a BSVG (Höhe, Beginn, Jahresausgleich, Meldung, Bonus), OGH RS0104907, RS0114062 | `bsvg_az_hoehe_differenz`, `bsvg_az_feststellung`, `bsvg_bonus_faelle` |
 | [`BSVG/PvBemessung.lean`](AustrianLawLean/BSVG/PvBemessung.lean) | §§ 113, 114, 116 bis 118, 118c BSVG, OGH RS0111597 | `bsvg_grundlage_klassen`, `bsvg_zwei_grundlagen` |
 | [`BSVG/PvErstattung.lean`](AustrianLawLean/BSVG/PvErstattung.lean) | § 118b BSVG | `nur_bsvg_erstattung`, `ohne_bsvg_keine` |
 | [`BSVG/PvErwerbsunfaehigkeit.lean`](AustrianLawLean/BSVG/PvErwerbsunfaehigkeit.lean) | §§ 122 bis 124b BSVG, OGH RS0086458, RS0085925 | `bsvg_kein_betriebsschutz_ab_50`, `bsvg_haertefall_ohne_arbeitslosigkeit` |
@@ -4226,6 +4230,7 @@
 | [`Meldepflichten/BgldKJHEV.lean`](AustrianLawLean/Meldepflichten/BgldKJHEV.lean) | Übersichtsseite Meldepflichten: Burgenland, Meldung einer Kinder- und Jugendhilfeeinrichtung binnen drei Tagen (§ 18 Bgld. KJHEV) | `bgld_kjh_meldung_drei_tage` |
 | [`Meldepflichten/BgldLBetrG.lean`](AustrianLawLean/Meldepflichten/BgldLBetrG.lean) | Übersichtsseite Meldepflichten: Änderungen in der burgenländischen Grundversorgung (§ 5 Abs 1 Z 2 Bgld. GvG) | `bgld_grundversorgung_mitteilung` |
 | [`Meldepflichten/BSVG1.lean`](AustrianLawLean/Meldepflichten/BSVG1.lean) | Übersichtsseite Meldepflichten: Anmeldung binnen einem Monat, Erwerb während der Pension binnen sieben Tagen (§§ 16, 18 BSVG) | `bsvg_anmeldung_zeile`, `bsvg_erwerb_zeile` |
+| [`Meldepflichten/BSVG7.lean`](AustrianLawLean/Meldepflichten/BSVG7.lean) | Übersichtsseite Meldepflichten: Änderungen bei der BSVG-Ausgleichszulage (§§ 146, 18 BSVG) | `bsvg7_ausgleichszulage_zeile` |
 | [`Meldepflichten/DevG.lean`](AustrianLawLean/Meldepflichten/DevG.lean) | Übersichtsseite Meldepflichten: Liegenschaften und Wertpapiere im Ausland melden (ZABIL 1/2022) | `zabil_liegenschaft_melden`, `zabil_wertpapiere_melden` |
 | [`Meldepflichten/DMG.lean`](AustrianLawLean/Meldepflichten/DMG.lean) | Übersichtsseite Meldepflichten: Anzeige vor dem geschäftlichen Inverkehrbringen von Düngeprodukten (§ 16 DMG 2021) | `dmg_meldung_vor_aufnahme` |
 | [`Meldepflichten/ForstG.lean`](AustrianLawLean/Meldepflichten/ForstG.lean) | Übersichtsseite Meldepflichten: Fällungen im Wald (§§ 14, 86 ForstG) und Wahlergebnis einer Bringungsgenossenschaft (§ 70a Abs 4 ForstG) | `forstg_raeumung_eine_woche`, `forstg_nachbarwald_sechs_monate`, `forstg_wahlergebnis_vier_wochen` |
