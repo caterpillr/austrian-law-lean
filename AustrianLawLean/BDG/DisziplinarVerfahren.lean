@@ -65,7 +65,7 @@ verlangt bei Verdacht einer von Amts wegen zu verfolgenden Straftat, sofort der 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 105 bis 111, 116, 120, 122, 123, 131, 132 BDG (Verfahrensrecht, Disziplinaranzeige, Verteidigung, Einleitung, Verfügung und Einspruch, Wiederaufnahme) | `bdg_verfuegung_nur_verweis_oder_buesse`, `bdg_rechtzeitiger_einspruch_setzt_ausser_kraft`, `bdg_wiederaufnahme_keine_strengere_strafe`
+-- Modultabelle: §§ 105 bis 111, 116, 120, 122, 123, 131, 132 BDG (Verfahrensrecht, Disziplinaranzeige, Verteidigung, Einleitung, Verfügung und Einspruch, Wiederaufnahme) | `bdg_verfuegung_nur_verweis_oder_buesse`, `bdg_rechtzeitiger_einspruch_setzt_ausser_kraft`, `bdg_wiederaufnahme_keine_strengere_strafe`, `bdg_alte_belehrung_nur_auf_antrag`
 
 namespace AustrianLawLean.BDG.DisziplinarVerfahren
 
@@ -190,10 +190,27 @@ def vorgesetztenSchritt (begruendeterVerdacht strafverdachtVonAmtsWegen : Bool) 
 def mitteilungNoetig (s : Vorgesetztenschritt) : Bool := s == .belehren
 
 /-- § 109 Abs 2 Satz 3: Drei Jahre ab Mitteilung: ohne weitere Dienstpflichtverletzung keine dienstlichen Nachteile mehr und Vernichtung der
-    Aufzeichnungen. Mit weiterer Verletzung oder vor Ablauf sagt der Satz nichts. @key p109/abs2/satz3 -/
+    Aufzeichnungen. Mit weiterer Verletzung oder vor Ablauf sagt der Satz nichts. Für die Vernichtung älterer Aufzeichnungen siehe
+    `belehrungZuVernichten`. @key p109/abs2/satz3 -/
 def belehrungGetilgt (mitteilung heute : Datum) (weitereDienstpflichtverletzung : Bool) : Option Bool :=
   if weitereDienstpflichtverletzung then none
   else if heute.le (mitteilung.plusJahre 3) then none else some true
+
+/-- § 243 Abs 7 Satz 1: Sind die Aufzeichnungen zu vernichten oder zu löschen? Für vor dem 1. Juli 2015 erteilte Belehrungen oder
+    Ermahnungen nur auf Antrag; der Antrag ist notwendig, die Voraussetzungen des § 109 Abs 2 Satz 3 bleiben. Ohne Antrag nein,
+    sonst wie `belehrungGetilgt`. @key 10008470/p243/abs7/satz1 -/
+def belehrungZuVernichten (erteilt heute : Datum) (weitereDienstpflichtverletzung antrag : Bool) : Option Bool :=
+  if erteilt.lt ⟨2015, 7, 1⟩ && !antrag then some false
+  else belehrungGetilgt erteilt heute weitereDienstpflichtverletzung
+
+/-- Beidseitig: erteilt am 30. Juni 2015 ohne Antrag nein, mit Antrag ja; ab 1. Juli 2015 auch ohne Antrag ja; vor Ablauf offen. -/
+theorem bdg_alte_belehrung_nur_auf_antrag :
+    belehrungZuVernichten ⟨2015, 6, 30⟩ ⟨2027, 1, 1⟩ false false = some false ∧
+    belehrungZuVernichten ⟨2015, 6, 30⟩ ⟨2027, 1, 1⟩ false true = some true ∧
+    belehrungZuVernichten ⟨2015, 7, 1⟩ ⟨2027, 1, 1⟩ false false = some true ∧
+    belehrungZuVernichten ⟨2025, 7, 1⟩ ⟨2027, 1, 1⟩ false true = none ∧
+    belehrungZuVernichten ⟨2015, 6, 30⟩ ⟨2027, 1, 1⟩ true true = none := by
+  decide +kernel
 
 /-- § 109 Abs 3: Abschrift der Anzeige an die beschuldigte Person, außer bei Selbstanzeige. @key p109/abs3 -/
 def abschriftZuZustellen (selbstanzeige : Bool) : Bool := !selbstanzeige

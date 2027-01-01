@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20007123",
+  "indizes": [
+    "41/04 Sprengmittel, Waffen, Munition"
+  ],
+  "normen": [
+    {
+      "kurz": "SprengmLagerV",
+      "gesetzesnummer": "20007123",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40126270",
+      "hash": "sha256:e05b56ebcbdd85ac934018676b7c4e2485e840a212835615e202d2c406dffdf6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SprengmG/Kleinmenge.lean"
+      ]
+    }
+  ]
+}

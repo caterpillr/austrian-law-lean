@@ -12,6 +12,7 @@ Personenkreis: Beamtinnen und Beamte des Bundes (§ 1 BDG). Vertragsbedienstete,
 fallen nicht darunter, ebenso wenig Universitätsdozentinnen, -dozenten, -assistentinnen, -assistenten und Lehrpersonen
 nach §§ 171a, 178a und 191 (Übertritt mit Ablauf des Studienjahres; Paket 5). Das Gehalt
 und die Höhe der Pension (Pensionsgesetz 1965, Abschläge, Ruhegenuss) sind nicht Gegenstand dieses Moduls (AP 133).
+An Universitäten endet der Dienststand erst mit dem Studienjahr (§§ 163, 171a, 178a, 191; siehe `BDG.UniversitaetsLehrer`), nicht hier gerechnet.
 
 Zitate:
 * **§ 13 Abs 1 BDG:** „Der Beamte tritt mit Ablauf des Monats, in dem er sein 65. Lebensjahr vollendet, in den Ruhestand
@@ -130,7 +131,7 @@ lässt also eine Erklärung am Ersten des Monats zu, die nach dem Tag gerechnet 
 * Ob das wichtige dienstliche Interesse (§ 13 Abs 2) vorliegt, die Gutachten (§ 14 Abs 3), der Dienstgeberbeitrag
   (§ 14 Abs 6) und das Heeresdisziplinargesetz.
 * Ob Beamte der Länder und Gemeinden, Richter (RStDG), Lehrer (Sonderregeln) oder Berufssoldaten dieselben Grenzen haben.
-* Die Wege in den Ruhestand nach §§ 236b ff (lange Dienstzeit, Übergang nach Geburtsdatum) stehen in Paket 7; der
+* Die Wege in den Ruhestand nach §§ 236b ff (lange Dienstzeit, Übergang nach Geburtsdatum) stehen in `BDG.Langzeitruhestand`; der
   Übertritt nach Universitätsregeln (§§ 171a, 178a, 191) steht in Paket 5.
 
 @nicht-modelliert p14/abs3: Befund und Gutachten holt die Behörde bei der BVAEB oder Pensionsversicherungsanstalt ein; das Modell nimmt die Beurteilung als Eingabe
