@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Ärztegesetz 1998 (ÄrzteG 1998, Gesetzesnummer `10011138`):
 § 12 (`NOR40279724`), § 12a (`NOR40279726`), § 13 (`NOR40279699`).
 
-Zum Vergleich gelesen: § 12 in der ab 1. Juni 2030 geltenden Fassung (`NOR40279728`). Geltung: § 12 Abs 2 Z 7 und § 12a
+Zum Vergleich gelesen: § 12 in der ab 1. Juni 2030 geltenden Fassung. Geltung: § 12 Abs 2 Z 7 und § 12a
 Abs 2 Z 7 in dieser Fassung vom 29. März 2024 bis 31. Mai 2030 (§ 254c Abs 3); § 13 Abs 2 Z 1 und 7 seit 1. Juni 2026 (§ 263
 Abs 3), § 13 Abs 2 Z 2 seit dem Tag nach der Kundmachung der Novelle BGBl. I Nr. 65/2026. Frühere Fassungen rechnet das
 Modul nicht.
