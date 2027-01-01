@@ -4514,6 +4514,8 @@
 | [`NOeKHG/Entschaedigung.lean`](AustrianLawLean/NOeKHG/Entschaedigung.lean) | § 20 Abs 3 und 4, § 21 NÖ Katastrophenhilfegesetz 2016 | `anspruch`, `geltendmachungRechtzeitig`, `gerichtsweg`, `kostenersatz` |
 | [`NOeKHG/Strafen.lean`](AustrianLawLean/NOeKHG/Strafen.lean) | § 22 NÖ Katastrophenhilfegesetz 2016 | `strafbar`, `hoechstbetrag` |
 | [`NOeLAKWO/Wahl.lean`](AustrianLawLean/NOeLAKWO/Wahl.lean) | §§ 19, 23, 28, 31, 32, 33, 60, 61, 63, 64, 69 NÖ LAK-WO | `wahlvorschlag_frist_ja`, `berichtigung_grenze_noe_lak`, `anfechtung_ostermontag` |
+| [`NOeLGBezG/Bezug.lean`](AustrianLawLean/NOeLGBezG/Bezug.lean) | § 15 Abs 1 und 2, § 19 Abs 4, § 17 Abs 2 und 3 NÖ LBG 1997 | `bezugProzent_monoton`, `sonderzahlung_drei_ungerade`, `fortzahlungMonate_grenzen` |
+| [`NOeLGBezG/Pension.lean`](AustrianLawLean/NOeLGBezG/Pension.lean) | § 10 Abs 1, 1a, 2 und § 11 Abs 3 NÖ LBG 1997 (auch für Gemeindeorgane nach § 22 Abs 1) | `beitragSatz_ab_1985`, `beitragSatz_nicht_steigend`, `anrechnung_gerade` |
 | [`NOeLTWO/Wahlrecht.lean`](AustrianLawLean/NOeLTWO/Wahlrecht.lean) | §§ 21, 41 NÖ LWO, § 3 NÖ LEvG (Wahlrecht, Auslandsniederösterreicher) | `ausland_mit_eintragung`, `ausland_ohne_eintragung_nicht` |
 | [`NOeLVBG/Arbeitszeit.lean`](AustrianLawLean/NOeLVBG/Arbeitszeit.lean) | §§ 14, 14a Abs 1, 14b bis 14g NÖ LVBG (Dienstzeitgrenzen, Pausen, Ruhezeiten, Nachtarbeit), ein Rechtssatz des OGH | `tagesgrenze_beispiele`, `ruhezeit_mindestens`, `wochenschnitt_beispiel`, `betrieb_nicht_geregelt` |
 | [`NOeLVBG/Aufnahme.lean`](AustrianLawLean/NOeLVBG/Aufnahme.lean) | §§ 4, 7 Abs 3 bis 5, 10 Abs 5 und 6 NÖ LVBG (Aufnahme, Befristung, Tätigkeit nach dem Ausscheiden) | `befristung_dritte_verlaengerung`, `verbot_nie_bei_befristet` |
@@ -4681,6 +4683,8 @@
 | [`OoeBauTG/Stellplatzzahl.lean`](AustrianLawLean/OoeBauTG/Stellplatzzahl.lean) | Oö. BauTV 2013 §§ 15 bis 17 (Zahl der Stellplätze für Kraftfahrzeuge und Fahrräder) | `je_wohnung_ein_stellplatz`, `fahrrad_mindestens_fuenf` |
 | [`OoeBauTG/Strafen.lean`](AustrianLawLean/OoeBauTG/Strafen.lean) | Oö. BauTG § 85 (Tatbestände, Strafrahmen, Dauerdelikt, Verfall, drei Fassungen) | `rahmen_je_fassung`, `verfall_heute`, `dauerdelikt_alle_seit_august` |
 | [`OoeBeamteG/Teilzeit.lean`](AustrianLawLean/OoeBeamteG/Teilzeit.lean) | §§ 67 bis 70 Oö. LBG (Teilzeit fürs Kind), VwGH Ra 2014/12/0017 | `oolbg_anspruch_beispiele`, `karenzStatt_grenzen` |
+| [`OoeBMBezG/Bezug.lean`](AustrianLawLean/OoeBMBezG/Bezug.lean) | § 2 Abs 2, § 4 Abs 1, § 12 Abs 3, § 13 Abs 1 und 3, § 14 Abs 2 OÖ BürgermeisterbezügeG 1992 | `amtsbezugProzent_grenzen`, `funktionsdauer_ab_114_monaten`, `laufende_hoechstens_80` |
+| [`OoeBMBezG/Pension.lean`](AustrianLawLean/OoeBMBezG/Pension.lean) | § 15 Abs 4 und 5, § 17 Abs 3, § 6 Abs 1, § 29 Abs 1 OÖ BürgermeisterbezügeG 1992 | `lebensmonat_beispiele`, `kuerzung_deckel`, `kuerzung_hoechstens_10` |
 | [`OoeBQAG/Anerkennung.lean`](AustrianLawLean/OoeBQAG/Anerkennung.lean) | §§ 6 bis 10 Oö. BQAG | `ausgleich`, `lit_a_fuer_lit_e_verweigert` |
 | [`OoeBQAG/Dienstleistung.lean`](AustrianLawLean/OoeBQAG/Dienstleistung.lean) | §§ 13 bis 16, 26 Oö. BQAG | `dienstleistungNachAnzeige`, `ooebqag_schweigen_erlaubt` |
 | [`OoeBQAG/Fristen.lean`](AustrianLawLean/OoeBQAG/Fristen.lean) | §§ 11, 15, 20, 21 Oö. BQAG | `anerkennungEntschieden`, `ausweisNiederlassung`, `ausweisDienstleistung`, `pruefungEntschieden`, `zulaessigNachFristablauf` |

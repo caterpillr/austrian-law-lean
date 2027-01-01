@@ -2825,6 +2825,7 @@ import AustrianLawLean.Fragen.BetriebsratRechteUndAufsichtsrat
 import AustrianLawLean.Fragen.Betriebsratsschutz
 import AustrianLawLean.Fragen.Betriebsratswahl
 import AustrianLawLean.Fragen.Betriebsvereinbarung
+import AustrianLawLean.Fragen.BezuegeBuergermeisterLaender
 import AustrianLawLean.Fragen.BgldGemeindebezuege
 import AustrianLawLean.Fragen.BgldPlanverfahren
 import AustrianLawLean.Fragen.Bienen
@@ -5749,6 +5750,8 @@ import AustrianLawLean.NOeKGG.Strafe
 import AustrianLawLean.NOeKHG.Entschaedigung
 import AustrianLawLean.NOeKHG.Strafen
 import AustrianLawLean.NOeLAKWO.Wahl
+import AustrianLawLean.NOeLGBezG.Bezug
+import AustrianLawLean.NOeLGBezG.Pension
 import AustrianLawLean.NOeLTWO.Wahlrecht
 import AustrianLawLean.NOeLVBG.Arbeitszeit
 import AustrianLawLean.NOeLVBG.Aufnahme
@@ -5922,6 +5925,8 @@ import AustrianLawLean.OoeBauTG.Stellplaetze
 import AustrianLawLean.OoeBauTG.Stellplatzzahl
 import AustrianLawLean.OoeBauTG.Strafen
 import AustrianLawLean.OoeBeamteG.Teilzeit
+import AustrianLawLean.OoeBMBezG.Bezug
+import AustrianLawLean.OoeBMBezG.Pension
 import AustrianLawLean.OoeBQAG.Anerkennung
 import AustrianLawLean.OoeBQAG.Dienstleistung
 import AustrianLawLean.OoeBQAG.Fristen

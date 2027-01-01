@@ -25,7 +25,7 @@ dieser an der Amtsausübung länger als zwei Monate verhindert ist.“
 
 Dieser Teil gilt für die Gemeindeorgane (§ 1 Abs 2) und, nach § 26 Abs 1 Z 2, seit 1. Juli 1998. Die hier gerechnete
 Tabelle des § 15 Abs 1 gilt in der Fassung ab 31. Jänner 2024 (`LNO40070517`). Frühere Stichtage: `bezugCentStichtag`
-gibt `none`, weil die Fassungen vor dem 31. Jänner 2024 (`LNO40067585`, `LNO40013421`, `LNO40000722`) hier nicht modelliert sind.
+gibt `none`, weil die Fassungen vor dem 31. Jänner 2024 hier nicht modelliert sind.
 Städte mit eigenem Statut (§ 14) sind getrennt behandelt (`statutProzentFestsetzbar`).
 
 ## Annahmen
