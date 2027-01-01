@@ -282,7 +282,8 @@ def festSteuerGenau (ohneFreibetrag620 : Bool) (bezugCent : Nat) : Nat :=
 /-! ## Abs 7: beim Arbeitgeber -/
 
 /-- § 105a Abs 7 Satz 1 und § 62 Z 12: Freibetrag bei der Lohnverrechnung nur mit Erklärung auf dem amtlichen Formular und mit Nachweisen.
-    @key 10004570/p105a/abs7/satz1 -/
+    @key 10004570/p105a/abs7/satz1
+    @key 10004570/p62/z12 -/
 def lohnabzugCent (erklaerung nachweise : Bool) (beguenstigtCent : Nat) : Nat :=
   if erklaerung && nachweise then monatsbetragCent beguenstigtCent else 0
 

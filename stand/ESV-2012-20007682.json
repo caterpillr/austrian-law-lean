@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20007682",
+  "indizes": [
+    "60/02 Arbeitnehmerschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "ESV 2012",
+      "gesetzesnummer": "20007682",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40136098",
+      "hash": "sha256:7bfa1360d0397a965bc874405f9f597d2a2fffd1bfcbe1f4b2bb4b68f7d404eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/ASchG/ArbeitsmittelPruefung.lean"
+      ]
+    }
+  ]
+}

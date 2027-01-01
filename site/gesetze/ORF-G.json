@@ -1,5 +1,5 @@
-{"kurz": "ORF-G", "gesetzesnummer": "10000785", "titel": "ORF-Gesetz", "stand": "2026-12-21", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 98,"eintraege":[
-["§ 0","NOR30001521","Norm","",[]],
+{"kurz": "ORF-G", "gesetzesnummer": "10000785", "titel": "ORF-Gesetz", "stand": "2027-01-01", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 98,"eintraege":[
+["§ 0","NOR40279757","Norm","",[]],
 ["§ 1","NOR40119442","Paragraph","Stiftung „Österreichischer Rundfunk“",[["g1","1. Abschnitt"],["g2","Einrichtung und öffentlich-rechtlicher Auftrag des Österreichischen Rundfunks"]]],
 ["§ 1a","NOR40254094","Paragraph","Begriffsbestimmungen",[]],
 ["§ 2","NOR40254095","Paragraph","Unternehmensgegenstand und Finanzierung der Tätigkeiten",[]],
@@ -39,7 +39,7 @@
 ["§ 18a","NOR40119497","Paragraph","Informationspflichten",[]],
 ["§ 19","NOR40119461","Paragraph","Organe des Österreichischen Rundfunks",[["g1","5. Abschnitt"],["g2","Organisation"]]],
 ["§ 20","NOR40269096","Paragraph","Stiftungsrat",[]],
-["§ 21","NOR40254110","Paragraph","Aufgaben des Stiftungsrates",[]],
+["§ 21","NOR40279758","Paragraph","Aufgaben des Stiftungsrates",[]],
 ["§ 22","NOR40019610","Paragraph","Generaldirektor",[]],
 ["§ 23","NOR40271865","Paragraph","Aufgaben des Generaldirektors",[]],
 ["§ 24","NOR40119465","Paragraph","Direktoren und Landesdirektoren",[]],
@@ -66,7 +66,7 @@
 ["§ 30n","NOR40119511","Paragraph","Rechtsstellung und Verschwiegenheitspflicht",[]],
 ["§ 30o","NOR40119512","Paragraph","Ruhen und Enden der Mitgliedschaft und von Funktionen",[]],
 ["§ 30p","NOR40119513","Paragraph","Personalstatistik",[]],
-["§ 31","NOR40277103","Paragraph","Nettokosten und ORFBeitrag",[["g1","6. Abschnitt"],["g2","Nettokosten, ORFBeitrag und Gebarungskontrolle"]]],
+["§ 31","NOR40279759","Paragraph","Nettokosten und ORFBeitrag",[["g1","6. Abschnitt"],["g2","Nettokosten, ORFBeitrag und Gebarungskontrolle"]]],
 ["§ 31a","NOR40254117","Paragraph","Gebarungskontrolle",[]],
 ["§ 31b","NOR40119514","Paragraph","Weitergabe von Sportrechten an Dritte",[["g1","6a. Abschnitt"],["g2","Wettbewerbsverhalten des Österreichischen Rundfunks"]]],
 ["§ 31c","NOR40254118","Paragraph","Marktkonformes Verhalten",[]],
@@ -93,7 +93,7 @@
 ["§ 47","NOR40229189","Paragraph","Umsetzungshinweis",[]],
 ["§ 48","NOR40229190","Paragraph","Anwendung anderer Bundesgesetze",[]],
 ["§ 49","NOR40279760","Paragraph","In-Kraft-Treten",[]],
-["§ 50","NOR40277107","Paragraph","Übergangsbestimmungen",[]],
+["§ 50","NOR40279761","Paragraph","Übergangsbestimmungen",[]],
 ["Art. 2","NOR12160025","Paragraph","(Anm.: aus BGBl. Nr. 606/1987, zu § 1 Abs. 3, BGBl. Nr. 379/1984)",[["art","Artikel II"]]],
 ["Art. 2","NOR12160103","Paragraph","(Anm.: aus BGBl. Nr. 505/1993, zu § 5, BGBl. Nr. 379/1984)",[["art","Artikel II"]]],
 ["Art. 2","NOR12160104","Paragraph","(Anm.: aus BGBl. I Nr. 1/1999, zum BGBl. Nr. 379/1984)",[["g1","Artikel II"],["g2","Änderung der Rundfunkgesetz-Novelle"]]]

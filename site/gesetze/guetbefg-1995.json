@@ -1,10 +1,10 @@
-{"kurz": "GütbefG 1995", "gesetzesnummer": "10007643", "titel": "Güterbeförderungsgesetz 1995", "stand": "2026-12-22", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 46,"eintraege":[
+{"kurz": "GütbefG 1995", "gesetzesnummer": "10007643", "titel": "Güterbeförderungsgesetz 1995", "stand": "2027-01-01", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 46,"eintraege":[
 ["§ 0","NOR11007775","Norm","",[]],
 ["§ 1","NOR40242613","Paragraph","Geltungsbereich",[["g1","ABSCHNITT I"],["g2","Allgemeine Bestimmungen"]]],
 ["§ 2","NOR40242602","Paragraph","Konzessionspflicht und Arten der Konzessionen",[["g1","ABSCHNITT II"],["g2","Besondere Bestimmungen über die Konzession"]]],
 ["§ 3","NOR40270523","Paragraph","Umfang der Konzession",[]],
 ["§ 4","NOR40147530","Paragraph","Ausnahmen von der Konzessionspflicht",[]],
-["§ 5","NOR40278984","Paragraph","Voraussetzungen für die Erteilung der Konzession",[]],
+["§ 5","NOR40282591","Paragraph","Voraussetzungen für die Erteilung der Konzession",[]],
 ["§ 5a","NOR40147532","Paragraph","Verkehrsleiter",[]],
 ["§ 6","NOR40270525","Paragraph","Bestimmungen über die Gewerbeausübung",[]],
 ["§ 6a","NOR40073437","Paragraph","Weitere Betriebsstätten",[]],
@@ -44,5 +44,5 @@
 ["§ 26","NOR40270545","Paragraph","Übergangsbestimmungen",[]],
 ["§ 27","NOR40270540","Paragraph","Vollziehung",[]],
 ["§ 27a","NOR40270541","Paragraph","Bezugnahme auf Richtlinien",[]],
-["§ 28","NOR40270542","Paragraph","Inkrafttreten",[]]
+["§ 28","NOR40282592","Paragraph","Inkrafttreten",[]]
 ]}

@@ -5,7 +5,7 @@ import AustrianLawLean.BAO.Fristen
 
 Fassung: RIS, geltende Fassung am 26. Dezember 2026, CC BY 4.0, BAO (Gesetzesnummer `10003940`): § 317 (`NOR12044092`),
 § 318 (`NOR12044093`), § 319 (`NOR12044094`), § 320 (`NOR12044095`), § 321 (`NOR12044096`), § 322 (`NOR12044097`), § 324
-(`NOR40032057`). Übergangsartikel: Art. 1 (`NOR40196813`) und Art. 1 (`NOR40230873`) aus BGBl. I Nr. 136/2017 und
+(`NOR40282813`). Übergangsartikel: Art. 1 (`NOR40196813`) und Art. 1 (`NOR40230873`) aus BGBl. I Nr. 136/2017 und
 25/2021; Art. 2 (`NOR12160475`), Art. 2 (`NOR12160476`), Art. 2 (`NOR12160472`), Art. 2 (`NOR12160479`), Art. 2
 (`NOR12160480`), Art. 2 (`NOR12160481`), Art. 2 (`NOR12160473`), Art. 2 (`NOR12160474`), Art. 2 (`NOR12160607`) aus
 BGBl. Nr. 787/1974, 667/1976, 320/1977, 620/1981, 587/1983, 557/1985, 312/1987, 412/1988, 660/1989; Art. 3
@@ -59,8 +59,8 @@ Keine Rechtsauskunft. Siehe README.
 -- @nicht-modelliert p321/abs1: Verweisungen auf Aufgehobenes treten sinngemäß an die Stelle (ohne Voraussetzung)
 -- @nicht-modelliert p321/abs2: Befugnisse der Wirtschaftstreuhänder bleiben unverändert
 -- @nicht-modelliert p322/t1: Anmerkung zur Änderung des Finanzstrafgesetzes von 1958
--- @nicht-modelliert p324/t1: Vollziehungsklausel (ab 2027 neu gefasst, BGBl. I Nr. 129/2026, Art 13 Z 24: mit § 158 Abs 4h beim
--- Bundesminister für Justiz und Abs 4i beim für Wirtschaft zuständigen Bundesminister)
+-- @nicht-modelliert p324/t1/satz1: Einleitung der Vollziehungsklausel (seit 2027 neu gefasst, BGBl. I Nr. 129/2026)
+-- @nicht-modelliert p324/z1-3: Zuständigkeit der Bundesminister für die Vollziehung
 -- @nicht-modelliert art1@NOR40196813: Hinweis auf die Umsetzung von EU-Richtlinien
 -- @nicht-modelliert art1@NOR40230873: Hinweis auf die Umsetzung von EU-Richtlinien
 -- @nicht-modelliert art2@NOR12160476/t1: Fiktion, dass Verordnungen als auf neuer Grundlage erlassen gelten

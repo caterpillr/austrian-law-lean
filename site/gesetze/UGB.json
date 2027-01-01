@@ -1,4 +1,4 @@
-{"kurz": "UGB", "gesetzesnummer": "10001702", "titel": "Unternehmensgesetzbuch", "stand": "2026-12-30", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 774,"eintraege":[
+{"kurz": "UGB", "gesetzesnummer": "10001702", "titel": "Unternehmensgesetzbuch", "stand": "2027-01-01", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 774,"eintraege":[
 ["§ 0","NOR30004735","Norm","",[]],
 ["§ 1","NOR40069773","Paragraph","Unternehmer und Unternehmen",[["g1","Erstes Buch"],["g2","Allgemeine Bestimmungen"],["g1min","Erster Abschnitt"],["g2","Begriffe und Anwendungsbereich"]]],
 ["§ 2","NOR40069774","Paragraph","Unternehmer kraft Rechtsform",[]],
@@ -130,7 +130,7 @@
 ["§ 186","NOR40181516","Paragraph","Auseinandersetzung",[]],
 ["§ 187","NOR40181517","Paragraph","Konkurs des Inhabers",[]],
 ["§ 188","NOR40181518","Paragraph","Anfechtung im Insolvenzverfahren",[]],
-["§ 189","NOR40275554","Paragraph","Anwendungsbereich",[["g1","Drittes Buch"],["g2","Rechnungslegung und sonstige Unternehmensberichterstattung"],["g1min","Erster Abschnitt"],["g2","Allgemeine Vorschriften"],["g1min","Erster Titel"],["g2","Buchführung, Inventarerrichtung"]]],
+["§ 189","NOR40283046","Paragraph","Anwendungsbereich",[["g1","Drittes Buch"],["g2","Rechnungslegung und sonstige Unternehmensberichterstattung"],["g1min","Erster Abschnitt"],["g2","Allgemeine Vorschriften"],["g1min","Erster Titel"],["g2","Buchführung, Inventarerrichtung"]]],
 ["§ 189a","NOR40275555","Paragraph","Begriffsbestimmungen",[]],
 ["§ 190","NOR40279622","Paragraph","Führung der Bücher",[]],
 ["§ 191","NOR40069928","Paragraph","Inventar",[]],
@@ -141,7 +141,7 @@
 ["§ 196","NOR12021921","Paragraph","Vollständigkeit, Verrechnungsverbot",[]],
 ["§ 196a","NOR40214160","Paragraph","Wirtschaftlicher Gehalt",[]],
 ["§ 197","NOR12021922","Paragraph","Bilanzierungsverbote",[]],
-["§ 198","NOR40258759","Paragraph","Inhalt der Bilanz",[]],
+["§ 198","NOR40275557","Paragraph","Inhalt der Bilanz",[]],
 ["§ 199","NOR12038623","Paragraph","Haftungsverhältnisse",[]],
 ["§ 200","NOR12021924","Paragraph","Inhalt der Gewinn- und Verlustrechnung",[]],
 ["§ 201","NOR40167595","Paragraph","Allgemeine Grundsätze",[["g1","DRITTER TITEL"],["g2","Ansatz und Bewertung"]]],
@@ -152,7 +152,7 @@
 ["§ 207","NOR40214162","Paragraph","Abschreibungen auf Gegenstände des Umlaufvermögens",[]],
 ["§ 208","NOR40167600","Paragraph","Wertaufholung",[]],
 ["§ 209","NOR40167601","Paragraph","Bewertungsvereinfachungsverfahren",[]],
-["§ 211","NOR40214163","Paragraph","Wertansätze von Passivposten",[]],
+["§ 211","NOR40275558","Paragraph","Wertansätze von Passivposten",[]],
 ["§ 212","NOR40167603","Paragraph","Aufbewahrungspflicht, Aufbewahrungsfrist",[["g1","VIERTER TITEL"],["g2","Aufbewahrung und Vorlage von Unterlagen"]]],
 ["§ 213","NOR40069938","Paragraph","Vorlage im Rechtsstreit",[]],
 ["§ 214","NOR40069939","Paragraph","Auszug bei Vorlage im Rechtsstreit",[]],

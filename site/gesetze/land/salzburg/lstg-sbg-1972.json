@@ -1,4 +1,4 @@
-{"land": "Salzburg", "kurz": "LStG Sbg 1972", "gesetzesnummer": "10000206", "titel": "Salzburger Landesstraßengesetz 1972", "stand": "2026-12-23", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation LrKons, Fassung.FassungVom", "anzahl": 50,"eintraege":[
+{"land": "Salzburg", "kurz": "LStG Sbg 1972", "gesetzesnummer": "10000206", "titel": "Salzburger Landesstraßengesetz 1972", "stand": "2027-01-01", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation LrKons, Fassung.FassungVom", "anzahl": 50,"eintraege":[
 ["§ 0","LSB11000206","Norm","",[]],
 ["§ 1","LSB40002888","Paragraph","Von der Anwendung des Gesetzes und der Einteilung der öffentlichen Straßen und Wege",[["g1","I. Abschnitt"]]],
 ["§ 2","LSB12002264","Paragraph","",[]],
@@ -17,16 +17,16 @@
 ["§ 15","LSB40004253","Paragraph","",[]],
 ["§ 15a","LSB40002895","Paragraph","",[]],
 ["§ 16","LSB12002278","Paragraph","",[]],
-["§ 17","LSB12002279","Paragraph","Von den Landesstraßen",[["g1","IV. Abschnitt"]]],
-["§ 18","LSB12002280","Paragraph","",[]],
-["§ 19","LSB12002281","Paragraph","",[]],
-["§ 20","LSB12002282","Paragraph","",[]],
-["§ 21","LSB40002896","Paragraph","",[]],
-["§ 22","LSB12002284","Paragraph","",[]],
-["§ 23","LSB12002285","Paragraph","",[]],
-["§ 24","LSB12002286","Paragraph","",[]],
-["§ 25","LSB40002340","Paragraph","",[]],
-["§ 26","LSB40002897","Paragraph","",[]],
+["§ 17","LSB40032322","Paragraph","IV. Abschnitt | Von den Landesstraßen",[]],
+["§ 18","LSB40032323","Paragraph","",[]],
+["§ 19","LSB40032324","Paragraph","",[]],
+["§ 20","LSB40032325","Paragraph","",[]],
+["§ 21","LSB40032326","Paragraph","",[]],
+["§ 22","LSB40032327","Paragraph","",[]],
+["§ 23","LSB40032328","Paragraph","",[]],
+["§ 24","LSB40032329","Paragraph","",[]],
+["§ 25","LSB40032330","Paragraph","",[]],
+["§ 26","LSB40032331","Paragraph","",[]],
 ["§ 27","LSB12002288","Paragraph","Von den Gemeindestraßen",[["g1","V. Abschnitt"]]],
 ["§ 28","LSB40002898","Paragraph","",[]],
 ["§ 29","LSB40002899","Paragraph","",[]],
@@ -48,5 +48,5 @@
 ["§ 44","LSB40006744","Paragraph","Schlussbestimmungen",[["g1","X. Abschnitt"]]],
 ["§ 45","LSB40002916","Paragraph","",[]],
 ["§ 46","LSB40002917","Paragraph","",[]],
-["§ 47","LSB40029695","Paragraph","Inkrafttreten nach der Wiederverlautbarung 1972 novellierter | Bestimmungen und Übergangsbestimmungen dazu",[]]
+["§ 47","LSB40032332","Paragraph","Inkrafttreten nach der Wiederverlautbarung 1972 novellierter | Bestimmungen und Übergangsbestimmungen dazu",[]]
 ]}

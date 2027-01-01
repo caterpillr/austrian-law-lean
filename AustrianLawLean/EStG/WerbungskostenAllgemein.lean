@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Werbungskosten im Überblick (§ 16 EStG 1988)
 
-Fassung: RIS, geltende Fassung vom 30. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 16 (`NOR40282686`).
+Fassung: RIS, geltende Fassung seit 1. Jänner 2027, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 16 (`NOR40282687`; Vorfassung `NOR40282686`).
 Zitate ohne Änderungsvermerk wurden am 15. Dezember 2026 gelesen, damals: § 16 `NOR40274823`.
 
 Das Modul bringt die allgemeinen Regeln des § 16 (Abzugsfähigkeit, Renten, Krankenversicherung, Erstattungen, Grundanteil bei Gebäuden) und verbindet sie mit den Pauschalen des Moduls `AustrianLawLean.EStG.Werbungskosten` durch Sätze, die dessen Rechnungen für die Pendlerpauschale bestätigen.
@@ -156,8 +156,8 @@ Die Sätze zu den Pendlerpauschalen, den Fahrtagen, dem Mobiliar und dem Pauschb
 * @nicht-modelliert p16/abs1/z6/liti/litbb/satz2: Zuwendungen für Wochen-, Monats- oder Jahreskarten sind verhältnismäßig auf den Gültigkeitszeitraum zu verteilen: Verteilung nach der Gültigkeit der Karte, die nicht Eingabe ist; die jährliche Kürzung ist in `AustrianLawLean.EStG.Werbungskosten.jahrespauschaleCent` gerechnet.
 * @nicht-modelliert p16/abs1/z6/litj: Verordnungsermächtigung ohne Rechenregel im Gesetz; die Verordnung ist nicht Teil dieses Moduls.
 * @nicht-modelliert p16/abs1/z7/satz1: Ausgaben für Arbeitsmittel (Werkzeug, Berufskleidung): Abzug dem Grunde nach ohne Betragsgrenze; Beispiele ohne Zahl.
-* @nicht-modelliert p16/abs1/z7/satz3: Bei Nutzungsdauer von mehr als einem Jahr ist Z 8 anzuwenden (Absetzung für Abnutzung): Verweis auf `AustrianLawLean.EStG.AbsetzungAbnutzung.linearJahrCent` ohne eigene Regel.
-* @nicht-modelliert p16/abs1/z7a/lita/satz2: Überschreitungsbetrag über 300 Euro kann ab dem Folgejahr innerhalb des Höchstbetrags geltend gemacht werden; Z 8 ist nicht anzuwenden: Mehrjähriger Vortrag, der den Verlauf früherer Jahre als Eingabe braucht; im Modell `AustrianLawLean.EStG.Werbungskosten` als nicht modelliert vermerkt.
+* @nicht-modelliert p16/abs1/z7/satz2: Bei Nutzungsdauer von mehr als einem Jahr ist Z 8 anzuwenden (Absetzung für Abnutzung): Verweis auf `AustrianLawLean.EStG.AbsetzungAbnutzung.linearJahrCent` ohne eigene Regel.
+* @nicht-modelliert p16/abs1/z7a/satz2: Überschreitungsbetrag über 300 Euro kann ab dem Folgejahr innerhalb des Höchstbetrags geltend gemacht werden; Z 8 ist nicht anzuwenden: Mehrjähriger Vortrag, der den Verlauf früherer Jahre als Eingabe braucht; im Modell `AustrianLawLean.EStG.Werbungskosten` als nicht modelliert vermerkt.
 * @nicht-modelliert p16/abs1/z8/satz1: Absetzungen für Abnutzung und Substanzverringerung (§§ 7 und 8): Verweis auf §§ 7 und 8.
 * @nicht-modelliert p16/abs1/z8/satz2: Einleitungssatz zu lit a bis e für nicht zu einem Betriebsvermögen gehörende abnutzbare Wirtschaftsgüter.
 * @nicht-modelliert p16/abs1/z8/lita: Bemessungsgrundlage: tatsächliche Anschaffungs- oder Herstellungskosten, Beachtung von § 6 Z 11 und 12 und Anwendung von § 13: Verweise ohne eigene Zahl (§ 13 ist in `AustrianLawLean.EStG.AbsetzungAbnutzung.geringwertigesWirtschaftsgut` gerechnet).
@@ -278,8 +278,7 @@ theorem arbeitgeberkarte_zehrt_pauschale_auf :
 
 /-- Z 7a lit a: Ausgaben für ergonomisch geeignetes Mobiliar bis zu insgesamt 300 Euro je Kalenderjahr, wenn zumindest 26
     Telearbeitstage geleistet wurden. Grenzfälle: 25 Tage nichts, 26 Tage bis 300 Euro, 30 000 Cent Höchstbetrag.
-    @key p16/abs1/z7a/satz1
-    @key p16/abs1/z7a/lita/satz1 -/
+    @key p16/abs1/z7a/satz1 -/
 theorem mobiliar_grenzfaelle :
     mobiliarCent 25 100000 = 0 ∧ mobiliarCent 26 100000 = 30000 ∧ mobiliarCent 26 30000 = 30000 ∧
       mobiliarCent 26 29999 = 29999 := by
@@ -287,7 +286,7 @@ theorem mobiliar_grenzfaelle :
 
 /-- Z 7a lit b: Soweit das Telearbeitspauschale den Höchstbetrag von drei Euro je Telearbeitstag nicht erreicht, die Differenz
     auf drei Euro (Cent; Pauschale je Tag und Zahl der Tage).
-    @key p16/abs1/z7a/litb -/
+    Vorfassung bis zur Veranlagung 2026, im geltenden Text ohne Stelle. -/
 def telearbeitDifferenzCent (pauschaleJeTagCent telearbeitstage : Nat) : Nat := (300 - pauschaleJeTagCent) * telearbeitstage
 
 /-- Beispiel: Bei einem Pauschale von 2,50 Euro je Tag und 20 Tagen fehlen 10 Euro; erreicht es drei Euro, nichts. -/
@@ -383,7 +382,7 @@ theorem erstattung_alle_faelle :
 /-- Ausgaben für digitale Arbeitsmittel zur Verwendung eines in der Wohnung eingerichteten Arbeitsplatzes sind um das
     Telearbeitspauschale (§ 26 Z 9) und die Werbungskosten nach Z 7a lit b zu kürzen (Cent; nie unter null). Beide Beträge sind
     Eingaben.
-    @key p16/abs1/z7/satz2 -/
+    Vorfassung bis zur Veranlagung 2026, im geltenden Text ohne Stelle. -/
 def digitaleArbeitsmittelAbzugCent (ausgabenCent telearbeitspauschaleCent z7aLitbCent : Nat) : Nat :=
   ausgabenCent - telearbeitspauschaleCent - z7aLitbCent
 

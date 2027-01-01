@@ -161,7 +161,7 @@ def verteidigerkostenGegenMitangeklagten (nurRechteEinesAngeklagten : Bool) : Au
   if nurRechteEinesAngeklagten then .ausgeschlossen else .nichtGeregelt
 
 /-- § 393 Abs 4a: Wird ein Strafverfahren wegen übler Nachrede, Vorwurf einer schon abgetanen strafbaren Handlung oder Beleidigung, im Wege einer Telekommunikation oder unter Verwendung eines Computersystems begangen, auf andere Weise als durch einen Schuldspruch beendigt, hat im Haupt- und Rechtsmittelverfahren der Privatankläger dem Angeklagten alle Kosten der Verteidigung zu ersetzen, sofern nicht ohnedies eine Ersatzpflicht nach Abs 4 vorliegt (hinreichend: Ehrdelikt im Wege der Telekommunikation, Beendigung ohne Schuldspruch, Verfahren auf Begehren des Privatanklägers; sonst `nichtGeregelt`). Eine wissentlich falsche Erhebung verlangt die Bestimmung nicht.
-    * @key p393/abs4a -/
+    Vorfassung bis 31. Dezember 2026, im geltenden Text ohne Stelle. -/
 def verteidigungskostenDesPrivatanklaegers (l : Lage) : Ausgang :=
   if l.ehrdeliktImWegeDerTelekommunikation && !l.schuldspruch && l.aufBegehrenDesPrivatanklaegers then .besteht else .nichtGeregelt
 
@@ -175,7 +175,7 @@ def vertretungskostenErsatzAm (entscheidungstag : Tag) (verfahrenVor2027Begonnen
     | _ => .nichtGeregelt
 
 /-- § 393 Abs 4a an einem bestimmten Entscheidungstag: Die Bestimmung tritt mit 31. Dezember 2026 außer Kraft (§ 514 Abs 46); danach sagt sie nichts mehr, für ein vorher begonnenes Verfahren ist offen, ob sie noch gilt (`StPO.Kostenersatzpflicht.ehrdeliktSonderregelGilt`).
-    * @key p393/abs4a -/
+    Vorfassung bis 31. Dezember 2026, im geltenden Text ohne Stelle. -/
 def verteidigungskostenDesPrivatanklaegersAm (entscheidungstag : Tag) (verfahrenVor2027Begonnen : Bool) (l : Lage) : Ausgang :=
   match ehrdeliktSonderregelGilt entscheidungstag verfahrenVor2027Begonnen with
   | .ja => verteidigungskostenDesPrivatanklaegers l

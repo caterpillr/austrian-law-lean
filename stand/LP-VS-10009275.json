@@ -29,7 +29,8 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/Lehrplaene/Volksschule.lean"
-      ]
+      ],
+      "ausser_kraft": "2029-08-31"
     },
     {
       "kurz": "LP-VS",

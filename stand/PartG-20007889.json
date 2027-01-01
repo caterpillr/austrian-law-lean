@@ -9,10 +9,10 @@
       "gesetzesnummer": "20007889",
       "art": "§",
       "nummer": "2",
-      "dokumentnummer": "NOR40279744",
-      "hash": "sha256:c64f04fa8fea9a44c51cab4dac16146695f159d0bad1eb35f1e39e622d218a60",
+      "dokumentnummer": "NOR40283052",
+      "hash": "sha256:63a6fe6aac8e5dcb17dfcf03aaf03a2751422ca25a8e33f803e4ae0bad678c21",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/PartG/Spenden.lean",
         "AustrianLawLean/PartG/SpendenAllaussagen.lean",
@@ -22,7 +22,8 @@
       "notiz": "Begriffe: Spende (Z 5), Sachleistung, Sponsoring, Wahlwerbung (Z 4), Z 5b Meldeschwellen; Z 5b lit j vom VfGH aufgehoben (Erkenntnis 6. 10. 2026, G 136/2025-26, Kundmachung BGBl. I Nr. 103/2026 vom 10. 11. 2026, mit Spruch Z 3 nicht mehr anzuwenden), der RIS-Text enthält sie noch; nicht modelliert (Kopf von PartG/Spenden.lean)",
       "historisch": [
         "NOR40215550",
-        "NOR40245730"
+        "NOR40245730",
+        "NOR40279744"
       ]
     },
     {
@@ -74,25 +75,28 @@
       "gesetzesnummer": "20007889",
       "art": "§",
       "nummer": "5",
-      "dokumentnummer": "NOR40245733",
-      "hash": "sha256:cad2a53999887dfdd5dc8d4cc26be041050f35a79993cf98d94beb1323d01ff6",
+      "dokumentnummer": "NOR40283053",
+      "hash": "sha256:b638bc4ad7dd6191cd04d296e9610a5620b38a6d55b2841342ca060a7e23b881",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/PartG/Meldung.lean",
         "AustrianLawLean/PartG/MeldungFristen.lean"
       ],
-      "notiz": "Rechenschaftsbericht, Frist 30. 9., Aufbewahrung"
+      "notiz": "Rechenschaftsbericht, Frist 30. 9., Aufbewahrung",
+      "historisch": [
+        "NOR40245733"
+      ]
     },
     {
       "kurz": "PartG",
       "gesetzesnummer": "20007889",
       "art": "§",
       "nummer": "6",
-      "dokumentnummer": "NOR40269640",
-      "hash": "sha256:950517f497a55c1ac91cfe130807b1ca913a9e23a95da6bb74c4da0367f04954",
+      "dokumentnummer": "NOR40283054",
+      "hash": "sha256:b4dd3eb58300e9e486d68dd8733614338a0efa91cfd665209e4dca0f2730b2c5",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/Fragen/ParteienSpendenGrenzen.lean",
         "AustrianLawLean/PartG/Meldung.lean",
@@ -100,7 +104,10 @@
         "AustrianLawLean/PartG/SpendenAllaussagen.lean",
         "AustrianLawLean/PartG/Valorisierung.lean"
       ],
-      "notiz": "Spendenannahmeverbote, Gesamt- und Spendergrenze, Meldung"
+      "notiz": "Spendenannahmeverbote, Gesamt- und Spendergrenze, Meldung",
+      "historisch": [
+        "NOR40269640"
+      ]
     },
     {
       "kurz": "PartG",
@@ -151,29 +158,35 @@
       "gesetzesnummer": "20007889",
       "art": "§",
       "nummer": "12",
-      "dokumentnummer": "NOR40245752",
-      "hash": "sha256:d8ba9f1260e5cb090175d5d0817c84130b83865721450662288764ff1bc6f6dd",
+      "dokumentnummer": "NOR40283058",
+      "hash": "sha256:408f8805d4481324b06a02dc4cf16fade13ae993034ae7aa73bc13a2980da798",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/PartG/Sanktionen.lean",
         "AustrianLawLean/PartG/Wahlwerbung.lean"
       ],
-      "notiz": "Geldbußen, Staffel bei Überschreitung der Wahlwerbungsgrenze, Kürzung der Förderung (Abs 5)"
+      "notiz": "Geldbußen, Staffel bei Überschreitung der Wahlwerbungsgrenze, Kürzung der Förderung (Abs 5)",
+      "historisch": [
+        "NOR40245752"
+      ]
     },
     {
       "kurz": "PartG",
       "gesetzesnummer": "20007889",
       "art": "§",
       "nummer": "12a",
-      "dokumentnummer": "NOR40245757",
-      "hash": "sha256:7a7004380248b62ab12ef65cfe089c58b43e3369eae663d9db8a61e8289a03ed",
+      "dokumentnummer": "NOR40283059",
+      "hash": "sha256:6e8e5698dd30d80c44c1e58ce33b21c511dbfec906195255edaa4af5ff25bc8c",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/PartG/Sanktionen.lean"
       ],
-      "notiz": "Verwaltungsstrafen und Verfall bei Spenden (Parteien-Transparenz-Senat)"
+      "notiz": "Verwaltungsstrafen und Verfall bei Spenden (Parteien-Transparenz-Senat)",
+      "historisch": [
+        "NOR40245757"
+      ]
     },
     {
       "kurz": "PartG",
@@ -226,12 +239,15 @@
       "gesetzesnummer": "20007889",
       "art": "§",
       "nummer": "16",
-      "dokumentnummer": "NOR40279745",
-      "hash": "sha256:3eb17473520c6c52c95a4a771aba2cfb5bf96d608a6dee03c72be7cf3d409c7b",
+      "dokumentnummer": "NOR40283062",
+      "hash": "sha256:406e08cc689412dba991eba65cf161fee6f1be0a56e45cc6dc6d0fd8812479fe",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-23",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/PartG/Spenden.lean"
+      ],
+      "historisch": [
+        "NOR40279745"
       ]
     }
   ],

@@ -10,16 +10,16 @@
       "gesetzesnummer": "20000618",
       "art": "§",
       "nummer": "3",
-      "dokumentnummer": "LVB40042494",
-      "hash": "sha256:87af68346a411d62c70fed75772de0d38c4822fbc471d4fd3d92fd00f192c7d2",
+      "dokumentnummer": "LVB40045942",
+      "hash": "sha256:716cf05e2a44393a515e16f2d2341c5cc705050cc1f661c1aef97f97b949a0b3",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-29",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/StWG/Geltung.lean"
       ],
       "land": "Vorarlberg",
-      "bekannt": [
-        "LVB40045942"
+      "historisch": [
+        "LVB40042494"
       ]
     },
     {
@@ -69,16 +69,16 @@
       "gesetzesnummer": "20000618",
       "art": "§",
       "nummer": "11",
-      "dokumentnummer": "LVB40044982",
-      "hash": "sha256:ff57a8d5f6043fd958426b64d561fdb0d002008a4db3f6446df79386bad8edbe",
+      "dokumentnummer": "LVB40045943",
+      "hash": "sha256:3d8d4d8ec8c712be612f74434238e9ba9b081b28d60e1d8e60fefad048895842",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-29",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/StWG/Leitungsrecht.lean"
       ],
       "land": "Vorarlberg",
-      "bekannt": [
-        "LVB40045943"
+      "historisch": [
+        "LVB40044982"
       ]
     },
     {
@@ -142,16 +142,16 @@
       "gesetzesnummer": "20000618",
       "art": "§",
       "nummer": "17",
-      "dokumentnummer": "LVB40044983",
-      "hash": "sha256:1b519a2321ef49beb9b88cc925a65cc0331bc82cad9c8f3db3dde4b3a4062a81",
+      "dokumentnummer": "LVB40045944",
+      "hash": "sha256:6f7e4479a1fa680ce52e6c8d31ae535d8d6ea051a12aa16594496180579fa278",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-29",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/StWG/Enteignung.lean"
       ],
       "land": "Vorarlberg",
-      "bekannt": [
-        "LVB40045944"
+      "historisch": [
+        "LVB40044983"
       ]
     },
     {

@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Zwangs-, Ordnungs- und Mutwillensstrafen (§§ 111 bis 112a BAO)
 
-Fassung: RIS, geltende Fassung am 26. Dezember 2026 und Fassung ab 1. Jänner 2027, CC BY 4.0, Bundesabgabenordnung
+Fassung: RIS, geltende Fassung seit 1. Jänner 2027 und Vorfassungen bis 31. Dezember 2026, CC BY 4.0, Bundesabgabenordnung
 (Gesetzesnummer `10003940`): § 111 (`NOR40263544`, bis 31. 12. 2026; `NOR40274638`, ab 2027), § 112 (`NOR40093316`),
 § 112a (`NOR40093317`, bis 31. 12. 2026; `NOR40274639`, ab 2027).
 
@@ -90,13 +90,12 @@ inductive Fassung where
 
 /-- § 111 Abs 1 Satz 1: Lässt sich die Anordnung durch Zwangsstrafe durchsetzen? Nur wenn eine gesetzliche Befugnis besteht und
     die Leistung sich durch Dritte nicht erbringen lässt.
-    @key 10003940/p111/abs1/satz1 -/
+    @key 10003940/p111/abs1 -/
 def erzwingbar (befugnis durchDritteErsetzbar : Wertung) : Wertung :=
   Wertung.und befugnis (Wertung.nicht durchDritteErsetzbar)
 
 /-- § 111 Abs 1 Satz 2 (bis 2026): Gehört die elektronische Übermittlung zu den erzwingbaren Leistungen? Wenn dazu eine
-    Verpflichtung besteht. Ab 2027 fehlt der Satz, und was Satz 1 dazu sagt, bleibt offen (`none`).
-    @key 10003940/p111/abs1/satz2 -/
+    Verpflichtung besteht. Ab 2027 fehlt der Satz, und was Satz 1 dazu sagt, bleibt offen (`none`). Vorfassung, im geltenden Text ohne Stelle. -/
 def elektronischeUebermittlungErzwingbar (f : Fassung) (verpflichtet : Bool) : Option Bool :=
   if f == .bis2026 && verpflichtet then some true else none
 
@@ -248,7 +247,7 @@ def mutwillensstrafeHoechstens : Nat := 700
 
 /-- § 112a (Abs 1 ab 2027): Darf eine Mutwillensstrafe von `euro` verhängt werden? Bei offenbar mutwilliger Inanspruchnahme oder
     unrichtigen Angaben in Verschleppungsabsicht, höchstens 700 Euro.
-    @key 10003940/p112a/t1 -/
+    @key 10003940/p112a/abs1 -/
 def mutwillensstrafeZulaessig (mutwillig verschleppungsFalschangaben : Wertung) (euro : Nat) : Wertung :=
   Wertung.und (Wertung.oder mutwillig verschleppungsFalschangaben) (Wertung.ofBool (decide (euro ≤ mutwillensstrafeHoechstens)))
 
@@ -262,7 +261,9 @@ structure Papierfall where
   vorherAufgefordert : Bool
   deriving DecidableEq, Repr
 
-/-- § 112a Abs 2 (ab 2027): Darf die Strafe von `euro` verhängt werden? Bis 2026 gibt es die Regel nicht (`none`). -/
+/-- § 112a Abs 2 (ab 2027): Darf die Strafe von `euro` verhängt werden? Bis 2026 gibt es die Regel nicht (`none`).
+    @key 10003940/p112a/abs2/satz1
+    @key 10003940/p112a/abs2/satz2 -/
 def elektronischStrafeZulaessig (f : Fassung) (p : Papierfall) (euro : Nat) : Option Bool :=
   match f with
   | .bis2026 => none

@@ -17,7 +17,8 @@
         "AustrianLawLean/MinStG/Steuersaetze.lean"
       ],
       "notiz": "Voraussetzung der Verordnungen nach § 64 MinStG; § 5aa tritt mit 30. 12. 2026 außer Kraft (§ 20 Abs 1), also einen Tag vor § 64 MinStG; im Kopf von MinStG.Steuersaetze als Lesart vermerkt",
-      "befristet": "2026-12-30"
+      "befristet": "2026-12-30",
+      "ausser_kraft": "2026-12-30"
     },
     {
       "kurz": "Preisgesetz 1992",

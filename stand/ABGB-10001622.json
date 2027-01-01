@@ -7454,10 +7454,6 @@
       "hash": "sha256:1ac2608e5b31a7f72d2868197400fd3d700895ba2b2548f038fca6c9b5a4f966",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
-      "bekannt": [
-        "NOR40198684",
-        "NOR40273790"
-      ],
       "notiz": "Altfassung NOR40198684 (bis 30.6.2025, mit Saisonbranchen-KV-Ausnahme) und Zwischenfassung NOR40273790 (1.7.-31.12.2025) als Vorher-Vergleich in Aenderungen.lean dokumentiert; ab 1.1.2026 neu Abs 6 für freie Dienstnehmer (§ 4 Abs 4 ASVG).",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
@@ -7468,7 +7464,8 @@
       ],
       "historisch": [
         "NOR12018892",
-        "NOR40273790"
+        "NOR40273790",
+        "NOR40198684"
       ]
     },
     {
@@ -13231,8 +13228,10 @@
       ],
       "notiz": "gilt laut RIS vom 2025-07-01 bis 2028-12-31 (Fassung mit zwei Ablehnungsgründen, BGBl I 25/2025); davor NOR40193030, ab 2029-01-01 NOR40272241 (drei Ablehnungsgründe); das Modell bildet beide Fassungen ab (kannAblehnen)",
       "bekannt": [
-        "NOR40193030",
         "NOR40272241"
+      ],
+      "historisch": [
+        "NOR40193030"
       ]
     },
     {

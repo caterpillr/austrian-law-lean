@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Der Rechnungshof: Stellung, Präsident, Vertretung und Bedienstete (Art 121 bis 126 B-VG)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, B-VG (Gesetzesnummer `10000138`): Art. 121 (`NOR40260256`), Art. 122 (`NOR40245776`), Art. 123 (`NOR40245777`), Art. 123a (`NOR40094636`), Art. 124 (`NOR12016999`), Art. 125 (`NOR40045831`), Art. 126 (`NOR12003722`).
+Fassung: RIS, geltende Fassung vom 15. Dezember 2026 (Art. 121: Fassung ab 1. Jänner 2027), CC BY 4.0, B-VG (Gesetzesnummer `10000138`): Art. 121 (`NOR40283228`), Art. 122 (`NOR40245776`), Art. 123 (`NOR40245777`), Art. 123a (`NOR40094636`), Art. 124 (`NOR12016999`), Art. 125 (`NOR40045831`), Art. 126 (`NOR12003722`).
 
 Das Modul erfasst, was an Art 121 bis 126 B-VG eine Rechenregel hat: die Rechtsträger und das Organverhältnis (wessen Organ der Rechnungshof ist), die Gegenzeichnung von Urkunden über Finanzschulden und ihre Grenze, den Zweijahresrhythmus des Einkommensberichts, die Wahl des Präsidenten (Quoren, zwölf Jahre, Wiederwahl, Wählbarkeit, Angelobung, Ausschreibung), die Abberufung, die Gleichstellung bei der Verantwortlichkeit, die Teilnahme- und Anhörungsrechte im Nationalrat, die Vertretung, die Ernennung der Bediensteten und die Unvereinbarkeit. Die Prüfzuständigkeit (Art 126a bis 128, Gebarung von Unternehmungen, Gemeinden, Ländern und Berufsvertretungen, Berichte, Fristen) steht in `RechnungshofPruefung`. Das Kontrollrecht des Nationalrates gegenüber der Bundesregierung (Art 52 bis 55, Unternehmungen mit Beteiligung von 50 vH) steht in `Kontrolle`; die Quorumsregel Hälfte anwesend, zwei Drittel der abgegebenen Stimmen kommt von `Bundesrat.zweidrittelBeschluss`. Art 22a (Geheimhaltung nach Abs 2) liegt außerhalb dieses Pakets und wird nur im Text genannt.
 
@@ -85,6 +85,8 @@ Keine belegten Spannungen: Zu diesen Artikeln liegt im Zwischenspeicher keine Re
 
 ## Nicht modelliert
 
+* **Art 121 Abs 4a B-VG** (ab 1. Jänner 2027): „Der Rechnungshof hat über die Ruhe- und Versorgungsbezüge von Funktionären und Bediensteten sowie ehemaligen Funktionären und Bediensteten von Rechtsträgern, die der Kontrolle des Rechnungshofes unterliegen, und von deren Angehörigen und Hinterbliebenen jährlich dem Nationalrat und den Landtagen zu berichten.“
+* @nicht-modelliert art121/abs4a: jährliche Berichtspflicht ohne Schwelle oder Ausnahme im Text, gilt erst ab 2027
 * @nicht-modelliert art121/abs2: Aufgabenzuweisung (Verfassen und Vorlegen des Bundesrechnungsabschlusses) ohne Zahl, Frist oder Ausnahme im Text
 * @nicht-modelliert art122/abs3: Zusammensetzung des Rechnungshofes (Präsident, „erforderliche“ Beamte und Hilfskräfte): „erforderlich“ ist unbestimmt, der Text nennt keine Zahl
 * @nicht-modelliert art124/abs1/satz3: Verweis auf das Geschäftsordnungsgesetz für die Vertretung des Präsidenten im Nationalrat; der Inhalt steht nicht im B-VG

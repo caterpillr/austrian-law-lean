@@ -20,8 +20,8 @@ Zitate:
 * **§ 121a Abs 5 BAO** (bis 31. 12. 2026): „Anzeigen sind auf elektronischem Weg zu übermitteln, es sei denn, dass die elektronische Übermittlung nicht zumutbar ist.“ (ab 1. 1. 2027): „Die Anzeige hat durch Übermittlung des amtlichen elektronischen Formulars im Verfahren FinanzOnline zu erfolgen, es sei denn die elektronische Übermittlung ist nicht zumutbar.“
 * **§ 122 BAO:** „Wer Gegenstände herstellen oder gewinnen will, an deren Herstellung, Gewinnung, Wegbringung oder Verbrauch eine Abgabepflicht geknüpft ist, hat dies der Abgabenbehörde vor Eröffnung des Betriebes anzuzeigen.“ „Wer Erzeugnisse oder Waren, für die eine Abgabenbegünstigung unter einer Bedingung gewährt worden ist, in einer Weise verwenden will, die der Bedingung nicht entspricht, hat dies vorher der Abgabenbehörde anzuzeigen.“
 * **§ 124 BAO:** „Wer nach dem Unternehmensgesetzbuch oder anderen gesetzlichen Vorschriften zur Führung und Aufbewahrung von Büchern oder Aufzeichnungen verpflichtet ist, hat diese Verpflichtungen auch im Interesse der Abgabenerhebung zu erfüllen.“
-* **§ 125 Abs 1 BAO** (Auszug): „dessen Umsatz (Abs. 2) in zwei aufeinander folgenden Kalenderjahren jeweils 700 000 Euro überstiegen hat, verpflichtet, für Zwecke der Erhebung der Abgaben vom Einkommen Bücher zu führen und auf Grund jährlicher Bestandsaufnahmen regelmäßig Abschlüsse zu machen.“ (bis 31. Dezember 2026; ab 1. Jänner 2027 eine Million statt 700 000 Euro: BGBl. I Nr. 129/2026, Art 13 Z 7a ersetzt in § 125 Abs 1 die Zahl)
-* **§ 323 Abs 93 BAO** (BGBl. I Nr. 129/2026, sinngemäß): Ab dem Kalenderjahr 2027 gilt für § 125 die erhöhte Umsatzgrenze auch für die in den Jahren 2025 und 2026 ausgeführten Umsätze. Die RIS-Gesamtfassung zum 2. Jänner 2027 zeigte beides am 30. Dezember 2026 noch nicht; gelesen ist die Kundmachung im BGBl.
+* **§ 125 Abs 1 BAO** (Auszug): „dessen Umsatz (Abs. 2) in zwei aufeinander folgenden Kalenderjahren jeweils 700 000 Euro überstiegen hat, verpflichtet, für Zwecke der Erhebung der Abgaben vom Einkommen Bücher zu führen und auf Grund jährlicher Bestandsaufnahmen regelmäßig Abschlüsse zu machen.“ (bis 31. Dezember 2026; seit 1. Jänner 2027 eine Million statt 700 000 Euro: BGBl. I Nr. 129/2026, Art 13 Z 7a, `NOR40282796`)
+* **§ 323 Abs 93 BAO** (BGBl. I Nr. 129/2026, sinngemäß): Ab dem Kalenderjahr 2027 gilt für § 125 die erhöhte Umsatzgrenze auch für die in den Jahren 2025 und 2026 ausgeführten Umsätze. Die Fassung seit 1. Jänner 2027 (§ 125 `NOR40282796`) nennt eine Million Euro.
 * **§ 125 Abs 3 und 4 BAO:** „Sind die Voraussetzungen des Abs. 1 erfüllt, tritt die Verpflichtung nach Abs. 1 mit Beginn des darauf zweitfolgenden Kalenderjahres ein, sofern sie nicht gemäß Abs. 4 aufgehoben wird.“ „Eine nach Abs. 1 eingetretene Verpflichtung erlischt, wenn die dort genannte Grenze in zwei aufeinanderfolgenden Kalenderjahren nicht überschritten wird, mit Beginn des darauffolgenden Kalenderjahres.“ „Macht der Unternehmer glaubhaft, dass die Grenze des Abs. 1 nur vorübergehend und auf Grund besonderer Umstände überschritten worden ist“.
 * **§ 126 Abs 2 BAO** (Auszug): „soweit sie weder nach §§ 124 oder 125 zur Führung von Büchern verpflichtet sind, noch ohne gesetzliche Verpflichtung Bücher führen und soweit Abgabenvorschriften nicht anderes bestimmen“, „ihre Betriebseinnahmen und Betriebsausgaben aufzuzeichnen und zum Ende eines jeden Jahres zusammenzurechnen.“
 * **§ 127 BAO:** „Gewerbliche Unternehmer sind verpflichtet, für steuerliche Zwecke ein Wareneingangsbuch zu führen.“ „die nach §§ 124 oder 125 zur Führung von Büchern verpflichtet sind,“ „die Bücher ohne gesetzliche Verpflichtung führen und auf Grund jährlicher Bestandsaufnahmen regelmäßig Abschlüsse machen;“ „die durch eine gesetzliche Vorschrift zur Führung von dem Wareneingangsbuch im wesentlichen entsprechenden Aufzeichnungen verpflichtet sind.“
@@ -75,8 +75,6 @@ betreffen überwiegend ältere Fassungen mit anderen Grenzen. Zu §§ 120a, 122,
 @nicht-modelliert p125/abs5/satz2: Geltung von Satz 1 bei jeder Buchführung
 @nicht-modelliert p125/abs5/satz3: Verordnungsermächtigung
 @nicht-modelliert p126/abs1: Aufzeichnungen nach den einzelnen Abgabenvorschriften, deren Inhalt dort steht
-@nicht-modelliert p121a/abs6/satz1: Verordnungsermächtigung (bis 2026)
-@nicht-modelliert p121a/abs6/satz2: Verordnung zur elektronischen Übermittlung (bis 2026)
 @nicht-modelliert p121a/abs9: Verweisklausel auf das Erbschafts- und Schenkungssteuergesetz 1955
 @nicht-modelliert p128/abs4: Bewilligung von Erleichterungen im Einzelfall (Ermessen)
 @nicht-modelliert p128/abs3/satz2: Zeitgerechtheit nach § 131 Abs 1 Z 2 lit a, siehe `BAO.AufzeichnungenUndKasse`
@@ -143,7 +141,7 @@ inductive Meldeweg where
 
 /-- § 121a Abs 5: Elektronisch, außer das ist nicht zumutbar; ab 2027 mit dem amtlichen Formular in FinanzOnline. Für Erwerbe bis
     31. Juli 2008 gibt es die Anzeige nicht (§ 323 Abs 22 BAO, `none`).
-    @key 10003940/p121a/abs5 -/
+    @key 10003940/p121a/abs5/satz1 -/
 def meldeweg (erwerb : Datum) (f : Fassung) (zumutbar : Bool) : Option Meldeweg :=
   if Datum.le erwerb ⟨2008, 7, 31⟩ then none
   else some (if !zumutbar then .ohneElektronik else if f == .ab2027 then .finanzOnlineFormular else .elektronisch)
@@ -173,7 +171,8 @@ theorem bao_anzeigefrist_beispiele :
 
 /-- Die Grenze des § 125 Abs 1 in Cent für die Anwendung im Kalenderjahr `j` auf den Umsatz des Jahres `y`: 700 000 Euro, ab der
     Anwendung im Jahr 2027 eine Million, auch für die Umsätze 2025 und 2026 (§ 323 Abs 93). `neu2024` ist die Lesart, dass auch
-    ein Umsatz vor 2025 an der neuen Grenze gemessen wird (im Text nicht geregelt). -/
+    ein Umsatz vor 2025 an der neuen Grenze gemessen wird (im Text nicht geregelt).
+    @key 10003940/p323/abs93/z1 -/
 def grenzeCent (j y : Nat) (neu2024 : Bool) : Nat :=
   if 2027 ≤ j ∧ (2025 ≤ y ∨ neu2024 = true) then 100000000 else 70000000
 

@@ -2,7 +2,7 @@
 # Alkoholsteuer: Steuerentstehung, Steuerschuldner, Anmeldefristen und Erstattung (§§ 5, 8, 9, 10, 54 und 63 AlkStG 2022)
 
 Fassung: RIS, geltende Fassung vom 7. Dezember 2026, CC BY 4.0. Alkoholsteuergesetz 2022 (AlkStG 2022, BGBl. Nr. 703/1994) § 5
-(`NOR40218908`), § 8 (`NOR40254605`), § 9 (`NOR40240784`), § 10 (`NOR40240785`), § 19 (`NOR40240788`), § 20 (`NOR40240789`), § 54
+(`NOR40218908`), § 8 (`NOR40254605`), § 9 (`NOR40240784`), § 10 (`NOR40282557`, bis 2026 `NOR40240785`), § 19 (`NOR40240788`), § 20 (`NOR40240789`), § 54
 (`NOR40240814`) und § 63 (`NOR40218947`).
 
 ## Zitate
@@ -62,7 +62,9 @@ Fassung: RIS, geltende Fassung vom 7. Dezember 2026, CC BY 4.0. Alkoholsteuerges
   anzumeldenden Mengen entfallende Steuer selbst zu berechnen und den errechneten Steuerbetrag zu entrichten. (3a) Entsteht die
   Steuerschuld nach § 8 Abs. 1 Z 1 durch eine unrechtmäßige Wegbringung oder Entnahme oder nach § 8 Abs. 1 Z 9, ist die Steuer
   unverzüglich beim Zollamt Österreich schriftlich anzumelden und zu entrichten.“
-* **§ 63 AlkStG 2022:** „Der Abfindungsberechtigte hat die auf die Abfindungsmenge entfallende Steuer zu berechnen und den
+* **§ 10 Abs 7 AlkStG 2022, ab 1. Jänner 2027:** „Die Alkoholsteuer ist nicht zu entrichten, zu erstatten oder zu vergüten, wenn der zu
+  entrichtende, zu erstattende oder zu vergütende Steuerbetrag im betreffenden Fall nicht höher als 10 Euro ist.“
+* **§ 63 AlkStG 2022, bis 2026:** „Der Abfindungsberechtigte hat die auf die Abfindungsmenge entfallende Steuer zu berechnen und den
   Steuerbetrag in der Abfindungsanmeldung anzugeben. Steht dem Abfindungsberechtigten eine Steuerbefreiung gemäß § 4 Abs. 2 Z 5 zu, ist
   vor Berechnung der Steuer von der Abfindungsmenge die steuerfreie Alkoholmenge abzuziehen. Der errechnete Steuerbetrag ist bis zum
   25. des auf das Entstehen der Steuerschuld folgenden Kalendermonats beim Zollamt Österreich zu entrichten.“
@@ -322,6 +324,15 @@ def erstattungMoeglich (zumRegelsatzVersteuert unterAbfindungHergestellt : Bool)
     Alkohol, der unter Abfindung hergestellt wurde (§ 54 Abs 2). Die weiteren Nachweise des Abs 3 sind nicht modelliert. -/
 def erstattung54Moeglich (imSteuergebietVersteuert unterAbfindungHergestellt : Bool) : Bool :=
   imSteuergebietVersteuert && !unterAbfindungHergestellt
+
+/-- § 10 Abs 7 (ab 2027): Die Steuer ist nicht zu entrichten, zu erstatten oder zu vergüten, wenn der Betrag im betreffenden Fall
+    nicht höher als 10 Euro ist. `jahr` ist das Jahr des Vorgangs, `cent` der Steuerbetrag in Cent; Ergebnis: der zu entrichtende,
+    zu erstattende oder zu vergütende Betrag. -/
+def nachBagatellgrenze (jahr cent : Nat) : Nat := if 2027 ≤ jahr ∧ cent ≤ 1000 then 0 else cent
+
+/-- Beidseitig: 10,00 Euro entfallen ab 2027, 10,01 Euro nicht; 2026 gibt es keine Grenze. -/
+example : nachBagatellgrenze 2027 1000 = 0 ∧ nachBagatellgrenze 2027 1001 = 1001 ∧ nachBagatellgrenze 2026 1000 = 1000 ∧
+    nachBagatellgrenze 2027 0 = 0 := by decide
 
 /-! ## Sätze und Beispiele -/
 

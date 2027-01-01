@@ -9,7 +9,7 @@ import AustrianLawLean.OoeStrG.Bauwerksverfahren
 
 Beispielfragen an die Module `TirStrG.Bausperre`, `TirStrG.Enteignung`, `SbgStrG.Einmuendungen`, `NOeStrG.Wiederherstellung` und
 `OoeStrG.Bauwerksverfahren`. Die Antworten gelten im Modell (siehe Dateiköpfe); Tatsachen und Wertungen gibt der Aufrufer an.
-Stand: Landesgesetze laut RIS am 28. Dezember 2026. Keine Rechtsauskunft. Siehe README.
+Stand: Landesgesetze laut RIS am 28. Dezember 2026, § 26 Sbg. LStG am 1. Jänner 2027. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.StrassengesetzeAnrainer
@@ -52,10 +52,10 @@ theorem frage_tir_rechte_leben_nicht_auf :
 open AustrianLawLean.SbgStrG.Einmuendungen in
 /-- **Frage:** Ich will meine Zufahrt in eine Salzburger Landesstraße künftig für Lastwagen eines Betriebs nutzen, baulich ändert sich
     nichts. Brauche ich eine Zustimmung?
-    **Antwort:** Ja, auch die Änderung der Art der Benutzung braucht die Zustimmung der Landesstraßenverwaltung (§ 26 Abs 1). Angenommen
-    ist, dass dieser Wechsel eine Änderung der Art der Benutzung ist. -/
+    **Antwort:** Ja, auch die Änderung der Art oder des Ausmaßes der Benutzung braucht die Zustimmung der Landesstraßenverwaltung (§ 26 Abs 1). Angenommen
+    ist, dass dieser Wechsel die Art oder das Ausmaß der Benutzung ändert. Fassung seit 23. Dezember 2026. -/
 theorem frage_sbg_zufahrt_nutzung :
-    brauchtZustimmung ⟨2026, 12, 1⟩ .landesstrasse .benutzungsartAendern = some .landesstrassenverwaltung := by
+    brauchtZustimmung ⟨2027, 1, 4⟩ .landesstrasse .benutzungAendern = some .landesstrassenverwaltung := by
   decide
 
 open AustrianLawLean.SbgStrG.Einmuendungen in
@@ -63,8 +63,8 @@ open AustrianLawLean.SbgStrG.Einmuendungen in
     **Antwort:** Nein, nicht nach § 26, solange die Landesregierung die Straße nicht durch Verordnung nach § 42 erfasst hat; dann
     wäre die Zustimmung der zuständigen Straßenverwaltung nötig. Andere Vorschriften (etwa zu Gemeindestraßen) bleiben unberührt. -/
 theorem frage_sbg_gemeindestrasse :
-    brauchtZustimmung ⟨2026, 12, 1⟩ (.andere false) .anlegen = none
-      ∧ brauchtZustimmung ⟨2026, 12, 1⟩ (.andere true) .anlegen = some .zustaendigeStrassenverwaltung := by
+    brauchtZustimmung ⟨2027, 1, 4⟩ (.andere false) .anlegen = none
+      ∧ brauchtZustimmung ⟨2027, 1, 4⟩ (.andere true) .anlegen = some .zustaendigeStrassenverwaltung := by
   decide
 
 /-! ## Niederösterreich -/

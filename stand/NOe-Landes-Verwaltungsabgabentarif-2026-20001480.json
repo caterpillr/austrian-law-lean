@@ -18,7 +18,8 @@
         "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
       ],
       "land": "Niederösterreich",
-      "befristet": "2026-12-31"
+      "befristet": "2026-12-31",
+      "ausser_kraft": "2026-12-31"
     }
   ]
 }

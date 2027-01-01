@@ -1,6 +1,7 @@
 import AustrianLawLean.NOeStrG.Anrainer
 import AustrianLawLean.BgldStrG.Anrainer
 import AustrianLawLean.SbgStrG.Anrainer
+import AustrianLawLean.SbgStrG.Einmuendungen
 
 /-!
 # Fragen: Nachbarn und Anrainer an Straßen in Niederösterreich, Burgenland und Salzburg
@@ -77,11 +78,17 @@ theorem frage_sbg_leitplanke :
       ∧ hoechststrafe ja = some 2200 := by
   decide +kernel
 
-open AustrianLawLean.SbgStrG.Anrainer in
-/-- **Frage:** Muss die Landesstraßenverwaltung in Salzburg Ihrer neuen Zufahrt zustimmen, wenn sie weder den Straßenbau noch den Verkehr stört?
-    **Antwort:** Ja, in Salzburg muss sie dann zustimmen. Ob Straßenbau oder Verkehr beeinträchtigt werden, ist eine Beurteilung im Einzelfall, und solange sie offen ist, bleibt die Antwort offen. -/
+open AustrianLawLean.SbgStrG.Einmuendungen in
+/-- **Frage:** Muss das Land in Salzburg Ihrer neuen Zufahrt zu einer Landesstraße zustimmen, wenn sie weder den Straßenbau noch den
+    Verkehr stört?
+    **Antwort:** Innerhalb einer geschlossenen Ortschaft ja, wenn auch keine wesentlichen Nachteile für die Leistungsfähigkeit zu
+    erwarten sind (§ 26 Abs 2, seit 23. Dezember 2026). Außerorts reicht das nicht: Die Aufschließung muss wirtschaftlich vertretbar
+    nur über die Landesstraße möglich und der Verkehrsfluss uneingeschränkt stabil bleiben, und dann darf das Land zustimmen.
+    Verweigert es, entscheidet auf Antrag die Straßenrechtsbehörde. -/
 theorem frage_sbg_zufahrt :
-    zustimmungZuErteilen nein nein ⟨2026, 1, 1⟩ = some ja ∧ zustimmungZuErteilen nein offen ⟨2026, 1, 1⟩ = some offen := by
-  decide +kernel
+    zustimmungVoraussetzungen musterAnschluss true ⟨2027, 1, 4⟩ = some ja
+      ∧ zustimmungVoraussetzungen { musterAnschluss with nurUeberLandesstrasse := nein } false ⟨2027, 1, 4⟩ = some nein
+      ∧ strassenrechtsbehoerdeEntscheidet ⟨2027, 1, 4⟩ true true = some true := by
+  decide
 
 end AustrianLawLean.Fragen.StrassenAnrainerOst

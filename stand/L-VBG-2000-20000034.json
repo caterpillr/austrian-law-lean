@@ -294,7 +294,8 @@
       "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/SbgLVBG/Teilzeit.lean"
-      ]
+      ],
+      "ausser_kraft": "2027-06-30"
     },
     {
       "kurz": "L-VBG 2000",
@@ -308,7 +309,8 @@
       "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/SbgLVBG/Teilzeit.lean"
-      ]
+      ],
+      "ausser_kraft": "2027-06-30"
     },
     {
       "kurz": "L-VBG 2000",

@@ -6,13 +6,13 @@ import AustrianLawLean.BAO.Coronarecht323c
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS 20.12.2026, BAO § 135 (NOR40043933), § 135a (NOR40104659), § 204 (NOR40246305), § 205 (NOR40246307), § 211 (NOR40274683).
+Fassung: RIS 20.12.2026, BAO § 135 (NOR40043933), § 135a (NOR40104659), § 204 (NOR40246305), § 205 (NOR40246307), § 211 (NOR40274685; bis 31. Dezember 2026 NOR40274683).
 
 § 135 Satz 1 BAO (Auszug): „Abgabepflichtigen, die die Frist zur Einreichung einer Abgabenerklärung nicht wahren, kann die Abgabenbehörde einen Zuschlag bis zu 10 Prozent der festgesetzten Abgabe (Verspätungszuschlag) auferlegen, wenn die Verspätung nicht entschuldbar ist“
 
 § 211 Abs 2 BAO: „Erfolgt in den Fällen des Abs. 1 Z 1 die Gutschrift auf dem Konto der empfangsberechtigten Kasse zwar verspätet, aber noch innerhalb von drei Tagen nach Ablauf der zur Entrichtung einer Abgabe zustehenden Frist, so bleibt die Verspätung ohne Rechtsfolgen; in den Lauf der dreitägigen Frist sind Samstage, Sonntage, gesetzliche Feiertage, der Karfreitag und der 24. Dezember nicht einzurechnen.“
 
-§ 211 Abs 3a BAO (ab 1. Jänner 2027, BGBl. I Nr. 97/2025, § 323 Abs 88; `NOR40274685`): „Die Beauftragung zur Entrichtung von Abgaben durch elektronische Überweisung im Sinn des Abs. 3 hat 1. wenn das dem Zahlungspflichtigen von seinem Kreditinstitut zur Verfügung gestellte Electronic-Banking-System die Funktion „Finanzamtszahlung“ beinhaltet, im Wege einer solchen „Finanzamtszahlung“, oder 2. im Wege des dem Zahlungspflichtigen im System FinanzOnline zur Verfügung gestellten „eps“-Verfahrens („e-payment standard“) zu erfolgen.“ Abs 3 (bis 2026 und ab 2027): „Erfolgt die Entrichtung im Wege der Überweisung gemäß Abs. 1 Z 1, so hat die Beauftragung mittels Electronic-Banking zu erfolgen, wenn dies dem Abgabepflichtigen zumutbar ist.“
+§ 211 Abs 3a BAO (ab 1. Jänner 2027, BGBl. I Nr. 97/2025, § 323 Abs 88; `NOR40274685`): „Die Beauftragung zur Entrichtung von Abgaben durch elektronische Überweisung im Sinn des Abs. 3 hat 1. wenn das dem Zahlungspflichtigen von seinem Kreditinstitut zur Verfügung gestellte Electronic-Banking-System die Funktion „Finanzamtszahlung“ beinhaltet, im Wege einer solchen „Finanzamtszahlung“, oder 2. im Wege des dem Zahlungspflichtigen im System FinanzOnline zur Verfügung gestellten „eps“-Verfahrens („e-payment standard“) zu erfolgen.“ Abs 3 Satz 1 (bis 2026 und ab 2027): „Erfolgt die Entrichtung im Wege der Überweisung gemäß Abs. 1 Z 1, so hat die Beauftragung mittels Electronic-Banking zu erfolgen, wenn dies dem Abgabepflichtigen zumutbar ist.“ Abs 3 Satz 2 (ab 2027): „Dem Zahlungspflichtigen ist die elektronische Überweisung dann zumutbar, wenn er das ihm von seinem Kreditinstitut zur Verfügung gestellte Electronic-Banking-System bereits zur Entrichtung von Abgaben oder für andere Zahlungen nutzt und er über einen Internet-Anschluss verfügt.“
 
 ## Was das Modul rechnet
 
@@ -66,7 +66,7 @@ VwGH Ra 2025/15/0042 (ECLI:AT:VWGH:2026:RA2025150042.L00) zur Bedeutung entricht
 @nicht-modelliert 10003940/p205/abs6/lita: Der Antrag auf Herabsetzung ist ein eigenes Verfahren.
 @nicht-modelliert 10003940/p205/abs6/litb: Der Antrag auf Herabsetzung ist ein eigenes Verfahren.
 @nicht-modelliert 10003940/p211/abs1/z2-5: Nur die Überweisung (Z 1) ist modelliert; Einziehung, Erlagschein, Umbuchung und Barzahlung bleiben getrennt.
-@nicht-modelliert 10003940/p211/abs3-8: Electronic-Banking, SEPA, unzulässige Entrichtungsarten, fremde Zahlung und Barzahlungsgrenze sind keine Rechenregeln dieser Einstufung; die Auftragsform des Abs 3a rechnet `auftragsweg`.
+@nicht-modelliert 10003940/p211/abs4-8: SEPA, unzulässige Entrichtungsarten, fremde Zahlung und Barzahlungsgrenze sind keine Rechenregeln dieser Einstufung; Abs 3 und 3a rechnen `ueberweisungZumutbar` und `auftragsweg`.
 -/
 -- Modultabelle: Überweisung, Verspätungszuschlag und Anspruchszinsen | `respiro_nur_innerhalb_dreier_tage`, `rechtzeitig_nur_bis_zur_frist`, `ermessen_nur_ab_mindesthoehe`, `mindestbetrag_bund_ab_50_euro`, `unbezahlte_anzahlung_mindert_nicht`, `basis_nie_ueber_differenz`, `zinsen_nur_est_kst`, `kein_zinszeitraum_vor_oktober`, `zinsen_hoechstens_48_monate`, `zinsen_ab_50_euro`, `gutschrift_nie_ueber_differenz`, `bao205_covid_jahre`
 
@@ -509,8 +509,24 @@ inductive Auftragsweg where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
+/-- § 211 Abs 3 Satz 2 (ab 2027): Zumutbar ist die elektronische Überweisung dann, wenn der Zahlungspflichtige das
+    Electronic-Banking seiner Bank schon für Abgaben oder andere Zahlungen nutzt und über einen Internet-Anschluss verfügt.
+    Die Fassung nennt das mit „dann ..., wenn“; die Kehrseite sagt sie nicht (`offen`), ebenso wenig die Vorfassung.
+    @key 10003940/p211/abs3/satz2 -/
+def ueberweisungZumutbar (tag : Datum) (nutztElectronicBanking internetAnschluss : Bool) : Grundlagen.Wertung.Wertung :=
+  if Datum.le ⟨2027, 1, 1⟩ tag ∧ nutztElectronicBanking = true ∧ internetAnschluss = true then .ja else .offen
+
+theorem ueberweisungZumutbar_beispiele :
+    ueberweisungZumutbar ⟨2027, 1, 1⟩ true true = .ja ∧ ueberweisungZumutbar ⟨2026, 12, 31⟩ true true = .offen ∧
+    ueberweisungZumutbar ⟨2027, 1, 1⟩ false true = .offen ∧ ueberweisungZumutbar ⟨2027, 1, 1⟩ true false = .offen := by decide
+
 /-- § 211 Abs 3 und 3a: `finanzamtszahlungAngeboten`: Das Electronic-Banking der Bank hat die Funktion. Ob bei vorhandener
-    Funktion auch eps genügt: Die Ziffern sind mit „oder“ verbunden (Lesart). -/
+    Funktion auch eps genügt: Die Ziffern sind mit „oder“ verbunden (Lesart).
+    @key 10003940/p211/abs3/satz1
+    @key 10003940/p211/abs3a/satz1
+    @key 10003940/p211/abs3a/z1
+    @key 10003940/p211/abs3a/z2
+    @key 10003940/p211/abs3a/s1 -/
 def auftragsweg (tag : Datum) (zumutbar finanzamtszahlungAngeboten : Bool) : Auftragsweg :=
   if Datum.lt tag ⟨2027, 1, 1⟩ then .nichtGeregelt
   else if !zumutbar then .keinePflicht
