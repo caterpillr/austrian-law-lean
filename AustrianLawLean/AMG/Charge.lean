@@ -12,7 +12,9 @@ Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fass
 
 ## Rechtsprechung
 
-Nichts übernommen; siehe Bericht zur Abfrage.
+Nur die Rechtssätze gelesen (RIS, 1. Jänner 2027, Justiz und VwGH, `AMG §N` und `AMG 1983 §N`).
+
+* **VwGH 92/10/0101, 28. 9. 1992** (zu § 26 Abs 3 in der damaligen Fassung): Die Nichtvorlage bestimmter Studien kann nur dann die Abweisung der Chargenfreigabe begründen, wenn ohne sie eine Beurteilung nicht möglich ist. Das Modell rechnet die Abweisungsgründe nicht.
 
 ## Spannungen
 

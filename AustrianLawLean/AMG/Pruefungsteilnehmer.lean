@@ -17,7 +17,10 @@ Ergänzend gelesen, Verordnung (EU) Nr. 536/2014 (CELLAR, 1. Jänner 2027): Art 
 
 ## Rechtsprechung
 
-Nichts übernommen; siehe Bericht zur Abfrage.
+Nur die Rechtssätze gelesen (RIS, 1. Jänner 2027, Justiz und VwGH, `AMG §N` und `AMG 1983 §N`).
+
+* **OGH 6 Ob 238/99i, 20. 1. 2000** (RS0113153, RS0113154; zur damaligen Fassung, § 43 alt): »Die klinische Prüfung von Medikamenten an Untergebrachten ist unzulässig, wenn keine Zustimmung des Sachwalters vorliegt.« Nicht übernommen: Der geltende § 39 Abs 4 verbietet die Prüfung an Untergebrachten ohne diesen Vorbehalt.
+* Zu den §§ 39 bis 42 und 46 in der geltenden Fassung keine Treffer; die Treffer zu § 40 und § 42 betreffen die frühere Rechtslage.
 
 ## Spannungen
 

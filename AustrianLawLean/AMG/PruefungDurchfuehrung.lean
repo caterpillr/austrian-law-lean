@@ -11,7 +11,9 @@ Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fass
 
 ## Rechtsprechung
 
-Nichts übernommen; siehe Bericht zur Abfrage.
+Nur die Rechtssätze gelesen (RIS, 1. Jänner 2027, Justiz und VwGH, `AMG §N` und `AMG 1983 §N`).
+
+Zu §§ 43 bis 45, 48a und 48b in der geltenden Fassung keine Treffer. Die Treffer zu § 43 betreffen die frühere Fassung (klinische Prüfung an Untergebrachten, siehe `AMG.Pruefungsteilnehmer`).
 
 ## Spannungen
 

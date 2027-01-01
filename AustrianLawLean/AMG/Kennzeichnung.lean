@@ -13,7 +13,9 @@ Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fass
 
 ## Rechtsprechung
 
-Nichts übernommen.
+Nur die Rechtssätze gelesen (RIS, 1. Jänner 2027, Justiz und VwGH, `AMG §N` und `AMG 1983 §N`).
+
+* **OGH 4 Ob 61/17z, 27. 7. 2017** (RS0131557): »§ 17 Abs 1 AMG regelt nur die Kennzeichnung einer allenfalls vorhandenen Außenverpackung, ohne eine solche für jedes Arzneimittel zwingend vorzuschreiben.« Entspricht dem Parameter `aussenVorhanden`.
 
 ## Spannungen
 

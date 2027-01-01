@@ -12,7 +12,10 @@ Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fass
 
 ## Rechtsprechung
 
-Nichts übernommen; siehe Bericht zur Abfrage.
+Nur die Rechtssätze gelesen (RIS, 1. Jänner 2027, Justiz und VwGH, `AMG §N` und `AMG 1983 §N`).
+
+* **VwGH 2009/10/0136, 13. 5. 2011:** Für die Aufhebung zählen ursprüngliche und nachträgliche Versagungsgründe; maßgeblich ist die Sachlage bei Bescheiderlassung. Ein Antragsverfahren darf Anlass sein, die Aufhebung von Amts wegen zu prüfen. Die Gründe gehen als `versagungsgrundBekannt` ein.
+* **VwGH 99/10/0054, 3. 9. 2001:** »bekannt werden« knüpft an den Zeitpunkt der Zulassung an, nicht an einen späteren Änderungsbescheid.
 
 ## Annahmen
 

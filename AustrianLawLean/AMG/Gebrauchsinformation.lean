@@ -13,7 +13,10 @@ Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fass
 
 ## Rechtsprechung
 
-Nichts übernommen.
+Nur die Rechtssätze gelesen (RIS, 1. Jänner 2027, Justiz und VwGH, `AMG §N` und `AMG 1983 §N`).
+
+* **OGH 4 Ob 19/24h, 22. 10. 2024** (RS0135247, zu §§ 9, 16, 19, 24): »Die arzneimittelrechtliche Zulassung einer Humanarzneispezialität und ihrer Gebrauchsinformation stehen einer Haftung nach dem PHG nicht entgegen.« Die Haftung rechnet das Modul nicht; die Erfüllung des § 16 sagt nichts über sie.
+* **VwGH 2002/10/0096, 21. 11. 2005** (zu §§ 15 bis 18 in der damaligen Fassung): unvollständige Unterlagen tragen für sich die Abweisung (siehe `AMG.Bescheid`).
 
 ## Spannungen
 

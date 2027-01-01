@@ -15,7 +15,9 @@ Die Prüfung selbst richtet sich nach der Verordnung (EU) Nr. 536/2014; hier ste
 
 ## Rechtsprechung
 
-Nichts übernommen; siehe Bericht zur Abfrage.
+Nur die Rechtssätze gelesen (RIS, 1. Jänner 2027, Justiz und VwGH, `AMG §N` und `AMG 1983 §N`).
+
+* **VwGH 2009/10/0254, 23. 10. 2012** (zur früheren Rechtslage der §§ 40 bis 41b): Ethikkommissionen geben Beurteilungen bzw. Empfehlungen ab und haben keinen behördlichen Charakter. Die geltenden §§ 28 bis 38 sind seit 2022 neu; nicht übertragen.
 
 ## Spannungen
 

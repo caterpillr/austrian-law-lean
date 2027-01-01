@@ -13,7 +13,9 @@ Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fass
 
 ## Rechtsprechung
 
-Nichts übernommen; siehe Bericht zur Abfrage.
+Nur die Rechtssätze gelesen (RIS, 1. Jänner 2027, Justiz und VwGH, `AMG §N` und `AMG 1983 §N`).
+
+* **VwGH 2008/10/0277, 29. 1. 2010:** Der Abgrenzungsbeirat ist zur Beratung eingerichtet; seine Beiziehung im Verfahren nach § 77 ist nicht zwingend. Das Modell rechnet keine Beiziehungspflicht.
 
 ## Spannungen
 

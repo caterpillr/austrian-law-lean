@@ -12,7 +12,11 @@ Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fass
 
 ## Rechtsprechung
 
-Nichts übernommen.
+Nur die Rechtssätze gelesen (RIS, 1. Jänner 2027, Justiz und VwGH, `AMG §N` und `AMG 1983 §N`).
+
+* **VwGH 2002/10/0096, 21. 11. 2005** (zu § 22 Abs 1 in der damaligen Fassung, heute § 19): »Da die Versagungsgründe des § 22 Abs. 1 AMG alternativ genannt sind, ist bereits bei Vorliegen eines einzigen Versagungsgrundes dem Antrag … nicht stattzugeben.« Entspricht der Oder-Verknüpfung in `ablehnen`.
+* **VwGH 99/10/0054, 3. 9. 2001** (zu § 22 Abs 1 Z 3 alt): für das Urteil der Bedenklichkeit genügt ein nach dem Stand der Wissenschaft begründeter Verdacht, ein naturwissenschaftlicher Kausalitätsnachweis ist nicht nötig. Das Modell nimmt die Schädlichkeit als `Wertung` entgegen.
+* **OGH 4 Ob 202/03i, 21. 10. 2003** (RS0118236): »§19a und §94a AMG betreffen die laufende Kontrolle bereits zugelassener oder als zugelassen geltender Arzneimittel.«
 
 ## Spannungen
 
