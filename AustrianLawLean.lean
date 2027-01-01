@@ -2648,6 +2648,7 @@ import AustrianLawLean.Fragen.AlterAbWann
 import AustrianLawLean.Fragen.Altersteilzeitgeld
 import AustrianLawLean.Fragen.AltersteilzeitUebergang
 import AustrianLawLean.Fragen.AlteSpitaeler
+import AustrianLawLean.Fragen.AltstadtRest
 import AustrianLawLean.Fragen.AmSteuerArbeiten
 import AustrianLawLean.Fragen.Amtshaftung
 import AustrianLawLean.Fragen.AmtshilfeDienstrecht
@@ -6200,6 +6201,7 @@ import AustrianLawLean.RZG.Stichtag
 import AustrianLawLean.SaatG.Inverkehrbringen
 import AustrianLawLean.SaatG.Sortenzulassung
 import AustrianLawLean.SaatG.Strafen
+import AustrianLawLean.SalzburgHebeanlagen.Hebeanlagen
 import AustrianLawLean.SanG.Anerkennung
 import AustrianLawLean.SanG.Ausbildung
 import AustrianLawLean.SanG.Berufsberechtigung
@@ -7512,6 +7514,8 @@ import AustrianLawLean.TirOBG.Bewilligung
 import AustrianLawLean.TirOBG.Strafen
 import AustrianLawLean.TirOBG.Verfahren
 import AustrianLawLean.TirolRGV.Reisegebuehr
+import AustrianLawLean.TirolStrassenNum.Bezeichnung
+import AustrianLawLean.TirolStrassenNum.Nummerierung
 import AustrianLawLean.TirPatEG.Entschaedigung
 import AustrianLawLean.TirSBBAV.Abschluss
 import AustrianLawLean.TirSBBAV.Aufschulung
