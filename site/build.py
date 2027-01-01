@@ -2125,6 +2125,7 @@ FRAGEN_GRUPPE = {
     "StiftungenLaender": 3,  # AustrianLawLean/Fragen/StiftungenLaender.lean (Stiftungsfristen Kärnten und Wien, Prüfgrenze)
     "Kultur": 5,  # AustrianLawLean/Fragen/Kultur.lean (Kulturförderung, Archive und Museen: Steiermark, Kärnten)
     "SanitaetsratWien": 6,  # AustrianLawLean/Fragen/SanitaetsratWien.lean (Wiener Landessanitätsrat: Wiederbestellung, Beschluss, Einberufung)
+    "ArchivSbgTirVlbg": 5,  # AustrianLawLean/Fragen/ArchivSbgTirVlbg.lean (Archivgesetze Salzburg, Tirol, Vorarlberg)
     "Landesarchive": 5,  # AustrianLawLean/Fragen/Landesarchive.lean (Schutzfristen: Kärnten, Niederösterreich, Oberösterreich, Wien)
     "PflichtschulenLaender": 3,  # AustrianLawLean/Fragen/PflichtschulenLaender.lean (Salzburg: sprengelfremder Besuch, Schulsachaufwand; Steiermark: Gastschulbeiträge, Schulerhaltungsbeiträge)
     "SalzburgPflichtschulen": 3,  # AustrianLawLean/Fragen/SalzburgPflichtschulen.lean

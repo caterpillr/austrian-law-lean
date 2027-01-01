@@ -1,0 +1,35 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000576",
+  "indizes": [],
+  "normen": [
+    {
+      "kurz": "Sbg. ArchivG",
+      "gesetzesnummer": "20000576",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40029501",
+      "hash": "sha256:380b968756ed3b26c3221324ac1387c3d500da75df80b75ce372f7572bd86eb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgArchivG/Schutzfrist.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. ArchivG",
+      "gesetzesnummer": "20000576",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40029502",
+      "hash": "sha256:2af13d5c7071e858a5b84de66cabcc3d67b144da8a088238eb102946acdac093",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgArchivG/Schutzfrist.lean"
+      ]
+    }
+  ]
+}

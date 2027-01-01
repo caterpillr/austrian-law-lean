@@ -2690,6 +2690,7 @@ import AustrianLawLean.Fragen.Arbeitslosenversicherung
 import AustrianLawLean.Fragen.ArbeitsprozessGeld
 import AustrianLawLean.Fragen.Arbeitsvertragscheck
 import AustrianLawLean.Fragen.ArbeitszeitImAlltag
+import AustrianLawLean.Fragen.ArchivSbgTirVlbg
 import AustrianLawLean.Fragen.Arzneimittel
 import AustrianLawLean.Fragen.Arzneiwaren
 import AustrianLawLean.Fragen.AssoziierteAllaussagen
@@ -6251,6 +6252,7 @@ import AustrianLawLean.SanG.Zulassung
 import AustrianLawLean.SanktG.Strafbarkeit
 import AustrianLawLean.SanktG.Verwaltungsstrafen
 import AustrianLawLean.SBBG.Sozialbetrug
+import AustrianLawLean.SbgArchivG.Schutzfrist
 import AustrianLawLean.SbgBauPolG.Querschnitt
 import AustrianLawLean.SbgBebauungsG.Abstaende
 import AustrianLawLean.SbgBergNaturwachtV.Bestellung
@@ -7420,6 +7422,7 @@ import AustrianLawLean.TilgG.Auskunft
 import AustrianLawLean.TilgG.DiagrammTilgung
 import AustrianLawLean.TilgG.Tilgungsfrist
 import AustrianLawLean.TirAbgG.Strafen
+import AustrianLawLean.TirArchivG.Schutzfrist
 import AustrianLawLean.TirAufzHG.Betrieb
 import AustrianLawLean.TirAufzHG.Pruefung
 import AustrianLawLean.TirAufzHG.Sicherheitspruefung
@@ -8332,6 +8335,7 @@ import AustrianLawLean.VKG.Karenz
 import AustrianLawLean.VKG.Meldungen
 import AustrianLawLean.VKrG.Verbraucherkredit
 import AustrianLawLean.VKrG.Vertragsform
+import AustrianLawLean.VlbgArchivG.Schutzfrist
 import AustrianLawLean.VlbgGrStBG.Befreiung
 import AustrianLawLean.VlbgLRH.Berichte
 import AustrianLawLean.VlbgLSG.Landessymbole
