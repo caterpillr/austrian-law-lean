@@ -1,0 +1,2 @@
+## Wohnen
+| Tiroler Landeslehrerinnen und Landeslehrer: nach Entziehung der Naturalwohnung die Wohnung räumen (die Frist kann auf 1 Monat verkürzt oder auf 12 Monate verlängert werden) | 3 Monate | Wirksamwerden der Entziehung | nicht sicher, früher handeln | Die Wohnung ist geräumt zu übergeben; länger bleiben nur mit bewilligter Verlängerung oder Benützungsbewilligung | [§ 33 Abs 6 Tir. LDHG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40054394/LTI40054394.html) · [Modell](AustrianLawLean/TirLDHG/Naturalwohnungen.lean) |

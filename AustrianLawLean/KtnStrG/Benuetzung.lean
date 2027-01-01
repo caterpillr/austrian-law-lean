@@ -67,14 +67,14 @@ begonnen haben; gefragt wird nur, wie heute zu entscheiden ist.
 * Die Strafe: § 72 Abs 1 lit a erfasst Zuwiderhandlungen gegen die §§ 47 bis 56 (`KtnStrG.Strafen`); § 57 ist dort nicht genannt.
 
 Zuordnung der übrigen Stellen:
-* @nicht-modelliert 20000303/p2/abs2: Begriff: die Art der Benützung folgt der Widmung
-* @nicht-modelliert 20000303/p2/abs3: Satz 1 ohne eigene Rechtsfolge; Satz 2 in `KtnStrG.Rechte`
-* @nicht-modelliert 20000303/p6/abs2/satz1: Die Rechtsfolge (kostenlose Überlassung) folgt allein aus der Erklärung
+* @nicht-modelliert 20000303/p2@LKT40011335/abs2: Begriff: die Art der Benützung folgt der Widmung
+* @nicht-modelliert 20000303/p2@LKT40011335/abs3: Satz 1 ohne eigene Rechtsfolge; Satz 2 in `KtnStrG.Rechte`
+* @nicht-modelliert 20000303/p6@LKT40018175/abs2/satz1: Die Rechtsfolge (kostenlose Überlassung) folgt allein aus der Erklärung
 * @nicht-modelliert 20000303/p57/abs1/satz2: Bindung nach Umreihung folgt ohne weitere Voraussetzung
 * @nicht-modelliert 20000303/p57/abs1/satz3: kein dingliches Recht, ohne Voraussetzung
 * @nicht-modelliert 20000303/p35/abs3: Benachrichtigung und Hinweis ohne genannte Folge
-* @nicht-modelliert 20000303/p2/abs7: Zuständigkeit und Verfahren
-* @nicht-modelliert 20000303/p6/abs1: Satz 1: Verweis auf das Verfahren der Erklärung; Satz 2 in `KtnStrG.Rechte`
+* @nicht-modelliert 20000303/p2@LKT40011335/abs7: Zuständigkeit und Verfahren
+* @nicht-modelliert 20000303/p6@LKT40018175/abs1: Satz 1: Verweis auf das Verfahren der Erklärung; Satz 2 in `KtnStrG.Rechte`
 -/
 
 -- Modultabelle: §§ 2, 6, 35, 55, 56, 57 Kärntner Straßengesetz 2017 (stillschweigende Widmung, Vorrang der Anrainer, Winter- und Tauwettersperre, Zufahrten, Ableitungsverbot, Sonderbenützung) | `ersitzung_ausgeschlossen`, `unter_dreissig_jahren_keine_widmung`
@@ -97,7 +97,7 @@ def seit {α : Type} (ab tag : Datum) (x : α) : Option α := if tag.lt ab then 
     einen Kreis (Z 1); `ohneBewilligung`: Benützung unabhängig von einer Bewilligung des Verfügungsberechtigten (Z 2); `jahre`: volle Jahre
     des Gemeingebrauchs (Z 3); `dringend`: dringendes Verkehrsbedürfnis der Allgemeinheit (Z 4). Ob die Widmung besteht, entscheidet die
     Straßenbehörde (Abs 7).
-    @key 20000303/p2/abs1 -/
+    @key 20000303/p2@LKT40011335/abs1 -/
 def stillschweigendGewidmet (tag : Datum) (jedermann ohneBewilligung : Bool) (jahre : Nat) (dringend : Wertung) : Option Wertung :=
   seit ab2017 tag (if jedermann ∧ ohneBewilligung ∧ 30 ≤ jahre then dringend else .nein)
 
@@ -112,20 +112,20 @@ inductive Widmung where
 /-- **§ 2 Abs 4 Satz 2**: Kann Eigentum am Straßengrund ersessen werden, solange die Straße gewidmet ist? Bei Straßen nach lit a nicht. Ob eine
     vor der Widmung vollendete Ersitzung wirkt, sagt der Satz nicht. Für lit b sagt der Satz nichts
     (`none`).
-    @key 20000303/p2/abs4/satz2 -/
+    @key 20000303/p2@LKT40011335/abs4/satz2 -/
 def ersitzbar (tag : Datum) (w : Widmung) : Option (Option Bool) :=
   seit ab2017 tag (match w with | .ausdruecklich => some false | .stillschweigend => none)
 
 /-- **§ 2 Abs 4 Satz 1**: Kann an einer öffentlichen Straße ein Privatrecht begründet werden? Ein Recht, das den Gemeingebrauch
     beeinträchtigt, nicht (`nein`); sonst sagt der Satz nichts (`offen`). Er gilt für beide Arten der Widmung. Ob Eigentum durch
     Ersitzung den Gemeingebrauch beeinträchtigt, sagt der Satz nicht (dafür Satz 2, `ersitzbar`).
-    @key 20000303/p2/abs4/satz1 -/
+    @key 20000303/p2@LKT40011335/abs4/satz1 -/
 def privatrechtBegruendbar (tag : Datum) (beeintraechtigtGemeingebrauch : Wertung) : Option Wertung :=
   seit ab2017 tag (match beeintraechtigtGemeingebrauch with | .ja => .nein | _ => .offen)
 
 /-- **§ 2 Abs 6**: Ist die Straße noch öffentlich? lit a: bis zur Auflassung (`aufgelassen`); lit b: solange ein allgemeines dringendes
     Verkehrsbedürfnis besteht.
-    @key 20000303/p2/abs6 -/
+    @key 20000303/p2@LKT40011335/abs6 -/
 def nochOeffentlich (tag : Datum) (w : Widmung) (aufgelassen : Bool) (beduerfnis : Wertung) : Option Wertung :=
   seit ab2017 tag (match w with
     | .ausdruecklich => if aufgelassen then .nein else .ja
@@ -133,7 +133,7 @@ def nochOeffentlich (tag : Datum) (w : Widmung) (aufgelassen : Bool) (beduerfnis
 
 /-- **§ 6 Abs 4**: Ist der Anrainer vor einem anderen Bewerber zu berücksichtigen? Nur wenn er angrenzt, der andere nicht und die
     übrigen Voraussetzungen gleich sind (`sonstGleich`). `none`: Der Absatz sagt nichts.
-    @key 20000303/p6/abs4 -/
+    @key 20000303/p6@LKT40018175/abs4 -/
 def anrainerVorrang (tag : Datum) (grenztAn andererGrenztAn : Bool) (sonstGleich : Wertung) : Option (Option Bool) :=
   seit ab2023 tag (
     if grenztAn ∧ !andererGrenztAn ∧ sonstGleich = .ja then some true else none)

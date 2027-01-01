@@ -53,8 +53,7 @@ sechs davon gelesen), § 56a (0 Treffer).
 ## Nicht modelliert
 
 * Wann jemand in gutem Glauben ist (§ 55 Abs 1) und was eine besondere Härte ist (§ 55 Abs 3, § 56 Abs 2): Wertungen.
-* Die Stundung der Rückzahlung aus berücksichtigungswürdigen Gründen (§ 55 Abs 3 Satz 1, Ermessen).
-* Ratenfestsetzung, Abzug und Vollstreckung nach dem VVG (§ 55 Abs 2 Satz 2 bis 8), der Vorrang vor anderen Forderungen.
+* Abzug und Vollstreckung nach dem VVG (§ 55 Abs 2 Satz 1 und 4 bis 8), der Vorrang vor anderen Forderungen.
 * Die gesetzlichen Unterbrechungen von Fristen während der Pandemie 2020; sie wären Teil der gehemmten Tage.
 * Die Hemmungs- und Unterbrechungsgründe des ABGB selbst (§ 56a Abs 4); das Modell nimmt die gehemmten Tage als Eingabe.
 * Die Unterbrechung der Verjährung (etwa durch Anerkenntnis, § 1497 ABGB): Die Frist beginnt dann neu; wer das hat, gibt den
@@ -77,10 +76,24 @@ def ersatzpflichtig (zuUnrecht : Bool) (guterGlaube : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool zuUnrecht) guterGlaube.nicht
 
 /-- § 55 Abs 3 Satz 2: Ein Verzicht setzt eine besondere Härte oder unverhältnismäßige Kosten voraus und steht im Ermessen.
-    Die Stundung nach Satz 1 (berücksichtigungswürdige Gründe, Ermessen) wird nicht gerechnet.
-    @key 20001214/p55/abs3
-    @nicht-modelliert 20001214/p55/abs2: Hereinbringung durch Abzug, Raten, Vollstreckung nach dem VVG sind Vollzug ohne eigene Rechnung. -/
+    @key 20001214/p55/abs3/satz2
+    @nicht-modelliert 20001214/p55/abs3/satz3: Anmerkung des RIS zur Aufhebung von Abs 4. -/
 def verzichtMoeglich (haerte unverhaeltnismaessigeKosten : Wertung) : Wertung := Wertung.oder haerte unverhaeltnismaessigeKosten
+
+/-- § 55 Abs 3 Satz 1: „Aus berücksichtigungswürdigen Gründen kann die Rückzahlung gestundet werden.“ Ohne solche Gründe `nein`, sonst `offen`
+    (Ermessen), nie `ja`.
+    @key 20001214/p55/abs3/satz1 -/
+def stundungMoeglich (beruecksichtigungswuerdig : Wertung) : Wertung :=
+  match beruecksichtigungswuerdig with
+  | .nein => .nein
+  | _ => .offen
+
+/-- § 55 Abs 2 Satz 2: Bei der Hereinbringung durch Abzug „können Raten festgesetzt werden“ (Ermessen): nie `ja`, und kein Verbot außerhalb
+    des Abzugs (`offen`).
+    @key 20001214/p55/abs2/satz2
+    @nicht-modelliert 20001214/p55/abs2/satz1: Abzug von laufenden Beträgen ohne eigene Rechnung.
+    @nicht-modelliert 20001214/p55/abs2/satz3-8: Rücksicht auf die wirtschaftlichen Verhältnisse bei der Ratenhöhe (Wertung), Ersatz, Vollstreckung nach dem VVG, Bescheid und Vorrang. -/
+def ratenMoeglich : Wertung := .offen
 
 /-- Wer in gutem Glauben empfangen hat, ersetzt nie; wer nicht zu Unrecht empfangen hat, auch nicht. -/
 theorem guter_glaube_schuetzt (z : Bool) (g : Wertung) :
@@ -111,6 +124,10 @@ def ausgleichMoeglich (uebergenuss : Bool) (besondereHaerte : Wertung) : Wertung
     @key 20001214/p56/abs5 -/
 def ausgleichFamilie (antragstag : Datum) (nurWegenWehrdienst : Wertung) : Wertung :=
   if lt antragstag ⟨2024, 9, 1⟩ then .nein else Wertung.oder nurWegenWehrdienst .offen
+
+/-- Ohne berücksichtigungswürdige Gründe keine Stundung, mit ihnen Ermessen. -/
+theorem stundung_ermessen : stundungMoeglich .nein = .nein ∧ stundungMoeglich .ja = .offen ∧ stundungMoeglich .offen = .offen ∧
+    ratenMoeglich = .offen := by decide
 
 theorem haerte_hoechstens_ausmass (a g : Nat) : ausgleichHoechstens a g + g ≤ max a g := by
   unfold ausgleichHoechstens; omega

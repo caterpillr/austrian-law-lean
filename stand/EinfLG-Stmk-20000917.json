@@ -29,8 +29,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [
+        "AustrianLawLean/Fragen/EinforstungElementarholz.lean",
+        "AustrianLawLean/Fragen/WaldWeideSbgStmk.lean",
         "AustrianLawLean/StmkEinfG/Ablosung.lean",
-        "AustrianLawLean/Fragen/WaldWeideSbgStmk.lean"
+        "AustrianLawLean/StmkEinfG/Elementarholz.lean"
       ],
       "land": "Steiermark"
     },
@@ -123,6 +125,219 @@
         "AustrianLawLean/Einforstung/Gemeinsam.lean"
       ],
       "land": "Steiermark"
+    },
+    {
+      "kurz": "EinfLG Stmk",
+      "gesetzesnummer": "20000917",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40013588",
+      "hash": "sha256:149c9b30c8873d92e008333686ccb1cdeef26915aef81e91e506edbc23d13570",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Verfahren.lean",
+        "AustrianLawLean/Fragen/EinforstungElementarholz.lean"
+      ]
+    },
+    {
+      "kurz": "EinfLG Stmk",
+      "gesetzesnummer": "20000917",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40013589",
+      "hash": "sha256:b3f5524d769db53ddff0a31599fd2875ee548dc27117fcd9b8d9f359a19fac54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Verfahren.lean",
+        "AustrianLawLean/Fragen/EinforstungElementarholz.lean"
+      ]
+    },
+    {
+      "kurz": "EinfLG Stmk",
+      "gesetzesnummer": "20000917",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40013590",
+      "hash": "sha256:3abac5156aec1d986d16bd5f2da513aa19ed207221931942c55967fc54cc5d9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Bezuege.lean",
+        "AustrianLawLean/Fragen/EinforstungElementarholz.lean"
+      ]
+    },
+    {
+      "kurz": "EinfLG Stmk",
+      "gesetzesnummer": "20000917",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40013591",
+      "hash": "sha256:a36b2e4cd25c407abd504d59eb5ef1b67488bc736717b7f5e0c901c2ffb15d27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Bezuege.lean",
+        "AustrianLawLean/Fragen/EinforstungElementarholz.lean"
+      ]
+    },
+    {
+      "kurz": "EinfLG Stmk",
+      "gesetzesnummer": "20000917",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40013592",
+      "hash": "sha256:f22a086b14b024ae2334a590c9d0bea208004ad9c0bd575b35643b836457343b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Bezuege.lean",
+        "AustrianLawLean/Fragen/EinforstungElementarholz.lean"
+      ]
+    },
+    {
+      "kurz": "EinfLG Stmk",
+      "gesetzesnummer": "20000917",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40013594",
+      "hash": "sha256:996c864cd2e427e008e7782e87f70437bbac1496ada04db9d442e77f12c517f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Bezuege.lean",
+        "AustrianLawLean/Fragen/EinforstungElementarholz.lean"
+      ]
+    },
+    {
+      "kurz": "EinfLG Stmk",
+      "gesetzesnummer": "20000917",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LST40013670",
+      "hash": "sha256:ed2f58b94f33c5730d28c1773e1550aa5806d82d09846a2698765d115a8e3f40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Bezuege.lean",
+        "AustrianLawLean/Fragen/EinforstungElementarholz.lean"
+      ]
+    },
+    {
+      "kurz": "EinfLG Stmk",
+      "gesetzesnummer": "20000917",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LST40013602",
+      "hash": "sha256:92606c42dc37e77bc9fb2c5b92177ed952c7d5fea6380305e7096e85fb74eae0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Elementarholz.lean",
+        "AustrianLawLean/Fragen/EinforstungElementarholz.lean"
+      ]
+    },
+    {
+      "kurz": "EinfLG Stmk",
+      "gesetzesnummer": "20000917",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "24a",
+      "dokumentnummer": "LST40013610",
+      "hash": "sha256:af62af5469bed1dab4afa5c30b3cbd772f33273a8991566384b749d88855e45e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Verfahren.lean",
+        "AustrianLawLean/Fragen/EinforstungElementarholz.lean"
+      ]
+    },
+    {
+      "kurz": "EinfLG Stmk",
+      "gesetzesnummer": "20000917",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "24b",
+      "dokumentnummer": "LST40015478",
+      "hash": "sha256:47ed4c56da33da08c6aadbfe1f344a3933f02a24c7318173206ecca20fa22de6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Verfahren.lean",
+        "AustrianLawLean/Fragen/EinforstungElementarholz.lean"
+      ]
+    },
+    {
+      "kurz": "EinfLG Stmk",
+      "gesetzesnummer": "20000917",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LST40013631",
+      "hash": "sha256:92e77bc206f077632dc84e735e0a52650a7843f2622537067ece34fc5a28568f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Elementarholz.lean",
+        "AustrianLawLean/Fragen/EinforstungElementarholz.lean"
+      ]
+    },
+    {
+      "kurz": "EinfLG Stmk",
+      "gesetzesnummer": "20000917",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LST40013632",
+      "hash": "sha256:f93b36c837389f320be0be4333d97b8a9d1100813dd41f08a55d0d57a167de7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Elementarholz.lean",
+        "AustrianLawLean/Fragen/EinforstungElementarholz.lean"
+      ]
+    },
+    {
+      "kurz": "EinfLG Stmk",
+      "gesetzesnummer": "20000917",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LST40015485",
+      "hash": "sha256:e1b2311c97595ca4dd56349decc7fa5ca1f9c9210dd804745ebb58be1bce3ccf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Verfahren.lean",
+        "AustrianLawLean/Fragen/EinforstungElementarholz.lean"
+      ],
+      "historisch": [
+        "LST40013653"
+      ]
+    },
+    {
+      "kurz": "EinfLG Stmk",
+      "gesetzesnummer": "20000917",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "LST40015487",
+      "hash": "sha256:ebaefb831acaf3cea884d33b8432d1c7d08ff85ef38e62c3436673fa4fe4c18e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Verfahren.lean",
+        "AustrianLawLean/Fragen/EinforstungElementarholz.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -140,6 +355,30 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/StmkEinfG/Ablosung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EinfLG Stmk §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Elementarholz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EinfLG Stmk §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Bezuege.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EinfLG Stmk §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkEinfG/Verfahren.lean"
       ]
     }
   ]
