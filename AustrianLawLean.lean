@@ -350,6 +350,7 @@ import AustrianLawLean.AerzteG.Aerzteliste
 import AustrianLawLean.AerzteG.Anerkennung
 import AustrianLawLean.AerzteG.Anerkennungsverfahren
 import AustrianLawLean.AerzteG.Anrechnung
+import AustrianLawLean.AerzteG.Aufsicht
 import AustrianLawLean.AerzteG.Aufzeichnungen
 import AustrianLawLean.AerzteG.Ausbildungsqualitaet
 import AustrianLawLean.AerzteG.Ausbildungsstaetten
@@ -361,6 +362,9 @@ import AustrianLawLean.AerzteG.Berufsberechtigung
 import AustrianLawLean.AerzteG.Berufsbezeichnungen
 import AustrianLawLean.AerzteG.Berufspflichten
 import AustrianLawLean.AerzteG.Berufssitz
+import AustrianLawLean.AerzteG.Bundeshaushalt
+import AustrianLawLean.AerzteG.Bundeskammer
+import AustrianLawLean.AerzteG.Bundesorgane
 import AustrianLawLean.AerzteG.Dienstleistung
 import AustrianLawLean.AerzteG.Dokumentation
 import AustrianLawLean.AerzteG.Erloeschen
@@ -375,7 +379,10 @@ import AustrianLawLean.AerzteG.LaienUebertragung
 import AustrianLawLean.AerzteG.Lehrpraxen
 import AustrianLawLean.AerzteG.Notarzt
 import AustrianLawLean.AerzteG.Ordinationspflichten
+import AustrianLawLean.AerzteG.Solidarfonds
 import AustrianLawLean.AerzteG.Sonderberechtigungen
+import AustrianLawLean.AerzteG.SonstigeBestimmungen
+import AustrianLawLean.AerzteG.Strafbestimmungen
 import AustrianLawLean.AerzteG.Verjaehrungshemmung
 import AustrianLawLean.AerzteG.Verschwiegenheit
 import AustrianLawLean.AerzteG.WohlfahrtsfondsBeitraege
@@ -2939,6 +2946,7 @@ import AustrianLawLean.Fragen.Absetzbetraege
 import AustrianLawLean.Fragen.Adoption
 import AustrianLawLean.Fragen.AerzteAusbildung
 import AustrianLawLean.Fragen.AerzteBehandlung
+import AustrianLawLean.Fragen.AerzteKammerStrafen
 import AustrianLawLean.Fragen.AerzteKammerUndFonds
 import AustrianLawLean.Fragen.Aktivitaetsfreibetrag
 import AustrianLawLean.Fragen.Alkoholkontrolle
