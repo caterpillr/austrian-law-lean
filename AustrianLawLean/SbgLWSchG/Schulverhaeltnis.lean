@@ -58,6 +58,8 @@ Rechtssatz gefunden. Das Modell folgt deshalb dem Wortlaut.
 
 ## Nicht modelliert
 
+* Vorläufiger Besuch der nächsten Stufe (§ 99 Abs 3 und 4), Übergang der Zuständigkeit (§ 99 Abs 2) und Wiederaufnahme nach
+  einer Abmeldung (§ 72 Abs 6 Satz 2).
 * @nicht-modelliert 20001169/p94/abs1: allgemeine Vertretung durch Erziehungs- und Lehrberechtigte
 * @nicht-modelliert 20001169/p94/abs3: Volljährigkeit; als Eingabe `volljaehrig` beim Antrag, sonst ändert sie kein abgebildetes Ergebnis
 * @nicht-modelliert 20001169/p54/abs1: Maßstab der Leistungsbeurteilung, Wertung der Lehrperson
@@ -134,6 +136,8 @@ structure Zeugnis where
   praktikumFehlt : Bool
   /-- § 45 Abs 2 oder 3: Nachholen bestimmt, Betriebspraktikum genehmigt oder befreit. -/
   praktikumAusnahme : Bool
+  /-- § 59 Abs 2 Satz 4: Dies ist das Jahreszeugnis einer freiwillig wiederholten Schulstufe. -/
+  freiwilligWiederholt : Bool
 
 /-- Ergebnis der Berechtigung zum Aufsteigen. -/
 inductive Aufstieg where
@@ -152,17 +156,22 @@ def nachNoten (z : Zeugnis) : Aufstieg :=
 
 /-- Berechtigung zum Aufsteigen (§ 58); das fehlende Pflichtpraktikum der Fachschule geht vor (Abs 4).
 
+Wer freiwillig wiederholt, durfte schon aufsteigen; das günstigere Zeugnis davor bleibt maßgeblich, die Berechtigung also
+bestehen (§ 59 Abs 2 Satz 4).
+
+@key 20001169/p59/abs2/satz4
 @key 20001169/p58/abs1
 @key 20001169/p58/abs2
 @key 20001169/p58/abs4 -/
 def aufsteigen (z : Zeugnis) : Aufstieg :=
-  if z.fachschule && z.praktikumFehlt && !z.praktikumAusnahme then .nichtBerechtigt else nachNoten z
+  if z.freiwilligWiederholt then .berechtigt
+  else if z.fachschule && z.praktikumFehlt && !z.praktikumAusnahme then .nichtBerechtigt else nachNoten z
 
 /-- `aufsteigen` am Tag des Zeugnisses. -/
 def aufsteigenAm (tag : Datum) (z : Zeugnis) : Option Aufstieg := geltend tag (aufsteigen z)
 
 /-- Muster: Fachschule, alles beurteilt, ein „Nicht genügend“, in höherer Stufe vorgesehen. -/
-def muster : Zeugnis := ⟨true, 1, false, true, true, false, false⟩
+def muster : Zeugnis := ⟨true, 1, false, true, true, false, false, false⟩
 
 example : aufsteigen muster = .berechtigt := by decide
 example : aufsteigen { muster with nichtGenuegend := 0 } = .berechtigt := by decide
@@ -179,11 +188,11 @@ example : aufsteigenAm ⟨2023, 9, 1⟩ muster = some .berechtigt := by decide
 
 /-- Auch an der Berufsschule berechtigt ein „Nicht genügend“ nicht zum Aufsteigen, wenn der Gegenstand höher nicht vorgesehen ist. -/
 theorem berufsschule_braucht_hoehere_stufe (z : Zeugnis) (hf : z.fachschule = false) (hn : z.nichtGenuegend = 1)
-    (hh : z.hoeherVorgesehen = false) : aufsteigen z = .nichtBerechtigt := by
-  simp [aufsteigen, nachNoten, hf, hn, hh]
+    (hh : z.hoeherVorgesehen = false) (hw : z.freiwilligWiederholt = false) : aufsteigen z = .nichtBerechtigt := by
+  simp [aufsteigen, nachNoten, hf, hn, hh, hw]
 
 example : aufsteigen { muster with fachschule := false, hoeherVorgesehen := false } = .nichtBerechtigt :=
-  berufsschule_braucht_hoehere_stufe _ rfl rfl rfl
+  berufsschule_braucht_hoehere_stufe _ rfl rfl rfl rfl
 
 /-! ## Wiederholungsprüfung (§ 57), Nachtragsprüfung und Praxisprüfung (§ 54) -/
 
@@ -213,7 +222,7 @@ example : wiederholungspruefungFrei 2 = true := by decide
 example : wiederholungspruefungFrei 3 = false := by decide
 
 /-- Ist die Dauer der Stundung zulässig (Satz 1)? Mindestens acht und höchstens zwölf Wochen, in Tagen. `bisLehrgang` ist bei
-    Berufsschulen die Zahl der Tage bis zum Beginn des nächsten der Schulstufe entsprechenden
+    lehrgangsmäßigen Berufsschulen die Zahl der Tage bis zum Beginn des nächsten der Schulstufe entsprechenden
     Lehrganges, sonst `none`; länger darf dort nicht gestundet werden. Ob dieser Beginn neben oder statt der zwölf Wochen begrenzt,
     sagt der Text nicht deutlich (dazwischen `offen`), ebenso nicht, was gilt, wenn er vor Ablauf von acht Wochen liegt. Geprüft wird
     nur die Dauer, nicht „ohne eigenes Verschulden“ und nicht die Erfolgsaussicht.
@@ -245,7 +254,8 @@ def nterWerktag (frei : Nat → Bool) : Nat → Nat → Nat → Nat
 
 /-- Ist eine Handlung am `n`-ten Werktag nach `beginn` noch rechtzeitig? Zwei Zählungen: der Samstag zählt mit (frei sind Sonntag
     und Feiertag, `Regel.abgb903`) oder nicht (`Regel.avg33`). `ja` bis zum früheren, `nein` nach dem späteren Ende.
-    Vor 2000 `offen` (die Tageszählung beginnt 2000). -/
+    Vor 2000 `offen` (die Tageszählung beginnt 2000). Annahme: Die Zählung ohne Samstag lässt auch den Karfreitag und den
+    24. Dezember aus (`Regel.avg33`); um diese Tage bleibt mehr `offen`. -/
 def werktagsfrist (n : Nat) (beginn handlung : Datum) : Wertung :=
   if beginn.jahr < 2000 then .offen else
   let k := argKalender .offen
@@ -401,7 +411,11 @@ structure Fernbleiben where
 /-- Gilt die Schülerin oder der Schüler am Tag `heute` als abgemeldet?
 
 @key 20001169/p72/abs6/satz1
-@key 20001169/p61/abs2 -/
+@key 20001169/p61/abs2/litc
+@nicht-modelliert 20001169/p61/abs2/lita: weiterer Beendigungsgrund, hier nicht gerechnet
+@nicht-modelliert 20001169/p61/abs2/litb: weiterer Beendigungsgrund, hier nicht gerechnet
+@nicht-modelliert 20001169/p61/abs2/litd: weiterer Beendigungsgrund, hier nicht gerechnet
+@nicht-modelliert 20001169/p61/abs2/lite: weiterer Beendigungsgrund, hier nicht gerechnet -/
 def abgemeldet (f : Fernbleiben) (heute : Datum) : Option Wertung :=
   geltend f.aufforderung <|
     if !f.fachschule || !f.schulpflichtErfuellt || f.gerechtfertigt || decide (f.tage ≤ 7) then .nein
@@ -433,7 +447,7 @@ example : abgemeldet { musterFern with schulpflichtErfuellt := false } ⟨2026, 
 
 /-! ## Ausschluss und Suspendierung (§ 76) -/
 
-/-- Muss die Schule ausschließen (§ 76 Abs 1)? Schwere Pflichtverletzung bei erfolglosen Erziehungsmitteln oder dauernde
+/-- Liegt ein Fall vor, in dem auszuschließen ist (§ 76 Abs 1; es entscheidet die Schulbehörde, Abs 4)? Schwere Pflichtverletzung bei erfolglosen Erziehungsmitteln oder dauernde
     Gefährdung; bei Schulpflichtigen nur, wenn die Erfüllung der Schulpflicht gesichert ist.
 
 @key 20001169/p76/abs1 -/
@@ -454,7 +468,8 @@ theorem schulpflichtige_ohne_sicherung (a b c : Wertung) : ausschluss a b c true
 
 example : ausschluss .ja .ja .ja true .nein = .nein := schulpflichtige_ohne_sicherung _ _ _
 
-/-- Suspendierung bei Gefahr im Verzug, höchstens vier Wochen (§ 76 Abs 3), in Tagen.
+/-- Suspendierung bei Gefahr im Verzug, höchstens vier Wochen (§ 76 Abs 3), in Tagen. Die Pflicht, sie früher aufzuheben,
+    sobald die Gefahr wegfällt, ist nicht modelliert.
 
 @key 20001169/p76/abs3/satz1
 @key 20001169/p76/abs3/satz2 -/

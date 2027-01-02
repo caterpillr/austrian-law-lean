@@ -62,6 +62,8 @@ Rechtssatz gefunden. Das Modell folgt deshalb dem Wortlaut.
 
 ## Nicht modelliert
 
+* Vorläufiger Besuch der nächsten Stufe (§ 117 Abs 3 und 4), Übergang der Zuständigkeit (§ 117 Abs 2) und Wiederaufnahme nach
+  einer Abmeldung (§ 102 Abs 5 Satz 2).
 * @nicht-modelliert 20000515/p5/abs1: allgemeine Vertretung durch Erziehungs- und Lehrberechtigte
 * @nicht-modelliert 20000515/p5/abs2: Volljährigkeit; als Eingabe `volljaehrig` beim Antrag, sonst ändert sie kein abgebildetes Ergebnis
 * @nicht-modelliert 20000515/p81/abs1: Maßstab der Leistungsbeurteilung, Wertung der Lehrperson
@@ -142,6 +144,8 @@ structure Zeugnis where
   praktikumEntfallen : Bool
   /-- § 71 Abs 6: Nachholen bewilligt. -/
   nachholenBewilligt : Bool
+  /-- § 90 Abs 2 Satz 4: Dies ist das Jahreszeugnis einer freiwillig wiederholten Schulstufe. -/
+  freiwilligWiederholt : Bool
 
 /-- Ergebnis der Berechtigung zum Aufsteigen. -/
 inductive Aufstieg where
@@ -168,12 +172,17 @@ def nachNoten (z : Zeugnis) : Aufstieg :=
 
 /-- Berechtigung zum Aufsteigen (§ 89): das fehlende Pflichtpraktikum der Fachschule geht vor (Abs 4).
 
+Wer freiwillig wiederholt, durfte schon aufsteigen; das günstigere Zeugnis davor bleibt maßgeblich, die Berechtigung also
+bestehen (§ 90 Abs 2 Satz 4).
+
+@key 20000515/p90/abs2/satz4
 @key 20000515/p89/abs1
 @key 20000515/p89/abs2
 @key 20000515/p89/abs3
 @key 20000515/p89/abs4 -/
 def aufsteigen (z : Zeugnis) : Aufstieg :=
-  if !z.berufsschule && z.praktikumFehlt && !z.praktikumEntfallen then
+  if z.freiwilligWiederholt then .berechtigt
+  else if !z.berufsschule && z.praktikumFehlt && !z.praktikumEntfallen then
     if z.nachholenBewilligt && nachNoten z != .nichtBerechtigt then .offen else .nichtBerechtigt
   else nachNoten z
 
@@ -181,7 +190,7 @@ def aufsteigen (z : Zeugnis) : Aufstieg :=
 def aufsteigenAm (tag : Datum) (z : Zeugnis) : Option Aufstieg := geltend tag (aufsteigen z)
 
 /-- Muster: Fachschule, alles beurteilt, ein „Nicht genügend“, in höherer Stufe vorgesehen, Konferenz bejaht. -/
-def muster : Zeugnis := ⟨true, 1, false, false, false, true, false, .ja, false, false, false⟩
+def muster : Zeugnis := ⟨true, 1, false, false, false, true, false, .ja, false, false, false, false⟩
 
 example : aufsteigen muster = .berechtigt := by decide
 example : aufsteigen { muster with nichtGenuegend := 0, konferenz := .nein } = .berechtigt := by decide
@@ -217,13 +226,16 @@ theorem wiederholer_mit_einem_nichtGenuegend (z : Zeugnis) (hb : z.alleBeurteilt
 example : aufsteigen { muster with wiederholt := true, vorherBefriedigend := true, konferenz := .offen } = .berechtigt :=
   wiederholer_mit_einem_nichtGenuegend _ rfl rfl rfl rfl rfl
 
-/-- Mit zwei oder mehr „Nicht genügend“ steigt niemand auf. -/
-theorem zwei_nichtGenuegend (z : Zeugnis) (h : 2 ≤ z.nichtGenuegend) : aufsteigen z = .nichtBerechtigt := by
+/-- Mit zwei oder mehr „Nicht genügend“ steigt niemand auf, außer nach einer freiwilligen Wiederholung. -/
+theorem zwei_nichtGenuegend (z : Zeugnis) (h : 2 ≤ z.nichtGenuegend) (hf : z.freiwilligWiederholt = false) :
+    aufsteigen z = .nichtBerechtigt := by
   have : nachNoten z = .nichtBerechtigt := by simp [nachNoten, h]
   unfold aufsteigen
-  split <;> simp [this]
+  simp only [hf]
+  split <;> simp_all
 
-example : aufsteigen { muster with nichtGenuegend := 3 } = .nichtBerechtigt := zwei_nichtGenuegend _ (by decide)
+example : aufsteigen { muster with nichtGenuegend := 3 } = .nichtBerechtigt := zwei_nichtGenuegend _ (by decide) rfl
+example : aufsteigen { muster with nichtGenuegend := 2, freiwilligWiederholt := true } = .berechtigt := by decide
 
 /-! ## Wiederholungsprüfung (§ 88) und Nachtragsprüfung (§ 81 Abs 3) -/
 
@@ -244,7 +256,7 @@ example : wiederholungspruefung 3 = false := by decide
 example : wiederholungspruefungFrei 2 = true := by decide
 
 /-- Ist die Dauer der Stundung zulässig (Satz 1)? Mindestens acht und höchstens zwölf Wochen, in Tagen. `bisLehrgang` ist bei
-    lehrgangsmäßige Berufsschulen die Zahl der Tage bis zum Beginn des nächsten der Schulstufe entsprechenden
+    lehrgangsmäßigen Berufsschulen die Zahl der Tage bis zum Beginn des nächsten der Schulstufe entsprechenden
     Lehrganges, sonst `none`; länger darf dort nicht gestundet werden. Ob dieser Beginn neben oder statt der zwölf Wochen begrenzt,
     sagt der Text nicht deutlich (dazwischen `offen`), ebenso nicht, was gilt, wenn er vor Ablauf von acht Wochen liegt. Geprüft wird
     nur die Dauer, nicht „ohne eigenes Verschulden“ und nicht die Erfolgsaussicht.
@@ -346,6 +358,8 @@ inductive Wiederholen where
   | darf
   /-- Nicht: die eine Wiederholung ist verbraucht und nicht verlängert. -/
   | darfNicht
+  /-- Nach der bewilligten Verlängerung der Höchstdauer: Ob eine zweite Wiederholung erlaubt ist, sagt § 90 Abs 3 nicht. -/
+  | offen
   /-- Wer zum Aufsteigen berechtigt ist, wiederholt nur auf bewilligtes Ansuchen (§ 90 Abs 2). -/
   | nurAufAnsuchen
   deriving DecidableEq, Repr
@@ -359,12 +373,12 @@ inductive Wiederholen where
 def wiederholen (aufstiegsberechtigt : Bool) (bisher : Nat) (verlaengert : Bool) : Wiederholen :=
   if aufstiegsberechtigt then .nurAufAnsuchen
   else if bisher = 0 then .darf
-  else if bisher = 1 && verlaengert then .darf
+  else if bisher = 1 && verlaengert then .offen
   else .darfNicht
 
 example : wiederholen false 0 false = .darf := by decide
 example : wiederholen false 1 false = .darfNicht := by decide
-example : wiederholen false 1 true = .darf := by decide
+example : wiederholen false 1 true = .offen := by decide
 example : wiederholen false 2 true = .darfNicht := by decide
 example : wiederholen true 0 false = .nurAufAnsuchen := by decide
 
@@ -387,14 +401,16 @@ example : verlaengerungMoeglich false false true = .offen := by decide
 @key 20000515/p90/abs2/satz2 -/
 def freiwilligBewilligen (rueckstandGrund einordnung : Wertung) (schonFreiwillig : Bool) (bisher : Nat)
     (verlaengert : Bool) : Wertung :=
-  if schonFreiwillig || wiederholen false bisher verlaengert != .darf then .nein else Wertung.und rueckstandGrund einordnung
+  if schonFreiwillig || wiederholen false bisher verlaengert == .darfNicht then .nein
+  else if wiederholen false bisher verlaengert == .offen then Wertung.und .offen (Wertung.und rueckstandGrund einordnung)
+  else Wertung.und rueckstandGrund einordnung
 
 example : freiwilligBewilligen .ja .ja false 0 false = .ja := by decide
 example : freiwilligBewilligen .ja .offen false 0 false = .offen := by decide
 example : freiwilligBewilligen .nein .offen false 0 false = .nein := by decide
 example : freiwilligBewilligen .ja .ja true 0 false = .nein := by decide
 example : freiwilligBewilligen .ja .ja false 1 false = .nein := by decide
-example : freiwilligBewilligen .ja .ja false 1 true = .ja := by decide
+example : freiwilligBewilligen .ja .ja false 1 true = .offen := by decide
 example : freiwilligBewilligen .ja .ja false 2 true = .nein := by decide
 
 /-! ## Abmeldung durch Fernbleiben (§ 102 Abs 5) -/
@@ -473,7 +489,8 @@ example : ausschlussAntrag .nein .nein .nein .offen = .offen := by decide
 /-- Suspendierung nur bei Gefahr in Verzug und höchstens vier Wochen (§ 106 Abs 4), in Tagen.
 
 @key 20000515/p106/abs4/satz1
-@key 20000515/p106/abs4/satz2 -/
+@key 20000515/p106/abs4/satz2
+@nicht-modelliert 20000515/p106/abs4/satz3: Aufhebung der Suspendierung, sobald die Gefahr wegfällt -/
 def suspendierung (gefahrInVerzug : Wertung) (tage : Nat) : Wertung :=
   if 28 < tage then .nein else gefahrInVerzug
 

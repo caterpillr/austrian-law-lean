@@ -12,7 +12,7 @@ Behinderung die Schule unzumutbar macht, ist eine Wertung und hier mit `offen` a
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Fragen zur Berufsschulpflicht in Salzburg und Tirol | `frage_sbg_lehrling_ohne_ausnahme`, `frage_sbg_fachschule`, `frage_sbg_gleichwertig`, `frage_sbg_berufsschule_strafe`, `frage_tir_vorher_besucht`, `frage_tir_gleichwertig`, `frage_tir_strafe`, `frage_tir_ein_fleck`, `frage_sbg_ein_fleck_berufsschule`, `frage_tir_beschwerde`, `frage_sbg_widerspruch_email`, `frage_sbg_fernbleiben_schulpflicht`, `frage_tir_zweimal_wiederholen`
+-- Modultabelle: Fragen zu Berufsschulpflicht, Aufsteigen, Wiederholen und Rechtsmitteln an landwirtschaftlichen Schulen in Salzburg und Tirol | `frage_sbg_lehrling_ohne_ausnahme`, `frage_sbg_fachschule`, `frage_sbg_gleichwertig`, `frage_sbg_berufsschule_strafe`, `frage_tir_vorher_besucht`, `frage_tir_gleichwertig`, `frage_tir_strafe`, `frage_tir_ein_fleck`, `frage_sbg_ein_fleck_berufsschule`, `frage_tir_beschwerde`, `frage_sbg_widerspruch_email`, `frage_sbg_fernbleiben_schulpflicht`, `frage_tir_zweimal_wiederholen`
 
 namespace AustrianLawLean.Fragen.LandwirtschaftsschulenSbgTir
 
@@ -123,11 +123,11 @@ theorem frage_sbg_fernbleiben_schulpflicht :
 
 /-- **Frage:** Sie haben in Tirol an einer landwirtschaftlichen Fachschule schon einmal eine Schulstufe wiederholt. Dürfen Sie noch
     einmal eine wiederholen?
-    **Antwort:** Nein, außer die Schulleitung verlängert auf Ihr Ansuchen die Höchstdauer um ein Schuljahr. Das kann sie, wenn der
-    längere Besuch durch Krankheit, eine freiwillige Wiederholung oder gleichwertige Gründe bedingt ist (§ 90 Abs 3 Tiroler
+    **Antwort:** Nein, grundsätzlich darf nur einmal wiederholt werden. Die Schulleitung kann auf Ansuchen die Höchstdauer des
+    Schulbesuchs um ein Jahr verlängern; ob Sie dann noch einmal wiederholen dürfen, ist offen (§ 90 Abs 3 Tiroler
     Landwirtschaftliches Schulgesetz 2012). -/
 theorem frage_tir_zweimal_wiederholen :
     AustrianLawLean.TirLWSchG.Schulverhaeltnis.wiederholen false 1 false = .darfNicht ∧
-      AustrianLawLean.TirLWSchG.Schulverhaeltnis.wiederholen false 1 true = .darf := by decide
+      AustrianLawLean.TirLWSchG.Schulverhaeltnis.wiederholen false 1 true = .offen := by decide
 
 end AustrianLawLean.Fragen.LandwirtschaftsschulenSbgTir
