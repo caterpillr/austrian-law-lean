@@ -9,8 +9,7 @@ import AustrianLawLean.Grundlagen.Datum
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Vertragsbedienstetengesetz 1948 (VBG, Gesetzesnummer `10008115`):
 § 59 (`NOR40274552`), § 60 (`NOR40034687`), § 60a (`NOR40185729`), § 61 (`NOR40274553`), § 62 (`NOR12109160`), § 63 (`NOR40103771`).
 
-Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Gehaltsgesetz 1956 (GehG, Gesetzesnummer `10008163`), ergänzend gelesen, nur für die dort genannten Beträge und Stufengrenzen:
-§ 111 (`NOR40274418`), § 112 (`NOR40274419`).
+Ergänzend gelesen: Gehaltsgesetz 1956 § 111 (`NOR40274418`) und § 112 (`NOR40274419`), nur für die dort genannten Beträge und Stufengrenzen.
 
 Personenkreis: Vertragsbedienstete des Bundes im Krankenpflegedienst. Beamtinnen und Beamte (§§ 231a bis 231c BDG, `BDG.PostKrankenpflege`), Landes- und Gemeindebedienstete
 fallen nicht darunter. Wer dem Schema gk angehört, steht in `VBG.GesundheitsPflege`.

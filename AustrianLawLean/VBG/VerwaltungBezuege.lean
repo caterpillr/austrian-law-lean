@@ -9,8 +9,7 @@ import AustrianLawLean.GehG.Gehaltsschema
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Vertragsbedienstetengesetz 1948 (VBG, Gesetzesnummer `10008115`):
 § 73 (`NOR40274557`), § 74 (`NOR40274558`), § 75 (`NOR40212527`), § 76 (`NOR12116841`), § 78 (`NOR40034711`), § 78a (`NOR40274559`).
 
-Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Gehaltsgesetz 1956 (GehG, Gesetzesnummer `10008163`), ergänzend gelesen, nur für die verwendeten Beträge:
-§ 31 (`NOR40274362`), § 40a (`NOR40274364`), § 40b (`NOR40274365`), § 40c (`NOR40274366`).
+Ergänzend gelesen: Gehaltsgesetz 1956 § 31 (`NOR40274362`), § 40a (`NOR40274364`), § 40b (`NOR40274365`) und § 40c (`NOR40274366`), nur für die verwendeten Beträge.
 
 Personenkreis: Vertragsbedienstete des Bundes der Schemata v und h (§§ 73 bis 76 und 78); § 78a nennt weitere Bedienstete und die Landesvertragslehrpersonen. Beamtinnen und Beamte sowie sonstige Landes- und
 Gemeindebedienstete fallen nicht darunter, soweit § 78a sie nicht nennt. § 72 gibt es seit 1. Jänner 2023 nicht mehr, § 77 steht in `VBG.Entlohnung`.
