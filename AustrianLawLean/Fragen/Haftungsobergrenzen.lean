@@ -39,8 +39,7 @@ theorem frage_umklassifizierung_bgld :
     AustrianLawLean.BgldGHOG.reduktionspflichtig 2027 100 100 false = some true := by
   decide
 
-/-- **Frage:** Gilt die Haftungsobergrenze nach dem Burgenländischen Gemeinde-Haftungsobergrenzengesetz 2018 schon für das
-Rechnungsjahr 2018?
+/-- **Frage:** Gilt die gesetzliche Haftungsobergrenze für die Gemeinden im Burgenland schon für das Rechnungsjahr 2018?
     **Antwort:** Nein. Das Gesetz ist nach § 7 auf die Rechnungsjahre ab 2019 anzuwenden. Was davor galt, ist hier nicht geprüft. -/
 theorem frage_geltung_bgld : AustrianLawLean.BgldGHOG.einhaltung 2018 0 1000000000 false = none := by
   decide

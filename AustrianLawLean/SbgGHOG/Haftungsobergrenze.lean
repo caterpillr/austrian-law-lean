@@ -87,7 +87,6 @@ def einhaltung (rechnungsjahr summeCent bemessungCent : Nat) (durchUmklassifizie
 zurückzuführen, außer sie beruht auf einer Umklassifizierung oder auf einer sonstigen Passivüberschreitung (Tatsache, Eingabe).
 @key p5/abs1/satz1
 @key p5/abs2/satz1
-@nicht-modelliert p5/abs2/satz2: Anstreben der Reduktion binnen angemessener Frist nach den wirtschaftspolitischen Möglichkeiten, Wertung
 -/
 def reduktionspflichtig (rechnungsjahr summeCent bemessungCent : Nat) (durchUmklassifizierungOderPassiv : Bool) : Option Bool :=
   if rechnungsjahr < 2018 then none
@@ -95,9 +94,10 @@ def reduktionspflichtig (rechnungsjahr summeCent bemessungCent : Nat) (durchUmkl
 
 /-- § 5 Abs 1 Satz 2 und Abs 2 Satz 3 (Lesart, siehe Kopf): Neu vergeben werden höchstens 20 % der Verringerung, ganzzahlig
 5 · neu ≤ Verringerung. Beruht die Überschreitung auf einer Umklassifizierung oder sonstigen Passivüberschreitung, ist diese
-Grenze nicht anzuwenden. Die Verringerung zählt nur bis zum Erreichen der Obergrenze (Eingabe).
+Grenze nicht anzuwenden (§ 5 Abs 2, letzter Satz). Das Anstreben der Reduktion binnen angemessener Frist (§ 5 Abs 2 Satz 2) ist eine
+Wertung und nicht gerechnet. Die Verringerung zählt nur bis zum Erreichen der Obergrenze (Eingabe).
 @key p5/abs1/satz2
-@key p5/abs2/satz3
+@key p5/abs2/satz2
 -/
 def neuvergabeZulaessig (verringerungCent neuCent : Nat) (durchUmklassifizierungOderPassiv : Bool) : Bool :=
   durchUmklassifizierungOderPassiv || decide (5 * neuCent ≤ verringerungCent)
