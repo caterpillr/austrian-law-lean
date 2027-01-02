@@ -133,3 +133,10 @@ Prüfblatt ‚no effect‘: § 3 Abs 2 Satz 3 und § 6 halten; § 5 hält nicht 
 | Klasse 3.2 | Keine Zeile: die Seite „Beträge“ führt Jahresspalten, der Wert für 2027 steht nicht im Text. |
 | Klasse 4.1 bis 4.8, 4.10 | Behoben (Prosa in Kopf, Docstrings und Fragen). |
 | Klasse 4.9 | Die vier Sätze sind als ausgewiesen gekennzeichnet. |
+
+## Endkontrolle: Betragsgrenzen ab 2027
+
+| Fund | Erledigung |
+|---|---|
+| Klasse 1: Ein Kaufpreis von 8.500 Euro am 2. Jänner 2027 war `offen`, auch in der Frage. Der Betrag, an dem die Erhöhung hängt (§ 32 Abs 3 Z 2 Oö. GG 2001), ist kundgemacht: 3.402,9 Euro bis 30. Juni 2026 (`LOO40025717`), 3.515,2 Euro ab 1. Juli 2026 (`LOO40026732`), 3.555,6 Euro ab 1. August 2027 (`LOO40027303`, LGBl. Nr. 115/2026). Nach jeder Lesart liegt die Obergrenze 2027 unter 8.360 Euro. | Behoben: `kaufpreisInGrenzen` rechnet 2027 mit beiden Ausgangswerten und antwortet nur dazwischen `offen`; Sätze `kaufpreis_obergrenze_2027`, `kaufpreis_untergrenze_2027`, `ooefahrradv_2027_zu_teuer`. Ab 2028 bleibt der Preis offen. |
+| Ein Preis zwischen 776 und 800 Euro oder knapp über 8.000 Euro hängt 2027 an der Lesart von „erhöhen sich ab 1. Jänner 2027“. | Als Lesart im Kopf ausgewiesen; offene Frage. |

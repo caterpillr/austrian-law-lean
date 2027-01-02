@@ -3,8 +3,8 @@ import AustrianLawLean.OoeFahrradV.Zurverfuegung
 /-!
 # Fragen: Fahrrad vom Land für Bedienstete in Oberösterreich (Fassung ab 19. März 2026)
 
-Beispielfragen an `OoeFahrradV.Zurverfuegung` (`zulassung`). Die Antworten gelten für die Fassung ab 19. März 2026; die Höhe der Betragsgrenzen
-ist bis 31. Dezember 2026 bekannt, und die Antworten stehen unter den genannten Annahmen (Wertungen, Tatsachen, Monate als volle Monate).
+Beispielfragen an `OoeFahrradV.Zurverfuegung` (`zulassung`). Die Antworten gelten für die Fassung ab 19. März 2026; die
+Betragsgrenzen sind bis Ende 2027 gerechnet, und die Antworten stehen unter den genannten Annahmen (Wertungen, Tatsachen, Monate als volle Monate).
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -40,10 +40,12 @@ theorem frage_ooe_fahrrad_pension :
   decide
 
 /-- **Frage:** Sie arbeiten beim Land Oberösterreich und möchten am 2. Jänner 2027 ein Fahrrad um 8.500 Euro beziehen. Ist das möglich?
-    **Antwort:** Das ist offen. Die Betragsgrenzen erhöhen sich ab 1. Jänner 2027 im selben Ausmaß wie ein Wert des Oö. Gehaltsgesetzes
-    2001, und um wie viel, steht nicht in der Verordnung. Bis 31. Dezember 2026 galten 8.000 Euro (§ 3 Abs 4 Oö. Fahrrad-Verordnung). -/
+    **Antwort:** Nein. Die Obergrenze von 8.000 Euro steigt ab 2027 nur so stark wie ein Betrag im Oö. Gehaltsgesetz 2001. Selbst wenn man
+    dessen Erhöhung von 2026 mitzählt, sind es bis Juli 2027 höchstens rund 8.264 Euro und ab August höchstens rund 8.359 Euro (§ 3 Abs 4
+    Oö. Fahrrad-Verordnung, § 32 Abs 3 Z 2 Oö. Gehaltsgesetz 2001). -/
 theorem frage_ooe_fahrrad_2027 :
-    zulassung { beispielAntrag with stichtag := ⟨2027, 1, 2⟩, kaufpreisCent := 850000 } = .offen := by
+    zulassung { beispielAntrag with stichtag := ⟨2027, 1, 2⟩, kaufpreisCent := 850000 } = .ausgeschlossen ∧
+      kaufpreisInGrenzen ⟨2027, 7, 31⟩ 826402 = .nein ∧ kaufpreisInGrenzen ⟨2027, 8, 1⟩ 835899 = .nein := by
   decide
 
 end AustrianLawLean.Fragen.OoeFahrrad

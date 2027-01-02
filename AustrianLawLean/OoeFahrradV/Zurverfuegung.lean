@@ -37,8 +37,10 @@ ein unbefristetes Dienstverhältnis (heute „Entfallen“); § 3 Abs 3 sah nach
 vor (heute nicht mehr); die Betragsgrenzen waren 750 und 7.000 Euro und erhöhten sich ab 1. Jänner 2025 (heute 776 und 8.000 Euro).
 Für Stichtage vor dem 19. März 2026 gibt `zulassung` deshalb `offen` zurück. § 4 in der früheren Fassung ist nicht modelliert.
 
-Ab 1. Jänner 2027 gilt die Fassung weiter, soweit der Text bekannt ist; die erhöhten Betragsgrenzen stehen nicht im Text. Deshalb
-bleibt dort die Obergrenze `offen`; ein Preis unter 776 Euro und die übrigen feststehenden Ausschlüsse gelten weiter.
+Ab 1. Jänner 2027 erhöhen sich die Betragsgrenzen im Ausmaß des Betrags in § 32 Abs 3 Z 2 Oö. GG 2001 (Gesetzesnummer 20000113). Dieser Betrag
+war 3.402,9 Euro beim Inkrafttreten der Fassung (`LOO40025717`), ist seit 1. Juli 2026 3.515,2 Euro (`LOO40026732`) und ab 1. August 2027 3.555,6 Euro
+(`LOO40027303`, LGBl. Nr. 115/2026 vom 22. Dezember 2026, Artikel II und III). Ab 2028 ist kein Betrag
+kundgemacht (Stand 2. Jänner 2027); dort bleibt der Preis `offen`, außer er liegt unter 776 Euro.
 
 ## Rechtsprechung
 
@@ -66,6 +68,9 @@ Keine.
   Den Zusatz „ausgehend von zwölf Monatsbezügen“ liest das Modell so, dass je Jahr auf zwölf Bezüge (ohne Sonderzahlungen) verteilt
   wird; eine andere Lesart des Zusatzes ist nicht ausgeschlossen.
 * **Lesart, Betragsgrenzen (§ 3 Abs 4 Satz 1):** Beide Grenzen sind eingeschlossen („nicht übersteigen“, „nicht unterschreiten“).
+* **Lesarten, Erhöhung ab 2027 (§ 3 Abs 4 Satz 2):** Der Text nennt keinen Ausgangswert. Zählen nur Erhöhungen ab 1. Jänner 2027, bleiben die
+  Grenzen bis Ende Juli 2027 bei 776 und 8.000 Euro; zählt auch die Erhöhung von 2026 nach dem Inkrafttreten der Fassung, sind es schon ab
+  Jänner rund 802 und 8.264 Euro. Wo beide verschieden ausgehen, antwortet `kaufpreisInGrenzen` mit `offen`. Eine Rundung ordnet der Text nicht an.
 * **Annahme, Tatsachen:** Die Eingaben `fahrradImSinn` (§ 2 Z 1), `exekutionOderInsolvenz`, `dienstzeitMonate`, `altersteilzeitOderSabbatical`,
   `karenzOderFreistellung`, `schlechteBeurteilung` und `bereitsFahrrad` sind vom Antragsteller bzw. vom Dienstgeber festzustellen und werden
   nicht aus dem Text abgeleitet. `dienstzeitMonate` enthält die angerechnete Lehrzeit (§ 3 Abs 1 Z 3 Satz 2) und die Überlassung (Satz 3).
@@ -85,10 +90,11 @@ Keine.
   einer genannten Grenze fest, dass ein Ausschluss gilt, ist das Ergebnis `ausgeschlossen`, auch wenn eine Wertung `offen` ist.
 * **Das Modell gibt nie „Anspruch“:** Der Typ `Zulassung` hat kein Ergebnis „Anspruch“; `genannteVoraussetzungenErfuellt` ist nur die Feststellung,
   dass die genannten Voraussetzungen erfüllt sind (`beispiel_genannt`). Die Bewilligung bleibt Ermessen.
-* **Vor der Fassung bleibt das Ergebnis offen, und ab 1. Jänner 2027 die Obergrenze** (`ooefahrradv_ausserhalb_offen`, `ooefahrradv_fassung_grenzen`):
-  Vor dem 19. März 2026 entscheidet das Modell nichts. Ab 1. Jänner 2027 entscheidet es feststehende Ausschlüsse weiter, auch einen Preis unter 776 Euro; sonst bleibt der Preis offen.
+* **Vor der Fassung bleibt das Ergebnis offen** (`ooefahrradv_ausserhalb_offen`): Vor dem 19. März 2026 entscheidet das Modell nichts.
+* **Die Preisgrenzen steigen 2027 kaum** (`kaufpreis_obergrenze_2027`, `kaufpreis_untergrenze_2027`, `ooefahrradv_2027_zu_teuer`): Die Obergrenze liegt
+  bis Juli 2027 je nach Lesart bei 8.000 oder rund 8.264 Euro, ab August bei rund 8.092 oder 8.359 Euro.
 * **Die Grenzen sind scharf** (`kaufpreis_grenzen`, `ooefahrradv_dienstzeit_grenze`, `ooefahrradv_pension_grenze`, `ooefahrradv_laufzeit_grenze`):
-  776 Euro und 8.000 Euro sind erlaubt, 775,99 Euro und 8.000,01 Euro nicht; 24 Monate Dienstzeit genügen, 23 nicht; 49 Monate bis zum
+  Bis 31. Dezember 2026 sind 776 Euro und 8.000 Euro erlaubt, 775,99 Euro und 8.000,01 Euro nicht; 24 Monate Dienstzeit genügen, 23 nicht; 49 Monate bis zum
   Pensionsalter genügen, 48 nicht; 60 Monate Laufzeit sind erlaubt, 61 nicht.
 * **Abzug nach Zehntel, ohne Rundung** (`abzug_monoton`, `abzug_grenze`): Wird der Aufwandsbeitrag kleiner, bleibt der Abzug in der Grenze.
   Grenzfall: bei einer Laufzeit von 12 Monaten und einem Bruttomonatsbezug von 2.000 Euro sind 2.400 Euro erlaubt, 2.400,01 Euro nicht.
@@ -105,8 +111,6 @@ Keine.
 * **§ 3 Abs 1 Z 4 Satz 2 (Sperre während der Laufzeit):** Altersteilzeit, Sabbatical und Alters-Sabbatical sind während einer Vereinbarung
   ausgeschlossen. Das betrifft Vereinbarungen nach dem Antrag, nicht die Zulassung; Z 4 Satz 1 ist modelliert.
 * **§ 3 Abs 2 Satz 3 (vorzeitiger Widerruf):** Eine Entscheidung im Einzelfall, kein Rechnungsschritt.
-* **§ 3 Abs 4 Satz 2 (Erhöhung ab 2027):** Der Erhöhungssatz des § 32 Abs 3 Z 2 Oö. GG 2001 steht nicht im Text; die Preisprüfung bleibt ab
-  2027 offen.
 * **§ 3 Abs 5 (Abzug vom Nettomonatsbezug):** Gilt erst, wenn eine steuerliche Begünstigung wegfällt; „sofern nichts anderes vereinbart wird“.
 * **§ 4 Abs 1 Satz 4 und 5 (Abzugsverfahren, Umwandlung):** Die Form des Abzugs von Amts wegen ist keine Zahl und wird nicht gerechnet.
 * **§ 5 (Ausstattung, Schloss, Nutzung, Haftung, Instandhaltung, Versicherung):** Pflichten des Bediensteten; keine Rechnung.
@@ -125,17 +129,13 @@ open AustrianLawLean.Grundlagen
 @nicht-modelliert 20001339/p6: Inkrafttreten mit der Kundmachung, der Tag wird nicht gerechnet -/
 def fassungsbeginn : Datum := ⟨2026, 3, 19⟩
 
-/-- Letzter Tag, für den die Betragsgrenzen des § 3 Abs 4 feststehen; ab 1. Jänner 2027 erhöhen sie sich nach einem Satz, den der Text nicht nennt.
-@nicht-modelliert 20001339/p3/abs4/satz2: Erhöhung ab 2027 nach § 32 Abs 3 Z 2 Oö. GG 2001, der Satz steht nicht im Text -/
+/-- Letzter Tag, an dem die Betragsgrenzen des § 3 Abs 4 Satz 1 unverändert gelten; ab 1. Jänner 2027 erhöhen sie sich nach Satz 2. -/
 def letzterTag : Datum := ⟨2026, 12, 31⟩
 
 /-- Gilt die Fassung am Stichtag? Die Fassung ist ab 19. März 2026 bekannt; spätere Änderungen sind nicht bekannt. -/
 def fassungGilt (d : Datum) : Bool :=
   Datum.le fassungsbeginn d
 
-/-- Stehen die Betragsgrenzen am Stichtag fest? Bis 31. Dezember 2026. -/
-def betragsgrenzenBekannt (d : Datum) : Bool :=
-  Datum.le d letzterTag
 
 /-- **§ 3 Abs 4 Satz 1** (Fassung ab 19. März 2026): Bruttokaufpreis höchstens 8.000 Euro, in Cent.
 @key 20001339/p3/abs4/satz1 -/
@@ -144,6 +144,31 @@ def kaufpreisObergrenzeCent : Nat := 800000
 /-- **§ 3 Abs 4 Satz 1** (Fassung ab 19. März 2026): Bruttokaufpreis mindestens 776 Euro, in Cent.
 @key 20001339/p3/abs4/satz1 -/
 def kaufpreisUntergrenzeCent : Nat := 77600
+
+/-- Betrag des § 32 Abs 3 Z 2 Oö. GG 2001 im Jahr 2027, in Zehntel-Euro: 3.515,2 Euro, ab 1. August 2027 3.555,6 Euro (LGBl. Nr. 115/2026).
+`none` vor 2027 (dort gilt § 3 Abs 4 Satz 1) und ab 2028 (kein Betrag kundgemacht, Stand 2. Jänner 2027). -/
+def bezugswert2027 (d : Datum) : Option Nat :=
+  if d.lt ⟨2027, 1, 1⟩ || Datum.le ⟨2028, 1, 1⟩ d then none
+  else if d.lt ⟨2027, 8, 1⟩ then some 35152 else some 35556
+
+/-- Liegt der Preis `p` (Cent) in den Grenzen, wenn beide im Verhältnis `wert / basis` erhöht sind? Ohne Rundung:
+`776 · wert / basis ≤ p ≤ 8000 · wert / basis`, mit `basis` ausmultipliziert. -/
+def inErhoehtenGrenzen (p basis wert : Nat) : Bool :=
+  decide (kaufpreisUntergrenzeCent * wert ≤ p * basis) && decide (p * basis ≤ kaufpreisObergrenzeCent * wert)
+
+/-- **§ 3 Abs 4:** Liegt der Bruttokaufpreis am Tag `d` in den Grenzen? Bis 31. Dezember 2026 gelten 776 und 8.000 Euro (Satz 1). 2027 rechnet
+das Modell Satz 2 in zwei Lesarten (siehe Kopf): Erhöhung gegenüber dem Betrag am Jahresende 2026 (3.515,2 Euro) oder gegenüber dem Betrag beim
+Inkrafttreten der Fassung (3.402,9 Euro); gehen sie auseinander, `offen`. Ab 2028 steht nur fest, dass ein Preis unter 776 Euro zu niedrig ist.
+@key 20001339/p3/abs4/satz1
+@key 20001339/p3/abs4/satz2 -/
+def kaufpreisInGrenzen (d : Datum) (p : Nat) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
+  if Datum.le d letzterTag then .ofBool (inErhoehtenGrenzen p 1 1)
+  else match bezugswert2027 d with
+    | none => if p < kaufpreisUntergrenzeCent then .nein else .offen
+    | some w =>
+      let abJahresende := inErhoehtenGrenzen p 35152 w
+      let abFassung := inErhoehtenGrenzen p 34029 w
+      if abJahresende = abFassung then .ofBool abJahresende else .offen
 
 /-- **§ 2 Z 2 und Z 3** (Aufwandsbeitrag, Gesamtbetrag in Cent): die Anschaffungs- oder Leasingkosten abzüglich des Beitrags des
 Dienstgebers, dazu die Versicherungskosten und die Servicegebühren. Ein Dienstgeberbeitrag, der die Kosten übersteigt, ist eine
@@ -290,11 +315,9 @@ def pensionsabstandZuKurz (a : Antrag) : Bool :=
     | some m => decide (m ≤ 48)
     | none => false
 
-/-- Der Kaufpreis liegt feststehend außerhalb der Grenzen (beide eingeschlossen). Unter 776 Euro liegt er auch nach der Erhöhung ab
-2027 (Lesart: die Grenzen ‚erhöhen sich‘, sinken also nicht); die Obergrenze steht nur bis 31. Dezember 2026 fest. -/
+/-- Der Kaufpreis liegt feststehend außerhalb der Grenzen (`kaufpreisInGrenzen`). -/
 def kaufpreisAusserhalb (a : Antrag) : Bool :=
-  decide (a.kaufpreisCent < kaufpreisUntergrenzeCent) ||
-    (betragsgrenzenBekannt a.stichtag && decide (kaufpreisObergrenzeCent < a.kaufpreisCent))
+  feststehendNein (kaufpreisInGrenzen a.stichtag a.kaufpreisCent)
 
 /-- Der Abzug ist feststehend über einem Zehntel des Bruttomonatsbezugs. -/
 def abzugZuHoch (a : Antrag) : Bool :=
@@ -316,13 +339,13 @@ def feststehendAusgeschlossen (a : Antrag) : Bool :=
     || feststehendNein a.budgetMittel || feststehendNein a.keineDienstlichenInteressen
     || kaufpreisAusserhalb a || abzugZuHoch a
 
-/-- Etwas ist nicht berechenbar oder nicht entschieden: fehlende Grenze, nicht gegebener Pensionsabstand, Laufzeit null, Betragsgrenzen
-nach 31. Dezember 2026, oder eine Wertung ist `offen`. -/
+/-- Etwas ist nicht berechenbar oder nicht entschieden: fehlende Grenze, nicht gegebener Pensionsabstand, Laufzeit null, ein Preis
+zwischen den Lesarten der Erhöhung ab 2027, oder eine Wertung ist `offen`. -/
 def offenBleibt (a : Antrag) : Bool :=
   (match a.dienstart with
     | .beamter => false
     | .vertragsbedienstet => a.monateEndeBisPensionsalter.isNone)
-    || !betragsgrenzenBekannt a.stichtag
+    || wertungUnentschieden (kaufpreisInGrenzen a.stichtag a.kaufpreisCent)
     || (abzugInGrenze a.aufwandsbeitragCent a.laufzeitMonate a.bruttomonatCent).isNone
     || wertungUnentschieden a.existenzminimum || wertungUnentschieden a.steuerbegunstigung
     || wertungUnentschieden a.budgetMittel || wertungUnentschieden a.keineDienstlichenInteressen
@@ -444,19 +467,40 @@ theorem ooefahrradv_vor_fassung_offen :
     zulassung { beispielAntrag with stichtag := ⟨2026, 3, 18⟩, dienstzeitMonate := 23 } = .offen := by
   decide
 
-/-- Ab 1. Jänner 2027 sind die erhöhten Betragsgrenzen nicht bekannt: dort bleibt die Preisprüfung offen. -/
-theorem ab_2027_offen :
-    zulassung { beispielAntrag with stichtag := ⟨2027, 1, 2⟩, kaufpreisCent := 850000 } = .offen := by
+/-- 2027 schließen 8.500 Euro in beiden Lesarten aus, auch nach der Erhöhung im August. -/
+theorem ooefahrradv_2027_zu_teuer :
+    zulassung { beispielAntrag with stichtag := ⟨2027, 1, 2⟩, kaufpreisCent := 850000 } = .ausgeschlossen ∧
+    zulassung { beispielAntrag with stichtag := ⟨2027, 8, 1⟩, kaufpreisCent := 850000 } = .ausgeschlossen := by
   decide
 
-/-- Die Grenztage der Fassung: vom 19. März bis 31. Dezember 2026 entscheidet das Modell den Preis; ab 1. Jänner 2027 bleibt die Obergrenze
-offen, feststehende Ausschlüsse (auch ein Preis unter 776 Euro) gelten weiter. -/
+/-- Obergrenze 2027: bis Juli 8.000 Euro oder rund 8.264 Euro, ab August rund 8.092 oder 8.359 Euro, je nach Lesart; dazwischen `offen`. -/
+theorem kaufpreis_obergrenze_2027 :
+    kaufpreisInGrenzen ⟨2027, 7, 31⟩ 800000 = .ja ∧ kaufpreisInGrenzen ⟨2027, 7, 31⟩ 800001 = .offen ∧
+    kaufpreisInGrenzen ⟨2027, 7, 31⟩ 826401 = .offen ∧ kaufpreisInGrenzen ⟨2027, 7, 31⟩ 826402 = .nein ∧
+    kaufpreisInGrenzen ⟨2027, 8, 1⟩ 809194 = .ja ∧ kaufpreisInGrenzen ⟨2027, 8, 1⟩ 809195 = .offen ∧
+    kaufpreisInGrenzen ⟨2027, 8, 1⟩ 835898 = .offen ∧ kaufpreisInGrenzen ⟨2027, 8, 1⟩ 835899 = .nein := by
+  decide
+
+/-- Untergrenze 2027: bis Juli 776 Euro oder rund 802 Euro, ab August rund 785 oder 811 Euro, je nach Lesart; dazwischen `offen`. -/
+theorem kaufpreis_untergrenze_2027 :
+    kaufpreisInGrenzen ⟨2027, 1, 1⟩ 77599 = .nein ∧ kaufpreisInGrenzen ⟨2027, 1, 1⟩ 77600 = .offen ∧
+    kaufpreisInGrenzen ⟨2027, 1, 1⟩ 80160 = .offen ∧ kaufpreisInGrenzen ⟨2027, 1, 1⟩ 80161 = .ja ∧
+    kaufpreisInGrenzen ⟨2027, 8, 1⟩ 78491 = .nein ∧ kaufpreisInGrenzen ⟨2027, 8, 1⟩ 78492 = .offen ∧
+    kaufpreisInGrenzen ⟨2027, 8, 1⟩ 81082 = .offen ∧ kaufpreisInGrenzen ⟨2027, 8, 1⟩ 81083 = .ja := by
+  decide
+
+/-- Die Grenztage: Fassungsbeginn, Jahreswechsel und das Ende der kundgemachten Beträge (ab 2028 `offen`, außer der Preis liegt unter 776 Euro
+oder ein anderer Ausschluss steht fest). -/
 theorem ooefahrradv_fassung_grenzen :
     zulassung { beispielAntrag with stichtag := ⟨2026, 3, 19⟩ } = .genannteVoraussetzungenErfuellt ∧
     zulassung { beispielAntrag with stichtag := ⟨2026, 12, 31⟩ } = .genannteVoraussetzungenErfuellt ∧
-    zulassung { beispielAntrag with stichtag := ⟨2027, 1, 1⟩ } = .offen ∧
-    zulassung { beispielAntrag with stichtag := ⟨2027, 1, 1⟩, dienstzeitMonate := 23 } = .ausgeschlossen ∧
-    zulassung { beispielAntrag with stichtag := ⟨2027, 1, 1⟩, kaufpreisCent := 77599 } = .ausgeschlossen := by
+    zulassung { beispielAntrag with stichtag := ⟨2026, 12, 31⟩, kaufpreisCent := 800001 } = .ausgeschlossen ∧
+    zulassung { beispielAntrag with stichtag := ⟨2027, 1, 1⟩ } = .genannteVoraussetzungenErfuellt ∧
+    zulassung { beispielAntrag with stichtag := ⟨2027, 1, 1⟩, kaufpreisCent := 800001 } = .offen ∧
+    zulassung { beispielAntrag with stichtag := ⟨2027, 12, 31⟩ } = .genannteVoraussetzungenErfuellt ∧
+    zulassung { beispielAntrag with stichtag := ⟨2028, 1, 1⟩ } = .offen ∧
+    zulassung { beispielAntrag with stichtag := ⟨2028, 1, 1⟩, dienstzeitMonate := 23 } = .ausgeschlossen ∧
+    zulassung { beispielAntrag with stichtag := ⟨2028, 1, 1⟩, kaufpreisCent := 77599 } = .ausgeschlossen := by
   decide
 
 end AustrianLawLean.OoeFahrradV
