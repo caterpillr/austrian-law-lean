@@ -16,9 +16,9 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.KtnDRG
 
 /-- **Frage:** Sie sind Landesbeamtin in Kärnten, im März 1969 geboren, und wollen mit der Korridorpension gehen. Reicht eine
-    Erklärung, die Sie im September 2031 schriftlich abgeben, für Ende März 2032? **Antwort:** Ja, weil Sie im März 2032
-    63 werden und die Erklärung frühestens mit Ende des sechsten Monats nach der Abgabe wirkt; im August 2031 abgegeben wirkt sie
-    nicht schon mit Ende Februar 2032. Fallen Sie unter das Kärntner Pensionsgesetz 2010, brauchen Sie außerdem die nötige
+    Erklärung ohne späteren Termin, die Sie im September 2031 schriftlich abgeben, für Ende März 2032? **Antwort:** Ja, weil Sie im März 2032
+    63 werden und die Erklärung frühestens mit Ende des sechsten Monats nach der Abgabe wirkt; im August 2031 ohne Termin
+    abgegeben würde sie schon mit Ende Februar 2032 wirken, also vor Ihrem 63. Geburtstag, und darum nicht. Fallen Sie unter das Kärntner Pensionsgesetz 2010, brauchen Sie außerdem die nötige
     Dienstzeit, und eine laufende Maßnahme nach § 114 schiebt den Termin hinaus (§ 15b Kärntner Dienstrechtsgesetz). -/
 theorem frage_ktn_korridor :
     Ruhestand.korridorWirksam Ruhestand.musterErklaerung = .ja
@@ -45,10 +45,10 @@ theorem frage_ktn_bedingte_strafe :
     oder vorrangig dem anderen Elternteil zusteht. Ohne so
     einen Anlass gibt es beim freiwilligen Austritt keine (§ 171 Kärntner Dienstrechtsgesetz). -/
 theorem frage_ktn_abfertigung_kind :
-    Abfertigung.gebuehrt ⟨2031, 3, 31⟩ false .freiwilligerAustritt (some Abfertigung.musterAnlass) = .ja
-      ∧ Abfertigung.gebuehrt ⟨2031, 3, 31⟩ false .freiwilligerAustritt none = .nein := by decide +kernel
+    Abfertigung.gebuehrt ⟨2031, 3, 31⟩ false false .freiwilligerAustritt (some Abfertigung.musterAnlass) = .ja
+      ∧ Abfertigung.gebuehrt ⟨2031, 3, 31⟩ false false .freiwilligerAustritt none = .nein := by decide +kernel
 
-/-- **Frage:** Wie viele Monatsbezüge sind das nach zwölf Dienstjahren für eine Kärntner Landesbeamtin, die aus diesem Anlass
+/-- **Frage:** Wie viele Monatsbezüge sind das nach zwölf Jahren ruhegenussfähiger Gesamtdienstzeit für eine Kärntner Landesbeamtin, die aus diesem Anlass
     austritt? **Antwort:** Das Vierfache des Monatsbezugs, ab 15 Jahren wäre es das Sechsfache (§ 172 Abs 2 Kärntner
     Dienstrechtsgesetz). -/
 theorem frage_ktn_abfertigung_hoehe :
@@ -65,11 +65,11 @@ theorem frage_ktn_jubilaeum_38 :
 /-- **Frage:** Sie treten 2027 als Kärntner Landesbeamtin freiwillig aus. Wird Ihr nicht verbrauchter Urlaub ausbezahlt?
     **Antwort:** Ja, auch beim freiwilligen Austritt,
     außer Sie wechseln direkt in ein anderes Dienstverhältnis zum Land. Nicht ausbezahlt wird, was Sie trotz rechtzeitiger und nachweisbarer
-    Aufforderung nicht genommen haben, außer Krankheit oder Unfall haben das verhindert; bei Entlassung oder Amtsverlust gibt es
-    nichts (§ 170a Kärntner Dienstrechtsgesetz). -/
+    Aufforderung nicht genommen haben, außer Krankheit, Unfall oder Gebrechen haben das verhindert; bei Entlassung oder Amtsverlust
+    gibt es nach dem Gesetzestext nichts, ob das Unionsrecht dem widerspricht, ist offen (§ 170a Kärntner Dienstrechtsgesetz). -/
 theorem frage_ktn_urlaubsersatz :
-    Jubilaeum.demGrundeNach ⟨2027, 5, 31⟩ .austritt false false = true
-      ∧ Jubilaeum.demGrundeNach ⟨2027, 5, 31⟩ .entlassung false false = false
+    Jubilaeum.demGrundeNach ⟨2027, 5, 31⟩ .austritt false false .offen = .ja
+      ∧ Jubilaeum.demGrundeNach ⟨2027, 5, 31⟩ .entlassung false false .offen = .offen
       ∧ Jubilaeum.nachHinwirken 40 24 false = 16 := by decide
 
 /-- **Frage:** Sie haben als Kärntner Landesbeamter vor mehr als drei Jahren eine Leistung erbracht, für die Ihnen Geld

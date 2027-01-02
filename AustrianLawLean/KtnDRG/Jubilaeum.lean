@@ -40,6 +40,32 @@ Abgefragt am 2. Jänner 2027: `ris.py judikatur "DienstrechtsG Krnt 1994 §149" 
 2008/12/0158), `§165` (5 Rechtssätze, VwGH Ro 2016/12/0019 und 0029, zu Vordienstzeiten und Vorrückungsstichtag), `§170a`: 0
 Treffer. VwGH 2008/12/0158 hält fest, dass für die Verjährung § 149 Abs 1 und nicht die ABGB-Fristen für Schadenersatz gelten.
 
+## Spannungen
+
+### Urlaubsersatzleistung beim vorzeitigen Ruhestand durch Erklärung vor März 2021
+**Art:** Unionsrecht
+
+**Wortlaut:** § 170a Abs 2 in der Fassung bis 28. Februar 2021 (LKT40013571): „Der Beamte hat das Unterbleiben des Verbrauchs
+insbesondere dann zu vertreten, wenn er den Verbrauch durch“ … „Versetzung in den Ruhestand vor Erreichen des gesetzlichen
+Pensionsalters durch Antrag oder Erklärung“ … „unmöglich gemacht hat“.
+
+**Rechtsprechung:** VwGH Ra 2021/12/0040, 20. Dezember 2022, zum Tiroler Recht (ECLI:AT:VWGH:2022:RA2021120040.L01): »Allein der
+Umstand, dass der Beamte durch Erklärung vorzeitig in den Ruhestand trat, führt nicht dazu, dass er keinen Anspruch auf
+Urlaubsersatzleistung hätte (vgl. EuGH 20. Juli 2016, C-341/15, Maschek).«
+
+**Modell:** `demGrundeNach` gibt `offen` (Übertragung auf Kärnten ist **Anwendung**); der Wortlaut allein ergäbe `nein`.
+
+### Urlaubsersatzleistung bei Entlassung und Amtsverlust
+**Art:** Unionsrecht
+
+**Wortlaut:** § 170a Abs 2 Z 2: „wenn das Dienstverhältnis nach § 20 Abs. 1 Z 3 oder 4 aufgelöst wurde“ gebührt die Leistung nicht.
+
+**Rechtsprechung:** EuGH 25. November 2021, C-233/20 (job-medium), ECLI:EU:C:2021:960: Das Unionsrecht steht dem Verlust der
+Ersatzleistung für das laufende letzte Arbeitsjahr beim vorzeitigen Austritt ohne wichtigen Grund entgegen. Die Übertragung auf
+Entlassung und Amtsverlust ist **Analogie**.
+
+**Modell:** `demGrundeNach` gibt dort `offen`.
+
 ## Lesarten
 
 * **‚Kann‘.** Die Jubiläumszuwendung (§ 165) und die einmalige Entschädigung (§ 165a) ‚können‘ gewährt werden; `ja` heißt nur,
@@ -53,7 +79,7 @@ Treffer. VwGH 2008/12/0158 hält fest, dass für die Verjährung § 149 Abs 1 un
 nur als Eingabe; § 149 Abs 4 (ABGB-Regeln zur Hemmung) nur als Wertung; Sonderregeln für die Verjährung einzelner Ansprüche.
 -/
 
--- Modultabelle: §§ 149, 165, 165a, 170a K-DRG 1994 (Jubiläumszuwendung, Urlaubsersatzleistung, Verjährung) | `ersatz_ist_nie_negativ`
+-- Modultabelle: §§ 149, 165, 165a, 170a K-DRG 1994 (Jubiläumszuwendung, Urlaubsersatzleistung, Verjährung) | `offeneStunden_nie_negativ`
 
 set_option autoImplicit false
 
@@ -103,7 +129,7 @@ def naechsterJaennerOderJuli (m : Nat) : Nat := (m / 6 + 1) * 6
     @key 20000360/p165/abs5
     @key 20000360/p165/abs6 -/
 def auszahlungsMonat (anlass : Nat) (endeFreistellung austritt : Option Nat) : Nat :=
-  let regel := naechsterJaennerOderJuli (endeFreistellung.getD anlass)
+  let regel := naechsterJaennerOderJuli (max anlass (endeFreistellung.getD anlass))
   match austritt with
   | none => regel
   | some a => min regel a
@@ -124,9 +150,9 @@ def prozentEntschaedigung (monate : Nat) : Option Nat :=
     geboten erscheinen lassen. Ein `ja` heißt nur, dass sie erfüllt sind.
     @key 20000360/p165a/abs1
     @key 20000360/p165a/abs3 -/
-def entschaedigungMoeglich (stichtag : Datum) (ruhestandOderTod : Bool) (geboten : Wertung) (monate : Nat) : Wertung :=
+def entschaedigungMoeglich (stichtag : Datum) (versetzungInRuhestandOderTod : Bool) (geboten : Wertung) (monate : Nat) : Wertung :=
   if stichtag.lt ⟨2020, 1, 1⟩ then .offen
-  else (Wertung.ofBool (ruhestandOderTod && (prozentEntschaedigung monate).isSome)).und geboten
+  else (Wertung.ofBool (versetzungInRuhestandOderTod && (prozentEntschaedigung monate).isSome)).und geboten
 
 /-! ## § 170a Urlaubsersatzleistung -/
 
@@ -142,18 +168,25 @@ inductive Beendigungsart where
   deriving DecidableEq, Repr
 
 /-- **§ 170a Abs 1, 2 und 7:** Gebührt die Leistung dem Grunde nach? Nicht bei unmittelbarer Übernahme in ein anderes
-    Dienstverhältnis zum Land. Ab 1. März 2021 nur der Ausschluss für Entlassung und Amtsverlust (§ 20 Abs 1 Z 3 und 4); davor
-    nicht, soweit der Beamte das Unterbleiben zu vertreten hat (auch Austritt und vorzeitiger Ruhestand auf Antrag), außer der
-    Verbrauch war durch Krankheit, Unfall oder Gebrechen ausgeschlossen.
+    Dienstverhältnis zum Land. Ab 1. März 2021: nach dem Wortlaut kein Anspruch bei Entlassung und Amtsverlust (§ 20 Abs 1 Z 3
+    und 4); wegen des Unionsrechts (siehe Spannungen) antwortet das Modell dort `offen`. Davor gebührte die Leistung nur, soweit
+    der Beamte das Unterbleiben nicht zu vertreten hatte (`sonstZuVertreten` für Gründe, die Abs 2 nicht nennt; die Aufzählung ist
+    nicht abschließend). War der Verbrauch durch Krankheit, Unfall oder Gebrechen ausgeschlossen, ist er nicht zu vertreten.
     @key 20000360/p170a/abs1
     @key 20000360/p170a/abs2
     @key 20000360/p170a/abs7 -/
-def demGrundeNach (am : Datum) (art : Beendigungsart) (direktUebernommen durchKrankheitUnmoeglich : Bool) : Bool :=
-  if direktUebernommen then false
-  else if Datum.le ⟨2021, 3, 1⟩ am then art != .entlassung && art != .amtsverlust
+def demGrundeNach (am : Datum) (art : Beendigungsart) (direktUebernommen durchKrankheitUnmoeglich : Bool)
+    (sonstZuVertreten : Wertung) : Wertung :=
+  if direktUebernommen then .nein
+  else if Datum.le ⟨2021, 3, 1⟩ am then
+    (match art with
+      | .entlassung | .amtsverlust => .offen
+      | _ => .ja)
+  else if durchKrankheitUnmoeglich then .ja
   else match art with
-    | .austritt | .entlassung | .amtsverlust | .vorzeitigAufAntrag => durchKrankheitUnmoeglich
-    | .tod | .sonst => true
+    | .austritt | .entlassung | .amtsverlust => .offen
+    | .vorzeitigAufAntrag => .offen
+    | .tod | .sonst => sonstZuVertreten.nicht
 
 /-- **§ 170a Abs 2 Z 1:** Stunden, die trotz rechtzeitigem Hinwirken nicht verbraucht wurden, fallen weg, außer der Verbrauch war
     durch Krankheit, Unfall oder Gebrechen unmöglich (Fassung ab 1. März 2021). -/
@@ -189,25 +222,22 @@ def ersatz (grundlage stunden : Rat) : Rat := stunden * grundlage * 10 / 1732
     Unterbrechung ausgeschlossen sind und die Frist nicht in das Frühjahr 2020 reicht.
     @key 20000360/p149/abs1
     @key 20000360/p149/abs2
-    @key 20000360/p149/abs4 -/
+    @key 20000360/p149/abs4
+    @nicht-modelliert 20000360/p149/abs3: Was trotz Verjährung geleistet wurde, ist nicht rückforderbar; ohne Bedingung und Zahl. -/
 def verjaehrt (beginn am : Datum) (gehemmtOderUnterbrochen : Wertung) : Wertung :=
   AustrianLawLean.KtnDRG.Abfertigung.rueckerstattungVerjaehrt beginn am gehemmtOderUnterbrochen
-
-/-- **§ 149 Abs 3:** Was trotz Verjährung geleistet wurde, kann nicht zurückgefordert werden.
-    @key 20000360/p149/abs3 -/
-def rueckforderbarTrotzVerjaehrung : Bool := false
 
 /-! ## Beispiele und Sätze -/
 
 /-- Die offenen Stunden sind nie negativ. -/
-theorem ersatz_ist_nie_negativ (a v : Rat) : 0 ≤ offeneStunden a v := by
+theorem offeneStunden_nie_negativ (a v : Rat) : 0 ≤ offeneStunden a v := by
   unfold offeneStunden
   split
   · exact Rat.le_refl
   · rename_i h
     exact (Rat.le_iff_sub_nonneg v a).mp (Rat.not_lt.mp h)
 
-example : (0 : Rat) ≤ offeneStunden 160 200 := ersatz_ist_nie_negativ 160 200
+example : (0 : Rat) ≤ offeneStunden 160 200 := offeneStunden_nie_negativ 160 200
 
 example : prozentJubilaeum 336 = some 200 ∧ prozentJubilaeum 516 = some 400 ∧ prozentJubilaeum 335 = none
     ∧ prozentJubilaeum 400 = none ∧ betrag 400000 200 1 1 = some 800000 ∧ betrag 400000 200 3 4 = some 600000
@@ -226,6 +256,7 @@ example : auszahlungsMonat (2030 * 12 + 2) none none = 2030 * 12 + 6
     ∧ auszahlungsMonat (2030 * 12 + 6) none none = 2031 * 12
     ∧ auszahlungsMonat (2030 * 12) none none = 2030 * 12 + 6
     ∧ auszahlungsMonat (2030 * 12 + 2) (some (2031 * 12 + 1)) none = 2031 * 12 + 6
+    ∧ auszahlungsMonat (2030 * 12 + 8) (some (2030 * 12 + 2)) none = 2031 * 12
     ∧ auszahlungsMonat (2030 * 12 + 2) none (some (2030 * 12 + 4)) = 2030 * 12 + 4 := by decide
 
 example : bezugOhneKuerzung ⟨2024, 1, 1⟩ 300000 400000 = some 400000
@@ -237,10 +268,13 @@ example : prozentEntschaedigung 335 = none ∧ prozentEntschaedigung 336 = some 
     ∧ entschaedigungMoeglich ⟨2027, 1, 31⟩ true .ja 335 = .nein ∧ entschaedigungMoeglich ⟨2027, 1, 31⟩ false .ja 500 = .nein
     ∧ entschaedigungMoeglich ⟨2019, 12, 31⟩ true .ja 336 = .offen := by decide
 
-example : demGrundeNach ⟨2027, 1, 1⟩ .austritt false false = true ∧ demGrundeNach ⟨2027, 1, 1⟩ .entlassung false false = false
-    ∧ demGrundeNach ⟨2027, 1, 1⟩ .amtsverlust false true = false ∧ demGrundeNach ⟨2027, 1, 1⟩ .sonst true false = false
-    ∧ demGrundeNach ⟨2021, 2, 28⟩ .austritt false false = false ∧ demGrundeNach ⟨2021, 2, 28⟩ .austritt false true = true
-    ∧ demGrundeNach ⟨2021, 3, 1⟩ .austritt false false = true ∧ demGrundeNach ⟨2027, 1, 1⟩ .tod false false = true := by decide
+example : demGrundeNach ⟨2027, 1, 1⟩ .austritt false false .offen = .ja ∧ demGrundeNach ⟨2027, 1, 1⟩ .entlassung false false .offen = .offen
+    ∧ demGrundeNach ⟨2027, 1, 1⟩ .sonst true false .nein = .nein
+    ∧ demGrundeNach ⟨2021, 2, 28⟩ .vorzeitigAufAntrag false false .nein = .offen
+    ∧ demGrundeNach ⟨2021, 2, 28⟩ .austritt false true .nein = .ja
+    ∧ demGrundeNach ⟨2021, 2, 28⟩ .sonst false false .offen = .offen ∧ demGrundeNach ⟨2021, 2, 28⟩ .sonst false false .nein = .ja
+    ∧ demGrundeNach ⟨2021, 3, 1⟩ .austritt false false .offen = .ja ∧ demGrundeNach ⟨2027, 1, 1⟩ .tod false false .offen = .ja := by
+  decide
 
 example : nachHinwirken 40 24 false = 16 ∧ nachHinwirken 40 24 true = 40 ∧ nachHinwirken 8 24 false = 0 := by decide
 

@@ -47,7 +47,8 @@ und 22 je 0 Treffer.
 
 ## Nicht modelliert
 
-§ 20 Abs 1 Z 2 und Abs 1a (entfallen), § 20 Abs 2 Z 3 (entfallen), § 22a (Fortbestand beim Wehr-, Zivil- und Auslandseinsatz mit
+§ 20 Abs 1 Z 2 und Abs 1a (entfallen), § 20 Abs 2 Z 3 (entfallen), § 20 Abs 2 Z 1 (die Disziplinarstrafe des Verlustes aller Rechte löst selbst auf; keine weitere
+Bedingung), § 22a (Fortbestand beim Wehr-, Zivil- und Auslandseinsatz mit
 Ruhen der Dienstpflichten und Entfall der Bezüge; keine Frist oder Zahl).
 -/
 
@@ -111,9 +112,6 @@ def ruhestandAufgeloest (v : Verurteilung) : Wertung :=
   else Wertung.ofBool (v.inlaendischesOrdentlichesGericht && v.vorsatz
     && (uebersteigt v.verhaengt 12 || uebersteigt v.nichtBedingtNachgesehen 6 || v.autoritaetsmissbrauch)
     && (!v.rechtsfolgeBedingtNachgesehen || v.nachsichtWiderrufen))
-
-/-- **§ 20 Abs 2 Z 1:** Die Disziplinarstrafe des Verlustes aller Rechte löst das Ruhestandsverhältnis auf. -/
-def ruhestandAufgeloestDisziplinar (verlustVerhaengt : Bool) : Bool := verlustVerhaengt
 
 /-- **§ 20 Abs 3:** Ein Anspruch erlischt, wenn er sich nicht auf die Zeit vor der Auflösung bezieht und das Gesetz nichts anderes
     bestimmt.
@@ -194,8 +192,7 @@ example : ruhestandAufgeloest { musterBedingt with verhaengt := ⟨12, 0⟩ } = 
     ∧ ruhestandAufgeloest { musterBedingt with vorsatz := false } = .nein
     ∧ ruhestandAufgeloest { musterBedingt with rechtsfolgeBedingtNachgesehen := true } = .nein
     ∧ ruhestandAufgeloest { musterBedingt with rechtsfolgeBedingtNachgesehen := true, nachsichtWiderrufen := true } = .ja
-    ∧ ruhestandAufgeloest { musterBedingt with stichtag := ⟨2019, 12, 31⟩ } = .offen
-    ∧ ruhestandAufgeloestDisziplinar true = true := by decide
+    ∧ ruhestandAufgeloest { musterBedingt with stichtag := ⟨2019, 12, 31⟩ } = .offen := by decide
 
 example : loestAuf .staatsbuergerschaft true = true ∧ loestAuf .staatsbuergerschaft false = false
     ∧ loestAuf .erfordernisLitB false = true ∧ loestAuf .erfordernisLitB true = false ∧ loestAuf .tod false = true

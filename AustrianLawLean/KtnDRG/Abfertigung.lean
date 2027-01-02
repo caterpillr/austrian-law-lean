@@ -54,7 +54,6 @@ open AustrianLawLean.Grundlagen.Wertung
 
 /-- Wie der Beamte ausscheidet. -/
 inductive Ausscheiden where
-  | probezeit
   | freiwilligerAustritt
   | disziplinarEntlassung
   /-- Kraft Gesetzes. -/
@@ -130,11 +129,11 @@ def anlassBerechtigt (f : Anlassfall) : Wertung :=
     Wortlaut nicht erfasst.
     @key 20000360/p171/abs1
     @key 20000360/p171/abs2 -/
-def gebuehrt (stichtag : Datum) (ruhegenussAnspruch : Bool) (wie : Ausscheiden) (anlass : Option Anlassfall) : Wertung :=
+def gebuehrt (stichtag : Datum) (ruhegenussAnspruch waehrendProbezeit : Bool) (wie : Ausscheiden) (anlass : Option Anlassfall) : Wertung :=
   if stichtag.lt ⟨2020, 1, 1⟩ then .offen
-  else if ruhegenussAnspruch then .nein
+  else if ruhegenussAnspruch || waehrendProbezeit then .nein
   else match wie with
-    | .probezeit | .disziplinarEntlassung | .kraftGesetzes | .tod => .nein
+    | .disziplinarEntlassung | .kraftGesetzes | .tod => .nein
     | .freiwilligerAustritt => match anlass with
       | none => .nein
       | some f => anlassBerechtigt f
@@ -221,12 +220,12 @@ example : anlassBerechtigt musterAnlass = .ja
     ∧ anlassBerechtigt { musterAnlass with anlass := .kind .unentgeltlichePflege ⟨2025, 5, 10⟩ false } = .nein := by
   decide +kernel
 
-example : gebuehrt ⟨2031, 3, 31⟩ false .freiwilligerAustritt none = .nein
-    ∧ gebuehrt ⟨2031, 3, 31⟩ false .freiwilligerAustritt (some musterAnlass) = .ja
-    ∧ gebuehrt ⟨2027, 1, 31⟩ false .sonst none = .ja ∧ gebuehrt ⟨2027, 1, 31⟩ true .sonst none = .nein
-    ∧ gebuehrt ⟨2027, 1, 31⟩ false .tod none = .nein ∧ gebuehrt ⟨2027, 1, 31⟩ false .disziplinarEntlassung none = .nein
-    ∧ gebuehrt ⟨2027, 1, 31⟩ false .probezeit none = .nein ∧ gebuehrt ⟨2027, 1, 31⟩ false .kraftGesetzes none = .nein
-    ∧ gebuehrt ⟨2019, 12, 31⟩ false .sonst none = .offen := by decide +kernel
+example : gebuehrt ⟨2031, 3, 31⟩ false false .freiwilligerAustritt none = .nein
+    ∧ gebuehrt ⟨2031, 3, 31⟩ false false .freiwilligerAustritt (some musterAnlass) = .ja
+    ∧ gebuehrt ⟨2027, 1, 31⟩ false false .sonst none = .ja ∧ gebuehrt ⟨2027, 1, 31⟩ true false .sonst none = .nein
+    ∧ gebuehrt ⟨2027, 1, 31⟩ false false .tod none = .nein ∧ gebuehrt ⟨2027, 1, 31⟩ false false .disziplinarEntlassung none = .nein
+    ∧ gebuehrt ⟨2027, 1, 31⟩ false true .sonst none = .nein ∧ gebuehrt ⟨2027, 1, 31⟩ false false .kraftGesetzes none = .nein
+    ∧ gebuehrt ⟨2019, 12, 31⟩ false false .sonst none = .offen := by decide +kernel
 
 example : bezugFuerAbfertigung ⟨2024, 1, 1⟩ 300000 400000 = some 400000 ∧ bezugFuerAbfertigung ⟨2023, 12, 31⟩ 300000 400000 = none
     ∧ bezugFuerAbfertigung ⟨2023, 12, 31⟩ 400000 400000 = some 400000 := by decide
