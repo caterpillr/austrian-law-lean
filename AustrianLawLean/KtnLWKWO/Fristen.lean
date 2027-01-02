@@ -167,6 +167,8 @@ theorem ktn_auflage_grenze :
 
 theorem ktn_einsichtsfrist_ende_beispiel : einsichtsfristEnde ⟨2027, 2, 11⟩ = ⟨2027, 2, 20⟩ := by decide +kernel
 
+/-- § 25 Abs 2. Rechtsprechung: Am letzten Tag ist ein nach dem Ende der kundgemachten Einsichtszeit eingelangter Antrag verspätet
+(LVwG Kärnten 4. Oktober 2016, ECLI:AT:LVWGKA:2016:KLVwG.2091.4.2016). -/
 theorem ktn_berichtigung_grenze :
     berichtigungRechtzeitig ⟨2027, 2, 11⟩ ⟨2027, 2, 20⟩ .ja = some .ja
     ∧ berichtigungRechtzeitig ⟨2027, 2, 11⟩ ⟨2027, 2, 20⟩ .nein = some .nein

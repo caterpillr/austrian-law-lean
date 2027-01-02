@@ -284,4 +284,6 @@ example : fahrtkostenErsatz 20000 ja = nein := by decide
 /-- Beispiel: ab dem ersten Tag der Fassung gerechnet, am Vortag `offen`. -/
 example : kostenersatzAm ⟨2026, 7, 14⟩ 30000 20000 nein = .betrag 19000 ∧ kostenersatzAm ⟨2026, 7, 13⟩ 30000 20000 nein = .offen := by decide +kernel
 
+example : kostenersatzAbs1 1000 900 .nein = anteil grundProzent 900 := beamte_abs1_deckel_tarif 1000 900 (by decide)
+
 end AustrianLawLean.TirolKrankenfuersorge.Landesbeamte

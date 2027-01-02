@@ -272,4 +272,12 @@ example : pauschaleGesamt ⟨2026, 3, 2⟩ .kleinbetrieb .samstag 540 true false
     pauschaleGesamt ⟨2026, 3, 2⟩ .kleinbetrieb .samstag 540 false false 1 = .offen := by
   decide
 
+example : zuschlagProzent .kleinbetrieb .werktag 600 false = some 0 :=
+  stmk_werktag_innen_kein_zuschlag .kleinbetrieb 600 false (by decide) (by decide)
+example : zuschlagProzent .kleinbetrieb .samstag 600 false = none := ohne_verlangen_offen .kleinbetrieb 600
+example : pauschaleRoh false 2 = erstePauschale false + 1200 := pauschale_zwei_einheiten false
+example : (6000 * 30) % 60 = 0 ∧ 3000 = 6000 * 30 / 60 := zeit_exakt_oder_offen 6000 30 3000 (by decide)
+example : pauschaleGesamt ⟨2026, 3, 2⟩ .kleinbetrieb .werktag 600 false false 7 = .zeitgebuehr :=
+  sieben_einheiten_zeitgebuehr .werktag 600 false false
+
 end AustrianLawLean.StmkFleischUEV.Entschaedigung

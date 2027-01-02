@@ -260,4 +260,11 @@ example : fahrtkosten 30000 offen = offen := by decide
 example : amStichtag (⟨2026, 7, 7⟩ : Datum) (⟨2026, 7, 6⟩ : Datum) (.betrag 5) = .offen := by decide
 example : amStichtag (⟨2026, 7, 7⟩ : Datum) (⟨2026, 7, 7⟩ : Datum) (.betrag 5) = .betrag 5 := by decide
 
+example : anteil 80 1000 = .betrag (80 * 1000 / 100) := anteil_ganz 80 1000 (by decide)
+example : anteil 80 1001 = .nichtGanzCent := anteil_krumm 80 1001 (by decide)
+example : hoechstens 80 1000 900 = hoechstens 80 900 1000 := hoechstens_vertauschbar 80 1000 900
+example : 500 ≤ 1200 := heilmittel_nie_ueber_kassenpreis 1200 700 500 (by decide)
+example : 20000 < 25000 := fahrtkosten_verlangt_entfernung 25000 .ja (by decide)
+example : kuraufenthalt 21 .ja .ja .ja 1 0 = .nein := kur_ein_jahr_sperrt 21 .ja .ja .ja 1 0 (by decide)
+
 end AustrianLawLean.TirolKrankenfuersorge.Gemeinsam

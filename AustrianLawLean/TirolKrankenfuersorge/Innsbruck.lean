@@ -115,4 +115,6 @@ theorem gkufg_ja_iff_vor_inkrafttreten (e : Datum) :
 example : rechtsmittel .stadtmagistrat = ja := rfl
 example : rechtsmittel .stadtsenat = nein := rfl
 
+example : gkufgAnwendbar ⟨2004, 9, 30⟩ = .ja := (gkufg_ja_iff_vor_inkrafttreten ⟨2004, 9, 30⟩).2 (by decide)
+
 end AustrianLawLean.TirolKrankenfuersorge.Innsbruck

@@ -277,4 +277,7 @@ example : untersagungPflicht .ja false = .ja := by decide
 -- Nicht-Leerheit: Voraussetzung der Verleihung ab 1. März 2017, davor `none`.
 example : verleihungVoraussetzung ⟨2027, 1, 2⟩ .ja = some .ja ∧ verleihungVoraussetzung ⟨2017, 2, 28⟩ .ja = none := by decide +kernel
 
+example : befugnis .ja ≠ .nein := befugnis_nie_nein_sbg .ja
+example : verwendungGestattet ⟨2026, 3, 2⟩ .ja .nein ≠ some .nein := verwendung_nie_nein_sbg ⟨2026, 3, 2⟩ .ja .nein
+
 end AustrianLawLean.SbgWappen.Landeswappen

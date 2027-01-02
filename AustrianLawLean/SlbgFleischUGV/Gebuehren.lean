@@ -318,4 +318,10 @@ theorem mindestentschaedigung_untergrenze (g : Nat) (v : Nat) (h : mindestentsch
     · cases h; omega
     · cases h
 
+example : grundGebuehr .huhn 100 true ≤ tarif .huhn * 100 := slbg_ermaessigung_nie_hoeher .huhn 100 true
+example : zuschlagProzent .werktag 600 = 0 := slbg_werktag_innen_kein_zuschlag 600 (by decide) (by decide)
+example : zuschlagProzent .samstag 1350 = 100 := zuschlag_samstag_nacht_hundert 1350 (Or.inr (by decide))
+example : rueckstandZuschlag .huhn 1500 = .offen := rueckstand_volle_einheit 1500 (by decide)
+example : 3867 ≤ 3867 := mindestentschaedigung_untergrenze 3867 3867 (by decide)
+
 end AustrianLawLean.SlbgFleischUGV.Gebuehren
