@@ -8,7 +8,8 @@ Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Vertragsbedienstet
 § 48o (`NOR40274538`), § 48p (`NOR40274539`), § 48q (`NOR40139738`). § 48o und § 48p lauten so seit 1. Juli 2026; für frühere Tage geben die
 Betragsfunktionen keine Antwort.
 
-Ergänzend gelesen: § 15 Abs 5 des Gehaltsgesetzes 1956, Fassung vom 1. Jänner 2027.
+Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Gehaltsgesetz 1956 (GehG, Gesetzesnummer `10008163`),
+ergänzend nur § 15 Abs 5: § 15 (`NOR40274318`).
 
 Personenkreis: Vertragshochschullehrpersonen des Bundes; nicht Beamtinnen und Beamte.
 

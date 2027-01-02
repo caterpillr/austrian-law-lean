@@ -250,6 +250,20 @@
         "AustrianLawLean/VBG/Universitaetsprofessoren.lean"
       ],
       "notiz": "Gehalt der Universitätsprofessoren (Eingabe beim Rahmen des § 49j VBG)"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40274318",
+      "hash": "sha256:907d67c3dc13f9adeaae36dba1f3b3c9eafa80e803c71214fb731758c2044cff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/HochschulEntgelt.lean"
+      ],
+      "notiz": "nur § 15 Abs 5 (Ruhen pauschalierter Nebengebühren)"
     }
   ],
   "judikatur": [
