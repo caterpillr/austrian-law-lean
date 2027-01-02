@@ -32,8 +32,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Der Text sagt nicht, zu welchem Zeitpunkt sie gezählt wird (`Elektrizitaet.istGrossNetz`).
 * Die Einleitung „Sofern die Tat nicht nach anderen Verwaltungsstrafbestimmungen mit strengerer Strafe bedroht ist“ ist die Eingabe
   `strengere`. Ist sie bejaht, nennt das Modell die andere Norm, es rechnet deren Strafe nicht.
-* Abs 3 und Abs 4 sind Auffangtatbestände („Sofern die Tat nicht nach Abs. 1 oder 2 … bedroht ist“). Für ein Unternehmen unter 100 000
-  Kunden bei einem Verstoß gegen § 47 Abs 4 oder § 48 Abs 2 prüft das Modell nicht, ob Abs 3 oder 4 eingreift: `offen`.
+* Abs 3 und Abs 4 sind Auffangtatbestände („Sofern die Tat nicht nach Abs. 1 oder 2 … bedroht ist“). Abs 3 lit n und o nennen auch
+  §§ 47 Abs 4 und 48; ob der konkrete Verstoß eines Unternehmens unter 100 000 Kunden dort steht, wählt der Aufrufer mit `abs3`.
+  Wer `abs1` oder `abs2` mit weniger Kunden aufruft, erhält `offen`.
 * Abs 3 lit a: „genehmigungspflichtig“ übernimmt das Modell aus `KrntElWOG` (§ 6 Abs 1). Ob die Anlage ohne Genehmigung errichtet
   oder abweichend betrieben wird, ist eine Eingabe.
 
@@ -45,11 +46,11 @@ Vor dem 15. August 2024 gibt `strafe` `offen` aus (die älteren Strafrahmen sind
 
 * **Die Strafrahmen der Großnetze sind nach Tatgruppe verschieden:** 10 000 bis 50 000 Euro für §§ 47 Abs 4, 48 Abs 2 und 65 Abs 3
   bis 5 (`rahmenAbs1`), 50 000 bis 75 000 Euro für die Liste des Abs 2 (`rahmenAbs2`). Die Mindeststrafe steht dabei im Text.
-* **Unter 100 000 Kunden greift für die meisten Pflichten der Abs 1 und 2 Abs 3 bis 20 000 Euro.** Abs 3 lit d nennt § 27 Abs 1
-  (Netzzugang) und § 23 ohne Kundenschwelle, lit n und o die §§ 47 Abs 4 bis 6 und 48, lit e, g bis j, q und s weitere Pflichten aus
-  Abs 2. Ob der konkrete Verstoß in Abs 3 steht, prüft der Aufrufer; er wählt dann `abs3`. Das Modell gibt für Abs 1 und 2 unter
-  100 000 Kunden `offen` aus, bis diese Zuordnung getroffen ist (nicht „nicht zu bewerten“).
-* **Nennt Abs 2 und Abs 3 denselben Verstoß, gilt bei einem Großnetz Abs 2** (der Text regelt den Fall nicht ausdrücklich; die Zuordnung ist Lesart des Aufrufers). Die Eingabe `tat` bestimmt den Rahmen.
+* **Unter 100 000 Kunden gelten Abs 1 und 2 nicht.** Abs 3 nennt viele dieser Pflichten ohne Kundenschwelle (etwa lit d, n und o);
+  welcher Buchstabe einen Verstoß erfasst, prüft der Aufrufer und wählt dann `abs3`. Für `abs1` und `abs2` unter 100 000 Kunden
+  gibt das Modell `offen` aus.
+* **Abs 3 gilt nur, wenn die Tat nicht nach Abs 1 oder 2 bedroht ist.** Bei einem Großnetz geht Abs 2 daher vor; welche Gruppe
+  zutrifft, gibt der Aufrufer mit `tat` an.
 * **Eine Eingabe `verstoss` mit `nein` ergibt `keinVerstoss`**, nie eine Geldstrafe von 0 Euro.
 
 ## Nicht modelliert
@@ -158,5 +159,20 @@ example : abs3Genehmigung ⟨2025, 6, 1⟩ 500 nein nein ja nein = .keinVerstoss
 /-- Vor dem 15. August 2024 sagt das Modell nichts. -/
 example : strafe ⟨2024, 8, 14⟩ 100000 .abs1 ja nein = .offen := by decide
 example : strafe ⟨2024, 8, 15⟩ 100000 .abs1 ja nein = .geldstrafe ⟨euro 10000, euro 50000⟩ := by decide
+
+/-- Der Rahmen des Abs 1 (10 000 bis 50 000 Euro) trifft genau die Unternehmen ab 100 000 Kunden. -/
+theorem krnt_strafe_grossnetz (kunden : Nat) :
+    strafe ⟨2025, 6, 1⟩ kunden .abs1 ja nein = .geldstrafe rahmenAbs1 ↔ 100000 ≤ kunden := by
+  have h : Datum.le fassungAb ⟨2025, 6, 1⟩ = true := by decide
+  by_cases hk : 100000 ≤ kunden <;> simp [strafe, h, hk, rahmenFuer, istGrossNetz, grossNetzSchwelle, euro, rahmenAbs1]
+
+/-- Bis 500 kW ist die Anlage nicht genehmigungspflichtig; der Tatbestand der lit a ist dann nie erfüllt. -/
+theorem krnt_strafe_genehmigung (kw : Nat) (h : kw ≤ 500) (erneuerbar ausnahme ohne strengere : Wertung) :
+    abs3Genehmigung ⟨2025, 6, 1⟩ kw erneuerbar ausnahme ohne strengere = .keinVerstoss := by
+  have h1 : Datum.le AustrianLawLean.KrntElWOG.fassungAb ⟨2025, 6, 1⟩ = true := by decide
+  have h2 : Datum.le AustrianLawLean.KrntElWOG.eabgAb ⟨2025, 6, 1⟩ = false := by decide
+  have h3 : Datum.le fassungAb ⟨2025, 6, 1⟩ = true := by decide
+  unfold abs3Genehmigung strafe genehmigungspflicht genehmigungspflichtLeistung
+  simp [h, h1, h2, h3, und]
 
 end AustrianLawLean.KrntElWOG.Strafen

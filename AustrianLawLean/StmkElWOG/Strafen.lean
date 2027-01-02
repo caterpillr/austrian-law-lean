@@ -128,4 +128,19 @@ example : strafe ⟨2025, 6, 1⟩ 100000 .grossB nein = .keinVerstoss := by deci
 example : strafe ⟨2013, 12, 31⟩ 100000 .grossB ja = .offen := by decide
 example : strafe ⟨2014, 1, 1⟩ 100000 .grossB ja = .geldstrafe ⟨euro 50000, euro 100000⟩ := by decide
 
+/-- Unter 100 000 Kunden trifft jede Tatgruppe nur der Rahmen bis 20 000 Euro. -/
+theorem stmk_strafe_normal (kunden : Nat) (tat : Tat) (h : kunden < 100000) :
+    strafe ⟨2025, 6, 1⟩ kunden tat ja = .geldstrafe rahmenNormal := by
+  have h1 : Datum.le fassungAb ⟨2025, 6, 1⟩ = true := by decide
+  have h2 : ¬ 100000 ≤ kunden := by omega
+  simp only [strafe, h1, ite_true]
+  cases tat <;> simp [rahmenFuer, istGrossNetz, grossNetzSchwelle, h2]
+
+/-- Ab 100 000 Kunden hat jeder Großnetz-Rahmen eine Mindeststrafe. -/
+theorem stmk_strafe_gross (kunden : Nat) (tat : Tat) (h : 100000 ≤ kunden) (ht : tat ≠ .normal) :
+    0 < (rahmenFuer tat kunden).mindestCent := by
+  cases tat
+  · exact absurd rfl ht
+  all_goals simp [rahmenFuer, istGrossNetz, grossNetzSchwelle, h, rahmenGrossA, rahmenGrossB, euro]
+
 end AustrianLawLean.StmkElWOG.Strafen

@@ -146,4 +146,25 @@ example : strafe ⟨2025, 6, 1⟩ 3 .abs3Mindest ja = .geldstrafe ⟨euro 10000,
 example : strafe ⟨2018, 6, 22⟩ 100000 .verteilerGross ja = .offen := by decide
 example : strafe ⟨2018, 6, 23⟩ 100000 .verteilerGross ja = .geldstrafe ⟨euro 50000, euro 100000⟩ := by decide
 
+/-- Die Pflichten nur aus Abs 1 mit Kundenschwelle kosten genau ab 100 000 Kunden 50 000 bis 100 000 Euro. -/
+theorem ooe_strafe_gross (kunden : Nat) :
+    strafe ⟨2025, 6, 1⟩ kunden .verteilerGross ja = .geldstrafe ⟨euro 50000, euro 100000⟩ ↔ 100000 ≤ kunden := by
+  have h : Datum.le fassungAb ⟨2025, 6, 1⟩ = true := by decide
+  by_cases hk : 100000 ≤ kunden <;> simp [strafe, h, hk, rahmenFuer, istGrossNetz, grossNetzSchwelle, euro]
+
+/-- Unter 100 000 Kunden bleibt bei den auch in Abs 3 genannten Pflichten (etwa Betrieb ohne Konzession) der Rahmen bis 20 000 Euro. -/
+theorem ooe_strafe_konzession (kunden : Nat) (h : kunden < 100000) :
+    strafe ⟨2025, 6, 1⟩ kunden .verteilerGrossUeberlappung ja = .geldstrafe ⟨0, euro 20000⟩ := by
+  have h1 : Datum.le fassungAb ⟨2025, 6, 1⟩ = true := by decide
+  have h2 : ¬ 100000 ≤ kunden := by omega
+  simp [strafe, h1, rahmenFuer, istGrossNetz, grossNetzSchwelle, h2]
+
+/-- Eine Mindeststrafe gibt es nur bei den Übertragungs- und Großnetzpflichten des Abs 1 und den zwei Fällen mit 10 000 Euro. -/
+theorem ooe_strafe_mindest (kunden : Nat) (tat : Tat) (r : Strafrahmen)
+    (h : strafe ⟨2025, 6, 1⟩ kunden tat ja = .geldstrafe r) (hr : r.mindestCent ≠ 0) :
+    tat = .uebertragung ∨ tat = .verteilerGross ∨ tat = .abs3Mindest := by
+  have h1 : Datum.le fassungAb ⟨2025, 6, 1⟩ = true := by decide
+  simp only [strafe, h1, ite_true] at h
+  cases tat <;> simp only [rahmenFuer] at h <;> (try split at h) <;> simp_all [euro] <;> (subst h; simp at hr)
+
 end AustrianLawLean.OoeElWOG.Strafen

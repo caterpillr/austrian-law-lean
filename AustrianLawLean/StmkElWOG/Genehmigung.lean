@@ -35,8 +35,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * § 5 Abs 2 Z 1 bis 4 sind Eingabe `ausnahme` (nicht gelesen). Die Speicher nach Z 5 sind mit der PV-Anlage befreit; das Modell
   übernimmt die Zugehörigkeit als Eingabe und prüft sie nicht.
 * § 17 Abs 2 verlängert auf Antrag, der vor Fristablauf gestellt sein muss, und „hat … zu verlängern“. Ein anhängiger Antrag
-  (`anhaengig`) hemmt die Frist bis zur Entscheidung: `nein`. Eine bewilligte Verlängerung (`verlaengert`) gibt `offen`, weil das
-  neue Ende nicht bekannt ist.
+  (`anhaengig`) hemmt die Frist bis zur Entscheidung: `nein`. Über den Antrag ist entschieden (`entschieden`: Verlängerung bewilligt oder Antrag
+  abgewiesen): `offen`, weil die Hemmung oder die Verlängerung das Ende verschiebt und das neue Ende nicht bekannt ist.
 * § 17 Abs 1 Z 2 zählt „durch mehr als fünf Jahre unterbrochen ist“ ab dem Beginn der Unterbrechung (`Elektrizitaet.Erloeschen`).
 * Ab dem 1. Januar 2027 gilt für erneuerbare Anlagen das EABG; `erneuerbar` nicht `nein` ergibt `offen` bei `genehmigungspflicht`. Erlöschen
   und Strafen sind für erneuerbare Anlagen nicht gesperrt (nicht geprüft).
@@ -63,6 +63,12 @@ Vor dem 15. Juli 2023 gibt `genehmigungspflicht` `offen` aus, vor dem 30. Juni 2
 * Die Verordnung über die Einbeziehung weiterer Stadtteile in das Schutzgebiet nach dem Grazer Altstadterhaltungsgesetz 2008
   (Steiermark, Gesetzesnummer 20001516) und die Steiermärkische Beschleunigungsgebietsverordnung (20001953): im Volltext nicht gelesen;
   ob sie Erzeugungsanlagen in diesen Gebieten berühren, prüft das Modell nicht.
+
+## Rechtsprechung
+
+* VwGH 5. 5. 2022, Ra 2020/04/0132 (ECLI:AT:VWGH:2022:RA2020040132.L01), zur damaligen Z 3 des § 17 Abs 1 (heute Z 2): Die
+  Genehmigung erlischt nicht schon mit dem Untergang oder Abbruch der Anlage, sondern erst nach fünf Jahren Unterbrechung
+  (`stmk_erloeschen_fristen`).
 -/
 
 -- Modultabelle: §§ 5 und 17 StmkElWOG 2005 (Genehmigungspflicht über 500 kW, PV-Befreiung unter 1 000 kWp, Erlöschen nach fünf Jahren) | `stmk_genehmigung_pv`, `stmk_erloeschen_fristen`
@@ -101,19 +107,19 @@ def genehmigungspflicht (stichtag : Datum) (kw : Nat) (photovoltaik : Bool) (ern
 
 /-- § 17 Abs 1 Z 1: Fertigstellung und Inbetriebnahme nicht innerhalb von fünf Jahren nach Rechtskraft angezeigt. `anhaengig`: ein
     vor Fristablauf gestellter Verlängerungsantrag ist noch nicht entschieden (hemmt die Frist, Abs 2). -/
-def erloeschenZ1 (rechtskraft stichtag : Datum) (angezeigt anhaengig verlaengert : Wertung) : Wertung :=
-  if Datum.le fassungAb17 stichtag then erloschenNachFrist rechtskraft 5 stichtag (oder angezeigt anhaengig) verlaengert else offen
+def erloeschenZ1 (rechtskraft stichtag : Datum) (angezeigt anhaengig entschieden : Wertung) : Wertung :=
+  if Datum.le fassungAb17 stichtag then erloschenNachFrist rechtskraft 5 stichtag (oder angezeigt anhaengig) entschieden else offen
 
 /-- § 17 Abs 1 Z 2: der Betrieb der gesamten Anlage ist durch mehr als fünf Jahre unterbrochen (`seit`: Beginn der Unterbrechung;
     `wiederBetrieb`: bis zum Fristende wieder in Betrieb). -/
-def erloeschenZ2 (seit stichtag : Datum) (wiederBetrieb anhaengig verlaengert : Wertung) : Wertung :=
-  if Datum.le fassungAb17 stichtag then erloschenNachFrist seit 5 stichtag (oder wiederBetrieb anhaengig) verlaengert else offen
+def erloeschenZ2 (seit stichtag : Datum) (wiederBetrieb anhaengig entschieden : Wertung) : Wertung :=
+  if Datum.le fassungAb17 stichtag then erloschenNachFrist seit 5 stichtag (oder wiederBetrieb anhaengig) entschieden else offen
 
 /-- § 17 Abs 1 insgesamt: erloschen nach Z 1 oder Z 2, oder mit Verzichtserklärung (Z 3, `verzicht`). -/
-def erloschen17 (rechtskraft seit stichtag : Datum) (angezeigt wiederBetrieb verzicht anhaengig verlaengert : Wertung) : Wertung :=
+def erloschen17 (rechtskraft seit stichtag : Datum) (angezeigt wiederBetrieb verzicht anhaengig1 entschieden1 anhaengig2 entschieden2 : Wertung) : Wertung :=
   if Datum.le fassungAb17 stichtag then
-    oder (oder (erloeschenZ1 rechtskraft stichtag angezeigt anhaengig verlaengert)
-               (erloeschenZ2 seit stichtag wiederBetrieb anhaengig verlaengert))
+    oder (oder (erloeschenZ1 rechtskraft stichtag angezeigt anhaengig1 entschieden1)
+               (erloeschenZ2 seit stichtag wiederBetrieb anhaengig2 entschieden2))
          verzicht
   else offen
 
@@ -142,8 +148,26 @@ example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 11⟩ ja nein nein = nein :
 example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 11⟩ nein ja nein = nein := by decide
 
 /-- Ganzes Erlöschen: die Verzichtserklärung (Z 3) genügt allein; die Unterbrechung nach Z 2 ohne Wiederaufnahme auch. -/
-example : erloschen17 ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩ ja ja nein nein nein = nein := by decide
-example : erloschen17 ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩ ja nein nein nein nein = ja := by decide
-example : erloschen17 ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩ ja ja ja nein nein = ja := by decide
+example : erloschen17 ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩ ja ja nein nein nein nein nein = nein := by decide
+example : erloschen17 ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩ ja nein nein nein nein nein nein = ja := by decide
+example : erloschen17 ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩ ja ja ja nein nein nein nein = ja := by decide
+
+/-- Eine Photovoltaikanlage ohne andere Ausnahme ist genau ab 1 000 kWp genehmigungspflichtig. -/
+theorem stmk_genehmigung_pv (kw : Nat) : genehmigungspflichtLeistung kw true nein = ja ↔ 1000 ≤ kw := by
+  unfold genehmigungspflichtLeistung
+  by_cases h1 : kw ≤ 500
+  · simp [h1]; omega
+  · by_cases h2 : kw < 1000
+    · simp [h1, h2]
+    · simp [h1, h2, nicht]; omega
+
+/-- Nach VwGH 5. 5. 2022, Ra 2020/04/0132 (ECLI:AT:VWGH:2022:RA2020040132.L01), ergangen zur damaligen Z 3 und hier auf die
+    heutige Z 2 angewandt: Der Untergang der Einrichtungen allein lässt die Genehmigung nicht erlöschen. Bis fünf Jahre nach
+    Beginn der Unterbrechung ergibt die Regel nie `ja`. -/
+theorem stmk_erloeschen_fristen (seit stichtag : Datum) (anhaengig entschieden : Wertung)
+    (h : Datum.le stichtag (seit.plusJahre 5) = true) :
+    erloeschenZ2 seit stichtag nein anhaengig entschieden ≠ ja := by
+  unfold erloeschenZ2 erloschenNachFrist
+  split <;> simp [h]
 
 end AustrianLawLean.StmkElWOG

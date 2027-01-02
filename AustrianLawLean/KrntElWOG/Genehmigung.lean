@@ -58,8 +58,9 @@ davor ist nicht gelesen. Die Fristen des § 15 gelten seit dem 1. März 2012 (K-
   genehmigungspflichtig ist (`nein`), auch wenn die Ausnahmen offen sind. Bei mehr als 500 kW entscheidet allein die Ausnahme.
 * **Das vereinfachte Verfahren ist breiter als die Schwelle von 500 kW:** Anlagen mit bis zu 1000 kW bekommen es, ohne dass
   die Notstromfrage geklärt wäre (`vereinfacht`). Das ist im Wortlaut so angelegt („oder“).
-* **Erlöschen ist nach dem Fristende `ja`, nicht vorher.** Vor dem rechnerischen Ende ist die Genehmigung nie erloschen, auch nicht
-  bei noch nicht begonnenem Bau (`erloschen` ist dort `nein`). Wer am verschobenen Werktag beginnt, ist rechtzeitig (`erledigt`).
+* **Eine Frist lässt die Genehmigung erst nach ihrem Ende erlöschen.** Vor dem rechnerischen Ende der jeweiligen Frist führt diese
+  Regel zu `nein`, auch bei noch nicht begonnenem Bau; eine andere Regel (etwa die Anzeige der Stilllegung nach lit d) kann früher
+  greifen. Wer erst am verschobenen Werktag beginnt, gibt `offen` ein.
 
 ## Nicht modelliert
 
@@ -71,6 +72,13 @@ davor ist nicht gelesen. Die Fristen des § 15 gelten seit dem 1. März 2012 (K-
 * § 15 Abs 3 (Feststellung des Erlöschens, Beseitigung), § 15 Abs 2 (Erstreckung: nur als Eingaben `verlaengertA` bis `verlaengertE`, je Frist).
 * Die Kärntner Photovoltaikanlagen-Verordnung 2024 (K-PhV 2024, Gesetzesnummer 20000941) steht mit eigenen Bestimmungen neben dem
   Gesetz und ist nicht gelesen.
+
+## Rechtsprechung
+
+* LVwG Kärnten 14. 10. 2022, KLVwG-771/8/2022 (ECLI:AT:LVWGKA:2022:KLVwG.771.8.2022.), zu einer früheren Fassung von § 6 Abs 2
+  lit a: Eine Photovoltaikanlage, deren Hauptzweck die Stromversorgung einer gewerblichen Betriebsanlage ist, wird im
+  gewerberechtlichen Verfahren behandelt und braucht keine Genehmigung nach dem K-ElWOG; eine davon unabhängige Anlage braucht sie.
+  Diese Frage steckt in der Eingabe `ausnahme`; das Modell entscheidet sie nicht.
 -/
 
 -- Modultabelle: §§ 6, 9, 15 K-ElWOG 2011 (Genehmigungspflicht über 500 kW, vereinfachtes Verfahren bis 1000 kW, Erlöschen) | `krnt_genehmigungspflicht_schwelle`, `krnt_vereinfacht_schwelle`, `krnt_erloeschen_litb`
@@ -95,13 +103,14 @@ def genehmigungspflichtLeistung (kw : Nat) (ausnahme : Wertung) : Wertung :=
 def eabgAb : Datum := ⟨2027, 1, 1⟩
 
 /-- `genehmigungspflichtLeistung` für das Datum `stichtag`; vor dem 15. August 2024 `offen`; ab dem 1. Januar 2027 bei erneuerbaren
-    Anlagen (`erneuerbar` nicht `nein`) `offen`. -/
+    Anlagen (`erneuerbar` nicht `nein`) `offen`, außer die Anlage ist schon nach dem Landesgesetz frei: die Genehmigungsfreistellungen
+    bleiben nach § 1 Abs 2 zweiter Satz unberührt. -/
 def genehmigungspflicht (stichtag : Datum) (kw : Nat) (erneuerbar ausnahme : Wertung) : Wertung :=
   if Datum.le fassungAb stichtag then
     (if Datum.le eabgAb stichtag then
       (match erneuerbar with
        | nein => genehmigungspflichtLeistung kw ausnahme
-       | _ => offen)
+       | _ => if genehmigungspflichtLeistung kw ausnahme = nein then nein else offen)
      else genehmigungspflichtLeistung kw ausnahme)
   else offen
 
@@ -179,6 +188,10 @@ example : genehmigungspflicht ⟨2024, 8, 15⟩ 10000 nein nein = ja := by decid
 example : genehmigungspflicht ⟨2027, 1, 1⟩ 10000 ja nein = offen := by decide
 example : genehmigungspflicht ⟨2027, 1, 1⟩ 10000 nein nein = ja := by decide
 
+/-- Die Freistellung bleibt auch ab 2027: 400 kW oder eine Ausnahme nach § 6 Abs 2. -/
+example : genehmigungspflicht ⟨2027, 1, 1⟩ 800 ja ja = nein := by decide
+example : genehmigungspflicht ⟨2027, 1, 1⟩ 400 ja nein = nein := by decide
+
 /-- Vereinfachtes Verfahren: 1000 kW ja, 1001 kW nur mit Notstrom. -/
 example : vereinfachtLeistung 1000 nein = ja := by decide
 example : vereinfachtLeistung 1001 nein = nein := by decide
@@ -212,5 +225,22 @@ example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨202
 /-- Vor dem 1. März 2012 gilt der Text nicht: `offen`. -/
 example : erloschen ⟨2010, 5, 20⟩ ⟨2010, 5, 20⟩ ⟨2010, 5, 20⟩ ⟨2011, 12, 31⟩
     nein nein nein nein nein nein nein nein nein = offen := by decide
+
+/-- Ohne Ausnahme ist eine Anlage genau dann nach der Leistung genehmigungspflichtig, wenn sie mehr als 500 kW hat. -/
+theorem krnt_genehmigungspflicht_schwelle (kw : Nat) : genehmigungspflichtLeistung kw nein = ja ↔ 500 < kw := by
+  unfold genehmigungspflichtLeistung
+  split <;> simp [nicht] <;> omega
+
+/-- Ohne Notstromzweck gilt das vereinfachte Verfahren nach der Leistung genau bis 1000 kW. -/
+theorem krnt_vereinfacht_schwelle (kw : Nat) : vereinfachtLeistung kw nein = ja ↔ kw ≤ 1000 := by
+  unfold vereinfachtLeistung
+  split <;> simp [*]
+
+/-- Bis zum rechnerischen Ende der Fünfjahresfrist der lit b erlischt nach dieser Regel nichts. -/
+theorem krnt_erloeschen_litb (rechtskraft stichtag : Datum) (verlaengert : Wertung)
+    (h : Datum.le stichtag (rechtskraft.plusJahre 5) = true) :
+    erloeschenLitB rechtskraft stichtag nein verlaengert ≠ ja := by
+  unfold erloeschenLitB erloschenNachFrist
+  split <;> simp [h]
 
 end AustrianLawLean.KrntElWOG

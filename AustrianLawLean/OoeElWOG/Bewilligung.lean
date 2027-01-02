@@ -46,8 +46,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * Ab dem 1. Januar 2027 gilt für erneuerbare Anlagen das Erneuerbaren-Ausbau-Beschleunigungsgesetz (EABG); ob das Landesgesetz daneben
   gilt, hat das Modell nicht geprüft: `erneuerbar` nicht `nein` ergibt `offen`. Die Erlöschensregeln und Strafen sind nicht so gesperrt.
 * § 16 Abs 2 sagt „hat … zu verlängern“ bei einem Antrag vor Fristablauf. Ein anhängiger Antrag (`anhaengig`) hemmt die Frist bis zur
-  Entscheidung: das Modell rechnet ihn als erledigt, also `nein`. Eine bewilligte Verlängerung (`verlaengert`) gibt `offen`, weil das
-  neue Ende nicht bekannt ist.
+  Entscheidung: das Modell rechnet ihn als erledigt, also `nein`. Über den Antrag ist entschieden (`entschieden`: Verlängerung bewilligt oder Antrag
+  abgewiesen): `offen`, weil die Hemmung oder die Verlängerung das Ende verschiebt und das neue Ende nicht bekannt ist.
 
 ## Geltungsbeginn
 
@@ -127,31 +127,36 @@ def bewilligungspflicht (stichtag : Datum) (art : Art) (kw : Nat) (erneuerbar au
 
 /-- § 16 Abs 1 Z 1: die Fertigstellung ist nicht innerhalb von fünf Jahren nach Rechtskraft angezeigt. `anhaengig`: ein vor Fristablauf
     gestellter Verlängerungsantrag ist noch nicht entschieden (hemmt die Frist, Abs 2); `verlaengert`: bewilligte Verlängerung. -/
-def erloeschenZ1 (rechtskraft stichtag : Datum) (fertigAngezeigt anhaengig verlaengert : Wertung) : Wertung :=
-  if Datum.le fassungAb16 stichtag then erloschenNachFrist rechtskraft 5 stichtag (oder fertigAngezeigt anhaengig) verlaengert else offen
+def erloeschenZ1 (rechtskraft stichtag : Datum) (fertigAngezeigt anhaengig entschieden : Wertung) : Wertung :=
+  if Datum.le fassungAb16 stichtag then erloschenNachFrist rechtskraft 5 stichtag (oder fertigAngezeigt anhaengig) entschieden else offen
 
 /-- § 16 Abs 1 Z 2: der regelmäßige Betrieb wird nicht innerhalb eines Jahres nach der Fertigstellung aufgenommen. -/
-def erloeschenZ2 (fertig stichtag : Datum) (aufgenommen anhaengig verlaengert : Wertung) : Wertung :=
-  if Datum.le fassungAb16 stichtag then erloschenNachFrist fertig 1 stichtag (oder aufgenommen anhaengig) verlaengert else offen
+def erloeschenZ2 (fertig stichtag : Datum) (aufgenommen anhaengig entschieden : Wertung) : Wertung :=
+  if Datum.le fassungAb16 stichtag then erloschenNachFrist fertig 1 stichtag (oder aufgenommen anhaengig) entschieden else offen
 
 /-- § 16 Abs 1 Z 3: der Betrieb der gesamten Anlage ist durch mehr als fünf Jahre unterbrochen (Beginn der Unterbrechung `seit`,
     `wiederBetrieb`: bis zum Fristende wieder in Betrieb). -/
-def erloeschenZ3 (seit stichtag : Datum) (wiederBetrieb anhaengig verlaengert : Wertung) : Wertung :=
-  if Datum.le fassungAb16 stichtag then erloschenNachFrist seit 5 stichtag (oder wiederBetrieb anhaengig) verlaengert else offen
+def erloeschenZ3 (seit stichtag : Datum) (wiederBetrieb anhaengig entschieden : Wertung) : Wertung :=
+  if Datum.le fassungAb16 stichtag then erloschenNachFrist seit 5 stichtag (oder wiederBetrieb anhaengig) entschieden else offen
 
 /-- § 16 Abs 1 insgesamt: erloschen, wenn Z 1 bis Z 3 gelten oder Z 4 (`frist12`: Frist des § 12 Abs 5 abgelaufen) oder Z 5
     (`einstellung`: dauerhafte Einstellung angezeigt). -/
 def erloschen (rechtskraft fertig seit stichtag : Datum)
-    (fertigAngezeigt aufgenommen wiederBetrieb frist12 einstellung anhaengig verlaengert : Wertung) : Wertung :=
+    (fertigAngezeigt aufgenommen wiederBetrieb frist12 einstellung : Wertung)
+    (anhaengig1 entschieden1 anhaengig2 entschieden2 anhaengig3 entschieden3 : Wertung) : Wertung :=
   if Datum.le fassungAb16 stichtag then
-    oder (oder (oder (oder (erloeschenZ1 rechtskraft stichtag fertigAngezeigt anhaengig verlaengert)
-                           (erloeschenZ2 fertig stichtag aufgenommen anhaengig verlaengert))
-                      (erloeschenZ3 seit stichtag wiederBetrieb anhaengig verlaengert))
+    oder (oder (oder (oder (erloeschenZ1 rechtskraft stichtag fertigAngezeigt anhaengig1 entschieden1)
+                           (erloeschenZ2 fertig stichtag aufgenommen anhaengig2 entschieden2))
+                      (erloeschenZ3 seit stichtag wiederBetrieb anhaengig3 entschieden3))
                  frist12)
           einstellung
   else offen
 
 /-! ## Beispiele -/
+
+/-- Ein anhängiger Antrag zu Z 1 hemmt die Unterbrechungsfrist der Z 3 nicht. -/
+example : erloschen ⟨2019, 1, 10⟩ ⟨2019, 1, 10⟩ ⟨2019, 1, 10⟩ ⟨2026, 1, 1⟩
+    ja ja nein nein nein ja nein nein nein nein nein = ja := by decide
 
 /-- Wasserkraft: 400 kW befreit, 401 kW bewilligungspflichtig (Ausnahme offen: offen, sonst ja). -/
 example : bewilligungspflicht ⟨2025, 1, 1⟩ .wasserkraft 400 nein nein offen = nein := by decide
@@ -183,8 +188,22 @@ example : erloeschenZ2 ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ nein nein nein = ja := 
 
 /-- Ganzes Erlöschen: die Einstellung (Z 5) genügt allein. -/
 example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩
-    ja ja ja nein nein nein nein = nein := by decide
+    ja ja ja nein nein nein nein nein nein nein nein = nein := by decide
 example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩
-    ja ja ja nein ja nein nein = ja := by decide
+    ja ja ja nein ja nein nein nein nein nein nein = ja := by decide
+
+/-- Bis zur Größengrenze der jeweiligen Art ist keine Bewilligung nötig, auch wenn die Ausnahmen offen sind. -/
+theorem ooe_bewilligung_frei (art : Art) (kw : Nat) (h : kw ≤ schwelleKW art) (erneuerbar aufStruktur ausnahme : Wertung) :
+    bewilligungspflicht ⟨2025, 1, 1⟩ art kw erneuerbar aufStruktur ausnahme = nein := by
+  have h1 : Datum.le fassungAb6 ⟨2025, 1, 1⟩ = true := by decide
+  have h2 : Datum.le eabgAb ⟨2025, 1, 1⟩ = false := by decide
+  simp [bewilligungspflicht, h1, h2, befreitNachGroesse, h]
+
+/-- Bis zum rechnerischen Ende der Fünfjahresfrist der Z 1 erlischt nach dieser Regel nichts. -/
+theorem ooe_erloeschen_frist (rechtskraft stichtag : Datum) (anhaengig entschieden : Wertung)
+    (h : Datum.le stichtag (rechtskraft.plusJahre 5) = true) :
+    erloeschenZ1 rechtskraft stichtag nein anhaengig entschieden ≠ ja := by
+  unfold erloeschenZ1 erloschenNachFrist
+  split <;> simp [h]
 
 end AustrianLawLean.OoeElWOG
