@@ -732,6 +732,7 @@ import AustrianLawLean.Altersgrenzen.BSVG1
 import AustrianLawLean.Altersgrenzen.BSVG2
 import AustrianLawLean.Altersgrenzen.BSVG8
 import AustrianLawLean.Altersgrenzen.EStG
+import AustrianLawLean.Altersgrenzen.GEHG5
 import AustrianLawLean.Altersgrenzen.GSVG1
 import AustrianLawLean.Altersgrenzen.GSVG3
 import AustrianLawLean.Altersgrenzen.KrntSpAG
@@ -3325,6 +3326,7 @@ import AustrianLawLean.Fragen.GaragenTechnik
 import AustrianLawLean.Fragen.GaragenUmfang
 import AustrianLawLean.Fragen.Gebuehrengruende
 import AustrianLawLean.Fragen.GehaltBeamteBezuege
+import AustrianLawLean.Fragen.GehaltBeamteLehrerZulagen
 import AustrianLawLean.Fragen.GehaltBeamteLehreUndSchule
 import AustrianLawLean.Fragen.GehaltBeamteNebengebuehren
 import AustrianLawLean.Fragen.Gelegenheitsverkehr
@@ -4403,6 +4405,11 @@ import AustrianLawLean.GehG.Grundsaetze
 import AustrianLawLean.GehG.HochschulGehalt
 import AustrianLawLean.GehG.Kollegiengeld
 import AustrianLawLean.GehG.Kuerzungen
+import AustrianLawLean.GehG.LehrerDienstzulagen
+import AustrianLawLean.GehG.LehrerErziehung
+import AustrianLawLean.GehG.LehrerMehrdienst
+import AustrianLawLean.GehG.LehrerSchulzulagen
+import AustrianLawLean.GehG.LehrerVerguetungen
 import AustrianLawLean.GehG.LehrpersonenGehalt
 import AustrianLawLean.GehG.Leiterzulage
 import AustrianLawLean.GehG.Mehrdienste
