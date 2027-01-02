@@ -46,8 +46,8 @@ open AustrianLawLean.TAeKG.Fonds in
 theorem frage_tk_zwoelf_monate : altersleistung 53000 12 360 false = some .kein := by decide
 
 open AustrianLawLean.TAeKG.Fonds in
-/-- **Frage:** Sie sind in Österreich geboren am 1. Jänner 1964 und als Tierärztin Mitglied des Versorgungsfonds. Ist für Sie
-    schon am 1. Jänner 2025 das Alter für die Altersunterstützung erreicht?
+/-- **Frage:** Sie sind am 1. Jänner 1964 geboren und in Österreich als Tierärztin Mitglied des Versorgungsfonds der
+    Tierärztekammer. Ist für Sie schon am 1. Jänner 2025 das Alter für die Altersunterstützung erreicht?
     **Antwort:** Ja. Für Frauen, die 1964 geboren sind, gilt statt 65 Jahren das 61. Lebensjahr; ab wann gezahlt wird, hängt von
     Ihrem Antrag ab (§ 50 Abs 2 und § 45 Abs 7 TÄKG). -/
 theorem frage_tk_jahrgang_1964 :
