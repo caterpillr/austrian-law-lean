@@ -2318,6 +2318,7 @@ FRAGEN_GRUPPE = {
     "WienHeizung": 3,  # AustrianLawLean/Fragen/WienHeizung.lean (WHLKG 2015: Überprüfung, Mängel, Inspektion, Strafen)
     "StrassenMautVbg": 3,  # AustrianLawLean/Fragen/StrassenMautVbg.lean (Maut, Genossenschaft, öffentlicher Weg in Vorarlberg)
     "GemeindedienstSbgPflichten": 2,  # AustrianLawLean/Fragen/GemeindedienstSbgPflichten.lean
+    "GemeindedienstSbgReise": 2,  # AustrianLawLean/Fragen/GemeindedienstSbgReise.lean
     "Volksrechte": 3,  # AustrianLawLean/Fragen/Volksrechte.lean (Volksbegehren und Volksabstimmung in Burgenland und Steiermark)
     "VolksrechteSteiermarkGemeinde": 7,  # AustrianLawLean/Fragen/VolksrechteSteiermarkGemeinde.lean (Stmk. Volksrechtegesetz: Gemeinde)
     "MutterschutzOeffentlicherDienst": 2,  # AustrianLawLean/Fragen/MutterschutzOeffentlicherDienst.lean (MSchG §§ 16 bis 37)

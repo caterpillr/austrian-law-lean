@@ -5567,15 +5567,19 @@
 | [`SbgGSG/Bringungsrecht.lean`](AustrianLawLean/SbgGSG/Bringungsrecht.lean) | § 2 Abs 2 und Abs 10, § 14 Abs 4, § 16 Abs 2, § 22 Abs 1 und § 24 Abs 2 S.GSG (Einräumung, Fristen, Strafrahmen) | `dreiJahresfrist`, `entschaedigungsfrist`, `zweiWochenFrist`, `strafrahmen`, `faelligkeit` |
 | [`SbgGSG/Gemeinschaft.lean`](AustrianLawLean/SbgGSG/Gemeinschaft.lean) | §§ 13, 14 Abs 4, 15 Abs 2, 16, 20 Abs 3 S.GSG (Bringungsgemeinschaft, Beiträge, Mitgliedschaft) | `bildetGemeinschaft`, `beitragErloschen`, `mitgliedschaftErloschen` |
 | [`SbgGVBG/Aufloesung.lean`](AustrianLawLean/SbgGVBG/Aufloesung.lean) | §§ 114, 116 Abs 2 Z 7, Abs 5, 6, 118, 119 Gem-VBG (Salzburg) | `sbg_ausbildung_monoton`, `sbg_gvbg_sechs_wochen_grenze` |
+| [`SbgGVBG/Befoerderung.lean`](AustrianLawLean/SbgGVBG/Befoerderung.lean) | §§ 79, 82, 83 Gem-VBG (Salzburg): Arbeitserfolg, Beförderungstermine, Ergänzungszulage, Stufen im Schema HD | `sbggvbg_neu_strenger_als_alt`, `hd_neu_hoeher_als_alt` |
 | [`SbgGVBG/Bezug.lean`](AustrianLawLean/SbgGVBG/Bezug.lean) | §§ 84, 86, 87 Gem-VBG (Salzburg): Teilmonat, Auszahlungstag, Verjährung | `teilbezug_le`, `februar_dreissigstel` |
 | [`SbgGVBG/Dienstverhaeltnis.lean`](AustrianLawLean/SbgGVBG/Dienstverhaeltnis.lean) | §§ 10a, 11 Abs 1 und 2, 116 Abs 1, 117 Gem-VBG (Salzburg) | `sbg_frist_monoton`, `sbg_begruendung_grenze`, `sbg_probezeit_grenze`, `sbg_befristung_grenze` |
 | [`SbgGVBG/Ende.lean`](AustrianLawLean/SbgGVBG/Ende.lean) | §§ 47, 117, 120 Gem-VBG (Salzburg) | `sbg_abfertigung_beginn_ab_2003`, `sbg_abfertigung_monoton`, `sbg_austritt_entschaedigung` |
 | [`SbgGVBG/Entgeltfortzahlung.lean`](AustrianLawLean/SbgGVBG/Entgeltfortzahlung.lean) | § 113 Abs 1, 2, 3, 5, 7, 9 Gem-VBG (Salzburg) | `sbg_fortzahlung_grenzen`, `sbg_ende_nie_vor_365`, `sbg_kette_bricht` |
+| [`SbgGVBG/Fahrtkosten.lean`](AustrianLawLean/SbgGVBG/Fahrtkosten.lean) | § 103 Gem-VBG (Salzburg): Jobticket, Fahrtkostenzuschuss, Wirksamwerden, Ruhen | `jobticket_schliesst_zuschuss_aus`, `sprung_ruhen` |
 | [`SbgGVBG/Freistellung.lean`](AustrianLawLean/SbgGVBG/Freistellung.lean) | §§ 49, 50, 51, 52a, 55, 55a, 55b, 56 Gem-VBG (Salzburg) | `sbg_vorrueckung_voll`, `sbg_begleitung_bis_vierzehn` |
+| [`SbgGVBG/Kinderdienst.lean`](AustrianLawLean/SbgGVBG/Kinderdienst.lean) | § 73 Gem-VBG (Salzburg): Leiterzulage nach der Verordnung, Gruppenführungs- und Sonderzulage | `verordnung_ueber_gesetz`, `sonderzulage_hoechstens_zehn_prozent` |
 | [`SbgGVBG/Mandat.lean`](AustrianLawLean/SbgGVBG/Mandat.lean) | §§ 57, 58, 60 Gem-VBG (Salzburg): freie Zeit für politische Funktionen | `zweite_luecke` |
 | [`SbgGVBG/Mehrdienst.lean`](AustrianLawLean/SbgGVBG/Mehrdienst.lean) | §§ 30, 32, 34, 36, 37 Gem-VBG (Salzburg) | `erstreckung_nie_kuerzer` |
 | [`SbgGVBG/Nebengebuehren.lean`](AustrianLawLean/SbgGVBG/Nebengebuehren.lean) | §§ 92, 94, 104 Gem-VBG (Salzburg): Überstunden, Sonntagsdienst, Jubiläum | `nachtmehrstunde_reform`, `termin_nach_jubilaeum` |
 | [`SbgGVBG/Pflichten.lean`](AustrianLawLean/SbgGVBG/Pflichten.lean) | §§ 16, 16a, 19, 22, 23, 26 Gem-VBG (Salzburg) | `schutz_geht_vor` |
+| [`SbgGVBG/Reisegebuehren.lean`](AustrianLawLean/SbgGVBG/Reisegebuehren.lean) | § 105 Gem-VBG (Salzburg): Dienstreise, Beförderungszuschuss, Kilometergeld, Verpflegung, Antragsfrist | `acht_km_doppelt`, `deckel_ab_640` |
 | [`SbgGVBG/Ruhezeit.lean`](AustrianLawLean/SbgGVBG/Ruhezeit.lean) | §§ 33 bis 36 Gem-VBG (Salzburg): Ruhezeiten, Nachtarbeit, Bereitschaft | `amtsleiter_ohne_ruhezeit`, `verlaengerung_fuellt` |
 | [`SbgGVBG/Teilzeit.lean`](AustrianLawLean/SbgGVBG/Teilzeit.lean) | §§ 24, 27a, 37a, 53 Gem-VBG (Salzburg) | `sbg_meldung_ohne_schwelle`, `sbg_kind_bis_dreissig` |
 | [`SbgGVBG/Urlaub.lean`](AustrianLawLean/SbgGVBG/Urlaub.lean) | §§ 38, 39, 40, 43, 129 Abs 5, 130 Abs 9 Gem-VBG (Salzburg) | `sbg_urlaub_grenze`, `sbg_altfall_32`, `sbg_ohne_hinwirken_kein_verfall` |

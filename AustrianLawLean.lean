@@ -3349,6 +3349,7 @@ import AustrianLawLean.Fragen.GemeindebedienstetenBgld
 import AustrianLawLean.Fragen.GemeindeBediensteteTirol
 import AustrianLawLean.Fragen.GemeindedienstSbgBezug
 import AustrianLawLean.Fragen.GemeindedienstSbgPflichten
+import AustrianLawLean.Fragen.GemeindedienstSbgReise
 import AustrianLawLean.Fragen.GemeindedienstStmkAufnahme
 import AustrianLawLean.Fragen.GemeindedienstUrlaubAufloesung
 import AustrianLawLean.Fragen.GemeindedienstZeitTeilzeit
@@ -6951,15 +6952,19 @@ import AustrianLawLean.SbgGSG.Anlagen
 import AustrianLawLean.SbgGSG.Bringungsrecht
 import AustrianLawLean.SbgGSG.Gemeinschaft
 import AustrianLawLean.SbgGVBG.Aufloesung
+import AustrianLawLean.SbgGVBG.Befoerderung
 import AustrianLawLean.SbgGVBG.Bezug
 import AustrianLawLean.SbgGVBG.Dienstverhaeltnis
 import AustrianLawLean.SbgGVBG.Ende
 import AustrianLawLean.SbgGVBG.Entgeltfortzahlung
+import AustrianLawLean.SbgGVBG.Fahrtkosten
 import AustrianLawLean.SbgGVBG.Freistellung
+import AustrianLawLean.SbgGVBG.Kinderdienst
 import AustrianLawLean.SbgGVBG.Mandat
 import AustrianLawLean.SbgGVBG.Mehrdienst
 import AustrianLawLean.SbgGVBG.Nebengebuehren
 import AustrianLawLean.SbgGVBG.Pflichten
+import AustrianLawLean.SbgGVBG.Reisegebuehren
 import AustrianLawLean.SbgGVBG.Ruhezeit
 import AustrianLawLean.SbgGVBG.Teilzeit
 import AustrianLawLean.SbgGVBG.Urlaub
