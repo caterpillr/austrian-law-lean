@@ -3104,6 +3104,7 @@ import AustrianLawLean.Fragen.DPMG
 import AustrianLawLean.Fragen.DraussenUebersicht
 import AustrianLawLean.Fragen.Drohnen
 import AustrianLawLean.Fragen.Eherecht
+import AustrianLawLean.Fragen.EhrungenRest2
 import AustrianLawLean.Fragen.EhrungenStmk
 import AustrianLawLean.Fragen.EhrungenSymbole
 import AustrianLawLean.Fragen.EigentumErwerbFreizuegigkeit
@@ -6904,6 +6905,7 @@ import AustrianLawLean.SbgVAVbG.Volksbegehren
 import AustrianLawLean.SbgVergKG.Gebuehren
 import AustrianLawLean.SbgVergKG.Nachpruefung
 import AustrianLawLean.SbgWacheorganeG.Wacheorgane
+import AustrianLawLean.SbgWappen.Landeswappen
 import AustrianLawLean.SbgWFG.Eigentum
 import AustrianLawLean.SbgWFG.Einkommen
 import AustrianLawLean.SbgWFG.Einstellung

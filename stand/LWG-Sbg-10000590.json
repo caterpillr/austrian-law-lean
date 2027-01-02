@@ -1,0 +1,112 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000590",
+  "indizes": [
+    "1 Landesverfassung und Landesverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "LWG",
+      "gesetzesnummer": "10000590",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB12006566",
+      "hash": "sha256:cfc59ad82b3c2a286458aa2838e0f4f00b9dafca2603f228dc56976bb1f5d366",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgWappen/Landeswappen.lean"
+      ],
+      "notiz": "Fassung seit 6. 10. 1989, unverändert; Abs 2, 3, 5 modelliert"
+    },
+    {
+      "kurz": "LWG",
+      "gesetzesnummer": "10000590",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40022477",
+      "hash": "sha256:d28ab74c4bf2eeb2da7ea94d5f7912f734c652da8adee97e247e6a84b8a0ad0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgWappen/Landeswappen.lean"
+      ],
+      "historisch": [
+        "LSB40019248",
+        "LSB12006567"
+      ],
+      "notiz": "Abs 1 modelliert (seit 1. 3. 2017 inhaltlich so; Auskunftssatz seit 18. 5. 2019)"
+    },
+    {
+      "kurz": "LWG",
+      "gesetzesnummer": "10000590",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40019249",
+      "hash": "sha256:665b61709b479da561c1e04f2aacab588d5e25a7166401ee54b016200343fe1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgWappen/Landeswappen.lean"
+      ],
+      "historisch": [
+        "LSB12006568"
+      ],
+      "notiz": "Abs 1 und 2 modelliert; Sitzverlegung bis 28. 2. 2017 Erlöschensgrund"
+    },
+    {
+      "kurz": "LWG",
+      "gesetzesnummer": "10000590",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40022478",
+      "hash": "sha256:2ea802363ed5820a82c585c05b9bea046cb1d164cbfc237b35242e89a1338169",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgWappen/Landeswappen.lean"
+      ],
+      "historisch": [
+        "LSB12006569"
+      ],
+      "notiz": "Fassung ab 18. 5. 2019 (LGBl. 33/2019), modelliert"
+    },
+    {
+      "kurz": "LWG",
+      "gesetzesnummer": "10000590",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB12006570",
+      "hash": "sha256:01dd874e969abaec1633147fdf40a9c3e8acf288411c0f65eb33b90952419c94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgWappen/Landeswappen.lean"
+      ],
+      "notiz": "Abs 1 modelliert, seit 1989 unverändert"
+    },
+    {
+      "kurz": "LWG",
+      "gesetzesnummer": "10000590",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40019250",
+      "hash": "sha256:bc8482ce102dc0adfbad905bcaf20ab324a4789355d873fc990886a74a8530c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgWappen/Landeswappen.lean"
+      ],
+      "historisch": [
+        "LSB12006571"
+      ],
+      "notiz": "Abs 1 und 2 modelliert; Vorfassung bis 28. 2. 2017 verweist auf das Landespolizeistrafgesetz"
+    }
+  ]
+}

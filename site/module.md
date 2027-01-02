@@ -5577,6 +5577,7 @@
 | [`SbgVergKG/Gebuehren.lean`](AustrianLawLean/SbgVergKG/Gebuehren.lean) | §§ 10, 11, 19, 22 Abs 4 S.VKG 2018: Pauschalgebühr mit Ermäßigungen, Ersatz, Mutwillensstrafe | `sbg_zurueckziehen_stufen` |
 | [`SbgVergKG/Nachpruefung.lean`](AustrianLawLean/SbgVergKG/Nachpruefung.lean) | § 13 Abs 1 bis 3 und § 18 S.VKG 2018: Nachprüfungsfristen, Direktvergabe, Entscheidungsfrist sechs Wochen | `sbg_sechs_wochen_grenze` |
 | [`SbgWacheorganeG/Wacheorgane.lean`](AustrianLawLean/SbgWacheorganeG/Wacheorgane.lean) | §§ 2, 8 Sbg. Landes-Wacheorganegesetz | `voraussetzungen`, `enthebungPflicht`, `untersagungMoeglich` |
+| [`SbgWappen/Landeswappen.lean`](AustrianLawLean/SbgWappen/Landeswappen.lean) | Sbg. Landeswappen §§ 2 Abs 2 und 3, 3 Abs 1, 4, 5, 6, 7 (Führung, Verleihung, Erlöschen, Widerruf, Untersagung, Strafen mit Schlussteil zu § 248 StGB) | `fuehrungVerstossFestgestellt`, `erloschen`, `widerrufPflicht`, `verwaltungsuebertretungAbs2` |
 | [`SbgWFG/Eigentum.lean`](AustrianLawLean/SbgWFG/Eigentum.lean) | § 21 Abs 1 Z 2 bis 6, Abs 2 und 4 SWFG 2025 | `grundstueck_grenzen`, `zwoelf_monate`, `austrag_je_voraussetzung` |
 | [`SbgWFG/Einkommen.lean`](AustrianLawLean/SbgWFG/Einkommen.lean) | §§ 13, 14 SWFG 2025 | `paragraph68_fassungen`, `unterhalt_ehegatten`, `personal_zaehlt_nach_zugang_nicht` |
 | [`SbgWFG/Einstellung.lean`](AustrianLawLean/SbgWFG/Einstellung.lean) | §§ 33, 34, 39 SWFG 2025 | `erweiterte_vom_hauptmietzins`, `einstellung_je_grund`, `pension_ist_ausgenommen` |

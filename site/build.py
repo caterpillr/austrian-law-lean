@@ -2693,6 +2693,7 @@ FRAGEN_GRUPPE = {
     "KulturFoerderung": 5,  # AustrianLawLean/Fragen/KulturFoerderung.lean (Kulturförderung Tirol, Vorarlberg, Oberösterreich: Immunität, Kunst am Bau, Beiräte)
     "GeodatenLaender": 2,  # AustrianLawLean/Fragen/GeodatenLaender.lean
     "PersonalvertretungVorarlberg": 2,  # AustrianLawLean/Fragen/PersonalvertretungVorarlberg.lean (LPVG und GPVG Vorarlberg: Wahlen)
+    "EhrungenRest2": 2,  # AustrianLawLean/Fragen/EhrungenRest2.lean (Salzburger Landeswappen: Führung, Erlöschen, Sitzverlegung)
 }
 
 
