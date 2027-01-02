@@ -78,7 +78,8 @@ Abs 9 und 10; die des § 46a vom 1. April 2022
 * § 46 Abs 1 zweiter Satz (nur an Fütterungsanlagen und mit den Futtermitteln der Verordnung).
 * Die Sechste Durchführungsverordnung (Gesetzesnummer 20000621) außer § 11: Wildbestandserhebung, Futtermittel (§§ 5 bis 7,
   die Verordnung nach § 46 Abs 7), Bauart, Einzäunungsmaße und Hygiene der Anlagen (§§ 8 bis 12).
-* § 6 Abs 2 der Rotwild-Tbc-Verordnung (keine Salzlecken auf Weidegebieten von Nutztieren).
+* § 6 Abs 2 der Rotwild-Tbc-Bekämpfungsplan-Verordnung (keine Salzlecken auf Weidegebieten von Nutztieren) und die
+  Rotwild-Tbc-Verordnung des Bundes, auf deren § 3 Abs 1 sie sich stützt.
 * § 46a Abs 3 (Auflagen), Abs 4 (Zustellung), Abs 11 (Zuwarten), Abs 12 (Grundeigentümer), Abs 13 (Verordnung über Bauart und
   Einreichunterlagen). Für die Verlegung und Auflassung von Rot- und Muffelwildfütterungen (Abs 2 letzter Satz) ist die
   Wertung Eingabe.
@@ -96,10 +97,23 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Fristende
 
-/-- Beginn der Fassung des § 46. -/
+/-- Beginn der Fassung des § 46.
+
+    @nicht-modelliert 10000088/p46/abs6: Kontrollauftrag an den Hegemeister mit Berichtsfrist von einem Monat, in diesem Paket nicht modelliert.
+    @nicht-modelliert 10000088/p46/abs7: Auftrag an die Landesregierung zur Futtermittelverordnung; die Verordnung ist nicht modelliert.
+    @nicht-modelliert 10000088/p46/abs9: Genehmigung weiterer Futtermittel für Muffelwild, in diesem Paket nicht modelliert.
+    @nicht-modelliert 10000088/p46/abs10: Ausnahme von den Futtermittelbeschränkungen der nicht modellierten Verordnung bei Wildbestanderhebungen. -/
 def giltAb46 : Datum := ⟨2024, 8, 20⟩
 
-/-- Beginn der Fassung des § 46a. -/
+/-- Beginn der Fassung des § 46a.
+
+    @nicht-modelliert 10000088/p46a/abs1/satz1: Anzeigepflicht mit Unterlagen nach der nicht modellierten Verordnung; die Nachfrist (Satz 2 und 3) ist modelliert.
+    @nicht-modelliert 10000088/p46a/abs2/satz5: Untersagung der Auflassung oder Verlegung; die Erforderlichkeit ist eine Wertung, in diesem Paket nicht modelliert.
+    @nicht-modelliert 10000088/p46a/abs3: Auflagenbescheid binnen zwei Monaten oder der erstreckten Frist, in diesem Paket nicht modelliert.
+    @nicht-modelliert 10000088/p46a/abs4: Hinterlegung nach § 23 Zustellgesetz ohne Zustellversuch, in diesem Paket nicht modelliert.
+    @nicht-modelliert 10000088/p46a/abs11: Zuwarten oder Aussetzen des Auftragsverfahrens bei nachträglicher Anzeige (Ermessen), nicht modelliert.
+    @nicht-modelliert 10000088/p46a/abs12: Ersatzweise Vorschreibung an den Grundeigentümer, in diesem Paket nicht modelliert.
+    @nicht-modelliert 10000088/p46a/abs13: Auftrag an die Landesregierung zur Verordnung über Fütterungsanlagen; die Verordnung ist nur zum Teil herangezogen. -/
 def giltAb46a : Datum := ⟨2024, 1, 1⟩
 
 /-- Wildarten, für die die §§ 46 und 46a eine Regel haben. -/

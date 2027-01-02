@@ -88,7 +88,11 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Fristende
 
-/-- Beginn der Fassung der §§ 11a und 12. -/
+/-- Beginn der Fassung der §§ 11a und 12.
+
+    @nicht-modelliert 10000088/p11a/abs1: Rechte und Pflichten des Jagdleiters verweisen auf alle jagdrechtlichen Vorschriften, hier nicht modelliert.
+    @nicht-modelliert 10000088/p12a/abs2: Informationspflicht, Mitverantwortung und Nachsuche des Pirschführers, in diesem Paket nicht modelliert.
+    @nicht-modelliert 10000088/p12a/abs3: Mitführen und Vorweisen der schriftlichen Beauftragung, in diesem Paket nicht modelliert. -/
 def giltAb : Datum := ⟨2022, 4, 1⟩
 
 /-! ## Verlässlichkeit (§ 11a Abs 3) -/
