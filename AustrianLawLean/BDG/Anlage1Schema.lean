@@ -360,6 +360,12 @@ theorem bdg_anlage_schema_beispiele :
     wert p [[]] = .ja ∧ wert p [] = .nein ∧ pruefe none p = .offen ∧
     ernennung true .allgemeineErfuellt .ja .ja = .ja ∧ ernennung false .allgemeineErfuellt .ja .ja = .offen ∧
     ernennung true (.fehlt [.mindestalter]) .ja .ja = .nein ∧ ernennung true .nachsichtMoeglich .ja .ja = .offen ∧
-    ernennung true .allgemeineErfuellt .nein .ja = .nein ∧ ernennung true .allgemeineErfuellt .ja .offen = .offen := by decide
+    ernennung true .allgemeineErfuellt .nein .ja = .nein ∧ ernennung true .allgemeineErfuellt .ja .offen = .offen ∧
+    -- Ein Urteil zählt nur, wenn es angegeben ist: ohne Angabe offen, sonst der angegebene Wert.
+    wert p [[.urteil .bewaehrungHochschule]] = .offen ∧
+    wert ⟨[], [], .ja, [(.bewaehrungHochschule, .ja)]⟩ [[.urteil .bewaehrungHochschule]] = .ja ∧
+    wert ⟨[], [], .ja, [(.bewaehrungHochschule, .nein)]⟩ [[.urteil .bewaehrungHochschule]] = .nein ∧
+    wert ⟨[], [], .ja, [(.praxisAusschreibung, .nein), (.bewaehrungHochschule, .ja)]⟩
+      [[.urteil .bewaehrungHochschule]] = .ja := by decide
 
 end AustrianLawLean.BDG.Anlage1Schema
