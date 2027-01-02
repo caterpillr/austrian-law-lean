@@ -684,6 +684,7 @@ import AustrianLawLean.Alltagsfristen.VBG3
 import AustrianLawLean.Alltagsfristen.VBG4
 import AustrianLawLean.Alltagsfristen.VBG5
 import AustrianLawLean.Alltagsfristen.VBG6
+import AustrianLawLean.Alltagsfristen.VBG9
 import AustrianLawLean.Alltagsfristen.VbgHSchG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
 import AustrianLawLean.Alltagsfristen.VbgSpielG
@@ -750,6 +751,7 @@ import AustrianLawLean.Altersgrenzen.TirSBBG
 import AustrianLawLean.Altersgrenzen.Uebersicht
 import AustrianLawLean.Altersgrenzen.UG
 import AustrianLawLean.Altersgrenzen.VBG1
+import AustrianLawLean.Altersgrenzen.VBG9
 import AustrianLawLean.Altersgrenzen.VbgSpielG
 import AustrianLawLean.Altersgrenzen.VbgVolksabstG
 import AustrianLawLean.Altersgrenzen.WrSBBG
@@ -4091,6 +4093,7 @@ import AustrianLawLean.Fragen.VertragsbediensteteBundDienstvertrag
 import AustrianLawLean.Fragen.VertragsbediensteteBundEnde
 import AustrianLawLean.Fragen.VertragsbediensteteBundEntgelt
 import AustrianLawLean.Fragen.VertragsbediensteteBundUebergang
+import AustrianLawLean.Fragen.VertragsbediensteteBundVerwaltung
 import AustrianLawLean.Fragen.VertragsbediensteteOoeZeit
 import AustrianLawLean.Fragen.VertragsbediensteteUniversitaet
 import AustrianLawLean.Fragen.VertragshochschullehrpersonenBund
@@ -8762,10 +8765,12 @@ import AustrianLawLean.VBG.Entlohnung
 import AustrianLawLean.VBG.Freistellung
 import AustrianLawLean.VBG.GeheimhaltungBefristung
 import AustrianLawLean.VBG.Geltung
+import AustrianLawLean.VBG.GesundheitsPflege
 import AustrianLawLean.VBG.HochschulEntgelt
 import AustrianLawLean.VBG.Hochschullehrpersonen
 import AustrianLawLean.VBG.Induktion
 import AustrianLawLean.VBG.Karenz
+import AustrianLawLean.VBG.Krankenpflege
 import AustrianLawLean.VBG.LehrpersonenEntgelt
 import AustrianLawLean.VBG.LehrpersonenKuendigung
 import AustrianLawLean.VBG.LehrpersonenPflichten
@@ -8788,6 +8793,9 @@ import AustrianLawLean.VBG.Vertragsassistenten
 import AustrianLawLean.VBG.VertragsassistentenEntgelt
 import AustrianLawLean.VBG.Vertragsdozenten
 import AustrianLawLean.VBG.Vertragsprofessoren
+import AustrianLawLean.VBG.VerwaltungBezuege
+import AustrianLawLean.VBG.VerwaltungEinreihung
+import AustrianLawLean.VBG.VerwaltungFunktionen
 import AustrianLawLean.VBG.Verwaltungspraktikum
 import AustrianLawLean.VBG.Verwendung
 import AustrianLawLean.VbgAbgG.Strafen
