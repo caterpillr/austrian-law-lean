@@ -1,0 +1,135 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000059",
+  "indizes": [
+    "9400 Sanitätsdienst, Sprengelärzte"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk GSDG",
+      "gesetzesnummer": "20000059",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40000784",
+      "hash": "sha256:0363e89b6b2212dcb4d898c7584445d7aad662afe07fe47c4696ea562363e28e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkGSDG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk GSDG",
+      "gesetzesnummer": "20000059",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40000785",
+      "hash": "sha256:c49b1f14f8a076f3c26b152ca0ecf85df08ef850ff4fce659a46ffeb5c80aa09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkGSDG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk GSDG",
+      "gesetzesnummer": "20000059",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40034828",
+      "hash": "sha256:81f313ac1056a70e1227aa0c886cf7b7921e9262acc2231c22b873e30d261ca5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkGSDG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk GSDG",
+      "gesetzesnummer": "20000059",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40000787",
+      "hash": "sha256:f76e2bf7921facbbb957cefcb89e1790e57feb809462f729b13c684a54bba9aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkGSDG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk GSDG",
+      "gesetzesnummer": "20000059",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40000789",
+      "hash": "sha256:27c9b511909b31482d7183a2f39458cba2e8f9983962dd57b85c43941c434de5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkGSDG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk GSDG",
+      "gesetzesnummer": "20000059",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "LST40034829",
+      "hash": "sha256:152dc4bdcef14356d456fc567fe224b337e6c9d36c546257d47c4166911cb870",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkGSDG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk GSDG",
+      "gesetzesnummer": "20000059",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40000790",
+      "hash": "sha256:30b63675b15f56b8f37de06eb889bb763275080b8f5340de04d8eaec94c5212e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkGSDG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk GSDG",
+      "gesetzesnummer": "20000059",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "LST40034830",
+      "hash": "sha256:e0ae45816d6653a94e92bd3469c3d81cdcd802799bc3481b41a050f19af1e767",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkGSDG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk GSDG",
+      "gesetzesnummer": "20000059",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40000791",
+      "hash": "sha256:6b3a04677a10fcff53ea0f1894bd0163d6fa1155fb7bc57729e16dacf04dd4eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkGSDG/Gesetz.lean"
+      ]
+    }
+  ]
+}

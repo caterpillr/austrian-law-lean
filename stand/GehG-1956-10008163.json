@@ -194,6 +194,34 @@
       "dateien": [
         "AustrianLawLean/UG/Personalueberleitung.lean"
       ]
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "12f",
+      "dokumentnummer": "NOR40133915",
+      "hash": "sha256:bb4d1432aa2b3829bc1da5c45248164c6cf4d937640f3a2f99d503555a3052ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Entlohnung.lean"
+      ],
+      "notiz": "Vertretungsabgeltung (über § 21 Abs 2 VBG)"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "112j",
+      "dokumentnummer": "NOR40060393",
+      "hash": "sha256:3db2a84c94d2e9f32e51f8cb3925ccbb97f6df960bee2c6f7101c9eae43f3bf5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Nebengebuehren.lean"
+      ],
+      "notiz": "Leistungsprämie (über § 22b VBG)"
     }
   ],
   "judikatur": [

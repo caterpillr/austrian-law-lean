@@ -2379,6 +2379,7 @@ FRAGEN_GRUPPE = {
     "OoeLandesbedienstete": 2,  # AustrianLawLean/Fragen/OoeLandesbedienstete.lean (Landesrecht: Vertragsbedienstete Oberösterreich)
     "OoeLandesbedienstete2": 2,  # AustrianLawLean/Fragen/OoeLandesbedienstete2.lean (Landesrecht: Vertragsbedienstete Oberösterreich, Teil 2)
     "Vertragsbedienstete": 2,  # AustrianLawLean/Fragen/Vertragsbedienstete.lean (Landesrecht: Landes-Vertragsbedienstete)
+    "VertragsbediensteteBundEntgelt": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBundEntgelt.lean (VBG §§ 10 bis 22b, Bund)
     "VertragsbediensteteBundDienstvertrag": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBundDienstvertrag.lean (VBG §§ 4 bis 7, Bund)
     "VertragsbediensteteBundAbwesenheit": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBundAbwesenheit.lean (VBG §§ 23 bis 29p, Bund)
     "SbgLandesbedienstete": 2,  # AustrianLawLean/Fragen/SbgLandesbedienstete.lean (Landesrecht: Vertragsbedienstete Salzburg)
@@ -2693,6 +2694,13 @@ FRAGEN_GRUPPE = {
     "KulturFoerderung": 5,  # AustrianLawLean/Fragen/KulturFoerderung.lean (Kulturförderung Tirol, Vorarlberg, Oberösterreich: Immunität, Kunst am Bau, Beiräte)
     "GeodatenLaender": 2,  # AustrianLawLean/Fragen/GeodatenLaender.lean
     "PersonalvertretungVorarlberg": 2,  # AustrianLawLean/Fragen/PersonalvertretungVorarlberg.lean (LPVG und GPVG Vorarlberg: Wahlen)
+    "VlbgSchulerhaltung": 2,  # AustrianLawLean/Fragen/VlbgSchulerhaltung.lean
+    "GemeindeverbaendeVorarlberg": 7,  # AustrianLawLean/Fragen/GemeindeverbaendeVorarlberg.lean (Gemeindeverbände Vbg.: Vergaben, Ausschuss, Austritt)
+    "Tieraerztekammer": 2,  # AustrianLawLean/Fragen/Tieraerztekammer.lean (TÄKG: Mitgliedschaft, Versorgungsfonds, Notstandsfonds, Disziplin)
+    "Tiergesundheitsfonds": 6,  # AustrianLawLean/Fragen/Tiergesundheitsfonds.lean (Vorarlberg: Beiträge, Bagatellgrenze, Entschädigung)
+    "Landessanitaetsrat": 2,  # AustrianLawLean/Fragen/Landessanitaetsrat.lean (Landessanitätsrat Salzburg und Niederösterreich: Amtsdauer, Beschlüsse)
+    "GemeindearztLSR": 7,  # AustrianLawLean/Fragen/GemeindearztLSR.lean
+    "LandeskontrolleOmbud": 2,  # AustrianLawLean/Fragen/LandeskontrolleOmbud.lean (Kontrollinitiative Steiermark, Landesvolksanwalt Tirol, Landesumweltanwaltschaft Burgenland)
 }
 
 
