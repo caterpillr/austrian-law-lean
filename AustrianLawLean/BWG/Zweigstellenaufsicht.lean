@@ -7,7 +7,7 @@ import AustrianLawLean.BWG.Geltungsausnahme
 
 Fassung: RIS, Bankwesengesetz (BWG), Gesetzesnummer `10004827`, geltende Fassung am 1. Jänner 2027, CC BY 4.0.
 § 15 (`NOR40195801`), § 16 (`NOR40234564`), § 17 (`NOR40195802`), § 18 (`NOR40156128`), § 19 (`NOR12052384`),
-§ 19a (`NOR40281288`, ohne Text), § 19f (`NOR40281293`).
+§ 19a (heute ohne Text, siehe unten), § 19f (`NOR40281293`).
 
 Zitate:
 * **§ 15 Abs 3:** „… zur Abwendung dieser Gefahr befristete Maßnahmen nach Abs. 2 Z 1 bis 6 durch Bescheid … anordnen, die spätestens
@@ -17,7 +17,7 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-**Künftige Fassung:** § 19a samt Überschrift tritt mit 11. Jänner 2027 in Kraft (`NOR40281296`, abgefragt mit `--datum 2027-01-11`);
+**Künftige Fassung:** § 19a samt Überschrift tritt mit 11. Jänner 2027 in Kraft (Wortlaut aus der Abfrage mit `--datum 2027-01-11`, noch nicht in `stand/`);
 ebenso §§ 19b bis 19e und 19g (dort gelesen: Merkmale der ‚qualifizierten‘ Zweigstelle, Buchungsregister, Pflicht zur
 Tochtergründung ab 10 Milliarden Euro, Bewertung der Systemrelevanz ab 40 Milliarden Euro; nicht Teil dieses Moduls). § 19f gilt
 seit 30. Oktober 2026 (§ 107 Abs 123).
