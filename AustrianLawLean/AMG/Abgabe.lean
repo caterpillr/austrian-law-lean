@@ -1,7 +1,7 @@
 /-!
-# Arzneimittel: Abgabe, Apothekenvorbehalt, Selbstbedienung und Fernabsatz (§§ 57, 59, 59a AMG)
+# Arzneimittel: Abgabe, Apothekenvorbehalt, Selbstbedienung und Fernabsatz (§§ 59, 59a AMG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Arzneimittelgesetz (AMG, Gesetzesnummer 10010441): § 57 (`NOR40259212`), § 59 (`NOR40256829`),
+Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Arzneimittelgesetz (AMG, Gesetzesnummer 10010441): § 59 (`NOR40256829`),
 § 59a (`NOR40256830`), § 59 Abs 10 steht in `NOR40256829`; dazu Apothekengesetz (ApoG, `L`-Nummer 10010169) § 28 (`NOR40180740`). Eine Abfrage der Paragraphenliste mit Fassungsdatum 1. Juni 2028 liefert dieselben Dokumentnummern; eine kundgemachte künftige Fassung gibt es
 nicht. Die Rezeptpflicht und die Gültigkeit des Rezepts regelt das Rezeptpflichtgesetz (`AMG.Rezeptpflicht`); die Rezeptgebühr § 136 ASVG (`ASVG.Rezeptgebuehr`).
 
@@ -10,6 +10,8 @@ Zitate:
 * **§ 59 Abs 3 AMG:** „[…] jene Arzneimittel zu bestimmen, die selbst bei einer nach den Erfahrungen des täglichen Lebens vorhersehbaren nicht bestimmungsgemäßen Verwendung keine
   Gefährdung der Gesundheit oder des Lebens besorgen lassen und daher durch Drogisten oder durch Gewerbetreibende, die gemäß Gewerbeordnung 1994 zur Herstellung von
   Arzneimitteln berechtigt sind, abgegeben werden dürfen.“
+* **§ 59 Abs 2, 4 und 7 AMG:** apothekeneigene Arzneispezialitäten nur durch die Apotheke, in der sie ganz oder überwiegend hergestellt werden; Kontaktlinsenflüssigkeiten der Verordnung nach
+  Abs 3 auch durch Gewerbetreibende zum Kleinhandel mit Kontaktlinsen und deren Anpassung; medizinische Gase auch durch Gewerbetreibende zur Abgabe komprimierter technischer Gase.
 * **§ 59 Abs 8 und 9 AMG:** „Die Abgabe von Arzneimitteln in Selbstbedienung oder durch Fernabsatz ist verboten.“ „Das Fernabsatzverbot gemäß Abs. 8 gilt nicht für in Österreich
   zugelassene oder registrierte nicht rezeptpflichtige Arzneispezialitäten, die im Wege des Fernabsatzes 1. innerhalb Österreichs durch öffentliche Apotheken, oder 2. nach Österreich
   durch Apotheken einer anderen EWR-Vertragspartei, die nach den dort geltenden Rechtsvorschriften dazu befugt sind, abgegeben werden.“
@@ -20,9 +22,6 @@ Zitate:
   Tätigkeit dem Bundesamt für Sicherheit im Gesundheitswesen unter Angabe des Namens des Betreibers und der Anschrift, des Datums des Beginns der Tätigkeit und der Adresse der zu diesem
   Zweck genutzten Webseiten einschließlich aller Angaben zu deren Identifizierung anzuzeigen.“
 * **§ 28 Abs 1 ApoG:** „Ärzten ist die Abgabe von Arzneimitteln nach Maßgabe der nachstehenden Bestimmungen gestattet.“
-* **§ 57 Abs 1 AMG:** „Arzneimittel dürfen vom Hersteller, Depositeur oder Arzneimittel-Großhändler nur abgegeben werden an 1. öffentliche Apotheken, Anstaltsapotheken und tierärztliche
-  Hausapotheken, […] 2. Drogisten oder andere Gewerbetreibende, die gemäß § 59 Abs. 3 zur Abgabe von Arzneimitteln befugt sind, 3. Hersteller ausschließlich zum Zweck der Herstellung von
-  Arzneimitteln oder soweit sie gemäß der Gewerbeordnung 1994 zum Handel mit Arzneimitteln befugt sind, 4. Arzneimittel-Großhändler, 5. Gebietskörperschaften […]“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -40,6 +39,8 @@ Freigabe für Drogisten als Parameter (`drogistenfreigabe`).
   EWR-Apotheke nach Österreich (Abs 9 Z 2) verlangt das Gesetz die Befugnis nach dem dortigen Recht (Parameter `befugtDort`), nicht die österreichische Anzeige.
 * **Hausapotheken und Anstaltsapotheken:** Ärzte dürfen mit einer Hausapotheke nach § 28 Abs 1 ApoG Arzneimittel abgeben; Anstaltsapotheken sind Apotheken im Sinn des § 59 Abs 1. Beide sind keine „anderen“ Abgeber: das Modell entscheidet sie nicht (Abgeber `hausapothekeOderAnstaltsapotheke`, Ergebnis `nichtGeprueft`; für die Hausapotheke `ApothekenG.Hausapotheke`).
 * **Anzeige:** `anzeigeErstattet` heißt: Die Anzeige nach § 59a Abs 2 Satz 1 ist vor Aufnahme der Tätigkeit erstattet und auf dem Stand (Änderungen sind nach Satz 2 unverzüglich angezeigt). Die Webseiten-Anforderungen des Abs 3 und die Regeln des Abs 5 bis 7 prüft das Modell nicht; `zulaessig` heißt deshalb: zulässig nach den geprüften Merkmalen.
+* **EWR-Versand (Abs 10):** Die Bedingungen knüpfen an das Recht der Ziel-EWR-Vertragspartei; die Anzeige nach § 59a Abs 2 verlangt § 59a Abs 1 auch dafür. Das österreichische Zulassungs- und Rezeptpflichtrecht zählt dort nicht.
+* **Rezeptpflicht bei Kontaktlinsen- und Gasgewerbe:** Wie bei Drogisten gibt das Modell Rezeptpflichtiges nicht ab (§ 1 Abs 5 Rezeptpflichtgesetz).
 * **Selbstbedienung:** „in Selbstbedienung“ gilt nach dem Wortlaut für jede Abgabe, auch durch Apotheken (Abs 8 steht vor den Ausnahmen des Abs 9, die nur das Fernabsatzverbot betreffen).
 
 ## Befunde
@@ -53,14 +54,16 @@ Freigabe für Drogisten als Parameter (`drogistenfreigabe`).
 
 ## Nicht modelliert
 
-* Der Fernabsatz in das Gebiet einer anderen EWR-Vertragspartei durch öffentliche Apotheken (§ 59 Abs 10: das Modell kennt dafür keinen Kanal; ein solcher Versand würde als `fernabsatzInland` fälschlich verboten, wenn die Spezialität in Österreich nicht zugelassen ist), die apothekeneigenen Arzneispezialitäten (§ 59 Abs 2), Kontaktlinsenflüssigkeiten und medizinische Gase (Abs 4, 7), die Änderungsanzeige als eigener Tatbestand (§ 59a Abs 2 Satz 2),
-  die Abgabe von Ärztemustern (§ 58), die Ausnahmen des § 57 Abs 1 Z 5 bis 10 und Abs 2 bis 8 (Gebietskörperschaften, Bundesheer, Krankenanstalten ohne Anstaltsapotheke u. a.), radioaktive Arzneimittel, die Abgabe in Handelspackungen (§ 61), die
-  Anforderungen an die Webseite (§ 59a Abs 3), Menge, Verpackung und Auslieferung im Fernabsatz (§ 59a Abs 5 bis 7), Beratung, die Hausapotheken der Ärzte (`ApothekenG.Hausapotheke`).
+* Die Abgabe im Großhandel (§ 57) steht in `AMG.Grosshandel`, Ärztemuster (§ 58) in `AMG.Aerztemuster`, Handelspackung, Freistellung durch Bescheid und Versandregeln (§§ 59 Abs 5, 6, 59a Abs 3 bis 6, 61) in `AMG.Handelspackung`.
+* @nicht-modelliert p59a/abs2/satz2: Anzeige von Änderungen der Angaben; `anzeigeErstattet` heißt: erstattet und auf dem Stand.
+* @nicht-modelliert p59a/abs4/satz1: Angaben, die das Bundesamt im Internetportal bereitstellt; Pflicht der Behörde ohne Rechtsfolge für eine Abgabe.
+* @nicht-modelliert p59a/abs4/z1-5: Inhalt dieser Angaben.
+* @nicht-modelliert p59a/abs7: Verordnungsermächtigung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 57, 59, 59a AMG (Abgabe durch Großhandel, Apotheken und Drogisten, Selbstbedienung, Fernabsatz mit Anzeige) | `selbstbedienung_nie_zulaessig`, `rezeptpflichtig_nie_im_fernabsatz`, `drogist_nie_rezeptpflichtig`, `fernabsatz_ohne_anzeige_verboten`
+-- Modultabelle: §§ 59, 59a AMG (Abgabe durch Apotheken, Drogisten und Gewerbe, Selbstbedienung, Fernabsatz mit Anzeige) | `selbstbedienung_nie_zulaessig`, `rezeptpflichtig_nie_im_fernabsatz`, `drogist_nie_rezeptpflichtig`, `fernabsatz_ohne_anzeige_verboten`
 
 namespace AustrianLawLean.AMG.Abgabe
 
@@ -72,6 +75,10 @@ inductive Abgeber where
   | drogistOderGewerbetreibender
   /-- Eine ärztliche Hausapotheke (§ 28 ApoG) oder eine Anstaltsapotheke: im Modell nicht entschieden (Ergebnis `nichtGeprueft`). -/
   | hausapothekeOderAnstaltsapotheke
+  /-- Gewerbetreibender zum Kleinhandel mit Kontaktlinsen und deren Anpassung; `linsenfluessigkeit`: Das Arzneimittel ist eine Kontaktlinsenflüssigkeit (§ 59 Abs 4). -/
+  | kontaktlinsenGewerbe (linsenfluessigkeit : Bool)
+  /-- Gewerbetreibender zur Abgabe komprimierter technischer Gase im Kleinverkauf; `medizinischesGas`: Das Arzneimittel ist ein medizinisches Gas (§ 59 Abs 7). -/
+  | gasGewerbe (medizinischesGas : Bool)
   /-- Jeder andere (etwa eine Drogerie, ein Supermarkt, eine Privatperson); keine Apotheke und keine ärztliche Hausapotheke. -/
   | andere
   deriving DecidableEq, Repr
@@ -86,6 +93,9 @@ inductive Kanal where
   | fernabsatzInland
   /-- Fernabsatz aus einer Apotheke einer anderen EWR-Vertragspartei nach Österreich (§ 59 Abs 9 Z 2); `befugtDort`: nach den dort geltenden Rechtsvorschriften dazu befugt. Abgeber ist dort die EWR-Apotheke; der Abgeber-Parameter von `pruefeAbgabe` wird in diesem Kanal nicht ausgewertet. -/
   | fernabsatzAusEWR (befugtDort : Bool)
+  /-- Fernabsatz aus einer österreichischen öffentlichen Apotheke in eine andere EWR-Vertragspartei (§ 59 Abs 10); `entsprichtDort`: Die Spezialität entspricht dem Recht des Ziellandes;
+      `dortRezeptfrei`: Sie ist dort nicht rezeptpflichtig. -/
+  | fernabsatzInsEWR (entsprichtDort dortRezeptfrei : Bool)
   deriving DecidableEq, Repr
 
 /-- Das Arzneimittel, soweit es für die Abgabe zählt. -/
@@ -94,8 +104,10 @@ structure Produkt where
   rezeptpflichtig : Bool
   /-- In Österreich zugelassen oder registriert (§ 59 Abs 9). -/
   zugelassenOderRegistriert : Bool
-  /-- Von einer Verordnung nach § 59 Abs 3 für Drogisten freigegeben und nicht per Bescheid nach Abs 5 den Apotheken vorbehalten (Parameter). -/
+  /-- Von einer Verordnung nach § 59 Abs 3 für Drogisten freigegeben und nicht per Bescheid nach Abs 5 den Apotheken vorbehalten (siehe `AMG.Handelspackung.drogistenfreigabe`). -/
   drogistenfreigabe : Bool
+  /-- Apothekeneigene Arzneispezialität (§ 11a), die die abgebende Stelle nicht selbst ganz oder überwiegend herstellt oder deren Registrierungsinhaber sie nicht betreibt (§ 59 Abs 2). -/
+  apothekeneigenFremd : Bool
 
 /-- Ergebnis der Prüfung der Abgabe an Verbraucher. Jedes Verbot hat einen eigenen Grund. -/
 inductive Abgabeergebnis where
@@ -105,6 +117,8 @@ inductive Abgabeergebnis where
   | nurDurchApotheke
   /-- Selbstbedienung ist verboten (§ 59 Abs 8). -/
   | selbstbedienungVerboten
+  /-- Apothekeneigene Arzneispezialität einer anderen Apotheke (§ 59 Abs 2). -/
+  | nurDurchHerstellendeApotheke
   /-- Fernabsatz ist verboten (§ 59 Abs 8; keine Ausnahme des Abs 9 trifft zu). -/
   | fernabsatzVerboten
   /-- Fernabsatz ist grundsätzlich zulässig, aber die Anzeige nach § 59a Abs 2 fehlt (§ 59a Abs 1). -/
@@ -113,28 +127,47 @@ inductive Abgabeergebnis where
   | nichtGeprueft
   deriving DecidableEq, Repr
 
-/-- Der Fernabsatz-Teil der Prüfung: Produkt (Abs 9: zugelassen oder registriert, nicht rezeptpflichtig), Abgeber und Anzeige (§ 59a Abs 1 und 2). -/
+/-- Der Fernabsatz-Teil der Prüfung: Ware (Abs 9: zugelassen oder registriert, nicht rezeptpflichtig; Abs 10: Recht des Ziellandes), Abgeber und Anzeige (§ 59a Abs 1 und 2).
+    * @key p59/abs9/satz1
+    * @key p59/abs9/z1
+    * @key p59/abs9/z2
+    * @key p59/abs9/s1
+    * @key p59/abs10
+    * @key p59a/abs1
+    * @key p59a/abs2/satz1 -/
 def pruefeFernabsatz (a : Abgeber) (p : Produkt) (kanal : Kanal) (anzeigeErstattet : Bool) : Abgabeergebnis :=
-  if !(p.zugelassenOderRegistriert && !p.rezeptpflichtig) then .fernabsatzVerboten
-  else match kanal with
-    | .fernabsatzInland =>
-        if a = .oeffentlicheApotheke then (if anzeigeErstattet then .zulaessig else .fernabsatzOhneAnzeige)
-        else .fernabsatzVerboten
-    | .fernabsatzAusEWR befugt => if befugt then .zulaessig else .fernabsatzVerboten
-    | _ => .fernabsatzVerboten
+  match kanal with
+  | .fernabsatzInsEWR entspricht rezeptfrei =>
+      if a = .oeffentlicheApotheke && entspricht && rezeptfrei then (if anzeigeErstattet then .zulaessig else .fernabsatzOhneAnzeige) else .fernabsatzVerboten
+  | .fernabsatzInland =>
+      if a = .oeffentlicheApotheke && p.zugelassenOderRegistriert && !p.rezeptpflichtig then (if anzeigeErstattet then .zulaessig else .fernabsatzOhneAnzeige)
+      else .fernabsatzVerboten
+  | .fernabsatzAusEWR befugt => if befugt && p.zugelassenOderRegistriert && !p.rezeptpflichtig then .zulaessig else .fernabsatzVerboten
+  | _ => .fernabsatzVerboten
 
-/-- § 59 Abs 1, 3, 8 und 9, § 59a Abs 1 und 2: Darf der Abgeber das Arzneimittel auf diesem Weg an Verbraucher abgeben? `anzeigeErstattet`: Die öffentliche Apotheke hat den
-    Fernabsatz dem Bundesamt vor Aufnahme der Tätigkeit angezeigt (§ 59a Abs 2). -/
+/-- § 59 Abs 1 bis 4 und 7 bis 10, § 59a Abs 1 und 2: Darf der Abgeber das Arzneimittel auf diesem Weg an Verbraucher abgeben? `anzeigeErstattet`: Die öffentliche Apotheke hat den
+    Fernabsatz dem Bundesamt vor Aufnahme der Tätigkeit angezeigt (§ 59a Abs 2).
+    * @key p59/abs1
+    * @key p59/abs2
+    * @key p59/abs3
+    * @key p59/abs4
+    * @key p59/abs7
+    * @key p59/abs8 -/
 def pruefeAbgabe (a : Abgeber) (p : Produkt) (kanal : Kanal) (anzeigeErstattet : Bool) : Abgabeergebnis :=
   match kanal with
   | .selbstbedienung => .selbstbedienungVerboten
-  | .persoenlich =>
-      match a with
-      | .oeffentlicheApotheke => .zulaessig
-      | .drogistOderGewerbetreibender => if p.drogistenfreigabe && !p.rezeptpflichtig then .zulaessig else .nurDurchApotheke
-      | .hausapothekeOderAnstaltsapotheke => .nichtGeprueft
-      | .andere => .nurDurchApotheke
-  | k => pruefeFernabsatz a p k anzeigeErstattet
+  | k =>
+      if p.apothekeneigenFremd then .nurDurchHerstellendeApotheke
+      else match k with
+      | .persoenlich =>
+          match a with
+          | .oeffentlicheApotheke => .zulaessig
+          | .drogistOderGewerbetreibender => if p.drogistenfreigabe && !p.rezeptpflichtig then .zulaessig else .nurDurchApotheke
+          | .kontaktlinsenGewerbe fluessigkeit => if fluessigkeit && p.drogistenfreigabe && !p.rezeptpflichtig then .zulaessig else .nurDurchApotheke
+          | .gasGewerbe gas => if gas && !p.rezeptpflichtig then .zulaessig else .nurDurchApotheke
+          | .hausapothekeOderAnstaltsapotheke => .nichtGeprueft
+          | .andere => .nurDurchApotheke
+      | k => pruefeFernabsatz a p k anzeigeErstattet
 
 /-- Befund: Selbstbedienung ist nie zulässig, auch nicht in der Apotheke. (ausgewiesen: entfaltet die Definition) -/
 theorem selbstbedienung_nie_zulaessig (a : Abgeber) (p : Produkt) (z : Bool) :
@@ -142,25 +175,25 @@ theorem selbstbedienung_nie_zulaessig (a : Abgeber) (p : Produkt) (z : Bool) :
 
 /-- Befund: Rezeptpflichtige Arzneimittel werden nie im Fernabsatz abgegeben. (ausgewiesen: entfaltet die Definition) -/
 theorem rezeptpflichtig_nie_im_fernabsatz (a : Abgeber) (p : Produkt) (h : p.rezeptpflichtig = true) (b : Bool) (z : Bool) :
-    pruefeAbgabe a p .fernabsatzInland z = .fernabsatzVerboten ∧ pruefeAbgabe a p (.fernabsatzAusEWR b) z = .fernabsatzVerboten := by
+    pruefeAbgabe a { p with apothekeneigenFremd := false } .fernabsatzInland z = .fernabsatzVerboten ∧ pruefeAbgabe a { p with apothekeneigenFremd := false } (.fernabsatzAusEWR b) z = .fernabsatzVerboten := by
   simp [pruefeAbgabe, pruefeFernabsatz, h]
 
 /-- Befund: Drogisten geben nie rezeptpflichtige Arzneimittel ab (persönliche Abgabe). (ausgewiesen: entfaltet die Definition) -/
-theorem drogist_nie_rezeptpflichtig (p : Produkt) (h : p.rezeptpflichtig = true) (z : Bool) :
+theorem drogist_nie_rezeptpflichtig (p : Produkt) (h : p.rezeptpflichtig = true) (hf : p.apothekeneigenFremd = false) (z : Bool) :
     pruefeAbgabe .drogistOderGewerbetreibender p .persoenlich z = .nurDurchApotheke := by
-  simp [pruefeAbgabe, h]
+  simp [pruefeAbgabe, h, hf]
 
 /-- Befund: Eine öffentliche Apotheke im Inland braucht für den Fernabsatz die Anzeige nach § 59a Abs 2. (ausgewiesen: entfaltet die Definition) -/
-theorem fernabsatz_ohne_anzeige_verboten (p : Produkt) (h1 : p.rezeptpflichtig = false) (h2 : p.zugelassenOderRegistriert = true) :
+theorem fernabsatz_ohne_anzeige_verboten (p : Produkt) (h1 : p.rezeptpflichtig = false) (h2 : p.zugelassenOderRegistriert = true) (hf : p.apothekeneigenFremd = false) :
     pruefeAbgabe .oeffentlicheApotheke p .fernabsatzInland false = .fernabsatzOhneAnzeige := by
-  simp [pruefeAbgabe, pruefeFernabsatz, h1, h2]
+  simp [pruefeAbgabe, pruefeFernabsatz, h1, h2, hf]
 
 /-- Beispiele: Alle Ausgänge. Ein nicht rezeptpflichtiges, zugelassenes Mittel: Apotheke persönlich zulässig; Drogist nur mit Freigabe; Selbstbedienung verboten; Fernabsatz der angezeigten
     Apotheke zulässig, ohne Anzeige nicht; Fernabsatz durch einen Drogisten verboten; aus einer befugten EWR-Apotheke zulässig. -/
 theorem abgabe_beispiele :
-    let frei : Produkt := ⟨false, true, true⟩
-    let ohneFreigabe : Produkt := ⟨false, true, false⟩
-    let rezept : Produkt := ⟨true, true, false⟩
+    let frei : Produkt := ⟨false, true, true, false⟩
+    let ohneFreigabe : Produkt := ⟨false, true, false, false⟩
+    let rezept : Produkt := ⟨true, true, false, false⟩
     pruefeAbgabe .oeffentlicheApotheke frei .persoenlich false = .zulaessig ∧
     pruefeAbgabe .drogistOderGewerbetreibender frei .persoenlich false = .zulaessig ∧
     pruefeAbgabe .drogistOderGewerbetreibender ohneFreigabe .persoenlich false = .nurDurchApotheke ∧
@@ -173,49 +206,23 @@ theorem abgabe_beispiele :
     pruefeAbgabe .oeffentlicheApotheke frei (.fernabsatzAusEWR false) false = .fernabsatzVerboten ∧
     pruefeAbgabe .oeffentlicheApotheke rezept .fernabsatzInland true = .fernabsatzVerboten ∧
     pruefeAbgabe .oeffentlicheApotheke rezept .persoenlich false = .zulaessig ∧
-    pruefeAbgabe .hausapothekeOderAnstaltsapotheke frei .persoenlich false = .nichtGeprueft := by
-  decide
-
-/-! ## § 57 Abs 1: Abgabe durch Hersteller, Depositeur und Großhändler -/
-
-/-- An wen der Hersteller, Depositeur oder Arzneimittel-Großhändler abgeben will. -/
-inductive Abnehmer where
-  /-- Öffentliche Apotheken, Anstaltsapotheken und tierärztliche Hausapotheken (Z 1). -/
-  | apotheke
-  /-- Drogisten oder andere Gewerbetreibende, die nach § 59 Abs 3 zur Abgabe befugt sind (Z 2). -/
-  | drogistBefugt
-  /-- Hersteller, nur zum Zweck der Herstellung oder soweit zum Handel befugt (Z 3). -/
-  | hersteller
-  /-- Arzneimittel-Großhändler (Z 4). -/
-  | grosshaendler
-  /-- Ein Verbraucher, eine Privatperson oder ein Unternehmen, das in keiner Ziffer genannt ist. -/
-  | verbraucher
-  /-- Ein Abnehmer der Z 5 bis 10 (Gebietskörperschaften, Bundesheer, wissenschaftliche Institute u. a.) oder der Abs 2 bis 8: im Modell nicht entschieden. -/
-  | sonstigerGenannter
-  deriving DecidableEq, Repr
-
-/-- Ergebnis zur Abgabe im Großhandel. Was das Modell nicht entscheidet, ist ein eigenes Ergebnis, nie „erlaubt“. -/
-inductive Belieferung where
-  /-- Der Abnehmer steht in Z 1 bis 4. -/
-  | erlaubt
-  /-- Der Abnehmer steht in keiner Ziffer des Abs 1: verboten (§ 57 Abs 1 „nur“). -/
-  | verboten
-  /-- Die Z 5 bis 10 und Abs 2 bis 8 sind nicht modelliert. -/
-  | nichtModelliert
-  deriving DecidableEq, Repr
-
-/-- § 57 Abs 1 Z 1 bis 4: Darf der Hersteller, Depositeur oder Großhändler an diesen Abnehmer abgeben? -/
-def belieferung : Abnehmer → Belieferung
-  | .apotheke => .erlaubt
-  | .drogistBefugt => .erlaubt
-  | .hersteller => .erlaubt
-  | .grosshaendler => .erlaubt
-  | .verbraucher => .verboten
-  | .sonstigerGenannter => .nichtModelliert
-
-/-- Beispiele: Jeder Ausgang. -/
-theorem belieferung_beispiele :
-    belieferung .apotheke = .erlaubt ∧ belieferung .verbraucher = .verboten ∧ belieferung .sonstigerGenannter = .nichtModelliert := by
+    pruefeAbgabe .hausapothekeOderAnstaltsapotheke frei .persoenlich false = .nichtGeprueft ∧
+    pruefeAbgabe (.kontaktlinsenGewerbe true) frei .persoenlich false = .zulaessig ∧
+    pruefeAbgabe (.kontaktlinsenGewerbe false) frei .persoenlich false = .nurDurchApotheke ∧
+    pruefeAbgabe (.kontaktlinsenGewerbe true) ohneFreigabe .persoenlich false = .nurDurchApotheke ∧
+    pruefeAbgabe (.gasGewerbe true) ohneFreigabe .persoenlich false = .zulaessig ∧
+    pruefeAbgabe (.gasGewerbe false) frei .persoenlich false = .nurDurchApotheke ∧
+    pruefeAbgabe (.gasGewerbe true) rezept .persoenlich false = .nurDurchApotheke ∧
+    pruefeAbgabe .oeffentlicheApotheke ⟨false, true, false, true⟩ .persoenlich false = .nurDurchHerstellendeApotheke ∧
+    pruefeAbgabe .oeffentlicheApotheke ⟨false, true, false, true⟩ .fernabsatzInland true = .nurDurchHerstellendeApotheke ∧
+    pruefeAbgabe .oeffentlicheApotheke ⟨false, true, false, true⟩ .selbstbedienung true = .selbstbedienungVerboten ∧
+    pruefeAbgabe .oeffentlicheApotheke ohneFreigabe (.fernabsatzInsEWR true true) true = .zulaessig ∧
+    pruefeAbgabe .oeffentlicheApotheke rezept (.fernabsatzInsEWR true true) true = .zulaessig ∧
+    pruefeAbgabe .oeffentlicheApotheke frei (.fernabsatzInsEWR true true) false = .fernabsatzOhneAnzeige ∧
+    pruefeAbgabe .oeffentlicheApotheke frei (.fernabsatzInsEWR false true) true = .fernabsatzVerboten ∧
+    pruefeAbgabe .oeffentlicheApotheke frei (.fernabsatzInsEWR true false) true = .fernabsatzVerboten ∧
+    pruefeAbgabe .drogistOderGewerbetreibender frei (.fernabsatzInsEWR true true) true = .fernabsatzVerboten ∧
+    pruefeAbgabe .oeffentlicheApotheke ⟨false, false, false, false⟩ .fernabsatzInland true = .fernabsatzVerboten := by
   decide
 
 end AustrianLawLean.AMG.Abgabe

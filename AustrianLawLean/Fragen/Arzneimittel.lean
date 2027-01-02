@@ -30,8 +30,8 @@ open AMG.Abgabe in
     **Antwort:** Nein, im Fernabsatz dürfen nur zugelassene oder registrierte Arzneimittel abgegeben werden, die nicht rezeptpflichtig sind (§ 59 Abs 9 AMG); die Anzeige nach § 59a ändert daran nichts. In der Apotheke über den Ladentisch darf das
     rezeptpflichtige Arzneimittel (mit Rezept) abgegeben werden. -/
 theorem frage_versand_rezeptpflichtig :
-    pruefeAbgabe .oeffentlicheApotheke ⟨true, true, false⟩ .fernabsatzInland true = .fernabsatzVerboten ∧
-    pruefeAbgabe .oeffentlicheApotheke ⟨true, true, false⟩ .persoenlich false = .zulaessig := by
+    pruefeAbgabe .oeffentlicheApotheke ⟨true, true, false, false⟩ .fernabsatzInland true = .fernabsatzVerboten ∧
+    pruefeAbgabe .oeffentlicheApotheke ⟨true, true, false, false⟩ .persoenlich false = .zulaessig := by
   decide
 
 /-! ## Werbung und Strafe -/
