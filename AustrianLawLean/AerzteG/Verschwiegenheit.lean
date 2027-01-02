@@ -151,7 +151,8 @@ inductive Ergebnis where
   | erlaubt (g : Grund)
   deriving DecidableEq, Repr
 
-/-- § 54 Abs 1 bis 3: Die Verschwiegenheit gilt, außer ein Grund des Abs 2 Z 1 bis 6 oder des Abs 3 liegt vor
+/-- @key 10011138/p54/abs1, 10011138/p54/abs2/satz1, 10011138/p54/abs2/z1-3, 10011138/p54/abs2/z4/satz1, 10011138/p54/abs2/z4/lita, 10011138/p54/abs2/z4/litb, 10011138/p54/abs2/z4/litc, 10011138/p54/abs2/z4/s1, 10011138/p54/abs2/z5, 10011138/p54/abs2/z6, 10011138/p54/abs3/satz1
+    § 54 Abs 1 bis 3: Die Verschwiegenheit gilt, außer ein Grund des Abs 2 Z 1 bis 6 oder des Abs 3 liegt vor
     (in dieser Reihenfolge geprüft). Z 4 verlangt ein höherwertiges Interesse und dass die Offenbarung unbedingt
     erforderlich ist. -/
 def offenbarung (o : Offenbarung) : Ergebnis :=
@@ -264,7 +265,8 @@ def ausnahmeAbs6 (f : Verdachtsfall) : Bool :=
   decide (f.verdacht = some .kinderJugendliche) && f.verdachtGegenAngehoerige && f.wohlDesKindesErfordert &&
     f.mitteilungJugendhilfeErfolgt
 
-/-- § 54 Abs 4 bis 6: Anzeigepflicht bei begründetem Verdacht, außer ein Ausnahmegrund des Abs 5 liegt vor
+/-- @key 10011138/p54/abs4/satz1, 10011138/p54/abs4/z1-3, 10011138/p54/abs5/satz1, 10011138/p54/abs5/z1-3, 10011138/p54/abs6/satz1
+    § 54 Abs 4 bis 6: Anzeigepflicht bei begründetem Verdacht, außer ein Ausnahmegrund des Abs 5 liegt vor
     (dann besteht keine Pflicht) oder Abs 6 greift (dann kann die Anzeige unterbleiben). -/
 def anzeige (f : Verdachtsfall) : Anzeige :=
   match f.verdacht with

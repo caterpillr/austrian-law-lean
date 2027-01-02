@@ -48,9 +48,9 @@ theorem frage_vbgbund_zuteilung :
   decide
 
 open AustrianLawLean.VBG.Verwendung in
-/-- **Frage:** Ich soll an einen anderen Dienstort versetzt werden, obwohl der Bund in Österreich daran kein dienstliches Interesse hat. Muss ich
-zustimmen?
-**Antwort:** Ja, ohne dienstliches Interesse ist die Versetzung ohne Ihre Zustimmung in der Regel nicht zulässig. Anders ist es in
+/-- **Frage:** Ich soll an einen anderen Dienstort versetzt werden, obwohl der Bund in Österreich daran kein dienstliches Interesse hat. Geht das
+auch gegen meinen Willen?
+**Antwort:** In der Regel nein: Ohne dienstliches Interesse braucht der Bund für die Versetzung Ihre Zustimmung. Anders ist es in
 Dienstbereichen mit regelmäßigem Dienststellenwechsel. Nicht eindeutig geregelt ist der Fall, dass Sie nicht mehr gekündigt werden
 dürfen und Ihre Stelle durch eine Umorganisation wegfällt. -/
 theorem frage_vbgbund_versetzung :
@@ -62,7 +62,8 @@ theorem frage_vbgbund_versetzung :
 open AustrianLawLean.VBG.Dienstpflichten in
 /-- **Frage:** Ich bin drei Arbeitstage krank. Muss ich dem Bund in Österreich unaufgefordert eine ärztliche Bestätigung bringen?
 **Antwort:** Nein, erst wenn Sie länger als drei Arbeitstage fehlen. Verlangt Ihr Vorgesetzter eine Bescheinigung, müssen Sie sie auch
-bei kürzerer Abwesenheit bringen. Melden müssen Sie die Verhinderung sofort. -/
+bei kürzerer Abwesenheit bringen. Melden müssen Sie die Verhinderung sofort. Tun Sie das alles nicht, verlieren Sie für die Dauer der
+Säumnis das Entgelt, außer ein unabwendbares Hindernis stand entgegen. -/
 theorem frage_vbgbund_krankheit : bescheinigungVorzulegen true 3 false = false := by
   decide
 

@@ -96,6 +96,8 @@ nimmt den Klemmtag (Randfall der Lesart). (4) Die Fristen von drei Monaten in §
 
 ## Nicht modelliert
 
+* Das zusätzliche zahnärztliche Erfordernis bei Mund-, Kiefer- und Gesichtschirurgie (§ 4 Abs 3 Z 1 lit b) rechnet
+  `AerzteG/Anerkennung` mit `mkgZahnnachweisErfuellt`; `ausuebung` fragt das Sonderfach nicht ab.
 * Sonderberechtigungen (§§ 34 bis 37), die Berufsqualifikationen nach § 5 und § 5a im Einzelnen (hier nur als
   Wahrheitswert), die Deutschprüfung (§ 4 Abs 3a), Asylberechtigte ohne Nachweise (§ 4 Abs 5 und 6), die
   Anerkennung von EWR-Qualifikationen (§ 28), die Meldepflichten binnen einer Woche (§ 29).
@@ -105,6 +107,7 @@ nimmt den Klemmtag (Randfall der Lesart). (4) Die Fristen von drei Monaten in §
 * Der Inhalt von Zeugnis und Strafregisterbescheinigung (§ 27 Abs 4 und 5), die Eintragung selbst.
 
 Keine Rechtsauskunft. Siehe README.
+
 -/
 
 -- Modultabelle: §§ 3, 4, 27, 59 ÄrzteG (Berufsberechtigung, Eintragung, Erlöschen), OGH RS0111591 | `ohne_eintragung_keine_ausuebung`, `selbststaendig_braucht_allgemeine_erfordernisse`, `ohne_deutsch_nicht_berechtigt`, `nur_doktorat_nur_turnus`, `krankheit_loescht_nie`, `studium_bis_zwoelf_monate_nie_einstellung`, `studium_ueber_zwei_jahre_immer_einstellung`, `pause_sechs_monate_genau_noch_nicht`, `pause_sieben_monate_erloschen`
@@ -153,17 +156,20 @@ inductive Ausuebung where
   | nichtBerechtigt
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 2: Die allgemeinen Erfordernisse sind alle fünf erfüllt. -/
+/-- @key 10011138/p4/abs2
+    § 4 Abs 2: Die allgemeinen Erfordernisse sind alle fünf erfüllt. -/
 def allgemeineErfordernisse (b : Bewerber) : Bool :=
   b.handlungsfaehig && b.vertrauenswuerdig && b.gesundheitlichGeeignet && b.deutschKenntnisse &&
     b.aufenthaltMitErwerb
 
-/-- § 4 Abs 1 und 3: Erfordernisse für die selbständige Ausübung: die allgemeinen und die besonderen
+/-- @key 10011138/p4/abs1, 10011138/p4/abs3/z2, 10011138/p4/abs3/z3
+    § 4 Abs 1 und 3: Erfordernisse für die selbständige Ausübung: die allgemeinen und die besonderen
     (Doktorat samt Diplom, oder anstelle beider eine Berufsqualifikation nach § 5 oder § 5a). -/
 def selbstaendigErfuellt (b : Bewerber) : Bool :=
   allgemeineErfordernisse b && ((b.doktorat && b.diplom) || b.berufsqualifikationSelbstaendig)
 
-/-- § 4 Abs 4: Erfordernisse für die unselbständige Ausübung als Turnusarzt: die allgemeinen und das
+/-- @key 10011138/p4/abs4
+    § 4 Abs 4: Erfordernisse für die unselbständige Ausübung als Turnusarzt: die allgemeinen und das
     Doktorat oder eine Berufsqualifikation nach § 5 Z 1 oder § 5a. -/
 def turnusErfuellt (b : Bewerber) : Bool :=
   allgemeineErfordernisse b && (b.doktorat || b.berufsqualifikationTurnus)
@@ -222,7 +228,8 @@ example :
 
 /-! ## Nachweise nicht älter als drei Monate (§ 27 Abs 4 und 5) -/
 
-/-- § 27 Abs 4 Satz 2, Abs 5 Satz 3: Zeugnis oder Bescheinigung sind zum Zeitpunkt der Anmeldung „nicht
+/-- @key 10011138/p27/abs4/satz2, 10011138/p27/abs5/s1/satz3
+    § 27 Abs 4 Satz 2, Abs 5 Satz 3: Zeugnis oder Bescheinigung sind zum Zeitpunkt der Anmeldung „nicht
     älter als drei Monate“: Die Anmeldung liegt höchstens am Tag drei Monate nach der Ausstellung. -/
 def nachweisFrisch (ausgestellt anmeldung : Datum) : Bool :=
   Datum.le anmeldung (Datum.plusMonate ausgestellt 3)
@@ -279,7 +286,8 @@ inductive Folge where
   | erloschen
   deriving DecidableEq, Repr
 
-/-- § 59 Abs 1 Z 3: Die Berechtigung erlischt, wenn die Einstellung länger als sechs Monate dauert und
+/-- @key 10011138/p59/abs1/z3/satz1, 10011138/p59/abs1/z3/lita, 10011138/p59/abs1/z3/litb, 10011138/p59/abs1/z3/litc, 10011138/p59/abs1/z3/litd, 10011138/p59/abs1/z3/lite, 10011138/p59/abs1/z3/litf, 10011138/p59/abs1/z3/s1
+    § 59 Abs 1 Z 3: Die Berechtigung erlischt, wenn die Einstellung länger als sechs Monate dauert und
     kein ausgenommener Grund vorliegt. `beginn` ist der erste Tag ohne Berufsausübung, `ende` der letzte
     Tag der Pause bis zum Stichtag (einschließlich); „länger als sechs Monate“ heißt: `ende` erreicht den
     Tag sechs Monate nach `beginn` (Lesart, siehe Annahmen). -/

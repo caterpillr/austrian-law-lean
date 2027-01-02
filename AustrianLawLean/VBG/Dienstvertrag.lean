@@ -71,7 +71,7 @@ open AustrianLawLean.Grundlagen.Fristende
 /-! ## Schriftform und Fristen (§ 4 Abs 1 und 9) -/
 
 /-- § 4 Abs 1: Letzter Tag, an dem die Ausfertigung eines Nachtrags auszufolgen ist: ein Monat nach dem Wirksamkeitsbeginn der
-    Änderung (Wochenende und Feiertag rücken). @key p4/abs1/satz1 -/
+    Änderung (Wochenende und Feiertag rücken). Die Ausfertigung nach dem Beginn ist „unverzüglich“ auszufolgen, ohne Zahl. @key p4/abs1/satz1 -/
 def ausfertigungAenderungBis (wirksam : Datum) : Ende :=
   Fristfunktion.zivilrecht.ende argKalender (plusMonate wirksam 1).toTag
 
@@ -263,11 +263,12 @@ inductive Ausnahmefall where
 structure Befristung where
   /-- Letzter Tag der ursprünglichen Befristung. -/
   urspruenglichesEnde : Datum
-  /-- Letzter Tag der vereinbarten Verlängerung, falls es eine gibt. -/
+  /-- Letzter Tag der ersten vereinbarten Verlängerung, falls es eine gibt (nur einmal darf verlängert werden; eine zweite ändert
+      nichts). Bei einer Ausnahme nach § 4a der letzte Tag der letzten Verlängerung. -/
   verlaengerungBis : Option Datum
   /-- Ausnahme nach § 4a Abs 1 oder 2. -/
   ausnahme : Option Ausnahmefall
-  /-- Gesamte Dienstzeit der befristeten Vertretungsverhältnisse bis zum Stichtag, volle Monate. -/
+  /-- Gesamte Dienstzeit der zu Vertretungszwecken eingegangenen befristeten Verhältnisse bis zum Stichtag, volle Monate. -/
   vertretungsMonate : Nat
   /-- Über die vollen Monate hinaus noch mindestens ein Tag. -/
   vertretungsResttage : Bool
@@ -293,18 +294,23 @@ def kettengrenze (urspruenglichesEnde verlaengerungBis : Datum) : Datum :=
 
 /-- § 4 Abs 4 und § 4a: Der Stand des Dienstverhältnisses, das am `stichtag` tatsächlich fortbesteht. Eine Verlängerung ist einmal
     und höchstens drei Monate befristet möglich; wird darüber hinaus fortgesetzt, gilt das Verhältnis als von Anfang an
-    unbefristet. Ohne jede Verlängerungsvereinbarung sagt die Bestimmung nicht, ob die Fortsetzung die Verlängerung ist. Die Fälle
-    des § 4a Abs 1 und 2 sind ausgenommen; Vertretungsverhältnisse über zusammen fünf Jahre werden ab dann unbefristet.
+    unbefristet. Ohne jede Verlängerungsvereinbarung sagt die Bestimmung nicht, ob die Fortsetzung die Verlängerung ist: bis drei
+    Monate nach dem Ende offen, danach ist auch die längste zulässige Verlängerung überschritten. Die Fälle des § 4a Abs 1 und 2 sind
+    ausgenommen; Vertretungsverhältnisse über zusammen fünf Jahre werden ab dann unbefristet. Ob das auch für die Verlängerung zur
+    Vertretung nach einer Lehre gilt (Abs 2 Z 2, „zu Vertretungszwecken eingegangen“), ist offen.
     @key p4/abs4/satz1 @key p4/abs4/satz2 @key p4a/abs1/satz1 @key p4a/abs1/z1 @key p4a/abs1/z2 @key p4a/abs1/z3
     @key p4a/abs1/z4 @key p4a/abs1/s1 @key p4a/abs2/satz1 @key p4a/abs2/z1 @key p4a/abs2/z2 @key p4a/abs2/z3
     @key p4a/abs2/z4 @key p4a/abs4 @key p4a/abs5 -/
 def befristungsstand (b : Befristung) (stichtag : Datum) : Stand :=
-  if b.ausnahme == some .vertretung && (60 < b.vertretungsMonate || (b.vertretungsMonate == 60 && b.vertretungsResttage)) then
-    .unbefristetAbFuenfJahren
+  let ueberFuenfJahre := 60 < b.vertretungsMonate || (b.vertretungsMonate == 60 && b.vertretungsResttage)
+  if b.ausnahme == some .vertretung && ueberFuenfJahre then .unbefristetAbFuenfJahren
+  else if b.ausnahme == some .lehrlingWeiterverwendungVertretung && ueberFuenfJahre then .offen
   else if b.ausnahme.isSome then
     (if Datum.le stichtag (b.verlaengerungBis.getD b.urspruenglichesEnde) then .befristetOhneKettenregel else .offen)
   else match b.verlaengerungBis with
-    | none => if Datum.le stichtag b.urspruenglichesEnde then .befristet else .offen
+    | none =>
+      if Datum.le stichtag b.urspruenglichesEnde then .befristet
+      else if Datum.le stichtag (plusMonate b.urspruenglichesEnde 3) then .offen else .unbefristetVonAnfang
     | some v => if Datum.le stichtag (kettengrenze b.urspruenglichesEnde v) then .befristet else .unbefristetVonAnfang
 
 /-- Muster: befristet bis 31. März 2027, ohne Verlängerung, ohne Ausnahme. -/
@@ -334,9 +340,12 @@ theorem vbg_vertretung_ueber_fuenf_jahre_unbefristet :
     befristungsstand { befristungMuster with ausnahme := some .vertretung, vertretungsMonate := 61 } ⟨2027, 3, 31⟩ = .unbefristetAbFuenfJahren := by
   decide
 
-/-- Beispiele (alle Ausgänge und Ausnahmen; die Fünfjahresgrenze betrifft nur die Vertretung). -/
+/-- Beispiele (alle Ausgänge und Ausnahmen; die Fünfjahresgrenze betrifft nur Vertretungen). -/
 example :
     befristungsstand befristungMuster ⟨2027, 3, 31⟩ = .befristet ∧ befristungsstand befristungMuster ⟨2027, 4, 1⟩ = .offen ∧
+    befristungsstand befristungMuster ⟨2027, 6, 30⟩ = .offen ∧ befristungsstand befristungMuster ⟨2027, 7, 1⟩ = .unbefristetVonAnfang ∧
+    befristungsstand { befristungMuster with ausnahme := some .lehrlingWeiterverwendungVertretung, vertretungsMonate := 61 } ⟨2027, 3, 1⟩ = .offen ∧
+    befristungsstand { befristungMuster with ausnahme := some .lehrlingWeiterverwendungVertretung, vertretungsMonate := 60 } ⟨2027, 3, 1⟩ = .befristetOhneKettenregel ∧
     befristungsstand { befristungMuster with ausnahme := some .kabinettOderBuero, verlaengerungBis := some ⟨2028, 3, 31⟩ } ⟨2028, 3, 31⟩ = .befristetOhneKettenregel ∧
     befristungsstand { befristungMuster with ausnahme := some .zuweisungParlament } ⟨2027, 4, 1⟩ = .offen ∧
     befristungsstand { befristungMuster with ausnahme := some .generalsekretaer, vertretungsMonate := 100 } ⟨2027, 3, 1⟩ = .befristetOhneKettenregel ∧
