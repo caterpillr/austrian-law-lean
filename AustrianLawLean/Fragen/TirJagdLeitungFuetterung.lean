@@ -53,8 +53,9 @@ theorem frage_fuetterungsanlage :
 /-! ## Gemeindejagd -/
 
 open TirJagdG.Versteigerung in
-/-- **Frage:** Ihnen gehören in Tirol 3 Hektar Wald in einer Jagdgenossenschaft. Wie viel zählt Ihre Stimme?
-    **Antwort:** Das sind zwei Stimmen. Von mehr als zwei bis zehn Hektar gibt es zwei, Flächen mit ruhender Jagd und
+/-- **Frage:** Ihnen gehören in Tirol 3 Hektar Wald in einer Jagdgenossenschaft. Haben Sie damit zwei
+    Stimmen?
+    **Antwort:** Ja, wenn auf der Fläche die Jagd nicht ruht. Von mehr als zwei bis zehn Hektar gibt es zwei, Flächen mit ruhender Jagd und
     Gletscher zählen nicht (§ 15 Abs. 1 Tiroler Jagdgesetz). -/
 theorem frage_stimmen : stimmen ⟨2027, 1, 2⟩ 30000 = some 2 := by
   decide
@@ -68,7 +69,7 @@ theorem frage_halbe : beschlussfaehig ⟨2027, 1, 2⟩ true 50 100 true true = s
   decide
 
 open TirJagdG.Versteigerung in
-/-- **Frage:** Wollen Sie in Tirol die Jagd Ihrer Genossenschaft neu verpachten, reicht dafür in der Versammlung die
+/-- **Frage:** Sie wollen in Tirol die Jagd Ihrer Genossenschaft neu verpachten. Reicht dafür in der Versammlung die
     einfache Mehrheit?
     **Antwort:** Nein. Für die Nutzung der Jagd braucht es zwei Drittel der vertretenen Stimmen (§ 15 Abs. 4 Tiroler
     Jagdgesetz). -/

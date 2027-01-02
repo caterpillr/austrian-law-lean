@@ -446,7 +446,8 @@ theorem tirjagdg_zuschlag_grenze :
       ausgang (some 99999) 100000 false = .weiter ∧ ausgang none 100000 true = .ergebnislos := by
   decide
 
-example : kostenRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 2, 15⟩ = some .ja ∧
+/-- **Zwei Wochen** für den Kostenersatz nach dem Zuschlag und für die Anzeige nach § 25 Abs 1. -/
+theorem tirjagdg_kosten_grenze : kostenRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 2, 15⟩ = some .ja ∧
     kostenRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 2, 16⟩ = some .nein ∧
     anzeigeRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 2, 15⟩ = some .ja ∧
     anzeigeRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 2, 16⟩ = some .nein ∧
