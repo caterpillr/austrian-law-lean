@@ -21,16 +21,15 @@ dem Einleitungsbescheid vorausgegangenen letzten zehn Jahren zugrunde zu legen s
 ## Lesarten und Annahmen
 
 * **Geld in ganzen Cent.** Der Jahresbetrag wird in Cent angegeben (`Nat`), das Ergebnis ebenso. Kein Runden im Text.
-* **Rechtstitel.** Ist ein bestimmter Rechtstitel (Urkunde, Vertrag, Bescheid) da, der den Jahresbetrag angibt, gilt der Jahresbetrag aus dem
-  Titel. Fehlt er, beschreibt der Text die Ermittlung nur als „die tatsächlichen Verhältnisse in den dem Einleitungsbescheid vorausgegangenen letzten zehn Jahren“ und eine Methode
-  dafür (etwa einen Durchschnitt) nennt er nicht. Darum gibt das Modell ohne Rechtstitel `none`.
+* **Jahresbetrag.** Das Gesetz bewertet immer „mit dem zwanzigfachen Betrag“. Den Jahresbetrag stellt ein bestimmter Rechtstitel fest; fehlt er,
+  legt der Text die tatsächlichen Verhältnisse der letzten zehn Jahre zugrunde oder ermittelt „auf anderer angemessener Grundlage“ (§ 21 Satz 2).
+  Diese Ermittlung ist nicht gebaut. Das Modell nimmt den festgestellten Jahresbetrag als Eingabe und gibt `none`, solange er nicht festgestellt ist.
 * **Verminderungen.** „Rechtlich nicht begründete Verminderungen oder gänzliche Entziehungen … sind nicht zu berücksichtigen.“ Ob eine
   Verminderung rechtlich begründet ist, ist eine Tatsache und hier Eingabe; der Jahresbetrag ist der nach dem Rechtstitel.
 
 ## Befunde
 
-* Der Wert der Gegenleistung ist das Zwanzigfache des Jahresbetrags, aber nur, wenn ein Rechtstitel den Jahresbetrag trägt; ohne Rechtstitel
-  rechnet das Modell nichts (`none`).
+* Der Wert ist das Zwanzigfache des festgestellten Jahresbetrags. Ist der Jahresbetrag nicht festgestellt, rechnet das Modell nichts (`none`).
 
 ## Rechtsprechung
 
@@ -38,9 +37,10 @@ Zu § 21 ergab die Abfrage im RIS keinen Rechtssatz (Vwgh 0 Treffer, Lvwg 0 Tref
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20000882/p21/satz2: Ermittlung der tatsächlichen Verhältnisse in den letzten zehn Jahren ohne Rechtstitel; der
-  Text nennt keine Methode, daher keine Zahl.
-* @nicht-modelliert 20000882/p21/satz3: Beurteilung, was rechtlich begründet ist; Tatsache als Eingabe, keine Regel.
+* @nicht-modelliert 20000882/p21/satz2: Regel für fehlende Nachweise oder nicht jährliche Leistungen (Ermittlung auf anderer angemessener
+  Grundlage); der Text nennt keine Methode, daher nicht gebaut.
+* @nicht-modelliert 20000882/p21/satz3: Verminderungen, die rechtlich nicht begründet sind, bleiben außer Betracht; die Beurteilung ist eine
+  Tatsache und Eingabe, keine Regel.
 -/
 
 namespace AustrianLawLean.StmkAgrG.Bewertung
@@ -50,7 +50,7 @@ open AustrianLawLean.Grundlagen
 /-- Erster Tag der Fassung von § 21 (23. Jänner 1986, Inkrafttreten des Gesetzes). -/
 def geltungsbeginn : Datum := ⟨1986, 1, 23⟩
 
-/-- § 21 Satz 1: das Zwanzigfache des Jahresbetrags in Cent, wenn ein Rechtstitel den Betrag trägt; sonst `none`.
+/-- § 21 Satz 1: das Zwanzigfache des festgestellten Jahresbetrags in Cent; ist der Betrag nicht festgestellt, `none`.
     Der Jahresbetrag ist der reine Wert der auf das Jahr entfallenden Abgabe oder Verbindlichkeit.
     @key p21/satz1
     -/
@@ -70,7 +70,7 @@ example : gegenleistungswertAm ⟨1986, 1, 22⟩ (some 15000) = none ∧
 /-- Beispiel: Eine Abgabe von 150 Euro im Jahr (15 000 Cent) ergibt 3 000 Euro (300 000 Cent). -/
 example : gegenleistungswert (some 15000) = some 300000 := by decide
 
-/-- Ohne Rechtstitel rechnet das Modell nichts. -/
+/-- Ohne festgestellten Jahresbetrag rechnet das Modell nichts. -/
 example : gegenleistungswert none = none := by decide
 
 /-- Der Wert wächst mit dem Jahresbetrag: aus einem höheren Betrag des Rechtstitels folgt nie ein niedrigerer Wert. -/
