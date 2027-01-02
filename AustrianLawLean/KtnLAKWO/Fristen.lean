@@ -25,7 +25,8 @@ Zitate (wörtlich aus dem RIS):
 ## Geltungsbeginn
 
 Die hier gerechneten Regeln gelten in der Fassung, die das RIS seit 2010 bzw. 2014 führt; die Rechnung beginnt am 1. September 2025
-(`KtnLAKWO.Wahlrecht.fassungAb`, Dateikopf dort). Davor und für Anker in der Frühjahrshemmung 2020 antwortet jede Funktion mit `none`.
+(`KtnLAKWO.Wahlrecht.fassungAb`, Dateikopf dort). Davor und für Anker in der Frühjahrshemmung 2020 antworten die Funktionen mit `Option`-Ergebnis mit `none`;
+`stichtagNichtVorAusschreibung` und `berichtigungRechtzeitig` vergleichen nur zwei Eingaben.
 
 ## Zählweise (Annahmen)
 
@@ -34,7 +35,8 @@ Die hier gerechneten Regeln gelten in der Fassung, die das RIS seit 2010 bzw. 20
 * „Innerhalb von zwei Wochen“ und „zehnter Tag nach dem Ende“ zählen den Bezugstag nicht mit: `Ende + 10`.
 * Fristen enden nicht auf einen Werktag verschoben (kein Schritt zurück auf einen Werktag): § 31 Abs 1 und 3 sagen, dass Sonntage, Feiertage, Samstage und der Karfreitag den
   Lauf nicht hindern und die Wahlbehörde vorsorgt. Die Funktionen verschieben nie. Der Postlauf zählt mit (§ 31 Abs 4).
-* Das Einsichtsende (§ 11 Abs 1: zwei Wochen) ist eine Eingabe, weil die Zählung der Einsichtswochen im Text nicht festgelegt ist.
+* Das Einsichtsende (§ 11 Abs 1: zwei Wochen) ist eine Eingabe. Wie Tages- und Wochenfristen zählen, sagt § 31 Abs 2; das Ende der Einsicht
+  rechnet das Modell nicht.
 
 ## Was nicht modelliert ist
 

@@ -28,9 +28,9 @@ Die Fassung des § 12 gilt seit 1. Jänner 2015; die Funktionen sagen `offen` f�
 
 * **Zählung der zwei Monate** (`Datum.plusMonate`, Klemmregel: fehlt der Tag im Zielmonat, der letzte Tag dieses Monats). Der Tag der
   Übernahme zählt nicht mit (Lesart: „ab“ der Übernahme).
-* **Rahmen der Verschiebung.** Ob ein Fristende auf Samstag, Sonntag, Feiertag oder 24. Dezember auf den nächsten Werktag rückt
-  (§ 33 Abs 2 AVG oder Art 5 EuFrÜb), ist hier nicht festgelegt; welches Verfahrensrecht des Landes gilt, ist nicht geprüft; die Funktion nimmt die Wertung aus
-  `GrundverkehrFrist.antragsfristAnhaengig`, die bei Unklarheit `offen` gibt.
+* **Rahmen der Verschiebung.** Im Verfahren vor der Agrarbehörde gilt das AVG (§ 1 Agrarverfahrensgesetz, `NOR40151826`). Die Funktion
+  verschiebt das Fristende deshalb nach § 33 Abs 2 AVG. Dass die Tage des Postlaufs nicht eingerechnet werden (§ 33 Abs 3 AVG), ist
+  nicht modelliert: `antrag` ist der Tag, der danach zählt.
 * **Antrag vor der Übernahme.** Der Text setzt nur eine Frist nach oben („spätestens“); ob ein Antrag, der vor der vorläufigen
   Übernahme gestellt wird, rechtzeitig ist, sagt er nicht. Die Funktion gibt dafür `offen`.
 * **Frühjahr 2020.** Das COVID-19-Verwaltungsverfahrensbegleitgesetz (§§ 1, 2, 6) ist über `GrundverkehrFrist` berücksichtigt,
@@ -44,10 +44,15 @@ Die Fassung des § 12 gilt seit 1. Jänner 2015; die Funktionen sagen `offen` f�
 
 ## Rechtsprechung
 
-Suche im RIS (Vwgh und Lvwg, 2. Jänner 2027): zu § 11 Abs 4 kein Rechtssatz. Zu § 12 Abs 2 zwei Vwgh-Rechtssätze, beide zu einer
-älteren Fassung (idF 6650-3) und zu Rechtskraft und Anerkennung eines besonderen Wertes im Bewertungsplan (VwGH 85/07/0025,
-4. 4. 1989, ECLI:AT:VWGH:1989:1985070025.X01 und .X02); die Frist des Abs 2 Satz 2 sagen sie nicht. Lvwg: kein Treffer.
-Keine Rechtssätze zur Frist in der heute geltenden Fassung, daher gilt der Wortlaut mit den oben genannten Lesarten.
+Suche im RIS (Vwgh und Lvwg, 2. Jänner 2027): zu § 11 Abs 4 kein Rechtssatz. Ältere Rechtssätze nennen die heutige Regel des § 12 Abs 2
+noch als Abs 3.
+
+* VwGH 99/07/0132, 3. 7. 2003 (ECLI:AT:VWGH:2003:1999070132.X02): Eine Neubewertung nach Elementarereignissen kommt nach der Übernahme
+  der Abfindungen gesetzlich nicht in Betracht, »worunter die vorläufige Übernahme nach § 22 NÖ FlVfLG 1975 verstanden werden muss«.
+* VwGH 85/07/0025, 4. 4. 1989 (ECLI:AT:VWGH:1989:1985070025.X01), zu einer älteren Fassung: Rechtskraft und Anerkennung eines
+  besonderen Wertes im Bewertungsplan; zur Frist sagt er nichts.
+
+Lvwg: kein Treffer.
 
 ## Nicht modelliert
 
@@ -67,11 +72,13 @@ Keine Rechtssätze zur Frist in der heute geltenden Fassung, daher gilt der Wort
 
 -/
 
+-- Modultabelle: § 11 Abs 4, § 12 Abs 2 NÖ FLG (Höchstdauer der Nutzungsbeschränkung, Antrag auf Neubewertung) | `neubewertung_pfingstmontag_verschoben`, `nutzung_zwei_jahre_grenze`
+
 namespace AustrianLawLean.NOeFLG.Bewertung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfristAnhaengig covidNeubeginn)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfristAnhaengig covidNeubeginn beruehrt2020)
 
 /-- Erster Tag der Fassung des § 12 (1. Jänner 2015). -/
 def geltungsbeginn12 : Datum := ⟨2015, 1, 1⟩
@@ -89,7 +96,7 @@ def hoechstdauerEingehalten (beginn ende : Datum) : Bool :=
 
 /-- § 11 Abs 4 für den Tag der Anordnung `anordnung`, ob die Höchstdauer `ende` eingehalten ist: `offen` vor der Fassung vom 8. Jänner 2016. -/
 def nutzungsbeschraenkung (anordnung ende : Datum) : Wertung :=
-  if Datum.lt anordnung geltungsbeginn11Abs4 then .offen
+  if Datum.lt anordnung geltungsbeginn11Abs4 || Datum.lt ende anordnung then .offen
   else if hoechstdauerEingehalten anordnung ende then .ja
   else .nein
 
@@ -105,7 +112,9 @@ def neubewertungAntrag (eintritt : Bool) (uebernahme antrag : Datum) : Wertung :
   if !eintritt then .nein
   else if Datum.lt uebernahme geltungsbeginn12 then .offen
   else if Datum.lt antrag uebernahme then .offen
-  else antragsfristAnhaengig uebernahme (Datum.plusMonate uebernahme 2) (Datum.plusMonate covidNeubeginn 2) antrag
+  else if beruehrt2020 uebernahme (Datum.plusMonate uebernahme 2) then
+    antragsfristAnhaengig uebernahme (Datum.plusMonate uebernahme 2) (Datum.plusMonate covidNeubeginn 2) antrag
+  else (Fristende.Regel.avg33.ende Fristende.argKalender (Datum.plusMonate uebernahme 2).toTag).rechtzeitig antrag.toTag
 
 /-! ## Sätze -/
 
@@ -132,7 +141,11 @@ theorem neubewertung_pfingstmontag_verschoben :
     neubewertungAntrag true ⟨2027, 3, 15⟩ ⟨2027, 5, 18⟩ = .ja ∧ neubewertungAntrag true ⟨2027, 3, 15⟩ ⟨2027, 5, 19⟩ = .nein := by
   decide
 
-/-- Ohne Elementarereignis (Tatsache, Eingabe `false`) gibt es keinen Antrag: `nein`, auch wenn die Frist noch läuft. -/
+/-- Nach dem AVG (24. Dezember frei): Übernahme am 24. Oktober 2027, zwei Monate bis 24. Dezember, verschoben auf den 27. Dezember. -/
+example : neubewertungAntrag true ⟨2027, 10, 24⟩ ⟨2027, 12, 27⟩ = .ja ∧ neubewertungAntrag true ⟨2027, 10, 24⟩ ⟨2027, 12, 28⟩ = .nein := by
+  decide +kernel
+
+/-- Ausgewiesen (entfaltet `neubewertungAntrag`): Ohne Elementarereignis (Tatsache, Eingabe `false`) gibt es keinen Antrag: `nein`, auch wenn die Frist noch läuft. -/
 theorem neubewertung_ohne_ereignis_nein (u a : Datum) : neubewertungAntrag false u a = .nein := by
   simp [neubewertungAntrag]
 

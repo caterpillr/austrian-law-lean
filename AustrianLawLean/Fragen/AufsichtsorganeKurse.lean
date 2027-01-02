@@ -31,7 +31,7 @@ theorem frage_fisch_test_nein : testErgebnis ⟨2025, 6, 10⟩ 15 = some false :
 open StmkFischKursV.Kurs in
 /-- **Frage:** Sie haben den Test in der Steiermark am 15. Oktober 2025 nicht bestanden. Dürfen Sie ihn am 30. Dezember 2025 ohne neuen Kurs wiederholen?
     **Antwort:** Nein. Die Wiederholung ohne Kurs geht nur innerhalb von zwei Monaten, und das ist bis zum 15. Dezember 2025 (§ 5 Abs 1). Fällt das Ende auf einen Samstag, Sonntag oder Feiertag, rückt es auf den nächsten Werktag (Lesart). -/
-theorem frage_fisch_wiederholung_nein : wiederholungOhneKurs ⟨2025, 10, 15⟩ ⟨2025, 12, 30⟩ 0 = nein := by decide +kernel
+theorem frage_fisch_wiederholung_nein : wiederholungOhneKurs ⟨2025, 10, 15⟩ ⟨2025, 12, 30⟩ 0 = some nein := by decide +kernel
 
 /-! ## Steiermark: Weiterbildungskurs für Jagdaufsichtsorgane -/
 
@@ -52,18 +52,18 @@ open OoNaturwacheV.Eignung in
     **Antwort:** Nein. Man muss am Tag der Bestellung das 21. Lebensjahr vollendet haben (§ 1 Abs 1 Z 2). Das Alter sagt nichts über Ihre
     Eignung aus; die Frage ist damit mit „nein“ beantwortet, auch wenn alles andere passt. -/
 theorem frage_ooe_alter_nein :
-    bestellbar true ⟨2006, 1, 2⟩ ⟨2027, 1, 1⟩ ja ja ja ja = some nein := by decide +kernel
+    bestellbar true false ⟨2006, 1, 2⟩ ⟨2027, 1, 1⟩ ja ja ja ja = some nein := by decide +kernel
 
 open OoNaturwacheV.Eignung in
 /-- **Frage:** Sie sind nicht österreichische Staatsbürgerin, 41 Jahre alt, und über Ihre Eignung und Prüfung in Oberösterreich ist noch nicht entschieden. Können Sie als Naturwacheorgan bestellt werden?
     **Antwort:** Nein. Die Staatsbürgerschaft fehlt, und das genügt für ein „nein“, auch wenn die übrigen Voraussetzungen offen sind (§ 1 Abs 1 Z 1). -/
 theorem frage_ooe_staatsbuergerschaft_nein :
-    bestellbar false ⟨1986, 1, 1⟩ ⟨2027, 1, 1⟩ offen offen offen offen = some nein := by decide +kernel
+    bestellbar false false ⟨1986, 1, 1⟩ ⟨2027, 1, 1⟩ offen offen offen offen = some nein := by decide +kernel
 
 open OoNaturwacheV.Eignung in
-/-- **Frage:** Sie sind 31 Jahre alt, österreichische Staatsbürgerin und Ihre Eignung und Verlässlichkeit sind festgestellt. Die Prüfung ist noch offen. Können Sie bestellt werden?
+/-- **Frage:** Sie sind 31 Jahre alt, österreichische Staatsbürgerin, nicht wegen einer der in § 54 Abs 4 Oö. NSchG genannten Straftaten verurteilt, und Ihre Eignung und Verlässlichkeit sind festgestellt. Die Prüfung ist noch offen. Können Sie bestellt werden?
     **Antwort:** Das ist offen. Solange das Ergebnis der schriftlichen oder mündlichen Prüfung aussteht, kann die Bestellung nicht festgestellt werden; „nein“ ist die Antwort nicht, weil die übrigen Voraussetzungen erfüllt sein können (§ 1 Abs 2). -/
 theorem frage_ooe_pruefung_offen :
-    bestellbar true ⟨1996, 1, 1⟩ ⟨2027, 1, 1⟩ ja ja offen offen = some offen := by decide +kernel
+    bestellbar true false ⟨1996, 1, 1⟩ ⟨2027, 1, 1⟩ ja ja offen offen = some offen := by decide +kernel
 
 end AustrianLawLean.Fragen.AufsichtsorganeKurse

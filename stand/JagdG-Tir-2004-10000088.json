@@ -250,7 +250,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/TirJagdG/Pacht.lean"
+        "AustrianLawLean/TirJagdG/Pacht.lean",
+        "AustrianLawLean/TirJagdG/Leitung.lean"
       ]
     },
     {

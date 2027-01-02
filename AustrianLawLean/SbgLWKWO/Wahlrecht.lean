@@ -13,7 +13,8 @@ Wählbarkeit, Wahlvorschlagsfrist) mit `none`. Unterschriften- und Mandatsregeln
 § 51 `LSB40028611`, § 52 `LSB40028612`, § 54 `LSB40028614`, § 55 `LSB40028615`, § 67 `LSB40028627`.
 
 Zitate (wörtlich aus dem RIS):
-* **§ 20 Abs 2 Satz 2** (`LSB40028580`): „Die Unterschriften der Wahlberechtigten können in beiden Fällen durch die Unterschrift eines gewählten Mitgliedes der Vollversammlung der Landwirtschaftskammer ersetzt werden“ (Eingabe `mitgliedUnterschrieben`).
+* **§ 20 Abs 2 Satz 2** (`LSB40028580`): „Die Unterschriften der Wahlberechtigten können in beiden Fällen durch die Unterschrift eines gewählten Mitgliedes der Vollversammlung der Landwirtschaftskammer ersetzt werden; bei den Bezirkswahlvorschlägen genügt auch die Unterschrift eines gewählten Mitgliedes der betreffenden Bezirksbauernkammer.“ (Eingaben `mitgliedUnterschrieben` und `mitgliedBezirksbauernkammer`).
+* **§ 13 Abs 2 Satz 2** (`LSB40028573`): „Für Mitglieder gemäß § 4 Z 3 lit b LWK-G gilt zusätzlich, dass die die Mitgliedschaft begründende Pflichtversicherung über einen durchgehenden Zeitraum von zumindest sechs Monaten vor dem Stichtag vorliegen muss.“
 * **§ 2 Abs 4 Satz 1** (`LSB40028562`): „Als Stichtag ist ein mindestens eine Woche nach dem Tag der Kundmachung der Wahlausschreibung gelegener Tag festzusetzen.“
 * **§ 2 Abs 4 Satz 2** (`LSB40028562`): „Als Wahltag ist ein mindestens elf Wochen nach dem Stichtag gelegener Tag zu bestimmen.“
 * **§ 13 Abs 1 Z 1 lit a** (`LSB40028573`): „bis zum Ende des Wahltages das 16. Lebensjahr vollendet haben“
@@ -25,7 +26,7 @@ Zitate (wörtlich aus dem RIS):
 
 ## Geltungsbeginn
 
-Die Verordnung gilt seit 17. September 2024 (§ 67 Abs 1). Für Wahltage und Stichtage davor antwortet jede Funktion mit `none`.
+Die Verordnung gilt seit 17. September 2024 (§ 67 Abs 1). Für Wahltage und Stichtage davor antworten die Funktionen mit `Option`-Ergebnis über Wahlberechtigung, Wählbarkeit und Wahlvorschlagsfrist mit `none`; die übrigen hängen nicht am Datum.
 Die Vorgängerverordnung (LKWO 1978, LGBl Nr 66/1978, § 67 Abs 2) ist nicht gelesen und nicht modelliert.
 
 ## Zählweise (Annahmen)
@@ -33,14 +34,13 @@ Die Vorgängerverordnung (LKWO 1978, LGBl Nr 66/1978, § 67 Abs 2) ist nicht gel
 * Das Lebensalter wird am Tag mit `Datum.plusJahre` gerechnet (Klemmregel der Monatsrechnung: ein 29. Februar fällt in
   einem Nichtschaltjahr auf den 28. Februar). Das ist eine Lesart; der Text sagt dazu nichts.
 * Die Kundmachung, der Stichtag, der Wahltag und die Einlangensdaten sind Eingaben. Die Funktionen rechnen nur Abstände.
-* Die Zahl der Wahlberechtigten am Stichtag, die Staatsangehörigkeit und der Landtagsausschluss (§ 22 Landtagswahlordnung 1998,
+* Die Kammerzugehörigkeit, die Sechs-Monats-Bedingung (§ 13 Abs 2 Satz 2), die Staatsangehörigkeit und der Landtagsausschluss (§ 22 Landtagswahlordnung 1998,
   nicht gelesen) sind Eingaben, keine Voreinstellungen.
 
 ## Was nicht modelliert ist
 
 § 1 (Wahlkreise und Zahl der Mitglieder: nur als Daten unten), §§ 3 bis 12 (Wahlbehörden), § 14 (Anlage des Wählerverzeichnisses),
-§ 13 Abs 1 Z 2 (juristische Personen) und die Mitgliedschaft nach § 4 Z 3 lit b LWK-G mit der Sechs-Monats-Pflichtversicherung
-(§ 13 Abs 2 Satz 2; § 4 LWK-G ist nicht in diesem Text, also nicht gelesen), § 16 (Ausfertigung außer der Frist), §§ 17 und 18
+§ 13 Abs 1 Z 2 (juristische Personen), wer Kammermitglied nach § 4 LWK-G ist (nicht gelesen; Eingabe), § 16 (Ausfertigung außer der Frist), §§ 17 und 18
 (Einspruchsverfahren außer den Fristen), § 21 bis § 23 (Inhalt und Prüfung der Wahlvorschläge außer den Fristen), § 26 bis § 48
 (Briefwahl, Wahlhandlung, Stimmenermittlung; die Briefwahlfrist des § 26 Abs 2 zählt „Werktage“, und der Begriff ist im Text nicht
 erklärt, daher nicht gerechnet), § 50 (Kundmachung), § 53 (nicht gleichzeitige Wahlen), § 54 Abs 1 bis 3 und 5 (Mandatsverlust,
@@ -71,12 +71,15 @@ def vollendet (geburt ziel : Datum) (n : Nat) : Bool := Datum.le (geburt.plusJah
 
 /-- § 13 Abs 1 Z 1 lit a und lit b: das 16. Lebensjahr bis zum Ende des Wahltages und kein Ausschluss vom Wahlrecht zum Landtag.
 Der Landtagsausschluss wird am Stichtag beurteilt (§ 13 Abs 2), die Eingabe ist deshalb der Stand am Stichtag. -/
-def wahlberechtigtNatuerlich (geburt wahltag : Datum) (landtagAusgeschlossen : Bool) : Bool :=
-  vollendet geburt wahltag 16 && !landtagAusgeschlossen
+def wahlberechtigtNatuerlich (geburt wahltag : Datum) (kammerzugehoerig versicherungsbedingungErfuellt landtagAusgeschlossen : Bool) : Bool :=
+  kammerzugehoerig && versicherungsbedingungErfuellt && vollendet geburt wahltag 16 && !landtagAusgeschlossen
 
-/-- Wahlberechtigung einer natürlichen Person, mit `none` vor dem Inkrafttreten. -/
-def wahlberechtigt (geburt wahltag : Datum) (landtagAusgeschlossen : Bool) : Option Bool :=
-  if geltend wahltag then some (wahlberechtigtNatuerlich geburt wahltag landtagAusgeschlossen) else none
+/-- Wahlberechtigung einer natürlichen Person, mit `none` vor dem Inkrafttreten. `versicherungsbedingungErfuellt` (§ 13 Abs 2 Satz 2):
+`true`, wenn die Person nicht nach § 4 Z 3 lit b LWK-G Mitglied ist oder die Pflichtversicherung durchgehend zumindest sechs Monate vor dem Stichtag bestand. -/
+def wahlberechtigt (geburt wahltag : Datum) (kammerzugehoerig versicherungsbedingungErfuellt landtagAusgeschlossen : Bool) : Option Bool :=
+  if geltend wahltag then
+    some (wahlberechtigtNatuerlich geburt wahltag kammerzugehoerig versicherungsbedingungErfuellt landtagAusgeschlossen)
+  else none
 
 /-- § 19: wählbar ist, wer wahlberechtigt ist (§ 13 Abs 1 Z 1 iVm Abs 2), bis zum Ende des Wahltages das 18. Lebensjahr vollendet hat
 und am Stichtag die Staatsangehörigkeit nach Z 1 bis 3 hat. Der Schlussteil „zu allen Punkten davor“ gilt für die Staatsangehörigkeit.
@@ -98,9 +101,11 @@ def mandatsLandeskammer : Nat := 28
 def mandatsBezirk : List Nat := [15, 10, 12, 13, 10]
 
 /-- § 20 Abs 2: ein Landeswahlvorschlag braucht wenigstens 50, ein Bezirkswahlvorschlag wenigstens 10 Unterschriften. Die Unterschrift
-eines gewählten Mitglieds der Vollversammlung ersetzt sie (Satz 2); `mitgliedUnterschrieben` ist die Eingabe dafür. -/
-def unterschriftenAusreichend (landesebene : Bool) (anzahl : Nat) (mitgliedUnterschrieben : Bool) : Bool :=
-  mitgliedUnterschrieben || (if landesebene then decide (50 ≤ anzahl) else decide (10 ≤ anzahl))
+eines gewählten Mitglieds der Vollversammlung ersetzt sie (Satz 2), bei Bezirkswahlvorschlägen auch die eines gewählten Mitglieds der
+betreffenden Bezirksbauernkammer. -/
+def unterschriftenAusreichend (landesebene : Bool) (anzahl : Nat) (mitgliedUnterschrieben mitgliedBezirksbauernkammer : Bool) : Bool :=
+  mitgliedUnterschrieben ||
+    (if landesebene then decide (50 ≤ anzahl) else mitgliedBezirksbauernkammer || decide (10 ≤ anzahl))
 
 /-- § 20 Abs 1: der Wahlvorschlag ist spätestens am 30. Tag vor dem Wahltag um 13:00 Uhr einzubringen. `vor13Uhr` ist die
 Eingabe, ob am Einbringungstag bis 13:00 Uhr eingelangt. -/
@@ -128,11 +133,13 @@ theorem sbg_lwk_wahlrecht_wahltag : wahltagRechtens ⟨2027, 2, 1⟩ ⟨2027, 4,
 example : wahltagRechtens ⟨2027, 2, 1⟩ ⟨2027, 4, 18⟩ = false := by decide
 
 -- Unterschriften: 50 Landesebene, 10 Bezirksebene.
-theorem sbg_lwk_wahlrecht_unterschriften : unterschriftenAusreichend true 49 false = false := by decide
-example : unterschriftenAusreichend true 50 false = true := by decide
-example : unterschriftenAusreichend false 9 false = false := by decide
-example : unterschriftenAusreichend false 10 false = true := by decide
-example : unterschriftenAusreichend true 0 true = true := by decide
+theorem sbg_lwk_wahlrecht_unterschriften : unterschriftenAusreichend true 49 false false = false := by decide
+example : unterschriftenAusreichend true 50 false false = true := by decide
+example : unterschriftenAusreichend false 9 false false = false := by decide
+example : unterschriftenAusreichend false 10 false false = true := by decide
+example : unterschriftenAusreichend true 0 true false = true := by decide
+example : unterschriftenAusreichend false 0 false true = true := by decide
+example : unterschriftenAusreichend true 49 false true = false := by decide
 
 -- Wahlvorschlag am 30. Tag vor dem Wahltag 28. März 2027 (also 26. Februar 2027): 13:00 Uhr ja, 14:00 Uhr nein.
 example : wahlvorschlagRechtzeitig ⟨2027, 3, 28⟩ ⟨2027, 2, 26⟩ true = some true := by decide +kernel
@@ -142,10 +149,12 @@ example : wahlvorschlagRechtzeitig ⟨2027, 3, 28⟩ ⟨2027, 2, 27⟩ true = so
 example : wahlvorschlagRechtzeitig ⟨2024, 9, 16⟩ ⟨2024, 9, 16⟩ true = none := by decide +kernel
 
 -- Aktives Wahlrecht: am Wahltag 16 Jahre, also geboren am 28. März 2011 und nicht vom Landtagswahlrecht ausgeschlossen.
-example : wahlberechtigt ⟨2011, 3, 28⟩ ⟨2027, 3, 28⟩ false = some true := by decide +kernel
-example : wahlberechtigt ⟨2011, 3, 29⟩ ⟨2027, 3, 28⟩ false = some false := by decide +kernel
-example : wahlberechtigt ⟨2011, 3, 28⟩ ⟨2027, 3, 28⟩ true = some false := by decide +kernel
-example : wahlberechtigt ⟨2011, 3, 28⟩ ⟨2024, 9, 16⟩ false = none := by decide +kernel
+example : wahlberechtigt ⟨2011, 3, 28⟩ ⟨2027, 3, 28⟩ true true false = some true := by decide +kernel
+example : wahlberechtigt ⟨2011, 3, 29⟩ ⟨2027, 3, 28⟩ true true false = some false := by decide +kernel
+example : wahlberechtigt ⟨2011, 3, 28⟩ ⟨2027, 3, 28⟩ true true true = some false := by decide +kernel
+example : wahlberechtigt ⟨2011, 3, 28⟩ ⟨2027, 3, 28⟩ true false false = some false := by decide +kernel
+example : wahlberechtigt ⟨2011, 3, 28⟩ ⟨2027, 3, 28⟩ false true false = some false := by decide +kernel
+example : wahlberechtigt ⟨2011, 3, 28⟩ ⟨2024, 9, 16⟩ true true false = none := by decide +kernel
 
 -- Passives Wahlrecht: 18 Jahre am Wahltag, Staatsangehörigkeit am Stichtag.
 example : waehlbar ⟨2009, 3, 28⟩ ⟨2027, 3, 28⟩ true true = some true := by decide +kernel

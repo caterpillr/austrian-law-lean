@@ -45,7 +45,7 @@ open TirJagdG.Fuetterung in
 /-- **Frage:** Sie haben in Tirol eine Anzeige für eine neue Rehfütterung vollständig am 4. Jänner 2027 eingereicht und bis
     5. März nichts gehört. Dürfen Sie sie jetzt bauen?
     **Antwort:** Ja, wenn die Behörde die Frist nicht verlängert hat. Untersagt sie nicht binnen zwei Monaten, darf das
-    Vorhaben ausgeführt werden (§ 46a Abs. 5 Tiroler Jagdgesetz). -/
+    Vorhaben ausgeführt werden (§ 46a Abs. 5 Tiroler Jagdgesetz). Eine Rehfütterung kann außerdem einzuzäunen sein (§ 46a Abs. 7). -/
 theorem frage_fuetterungsanlage :
     darfAusfuehren ⟨2027, 1, 4⟩ ⟨2027, 3, 5⟩ 2 ⟨false, none⟩ = some .ja := by
   decide +kernel

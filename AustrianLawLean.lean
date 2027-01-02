@@ -593,6 +593,7 @@ import AustrianLawLean.Alltagsfristen.MBFG
 import AustrianLawLean.Alltagsfristen.MMHmG
 import AustrianLawLean.Alltagsfristen.MRG
 import AustrianLawLean.Alltagsfristen.MusThG
+import AustrianLawLean.Alltagsfristen.NOeFLG
 import AustrianLawLean.Alltagsfristen.NOeKAG
 import AustrianLawLean.Alltagsfristen.NOeKHG
 import AustrianLawLean.Alltagsfristen.NOeLAKWO
@@ -664,6 +665,7 @@ import AustrianLawLean.Alltagsfristen.TirEUBAG
 import AustrianLawLean.Alltagsfristen.TirFeldSchG
 import AustrianLawLean.Alltagsfristen.TirGemKUFG
 import AustrianLawLean.Alltagsfristen.TirGrStBG
+import AustrianLawLean.Alltagsfristen.TirJagdG
 import AustrianLawLean.Alltagsfristen.TirKKMG
 import AustrianLawLean.Alltagsfristen.TirLDHG
 import AustrianLawLean.Alltagsfristen.TirLWSchG

@@ -35,10 +35,12 @@ Zitate (wörtlich, gekürzt mit „[…]“):
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Das Jagdjahr läuft vom 1. April bis 31. März
 (§ 2 Abs 9 des Gesetzes).
 
+Dazu § 21 Abs 2 (`LTI40028241`): „Im Fall einer Beschränkung nach Abs. 1 darf auch eine Jagderlaubnis nur an zur Anbotstellung berechtigte Personen erteilt werden, unbeschadet einer an Jagdschutzorgane erteilten Jagderlaubnis.“
+
 ## Geltungsbeginn
 
-Die Funktionen, die Ja oder Nein zu einer Person, Anzeige oder Erlaubnis sagen, geben `none` vor dem Beginn der modellierten
-Fassung; `verlaesslich` rechnet nur das Dreijahresfenster und prüft keinen Geltungsbeginn. Frühere Fassungen: § 11a in der Fassung vom 1. Jänner 2020 (`LTI40043384`) verlangte zusätzlich die ‚geistige und körperliche Eignung‘
+Die Funktionen mit einem Tag und `Option`-Ergebnis geben `none` vor dem Beginn der modellierten Fassung; `verlaesslich`,
+`versagungZulaessig`, `widerrufPflicht` und `pirschfuehrerZulaessig` prüfen keinen Geltungsbeginn. Frühere Fassungen: § 11a in der Fassung vom 1. Jänner 2020 (`LTI40043384`) verlangte zusätzlich die ‚geistige und körperliche Eignung‘
 und ein ärztliches Gutachten zur Anzeige; § 12 in der Fassung vom 1. Jänner 2019 (`LTI40042041`) kannte weder die Beschränkung
 auf Wildarten oder Wildstücke noch die gemeinsame Jagderlaubnis. § 12a in der Fassung vom
 1. Oktober 2015 (`LTI40037540`) unterscheidet sich nur durch einen Schreibfehler; § 47 (`LTI40028270`) hatte bis 30. September
@@ -57,13 +59,15 @@ auf Wildarten oder Wildstücke noch die gemeinsame Jagderlaubnis. § 12a in der 
 ## Befunde
 
 * **Ein Verlässlichkeitsmangel endet nicht mit einer Wertung (`bestraft_im_fenster_nein`):** Eine schwerwiegende oder wiederholte
-  rechtskräftige Bestrafung oder eine rechtskräftige Auflösung des Pachtvertrags in den letzten drei Jahren schließt den Jagdleiter
-  aus, auch wenn man die Person sonst für verlässlich hielte. „insbesondere“ heißt: Auch ohne diese Fälle kann die Verlässlichkeit
+  rechtskräftige Bestrafung oder eine rechtskräftige Auflösung des Pachtvertrags in den letzten drei Jahren heißt, dass die Person
+  nicht als verlässlich gilt, auch wenn man sie sonst dafür hielte. Ob die Bestätigung deshalb versagt werden darf, hängt noch an der
+  Verhältnismäßigkeit (§ 11a Abs 5 Satz 4). „insbesondere“ heißt: Auch ohne diese Fälle kann die Verlässlichkeit
   fehlen (Wertung `sonst`).
 * **Genau am dritten Jahrestag ist das Fenster offen (`jahrestag_offen`):** Der Text zählt nicht vor, ob der Jahrestag der
   Rechtskraft noch ‚in den letzten drei Jahren‘ liegt; das Modell gibt dort `offen` (Lesart).
 * **Die Bestätigung kommt von selbst (`bestaetigt_ohne_versagung`):** Ohne Versagung gilt die Übertragung nach vier Wochen ab dem
-  Einlangen der vollständigen Unterlagen als bestätigt. Sind die Unterlagen nicht festgestellt vollständig, bleibt es `offen`.
+  Einlangen der vollständigen Unterlagen als bestätigt. Stehen sie als unvollständig fest, ist es `nein`; ist das offen, bleibt es
+  `offen`, soweit nicht schon der Fristlauf `nein` ergibt.
 
 ## Nicht modelliert
 
@@ -181,7 +185,8 @@ def versagungZulaessig (fehlt : Wertung) (nurVerlaesslichkeit : Bool) (unverhael
     @key 10000088/p11a/abs5/satz5 Gilt die Übertragung oder Bestellung am Tag `heute` als bestätigt, ohne dass die Behörde
     etwas getan hat? `unterlagen`: Tag des Einlangens der vollständigen Unterlagen; `versagtAm`: Tag einer Versagung.
     Eine Versagung innerhalb von vier Wochen (Tag 28) schließt die Fiktion aus; am Ende an einem freien Tag ist offen, ob die
-    Frist der Behörde rückt. Sind die Unterlagen nicht feststehend vollständig, bleibt es `offen`. `none` vor dem 1. April
+    Frist der Behörde rückt. Stehen sie als unvollständig fest, ist es `nein`; ist das offen, bleibt es `offen`, soweit nicht schon der
+    Fristlauf `nein` ergibt. `none` vor dem 1. April
     2022. -/
 def alsBestaetigt (unterlagen heute : Datum) (versagtAm : Option Datum) (vollstaendig : Wertung) : Option Wertung :=
   if Datum.lt unterlagen giltAb then none
@@ -231,10 +236,17 @@ structure Erlaubnis where
   nurEigeneJagdbare : Wertung
   /-- Beschränkungen nach § 11 Abs 8 eingehalten. -/
   zahlEingehalten : Wertung
+  /-- Der Kreis der Anbotsteller ist nach § 21 Abs 1 beschränkt (Genossenschaftsjagd). -/
+  anbotBeschraenkt : Bool
+  /-- Der Empfänger ist zur Anbotstellung berechtigt oder Jagdschutzorgan (§ 21 Abs 2). -/
+  anbotberechtigtOderSchutzorgan : Bool
 
 /-- @key 10000088/p12/abs1
     @key 10000088/p12/abs2
-    @key 10000088/p12/abs4 Ist diese Erlaubnis zulässig? Fehlt die Angabe zu den Hegeabschüssen, ist es `offen` (der Text
+    @key 10000088/p12/abs4
+    @nicht-modelliert 10000088/p21/abs1: Verpachtung durch Versteigerung und Beschränkung der Anbotsteller; hier nur Eingabe `anbotBeschraenkt`.
+    @key 10000088/p21/abs2 Ist diese Erlaubnis zulässig? Bei beschränktem Anbotstellerkreis darf sie nur an Anbotberechtigte gehen,
+    außer an Jagdschutzorgane (§ 21 Abs 2). Fehlt die Angabe zu den Hegeabschüssen, ist es `offen` (der Text
     nennt keine Rechtsfolge). `none` vor dem 1. April 2022. -/
 def erlaubnisZulaessig (am : Datum) (e : Erlaubnis) : Option Wertung :=
   if Datum.lt am giltAb then none
@@ -243,7 +255,7 @@ def erlaubnisZulaessig (am : Datum) (e : Erlaubnis) : Option Wertung :=
       | .berechtigter => true
       | .jagdleiter b => b
       | .anderer => false
-    (ofBool (befugt && e.schriftlich && e.karte)).und <|
+    (ofBool (befugt && e.schriftlich && e.karte && (!e.anbotBeschraenkt || e.anbotberechtigtOderSchutzorgan))).und <|
       (if e.hegeabschussAngabe then Wertung.ja else Wertung.offen).und (e.nurEigeneJagdbare.und e.zahlEingehalten)
 
 /-- Angaben, die ein Jagderlaubnisschein jedenfalls enthalten muss (§ 12 Abs 3). -/
@@ -353,6 +365,16 @@ theorem bestraft_im_fenster_nein (rk heute : Datum) (a : Option Datum) (s : Wert
 
 example : verlaesslich (some ⟨2025, 5, 10⟩) none .ja ⟨2027, 1, 2⟩ = .nein := by decide +kernel
 
+/-- Dasselbe für die rechtskräftige Auflösung des Pachtvertrags im Dreijahresfenster. -/
+theorem aufloesung_im_fenster_nein (rk : Option Datum) (auf heute : Datum) (s : Wertung)
+    (h : imDreiJahresFenster auf heute = .ja) : verlaesslich rk (some auf) s heute = .nein := by
+  unfold verlaesslich
+  have ha : regelfall (some auf) heute = .ja := h
+  rw [ha]
+  cases regelfall rk heute <;> cases s <;> rfl
+
+example : verlaesslich none (some ⟨2025, 5, 10⟩) .ja ⟨2027, 1, 2⟩ = .nein := by decide +kernel
+
 /-- **Genau am dritten Jahrestag offen**, davor aus, danach nicht mehr. -/
 theorem jahrestag_offen :
     verlaesslich (some ⟨2024, 1, 2⟩) none .ja ⟨2027, 1, 2⟩ = .offen ∧
@@ -362,7 +384,7 @@ theorem jahrestag_offen :
       verlaesslich none (some ⟨2026, 1, 2⟩) .ja ⟨2027, 1, 2⟩ = .nein := by
   decide +kernel
 
-/-- **„insbesondere“:** Ohne Regelfall entscheidet die übrige Wertung. -/
+/-- Ausgewiesen (entfaltet `verlaesslich`). **„insbesondere“:** Ohne Regelfall entscheidet die übrige Wertung. -/
 theorem ohne_regelfall (s : Wertung) (heute : Datum) : verlaesslich none none s heute = s := by
   cases s <;> rfl
 
@@ -376,6 +398,7 @@ theorem tirjagdg_voraussetzungen_beispiele :
       voraussetzungen ⟨2027, 1, 2⟩ { musterAnwaerter with volljaehrig := false } = some .nein ∧
       voraussetzungen ⟨2027, 1, 2⟩ { musterAnwaerter with entscheidungsfaehig := .nein } = some .nein ∧
       voraussetzungen ⟨2027, 1, 2⟩ { musterAnwaerter with nahe := .offen } = some .offen ∧
+      voraussetzungen ⟨2027, 1, 2⟩ { musterAnwaerter with nahe := .nein } = some .nein ∧
       voraussetzungen ⟨2027, 1, 2⟩ { musterAnwaerter with verlaesslich := .nein, nahe := .offen } = some .nein ∧
       voraussetzungen ⟨2022, 3, 31⟩ musterAnwaerter = none ∧
       voraussetzungen ⟨2022, 4, 1⟩ musterAnwaerter = some .ja := by
@@ -421,7 +444,7 @@ theorem versagung_widerruf :
   decide
 
 /-- Musterfall für die Beispiele: eine zulässige Erlaubnis. -/
-def musterErlaubnis : Erlaubnis := ⟨.berechtigter, true, true, true, .ja, .ja⟩
+def musterErlaubnis : Erlaubnis := ⟨.berechtigter, true, true, true, .ja, .ja, false, false⟩
 
 /-- **Nur an Inhaber der Tiroler Karte, schriftlich:** ohne Karte, Schriftform oder Befugnis ist die Erlaubnis unzulässig. -/
 theorem tirjagdg_erlaubnis_beispiele :
@@ -433,6 +456,8 @@ theorem tirjagdg_erlaubnis_beispiele :
       erlaubnisZulaessig ⟨2027, 1, 2⟩ { musterErlaubnis with erteiler := .jagdleiter false } = some .nein ∧
       erlaubnisZulaessig ⟨2027, 1, 2⟩ { musterErlaubnis with erteiler := .anderer } = some .nein ∧
       erlaubnisZulaessig ⟨2027, 1, 2⟩ { musterErlaubnis with zahlEingehalten := .offen } = some .offen ∧
+      erlaubnisZulaessig ⟨2027, 1, 2⟩ { musterErlaubnis with anbotBeschraenkt := true } = some .nein ∧
+      erlaubnisZulaessig ⟨2027, 1, 2⟩ { musterErlaubnis with anbotBeschraenkt := true, anbotberechtigtOderSchutzorgan := true } = some .ja ∧
       erlaubnisZulaessig ⟨2021, 1, 2⟩ musterErlaubnis = none := by
   decide +kernel
 
@@ -454,7 +479,7 @@ theorem schein_aufbewahren :
       aufbewahren ⟨2022, 3, 31⟩ ⟨2022, 4, 1⟩ ⟨2022, 4, 1⟩ = none := by
   decide +kernel
 
-/-- **Gast auf Schalenwild, Murmeltier oder Hühnervogel:** immer mit Pirschführer. -/
+/-- **Gast auf Schalenwild, Murmeltier oder Hühnervogel:** am 2. Jänner 2027 mit Pirschführer, mit und ohne Vorschreibung. -/
 theorem gast_braucht_pirschfuehrer (v : Bool) :
     pirschfuehrung ⟨2027, 1, 2⟩ true v .schalenwild = some .gesetzlich ∧
       pirschfuehrung ⟨2027, 1, 2⟩ true v .murmeltier = some .gesetzlich ∧

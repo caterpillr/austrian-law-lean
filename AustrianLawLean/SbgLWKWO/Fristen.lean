@@ -24,14 +24,14 @@ Zitate (wörtlich aus dem RIS):
 
 ## Geltungsbeginn
 
-Die Verordnung gilt seit 17. September 2024 (§ 67 Abs 1). Für Stichtage, Wahltage und Anker davor antwortet jede Funktion mit `none`
+Die Verordnung gilt seit 17. September 2024 (§ 67 Abs 1). Für Stichtage, Wahltage und Anker davor antworten die Funktionen mit `Option`-Ergebnis mit `none`
 (`SbgLWKWO.Wahlrecht.geltend`, das auch Jahre vor 2000 ausschließt).
 
 ## Zählweise (Annahmen)
 
 * Eine Frist „binnen N Tagen nach“ einem Ereignis (Zustellung, Kundmachung, Kenntnis) zählt den Tag des Ereignisses nicht mit:
   das Ende ist `Ereignis + N`. Das ist eine Lesart, wie § 32 Abs 1 AVG sie hat; der Text sagt dazu nichts.
-* Eine Frist ‚spätestens am N. Tag vor dem Wahltag‘ endet am Tag `Wahltag − N` (`vorWahltag`).
+* Eine Frist ‚spätestens am N. Tag vor dem Wahltag‘ endet am Tag `Wahltag − N`.
 * Nach § 55 Abs 2 bleibt ein Fristende auf einem Sonntag oder Feiertag das Ende; es wird nicht auf einen Werktag verschoben.
   Die Funktionen verschieben deshalb nie. Ein Samstag ist im Text nicht als Ruhetag genannt und wird wie jeder Tag gezählt.
 * Das Einsichtsende (§ 15 Abs 1: acht Werktage) ist eine Eingabe, weil der Begriff „Werktag“ im Text nicht erklärt ist.
@@ -67,7 +67,7 @@ open AustrianLawLean.SbgLWKWO.Wahlrecht (geltend)
 def auflageRechtzeitig (stichtag auflage : Datum) : Option Bool :=
   if !geltend stichtag then none else some (Datum.le auflage (stichtag.plusTage 32))
 
-/-- § 16 Abs 2 Satz 1: ein Verlangen auf Ausfertigung bis zum 15. Tag nach dem Stichtag erhält die Ausfertigung am ersten Tag der Auflage. -/
+/-- § 16 Abs 2 Satz 1: ein Verlangen auf Ausfertigung bis zum 15. Tag nach dem Stichtag erhält die Ausfertigung spätestens am ersten Tag der Auflage. -/
 def verlangenFruehzeitig (stichtag verlangen : Datum) : Option Bool :=
   if !geltend stichtag then none else some (Datum.le verlangen (stichtag.plusTage 15))
 

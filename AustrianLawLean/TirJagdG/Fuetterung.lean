@@ -40,7 +40,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Die Funktionen geben `none` vor dem 20. August 2024 (§ 46) bzw. dem 1. Jänner 2024 (§ 46a). Die frühere Fassung des § 46 vom
+Die Funktionen mit einem Tag und `Option`-Ergebnis geben `none` vor dem 20. August 2024 (§ 46) bzw. dem 1. Jänner 2024 (§ 46a). Die frühere Fassung des § 46 vom
 1. Jänner 2020 (`LTI40043387`) regelte Kundmachung und Inkrafttreten der Verordnung nach Abs 4 selbst und hatte keine
 Abs 9 und 10; die des § 46a vom 1. April 2022
 (`LTI40047315`) ließ die Unterlagen ‚aushändigen‘ statt ‚übermitteln‘. Für Anlagen, die beim Inkrafttreten der Novelle LGBl. Nr.
@@ -76,7 +76,7 @@ Abs 9 und 10; die des § 46a vom 1. April 2022
 * Die Verordnungen nach § 46 Abs 4 und 5 (ihr Vorhandensein ist Eingabe), die Genehmigung für Muffelwild (Abs 9), die
   Wildbestanderhebung (Abs 10), die Kontrollaufträge (Abs 6).
 * § 46 Abs 1 zweiter Satz (nur an Fütterungsanlagen und mit den Futtermitteln der Verordnung).
-* Die Sechste Durchführungsverordnung (Gesetzesnummer 20000621) außer § 11: Wildbestandserhebung, Futtermittel (§§ 5 bis 7,
+* Die Sechste Durchführungsverordnung (Gesetzesnummer 20000621) außer §§ 10 (Höchstweiten der Einzäunung, als Zitat) und 11: Wildbestandserhebung, Futtermittel (§§ 5 bis 7,
   die Verordnung nach § 46 Abs 7), Bauart, Einzäunungsmaße und Hygiene der Anlagen (§§ 8 bis 12).
 * § 6 Abs 2 der Rotwild-Tbc-Bekämpfungsplan-Verordnung (keine Salzlecken auf Weidegebieten von Nutztieren) und die
   Rotwild-Tbc-Verordnung des Bundes, auf deren § 3 Abs 1 sie sich stützt.
@@ -319,10 +319,11 @@ def einzaeunungPflicht (w : Wild) (mehrereArten ausnahmeBewilligt : Bool) : Bool
   decide (w = .rehwild) && mehrereArten && !ausnahmeBewilligt
 
 /-- @key 10000088/p46a/abs8 Hat die Behörde bei geänderten Verhältnissen Auflagen oder Änderungen vorzuschreiben? Nur wenn
-    erforderlich, und nicht, wenn der Aufwand außer Verhältnis steht (lit a) oder nur geringfügige Beeinträchtigungen der
+    die maßgeblichen Verhältnisse sich geändert haben und sie
+    erforderlich sind, und nicht, wenn der Aufwand außer Verhältnis steht (lit a) oder nur geringfügige Beeinträchtigungen der
     Waldkulturen bestehen, die die Wiederbewaldung nicht gefährden (lit b). -/
-def auflagenNachtraeglich (erforderlich unverhaeltnismaessig geringfuegig : Wertung) : Wertung :=
-  erforderlich.und (unverhaeltnismaessig.nicht.und geringfuegig.nicht)
+def auflagenNachtraeglich (geaendert erforderlich unverhaeltnismaessig geringfuegig : Wertung) : Wertung :=
+  geaendert.und <| erforderlich.und (unverhaeltnismaessig.nicht.und geringfuegig.nicht)
 
 /-- Mangel bei einer Fütterungsanlage. -/
 inductive Mangel where
@@ -476,8 +477,8 @@ example : zaehlung .rotwild true = .einrichtung ∧ zaehlung .muffelwild true = 
 example : einzaeunungPflicht .rehwild true false = true ∧ einzaeunungPflicht .rehwild true true = false ∧
     einzaeunungPflicht .rehwild false false = false ∧ einzaeunungPflicht .rotwild true false = false := by decide
 
-example : auflagenNachtraeglich .ja .nein .nein = .ja ∧ auflagenNachtraeglich .ja .ja .nein = .nein ∧
-    auflagenNachtraeglich .ja .nein .ja = .nein ∧ auflagenNachtraeglich .nein .nein .nein = .nein := by decide
+example : auflagenNachtraeglich .ja .ja .nein .nein = .ja ∧ auflagenNachtraeglich .ja .ja .ja .nein = .nein ∧
+    auflagenNachtraeglich .ja .ja .nein .ja = .nein ∧ auflagenNachtraeglich .ja .nein .nein .nein = .nein := by decide
 
 example : auftrag .ohneAnzeige true = .beseitigung ∧ auftrag .abweichend true = .herstellung ∧
     auftrag .abweichend false = .beseitigung := by decide

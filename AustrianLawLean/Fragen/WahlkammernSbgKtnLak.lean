@@ -15,18 +15,19 @@ gelten für Personen, die zur Kammer gehören. Keine Rechtsauskunft. Siehe READM
 namespace AustrianLawLean.Fragen.WahlkammernSbgKtnLak
 
 /-- **Frage (Salzburg):** Sie werden am Wahltag 16 Jahre alt und sind nicht vom Wahlrecht zum Landtag ausgeschlossen. Dürfen Sie
-    bei der Wahl zur Salzburger Landwirtschaftskammer wählen, wenn Sie zur Kammer gehören?
-    **Antwort:** Ja. Das Alter reicht, denn das 16. Lebensjahr muss bis zum Ende des Wahltages vollendet sein (§ 13 Abs 1 Z 1 lit a
-    Salzburger Landwirtschaftskammer-Wahlordnung 2024). -/
+    bei der Wahl zur Salzburger Landwirtschaftskammer wählen, wenn Sie zur Kammer gehören und, falls Ihre Mitgliedschaft unter § 4
+    Z 3 lit b des Landwirtschaftskammergesetzes fällt, seit mindestens sechs Monaten vor dem Stichtag durchgehend pflichtversichert waren?
+    **Antwort:** Ja. Es genügt, dass Sie das 16. Lebensjahr bis zum Ende des Wahltages vollenden (§ 13 Abs 1 Z 1 lit a
+    Salzburger Landwirtschaftskammer-Wahlordnung 2024). Ohne die sechs Monate Pflichtversicherung dürften Mitglieder dieser Gruppe nicht wählen (§ 13 Abs 2). -/
 theorem sbg_frage_wahlalter_16 :
-    AustrianLawLean.SbgLWKWO.Wahlrecht.wahlberechtigt ⟨2011, 3, 28⟩ ⟨2027, 3, 28⟩ false = some true := by
+    AustrianLawLean.SbgLWKWO.Wahlrecht.wahlberechtigt ⟨2011, 3, 28⟩ ⟨2027, 3, 28⟩ true true false = some true := by
   decide +kernel
 
-/-- **Frage (Salzburg):** Sie wollen einen Landeswahlvorschlag für die Landwirtschaftskammer einbringen und haben 49 Unterschriften.
-    Genügt das?
+/-- **Frage (Salzburg):** Sie wollen einen Landeswahlvorschlag für die Landwirtschaftskammer einbringen und haben 49 Unterschriften von
+    Wahlberechtigten und keine eines gewählten Mitglieds der Vollversammlung. Genügt das?
     **Antwort:** Nein. Ein Landeswahlvorschlag braucht wenigstens 50 Unterschriften von Wahlberechtigten (§ 20 Abs 2). -/
 theorem sbg_frage_unterschriften_49 :
-    AustrianLawLean.SbgLWKWO.Wahlrecht.unterschriftenAusreichend true 49 false = false := by
+    AustrianLawLean.SbgLWKWO.Wahlrecht.unterschriftenAusreichend true 49 false false = false := by
   decide
 
 /-- **Frage (Salzburg):** Der Wahltag ist Sonntag, der 28. März 2027. Sie reichen den Wahlvorschlag am 27. Februar 2027 ein.

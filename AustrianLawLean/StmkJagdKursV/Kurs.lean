@@ -28,7 +28,8 @@ Zitate (wörtlich):
 ## Geltungsbeginn
 
 Inkrafttreten am 7. Juli 2015 (§ 7). Die Fassungen von 2020 und 2021 (§ 6a, § 7a Abs 1 und 2) sind nicht in Kraft. Covid: Fristen im
-März bis April 2020 werden hier nicht berührt. Vor dem 7. Juli 2015 gibt das Modell kein Ergebnis (`none`).
+März bis April 2020 werden hier nicht berührt. Vor dem 7. Juli 2015 geben `imSinneDerVerordnung`, `hoechstbetragCent` und `kostenbeitragZulaessig` `none`; Dauer und Zahlung prüfen kein
+Datum und setzen die Geltung voraus.
 
 ## Annahmen
 
@@ -76,7 +77,7 @@ def inkraft : Datum := ⟨2015, 7, 7⟩
 
 /-- § 1 Abs 2: Ein bestelltes oder zu bestellendes Jagdaufsichtsorgan gilt als Jagdaufsichtsorgan „im Sinne dieser Verordnung“,
     wenn seine steirische Aufsichtsjägerprüfung (oder Ersatzprüfung) am Tag der beabsichtigten Bestellung länger als fünf Jahre
-    zurückliegt. Der Satzbau bezieht „deren … länger als 5 Jahre“ eindeutig auf zu bestellende Organe; für bereits bestellte
+    zurückliegt. Nach dem Satzbau bezieht sich ‚deren … länger als 5 Jahre‘ auf zu bestellende Organe (Lesart); für bereits bestellte
     Organe ist die Bezugnahme offen. Ist die Prüfung älter als fünf Jahre, gilt die Verordnung in beiden Lesarten (`ja`). Ist sie
     jünger oder genau fünf Jahre alt, gilt sie für zu bestellende Organe nicht (`nein`), für bestellte offen (`offen`).
     Eingaben: ob bestellt, Tag der Prüfung, Tag der beabsichtigten Bestellung. `none`, wenn die Verordnung an dem Tag noch nicht gilt.
@@ -125,9 +126,16 @@ theorem geltungsbereich_grenze :
     imSinneDerVerordnung false ⟨2021, 3, 1⟩ ⟨2015, 7, 6⟩ = none := by
   decide +kernel
 
-/-- Die Mindestdauer: 239 Minuten sind zu kurz, 240 genügen. -/
+/-- Ausgewiesen (entfaltet `dauerZulaessig`): 239 Minuten sind zu kurz, 240 genügen. -/
 theorem stmkjagdkursv_dauer_grenze : dauerZulaessig 239 = false ∧ dauerZulaessig 240 = true := by
   decide +kernel
+
+/-- Für zu bestellende Organe gehört der Kurs genau dann zum Geltungsbereich, wenn die Prüfung länger als fünf Jahre zurückliegt
+(Bestellung ab dem Inkrafttreten). -/
+theorem stmkjagd_zu_bestellen_gdw (pruefung bestellung : Datum) (h : Datum.lt bestellung inkraft = false) :
+    imSinneDerVerordnung false pruefung bestellung = some ja ↔ Datum.lt (Datum.plusJahre pruefung 5) bestellung = true := by
+  unfold imSinneDerVerordnung
+  cases hc : Datum.lt (Datum.plusJahre pruefung 5) bestellung <;> simp [h]
 
 /-- Beispiel zum Höchstbetrag: 80 Euro sind zulässig, 80,01 Euro nicht; vor dem Inkrafttreten gibt es keinen Höchstbetrag. -/
 theorem stmkjagdkursv_kostenbeitrag_beispiele :

@@ -66,7 +66,7 @@ Für Fristen, die das Frühjahr 2020 berühren (§ 14), rechnet `GrundverkehrFri
 * **Genau die halbe Stimmenzahl fällt zwischen die Sätze (`halbe_offen`):** Beschlussfähig ist die Versammlung mit ‚mehr als
   der Hälfte‘; die Wartezeit greift aber nur, wenn ‚nicht die Hälfte‘ vertreten ist. Bei genau der Hälfte und abgelaufener
   Wartezeit gibt das Modell `offen` (Lesart).
-* **Die zwei Dritteln gelten für die Nutzung der Jagd, die einfache Mehrheit für Wahlen und Rechnung (`tirjagdg_mehrheit_grenzen`).**
+* **Die zwei Drittel gelten für die Nutzung der Jagd, die einfache Mehrheit für Wahlen und Rechnung (`tirjagdg_mehrheit_grenzen`).**
 * **Die Einspruchsfrist ist die Auflagefrist (`tirjagdg_einspruch_grenze`).** Ob eine Auflage, die innerhalb der zwei Monate beginnt,
   aber erst danach endet, genügt, sagt der Text nicht (`tirjagdg_auflage_grenze`).
 
@@ -77,7 +77,7 @@ Für Fristen, die das Frühjahr 2020 berühren (§ 14), rechnet `GrundverkehrFri
   und 4 (Vertretung von Personenmehrheiten und juristischen Personen).
 * § 22 Abs 5 (Wiederholung der Kundmachung im COVID-19-Zeitraum), § 23 Abs 2 (Verwahrung und Rückstellung der Vadien anderer
   Bieter), § 24 Abs 1 (Anzeige der Versteigerung).
-* § 26 Abs 2: die Anwendung des § 8 Abs 7 und 8 bei angegliederten Flächen, die rechtskräftige Feststellung des anteiligen
+* § 26 Abs 2: die Anwendung des § 8 Abs 7 zweiter und dritter Satz bei der Feststellung des anteiligen Pachtzinses, die rechtskräftige Feststellung des anteiligen
   Pachtzinses.
 
 Keine Rechtsauskunft. Siehe README.
@@ -103,7 +103,7 @@ open AustrianLawLean.Grundlagen.DatumZurueck (monateZurueck)
     @nicht-modelliert 10000088/p22/abs5: Wiederholung der Kundmachung bei Termin im COVID-19-Zeitraum, nicht modelliert.
     @nicht-modelliert 10000088/p23/abs2/satz2: Verwahrung und Rückstellung der Vadien durch den Obmann, in diesem Paket nicht modelliert.
     @nicht-modelliert 10000088/p24/abs1: Anzeige der Versteigerung an die Bezirksverwaltungsbehörde ohne Frist, nicht modelliert.
-    @nicht-modelliert 10000088/p26/abs2/satz4: Sinngemäße Anwendung des § 8 Abs 7 und 8 bei angegliederten Flächen, in diesem Paket nicht modelliert. -/
+    @nicht-modelliert 10000088/p26/abs2/satz4: Von diesem Satz rechnet `anteil` nur § 8 Abs 8 bei der Aufteilung des Reinerlöses; die Feststellung des anteiligen Pachtzinses (§ 8 Abs 7) ist nicht modelliert. -/
 def giltAb15 : Datum := ⟨2022, 4, 1⟩
 
 /-- Beginn der modellierten Fassung des § 22. -/
@@ -304,19 +304,24 @@ def anzeigeRechtzeitig (beschluss angezeigt : Datum) : Option Wertung :=
   else some <| rechtzeitigAvgOderArt5 (beschluss.plusTage 14) angezeigt
 
 /-- @key 10000088/p25/abs2 Muss die Jagd durch einen Jagdleiter ausgeübt werden? Verpachtung beschlossen, aber noch nicht
-    durchgeführt. -/
-def jagdleiterUebergang (verpachtungBeschlossen durchgefuehrt : Bool) : Bool := verpachtungBeschlossen && !durchgefuehrt
+    durchgeführt, und die Verpachtung kann „vorerst nicht durchgeführt werden“ (Eingabe; solange die Versteigerung planmäßig läuft,
+    trifft das nicht zu). -/
+def jagdleiterUebergang (verpachtungBeschlossen durchgefuehrt vorerstNichtDurchfuehrbar : Bool) : Bool :=
+  verpachtungBeschlossen && !durchgefuehrt && vorerstNichtDurchfuehrbar
 
 /-! ## Abrechnung (§ 26) -/
 
 /-- @key 10000088/p26/abs2/satz1
     @key 10000088/p26/abs2/satz2 Anteil einer Grundfläche am Reinerlös (oder Abgang, negativ) in Cent, im Verhältnis der
-    Flächen. `none`, wenn die Fläche größer als die gesamte ist, die gesamte null ist oder der Anteil nicht auf ganze Cent
-    aufgeht (der Text rundet nicht). -/
-def anteil (am : Datum) (cent : Int) (flaeche gesamt : Nat) : Option Int :=
-  if Datum.lt am ⟨2022, 4, 1⟩ || gesamt == 0 || gesamt < flaeche then none
-  else if (cent * flaeche) % gesamt ≠ 0 then none
-  else some (cent * flaeche / gesamt)
+    Flächen. Nach Satz 4 in Verbindung mit § 8 Abs 8 zählen Flächen, auf denen die Jagd ruht, und Gletscher weder beim Anteil
+    noch bei der Summe. `none`, wenn die zählende Fläche größer als die zählende gesamte ist, diese null ist oder der Anteil
+    nicht auf ganze Cent aufgeht (der Text rundet nicht). -/
+def anteil (am : Datum) (cent : Int) (flaeche ruhend gletscher gesamt gesamtRuhend gesamtGletscher : Nat) : Option Int :=
+  let f := zaehlFlaeche flaeche ruhend gletscher
+  let g := zaehlFlaeche gesamt gesamtRuhend gesamtGletscher
+  if Datum.lt am ⟨2022, 4, 1⟩ || g == 0 || g < f then none
+  else if (cent * f) % g ≠ 0 then none
+  else some (cent * f / g)
 
 /-- @key 10000088/p26/abs2/satz3 Kann die Genossenschaft die Feststellung des anteiligen Pachtzinses begehren? Angegliederte
     Fläche (Quadratmeter) größer als 50 ha, mehr als zur Hälfte Ödland oder Gewässer, und keine Einigung. -/
@@ -324,8 +329,8 @@ def feststellungBegehrbar (flaeche oedlandGewaesser : Nat) (einigung : Bool) : B
   500000 < flaeche && flaeche < 2 * oedlandGewaesser && !einigung
 
 /-- @key 10000088/p26/abs3 Liegt die Auflage, die am `beginn` anfängt und zwei Wochen dauert, noch in den zwei Monaten nach
-    Ende des Jagdjahres (31. März des Jahres `jahr`)? Beginnt sie innerhalb, endet aber danach, ist es `offen`. `none` vor
-    dem 1. April 2022 oder wenn `beginn` nicht nach dem Jagdjahr liegt. -/
+    Ende des Jagdjahres (31. März des Jahres `jahr`)? Beginnt sie innerhalb, endet aber danach, ist es `offen`. `none` für
+    Jagdjahre, die vor 2023 enden, oder wenn `beginn` nicht nach dem Jagdjahr liegt. -/
 def auflageRechtzeitig (jahr : Nat) (beginn : Datum) : Option Wertung :=
   if jahr < 2023 || Datum.le beginn ⟨jahr, 3, 31⟩ then none
   else
@@ -467,13 +472,15 @@ theorem tirjagdg_kosten_grenze : kostenRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 2, 
     anzeigeRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 2, 16⟩ = some .nein ∧
     kostenRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 1, 31⟩ = none := by decide +kernel
 
-example : vadiumZurueck true true = true ∧ vadiumZurueck true false = false ∧ jagdleiterUebergang true false = true ∧
-    jagdleiterUebergang true true = false := by decide
+example : vadiumZurueck true true = true ∧ vadiumZurueck true false = false ∧ jagdleiterUebergang true false true = true ∧
+    jagdleiterUebergang true true true = false ∧ jagdleiterUebergang true false false = false := by decide
 
 /-- **Reinerlös nach Fläche:** Ein Viertel der Fläche erhält ein Viertel, ein Abgang wird ebenso verteilt. -/
 theorem tirjagdg_anteil_beispiele :
-    anteil ⟨2027, 1, 2⟩ 400000 250 1000 = some 100000 ∧ anteil ⟨2027, 1, 2⟩ (-400000) 250 1000 = some (-100000) ∧
-      anteil ⟨2027, 1, 2⟩ 100 1 3 = none ∧ anteil ⟨2027, 1, 2⟩ 100 4 3 = none ∧ anteil ⟨2027, 1, 2⟩ 100 0 0 = none := by
+    anteil ⟨2027, 1, 2⟩ 400000 250 0 0 1000 0 0 = some 100000 ∧ anteil ⟨2027, 1, 2⟩ (-400000) 250 0 0 1000 0 0 = some (-100000) ∧
+      anteil ⟨2027, 1, 2⟩ 400000 250 250 0 1000 250 0 = some 0 ∧ anteil ⟨2027, 1, 2⟩ 300000 250 0 0 1000 200 50 = some 100000 ∧
+      anteil ⟨2027, 1, 2⟩ 100 1 0 0 3 0 0 = none ∧ anteil ⟨2027, 1, 2⟩ 100 4 0 0 3 0 0 = none ∧
+      anteil ⟨2027, 1, 2⟩ 100 0 0 0 0 0 0 = none := by
   decide
 
 example : feststellungBegehrbar 500001 250001 false = true ∧ feststellungBegehrbar 500000 400000 false = false ∧

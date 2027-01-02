@@ -86,7 +86,7 @@ def waehlbar (geburt wahltag : Datum) (wahlberechtigtAmStichtag : Bool) : Option
 /-- § 15 Abs 1 Satz 2: ein Wahlvorschlag braucht die Unterstützung von mindestens zwei Mitgliedern der Vollversammlung ODER von
 mindestens 20 Wahlberechtigten (eine Entweder-oder-Regel im Wortlaut). Lesart: `wahlberechtigte` zählt alle unterzeichnenden
 Wahlberechtigten, auch die Mitglieder, sofern sie wahlberechtigt sind; ein Mitglied, das selbst unterzeichnet, zählt dann doppelt.
-Die Frage, ob die Mitglieder in der Zahl der 20 mitzählen, ist offen (Dateikopf). -/
+Der Text sagt nicht, ob die Mitglieder in der Zahl der 20 mitzählen; die Funktion folgt der genannten Lesart. -/
 def unterstuetzungAusreichend (mitglieder wahlberechtigte : Nat) : Bool :=
   decide (2 ≤ mitglieder) || decide (20 ≤ wahlberechtigte)
 

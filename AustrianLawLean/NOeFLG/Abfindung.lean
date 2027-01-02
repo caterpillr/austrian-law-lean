@@ -43,21 +43,21 @@ sagt `toleranzstatusAm` `offen`.
 
 * Eine Grundabfindung innerhalb der Grenze des Abs 5 verlangt keine Zustimmung (`toleranzstatus` gibt `ja`, auch wenn die Zustimmung
   `offen` ist). Eine Abweichung darüber ist nur mit gültiger Zustimmung zulässig; ohne sie `nein`.
-* Der Befund gilt für die Grenzen der Abs 5, 6 Satz 4 und 7. Die anderen Bestimmungen, von denen Abs 9 abweichen lässt (Abs 1 und 6), sind
-  nicht modelliert; `toleranzstatus` sagt daher nur, dass die Grenzen des Abs 5 und 7 nicht entgegenstehen, nicht, dass die Zuweisung
-  insgesamt zulässig ist.
+* Die Funktionen prüfen je eine Grenze (Abs 5, Abs 6 Satz 4, Abs 7); keine Funktion verbindet sie. `toleranzstatus` mit der Grenze des
+  Abs 5 sagt daher nur, dass diese Grenze nicht entgegensteht, nicht, dass die Zuweisung insgesamt zulässig ist. Abs 1 und Abs 6 Satz 1 bis 3
+  und 5 sind nicht modelliert.
 
 ## Rechtsprechung
 
-Suche im RIS (Vwgh, Rechtssätze zu § 17 Abs 5, 7 und 9; 2. Jänner 2027, über `ris_gate.py`):
+Suche im RIS (Vwgh, Rechtssätze zu `FlVfLG NÖ 1975 §17`, 140 Treffer, 2. Jänner 2027; nicht alle gelesen, gezielt nach Stichworten
+durchsucht). Ältere Rechtssätze nennen die heutige Regel des § 17 Abs 6 noch als Abs 8.
 
 * VwGH 2013/07/0014, 23. 4. 2014 (ECLI:AT:VWGH:2014:2013070014.X02), zu § 17 Abs 5: der Geldausgleich gemäß § 17 Abs. 5 dient »dem Ausgleich der Differenz
-  zwischen Abfindungsanspruch und dem Wert der Grundabfindung, nicht jedoch der Abgeltung« eines anderen Werts. Stützt die Lesart, dass der
-  Ausgleich nur die Differenz des Abs 5 deckt.
-* VwGH 2005/07/0066, 6. 7. 2006 (ECLI:AT:VWGH:2006:2005070066.X02), zu § 17 Abs 1, 7 und 8: Maßstab ist die Abfindung der jeweiligen
-  Partei; wie die anderer Parteien gestaltet ist, kommt dabei nicht an. Stützt, dass die Toleranzen je Partei geprüft werden.
-
-Weitere Treffer: VwGH 96/07/0181 (1996) ohne Rechtssatz. VwGH 85/07/0020 (1989) und 83/07/0128 (1986) zu „§ 17 Abs 9“ betreffen die Fassung 1986 (idF 6650-2) und den Austausch zwischen Verfahren, der heute in Abs 8 steht; sie sind nicht auf die geltende Abs 9 übertragen und nicht als Spannung geführt.
+  zwischen Abfindungsanspruch und dem Wert der Grundabfindung, nicht jedoch der Abgeltung« eines anderen Werts.
+* VwGH 2005/07/0066, 6. 7. 2006 (ECLI:AT:VWGH:2006:2005070066.X02): Maßstab ist die Abfindung der jeweiligen Partei.
+* VwGH 99/07/0156, 12. 12. 2002 (ECLI:AT:VWGH:2002:1999070156.X02): Die Gesetzmäßigkeit der Abfindung kann »nicht an Einzelvergleichen, sondern nur am Ergebnis der Gegenüberstellung der Gesamtabfindung mit dem gesamten Altbestand gemessen werden«. Die Funktionen rechnen deshalb nur mit den Summen der Partei.
+* VwGH 85/07/0020, 16. 3. 1989 (ECLI:AT:VWGH:1989:1985070020.X03), zum heutigen Abs 6 Satz 4: Sind für eine Partei die Zusammenlegungsziele nicht erreicht, darf vom Flächen-Wert-Verhältnis auch innerhalb der Toleranzgrenze nicht abgewichen werden. Im Modell gehört das zum Merkmal `vorteil`.
+* VwGH 85/07/0256, 28. 10. 1986 (ECLI:AT:VWGH:1986:1985070256.X02): Bei Vorteilen und Abweichungen innerhalb des Rahmens ist der Zusammenlegungsplan nicht rechtswidrig.
 
 ## Nicht modelliert
 
@@ -69,10 +69,13 @@ Weitere Treffer: VwGH 96/07/0181 (1996) ohne Rechtssatz. VwGH 85/07/0020 (1989) 
 * @nicht-modelliert 20000625/p17/abs3: Verwendung des Geldes (allgemeines Interesse, gemeinsame Anlagen, Grundzuteilungen gegen Geld); Wertungen.
 * @nicht-modelliert 20000625/p17/abs4: Form der Zustimmung (schriftlich oder niederschriftlich) ist als Eingabe `zustimmungGueltig` zu Abs 9 vorausgesetzt, nicht eigens gebaut.
 * @nicht-modelliert 20000625/p17/abs8: Austausch der Grundabfindung in einem anderen Verfahren; Festlegung durch den Zusammenlegungsplan jenes Verfahrens.
+* § 24 Abs 4 (Geldausgleich für den Waldbestand) und § 26a (gesetzwidrige Abfindung als Verletzung der Abs 5 und 6, Frist): nicht modelliert.
 * § 17 Abs 5 Satz 3: Wertänderungen nach § 12 Abs 2 sind in Geld auszugleichen (Betrag nach Neubewertung, nicht modelliert).
 * Die Zahl der Grundzuteilungen und Geldleistungen (§ 17 Abs 2 bis 4) ist eine Eingabe, nicht geprüft. Das Verhältnis der Punkte zu den Ertragswerten nach § 11 Abs 2 Z 2 ist im Modul `NOeFLG.Bewertung` nicht gebaut.
 
 -/
+
+-- Modultabelle: § 17 Abs 5, 6 Satz 4, 7 und 9 NÖ FLG (Grenzen der Abfindung, Zustimmung) | `verhaeltnis_zehn_prozent_grenze`
 
 namespace AustrianLawLean.NOeFLG.Abfindung
 
@@ -131,7 +134,7 @@ def verhaeltnis10ProzentEingehalten (einbringFlaeche einbringWert abfindFlaeche 
 /-- § 17 Abs 6 Satz 4 und Abs 9: ohne Abweichung `ja`. Innerhalb der 10 % ist sie zulässig, wenn sie unvermeidlich ist und Vorteile
     bringt (`und`), oder wenn die Partei zustimmt (Abs 9). Außerhalb der 10 % entscheidet allein die Zustimmung (Abs 9). -/
 def verhaeltnisZulaessig (keineAbweichung eingehalten : Bool) (unvermeidlich vorteil zustimmungGueltig : Wertung) : Wertung :=
-  if keineAbweichung then .ja
+  if keineAbweichung then (if eingehalten then .ja else .offen)
   else if eingehalten then AustrianLawLean.Grundlagen.Wertung.Wertung.oder
     (AustrianLawLean.Grundlagen.Wertung.Wertung.und unvermeidlich vorteil) zustimmungGueltig
   else zustimmungGueltig

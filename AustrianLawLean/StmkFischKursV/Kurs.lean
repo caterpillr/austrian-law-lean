@@ -14,7 +14,7 @@ Frühere Fassungen vom 25. September 2014 bis 31. Mai 2025 (LGBl. Nr. 104/2014):
 von § 5 die Dokumentnummer `LST40017541`. Inkrafttreten der Verordnung: 25. September 2014 (§ 9).
 
 Die Novelle LGBl. Nr. 29/2025 ändert nach § 9a Abs 3 § 2 Abs 1, § 5 und § 8 mit Wirkung vom 1. Juni 2025. Der
-Abschlusstest (§ 5 Abs 1) und die neuen Beträge (§ 8) gelten also erst ab diesem Tag. Die geänderten Vorschriften gelten für Kurse, deren Teilnahme oder Test nach diesem Tag liegt
+Abschlusstest (§ 5 Abs 1) und die neuen Beträge (§ 8) gelten also erst ab diesem Tag. Die geänderten Vorschriften gelten für Kurse, deren Teilnahme oder Test ab diesem Tag liegt
 (**Lesart**: maßgeblich ist der Tag des Kurses bzw. des Tests, nicht der Tag der Anmeldung).
 
 Zitate (wörtlich):
@@ -33,7 +33,8 @@ Zitate (wörtlich):
 
 Inkrafttreten am 25. September 2014 (§ 9). Novelle LGBl. Nr. 29/2025 ab 1. Juni 2025 für § 2 Abs 1, § 5 und § 8 (§ 9a Abs 3). Die
 Übergangsregeln § 9a Abs 1 und 2 betreffen § 8a, der nicht in Kraft ist. Covid: Fristen im März bis April 2020 werden hier nicht
-berührt; die Wiederholungsfrist des § 5 liegt ab 2025. Vor dem 25. September 2014 gibt das Modell kein Ergebnis (`none`).
+berührt; die Wiederholungsfrist des § 5 liegt ab 2025. Vor dem 25. September 2014 geben `hoechstbetragCent` und `kostenbeitragZulaessig` `none`, vor dem 1. Juni 2025 auch `testErgebnis` und
+`wiederholungOhneKurs`; Dauer, Rückerstattung und Teilnahme prüfen kein Datum und setzen die Geltung voraus.
 
 ## Annahmen
 
@@ -51,7 +52,7 @@ berührt; die Wiederholungsfrist des § 5 liegt ab 2025. Vor dem 25. September 2
 
 * **Die Mindestdauer gilt für die Summe aller Module eines Kurses (`stmkfischkursv_dauer_grenze`).** „Die auch in Modulen absolviert werden
   können“ stellt die Summe aller Module auf die Mindestdauer.
-* **Ab 1. Juni 2025 steigt der Höchstbetrag um 20 Euro (Aufseherkurs) bzw. 20 Euro (Fortbildungskurs) (`kostenbeitrag_stichtag`).**
+* **Ab 1. Juni 2025 steigt der Höchstbetrag um je 20 Euro (Aufseher- und Fortbildungskurs) (`kostenbeitrag_stichtag`).**
   Frühere Beträge stehen nur in der früheren Fassung von § 8, nicht in der geltenden.
 * **Der Abschlusstest gilt erst ab 1. Juni 2025 (`test_grenze`).** Vor diesem Tag gibt es in der Verordnung keinen Test; `none`.
 * **Eine zweite Wiederholung ohne Kurs gibt es nicht (`zweite_wiederholung_nein`).**
@@ -72,15 +73,14 @@ berührt; die Wiederholungsfrist des § 5 liegt ab 2025. Vor dem 25. September 2
 
 ## Nebenvorschriften (nicht gelesen)
 
-* Steiermärkisches Fischereigesetz 2000 (20000870): die Grundlage der Verordnung (§ 8 Abs 4). Nicht gelesen; die Verordnung
+* Steiermärkisches Fischereigesetz 2000 (20000870): die Grundlage der Verordnung (§ 8 Abs 4). Nicht modelliert; die Verordnung
   ist hier nur nach ihrem eigenen Wortlaut modelliert.
 * Fachausbildungs- und Fortbildungskurse für sachverständige Fischereiberechtigte (20001885) und Schulungskurse für
-  Fischereiberechtigte (20001884): eigene Verordnungen für andere Personen, nicht gelesen. Sie ändern die Regeln dieser
-  Verordnung nicht.
+  Fischereiberechtigte (20001884): eigene Verordnungen für andere Personen, nicht gelesen.
 
 ## Geltungsbereich und Fassungen
 
-Für Zeitpunkte vor dem Inkrafttreten (25. September 2014) gibt es keine Aussage: `none`.
+Welche Funktion den Tag prüft, steht unter „Geltungsbeginn“.
 
 ## Fragen: siehe `AustrianLawLean/Fragen/AufsichtsorganeKurse.lean`.
 -/
@@ -140,25 +140,24 @@ def testErgebnis (tag : Datum) (richtig : Nat) : Option Bool :=
 /-- § 5 Abs 1 Satz 3: Ein negativer Test kann ohne Kurswiederholung „innerhalb von zwei Monaten einmal“ wiederholt werden.
     Frist: zwei Monate nach dem Tag des negativen Tests (Annahme, siehe Kopf). `bisher` zählt die Wiederholungen ohne Kurs, die es
     schon gab. Endet die Frist in einem Monat, der den Tag des Tests nicht hat, ist das Ergebnis `offen` (nie `nein`).
-    Die Funktion gilt nur für Tests ab dem 1. Juni 2025; die Pflicht, den Wiederholungstermin rechtzeitig mitzuteilen (§ 5 Abs 1 Satz 4),
+    Für Tests vor dem 1. Juni 2025 und für eine Wiederholung vor dem Test ist das Ergebnis `none`; die Pflicht, den Wiederholungstermin rechtzeitig mitzuteilen (§ 5 Abs 1 Satz 4),
     ist nicht modelliert.
-    Zählung: `Datum.toTag` zählt ab 2000 (ab2000); die Verordnung gilt ab 2014, also liegen alle Fristen im Zählbereich.
     Das Fristende rechnet `Grundlagen/Fristende` mit Art 5 EuFrÜb (Wochenende und Feiertag verschieben auf den nächsten Werktag)
     als Lesart; wo der Kalender die Verschiebung nicht sicher gibt (Karfreitag), ist das Ergebnis `offen`. Der Zeitpunkt des
-    Monatsendes („Gleicher Tag oder Monatsende“) liefert die zweite Grenze: Zwischen dem früheren und dem späteren Ende `offen`.
+    Monatsendes (‚gleicher Tag oder Monatsende‘) liefert die zweite Grenze: Zwischen dem früheren und dem späteren Ende `offen`.
     @key 20001187/p5/abs1 -/
-def wiederholungOhneKurs (negativ wieder : Datum) (bisher : Nat) : Wertung :=
-  -- Zählung `Datum.toTag` ab 2000; alle Fristen dieser Verordnung liegen ab 2025.
+def wiederholungOhneKurs (negativ wieder : Datum) (bisher : Nat) : Option Wertung :=
   let frist := Datum.plusMonate negativ 2
   let frueh := AustrianLawLean.Grundlagen.Fristende.Regel.zivilrecht.ende
     AustrianLawLean.Grundlagen.Fristende.argKalender (Datum.toTag frist)
   let spaetTag := Datum.toTag (Datum.plusTage frist (negativ.tag - frist.tag))
   let spaet := AustrianLawLean.Grundlagen.Fristende.Regel.zivilrecht.ende
     AustrianLawLean.Grundlagen.Fristende.argKalender spaetTag
-  if 1 ≤ bisher then nein
-  else if Datum.toTag wieder ≤ AustrianLawLean.Grundlagen.Fristende.Ende.frueh frueh then ja
-  else if AustrianLawLean.Grundlagen.Fristende.Ende.spaet spaet < Datum.toTag wieder then nein
-  else offen
+  if Datum.lt negativ novelle2025 || Datum.lt wieder negativ then none
+  else if 1 ≤ bisher then some nein
+  else if Datum.toTag wieder ≤ AustrianLawLean.Grundlagen.Fristende.Ende.frueh frueh then some ja
+  else if AustrianLawLean.Grundlagen.Fristende.Ende.spaet spaet < Datum.toTag wieder then some nein
+  else some offen
 
 /-- § 8 Satz 1: Höchstbetrag des Kostenbeitrags einschließlich der Kursunterlagen, in Cent.
     Fassung bis 31. Mai 2025 (LGBl. Nr. 104/2014; frühere § 8 `LST40017544`): 140 Euro und 80 Euro.
@@ -195,7 +194,7 @@ def teilnahmeZulaessig (bezahltAm : Option Datum) (teilnahme : Datum) : Bool :=
   | none => false
   | some b => Datum.le b teilnahme
 
-/-- Die Mindestdauer gilt für Kurse mit Modulen: 479 Minuten sind zu kurz, 480 genügen (§ 3 Abs 2). -/
+/-- Ausgewiesen (entfaltet `dauerZulaessig`): Die Mindestdauer gilt für Kurse mit Modulen: 479 Minuten sind zu kurz, 480 genügen (§ 3 Abs 2). -/
 theorem stmkfischkursv_dauer_grenze :
     dauerZulaessig .aufseher 479 = false ∧ dauerZulaessig .aufseher 480 = true ∧
     dauerZulaessig .fortbildung 239 = false ∧ dauerZulaessig .fortbildung 240 = true := by
@@ -215,7 +214,8 @@ theorem kostenbeitrag_stichtag :
     hoechstbetragCent .aufseher ⟨2025, 5, 31⟩ = some 14000 ∧ hoechstbetragCent .aufseher ⟨2025, 6, 1⟩ = some 16000 ∧
     kostenbeitragZulaessig .aufseher ⟨2025, 5, 31⟩ 16000 = some false ∧
     kostenbeitragZulaessig .aufseher ⟨2025, 6, 1⟩ 16000 = some true ∧
-    hoechstbetragCent .fortbildung ⟨2014, 9, 24⟩ = none := by
+    hoechstbetragCent .fortbildung ⟨2014, 9, 24⟩ = none ∧
+    hoechstbetragCent .fortbildung ⟨2025, 5, 31⟩ = some 8000 ∧ hoechstbetragCent .fortbildung ⟨2025, 6, 1⟩ = some 10000 := by
   decide +kernel
 
 /-- Die Hälfte ist genau die Rückerstattung: das Ergebnis ist nie mehr als die Hälfte, und es ist genau die Hälfte, wo es eine gibt
@@ -228,23 +228,31 @@ theorem rueckerstattung_haelfte (b r : Nat) (h : rueckerstattungCent b = some r)
   · simp at h
 
 /-- Ein zweites Mal ohne Kurs gibt es nie (§ 5 Abs 1 Satz 3: „einmal“). -/
-theorem zweite_wiederholung_nein (negativ wieder : Datum) (bisher : Nat) (h : 1 ≤ bisher) :
-    wiederholungOhneKurs negativ wieder bisher = nein := by
-  simp [wiederholungOhneKurs, h]
+theorem zweite_wiederholung_nein (negativ wieder : Datum) (bisher : Nat) (h : 1 ≤ bisher)
+    (hn : Datum.lt negativ novelle2025 = false) (hw : Datum.lt wieder negativ = false) :
+    wiederholungOhneKurs negativ wieder bisher = some nein := by
+  simp [wiederholungOhneKurs, h, hn, hw]
+
+example : wiederholungOhneKurs ⟨2025, 10, 1⟩ ⟨2025, 11, 1⟩ 1 = some nein :=
+  zweite_wiederholung_nein _ _ _ (by decide) (by decide +kernel) (by decide +kernel)
+example : wiederholungOhneKurs ⟨2020, 10, 1⟩ ⟨2020, 11, 1⟩ 0 = none := by decide +kernel
+example : wiederholungOhneKurs ⟨2025, 10, 1⟩ ⟨2025, 9, 30⟩ 0 = none := by decide +kernel
+example : rueckerstattungCent 16000 = some 8000 := by decide
+example : rueckerstattungCent 16001 = none := by decide
 
 /-- Beispiele zur Frist: zwei Monate nach dem 1. Oktober 2025 endet die Frist am 1. Dezember 2025 (Montag); der 2. Dezember ist
     `nein`. Am 31. Dezember 2025 endet der Februar 2026 ohne den 31.: das Monatsende ist Samstag, der 28. Februar 2026; die Frist
     verschiebt sich auf Montag, den 2. März 2026 (Lesart Art 5 EuFrÜb). Am 1. März 2026 ist es `ja`; am 3. März 2026 `offen` (gleicher
     Tag), am 4. März 2026 `nein`. -/
 theorem stmkfischkursv_wiederholung_beispiele :
-    wiederholungOhneKurs ⟨2025, 10, 1⟩ ⟨2025, 12, 1⟩ 0 = ja ∧
-    wiederholungOhneKurs ⟨2025, 10, 1⟩ ⟨2025, 12, 2⟩ 0 = nein ∧
-    wiederholungOhneKurs ⟨2025, 10, 1⟩ ⟨2025, 12, 9⟩ 0 = nein ∧
-    wiederholungOhneKurs ⟨2025, 12, 31⟩ ⟨2026, 2, 28⟩ 0 = ja ∧
-    wiederholungOhneKurs ⟨2025, 12, 31⟩ ⟨2026, 3, 1⟩ 0 = ja ∧
-    wiederholungOhneKurs ⟨2025, 12, 31⟩ ⟨2026, 3, 3⟩ 0 = offen ∧
-    wiederholungOhneKurs ⟨2025, 12, 31⟩ ⟨2026, 3, 4⟩ 0 = nein ∧
-    wiederholungOhneKurs ⟨2025, 10, 1⟩ ⟨2025, 11, 1⟩ 1 = nein := by
+    wiederholungOhneKurs ⟨2025, 10, 1⟩ ⟨2025, 12, 1⟩ 0 = some ja ∧
+    wiederholungOhneKurs ⟨2025, 10, 1⟩ ⟨2025, 12, 2⟩ 0 = some nein ∧
+    wiederholungOhneKurs ⟨2025, 10, 1⟩ ⟨2025, 12, 9⟩ 0 = some nein ∧
+    wiederholungOhneKurs ⟨2025, 12, 31⟩ ⟨2026, 2, 28⟩ 0 = some ja ∧
+    wiederholungOhneKurs ⟨2025, 12, 31⟩ ⟨2026, 3, 1⟩ 0 = some ja ∧
+    wiederholungOhneKurs ⟨2025, 12, 31⟩ ⟨2026, 3, 3⟩ 0 = some offen ∧
+    wiederholungOhneKurs ⟨2025, 12, 31⟩ ⟨2026, 3, 4⟩ 0 = some nein ∧
+    wiederholungOhneKurs ⟨2025, 10, 1⟩ ⟨2025, 11, 1⟩ 1 = some nein := by
   decide +kernel
 
 /-- Teilnahme nur nach Zahlung: ohne Zahlung nie, mit Zahlung am Tag der Teilnahme zulässig (Lesart). -/
