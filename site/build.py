@@ -2365,6 +2365,7 @@ FRAGEN_GRUPPE = {
     "JagdGrundstueck": 4,  # AustrianLawLean/Fragen/JagdGrundstueck.lean (Jagd auf eigenem Grund, Gastkarte)
     "JagdpachtSalzburg": 4,  # AustrianLawLean/Fragen/JagdpachtSalzburg.lean
     "JagdpachtKaernten": 4,  # AustrianLawLean/Fragen/JagdpachtKaernten.lean
+    "JagdKaerntenRevier": 4,  # AustrianLawLean/Fragen/JagdKaerntenRevier.lean
     "Feiertage": 2,  # AustrianLawLean/Fragen/Feiertage.lean
     "Verwaltungsstrafverfahren": 6,  # AustrianLawLean/Fragen/Verwaltungsstrafverfahren.lean (wie Verwaltungsverfahren)
     "Aufbewahren": 5,  # AustrianLawLean/Fragen/Aufbewahren.lean (Aufheben und Löschen)

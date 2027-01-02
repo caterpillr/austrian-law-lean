@@ -3506,6 +3506,7 @@ import AustrianLawLean.Fragen.JagdBurgenlandOrganisation
 import AustrianLawLean.Fragen.JagdBurgenlandWild
 import AustrianLawLean.Fragen.Jagdgesetze
 import AustrianLawLean.Fragen.JagdGrundstueck
+import AustrianLawLean.Fragen.JagdKaerntenRevier
 import AustrianLawLean.Fragen.JagdLaender
 import AustrianLawLean.Fragen.Jagdpacht
 import AustrianLawLean.Fragen.JagdpachtKaernten
@@ -5656,9 +5657,13 @@ import AustrianLawLean.KtnHG.Innovativ
 import AustrianLawLean.KtnHG.Strafen
 import AustrianLawLean.KtnHG.Uebergang
 import AustrianLawLean.KtnJG.Abschuss
+import AustrianLawLean.KtnJG.Gehege
+import AustrianLawLean.KtnJG.Greifvoegel
 import AustrianLawLean.KtnJG.Grund
 import AustrianLawLean.KtnJG.Jagdkarte
+import AustrianLawLean.KtnJG.Jagdschutz
 import AustrianLawLean.KtnJG.Pacht
+import AustrianLawLean.KtnJG.Sperren
 import AustrianLawLean.KtnJG.Verbote
 import AustrianLawLean.KtnJG.Verwertung
 import AustrianLawLean.KtnJG.Wildschaden
