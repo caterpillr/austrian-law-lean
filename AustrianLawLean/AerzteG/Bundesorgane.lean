@@ -71,6 +71,8 @@ Abs 5, die Anweisung konnte laut RIS nicht eingearbeitet werden. Gemeint ist off
 * Beschlüsse sind nur gültig, wenn die Beschlussfähigkeit vorliegt; Stimmen sind als abgegebene gültige Stimmen ohne
   Enthaltungen gezählt. Ein Mehrheitserfordernis verlangt mindestens eine Ja-Stimme.
 * Die Hälfte des Präsidenten und die zweite Hälfte sind gleich groß, weil das Stimmgewicht immer gerade ist.
+* Die vier Wochen für die Einberufung nach einem Vertrauensentzug zählen wir ab dem Entzug; das Gesetz nennt diesen Beginn nur für
+  die zwei Monate bis zur Tagung.
 * Beim Stimmgewicht unter 600 Kammerangehörigen gelten vier Stimmen („jedenfalls mindestens vier“).
 
 ## Nicht modelliert
