@@ -4243,6 +4243,7 @@ import AustrianLawLean.Fragen.Wohnungskauf
 import AustrianLawLean.Fragen.WohnungUndGeheimnis
 import AustrianLawLean.Fragen.WrEnergieeffizienz
 import AustrianLawLean.Fragen.WrLandarbeitsOrganisation
+import AustrianLawLean.Fragen.WrOelG
 import AustrianLawLean.Fragen.WrSBBG
 import AustrianLawLean.Fragen.WWFSGMietzins
 import AustrianLawLean.Fragen.WWFSGSanierung
@@ -9586,6 +9587,7 @@ import AustrianLawLean.WrLBG.Urne
 import AustrianLawLean.WrLDHG.Kommissionen
 import AustrianLawLean.WrLSRG.Landessanitaetsrat
 import AustrianLawLean.WrNSchG.Campieren
+import AustrianLawLean.WrOelG.Lagerung
 import AustrianLawLean.WrParkG.Parkometer
 import AustrianLawLean.WrPPAG.Anwaltschaft
 import AustrianLawLean.WrProstG.Betrieb
