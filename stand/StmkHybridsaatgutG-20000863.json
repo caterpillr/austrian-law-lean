@@ -1,0 +1,163 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000863",
+  "indizes": [
+    "6110 Saatgut"
+  ],
+  "normen": [
+    {
+      "kurz": "StmkHybridsaatgutG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000863",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40035641",
+      "hash": "sha256:8fb61568d36dd3973d685d18f822944d502853ddc4911c0bcb3f673a1885c725",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkHybridsaatgutG/Vermehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StmkHybridsaatgutG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000863",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40035642",
+      "hash": "sha256:21d9d9f553c153b084e3335838cb17755a5af194d30ec336b0f0f110296667d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkHybridsaatgutG/Vermehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StmkHybridsaatgutG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000863",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40035648",
+      "hash": "sha256:8298319e0fcdc6083d06f68c5db97b9f662f3f13b61c85d80051014b7924cbd8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkHybridsaatgutG/Vermehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StmkHybridsaatgutG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000863",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40035643",
+      "hash": "sha256:d9cc28a9ff008450832ea261dd13c517acf466191947150c042f81b7e60fe675",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkHybridsaatgutG/Vermehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StmkHybridsaatgutG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000863",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40035644",
+      "hash": "sha256:7496ea85e0896f941eec39c92505da06a228c30e07f934d7cbd339e2fc95583c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkHybridsaatgutG/Vermehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StmkHybridsaatgutG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000863",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40035645",
+      "hash": "sha256:dcf1df9dad17443bb52ef6eec40de31ec68f16d558279afffbf15cf4b2f78ee3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkHybridsaatgutG/Vermehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StmkHybridsaatgutG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000863",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40035646",
+      "hash": "sha256:235e89ad69925d84bf44f7055f4a17effca4e70bdb79f1a625d802dabb2bcfda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkHybridsaatgutG/Vermehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StmkHybridsaatgutG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000863",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40035647",
+      "hash": "sha256:59901f654eff0e02fc2a13491fabec8c6171cbb4a1b38c364bf9dbdc0453b770",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkHybridsaatgutG/Vermehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StmkHybridsaatgutG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000863",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "LST40035649",
+      "hash": "sha256:4133f803ccc55c39520a38a08fe5d9d102cf7ef33e25e403f1f22e0413c169f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkHybridsaatgutG/Vermehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StmkHybridsaatgutG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000863",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40035650",
+      "hash": "sha256:a02e0369f0ec66f02c3fb4bf3165a733ae78c95b54b7bb47a5545e0c04f108ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkHybridsaatgutG/Vermehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StmkHybridsaatgutG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000863",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40035651",
+      "hash": "sha256:8db788c57f9afc4b4ce418a04bf98283b4dabb935e96e32db42bedf49f040bbb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkHybridsaatgutG/Vermehrung.lean"
+      ]
+    }
+  ]
+}
