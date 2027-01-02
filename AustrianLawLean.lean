@@ -367,6 +367,10 @@ import AustrianLawLean.AerzteG.Erloeschen
 import AustrianLawLean.AerzteG.Facharztausbildung
 import AustrianLawLean.AerzteG.Haftpflicht
 import AustrianLawLean.AerzteG.Heilbehandlung
+import AustrianLawLean.AerzteG.Kammerorgane
+import AustrianLawLean.AerzteG.Kammerumlage
+import AustrianLawLean.AerzteG.Kammerwahl
+import AustrianLawLean.AerzteG.Kammerzugehoerigkeit
 import AustrianLawLean.AerzteG.LaienUebertragung
 import AustrianLawLean.AerzteG.Lehrpraxen
 import AustrianLawLean.AerzteG.Notarzt
@@ -374,6 +378,8 @@ import AustrianLawLean.AerzteG.Ordinationspflichten
 import AustrianLawLean.AerzteG.Sonderberechtigungen
 import AustrianLawLean.AerzteG.Verjaehrungshemmung
 import AustrianLawLean.AerzteG.Verschwiegenheit
+import AustrianLawLean.AerzteG.WohlfahrtsfondsBeitraege
+import AustrianLawLean.AerzteG.WohlfahrtsfondsLeistungen
 import AustrianLawLean.AerzteG.Zusammenarbeit
 import AustrianLawLean.AesthOpG.Altersgrenze
 import AustrianLawLean.AGesVG.Gesetzeskopf
@@ -461,6 +467,7 @@ import AustrianLawLean.AlkStG.Steuer
 import AustrianLawLean.AlkStG.Steuerschuld
 import AustrianLawLean.Alltagsfristen.ADBG
 import AustrianLawLean.Alltagsfristen.AerzteG
+import AustrianLawLean.Alltagsfristen.AMG
 import AustrianLawLean.Alltagsfristen.ARG
 import AustrianLawLean.Alltagsfristen.ASVG11
 import AustrianLawLean.Alltagsfristen.ASVG12
@@ -720,6 +727,7 @@ import AustrianLawLean.Altersgrenzen.TirBSFG
 import AustrianLawLean.Altersgrenzen.TirSBBG
 import AustrianLawLean.Altersgrenzen.Uebersicht
 import AustrianLawLean.Altersgrenzen.UG
+import AustrianLawLean.Altersgrenzen.VBG1
 import AustrianLawLean.Altersgrenzen.VbgSpielG
 import AustrianLawLean.Altersgrenzen.VbgVolksabstG
 import AustrianLawLean.Altersgrenzen.WrSBBG
@@ -777,11 +785,20 @@ import AustrianLawLean.AMG.Anforderungen
 import AustrianLawLean.AMG.Antrag
 import AustrianLawLean.AMG.Begriff
 import AustrianLawLean.AMG.Begriffe
+import AustrianLawLean.AMG.Beiraete
+import AustrianLawLean.AMG.Bescheid
+import AustrianLawLean.AMG.Bestand
 import AustrianLawLean.AMG.Bevorratung
+import AustrianLawLean.AMG.Charge
 import AustrianLawLean.AMG.Fachinformation
+import AustrianLawLean.AMG.Gebrauchsinformation
 import AustrianLawLean.AMG.Generika
+import AustrianLawLean.AMG.Kennzeichnung
 import AustrianLawLean.AMG.Parallelimport
 import AustrianLawLean.AMG.Pflanzlich
+import AustrianLawLean.AMG.PruefungDurchfuehrung
+import AustrianLawLean.AMG.Pruefungsgenehmigung
+import AustrianLawLean.AMG.Pruefungsteilnehmer
 import AustrianLawLean.AMG.Registrierung
 import AustrianLawLean.AMG.Rezeptpflicht
 import AustrianLawLean.AMG.Strafen
@@ -2889,6 +2906,7 @@ import AustrianLawLean.Fragen.Absetzbetraege
 import AustrianLawLean.Fragen.Adoption
 import AustrianLawLean.Fragen.AerzteAusbildung
 import AustrianLawLean.Fragen.AerzteBehandlung
+import AustrianLawLean.Fragen.AerzteKammerUndFonds
 import AustrianLawLean.Fragen.Aktivitaetsfreibetrag
 import AustrianLawLean.Fragen.Alkoholkontrolle
 import AustrianLawLean.Fragen.Alleinerziehende
@@ -3437,6 +3455,7 @@ import AustrianLawLean.Fragen.KleingartenAufkuendigung
 import AustrianLawLean.Fragen.KleingartenFristen
 import AustrianLawLean.Fragen.Kleingartengesetz
 import AustrianLawLean.Fragen.KleingartenRueckforderung
+import AustrianLawLean.Fragen.KlinischePruefung
 import AustrianLawLean.Fragen.Koerpermaterial
 import AustrianLawLean.Fragen.Koerperverletzung
 import AustrianLawLean.Fragen.Kohleabgabe
@@ -3986,6 +4005,7 @@ import AustrianLawLean.Fragen.VersicherungUnfall
 import AustrianLawLean.Fragen.Vertragsbedienstete
 import AustrianLawLean.Fragen.VertragsbediensteteBeendigung
 import AustrianLawLean.Fragen.VertragsbediensteteBezuege
+import AustrianLawLean.Fragen.VertragsbediensteteBundDienstvertrag
 import AustrianLawLean.Fragen.VertragsbediensteteOoeZeit
 import AustrianLawLean.Fragen.Verwaltungsabgaben
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
@@ -8587,8 +8607,13 @@ import AustrianLawLean.VAbstG.Volksabstimmung
 import AustrianLawLean.VAG.Grossrisiken
 import AustrianLawLean.VAG.Mindestkapital
 import AustrianLawLean.VBefrG.Volksbefragung
+import AustrianLawLean.VBG.Aufnahme
 import AustrianLawLean.VBG.Beendigung
+import AustrianLawLean.VBG.Dienstpflichten
+import AustrianLawLean.VBG.Dienstvertrag
 import AustrianLawLean.VBG.Entlohnung
+import AustrianLawLean.VBG.Geltung
+import AustrianLawLean.VBG.Verwendung
 import AustrianLawLean.VbgAbgG.Strafen
 import AustrianLawLean.VbgADG.Entschaedigung
 import AustrianLawLean.VbgBauG.Querschnitt
