@@ -5,8 +5,9 @@ import AustrianLawLean.Grundlagen.Wertung
 # Ärztegesetz 1998: Ausbildungsstellen, Gemeindeärzte, Gebührenbefreiung (§§ 196 bis 198, 200 bis 203)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Ärztegesetz 1998 (ÄrzteG 1998, Gesetzesnummer `10011138`):
-§ 196 (`NOR40260713`, Grundsatzbestimmung), § 197 (`NOR40150174`), § 198 (`NOR12142836`), § 200 (`NOR12142838`),
-§§ 201 bis 203 (`NOR12142839` bis `NOR12142841`). § 199 steht in `Strafbestimmungen`, § 204 ebenso.
+§ 196 (`NOR40260713`) (Grundsatzbestimmung), § 197 (`NOR40150174`), § 198 (`NOR12142836`), § 200 (`NOR12142838`),
+§ 201 (`NOR12142839`), § 202 (`NOR12142840`),
+§ 203 (`NOR12142841`). § 199 steht in `Strafbestimmungen`, § 204 ebenso.
 
 Zitate:
 * **§ 197 Abs 1:** „Distrikts-, Gemeinde-, Kreis- und Sprengelärzte sind verpflichtet, als nichtamtliche Sachverständige

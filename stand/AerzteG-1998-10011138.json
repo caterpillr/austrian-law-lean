@@ -2554,6 +2554,84 @@
       "dateien": [
         "AustrianLawLean/AerzteG/SonstigeBestimmungen.lean"
       ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "196",
+      "dokumentnummer": "NOR40260713",
+      "hash": "sha256:fd435671fe4c9fde32a25cf944f2c07ab8827b3b7813fec625e27ebd1899be96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/SonstigeBestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "201",
+      "dokumentnummer": "NOR12142839",
+      "hash": "sha256:26cce53ea5b78d5b3d014e5b3cfc82e930d45d1e4b64d17dc7d0875ad811e763",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/SonstigeBestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "202",
+      "dokumentnummer": "NOR12142840",
+      "hash": "sha256:e6978a15d461cb2d47d832adfc1bcc72a44565634fd4fc46624c7ff957f80345",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/SonstigeBestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "203",
+      "dokumentnummer": "NOR12142841",
+      "hash": "sha256:fd5c6c92e70a92cb118d989df5c4d8aff522efd989dfacf0cc10d80095ab4994",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/SonstigeBestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "199",
+      "dokumentnummer": "NOR40271134",
+      "hash": "sha256:ea0f5c9dea022e75a4ed188b3c3b9b325dab61cfa5980461beb23a9f0526c28e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "204",
+      "dokumentnummer": "NOR40279718",
+      "hash": "sha256:7307795d5d3281b0bf20fa35564b43a501e56fa65ec30465235f708fb1134ac8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Strafbestimmungen.lean"
+      ]
     }
   ],
   "judikatur": [

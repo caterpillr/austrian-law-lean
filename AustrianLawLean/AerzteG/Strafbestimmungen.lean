@@ -3,10 +3,10 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Ärztegesetz 1998: Strafbestimmungen (§ 199)
+# Ärztegesetz 1998: Strafbestimmungen und unberührte Gesetze (§§ 199 und 204)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Ärztegesetz 1998 (ÄrzteG 1998, Gesetzesnummer `10011138`):
-§ 199 (`NOR40271134`, in Kraft seit 1. September 2025). Für Taten vorher ist hier alles offen (§ 1 Abs 2 VStG stellt auf die
+§ 199 (`NOR40271134`) (in Kraft seit 1. September 2025), § 204 (`NOR40279718`) (in Kraft seit 30. Juli 2026). Für Taten vorher ist hier alles offen (§ 1 Abs 2 VStG stellt auf die
 Zeit der Tat ab, die ältere Fassung ist nicht gelesen).
 
 Zitate:
