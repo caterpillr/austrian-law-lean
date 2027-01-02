@@ -79,6 +79,8 @@ nicht und wird nicht modelliert.
 * @nicht-modelliert p21/abs1a: Anhörung der Nationalbank bei den aufgehobenen Ziffern; nur noch in alten Verfahren.
 * @nicht-modelliert p21/abs2/satz1: sinngemäße Anwendung der §§ 4 bis 6 auf das Bewilligungsverfahren; welche Vorschrift auf welchen Anlass sinngemäß passt, ist nicht am Text ablesbar (die Konzessionsvoraussetzungen rechnet `BWG/Voraussetzungen`).
 * @nicht-modelliert p21/abs2/satz2: Sektorverbund bei Spaltung zur Neugründung; die Anordnung hängt an der aufgehobenen Z 6.
+* @nicht-modelliert p21/abs4/z3: Eintragung der Banken im GISA durch die FMA.
+* @nicht-modelliert p21a/abs4/satz4: bei wesentlichen Mängeln Kapitalzuschläge, Widerruf oder Begrenzung im Ermessen der FMA.
 * @nicht-modelliert p21/abs5/satz1, p21/abs5/satz2: Vor-Ort-Prüfungen und Kostenzuordnung der FMA.
 * @nicht-modelliert p21/abs6: Übergang für Dienstnehmer, die vor BGBl. I Nr. 112/2018 mitgewirkt haben (Verweis auf die GewO).
 * @nicht-modelliert p21/abs7: Anwendung der Verordnung (EU) Nr. 1031/2010 durch die FMA.
@@ -189,7 +191,6 @@ inductive GewoRegel where
 /-- § 21 Abs 4: Gilt die Regel für ein Kreditinstitut mit Bewilligung nach Z 8? * @key p21/abs4/satz1
     * @key p21/abs4/z1
     * @key p21/abs4/z2
-    * @key p21/abs4/z3
     * @key p21/abs4/z4
     * @key p21/abs4/s1 -/
 def gewoRegelGilt : GewoRegel → Bool
@@ -211,8 +212,7 @@ def nachbesserungVerlangen (fristenUnangemessen massnahmenUngeeignet : Wertung) 
   fristenUnangemessen.oder massnahmenUngeeignet
 
 /-- § 21a Abs 4 Satz 3: Muss die FMA die Bewilligung widerrufen? Nur wenn der Zustand nicht in angemessener Frist hergestellt
-    werden kann und der Widerruf angemessen und wirksam ist. * @key p21a/abs4/satz3
-    * @key p21a/abs4/satz4 -/
+    werden kann und der Widerruf angemessen und wirksam ist. * @key p21a/abs4/satz3 -/
 def widerrufPflicht (wiederherstellungMoeglich : Bool) (widerrufAngemessenUndWirksam : Wertung) : Wertung :=
   (Wertung.ofBool (!wiederherstellungMoeglich)).und widerrufAngemessenUndWirksam
 

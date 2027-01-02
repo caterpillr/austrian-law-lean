@@ -24,7 +24,7 @@ seit 30. Oktober 2026 (§ 107 Abs 123).
 
 ## Rechtsprechung
 
-Abgefragt: Justiz „BWG §15“ bis „§19f“, je 0 Treffer. VwGH und VfGH nicht abgefragt.
+Abgefragt am 2. Jänner 2027: VwGH, VfGH und Justiz zu §§ 15 bis 19f, je 0 Treffer.
 
 ## Spannungen
 
@@ -37,15 +37,26 @@ Abgefragt: Justiz „BWG §15“ bis „§19f“, je 0 Treffer. VwGH und VfGH ni
 
 **Rechtsprechung:** keine übernommen.
 
-**Modell:** Vor dem 11. Jänner 2027 ist die Häufigkeit `offen`.
+**Modell:** Vor dem 11. Jänner 2027 gibt es keine Klasse und keine Häufigkeit (`none`).
+
+### Die Einstufung soll nur § 19g dienen
+
+**Art:** Wortlaut
+
+**Wortlaut:** Nach § 19a Abs 4 dient die Einstufung „ausschließlich den Zwecken des § 19g“; § 19f Abs 3 staffelt aber gerade nach ihr
+die Meldungen. So steht es auch in BGBl. I Nr. 93/2026.
+
+**Rechtsprechung:** keine übernommen.
+
+**Modell:** § 19f Abs 3 knüpft an die Einstufung nach § 19a an, weil er sonst leer liefe.
 
 ## Befunde
 
 Die FMA kann gegen eine Zweigstelle aus einem anderen Mitgliedstaat im Notfall selbst befristet eingreifen, gegen ein
 Finanzinstitut aus einem Mitgliedstaat kennt § 17 diesen Weg nicht.
 
-**Annahmen:** Beträge in Cent. Die Maßnahmen nach § 15 Abs 2 Z 1 bis 6 stehen im Ermessen der FMA; gerechnet wird, ob sie zulässig
-sind. Die vier Monate nach § 19a Abs 3 Z 2 laufen ab dem Tag, an dem die Bedingungen erfüllt sind.
+**Annahmen:** Beträge in Cent. Nach § 15 Abs 2 und § 17 Abs 2 muss die FMA handeln; welche der Maßnahmen Z 1 bis 6 sie wählt, liegt bei
+ihr. Gerechnet wird, ob eine Maßnahme zulässig ist. Die vier Monate nach § 19a Abs 3 Z 2 laufen ab dem Tag, an dem die Bedingungen erfüllt sind.
 
 ## Nicht modelliert
 
@@ -79,6 +90,8 @@ inductive Schritt where
   | heimatInformieren
   /-- Selbst Maßnahmen nach Abs 2 setzen. -/
   | eigeneMassnahmen
+  /-- Befristete Maßnahmen bei dringender Gefahr (§ 15 Abs 3); ob sie zulässig sind, sagt `sofortmassnahme`. -/
+  | sofortmassnahmen
   deriving DecidableEq, Repr
 
 /-- § 15 Abs 1 und 2, § 17 Abs 1 und 2: Welcher Schritt? Verletzung oder erhebliches Risiko: Herkunftsbehörde; verletzt das
@@ -107,8 +120,8 @@ inductive Massnahme where
   | neueGeschaefteUntersagen
   deriving DecidableEq, Repr
 
-/-- § 15 Abs 2 Z 1 bis 6, § 17 Abs 2 Z 1 bis 6: Ist die Maßnahme zulässig? Nur auf der Stufe der eigenen Maßnahmen, Z 6 nur
-    bei weiteren Verstößen. * @key p15/abs2/z1
+/-- § 15 Abs 2 Z 1 bis 6, § 17 Abs 2 Z 1 bis 6: Ist die Maßnahme zulässig? Auf der Stufe der eigenen Maßnahmen und als
+    befristete Maßnahme nach § 15 Abs 3, Z 6 nur bei weiteren Verstößen. * @key p15/abs2/z1
     * @key p15/abs2/z2
     * @key p15/abs2/z3
     * @key p15/abs2/z4
@@ -121,12 +134,12 @@ inductive Massnahme where
     * @key p17/abs2/z5
     * @key p17/abs2/z6 -/
 def massnahmeZulaessig (s : Schritt) (weitereVerstoesse : Bool) : Massnahme → Bool
-  | .herstellungsauftrag => s == .eigeneMassnahmen
-  | .regelungenVerstaerken => s == .eigeneMassnahmen
-  | .taetigkeitEinschraenken => s == .eigeneMassnahmen
-  | .meldungen => s == .eigeneMassnahmen
-  | .geschaeftsfuehrungUntersagen => s == .eigeneMassnahmen
-  | .neueGeschaefteUntersagen => s == .eigeneMassnahmen && weitereVerstoesse
+  | .herstellungsauftrag => s == .eigeneMassnahmen || s == .sofortmassnahmen
+  | .regelungenVerstaerken => s == .eigeneMassnahmen || s == .sofortmassnahmen
+  | .taetigkeitEinschraenken => s == .eigeneMassnahmen || s == .sofortmassnahmen
+  | .meldungen => s == .eigeneMassnahmen || s == .sofortmassnahmen
+  | .geschaeftsfuehrungUntersagen => s == .eigeneMassnahmen || s == .sofortmassnahmen
+  | .neueGeschaefteUntersagen => (s == .eigeneMassnahmen || s == .sofortmassnahmen) && weitereVerstoesse
 
 /-- § 15 Abs 3: Sind Sofortmaßnahmen ohne Rücksicht auf die Stufen zulässig? Dringende Gefahr und die Herkunftsbehörde hat weder
     Maßnahmen ergriffen noch Sanierungsmaßnahmen gesetzt. Für Finanzinstitute gibt es diesen Weg nicht (`offen`, § 17 sagt nichts).
@@ -161,7 +174,7 @@ def massnahmeWirkt (wirksamAb tag : Datum) (herkunftsSanierungAb beendetAm : Opt
 def neueGeschaefteZwingendUntersagen (zulassungEntzogenOderBerechtigungVerloren : Bool) : Bool × Bool :=
   (zulassungEntzogenOderBerechtigungVerloren, zulassungEntzogenOderBerechtigungVerloren)
 
-/-- § 15 Abs 8: Darf die FMA selbst Maßnahmen ergreifen? Wenn die Herkunftsbehörde auch nach ergänzenden Erläuterungen nicht
+/-- § 15 Abs 8 (nur Kreditinstitute): Darf die FMA selbst Maßnahmen ergreifen? Wenn die Herkunftsbehörde auch nach ergänzenden Erläuterungen nicht
     ausreichend handelt und Behörde und EBA benachrichtigt sind. * @key p15/abs8/satz1
     * @key p15/abs8/satz2 -/
 def eigeneNachErlaeuterungen (massnahmenUnzureichend benachrichtigt : Bool) : Bool := massnahmenUnzureichend && benachrichtigt
@@ -243,6 +256,10 @@ theorem bwg_aufsicht_stufen :
     massnahmeZulaessig .eigeneMassnahmen false .geschaeftsfuehrungUntersagen = true ∧
     massnahmeZulaessig .eigeneMassnahmen true .neueGeschaefteUntersagen = true ∧
     massnahmeZulaessig .eigeneMassnahmen false .neueGeschaefteUntersagen = false ∧
+    [Massnahme.herstellungsauftrag, .regelungenVerstaerken, .taetigkeitEinschraenken, .meldungen,
+      .geschaeftsfuehrungUntersagen].all (massnahmeZulaessig .sofortmassnahmen false) = true ∧
+    massnahmeZulaessig .sofortmassnahmen false .neueGeschaefteUntersagen = false ∧
+    massnahmeZulaessig .sofortmassnahmen true .neueGeschaefteUntersagen = true ∧
     sofortmassnahme .kreditinstitut .ja false = .ja ∧ sofortmassnahme .kreditinstitut .ja true = .nein ∧
     sofortmassnahme .kreditinstitut .nein false = .nein ∧ sofortmassnahme .kreditinstitut .offen false = .offen ∧
     sofortmassnahme .finanzinstitut .ja false = .offen ∧

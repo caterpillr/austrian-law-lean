@@ -41,7 +41,7 @@ theorem frage_bankaktien_gemeinsam :
     anzeigeGemeinsamGenuegt true false false = true ∧ anzeigeGemeinsamGenuegt false false true = true := by
   decide
 
-/-- **Frage:** Ich habe Anteile an einer österreichischen Bank gekauft und die Meldung vergessen. Darf ich bei der Versammlung abstimmen?
+/-- **Frage:** Ich habe mindestens 10 % an einer österreichischen Bank gekauft und die Meldung vergessen. Darf ich bei der Versammlung abstimmen?
     **Antwort:** Nein, Ihre Stimmrechte für diese Anteile ruhen von Gesetzes wegen. Das endet, wenn die FMA feststellt, dass der
     Erwerb nicht untersagt worden wäre oder dass der Grund einer Untersagung weggefallen ist (§ 20 Abs 4 BWG). Wenden Sie sich mit
     der Anzeige an die FMA, sie muss außerdem Maßnahmen gegen Sie ergreifen. Für ein Förder-Kreditinstitut gilt diese Regel nicht. -/
@@ -55,8 +55,9 @@ theorem frage_bankanzeige_vergessen :
 
 /-- **Frage:** Ich habe in Österreich den Kauf einer größeren Bankbeteiligung angezeigt. Gilt der Kauf als genehmigt, wenn die FMA schweigt?
     **Antwort:** Ja, nach Ablauf der Prüffrist: Untersagt die FMA den Erwerb nicht schriftlich in der Frist, gilt er als
-    genehmigt (§ 20a Abs 2 BWG). Die Frist sind höchstens 60 Arbeitstage ab der schriftlichen Bestätigung, dass Anzeige und
-    Unterlagen da sind. Verlangt die FMA weitere Informationen, ruht die Frist bis zu 20, in manchen Fällen 30 Arbeitstage. Erwerben
+    genehmigt (§ 20a Abs 2 BWG). Bei Banken mit Einlagengeschäft entscheidet am Ende die Europäische Zentralbank, die Anzeige geht
+    trotzdem an die FMA. Die Frist sind höchstens 60 Arbeitstage ab der schriftlichen Bestätigung, dass Anzeige und Unterlagen da
+    sind. Verlangt die FMA weitere Informationen, ruht die Frist bis zu 20, in manchen Fällen 30 Arbeitstage. Erwerben
     Sie nicht, bevor die Frist abgelaufen ist, sonst ruhen die Stimmrechte. -/
 theorem frage_bankanteile_pruefdauer :
     erwerbsErgebnis ⟨[], []⟩ (some ⟨2027, 3, 1⟩) .keines false false none none ⟨2027, 5, 25⟩ = .genehmigt ∧
@@ -78,14 +79,18 @@ theorem frage_bankaktien_verkaufen :
 /-! ## Verschmelzung und Versicherung -/
 
 /-- **Frage:** Meine Bank in Österreich soll in eine andere Bank verschmolzen werden. Prüft das die Bankenaufsicht?
-    **Antwort:** Ja, die FMA, wenn sie das Institut beaufsichtigt, das daraus hervorgeht; sonst ist die dafür zuständige Behörde
-    anzuschreiben. Die Banken müssen den Vorgang nach Annahme des Plans und vor dem Vollzug anzeigen (§ 20l BWG). Außerhalb einer
-    Bankengruppe darf die Verschmelzung erst mit ihrer Bewilligung vollzogen werden. Braucht dabei jemand eine neue Konzession,
+    **Antwort:** Ja, die FMA, wenn sie das Institut beaufsichtigt, das daraus hervorgeht; bei bedeutenden Banken kann das die
+    Europäische Zentralbank sein. Die Banken müssen den Vorgang nach Annahme des Plans und vor dem Vollzug anzeigen (§ 20l BWG).
+    Außerhalb einer Bankengruppe darf die Verschmelzung erst mit Bewilligung vollzogen werden; innerhalb genügt auch, dass die
+    Behörde sie in der Prüffrist nicht untersagt (§ 20m Abs 8 BWG). Für Anträge vor dem 30. Oktober 2026 gilt noch das frühere
+    Verfahren (§ 107 Abs 123 BWG). Braucht dabei jemand eine neue Konzession,
     gilt statt dieser Prüfung das Konzessionsverfahren (§ 20m Abs 7 BWG). -/
 theorem frage_bankverschmelzung_pruefung :
     Verschmelzung.fmaZustaendig .aufnahme false true = true ∧ Verschmelzung.fmaZustaendig .aufnahme true false = false ∧
     Verschmelzung.anzeigeZeitpunktRichtig ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ ⟨2027, 4, 1⟩ = .ja ∧
     Verschmelzung.abschlussZulaessig .keine false false false none = .nein ∧
+    Verschmelzung.abschlussZulaessig .keine false true false (some .genehmigt) = .ja ∧
+    Bewilligungen.bewilligung .keine .alteZiffer1oder6oder7 (some ⟨2026, 10, 29⟩) = .altesRecht ∧
     Verschmelzung.beurteilungEntfaellt true false = true := by
   decide +kernel
 

@@ -18,7 +18,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: Justiz „BWG §11“, „§13“, „§13a“, „§14“, je 0 Treffer. VwGH und VfGH nicht abgefragt.
+Abgefragt am 2. Jänner 2027: VwGH, VfGH und Justiz zu §§ 11, 13, 13a und 14, je 0 Treffer.
 
 ## Spannungen
 
@@ -113,11 +113,12 @@ def glaubhaftUndZustimmung : Richtung → Bool × Bool
   | .herein => (true, false)
   | .hinaus => (false, true)
 
-/-- § 11 Abs 1 Satz 1, § 13 Abs 1: Welche Tätigkeiten des Anhangs I trägt der Pass? Herein nur Nummer 2 bis 17. * @key p11/abs1/satz1
+/-- § 11 Abs 1 Satz 1, § 13 Abs 1: Welche Tätigkeiten des Anhangs I trägt der Pass? Herein nur Nummer 2 bis 17, hinaus der
+    ganze Anhang (Nummer 1 bis 17). * @key p11/abs1/satz1
     * @key p13a/abs1/satz1 -/
 def taetigkeitErfasst (r : Richtung) (nummer : Nat) : Bool := match r with
   | .herein => decide (2 ≤ nummer ∧ nummer ≤ 17)
-  | .hinaus => decide (1 ≤ nummer)
+  | .hinaus => decide (1 ≤ nummer ∧ nummer ≤ 17)
 
 /-- § 11 Abs 1, § 13a Abs 1: Darf das Finanzinstitut die Tätigkeit ausüben? Berechtigung nach dem Heimatrecht, erfasste
     Tätigkeit, Voraussetzungen. -/
@@ -372,6 +373,7 @@ theorem bwg_finanzinstitut_tabelle :
 theorem bwg_finanzinstitut_grenzen :
     let l : Tochterlage := ⟨true, true, true, 8999, 9000, .ja, true, true⟩
     neunzigProzent l = .offen ∧ taetigkeitErfasst .herein 17 = true ∧
+    taetigkeitErfasst .hinaus 17 = true ∧ taetigkeitErfasst .hinaus 18 = false ∧
     tochterDarf .herein 2 true { l with anteilHoechste := 9000, umsichtigGlaubhaft := .nein } = .nein := by
   decide
 

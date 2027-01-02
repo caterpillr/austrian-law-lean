@@ -190,9 +190,13 @@ def vorgabeZulaessig : Vorgabe → Bool
   | .marktbeduerfnis => false
   | .kriterium => true
 
-/-- § 20g: Muss die beabsichtigte Veräußerung vorher schriftlich angezeigt werden? * @key p20g/t1/satz1 -/
-def veraeusserungAnzeigepflicht (s : Sonderstellung) (beabsichtigtVeraeussert : Bool) (beteiligung eigenmittel : Nat) : Wertung :=
-  unter s (Wertung.ofBool (beabsichtigtVeraeussert && wesentlich beteiligung eigenmittel))
+/-- § 20g: Muss die beabsichtigte Veräußerung vorher schriftlich angezeigt werden? Der Satz nennt Kreditinstitute und Holdings
+    nach § 7b, nicht die nach Art. 21a zugelassenen: dort `offen`. * @key p20g/t1/satz1 -/
+def veraeusserungAnzeigepflicht (s : Sonderstellung) (e : Erwerber) (beabsichtigtVeraeussert : Bool) (beteiligung eigenmittel : Nat) : Wertung :=
+  unter s ((Wertung.ofBool (beabsichtigtVeraeussert && wesentlich beteiligung eigenmittel)).und (match e with
+    | .kreditinstitut => .ja
+    | .holding7b => .ja
+    | .holding21a => .offen))
 
 /-- § 20h Satz 1: Muss die FMA einschreiten? Bei fehlender Anzeige oder Erwerb entgegen Untersagung. * @key p20h/t1/satz1 -/
 def fmaEinschreitenWesentlich (ohneAnzeige gegenUntersagung : Bool) : Bool := ohneAnzeige || gegenUntersagung
@@ -279,10 +283,12 @@ theorem bwg_wesentlich :
     empfaenger .keine .holding7b true true false = ⟨.nein, .ja⟩ ∧ empfaenger .keine .holding7b true true true = ⟨.ja, .ja⟩ ∧
     empfaenger .keine .holding7b true false true = ⟨.nein, .nein⟩ ∧ empfaenger .keine .holding21a false true false = ⟨.nein, .ja⟩ ∧
     empfaenger .keine .holding21a false false true = ⟨.nein, .nein⟩ ∧
-    veraeusserungAnzeigepflicht .keine true 1500 10000 = .ja ∧ veraeusserungAnzeigepflicht .keine false 1500 10000 = .nein ∧
-    veraeusserungAnzeigepflicht .keine true 1400 10000 = .nein ∧ veraeusserungAnzeigepflicht .foerderKreditinstitut true 1500 10000 = .nein ∧
+    veraeusserungAnzeigepflicht .keine .kreditinstitut true 1500 10000 = .ja ∧ veraeusserungAnzeigepflicht .keine .kreditinstitut false 1500 10000 = .nein ∧
+    veraeusserungAnzeigepflicht .keine .kreditinstitut true 1400 10000 = .nein ∧ veraeusserungAnzeigepflicht .foerderKreditinstitut .kreditinstitut true 1500 10000 = .nein ∧
     empfaenger .foerderKreditinstitut .kreditinstitut true true false = ⟨.nein, .nein⟩ ∧
     empfaenger .investmentgeschaeft .kreditinstitut true false false = ⟨.offen, .nein⟩ ∧
+    veraeusserungAnzeigepflicht .keine .holding7b true 1500 10000 = .ja ∧
+    veraeusserungAnzeigepflicht .keine .holding21a true 1500 10000 = .offen ∧
     fmaEinschreitenWesentlich true false = true ∧ fmaEinschreitenWesentlich false true = true ∧
     fmaEinschreitenWesentlich false false = false ∧
     ruhenWesentlich .keine true false = .ja ∧ ruhenWesentlich .keine true true = .nein ∧ ruhenWesentlich .keine false false = .nein ∧
@@ -325,7 +331,7 @@ theorem bwg_wesentlich_frist :
     bestaetigungWesentlich k b ⟨2027, 3, 15⟩ = .ja ∧ bestaetigungWesentlich k b ⟨2027, 3, 16⟩ = .nein ∧
     bestaetigungUebertragung k b ⟨2027, 3, 15⟩ = .ja ∧ bestaetigungUebertragung k b ⟨2027, 3, 16⟩ = .nein ∧
     wesentlichErgebnis k (some b) .keines false false none none ⟨2027, 5, 25⟩ = .genehmigt ∧
-    wesentlichErgebnis k (some b) .laeuft false false none none ⟨2027, 12, 1⟩ = .laeuft ∧
+    wesentlichErgebnis k (some b) (.laeuft b) false false none none ⟨2027, 12, 1⟩ = .laeuft ∧
     wesentlichErgebnis k (some b) .keines true true (some ⟨⟨2027, 3, 8⟩, some ⟨2027, 6, 30⟩⟩) none ⟨2027, 7, 6⟩ = .genehmigt ∧
     wesentlichErgebnis k (some b) .keines true false (some ⟨⟨2027, 3, 8⟩, some ⟨2027, 6, 30⟩⟩) none ⟨2027, 6, 22⟩ = .genehmigt := by
   decide +kernel

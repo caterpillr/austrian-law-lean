@@ -21,7 +21,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: Justiz „BWG §10“ und „BWG §10a“, je 0 Treffer. VwGH und VfGH nicht abgefragt.
+Abgefragt am 2. Jänner 2027: VwGH, VfGH und Justiz zu §§ 10 und 10a, je 0 Treffer.
 
 ## Spannungen
 

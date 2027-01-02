@@ -29,7 +29,8 @@ Keine.
 
 Keine.
 
-**Annahmen:** Die übrigen Ausnahmen des § 3 (etwa reine Wechselstuben Abs 1 Z 9, Förderkreditinstitute nach Abs 1 Z 6, Post Z 3)
+**Annahmen:** Die übrigen Ausnahmen des § 3 (etwa reine Wechselstuben Abs 1 Z 9, Förderkreditinstitute nach Abs 1 Z 6, Post Z 3, Immobilienfonds Abs 4a,
+Vorsorgekassen Abs 7)
 betreffen keine der Bestimmungen der §§ 10 bis 21b oder keine Kreditinstitute; sie bleiben außer Ansatz. Die Oesterreichische
 Nationalbank als Erwerberin (Abs 1 Z 1) ist nicht modelliert. Welche §§ 10 bis 21b das InvFG 2011 anordnet, ist nicht gelesen.
 

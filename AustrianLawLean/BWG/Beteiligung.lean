@@ -62,10 +62,14 @@ Vorschriften bei Bewilligungen nach § 21 Abs 1 sinngemäß gelten; die Bewillig
 Wer eine Anzeige nicht vorher erstattet, verliert die Stimmrechte von Gesetzes wegen, bis die FMA feststellt, dass der Erwerb
 nicht untersagt worden wäre.
 
-**Annahmen:** Für Förder-Kreditinstitute und Investmentgeschäft gilt `BWG.Geltungsausnahme`; das Verfahren (§ 20a) setzt voraus, dass die
+**Annahmen:** Die FMA handelt nur, soweit nicht die Europäische Zentralbank zuständig ist (§ 77d Abs 1 BWG). Den Erwerb qualifizierter
+Beteiligungen an Kreditinstituten im Sinn der Verordnung (EU) Nr. 1024/2013 beurteilt die Zentralbank; angezeigt wird bei der
+nationalen Behörde, die einen Beschlussentwurf vorlegt (dort Art. 4 Abs 1 lit c und Art. 15). „FMA“ steht im Modell auch für die
+Zentralbank, soweit diese entscheidet. Für Förder-Kreditinstitute und Investmentgeschäft gilt `BWG.Geltungsausnahme`; das Verfahren (§ 20a) setzt voraus, dass die
 Anzeigepflicht besteht. Die Anteile sind nach dem Börsegesetz 2018 zugerechnet (§ 20 Abs 7). Anteile in Hundertstel Prozent. Der erstmalige
 Erwerb einer qualifizierten Beteiligung ist anzeigepflichtig (das stützt Abs 1 Satz 2, Abs 3); der Nachsatz „mit der Folge“ gilt
-für die Erhöhung. Wer genau auf einer Schwelle steht und darüber hinausgeht: `offen` (Wortlaut „erreichen oder überschreiten“).
+für die Erhöhung. Wer genau auf einer Schwelle steht und darüber hinausgeht: `offen` (Wortlaut „erreichen oder überschreiten“); § 21 Abs 1 Z 2 sagt dagegen „jedes Erreichen, Überschreiten“,
+dort zählt dieser Fall (`BWG/Bewilligungen`).
 
 ## Nicht modelliert
 
@@ -251,16 +255,17 @@ structure Emission where
   veraeussert : Option Datum
   deriving DecidableEq, Repr
 
-/-- § 20 Abs 7: Zählen die Stimmrechte oder Kapitalanteile mit? Die Ausnahme gilt nur für die Eigentümerbestimmungen; sie
-    setzt voraus, dass nicht eingegriffen und binnen eines Jahres veräußert wird. Läuft das Jahr noch ohne Veräußerung: `offen`.
-    * @key p20/abs7 -/
-def zaehltMit (z : Zweck) (e : Emission) (heute : Datum) : Wertung :=
-  if z = .konzession ∨ e.vonFirmaOderInstitut = false ∨ e.ausEmissionMitFesterUebernahme = false ∨ e.eingegriffen = true then .ja
+/-- § 20 Abs 7: Bleiben die Stimmrechte oder Kapitalanteile nach dieser Ausnahme außer Betracht? Sie gilt nur für die
+    Eigentümerbestimmungen und setzt voraus, dass nicht eingegriffen und binnen eines Jahres veräußert wird. Läuft das Jahr noch
+    ohne Veräußerung: `offen`. `nein` heißt nur, dass diese Ausnahme nicht greift; andere Ausnahmen kann das Börsegesetz 2018
+    vorsehen (§ 130 Abs 2 bis 4), die hier nicht gerechnet sind. * @key p20/abs7 -/
+def emissionAusserBetracht (z : Zweck) (e : Emission) (heute : Datum) : Wertung :=
+  if z = .konzession ∨ e.vonFirmaOderInstitut = false ∨ e.ausEmissionMitFesterUebernahme = false ∨ e.eingegriffen = true then .nein
   else
     let fristende := e.erworben.plusMonate 12
     match e.veraeussert.filter (fun d => Datum.le d heute) with
-    | some d => if Datum.le d fristende then .nein else .ja
-    | none => if Datum.lt fristende heute then .ja else .offen
+    | some d => if Datum.le d fristende then .ja else .nein
+    | none => if Datum.lt fristende heute then .nein else .offen
 
 /-! ## Verfahren (§ 20a) -/
 
@@ -402,17 +407,17 @@ theorem bwg_ruhen :
   decide
 
 /-- **Zählung der Emissionsaktien:** Nur bei den Eigentümerbestimmungen, ohne Eingriff und mit Veräußerung binnen eines Jahres
-    zählen sie nicht. -/
-theorem bwg_emission_zaehlt :
+    bleiben sie außer Betracht. -/
+theorem bwg_emission_ausser_betracht :
     let e : Emission := ⟨true, true, false, ⟨2027, 2, 1⟩, some ⟨2028, 2, 1⟩⟩
-    zaehltMit .eigentuemerbestimmungen e ⟨2028, 3, 1⟩ = .nein ∧ zaehltMit .konzession e ⟨2028, 3, 1⟩ = .ja ∧
-    zaehltMit .eigentuemerbestimmungen { e with veraeussert := some ⟨2028, 2, 2⟩ } ⟨2028, 3, 1⟩ = .ja ∧
-    zaehltMit .eigentuemerbestimmungen { e with veraeussert := none } ⟨2028, 2, 1⟩ = .offen ∧
-    zaehltMit .eigentuemerbestimmungen { e with veraeussert := none } ⟨2028, 2, 2⟩ = .ja ∧
-    zaehltMit .eigentuemerbestimmungen { e with eingegriffen := true } ⟨2027, 3, 1⟩ = .ja ∧
-    zaehltMit .eigentuemerbestimmungen { e with vonFirmaOderInstitut := false } ⟨2027, 3, 1⟩ = .ja ∧
-    zaehltMit .eigentuemerbestimmungen { e with ausEmissionMitFesterUebernahme := false } ⟨2027, 3, 1⟩ = .ja ∧
-    zaehltMit .eigentuemerbestimmungen { e with veraeussert := some ⟨2027, 6, 1⟩ } ⟨2027, 5, 1⟩ = .offen := by
+    emissionAusserBetracht .eigentuemerbestimmungen e ⟨2028, 3, 1⟩ = .ja ∧ emissionAusserBetracht .konzession e ⟨2028, 3, 1⟩ = .nein ∧
+    emissionAusserBetracht .eigentuemerbestimmungen { e with veraeussert := some ⟨2028, 2, 2⟩ } ⟨2028, 3, 1⟩ = .nein ∧
+    emissionAusserBetracht .eigentuemerbestimmungen { e with veraeussert := none } ⟨2028, 2, 1⟩ = .offen ∧
+    emissionAusserBetracht .eigentuemerbestimmungen { e with veraeussert := none } ⟨2028, 2, 2⟩ = .nein ∧
+    emissionAusserBetracht .eigentuemerbestimmungen { e with eingegriffen := true } ⟨2027, 3, 1⟩ = .nein ∧
+    emissionAusserBetracht .eigentuemerbestimmungen { e with vonFirmaOderInstitut := false } ⟨2027, 3, 1⟩ = .nein ∧
+    emissionAusserBetracht .eigentuemerbestimmungen { e with ausEmissionMitFesterUebernahme := false } ⟨2027, 3, 1⟩ = .nein ∧
+    emissionAusserBetracht .eigentuemerbestimmungen { e with veraeussert := some ⟨2027, 6, 1⟩ } ⟨2027, 5, 1⟩ = .offen := by
   decide +kernel
 
 /-- **Fristen und Untersagung:** Zehn Arbeitstage Bestätigung, zwei für den Bescheid, 30 für die Stellungnahme; Marktbedarf zählt
@@ -460,7 +465,7 @@ theorem bwg_schwellen_genau :
     anzeigepflichtAufgabe .keine (kein 5000 5000) (kein 4999 5000) = .ja ∧
     anzeigepflichtAufgabe .keine (kein 4999 4999) (kein 4000 4000) = .nein ∧
     anzeigepflichtAufgabe .keine (kein 1500 2500) (kein 1500 1500) = .ja ∧
-    zaehltMit .eigentuemerbestimmungen ⟨true, true, false, ⟨2027, 2, 1⟩, some ⟨2027, 6, 1⟩⟩ ⟨2027, 6, 1⟩ = .nein := by
+    emissionAusserBetracht .eigentuemerbestimmungen ⟨true, true, false, ⟨2027, 2, 1⟩, some ⟨2027, 6, 1⟩⟩ ⟨2027, 6, 1⟩ = .ja := by
   decide +kernel
 
 end AustrianLawLean.BWG.Beteiligung
