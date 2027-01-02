@@ -225,6 +225,32 @@
       "dateien": [
         "AustrianLawLean/BWG/Voraussetzungen.lean"
       ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40249818",
+      "hash": "sha256:332e6f5de057ee37066e37b9748c7a5bfb79d71f2ea1e4c60472c0ec4210c082",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Mutterunternehmen.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "7b",
+      "dokumentnummer": "NOR40281345",
+      "hash": "sha256:d6d315488f5e108c9ac6a5df2bc256fce7b49e9fcc3e2f81f083c35a5d775f77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Mutterunternehmen.lean"
+      ]
     }
   ],
   "judikatur": [
