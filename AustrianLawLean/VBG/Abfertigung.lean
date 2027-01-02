@@ -1,10 +1,14 @@
 import AustrianLawLean.BMSVG.Abfertigung
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Vertragsbedienstete des Bundes: Abfertigung alt und Mitarbeitervorsorge (§§ 35, 84 VBG)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Vertragsbedienstetengesetz 1948 (VBG, Gesetzesnummer `10008115`),
-§ 35 (`NOR40274521`), § 84 (`NOR40274561`). § 84 steht in den Übergangsbestimmungen; er ist die frühere Abfertigung und wird hier mit § 35
+§ 35 (`NOR40274521`), § 84 (`NOR40274561`), § 84a (`NOR40089044`).
+
+Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Gehaltsgesetz 1956 (GehG, Gesetzesnummer `10008163`), ergänzend gelesen:
+§ 54 (`NOR40133938`). § 84 steht in den Übergangsbestimmungen; er ist die frühere Abfertigung und wird hier mit § 35
 gerechnet, weil § 35 an ihn anschließt.
 Personenkreis: Vertragsbedienstete des Bundes (auch die in § 84 Abs 1 genannten Gruppen, soweit sie hier nicht ausgenommen sind). Nicht
 Beamtinnen und Beamte, nicht Landes- und Gemeindebedienstete.
@@ -67,10 +71,10 @@ Zeiten zu Gebietskörperschaften innerhalb der Europäischen Union ebenso zu. **
 Die Gruppen Vertragslehrpersonen und Hochschulen (§ 91l), die Sonderregeln der §§ 54f und 58c (dazu `VBG.VertragsassistentenEntgelt` und `VBG.Vertragsprofessoren`), die Gleitpension (§ 253c ASVG ist aufgehoben),
 die Rechenwerte nach dem BMSVG (`BMSVG.Abfertigung`), die Zinsen und die Fälligkeit.
 
-@nicht-modelliert p84/abs1/z2, p84/abs1/z2a, p84/abs1/z2b, p84/abs1/z2c: Vertragslehrpersonen, Hochschullehrpersonen und die Schulgruppen haben eigene Stichtage und Ausnahmen (§ 91l), die nicht modelliert sind; ob für sie alt gilt, bleibt offen. Die Ausnahmen für Universitätslehrer (§§ 49k, 49r, 54f, 58c) rechnen `VBG.Universitaetsprofessoren`, `VBG.AssistentenEntgelt`, `VBG.VertragsassistentenEntgelt` und `VBG.Vertragsprofessoren`.
-@nicht-modelliert p84/abs3c/satz1, p84/abs3c/z1, p84/abs3c/z2, p84/abs3c/s1, p84/abs3d, p84/abs3e/satz1, p84/abs3e/satz2, p84/abs3e/z1, p84/abs3e/z2, p84/abs3e/s1: Die Gleitpension (§ 253c ASVG) ist aufgehoben; die Bestimmungen betreffen nur Altfälle, die das Modell nicht rechnet.
-@nicht-modelliert p84/abs3a/satz3, p84/abs3a/satz4: Haben beide Ehepartner oder Elternteile im öffentlichen Dienst einen Anspruch aus demselben Anlass, geht der früher entstandene, bei Gleichzeitigkeit der des älteren Ehegatten oder der Mutter vor; das Modell fragt nur, ob der Anlass schon genutzt wurde, und kann bei gleichzeitigen Ansprüchen zwei bejahen.
-@nicht-modelliert p84/abs8: § 3a-Zeiten werden wie eine Abfertigung nach Abs 5 Z 3 behandelt; das Modell fragt die Zeit nicht ab und rechnet sie nicht aus.
+@nicht-modelliert 10008115/p84/abs1/z2, 10008115/p84/abs1/z2a, 10008115/p84/abs1/z2b, 10008115/p84/abs1/z2c: Vertragslehrpersonen, Hochschullehrpersonen und die Schulgruppen haben eigene Stichtage und Ausnahmen; die Ausnahme des § 91l rechnet `VBG.LehramtAltDienst`, die Stichtage nicht; ob für sie alt gilt, bleibt offen. Die Ausnahmen für Universitätslehrer (§§ 49k, 49r, 54f, 58c) rechnen `VBG.Universitaetsprofessoren`, `VBG.AssistentenEntgelt`, `VBG.VertragsassistentenEntgelt` und `VBG.Vertragsprofessoren`.
+@nicht-modelliert 10008115/p84/abs3c/satz1, 10008115/p84/abs3c/z1, 10008115/p84/abs3c/z2, 10008115/p84/abs3c/s1, 10008115/p84/abs3d, 10008115/p84/abs3e/satz1, 10008115/p84/abs3e/satz2, 10008115/p84/abs3e/z1, 10008115/p84/abs3e/z2, 10008115/p84/abs3e/s1: Die Gleitpension (§ 253c ASVG) ist aufgehoben; die Bestimmungen betreffen nur Altfälle, die das Modell nicht rechnet.
+@nicht-modelliert 10008115/p84/abs3a/satz3, 10008115/p84/abs3a/satz4: Haben beide Ehepartner oder Elternteile im öffentlichen Dienst einen Anspruch aus demselben Anlass, geht der früher entstandene, bei Gleichzeitigkeit der des älteren Ehegatten oder der Mutter vor; das Modell fragt nur, ob der Anlass schon genutzt wurde, und kann bei gleichzeitigen Ansprüchen zwei bejahen.
+@nicht-modelliert 10008115/p84/abs8: § 3a-Zeiten werden wie eine Abfertigung nach Abs 5 Z 3 behandelt; das Modell fragt die Zeit nicht ab und rechnet sie nicht aus.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -78,6 +82,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 35, 84 VBG (Mitarbeitervorsorge, Abfertigung alt, Sterbekostenbeitrag, Rückerstattung), OGH RS0132710, RS0134908, RS0125131 | `vbg_selbstkuendigung_ohne_abfertigung`, `vbg_abfertigung_ab_drei_jahren`, `vbg_kein_uebertritt`, `vbg_rueckerstattung_beispiel`
 
 namespace AustrianLawLean.VBG.Abfertigung
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 open Grundlagen
 open Grundlagen.Datum
@@ -89,7 +95,7 @@ open Grundlagen.Datum
     bei deren Ende keine Abfertigung gebührte oder diese rückerstattet wurde (Z 5). Für Universitätsprofessoren und -assistenten nach Abschnitt IIc
     (Z 3) und Universitätslehrer nach den Abschnitten III und IV (Z 4) nennt § 84 keinen Stichtag: auch dann alt. Dann gilt § 35 nicht; sonst
     gilt das BMSVG. Staff Scientists (Abschnitt IIc, 4. Unterabschnitt) fallen nicht unter Z 3, sondern als u1 unter Z 1.
-    @key p84/abs1/satz1 @key p84/abs1/z1 @key p84/abs1/z3 @key p84/abs1/z4 @key p84/abs1/z5/satz1 @key p84/abs1/z5/satz2 @key p84/abs1/s1 -/
+    @key 10008115/p84/abs1/satz1 @key 10008115/p84/abs1/z1 @key 10008115/p84/abs1/z3 @key 10008115/p84/abs1/z4 @key 10008115/p84/abs1/z5/satz1 @key 10008115/p84/abs1/z5/satz2 @key 10008115/p84/abs1/s1 -/
 def system (beginn : Datum) (anrechnungNachZ5 universitaetslehrerZ3oder4 : Bool) : BMSVG.Abfertigung.System :=
   if anrechnungNachZ5 || universitaetslehrerZ3oder4 then .abfertigungAlt else BMSVG.Abfertigung.systemFuer beginn.jahr
 
@@ -122,7 +128,7 @@ inductive Auswahlorgan where
   deriving DecidableEq, Repr
 
 /-- § 35 Abs 1 Z 1 und 2: Das Organ, das die Vorsorgekasse (nach Anhörung der Gewerkschaft Öffentlicher Dienst) auswählt.
-    @key p35/abs1/satz1 @key p35/abs1/z1 @key p35/abs1/z2 -/
+    @key 10008115/p35/abs1/satz1 @key 10008115/p35/abs1/z1 @key 10008115/p35/abs1/z2 -/
 def auswahlorgan : Dienststelle → Auswahlorgan
   | .parlamentsdirektion => .praesidentNationalrat
   | .rechnungshof => .praesidentRechnungshof
@@ -134,7 +140,7 @@ example : auswahlorgan .sonstige = .bundeskanzler ∧ auswahlorgan .parlamentsdi
 
 /-- § 35 Abs 1 Z 3 und Abs 2: Sind §§ 10 oder 47 BMSVG auf Vertragsbedienstete anzuwenden? Nein; andere Paragraphen gelten auch für alle, die § 1
     BMSVG sonst ausnähme. `true` heißt: der BMSVG-Paragraph gilt mit den Maßgaben.
-    @key p35/abs1/z3 @key p35/abs2 -/
+    @key 10008115/p35/abs1/z3 @key 10008115/p35/abs2 -/
 def bmsvgParagrafAnwendbar (nummer : Nat) : Bool := nummer != 10 && nummer != 47
 
 /-- Befund: Für Vertragsbedienstete gilt § 47 BMSVG (Übertritt von der alten in die neue Abfertigung) nicht. -/
@@ -162,7 +168,7 @@ inductive Ende where
   deriving DecidableEq, Repr
 
 /-- § 84 Abs 2 Z 1 bis 8: Schließt das Ende die Abfertigung aus? (Der Tod steht in Abs 6.)
-    @key p84/abs2/satz1 @key p84/abs2/z1 @key p84/abs2/z2 @key p84/abs2/z3 @key p84/abs2/z4 @key p84/abs2/z5 @key p84/abs2/z6 @key p84/abs2/z7 @key p84/abs2/z8 -/
+    @key 10008115/p84/abs2/satz1 @key 10008115/p84/abs2/z1 @key 10008115/p84/abs2/z2 @key 10008115/p84/abs2/z3 @key 10008115/p84/abs2/z4 @key 10008115/p84/abs2/z5 @key 10008115/p84/abs2/z6 @key 10008115/p84/abs2/z7 @key 10008115/p84/abs2/z8 -/
 def ausgeschlossen : Ende → Bool
   | .zeitablaufBefristet v => !v
   | .kuendigungDienstgeber g => g
@@ -188,7 +194,7 @@ inductive Anlass where
 
 /-- § 84 Abs 3 und 3a: Wahrt der Anlass die Abfertigung bei einer Kündigung durch die Bediensteten am `kuendigung`? Der Anspruch gebührt nicht, wenn
     zugleich ein weiteres Dienstverhältnis zu einer inländischen Gebietskörperschaft besteht oder der Anlass schon einmal genutzt wurde.
-    @key p84/abs3/satz1 @key p84/abs3/z1 @key p84/abs3/z2/satz1 @key p84/abs3/z2/lita @key p84/abs3/z2/litb @key p84/abs3/z2/litc @key p84/abs3/z3 @key p84/abs3/z4 @key p84/abs3/s1 @key p84/abs3a/satz1 @key p84/abs3a/satz2 @key p84/abs3a/satz5 -/
+    @key 10008115/p84/abs3/satz1 @key 10008115/p84/abs3/z1 @key 10008115/p84/abs3/z2/satz1 @key 10008115/p84/abs3/z2/lita @key 10008115/p84/abs3/z2/litb @key 10008115/p84/abs3/z2/litc @key 10008115/p84/abs3/z3 @key 10008115/p84/abs3/z4 @key 10008115/p84/abs3/s1 @key 10008115/p84/abs3a/satz1 @key 10008115/p84/abs3a/satz2 @key 10008115/p84/abs3a/satz5 -/
 def anlassWahrt (a : Anlass) (kuendigung : Datum) (weiteresDienstverhaeltnis schonGenutzt : Bool) : Bool :=
   !weiteresDienstverhaeltnis && !schonGenutzt &&
     match a with
@@ -226,7 +232,7 @@ structure Selbstkuendigung where
 
 /-- § 84 Abs 2, 3, 3b und 3f: Besteht der Anspruch auf die alte Abfertigung? Die Selbstkündigung und der Austritt ohne wichtigen Grund bleiben
     ausgeschlossen, wenn keine Ausnahme greift; Abs 3f nimmt den Austritt ohne wichtigen Grund ausdrücklich aus.
-    @key p84/abs1a @key p84/abs3b/satz1 @key p84/abs3b/z1 @key p84/abs3b/z2 @key p84/abs3b/s1 @key p84/abs3f -/
+    @key 10008115/p84/abs1a @key 10008115/p84/abs3b/satz1 @key 10008115/p84/abs3b/z1 @key 10008115/p84/abs3b/z2 @key 10008115/p84/abs3b/s1 @key 10008115/p84/abs3f -/
 def anspruch (e : Ende) (s : Selbstkuendigung) : Bool :=
   if !ausgeschlossen e then true
   else match e with
@@ -261,7 +267,7 @@ example : anspruch .kuendigungBedienstete { selbstkuendigungMuster with anlassWa
 /-! ## Höhe (§ 84 Abs 4 bis 5) -/
 
 /-- § 84 Abs 4: Das Vielfache des letzten Monatsentgelts nach der Dauer in ganzen Monaten; `none` unter drei Jahren (die Staffel beginnt bei drei).
-    @key p84/abs4 -/
+    @key 10008115/p84/abs4 -/
 def vielfaches (dauerMonate : Nat) : Option Nat :=
   if 300 ≤ dauerMonate then some 12 else if 240 ≤ dauerMonate then some 9 else if 180 ≤ dauerMonate then some 6
   else if 120 ≤ dauerMonate then some 4 else if 60 ≤ dauerMonate then some 3 else if 36 ≤ dauerMonate then some 2 else none
@@ -280,7 +286,7 @@ example : vielfaches 59 = some 2 ∧ vielfaches 60 = some 3 ∧ vielfaches 119 =
     oder einvernehmlicher Lösung während einer Teilzeit nach MSchG, VKG, § 20 mit § 50e BDG oder § 20c zählt das frühere Ausmaß
     (`vorTeilzeit`); bei eigener Kündigung nach Abs 3 Z 4 der Durchschnitt der letzten fünf Jahre (`durchschnittFuenfJahre`); bei einer Teilpension
     nach § 4a APG immer das Ausmaß davor (`vorTeilpension`; schließt sie unmittelbar an eine solche Teilzeit an, das Ausmaß vor der Teilzeit).
-    @key p84/abs4a @key p84/abs4b @key p84/abs4c/satz1 @key p84/abs4c/satz2 -/
+    @key 10008115/p84/abs4a @key 10008115/p84/abs4b @key 10008115/p84/abs4c/satz1 @key 10008115/p84/abs4c/satz2 -/
 def massgebendesEntgelt (e : Ende) (inTeilzeit nachAbs3Z4 teilpension : Bool)
     (aktuell vorTeilzeit durchschnittFuenfJahre vorTeilpension : Nat) : Nat :=
   if teilpension then vorTeilpension
@@ -305,7 +311,7 @@ example : massgebendesEntgelt (.kuendigungDienstgeber false) true false false 20
     Ausgeschlossen, soweit für den Ruhegenuss angerechnet (Z 1), bei andauerndem Verhältnis oder erloschenem Anspruch (Z 2, außer nach dem
     letzten Satz: einvernehmlich allein zum unmittelbaren Eintritt beim Bund) und soweit eine Abfertigung nicht rückerstattet wurde (Z 3).
     `erhalten` und `rueckerstattet` sind Cent; eine Rückerstattung nach § 27 Abs 4 GehG gilt als vollständig.
-    @key p84/abs5/satz1 @key p84/abs5/satz2 @key p84/abs5/z1 @key p84/abs5/z2/satz1 @key p84/abs5/z2/lita @key p84/abs5/z2/litb @key p84/abs5/z3 @key p84/abs5/s1 -/
+    @key 10008115/p84/abs5/satz1 @key 10008115/p84/abs5/satz2 @key 10008115/p84/abs5/z1 @key 10008115/p84/abs5/z2/satz1 @key 10008115/p84/abs5/z2/lita @key 10008115/p84/abs5/z2/litb @key 10008115/p84/abs5/z3 @key 10008115/p84/abs5/s1 -/
 def zurechenbareMonate (monate : Nat) (gebietskoerperschaftInlandOderEu ruhegenussAngerechnet dauertAn anspruchErloschen
     nurZumBundeintrittEinvernehmlich gehG27Abs4 : Bool) (erhalten rueckerstattet : Nat) : Nat :=
   if !gebietskoerperschaftInlandOderEu || ruhegenussAngerechnet || dauertAn || (anspruchErloschen && !nurZumBundeintrittEinvernehmlich) then 0
@@ -329,7 +335,7 @@ inductive Sterbekosten where
 
 /-- § 84 Abs 6: Beim Tod tritt an die Stelle der Abfertigung ein Sterbekostenbeitrag: die Hälfte der Abfertigung, unter drei Jahren ein Monatsentgelt.
     Er gebührt nur gesetzlichen Erben, für deren Erhaltung der Erblasser sorgen musste; gibt es keine, kann er anderen gewährt werden.
-    @key p84/abs6/satz1 @key p84/abs6/satz2 @key p84/abs6/satz3 @key p84/abs6/satz4 @key p84/abs6/satz5 -/
+    @key 10008115/p84/abs6/satz1 @key 10008115/p84/abs6/satz2 @key 10008115/p84/abs6/satz3 @key 10008115/p84/abs6/satz4 @key 10008115/p84/abs6/satz5 -/
 def sterbekostenbeitrag (monatsentgelt dauerMonate : Nat) (unterhaltsberechtigteErben : Bool) : Sterbekosten :=
   let b := match betrag monatsentgelt dauerMonate with
     | some x => x / 2
@@ -342,7 +348,7 @@ example : sterbekostenbeitrag 300000 35 true = .gebuehrt 300000 ∧ sterbekosten
 
 /-- § 84 Abs 7: Muss die Abfertigung zurückerstattet werden? Nur wer nach Abs 3 selbst gekündigt oder den Austritt erklärt und innerhalb von sechs
     Monaten nach dem Ende in ein öffentlich-rechtliches Dienstverhältnis zu einer inländischen Gebietskörperschaft aufgenommen wird.
-    @key p84/abs7/satz1 @key p84/abs7/z1 @key p84/abs7/z2 @key p84/abs7/s1 -/
+    @key 10008115/p84/abs7/satz1 @key 10008115/p84/abs7/z1 @key 10008115/p84/abs7/z2 @key 10008115/p84/abs7/s1 -/
 def rueckerstattungspflicht (nachAbs3GekuendigtOderAusgetreten : Bool) (ende aufnahme : Datum) (oeffentlichrechtlich inlaendisch : Bool) : Bool :=
   nachAbs3GekuendigtOderAusgetreten && oeffentlichrechtlich && inlaendisch && lt ende aufnahme && le aufnahme (plusMonate ende 6)
 
@@ -355,5 +361,17 @@ example : rueckerstattungspflicht false ⟨2027, 3, 31⟩ ⟨2027, 6, 1⟩ true 
     rueckerstattungspflicht true ⟨2027, 3, 31⟩ ⟨2027, 6, 1⟩ false true = false ∧
     rueckerstattungspflicht true ⟨2027, 3, 31⟩ ⟨2027, 6, 1⟩ true false = false ∧
     rueckerstattungspflicht true ⟨2027, 3, 31⟩ ⟨2027, 3, 31⟩ true true = false := by decide
+
+/-! ## Erstattung einer Abfertigung nach § 54 Abs 3 GehG (§ 84a) -/
+
+/-- § 84a VBG: Ist § 54 Abs 3 GehG (Erstattung der Abfertigung eines ehemaligen Universitätsassistenten, der binnen vier Jahren wieder in den Bundesdienst
+    aufgenommen wird) anzuwenden? Bei Aufnahme nach dem 30. Juni 2007 in ein Dienstverhältnis zum Bund, auf das das VBG anzuwenden ist: nein.
+    Sonst sagt § 84a nichts (`offen`); § 54 GehG ist nicht formalisiert.
+    @key 10008115/p84a/t1 -/
+def erstattungNach54Abs3 (vbgAnwendbar : Bool) (aufnahme : Datum) : Wertung :=
+  if vbgAnwendbar && lt ⟨2007, 6, 30⟩ aufnahme then .nein else .offen
+
+example : erstattungNach54Abs3 true ⟨2007, 7, 1⟩ = .nein ∧ erstattungNach54Abs3 true ⟨2007, 6, 30⟩ = .offen ∧
+    erstattungNach54Abs3 false ⟨2027, 1, 1⟩ = .offen := by decide
 
 end AustrianLawLean.VBG.Abfertigung

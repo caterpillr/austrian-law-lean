@@ -75,8 +75,8 @@ und 22; die Z 7 und 18 haben Unterfälle, die das Modell nicht trennt.
 
 ## Nicht modelliert
 
-* Die Unterfälle der Z 7 (lit a bis f), der Z 7a und der Z 18 (lit a bis d), die Ausnahme der Unternehmen nach § 3 Abs 2 WAG 2018 (Satz nach Z 22), § 1 Abs 2 (Finanzinstitute) und Abs 3
-  außer den Zahlungsdiensten und dem E-Geld (Wechselstubengeschäft, Safes, Kryptowerte).
+* Die Unterfälle und Ausnahmen der Ziffern, die Ausnahme nach dem Satz nach Z 22, § 1 Abs 2, der Rest des Abs 3, Abs 5 und 6
+  rechnet `Kreditinstitut`, die Ausnahmen des § 3 `Ausnahmen`.
 * Berechtigungen zum Betrieb von Bankgeschäften ohne Konzession nach § 4 Abs 1 auf Grund „besonderer bundesgesetzlicher Regelungen“ oder § 103 Z 5 BWG (§ 1 Abs 1 Satz 1): `Lage.konzessionFehlt` heißt nur, dass im Konzessionsumfang des Aufrufers die Konzession fehlt.
 * Die Konzessionsvoraussetzungen (§ 5), das Verfahren (§ 4 Abs 3 ff), Bedingungen und Auflagen, das Erlöschen der Konzession (§ 7), die Strafen (§ 98) und die
   Ausnahme nach § 4 Abs 1b bis 1d.
@@ -99,7 +99,28 @@ inductive Fassung where
   | ab2028
   deriving DecidableEq, Repr
 
-/-- Die Bankgeschäfte des § 1 Abs 1 Z 1 bis 22 BWG (ohne die aufgehobenen Ziffern 14, 19, 20 und 23). -/
+/-- Die Bankgeschäfte des § 1 Abs 1 Z 1 bis 22 BWG (ohne die aufgehobenen Ziffern 14, 19, 20 und 23).
+    @key p1/abs1/z2
+    @key p1/abs1/z3
+    @key p1/abs1/z4
+    @key p1/abs1/z5
+    @key p1/abs1/z6
+    @key p1/abs1/z7/satz1
+    @key p1/abs1/z7/lita
+    @key p1/abs1/z7/litb
+    @key p1/abs1/z7/litc
+    @key p1/abs1/z7/litd
+    @key p1/abs1/z7/lite
+    @key p1/abs1/z7/litf
+    @key p1/abs1/z9
+    @key p1/abs1/z10
+    @key p1/abs1/z12
+    @key p1/abs1/z13
+    @key p1/abs1/z13a
+    @key p1/abs1/z15
+    @key p1/abs1/z17
+    @key p1/abs1/z18/satz1
+    @key p1/abs1/z21 -/
 inductive Bankgeschaeft where
   /-- Z 1: Einlagengeschäft. -/
   | einlagengeschaeft
@@ -165,7 +186,9 @@ inductive Lage where
 
 /-- Lage nach § 1 Abs 1 und § 4 Abs 1 und 2 BWG: Die Tätigkeit `t` steht im Katalog der Fassung `f` (sonst `nichtImKatalog`); sie ist ein Bankgeschäft nur,
     soweit sie gewerblich durchgeführt wird (sonst `nichtGewerblich`); dann bedarf sie der Konzession der FMA, die auf einzelne Geschäfte lauten kann
-    (`umfang`: die vom Konzessionsumfang umfassten Geschäfte). -/
+    (`umfang`: die vom Konzessionsumfang umfassten Geschäfte). Die Ausnahmen der einzelnen Ziffern (Privatvermögen, Personen nach
+    § 2 Abs 1 WAG, Kreditversicherung, Vermittlung) und der anderen Wege (§ 3, § 9, § 103 Z 5) rechnen `Kreditinstitut.istBankgeschaeft`
+    und `Konzession.konzessionErforderlich`. -/
 def lage (f : Fassung) (t : Bankgeschaeft) (gewerblich : Bool) (umfang : List Bankgeschaeft) : Lage :=
   if !imKatalog f t then .nichtImKatalog
   else if !gewerblich then .nichtGewerblich
@@ -189,7 +212,11 @@ def eGeldBerechtigt (umfang : List Bankgeschaeft) : Bool :=
 /-- Schwelle des § 4 Abs 1a Z 1 und 2 BWG: 30 Milliarden Euro. -/
 def schwelleMilliardenEuro : Nat := 30000000000
 
-/-- Antragspflicht auf Konzessionierung als Kreditinstitut nach § 4 Abs 1a BWG: Der Zwölfmonatsdurchschnitt der Vermögenswerte des Unternehmens (Z 1) oder
+/-- @key p4/abs1a/satz1
+    @key p4/abs1a/z1
+    @key p4/abs1a/z2
+
+    Antragspflicht auf Konzessionierung als Kreditinstitut nach § 4 Abs 1a BWG: Der Zwölfmonatsdurchschnitt der Vermögenswerte des Unternehmens (Z 1) oder
     der Gesamtwert der Gruppe (Z 2) erreicht 30 Milliarden Euro oder überschreitet sie (in Euro). Das Modell beurteilt nur die Zahlen. Die Gruppenzahl `gruppeEuro` ist der Gesamtwert der konsolidierten Bilanzsumme der in der Union niedergelassenen
     Unternehmen der Gruppe, die einzeln unter 30 Milliarden Euro liegen und Eigenhandel oder Übernahme und Platzierung von Finanzinstrumenten betreiben; diese Eingrenzung prüft das Modell nicht. -/
 def antragspflicht (unternehmenEuro gruppeEuro : Nat) : Bool :=

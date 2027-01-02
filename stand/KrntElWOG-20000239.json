@@ -1,0 +1,66 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000239",
+  "indizes": [
+    "87 Berg- und Energierecht"
+  ],
+  "normen": [
+    {
+      "kurz": "KrntElWOG",
+      "gesetzesnummer": "20000239",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40019724",
+      "hash": "sha256:b332a117166024426c8ecdd058f3556a6a486c786e8bb02641bebef6f9fc99f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntElWOG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "KrntElWOG",
+      "gesetzesnummer": "20000239",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40019726",
+      "hash": "sha256:74a4301ccf808399367e342c958d42f2593723d30e04bed6a66c373e3bcaecda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntElWOG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "KrntElWOG",
+      "gesetzesnummer": "20000239",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40006978",
+      "hash": "sha256:821cfd45b8edb6d66fe16029bffc30fd79898058d3713cb13ec5be96180311fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntElWOG/Genehmigung.lean",
+        "AustrianLawLean/Elektrizitaet/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "KrntElWOG",
+      "gesetzesnummer": "20000239",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "LKT40019729",
+      "hash": "sha256:b7e4eea4f42c77b6d386252fcd34893f15a2ad3db269e76735a74c729044e134",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntElWOG/Strafen.lean"
+      ]
+    }
+  ]
+}
