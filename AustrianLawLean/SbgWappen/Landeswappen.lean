@@ -33,6 +33,7 @@ Gelesene Vorfassungen: § 3 (`LSB40019248`, 1. März 2017 bis 17. Mai 2019), § 
 * § 2 Abs 1 und 2 (Kreis der Landesstellen, anderes Landesgesetz): Aufzählung. Das Modell nimmt die Berechtigung als Eingabe.
 * § 2 Abs 4 (Darstellung nach der Anlage, Vereinfachungen; Satz 3: verliehene Führung nicht herabsetzend): Gestaltung. Ein Verstoß gegen Satz 1 ist als Eingabe im Tatbild des § 7 Abs 2 lit a erfasst; Satz 3 ist über lit c erfasst.
 * § 3 Abs 2 bis 4 (Vorschläge, Rundsiegel, Urkunde): Verfahren und Form. Ein Rundsiegel ist unzulässig; ohne Rechnung.
+* § 4 Abs 1 Satz 1 (das Recht ist nicht übertragbar): ohne Rechnung. Die Salzburger Tourismus-Auszeichnungsverordnung (20000912) ist nicht gelesen.
 * § 5 lit a bis c (Abzeichen, Fahnen, Kennzeichentafeln): Beispiele zu § 5, ohne eigene Rechnung.
 * § 6 Abs 2 (Vorlage von Unterlagen): Verfahren; nicht gerechnet. § 6 Abs 3 macht Abs 1 auch für verwechselbar ähnliche Darstellungen anwendbar: die Funktion `untersagungPflicht` gilt dann, wenn der Aufrufer die Darstellung als Landeswappen behandelt.
 * § 7a (Verarbeitung personenbezogener Daten): Datenschutz, keine Rechtsfolge mit Zahl.
@@ -272,5 +273,8 @@ example : verwendungGestattet ⟨2027, 1, 2⟩ .offen .nein = some .offen := by 
 
 -- Nicht-Leerheit: Untersagung bei herabgesetztem Ansehen.
 example : untersagungPflicht .ja false = .ja := by decide
+
+-- Nicht-Leerheit: Voraussetzung der Verleihung ab 1. März 2017, davor `none`.
+example : verleihungVoraussetzung ⟨2027, 1, 2⟩ .ja = some .ja ∧ verleihungVoraussetzung ⟨2017, 2, 28⟩ .ja = none := by decide +kernel
 
 end AustrianLawLean.SbgWappen.Landeswappen

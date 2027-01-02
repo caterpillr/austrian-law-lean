@@ -67,7 +67,7 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.KtnLWKWO.Wahlrecht (gilt fassung2016 fassung2018 mitglieder)
 
-/-- Rechnet das Modell am Tag `t`? Nicht vor 2000 (`Datum.toTag` zählt ab 2000) und nicht für Anker vom 1. Februar bis 30. Juni 2020
+/-- Rechnet das Modell am Tag `t`? Nicht vor 2000 und nicht für Anker vom 1. Februar bis 30. Juni 2020
 (Frühjahr 2020, Dateikopf). -/
 def rechenbarTag (t : Datum) : Bool :=
   decide (2000 ≤ t.jahr) && !(Datum.le ⟨2020, 2, 1⟩ t && Datum.le t ⟨2020, 6, 30⟩)
@@ -78,7 +78,7 @@ def geltend (beginn t : Datum) : Bool := decide (2000 ≤ t.jahr) && rechenbarTa
 /-- Erster Tag der geltenden Fassung von § 26 (1. September 2025, `LKT40020449`). -/
 def fassung2025 : Datum := ⟨2025, 9, 1⟩
 
-/-- § 11 Abs 1 und § 12 Abs 1: Die Wahlleiter (§ 11) und die Vorschläge für die Beisitzer (§ 12) liegen spätestens am 14. Tag nach dem Stichtag.
+/-- § 11 Abs 1 und § 12 Abs 1: Die nach §§ 7 bis 9 zu bestellenden Wahlleiter (§ 11) und die Vorschläge für die Beisitzer (§ 12) liegen spätestens am 14. Tag nach dem Stichtag.
 Die Regel gilt seit 1991 unverändert. `some false` gilt vorbehaltlich § 10 Abs 5 (die Landeswahlbehörde kann eine Überschreitung für zulässig
 erklären). -/
 def vierzehnTageNachStichtag (stichtag tag : Datum) : Option Bool :=
@@ -131,7 +131,8 @@ def abschlussZulaessig (wahltag tag : Datum) : Option Bool :=
 def vorgezogeneStimmabgabeTag (wahltag : Datum) : Option Datum :=
   if !geltend fassung2016 wahltag then none else some (Datum.ofTag (wahltag.toTag - 9))
 
-/-- § 67 Satz 1: der Einspruch innerhalb einer Woche nach der Verlautbarung (Fassung seit 1991; der Verlautbarungstag zählt nicht mit, Lesart).
+/-- § 67 Satz 1: der Einspruch innerhalb einer Woche nach der Verlautbarung (einspruchsberechtigt ist nur der zustellungsbevollmächtigte Vertreter einer
+Partei mit rechtzeitig eingebrachtem Wahlvorschlag, nicht geprüft; Fassung seit 1991; der Verlautbarungstag zählt nicht mit, Lesart).
 Vor der Verlautbarung ist `offen`. -/
 def anfechtungRechtzeitig (verlautbarung eingang : Datum) : Option Wertung :=
   if !rechenbarTag verlautbarung then none
@@ -187,5 +188,12 @@ theorem ktn_anfechtung_grenze :
 theorem ktn_mandate_vor_fassung : mandateAm ⟨2018, 11, 30⟩ [1000, 0] = none := by decide
 
 theorem ktn_mandate_beispiel : mandateAm ⟨2027, 4, 25⟩ [1000, 0] = some (some [36, 0]) := by decide
+
+/-- Beispiel: Zustellung am 1. März 2027, Beschwerde bis 3. März rechtzeitig, am 4. März verspätet. -/
+example : beschwerdeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 3⟩ = some .ja ∧
+    beschwerdeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 4⟩ = some .nein := by decide +kernel
+
+/-- Beispiel: Gleichstand um das letzte Mandat, das Los rechnet das Modell nicht. -/
+example : mandateAm ⟨2027, 4, 25⟩ [0, 0] = some none := by decide +kernel
 
 end AustrianLawLean.KtnLWKWO.Fristen

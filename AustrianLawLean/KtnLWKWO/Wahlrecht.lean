@@ -197,4 +197,15 @@ theorem ktn_zurueckziehung_frist_grenze :
 theorem ktn_wahlkarte_frist_grenze :
     wahlkarteRechtzeitig ⟨2027, 4, 25⟩ ⟨2027, 4, 22⟩ = some true ∧ wahlkarteRechtzeitig ⟨2027, 4, 25⟩ ⟨2027, 4, 23⟩ = some false := by decide
 
+/-- Beispiel: 18 Jahre am Wahltag, Wahlrecht und Hauptwohnsitz: wählbar; ohne Hauptwohnsitz nicht. -/
+example : waehlbar ⟨2009, 4, 25⟩ ⟨2027, 4, 25⟩ true true = some .ja ∧
+    waehlbar ⟨2009, 4, 25⟩ ⟨2027, 4, 25⟩ true false = some .nein := by decide +kernel
+
+/-- Beispiel: Sonntag, 25. April 2027, ist ein zulässiger Wahltag, Montag ohne Feiertag nicht. -/
+example : wahltagZulaessig ⟨2027, 4, 25⟩ false = true ∧ wahltagZulaessig ⟨2027, 4, 26⟩ false = false := by decide +kernel
+
+/-- Beispiel: am 37. Tag vor 13 Uhr mit 50 Unterschriften und Kostenbeitrag eingebracht, ohne Beitrag nicht. -/
+example : wahlvorschlagEingebracht ⟨2027, 4, 25⟩ ⟨2027, 3, 19⟩ true 50 true = some true ∧
+    wahlvorschlagEingebracht ⟨2027, 4, 25⟩ ⟨2027, 3, 19⟩ true 50 false = some false := by decide +kernel
+
 end AustrianLawLean.KtnLWKWO.Wahlrecht

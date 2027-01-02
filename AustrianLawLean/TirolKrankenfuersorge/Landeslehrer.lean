@@ -297,4 +297,7 @@ example : kur 21 offen ja ja 0 0 = ja := by decide
 example : fahrtkostenErsatz 90000 ja = ja := by decide
 example : fahrtkostenErsatz 20000 ja = nein := by decide
 
+/-- Beispiel: ab dem ersten Tag der Fassung gerechnet, am Vortag `offen`. -/
+example : kostenersatzAm ⟨2026, 7, 7⟩ 30000 20000 nein = .betrag 18000 ∧ kostenersatzAm ⟨2026, 7, 6⟩ 30000 20000 nein = .offen := by decide +kernel
+
 end AustrianLawLean.TirolKrankenfuersorge.Landeslehrer

@@ -18,8 +18,8 @@ Valorisierung vor, die Beträge sind die der Fassung vom 2. Jänner 2027; eine s
 1. Die Ermäßigung nach Anm 1 zu den Tarifposten 1.5 und 1.6 gilt nur, wenn alle Voraussetzungen der Anmerkung vorliegen (Antrag,
    Zustimmung des Untersuchungsorgans, mehr als 300 Tiere im Jahr, elektronische Daten). Fehlt eine, gilt der Regelsatz. Die
    Voraussetzungen sind Eingaben (Pflichtfeld, kein Standardwert).
-2. Die Gebühr je Tier oder Partie (Tarifposten 1 und 2) wird je Einheit der Eingabe `anzahl` gerechnet; die Trichinenuntersuchung
-   (TP 2) als Gebühr je Tier.
+2. Die Gebühr je Tier oder Partie (Tarifposten 1) wird je Einheit der Eingabe `anzahl` gerechnet; die Trichinenuntersuchung
+   (TP 2) ist nicht gerechnet.
 3. Der Text sagt nicht, ob der Zuschlag nach § 2 Abs 1 vor oder nach der Mindestgebühr des § 1 Abs 2 kommt. Wo beide
    Reihenfolgen denselben Betrag ergeben, steht er fest, sonst `offen`.
 4. Ein Samstag, der zugleich Feiertag ist, zählt als Sonn- und Feiertag (100 %), wie bei der Steiermärkischen Verordnung.
@@ -155,12 +155,7 @@ theorem slbg_ermaessigung_nie_hoeher (t : Tierart) (n : Nat) (v : Bool) :
 example : grundGebuehr .schafZiegeUeber6 10 true = 3240 ∧ grundGebuehr .schafZiegeUeber6 10 false = 3780 := by
   decide
 
-/-- Zuschlag in Prozent nach § 2 Abs 1 für einen Tag und eine Uhrzeit (Minuten seit Mitternacht, 0 bis 1439).
-Werktage (ohne Samstag) zwischen 5:30 und 22:00 Uhr: 0 %; Werktag außerhalb: 100 %; Samstag zwischen 5:30 und 22:00 Uhr: 50 %;
-Sonn- und Feiertage: 100 %. Samstag außerhalb: 100 % (Lesart 5).
-
-@key p2/abs1
--/
+/-- Art des Tages für den Zuschlag (§ 2 Abs 1). -/
 inductive Tagesart where
   /-- Werktag, nicht Samstag. -/
   | werktag
@@ -170,7 +165,12 @@ inductive Tagesart where
   | sonnUndFeiertag
   deriving DecidableEq, Repr
 
-/-- Zuschlag in Prozent nach § 2 Abs 1. -/
+/-- Zuschlag in Prozent nach § 2 Abs 1 für einen Tag und eine Uhrzeit (Minuten seit Mitternacht, 0 bis 1439).
+Werktage (ohne Samstag) zwischen 5:30 und 22:00 Uhr: 0 %; Werktag außerhalb: 100 %; Samstag zwischen 5:30 und 22:00 Uhr: 50 %;
+Sonn- und Feiertage: 100 %. Samstag außerhalb: 100 % (Lesart 5).
+
+@key p2/abs1
+-/
 def zuschlagProzent (tag : Tagesart) (minuten : Nat) : Nat :=
   match tag with
   | .werktag => if 330 ≤ minuten ∧ minuten < 1320 then 0 else 100
