@@ -367,6 +367,10 @@ import AustrianLawLean.AerzteG.Erloeschen
 import AustrianLawLean.AerzteG.Facharztausbildung
 import AustrianLawLean.AerzteG.Haftpflicht
 import AustrianLawLean.AerzteG.Heilbehandlung
+import AustrianLawLean.AerzteG.Kammerorgane
+import AustrianLawLean.AerzteG.Kammerumlage
+import AustrianLawLean.AerzteG.Kammerwahl
+import AustrianLawLean.AerzteG.Kammerzugehoerigkeit
 import AustrianLawLean.AerzteG.LaienUebertragung
 import AustrianLawLean.AerzteG.Lehrpraxen
 import AustrianLawLean.AerzteG.Notarzt
@@ -374,6 +378,8 @@ import AustrianLawLean.AerzteG.Ordinationspflichten
 import AustrianLawLean.AerzteG.Sonderberechtigungen
 import AustrianLawLean.AerzteG.Verjaehrungshemmung
 import AustrianLawLean.AerzteG.Verschwiegenheit
+import AustrianLawLean.AerzteG.WohlfahrtsfondsBeitraege
+import AustrianLawLean.AerzteG.WohlfahrtsfondsLeistungen
 import AustrianLawLean.AerzteG.Zusammenarbeit
 import AustrianLawLean.AesthOpG.Altersgrenze
 import AustrianLawLean.AGesVG.Gesetzeskopf
@@ -2914,6 +2920,7 @@ import AustrianLawLean.Fragen.Absetzbetraege
 import AustrianLawLean.Fragen.Adoption
 import AustrianLawLean.Fragen.AerzteAusbildung
 import AustrianLawLean.Fragen.AerzteBehandlung
+import AustrianLawLean.Fragen.AerzteKammerUndFonds
 import AustrianLawLean.Fragen.Aktivitaetsfreibetrag
 import AustrianLawLean.Fragen.Alkoholkontrolle
 import AustrianLawLean.Fragen.Alleinerziehende
