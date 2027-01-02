@@ -1,0 +1,81 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
+
+/-!
+# Steiermärkisches Agrargemeinschaftengesetz 1985: Bewertung der Gegenleistungen (§ 21)
+
+Keine Rechtsauskunft. Siehe README.
+
+Quelle: RIS, Agrargemeinschaftengesetz 1985 (Steiermark, Gesetzesnummer `20000882`), Gesamtfassung abgerufen am 2. Jänner 2027
+(Zwischenspeicher `.ris-cache/GF_LrStmk_20000882_2027-01-02.html`).
+Fassung: § 21 (`LST40012629`, seit 23. Jänner 1986, unverändert).
+
+Wortlaut: § 21: „Die die Gegenleistung betreffenden Forderungsrechte sind mit dem zwanzigfachen Betrag des reinen Wertes der auf das Jahr
+entfallenden Abgabe oder Verbindlichkeiten zu bewerten, wobei in Ermangelung bestimmter Rechtstitel die tatsächlichen Verhältnisse in den
+dem Einleitungsbescheid vorausgegangenen letzten zehn Jahren zugrunde zu legen sind.“
+
+## Geltungsbeginn
+
+§ 21 gilt seit 23. Jänner 1986 unverändert.
+
+## Lesarten und Annahmen
+
+* **Geld in ganzen Cent.** Der Jahresbetrag wird in Cent angegeben (`Nat`), das Ergebnis ebenso. Kein Runden im Text.
+* **Rechtstitel.** Ist ein bestimmter Rechtstitel (Urkunde, Vertrag, Bescheid) da, der den Jahresbetrag angibt, gilt der Jahresbetrag aus dem
+  Titel. Fehlt er, beschreibt der Text die Ermittlung nur als „die tatsächlichen Verhältnisse in den dem Einleitungsbescheid vorausgegangenen letzten zehn Jahren“ und eine Methode
+  dafür (etwa einen Durchschnitt) nennt er nicht. Darum gibt das Modell ohne Rechtstitel `none`.
+* **Verminderungen.** „Rechtlich nicht begründete Verminderungen oder gänzliche Entziehungen … sind nicht zu berücksichtigen.“ Ob eine
+  Verminderung rechtlich begründet ist, ist eine Tatsache und hier Eingabe; der Jahresbetrag ist der nach dem Rechtstitel.
+
+## Befunde
+
+* Der Wert der Gegenleistung ist das Zwanzigfache des Jahresbetrags, aber nur, wenn ein Rechtstitel den Jahresbetrag trägt; ohne Rechtstitel
+  rechnet das Modell nichts (`none`).
+
+## Rechtsprechung
+
+Zu § 21 ergab die Abfrage im RIS keinen Rechtssatz (Vwgh 0 Treffer, Lvwg 0 Treffer, Abfrage vom 2. Jänner 2027).
+
+## Nicht modelliert
+
+* @nicht-modelliert 20000882/p21/satz2: Ermittlung der tatsächlichen Verhältnisse in den letzten zehn Jahren ohne Rechtstitel; der
+  Text nennt keine Methode, daher keine Zahl.
+* @nicht-modelliert 20000882/p21/satz3: Beurteilung, was rechtlich begründet ist; Tatsache als Eingabe, keine Regel.
+-/
+
+namespace AustrianLawLean.StmkAgrG.Bewertung
+
+open AustrianLawLean.Grundlagen
+
+/-- Erster Tag der Fassung von § 21 (23. Jänner 1986, Inkrafttreten des Gesetzes). -/
+def geltungsbeginn : Datum := ⟨1986, 1, 23⟩
+
+/-- § 21 Satz 1: das Zwanzigfache des Jahresbetrags in Cent, wenn ein Rechtstitel den Betrag trägt; sonst `none`.
+    Der Jahresbetrag ist der reine Wert der auf das Jahr entfallenden Abgabe oder Verbindlichkeit.
+    @key p21/satz1
+    -/
+def gegenleistungswert (rechtstitelJahresbetrag : Option Nat) : Option Nat :=
+  rechtstitelJahresbetrag.map (fun j => 20 * j)
+
+/-- `gegenleistungswert` mit dem Stichtag: vor dem Inkrafttreten des Gesetzes (23. Jänner 1986) gibt es die Regel nicht, also `none`. -/
+def gegenleistungswertAm (tag : Datum) (rechtstitelJahresbetrag : Option Nat) : Option Nat :=
+  if Datum.lt tag geltungsbeginn then none else gegenleistungswert rechtstitelJahresbetrag
+
+/-! ## Sätze -/
+
+/-- Beispiel: Vor dem 23. Jänner 1986 gibt es keine Regel, danach das Zwanzigfache. -/
+example : gegenleistungswertAm ⟨1986, 1, 22⟩ (some 15000) = none ∧
+    gegenleistungswertAm ⟨1986, 1, 23⟩ (some 15000) = some 300000 := by decide
+
+/-- Beispiel: Eine Abgabe von 150 Euro im Jahr (15 000 Cent) ergibt 3 000 Euro (300 000 Cent). -/
+example : gegenleistungswert (some 15000) = some 300000 := by decide
+
+/-- Ohne Rechtstitel rechnet das Modell nichts. -/
+example : gegenleistungswert none = none := by decide
+
+/-- Der Wert wächst mit dem Jahresbetrag: aus einem höheren Betrag des Rechtstitels folgt nie ein niedrigerer Wert. -/
+theorem stmk_gegenleistung_monoton (a b : Nat) (h : a ≤ b) :
+    ∃ x y, gegenleistungswert (some a) = some x ∧ gegenleistungswert (some b) = some y ∧ x ≤ y :=
+  ⟨20 * a, 20 * b, rfl, rfl, Nat.mul_le_mul_left 20 h⟩
+
+end AustrianLawLean.StmkAgrG.Bewertung
