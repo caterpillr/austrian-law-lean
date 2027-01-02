@@ -53,7 +53,7 @@ Treffer; `"VBG §94b"` und `"VBG §94d"` je 1. VwGH, VfGH und Entscheidungstexte
 * @nicht-modelliert p94b/abs5/satz1, p94b/abs5/z1, p94b/abs5/z2, p94b/abs5/s1/satz1, p94b/abs5/s1/satz2: Feststellung der Einstufung bei nicht Übergeleiteten; braucht die Einstufungsregeln vor 2015, die nicht formalisiert sind, und betrifft anhängige Verfahren von 2019.
 * @nicht-modelliert p94b/abs6/satz1, p94b/abs6/z1, p94b/abs6/z2, p94b/abs6a/satz1, p94b/abs6a/satz2: Nachzahlungsbemessung und Wahrungszulagen mit den Regeln der §§ 19 (Fassung 2015) und 169c GehG; die Nachzahlung ab 1. Mai 2016 ist in `nachzahlungAbMai2016`, die Bemessung nicht.
 * @nicht-modelliert p94b/abs7/satz2: Verweis auf § 26 Abs 5 dritter Satz und Abs 6a (gerechnet in `VBG.Besoldungsdienstalter`), hier keine eigene Rechnung.
-* @nicht-modelliert p94b/abs8/z1, p94b/abs8/z2, p94b/abs8/satz1, p94b/abs8/s1/satz1, p94b/abs8/s1/satz2, p94b/abs8/s1/satz3: Abänderungsantrag bis 31. Dezember 2021; abgelaufen.
+* @nicht-modelliert p94b/abs8/z1, p94b/abs8/z2, p94b/abs8/satz1, p94b/abs8/s1/satz1, p94b/abs8/s1/satz2: Abänderungsantrag bis 31. Dezember 2021; abgelaufen (Satz 3 in `zeitenBeruecksichtigbar`).
 * @nicht-modelliert p94b/abs9, p94b/abs9a/satz1, p94b/abs9a/z1, p94b/abs9a/z2, p94b/abs9a/s1: Neuerliche Festsetzung durch die Dienststelle für bereits bis zu den Novellen 2023 und 2025 Festgesetzte; dieselben Rechnungen wie in Abs 4, Auslöser und Nachzahlung sind Verfahrensfragen.
 * @nicht-modelliert p94b/abs10/z1, p94b/abs10/z2, p94b/abs10/s1, p94b/abs10/satz2: Wie das bereits erreichte Besoldungsdienstalter zu bestimmen ist, ist Eingabe (`ergaenzungszulage94b`).
 * @nicht-modelliert p94c/abs2/satz1, p94c/abs2/z1, p94c/abs2/z2, p94c/abs2/z3, p94c/abs2/z4, p94c/abs2/z5, p94c/abs2/s1: Welche Fassungen des Vorrückungsstichtagsrechts maßgeblich sind; diese alten Fassungen sind nicht formalisiert.
@@ -180,10 +180,12 @@ def nachzahlungAbMai2016 (anhaengigesVerfahren : Bool) (tag : Datum) : Wertung :
 /-- § 94b Abs 7 Satz 1 und 3: Vor der Neufestsetzung nach Abs 1 oder 2 ist das vorläufige Ergebnis mitzuteilen; weitere Zeiten sind binnen sechs
     Monaten geltend zu machen und nachzuweisen, sonst werden sie nicht berücksichtigt. Mit Zustimmung kann die Frist verkürzt sein (`verkuerztBis`,
     das vereinbarte Ende). Ob sich das Ende am Wochenende oder Feiertag nach § 33 Abs 2 AVG verschiebt, sagt die Norm nicht: dann offen.
-    @key p94b/abs7/satz1 @key p94b/abs7/satz3 -/
-def zeitenBeruecksichtigbar (mitteilung geltendGemacht : Datum) (verkuerztBis : Option Datum) : Wertung :=
+    `gleichwertigVorFestsetzung`: Es geht um Zeiten gleichwertiger Berufstätigkeit (§ 94c Abs 3 Z 3), geltend gemacht noch vor der Neufestsetzung;
+    ihnen schadet der Ablauf der Frist nicht (Abs 8 letzter Satz; die Zustimmung nach § 94c bleibt nötig).
+    @key p94b/abs7/satz1 @key p94b/abs7/satz3 @key p94b/abs8/s1/satz3 -/
+def zeitenBeruecksichtigbar (mitteilung geltendGemacht : Datum) (verkuerztBis : Option Datum) (gleichwertigVorFestsetzung : Bool) : Wertung :=
   let ende := verkuerztBis.getD (Datum.plusMonate mitteilung 6)
-  if Datum.le geltendGemacht ende then .ja
+  if gleichwertigVorFestsetzung || Datum.le geltendGemacht ende then .ja
   else if Datum.le geltendGemacht (Grundlagen.Fristende.fristendeAvg33 ende) then .offen else .nein
 
 /-- § 94b Abs 10 Satz 1: Bleibt das neu festgesetzte Besoldungsdienstalter hinter dem mit dem Monat der Kundmachung des BGBl. I Nr. 137/2023
@@ -197,10 +199,11 @@ example : neuesBesoldungsdienstalter 1000 true 182 = 1182 ∧ neuesBesoldungsdie
     ergaenzungszulage94b 200 200 300000 320000 = 0 := by decide
 
 /-- Mitteilung am 10. Jänner 2027: Ende 10. Juli 2027, ein Samstag; bis 12. Juli ist offen, ab 13. Juli zu spät. Verkürzt auf 31. März. -/
-example : zeitenBeruecksichtigbar ⟨2027, 1, 10⟩ ⟨2027, 7, 10⟩ none = .ja ∧ zeitenBeruecksichtigbar ⟨2027, 1, 10⟩ ⟨2027, 7, 12⟩ none = .offen ∧
-    zeitenBeruecksichtigbar ⟨2027, 1, 10⟩ ⟨2027, 7, 13⟩ none = .nein ∧
-    zeitenBeruecksichtigbar ⟨2027, 1, 10⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 3, 31⟩) = .nein ∧
-    zeitenBeruecksichtigbar ⟨2027, 1, 10⟩ ⟨2027, 3, 31⟩ (some ⟨2027, 3, 31⟩) = .ja := by decide +kernel
+example : zeitenBeruecksichtigbar ⟨2027, 1, 10⟩ ⟨2027, 7, 10⟩ none false = .ja ∧ zeitenBeruecksichtigbar ⟨2027, 1, 10⟩ ⟨2027, 7, 12⟩ none false = .offen ∧
+    zeitenBeruecksichtigbar ⟨2027, 1, 10⟩ ⟨2027, 7, 13⟩ none false = .nein ∧
+    zeitenBeruecksichtigbar ⟨2027, 1, 10⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 3, 31⟩) false = .nein ∧
+    zeitenBeruecksichtigbar ⟨2027, 1, 10⟩ ⟨2027, 3, 31⟩ (some ⟨2027, 3, 31⟩) false = .ja ∧
+    zeitenBeruecksichtigbar ⟨2027, 1, 10⟩ ⟨2027, 7, 13⟩ none true = .ja := by decide +kernel
 
 /-! ## Vergleichsstichtag (§ 94c) -/
 

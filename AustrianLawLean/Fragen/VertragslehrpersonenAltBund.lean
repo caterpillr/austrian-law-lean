@@ -25,8 +25,8 @@ theorem frage_vbg_lalt_entgelt : entgelt .l1 1 = some 347560 := by decide
 open AustrianLawLean.VBG.LehramtAltSchemaZwei in
 /-- **Frage:** Wie lange darf ich in Österreich als Vertragslehrerin des Bundes im Schema II L arbeiten?
 **Antwort:** Beim selben Dienstgeber an Schulen, Universitäten und Hochschulen insgesamt höchstens fünf Jahre. Frühere Zeiten im Schema I L oder
-als Beamtin an solchen Einrichtungen zählen mit. Zeiten von Mutterschutz, Karenz oder Präsenz- und Zivildienst können bis zu zwei Jahre
-angerechnet werden, wenn Sie im letzten Unterrichtsjahr mindestens ein Semester unterrichtet haben. -/
+als Beamtin an solchen Einrichtungen zählen mit. Zeiten von Mutterschutz, Karenz oder Präsenz- und Zivildienst zählen bis zu zwei Jahre
+mit, wenn Sie im letzten Unterrichtsjahr mindestens ein Semester unterrichtet haben. -/
 theorem frage_vbg_lalt_fuenf_jahre : gesamtdauerZulaessig 59 1 0 0 = true ∧ gesamtdauerZulaessig 59 2 0 0 = false := by decide
 
 open AustrianLawLean.VBG.LehramtAltEinreihung in

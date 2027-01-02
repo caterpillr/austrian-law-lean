@@ -141,6 +141,7 @@ def ausschreibungNoetig (justizanstalt : Bool) : Wertung := if justizanstalt the
 
 /-- § 90a Abs 2 und 3: Besetzung ohne Verfahren ist möglich, wenn die Stelle unvorhergesehen frei wurde und so rasch zu besetzen ist, dass ein
     Verfahren nicht mehr durchführbar ist, längstens bis zum Ende des laufenden Unterrichtsjahres. Darüber hinaus nur nach Verfahren.
+    Nicht für Justizanstalten (Abs 5).
     `nachUnterrichtsjahr`: Verwendung über das Ende des laufenden Unterrichtsjahres hinaus. @key p90a/abs2/satz1 @key p90a/abs3 -/
 def ohneVerfahrenZulaessig (unvorhergesehen zuRaschFuerVerfahren nachUnterrichtsjahr verfahrenDurchgefuehrt : Bool) : Bool :=
   if nachUnterrichtsjahr then verfahrenDurchgefuehrt else (unvorhergesehen && zuRaschFuerVerfahren) || verfahrenDurchgefuehrt
