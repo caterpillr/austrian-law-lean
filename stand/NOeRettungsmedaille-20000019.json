@@ -1,0 +1,135 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000019",
+  "indizes": [
+    "05 Symbole, Orden und Ehrenzeichen"
+  ],
+  "normen": [
+    {
+      "kurz": "NOeRettungsmedaille",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000019",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40000162",
+      "hash": "sha256:d4eb0c5faf3235974d655a2839872913a5008c47c6da1f38ca7e9f0b282a7c7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/NOeRettungsmedaille/Verleihung.lean"
+      ]
+    },
+    {
+      "kurz": "NOeRettungsmedaille",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000019",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40000161",
+      "hash": "sha256:80b548451c7cb16c403dcd465d811a2a7246a712d97a661ef5c7546c1f2eb919",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/NOeRettungsmedaille/Verleihung.lean"
+      ]
+    },
+    {
+      "kurz": "NOeRettungsmedaille",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000019",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40000163",
+      "hash": "sha256:3853d1876dae764ee78c0d2d9b2fb939a7b4c4db286d30cd0ea467807e991ed4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/NOeRettungsmedaille/Verleihung.lean"
+      ]
+    },
+    {
+      "kurz": "NOeRettungsmedaille",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000019",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40000164",
+      "hash": "sha256:adb044d0a1fd0f95bf435f6fdb1981fc9725b7801a5f926667f5a8f79bb51f5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/NOeRettungsmedaille/Verleihung.lean"
+      ]
+    },
+    {
+      "kurz": "NOeRettungsmedaille",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000019",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LNO40000131",
+      "hash": "sha256:a1f12766b40c89c8ff7047394b5d839f74c57edf91716adce8e0eb9c7eda8272",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/NOeRettungsmedaille/Verleihung.lean"
+      ]
+    },
+    {
+      "kurz": "NOeRettungsmedaille",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000019",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40000160",
+      "hash": "sha256:ca725c18c174aba322c78e5538d4f43b9047d8cbec40a96897f14e768f98ed35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/NOeRettungsmedaille/Verleihung.lean"
+      ]
+    },
+    {
+      "kurz": "NOeRettungsmedaille",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000019",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40000165",
+      "hash": "sha256:eb68a92444502eed9578173a9e4481959cb59615ab3aaba70fad824e10ce77fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/NOeRettungsmedaille/Verleihung.lean"
+      ]
+    },
+    {
+      "kurz": "NOeRettungsmedaille",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000019",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LNO40000166",
+      "hash": "sha256:d621168f798afd7ded4cb5f8fc388f5a3f15218350d0a710f1d5aba5f2058ee1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/NOeRettungsmedaille/Verleihung.lean"
+      ]
+    },
+    {
+      "kurz": "NOeRettungsmedaille",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000019",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40000167",
+      "hash": "sha256:b8d7b1a5441dd6f9c3e6bfb9e30c251ee7d6225f4927a8eeadf84f55a427f1f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/NOeRettungsmedaille/Verleihung.lean"
+      ]
+    }
+  ]
+}

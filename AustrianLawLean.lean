@@ -3097,6 +3097,7 @@ import AustrianLawLean.Fragen.DPMG
 import AustrianLawLean.Fragen.DraussenUebersicht
 import AustrianLawLean.Fragen.Drohnen
 import AustrianLawLean.Fragen.Eherecht
+import AustrianLawLean.Fragen.Ehrungen2
 import AustrianLawLean.Fragen.EhrungenStmk
 import AustrianLawLean.Fragen.EhrungenSymbole
 import AustrianLawLean.Fragen.EigentumErwerbFreizuegigkeit
@@ -6172,6 +6173,7 @@ import AustrianLawLean.NOeProstG.Querschnitt
 import AustrianLawLean.NOeProstG.Verfahren
 import AustrianLawLean.NoeRDG.Beitrag
 import AustrianLawLean.NoeRDG.Rettungsdienst
+import AustrianLawLean.NOeRettungsmedaille.Verleihung
 import AustrianLawLean.NOeSBG.Zulassung
 import AustrianLawLean.NOeSHAG.Ansprueche
 import AustrianLawLean.NOeSHAG.Berechtigung
@@ -7406,6 +7408,7 @@ import AustrianLawLean.StmkHKanlG.Begriffe
 import AustrianLawLean.StmkHKanlG.Ueberpruefung
 import AustrianLawLean.StmkHKanlVO.Ueberpruefung
 import AustrianLawLean.StmkHSchG.Hinweisgeber
+import AustrianLawLean.StmkHybridsaatgutG.Vermehrung
 import AustrianLawLean.StmkJagdG.Abschuss
 import AustrianLawLean.StmkJagdG.Grund
 import AustrianLawLean.StmkJagdG.Jagdgebiet
@@ -9296,6 +9299,7 @@ import AustrianLawLean.WrSBBG.Uebergang
 import AustrianLawLean.WrSFG.Fristen
 import AustrianLawLean.WrSG.Pflichten
 import AustrianLawLean.WrSG.Sammlung
+import AustrianLawLean.WrSymbole.Wappen
 import AustrianLawLean.WrTanzG.Anerkennung
 import AustrianLawLean.WrTanzG.Betrieb
 import AustrianLawLean.WrTanzG.Bewilligung
