@@ -60,14 +60,14 @@ Zeiten zu Gebietskörperschaften innerhalb der Europäischen Union ebenso zu. **
 
 ## Mutation
 
-`tools/mutiere.py` (2. Jänner 2027): 140 Mutanten, 138 gültig, alle getötet; 2 ungültig. Jeder Satz hat einen brechenden Mutanten.
+`tools/mutiere.py` (2. Jänner 2027): 145 Mutanten, 143 gültig, alle getötet; 2 ungültig. Jeder Satz hat einen brechenden Mutanten.
 
 ## Nicht modelliert
 
-Die Gruppen Vertragslehrpersonen, Hochschulen und Universitäten (§ 91l, §§ 49k, 49r, 54f, 58c), die Gleitpension (§ 253c ASVG ist aufgehoben),
+Die Gruppen Vertragslehrpersonen und Hochschulen (§ 91l), die Sonderregeln der §§ 54f und 58c für Universitätslehrer, die Gleitpension (§ 253c ASVG ist aufgehoben),
 die Rechenwerte nach dem BMSVG (`BMSVG.Abfertigung`), die Zinsen und die Fälligkeit.
 
-@nicht-modelliert p84/abs1/z2, p84/abs1/z2a, p84/abs1/z2b, p84/abs1/z2c, p84/abs1/z3, p84/abs1/z4: Vertragslehrpersonen, Hochschul- und Universitätslehrer und die Schulgruppen haben eigene Ausnahmen (§§ 49k, 49r, 54f, 58c, 91l), die nicht modelliert sind; ob für sie alt gilt, bleibt offen.
+@nicht-modelliert p84/abs1/z2, p84/abs1/z2a, p84/abs1/z2b, p84/abs1/z2c: Vertragslehrpersonen, Hochschullehrpersonen und die Schulgruppen haben eigene Stichtage und Ausnahmen (§ 91l), die nicht modelliert sind; ob für sie alt gilt, bleibt offen. Die Ausnahmen für Universitätslehrer (§§ 49k, 49r) rechnen `VBG.Universitaetsprofessoren` und `VBG.AssistentenEntgelt`; §§ 54f und 58c sind nicht modelliert.
 @nicht-modelliert p84/abs3c/satz1, p84/abs3c/z1, p84/abs3c/z2, p84/abs3c/s1, p84/abs3d, p84/abs3e/satz1, p84/abs3e/satz2, p84/abs3e/z1, p84/abs3e/z2, p84/abs3e/s1: Die Gleitpension (§ 253c ASVG) ist aufgehoben; die Bestimmungen betreffen nur Altfälle, die das Modell nicht rechnet.
 @nicht-modelliert p84/abs3a/satz3, p84/abs3a/satz4: Haben beide Ehepartner oder Elternteile im öffentlichen Dienst einen Anspruch aus demselben Anlass, geht der früher entstandene, bei Gleichzeitigkeit der des älteren Ehegatten oder der Mutter vor; das Modell fragt nur, ob der Anlass schon genutzt wurde, und kann bei gleichzeitigen Ansprüchen zwei bejahen.
 @nicht-modelliert p84/abs8: § 3a-Zeiten werden wie eine Abfertigung nach Abs 5 Z 3 behandelt; das Modell fragt die Zeit nicht ab und rechnet sie nicht aus.
@@ -86,12 +86,15 @@ open Grundlagen.Datum
 
 /-- § 84 Abs 1 Z 1 und 5 und Schlussteil: Die alte Abfertigung gilt bei Beginn des Dienstverhältnisses vor dem 1. Jänner 2003 (Entlohnungsschemata
     v, h, I, II, k und u1) und, auch bei späterem Beginn, wenn Vordienstzeiten zu einer Gebietskörperschaft für die Vorrückung angerechnet werden,
-    bei deren Ende keine Abfertigung gebührte oder diese rückerstattet wurde (Z 5). Dann gilt § 35 nicht; sonst gilt das BMSVG.
-    @key p84/abs1/satz1 @key p84/abs1/z1 @key p84/abs1/z5/satz1 @key p84/abs1/z5/satz2 @key p84/abs1/s1 -/
-def system (beginn : Datum) (anrechnungNachZ5 : Bool) : BMSVG.Abfertigung.System :=
-  if anrechnungNachZ5 then .abfertigungAlt else BMSVG.Abfertigung.systemFuer beginn.jahr
+    bei deren Ende keine Abfertigung gebührte oder diese rückerstattet wurde (Z 5). Für Universitätsprofessoren und -assistenten nach Abschnitt IIc
+    (Z 3) und Universitätslehrer nach den Abschnitten III und IV (Z 4) nennt § 84 keinen Stichtag: auch dann alt. Dann gilt § 35 nicht; sonst
+    gilt das BMSVG. Staff Scientists (Abschnitt IIc, 4. Unterabschnitt) fallen nicht unter Z 3, sondern als u1 unter Z 1.
+    @key p84/abs1/satz1 @key p84/abs1/z1 @key p84/abs1/z3 @key p84/abs1/z4 @key p84/abs1/z5/satz1 @key p84/abs1/z5/satz2 @key p84/abs1/s1 -/
+def system (beginn : Datum) (anrechnungNachZ5 universitaetslehrerZ3oder4 : Bool) : BMSVG.Abfertigung.System :=
+  if anrechnungNachZ5 || universitaetslehrerZ3oder4 then .abfertigungAlt else BMSVG.Abfertigung.systemFuer beginn.jahr
 
-example : system ⟨2002, 12, 31⟩ false = .abfertigungAlt ∧ system ⟨2003, 1, 1⟩ false = .abfertigungNeu ∧ system ⟨2010, 5, 1⟩ true = .abfertigungAlt := by
+example : system ⟨2002, 12, 31⟩ false false = .abfertigungAlt ∧ system ⟨2003, 1, 1⟩ false false = .abfertigungNeu ∧
+    system ⟨2010, 5, 1⟩ true false = .abfertigungAlt ∧ system ⟨2003, 5, 1⟩ false true = .abfertigungAlt := by
   decide
 
 /-- § 84 Abs 1 Z 5 Satz 2: Zählt die frühere Zeit für die Anwendung der alten Abfertigung? Nicht, wenn die Abfertigung im früheren Verhältnis erloschen ist

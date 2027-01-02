@@ -1,0 +1,5 @@
+## 2. Ausbildung, Arbeit und Soziales
+
+- **Wer Assistent nach dem Vertragsbedienstetengesetz war, bekommt nach dem Vertragsablauf erst ab vier Jahren eine Abfertigung.** Sie beträgt 40 Prozent eines Jahresbruttoentgelts und entfällt bei unmittelbarer Übernahme durch Bund oder Universität oder bei einem zweiten Dienstverhältnis ab halbem Ausmaß zu einer Gebietskörperschaft; bei Vertretungsverträgen ist die Lage offen (§ 49r Abs 1 und 2 VBG, `vbg_ass_abfertigung_erst_ab_vier_jahren`).
+- **Befristete Vertragsprofessuren bringen nach fünf Jahren 20 Prozent, nach sieben Jahren 25 Prozent Abfertigung.** Darunter gibt es bei Zeitablauf keine; dieselben Ausschlüsse wie bei Assistenten gelten, und bei Vertretungen ist die Lage offen (§ 49k Abs 1 bis 3 VBG, `vbg_prof_abfertigung_erst_ab_fuenf_jahren`).
+- **Unbezahlte Freistellungen zählen für Universitätslehrer nach dem Vertragsbedienstetengesetz voll zur Dienstzeit.** Für Beamtinnen und Beamte gilt dagegen ein Höchstmaß (§ 49d Abs 2 VBG, § 160 Abs 2 BDG, `vbg_uni_freistellung_zaehlt_ohne_deckel`).
