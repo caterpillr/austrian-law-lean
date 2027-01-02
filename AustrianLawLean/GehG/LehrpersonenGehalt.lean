@@ -52,7 +52,7 @@ rechnet für L 3 den 13. Monat in denselben Gehaltsstufen (**Lesart**).
 @nicht-modelliert p55/abs3/satz1: die Abweichung von § 10 Abs 1 Z 1 und Abs 3 betrifft nur, welcher Zeitraum als Jahr zählt; die Rechnung der Hemmung steht in `GehG.Einstufung`, das Schuljahr selbst ist gerechnet
 @nicht-modelliert p55a/abs3/satz3: Anmerkung zum aufgehobenen Abs 4, kein Normtext
 
-Mutation: siehe Bericht.
+Mutation (`tools/mutiere.py`): 356 gültige Mutanten, alle getötet; `hoechsteStufe` hat keinen gültigen Mutanten.
 
 Keine Rechtsauskunft. Siehe README.
 -/
