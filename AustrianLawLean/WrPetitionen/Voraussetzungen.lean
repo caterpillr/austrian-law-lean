@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Landesrecht in der Fassung vom 2. Jänner 2027 (Gesetz Nr. 20000324 „Petitionen in Wien“). Dokumentnummern: Art. I § 1
+Fassung: RIS, Landesrecht in der Fassung vom 2. Jänner 2027 (Gesetzesnummer `20000324`, „Petitionen in Wien“). Dokumentnummern: Art. I § 1
 `LWI40015597` (seit 1. 1. 2023; davor `LWI40010009` vom 16. 7. 2014 bis 31. 12. 2022 und `LWI40006173` vom 22. 1. 2013 bis 15. 7. 2014),
 Art. I § 3 `LWI40015599` (seit 1. 1. 2023; davor `LWI40010011` bis 31. 12. 2022 und `LWI40006175` bis 15. 7. 2014), Art. II `LWI40006177`
 (seit 22. 1. 2013), Art. III `LWI40010013` (seit 16. 7. 2014). Zitate (wörtlich, RIS):
@@ -58,22 +58,24 @@ Ursprungsgesetzes. Welche Bestimmung der heutigen Fassung das ist, sagt der Text
 
 ## Nicht modelliert
 
-@nicht-modelliert art1p1/abs2: Form der Einbringung (Papier, elektronisch mit Bürgerkarte oder E-ID, Originalunterschrift) ist nicht geprüft
-@nicht-modelliert art1p1/abs3: Veröffentlichung der Voraussetzungen für Online-Einbringung; keine Rechtsfolge im Modell
-@nicht-modelliert art1p1/abs4: Veröffentlichung der Petition im Internet und personenbezogener Daten; Datenschutz nicht geprüft
-@nicht-modelliert art1p2/abs1: Weiterleitung durch die amtsführende Stadträtin mit begründeter Empfehlung; Zuständigkeit nicht geprüft
-@nicht-modelliert art1p2/abs2: Zusammensetzung des Petitionsausschusses nach § 50 der Wiener Stadtverfassung
-@nicht-modelliert art1p3/abs2: Behandlung ohne Verzug, auch in der sitzungsfreien Zeit; keine Frist im Modell
-@nicht-modelliert art1p3/abs4: Maßnahmen des Ausschusses (Stellungnahmen, Empfehlungen, begründeter Abschluss) sind Entscheidungen, nicht berechnet
-@nicht-modelliert art1p3/abs5: Veröffentlichung der Stellungnahmen; Datenschutz nicht geprüft
-@nicht-modelliert art1p4/abs1: mündliche Erläuterung in öffentlicher Sitzung, Redezeit 10 und 30 Minuten
-@nicht-modelliert art1p4/abs2: Bild- und Tonaufzeichnung nur mit Einwilligung; Datenschutz nicht geprüft
-@nicht-modelliert art1p5/abs1: schriftliche Beantwortung und Veröffentlichung der Protokolle; keine Rechnung
-@nicht-modelliert art1p5/abs2: jährlicher Bericht an den Gemeinderat
+@nicht-modelliert p1/abs2: Form der Einbringung (Papier, elektronisch mit Bürgerkarte oder E-ID, Originalunterschrift) ist nicht geprüft
+@nicht-modelliert p1/abs3: Veröffentlichung der Voraussetzungen für Online-Einbringung; keine Rechtsfolge im Modell
+@nicht-modelliert p1/abs4: Veröffentlichung der Petition im Internet und personenbezogener Daten; Datenschutz nicht geprüft
+@nicht-modelliert p2/abs1: Weiterleitung durch die amtsführende Stadträtin mit begründeter Empfehlung; Zuständigkeit nicht geprüft
+@nicht-modelliert p2/abs2: Zusammensetzung des Petitionsausschusses nach § 50 der Wiener Stadtverfassung
+@nicht-modelliert p3/abs2: Behandlung ohne Verzug, auch in der sitzungsfreien Zeit; keine Frist im Modell
+@nicht-modelliert p3/abs4: Maßnahmen des Ausschusses (Stellungnahmen, Empfehlungen, begründeter Abschluss) sind Entscheidungen, nicht berechnet
+@nicht-modelliert p3/abs5: Veröffentlichung der Stellungnahmen; Datenschutz nicht geprüft
+@nicht-modelliert p4/abs1: mündliche Erläuterung in öffentlicher Sitzung, Redezeit 10 und 30 Minuten
+@nicht-modelliert p4/abs2: Bild- und Tonaufzeichnung nur mit Einwilligung; Datenschutz nicht geprüft
+@nicht-modelliert p5/abs1: schriftliche Beantwortung und Veröffentlichung der Protokolle; keine Rechnung
+@nicht-modelliert p5/abs2: jährlicher Bericht an den Gemeinderat
 @nicht-modelliert art3/abs1: Inkrafttreten am Tag nach der Kundmachung; das Kundmachungsdatum steht nicht im Text, das Modell nimmt kein Datum an
 @nicht-modelliert art3/abs2: „Art. I Z 2 gilt nur für Petitionen, die nach dem Inkrafttreten dieses Gesetzes eingebracht werden.“ Welche Bestimmung der heutigen Fassung „Z 2“ meint, sagt der Text nicht; offen, deshalb nicht gerechnet
 @nicht-modelliert art3/abs3: Verfassungsbestimmung (Art. II) mit Inkrafttreten am Tag nach der Kundmachung
 -/
+
+-- Modultabelle: Art. 1 §§ 1, 3, 5 und Art. 2 Wiener Petitionsgesetz (500 Unterschriften, Hauptwohnsitz, Jahresfrist, Behandlung) | `unterzeichnerGueltig`, `petitionAusschussPflicht`, `unterstuetzungFrist`, `zustaendigeStelle`
 
 namespace AustrianLawLean.WrPetitionen.Voraussetzungen
 
@@ -81,7 +83,7 @@ open AustrianLawLean.Grundlagen
 
 /-- Art. I § 1 Abs 1 Z 1 Wiener Petitionsgesetz: Unterschrift einer Person, die beim Einlangen das 16. Lebensjahr vollendet hat und in Wien
     den Hauptwohnsitz hat. Der Hauptwohnsitz ist eine Tatsache (Eingabe). Stichtag 1. 1. 2023 (Geltungsbeginn der Fassung): davor `offen`.
-    @key art1p1/abs1/z1 -/
+    @key p1/abs1/z1 -/
 def unterzeichnerGueltig (geburt einlangen : Datum) (hauptwohnsitzWien : Bool) : Wertung.Wertung :=
   let stichtag : Datum := ⟨2023, 1, 1⟩
   if Datum.lt einlangen stichtag then .offen
@@ -90,20 +92,20 @@ def unterzeichnerGueltig (geburt einlangen : Datum) (hauptwohnsitzWien : Bool) :
   else .nein
 
 /-- Art. I § 1 Abs 1 Z 1: die Zahl der gültigen Unterschriften erreicht 500 (`ja`) oder nicht (`nein`). Die Zahl selbst ist eine Eingabe.
-    @key art1p1/abs1/z1 -/
+    @key p1/abs1/z1 -/
 def quorumErreicht (gueltige : Nat) : Bool :=
   500 ≤ gueltige
 
 /-- Art. I § 1 Abs 1 (mit Schlussteil): Behandlungspflicht des Petitionsausschusses, wenn Z 1 (Quorum) und Z 2 (Verwaltungsangelegenheit
     der Gemeinde) erfüllt sind. Ein festes Versagen entscheidet `nein` (Kleene-Verknüpfung).
-    @key art1p1/abs1/z2
-    @key art1p1/abs1/s1 -/
+    @key p1/abs1/z2
+    @key p1/abs1/s1 -/
 def petitionAusschussPflicht (gueltige : Nat) (verwaltungsangelegenheit : Wertung.Wertung) : Wertung.Wertung :=
   Wertung.Wertung.und (Wertung.Wertung.ofBool (quorumErreicht gueltige)) verwaltungsangelegenheit
 
 /-- Art. I § 3 Abs 1: der Ausschuss kann die Zulässigkeit auch vor dem Quorum feststellen. Wenn er das tut, ist das Ergebnis
     `offen` (das Modell kennt den Beschluss nicht), außer es liegt schon fest, dass Z 2 nicht erfüllt ist.
-    @key art1p3/abs1 -/
+    @key p3/abs1 -/
 def ausschussVorabOffen (gueltige : Nat) (verwaltungsangelegenheit : Wertung.Wertung) : Wertung.Wertung :=
   match verwaltungsangelegenheit with
   | .nein => .nein
@@ -111,7 +113,7 @@ def ausschussVorabOffen (gueltige : Nat) (verwaltungsangelegenheit : Wertung.Wer
 
 /-- Art. I § 3 Abs 3: nach einer Einladung mit Hinweis bleibt die Pflicht nur, wenn die einbringende Person erscheint oder die Vertretung.
     Ohne Hinweis in der Einladung ist die Rechtsfolge nicht geregelt: `offen`.
-    @key art1p3/abs3 -/
+    @key p3/abs3 -/
 def weiterbehandlungPflicht (einladungMitHinweis : Bool) (erschienen : Wertung.Wertung) : Wertung.Wertung :=
   if !einladungMitHinweis then .offen
   else match erschienen with
@@ -121,7 +123,7 @@ def weiterbehandlungPflicht (einladungMitHinweis : Bool) (erschienen : Wertung.W
 
 /-- Art. I § 1 Abs 5: die Unterstützung ist möglich bis zum Ablauf eines Jahres ab der Veröffentlichung. Der Jahrestag der
     Veröffentlichung ist `offen` (Lesart, Kopf); davor `ja`, danach `nein`.
-    @key art1p1/abs5 -/
+    @key p1/abs5 -/
 def unterstuetzungFrist (veroeffentlicht am : Datum) : Wertung.Wertung :=
   let ende := Datum.plusJahre veroeffentlicht 1
   if Datum.lt am ende then .ja
