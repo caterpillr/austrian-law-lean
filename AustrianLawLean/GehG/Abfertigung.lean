@@ -266,13 +266,14 @@ example : zaehlendeFremdmonate musterFremdzeit = 60 ∧ zaehlendeFremdmonate { m
 /-! ## Rückerstattung (§ 27 Abs 4 und 5) -/
 
 /-- § 27 Abs 4: Wer nach § 26 Abs 3 ausgetreten ist und innerhalb von sechs Monaten in ein öffentlich-rechtliches Dienstverhältnis zu einer inländischen
-    Gebietskörperschaft aufgenommen wird, hat die erhaltene Abfertigung zurückzuerstatten. Vertragsverhältnisse nennt der Satz nicht (`offen`).
+    Gebietskörperschaft aufgenommen wird, hat die erhaltene Abfertigung zurückzuerstatten. Vertragsverhältnisse und eine Aufnahme vor dem Ende nennt der Satz nicht (`offen`).
     @key p27/abs4 -/
 def rueckzuerstatten (nachAbs3Erhalten oeffentlichRechtlich : Bool) (ende aufnahme : Datum) : Wertung :=
-  if !nachAbs3Erhalten || !oeffentlichRechtlich then .offen
+  if !nachAbs3Erhalten || !oeffentlichRechtlich || lt aufnahme ende then .offen
   else if le aufnahme (plusMonate ende 6) then .ja else .nein
 
 example : rueckzuerstatten true true ⟨2027, 1, 31⟩ ⟨2027, 7, 31⟩ = .ja ∧ rueckzuerstatten true true ⟨2027, 1, 31⟩ ⟨2027, 8, 1⟩ = .nein ∧
+    rueckzuerstatten true true ⟨2027, 1, 31⟩ ⟨2027, 1, 30⟩ = .offen ∧ rueckzuerstatten true true ⟨2027, 1, 31⟩ ⟨2027, 1, 31⟩ = .ja ∧
     rueckzuerstatten true false ⟨2027, 1, 31⟩ ⟨2027, 2, 1⟩ = .offen ∧ rueckzuerstatten false true ⟨2027, 1, 31⟩ ⟨2027, 2, 1⟩ = .offen := by decide
 
 /-- § 27 Abs 5 Satz 2 und 3: Der Rückerstattungsanspruch verjährt nach drei Jahren ab der Aufnahme; § 13b Abs 4 (Hemmung und Unterbrechung) gilt sinngemäß und ist
