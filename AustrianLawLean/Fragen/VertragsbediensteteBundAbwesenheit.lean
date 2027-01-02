@@ -24,8 +24,9 @@ theorem frage_vbgbund_krankenstand :
 
 open AustrianLawLean.VBG.Dienstverhinderung in
 /-- **Frage:** Ich bin seit einem Jahr krank. Endet damit mein Dienstverhältnis beim Bund in Österreich?
-**Antwort:** Ja, außer die Fortsetzung wurde vorher vereinbart. Man muss Sie mindestens drei Monate vorher nachweislich verständigen. Kommt
-die Nachricht später, endet es erst drei Monate danach, und nur, wenn Sie bis dahin nicht zurück sind oder verlängert wurde. -/
+**Antwort:** In der Regel ja, außer die Fortsetzung wurde vorher vereinbart. Man muss Sie aber mindestens drei Monate vorher nachweislich
+verständigen. Kommt die Nachricht später, endet es erst drei Monate danach. Sind Sie bis dahin zurück im Dienst oder wurde verlängert, endet
+es nicht. -/
 theorem frage_vbgbund_jahr_krank :
     endeNachLangerVerhinderung true false ⟨2027, 1, 1⟩ (some ⟨2027, 11, 15⟩) false = .am ⟨2028, 2, 15⟩ := by
   decide
@@ -52,7 +53,8 @@ open AustrianLawLean.VBG.Freistellung in
 /-- **Frage:** Mein achtjähriges Kind ist noch einmal krank, meine Woche Pflegefreistellung beim Bund in Österreich ist schon verbraucht. Gibt es
 mehr?
 **Antwort:** Ja, eine zweite Woche, wenn das Kind noch unter zwölf ist und im gemeinsamen Haushalt lebt. Beim eigenen Kind reicht auch ohne
-gemeinsamen Haushalt. Mehr als zwei Wochen im Jahr gibt es dafür nicht. -/
+gemeinsamen Haushalt. Mehr als zwei Wochen im Jahr gibt es dafür nicht; danach können Sie offenen
+Urlaub ohne Vereinbarung antreten. -/
 theorem frage_vbgbund_zweite_woche :
     zweiteWoche true true 8 false = true ∧ reststunden 40 40 true = 40 := by
   decide

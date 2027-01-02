@@ -270,9 +270,7 @@ def rehaBegleitung (erfasstesKind bewilligt : Bool) (alter bereitsWochen wochen 
     zusammen höchstens vier Wochen, keine Pflegefreistellung im Anlassfall. Nacheinander mehr als vier Wochen zusammen, jede Person höchstens vier: offen.
     @key p29p/abs2/satz1 @key p29p/abs2/satz2 @key p29p/abs2/satz3 @key p29p/abs2/satz4 -/
 def rehaAufteilung (gleichzeitig : Bool) (therapeutischNotwendig : Wertung) (wochenEins wochenZwei : Nat) (pflegefreistellungGenommen : Bool) : Wertung :=
-  if !gleichzeitig && !pflegefreistellungGenommen && decide (4 < wochenEins + wochenZwei)
-      && decide (wochenEins ≤ 4) && decide (wochenZwei ≤ 4) then .offen
-  else BDG.Freistellung.rehaAufteilung gleichzeitig therapeutischNotwendig wochenEins wochenZwei pflegefreistellungGenommen
+  BDG.Freistellung.rehaAufteilung gleichzeitig therapeutischNotwendig wochenEins wochenZwei pflegefreistellungGenommen
 
 /-- § 29p Abs 3 VBG: Bewilligung spätestens eine Woche nach Zugang bei der Personalstelle vorlegen, mit Beginn und Dauer; Ergebnis: rechtzeitig am `tag`?
     @key p29p/abs3 -/
