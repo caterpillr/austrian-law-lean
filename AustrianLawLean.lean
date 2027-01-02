@@ -3317,6 +3317,7 @@ import AustrianLawLean.Fragen.GaragenTechnik
 import AustrianLawLean.Fragen.GaragenUmfang
 import AustrianLawLean.Fragen.Gebuehrengruende
 import AustrianLawLean.Fragen.GehaltBeamteBezuege
+import AustrianLawLean.Fragen.GehaltBeamteNebengebuehren
 import AustrianLawLean.Fragen.Gelegenheitsverkehr
 import AustrianLawLean.Fragen.Gemeindeabgaben1
 import AustrianLawLean.Fragen.Gemeindeabgaben2
@@ -4384,13 +4385,18 @@ import AustrianLawLean.GebG.Eingaben
 import AustrianLawLean.GebG.Mietvertrag
 import AustrianLawLean.GebG.Reisedokumente
 import AustrianLawLean.GebG.Wettgebuehr
+import AustrianLawLean.GehG.Ausland
 import AustrianLawLean.GehG.Ausscheiden
 import AustrianLawLean.GehG.Bezuege
 import AustrianLawLean.GehG.Einstufung
 import AustrianLawLean.GehG.Gehaltsschema
 import AustrianLawLean.GehG.Grundsaetze
 import AustrianLawLean.GehG.Kuerzungen
+import AustrianLawLean.GehG.Mehrdienste
+import AustrianLawLean.GehG.Nebengebuehren
+import AustrianLawLean.GehG.Pensionsbeitrag
 import AustrianLawLean.GehG.Ueberstellung
+import AustrianLawLean.GehG.Zulagen
 import AustrianLawLean.GelverkG.Ausuebung
 import AustrianLawLean.GelverkG.Berufszugang
 import AustrianLawLean.GelverkG.Betriebsordnung
@@ -5941,6 +5947,7 @@ import AustrianLawLean.Meldepflichten.DevG
 import AustrianLawLean.Meldepflichten.DMG
 import AustrianLawLean.Meldepflichten.ForstG
 import AustrianLawLean.Meldepflichten.GEHG1
+import AustrianLawLean.Meldepflichten.GEHG2
 import AustrianLawLean.Meldepflichten.GewO
 import AustrianLawLean.Meldepflichten.GSVG1
 import AustrianLawLean.Meldepflichten.GSVG7
