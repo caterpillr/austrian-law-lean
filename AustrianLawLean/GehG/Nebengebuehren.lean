@@ -114,15 +114,18 @@ example : pauschalierbar .ueberstunden .ja = .ja ∧ pauschalierbar .sonnFeierta
     pauschalierbar .verlaengerterDienstplan .ja = .nein ∧ pauschalierbar .sonnFeiertagszulage .ja = .nein ∧ pauschalierbar .belohnung .ja = .nein ∧
     pauschalierbar .volksgruppen .ja = .nein := by decide
 
-/-- § 15 Abs 2 Satz 2 und Abs 2a: Zustimmung der Bundeskanzlerin oder des Bundeskanzlers zur Pauschalierung: nötig bei Z 1, 3 bis 6 und 10. Nicht
-    nötig bei der Aufnahme in das öffentlich-rechtliche Dienstverhältnis, wenn das Pauschale am Ende des unmittelbar vorangegangenen
+/-- § 15 Abs 2 Satz 2 und Abs 2a: Zustimmung der Bundeskanzlerin oder des Bundeskanzlers zur Pauschalierung: nötig bei Z 1, 3 bis 6 und 10.
+    Für die Erschwernis-, Gefahren- und Fehlgeldzulage (Z 8, 9, 11) verlangen sie §§ 19a Abs 2, 19b Abs 2 und 20a Abs 2. Nicht
+    nötig nach Z 1, 3 bis 6 und 10 bei der Aufnahme in das öffentlich-rechtliche Dienstverhältnis, wenn das Pauschale am Ende des unmittelbar vorangegangenen
     Dienstverhältnisses als Vertragsbediensteter des Bundes nach § 22 Abs 1 VBG mit § 15 Abs 2 bezogen wurde (Z 1) und Voraussetzungen, Art und
-    Ausmaß unverändert sind (Z 2). @key 10008163/p15/abs2/satz2 @key 10008163/p15/abs2a/satz1 @key 10008163/p15/abs2a/z1 @key 10008163/p15/abs2a/z2 -/
+    Ausmaß unverändert sind (Z 2); diese Ausnahme gilt nur „abweichend vom Abs. 2“, also nicht für Z 8, 9 und 11. @key 10008163/p15/abs2/satz2 @key 10008163/p15/abs2a/satz1 @key 10008163/p15/abs2a/z1 @key 10008163/p15/abs2a/z2 -/
 def zustimmungNoetig (art : Art) (beiAufnahme vorherAlsVbBezogen unveraendert : Bool) : Bool :=
-  decide (ziffer art ∈ [1, 3, 4, 5, 6, 10]) && !(beiAufnahme && vorherAlsVbBezogen && unveraendert)
+  decide (ziffer art ∈ [8, 9, 11]) ||
+    (decide (ziffer art ∈ [1, 3, 4, 5, 6, 10]) && !(beiAufnahme && vorherAlsVbBezogen && unveraendert))
 
 example : zustimmungNoetig .ueberstunden false false false = true ∧ zustimmungNoetig .verlaengerterDienstplan false false false = false ∧
-    zustimmungNoetig .erschwernis false false false = false ∧ zustimmungNoetig .aufwand false false false = true ∧
+    zustimmungNoetig .erschwernis false false false = true ∧ zustimmungNoetig .gefahr true true true = true ∧
+    zustimmungNoetig .fehlgeld true true true = true ∧ zustimmungNoetig .aufwand true true true = false ∧ zustimmungNoetig .aufwand false false false = true ∧
     zustimmungNoetig .journaldienst true true true = false ∧ zustimmungNoetig .journaldienst true true false = true ∧
     zustimmungNoetig .journaldienst true false true = true ∧ zustimmungNoetig .journaldienst false true true = true := by decide
 
@@ -138,19 +141,21 @@ inductive Einheit where
 
 /-- § 15 Abs 3: Einheit des Pauschales. Überstundenvergütung und Sonn- und Feiertagsvergütung: Einzelpauschale in Prozent des Gehalts samt Zulagen,
     Gruppenpauschale in Prozent des Referenzbetrags (Z 1, 2). Z 2, 4 bis 6, 8 und 9: Prozent des Referenzbetrags (Z 3). Übrige: Eurobetrag (Z 4).
-    `verlaengerterDienstplan` wird über § 16a Abs 4 miterfasst; `none` für die Sonn- und Feiertagszulage, die nach Abs 2 nicht pauschaliert wird. Die Gruppenpauschale für im Wesentlichen gleichartige
+    `verlaengerterDienstplan` wird über § 16a Abs 4 miterfasst; `none` für die Sonn- und Feiertagszulage, die Belohnung
+    und die Vergütung nach § 20d, die nach Abs 2 nicht pauschaliert werden. Die Gruppenpauschale für im Wesentlichen gleichartige
     Dienste ist nach Abs 2 Satz 3 zulässig (`gruppenpauschale`).
     @key 10008163/p15/abs3/satz1 @key 10008163/p15/abs3/z1 @key 10008163/p15/abs3/z2 @key 10008163/p15/abs3/z3 @key 10008163/p15/abs3/z4 @key 10008163/p15/abs2/satz3 -/
 def pauschaleEinheit (art : Art) (gruppenpauschale : Bool) : Option Einheit :=
   match art with
   | .ueberstunden | .sonnFeiertagsverguetung => some (if gruppenpauschale then .prozentReferenzbetrag else .prozentGehalt)
   | .verlaengerterDienstplan | .journaldienst | .bereitschaft | .mehrleistung | .erschwernis | .gefahr => some .prozentReferenzbetrag
-  | .aufwand | .fehlgeld | .belohnung | .volksgruppen => some .euro
-  | .sonnFeiertagszulage => none
+  | .aufwand | .fehlgeld => some .euro
+  | .sonnFeiertagszulage | .belohnung | .volksgruppen => none
 
 example : pauschaleEinheit .ueberstunden false = some .prozentGehalt ∧ pauschaleEinheit .sonnFeiertagsverguetung true = some .prozentReferenzbetrag ∧
     pauschaleEinheit .verlaengerterDienstplan false = some .prozentReferenzbetrag ∧ pauschaleEinheit .gefahr false = some .prozentReferenzbetrag ∧
-    pauschaleEinheit .fehlgeld false = some .euro ∧ pauschaleEinheit .aufwand true = some .euro ∧ pauschaleEinheit .sonnFeiertagszulage true = none := by
+    pauschaleEinheit .fehlgeld false = some .euro ∧ pauschaleEinheit .aufwand true = some .euro ∧ pauschaleEinheit .sonnFeiertagszulage true = none ∧
+    pauschaleEinheit .belohnung false = none ∧ pauschaleEinheit .volksgruppen false = none := by
   decide
 
 /-- § 15 Abs 4: Pauschalierte Nebengebühren sind mit dem Monatsbezug im Voraus auszuzahlen; der Auszahlungstag ist der des Monatsbezugs
@@ -250,7 +255,7 @@ example : verringerungWirkt ⟨2027, 3, 1⟩ ⟨2027, 8, 31⟩ ⟨2027, 3, 1⟩ 
 
 example : [Art.ueberstunden, .verlaengerterDienstplan, .sonnFeiertagsverguetung, .sonnFeiertagszulage, .journaldienst, .bereitschaft, .mehrleistung,
     .belohnung, .erschwernis, .gefahr, .aufwand, .fehlgeld, .volksgruppen].map (fun a => zustimmungNoetig a false false false) =
-    [true, false, true, true, true, true, true, false, false, false, true, false, false] := by decide
+    [true, false, true, true, true, true, true, false, true, true, true, true, false] := by decide
 
 example : massnahme false false = false ∧ massnahme true false = true ∧ massnahme false true = true ∧
     nachWiederantritt true .karenzurlaubOderKarenz true 30000 10 31 30 = some 20000 := by decide
