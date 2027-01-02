@@ -1,0 +1,42 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000720",
+  "indizes": [
+    "9270 Kinder- und Jugendhilfe, Kinderheime"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir KJH-Beirat-VergütungsV",
+      "gesetzesnummer": "20000720",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40040944",
+      "dateien": [
+        "AustrianLawLean/TirKJHBeirat/Verguetung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir KJH-Beirat-VergütungsV",
+      "gesetzesnummer": "20000720",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40040945",
+      "dateien": [
+        "AustrianLawLean/TirKJHBeirat/Verguetung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir KJH-Beirat-VergütungsV",
+      "gesetzesnummer": "20000720",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40040946",
+      "dateien": [
+        "AustrianLawLean/TirKJHBeirat/Verguetung.lean"
+      ]
+    }
+  ]
+}

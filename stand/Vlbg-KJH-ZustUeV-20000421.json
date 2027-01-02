@@ -1,0 +1,35 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000421",
+  "indizes": [
+    "52 Familie, Jugend und Frauen"
+  ],
+  "normen": [
+    {
+      "kurz": "Vlbg KJH-ZustÜV",
+      "gesetzesnummer": "20000421",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40045990",
+      "dateien": [
+        "AustrianLawLean/VbgKJHUebertragung/Zustaendigkeit.lean"
+      ],
+      "historisch": [
+        "LVB40005994",
+        "LVB40011112"
+      ]
+    },
+    {
+      "kurz": "Vlbg KJH-ZustÜV",
+      "gesetzesnummer": "20000421",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40045991",
+      "dateien": [
+        "AustrianLawLean/VbgKJHUebertragung/Zustaendigkeit.lean"
+      ]
+    }
+  ]
+}
