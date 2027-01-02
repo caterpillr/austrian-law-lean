@@ -284,4 +284,7 @@ example : hoechstensEineStrafe 1 = true ∧ hoechstensEineStrafe 2 = false := by
 example : veroeffentlichungZulaessig .ja true false = .ja ∧ veroeffentlichungZulaessig .ja true true = .ja ∧
     veroeffentlichungZulaessig .ja false true = .nein ∧ veroeffentlichungZulaessig .nein true false = .nein := by decide
 
+example : strafeZulaessig (.untersagung 1) true .nein = .ja ∧ strafeZulaessig (.untersagung 4) false .offen = .offen ∧
+    strafeZulaessig (.untersagung 12) false .offen = .offen ∧ strafeZulaessig (.untersagung 13) false .offen = .nein := by decide
+
 end AustrianLawLean.AerzteG.Disziplinarstrafen

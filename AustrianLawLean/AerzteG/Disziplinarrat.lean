@@ -433,4 +433,9 @@ example : anzeigeAnStaatsanwaltschaft true .ja = .ja ∧ anzeigeAnStaatsanwaltsc
 example : unterbrechungMoeglich true false = true ∧ unterbrechungMoeglich true true = false ∧
     unterbrechungMoeglich false false = false := by decide
 
+example : erstantragRechtzeitig ohneFeiertage ⟨.beschuldigter, ⟨2027, 3, 1⟩, ⟨2027, 3, 30⟩, some ⟨2027, 3, 16⟩, true, none⟩ = true ∧
+    antragZulaessig ohneFeiertage ⟨.anwalt, ⟨2027, 3, 1⟩, ⟨2027, 4, 16⟩, some ⟨2027, 4, 2⟩, true, some ⟨2027, 4, 1⟩⟩ = true ∧
+    antragZulaessig ohneFeiertage ⟨.anwalt, ⟨2027, 3, 1⟩, ⟨2027, 4, 14⟩, some ⟨2027, 4, 1⟩, true, some ⟨2027, 4, 1⟩⟩ = false := by
+  decide +kernel
+
 end AustrianLawLean.AerzteG.Disziplinarrat

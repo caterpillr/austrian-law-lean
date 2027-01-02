@@ -494,4 +494,7 @@ example : anwendbar .fristberechnung = .stpo ∧ anwendbar .beratungUndAbstimmun
 example : beschwerdefristErkenntnisEnde AustrianLawLean.AVG.Fristen.kalender2026 (AustrianLawLean.AVG.Fristen.tagNr 2026 12 4) =
     AustrianLawLean.AVG.Fristen.tagNr 2027 1 4 := by decide
 
+example : darfAnwesendSein true (.vertrauensperson 1 false) = true ∧ abstimmung 3 0 0 = some true ∧
+    ordnungsstrafeZulaessig .sonst .beleidigendeEingabe 1 false false true = true := by decide
+
 end AustrianLawLean.AerzteG.Disziplinarverhandlung

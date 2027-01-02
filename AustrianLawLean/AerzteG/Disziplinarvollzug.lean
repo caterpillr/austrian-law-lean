@@ -239,4 +239,9 @@ example : mitteilungErlaubt .betroffenerArzt false false true .nein = .ja ∧
     mitteilungErlaubt .verfahrensbeteiligter true false true .nein = .offen ∧
     mitteilungErlaubt .verfahrensbeteiligter false true true .nein = .offen := by decide
 
+example : darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 1⟩, true, false⟩ = .nein ∧
+    getilgt [⟨.untersagung 3, some ⟨2027, 3, 1⟩⟩] ⟨2037, 3, 2⟩ = true ∧
+    getilgt [⟨.streichung, some ⟨2027, 3, 1⟩⟩] ⟨2042, 3, 1⟩ = false ∧ getilgt [⟨.streichung, some ⟨2027, 3, 1⟩⟩] ⟨2042, 3, 2⟩ = true := by
+  decide +kernel
+
 end AustrianLawLean.AerzteG.Disziplinarvollzug
