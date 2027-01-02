@@ -42,7 +42,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/VBG/Beendigung.lean"
+        "AustrianLawLean/VBG/Beendigung.lean",
+        "AustrianLawLean/VBG/Dienstverhinderung.lean"
       ],
       "notiz": "Entgeltfortzahlung bei Dienstverhinderung, Ende nach einem Jahr"
     },
@@ -582,6 +583,683 @@
       "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/VBG/Verwaltungspraktikum.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR12116653",
+      "hash": "sha256:4a0f45ee3a3cf374b91aed0f756b385b9a91d1fa0fc58efc0f73f7dd5abf636f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Dienstverhinderung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "24a",
+      "dokumentnummer": "NOR40274520",
+      "hash": "sha256:6944351763cb5e7c65a40f83c22d995b77d6cd3cf4f60c0eb1cc664ce6d85fe6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Dienstverhinderung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "24b",
+      "dokumentnummer": "NOR40265660",
+      "hash": "sha256:2f36cc3fcafa76005838b3c686c8e76f302411c1ecae4c8a6234afee74f0240e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Dienstverhinderung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40265661",
+      "hash": "sha256:fc66f12c6252b806aaac510fde961a73371da3bc9d5e7795b5e880072e020ad2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Dienstverhinderung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "25a",
+      "dokumentnummer": "NOR40206089",
+      "hash": "sha256:8709c652560e49ab9f04a950063a0432ee0075d7ea032a389f9d110e568f72e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Dienstverhinderung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40265662",
+      "hash": "sha256:5f1314f70deae08958902381497b01fd54808d649508110e27b5f78fede1f310",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Besoldungsdienstalter.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR12108367",
+      "hash": "sha256:76b890231aaec671ecef147bfe3e0443184627a9a89e99c28f05b050ff43d89a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "27a",
+      "dokumentnummer": "NOR40145411",
+      "hash": "sha256:6b7d35cc0b956854a169ef34f631cb7be55116aa4a252907f7e6e682faf4458a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "27b",
+      "dokumentnummer": "NOR40206092",
+      "hash": "sha256:fad926339b425f57675082e53cf5f0d4c2ce823adc6fbc12f2b8f4954b01b53d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "27c",
+      "dokumentnummer": "NOR40265663",
+      "hash": "sha256:8d6b39b4f25552635cf1ec5789d646218a7afd1763c843d94d3b4279a8b948b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "27e",
+      "dokumentnummer": "NOR40221640",
+      "hash": "sha256:d40a5191e3477afebf6220f261d432db47934761ee9950c2684a134c6391989b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "27f",
+      "dokumentnummer": "NOR12098101",
+      "hash": "sha256:23691e5d690e9f5681b96b12fda7bda7259523050707e053b16dab60b16c6a60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "27g",
+      "dokumentnummer": "NOR40103746",
+      "hash": "sha256:b12caeba76870482ecda3ef46d52e97ade287a63b360e80b7c2d0a04d86222b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "27h",
+      "dokumentnummer": "NOR40220538",
+      "hash": "sha256:e845f1165f4e2321a01a77dc803c99ef87fe40457cb4e9f0e6d49265ac2d30bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR12113042",
+      "hash": "sha256:9f0172b699dcd95b0ae63dcbdd47127fcd0d49ac5299190af430b54d767e1fd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "28b",
+      "dokumentnummer": "NOR40246076",
+      "hash": "sha256:8bb131da5960e64d4d45389cbeadf6517d0efee36e1b33e72d8acac2e5f7e017",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40249700",
+      "hash": "sha256:e50ffe3a157857e4a580676e3923c587d1247ce83c9943f35337bb70eab0b2d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "29a",
+      "dokumentnummer": "NOR40031213",
+      "hash": "sha256:9941405c36ec08b5d8e81461fc4f63ca9fb3301e7691f9bcd28695b857b4eb1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "29b",
+      "dokumentnummer": "NOR40206096",
+      "hash": "sha256:e6c5c8654677ac9827f29625985641613e20c9f4e2e46bbbe58ff11d60170852",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Karenz.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "29c",
+      "dokumentnummer": "NOR40145416",
+      "hash": "sha256:432be7c2c2a02e3cef934940ad9ff252816b00ce4cac028bdaf05bdf68ed2df7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Karenz.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "29d",
+      "dokumentnummer": "NOR40197760",
+      "hash": "sha256:3256adf6973becdd1082d5c08680effd32a58750d49cc9dba00afc7dc1c2a893",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Karenz.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "29e",
+      "dokumentnummer": "NOR40160465",
+      "hash": "sha256:32f7e4f7f55341e3ee071908186e49b1e883f7110564704424677cb177b50599",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Karenz.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "29o",
+      "dokumentnummer": "NOR40230344",
+      "hash": "sha256:a14850e0001a10d29d6c14f08b2af0ef85970c7eded0c2f6373dcdd6a268ae08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Karenz.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "29f",
+      "dokumentnummer": "NOR40249701",
+      "hash": "sha256:ed74b51f8467909da13f84f59d0f4a989000a0bd97ad2829bb75e6cedd2576cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "29g",
+      "dokumentnummer": "NOR40249702",
+      "hash": "sha256:ceec1f17f91834c9114b6fd02f9e167c696e5cf1580d03624ac1276f0fa9b85d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "29h",
+      "dokumentnummer": "NOR40031219",
+      "hash": "sha256:cf91ac11c4de90ce9ccb743ecde4c3ca1bc2782ed1055e8e807d53412bc35c19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "29i",
+      "dokumentnummer": "NOR40031220",
+      "hash": "sha256:18badff8f9bc0418f9f26d988c466c5ab4107cf68db0353614dcce0772a239ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "29j",
+      "dokumentnummer": "NOR40212478",
+      "hash": "sha256:ab9ede225baea516e26009eb530343af1e2d80eddf28b70feba8f1667b216b31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "29k",
+      "dokumentnummer": "NOR40206098",
+      "hash": "sha256:9235f726d5a25f9d9e75b508da1c344ad2882c5586fffb835406a8f8094d768f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "29l",
+      "dokumentnummer": "NOR40249703",
+      "hash": "sha256:71977a88ba5340fd88716af4a6a63565e9ae44db756d8a579d8e53020b11ded9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "29m",
+      "dokumentnummer": "NOR40265664",
+      "hash": "sha256:c4a096e0f61bd9edff1b24f5fc2f854273b189aeeb8d5830411594ba52a572f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "29n",
+      "dokumentnummer": "NOR40109009",
+      "hash": "sha256:403783becd38eaae1d92aeb5f6f1ec415a254684eaf0c16a60d29fa509ce2630",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "29p",
+      "dokumentnummer": "NOR40265667",
+      "hash": "sha256:134fad8fc7aa1c4c8482bd594b18d55f820b49ac362d453b13bb20b49f9b77c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40274517",
+      "hash": "sha256:162ef81b6108231d35266dbd0e739b32979f11c06b645bdde76f4c93d35daf94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Entgeltschemata.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40274518",
+      "hash": "sha256:23512565bcabb517e4223561ca85a5b29f23a25a88ad147973cda546f805c780",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Entgeltschemata.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40274582",
+      "hash": "sha256:8b14416b682ed01572559c7c9714b797e4ec4b4e722d47d362f5e8e5b47e90b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Entgeltschemata.lean",
+        "AustrianLawLean/VBG/Nebengebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12096241",
+      "hash": "sha256:d8093d5d2bdc497d4b11538aa23b99a7057c4e95b15ac0bb86c61be46d6b21f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Einstufung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12104871",
+      "hash": "sha256:0f9f5ccd450e1f5d1016f132e8271a77d52737c1c2495187c8605033ceef2f96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Einstufung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40034666",
+      "hash": "sha256:2dedfb7c1e5a7cd1cce5548590c1de654a570b575dd30653af0c698666ee59c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Einstufung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40265658",
+      "hash": "sha256:a2844ef3e62b6656bf5d2557ef3db5e85e9b828809cb750769f6037e88afb646",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Einstufung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40133902",
+      "hash": "sha256:3deaf0cfae3d35135b0242afdf066bccf05d750c25c2c66053fc41779d4f1da7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Einstufung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40133903",
+      "hash": "sha256:a3dee16aa1e2db432d7f9544502e7481a56b825f8227be1ca0bf5acb52369fa4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40133904",
+      "hash": "sha256:d7f310328af3834e0151496fc7568ffc02a50610732324787bf4e8e69f52a21f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40206086",
+      "hash": "sha256:86d386a5a83a0286c5370e6146324e737c6d3cd73530d8fdc01eab3b45e42120",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "NOR12113038",
+      "hash": "sha256:1b386286c82828168aee8f4952520db983145f857a9b0032c5342d4f440b2faf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40212490",
+      "hash": "sha256:88455621d9f148e9de60384b4d0a8179742c796a8c1a10388808678a83a7bbb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Dienstzeit.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "NOR40230190",
+      "hash": "sha256:0cf5f6bf701f95cb10e01ed68a577795426b777566ef948cc253a7f2a79ba523",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Dienstzeit.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "20b",
+      "dokumentnummer": "NOR40133906",
+      "hash": "sha256:b8af9a84767d523acc75ad3023213d6342dfdaea20317e1b0e84092ed1265f42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Dienstzeit.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "20c",
+      "dokumentnummer": "NOR40206088",
+      "hash": "sha256:741f7f713ac98173ba39828d7de069d482a2741f7b5f5820bca175ac65e97a72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Dienstzeit.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "20d",
+      "dokumentnummer": "NOR40274576",
+      "hash": "sha256:ae39a0061bdd787c641cf1317bbc1ee10d6f9c5d5b46e3c3d38594a699db139b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Dienstzeit.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "22a",
+      "dokumentnummer": "NOR40066758",
+      "hash": "sha256:d71312eb53ac37fba1c32f578b0041fa37d436e35087284629e808ead584752c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Nebengebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "22b",
+      "dokumentnummer": "NOR40060252",
+      "hash": "sha256:541dd9f243dbabd5f1b9d0adb54bffc2b7d00bb36aefe1cfe50f3418352e9a88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Nebengebuehren.lean"
       ]
     }
   ],

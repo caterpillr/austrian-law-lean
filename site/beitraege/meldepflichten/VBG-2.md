@@ -1,0 +1,2 @@
+## Arbeit und Krankheit
+| Sie sind Vertragsbedienstete oder Vertragsbediensteter des Bundes und etwas ändert sich, das für den Kinderzuschuss zählt (etwa Geburt eines Kindes oder Ende der Familienbeihilfe). | Personalstelle | Pflicht: binnen einem Monat (erfahren Sie nachweislich erst später davon: ab dann). Bei verspäteter Meldung gebührt der Zuschuss erst ab dem folgenden Monatsersten. | Vertragsbedienstete des Bundes | [§ 16 VBG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40133903/NOR40133903.html) · [Modell](AustrianLawLean/VBG/Bezuege.lean) |

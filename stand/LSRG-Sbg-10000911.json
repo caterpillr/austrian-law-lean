@@ -1,0 +1,51 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000911",
+  "indizes": [
+    "10 Sanitätswesen und Umweltschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "LSRG Sbg",
+      "gesetzesnummer": "10000911",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB12010235",
+      "hash": "sha256:a19a20921c2edbaed45dc19d870074edbc5e0e941b76e776ee9c05538f75ff44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgLSRG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "LSRG Sbg",
+      "gesetzesnummer": "10000911",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB12010237",
+      "hash": "sha256:fb78e556db2d497d6f90971e2783faefbf98e33d13a3a9bbd281b40683c2d0de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgLSRG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "LSRG Sbg",
+      "gesetzesnummer": "10000911",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB12010240",
+      "hash": "sha256:9c403f7656d7a0ce8b335b06cd971d58eb7d00318e6c8901a9a56ab4ffa05893",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgLSRG/Gesetz.lean"
+      ]
+    }
+  ]
+}

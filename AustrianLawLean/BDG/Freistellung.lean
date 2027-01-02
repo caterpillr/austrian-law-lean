@@ -327,17 +327,21 @@ example : rehaBegleitung true true 13 0 4 = true ∧ rehaBegleitung true true 14
     rehaBegleitung false true 5 0 1 = false ∧ rehaBegleitung true false 5 0 1 = false := by decide
 
 /-- § 78f Abs 2: Gleichzeitig dürfen beide Elternteile nur, wenn therapeutisch notwendig; dann zusammen höchstens vier Wochen. Geteilt zwischen
-    den Betreuungspersonen: jeder Teil mindestens eine Woche. Während eines Anlassfalls keine Pflegefreistellung nach § 76.
+    den Betreuungspersonen: jeder Teil mindestens eine Woche. Nacheinander zusammen mehr als vier Wochen, jede Person höchstens vier: `offen`,
+    weil Satz 2 die gemeinsame Grenze nur für die gleichzeitige Inanspruchnahme nennt. Während eines Anlassfalls keine Pflegefreistellung nach § 76.
     @key p78f/abs2/satz1 @key p78f/abs2/satz2 @key p78f/abs2/satz3 @key p78f/abs2/satz4 -/
 def rehaAufteilung (gleichzeitig : Bool) (therapeutischNotwendig : Wertung) (wochenEins wochenZwei : Nat) (pflegefreistellungGenommen : Bool) :
     Wertung :=
   if pflegefreistellungGenommen then .nein
-  else if decide (wochenEins = 0) || decide (wochenZwei = 0) || decide (4 < wochenEins + wochenZwei) then .nein
+  else if decide (wochenEins = 0) || decide (wochenZwei = 0) || decide (4 < wochenEins) || decide (4 < wochenZwei) then .nein
+  else if decide (4 < wochenEins + wochenZwei) then (if gleichzeitig then .nein else .offen)
   else if gleichzeitig then therapeutischNotwendig else .ja
 
-example : rehaAufteilung false .nein 2 2 false = .ja ∧ rehaAufteilung false .nein 3 2 false = .nein ∧ rehaAufteilung false .nein 0 2 false = .nein ∧
+example : rehaAufteilung false .nein 2 2 false = .ja ∧ rehaAufteilung false .nein 3 2 false = .offen ∧ rehaAufteilung false .nein 0 2 false = .nein ∧
     rehaAufteilung false .nein 2 0 false = .nein ∧ rehaAufteilung true .ja 1 1 false = .ja ∧ rehaAufteilung true .nein 1 1 false = .nein ∧
-    rehaAufteilung true .offen 1 1 false = .offen ∧ rehaAufteilung false .ja 2 2 true = .nein := by decide
+    rehaAufteilung true .offen 1 1 false = .offen ∧ rehaAufteilung false .ja 2 2 true = .nein ∧
+    rehaAufteilung true .ja 3 2 false = .nein ∧ rehaAufteilung true .ja 2 2 false = .ja ∧ rehaAufteilung false .nein 5 1 false = .nein ∧
+    rehaAufteilung false .nein 1 5 false = .nein ∧ rehaAufteilung false .nein 4 4 false = .offen := by decide
 
 /-- § 78f Abs 3: Vorlage der Bewilligung spätestens eine Woche nach Zugang (§ 33 Abs 2 AVG), mit Beginn und Dauer.
     @key p78f/abs3 -/

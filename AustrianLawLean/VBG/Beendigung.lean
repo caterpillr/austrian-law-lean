@@ -50,7 +50,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "VBG §24"`, `"VBG §32"` und `"VBG §33"` mit `--gericht Justiz` (der OGH entscheidet über Vertragsbedienstete, weil das Dienstverhältnis privatrechtlich ist), mit Text gelesen.
-* **OGH RS0134585 (8 ObA 56/23b), zu § 24 Abs 9:** »Die Zusammenrechnung von Krankenstandszeiten setzt nicht voraus, dass die Krankenstände dieselbe medizinische Ursache haben.« Das Modell fragt deshalb bei der Fortsetzung der Dienstverhinderung (`istFortsetzung`) nicht nach der Ursache.
+* **OGH RS0134585 (8 ObA 56/23b), zu § 24 Abs 9:** »Die Zusammenrechnung von Krankenstandszeiten setzt nicht voraus, dass die Krankenstände dieselbe medizinische Ursache haben.« Das Modell fragt deshalb bei der Jahresfrist (`istFortsetzungAbs9`) nicht nach der Ursache; bei der Fortzahlung (§ 24 Abs 5, `istFortsetzung`) zählt ein neuer Unfall nur, wenn er derselbe ist.
 * **OGH RS0134584 (8 ObA 56/23b), zu § 24 Abs 9:** »Die Verständigungspflicht dient dem Schutz des Vertragsbediensteten, der dadurch die Chance haben soll, rechtzeitig Maßnahmen zu ergreifen, um den Dienst vor Ablauf der Jahresfrist wieder antreten zu können, oder zumindest eine vertragliche
   Verlängerung des Dienstverhältnisses bis zu seiner Gesundung zu erwirken.« Das Modell lässt die Verständigung deshalb das Ende nie vorverlegen (`ende_nie_vor_fristablauf`).
 * **OGH RS0129049 (9 ObA 66/13s u. a.), zu § 24 Abs 9:** »Das dem öffentlichen Dienstgeber in § 24 Abs 9 VBG eingeräumte Ermessen (Kann‑Bestimmung), auf die automatische Beendigung des Dienstverhältnisses bei Langzeitkrankenständen zu dringen, ist von nachvollziehbaren Gesichtspunkten getragen.«
@@ -181,12 +181,23 @@ def anspruchAndererGrund (verbrauchteTage : Nat) : Anspruch :=
 /-- Beispiele (alle Ausgänge). -/
 example : anspruchAndererGrund 14 = .voll ∧ anspruchAndererGrund 15 = .halb ∧ anspruchAndererGrund 29 = .halb ∧ anspruchAndererGrund 30 = .keiner := by decide
 
-/-- § 24 Abs 5 VBG (**Lesart 4**): Eine neue Dienstverhinderung (Beginn `neuerBeginn`) gilt als Fortsetzung der früheren, wenn sie spätestens an dem Tag beginnt, der sechs Monate nach dem Wiederantritt der Zahl nach entspricht.
-    @key p24/abs5 @key p24/abs9/satz2 -/
-def istFortsetzung (wiederantritt neuerBeginn : Datum) : Bool := le neuerBeginn (plusMonate wiederantritt 6)
+/-- § 24 Abs 5 VBG (**Lesart 4**): Eine neue Dienstverhinderung (Beginn `neuerBeginn`) gilt als Fortsetzung der früheren, wenn sie durch Krankheit oder infolge desselben Unfalles
+    (`krankheitOderDesselbenUnfalls`) und spätestens an dem Tag eintritt, der sechs Monate nach dem Wiederantritt der Zahl nach entspricht. Ein anderer Unfall setzt die frühere
+    Verhinderung nicht fort. Für die Jahresfrist des Abs 9 gilt `istFortsetzungAbs9`.
+    @key p24/abs5 -/
+def istFortsetzung (krankheitOderDesselbenUnfalls : Bool) (wiederantritt neuerBeginn : Datum) : Bool :=
+  krankheitOderDesselbenUnfalls && le neuerBeginn (plusMonate wiederantritt 6)
 
-/-- Beispiele (beide Ausgänge): Wiederantritt am 1. 3. 2026; Beginn am 1. 9. 2026 gilt noch als Fortsetzung, am 2. 9. 2026 nicht mehr. -/
-example : istFortsetzung ⟨2026, 3, 1⟩ ⟨2026, 9, 1⟩ = true ∧ istFortsetzung ⟨2026, 3, 1⟩ ⟨2026, 9, 2⟩ = false := by decide
+/-- Beispiele (beide Ausgänge): Wiederantritt am 1. 3. 2026; Beginn am 1. 9. 2026 gilt noch als Fortsetzung, am 2. 9. 2026 nicht mehr, ein anderer Unfall nie. -/
+example : istFortsetzung true ⟨2026, 3, 1⟩ ⟨2026, 9, 1⟩ = true ∧ istFortsetzung true ⟨2026, 3, 1⟩ ⟨2026, 9, 2⟩ = false ∧
+    istFortsetzung false ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ = false := by decide
+
+/-- § 24 Abs 9 Satz 2 VBG (**Lesart 4**): Für die Jahresfrist gilt jede Dienstverhinderung, die innerhalb von sechs Monaten nach Wiederantritt eintritt, als Fortsetzung; nach der Ursache
+    fragt der Satz nicht (OGH RS0134585).
+    @key p24/abs9/satz2 -/
+def istFortsetzungAbs9 (wiederantritt neuerBeginn : Datum) : Bool := le neuerBeginn (plusMonate wiederantritt 6)
+
+example : istFortsetzungAbs9 ⟨2026, 3, 1⟩ ⟨2026, 9, 1⟩ = true ∧ istFortsetzungAbs9 ⟨2026, 3, 1⟩ ⟨2026, 9, 2⟩ = false := by decide
 
 /-- § 24 Abs 9 Satz 1 VBG (**Lesart 3**): Der Ablauf der Jahresfrist einer Dienstverhinderung, die am `beginn` anfing: der Vortag des Jahrestages. -/
 def fristablaufJahr (beginn : Datum) : Datum := vortag (plusJahre beginn 1)
