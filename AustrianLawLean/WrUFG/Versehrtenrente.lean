@@ -54,8 +54,8 @@ eingetragene Partner; sie sind nicht modelliert.
 
 ## Rechtsprechung
 
-* VwGH 1. 7. 2004, 99/12/0321 (ECLI:AT:VWGH:2004:1999120321.X02), zu § 7 Abs 1 und Abs 6 (Abs 6 in der Fassung 1979): Der Anspruch auf Grundrente
-  setzt »auch deren positive Feststellung nach § 7 Abs. 6 leg. cit. voraussetzt«. Das Modell nimmt die Feststellung als Eingabe.
+* VwGH 1. 7. 2004, 99/12/0321 (ECLI:AT:VWGH:2004:1999120321.X02), zu § 7 Abs 1 und Abs 6 (Abs 6 in der Fassung 1979): Der Anspruch auf Grundrente,
+  so der Rechtssatz, »auch deren positive Feststellung nach § 7 Abs. 6 leg. cit. voraussetzt«. Das Modell nimmt die Feststellung als Eingabe.
 * VwGH 19. 3. 2003, 97/12/0368 (ECLI:AT:VWGH:2003:1997120368.X01), zu § 7: »Der Grad der Behinderung ist mit dem der Minderung
   der Erwerbsfähigkeit nicht gleichzusetzen«. Das Modell rechnet nur mit dem Grad der Minderung der Erwerbsfähigkeit.
 * VwGH 6. 3. 1975, 1167/74 (ECLI:AT:VWGH:1975:1974001167.X01), zu § 7 Abs 1 in der älteren Fassung der Dienstpragmatik: »Es ist
@@ -96,7 +96,7 @@ eingetragene Partner; sie sind nicht modelliert.
 * § 16 Abs 1 Satz 2 (während des Versehrtengelds keine Versehrtenrente und keine vorläufige Rente, § 15): das Modell trennt die
   beiden Leistungen nicht; die Antwort zur Rente gilt nur, wenn die Minderung voraussichtlich länger als ein Jahr dauert.
 * Kinderzulage (§ 12, Fassung ab 6. 12. 2024) nicht modelliert.
-* Verordnungen unter diesem Gesetz, die im RIS daneben stehen: die Festsetzung des Behandlungsbeitrags für Patienten der allgemeinen Gebührenklasse (Wien, 20000285) und die Tuberkulose-Reihenuntersuchungsverordnung (Wien, 20000616). Beide sind nicht gelesen; ob sie die Rentenhöhe berühren, ist offen.
+* Verordnungen unter diesem Gesetz, die im RIS daneben stehen: die Festsetzung des Behandlungsbeitrags für Patienten der allgemeinen Gebührenklasse (Wien, 20000285) und die Tuberkulose-Reihenuntersuchungsverordnung (Wien, 20000616). Beide sind nicht gelesen; nach ihrem Titel betreffen sie den Behandlungsbeitrag von Spitalspatienten und Reihenuntersuchungen, nicht die Rente.
 * § 7 Abs 3 (Vergleich aller Schädigungen), Abs 5 (Beginn des Monats), Abs 6 Satz 2 bis 4 und Abs 7 (Antrag, Amts wegen).
 * § 9 (Erhöhung, Herabsetzung, Entziehung), § 10 Abs 1 Z 2 und Abs 3 (Zusatzrente bei Vorschäden), § 11 (entfallen), § 13
   (aufgehoben), § 14 (mehrfache Schädigung), § 15 (vorläufige Versehrtenrente).
@@ -145,7 +145,7 @@ und weniger als 5 v.H. mehr gehört zu ihr: `m` liegt in `[stufe - 5, stufe + 4]
 -/
 def stufe (m : Nat) : Nat := ((m + 5) / 10) * 10
 
-/-- Schwelle `s` in v.H. (§ 7 Abs 1: 20; Abs 2: 10 und 20; Abs 4: 50; § 10 Abs 1 Z 1: 50). Der Gesetzestext sagt nicht, ob der
+/-- Schwelle `s` in v.H. (§ 7 Abs 1: 20; Abs 2: 10 und 20; Abs 4: 50; die Grenze des § 10 Abs 1 Z 1 läuft nicht hier, weil die Grundrente nach der Stufe bemessen wird). Der Gesetzestext sagt nicht, ob der
 gemessene Grad `m` oder die Stufe des § 8 Abs 3 die Schwelle erreicht (Lesart). Beide Lesarten: `ja` ab `s`, bei der Stufe schon ab
 `s - 5`, bei dem gemessenen Grad erst ab `s`. Daher: unterhalb `s - 5` `nein`, zwischen `s - 5` und `s` `offen`, sonst die Feststellung
 `f`. Die Feststellung (§ 7 Abs 6) ist eine Eingabe: ein `nein` schlägt auch das `offen` der Lesart. 
@@ -217,20 +217,24 @@ def grundrente (anspruch : Wertung) (bgl m : Nat) : Ergebnis :=
 /-- § 10 Abs 1 Z 1 und Abs 2: Zusatzrente von 20 v.H. der Grundrente, wenn die Grundrente mindestens 50 v.H. der Vollrente ist.
 Die Grundrente wird nach der Stufe bemessen (§ 8 Abs 3), also gilt die Schwelle für die Stufe 50 (Grade 45 bis 54). Stufen unter 50 sind
 `offen`: Abs 1 Z 2 und Abs 3 (Vorschäden) sind nicht modelliert. Die Zusatzrente ist 20 v.H. der Grundrente,
-also `stufe m · bgl / 750`; geht das nicht glatt auf, `nicht_gerundet`. 
+also `stufe m · bgl / 750`; geht das nicht glatt auf, `nicht_gerundet`.
+
+`vorschaeden` ist `nein`, wenn es keine früheren Schädigungen im Sinn des § 7 Abs 2 gibt. Nur dann steht fest, dass Abs 2 gilt: „Der Anspruch auf
+Zusatzrente nach Abs. 3 schließt den Anspruch auf Zusatzrente nach Abs. 2 aus.“ (§ 10 Abs 4). Abs 3 ist nicht modelliert, also sonst `offen`. 
 
 * @key p10/abs1/z1
 * @key p10/abs2
 * @nicht-modelliert p10/abs1/z2: Schwerversehrtheit durch Schädigungen nach § 7 Abs 2 Z 1 bis 5.
 * @nicht-modelliert p10/abs3: Zusatzrente bei Vorschäden.
-* @nicht-modelliert p10/abs4: Ausschluss der Zusatzrente nach Abs 2 durch Abs 3; Abs 3 ist nicht modelliert.
+* @key p10/abs4
 -/
-def zusatzrente (grundAnspruch : Wertung) (bgl m : Nat) : Ergebnis :=
+def zusatzrente (grundAnspruch vorschaeden : Wertung) (bgl m : Nat) : Ergebnis :=
   match grundAnspruch with
   | .nein => .kein_anspruch
   | .offen => .offen
   | .ja =>
     if 100 < m then .unmoeglich
+    else if vorschaeden ≠ .nein then .offen
     else if stufe m < 50 then .offen
     else if (stufe m * bgl) % 750 = 0 then .betrag (stufe m * bgl / 750)
     else .nicht_gerundet
@@ -287,6 +291,9 @@ theorem anspruch_15_bis_19_offen (m : Nat) (h1 : 15 ≤ m) (h2 : m < 20) :
 
 /-! ## Beispiele (Nicht-Leerheit) -/
 
+/-- Beispiel: Gibt es Vorschäden oder ist das offen, bleibt die Zusatzrente offen (§ 10 Abs 3 und 4). -/
+example : zusatzrente ja ja 300000 50 = .offen ∧ zusatzrente ja offen 300000 50 = .offen := by decide
+
 /-- Beispiel: 50 v.H. bei einer Bemessungsgrundlage von 3 000 Euro: die Teilrente sind 1 000 Euro. -/
 example : grundrente ja 300000 50 = .betrag 100000 := by decide
 
@@ -294,20 +301,19 @@ example : grundrente ja 300000 50 = .betrag 100000 := by decide
 example : grundrente ja 300000 100 = .betrag 200000 := by decide
 
 /-- Beispiel: 50 v.H. der Vollrente ist Schwerversehrtheit; die Zusatzrente ist 20 v.H. der Grundrente (100 000 Cent → 20 000 Cent). -/
-example : zusatzrente ja 300000 50 = .betrag 20000 := by decide
+example : zusatzrente ja nein 300000 50 = .betrag 20000 := by decide
 
 /-- Beispiel: Grad 100 bei 3 000 Euro: Zusatzrente 40 000 Cent, also 400 Euro. -/
-example : zusatzrente ja 300000 100 = .betrag 40000 := by decide
+example : zusatzrente ja nein 300000 100 = .betrag 40000 := by decide
 
 /-- Beispiel: Grad 30 v.H.: die Zusatzrente bleibt offen (§ 10 Abs 1 Z 2 nicht modelliert). -/
-example : zusatzrente ja 300000 30 = .offen := by decide
+example : zusatzrente ja nein 300000 30 = .offen := by decide
 
 /-- Beispiel: Grad 44 v.H. (Stufe 40): offen, also nicht Schwerversehrter. -/
-example : zusatzrente ja 300000 44 = .offen := by decide
+example : zusatzrente ja nein 300000 44 = .offen := by decide
 
 /-- Beispiel: Grad 45 v.H. ist Stufe 50; die Grundrente ist dann 50 v.H. der Vollrente, die Zusatzrente 200 Euro. -/
-example : zusatzrente ja 300000 45 = .betrag 20000 := by decide
-example : zusatzrente ja 300000 30 = .offen := by decide
+example : zusatzrente ja nein 300000 45 = .betrag 20000 := by decide
 
 /-- Beispiel: Grad 14 v.H. (Stufe 10): kein Anspruch auf Grundrente. -/
 example : anspruchAbs1 14 ja = nein := by decide
