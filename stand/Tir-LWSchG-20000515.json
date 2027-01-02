@@ -74,6 +74,160 @@
       "dateien": [
         "AustrianLawLean/TirLWSchG/Berufsschulpflicht.lean"
       ]
+    },
+    {
+      "kurz": "Tir LWSchG",
+      "gesetzesnummer": "20000515",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "LTI40044752",
+      "hash": "sha256:6e9a454ee51f9c4f1e00f7408c266fe9cd1b2f82a1b00cb19c855331d53e15b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirLWSchG/Schulverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "Tir LWSchG",
+      "gesetzesnummer": "20000515",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "LTI40034000",
+      "hash": "sha256:2e72d5c31bd4bf2ea56058b2712d008ee059f35f8ef53511facecd4de09a0b0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirLWSchG/Schulverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "Tir LWSchG",
+      "gesetzesnummer": "20000515",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "LTI40044754",
+      "hash": "sha256:525fa7a5f9ec80e3bb10de4f5a283011150cb4e2346d31cca19729fe1178d6f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirLWSchG/Schulverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "Tir LWSchG",
+      "gesetzesnummer": "20000515",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "LTI40034002",
+      "hash": "sha256:3bd56575393065cd9268d9d89dae41673df97f7934e690e5ed2868b32837613c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirLWSchG/Schulverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "Tir LWSchG",
+      "gesetzesnummer": "20000515",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "LTI40041368",
+      "hash": "sha256:77371869b970c351e65ebc8418d3b0f1b5fc485d63032dce8a5b170f318410cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirLWSchG/Schulverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "Tir LWSchG",
+      "gesetzesnummer": "20000515",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "LTI40034014",
+      "hash": "sha256:a6515658a3481e46453b1d1ce6e8060e8fa9b4b596d60bbbef07c6baa13447af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirLWSchG/Schulverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "Tir LWSchG",
+      "gesetzesnummer": "20000515",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "LTI40044762",
+      "hash": "sha256:6bd999a0cddfef6d5865eb851c8d6d753265d5ceda5cc643a78651f729262643",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirLWSchG/Schulverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "Tir LWSchG",
+      "gesetzesnummer": "20000515",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "LTI40035589",
+      "hash": "sha256:550370b7b3155dc6316d205380fe32a3bfdd928511fb77c67986c541fe92b8e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirLWSchG/Schulverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "Tir LWSchG",
+      "gesetzesnummer": "20000515",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "LTI40046294",
+      "hash": "sha256:8b1c16a770bc3bf2639e8741aa34010a187ffd17517454febf5fe0d9b6b6178e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirLWSchG/Schulverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "Tir LWSchG",
+      "gesetzesnummer": "20000515",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "117a",
+      "dokumentnummer": "LTI40035592",
+      "hash": "sha256:ab12830b33b8e056f05096f47ce38777d6beeed0a3d88ec437902df47bcc8191",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirLWSchG/Schulverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "Tir LWSchG",
+      "gesetzesnummer": "20000515",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40043189",
+      "hash": "sha256:9f0ae19e848e1e0efd15b6aec1f0761cd001b96ca4848325e093528eb2a91876",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirLWSchG/Schulverhaeltnis.lean"
+      ]
     }
   ]
 }

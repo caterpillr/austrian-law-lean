@@ -1,0 +1,23 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001319",
+  "indizes": [
+    "19 Dienstrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg BS-V 2021",
+      "gesetzesnummer": "20001319",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB40024921",
+      "hash": "sha256:b43cbd87a54cfd02e0de5353a908b8c75abfebe30743543e40f3b3ba284b10b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgBSV/Bildschirm.lean"
+      ]
+    }
+  ]
+}

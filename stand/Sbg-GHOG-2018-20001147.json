@@ -1,0 +1,79 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001147",
+  "indizes": [
+    "1 Landesverfassung und Landesverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. GHOG 2018",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001147",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40020602",
+      "hash": "sha256:c5552835f41ec9d24a1ee28bd194101e3fcc5a8728016927bc4dee5d2411f75b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgGHOG/Haftungsobergrenze.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GHOG 2018",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001147",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40020603",
+      "hash": "sha256:72e392292ac0cee1a779a6f746353c591d5827d561cb201675679807f4612bfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgGHOG/Haftungsobergrenze.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GHOG 2018",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001147",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40020604",
+      "hash": "sha256:0866026b43c32ff4cb93c7eada6da07ac8055cd11795fdefffb2a050feeb46ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgGHOG/Haftungsobergrenze.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GHOG 2018",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001147",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40020605",
+      "hash": "sha256:a8e321143fc3778b43b934f926761d3fe284ed7a32cfd329adcabf58f28275b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgGHOG/Haftungsobergrenze.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GHOG 2018",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001147",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40020608",
+      "hash": "sha256:c1ce73a0c362140fd0056414ff444d90ff834490f8ee4dece901dc00fa54f057",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgGHOG/Haftungsobergrenze.lean"
+      ]
+    }
+  ]
+}
