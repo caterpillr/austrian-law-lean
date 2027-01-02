@@ -1,7 +1,7 @@
 /-!
 # Arzneimittel: Verwaltungsstrafen und Verfall (§§ 83, 84 AMG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Arzneimittelgesetz (AMG, Gesetzesnummer 10010441): § 83 (`NOR40256854`), § 84 (`NOR40259699`). Eine Abfrage der
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`): § 83 (`NOR40256854`), § 84 (`NOR40259699`). Eine Abfrage der
 Paragraphenliste mit Fassungsdatum 1. Juni 2028 liefert dieselben Dokumentnummern; eine kundgemachte künftige Fassung gibt es nicht. Die Strafe des Rezeptpflichtgesetzes (bis 3 600 Euro) steht in
 `AMG.Rezeptpflicht`, die des Apothekengesetzes in `ApothekenG.Betrieb`.
 

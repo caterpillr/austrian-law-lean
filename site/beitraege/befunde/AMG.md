@@ -7,3 +7,6 @@
 - **Eine Drogerie darf freigegebene Arzneimittel verkaufen, aber nicht verschicken.** Den Versand an Verbraucher erlaubt § 59 AMG nur Apotheken, und nur für Mittel ohne Rezeptpflicht.
 - **Auch rezeptfreie Arzneimittel gibt es nicht zur Selbstbedienung.** § 59 Abs 8 AMG verbietet sie, auch in der Apotheke.
 - **Bei Werbeveranstaltungen von Pharmafirmen darf die Begleitung nicht auf Firmenkosten mitessen.** Die Bewirtung darf nur denen gelten, die Arzneimittel verschreiben oder abgeben dürfen (§ 55a Abs 2 AMG).
+- **Wer sich gefälschte Arzneimittel für sich oder Angehörige besorgen lässt, wird nach dem Fälschungsparagrafen nicht bestraft.** Strafbar bleibt, wer sie fälscht oder weitergibt; andere Vorschriften, etwa zur Einfuhr, gelten daneben (§ 82b AMG).
+- **Eine Beschlagnahme ohne Bescheid hält nicht ewig.** Bei einer Verwaltungsübertretung erlischt die vorläufige Beschlagnahme, wenn nicht binnen vier Wochen ein Beschlagnahmebescheid ergeht (§§ 76b und 78a AMG).
+- **Das Löschungsrecht gegenüber dem Arzneimittelamt ist ausgeschlossen.** Für Daten aus dem Vollzug des Arzneimittelgesetzes entfallen unter anderem Information, Löschung und Widerspruch nach der DSGVO (§ 80 Abs 2 AMG).

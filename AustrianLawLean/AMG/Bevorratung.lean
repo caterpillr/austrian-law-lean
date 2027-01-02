@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Arzneimittel: Entschädigung für Bevorratung, befristet bis 31. Dezember 2027 (§§ 94k, 94l, § 95 Abs 23 AMG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Arzneimittelgesetz (AMG, Gesetzesnummer 10010441): § 94k (`NOR40259210`), § 94l (`NOR40259211`), § 95 (`NOR40271157`).
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`): § 94k (`NOR40259210`), § 94l (`NOR40259211`), § 95 (`NOR40271157`).
 Die Paragraphen 94k und 94l stehen in der Fassung vom 9. Dezember 2026 im Gesetz, bei einer Abfrage mit Fassungsdatum 1. Juni 2028 dagegen nicht mehr (die Liste der Bestimmungen nennt
 „bis 2027-12-31“). Nach den Fassungsabfragen des RIS gibt es § 94k erst ab 1. Jänner 2024 (am 31. Dezember 2023 „nichts gefunden“, am 1. Jänner 2024 vorhanden; das Gesetz nennt nur „dem der Kundmachung folgenden Tag“ des BGBl. I Nr. 193/2023). Das ist die „zweite Fassung“ dieses Moduls: Bis 31. Dezember 2027 gelten die Bestimmungen, danach sind sie ausgelaufen und nur auf die bis dahin entstandenen Ansprüche weiter anwendbar.
 
