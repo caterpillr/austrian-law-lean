@@ -58,7 +58,7 @@ Recht eine abweichende Grenze vor, ist die Zulässigkeit `offen`. „Nach Annahm
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 20k bis 20p BWG: Verschmelzung und Spaltung, Barzuzahlung, Anzeige, Bewilligung, Frist in der Gruppe | `bwg_zuzahlung`, `bwg_bewilligung_verschmelzung`
+-- Modultabelle: §§ 20k bis 20p BWG: Verschmelzung und Spaltung, Barzuzahlung, Anzeige, Bewilligung, Frist in der Gruppe | `bwg_zuzahlung`, `bwg_bewilligung_verschmelzung`, `bwg_anzeige_grenze`
 
 namespace AustrianLawLean.BWG.Verschmelzung
 
@@ -285,6 +285,11 @@ theorem bwg_anzeige_verschmelzung :
     untersagungsgrundVorgang .ja .ja .ja .nein .nein false = .ja ∧ untersagungsgrundVorgang .ja .ja .ja .ja .ja false = .ja ∧
     untersagungsgrundVorgang .ja .ja .ja .ja .nein true = .ja ∧ untersagungsgrundVorgang .offen .ja .ja .ja .nein false = .offen ∧
     bescheidVorgang .ja = .untersagen ∧ bescheidVorgang .nein = .bewilligen ∧ bescheidVorgang .offen = .offen := by
+  decide +kernel
+
+/-- **Anzeigezeit genau:** Ist der Vorgang am Tag der Planannahme abgeschlossen, ist eine spätere Anzeige verspätet. -/
+theorem bwg_anzeige_grenze :
+    anzeigeZeitpunktRichtig ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = .nein := by
   decide +kernel
 
 end AustrianLawLean.BWG.Verschmelzung

@@ -29,7 +29,20 @@ wie § 20 Abs 1).
 
 ## Rechtsprechung
 
-Zu diesen Bestimmungen ist keine Entscheidung übernommen; siehe den Bericht des Pakets.
+Alle zur Fassung BGBl. I Nr. 22/2009 oder früher ergangen.
+
+* VwGH Ra 2015/02/0082 (ECLI:AT:VWGH:2015:RA2015020082.L01), 29.5.2015: »§ 20 BWG 1993 sieht eine Anzeigepflicht sowohl für den
+  beabsichtigten direkten als auch für den beabsichtigten indirekten Erwerb vor.« Das Modell führt den Weg (direkt oder indirekt) nicht
+  als Eingang; die Anteile der `Lage` sind die direkt und indirekt gehaltenen zusammen.
+* VwGH Ra 2015/02/0159 (ECLI:AT:VWGH:2015:RA2015020159.L01), 11.9.2015: »Liegt ein Beschluss gemäß § 20 Abs. 2 BWG 1993 vor, ist er
+  unabhängig von einem allenfalls davor gefassten Beschluss anzuzeigen.«
+* VwGH Ra 2015/02/0085 (ECLI:AT:VWGH:2015:RA2015020085.L01), 29.5.2015: Dem Geschäftsführer einer erwerbenden Gesellschaft ist die
+  Kenntnis der klar geregelten Anzeigepflichten und die Kontrolle eines beauftragten Dritten zuzumuten (Verschulden; Strafen sind hier nicht
+  modelliert).
+* VwGH 2012/17/0585 (ECLI:AT:VWGH:2013:2012170585.X01), 29.11.2013: § 70 Abs 4 BWG kann bei Wegfall der Konzessionsvoraussetzungen auch
+  neben § 20 Abs 4 angewendet werden.
+* VwGH 2011/17/0257 (ECLI:AT:VWGH:2013:2011170257.X01), 25.6.2013, zu § 20b Abs 1 Z 3: Die finanzielle Solidität muss auch bei einer
+  juristischen Person als Beteiligter vorliegen; eine Stiftung als Mehrheitsaktionärin muss das Eigenkapital bereitstellen können.
 
 ## Spannungen
 
@@ -75,7 +88,7 @@ für die Erhöhung. Wer genau auf einer Schwelle steht und darüber hinausgeht: 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 20, 20a, 20b BWG: wer eine Bankbeteiligung vorher anzeigen muss, wann die Stimmrechte ruhen, Verfahren der FMA | `bwg_anzeige_schwellen`, `bwg_ruhen`, `bwg_untersagungsgrund`
+-- Modultabelle: §§ 20, 20a, 20b BWG: wer eine Bankbeteiligung vorher anzeigen muss, wann die Stimmrechte ruhen, Verfahren der FMA | `bwg_anzeige_schwellen`, `bwg_ruhen`, `bwg_untersagungsgrund`, `bwg_schwellen_genau`
 
 namespace AustrianLawLean.BWG.Beteiligung
 
@@ -435,6 +448,22 @@ theorem bwg_erwerb_schweigen :
     erwerbsErgebnis k (some b) .keines false true (some a) none ⟨2027, 6, 22⟩ = .genehmigt ∧
     erwerbsErgebnis k (some b) .keines true true (some a) none ⟨2027, 7, 5⟩ = .laeuft ∧
     erwerbsErgebnis k (some b) .keines true true (some a) none ⟨2027, 7, 6⟩ = .genehmigt := by
+  decide +kernel
+
+/-- **Genaue Schwellen:** Auch das Kapital allein zählt ab 10 vH; bei 30 und 50 vH kommt es auf den Punkt an, beim Unterschreiten
+    ebenso; gemeinsam Handelnde rechnen Einfluss und Tochter zusammen; eine Veräußerung am Tag selbst zählt schon. -/
+theorem bwg_schwellen_genau :
+    (zusammen ⟨0, 0, .ja, true⟩ ⟨0, 0, .nein, false⟩) = ⟨0, 0, .ja, true⟩ ∧
+    qualifiziert ⟨900, 1000, .nein, false⟩ = .ja ∧ qualifiziert ⟨1000, 900, .nein, false⟩ = .ja ∧
+    schwelleErreicht 2000 2000 2000 = .nein ∧
+    anzeigepflichtErwerb .keine (kein 2500 2500) (kein 3000 2500) = .ja ∧
+    anzeigepflichtErwerb .keine (kein 2500 2500) (kein 2999 2999) = .nein ∧
+    anzeigepflichtAufgabe .keine (kein 3000 3000) (kein 2999 3000) = .ja ∧
+    anzeigepflichtAufgabe .keine (kein 2999 2999) (kein 2500 2500) = .nein ∧
+    anzeigepflichtAufgabe .keine (kein 5000 5000) (kein 4999 5000) = .ja ∧
+    anzeigepflichtAufgabe .keine (kein 4999 4999) (kein 4000 4000) = .nein ∧
+    anzeigepflichtAufgabe .keine (kein 1500 2500) (kein 1500 1500) = .ja ∧
+    zaehltMit .eigentuemerbestimmungen ⟨true, true, false, ⟨2027, 2, 1⟩, some ⟨2027, 6, 1⟩⟩ ⟨2027, 6, 1⟩ = .nein := by
   decide +kernel
 
 end AustrianLawLean.BWG.Beteiligung

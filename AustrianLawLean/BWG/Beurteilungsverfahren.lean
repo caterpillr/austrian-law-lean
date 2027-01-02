@@ -42,7 +42,7 @@ Keine eigenen Stellen; die Stellen tragen die Module der Verfahren.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 20a, 20d, 20m BWG: Arbeitstage, Hemmung der Frist, Genehmigung durch Schweigen | `bwg_frist_schweigen`, `bwg_frist_hemmung`
+-- Modultabelle: §§ 20a, 20d, 20m BWG: Arbeitstage, Hemmung der Frist, Genehmigung durch Schweigen | `bwg_frist_schweigen`, `bwg_frist_hemmung`, `bwg_frist_grenzen`
 
 namespace AustrianLawLean.BWG.Beurteilungsverfahren
 
@@ -213,6 +213,24 @@ theorem bwg_frist_hemmung :
     ergebnis k (some b) .laeuft 20 none none ⟨2027, 12, 1⟩ = .laeuft ∧
     ergebnis k (some b) .laeuft 20 none (some ⟨⟨2027, 6, 1⟩, some ⟨2027, 6, 2⟩⟩) ⟨2027, 12, 1⟩ = .untersagt ∧
     ergebnis k (some b) (.abgeschlossen ⟨2027, 6, 1⟩) 20 none none ⟨2027, 8, 20⟩ = .laeuft := by
+  decide +kernel
+
+/-- **Grenztage:** Der Tag des Anlasses liegt innerhalb; Samstag, Sonntag und freie Tage zählen nicht; am Tag der Bestätigung,
+    der Zustellung und des Fristendes gilt jeweils schon das Ereignis. -/
+theorem bwg_frist_grenzen :
+    let k : Kalender := ⟨[], []⟩
+    let b : Datum := ⟨2027, 3, 1⟩
+    innerhalbArbeitstage k b 1 b = .ja ∧
+    arbeitstageZwischen [] ⟨2027, 3, 5⟩ ⟨2027, 3, 8⟩ = 1 ∧ arbeitstageZwischen [⟨2027, 3, 8⟩] ⟨2027, 3, 5⟩ ⟨2027, 3, 8⟩ = 0 ∧
+    hemmtage [] b 20 (some ⟨b, none⟩) ⟨2027, 3, 3⟩ = 2 ∧
+    hemmtage [] b 20 (some ⟨⟨2027, 3, 8⟩, none⟩) ⟨2027, 3, 5⟩ = 0 ∧
+    ergebnis k (some b) .keines 20 none none b = .laeuft ∧
+    ergebnis k (some b) .laeuft 20 none (some ⟨⟨2027, 6, 1⟩, some ⟨2027, 6, 2⟩⟩) ⟨2027, 6, 2⟩ = .untersagt ∧
+    ergebnis k (some b) .keines 20 none (some ⟨⟨2027, 5, 20⟩, some ⟨2027, 5, 20⟩⟩) ⟨2027, 5, 20⟩ = .untersagt ∧
+    ergebnis k (some b) .keines 20 none (some ⟨⟨2027, 5, 24⟩, some ⟨2027, 5, 26⟩⟩) ⟨2027, 6, 1⟩ = .offen ∧
+    ergebnis k (some b) .keines 20 none (some ⟨⟨2027, 5, 24⟩, none⟩) ⟨2027, 6, 1⟩ = .offen ∧
+    ergebnis k (some b) .keines 20 none (some ⟨⟨2027, 5, 20⟩, none⟩) ⟨2027, 5, 24⟩ = .laeuft ∧
+    ergebnis k (some b) .keines 20 none (some ⟨⟨2027, 6, 1⟩, none⟩) ⟨2027, 6, 2⟩ = .genehmigt := by
   decide +kernel
 
 end AustrianLawLean.BWG.Beurteilungsverfahren

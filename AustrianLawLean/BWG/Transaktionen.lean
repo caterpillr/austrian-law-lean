@@ -90,7 +90,7 @@ ergibt sich nur bei bereinigtem Nenner eine Überschreitung, ist das Ergebnis `o
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 20c bis 20j BWG: wesentliche Beteiligung (15 vH der Eigenmittel), Verfahren, wesentliche Übertragung (10 oder 15 vH) | `bwg_wesentlich`, `bwg_uebertragung`
+-- Modultabelle: §§ 20c bis 20j BWG: wesentliche Beteiligung (15 vH der Eigenmittel), Verfahren, wesentliche Übertragung (10 oder 15 vH) | `bwg_wesentlich`, `bwg_uebertragung`, `bwg_uebertragung_genau`
 
 namespace AustrianLawLean.BWG.Transaktionen
 
@@ -333,6 +333,19 @@ theorem bwg_wesentlich_frist :
     wesentlichErgebnis k (some b) .laeuft false false none none ⟨2027, 12, 1⟩ = .laeuft ∧
     wesentlichErgebnis k (some b) .keines true true (some ⟨⟨2027, 3, 8⟩, some ⟨2027, 6, 30⟩⟩) none ⟨2027, 7, 6⟩ = .genehmigt ∧
     wesentlichErgebnis k (some b) .keines true false (some ⟨⟨2027, 3, 8⟩, some ⟨2027, 6, 30⟩⟩) none ⟨2027, 6, 22⟩ = .genehmigt := by
+  decide +kernel
+
+/-- **Schwellen genau:** 1 Cent Eigenmittel genügt für die Quote; die Übertragungsschwelle zählt auch bei ganzer Masse, am
+    Grenzwert und bei ausgeklammerten Posten; in der Gruppe 15 vH; ohne Erstreckungsgrund bleibt es bei 20 Tagen Hemmung. -/
+theorem bwg_uebertragung_genau :
+    wesentlich 1 1 = true ∧ schwelle true = 15 ∧
+    erreicht 10 { uebertragen := 1, davonAusgenommen := 0, gesamt := 1 } = .ja ∧
+    erreicht 10 { uebertragen := 100, davonAusgenommen := 0, gesamt := 100 } = .ja ∧
+    erreicht 10 { uebertragen := 110, davonAusgenommen := 100, gesamt := 200 } = .offen ∧
+    erreicht 10 { uebertragen := 200, davonAusgenommen := 199, gesamt := 200 } = .offen ∧
+    erreicht 10 { uebertragen := 100, davonAusgenommen := 100, gesamt := 100 } = .nein ∧
+    wesentlichErgebnis ⟨[], []⟩ (some ⟨2027, 3, 1⟩) .keines false true (some ⟨⟨2027, 3, 8⟩, some ⟨2027, 6, 30⟩⟩) none
+      ⟨2027, 6, 22⟩ = .genehmigt := by
   decide +kernel
 
 end AustrianLawLean.BWG.Transaktionen
