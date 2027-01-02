@@ -13,7 +13,7 @@ namespace AustrianLawLean.Fragen.StmkLehrerDiensthoheit
 
 open StLLDAG StLLDAG.Verordnung StMuLG
 
-/-- **Frage:** Gilt das Steiermärkische Musiklehrergesetz für eine Musiklehrerin, die im Jahr 2026 von einer Gemeinde aufgenommen wird?
+/-- **Frage:** Gilt in der Steiermark das Musiklehrergesetz für eine Musiklehrerin, die im Jahr 2026 von einer Gemeinde aufgenommen wird?
     **Antwort:** Nein. Nach § 1 des Steiermärkischen Musiklehrergesetzes (20000210) gilt es nur für Personen, die bis zum 31. Juli 2014 von einer Gemeinde
     aufgenommen wurden und keine Erklärung nach § 14 des Musiklehrergesetzes 2014 abgegeben haben. Gilt es nicht, ist dieses Gesetz für sie nicht die Grundlage. -/
 theorem frage_musik_geltung :
