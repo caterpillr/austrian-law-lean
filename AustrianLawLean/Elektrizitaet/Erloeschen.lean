@@ -20,8 +20,10 @@ Genehmigung nach dem Fristende.
   § 33 Abs 2 AVG auf den nächsten Werktag verschoben (`Fristende.fristendeAvg33`). Ob dieser Rahmen für das Landesrecht gilt,
   sagt der Text nicht. Das Modell nimmt ihn an und weist den Zeitraum zwischen rechnerischem und verschobenem Ende als
   `offen` aus, denn die andere Lesart (keine Verschiebung) führt dort zu einem anderen Ergebnis.
-* Die Verlängerung durch die Behörde (in den drei Gesetzen eine Ermessensnorm, ein vor Fristablauf gestellter Antrag
-  verlängert die Frist) ist als Eingabe `verlaengert` da. Ist sie bewilligt, kennt das Modell das neue Ende nicht: `offen`.
+* Die Verlängerung ist als Eingabe `verlaengert` da (Bewilligung). Ist sie bewilligt, kennt das Modell das neue Ende nicht:
+  `offen`. Ein anhängiger Antrag auf Verlängerung hemmt die Frist; der Aufrufer gibt ihn bei `erledigt` als `ja` ein, weil
+  die Frist dann nicht abläuft. Kärnten (§ 15 Abs 2: „darf … erstrecken“) nennt keinen Antrag vor Fristablauf; Oberösterreich
+  (§ 16 Abs 2) und Steiermark (§ 17 Abs 2) sagen „hat … zu verlängern“ bei einem Antrag vor Fristablauf.
 
 ## Geltungsbeginn
 
@@ -49,9 +51,10 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen (Datum)
 
-/-- Erlöschen nach einer Frist in vollen Jahren ab `beginn`. `erledigt` heißt: die Handlung ist bis zum rechnerischen Fristende
-    erledigt (ja, nein, offen). `verlaengert` heißt: die Behörde hat die Frist verlängert (ja, nein, offen). Ergebnis `ja` heißt:
-    die Genehmigung ist nach dieser Regel erloschen. -/
+/-- Erlöschen nach einer Frist in vollen Jahren ab `beginn`. `erledigt` heißt: die Handlung ist bis zum Ende der Frist erledigt,
+    das Ende verstanden als das verschobene Ende (ja, nein, offen); wer vor dem rechnerischen Ende handelt, ist damit auch
+    erledigt. Ein anhängiger Verlängerungsantrag zählt als erledigt, weil er die Frist hemmt. `verlaengert` heißt: die
+    Behörde hat die Frist bewilligt (ja, nein, offen). Ergebnis `ja` heißt: die Genehmigung ist nach dieser Regel erloschen. -/
 def erloschenNachFrist (beginn : Datum) (jahre : Nat) (stichtag : Datum) (erledigt verlaengert : Wertung) : Wertung :=
   let rechnerisch := beginn.plusJahre jahre
   let ende := AustrianLawLean.Grundlagen.Fristende.fristendeAvg33 rechnerisch
@@ -76,6 +79,9 @@ example : erloschenNachFrist ⟨2024, 1, 10⟩ 3 ⟨2027, 1, 10⟩ nein nein = n
 example : erloschenNachFrist ⟨2024, 1, 10⟩ 3 ⟨2027, 1, 11⟩ nein nein = offen := by decide
 
 example : erloschenNachFrist ⟨2024, 1, 10⟩ 3 ⟨2027, 1, 12⟩ nein nein = ja := by decide
+
+/-- Beispiel: Baubeginn am verschobenen Ende (Montag 11. Jänner 2027) ist rechtzeitig; am 12. Jänner ist die Genehmigung nicht erloschen. -/
+example : erloschenNachFrist ⟨2024, 1, 10⟩ 3 ⟨2027, 1, 12⟩ ja nein = nein := by decide
 
 /-- Beispiel: erledigt ist die Handlung nicht, die Frist ist abgelaufen, eine Verlängerung ist nicht bewilligt: erloschen. Mit
     bewilligter Verlängerung ist es offen, weil das neue Ende nicht bekannt ist. -/

@@ -36,15 +36,16 @@ Zitate (Wortlaut der Gesamtfassung):
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Lesarten und Annahmen:**
-* Die Größengrenzen sind Engpassleistungen in ganzen kW. Bei Photovoltaik steht in Z 1a eine zweite Befreiung ohne Größengrenze
+* Die Größengrenzen sind in ganzen kW; bei Speichern (Z 1b) misst der Text die netzwirksame Leistung am Netzanschlusspunkt, nicht die Engpassleistung. Bei Photovoltaik steht in Z 1a eine zweite Befreiung ohne Größengrenze
   („auf … künstlichen Strukturen“): sie ist Eingabe `aufStruktur`, weil der Text die Strukturen nicht näher bestimmt.
 * Speicher gelten als befreit nur, wenn sie keine Nebenanlage sind. Das Modell nimmt `art = speicher` nur für selbständige
   Speicheranlagen an; die Prüfung der Nebenanlage liegt beim Aufrufer.
 * Z 3 bis 6 (Krankenanstalten, Bergrecht, Gewerberecht, Leitungsanlagen) sind als Eingabe `ausnahme` übernommen, nicht gelesen.
 * Die Frist des § 16 Abs 1 Z 2 beginnt mit der Fertigstellung (Z 1), die des Z 3 mit dem Beginn der Unterbrechung; das Modell rechnet
   die Fristen mit `Elektrizitaet.Erloeschen`.
-* § 16 Abs 2 sagt „hat … zu verlängern“: Ein bewilligter oder anhängiger Verlängerungsantrag (`verlaengert`) gibt `offen`, weil das neue
-  Ende nicht bekannt ist und der Antrag die Frist hemmt.
+* § 16 Abs 2 sagt „hat … zu verlängern“ bei einem Antrag vor Fristablauf. Ein anhängiger Antrag (`anhaengig`) hemmt die Frist bis zur
+  Entscheidung: das Modell rechnet ihn als erledigt, also `nein`. Eine bewilligte Verlängerung (`verlaengert`) gibt `offen`, weil das
+  neue Ende nicht bekannt ist.
 
 ## Geltungsbeginn
 
@@ -58,8 +59,8 @@ Vor dem 22. November 2024 gibt `bewilligungspflicht` `offen` aus, vor dem 23. Ju
   wenn die Z 3 bis 6 offen sind. Das ist die Reihenfolge „feststehend schlägt offen“.
 * **Befreit heißt nicht ohne Pflicht:** Abs 3 verlangt, dass die Voraussetzungen des § 12 Abs 1 Z 1 bis 3 auch bei befreiten Anlagen
   gelten; Abs 4 verlangt das Einvernehmen mit dem Netzbetreiber. Das Modell sagt nur, ob eine Bewilligung nötig ist.
-* **Das Erlöschen nach Fristablauf ist `ja` nur, wenn keine Verlängerung im Raum steht.** Ein Antrag auf Verlängerung hemmt die Frist,
-  darum `offen` und nicht `ja`.
+* **Das Erlöschen nach Fristablauf ist `ja` nur, wenn kein Antrag anhängig und keine Verlängerung bewilligt ist.** Ein anhängiger
+  Antrag hemmt die Frist (`nein`); eine bewilligte Verlängerung gibt `offen`.
 
 ## Nicht modelliert
 
@@ -116,27 +117,28 @@ def bewilligungspflicht (stichtag : Datum) (art : Art) (kw : Nat) (aufStruktur a
      else nicht ausnahme)
   else offen
 
-/-- § 16 Abs 1 Z 1: die Fertigstellung ist nicht innerhalb von fünf Jahren nach Rechtskraft angezeigt. -/
-def erloeschenZ1 (rechtskraft stichtag : Datum) (fertigAngezeigt verlaengert : Wertung) : Wertung :=
-  if Datum.le fassungAb16 stichtag then erloschenNachFrist rechtskraft 5 stichtag fertigAngezeigt verlaengert else offen
+/-- § 16 Abs 1 Z 1: die Fertigstellung ist nicht innerhalb von fünf Jahren nach Rechtskraft angezeigt. `anhaengig`: ein vor Fristablauf
+    gestellter Verlängerungsantrag ist noch nicht entschieden (hemmt die Frist, Abs 2); `verlaengert`: bewilligte Verlängerung. -/
+def erloeschenZ1 (rechtskraft stichtag : Datum) (fertigAngezeigt anhaengig verlaengert : Wertung) : Wertung :=
+  if Datum.le fassungAb16 stichtag then erloschenNachFrist rechtskraft 5 stichtag (oder fertigAngezeigt anhaengig) verlaengert else offen
 
 /-- § 16 Abs 1 Z 2: der regelmäßige Betrieb wird nicht innerhalb eines Jahres nach der Fertigstellung aufgenommen. -/
-def erloeschenZ2 (fertig stichtag : Datum) (aufgenommen verlaengert : Wertung) : Wertung :=
-  if Datum.le fassungAb16 stichtag then erloschenNachFrist fertig 1 stichtag aufgenommen verlaengert else offen
+def erloeschenZ2 (fertig stichtag : Datum) (aufgenommen anhaengig verlaengert : Wertung) : Wertung :=
+  if Datum.le fassungAb16 stichtag then erloschenNachFrist fertig 1 stichtag (oder aufgenommen anhaengig) verlaengert else offen
 
 /-- § 16 Abs 1 Z 3: der Betrieb der gesamten Anlage ist durch mehr als fünf Jahre unterbrochen (Beginn der Unterbrechung `seit`,
     `wiederBetrieb`: bis zum Fristende wieder in Betrieb). -/
-def erloeschenZ3 (seit stichtag : Datum) (wiederBetrieb verlaengert : Wertung) : Wertung :=
-  if Datum.le fassungAb16 stichtag then erloschenNachFrist seit 5 stichtag wiederBetrieb verlaengert else offen
+def erloeschenZ3 (seit stichtag : Datum) (wiederBetrieb anhaengig verlaengert : Wertung) : Wertung :=
+  if Datum.le fassungAb16 stichtag then erloschenNachFrist seit 5 stichtag (oder wiederBetrieb anhaengig) verlaengert else offen
 
 /-- § 16 Abs 1 insgesamt: erloschen, wenn Z 1 bis Z 3 gelten oder Z 4 (`frist12`: Frist des § 12 Abs 5 abgelaufen) oder Z 5
     (`einstellung`: dauerhafte Einstellung angezeigt). -/
 def erloschen (rechtskraft fertig seit stichtag : Datum)
-    (fertigAngezeigt aufgenommen wiederBetrieb frist12 einstellung verlaengert : Wertung) : Wertung :=
+    (fertigAngezeigt aufgenommen wiederBetrieb frist12 einstellung anhaengig verlaengert : Wertung) : Wertung :=
   if Datum.le fassungAb16 stichtag then
-    oder (oder (oder (oder (erloeschenZ1 rechtskraft stichtag fertigAngezeigt verlaengert)
-                           (erloeschenZ2 fertig stichtag aufgenommen verlaengert))
-                      (erloeschenZ3 seit stichtag wiederBetrieb verlaengert))
+    oder (oder (oder (oder (erloeschenZ1 rechtskraft stichtag fertigAngezeigt anhaengig verlaengert)
+                           (erloeschenZ2 fertig stichtag aufgenommen anhaengig verlaengert))
+                      (erloeschenZ3 seit stichtag wiederBetrieb anhaengig verlaengert))
                  frist12)
           einstellung
   else offen
@@ -162,18 +164,19 @@ example : bewilligungspflicht ⟨2024, 11, 21⟩ .sonstige 6 nein nein = offen :
 example : bewilligungspflicht ⟨2024, 11, 22⟩ .sonstige 6 nein nein = ja := by decide
 
 /-- Erlöschen Z 1: Rechtskraft am Mittwoch 10. Jänner 2024, Fertigstellung nicht angezeigt; das Fünfjahresende ist Mittwoch 10. Jänner 2029. -/
-example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 10⟩ nein nein = nein := by decide
-example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 11⟩ nein nein = ja := by decide
-example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 11⟩ nein ja = offen := by decide
+example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 10⟩ nein nein nein = nein := by decide
+example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 11⟩ nein nein nein = ja := by decide
+example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 11⟩ nein ja nein = nein := by decide
+example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 11⟩ nein nein ja = offen := by decide
 
 /-- Erlöschen Z 2: Fertigstellung am 1. März 2026, Betrieb nicht aufgenommen: nach einem Jahr (1. März 2027) erloschen. -/
-example : erloeschenZ2 ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ nein nein = nein := by decide
-example : erloeschenZ2 ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ nein nein = ja := by decide
+example : erloeschenZ2 ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ nein nein nein = nein := by decide
+example : erloeschenZ2 ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ nein nein nein = ja := by decide
 
 /-- Ganzes Erlöschen: die Einstellung (Z 5) genügt allein. -/
 example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩
-    ja ja ja nein nein nein = nein := by decide
+    ja ja ja nein nein nein nein = nein := by decide
 example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩
-    ja ja ja nein ja nein = ja := by decide
+    ja ja ja nein ja nein nein = ja := by decide
 
 end AustrianLawLean.OoeElWOG

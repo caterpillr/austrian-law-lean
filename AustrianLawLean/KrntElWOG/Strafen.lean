@@ -46,11 +46,12 @@ Vor dem 15. August 2024 gibt `strafe` `offen` aus (die älteren Strafrahmen sind
 
 * **Die Strafrahmen der Großnetze sind nach Tatgruppe verschieden:** 10 000 bis 50 000 Euro für §§ 47 Abs 4, 48 Abs 2 und 65 Abs 3
   bis 5 (`rahmenAbs1`), 50 000 bis 75 000 Euro für die Liste des Abs 2 (`rahmenAbs2`). Die Mindeststrafe steht dabei im Text.
-* **Dieselbe Pflicht kann in Abs 2 und in Abs 3 stehen.** Der § 27 Abs 1 (Netzzugang) fällt bei einem Großnetz unter Abs 2
-  (bis 75 000 Euro), bei einem kleineren Netz nicht unter Abs 2, und dort prüft das Modell nicht, ob Abs 3 lit d eingreift. Ein
-  Verstoß gegen § 27 Abs 1 ist deshalb ohne die Kundenzahl nicht zu bewerten.
-* **Der Strafrahmen hängt nur vom Verstoß ab, nicht von der Tat:** eine Eingabe `verstoss` mit `nein` ergibt `keinVerstoss`, nie
-  eine Geldstrafe von 0 Euro.
+* **Unter 100 000 Kunden greift für die meisten Pflichten der Abs 1 und 2 Abs 3 bis 20 000 Euro.** Abs 3 lit d nennt § 27 Abs 1
+  (Netzzugang) und § 23 ohne Kundenschwelle, lit n und o die §§ 47 Abs 4 bis 6 und 48, lit e, g bis j, q und s weitere Pflichten aus
+  Abs 2. Ob der konkrete Verstoß in Abs 3 steht, prüft der Aufrufer; er wählt dann `abs3`. Das Modell gibt für Abs 1 und 2 unter
+  100 000 Kunden `offen` aus, bis diese Zuordnung getroffen ist (nicht „nicht zu bewerten“).
+* **Nennt Abs 2 und Abs 3 denselben Verstoß, gilt bei einem Großnetz Abs 2** (der Text regelt den Fall nicht ausdrücklich; die Zuordnung ist Lesart des Aufrufers). Die Eingabe `tat` bestimmt den Rahmen.
+* **Eine Eingabe `verstoss` mit `nein` ergibt `keinVerstoss`**, nie eine Geldstrafe von 0 Euro.
 
 ## Nicht modelliert
 
@@ -111,7 +112,7 @@ def rahmenFuer (tat : Tat) (kunden : Nat) : Ausgang :=
   | .abs4 => .geldstrafe rahmenAbs4
 
 /-- § 71 Abs 1 bis 4 für die Tat am Datum `stichtag`. `verstoss`: der Verstoß steht fest (ja, nein, offen); `strengere`: eine andere
-    Norm mit strengerer Strafe ist einschlägig. Wegen der Reihenfolge gilt: ohne Verstoß keine Strafe, bei strengerer Norm nicht
+    Norm mit strengerer Strafe ist einschlägig. Die Gruppe `tat` wählt der Aufrufer (Abs 1 und 2 vor Abs 3 bei einem Großnetz). Wegen der Reihenfolge gilt: ohne Verstoß keine Strafe, bei strengerer Norm nicht
     dieser Rahmen. -/
 def strafe (stichtag : Datum) (kunden : Nat) (tat : Tat) (verstoss strengere : Wertung) : Ausgang :=
   if Datum.le fassungAb stichtag then

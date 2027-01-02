@@ -17,8 +17,7 @@ Zitate (Wortlaut der Gesamtfassung):
 * **§ 5 Abs 1:** „Die Errichtung, wesentliche Änderung und der Betrieb einer Erzeugungsanlage mit einer installierten elektrischen
   Engpassleistung von mehr als 500 Kilowatt bedarf, soweit sich aus Abs. 2 nichts anderes ergibt, nach Maßgabe der folgenden
   Bestimmungen dieses Hauptstückes einer elektrizitätsrechtlichen Genehmigung.“
-* **§ 5 Abs 2 Z 5:** „Photovoltaikanlagen mit einer installierten elektrischen Engpassleistung von weniger als 1 000 kWp und die mit diesen
-  Anlagen zusammenhängenden Speicheranlagen.“ Z 1 bis 4: abfall-, verkehrs-, berg- oder gewerberechtliche Anlagen, mobile Anlagen,
+* **§ 5 Abs 2 Z 5:** „Photovoltaikanlagen mit einer installierten elektrischen Engpassleistung von weniger als 1 000 kW p und die mit diesen Anlagen zusammenhängenden Speicheranlagen.“ Z 1 bis 4: abfall-, verkehrs-, berg- oder gewerberechtliche Anlagen, mobile Anlagen,
   Wärme-Kesselanlagen und Kabelleitungen.
 * **§ 17 Abs 1 Z 1:** „die Fertigstellung und die Inbetriebnahme bei der Behörde nicht innerhalb von fünf Jahren nach rechtskräftiger
   Erteilung der Genehmigung schriftlich angezeigt werden (§ 11 Abs. 8),“; Z 2: „der Betrieb der gesamten Erzeugungsanlage durch mehr als
@@ -35,8 +34,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * Die Photovoltaik-Befreiung gilt nur für Anlagen unter 1 000 kWp. Bei 1 000 kWp selbst gilt sie nicht (der Text sagt „weniger als“).
 * § 5 Abs 2 Z 1 bis 4 sind Eingabe `ausnahme` (nicht gelesen). Die Speicher nach Z 5 sind mit der PV-Anlage befreit; das Modell
   übernimmt die Zugehörigkeit als Eingabe und prüft sie nicht.
-* § 17 Abs 2 verlängert auf Antrag; ein anhängiger oder bewilligter Antrag (`verlaengert`) gibt `offen`, weil das neue Ende nicht bekannt
-  ist und der Antrag die Frist hemmt (das Modell nimmt die Hemmung als offen an).
+* § 17 Abs 2 verlängert auf Antrag, der vor Fristablauf gestellt sein muss, und „hat … zu verlängern“. Ein anhängiger Antrag
+  (`anhaengig`) hemmt die Frist bis zur Entscheidung: `nein`. Eine bewilligte Verlängerung (`verlaengert`) gibt `offen`, weil das
+  neue Ende nicht bekannt ist.
 * § 17 Abs 1 Z 2 zählt „durch mehr als fünf Jahre unterbrochen ist“ ab dem Beginn der Unterbrechung (`Elektrizitaet.Erloeschen`).
 
 ## Geltungsbeginn
@@ -48,7 +48,8 @@ Vor dem 15. Juli 2023 gibt `genehmigungspflicht` `offen` aus, vor dem 30. Juni 2
 * **Eine Photovoltaikanlage zwischen 500 und 1 000 kWp ist nicht genehmigungspflichtig (`genehmigungspflicht`).** Das liegt an Abs 2
   Z 5 und nicht an Abs 1; der Grenzwert für PV ist damit doppelt so groß wie für andere Anlagen, die nach Abs 1 mit 500 kW beginnen.
 * **Bei 1 000 kWp (PV) gilt die Genehmigungspflicht**, bei 999 kWp nicht. Das ist die Grenze, an der ein Befund am genauesten sein muss.
-* **Das Erlöschen nach Z 1 ist `ja` nur, wenn weder Anzeige noch Verlängerung vorliegen.** Vor dem Fristende bleibt es `nein`.
+* **Das Erlöschen nach Z 1 ist `ja` nur, wenn weder Anzeige noch anhängiger Antrag noch bewilligte Verlängerung vorliegt.** Vor dem
+  Fristende bleibt es `nein`.
 
 ## Nicht modelliert
 
@@ -85,20 +86,21 @@ def genehmigungspflichtLeistung (kw : Nat) (photovoltaik : Bool) (ausnahme : Wer
 def genehmigungspflicht (stichtag : Datum) (kw : Nat) (photovoltaik : Bool) (ausnahme : Wertung) : Wertung :=
   if Datum.le fassungAb5 stichtag then genehmigungspflichtLeistung kw photovoltaik ausnahme else offen
 
-/-- § 17 Abs 1 Z 1: Fertigstellung und Inbetriebnahme nicht innerhalb von fünf Jahren nach Rechtskraft angezeigt. -/
-def erloeschenZ1 (rechtskraft stichtag : Datum) (angezeigt verlaengert : Wertung) : Wertung :=
-  if Datum.le fassungAb17 stichtag then erloschenNachFrist rechtskraft 5 stichtag angezeigt verlaengert else offen
+/-- § 17 Abs 1 Z 1: Fertigstellung und Inbetriebnahme nicht innerhalb von fünf Jahren nach Rechtskraft angezeigt. `anhaengig`: ein
+    vor Fristablauf gestellter Verlängerungsantrag ist noch nicht entschieden (hemmt die Frist, Abs 2). -/
+def erloeschenZ1 (rechtskraft stichtag : Datum) (angezeigt anhaengig verlaengert : Wertung) : Wertung :=
+  if Datum.le fassungAb17 stichtag then erloschenNachFrist rechtskraft 5 stichtag (oder angezeigt anhaengig) verlaengert else offen
 
 /-- § 17 Abs 1 Z 2: der Betrieb der gesamten Anlage ist durch mehr als fünf Jahre unterbrochen (`seit`: Beginn der Unterbrechung;
     `wiederBetrieb`: bis zum Fristende wieder in Betrieb). -/
-def erloeschenZ2 (seit stichtag : Datum) (wiederBetrieb verlaengert : Wertung) : Wertung :=
-  if Datum.le fassungAb17 stichtag then erloschenNachFrist seit 5 stichtag wiederBetrieb verlaengert else offen
+def erloeschenZ2 (seit stichtag : Datum) (wiederBetrieb anhaengig verlaengert : Wertung) : Wertung :=
+  if Datum.le fassungAb17 stichtag then erloschenNachFrist seit 5 stichtag (oder wiederBetrieb anhaengig) verlaengert else offen
 
 /-- § 17 Abs 1 insgesamt: erloschen nach Z 1 oder Z 2, oder mit Verzichtserklärung (Z 3, `verzicht`). -/
-def erloschen17 (rechtskraft seit stichtag : Datum) (angezeigt wiederBetrieb verzicht verlaengert : Wertung) : Wertung :=
+def erloschen17 (rechtskraft seit stichtag : Datum) (angezeigt wiederBetrieb verzicht anhaengig verlaengert : Wertung) : Wertung :=
   if Datum.le fassungAb17 stichtag then
-    oder (oder (erloeschenZ1 rechtskraft stichtag angezeigt verlaengert)
-               (erloeschenZ2 seit stichtag wiederBetrieb verlaengert))
+    oder (oder (erloeschenZ1 rechtskraft stichtag angezeigt anhaengig verlaengert)
+               (erloeschenZ2 seit stichtag wiederBetrieb anhaengig verlaengert))
          verzicht
   else offen
 
@@ -120,14 +122,15 @@ example : genehmigungspflicht ⟨2023, 7, 14⟩ 10000 false nein = offen := by d
 example : genehmigungspflicht ⟨2023, 7, 15⟩ 10000 false nein = ja := by decide
 
 /-- Erlöschen Z 1: Rechtskraft am Mittwoch 10. Jänner 2024; das Fünfjahresende ist Mittwoch 10. Jänner 2029. -/
-example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 10⟩ nein nein = nein := by decide
-example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 11⟩ nein nein = ja := by decide
-example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 11⟩ ja nein = nein := by decide
+example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 10⟩ nein nein nein = nein := by decide
+example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 11⟩ nein nein nein = ja := by decide
+example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 11⟩ ja nein nein = nein := by decide
+/-- Ein anhängiger Verlängerungsantrag hemmt die Frist: nach dem Fristende noch nicht erloschen. -/
+example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 11⟩ nein ja nein = nein := by decide
 
-/-- Ganzes Erlöschen: die Verzichtserklärung (Z 3) genügt allein. -/
-example : erloschen17 ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩ ja ja nein nein = nein := by decide
-/-- Ohne Wiederaufnahme nach fünf Jahren Unterbrechung (Z 2) erlischt die Genehmigung. -/
-example : erloschen17 ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩ ja nein nein nein = ja := by decide
-example : erloschen17 ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩ ja ja ja nein = ja := by decide
+/-- Ganzes Erlöschen: die Verzichtserklärung (Z 3) genügt allein; die Unterbrechung nach Z 2 ohne Wiederaufnahme auch. -/
+example : erloschen17 ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩ ja ja nein nein nein = nein := by decide
+example : erloschen17 ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩ ja nein nein nein nein = ja := by decide
+example : erloschen17 ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩ ja ja ja nein nein = ja := by decide
 
 end AustrianLawLean.StmkElWOG
