@@ -88,7 +88,7 @@ example : tagesmassEingehalten 7 = true ∧ tagesmassEingehalten 8 = false := by
 
 /-- § 8 Abs 7: Die Lehrverpflichtung eines Leiters: 18 Wochenstunden bis 150 Gesamtwochenstunden der Musikschule (ohne
     seinen eigenen Unterricht), 12 ab 151. Grenze: die Gesamtzahl wird in ganzen Wochenstunden gezählt (Annahme).
-    Nicht modelliert: § 8a Abs 3 („Abweichend von § 8 Abs. 7 kann das Ausmaß der Lehrverpflichtung einer gemeinsamen Leiterin/eines gemeinsamen
+    Nicht modelliert: § 8a Abs 3 (`LST40026899`; „Abweichend von § 8 Abs. 7 kann das Ausmaß der Lehrverpflichtung einer gemeinsamen Leiterin/eines gemeinsamen
     Leiters auf insgesamt bis zu fünf Wochenstunden reduziert werden.“); die Funktion gilt nicht für die gemeinsame Leitung. -/
 def leiterLehrverpflichtung (gesamtWochenstunden : Nat) : Nat :=
   if gesamtWochenstunden ≤ 150 then 18 else 12
