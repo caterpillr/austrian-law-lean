@@ -53,8 +53,16 @@ Ro 2022/13/0032 (ECLI:AT:VWGH:2024:RO2022130032.J05) bestätigt das. VwGH Ro 201
 (ECLI:AT:VWGH:2018:RO2017020020.J03): Einlagen sind rückzahlbare Gelder des Publikums, die der Anlage dienen und nicht bloß
 gelegentlich entgegengenommen werden. `einlagenUmstaende` bildet nur diese Merkmale ab.
 
+Die Verwaltung (erster Fall) setzt keine „Einlage“ und keinen unbedingten Rückzahlungsanspruch voraus; auch Genussscheine, deren Erlös
+getrennt verwaltet wird, können darunterfallen (VwGH 2006/17/0006, ECLI:AT:VWGH:2010:2006170006.X01 bis X03, .X08; 2008/17/0034,
+ECLI:AT:VWGH:2008:2008170034.X04). Deshalb fragt `zurVerwaltung` nicht nach der Rückzahlbarkeit. Wie die Parteien den Vertrag nennen oder
+zivilrechtlich einordnen, entscheidet nicht (2008/17/0034, .X02, .X03). Entgegennehmen heißt, die tatsächliche Verfügungsmacht über
+das Geld zu bekommen, auch über ein Anderkonto (2005/17/0195, ECLI:AT:VWGH:2006:2005170195.X05). Das Garantiegeschäft (Z 8) liegt in
+der Übernahme der Garantie, nicht in ihrem Weiterbestehen, und auch dann vor, wenn der Auftraggeber sie mit Guthaben besichert
+(2000/17/0134, ECLI:AT:VWGH:2001:2000170134.X01, .X05).
+
 Abgefragt: Justiz „BWG §1“ (15 Treffer, erste 10 gelesen: die übrigen betreffen Wertpapier- und Girorecht und tragen hier
-nichts), VwGH „BWG §1“ (118 Treffer, die 100 neuesten gelesen), VfGH „BWG §1“ (0 Treffer). VwGH-Treffer zu anderen Fassungen
+nichts), VwGH „BWG §1“ (118 Treffer, die 100 neuesten; die älteren über Abs 1 Z 1, 3, 5, 8, 19 und Abs 2 gelesen), VfGH „BWG §1“ (0 Treffer). VwGH-Treffer zu anderen Fassungen
 (alte Z 19, Vorsorgekassen und Wettbewerbsrecht, Genussrechte, Umsatzsteuer) sind nicht übernommen. VwGH Ra 2021/02/0068 zu § 3
 siehe `Ausnahmen`.
 

@@ -29,7 +29,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 **Art:** Wortlaut
 
 **Wortlaut:** § 7a Abs 1 lässt die FMA „innerhalb einer Frist von drei Jahren ab Eintragung des Aufhebungsbeschlusses im
-Firmenbuch“ klagen; der Absatz handelt sonst vom Auflösungsbeschluss. Die Kundmachung wurde nicht geprüft.
+Firmenbuch“ klagen; der Absatz handelt sonst vom Auflösungsbeschluss. So steht es schon
+in der vorigen Fassung im RIS (`NOR40041816`); BGBl. I Nr. 98/2021 hat nur die Überschrift eingefügt. Die erste Kundmachung wurde nicht geprüft.
 
 **Rechtsprechung:** Keine gefunden.
 
