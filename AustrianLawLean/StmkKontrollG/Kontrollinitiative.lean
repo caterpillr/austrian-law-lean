@@ -81,12 +81,12 @@ def erreichtZweiProzent (wahlberechtigte unterstuetzer : Nat) : Bool :=
   decide (2 * wahlberechtigte ≤ 100 * unterstuetzer)
 
 /-- Zahl der Unterstützer aus den Eintragungen (je Eintragung die Kennung der wahlberechtigten Person): „Mehrfacheintragungen gelten als
-    eine Eintragung“ (§ 4 Abs 2).
-    @key 20000516/p4/abs2 -/
+    eine Eintragung“ (§ 4 Abs 2). -/
 def unterstuetzerZahl (eintraege : List Nat) : Nat :=
   eintraege.eraseDups.length
 
-/-- Eine weitere Eintragung einer schon eingetragenen Person ändert die Zahl nicht. -/
+/-- Eine weitere Eintragung einer schon eingetragenen Person ändert die Zahl nicht.
+    @key 20000516/p4/abs2 -/
 theorem zweite_eintragung_zaehlt_nicht (l : List Nat) (x : Nat) (h : x ∈ l) :
     unterstuetzerZahl (l ++ [x]) = unterstuetzerZahl l := by
   have hr : [x].removeAll l = [] := by simp [List.removeAll, h]

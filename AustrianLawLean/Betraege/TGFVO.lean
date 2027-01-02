@@ -4,6 +4,10 @@ import AustrianLawLean.TGFVO.TGFVO
 /-!
 # Beitrag je Rind zum Vorarlberger Tiergesundheitsfonds für die Übersicht (§ 3 TGF-VO)
 
+## Geltungsbeginn
+
+Die TGF-VO gilt seit dem 1. Jänner 2023 (§ 12 Abs 1); die Zeile nennt die Jahre 2026 und 2027, beide danach.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: Übersichtsseite Beträge: Vorarlberg, Beitrag je Rind zum Tiergesundheitsfonds (§ 3 TGF-VO) | `zeileTierbeitragRind`

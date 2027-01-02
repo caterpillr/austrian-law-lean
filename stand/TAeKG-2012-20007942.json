@@ -414,6 +414,9 @@
       "art": "§",
       "nummer": "61",
       "dokumentnummer": "NOR40233151",
+      "hash": "sha256:6f61bdd7bcef6eda2ee13032727c78172a3e18b00730bb8e978dcab7a1d32032",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/TAeKG/Strafen.lean"
       ]
@@ -424,6 +427,9 @@
       "art": "§",
       "nummer": "84",
       "dokumentnummer": "NOR40141901",
+      "hash": "sha256:871a55a622295cf0fe0346c4ff3ae8d5f436220a69c1f9c3ac297d6ef0e133d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/TAeKG/Strafen.lean"
       ]
