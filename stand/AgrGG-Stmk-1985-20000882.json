@@ -1,0 +1,135 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000882",
+  "indizes": [
+    "6650 Flurverfassung"
+  ],
+  "normen": [
+    {
+      "kurz": "AgrGG Stmk 1985",
+      "gesetzesnummer": "20000882",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40012610",
+      "hash": "sha256:13cf7c4d5a4cac327232c47d2db477400513774d26488b70ebee890bd531c39f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkAgrG/Teilung.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "AgrGG Stmk 1985",
+      "gesetzesnummer": "20000882",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LST40012619",
+      "hash": "sha256:43bd0f134505339c5f63b73320c1f749a6423b9569427c3e50be604de2c63e49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkAgrG/Teilung.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "AgrGG Stmk 1985",
+      "gesetzesnummer": "20000882",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LST40012629",
+      "hash": "sha256:e68bde7256953f853bf85af042f1e2d3f9f2e5a04e78a8d7f0d4dc500778bed1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkAgrG/Bewertung.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "AgrGG Stmk 1985",
+      "gesetzesnummer": "20000882",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LST40012633",
+      "hash": "sha256:398f33ec36eed57c2fff646d69188ea8d8cf7fe92e78aa5076a3ea71998e7ab9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkAgrG/Fristen.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "AgrGG Stmk 1985",
+      "gesetzesnummer": "20000882",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "LST40015402",
+      "hash": "sha256:683eb88c9a3d792d45edb9b1d0a046cfdbab75c77659b901842eb3b73abfa570",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkAgrG/Fristen.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "AgrGG Stmk 1985",
+      "gesetzesnummer": "20000882",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "LST40012671",
+      "hash": "sha256:4ae289b3e977cc3713c401d8c713b08aabb6cdafd8a233a0507c0b64c7b52bbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkAgrG/Fristen.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "AgrGG Stmk 1985 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkAgrG/Teilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AgrGG Stmk 1985 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkAgrG/Teilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AgrGG Stmk 1985 §25",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkAgrG/Fristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AgrGG Stmk 1985 §62",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkAgrG/Fristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AgrGG Stmk 1985 §21",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkAgrG/Bewertung.lean"
+      ]
+    }
+  ]
+}

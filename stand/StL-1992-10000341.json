@@ -1,0 +1,65 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000341",
+  "indizes": [
+    "05 Organisation der Gemeindeverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "StL 1992",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000341",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO12004503",
+      "hash": "sha256:63dbf3f0f2ba38d9dca258fc04dbc40047c3c7bf6f78af2fc49bbd811a1e8242",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeLinzStatut/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "StL 1992",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000341",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LOO40019376",
+      "hash": "sha256:a1af8d4128ff28892d8340f749e7bbcd153b5271acc549de687a640d7be29da3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeLinzStatut/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "StL 1992",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000341",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LOO40012016",
+      "hash": "sha256:9eb0cec4e837903076113a774ed913a3dd32c68397bd6aede147955fab70477e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeLinzStatut/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "StL 1992",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000341",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LOO40005414",
+      "hash": "sha256:91638ef3796fdd5f72bb16b73a618fa2764c4a857a7e0aa7f7970dd1e092978e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeLinzStatut/Gemeinderat.lean"
+      ]
+    }
+  ]
+}

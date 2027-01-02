@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Steirische Agrargemeinschaft: Teilung nur ohne Hindernis.** Gefährdet die Teilung die pflegliche und zweckmäßige Bewirtschaftung der Teile oder schadet sie der Volkswirtschaft oder der Landeskultur, ist sie nicht zulässig (§ 11 Abs 3 Stmk. AgrGG 1985). Liegt keines dieser Hindernisse vor, ist sie nach der Rechtsprechung des VwGH zu bewilligen, obwohl der Wortlaut nur sagt, wann sie unzulässig ist.

@@ -1,0 +1,52 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000397",
+  "indizes": [
+    "80 Elektrizität"
+  ],
+  "normen": [
+    {
+      "kurz": "OoeElWOG",
+      "gesetzesnummer": "20000397",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40025542",
+      "hash": "sha256:2cd5b46bff41e020b787479aaeef3b46dd009b8d0d2277829692529e62d41618",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeElWOG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "OoeElWOG",
+      "gesetzesnummer": "20000397",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LOO40018838",
+      "hash": "sha256:70cea8135ccfe105fe6a07d08854e1bee808e6a9f5b67cd2bbe24966690c865a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeElWOG/Bewilligung.lean",
+        "AustrianLawLean/Elektrizitaet/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeElWOG",
+      "gesetzesnummer": "20000397",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "LOO40018850",
+      "hash": "sha256:3270c6a35c50411c6e97f88e9b59b16679d567b4ad776e8505952693f686ceaa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeElWOG/Strafen.lean"
+      ]
+    }
+  ]
+}
