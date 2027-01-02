@@ -43,6 +43,7 @@ Uneinbringlichkeit“. Wird die Geldstrafe bedingt nachgesehen und nie gezahlt (
 * Die Tilgung tritt mit dem Tag nach dem Ende der Frist ein; ein freier Tag verschiebt das Ende nicht, weil niemand handeln
   muss.
 * Bei mehreren Strafen zählt die Zahl aller noch nicht getilgten rechtskräftigen Verurteilungen, die letzte mitgezählt.
+* § 188 verlangt die Erklärung „innerhalb von drei Tagen nach der Verkündung“; ob eine frühere genügt, bleibt offen.
 * Das Mitteilungsverbot nennt keinen Adressaten; ob es auch Patientinnen, Patienten und Medien trifft, bleibt offen.
 
 ## Nicht modelliert
@@ -114,7 +115,7 @@ structure Aufschub where
 /-- @key 10011138/p188/t1
     § 188: Das Streichungserkenntnis darf bei rechtzeitiger Erklärung (drei Tage ab Verkündung) und Nachweis erst vollzogen
     werden, wenn VfGH oder VwGH die aufschiebende Wirkung nicht zuerkannt hat oder das Verfahren beendet ist. `ja`, wenn
-    vollzogen werden darf; `offen`, wenn die Erklärung erst nach dem dritten Tag an einem verschobenen Fristende kam oder der Nachweis noch
+    vollzogen werden darf; `offen`, wenn die Erklärung erst nach dem dritten Tag an einem verschobenen Fristende oder schon vor der Verkündung kam oder der Nachweis noch
     aussteht. Für andere Strafen, ohne Rechtskraft oder ohne Kammermitgliedschaft sagt § 188 nichts (`offen`). -/
 def darfVollzogenWerden (a : Aufschub) : Wertung :=
   if !(a.streichung && a.kammermitglied) then .offen
@@ -122,8 +123,9 @@ def darfVollzogenWerden (a : Aufschub) : Wertung :=
   else match a.erklaerung with
     | none => .ja
     | some e =>
-      if Datum.lt e a.verkuendung then .ja
-      else ((rechtzeitigMitOderOhneVerschiebung (a.verkuendung.plusTage 3) e).und a.erhebungNachgewiesen).nicht
+      let rechtzeitig : Wertung :=
+        if Datum.lt e a.verkuendung then .offen else rechtzeitigMitOderOhneVerschiebung (a.verkuendung.plusTage 3) e
+      (rechtzeitig.und a.erhebungNachgewiesen).nicht
 
 /-! ## Tilgung (§§ 189 bis 191) -/
 
@@ -234,7 +236,8 @@ example : darfVollzogenWerden ⟨false, true, ⟨2027, 3, 1⟩, some ⟨2027, 3,
     darfVollzogenWerden ⟨true, false, ⟨2027, 3, 1⟩, some ⟨2027, 3, 2⟩, .ja, false⟩ = .offen ∧
     darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 2⟩, .ja, true⟩ = .ja ∧
     darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, none, .ja, false⟩ = .ja ∧
-    darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 2, 28⟩, .ja, false⟩ = .ja ∧
+    darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 2, 28⟩, .ja, false⟩ = .offen ∧
+    darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 2, 28⟩, .nein, false⟩ = .ja ∧
     darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 5⟩, .offen, false⟩ = .ja ∧
     darfVollzogenWerden ⟨true, true, ⟨2027, 3, 4⟩, some ⟨2027, 3, 8⟩, .ja, false⟩ = .offen := by decide +kernel
 example : einzelEnde ⟨.geldstrafe 5, none⟩ = none ∧ einzelEnde ⟨.verweis, some ⟨2028, 2, 29⟩⟩ = some ⟨2029, 2, 28⟩ := by
