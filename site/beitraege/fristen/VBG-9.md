@@ -1,0 +1,2 @@
+## Arbeit
+| Vertragsbedienstete des Bundes, denen der Arbeitsplatz wegfällt: den angebotenen anderen Arbeitsplatz nachweislich annehmen | 2 Wochen | Zustellung der Verständigung | nächster Werktag, der 24.12. zählt | Die Kündigung ist in Aussicht genommen | [§ 70 VBG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12116835/NOR12116835.html) · [Modell](AustrianLawLean/VBG/VerwaltungFunktionen.lean) |

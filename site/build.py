@@ -2383,6 +2383,7 @@ FRAGEN_GRUPPE = {
     "OoeLandesbedienstete2": 2,  # AustrianLawLean/Fragen/OoeLandesbedienstete2.lean (Landesrecht: Vertragsbedienstete Oberösterreich, Teil 2)
     "Vertragsbedienstete": 2,  # AustrianLawLean/Fragen/Vertragsbedienstete.lean (Landesrecht: Landes-Vertragsbedienstete)
     "VertragsbediensteteBundEntgelt": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBundEntgelt.lean (VBG §§ 10 bis 22b, Bund)
+    "VertragsbediensteteBundVerwaltung": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBundVerwaltung.lean (VBG §§ 59 bis 78a, Bund)
     "VertragsbediensteteBundDienstvertrag": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBundDienstvertrag.lean (VBG §§ 4 bis 7, Bund)
     "VertragslehrpersonenBund": 2,  # AustrianLawLean/Fragen/VertragslehrpersonenBund.lean (VBG §§ 37 bis 47d, Bund)
     "VertragsbediensteteBundEnde": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBundEnde.lean (VBG §§ 30 bis 36e, Bund)

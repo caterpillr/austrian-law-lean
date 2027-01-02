@@ -233,7 +233,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-02",
       "dateien": [
-        "AustrianLawLean/VBG/StaffScientists.lean"
+        "AustrianLawLean/VBG/StaffScientists.lean",
+        "AustrianLawLean/VBG/VerwaltungBezuege.lean"
       ],
       "notiz": "Vergütung für ärztliche Mitwirkung im Klinischen Bereich (nur die zwei Beträge)"
     },
@@ -250,6 +251,71 @@
         "AustrianLawLean/VBG/Universitaetsprofessoren.lean"
       ],
       "notiz": "Gehalt der Universitätsprofessoren (Eingabe beim Rahmen des § 49j VBG)"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40274362",
+      "hash": "sha256:697964c53cd086046f2799ab4f8b39251a42dba6cf0dcd738e9c9e48a3cb0a4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/VerwaltungBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "40a",
+      "dokumentnummer": "NOR40274364",
+      "hash": "sha256:87a16bade16320a711e3f2982710cdcec4dc7cdead6b002d7efcd5945ba40981",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/VerwaltungBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "40b",
+      "dokumentnummer": "NOR40274365",
+      "hash": "sha256:453c21cbf2ecb3adeb8d9119791669957da591a95c4f32ef6515d0c5e37fb0b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/VerwaltungBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR40274418",
+      "hash": "sha256:4478649d7a41dfdb998ef08ef6cc8bbe3a08a743d8e45eda934b1f5321cf861e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Krankenpflege.lean"
+      ]
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "NOR40274419",
+      "hash": "sha256:dd7c1cb2cd051b5ec1210f27956188f518de057d5697ef6fb2ec7f53d0aecdaf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Krankenpflege.lean"
+      ]
     }
   ],
   "judikatur": [

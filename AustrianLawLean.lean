@@ -675,6 +675,7 @@ import AustrianLawLean.Alltagsfristen.VBG2
 import AustrianLawLean.Alltagsfristen.VBG3
 import AustrianLawLean.Alltagsfristen.VBG4
 import AustrianLawLean.Alltagsfristen.VBG5
+import AustrianLawLean.Alltagsfristen.VBG9
 import AustrianLawLean.Alltagsfristen.VbgHSchG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
 import AustrianLawLean.Alltagsfristen.VbgSpielG
@@ -741,6 +742,7 @@ import AustrianLawLean.Altersgrenzen.TirSBBG
 import AustrianLawLean.Altersgrenzen.Uebersicht
 import AustrianLawLean.Altersgrenzen.UG
 import AustrianLawLean.Altersgrenzen.VBG1
+import AustrianLawLean.Altersgrenzen.VBG9
 import AustrianLawLean.Altersgrenzen.VbgSpielG
 import AustrianLawLean.Altersgrenzen.VbgVolksabstG
 import AustrianLawLean.Altersgrenzen.WrSBBG
@@ -4075,6 +4077,7 @@ import AustrianLawLean.Fragen.VertragsbediensteteBundAbwesenheit
 import AustrianLawLean.Fragen.VertragsbediensteteBundDienstvertrag
 import AustrianLawLean.Fragen.VertragsbediensteteBundEnde
 import AustrianLawLean.Fragen.VertragsbediensteteBundEntgelt
+import AustrianLawLean.Fragen.VertragsbediensteteBundVerwaltung
 import AustrianLawLean.Fragen.VertragsbediensteteOoeZeit
 import AustrianLawLean.Fragen.VertragsbediensteteUniversitaet
 import AustrianLawLean.Fragen.VertragslehrpersonenBund
@@ -8730,8 +8733,10 @@ import AustrianLawLean.VBG.Entgeltschemata
 import AustrianLawLean.VBG.Entlohnung
 import AustrianLawLean.VBG.Freistellung
 import AustrianLawLean.VBG.Geltung
+import AustrianLawLean.VBG.GesundheitsPflege
 import AustrianLawLean.VBG.Induktion
 import AustrianLawLean.VBG.Karenz
+import AustrianLawLean.VBG.Krankenpflege
 import AustrianLawLean.VBG.LehrpersonenEntgelt
 import AustrianLawLean.VBG.LehrpersonenPflichten
 import AustrianLawLean.VBG.Nebengebuehren
@@ -8742,6 +8747,9 @@ import AustrianLawLean.VBG.Universitaetsassistenten
 import AustrianLawLean.VBG.Universitaetslehrer
 import AustrianLawLean.VBG.Universitaetsprofessoren
 import AustrianLawLean.VBG.Urlaub
+import AustrianLawLean.VBG.VerwaltungBezuege
+import AustrianLawLean.VBG.VerwaltungEinreihung
+import AustrianLawLean.VBG.VerwaltungFunktionen
 import AustrianLawLean.VBG.Verwaltungspraktikum
 import AustrianLawLean.VBG.Verwendung
 import AustrianLawLean.VbgAbgG.Strafen
