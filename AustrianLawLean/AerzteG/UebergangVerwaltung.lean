@@ -80,7 +80,7 @@ def zulassungsantragZurueckzuweisen (nachFassung61aus2010 gesamtvertragNachInkra
   else .ofBool (!gesamtvertragNachInkrafttreten && !zusageSonderEinzelvertrag)
 
 /-- @key 10011138/p230/abs3
-    § 230 Abs 3: Braucht eine beim Inkrafttreten des BGBl. I Nr. 61/2010 eingetragene Gruppenpraxis die Zulassung nach §§ 52b,
+    § 230 Abs 3: Entfällt für eine beim Inkrafttreten des BGBl. I Nr. 61/2010 eingetragene Gruppenpraxis die Zulassung nach §§ 52b,
     52c? Rechnet `Zusammenarbeit.zulassungsweg`. `.offen` heißt: Die Stelle betrifft die Praxis nicht. -/
 def zulassungNachAltbestandEntfaellt (eingetragenBeiInkrafttreten : Bool) : Wertung :=
   if eingetragenBeiInkrafttreten then
@@ -110,10 +110,9 @@ def wkgPar2Anwendbar (imGeltungsbereichAerzteG : Bool) : Wertung :=
 /-- @key 10011138/p230/abs7/satz1, 10011138/p230/abs7/satz2
     § 230 Abs 7: Ist die Ausfertigung eines Organs der Österreichischen Ärztekammer oder einer Ärztekammer ohne Unterschrift und
     Beglaubigung eine wirksame Erledigung? Satz 2 (auch für früher hergestellte) braucht keinen Tag. Ohne interne Genehmigung
-    ist sie kein Bescheid (VwGH 2008/11/0054, 2012/11/0082). -/
+    ist sie kein Bescheid (VwGH 2008/11/0054, 2012/11/0082). Für andere Stellen und andere Ausfertigungen sagt die Stelle nichts. -/
 def ausfertigungOhneUnterschriftWirksam (organDerKammer automationsunterstuetzt internGenehmigt : Bool) : Wertung :=
-  if !internGenehmigt then .nein
-  else if organDerKammer && automationsunterstuetzt then .ja else .offen
+  if organDerKammer && automationsunterstuetzt then .ofBool internGenehmigt else .offen
 
 /-! ## Disziplinarkommissionen (§ 253 Abs 1) -/
 
@@ -139,6 +138,7 @@ theorem aerzteg_ausfertigung_ohne_unterschrift :
     ausfertigungOhneUnterschriftWirksam true true true = .ja ∧
     ausfertigungOhneUnterschriftWirksam true true false = .nein ∧
     ausfertigungOhneUnterschriftWirksam false true true = .offen ∧
+    ausfertigungOhneUnterschriftWirksam false true false = .offen ∧
     ausfertigungOhneUnterschriftWirksam true false true = .offen := by
   decide
 
