@@ -221,7 +221,7 @@ def vermittlerRegistrierung (voraussetzungenErfuellt bestaetigungBeantragt : Boo
   if !voraussetzungenErfuellt then .versagenOderLoeschen else if bestaetigungBeantragt then .registriertMitBestaetigung else .registriert
 
 /-- § 94i Abs 5: War die Registrierung eines schon vorher tätigen Vermittlers rechtzeitig (zwei Monate nach Kundmachung am 12. März 2013)? Der 12. Mai 2013 ist ein Sonntag.
-    Kein Stellenschlüssel: § 94i gehört zu Paket 4. -/
+    * @key p94i/abs5 -/
 def altvermittlerRechtzeitig (registriertAm : Datum) : Wertung := rechtzeitigAvgOderArt5 ⟨2013, 5, 12⟩ registriertAm
 
 /-- Eine Maßnahme ohne Verfahren gilt ohne schriftlichen Bescheid binnen zwei Wochen als aufgehoben: Am 14. Tag wirkt sie noch, danach nicht; ein rechtzeitiger Bescheid hält sie. -/

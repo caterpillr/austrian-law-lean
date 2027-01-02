@@ -56,6 +56,10 @@ Freigabe für Drogisten als Parameter (`drogistenfreigabe`).
 
 * Die Abgabe im Großhandel (§ 57) steht in `AMG.Grosshandel`, Ärztemuster (§ 58) in `AMG.Aerztemuster`, Handelspackung, Freistellung durch Bescheid und Versandregeln (§§ 59 Abs 5, 6, 59a Abs 3 bis 6, 61) in `AMG.Handelspackung`.
 * @nicht-modelliert p59a/abs2/satz2: Anzeige von Änderungen der Angaben; `anzeigeErstattet` heißt: erstattet und auf dem Stand.
+* @nicht-modelliert 10010169/p28/abs1: Hausapotheken; siehe `ApothekenG.Hausapotheke`, nicht Teil dieses Moduls.
+* @nicht-modelliert 10010169/p28/abs2: Hausapotheken; siehe `ApothekenG.Hausapotheke`, nicht Teil dieses Moduls.
+* @nicht-modelliert 10010169/p28/abs3: Hausapotheken; siehe `ApothekenG.Hausapotheke`, nicht Teil dieses Moduls.
+* @nicht-modelliert 10010169/p28/abs4: Hausapotheken; siehe `ApothekenG.Hausapotheke`, nicht Teil dieses Moduls.
 * @nicht-modelliert p59a/abs4/satz1: Angaben, die das Bundesamt im Internetportal bereitstellt; Pflicht der Behörde ohne Rechtsfolge für eine Abgabe.
 * @nicht-modelliert p59a/abs4/z1-5: Inhalt dieser Angaben.
 * @nicht-modelliert p59a/abs7: Verordnungsermächtigung.

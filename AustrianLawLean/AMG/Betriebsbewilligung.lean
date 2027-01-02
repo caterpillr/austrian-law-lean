@@ -34,6 +34,9 @@ Keine gefunden.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p94i/abs1: Übergang für Arzneibuchmonographien, 2016 abgelaufen.
+* @nicht-modelliert p94i/abs2: Inkrafttreten des § 17 Abs 5a durch Verordnung.
+* @nicht-modelliert p94i/abs3: Inkrafttreten der §§ 59 Abs 10 Z 1 und 59a Abs 1 bis 4; ob die Verordnung ergangen ist, ist nicht nachgesehen.
 * @nicht-modelliert p63/abs2/satz1: Welche Unterlagen der Antrag enthalten muss; Beilagen.
 * @nicht-modelliert p63/abs2/z1-4: einzelne Beilagen.
 * @nicht-modelliert p63/abs2/s1: Schluss der Aufzählung.
@@ -211,7 +214,7 @@ def informationDerStaaten : Entzug → Bool
   | .aufheben | .zusatzauflagen | .bleibt => false
 
 /-- § 94i Abs 4: Gilt ein vor der Novelle nach § 63 Abs 1 bewilligter Wirkstoffbetrieb als nach § 63a Abs 2 bewilligt? `bewilligtAm`: Tag der alten Bewilligung.
-    Kein Stellenschlüssel: § 94i gehört zu Paket 4. -/
+    * @key p94i/abs4 -/
 def altbewilligungGilt (bewilligtAm : Datum) (nurWirkstoffe : Bool) : Bool := nurWirkstoffe && Datum.lt bewilligtAm ⟨2013, 3, 13⟩
 
 /-- Wirkstoffbetriebe: Antrag 60 Tage vorher; kündigt das Bundesamt innerhalb von 60 Tagen die Überprüfung an, erst nach Bewilligung; schweigt es über die 60 Tage hinaus bei vollständigen

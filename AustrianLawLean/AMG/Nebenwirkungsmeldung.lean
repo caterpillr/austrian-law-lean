@@ -7,6 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 # Wer Nebenwirkungen melden muss und darf, und bis wann (§§ 75g, 75h, 75j AMG; Übergang § 94h Abs 7 bis 10)
 
 Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 75g (`NOR40256843`), § 75h (`NOR40143568`), § 75j (`NOR40143570`), § 94h (`NOR40153274`).
+
 Früheres Recht (Fassung vom 1. Jänner 2012): § 75a (Dokument NOR40107445), § 75b (Dokument NOR40107446).
 
 * **§ 75g Abs 1:** Ärzte, Zahnärzte, Tierärzte, Dentisten, Hebammen und, soweit sie nicht § 75j unterliegen, Apotheker, befugte Gewerbetreibende und Drogisten melden vermutete Nebenwirkungen,
@@ -38,7 +39,7 @@ Siehe den Bericht; zu §§ 75g und 75j wird keine Entscheidung übernommen.
 * **Wortlaut:** § 94h Abs 8 ordnet für registrierte apothekeneigene Arzneispezialitäten „die §§ 75a Abs. 3 und 4 und 75b in der Fassung vor der Novelle BGBl. I Nr. 110/2012“ an; § 75g nimmt diese
   Registrierungsinhaber nicht aus.
 * **Rechtsprechung:** keine gefunden.
-* **Modell:** Für die apothekeneigene und die Parallelimport-Genehmigung gilt altes Recht (`altesRecht`); die Fristen nach Verordnung sind `offen`.
+* **Modell:** Für die apothekeneigene und die Parallelimport-Genehmigung gilt altes Recht (`meldeordnung`); die Fristen nach Verordnung sind `offen`.
 
 ## Annahmen
 
@@ -49,6 +50,13 @@ Siehe den Bericht; zu §§ 75g und 75j wird keine Entscheidung übernommen.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p94h/abs1: Übergangsregel außerhalb der Nebenwirkungs- und Berichtspflichten (Kennzeichnung, Information, Verlängerung).
+* @nicht-modelliert p94h/abs2: Übergangsregel außerhalb der Nebenwirkungs- und Berichtspflichten (Kennzeichnung, Information, Verlängerung).
+* @nicht-modelliert p94h/abs4: Übergangsregel außerhalb der Nebenwirkungs- und Berichtspflichten (Kennzeichnung, Information, Verlängerung).
+* @nicht-modelliert p94h/abs5: Übergangsregel außerhalb der Nebenwirkungs- und Berichtspflichten (Kennzeichnung, Information, Verlängerung).
+* @nicht-modelliert p94h/abs6: Übergangsregel außerhalb der Nebenwirkungs- und Berichtspflichten (Kennzeichnung, Information, Verlängerung).
+* @nicht-modelliert p94h/abs3: aufgehoben.
+* @nicht-modelliert p94h/abs12: Abgeschlossene Berichtspflicht der Behörde an die Kommission.
 * @nicht-modelliert p75j/abs1/satz1: Erfassungspflicht ohne Frist; Teil der Aufzählung in `haltePflichten`.
 * @nicht-modelliert p75j/abs1/satz2: Erfassung von Übertragungen in Drittländern.
 * @nicht-modelliert p75j/abs5/satz1: Verfahrenspflicht.
@@ -143,7 +151,9 @@ inductive Regime where
   deriving DecidableEq, Repr
 
 /-- § 94h Abs 10: `bekanntgabe`: Tag der Bekanntgabe der Agentur (`none`: nicht bekannt).
-    * @key p75j/abs3/satz1 -/
+    * @key p75j/abs3/satz1
+    * @key p94h/abs10/satz1
+    * @key p94h/abs10/satz2 -/
 def regime (bekanntgabe : Option Datum) (heute : Datum) : Regime :=
   match bekanntgabe with
   | none => .offen
@@ -222,14 +232,19 @@ inductive Meldeordnung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 94h Abs 8 und 9: Welches Recht gilt für diese Art des Inhabers? -/
+/-- § 94h Abs 8 und 9: Welches Recht gilt für diese Art des Inhabers?
+    * @key p94h/abs7
+    * @key p94h/abs8
+    * @key p94h/abs9/satz1 -/
 def meldeordnung : Inhaberart → Meldeordnung
   | .zulassung | .registrierungPflanzlich => .geltend
   | .registrierungApothekeneigen => .altesRechtVoll
   | .parallelimport => .altesRechtAbs1Und2
   | .registrierungHomoeopathisch => .offen
 
-/-- § 94h Abs 9 Satz 2 und 3: Wann informiert das Bundesamt den Parallelimporteur über eine Meldung nach § 75g? Spätestens 15 Tage nach Bekanntwerden, anonymisiert. -/
+/-- § 94h Abs 9 Satz 2 und 3: Wann informiert das Bundesamt den Parallelimporteur über eine Meldung nach § 75g? Spätestens 15 Tage nach Bekanntwerden, anonymisiert.
+    * @key p94h/abs9/satz2
+    * @key p94h/abs9/satz3 -/
 def parallelimporteurInfoRechtzeitig (bekannt am : Datum) : Wertung :=
   if Datum.lt am bekannt then .offen else rechtzeitigAvgOderArt5 (Datum.ofTag (bekannt.toTag + 15)) am
 

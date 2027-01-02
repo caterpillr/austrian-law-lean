@@ -188,7 +188,9 @@ inductive Psurempfaenger where
   deriving DecidableEq, Repr
 
 /-- § 94h Abs 11: Wohin geht der PSUR? `bekanntgabe`: Tag der Bekanntgabe der Agentur, dass das Datenarchiv funktioniert (`none`: nicht bekannt). Elektronisch an das Archiv erst zwölf Monate
-    danach; der Jahrestag selbst ist offen. -/
+    danach; der Jahrestag selbst ist offen.
+    * @key p94h/abs11/satz1
+    * @key p94h/abs11/satz2 -/
 def psurEmpfaenger (bekanntgabe : Option Datum) (heute : Datum) : Psurempfaenger :=
   match bekanntgabe with
   | none => .offen
