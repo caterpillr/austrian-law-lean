@@ -120,7 +120,10 @@ def erloschen (stichtag : Datum) (b : Berechtigter) : Bool :=
     solche. `leistung` ist die Wertung dafür. Es gibt keinen Rechtsanspruch: das Ergebnis ist eine Voraussetzung, nie ein Anspruch.
     Vor dem 1. März 2017 gibt das Modell `none` aus.
 
-    @key p3/abs1 -/
+    @key p3/abs1
+    @nicht-modelliert 10000590/p3/abs2: Vorschläge durch jede Person, Verfahren ohne Ergebnis
+    @nicht-modelliert 10000590/p3/abs3: Rundsiegel unzulässig, Form ohne Rechnung
+    @nicht-modelliert 10000590/p3/abs4: Darstellung und Urkunde, Verfahren -/
 def verleihungVoraussetzung (stichtag : Datum) (leistung : Wertung) : Option Wertung :=
   if Datum.le ⟨2017, 3, 1⟩ stichtag then some leistung else none
 
@@ -130,7 +133,9 @@ def verleihungVoraussetzung (stichtag : Datum) (leistung : Wertung) : Option Wer
     Ergebnis `true`: ohne Berechtigung und ohne Abs 3 ist die Führung ein Verstoß.
 
     @key p2/abs2
-    @key p2/abs3 -/
+    @key p2/abs3
+    @nicht-modelliert 10000590/p2/abs1: Kreis der Landesstellen, Aufzählung ohne Rechnung; die Berechtigung ist Eingabe
+    @nicht-modelliert 10000590/p2/abs4: Darstellung nach der Anlage und Vereinfachungen, Gestaltung; Verstoß nur als Tatbild § 7 Abs 2 lit a -/
 def fuehrungVerstossFestgestellt (berechtigt abs3 : Bool) : Bool :=
   !berechtigt && !abs3
 
@@ -138,7 +143,8 @@ def fuehrungVerstossFestgestellt (berechtigt abs3 : Bool) : Bool :=
     erweckt (`eindruck`). Jede andere Verwendung ist gestattet, solange das Ansehen des Landeswappens nicht herabgesetzt wird (`herabgesetzt`).
     Das Ergebnis ist `ja` oder `offen`, nie `nein`; vor dem 18. Mai 2019 gibt das Modell `none` aus.
 
-    @key p5 -/
+    @key p5
+    @key p2/abs5 -/
 def verwendungGestattet (stichtag : Datum) (eindruck herabgesetzt : Wertung) : Option Wertung :=
   if Datum.le ⟨2019, 5, 18⟩ stichtag then
     some (befugnis (Wertung.und (Wertung.nicht eindruck) (Wertung.nicht herabgesetzt)))
@@ -159,7 +165,9 @@ def widerrufPflicht (weggefallen missbrauch : Wertung) (nachUntersagung : Bool) 
     des Landeswappens herabgesetzt wird (`herabgesetzt`) oder die Führung der verliehenen Berechtigung nicht entspricht (`abweichend`, Tatsache).
     Eine Pflicht: `ja`, sobald ein Grund feststeht.
 
-    @key p6/abs1 -/
+    @key p6/abs1
+    @nicht-modelliert 10000590/p6/abs2: Vorlage von Unterlagen, Verfahren
+    @nicht-modelliert 10000590/p6/abs3: verwechselbar ähnliche Darstellungen, nur durch Verweis auf Abs 1 und 2 -/
 def untersagungPflicht (herabgesetzt : Wertung) (abweichend : Bool) : Wertung :=
   Wertung.oder herabgesetzt (Wertung.ofBool abweichend)
 
