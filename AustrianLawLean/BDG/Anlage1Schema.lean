@@ -162,7 +162,10 @@ inductive Merkmal
   /-- Reife- und Diplomprüfung, Reifeprüfung, Berufsreifeprüfung, Diplom einer Akademie für Sozialarbeit oder ein
       abgeschlossenes Universitäts- oder Fachhochschulstudium (Z 2.11). -/
   | matura
-  | lehrabschluss | fachakademie | studienberechtigung | meisterpruefung | lehrberufErlernt | lehrberufEinschlaegig
+  | lehrabschluss | fachakademie | studienberechtigung | meisterpruefung | lehrberufErlernt
+  /-- Erlernung eines einschlägigen Lehrberufes, nachgewiesen nach Z 3.13 lit a, b oder c (auch durch die
+      Facharbeiter-Aufstiegsausbildung). -/
+  | lehrberufEinschlaegig
   | htl | sozialeLehranstalt | haushaltsrechtKenntnisse | graveurkunst | hoheSchule | veterinaerLehrgang
   | mtdBerechtigung | leiterLehrgang
   | grundausbildung (g : GA)
@@ -178,7 +181,9 @@ inductive Merkmal
   | ausgeschiedenNurGesundheit | fachdienstArbeitsplatz | leitungsfunktion
   | besondersQualifiziert | lenkerberechtigung | kurierErfordernisse | sicherheitsEignung | sicherheitsAusbildung
   | schifffahrtsaufsichtsorgan | schiffsfuehrerPatent20m | ukwSprechfunkzeugnis | schiffsfuehrerPatentA | funkZeugnis
-  | fachschuleBauMaschinen | lehrberufStrassenbau | stenotypiepruefung
+  | fachschuleBauMaschinen | stenotypiepruefung
+  /-- Erlernung eines für den Straßenbau besonders bedeutsamen Lehrberufes (Z 3.29 Abs 2 lit a), Nachweis nach Z 3.13. -/
+  | lehrberufStrassenbau
   /-- Fachschule für Reproduktions- und Drucktechnik (Z 2.23 lit a). -/
   | fachschuleReproDruck
   /-- Technische Fachschule mechanischer oder elektrotechnischer Richtung (Z 3.32 Abs 1 lit a). -/

@@ -17,7 +17,7 @@ open BDG.Anlage1Schema BDG.Anlage1Verwaltung
 /-! ## Ausbildung -/
 
 /-- **Frage:** Reicht mir beim Bund in Österreich für eine Ernennung in die höchste Verwaltungsgruppe A 1 ein Bachelor?
-    **Antwort:** In vielen Verwendungen ja. Wo die Anlage ausdrücklich ein Diplom, einen Master oder ein Doktorat
+    **Antwort:** In vielen Verwendungen ja, wenn er einschlägig ist. Wo die Anlage ausdrücklich ein Diplom, einen Master oder ein Doktorat
     verlangt, genügt er nicht. Im auswärtigen Dienst braucht es neben dem Bachelor die Diplomatische Akademie, im
     rechtskundigen Dienst ein rechtswissenschaftliches Studium, für das ein Bachelor allein nicht reicht (Z 1.19).
     Dazu kommen die allgemeinen Ernennungserfordernisse (Anlage 1 Z 1.12 und 1.12a BDG). -/

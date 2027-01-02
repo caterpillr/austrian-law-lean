@@ -309,7 +309,9 @@ def allgC : Sonder → Option Erfordernis
       [.zeit .mittlererPta 24, .zeit .einschlaegigProbeFachdienst 12]]
   -- Z 47.7 „wird ersetzt“: die Wege der Z 3.11 und 3.12 bleiben daneben.
   | .unteroffiziersfunktion => (c3 .allgemein).map (· ++ [[.zeit .unteroffizier 48, .m (.grundausbildung .c)],
-      [.zeitMit .unteroffizier .mittlereLehranstalt 24 48, .m .technischeVerwendung, .m (.grundausbildung .c)]])
+      [.zeitMit .unteroffizier .mittlereLehranstalt 24 48, .m .technischeVerwendung, .m (.grundausbildung .c)],
+      -- Abs 2 ersetzt zwei der vier Jahre der Z 3.11 lit a selbst.
+      [.zeitMit .mittlererDienst .mittlereLehranstalt 24 48, .m .technischeVerwendung, .m (.grundausbildung .c)]])
   | s => c3 s
 
 /-- Z 48.1 bis 48.10. -/
@@ -817,6 +819,7 @@ theorem bdg_anlage_uebrige_wortlaut :
         .wehrdienst322 48 48, .m (.grundausbildung .c)], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung
         .a3)], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c), .offen], [.zeit .unteroffizier 48,
         .m (.grundausbildung .c)], [.zeitMit .unteroffizier .mittlereLehranstalt 24 48, .m .technischeVerwendung, .m
+        (.grundausbildung .c)], [.zeitMit .mittlererDienst .mittlereLehranstalt 24 48, .m .technischeVerwendung, .m
         (.grundausbildung .c)]]), (.lehrhebamme, [[.m .hebammenBerechtigung, .zeit .berufspraxis 48, .m
         (.grundausbildung .c)]])] ∧
     alle.filterMap (fun s => (allgD s).map (fun e => (s, e))) =
@@ -982,6 +985,13 @@ theorem bdg_anlage_uebrige_nacharbeit :
     pruefe (tabelle .e2c .allgemein) (p [.aufnahmepruefung] []) = .offen ∧
     pruefe (tabelle .e2c .kasernierungVerlangt) (p [.aufnahmepruefung] []) = .nein ∧
     pruefe (tabelle .e2c .kasernierungNichtVerlangt) (p [.aufnahmepruefung] []) = .ja ∧
+    -- Z 47.7 Abs 2: zwei der vier Jahre ersetzt die Lehranstalt, nur in technischer Verwendung
+    pruefe (allgC .unteroffiziersfunktion) (p [.technischeVerwendung, .grundausbildung .c]
+      [(.mittlererDienst, 24), (.mittlereLehranstalt, 24)]) = .ja ∧
+    pruefe (allgC .unteroffiziersfunktion) (p [.technischeVerwendung, .grundausbildung .c]
+      [(.mittlererDienst, 23), (.mittlereLehranstalt, 36)]) = .nein ∧
+    pruefe (allgC .unteroffiziersfunktion) (p [.grundausbildung .c]
+      [(.mittlererDienst, 24), (.mittlereLehranstalt, 24)]) = .nein ∧
     -- Z 48.10: „Angehöriger des Bundesheeres“, nicht die Dienstzeit als Unteroffizier der Z 47.7
     pruefe (allgD .unteroffiziersfunktion) (p [.grundausbildung .d] [(.unteroffizier, 48)]) = .nein := by decide
 
