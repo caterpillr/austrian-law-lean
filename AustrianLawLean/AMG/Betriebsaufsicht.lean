@@ -123,11 +123,6 @@ def zertifikat (entspricht : Wertung) (fehltenVonAnfang nichtMehrGegeben : Bool)
 def zertifikatFristGewahrt (abschluss am : Datum) : Wertung :=
   if Datum.lt am abschluss then .offen else rechtzeitigMitOderOhneVerschiebung (Datum.ofTag (abschluss.toTag + 90)) am
 
-/-- § 68 Abs 5 Satz 4 und 5: Ist das Zertifikat zurückzunehmen oder zu widerrufen?
-    * @key p68/abs5/satz4
-    * @key p68/abs5/satz5 -/
-def zertifikatEntziehen (fehltenVonAnfang nichtMehrGegeben : Bool) : Bool := fehltenVonAnfang || nichtMehrGegeben
-
 /-- Wie bei Gefahr vorzugehen ist. -/
 inductive Gefahrreaktion where
   /-- Keine drohende Gefahr: § 69 greift nicht. -/
