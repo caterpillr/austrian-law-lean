@@ -6,10 +6,10 @@ import AustrianLawLean.VBG.HochschulEntgelt
 # Vertragsbedienstete des Bundes in Unteroffiziersfunktion und im militärluftfahrttechnischen Dienst (§§ 85 bis 87 VBG)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Vertragsbedienstetengesetz 1948 (VBG, Gesetzesnummer `10008115`):
-§ 85 (`NOR40031297`), § 86 (`NOR40160474`), § 87 (`NOR40274563`).
+§ 85 (`NOR40031297`), § 86 (`NOR40160474`), § 87 (`NOR40274563`), § 87a (`NOR40047771`).
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Gehaltsgesetz 1956 (GehG, Gesetzesnummer `10008163`), ergänzend gelesen, nur für die dort genannten Beträge:
-§ 40b (`NOR40274365`), § 98 (`NOR40274413`), § 101 (`NOR40274414`), § 123 (`NOR40274428`), § 124 (`NOR40274429`), § 131 (`NOR40274431`).
+§ 40b (`NOR40274365`), § 98 (`NOR40274413`), § 101 (`NOR40274414`), § 123 (`NOR40274428`), § 124 (`NOR40274429`), § 131 (`NOR40274431`), § 101a (`NOR40274415`).
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Vertragsbedienstetengesetz 1948, ergänzend gelesen:
 § 63 (`NOR40103771`).
@@ -46,6 +46,8 @@ Abgefragt am 2. Jänner 2027: RIS Justiz, Rechtssätze zu §§ 85, 86 und 87 VBG
 
 ## Nicht modelliert
 
+* § 101a Abs 4, 6, 9, 10, 11a und 12 GehG (Verlängerung, Auszahlung, Bescheid, militärischer Bedarf, Vollziehung): Zahlung am Ende der Bereitschaft,
+  Verhältnisteile bei Teilmonaten. Ob die Bereitschaft vorzeitig endet, ist Eingabe.
 @nicht-modelliert 10008115/p87/abs2/satz2: Gebiete, die bei der Anerkennung der Gleichwertigkeit nicht zu berücksichtigen sind (Maßstab der Anerkennung, die selbst Eingabe ist)
 * Die Militärluftfahrt-Personalverordnung 2012 (BGBl. II Nr. 401/2012) ist nicht gelesen; die Berechtigung ist Eingabe.
 
@@ -329,5 +331,38 @@ example :
     verguetung87 30000 { eigeneMuster with monatsentgelt := 276250 } vergleichMuster = 18330 ∧
     verguetung87 30000 { eigeneMuster with monatsentgelt := 266350 } vergleichMuster = 29883 ∧
     verguetung87 30000 { eigeneMuster with monatsentgelt := 566350 } vergleichMuster = 0 := by decide
+
+/-! ## Kräfte für internationale Operationen (§ 87a) -/
+
+/-- Die Angaben zur Vergütung nach § 101a GehG (über § 87a VBG). `meldungAngenommen`: freiwillige schriftliche Meldung zur Auslandseinsatzbereitschaft
+    (drei Jahre, mindestens sechs Monate Einsatz) angenommen; `organisationseinheit`: Verwendung in einer festgelegten Einheit; `auslandszulage`,
+    `krankUeberEinenMonatOhneDienstunfall`, `bezuegeEntfallen`: Einstellungsgründe des Abs 7; `vorzeitigBeendetOhneAnspruch`: die Bereitschaft ist nach
+    Abs 8 vorzeitig zu Ende, oder Abs 11 schließt den Anspruch aus. -/
+structure Kio where
+  meldungAngenommen : Bool
+  organisationseinheit : Bool
+  auslandszulage : Bool
+  krankUeberEinenMonatOhneDienstunfall : Bool
+  bezuegeEntfallen : Bool
+  vorzeitigBeendetOhneAnspruch : Bool
+
+def kioMuster : Kio := ⟨true, true, false, false, false, false⟩
+
+/-- § 87a VBG mit § 101a Abs 2, 3, 5 Z 1, 7, 8 und 11 GehG: Monatliche Vergütung in Cent für zur Unteroffiziersfunktion herangezogene Vertragsbedienstete:
+    183,60 Euro (Abs 5 Z 1). `none`: nicht zur Unteroffiziersfunktion herangezogen, § 87a regelt nichts; `some 0`: derzeit kein Anspruch.
+    @key 10008115/p87a/t1 -/
+def verguetung87a (unteroffiziersfunktion : Bool) (k : Kio) : Option Nat :=
+  if !unteroffiziersfunktion then none
+  else if k.meldungAngenommen && k.organisationseinheit && !k.auslandszulage && !k.krankUeberEinenMonatOhneDienstunfall && !k.bezuegeEntfallen
+      && !k.vorzeitigBeendetOhneAnspruch then some 18360
+  else some 0
+
+example : verguetung87a true kioMuster = some 18360 ∧ verguetung87a false kioMuster = none ∧
+    verguetung87a true { kioMuster with meldungAngenommen := false } = some 0 ∧
+    verguetung87a true { kioMuster with organisationseinheit := false } = some 0 ∧
+    verguetung87a true { kioMuster with auslandszulage := true } = some 0 ∧
+    verguetung87a true { kioMuster with krankUeberEinenMonatOhneDienstunfall := true } = some 0 ∧
+    verguetung87a true { kioMuster with bezuegeEntfallen := true } = some 0 ∧
+    verguetung87a true { kioMuster with vorzeitigBeendetOhneAnspruch := true } = some 0 := by decide
 
 end AustrianLawLean.VBG.Unteroffiziere
