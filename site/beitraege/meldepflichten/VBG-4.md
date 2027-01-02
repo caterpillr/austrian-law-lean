@@ -1,0 +1,2 @@
+## Arbeit und Krankheit
+| Sie sind Vertragsbedienstete oder Vertragsbediensteter des Bundes, Ihr Dienstverhältnis endet, und Sie wollen zeitnah eine gesetzliche Alterspension oder eine Pension wegen geminderter Arbeitsfähigkeit beziehen oder beziehen sie schon. | Dienstgeber | Pflicht: anlässlich des Endens bekannt geben, auch die Art der Pension. | Vertragsbedienstete des Bundes | [§ 30 Abs 8 VBG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40212494/NOR40212494.html) · [Modell](AustrianLawLean/VBG/Ausbildungskosten.lean) |

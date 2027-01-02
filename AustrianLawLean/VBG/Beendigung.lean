@@ -1,10 +1,11 @@
 import AustrianLawLean.GehG.Bezuege
 import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Vertragsbedienstete des Bundes: Entgeltfortzahlung bei Krankheit, Kündigung und Kündigungsfristen (§§ 24, 32, 33 VBG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Vertragsbedienstetengesetz 1948 (VBG, Gesetzesnummer 10008115)
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Vertragsbedienstetengesetz 1948 (VBG, Gesetzesnummer `10008115`)
 § 24 (`NOR40145409`), § 32 (`NOR40249705`), § 33 (`NOR12108372`). Alle drei lauten für das Fassungsdatum 1. Juni 2027 gleich (gleiche Dokumentnummern); eine kundgemachte
 künftige Fassung gibt es nicht.
 
@@ -88,12 +89,25 @@ Abgefragt: `ris.py judikatur "VBG §24"`, `"VBG §32"` und `"VBG §33"` mit `--g
 LGBl. für Wien Nr. 59/2026 (15. Dezember 2026) ändert die Vertragsbedienstetenordnung 1995 und das Wiener Bedienstetengesetz; die
 hier zitierten § 43 Abs 2 VBO 1995 und § 130 Abs 2 W-BedG sind nicht unter den geänderten Bestimmungen.
 
+## Mutation
+
+`tools/mutiere.py` (2. Jänner 2027): 179 Mutanten, 171 gültig, 166 getötet; 8 ungültig. Überlebende: in `grundausbildungFristMonate` `0 <` zu `0 ≤`
+(ohne Karenz liefern beide Zweige dasselbe) und vier Zahlen in `Frist.grobTage` (Ordnungshilfe für `kuendigungsfrist_mono`, keine Rechtsregel).
+Ohne brechenden Mutanten: `hoechstdauerTage_mono` (die Monotonie gilt auch mit verschobenen Grenzen; die Grenzen binden die Beispiele) und der
+Hilfssatz `le_of_le_eq_false` (über `Datum.le`). `monatsletzterTag` hat keinen gültigen Mutanten.
+
 ## Nicht modelliert
 
 * Die Höhe des Entgelts je Kalendertag in der Krankheit (das Gesetz sagt „das Monatsentgelt“ beziehungsweise „die Hälfte“; die Tagesrechnung des Monats fehlt im Wortlaut) und der Anspruch auf Krankengeld nach dem ASVG für die Zeit ohne Entgelt.
 * Die Verlängerung der Fortzahlung bei Dienstunfall (Abs 6, Ermessen), das Beschäftigungsverbot nach dem Mutterschutzgesetz (Abs 8), das Verschulden (Vorsatz, grobe Fahrlässigkeit) an der Dienstverhinderung.
-* Die Zurechnung von Vordienstzeiten nach Abs 10 (die Dauer ist ein Parameter), die Kündigungsbeschränkungen bei Niederkunft (Abs 6, MSchG), die Beweislast (Abs 9) und die schriftliche Begründung auf Verlangen (Abs 8).
-* Die Kündigung durch den Vertragsbediensteten (Abs 1 spricht nur den Dienstgeber an), die Entlassung (§ 34), befristete Dienstverhältnisse, Probemonat und das Verfahren vor dem Personalvertretungsorgan.
+* Die Zurechnung von Vordienstzeiten nach § 24 Abs 10 ist nur als Prüfung (`vordienstZaehlt`) abgebildet, die Dauer bleibt ein Parameter; die Kündigungsbeschränkungen bei Niederkunft (Abs 6, MSchG).
+* Die Form der Kündigung durch die Bediensteten (§ 32 Abs 1 spricht nur den Dienstgeber an), Entlassung, Austritt und befristete Dienstverhältnisse (`VBG.Aufloesung`) und das Verfahren vor dem Personalvertretungsorgan.
+
+@nicht-modelliert p24/abs4: Das Ende der Ansprüche mit dem Ende des Dienstverhältnisses ist nicht gerechnet; die Funktionen setzen ein laufendes Dienstverhältnis voraus.
+@nicht-modelliert p24/abs6: Die Verlängerung der Fortzahlung bei Dienstunfall ist Ermessen.
+@nicht-modelliert p24/abs8/satz1, p24/abs8/satz2: Für Zeiten des Beschäftigungsverbots nach dem MSchG gelten eigene Regeln; die Funktionen rechnen sie nicht.
+@nicht-modelliert p24/abs9/satz5, p24/abs9/satz6: Zustellung der Verständigung; die Nachweislichkeit ist Voraussetzung der Eingabe.
+@nicht-modelliert p32/abs6: Verweis auf die allgemeinen gesetzlichen Vorschriften (MSchG); die Beschränkungen sind dort geregelt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -104,13 +118,17 @@ namespace AustrianLawLean.VBG.Beendigung
 
 open Grundlagen
 open Grundlagen.Datum
+open Grundlagen.Wertung (Wertung)
 
 /-! ## Entgeltfortzahlung (§ 24) -/
 
 /-- § 24 Abs 1 VBG: Die Höchstdauer in Kalendertagen, für die das volle Monatsentgelt bei Krankheit oder Unfall fortgezahlt wird, nach der Dauer des Dienstverhältnisses in ganzen Monaten
-    (fünf Jahre sind 60, zehn Jahre 120 Monate). -/
+    (fünf Jahre sind 60, zehn Jahre 120 Monate).
+    @key p24/abs1 -/
 def hoechstdauerTage (dauerMonate : Nat) : Nat :=
   if 120 ≤ dauerMonate then 182 else if 60 ≤ dauerMonate then 91 else 42
+
+example : hoechstdauerTage 59 = 42 ∧ hoechstdauerTage 60 = 91 ∧ hoechstdauerTage 119 = 91 ∧ hoechstdauerTage 120 = 182 := by decide
 
 /-- Befund: Wer länger im Dienst ist, hat nie weniger Tage Anspruch. -/
 theorem hoechstdauerTage_mono (a b : Nat) (h : a ≤ b) : hoechstdauerTage a ≤ hoechstdauerTage b := by
@@ -126,16 +144,21 @@ inductive Anspruch where
   deriving DecidableEq, Repr
 
 /-- § 24 Abs 1 und 3 VBG: Der Anspruch an einem Tag, wenn davor schon `verbrauchSechstel` Sechstel Tage der Höchstdauer verbraucht sind: Solange weniger als die Höchstdauer verbraucht ist, das volle Monatsentgelt, danach für die gleiche Zahl
-    von Tagen die Hälfte, dann keiner. Sechsteltage, damit die Anrechnung nach Abs 2 (zwei Drittel, die Hälfte) ohne Rundung rechnet. -/
+    von Tagen die Hälfte, dann keiner. Sechsteltage, damit die Anrechnung nach Abs 2 (zwei Drittel, die Hälfte) ohne Rundung rechnet.
+    @key p24/abs3 -/
 def anspruchAm (dauerMonate verbrauchSechstel : Nat) : Anspruch :=
   if verbrauchSechstel < 6 * hoechstdauerTage dauerMonate then .voll
   else if verbrauchSechstel < 12 * hoechstdauerTage dauerMonate then .halb
   else .keiner
 
 /-- § 24 Abs 2 VBG: Der Verbrauch in Sechsteltagen für `tage` Tage Dienstverhinderung wegen einer Gesundheitsschädigung, für die eine Rente nach dem Kriegsopferversorgungsgesetz 1957 oder dem Opferfürsorgegesetz bezogen wird,
-    bei einer Minderung der Erwerbsfähigkeit von `mde` vH: ab 70 zur Hälfte (3 Sechstel je Tag), ab 50 zu zwei Dritteln (4 Sechstel), sonst voll (6 Sechstel). -/
+    bei einer Minderung der Erwerbsfähigkeit von `mde` vH: ab 70 zur Hälfte (3 Sechstel je Tag), ab 50 zu zwei Dritteln (4 Sechstel), sonst voll (6 Sechstel).
+    @key p24/abs2 -/
 def rentenVerbrauchSechstel (tage mde : Nat) : Nat :=
   if 70 ≤ mde then 3 * tage else if 50 ≤ mde then 4 * tage else 6 * tage
+
+example : rentenVerbrauchSechstel 10 49 = 60 ∧ rentenVerbrauchSechstel 10 50 = 40 ∧ rentenVerbrauchSechstel 10 69 = 40 ∧
+    rentenVerbrauchSechstel 10 70 = 30 := by decide
 
 /-- Befund: Die Rentenanrechnung zählt nie mehr als die Tage selbst. -/
 theorem rentenverbrauch_nie_mehr_als_tage (tage mde : Nat) : rentenVerbrauchSechstel tage mde ≤ 6 * tage := by
@@ -150,14 +173,16 @@ theorem krankenstand_beispiele :
     anspruchAm 10 (rentenVerbrauchSechstel 80 70) = .voll ∧ anspruchAm 10 (rentenVerbrauchSechstel 84 70) = .halb := by
   decide
 
-/-- § 24 Abs 7 VBG: Der Anspruch am `n`-ten Tag (ab 0) einer Dienstverhinderung aus anderen wichtigen persönlichen Gründen: die ersten 15 Kalendertage voll, die weiteren 15 halb, dann keiner. -/
+/-- § 24 Abs 7 VBG: Der Anspruch am `n`-ten Tag (ab 0) einer Dienstverhinderung aus anderen wichtigen persönlichen Gründen: die ersten 15 Kalendertage voll, die weiteren 15 halb, dann keiner.
+    @key p24/abs7 -/
 def anspruchAndererGrund (verbrauchteTage : Nat) : Anspruch :=
   if verbrauchteTage < 15 then .voll else if verbrauchteTage < 30 then .halb else .keiner
 
 /-- Beispiele (alle Ausgänge). -/
 example : anspruchAndererGrund 14 = .voll ∧ anspruchAndererGrund 15 = .halb ∧ anspruchAndererGrund 29 = .halb ∧ anspruchAndererGrund 30 = .keiner := by decide
 
-/-- § 24 Abs 5 VBG (**Lesart 4**): Eine neue Dienstverhinderung (Beginn `neuerBeginn`) gilt als Fortsetzung der früheren, wenn sie spätestens an dem Tag beginnt, der sechs Monate nach dem Wiederantritt der Zahl nach entspricht. -/
+/-- § 24 Abs 5 VBG (**Lesart 4**): Eine neue Dienstverhinderung (Beginn `neuerBeginn`) gilt als Fortsetzung der früheren, wenn sie spätestens an dem Tag beginnt, der sechs Monate nach dem Wiederantritt der Zahl nach entspricht.
+    @key p24/abs5 @key p24/abs9/satz2 -/
 def istFortsetzung (wiederantritt neuerBeginn : Datum) : Bool := le neuerBeginn (plusMonate wiederantritt 6)
 
 /-- Beispiele (beide Ausgänge): Wiederantritt am 1. 3. 2026; Beginn am 1. 9. 2026 gilt noch als Fortsetzung, am 2. 9. 2026 nicht mehr. -/
@@ -167,7 +192,8 @@ example : istFortsetzung ⟨2026, 3, 1⟩ ⟨2026, 9, 1⟩ = true ∧ istFortset
 def fristablaufJahr (beginn : Datum) : Datum := vortag (plusJahre beginn 1)
 
 /-- § 24 Abs 9 Satz 3 und 4 VBG (**Lesart 3**): Der Tag, an dem das Dienstverhältnis nach einem Jahr Dienstverhinderung endet: mit Ablauf der Jahresfrist, wenn der Dienstgeber spätestens drei Monate vorher nachweislich verständigt hat;
-    sonst drei Monate nach der Verständigung (wenn der Vertragsbedienstete bis dahin den Dienst nicht wieder angetreten hat und keine Verlängerung vereinbart wurde; beides ist hier vorausgesetzt). -/
+    sonst drei Monate nach der Verständigung (wenn der Vertragsbedienstete bis dahin den Dienst nicht wieder angetreten hat und keine Verlängerung vereinbart wurde; beides ist hier vorausgesetzt).
+    @key p24/abs9/satz1 @key p24/abs9/satz3 @key p24/abs9/satz4 -/
 def endeNachJahr (beginn verstaendigung : Datum) : Datum :=
   if le (plusMonate verstaendigung 3) (fristablaufJahr beginn) then fristablaufJahr beginn else plusMonate verstaendigung 3
 
@@ -208,7 +234,8 @@ inductive Kuendigung where
   deriving DecidableEq, Repr
 
 /-- § 32 Abs 1 und 7 VBG: Die Prüfung einer Dienstgeberkündigung. `dauerMonate` ist die ununterbrochene Dauer des Dienstverhältnisses in ganzen Monaten, `grundVorhanden` die Wertung, ob ein Kündigungsgrund nach Abs 2 oder 4 vorliegt
-    (nicht modelliert, Parameter), `verbotenerGrund` ob die Kündigung wegen Telearbeit, Kinderbetreuungsteilzeit, Pflegeteilzeit, Nebenbeschäftigung, Frühkarenz, Pflegefreistellung oder eines Informationsverlangens erfolgt (Abs 7). -/
+    (nicht modelliert, Parameter), `verbotenerGrund` ob die Kündigung wegen Telearbeit, Kinderbetreuungsteilzeit, Pflegeteilzeit, Nebenbeschäftigung, Frühkarenz, Pflegefreistellung oder eines Informationsverlangens erfolgt (Abs 7).
+    @key p32/abs1 @key p32/abs7/satz1 @key p32/abs7/z1 @key p32/abs7/z2 @key p32/abs7/z3 @key p32/abs7/z4 @key p32/abs7/z5 @key p32/abs7/z6 @key p32/abs7/s1/satz1 @key p32/abs7/s1/satz2 -/
 def dienstgeberKuendigung (dauerMonate : Nat) (schriftlich grundAngegeben grundVorhanden verbotenerGrund : Bool) : Kuendigung :=
   if verbotenerGrund then .verbotenerGrund
   else if dauerMonate < 12 then .zulaessig
@@ -242,6 +269,80 @@ theorem kuendigung_beispiele :
     dienstgeberKuendigung 18 true true false false = .ohneGrund := by
   decide
 
+/-- Die Gründe des § 32 Abs 2 Z 1 bis 8, die den Dienstgeber nach Ablauf eines Jahres zur Kündigung berechtigen (beispielhaft, „insbesondere“). -/
+inductive Grund where
+  | dienstpflichtverletzung
+  | gesundheitlichUngeeignet
+  | arbeitserfolg
+  | grundausbildung
+  | fachpruefung
+  | sonstigeAusbildung
+  | handlungsunfaehig
+  | vertrauen
+  | anfallsalterErreicht
+  | ruhegenuss65
+  deriving DecidableEq, Repr
+
+/-- § 32 Abs 2: Berechtigt der Grund zur Kündigung, wenn sein Tatbestand (`tatbestand`) erfüllt ist? Bei Z 1, 3 und 6 nur, wenn nicht die Entlassung in Frage kommt.
+    @key p32/abs2/satz1 @key p32/abs2/z1 @key p32/abs2/z2 @key p32/abs2/z3 @key p32/abs2/z4/satz1 @key p32/abs2/z4/lita/satz1 @key p32/abs2/z4/litb @key p32/abs2/z4/litc @key p32/abs2/z4/s1 @key p32/abs2/z5 @key p32/abs2/z6 @key p32/abs2/z7 -/
+def grundLautAbs2 (g : Grund) (tatbestand entlassungInFrage : Wertung) : Wertung :=
+  match g with
+  | .dienstpflichtverletzung | .arbeitserfolg | .vertrauen => .und tatbestand (.nicht entlassungInFrage)
+  | _ => tatbestand
+
+example : grundLautAbs2 .dienstpflichtverletzung .ja .nein = .ja ∧ grundLautAbs2 .dienstpflichtverletzung .ja .ja = .nein ∧
+    grundLautAbs2 .arbeitserfolg .ja .ja = .nein ∧ grundLautAbs2 .vertrauen .ja .offen = .offen ∧
+    grundLautAbs2 .gesundheitlichUngeeignet .ja .ja = .ja ∧ grundLautAbs2 .handlungsunfaehig .nein .nein = .nein := by decide
+
+/-- § 32 Abs 3: Die Frist der Grundausbildung in Monaten mit den Verlängerungen: Beschäftigungsverbot und Karenz nach MSchG oder VKG höchstens drei Jahre,
+    zusammen mit Zeiten der Z 2 (Präsenz-, Ausbildungs-, Zivildienst, Ausbildungskarenzurlaub nach § 29c, dabei höchstens zwei Jahre) ebenfalls höchstens drei;
+    Zeiten der Z 2 allein höchstens zwei Jahre.
+    @key p32/abs3/satz1 @key p32/abs3/z1/satz1 @key p32/abs3/z1/lita @key p32/abs3/z1/litb @key p32/abs3/z2/satz1 @key p32/abs3/z2/lita @key p32/abs3/z2/litb -/
+def grundausbildungFristMonate (grundJahre mutterschutzKarenzMonate dienstOderAusbildungsKarenzMonate : Nat) : Nat :=
+  12 * grundJahre +
+    if 0 < mutterschutzKarenzMonate then min 36 (mutterschutzKarenzMonate + min 24 dienstOderAusbildungsKarenzMonate)
+    else min 24 dienstOderAusbildungsKarenzMonate
+
+example : grundausbildungFristMonate 4 0 0 = 48 ∧ grundausbildungFristMonate 2 0 30 = 48 ∧ grundausbildungFristMonate 1 40 0 = 48 ∧
+    grundausbildungFristMonate 1 6 30 = 42 ∧ grundausbildungFristMonate 1 20 30 = 48 ∧ grundausbildungFristMonate 1 12 8 = 32 ∧
+    grundausbildungFristMonate 1 1 30 = 37 := by decide
+
+/-- § 32 Abs 8: Wer im ersten Jahr gekündigt wird und meint, wegen eines Umstands des Abs 7 gekündigt worden zu sein, kann eine schriftliche Begründung verlangen.
+    @key p32/abs8 -/
+def begruendungVerlangbar (dauerMonate : Nat) (meintVerbotenenGrund : Bool) : Bool := decide (dauerMonate < 12) && meintVerbotenenGrund
+
+example : begruendungVerlangbar 11 true = true ∧ begruendungVerlangbar 12 true = false ∧ begruendungVerlangbar 5 false = false := by decide
+
+/-- Die Umstände des § 32 Abs 7: Z 1 bis 6 und das Informationsverlangen. -/
+inductive Umstand where
+  | telearbeit
+  | teilzeitKind
+  | pflegeteilzeit
+  | nebenbeschaeftigung
+  | fruehkarenz
+  | pflegefreistellung
+  | informationsverlangen
+  deriving DecidableEq, Repr
+
+/-- § 32 Abs 9: Bei Z 4 bis 6 und dem Informationsverlangen muss der Dienstgeber beweisen, dass er aus anderen Gründen gekündigt hat; bei Z 1 bis 3 nicht.
+    @key p32/abs9 -/
+def beweislastDienstgeber : Umstand → Bool
+  | .nebenbeschaeftigung | .fruehkarenz | .pflegefreistellung | .informationsverlangen => true
+  | _ => false
+
+example : beweislastDienstgeber .pflegefreistellung = true ∧ beweislastDienstgeber .fruehkarenz = true ∧ beweislastDienstgeber .nebenbeschaeftigung = true ∧
+    beweislastDienstgeber .informationsverlangen = true ∧ beweislastDienstgeber .telearbeit = false ∧ beweislastDienstgeber .teilzeitKind = false ∧
+    beweislastDienstgeber .pflegeteilzeit = false := by decide
+
+/-- § 33 Satz 3 mit § 24 Abs 10: Zählt ein früheres Dienstverhältnis zu einer Gebietskörperschaft für die Kündigungsfrist mit? Nur wenn zwischen Ende und
+    Neuaufnahme nicht mehr als sechs Wochen (42 Tage) verstrichen sind und es durch Dienstgeberkündigung oder Zeitablauf endete.
+    @key p33/t1/satz3 @key p24/abs10 -/
+def vordienstZaehlt (gebietskoerperschaft : Bool) (lueckeTage : Nat) (kuendigungDienstgeberOderZeitablauf : Bool) : Bool :=
+  gebietskoerperschaft && decide (lueckeTage ≤ 42) && kuendigungDienstgeberOderZeitablauf
+
+example : vordienstZaehlt true 42 true = true ∧ vordienstZaehlt true 43 true = false ∧ vordienstZaehlt false 0 true = false ∧
+    vordienstZaehlt true 0 false = false := by decide
+
 /-- Die Entlohnungsgruppen, für die § 32 Abs 2 Z 4 lit a VBG eine Frist für die Grundausbildung nennt. -/
 inductive GrundausbildungGruppe where
   | v1
@@ -253,7 +354,8 @@ inductive GrundausbildungGruppe where
   | h3
   deriving DecidableEq, Repr
 
-/-- § 32 Abs 2 Z 4 lit a VBG: Die Grundfrist in Jahren ab Dienstbeginn, nach der der Dienstgeber wegen nicht absolvierter Grundausbildung kündigen darf, je Entlohnungsgruppe (Verlängerungen nach Abs 3 nicht modelliert). -/
+/-- § 32 Abs 2 Z 4 lit a VBG: Die Grundfrist in Jahren ab Dienstbeginn, nach der der Dienstgeber wegen nicht absolvierter Grundausbildung kündigen darf, je Entlohnungsgruppe (die Verlängerungen nach Abs 3 rechnet `grundausbildungFristMonate`).
+    @key p32/abs2/z4/lita/litaa @key p32/abs2/z4/lita/litbb @key p32/abs2/z4/lita/litcc -/
 def grundausbildungFristJahre : GrundausbildungGruppe → Nat
   | .v1 | .v2 => 4
   | .v3 | .h1 => 2
@@ -266,9 +368,13 @@ theorem grundausbildungFrist_staffelung :
 
 /-- § 32 Abs 4 und 5 VBG: Ist eine Kündigung wegen Bedarfsmangels (Änderung des Arbeitsumfangs, der Organisation oder der Arbeitsbedingungen) möglich? `weiterbeschaeftigungMoeglich`: Weiterbeschäftigung in einer Verwendung nach der
     Einstufung im Versetzungsbereich der Personalstelle; `alterVollendet50` und `zehnJahreImDienst`: gelten am Ende der Kündigungsfrist; `geschuetzteFunktion`: Abs 5 (zeitlich begrenzte Funktion oder dauernd Bewertungsgruppe 4 der
-    Funktionsgruppe v1). -/
+    Funktionsgruppe v1).
+    @key p32/abs4 @key p32/abs5/satz1 @key p32/abs5/z1 @key p32/abs5/z2 @key p32/abs5/s1 -/
 def bedarfskuendigungMoeglich (weiterbeschaeftigungMoeglich alterVollendet50 zehnJahreImDienst geschuetzteFunktion : Bool) : Bool :=
   !weiterbeschaeftigungMoeglich && !(alterVollendet50 && zehnJahreImDienst) && !geschuetzteFunktion
+
+example : bedarfskuendigungMoeglich false true false false = true ∧ bedarfskuendigungMoeglich false false true false = true ∧
+    bedarfskuendigungMoeglich false false false false = true ∧ bedarfskuendigungMoeglich false false false true = false := by decide
 
 /-- Befund: Wer am Ende der Frist das 50. Lebensjahr vollendet hat und zehn Jahre im Dienstverhältnis ist, kann nicht wegen Bedarfsmangels gekündigt werden. -/
 theorem bedarfskuendigung_geschuetzt_ab_50_und_10 (w f : Bool) : bedarfskuendigungMoeglich w true true f = false := by
@@ -279,7 +385,8 @@ theorem bedarfskuendigung_nie_bei_weiterbeschaeftigung (a z f : Bool) : bedarfsk
   simp [bedarfskuendigungMoeglich]
 
 /-- § 32 Abs 2 Z 8 VBG: Der Kündigungsgrund der Vollendung des 65. Lebensjahres mit Anspruch auf Ruhegenuss aus einem öffentlichen Dienstverhältnis liegt am `tag` vor, wenn die Person bis zu diesem Tag das 65. Lebensjahr vollendet hat und
-    den Anspruch hat oder mit Erfolg geltend machen kann. -/
+    den Anspruch hat oder mit Erfolg geltend machen kann.
+    @key p32/abs2/z8 -/
 def kuendigungsgrundAlter65 (geb tag : Datum) (ruhegenussanspruch : Bool) : Bool :=
   vollendetBisAblauf geb tag 65 && ruhegenussanspruch
 
@@ -297,7 +404,8 @@ inductive Frist where
   | monate (n : Nat)
   deriving DecidableEq, Repr
 
-/-- § 33 Satz 1 VBG: Die Kündigungsfrist nach der Dauer des Dienstverhältnisses in ganzen Monaten (weniger als 6 Monate: 1 Woche; 6 Monate: 2 Wochen; 1 Jahr: 1 Monat; 2 Jahre: 2 Monate; 5 Jahre: 3; 10 Jahre: 4; 15 Jahre: 5 Monate). -/
+/-- § 33 Satz 1 VBG: Die Kündigungsfrist nach der Dauer des Dienstverhältnisses in ganzen Monaten (weniger als 6 Monate: 1 Woche; 6 Monate: 2 Wochen; 1 Jahr: 1 Monat; 2 Jahre: 2 Monate; 5 Jahre: 3; 10 Jahre: 4; 15 Jahre: 5 Monate).
+    @key p33/t1/satz1 -/
 def kuendigungsfrist (dauerMonate : Nat) : Frist :=
   if 180 ≤ dauerMonate then .monate 5
   else if 120 ≤ dauerMonate then .monate 4
@@ -306,6 +414,10 @@ def kuendigungsfrist (dauerMonate : Nat) : Frist :=
   else if 12 ≤ dauerMonate then .monate 1
   else if 6 ≤ dauerMonate then .wochen 2
   else .wochen 1
+
+example : kuendigungsfrist 23 = .monate 1 ∧ kuendigungsfrist 24 = .monate 2 ∧ kuendigungsfrist 59 = .monate 2 ∧ kuendigungsfrist 60 = .monate 3 ∧
+    kuendigungsfrist 119 = .monate 3 ∧ kuendigungsfrist 120 = .monate 4 ∧ kuendigungsfrist 179 = .monate 4 ∧ kuendigungsfrist 180 = .monate 5 := by
+  decide
 
 /-- Eine grobe Ordnungshilfe für den Vergleich von Fristen (Woche: 7 Tage, Monat: 30 Tage); keine Rechtsregel. -/
 def Frist.grobTage : Frist → Nat
@@ -322,13 +434,17 @@ theorem kuendigungsfrist_mono (a b : Nat) (h : a ≤ b) : (kuendigungsfrist a).g
 def monatsletzterTag (d : Datum) : Datum := ⟨d.jahr, d.monat, tageImMonat d.jahr d.monat⟩
 
 /-- § 33 Satz 2 VBG (**Lesart 2**): Das Ende der Kündigungsfrist bei Zugang der Kündigung am `zugang`: bei Wochen der Sonntag, der auf `zugang + 7 · n Tage` fällt oder darauf folgt; bei Monaten der Monatsletzte des Monats von
-    `zugang + n Monate` (Klemmregel). -/
+    `zugang + n Monate` (Klemmregel).
+    @key p33/t1/satz2 -/
 def kuendigungsende (zugang : Datum) (f : Frist) : Datum :=
   match f with
   | .monate n => monatsletzterTag (plusMonate zugang n)
   | .wochen n =>
       let e := plusTage zugang (7 * n)
       plusTage e (6 - wochentag e)
+
+/-- Zwei Wochen: Zugang am Samstag, 2. 1. 2027, Ende am Sonntag, 17. 1.; Zugang am Montag, 4. 1., Ende am Sonntag, 24. 1. -/
+example : kuendigungsende ⟨2027, 1, 2⟩ (.wochen 2) = ⟨2027, 1, 17⟩ ∧ kuendigungsende ⟨2027, 1, 4⟩ (.wochen 2) = ⟨2027, 1, 24⟩ := by decide +kernel
 
 /-- Befund: Bei einer Monatsfrist ist das Ende nie vor dem Tag, der `n` Monate nach dem Zugang liegt, und stets ein Monatsletzter. -/
 theorem kuendigungsende_monate_nach_zugang (z : Datum) (n : Nat) :
