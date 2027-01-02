@@ -17,7 +17,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 2. Jänner 2027 mit „AMG §N“ und „AMG 1983 §N“ bei Justiz, VwGH und VfGH, nur in den Rechtssätzen (nicht in den Entscheidungstexten). Für §§ 85 und 85b keine Treffer. Zu § 85a:
 
-* RS0122177 (OGH, 4 Ob 81/07a und andere): „Der Unterlassungsanspruch nach § 85a AMG erfordert - anders als jener nach § 1 UWG - kein subjektiv vorwerfbares Verhalten.“ Nur der Rechtssatz wurde gelesen. Deshalb verlangt `unterlassungsklage` kein Verschulden.
+* RS0122177 (OGH, 4 Ob 81/07a und andere): Der Unterlassungsanspruch nach § 85a AMG erfordert anders als jener nach § 1 UWG kein subjektiv vorwerfbares Verhalten. Nur der Rechtssatz wurde gelesen. Deshalb verlangt `unterlassungsklage` kein Verschulden.
 
 ## Spannungen
 

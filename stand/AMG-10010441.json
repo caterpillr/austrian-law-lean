@@ -2248,6 +2248,9 @@
       "art": "§",
       "nummer": "82",
       "dokumentnummer": "NOR40271156",
+      "hash": "sha256:0554aa3311e938be693d3442d1b54aff8bea18aa3bbc0a98e4ba8ef3b8c783f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/AMG/Verwaltungsdaten.lean"
       ]
