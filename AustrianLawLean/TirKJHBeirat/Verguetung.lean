@@ -52,6 +52,8 @@ Lvwg und Vfgh, kein Rechtssatz. Keine Rechtsprechung im Modell.
 
 ## Nicht modelliert
 
+* Die Verordnung über private Kinder- und Jugendhilfeeinrichtungen (`20000867`, Modul `TirKJHEV`): Bewilligung und Betrieb,
+  nichts zur Vergütung des Beirats.
 * § 2 (Auszahlung durch das Land am Ende eines jeden Jahres von Amts wegen): eine Fälligkeit, keine Rechenregel.
 * § 10 Abs 3 bis 6 TKJHG (Bestellung, Amtsdauer, Geschäftsordnung): nicht Gegenstand der Verordnung.
 * Die Vergütung nach der Verordnung über den Naturschutzbeirat (20000179) und die übrigen Vergütungsverordnungen des
