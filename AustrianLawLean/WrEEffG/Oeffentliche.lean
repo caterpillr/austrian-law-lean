@@ -235,6 +235,8 @@ example : bewertungspflicht false 10000000000 = false := by decide
 example : bewertungspflicht false 10000000001 = true := by decide
 example : bewertungspflicht true 10000000001 = false := by decide
 example : bewertungspflicht true 17500000001 = true := by decide
+example : bewertungspflicht true 17500000000 = false := by decide
+example : bewertungspflicht false 17500000001 = true := by decide
 
 example : einsparzielErreicht .kumulativ 1000 981 1 = true := by decide
 example : einsparzielErreicht .kumulativ 1000 981 2 = false := by decide
@@ -248,12 +250,16 @@ example : imAusgangswert ⟨251, false⟩ = true := by decide
 example : imAusgangswert ⟨250, false⟩ = false := by decide
 example : imAusgangswert ⟨1000, true⟩ = false := by decide
 example : ausgangswertM2 [⟨251, false⟩, ⟨250, false⟩, ⟨1000, true⟩] = 251 := by decide
+example : ausgangswertM2 [⟨300, false⟩, ⟨400, false⟩] = 700 := by decide
 
 example : renovierungsquoteErfuellt 1000 30 = true := by decide
 example : renovierungsquoteErfuellt 1000 29 = false := by decide
+example : renovierungsquoteErfuellt 101 3 = false := by decide
 
 example : anrechenbar .technischNichtDurchfuehrbar = false := by decide
 example : anrechenbar .geschuetzt = true := by decide
+example : anrechenbar .regulaer = true := by decide
+example : anrechenbar .gottesdienst = true := by decide
 example : pflicht .regulaer = .ja := by decide
 example : pflicht .geschuetzt = .offen := by decide
 
