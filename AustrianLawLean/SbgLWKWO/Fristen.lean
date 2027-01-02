@@ -56,7 +56,7 @@ Im RIS kein Rechtssatz zur Wahlordnung (Titelsuche ohne Treffer, Vwgh, Vfgh, Lvw
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 15, 16, 18, 24, 25, 51, 52, 54 SbgLWKWO 2024 (Fristen, Einsprüche, Ergänzung, Konstituierung)
+-- Modultabelle: §§ 15, 16, 18, 24, 25, 51, 52, 54 SbgLWKWO 2024 (Fristen, Einsprüche, Ergänzung, Konstituierung) | `sbg_lwk_fristen_auflage`, `sbg_lwk_fristen_ergaenzung`
 
 namespace AustrianLawLean.SbgLWKWO.Fristen
 
@@ -115,7 +115,7 @@ def namhaftmachungRechtzeitig (kenntnis einlangen : Datum) : Option Bool :=
 Stichtag 1. März 2027 (Kundmachung davor, Zulässigkeit nach `SbgLWKWO.Wahlrecht.stichtagRechtens`). -/
 
 -- Auflage: 32. Tag nach dem Stichtag (2. April 2027) ja, 3. April nein.
-example : auflageRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = some true := by decide +kernel
+theorem sbg_lwk_fristen_auflage : auflageRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = some true := by decide +kernel
 example : auflageRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 3⟩ = some false := by decide +kernel
 -- Vor dem Inkrafttreten: `none`, nicht `false`.
 example : auflageRechtzeitig ⟨2024, 9, 16⟩ ⟨2024, 10, 1⟩ = none := by decide +kernel
@@ -137,7 +137,7 @@ example : beschwerdeRechtzeitig ⟨2027, 4, 10⟩ ⟨2027, 4, 13⟩ = some true 
 example : beschwerdeRechtzeitig ⟨2027, 4, 10⟩ ⟨2027, 4, 14⟩ = some false := by decide +kernel
 
 -- Ergänzung: 24. Tag vor dem Wahltag 28. März 2027 ist der 4. März 2027; der 5. März nicht mehr.
-example : ergaenzungRechtzeitig ⟨2027, 3, 28⟩ ⟨2027, 3, 4⟩ = some true := by decide +kernel
+theorem sbg_lwk_fristen_ergaenzung : ergaenzungRechtzeitig ⟨2027, 3, 28⟩ ⟨2027, 3, 4⟩ = some true := by decide +kernel
 example : ergaenzungRechtzeitig ⟨2027, 3, 28⟩ ⟨2027, 3, 5⟩ = some false := by decide +kernel
 
 -- Abschluss: Bezirk am 5. März (23. Tag), Hauptbehörde am 8. März (20. Tag).

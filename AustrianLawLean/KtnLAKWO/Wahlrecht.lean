@@ -52,7 +52,7 @@ Im RIS kein Rechtssatz zur Landarbeiterkammerwahlordnung (Titelsuche ohne Treffe
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 4, 5, 15, 28 KtnLAKWO (Wahlrecht, Wählbarkeit, Unterstützung, Mandate)
+-- Modultabelle: §§ 2, 4, 5, 15, 28 KtnLAKWO (Wahlrecht, Wählbarkeit, Unterstützung, Mandate) | `ktn_lak_wahlrecht_alter`, `ktn_lak_wahlrecht_mandate`
 
 namespace AustrianLawLean.KtnLAKWO.Wahlrecht
 
@@ -106,7 +106,7 @@ example : unterstuetzungAusreichend 1 20 = true := by decide
 example : unterstuetzungAusreichend 1 19 = false := by decide
 
 -- Wahlrecht: 16 am Wahltag (Geburt 28. März 2011, Wahltag 28. März 2027), mit Kammerzugehörigkeit und ohne Landtagsausschluss.
-example : wahlberechtigt ⟨2011, 3, 28⟩ ⟨2027, 3, 28⟩ true false = some true := by decide +kernel
+theorem ktn_lak_wahlrecht_alter : wahlberechtigt ⟨2011, 3, 28⟩ ⟨2027, 3, 28⟩ true false = some true := by decide +kernel
 example : wahlberechtigt ⟨2011, 3, 29⟩ ⟨2027, 3, 28⟩ true false = some false := by decide +kernel
 example : wahlberechtigt ⟨2011, 3, 28⟩ ⟨2027, 3, 28⟩ false false = some false := by decide +kernel
 example : wahlberechtigt ⟨2011, 3, 28⟩ ⟨2027, 3, 28⟩ true true = some false := by decide +kernel
@@ -117,7 +117,7 @@ example : waehlbar ⟨2009, 3, 28⟩ ⟨2027, 3, 28⟩ true = some true := by de
 example : waehlbar ⟨2009, 3, 29⟩ ⟨2027, 3, 28⟩ true = some false := by decide +kernel
 
 -- Mandate: 21 Mandate. Zwei Listen mit 1000 und 0: alle 21 an die erste.
-example : mandateKammer [1000, 0] = some [21, 0] := by decide +kernel
+theorem ktn_lak_wahlrecht_mandate : mandateKammer [1000, 0] = some [21, 0] := by decide +kernel
 -- Gleichstand an der 21. Zahl: Listen 42 und 42 (zwei gleiche Reihen): `none`.
 example : mandateKammer [42, 42] = none := by decide +kernel
 

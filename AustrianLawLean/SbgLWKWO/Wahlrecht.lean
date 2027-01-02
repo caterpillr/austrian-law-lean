@@ -54,7 +54,7 @@ Zu den hier gerechneten Regeln: im RIS kein Rechtssatz zur Wahlordnung (Titelsuc
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 2 Abs 4, 13, 19, 20, 49 SbgLWKWO 2024 (Wahlrecht, Wahlvorschläge, Mandate)
+-- Modultabelle: §§ 1, 2 Abs 4, 13, 19, 20, 49 SbgLWKWO 2024 (Wahlrecht, Wahlvorschläge, Mandate) | `sbg_lwk_wahlrecht_stichtag`, `sbg_lwk_wahlrecht_wahltag`, `sbg_lwk_wahlrecht_unterschriften`
 
 namespace AustrianLawLean.SbgLWKWO.Wahlrecht
 
@@ -120,15 +120,15 @@ def mandateBezirk (i : Nat) (parteisummen : List Nat) : Option (List Nat) :=
 /-! ## Beispiele und Grenzen -/
 
 -- Kundmachung am 1. Jänner 2027: der Stichtag am 8. Jänner ist zulässig, der 7. Jänner nicht.
-example : stichtagRechtens ⟨2027, 1, 1⟩ ⟨2027, 1, 8⟩ = true := by decide
+theorem sbg_lwk_wahlrecht_stichtag : stichtagRechtens ⟨2027, 1, 1⟩ ⟨2027, 1, 8⟩ = true := by decide
 example : stichtagRechtens ⟨2027, 1, 1⟩ ⟨2027, 1, 7⟩ = false := by decide
 
 -- Stichtag am 1. Februar 2027: der Wahltag am 19. April 2027 ist der früheste zulässige (77 Tage), der 18. April nicht.
-example : wahltagRechtens ⟨2027, 2, 1⟩ ⟨2027, 4, 19⟩ = true := by decide
+theorem sbg_lwk_wahlrecht_wahltag : wahltagRechtens ⟨2027, 2, 1⟩ ⟨2027, 4, 19⟩ = true := by decide
 example : wahltagRechtens ⟨2027, 2, 1⟩ ⟨2027, 4, 18⟩ = false := by decide
 
 -- Unterschriften: 50 Landesebene, 10 Bezirksebene.
-example : unterschriftenAusreichend true 49 false = false := by decide
+theorem sbg_lwk_wahlrecht_unterschriften : unterschriftenAusreichend true 49 false = false := by decide
 example : unterschriftenAusreichend true 50 false = true := by decide
 example : unterschriftenAusreichend false 9 false = false := by decide
 example : unterschriftenAusreichend false 10 false = true := by decide
