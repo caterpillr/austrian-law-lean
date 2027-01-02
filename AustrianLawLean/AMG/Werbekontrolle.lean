@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Informationsbeauftragter und Kontrolle der Werbung (§§ 56, 56a AMG)
 
-Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer 10010441), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 56 (`NOR40071260`), § 56a (`NOR40071261`).
+Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 56 (`NOR40071260`), § 56a (`NOR40071261`).
 
 * **Pflichten (§ 56 Abs 1):** Zulassungs- oder Registrierungsinhaber sorgen dafür, dass jede Werbung dem Abschnitt entspricht, Pharmareferenten qualifiziert sind und ihre Pflichten einhalten,
   Werbematerial verfügbar ist mit Verzeichnis der Empfängergruppen und der Verbreitungsart, und Anordnungen der Behörden unverzüglich und vollständig befolgt werden.

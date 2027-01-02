@@ -5,8 +5,8 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Betriebsbewilligung: Antrag, Fristen, Erteilung, Änderung und Widerruf (§§ 63 bis 66b, 94i Abs 4 AMG)
 
-Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer 10010441), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 63 (`NOR40148017`), § 63a (`NOR40148026`), § 64 (`NOR40256834`), § 65
-(`NOR40148019`), § 66 (`NOR40256835`), § 66a (`NOR40071272`), § 66b (`NOR40148027`), § 94i (`NOR40153271`).
+Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 63 (`NOR40148017`), § 63a (`NOR40148026`), § 64 (`NOR40256834`), § 65
+(`NOR40148019`), § 66 (`NOR40256835`), § 66a (`NOR40071272`), § 66b (`NOR40148027`), § 94i (`NOR40148039`).
 
 * **§ 63 Abs 1:** Herstellen, Inverkehrbringen und Kontrolle „erst auf Grund einer Bewilligung“ des Bundesamts. Abs 3: Entscheidung „innerhalb von 90 Tagen nach Einlangen“; Abs 4: Verlangt das
   Bundesamt ergänzende Angaben, wird die Frist bis zu deren Eingang gehemmt.

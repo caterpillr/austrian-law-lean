@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # An wen Hersteller, Depositeur und Großhändler abgeben dürfen; Versorgungspflicht (§§ 57, 57a, 57b AMG)
 
-Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer 10010441), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 57 (`NOR40259212`), § 57a (`NOR40257546`), § 57b (`NOR40096653`).
+Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 57 (`NOR40259212`), § 57a (`NOR40257546`), § 57b (`NOR40096653`).
 
 * **§ 57 Abs 1:** „Arzneimittel dürfen vom Hersteller, Depositeur oder Arzneimittel-Großhändler nur abgegeben werden an …“ die in Z 1 bis 10 Genannten (Apotheken, befugte Drogisten, Hersteller,
   Großhändler, Gebietskörperschaften zu den Zwecken der lit a bis d, Grundversorger, Bundesheer, Innenministerium, Vollzug, wissenschaftliche Institute, Notarztdienste für Suchtmittel,

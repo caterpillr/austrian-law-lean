@@ -1,7 +1,7 @@
 /-!
 # Arzneimittel: Abgabe, Apothekenvorbehalt, Selbstbedienung und Fernabsatz (§§ 59, 59a AMG)
 
-Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Arzneimittelgesetz (AMG, Gesetzesnummer 10010441): § 59 (`NOR40256829`),
+Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`): § 59 (`NOR40256829`),
 § 59a (`NOR40256830`), § 59 Abs 10 steht in `NOR40256829`; dazu Apothekengesetz (ApoG, `L`-Nummer 10010169) § 28 (`NOR40180740`). Eine Abfrage der Paragraphenliste mit Fassungsdatum 1. Juni 2028 liefert dieselben Dokumentnummern; eine kundgemachte künftige Fassung gibt es
 nicht. Die Rezeptpflicht und die Gültigkeit des Rezepts regelt das Rezeptpflichtgesetz (`AMG.Rezeptpflicht`); die Rezeptgebühr § 136 ASVG (`ASVG.Rezeptgebuehr`).
 

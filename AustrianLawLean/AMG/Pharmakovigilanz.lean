@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Pharmakovigilanz des Bundesamts: Anwendungsbereich, Weiterleitung, Veröffentlichung und Inspektion (§§ 75 bis 75f AMG)
 
-Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer 10010441), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 75 (`NOR40143546`), § 75b (`NOR40256839`), § 75c (`NOR40143549`), § 75d
+Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 75 (`NOR40143546`), § 75b (`NOR40256839`), § 75c (`NOR40143549`), § 75d
 (`NOR40256840`), § 75e (`NOR40256841`), § 75f (`NOR40256842`).
 
 * **§ 75 Abs 2:** Bestimmungen über Zulassungsinhaber gelten „auch für Inhaber einer Registrierung einer traditionellen pflanzlichen Arzneispezialität“.

@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Was ein Betrieb im Sinn der Betriebsvorschriften ist und welche Abgabe eine Bewilligung verlangt (§ 62 AMG)
 
-Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer 10010441), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 62 (`NOR40259208`), § 62a (`NOR40256833`), § 62b (`NOR40061674`).
+Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 62 (`NOR40259208`), § 62a (`NOR40256833`), § 62b (`NOR40061674`).
 
 * **§ 62 Abs 1:** Betriebe sind solche, „die Arzneimittel oder Wirkstoffe herstellen, kontrollieren oder in Verkehr bringen“; sie werden durch Verordnung (Betriebsordnung) geregelt.
 * **Abs 2:** Nicht als Betriebe gelten öffentliche und Anstaltsapotheken im üblichen Apothekenbetrieb, Anstaltsapotheken bei bestimmten Prüfpräparaten (Z 3, 4), ärztliche Hausapotheken,

@@ -6,8 +6,8 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Wer Nebenwirkungen melden muss und darf, und bis wann (§§ 75g, 75h, 75j AMG; Übergang § 94h Abs 7 bis 10)
 
-Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer 10010441), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 75g (`NOR40256843`), § 75h (`NOR40143568`), § 75j (`NOR40143570`), § 94h (`NOR40153270`).
-Früheres Recht (Fassung vom 1. Jänner 2012): § 75a (`NOR40107445`), § 75b (`NOR40107446`).
+Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 75g (`NOR40256843`), § 75h (`NOR40143568`), § 75j (`NOR40143570`), § 94h (`NOR40153274`).
+Früheres Recht (Fassung vom 1. Jänner 2012): § 75a (Dokument NOR40107445), § 75b (Dokument NOR40107446).
 
 * **§ 75g Abs 1:** Ärzte, Zahnärzte, Tierärzte, Dentisten, Hebammen und, soweit sie nicht § 75j unterliegen, Apotheker, befugte Gewerbetreibende und Drogisten melden vermutete Nebenwirkungen,
   Nebenwirkungen beim Menschen und das Ausbleiben der Wirksamkeit, „die im Inland aufgetreten sind und ihnen auf Grund ihrer beruflichen Tätigkeit bekannt geworden sind, … unverzüglich“.

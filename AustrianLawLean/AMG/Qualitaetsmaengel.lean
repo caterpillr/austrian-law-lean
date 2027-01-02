@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Hämovigilanz, Rückverfolgbarkeit und Qualitätsmängel, gefälschte Arzneimittel (§§ 75n bis 75q AMG)
 
-Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer 10010441), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 75n (`NOR40143550`), § 75o (`NOR40143551`), § 75p (`NOR40256845`), § 75q
+Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 75n (`NOR40143550`), § 75o (`NOR40143551`), § 75p (`NOR40256845`), § 75q
 (`NOR40256846`).
 
 * **§ 75n Abs 1, 3:** Blutbetriebe, Blutdepotleitungen (sonst ärztliche Leitung der Krankenanstalt) und niedergelassene Ärzte melden ernste Zwischenfälle und Reaktionen „unverzüglich“.

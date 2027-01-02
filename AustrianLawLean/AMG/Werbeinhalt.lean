@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Was Arzneimittelwerbung nicht enthalten darf (§ 50a Abs 2 bis 4, § 52 Abs 1, § 53 AMG)
 
-Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer 10010441), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 50a (`NOR40256824`), § 52 (`NOR40143540`), § 53 (`NOR40256825`).
+Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 50a (`NOR40256824`), § 52 (`NOR40143540`), § 53 (`NOR40256825`).
 
 * **Alle Werbung:** „Werbung für Arzneimittel muss die Eigenschaften der Arzneispezialität objektiv und ohne Übertreibung darstellen“ (§ 50a Abs 3). Homöopathische: nur Angaben nach § 17a (Abs 2).
 * **Laien:** „Laienwerbung darf keine Aussagen enthalten, die über die Kennzeichnung, Gebrauchs- oder Fachinformation (Zusammenfassung der Produkteigenschaften – SmPC) hinausgehen.“

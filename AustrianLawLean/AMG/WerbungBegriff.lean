@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Werbebeschränkungen: was Werbung ist und was der V. Abschnitt nicht betrifft (§ 50 AMG)
 
-Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer 10010441), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 50 (`NOR40256823`).
+Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 50 (`NOR40256823`).
 
 * **Begriff (§ 50 Abs 1):** „Als „Werbung für Arzneimittel“ gelten alle Maßnahmen zur Information, zur Marktuntersuchung und Marktbearbeitung und zur Schaffung von Anreizen mit dem Ziel, die
   Verschreibung, die Abgabe, den Verkauf oder den Verbrauch von Arzneimitteln zu fördern.“

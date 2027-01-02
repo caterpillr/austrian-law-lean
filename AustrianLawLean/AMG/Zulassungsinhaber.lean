@@ -5,8 +5,8 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Pflichten des Zulassungsinhabers: Pharmakovigilanz-System, PSUR, Informationspflichten (§§ 75i, 75k bis 75m AMG; Übergang § 94h Abs 11)
 
-Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer 10010441), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 75i (`NOR40256844`), § 75k (`NOR40143571`), § 75l (`NOR40143572`), § 75m
-(`NOR40153270`), § 94h (`NOR40153270`).
+Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 75i (`NOR40256844`), § 75k (`NOR40143571`), § 75l (`NOR40143572`), § 75m
+(`NOR40153270`), § 94h (`NOR40153274`).
 
 * **§ 75i Abs 2 Z 2:** Pharmakovigilanz-Stammdokumentation dem Bundesamt „jederzeit innerhalb von sieben Tagen zur Verfügung stellen“; Abs 5: Verantwortliche Person „im Europäischen Wirtschaftsraum
   ansässig und tätig“; Abs 7: Anwender und Apotheker unverzüglich über wesentliche Änderungen; Abs 8: keine Veröffentlichung „ohne vorherige oder gleichzeitige Meldung“.

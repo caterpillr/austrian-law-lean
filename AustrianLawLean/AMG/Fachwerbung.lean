@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Fachwerbung, Verkaufsförderung, Vorteile und Naturalrabatte (§§ 54, 55, 55a, 55b AMG)
 
-Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer 10010441), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 54 (`NOR40256826`), § 55 (`NOR40071257`), § 55a (`NOR40071258`), § 55b
+Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 54 (`NOR40256826`), § 55 (`NOR40071257`), § 55a (`NOR40071258`), § 55b
 (`NOR40215327`).
 
 * **Fachinformation (§ 54 Abs 1):** Werbung für Befugte „hat, sofern sie 1. für eine Arzneispezialität betrieben wird, für die gemäß § 15 eine Fachinformation … zu veröffentlichen ist, und 2. in

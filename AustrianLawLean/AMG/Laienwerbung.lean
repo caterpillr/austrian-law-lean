@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Pflichtangaben der Laienwerbung (§ 52 Abs 2 bis 4 AMG)
 
-Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer 10010441), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 52 (`NOR40143540`).
+Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 52 (`NOR40143540`).
 
 * **Mindestangaben (§ 52 Abs 2):** „1. den Namen der Arzneispezialität und die wissenschaftlich übliche Bezeichnung des Wirkstoffes, sofern das Arzneimittel nur einen Wirkstoff enthält, 2. die für die
   sinnvolle Anwendung der Arzneispezialität unerlässlichen Informationen und 3. einen deutlich wahrnehmbaren Hinweis darauf, dass Arzneimittel neben Wirkungen auch unerwünschte Wirkungen

@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Pharmareferent: Qualifikation und Pflichten (§§ 72 bis 74 AMG)
 
-Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer 10010441), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 72 (`NOR40241778`), § 73 (`NOR40071276`), § 74 (`NOR12133247`).
+Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 72 (`NOR40241778`), § 73 (`NOR40071276`), § 74 (`NOR12133247`).
 
 * **§ 72 Abs 1:** nur wer „1. ein Universitätsstudium aus den Studienrichtungen Humanmedizin, Zahnmedizin, Veterinärmedizin oder Pharmazie … erfolgreich abgeschlossen [hat] oder die Qualifikation einer
   sachkundigen Person“ hat, „2. durch eine Prüfung nachgewiesen [hat], daß ihre Berufsvorbildung … der Berufsvorbildung gemäß Z 1 gleichzuhalten ist“.

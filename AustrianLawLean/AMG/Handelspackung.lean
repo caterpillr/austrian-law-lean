@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Handelspackung, Freistellung vom Apothekenvorbehalt und Regeln des Versands (§§ 59 Abs 5 und 6, 59a Abs 3, 5, 5a, 6, 61 AMG)
 
-Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer 10010441), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 59 (`NOR40256829`), § 59a (`NOR40256830`), § 61 (`NOR40256831`), § 60 (`NOR40215328`).
+Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 59 (`NOR40256829`), § 59a (`NOR40256830`), § 61 (`NOR40256831`), § 60 (`NOR40215328`).
 
 * **§ 59 Abs 5:** Arzneispezialitäten mit ausschließlich Wirkstoffen einer Verordnung nach Abs 3 dürfen wie diese abgegeben werden, „es sei denn, das Bundesamt … bestimmt durch Bescheid, daß
   diese … im Kleinverkauf den Apotheken vorbehalten ist“; Abs 6: Ausnahme durch Bescheid auf Antrag des Zulassungsinhabers, Widerruf, wenn die Voraussetzungen nicht gegeben sind.

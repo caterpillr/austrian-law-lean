@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Ärztemuster (§ 58 AMG)
 
-Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer 10010441), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 58 (`NOR40256828`).
+Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 58 (`NOR40256828`).
 
 * **Abs 1:** „Zulassungsinhaber dürfen Muster von zugelassenen oder registrierten Arzneispezialitäten an Ärzte, Zahnärzte und Dentisten nur über deren schriftliche Anforderung, ausschließlich
   unentgeltlich und nach Aufbringung des deutlich lesbaren und nicht entfernbaren Hinweises „Unverkäufliches Ärztemuster“ in einer nicht größeren als der kleinsten im Handel befindlichen Packung

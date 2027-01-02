@@ -1,7 +1,7 @@
 /-!
 # Arzneimittelwerbung: wofür geworben werden darf, Laienwerbung (§§ 50a, 51 AMG)
 
-Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Arzneimittelgesetz (AMG, Gesetzesnummer 10010441): § 50a (`NOR40256824`), § 51 (`NOR40071254`). Eine Abfrage der
+Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`): § 50a (`NOR40256824`), § 51 (`NOR40071254`). Eine Abfrage der
 Paragraphenliste mit Fassungsdatum 1. Juni 2028 liefert dieselben Dokumentnummern; eine kundgemachte künftige Fassung gibt es nicht. Die Strafe für unzulässige Werbung steht in § 84 Abs 1 Z 19
 (`AMG.Strafen`).
 

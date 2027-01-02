@@ -4,8 +4,8 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Betriebsüberprüfung, Maßnahmen bei Gefahr, Personal und Arzneimittelvermittler (§§ 67 bis 71a, 94i Abs 5 AMG)
 
-Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer 10010441), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 67 (`NOR40256836`), § 68 (`NOR40256837`), § 69 (`NOR40256838`), § 69a
-(`NOR40071275`), § 70 (`NOR40068836`), § 71 (`NOR40027572`), § 71a (`NOR40148028`), § 94i (`NOR40153271`).
+Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 67 (`NOR40256836`), § 68 (`NOR40256837`), § 69 (`NOR40256838`), § 69a
+(`NOR40071275`), § 70 (`NOR40068836`), § 71 (`NOR40027572`), § 71a (`NOR40148028`), § 94i (`NOR40148039`).
 
 * **§ 67 Abs 1, 2:** Überprüfung vor der Bewilligung und danach risikobasiert; Herstell- und Kontrollbetriebe „wenigstens einmal in drei Jahren“, Blutbetriebe „einmal in zwei Jahren“, andere
   „wenigstens einmal in fünf Jahren“; vorher anzukündigen, außer bei Gefahr im Verzug oder Gefährdung der Wirksamkeit.
