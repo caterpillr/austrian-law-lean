@@ -39,6 +39,7 @@ Abfrage unter dem Gesetzestitel: kein Rechtssatz und kein Entscheidungstext (Sta
 ## Nicht modelliert
 
 * @nicht-modelliert p1/abs3: § 7 GKUFG 1998 ist nicht mehr anzuwenden; der Inhalt dieser Vorschrift ist nicht gelesen.
+* @nicht-modelliert p7/abs2: Verfahren, die am 1. April 2005 bei der Verwaltungskommission anhängig waren, gehen an den Stadtmagistrat oder den Stadtsenat; Stichtag und Zuständigkeitswechsel sind nicht gerechnet.
 * Die Zuständigkeitsregeln der §§ 2, 3 lit d und 4 (Verwaltungskommission durch den Stadtmagistrat ersetzt) und das Sondervermögen (§ 2, Verfall am 1. April 2005) sind nicht gerechnet.
 * § 6 (Aufgaben des eigenen Wirkungsbereiches der Stadtgemeinde) ist nur genannt.
 -/

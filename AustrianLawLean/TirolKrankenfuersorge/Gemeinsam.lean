@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Tiroler Krankenfürsorge: gemeinsame Bausteine (Landeslehrer, Landesbeamte)
@@ -82,6 +83,11 @@ def zweiSaetze (p kosten q tarif : Nat) : Ergebnis :=
   match anteil p kosten, anteil q tarif with
   | .betrag a, .betrag b => .betrag (min a b)
   | _, _ => .nichtGanzCent
+
+/-- Stichtag der Fassung: an einem Tag vor `fassungAb` gilt die Vorfassung, deren Wortlaut nicht gelesen ist; dann ist das Ergebnis `offen`,
+sonst das Ergebnis `f`. -/
+def amStichtag (fassungAb stichtag : Datum) (f : Ergebnis) : Ergebnis :=
+  if Datum.lt stichtag fassungAb then .offen else f
 
 /-- § 3 Abs 2 Satz 1 und letzter Satz: Kostenersatz für Heilmittel ist die Differenz aus Kassenpreis und Rezeptgebühr; liegt der Kassenpreis
 unter der Rezeptgebühr, wird kein Kostenersatz geleistet. Die Rezeptgebühr ist Eingabe, weil sie ab 1. Jänner jedes Jahres angepasst wird. -/
@@ -243,5 +249,9 @@ example : kuranwendungenAngemessen 19 = offen := by decide
 example : fahrtkosten 20000 ja = nein := by decide
 example : fahrtkosten 20001 ja = ja := by decide
 example : fahrtkosten 30000 offen = offen := by decide
+
+/-- Beispiel: am Vortag des Geltungsbeginns (6. Juli 2026) ist das Ergebnis `offen`, am 7. Juli 2026 gilt die Zahl. -/
+example : amStichtag (⟨2026, 7, 7⟩ : Datum) (⟨2026, 7, 6⟩ : Datum) (.betrag 5) = .offen := by decide
+example : amStichtag (⟨2026, 7, 7⟩ : Datum) (⟨2026, 7, 7⟩ : Datum) (.betrag 5) = .betrag 5 := by decide
 
 end AustrianLawLean.TirolKrankenfuersorge.Gemeinsam
