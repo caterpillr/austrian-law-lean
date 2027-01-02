@@ -8,8 +8,8 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht konsolidiert, Gesetzesnummer `20000020`, Stand 2. Jänner 2027.
 Dokumentnummern: § 1 `LNO40000133` (1981, unverändert), § 2 `LNO40078481` (ab 1. September 2025), § 3 `LNO40000135` (1981, unverändert).
-Die Vorfassung von § 2 (`LNO40000134`, 1. Jänner 1981 bis 31. August 2025) ist nicht wörtlich verglichen; der Vermerk im Gesetzestext sagt, dass
-das Landesgesetz LGBl. Nr. 63/2025 nur Abs 4 ändert.
+Der Vermerk in § 4 Abs 2 regelt das Inkrafttreten von § 2 Abs 4 in der Fassung LGBl. Nr. 63/2025; der Vergleich mit der Vorfassung
+`LNO40000134` (1. Jänner 1981 bis 31. August 2025) zeigt Abs 1 bis 3 gleich.
 
 ## Geltungsbeginn
 
@@ -25,7 +25,7 @@ Lesarten:
   Teil zulässig, für den kein Rechtsmittel (mehr) besteht.
 * Ob ein Mißstand in der Verwaltung des Landes liegt (einschließlich der Tätigkeit als Träger von Privatrechten), ist Eingabe. Gemeinden nennt der Text nicht.
 * Acht Wochen (§ 3 Abs 1): Lesart, dass die Frist am Tag nach dem Zugang der Empfehlung beginnt, also 56 Tage nach dem Zugang rechnerisch endet.
-  Ob das Ende verschoben wird, sagt der Text nicht: danach `offen`, nie `nein`.
+  Ob das Ende verschoben wird, sagt der Text nicht: bis sieben Tage danach `offen`, später `nein` (Annahme des Verschiebungsfensters, wie in TirLRHG/Berichte).
 
 ## Nicht modelliert
 
@@ -64,9 +64,16 @@ def beschwerdeZulaessigAm (d : Datum) (landesverwaltung betroffen rechtsmittelZu
 @key p3/abs1/satz2 -/
 def antwortEnde (zugang : Datum) : Datum := Datum.plusTage zugang 56
 
-/-- § 3 Abs 1: Antwort der Landesregierung rechtzeitig. `ja`, wenn sie bis zum rechnerischen Ende eingeht; danach `offen`. -/
+/-- § 3 Abs 1: Antwort der Landesregierung rechtzeitig. `ja`, wenn sie bis zum rechnerischen Ende eingeht; bis sieben Tage danach `offen`;
+später `nein`; `offen` vor dem 1. Jänner 1981 und im COVID-Zeitraum 2020 bis Mitte 2021 (nicht gelesen).
+@key p3/abs1/satz2 -/
 def antwortRechtzeitig (zugang eingang : Datum) : Wertung :=
-  if Datum.le eingang (antwortEnde zugang) then .ja else .offen
+  if Datum.le fassungAb zugang then
+    if Datum.le eingang (antwortEnde zugang) then .ja
+    else if Datum.le ⟨2020, 3, 22⟩ (antwortEnde zugang) && Datum.le (antwortEnde zugang) ⟨2021, 6, 30⟩
+      || Datum.le eingang (Datum.plusTage (antwortEnde zugang) 7) then .offen
+    else .nein
+  else .offen
 
 /-! ## Beispiele -/
 
@@ -88,10 +95,14 @@ theorem noeVAZ_antwort_frist_beispiel :
     antwortRechtzeitig ⟨2024, 3, 1⟩ ⟨2024, 4, 27⟩ = .offen := by
   decide +kernel
 
-/-- Eine Antwort ist nie sicher verspätet: nach dem rechnerischen Ende bleibt es bei `offen` (Verschiebung nicht entschieden). -/
-theorem noeVAZ_antwort_nie_sicher_verspaetet (z e : Datum) :
-    antwortRechtzeitig z e ≠ .nein := by
-  unfold antwortRechtzeitig
-  split <;> simp
+/-- Nach dem Verschiebungsfenster von sieben Tagen ist die Antwort verspätet. -/
+theorem noeVAZ_antwort_nein_nach_fenster :
+    antwortRechtzeitig ⟨2024, 3, 1⟩ ⟨2024, 4, 30⟩ = .offen ∧
+    antwortRechtzeitig ⟨2024, 3, 1⟩ ⟨2024, 5, 10⟩ = .nein := by
+  decide +kernel
+
+theorem noeVAZ_antwort_vor_1981 :
+    antwortRechtzeitig ⟨1980, 12, 1⟩ ⟨1980, 12, 2⟩ = .offen := by
+  decide +kernel
 
 end AustrianLawLean.NOeVAZ

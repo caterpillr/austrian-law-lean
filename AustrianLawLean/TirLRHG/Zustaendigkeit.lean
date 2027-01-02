@@ -23,7 +23,10 @@ Lesarten (im Wortlaut nicht entschieden):
 * „allein oder gemeinsam mit anderen Rechtsträgern, die der Prüfungszuständigkeit … unterliegen“ (lit e): die Anteile der prüfbaren Beteiligten werden addiert.
 * „in einem Jahr“ (§ 3 Abs 3 lit d): Kalenderjahr.
 * „wenigstens ein Viertel der Abgeordneten …, sofern diese Abgeordneten Wählergruppen angehören, die nicht in der Landesregierung vertreten sind“ (§ 3 Abs 3 lit d):
-  Lesart: das Viertel besteht aus Abgeordneten solcher Gruppen. Nach anderem Satzbau wäre ein Viertel aller Abgeordneten nötig, und alle müssten aus solchen Gruppen stammen; das ist strenger.
+  Lesart: das Viertel besteht aus Abgeordneten solcher Gruppen (Eingabe: ihre Anzahl).
+* § 1 Abs 1 lit e, zweite Alternative „oder die das Land Tirol oder eine Gemeinde … betreibt“: Tatsache (Eingabe `betrieben`).
+* Lit e verlangt, dass das Land oder eine Gemeinde unter 10.000 Einwohnern beteiligt ist oder betreibt; Beteiligung allein durch sonstige Rechtsträger genügt nicht.
+* Unmögliche Eingaben (Anteile über dem Kapital, mehr Abgeordnete als Landtagsmitglieder, Landtag mit 0 Mitgliedern) sind `offen`.
 
 ## Nicht modelliert
 
@@ -40,9 +43,9 @@ Die Tags sind Zuordnungen für die Prüfung der Stellen; jede Zeile nennt den Gr
 @nicht-modelliert p1/abs1/litk: Mitwirkung an der unionsrechtlichen Finanzkontrolle; bestimmt das Unionsrecht (§ 4), nicht dieses Gesetz.
 @nicht-modelliert p1/abs2: Führung des Landeswappens; keine Rechtsfolge im Modell.
 @nicht-modelliert p3/abs1: Einordnung in Initiativ- und Sonderprüfungen; ohne Rechenregel (der Vorrang steht in Abs 6).
-@nicht-modelliert p3/abs4/satz2: Rücknahme eines Prüfungsauftrags nur durch den Auftraggeber; kein Ergebnis im Modell.
+@nicht-modelliert p3/abs4/satz2: Rücknahme eines Prüfungsauftrags nur schriftlich durch den Auftraggeber; Formbedingung für eine Eingabe, nicht gerechnet.
 @nicht-modelliert p3/abs5: Einlauf bei der Landtagsdirektion mit Datum und Uhrzeit; der Zeitpunkt ist Eingabe, keine Frist.
-@nicht-modelliert p3/abs6: Vorrang der Prüfungen vor anderen Aufgaben und Auftrag für lit i; Rangregel ohne Rechenergebnis.
+@nicht-modelliert p3/abs6: Vorrang der Prüfungen vor anderen Aufgaben; die Aufgabe nach § 1 Abs 1 lit i ist nur mit einem Auftrag des Landtages wahrzunehmen (Bedingung, Eingabe); keine Rechenregel.
 
 Nicht modelliert im Text (ohne Tag, da die Paragraphen nicht beansprucht sind): § 2 (Ziele der Prüfung); § 1 lit e für Unternehmen weiterer Stufen
 (nur die erste Stufe ist gerechnet); § 4 bis § 6a; § 8 bis § 12.
@@ -81,19 +84,36 @@ def Beteiligter.pruefbar : Beteiligter → Bool
 def anteilPruefbar (beteiligte : List (Beteiligter × Nat)) : Nat :=
   (beteiligte.filter (fun p => p.1.pruefbar)).foldl (fun s p => s + p.2) 0
 
-/-- § 1 Abs 1 lit e: Unternehmen, an dem prüfbare Beteiligte mit mindestens 50 v. H. des Kapitals beteiligt sind (nur die erste Stufe).
-Kreuzmultiplikation: `gesamt ≤ 2 · Anteil`, mit `gesamt > 0`. Ein Kapital von 0 erfüllt es nicht.
+/-- Summe aller Anteile, auch der nicht prüfbaren. -/
+def anteilAlle (beteiligte : List (Beteiligter × Nat)) : Nat :=
+  beteiligte.foldl (fun s p => s + p.2) 0
+
+/-- Ob eine Eingabe möglich ist: ein Kapital größer als 0, und die Anteile ergeben höchstens das Kapital. -/
+def eingabeMoeglich (beteiligte : List (Beteiligter × Nat)) (gesamtkapital : Nat) : Bool :=
+  decide (0 < gesamtkapital) && decide (anteilAlle beteiligte ≤ gesamtkapital)
+
+/-- Das Land oder eine Gemeinde unter 10.000 Einwohnern ist mit einem Anteil größer als 0 beteiligt. -/
+def landOderKleinBeteiligt (beteiligte : List (Beteiligter × Nat)) : Bool :=
+  beteiligte.any (fun p => decide (0 < p.2) && (match p.1 with
+    | .land => true
+    | .gemeinde e => gemeindeKlein e
+    | .andererRechtstraeger _ => false))
+
+/-- § 1 Abs 1 lit e: Unternehmen, an dem das Land oder eine Gemeinde unter 10.000 Einwohnern allein oder gemeinsam mit prüfbaren Rechtsträgern
+mit mindestens 50 v. H. des Kapitals beteiligt ist (nur die erste Stufe), oder das sie betreiben (`betrieben`, Tatsache).
+Kreuzmultiplikation: `gesamt ≤ 2 · Anteil`, mit `gesamt > 0`.
 @key p1/abs1/lite -/
-def unternehmenPruefbar (beteiligte : List (Beteiligter × Nat)) (gesamtkapital : Nat) : Bool :=
-  decide (0 < gesamtkapital) && decide (gesamtkapital ≤ 2 * anteilPruefbar beteiligte)
+def unternehmenPruefbar (beteiligte : List (Beteiligter × Nat)) (gesamtkapital : Nat) (betrieben : Bool) : Bool :=
+  betrieben || (decide (0 < gesamtkapital) && landOderKleinBeteiligt beteiligte
+    && decide (gesamtkapital ≤ 2 * anteilPruefbar beteiligte))
 
 /-- § 1 Abs 1 lit c bis e für eine Gemeinde, mit der Fassung. -/
 def gemeindePruefbarAm (d : Datum) (einwohner : Nat) : Wertung :=
   mitFassung d (gemeindeKlein einwohner)
 
-/-- § 1 Abs 1 lit e, mit der Fassung. -/
-def unternehmenPruefbarAm (d : Datum) (beteiligte : List (Beteiligter × Nat)) (gesamtkapital : Nat) : Wertung :=
-  mitFassung d (unternehmenPruefbar beteiligte gesamtkapital)
+/-- § 1 Abs 1 lit e, mit der Fassung und der Prüfung der Eingabe: `offen`, wenn die Anteile das Kapital übersteigen. -/
+def unternehmenPruefbarAm (d : Datum) (beteiligte : List (Beteiligter × Nat)) (gesamtkapital : Nat) (betrieben : Bool) : Wertung :=
+  if eingabeMoeglich beteiligte gesamtkapital then mitFassung d (unternehmenPruefbar beteiligte gesamtkapital betrieben) else .offen
 
 /-- Wer eine Sonderprüfung aus dem Bereich des Landes verlangen kann (§ 3 Abs 3 lit a bis e). -/
 inductive Verlangen where
@@ -115,18 +135,20 @@ Lit d höchstens zweimal im Jahr: zulässig, wenn `schonVerlangtImJahr < 2`. Die
 def verlangenWirksam (gesamt : Nat) : Verlangen → Bool
   | .landtag => true
   | .finanzkontrollausschuss => true
-  | .drittel n => decide (gesamt ≤ 3 * n)
-  | .viertel n schonVerlangt => decide (gesamt ≤ 4 * n) && decide (schonVerlangt < 2)
+  | .drittel n => decide (0 < gesamt) && decide (n ≤ gesamt) && decide (gesamt ≤ 3 * n)
+  | .viertel n schonVerlangt =>
+    decide (0 < gesamt) && decide (n ≤ gesamt) && decide (gesamt ≤ 4 * n) && decide (schonVerlangt < 2)
   | .landesregierung zustimmung => zustimmung
 
-/-- § 3 Abs 4 Satz 1: ein Prüfungsauftrag muss schriftlich erfolgen (Formzwang, also notwendig), dazu `verlangenWirksam`.
+/-- § 3 Abs 4 Satz 1: ein Prüfungsauftrag muss schriftlich erfolgen und den Gegenstand und Umfang möglichst genau angeben
+(Bedingungen, also notwendig), dazu `verlangenWirksam`. Dass die Prüfung den Landesbereich betrifft (Abs 3), ist Teil der Eingabe `v`.
 @key p3/abs4/satz1 -/
-def sonderpruefungAuftrag (gesamt : Nat) (schriftlich : Bool) (v : Verlangen) : Bool :=
-  schriftlich && verlangenWirksam gesamt v
+def sonderpruefungAuftrag (gesamt : Nat) (schriftlich gegenstandUmfang : Bool) (v : Verlangen) : Bool :=
+  schriftlich && gegenstandUmfang && verlangenWirksam gesamt v
 
 /-- Ein Ergebnis mit der Fassung (§ 3 Abs 3 und 4). -/
-def sonderpruefungAm (d : Datum) (gesamt : Nat) (schriftlich : Bool) (v : Verlangen) : Wertung :=
-  mitFassung d (sonderpruefungAuftrag gesamt schriftlich v)
+def sonderpruefungAm (d : Datum) (gesamt : Nat) (schriftlich gegenstandUmfang : Bool) (v : Verlangen) : Wertung :=
+  mitFassung d (sonderpruefungAuftrag gesamt schriftlich gegenstandUmfang v)
 
 /-- § 3 Abs 2: Übersicht der geplanten Initiativprüfungen für das nächste Kalenderjahr bis zum 15. November. Ein Eingang bis dahin ist `ja`;
 danach `offen`, weil die Verschiebung des Fristendes nicht entschieden ist.
@@ -142,17 +164,31 @@ theorem tirLRH_gemeinde_grenze : gemeindeKlein 9999 = true ∧ gemeindeKlein 100
   decide
 
 theorem tirLRH_halbe_beteiligung :
-    unternehmenPruefbar [(.land, 50)] 100 = true ∧ unternehmenPruefbar [(.land, 49)] 100 = false := by
+    unternehmenPruefbar [(.land, 50)] 100 false = true ∧ unternehmenPruefbar [(.land, 49)] 100 false = false := by
   decide
 
 theorem tirLRH_gemeinde_nur_unter_10000 :
-    unternehmenPruefbar [(.gemeinde 12000, 60)] 100 = false ∧
-    unternehmenPruefbar [(.gemeinde 9000, 60)] 100 = true := by
+    unternehmenPruefbar [(.gemeinde 12000, 60)] 100 false = false ∧
+    unternehmenPruefbar [(.gemeinde 9000, 60)] 100 false = true := by
   decide
 
 theorem tirLRH_anteile_addieren :
-    unternehmenPruefbar [(.land, 30), (.andererRechtstraeger true, 20)] 100 = true ∧
-    unternehmenPruefbar [(.land, 30), (.andererRechtstraeger false, 20)] 100 = false := by
+    unternehmenPruefbar [(.land, 30), (.andererRechtstraeger true, 20)] 100 false = true ∧
+    unternehmenPruefbar [(.land, 30), (.andererRechtstraeger false, 20)] 100 false = false := by
+  decide
+
+/-- Ohne Land oder Gemeinde unter 10.000 Einwohnern gibt es keine Prüfung nach lit e, auch bei 60 v. H. anderer prüfbarer Rechtsträger. -/
+theorem tirLRH_ohne_land_nicht_pruefbar :
+    unternehmenPruefbar [(.andererRechtstraeger true, 60)] 100 false = false := by
+  decide
+
+/-- Ein vom Land betriebenes Unternehmen ist auch ohne Kapitalanteil prüfbar (zweite Alternative). -/
+theorem tirLRH_betrieben_pruefbar :
+    unternehmenPruefbar [] 100 true = true ∧ unternehmenPruefbar [] 100 false = false := by
+  decide
+
+theorem tirLRH_unmoegliche_eingabe :
+    unternehmenPruefbarAm ⟨2024, 1, 1⟩ [(.land, 120)] 100 false = .offen := by
   decide
 
 theorem tirLRH_gemeinde_pruefbar_mit_fassung :
@@ -162,11 +198,15 @@ theorem tirLRH_gemeinde_pruefbar_mit_fassung :
   decide
 
 theorem tirLRH_unternehmen_vor_fassung :
-    unternehmenPruefbarAm ⟨2013, 5, 23⟩ [(.land, 50)] 100 = .offen := by
+    unternehmenPruefbarAm ⟨2013, 5, 23⟩ [(.land, 50)] 100 false = .offen := by
   decide
 
 theorem tirLRH_drittel_grenze :
     verlangenWirksam 36 (.drittel 12) = true ∧ verlangenWirksam 36 (.drittel 11) = false := by
+  decide
+
+theorem tirLRH_drittel_unmoeglich :
+    verlangenWirksam 0 (.drittel 0) = false ∧ verlangenWirksam 36 (.drittel 37) = false := by
   decide
 
 theorem tirLRH_viertel_hoechstens_zweimal :
@@ -176,11 +216,13 @@ theorem tirLRH_viertel_hoechstens_zweimal :
   decide
 
 theorem tirLRH_regierung_nur_mit_fka :
-    sonderpruefungAuftrag 36 true (.landesregierung false) = false ∧
-    sonderpruefungAuftrag 36 true (.landesregierung true) = true := by
+    sonderpruefungAuftrag 36 true true (.landesregierung false) = false ∧
+    sonderpruefungAuftrag 36 true true (.landesregierung true) = true := by
   decide
 
-theorem tirLRH_auftrag_schriftlich : sonderpruefungAuftrag 36 false .landtag = false := by
+theorem tirLRH_auftrag_schriftlich_und_umfang :
+    sonderpruefungAuftrag 36 false true .landtag = false ∧
+    sonderpruefungAuftrag 36 true false .landtag = false := by
   decide
 
 theorem tirLRH_uebersicht_15_november :
