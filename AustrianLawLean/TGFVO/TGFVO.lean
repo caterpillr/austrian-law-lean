@@ -151,12 +151,12 @@ def piRinderZusatzCent (geb feststellung : Datum) (piFestgestellt ausgemerzt : B
 /-- @key 20001721/p6/abs3
 @key 20001721/p6/abs4
 § 6 Abs 3 und 4: Anteil am geschätzten Tierwert bei Verlust wegen Paratuberkulose von Rindern, Schafen oder Ziegen.
-* Abs 3: Das Tier selbst ist innerhalb von drei Jahren vor den ersten klinischen Anzeichen aus einem Bestand zugegangen, der
-  nicht dem Überwachungsprogramm (Paratuberkulose-Verordnung) unterliegt: `some 0`.
+* Abs 3: Das Tier selbst ist innerhalb von drei Jahren vor der Feststellung von klinischen Anzeichen aus einem Bestand
+  zugegangen, der nicht dem Überwachungsprogramm (Paratuberkulose-Verordnung) unterliegt: `some 0`.
 * Abs 4: Der Bestand wurde in diesen drei Jahren durch solche Zugänge ergänzt: `some (1/2)` (50 %). Abs 3 „bleiben davon
   unberührt“: Der Zugang des Tieres selbst geht vor.
 * Sonst sagt § 6 nichts: `none` (dann gilt die allgemeine Entschädigung des § 13 Abs 4 TGFG).
-Die Eingaben sind Tatsachen, die der Aufrufer bestimmt (Zeitraum von drei Jahren vor den Anzeichen). Für Einhufer nennt die
+Die Eingaben sind Tatsachen, die der Aufrufer bestimmt (Zeitraum von drei Jahren vor der Feststellung der Anzeichen). Für Einhufer nennt die
 Verordnung keine Paratuberkulose-Regel, und vor `geltungAb` gilt sie nicht: beides `none`. -/
 def paratuberkuloseAnteil (t : Tierart) (verlust : Datum) (tierZugangInnerhalb bestandErgaenztInnerhalb : Bool) : Option Rat :=
   if t == .einhufer || !(Datum.le geltungAb verlust) then none

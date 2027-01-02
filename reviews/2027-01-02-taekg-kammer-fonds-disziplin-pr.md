@@ -24,3 +24,10 @@ stimmen im Ergebnis mit den Modellen überein. Die Rechtsprechung wurde nicht er
 | Klasse 2 | `Person.endeErklaert` ergänzt, Docstring, Frage und Antwort angepasst. |
 | Klasse 3 | Befund auf das Beispiel beschränkt. |
 | Klasse 4 | `Disziplinar.lean` verweist auf `Strafen.lean`; §§ 61 und 84 in Fassungszeile und Stand; § 68 Abs 3 ist noch nicht modelliert. |
+
+## Nachtrag der Schlussprüfung
+
+| Klasse | Fund | Was getan wurde |
+|---|---|---|
+| 1 | `regelalter`, `altersanspruch`: § 50 gilt nach § 86 Abs 7 seit 1. Juni 2021, das BGBl. I Nr. 171/2021 erschien erst am 26. August 2021. Für Berufsausübende rechnete das Modell in der Zwischenzeit ohne Hinweis mit 65 statt 68. | In dieser Zeit `none`, außer beide Fassungen gehen gleich aus; Beispiele an den Grenzen. |
+| 3 | `einladungInHoechstfrist`: Satz im Kommentar verstümmelt. | Berichtigt. |

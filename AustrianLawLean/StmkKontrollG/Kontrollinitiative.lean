@@ -23,7 +23,8 @@ und Stellvertreter; er ist an die Landesregierung zu richten.
 **§ 3 Abs 1 und 2:** Unterzeichnen darf nur, wer zum Landtag wahlberechtigt ist; dem Antrag sind Wahlrechtsbestätigungen anzuschließen.
 **§ 4 Abs 2:** Mehrfacheintragungen gelten als eine Eintragung.
 **§ 5 Abs 1:** Die Landesregierung entscheidet „binnen vier Wochen“ mit Bescheid, ob der Antrag den Voraussetzungen der §§ 1 bis 4 entspricht.
-**§ 5 Abs 4:** Fehlen aus formalen Gründen nicht genügend Unterstützungserklärungen, können diese „binnen sechs Wochen nochmals eingebracht“ werden.
+**§ 5 Abs 4:** Liegen einem Antrag aus formalen Gründen nicht genügend Unterstützungserklärungen zugrunde, kann er ergänzt und
+„binnen sechs Wochen nochmals eingebracht“ werden.
 
 Rechtsprechung: Keine. Die RIS-Abfrage nach „Kontrollinitiative“ ergab am 2. Jänner 2027 keinen Treffer (Vwgh, Lvwg, Vfgh, Justiz; Justiz nur in den Rechtssätzen).
 

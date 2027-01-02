@@ -230,8 +230,8 @@ def sitzungstagZulaessig (einlangen sitzung : Datum) : Bool :=
   Datum.le (einlangen.plusTage 42) sitzung && Datum.le sitzung (einlangen.plusTage 56)
 
 /-- § 26 Abs 2: Höchstfrist der Einladung: „unverzüglich, spätestens jedoch einen Monat nach Einlangen“. `ja` heißt nur: innerhalb
-    der Höchstfrist; ob unverzüglich eingeladen wurde, ist nicht geprüft. am freien Tag zwischen dem
-    Ende und dem nächsten Werktag `offen` (Abs 2 nennt nur den Höchstzeitraum, die Unverzüglichkeit ist Wertung und nicht
+    der Höchstfrist; ob unverzüglich eingeladen wurde, ist nicht geprüft. Zwischen einem Ende
+    am freien Tag und dem nächsten Werktag `offen` (Abs 2 nennt nur den Höchstzeitraum, die Unverzüglichkeit ist Wertung und nicht
     gerechnet). -/
 def einladungInHoechstfrist (einlangen einladung : Datum) : Wertung :=
   match rechtzeitigMitOderOhneVerschiebung (einlangen.plusMonate 1) einladung with

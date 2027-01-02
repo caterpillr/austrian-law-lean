@@ -40,8 +40,9 @@ Investitionsaufwand die Fassung vom 31. Dezember 1997 an; `investitionsanteil` g
   fünfzehnte Jahr danach gibt `rateFaellt` `offen`; in den Jahren dazwischen `ja`, vorher und später `nein`.
 * **Kopfquote für die Raten (Anwendung):** § 21 Abs 3 Satz 2 verweist für die Verteilung auf „den Schlüssel des Abs. 2“.
 * **Zustimmung vor dem 1. September 2021 (Lesart):** Für das Abrechnungsjahr 2021 und später ist offen, ob eine früher ohne
-  Bescheid erteilte Zustimmung weiter genügt; eine Übergangsregel gibt es nicht. Eine erst seit 1. September 2021 ohne Bescheid
-  erteilte Zustimmung genügt nach dem Wortlaut nicht.
+  Bescheid erteilte Zustimmung weiter genügt; eine Übergangsregel gibt es nicht. Die Novelle (LGBl. Nr. 2/2022) ist am
+  18. Jänner 2022 kundgemacht und gilt nach § 40 rückwirkend ab 1. September 2021. Ob eine in der Zwischenzeit ohne Bescheid
+  erteilte Zustimmung genügt, ist deshalb ebenfalls `offen`; eine später ohne Bescheid erteilte genügt nach dem Wortlaut nicht.
 
 ## Rechtsprechung
 
@@ -115,13 +116,16 @@ inductive Zustimmung where
   deriving DecidableEq, Repr
 
 /-- @key p20/abs5 — Genügt die Zustimmung für das Abrechnungsjahr `jahr`? Seit 1. September 2021 verlangt § 20 Abs 5 lit b eine
-    bescheidmäßig erteilte Zustimmung; vorher genügte eine ausdrückliche, nie eine bloß konkludente (Rechtssatz des LVwG). -/
+    bescheidmäßig erteilte Zustimmung; vorher genügte eine ausdrückliche, nie eine bloß konkludente (Rechtssatz des LVwG). Die
+    Novelle wurde erst am 18. Jänner 2022 kundgemacht und wirkt zurück: Eine von 1. September 2021 bis dahin ohne Bescheid
+    erteilte Zustimmung ist `offen`. -/
 def zustimmungGenuegt (jahr : Nat) : Zustimmung → Wertung
   | .keine => .nein
   | .konkludent => .nein
   | .bescheid => .ja
   | .ausdruecklich tag =>
-    if Datum.lt tag ⟨2021, 9, 1⟩ then (if jahr ≤ 2020 then .ja else .offen) else .nein
+    if Datum.lt tag ⟨2021, 9, 1⟩ then (if jahr ≤ 2020 then .ja else .offen)
+    else if Datum.le tag ⟨2022, 1, 18⟩ then .offen else .nein
 
 /-- Warum eine Gemeinde außerhalb des Sprengels beitragspflichtig sein kann (§ 20 Abs 5 lit b). -/
 inductive Sprengelfremd where
@@ -323,6 +327,8 @@ example : beitragspflichtig 2026 ⟨false, false, false, .ausgeschlossen true fa
 example : zustimmungGenuegt 2020 (.ausdruecklich ⟨2019, 9, 1⟩) = .ja := by decide
 example : zustimmungGenuegt 2021 (.ausdruecklich ⟨2019, 9, 1⟩) = .offen := by decide
 example : zustimmungGenuegt 2022 (.ausdruecklich ⟨2021, 8, 31⟩) = .offen := by decide
-example : zustimmungGenuegt 2022 (.ausdruecklich ⟨2021, 9, 1⟩) = .nein := by decide
+example : zustimmungGenuegt 2022 (.ausdruecklich ⟨2021, 9, 1⟩) = .offen := by decide
+example : zustimmungGenuegt 2022 (.ausdruecklich ⟨2022, 1, 18⟩) = .offen := by decide
+example : zustimmungGenuegt 2022 (.ausdruecklich ⟨2022, 1, 19⟩) = .nein := by decide
 
 end AustrianLawLean.VlbgSchulerhaltungsG.Beitraege

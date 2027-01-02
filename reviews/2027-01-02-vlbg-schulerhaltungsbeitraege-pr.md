@@ -42,3 +42,10 @@ Jahresraten (Nenner 45) und die Beispiele an den Randjahren.
 | 2 | Die drei Sätze sind als ausgewiesen gekennzeichnet. |
 | 3 | Satz im Kopf berichtigt. |
 | 4 | Begründung nennt den Rückstandsausweis. |
+
+## Nachtrag der Schlussprüfung
+
+| Klasse | Fund | Was getan wurde |
+|---|---|---|
+| 1 | `zustimmungGenuegt`: Die Novelle LGBl. Nr. 2/2022 wurde am 18. Jänner 2022 kundgemacht und gilt rückwirkend ab 1. September 2021. Eine in dieser Zeit ohne Bescheid erteilte Zustimmung ergab `nein`. | Vom 1. September 2021 bis 18. Jänner 2022 `offen`; Beispiele an den Grenzen. |
+| 2 | Befund auf der Webseite schrieb dem Rechtssatz eine Zahlungspraxis der Gemeinde zu; er betrifft die Praxis der Behörde. | Berichtigt. |

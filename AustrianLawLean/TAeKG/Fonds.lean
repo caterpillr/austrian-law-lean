@@ -32,7 +32,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Das TÄKG gilt seit 15. August 2012; für Verfahren, die damals anhängig waren, und für vorher zuerkannte Leistungen gilt nach
 § 60 altes Recht (Altfälle werden nicht gerechnet). Die Altersgrenzen des § 50 unterscheiden die Fassung vom 15. August 2012
-(Berufsausübende: 68) und die seit 1. Juni 2021 geltende (`regelalter`); für frühere Tage `none`.
+(Berufsausübende: 68) und die seit 1. Juni 2021 geltende (`regelalter`); für frühere Tage `none`. Die Novelle (BGBl. I Nr. 171/2021)
+ist erst am 26. August 2021 kundgemacht und gilt nach § 86 Abs 7 rückwirkend. Für Berufsausübende gibt das Modell vom 1. Juni bis
+26. August 2021 nur eine Antwort, wo beide Fassungen gleich ausgehen (`altersanspruch`), sonst `none`.
 
 ## Rechtsprechung
 
@@ -289,6 +291,12 @@ def mindestmonateZulaessig (monate : Nat) : Bool := decide (360 ≤ monate ∧ m
 def fassung2012 : Datum := ⟨2012, 8, 15⟩
 def fassung2021 : Datum := ⟨2021, 6, 1⟩
 
+/-- Ausgabetag des BGBl. I Nr. 171/2021, das § 50 rückwirkend ab 1. Juni 2021 geändert hat. -/
+def kundmachung2021 : Datum := ⟨2021, 8, 26⟩
+
+/-- Liegt `stichtag` zwischen dem rückwirkenden Beginn und der Kundmachung der Fassung 2021? -/
+def rueckwirkungszeit (stichtag : Datum) : Bool := Datum.le fassung2021 stichtag && Datum.le stichtag kundmachung2021
+
 /-- § 50 Abs 2: das Lebensjahr der Tabelle für Frauen; ab Jahrgang 1968 das allgemeine Alter. -/
 def tabellenAlter (geburt : Datum) : Option Nat :=
   if Datum.le geburt ⟨1963, 12, 31⟩ then some 60
@@ -300,7 +308,7 @@ def tabellenAlter (geburt : Datum) : Option Nat :=
 
 /-- § 50 Abs 1 und 2: das Lebensjahr, mit dem die Altersunterstützung zusteht, am Tag `tag`. Vor dem 1. Juni 2021 haben
     Berufsausübende den Anspruch mit 68 (alte Fassung); für Frauen der Tabelle, die den Beruf noch ausüben, `none` (die Tabelle
-    ersetzt nur das Alter 65). `none` vor dem 15. August 2012.
+    ersetzt nur das Alter 65). `none` auch für Berufsausübende in der `rueckwirkungszeit` und vor dem 15. August 2012.
 @key 20007942/p50/abs1
 @key 20007942/p50/abs2 -/
 def regelalter (stichtag : Datum) (weiblich : Bool) (geburt : Datum) (uebtAus : Bool) : Option Nat :=
@@ -310,12 +318,19 @@ def regelalter (stichtag : Datum) (weiblich : Bool) (geburt : Datum) (uebtAus : 
     match tab with
     | some _ => none
     | none => some 68
+  else if rueckwirkungszeit stichtag && uebtAus then none
   else some (tab.getD 65)
 
 /-- § 50 Abs 1 und 2: ob am Tag `stichtag` das maßgebliche Lebensjahr vollendet ist. Nur das Alter; dass nach einer vorzeitigen
-    Unterstützung nicht mehr erhöht wird (§ 50 Abs 3 Satz 3), ist damit nicht verknüpft. -/
+    Unterstützung nicht mehr erhöht wird (§ 50 Abs 3 Satz 3), ist damit nicht verknüpft. In der `rueckwirkungszeit` steht das
+    Ergebnis für Berufsausübende fest, wenn schon das neue Alter fehlt (`some false`) oder auch 68 vollendet ist (`some true`). -/
 def altersanspruch (stichtag : Datum) (weiblich : Bool) (geburt : Datum) (uebtAus : Bool) : Option Bool :=
-  (regelalter stichtag weiblich geburt uebtAus).map (fun a => Datum.le (geburt.plusJahre a) stichtag)
+  if rueckwirkungszeit stichtag && uebtAus then
+    let neu := ((if weiblich then tabellenAlter geburt else none).getD 65)
+    if !Datum.le (geburt.plusJahre neu) stichtag then some false
+    else if Datum.le (geburt.plusJahre 68) stichtag then some true
+    else none
+  else (regelalter stichtag weiblich geburt uebtAus).map (fun a => Datum.le (geburt.plusJahre a) stichtag)
 
 /-- § 50 Abs 3: vorzeitige Altersunterstützung am Tag `stichtag`: Pension aus einer gesetzlichen Pensionsversicherung, gewährt
     nach Vollendung des 55. (Frauen) bzw. 60. Lebensjahres (Männer) und vor dem Regelalter. Sie bleibt auch nach dem Regelalter
@@ -696,9 +711,19 @@ example : altersanspruch ⟨2024, 12, 31⟩ true ⟨1964, 1, 1⟩ false = some f
 example : altersanspruch ⟨2031, 12, 31⟩ true ⟨1967, 12, 31⟩ false = some true := by decide +kernel
 example : altersanspruch ⟨2032, 12, 31⟩ true ⟨1968, 1, 1⟩ false = some false := by decide +kernel
 example : altersanspruch ⟨2033, 1, 1⟩ true ⟨1968, 1, 1⟩ false = some true := by decide +kernel
-/-- Beispiel (alte Fassung): Vor dem 1. Juni 2021 brauchte ein berufsausübender Mann 68 Jahre, seither 65. -/
+/-- Beispiel (alte Fassung): Vor dem 1. Juni 2021 brauchte ein berufsausübender Mann 68 Jahre, seit der Kundmachung 65. -/
 example : regelalter ⟨2021, 5, 31⟩ false ⟨1955, 1, 1⟩ true = some 68 := by decide +kernel
-example : regelalter ⟨2021, 6, 1⟩ false ⟨1955, 1, 1⟩ true = some 65 := by decide +kernel
+example : regelalter ⟨2021, 6, 1⟩ false ⟨1955, 1, 1⟩ true = none := by decide +kernel
+example : regelalter ⟨2021, 8, 26⟩ false ⟨1955, 1, 1⟩ true = none := by decide +kernel
+example : regelalter ⟨2021, 8, 27⟩ false ⟨1955, 1, 1⟩ true = some 65 := by decide +kernel
+example : regelalter ⟨2021, 6, 1⟩ false ⟨1955, 1, 1⟩ false = some 65 := by decide +kernel
+/-- Beispiel (Rückwirkung): am 1. Juli 2021 mit 66 offen, mit 64 kein Anspruch, mit 68 Anspruch; ab dem 27. August mit 66 Anspruch. -/
+example : altersanspruch ⟨2021, 7, 1⟩ false ⟨1955, 1, 1⟩ true = none := by decide +kernel
+example : altersanspruch ⟨2021, 7, 1⟩ false ⟨1957, 1, 1⟩ true = some false := by decide +kernel
+example : altersanspruch ⟨2021, 7, 1⟩ false ⟨1953, 7, 1⟩ true = some true := by decide +kernel
+example : altersanspruch ⟨2021, 8, 27⟩ false ⟨1955, 1, 1⟩ true = some true := by decide +kernel
+example : altersanspruch ⟨2021, 7, 1⟩ true ⟨1960, 1, 1⟩ true = none := by decide +kernel
+example : altersanspruch ⟨2021, 7, 1⟩ true ⟨1962, 1, 1⟩ true = some false := by decide +kernel
 example : regelalter ⟨2021, 5, 31⟩ false ⟨1955, 1, 1⟩ false = some 65 := by decide +kernel
 example : regelalter ⟨2020, 1, 1⟩ true ⟨1955, 1, 1⟩ true = none := by decide +kernel
 example : regelalter ⟨2012, 8, 14⟩ false ⟨1945, 1, 1⟩ false = none := by decide +kernel

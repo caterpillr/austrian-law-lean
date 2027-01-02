@@ -19,7 +19,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.VlbgGemeindeverbaende.Beschluesse
 
 /-- Beschlussfähigkeit bei „wenigstens die Hälfte der Mitglieder anwesend“ (§ 6 Abs 5 der Verordnung 20000780,
-    dort zusammen mit „sämtliche Mitglieder ordnungsgemäß eingeladen“; das Einladen ist eine eigene Eingabe).
+    dort zusammen mit „sämtliche Mitglieder ordnungsgemäß zur Sitzung eingeladen“; das Einladen ist eine eigene Eingabe).
     Lesart: „wenigstens die Hälfte“ heißt `mitglieder ≤ 2 · anwesend`; bei neun Mitgliedern genügen fünf Anwesende.
     Ein Beschluss nach § 6 Abs 5 der Verordnung 20000780 ist nur zusammen mit dem Einladungsteil zulässig. -/
 def halbeAnwesend (mitglieder anwesend : Nat) : Bool := decide (mitglieder ≤ 2 * anwesend)
@@ -37,7 +37,7 @@ def mehrheitAnwesende (anwesend ja : Nat) : Bool := decide (anwesend < 2 * ja)
 def mehrheitAbgegebene (ja nein : Nat) : Bool := decide (nein < ja)
 
 /-- Beschluss nach „einfache Stimmenmehrheit“ (ohne nähere Bestimmung, § 6 Abs 5 Satz 2 der Verordnung 20000780 und § 7 Abs 7
-    Satz 2 ebenda). Die beiden Lesarten, „Mehrheit der Anwesenden“ und „Mehrheit der abgegebenen Stimmen“, gehen bei
+    Satz 2 ebenda). Die beiden Lesarten, ‚Mehrheit der Anwesenden‘ und ‚Mehrheit der abgegebenen Stimmen‘, gehen bei
     Stimmenthaltungen auseinander. Stehen sie gegeneinander, gibt die Funktion `none` (offen), nie eine Entscheidung.
     Unmögliche Eingaben (mehr Stimmen als Anwesende) ergeben ebenfalls `none`. -/
 def beschlussStimmenmehrheit (anwesend ja nein : Nat) : Option Bool :=

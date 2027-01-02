@@ -25,7 +25,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 § 9 gilt in der geltenden Fassung seit 27. August 2021 (die Gesellschafter-Regel des Schlussteils kam mit ihr), § 10 seit
 1. Juni 2021, § 35 seit 1. Jänner 2014. `ordentlichAm` und `umlagebefreit` rechnen ab dem 27. August 2021,
 für frühere Tage geben sie `none`. `letzterTag` und `meldungRechtzeitig` prüfen kein Fassungsdatum; sie gelten für Erklärungen und
-Änderungen ab dem 27. August 2021 bzw. 1. Juni 2021.
+Änderungen ab dem 27. August 2021. § 10 Abs 4 gilt nach § 86 Abs 7 schon ab 1. Juni 2021, das BGBl. I Nr. 171/2021 ist aber erst am
+26. August 2021 kundgemacht; für die Zeit dazwischen sagt das Modell nichts.
 
 ## Rechtsprechung
 
