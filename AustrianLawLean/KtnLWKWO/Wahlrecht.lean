@@ -44,17 +44,17 @@ fällt der Geburtstag auf den Tag nach der Wahl, ist das Ergebnis `offen`, ab zw
 **Annahmen der Wahlberechtigung.** Die Voraussetzungen nach § 17 Abs 1 Z 1 (außer dem Wahlalter) sind Eingaben, am Stichtag
 zu beurteilen (§ 17 Abs 2). Fläche in Quadratmetern (1 Hektar = 10 000 m²). `paechter` heißt: Die Person betreibt die Land- und
 Forstwirtschaft als Pächter oder Fruchtnießer auf eigene Rechnung (lit c); sonst gilt die Fläche nach lit a. Die übrigen Gründe
-(lit b, d bis g) sind zusammen die Eingabe `sonstigeGrundlage`. Juristische Personen (§ 17 Abs 1 Z 2, Abs 3) sind nicht modelliert.
+(lit b, d bis g) sind zusammen die Eingabe `sonstigeGrundlage`. Juristische Personen (§ 17 Abs 1 Z 2, Abs 3) sind nicht modelliert. Eine Pacht allein ist nur über zwei Hektar hinaus eine Grundlage (lit c); wer anders wirtschaftet, braucht lit a, b oder d bis g.
 
-**Nicht modelliert:** Ausschluss vom Landtagswahlrecht (Eingabe `landtagWahlrecht`), Angehörige in Hofgemeinschaft und
+**Nicht modelliert:** Ausschluss vom Landtagswahlrecht (Eingabe `nichtAusgeschlossen`), Ausschluss nach § 34 Abs 2 Satz 3, Abs 4 Z 1 und 3, Abs 5, §§ 35 (Abs 3: gilt als nicht eingebracht), 36, 39, 41 Abs 3 (Kostenerstattung), Angehörige in Hofgemeinschaft und
 Betriebsübergabe (§ 17 Abs 1 Z 1 lit e und g: in `sonstigeGrundlage`), juristische Personen und ihre Vertretung (§ 17 Abs 1 Z 2, Abs 3, Abs 4 Satz 2),
 Wählerverzeichnisse und ihre Berichtigung (§§ 18 bis 29, außer den Fristen in `Fristen.lean`), Wahlkarte-Ausstellung (§§ 30 bis 32, außer der Frist),
-Wahlbehörden (§§ 4 bis 16), Wahlzeugen (§ 47), Stimmabgabe und Ermittlung (§§ 42 bis 66, außer den Fristen in `Fristen.lean`), Befragung (§§ 68a bis 68b)
+Wahlbehörden (§§ 4 bis 10, 13, 15, 16), Wahlzeugen (§ 47), Stimmabgabe und Ermittlung (§§ 42 bis 66, außer den Fristen in `Fristen.lean`), Befragung (§§ 68a bis 68b)
 und die Kosten (§ 71, Indexierung durch Verordnung nach § 71 Abs 3: nicht gelesen).
 
 ## Rechtsprechung
 
-Das RIS führt zu den hier gerechneten Regeln keine Rechtssätze (Abfrage am 2. Jänner 2027, Landesrecht Kärnten).
+Eine Titelsuche im RIS (Justiz, Vwgh, Vfgh, Lvwg) ergab keinen Treffer zu dieser Wahlordnung. Nach der Norm „K-LWKWO 1991“ abgefragt (2. Jänner 2027): Vwgh 0, Vfgh 0, Lvwg 8 (Entscheidungen vom Oktober 2016 über die Nichtaufnahme in das Wählerverzeichnis, § 17 und §§ 18 bis 28 genannt). Die Gründe dieser acht sind nicht gelesen; sie können die Auslegung von § 17 berühren.
 
 ## Frühjahr 2020
 
@@ -94,18 +94,21 @@ def alterErreicht (geburt wahltag : Datum) (n : Nat) : Wertung :=
   else if Datum.vollendetBisAblauf geburt wahltag n then .offen
   else .nein
 
-/-- Grundlage nach § 17 Abs 1 Z 1 lit a und c, am Stichtag beurteilt: Der Betrieb (`flaecheM2`) ist ‚mindestens ein Hektar‘
-(Eigentümer, lit a: `10000 ≤ m²`), oder bei einem Pächter, der auf eigene Rechnung wirtschaftet, ‚übersteigt‘ er zwei Hektar
-(lit c: `20000 < m²`). `sonstigeGrundlage` fasst die übrigen Gründe (lit b, d bis g) als Tatsache zusammen. -/
-def grundlageAmStichtag (flaecheM2 : Nat) (paechter sonstigeGrundlage : Bool) : Bool :=
-  sonstigeGrundlage || (!paechter && decide (10000 ≤ flaecheM2)) || (paechter && decide (20000 < flaecheM2))
+/-- Grundlage nach § 17 Abs 1 Z 1 lit a und c, am Stichtag beurteilt. `eigentumM2`: Betrieb oder Grundstück, dessen Eigentümer die Person ist
+(lit a: ‚mindestens ein Hektar‘, `10000 ≤ m²`). `pachtM2`: Betrieb, den die Person als Pächter oder Fruchtnießer auf eigene Rechnung
+führt (lit c: ‚übersteigt zwei Hektar‘, `20000 < m²`; 0, wenn nicht auf eigene Rechnung). Die Flächen sind getrennte Betriebe, die Grundlagen
+werden oder-verknüpft. `sonstigeGrundlage` fasst die übrigen Gründe (lit b, d bis g) als Tatsache zusammen. -/
+def grundlageAmStichtag (eigentumM2 pachtM2 : Nat) (sonstigeGrundlage : Bool) : Bool :=
+  sonstigeGrundlage || decide (10000 ≤ eigentumM2) || decide (20000 < pachtM2)
 
-/-- Wahlberechtigt nach § 17 Abs 1 Z 1 für eine natürliche Person: die Voraussetzungen am Stichtag (§ 17 Abs 2: `landtagWahlrecht`,
-`grundlageAmStichtag`) und das 16. Lebensjahr am Wahltag (`alterErreicht`). `none` vor der Fassung von 2018 (Stichtag). -/
-def wahlberechtigtNatuerlich (geburt stichtag wahltag : Datum) (landtagWahlrecht : Bool) (flaecheM2 : Nat) (paechter sonstigeGrundlage : Bool) :
-    Option Wertung :=
+/-- Wahlberechtigt nach § 17 Abs 1 Z 1 für eine natürliche Person: die Voraussetzungen am Stichtag (§ 17 Abs 2) und das 16. Lebensjahr am
+Wahltag (`alterErreicht`). `nichtAusgeschlossen` (Tatsache, Pflichtfeld): die Person ist nicht vom Wahlrecht zum Kärntner Landtag
+ausgeschlossen (§ 17 Abs 1 Z 1 Eingang: „… vom Wahlrecht zum Kärntner Landtag nicht ausgeschlossen wären“); Staatsangehörigkeit ist
+nach dem Text kein Hindernis. `none` vor der Fassung von 2018 (Stichtag). -/
+def wahlberechtigtNatuerlich (geburt stichtag wahltag : Datum) (nichtAusgeschlossen : Bool) (eigentumM2 pachtM2 : Nat)
+    (sonstigeGrundlage : Bool) : Option Wertung :=
   if !gilt fassung2018 stichtag then none
-  else some (if !landtagWahlrecht || !grundlageAmStichtag flaecheM2 paechter sonstigeGrundlage then .nein
+  else some (if !nichtAusgeschlossen || !grundlageAmStichtag eigentumM2 pachtM2 sonstigeGrundlage then .nein
     else alterErreicht geburt wahltag 16)
 
 /-- Wählbar nach § 33 für eine natürliche Person, die nach § 17 Abs 1 Z 1 wahlberechtigt ist (`wahlberechtigtAmStichtag`, Eingabe:
@@ -133,19 +136,20 @@ def listeZulaessig (bewerber : Nat) : Bool := decide (bewerber ≤ 2 * mitgliede
 /-- § 34 Abs 6: der Kostenbeitrag von 240 Euro, in Cent. -/
 def kostenbeitragCent : Nat := 24000
 
-/-- Ein Wahlvorschlag gilt als eingebracht, wenn er rechtzeitig einlangt (§ 34 Abs 1), genug Unterschriften hat (§ 37 Abs 2), eine zulässige
-Liste enthält und der Kostenbeitrag erlegt ist (§ 34 Abs 6 letzter Satz). `none` vor der Fassung von 2018. -/
-def wahlvorschlagEingebracht (wahltag eingang : Datum) (vor13Uhr : Bool) (unterschriften bewerber : Nat) (kostenBezahlt : Bool) :
+/-- Ein Wahlvorschlag gilt als eingebracht, wenn er rechtzeitig einlangt (§ 34 Abs 1), genug Unterschriften hat (§ 37 Abs 2) und der
+Kostenbeitrag erlegt ist (§ 34 Abs 6 letzter Satz). Zu viele Bewerber machen ihn nicht ungültig: § 40 Abs 1 streicht die überzähligen
+(`listeZulaessig` beschreibt nur die Obergrenze der Liste). `none` vor der Fassung von 2018. -/
+def wahlvorschlagEingebracht (wahltag eingang : Datum) (vor13Uhr : Bool) (unterschriften : Nat) (kostenBezahlt : Bool) :
     Option Bool :=
   match wahlvorschlagRechtzeitig wahltag eingang vor13Uhr with
   | none => none
-  | some rechtzeitig => some (rechtzeitig && unterschriftenAusreichend unterschriften && listeZulaessig bewerber && kostenBezahlt)
+  | some rechtzeitig => some (rechtzeitig && unterschriftenAusreichend unterschriften && kostenBezahlt)
 
 /-- § 38: Ergänzungsvorschläge müssen spätestens am 24. Tag vor dem Wahltag einlangen. `none` vor der Fassung von 2016. -/
 def ergaenzungRechtzeitig (wahltag eingang : Datum) : Option Bool :=
   if !gilt fassung2016 wahltag then none else some (decide (eingang.toTag ≤ wahltag.toTag - 24))
 
-/-- § 41 Abs 1 und 2: Die Zurücknahme eines Wahlvorschlages (Erklärung, Zustimmung oder Verzicht) muss spätestens am 24. Tag vor dem Wahltag
+/-- § 41 Abs 1 und 2: Die Zurücknahme eines Wahlvorschlages (schriftliche Erklärung nach Abs 1 oder Verzicht nach Abs 2; das Erfordernis der Unterschriften der halben Unterzeichner nach Abs 1 ist hier nicht geprüft) muss spätestens am 24. Tag vor dem Wahltag
 einlangen. `none` vor der Fassung von 2016. -/
 def zurueckziehungRechtzeitig (wahltag eingang : Datum) : Option Bool :=
   if !gilt fassung2016 wahltag then none else some (decide (eingang.toTag ≤ wahltag.toTag - 24))
@@ -157,17 +161,17 @@ def wahlkarteRechtzeitig (wahltag antrag : Datum) : Option Bool :=
 /-! ## Beispiele und Grenzen -/
 
 theorem ktn_flaeche_grenze_eigentuemer :
-    grundlageAmStichtag 10000 false false = true ∧ grundlageAmStichtag 9999 false false = false := by decide
+    grundlageAmStichtag 10000 0 false = true ∧ grundlageAmStichtag 9999 0 false = false := by decide
 
 theorem ktn_flaeche_grenze_paechter :
-    grundlageAmStichtag 20000 true false = false ∧ grundlageAmStichtag 20001 true false = true := by decide
+    grundlageAmStichtag 0 20000 false = false ∧ grundlageAmStichtag 0 20001 false = true := by decide
 
 theorem ktn_wahlberechtigt_beispiel :
-    wahlberechtigtNatuerlich ⟨2000, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 4, 25⟩ true 10000 false false = some .ja := by decide
+    wahlberechtigtNatuerlich ⟨2000, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 4, 25⟩ true 10000 0 false = some .ja := by decide
 
 theorem ktn_wahlberechtigt_ausgeschlossen :
-    wahlberechtigtNatuerlich ⟨2000, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 4, 25⟩ true 50000 false false = some .ja
-    ∧ wahlberechtigtNatuerlich ⟨2000, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 4, 25⟩ false 50000 false false = some .nein := by decide
+    wahlberechtigtNatuerlich ⟨2000, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 4, 25⟩ true 50000 0 false = some .ja
+    ∧ wahlberechtigtNatuerlich ⟨2000, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 4, 25⟩ false 50000 0 false = some .nein := by decide
 
 theorem ktn_wahlvorschlag_frist_grenze :
     wahlvorschlagRechtzeitig ⟨2027, 4, 25⟩ ⟨2027, 3, 19⟩ true = some true

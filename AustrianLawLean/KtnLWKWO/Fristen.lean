@@ -4,7 +4,7 @@ import AustrianLawLean.LWKammer.Wahlzahl
 import AustrianLawLean.KtnLWKWO.Wahlrecht
 
 /-!
-# K-LWKWO 1991 (Kärnten): Fristen nach Stichtag und Wahltag, Wählerverzeichnis, Ermittlung und Mandate (§§ 11, 14, 24 bis 28, 40, 57a, 66, 67)
+# K-LWKWO 1991 (Kärnten): Fristen nach Stichtag und Wahltag, Wählerverzeichnis, Ermittlung und Mandate (§§ 11, 12, 14, 24 bis 28, 40, 57a, 66, 67, 69)
 
 Fassung: RIS, Landesrecht in der geltenden Fassung am 2. Jänner 2027, CC BY 4.0. Kärntner Landwirtschaftskammerwahlordnung 1991
 (K-LWKWO 1991, Gesetzesnummer `10000145`). Dokumentnummern: § 11 `LKT40002031`, § 12 `LKT40002032`, § 14 `LKT40002034`,
@@ -35,27 +35,25 @@ Zitate (wörtlich aus dem RIS):
 
 **Zählweise (Annahmen).** Eine Frist „binnen N Tagen nach“ einem Ereignis (Zustellung, Verlautbarung, Ende des Einsichtszeitraums) zählt den
 Tag des Ereignisses nicht mit (Lesart, wie § 32 Abs 1 AVG). Eine Frist ‚bis zum N. Tag nach dem Stichtag‘ ist das Datum `Stichtag + N`.
-Das Ende einer Frist wird nie auf einen Werktag verschoben: § 69 Abs 1 sagt ausdrücklich, dass die Behörden für einen Sonn- oder Ruhetag
-vorsorgen, das Modell rechnet daher das kalendarische Datum. Die Auflagefrist des § 24 Abs 1 (zehn Tage) zählt ihren ersten Tag mit: das
+Das Ende einer Frist wird nie auf einen Werktag verschoben: § 69 Abs 1 sagt, dass Sonn- und Ruhetage den Lauf nicht behindern und dass die Behörden für ein Ende auf einem solchen Tag vorsorgen. Zu einem Ende auf einen Samstag schweigt er; das Modell rechnet das Kalenderdatum (Lesart aus dem Wortlaut ‚nicht behindert‘). Die Auflagefrist des § 24 Abs 1 (zehn Tage) zählt ihren ersten Tag mit: das
 Einsichtsende ist `Auflage + 9`. Das Modell nimmt die Auflage als Tatsache (`auflage`, ein Tag bis zum 32. nach dem Stichtag) und rechnet
 das Einsichtsende daraus, nicht aus dem spätesten Tag. Die Entscheidung des § 27 Abs 1 beginnt nach dem Ende des Einsichtszeitraums,
 also ist die Frist `Auflage + 15`.
 
-**Nicht modelliert:** Wahlbehörden, Bildung und Beschlussfähigkeit (§§ 5 bis 16, außer §§ 11, 14), Wahlsprengel (§ 4), Beisitzer-Vorschläge nach
+**Nicht modelliert:** § 26 Abs 1 Satz 1 (Verständigung binnen 24 Stunden), § 28 Abs 1 Satz 2 (Stellungnahme der Gegenseite), Wahlbehörden, Bildung und Beschlussfähigkeit (§§ 5 bis 16, außer §§ 11, 14), Wahlsprengel (§ 4), Beisitzer-Vorschläge nach
 § 13 (Berufung durch die Landesregierung und die Wahlbehörden, Los bei Gleichstand; § 12 rechnet dieselbe Regel wie § 11), Wählerverzeichnis und Anlage (§§ 19 bis 23), Mitteilung (§ 22), Gesamtwählerverzeichnis (§ 24 Abs 5),
 Berichtigung ohne Einsicht (§ 24 Abs 4, Formgebrechen), Beschwerdeverfahren vor dem Landesverwaltungsgericht (§ 28 Abs 2: acht Tage ist eine
 Entscheidungsfrist des Gerichts, keine Frist der Betroffenen), Zustellungen, Wahlkarte-Ausstellung (§ 31 ist in `Wahlrecht.lean`), Wahlzeugen (§ 47),
 Stimmabgabe, Wahlzeit und Stimmenzählung (§§ 42 bis 65 außer § 57a), Befragung (§§ 68a bis 68b), Entschädigung (§ 70) und die Pauschale nach § 71 Abs 2
-(4 Euro je Wahlberechtigtem, mindestens 1 000 Euro: ab 2017 durch Verordnung veränderbar, § 71 Abs 3). Die Verordnung „Höhe des Kostenersatzes bei Landwirtschaftskammerwahlen“ (Kärnten, Gesetzesnummer 20001044, aufgrund § 71 Abs 3) setzt diese Beträge neu; ihr RIS-Volltext enthält nur die Präambel und § 0 ohne Beträge, also rechnet das Modell keine Pauschale (nicht gelesen: Beträge).
+(4 Euro je Wahlberechtigtem, mindestens 1 000 Euro: ab 2017 durch Verordnung veränderbar, § 71 Abs 3). Die Verordnung ‚Höhe des Kostenersatzes bei Landwirtschaftskammerwahlen‘ (Kärnten, Gesetzesnummer 20001044, aufgrund § 71 Abs 3) dürfte diese Beträge setzen; ihr RIS-Volltext enthält nur die Präambel und § 0 ohne Beträge, ob und welche Beträge sie setzt, ist nicht gelesen. Das Modell rechnet daher keine Pauschale.
 
 ## Rechtsprechung
 
-Zu den hier gerechneten Fristen und zur Mandatsverteilung führt das RIS keine Rechtssätze (Abfrage am 2. Jänner 2027).
+Zu den hier gerechneten Fristen und zur Mandatsverteilung: Titelsuche ohne Treffer; nach „K-LWKWO 1991“ Vwgh 0, Vfgh 0, Lvwg 8 (Nichtaufnahme im Wählerverzeichnis, Oktober 2016, §§ 17 bis 28 genannt). Die Gründe sind nicht gelesen: die Fristen der §§ 25, 27, 28 sind daher gegen diese Entscheidungen offen.
 
 ## Frühjahr 2020
 
-Die Hemmung durch COVID-19-VwBG (§§ 1, 2, 6) und 1. COVID-19-JuBG (§§ 1, 2) ist nicht gerechnet. Jede Funktion dieser Datei antwortet mit
-`none`, wenn ihr Anker zwischen dem 1. Februar und dem 30. Juni 2020 liegt (`rechenbarTag`); so fällt keine Frist, die in den Zeitraum
+Die Hemmung durch COVID-19-VwBG (§§ 1, 2, 6) und 1. COVID-19-JuBG (§§ 1, 2) ist nicht gerechnet. Jede Funktion, die ein Datum oder eine Frist prüft, antwortet mit `none`, wenn ihr Anker zwischen dem 1. Februar und dem 30. Juni 2020 liegt (`rechenbarTag`); so fällt keine Frist, die in den Zeitraum
 vom 22. März bis 30. April 2020 reicht, in eine Rechnung ohne Hemmung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -140,8 +138,7 @@ def anfechtungRechtzeitig (verlautbarung eingang : Datum) : Option Wertung :=
     else if decide (eingang.toTag ≤ verlautbarung.toTag + 7) then .ja else .nein)
 
 /-- § 66 Abs 2 bis 4 mit § 3 (36 Mitglieder): die Mandate je Partei nach den Teilzahlen `s / k` (D’Hondt), über
-`LWKammer.Wahlzahl.mandate`. Das äußere `none`: nicht gelesen (Wahltag vor der Fassung von 2018). Das innere `none`: Gleichstand
-an der Grenze; § 66 Abs 4 entscheidet das Los des jüngsten Beisitzers, das Modell rechnet das nicht. -/
+`LWKammer.Wahlzahl.mandate`. Das äußere `none`: nicht gelesen (Wahltag vor der Fassung von 2018). Das innere `none`: Gleichstand an der Grenze (§ 66 Abs 4: Los des jüngsten Beisitzers, das Modell rechnet das nicht); ebenso bei einer leeren Liste oder lauter Nullstimmen, weil dann keine Grenze entsteht. -/
 def mandateAm (wahltag : Datum) (summen : List Nat) : Option (Option (List Nat)) :=
   if !gilt fassung2018 wahltag then none
   else some (LWKammer.Wahlzahl.mandate mitglieder summen)

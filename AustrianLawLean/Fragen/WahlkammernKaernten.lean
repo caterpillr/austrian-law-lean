@@ -23,14 +23,14 @@ theorem frage_ktn_wahlvorschlag_nach_13_uhr :
 theorem frage_ktn_ergaenzung_1_april :
     KtnLWKWO.Wahlrecht.ergaenzungRechtzeitig ⟨2027, 4, 25⟩ ⟨2027, 4, 1⟩ = some true := by decide
 
-/-- **Frage:** In Kärnten legt die Gemeinde das Wählerverzeichnis am 11. Februar 2027 zur Einsicht auf (der Stichtag ist der 10. Jänner 2027). Sie geben Ihren Berichtigungsantrag am 20. Februar 2027 ab. Ist er noch rechtzeitig?
+/-- **Frage:** In Kärnten legt die Gemeinde das Wählerverzeichnis am 11. Februar 2027 zur Einsicht auf (der Stichtag ist der 10. Jänner 2027). Ihr Berichtigungsantrag langt am 20. Februar 2027 bei der Gemeinde ein. Ist er noch rechtzeitig?
     **Antwort:** Ja. Die zehntägige Einsichtsfrist läuft vom 11. bis zum 20. Februar 2027, der Antrag muss noch innerhalb davon einlangen (§ 24 Abs 1 und § 25 Abs 2 K-LWKWO 1991). Ein Antrag am 21. Februar käme zu spät. -/
 theorem frage_ktn_berichtigung_20_februar :
     KtnLWKWO.Fristen.berichtigungRechtzeitig ⟨2027, 2, 11⟩ ⟨2027, 2, 20⟩ = some .ja := by decide
 
-/-- **Frage:** Sie besitzen in Kärnten einen land- und forstwirtschaftlichen Betrieb von genau zwei Hektar und führen ihn als Pächter auf eigene Rechnung. Dürfen Sie zur Landwirtschaftskammerwahl wählen?
-    **Antwort:** Nein. Als Pächter sind Sie wahlberechtigt, wenn der Betrieb zwei Hektar übersteigt; genau zwei Hektar reichen nicht (§ 17 Abs 1 Z 1 lit c K-LWKWO 1991). -/
+/-- **Frage:** Sie haben in Kärnten einen land- und forstwirtschaftlichen Betrieb von genau zwei Hektar gepachtet und führen ihn auf eigene Rechnung. Ihnen gehört keine Fläche, und Sie sind nicht hauptberuflich Landwirt. Dürfen Sie zur Landwirtschaftskammerwahl wählen?
+    **Antwort:** Nein. Als Pächter auf eigene Rechnung sind Sie wahlberechtigt, wenn der Betrieb zwei Hektar übersteigt; genau zwei Hektar reichen nicht (§ 17 Abs 1 Z 1 lit c K-LWKWO 1991). Ob Sie aus einem anderen Grund wahlberechtigt sind (etwa hauptberuflich auf eigene Rechnung tätig, lit d), ist damit nicht beantwortet. -/
 theorem frage_ktn_paechter_zwei_hektar :
-    KtnLWKWO.Wahlrecht.grundlageAmStichtag 20000 true false = false := by decide
+    KtnLWKWO.Wahlrecht.grundlageAmStichtag 0 20000 false = false := by decide
 
 end AustrianLawLean.Fragen.WahlkammernKaernten
