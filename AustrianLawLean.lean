@@ -4115,6 +4115,7 @@ import AustrianLawLean.Fragen.WaffenWeitergeben
 import AustrianLawLean.Fragen.WahlenLandGemeinde
 import AustrianLawLean.Fragen.Wahlkammern
 import AustrianLawLean.Fragen.WahlkammernRest
+import AustrianLawLean.Fragen.WahlkammernSbgKtnLak
 import AustrianLawLean.Fragen.WaldBegriff
 import AustrianLawLean.Fragen.WaldFlaechen
 import AustrianLawLean.Fragen.WaldWeide
@@ -5546,6 +5547,8 @@ import AustrianLawLean.KtnJG.Wildschaden
 import AustrianLawLean.KtnKHG.Entschaedigung
 import AustrianLawLean.KtnKHG.Notfallplaene
 import AustrianLawLean.KtnKHG.Strafen
+import AustrianLawLean.KtnLAKWO.Fristen
+import AustrianLawLean.KtnLAKWO.Wahlrecht
 import AustrianLawLean.KtnLGlBG.Entschaedigung
 import AustrianLawLean.KtnLGlBG.Foerderung
 import AustrianLawLean.KtnLGlBG.Organe
@@ -6915,6 +6918,8 @@ import AustrianLawLean.SbgLVBG.Leistungsfeststellung
 import AustrianLawLean.SbgLVBG.Teilzeit
 import AustrianLawLean.SbgLVBG.Urlaub
 import AustrianLawLean.SbgLVBG.Zulagen
+import AustrianLawLean.SbgLWKWO.Fristen
+import AustrianLawLean.SbgLWKWO.Wahlrecht
 import AustrianLawLean.SbgLWSchG.Berufsschulpflicht
 import AustrianLawLean.SbgLWSchG.Schulverhaeltnis
 import AustrianLawLean.SbgMBG.Abfertigung
