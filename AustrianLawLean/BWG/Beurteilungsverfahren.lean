@@ -298,4 +298,24 @@ theorem bwg_frist_parallel :
     ergebnis ⟨[], [⟨2027, 4, 1⟩]⟩ (some b) .keines 20 none (some ⟨⟨2027, 5, 24⟩, none⟩) ⟨2027, 5, 25⟩ = .offen := by
   decide +kernel
 
+/-- **Grenztage des Parallelverfahrens:** Beginnt es am letzten Tag des (durch eine Anforderung verlängerten) Zeitraums, hemmt es
+    noch, einen Tag später nicht mehr. Am Tag seines Abschlusses ruht der Zeitraum nicht mehr. -/
+theorem bwg_frist_parallel_grenzen :
+    let b : Datum := ⟨2027, 3, 1⟩
+    let a : Anforderung := ⟨⟨2027, 3, 8⟩, some ⟨2027, 3, 12⟩⟩
+    let h : Datum := ⟨2027, 6, 1⟩
+    let p : Parallel := .abgeschlossen ⟨2027, 5, 20⟩ ⟨2027, 5, 26⟩
+    paralleltage [] b (.laeuft ⟨2027, 3, 8⟩) ⟨2027, 3, 10⟩ = 2 ∧
+    hemmzeitraum [] b 20 (some ⟨⟨2027, 3, 8⟩, none⟩) .keines ⟨2027, 3, 8⟩ = some (⟨2027, 3, 8⟩, ⟨2027, 3, 8⟩) ∧
+    doppeltage [] b 20 (some a) .keines h = 0 ∧
+    parallelRechtzeitig [] b 20 none .keines h = false ∧
+    parallelRechtzeitig [] b 20 none (.laeuft ⟨2027, 5, 25⟩) h = false ∧
+    parallelRechtzeitig [] b 20 (some a) (.laeuft ⟨2027, 5, 26⟩) h = true ∧
+    parallelRechtzeitig [] b 20 none (.laeuft ⟨2027, 5, 20⟩) ⟨2027, 5, 20⟩ = true ∧
+    parallelRechtzeitig [] b 20 none (.abgeschlossen ⟨2027, 5, 25⟩ ⟨2027, 5, 26⟩) h = false ∧
+    parallelRechtzeitig [] b 20 none (.abgeschlossen ⟨2027, 5, 24⟩ ⟨2027, 5, 26⟩) h = true ∧
+    parallelRechtzeitig [] b 20 none p ⟨2027, 5, 20⟩ = true ∧
+    ruht [] b 20 none p ⟨2027, 5, 25⟩ = true ∧ ruht [] b 20 none p ⟨2027, 5, 26⟩ = false := by
+  decide +kernel
+
 end AustrianLawLean.BWG.Beurteilungsverfahren
