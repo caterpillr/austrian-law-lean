@@ -80,21 +80,32 @@ eisenbahnsicherungstechnische Einrichtungen“ und Eisenbahnanlagen sind im Mode
 Materialbahnen ohne beschränkt-öffentlichen Verkehr, die Bestandteil eines Bergwerks, eines gewerblichen oder eines land- oder forstwirtschaftlichen Betriebes sind, und für Feldbahnen
 gilt das Gesetz nach § 8 Abs 2 nicht, und dann ist auch keine Genehmigung nach § 17 erforderlich; das prüft das Modell nicht (kein Parameter), `erforderlich` liefert dort
 `.genehmigungNichtOeffentlich`. Dasselbe gilt für alle Aussagen der Module des Pakets zur Materialbahn.
+(6) Die ÖBB-Infrastruktur AG braucht für Bau und Betrieb von Haupt- und Nebenbahnen nach § 51 Bundesbahngesetz keine Konzession (VwGH 2012/03/0148), obwohl ihre Bahnen nach diesem
+Erkenntnis nicht mehr „bundeseigen“ im Sinn des § 14 Abs 2 sind. Diese Ausnahme steht außerhalb des Eisenbahngesetzes; `erforderlich` rechnet sie nicht, `erforderlichMitBBG51` schon.
 
 ## Nicht modelliert
 
-* **Auswahl:** Das Paket (alle fünf Module `EisbG.*`) modelliert 23 von 389 Bestimmungen des Eisenbahngesetzes (§§ 14, 15, 16, 17, 19a, 19c, 21, 21b, 31, 34, 35, 36, 40, 42, 43, 46, 47, 48, 49,
+* **Auswahl:** Die ersten fünf Module `EisbG.*` (Bahnübergänge, Konzession und Genehmigung, Betrieb, Strafen) behandelten 23 von 389 Bestimmungen (§§ 14, 15, 16, 17, 19a, 19c, 21, 21b, 31, 34, 35, 36, 40, 42, 43, 46, 47, 48, 49,
   225, 226, 227, 231) und 9 von 117 der Eisenbahnkreuzungsverordnung 2012 (§§ 3, 32, 35, 37, 38, 39, 96, 97, 99). Sie sind nach dem Arbeitsauftrag gewählt (Bahnübergänge: Kosten, Sicherung, Verhalten;
   Konzession und Genehmigung; Betrieb; Strafen), nicht nach Vollständigkeit; nicht erfasst sind unter anderem der Zugang zur Eisenbahninfrastruktur und die Entgelte (§§ 53 ff, Schienen-Control),
   die Fahrerlaubnis der Triebfahrzeugführer (§§ 124 ff), das Sicherheitsmanagement (§§ 188 ff), die Enteignung und die übrigen Vorschriften der Verordnung (Beschaffenheit der Sicherungseinrichtungen,
   Übergangsrecht).
+* @nicht-modelliert 10011302/p34/abs2: Betriebsbewilligung für Schienenfahrzeuge; folgt mit den Paragrafen über Fahrzeuge.
+* @nicht-modelliert 10011302/p35/abs2: Erteilung der Betriebsbewilligung für Schienenfahrzeuge unter Bedingung der Erprobung; folgt mit den Paragrafen über Fahrzeuge.
+* @nicht-modelliert 10011302/p36/abs1/z3: Inbetriebnahme von Kleinstfahrzeugen und Zweiwegefahrzeugen in gesperrten Bereichen; betrifft die Bauartgenehmigung, die dieses Modul nicht rechnet.
+* @nicht-modelliert 10011302/p36/abs1/s1/satz2: Ausführung nach dem Stand der Technik, eine Anforderung an die Ausführung ohne Folge für die Genehmigungsfreiheit.
+* @nicht-modelliert 10011302/p36/abs1/s1/satz3: ausnahmsweise Abweichungen vom Stand der Technik mit Vorkehrungen, Wertung im Einzelfall.
+* @nicht-modelliert 10011302/p36/abs2: Verordnungsermächtigung zur näheren Bezeichnung freier Vorhaben.
+* @nicht-modelliert 10011302/p36/abs3: Genehmigungsfreiheit bei europäischer technischer Zulassung oder Normen für Sicherungseinrichtungen; folgt mit den Paragrafen über Sicherungseinrichtungen.
+* @nicht-modelliert 10011302/p36/abs3a: wie Abs 3 für die Bauartgenehmigung, folgt mit diesen Paragrafen.
+* @nicht-modelliert 10011302/p36/abs4: Fahrten ohne Bauartgenehmigung (Probe-, Überstellungs- und Ausbildungsfahrten); folgt mit den Paragrafen über Fahrzeuge.
 * § 36 Abs 1 Z 3 (Inbetriebnahme von Kleinstfahrzeugen und Zweiwegefahrzeugen), Abs 1 letzter Satz (Stand der Technik), Abs 2
   (Verordnung zur näheren Bezeichnung freier Vorhaben) und Abs 3 (europäische technische Zulassung).
-* Der Inhalt der Konzession, der Verkehrsgenehmigung und der Baugenehmigung (§§ 14a ff, 31a ff), die Voraussetzungen ihrer Erteilung
-  (§§ 14b, 15a ff, 31f: Zuverlässigkeit, finanzielle Leistungsfähigkeit, Fachkunde, Stand der Technik), Parteistellung und
-  Enteignung.
-* § 8 Abs 2 (das Gesetz gilt nicht für bestimmte Materialbahnen ohne beschränkt-öffentlichen Verkehr und Feldbahnen), § 41 (ausländische
-  Genehmigungen) und die Genehmigung nach § 25.
+* Konzession, Verkehrsgenehmigung, Verkehrskonzession und Genehmigung nichtöffentlicher Bahnen mit ihren Voraussetzungen (§§ 14a bis 17c)
+  stehen in `EisbG/Konzession.lean`, `EisbG/Verkehrsgenehmigung.lean`, `EisbG/Verkehrskonzession.lean` und `EisbG/NichtOeffentlich.lean`.
+* Der Inhalt der Baugenehmigung (§§ 31a ff) und die Voraussetzungen ihrer Erteilung (§ 31f), Parteistellung und Enteignung.
+* § 8 Abs 2 (das Gesetz gilt nicht für bestimmte Materialbahnen ohne beschränkt-öffentlichen Verkehr und Feldbahnen) rechnet
+  `EisbG/Bahnarten.lean`; `erforderlich` prüft es nicht (Annahme 5). § 41 (ausländische Genehmigungen) und die Genehmigung nach § 25.
 * Die Bauartgenehmigung für Schienenfahrzeuge (§§ 32, 33) und die Betriebsbewilligung für Schienenfahrzeuge (§ 34 Abs 2, § 35 Abs 2).
 
 Keine Rechtsauskunft. Siehe README.
@@ -172,7 +183,18 @@ def verkehrskonzessionGenuegt : Dienst → Bool
   | .gueterSonstige => false
 
 /-- §§ 14 bis 17 EisbG: Welche Berechtigung braucht die Tätigkeit auf der Bahn? `bundeseigen` ist die Eigentumsform nach § 14 Abs 2,
-    `inlaendisch` der Antragsteller im Sinne des § 15 (Wohnsitz oder Sitz in Österreich). Die Ausnahme des § 8 Abs 2 für bestimmte Materialbahnen ist nicht modelliert (Annahme 5). -/
+    `inlaendisch` der Antragsteller im Sinne des § 15 (Wohnsitz oder Sitz in Österreich). Die Ausnahme des § 8 Abs 2 für bestimmte Materialbahnen ist nicht modelliert (Annahme 5).
+    * @key 10011302/p14/abs1/satz1
+    * @key 10011302/p14/abs1/z1
+    * @key 10011302/p14/abs1/z2
+    * @key 10011302/p14/abs2/satz1
+    * @key 10011302/p14/abs2/z1
+    * @key 10011302/p14/abs2/z2
+    * @key 10011302/p15/t1
+    * @key 10011302/p16/t1/satz1
+    * @key 10011302/p16/z1
+    * @key 10011302/p16/z2
+    * @key 10011302/p17/t1 -/
 def erforderlich (art : Bahnart) (bundeseigen inlaendisch : Bool) : Taetigkeit → Erlaubnis
   | .bauUndBetrieb =>
     match art with
@@ -192,6 +214,22 @@ def erforderlich (art : Bahnart) (bundeseigen inlaendisch : Bool) : Taetigkeit �
     | .strassenbahn => .konzession
     | .anschlussbahn => .genehmigungNichtOeffentlich
     | .materialbahn => .genehmigungNichtOeffentlich
+
+/-- Wie `erforderlich`, mit § 51 Bundesbahngesetz: Zum Bau und zum Betrieb von Haupt- und Nebenbahnen braucht die ÖBB-Infrastruktur AG
+    (`oebbInfrastruktur`) keine Konzession. Für Straßenbahnen, nicht-öffentliche Bahnen und Verkehrsdienste ändert sich nichts. -/
+def erforderlichMitBBG51 (oebbInfrastruktur : Bool) (art : Bahnart) (bundeseigen inlaendisch : Bool) (t : Taetigkeit) : Erlaubnis :=
+  match t, art with
+  | .bauUndBetrieb, .hauptbahn | .bauUndBetrieb, .vernetzteNebenbahn | .bauUndBetrieb, .nichtVernetzteNebenbahn =>
+    if oebbInfrastruktur then .keineKonzession else erforderlich art bundeseigen inlaendisch t
+  | _, _ => erforderlich art bundeseigen inlaendisch t
+
+example : erforderlichMitBBG51 true .hauptbahn false true .bauUndBetrieb = .keineKonzession ∧
+    erforderlichMitBBG51 false .hauptbahn false true .bauUndBetrieb = .konzession ∧
+    erforderlichMitBBG51 true .vernetzteNebenbahn false true .bauUndBetrieb = .keineKonzession ∧
+    erforderlichMitBBG51 true .nichtVernetzteNebenbahn false true .bauUndBetrieb = .keineKonzession ∧
+    erforderlichMitBBG51 true .strassenbahn false true .bauUndBetrieb = .konzession ∧
+    erforderlichMitBBG51 true .anschlussbahn false true .bauUndBetrieb = .genehmigungNichtOeffentlich ∧
+    erforderlichMitBBG51 true .hauptbahn false true (.verkehrsdienste .gueterSonstige) = .verkehrsgenehmigung := by decide
 
 /-- Befund (§ 14 Abs 1 Z 1): Für Straßenbahnen ist immer eine Konzession erforderlich, ob bundeseigen oder nicht, für Bau, Betrieb und
     Verkehrsdienste. -/
@@ -282,7 +320,13 @@ inductive Pflicht where
   deriving DecidableEq, Repr
 
 /-- §§ 31, 36 Abs 1: Die Baugenehmigung ist erforderlich, außer das Vorhaben fällt unter Z 1, 2 oder 4, hat keinen Ausschlussgrund, steht unter
-    der Leitung einer Verzeichnisperson (§ 40) und verletzt keine Rechte Dritter. -/
+    der Leitung einer Verzeichnisperson (§ 40) und verletzt keine Rechte Dritter.
+    * @key 10011302/p31/t1
+    * @key 10011302/p36/abs1/satz1
+    * @key 10011302/p36/abs1/z1
+    * @key 10011302/p36/abs1/z2
+    * @key 10011302/p36/abs1/z4
+    * @key 10011302/p36/abs1/s1/satz1 -/
 def baugenehmigung (v : Vorhaben) : Pflicht :=
   if v.art != .sonstiges && !v.ausschlussgrund && v.unterLeitungVerzeichnisperson && !v.rechteDritterVerletzt then
     .freiNachParagraph36
@@ -311,7 +355,8 @@ example :
 
 /-- § 34 Abs 1: Die Inbetriebnahme braucht eine Betriebsbewilligung, wenn für den Bau oder die Veränderung eine eisenbahnrechtliche
     Baugenehmigung erteilt wurde. Der Satz entfaltet den Wortlaut und heißt deshalb *ausgewiesen*: `betriebsbewilligungErforderlich`
-    ist genau die Eigenschaft „Baugenehmigung erteilt“; ein nach § 36 genehmigungsfreies Vorhaben ohne Baugenehmigung braucht keine. -/
+    ist genau die Eigenschaft „Baugenehmigung erteilt“; ein nach § 36 genehmigungsfreies Vorhaben ohne Baugenehmigung braucht keine.
+    * @key 10011302/p34/abs1 -/
 def betriebsbewilligungErforderlich (baugenehmigungErteilt : Bool) : Bool := baugenehmigungErteilt
 
 /-- Was § 35 Abs 1 über die Erteilung der Betriebsbewilligung sagt. -/
@@ -322,7 +367,8 @@ inductive Bewilligung where
   | keineErteilungspflicht
   deriving DecidableEq, Repr
 
-/-- § 35 Abs 1: Die Betriebsbewilligung ist zu erteilen, wenn die Anlage der Baugenehmigung entspricht. -/
+/-- § 35 Abs 1: Die Betriebsbewilligung ist zu erteilen, wenn die Anlage der Baugenehmigung entspricht.
+    * @key 10011302/p35/abs1 -/
 def betriebsbewilligung (entsprichtBaugenehmigung : Bool) : Bewilligung :=
   if entsprichtBaugenehmigung then .zuErteilen else .keineErteilungspflicht
 
