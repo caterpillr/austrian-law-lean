@@ -62,7 +62,7 @@ nicht; das Modell rechnet es deshalb nicht (siehe `Nicht modelliert`).
 
 ## Nicht modelliert
 
-@nicht-modelliert p1/abs1/satz2: in der Petition sind eine einbringende Person und eine Zustelladresse anzugeben; nicht geprüft
+@nicht-modelliert p1/abs1/s1/satz2: in der Petition sind eine einbringende Person und eine Zustelladresse anzugeben; nicht geprüft
 @nicht-modelliert p1/abs2: Form der Einbringung (Papier, elektronisch mit Bürgerkarte oder E-ID, Originalunterschrift) ist nicht geprüft
 @nicht-modelliert p1/abs3: Veröffentlichung der Voraussetzungen für Online-Einbringung; keine Rechtsfolge im Modell
 @nicht-modelliert p1/abs4: Veröffentlichung der Petition im Internet und personenbezogener Daten; Datenschutz nicht geprüft
