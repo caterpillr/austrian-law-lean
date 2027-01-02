@@ -100,8 +100,7 @@ Kehrverordnung (einmal jährlich bei glatten Formsteinen oder -rohren) wieder; z
   dort offen, welcher Termin gemeint ist.
 * § 17 (Übelstände in Wohngebäuden), § 18 (Heizverbot und Sperre), § 19 bis § 22 (Beseitigung, Verantwortung, Zwangsbefugnisse):
   Pflichten und Verfahren ohne eigene Zahl, außer dem Dreitagesfrist des § 22.
-* § 23 Abs 1, 2, 4 und 5 (welche Pflicht strafbar ist; § 33a VStG): Straftatbestand ohne Betragsrechnung. § 23 Abs 5 begrenzt § 33a VStG
- .
+* § 23 Abs 1, 2, 4 und 5 (welche Pflicht strafbar ist; § 33a VStG): Straftatbestand ohne Betragsrechnung.
 * § 24 (Zuständigkeit), § 20 (Verordnungsermächtigung): keine Rechtsfolge, die hier zu rechnen wäre.
 
 -/
