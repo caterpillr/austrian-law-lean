@@ -18,7 +18,10 @@
       "dateien": [
         "AustrianLawLean/StLLDAG/Gesetz.lean"
       ],
-      "notiz": "Fassung ab 17. 8. 2021; die Fassung 2013 bis 2021 (LST40003022) ist in Abs 1 und 6 wortgleich."
+      "notiz": "Fassung ab 17. 8. 2021; die Fassung 2013 bis 2021 (LST40003022) ist in Abs 1 und 6 wortgleich.",
+      "historisch": [
+        "LST40003022"
+      ]
     },
     {
       "kurz": "Stmk LLDAG 2013",

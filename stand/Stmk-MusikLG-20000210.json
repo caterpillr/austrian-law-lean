@@ -45,6 +45,23 @@
       "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/StMuLG/Dienstrecht.lean"
+      ],
+      "historisch": [
+        "LST40003180"
+      ]
+    },
+    {
+      "kurz": "Stmk MusikLG",
+      "gesetzesnummer": "20000210",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "LST40026899",
+      "hash": "sha256:d32878734bb234ee39e2cc868836b4145d160f2646e613cb1665c8c3081a928f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StMuLG/Dienstrecht.lean"
       ]
     },
     {
