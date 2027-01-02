@@ -41,9 +41,7 @@ nur zusammen, ist das `offen`. Anteile in Hundertstel Prozent.
 * @nicht-modelliert p11/abs3/satz1, p11/abs3/z1, p11/abs3/z2, p11/abs3/z3, p11/abs4: Mitteilungen der Heimataufsicht.
 * @nicht-modelliert p11/abs3/z4, p11/abs3/z5: Inhalt der Mitteilung; die Anzeigepflicht für Änderungen folgt in p11/abs3/z6/satz2.
 * @nicht-modelliert p11/abs3/z6/satz1, p13/abs3/satz1: Namen der Leiter und Übermittlung durch die Behörde.
-* @nicht-modelliert p13a/abs3/satz2, p13a/abs3/z1, p13a/abs3/z2, p13a/abs3/z3, p13a/abs3/z4, p13a/abs3/z5, p13a/abs3/z6,
-  p14/abs2/satz2, p14/abs2/z1, p14/abs2/z2, p14/abs2/z3, p14/abs2/z4, p14/abs2/z5, p14/abs2/z6, p13a/abs5/satz2,
-  p14/abs4/satz2: Inhalt der Anzeigen (Beilagen).
+* @nicht-modelliert p13a/abs3/satz2, p13a/abs3/z1, p13a/abs3/z2, p13a/abs3/z3, p13a/abs3/z4, p13a/abs3/z5, p13a/abs3/z6, p14/abs2/satz2, p14/abs2/z1, p14/abs2/z2, p14/abs2/z3, p14/abs2/z4, p14/abs2/z5, p14/abs2/z6, p13a/abs5/satz2, p14/abs4/satz2: Inhalt der Anzeigen (Beilagen).
 
 Keine Rechtsauskunft. Siehe README.
 -/

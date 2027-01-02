@@ -36,14 +36,11 @@ nächsten Werktag `offen`. Ob das Institut bis dahin tätig werden darf, sagt §
 
 ## Nicht modelliert
 
-* @nicht-modelliert p10/abs4/satz1, p10/abs4/z1, p10/abs4/z2, p10/abs4/z3, p10/abs4/z4, p10/abs4/z5, p10/abs4/z6,
-  p10/abs4/z7, p10/abs4/z8, p10/abs4/s1/satz1, p10/abs4/s1/satz2, p10/abs4/s1/satz3: Auskunftspflichten der FMA gegenüber der
-  Behörde des Aufnahmestaats.
+* @nicht-modelliert p10/abs4/satz1, p10/abs4/z1, p10/abs4/z2, p10/abs4/z3, p10/abs4/z4, p10/abs4/z5, p10/abs4/z6, p10/abs4/z7, p10/abs4/z8, p10/abs4/s1/satz1, p10/abs4/s1/satz2, p10/abs4/s1/satz3: Auskunftspflichten der FMA gegenüber der Behörde des Aufnahmestaats.
 * @nicht-modelliert p10/abs8: Meldung der FMA an Kommission und EBA.
 * @nicht-modelliert p10a/abs2: sinngemäße Anwendung des EU-UmgrG; dieses Gesetz ist nicht modelliert.
 * @nicht-modelliert p10a/abs3/satz1: Wirksamwerden nach dem Personalstatut der übernehmenden Gesellschaft.
-* @nicht-modelliert p10a/abs3/satz2: Anmeldung beim Gericht am Sitz der übernehmenden Gesellschaft; welches Gericht, folgt allein aus
-  dem Sitz.
+* @nicht-modelliert p10a/abs3/satz2: Anmeldung beim Gericht am Sitz der übernehmenden Gesellschaft; welches Gericht, folgt allein aus dem Sitz.
 
 Keine Rechtsauskunft. Siehe README.
 -/

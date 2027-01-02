@@ -43,8 +43,7 @@ Recht eine abweichende Grenze vor, ist die Zulässigkeit `offen`. „Nach Annahm
 
 * @nicht-modelliert p20k/t1/satz1: Vorbehalt der Verordnung (EG) Nr. 139/2004 und der Richtlinie (EU) 2017/1132.
 * @nicht-modelliert p20m/abs1/satz2: Nichtanwendung des § 13 Abs 3 letzter Satz AVG.
-* @nicht-modelliert p20m/abs2/satz2: Versendung des Bescheids binnen zwei Arbeitstagen (wie
-  `Beteiligung.untersagungVersendetRechtzeitig`).
+* @nicht-modelliert p20m/abs2/satz2: Versendung des Bescheids binnen zwei Arbeitstagen (wie `Beteiligung.untersagungVersendetRechtzeitig`).
 * @nicht-modelliert p20m/abs2/satz3: Abschlusstermin im Bescheid (wie § 20a Abs 2).
 * @nicht-modelliert p20m/abs3/satz1, p20m/abs3/satz2: Anforderung weiterer Informationen im Ermessen, Inhalt der Anforderung.
 * @nicht-modelliert p20m/abs6/satz1, p20m/abs6/satz3: Übermittlung an Gericht und Behörden.
@@ -52,8 +51,7 @@ Recht eine abweichende Grenze vor, ist die Zulässigkeit `offen`. „Nach Annahm
 * @nicht-modelliert p20n/abs2/satz1: Konsultation der Geldwäsche-Stelle.
 * @nicht-modelliert p20n/abs3: Verbot, auf Marktbedürfnisse abzustellen (wie `Beteiligung.zulaessigeErwaegung`).
 * @nicht-modelliert p20n/abs4/satz1, p20n/abs4/satz2, p20n/abs4/satz3: Verordnungsermächtigung der FMA.
-* @nicht-modelliert p20o/abs1/satz1, p20o/abs1/z1, p20o/abs1/z2, p20o/abs1/z3, p20o/abs2/satz1, p20o/abs2/satz2: reine
-  Zusammenarbeit der Aufsichtsbehörden.
+* @nicht-modelliert p20o/abs1/satz1, p20o/abs1/z1, p20o/abs1/z2, p20o/abs1/z3, p20o/abs2/satz1, p20o/abs2/satz2: reine Zusammenarbeit der Aufsichtsbehörden.
 
 Keine Rechtsauskunft. Siehe README.
 -/

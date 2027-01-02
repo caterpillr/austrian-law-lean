@@ -77,14 +77,12 @@ nicht und wird nicht modelliert.
 ## Nicht modelliert
 
 * @nicht-modelliert p21/abs1a: Anhörung der Nationalbank bei den aufgehobenen Ziffern; nur noch in alten Verfahren.
-* @nicht-modelliert p21/abs2/satz1: sinngemäße Anwendung der §§ 4 bis 6 auf das Bewilligungsverfahren; welche Vorschrift auf
-  welchen Anlass sinngemäß passt, ist nicht am Text ablesbar (die Konzessionsvoraussetzungen rechnet `BWG/Voraussetzungen`).
+* @nicht-modelliert p21/abs2/satz1: sinngemäße Anwendung der §§ 4 bis 6 auf das Bewilligungsverfahren; welche Vorschrift auf welchen Anlass sinngemäß passt, ist nicht am Text ablesbar (die Konzessionsvoraussetzungen rechnet `BWG/Voraussetzungen`).
 * @nicht-modelliert p21/abs2/satz2: Sektorverbund bei Spaltung zur Neugründung; die Anordnung hängt an der aufgehobenen Z 6.
 * @nicht-modelliert p21/abs5/satz1, p21/abs5/satz2: Vor-Ort-Prüfungen und Kostenzuordnung der FMA.
 * @nicht-modelliert p21/abs6: Übergang für Dienstnehmer, die vor BGBl. I Nr. 112/2018 mitgewirkt haben (Verweis auf die GewO).
 * @nicht-modelliert p21/abs7: Anwendung der Verordnung (EU) Nr. 1031/2010 durch die FMA.
-* @nicht-modelliert p21a/abs1/satz1, p21a/abs1/z1, p21a/abs1/z2, p21a/abs1/s1/satz1, p21a/abs1/s1/satz2, p21a/abs1/s1/satz3,
-  p21a/abs2, p21a/abs3/satz1, p21a/abs3/satz2, p21a/abs5: Verordnungs- und Prüfpflichten der FMA.
+* @nicht-modelliert p21a/abs1/satz1, p21a/abs1/z1, p21a/abs1/z2, p21a/abs1/s1/satz1, p21a/abs1/s1/satz2, p21a/abs1/s1/satz3, p21a/abs2, p21a/abs3/satz1, p21a/abs3/satz2, p21a/abs5: Verordnungs- und Prüfpflichten der FMA.
 * @nicht-modelliert p21b/abs1/satz1, p21b/abs1/satz2, p21b/abs3: Verordnungsermächtigungen der FMA.
 
 Keine Rechtsauskunft. Siehe README.
@@ -140,7 +138,7 @@ inductive Erfordernis where
     * @key p21/abs1/z3
     * @key p21/abs1/z5
     * @key p21/abs1/z8
-    * @key p103x/satz1
+    * @key p103x/t1
     * @key p21/abs1/z9 -/
 def bewilligungRoh (a : Anlass) (antrag : Option Datum) : Erfordernis :=
   match a with

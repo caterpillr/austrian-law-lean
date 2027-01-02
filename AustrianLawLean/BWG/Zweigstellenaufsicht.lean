@@ -49,16 +49,10 @@ sind. Die vier Monate nach § 19a Abs 3 Z 2 laufen ab dem Tag, an dem die Beding
 
 ## Nicht modelliert
 
-* @nicht-modelliert p15/abs1a, p15/abs5/satz1, p15/abs5/satz2, p15/abs5/satz3, p15/abs6/satz1, p15/abs6/satz2, p15/abs7,
-  p17/abs1a, p17/abs4/satz1, p17/abs4/satz2, p17/abs5/satz1, p17/abs5/satz2: Zusammenarbeit der Aufsichtsbehörden und
-  Prüfungsbefugnisse.
+* @nicht-modelliert p15/abs1a, p15/abs5/satz1, p15/abs5/satz2, p15/abs5/satz3, p15/abs6/satz1, p15/abs6/satz2, p15/abs7, p17/abs1a, p17/abs4/satz1, p17/abs4/satz2, p17/abs5/satz1, p17/abs5/satz2: Zusammenarbeit der Aufsichtsbehörden und Prüfungsbefugnisse.
 * @nicht-modelliert p16/abs1/satz2, p16/abs2: Mitteilungen der FMA an die Behörden der Mitgliedstaaten.
-* @nicht-modelliert p18/abs1/satz1, p18/abs1/satz2, p18/abs1/satz3, p18/abs1/z1, p18/abs1/z2, p18/abs1/z3, p18/abs2,
-  p18/abs3/satz1, p18/abs3/satz2, p18/abs4/satz1, p18/abs4/satz2, p18/abs5, p18/abs6/satz1, p18/abs6/satz2, p18/abs6/satz3,
-  p18/abs6/satz4, p18/abs6/satz5: Einstufung bedeutender Zweigstellen und Aufsichtskollegien, reine Behördenzusammenarbeit.
-* @nicht-modelliert p19f/abs1/satz1, p19f/abs1/z1/satz1, p19f/abs1/z1/lita, p19f/abs1/z1/litb, p19f/abs1/z1/litc, p19f/abs1/z2,
-  p19f/abs1/z3, p19f/abs1/z4, p19f/abs1/s1, p19f/abs2/satz1, p19f/abs2/z1, p19f/abs2/z2, p19f/abs2/z3, p19f/abs2/z4,
-  p19f/abs2/z5, p19f/abs2/z6, p19f/abs3/satz2, p19f/abs3/satz3: Inhalt und Form der Meldungen.
+* @nicht-modelliert p18/abs1/satz1, p18/abs1/satz2, p18/abs1/satz3, p18/abs1/z1, p18/abs1/z2, p18/abs1/z3, p18/abs2, p18/abs3/satz1, p18/abs3/satz2, p18/abs4/satz1, p18/abs4/satz2, p18/abs5, p18/abs6/satz1, p18/abs6/satz2, p18/abs6/satz3, p18/abs6/satz4, p18/abs6/satz5: Einstufung bedeutender Zweigstellen und Aufsichtskollegien, reine Behördenzusammenarbeit.
+* @nicht-modelliert p19f/abs1/satz1, p19f/abs1/z1/satz1, p19f/abs1/z1/lita, p19f/abs1/z1/litb, p19f/abs1/z1/litc, p19f/abs1/z2, p19f/abs1/z3, p19f/abs1/z4, p19f/abs1/s1, p19f/abs2/satz1, p19f/abs2/z1, p19f/abs2/z2, p19f/abs2/z3, p19f/abs2/z4, p19f/abs2/z5, p19f/abs2/z6, p19f/abs3/satz2, p19f/abs3/satz3: Inhalt und Form der Meldungen.
 
 Keine Rechtsauskunft. Siehe README.
 -/

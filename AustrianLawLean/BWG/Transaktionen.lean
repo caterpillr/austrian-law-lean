@@ -74,17 +74,12 @@ ergibt sich nur bei bereinigtem Nenner eine Überschreitung, ist das Ergebnis `o
 * @nicht-modelliert p20c/abs1/satz3: Inhalt der Anzeige.
 * @nicht-modelliert p20c/abs3/satz3, p20c/abs5: Pflicht der FMA zur Beurteilung.
 * @nicht-modelliert p20d/abs1/satz2: Nichtanwendung des § 13 Abs 3 letzter Satz AVG.
-* @nicht-modelliert p20d/abs2/satz2, p20d/abs2/satz4, p20d/abs2/satz5, p20d/abs2/satz6: Versendung des Bescheids (wie
-  `Beteiligung.untersagungVersendetRechtzeitig`), Abschlusstermin, dessen Verlängerung und Bescheid auf Antrag sind wie bei § 20a
-  Abs 2.
+* @nicht-modelliert p20d/abs2/satz2, p20d/abs2/satz4, p20d/abs2/satz5, p20d/abs2/satz6: Versendung des Bescheids (wie `Beteiligung.untersagungVersendetRechtzeitig`), Abschlusstermin, dessen Verlängerung und Bescheid auf Antrag sind wie bei § 20a Abs 2.
 * @nicht-modelliert p20d/abs7/satz1: Abstimmung der Behörden.
 * @nicht-modelliert p20e/abs2/satz1: Konsultation der Geldwäsche-Stelle.
 * @nicht-modelliert p20e/abs3/satz2: Gleichbehandlung mehrerer Erwerber.
 * @nicht-modelliert p20e/abs4/satz1, p20e/abs4/satz2, p20e/abs4/satz3, p20e/abs4/satz4: Verordnungsermächtigung der FMA.
-* @nicht-modelliert p20f/abs1/satz1, p20f/abs1/z1, p20f/abs1/z2, p20f/abs1/z3, p20f/abs2/satz1, p20f/abs2/satz2,
-  p20f/abs3/satz1, p20f/abs3/satz2, p20f/abs4, p20f/abs5/satz1, p20f/abs5/satz2, p20f/abs5/satz3, p20f/abs5/satz4,
-  p20f/abs5/satz5, p20f/abs5/satz6, p20f/abs5/satz7, p20f/abs6/satz1, p20f/abs6/satz2, p20f/abs7/satz1, p20f/abs7/satz2,
-  p20f/abs8/satz1, p20f/abs8/satz2: reine Zusammenarbeit der Aufsichtsbehörden (Konsultation, gemeinsame Entscheidung, EBA).
+* @nicht-modelliert p20f/abs1/satz1, p20f/abs1/z1, p20f/abs1/z2, p20f/abs1/z3, p20f/abs2/satz1, p20f/abs2/satz2, p20f/abs3/satz1, p20f/abs3/satz2, p20f/abs4, p20f/abs5/satz1, p20f/abs5/satz2, p20f/abs5/satz3, p20f/abs5/satz4, p20f/abs5/satz5, p20f/abs5/satz6, p20f/abs5/satz7, p20f/abs6/satz1, p20f/abs6/satz2, p20f/abs7/satz1, p20f/abs7/satz2, p20f/abs8/satz1, p20f/abs8/satz2: reine Zusammenarbeit der Aufsichtsbehörden (Konsultation, gemeinsame Entscheidung, EBA).
 * @nicht-modelliert p20g/t1/satz2: Form und Umfang der Anzeige stehen im Satz 1 der Funktion.
 
 Keine Rechtsauskunft. Siehe README.

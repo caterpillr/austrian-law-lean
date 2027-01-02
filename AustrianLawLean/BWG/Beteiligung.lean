@@ -76,13 +76,10 @@ für die Erhöhung. Wer genau auf einer Schwelle steht und darüber hinausgeht: 
 * @nicht-modelliert p20a/abs2/satz9: Veröffentlichung im Ermessen der FMA (§ 22c FMABG).
 * @nicht-modelliert p20a/abs5/satz1, p20a/abs5/z1, p20a/abs5/z2, p20a/abs5/z3: Zusammenarbeit der Aufsichtsbehörden.
 * @nicht-modelliert p20a/abs6/satz1, p20a/abs6/satz2: Informationsaustausch der Behörden.
-* @nicht-modelliert p20b/abs1/z1, p20b/abs1/z2, p20b/abs1/z3, p20b/abs1/z4: Inhalt der Eignungsprüfung; gerechnet wird, dass ein
-  Kriterium mit vernünftigen Gründen die Untersagung trägt (§ 20a Abs 2), die Beurteilung jedes Kriteriums ist Eingabe.
-* @nicht-modelliert p20b/abs3/satz1, p20b/abs3/satz2, p20b/abs3/satz3, p20b/abs3/satz4, p20b/abs3/satz5: Verordnungsermächtigung
-  der FMA zur Liste der Unterlagen.
+* @nicht-modelliert p20b/abs1/z1, p20b/abs1/z2, p20b/abs1/z3, p20b/abs1/z4: Inhalt der Eignungsprüfung; gerechnet wird, dass ein Kriterium mit vernünftigen Gründen die Untersagung trägt (§ 20a Abs 2), die Beurteilung jedes Kriteriums ist Eingabe.
+* @nicht-modelliert p20b/abs3/satz1, p20b/abs3/satz2, p20b/abs3/satz3, p20b/abs3/satz4, p20b/abs3/satz5: Verordnungsermächtigung der FMA zur Liste der Unterlagen.
 * @nicht-modelliert p20b/abs4: Gebot der Gleichbehandlung mehrerer Erwerber.
-* @nicht-modelliert p20/abs5/satz1, p20/abs5/satz2, p20/abs5/z1, p20/abs5/z2: Welche Maßnahme bei welcher Gefahr, steht im Ermessen
-  der FMA (die Aufzählung ist offen: „insbesondere“); gerechnet ist nur das gerichtliche Ruhen.
+* @nicht-modelliert p20/abs5/satz1, p20/abs5/satz2, p20/abs5/z1, p20/abs5/z2: Welche Maßnahme bei welcher Gefahr, steht im Ermessen der FMA (die Aufzählung ist offen: „insbesondere“); gerechnet ist nur das gerichtliche Ruhen.
 * @nicht-modelliert p20b/abs5/satz1: Konsultation der Geldwäsche-Stelle als innerer Behördenschritt.
 
 Keine Rechtsauskunft. Siehe README.
