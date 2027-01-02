@@ -30,6 +30,7 @@ Abgefragt am 2. Jänner 2027 mit „AMG §N“ und „AMG 1983 §N“ bei Justiz
 
 * **„Z 24 bis 28“ (§ 85 Abs 2):** einschließlich Z 25a.
 * **§ 85 Abs 1:** gezählt wird je Ziffer; Strafen nach verschiedenen Ziffern werden nicht zusammengezählt.
+* **Getilgte Strafen (§ 85 Abs 1 bis 3):** Einzugeben sind nur Strafen, die noch nicht getilgt sind (fünf Jahre, § 55 VStG, `VStG.TilgungAnsprueche55`); § 85 sagt dazu nichts.
 
 ## Nicht modelliert
 
@@ -90,7 +91,7 @@ inductive Klaeger where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 85a Abs 2 bis 4: Darf diese Stelle klagen? Bei Stellen anderer EU-Staaten nur, wenn der Verstoß seinen Ursprung in Österreich hat, die Veröffentlichung nachgewiesen ist und die weiteren Bedingungen erfüllt sind.
+/-- § 85a Abs 2 bis 4: Darf diese Stelle den Anspruch nach § 85a geltend machen? Für nicht genannte (etwa Mitbewerber) bleibt `offen`, weil daneben eine Klage nach dem UWG möglich sein kann (§ 86 Abs 4 Z 11). Bei Stellen anderer EU-Staaten nur, wenn der Verstoß seinen Ursprung in Österreich hat, die Veröffentlichung nachgewiesen ist und die weiteren Bedingungen erfüllt sind.
     * @key p85a/abs2
     * @key p85a/abs3/satz1
     * @key p85a/abs3/z1
@@ -102,14 +103,16 @@ def klageberechtigt (k : Klaeger) (ursprungInOesterreich : Bool) : Wertung :=
   | .euEinrichtung v i z => if ursprungInOesterreich && v && i && z then .ja else .nein
   | _ => .ja
 
-/-- § 85a Abs 1 Satz 1: Kann auf Unterlassung geklagt werden? Wenn die Werbung nicht den §§ 50 bis 56 entspricht.
-    * @key p85a/abs1/satz1 -/
-def unterlassungsklage (verstoss50bis56 : Bool) : Wertung := if verstoss50bis56 then .ja else .offen
 
 /-- § 85a Abs 1 Satz 2: Fällt die Wiederholungsgefahr weg? Nach Abmahnung durch eine klagsberechtigte Einrichtung eine mit angemessener Konventionalstrafe besicherte Erklärung binnen angemessener Frist.
     * @key p85a/abs1/satz2 -/
 def wiederholungsgefahrBeseitigt (abmahnungDurchKlagsberechtigte erklaerungMitStrafe : Bool) (fristAngemessen strafeAngemessen : Wertung) : Wertung :=
   if abmahnungDurchKlagsberechtigte && erklaerungMitStrafe then Wertung.und fristAngemessen strafeAngemessen else .offen
+
+/-- § 85a Abs 1: Hat die Unterlassungsklage Grund? Wenn die Werbung nicht den §§ 50 bis 56 entspricht und die Gefahr weiterer Verstöße nicht durch eine Erklärung nach Satz 2 weggefallen ist. `gefahrBeseitigt`:
+    `ja` bei ausreichender Erklärung (`wiederholungsgefahrBeseitigt`), `nein`, wenn es keine gibt. Ohne Verstoß gegen diese Bestimmungen sagt § 85a nichts.
+    * @key p85a/abs1/satz1 -/
+def unterlassungsklage (verstoss50bis56 : Bool) (gefahrBeseitigt : Wertung) : Wertung := if verstoss50bis56 then Wertung.nicht gefahrBeseitigt else .offen
 
 /-- Befugnisse, bei deren Ausübung der Sicherheitsdienst hilft (§ 85b). -/
 inductive Befugnis where
@@ -146,7 +149,7 @@ theorem amg_aufhebung_ab_drei_strafen :
 
 /-- Unterlassungserklärung nach Abmahnung nimmt die Gefahr, ohne angemessene Strafe nicht. -/
 theorem amg_unterlassungserklaerung :
-    unterlassungsklage true = .ja ∧ unterlassungsklage false = .offen ∧
+    unterlassungsklage true .nein = .ja ∧ unterlassungsklage true .ja = .nein ∧ unterlassungsklage true .offen = .offen ∧ unterlassungsklage false .nein = .offen ∧
     wiederholungsgefahrBeseitigt true true .ja .ja = .ja ∧ wiederholungsgefahrBeseitigt true true .ja .nein = .nein ∧
     wiederholungsgefahrBeseitigt true true .offen .ja = .offen ∧ wiederholungsgefahrBeseitigt false true .ja .ja = .offen ∧
     wiederholungsgefahrBeseitigt true false .ja .ja = .offen ∧

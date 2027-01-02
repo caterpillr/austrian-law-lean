@@ -89,7 +89,7 @@ def meldungAn : Delikt → Stelle
   | .verwaltungsuebertretung => .bezirksverwaltungsbehoerde
   | .gerichtlichStrafbar => .staatsanwaltschaft
 
-/-- § 76b Abs 3 Satz 2: Ist die vorläufige Beschlagnahme am Tag `heute` noch aufrecht? `bescheid`: Tag des Beschlagnahmebescheids. Ohne Bescheid binnen vier Wochen erlischt sie (bei Verwaltungsübertretungen).
+/-- § 76b Abs 3 Satz 2: Ist die vorläufige Beschlagnahme am Tag `heute` noch aufrecht? `bescheid`: Tag, an dem der Beschlagnahmebescheid erlassen wurde (zugestellt oder verkündet, nicht das Datum auf dem Papier). Ohne Bescheid binnen vier Wochen erlischt sie (bei Verwaltungsübertretungen).
     * @key p76b/abs3/satz2 -/
 def beschlagnahmeAufrecht (d : Delikt) (beschlagnahme heute : Datum) (bescheid : Option Datum) : Wertung :=
   match d with
@@ -102,7 +102,7 @@ def beschlagnahmeAufrecht (d : Delikt) (beschlagnahme heute : Datum) (bescheid :
       | some b => if Datum.lt b beschlagnahme then .offen else rechtzeitigMitOderOhneVerschiebung ende (if Datum.lt heute b then heute else b)
       | none => rechtzeitigMitOderOhneVerschiebung ende heute
 
-/-- § 76b Abs 4: Wem steht das Verfügungsrecht über die Waren zu?
+/-- § 76b Abs 4: Wem steht das Verfügungsrecht über die Waren zu, solange sie beschlagnahmt oder sichergestellt sind (`beschlagnahmeAufrecht`)?
     * @key p76b/abs4/satz1
     * @key p76b/abs4/satz2 -/
 def verfuegungsberechtigt (d : Delikt) (bescheidErlassen berichtBeiStA anklageEingebracht : Bool) : Stelle :=
@@ -171,7 +171,7 @@ def selbstVernichten (beschuldigterOderBetroffener unterAufsicht : Bool) : Wertu
     * @key p76c/abs3 -/
 def erloesAnBundCent (erloes auslagen uneinbringlicheStrafkosten oeffentlicheLasten : Nat) : Nat := erloes - (auslagen + uneinbringlicheStrafkosten + oeffentlicheLasten)
 
-/-- Vier Wochen: Ein Bescheid am 28. Tag wahrt die Beschlagnahme, ein späterer nicht; ohne Bescheid ist sie danach erloschen. Beschlagnahmt am 1. März 2027 (Montag), letzter Tag 29. März (Montag). -/
+/-- Vier Wochen: Ein Bescheid am 28. Tag wahrt die Beschlagnahme, ein späterer nicht; ohne Bescheid ist sie danach erloschen. Beschlagnahmt am 5. April 2027 (Montag), letzter Tag 3. Mai (Montag); beim 27. Februar (Samstag) fällt der letzte Tag auf einen Samstag. -/
 theorem amg_beschlagnahme_vier_wochen :
     beschlagnahmeAufrecht .verwaltungsuebertretung ⟨2027, 4, 5⟩ ⟨2027, 5, 3⟩ none = .ja ∧
     beschlagnahmeAufrecht .verwaltungsuebertretung ⟨2027, 4, 5⟩ ⟨2027, 5, 4⟩ none = .nein ∧

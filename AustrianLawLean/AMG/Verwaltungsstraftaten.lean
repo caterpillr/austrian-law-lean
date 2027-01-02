@@ -22,6 +22,7 @@ Abgefragt am 2. Jänner 2027 mit „AMG §N“ und „AMG 1983 §N“ bei Justiz
 * VwGH 20.11.2013, 2012/10/0237 (ECLI:AT:VWGH:2013:2012100237.X01): Verstöße nach § 83 Abs 1 Z 2 und § 84 Abs 1 Z 3 sind Ungehorsamsdelikte (§ 5 Abs 1 Satz 2 VStG); der Beschuldigte muss glaubhaft machen, dass ihn kein Verschulden trifft.
 * VwGH 20.11.2013, 2012/10/0237 (ECLI:AT:VWGH:2013:2012100237.X02): Da es keine Mindeststrafe gibt, kommt die außerordentliche Milderung nach § 20 VStG nicht in Betracht.
 * VwGH 18.5.1992, 92/10/0019 (ECLI:AT:VWGH:1992:1992100019.X01 und X02): § 83 Z 6 ist nur erfüllt, wenn Tatbestandsteile der verwiesenen Normen verwirklicht sind; „Abgabe“ schließt dort das Bereithalten zum Verkauf nicht ein.
+* VwGH 2004/10/0181 (ECLI:AT:VWGH:2008:2004100181.X02): Eine Rechtsauskunft schließt das Verschulden nur aus, wenn sie von der für den Bereich zuständigen Behörde stammt.
 
 Das Modell rechnet nur Tatbestand, Rahmen und Verfall; Verschulden und Milderung rechnet es nicht.
 
@@ -260,10 +261,11 @@ def verfallMoeglich : Tat → Bool
   | .p83 _ => false
   | .p84 z => [Ziffer84.schaedlich, Ziffer84.qualitaet, Ziffer84.verordnung5, Ziffer84.ohneZulassung, Ziffer84.ohneEUZulassung, Ziffer84.homoeopathikumUnregistriert, Ziffer84.apothekeneigenUnregistriert, Ziffer84.pflanzlichUnregistriert, Ziffer84.parallelimport, Ziffer84.charge, Ziffer84.einfuhr26a, Ziffer84.verfuegung77].contains z
 
-/-- § 84 Abs 3 Satz 2: Selbständiger Verfall, wenn niemand verfolgt oder bestraft werden kann. Nur für die Ziffern des Satzes 1.
+/-- § 84 Abs 3 Satz 2: Selbständiger Verfall, wenn niemand verfolgt oder bestraft werden kann. Nur für die Ziffern des Satzes 1. Kann jemand verfolgt werden, gibt es
+    den Verfall nur im Straferkenntnis (`verfallMoeglich`).
     * @key p84/abs3/satz2 -/
 def selbstaendigerVerfall (t : Tat) (personVerfolgbar : Bool) : Wertung :=
-  if !verfallMoeglich t then .nein else if personVerfolgbar then .offen else .ja
+  if !verfallMoeglich t then .nein else if personVerfolgbar then .nein else .ja
 
 /-- Wie weit die Tat gediehen ist. -/
 inductive Stufe where
@@ -300,7 +302,7 @@ theorem amg_verfall_nur_genannte_ziffern :
     ([.schaedlich, .qualitaet, .verordnung5, .irrefuehrung, .ohneZulassung, .ohneEUZulassung, .kinderarzneimittel, .homoeopathikumUnregistriert, .apothekeneigenUnregistriert, .pflanzlichUnregistriert, .parallelimport, .meldepflicht21, .nichtAkzeptierteAenderung, .dokumentation, .paragraph24abs8, .abverkauf, .charge, .einfuhr26a, .klinischePruefung, .werbung, .vorteile55a, .naturalrabatt55b, .paragraph56abs1, .betreten56a, .bevorratung57a, .betriebsordnung, .ohneBewilligung, .transport, .kontrolleVerwehrt, .verfuegung69, .unqualifiziertBetraut, .krankBeschaeftigt, .ununtersucht, .beauftragtReferent, .verfuegung77, .krisenVerpflichtung, .sonstigeAnordnung] : List Ziffer84).filter (fun z => verfallMoeglich (.p84 z)) =
       [.schaedlich, .qualitaet, .verordnung5, .ohneZulassung, .ohneEUZulassung, .homoeopathikumUnregistriert, .apothekeneigenUnregistriert, .pflanzlichUnregistriert, .parallelimport, .charge, .einfuhr26a, .verfuegung77] ∧
     selbstaendigerVerfall (.p84 .werbung) false = .nein ∧ selbstaendigerVerfall (.p84 .schaedlich) false = .ja ∧
-    selbstaendigerVerfall (.p84 .schaedlich) true = .offen ∧ selbstaendigerVerfall (.p83 .kennzeichnung) false = .nein := by decide
+    selbstaendigerVerfall (.p84 .schaedlich) true = .nein ∧ selbstaendigerVerfall (.p83 .kennzeichnung) false = .nein := by decide
 
 /-- Die frühere Auswahl (`AMG.Strafen`) gibt dieselben Rahmen wie diese vollständige Liste. -/
 theorem amg_auswahl_stimmt_ueberein (w : Bool) :

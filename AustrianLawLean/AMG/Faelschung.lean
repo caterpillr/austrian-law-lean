@@ -25,8 +25,10 @@ Abgefragt am 2. Jänner 2027 mit „AMG §N“ und „AMG 1983 §N“ bei Justiz
 
 ## Annahmen
 
-* **Vorsatz:** Ob Vorsatz auf das Überlassen an einen anderen vorliegt, wird eingegeben; ohne ihn ist § 82b nicht erfüllt. Ob eine andere Vorschrift greift, sagt das Modell nicht.
-* **Abs 8:** Er befreit nur, wenn die Beschaffung Arzneimittel zur Anwendung bei der Person selbst oder einem Angehörigen betrifft, nicht Wirkstoffe oder Hilfsstoffe.
+* **Vorsatz:** Ob der jeweils nötige Vorsatz vorliegt, wird eingegeben. Auf das Überlassen an einen anderen muss er sich beim Fälschen (Abs 1) und beim Vorrätighalten, Aus- und Einführen (Abs 2) richten; beim Anbieten, Verschaffen und
+  Überlassen verlangt Abs 2 das nicht eigens, dort genügt der allgemeine Vorsatz des § 7 Abs 1 StGB. Ohne Vorsatz ist § 82b nicht erfüllt. Ob eine andere Vorschrift greift, sagt das Modell nicht.
+* **Abs 8:** Er befreit nur, wenn die Beschaffung Arzneimittel zur Anwendung bei der Person selbst oder einem Angehörigen betrifft, nicht Wirkstoffe oder Hilfsstoffe, und nur für das Verleiten oder Beitragen. Wer daneben selbst fälscht oder an Dritte weitergibt, ist dafür eigens zu beurteilen.
+* **Besondere Folge (Abs 6):** Dass der Täter die Folge wenigstens fahrlässig herbeigeführt hat (§ 7 Abs 2 StGB), setzt die Eingabe voraus.
 
 ## Nicht modelliert
 
@@ -67,7 +69,7 @@ inductive Strafe where
 
 /-- Umstände der Tat. -/
 structure Umstaende where
-  /-- Der nötige Vorsatz (Überlassen an einen anderen bzw. Verwendung des Dokuments dafür) liegt vor. -/
+  /-- Der für die Handlung nötige Vorsatz liegt vor (siehe Annahmen: nicht jede Handlung des Abs 2 verlangt den Vorsatz auf das Überlassen; bei Dokumenten deren Verwendung dafür). -/
   vorsatz : Bool
   /-- Der Täter ist Arzt, Zahnarzt, Tierarzt, Apotheker, Dentist oder Hebamme und begeht die Tat als solcher. -/
   heilberuf : Bool
@@ -77,7 +79,7 @@ structure Umstaende where
   vorverurteilt : Bool
   /-- Folge: Tod eines Menschen oder schwere Körperverletzungen einer größeren Zahl von Menschen. -/
   todOderVieleSchwerVerletzt : Bool
-  /-- Abs 8: Die Person hat einen anderen dazu gebracht, ihr oder einem Angehörigen gefälschte Arzneimittel zu verschaffen, damit sie dort angewendet werden. -/
+  /-- Abs 8: Die Tat besteht nur darin, dass die Person einen anderen dazu gebracht oder dabei unterstützt hat, ihr oder einem Angehörigen gefälschte Arzneimittel zu verschaffen, damit sie dort angewendet werden. -/
   fuerEigeneAnwendung : Bool
   deriving DecidableEq, Repr
 

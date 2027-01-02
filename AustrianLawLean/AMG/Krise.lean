@@ -24,7 +24,9 @@ Keine gefunden.
 
 ## Annahmen
 
-* **§ 94d Abs 3:** Der Tag, ein Jahr nach dem Inkrafttreten, ist offen (ob die Verordnung an ihm noch gilt, legt der Text nicht fest); danach gilt sie nicht mehr. Früher endet sie, wenn sie selbst es so bestimmt.
+* **§ 94d Abs 3:** Der Tag, ein Jahr nach dem Inkrafttreten, ist offen (ob die Verordnung an ihm noch gilt, legt der Text nicht fest). Früher endet sie, wenn sie selbst es so bestimmt.
+* **Längere Geltung als ein Jahr:** Abs 3 richtet sich an den Minister („ist vorzusehen“). Sieht die Verordnung ein späteres oder kein Ende vor, ist sie gesetzwidrig, gilt aber, bis der Verfassungsgerichtshof sie aufhebt (Art 139 B-VG);
+  ab dem Jahrestag ist das Ergebnis deshalb `offen`, nicht `nein`.
 
 ## Nicht modelliert
 
@@ -84,14 +86,14 @@ def versorgungsVerordnungMoeglich (p : Verpflichteter) (krisensituation versorgu
   if p = .andere then .offen
   else Wertung.und krisensituation (Wertung.und versorgungSonstErheblichGefaehrdet erforderlich)
 
-/-- § 94d Abs 3: Gilt eine Krisenverordnung am Tag `heute` noch? `endeLautVerordnung`: letzter Tag, den die Verordnung selbst vorsieht.
+/-- § 94d Abs 3: Gilt eine Krisenverordnung am Tag `heute` noch? `endeLautVerordnung`: letzter Tag, den die Verordnung selbst vorsieht. Will sie länger
+    als ein Jahr gelten, ist sie danach gesetzwidrig; ob sie noch gilt, hängt von einer Aufhebung ab (`offen`).
     * @key p94d/abs3/satz2 -/
 def verordnungGilt (inkraft endeLautVerordnung heute : Datum) : Wertung :=
   if Datum.lt heute inkraft then .nein
   else if Datum.lt endeLautVerordnung heute then .nein
   else if Datum.lt heute (Datum.plusJahre inkraft 1) then .ja
-  else if heute = Datum.plusJahre inkraft 1 then .offen
-  else .nein
+  else .offen
 
 /-- Wer im ersten Schritt der Impfstoffverteilung abgibt (§ 94e Abs 1 Z 1). -/
 inductive Abgeber where
@@ -178,11 +180,11 @@ theorem amg_krise_nicht_werbung_und_pharmakovigilanz :
     ausnehmbar .abschnitt1 = false ∧ ausnehmbar .abschnitt4 = false ∧ ausnehmbar .abschnitt5 = false ∧ ausnehmbar .abschnitt8 = false ∧
     ausnehmbar .abschnitt9 = false ∧ ausnehmbar .abschnittAbZehn = false := by decide
 
-/-- Inkraft am 1. März 2027: gilt noch am 29. Februar 2028, am 1. März 2028 offen, danach nicht mehr; ein früheres Ende der Verordnung geht vor. -/
+/-- Inkraft am 1. März 2027: gilt noch am 29. Februar 2028, ab dem 1. März 2028 offen, weil ein späteres Ende gesetzwidrig, aber bis zur Aufhebung wirksam wäre; ein früheres Ende der Verordnung geht vor. -/
 theorem amg_krisenverordnung_ein_jahr :
     verordnungGilt ⟨2027, 3, 1⟩ ⟨2030, 1, 1⟩ ⟨2027, 2, 28⟩ = .nein ∧ verordnungGilt ⟨2027, 3, 1⟩ ⟨2030, 1, 1⟩ ⟨2027, 3, 1⟩ = .ja ∧
     verordnungGilt ⟨2027, 3, 1⟩ ⟨2030, 1, 1⟩ ⟨2028, 2, 29⟩ = .ja ∧ verordnungGilt ⟨2027, 3, 1⟩ ⟨2030, 1, 1⟩ ⟨2028, 3, 1⟩ = .offen ∧
-    verordnungGilt ⟨2027, 3, 1⟩ ⟨2030, 1, 1⟩ ⟨2028, 3, 2⟩ = .nein ∧ verordnungGilt ⟨2027, 3, 1⟩ ⟨2027, 6, 30⟩ ⟨2027, 6, 30⟩ = .ja ∧
+    verordnungGilt ⟨2027, 3, 1⟩ ⟨2030, 1, 1⟩ ⟨2028, 3, 2⟩ = .offen ∧ verordnungGilt ⟨2027, 3, 1⟩ ⟨2027, 6, 30⟩ ⟨2027, 6, 30⟩ = .ja ∧
     verordnungGilt ⟨2027, 3, 1⟩ ⟨2027, 6, 30⟩ ⟨2027, 7, 1⟩ = .nein := by decide +kernel
 
 /-- Pflicht und Möglichkeit, Verteilung, Rückgabe und Auseinzeln. -/

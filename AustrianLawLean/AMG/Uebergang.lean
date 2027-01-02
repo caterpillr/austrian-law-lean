@@ -20,9 +20,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 2. Jänner 2027 mit „AMG §N“ und „AMG 1983 §N“ bei Justiz, VwGH und VfGH, nur in den Rechtssätzen (nicht in den Entscheidungstexten). Keine Treffer für §§ 86, 87, 90, 92, 93, 94, 94c, 95, 96 und 97; §§ 88a, 89a, 91a und 94a, 94b, 94f, 94g wurden nicht gesucht.
+Abgefragt am 2. Jänner 2027 mit „AMG §N“ und „AMG 1983 §N“ bei Justiz, VwGH und VfGH, nur in den Rechtssätzen (nicht in den Entscheidungstexten). Keine Treffer für §§ 86, 87, 90, 92, 93, 94, 94c, 95, 96 und 97; @@NACH@@
 
-* RS0118235 (OGH, 4 Ob 202/03i): § 89 betrifft jene homöopathischen Arzneispezialitäten, die vor dem 1. Jänner 1984 im Verkehr und nicht zulassungspflichtig waren und durch das AMG zulassungspflichtig wurden.
+* RS0118235 (OGH, 4 Ob 202/03i): § 89 betrifft jene homöopathischen Arzneispezialitäten, die vor dem 1. Jänner 1984 im Verkehr und nicht zulassungspflichtig waren und durch das AMG zulassungspflichtig wurden (Datum so im Rechtssatz; das RIS führt das Gesetz ab 1. April 1984).
 * RS0118237 (OGH, 4 Ob 202/03i): Die unterschiedliche Behandlung der vor Inkrafttreten zulässig in Verkehr gebrachten Arzneimittel ist sachlich gerechtfertigt.
 * VwGH 29.2.2012, 2011/10/0137 (ECLI:AT:VWGH:2012:2011100137.X02): Über einen 1976 gestellten, später wiederholten Antrag war nach dem AMG 1983 zu entscheiden (§ 91 Abs 1).
 * VwGH 17.2.1989, 88/18/0294 (ECLI:AT:VWGH:1989:1988180294.X03): Die Novelle BGBl 1988/748 hat offenen Anträgen nach § 88 Abs 3 die Sachentscheidung entzogen.
@@ -34,12 +34,12 @@ Nur die Rechtssätze wurden gelesen; die Fristen des § 89 sind abgelaufen und w
 ### § 89 Abs 5 nennt die Richtlinie 93/42/EWG
 
 **Art:** Wortlaut. **Wortlaut:** „Produkte, die nach der Richtlinie 93/42/EWG als Medizinprodukte einzustufen sind“; die Richtlinie ist durch die Verordnung (EU) 2017/745 ersetzt (§ 86 Abs 4 Z 14 nennt das Medizinproduktegesetz
-2021). **Rechtsprechung:** keine gelesen. **Modell:** Rechnet den Wortlaut; für Produkte, die nur nach der neuen Verordnung Medizinprodukte sind, ist offen.
+2021). Die CE-Kennzeichnung verlangt Abs 5 „im Sinne der Richtlinie 92/43/EWG“; diese Nummer weicht von der vorher genannten ab, wohl ein Redaktionsversehen (Ziffern vertauscht). **Rechtsprechung:** keine gelesen. **Modell:** Liest beide Nummern als 93/42/EWG; für Produkte, die nur nach der neuen Verordnung Medizinprodukte sind, ist offen.
 
 ## Annahmen
 
 * **§ 94c Abs 13a:** „vor dem Ablauf des 30. Oktober 2005“ erfasst Anträge bis einschließlich dieses Tages; die Abgrenzung ist die des § 10 Abs 12 (`AMG.Generika.neuesRecht`).
-* **§ 94:** Ob die Meldung binnen sechs Monaten nach dem Inkrafttreten (1984) erfolgt ist, wird eingegeben.
+* **§ 94:** Ob die Meldung binnen sechs Monaten nach dem Inkrafttreten (1. April 1984) erfolgt ist, wird eingegeben.
 
 ## Nicht modelliert
 
@@ -63,7 +63,7 @@ Nur die Rechtssätze wurden gelesen; die Fristen des § 89 sind abgelaufen und w
 * @nicht-modelliert p94c/abs2-5: Anpassungsfristen bis 1. Jänner 2011 für Informationen, Formate und Kennzeichnung; abgelaufen, heute gelten die §§ 15 bis 17 selbst.
 * @nicht-modelliert p94c/abs6-7: Abgabe und Meldung für die 2006 im Verkehr befindlichen Packungen.
 * @nicht-modelliert p94c/abs7a: am 2. Jänner 2006 anhängige Anträge.
-* @nicht-modelliert p94c/abs8-12: Erlöschens-, Vorlage- und Meldefristen bis 2012 sowie das Aufrechtbleiben apothekeneigener Zulassungen (Abs 9, durch § 94f Abs 1 überholt); abgelaufen.
+* @nicht-modelliert p94c/abs8-12: Erlöschens-, Vorlage- und Meldefristen bis 2012 sowie das Aufrechtbleiben apothekeneigener Zulassungen (Abs 9, durch § 94f Abs 1 überholt); abgelaufen. Auch Abs 12 (Vorlage für registrierte homöopathische Arzneispezialitäten nach einem Vielfachen von fünf Jahren, frühestens 30. Juni 2012) war für die damaligen Registrierungen spätestens 2017 fällig; für spätere gilt § 20 selbst.
 * @nicht-modelliert p94c/abs13: Meldung bis 31. Dezember 2008; abgelaufen.
 * @nicht-modelliert p94c/abs14: Werbematerial und Informationsbeauftragter bis 2007; abgelaufen.
 * @nicht-modelliert p94f/abs2-4: 2009 anhängige Anträge und Anpassungsfristen bis 31. Dezember 2014; abgelaufen.
@@ -166,7 +166,7 @@ def untersuchungDurch : Gutachter → Bool
 def medizinproduktOhneZulassung (nachRichtlinie9342Medizinprodukt ceKennzeichnung : Bool) : Wertung :=
   if nachRichtlinie9342Medizinprodukt && ceKennzeichnung then .ja else .offen
 
-/-- § 94: Darf ein Pharmareferent ohne die Voraussetzungen des § 72 Abs 1 weiter tätig sein? Wer im Jahr vor 1984 tätig war und das binnen sechs Monaten meldete.
+/-- § 94: Darf ein Pharmareferent ohne die Voraussetzungen des § 72 Abs 1 weiter tätig sein? Wer im letzten Jahr vor dem Inkrafttreten (1. April 1984) tätig war und die weitere Ausübung binnen sechs Monaten danach meldete.
     * @key p94/t1/satz1
     * @key p94/z1
     * @key p94/z2 -/

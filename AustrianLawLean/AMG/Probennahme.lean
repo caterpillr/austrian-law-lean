@@ -95,7 +95,7 @@ inductive Ersatz where
   deriving DecidableEq, Repr
 
 /-- § 76 Abs 6 und § 76a Abs 4 Satz 4: Wer bekommt etwas zurück? Geld gibt es nie. Bei Proben nach § 76 im Handel und beim Anwender leisten Hersteller oder Depositeur Ersatz in gleichen Stücken; bei der
-    Lebensmittelkontrolle nach § 76a gibt es nichts.
+    Lebensmittelkontrolle nach § 76a gibt es nichts. Der Anwender ist der des § 76 Abs 3, also nur bei radioaktiven Arzneimitteln.
     * @key p76/abs6/satz1
     * @key p76/abs6/satz2
     * @key p76a/abs4/satz4 -/

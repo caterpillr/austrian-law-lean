@@ -17,10 +17,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 2. Jänner 2027 mit `ris.py judikatur "AMG §N"` und `"AMG 1983 §N"` (Justiz, VwGH, VfGH), nur Rechtssätze, keine Volltexte. Zu §§ 78b kein Treffer.
+Abgefragt am 2. Jänner 2027 mit `ris.py judikatur "AMG §N"` und `"AMG 1983 §N"` (Justiz, VwGH, VfGH), nur Rechtssätze, keine Volltexte. Zu § 78b kein Treffer.
 
 * VwGH 2013/10/0103 (ECLI:AT:VWGH:2014:2013100103.Y04): Die Beschlagnahme ist eine das Inverkehrbringen hindernde Maßnahme nach § 77.
 * VwGH 2013/10/0137 (ECLI:AT:VWGH:2015:2013100137.X03): § 77 trägt keinen Auftrag zur Vernichtung von Arzneimitteln, die nicht nach § 78 Abs 3 für verfallen erklärt wurden (Fassung mit BGBl. I Nr. 110/2012, vor der heutigen).
+* VwGH 2013/10/0137 (ECLI:AT:VWGH:2015:2013100137.X01): Für eine Maßnahme nach § 77 kommt es nicht darauf an, ob der Betroffene Hersteller oder verfügungsberechtigt ist.
 * VwGH 2009/10/0217 (ECLI:AT:VWGH:2011:2009100217.X01): Zu den Maßnahmen nach § 77 zählt auch das Verbot des Inverkehrbringens.
 * VwGH 2012/10/0146 (ECLI:AT:VWGH:2014:2012100146.X01): Bei einer Arzneispezialität, der die Zulassung verweigert wurde und die ohne Befugnis erzeugt und verkauft wird, besteht der begründete Verdacht einer Gesundheitsgefährdung
   (der Satz nennt § 78 Abs 3 für die vorläufige Beschlagnahme; heute steht diese in § 78a).
@@ -76,7 +77,7 @@ inductive Weg where
   | vorBescheid
   deriving DecidableEq, Repr
 
-/-- § 78 Abs 2 Schlussteil: Ist die ohne Bescheid getroffene Maßnahme am Tag `heute` noch wirksam? `bescheid`: Tag des schriftlichen Bescheids.
+/-- § 78 Abs 2 Schlussteil: Ist die ohne Bescheid getroffene Maßnahme am Tag `heute` noch wirksam? `bescheid`: Tag, an dem der schriftliche Bescheid erlassen (zugestellt) wurde.
     * @key p78/abs2/s1 -/
 def massnahmeWirksam (w : Weg) (massnahme heute : Datum) (bescheid : Option Datum) : Wertung :=
   match w with
