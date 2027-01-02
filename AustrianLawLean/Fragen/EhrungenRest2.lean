@@ -17,7 +17,7 @@ open AustrianLawLean.SbgWappen.Landeswappen
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
 
 /-- **Frage:** Ich habe in Salzburg ein Schild mit dem Landeswappen über meinem Geschäft, ohne je eine Verleihung bekommen zu haben. Ist das erlaubt?
-    **Antwort:** Nein. Ein Schild mit dem Wappen ist nach § 2 Abs 5 Führung, und die darf nur, wer berechtigt ist (§ 2 Abs 2). Ob ein anderes Landesgesetz Sie berechtigt, ist nicht geprüft. -/
+    **Antwort:** Nein, nach dem Landeswappengesetz nicht, solange Ihnen kein anderes Gesetz dieses Recht gibt. Ein Schild mit dem Wappen ist Führung (§ 2 Abs 5), und die darf nur, wer berechtigt ist (§ 2 Abs 2). -/
 theorem frage_er2_sbg_schild :
     fuehrungVerstossFestgestellt false false = true := by
   decide
@@ -29,7 +29,7 @@ theorem frage_er2_sbg_wahlausschluss :
   decide
 
 /-- **Frage:** Unser Verein mit Sitz in Salzburg verlegt seinen Sitz nach Wien. Geht dadurch das Recht zur Führung des Landeswappens verloren?
-    **Antwort:** Nein. Seit dem 1. März 2017 ist die Sitzverlegung kein Grund mehr, der das Recht erlöschen lässt (§ 4 Abs 1). Für Vorgänge bis 28. Februar 2017 gilt der frühere Grund noch. -/
+    **Antwort:** Nein. Seit dem 1. März 2017 ist die Sitzverlegung kein Grund mehr, der das Recht erlöschen lässt (§ 4 Abs 1). Für Vorgänge bis 28. Februar 2017 gilt der frühere Grund noch. Die Landesregierung muss das Recht aber widerrufen, wenn die Voraussetzungen der Verleihung weggefallen sind (§ 4 Abs 2). -/
 theorem frage_er2_sbg_sitz :
     erloschen ⟨2027, 1, 2⟩ beispielSitzverlegung = false ∧
     erloschen ⟨2017, 2, 28⟩ beispielSitzverlegung = true := by

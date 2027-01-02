@@ -20,10 +20,11 @@ Valorisierung vor, die Beträge sind die der Fassung vom 2. Jänner 2027; eine s
    Voraussetzungen sind Eingaben (Pflichtfeld, kein Standardwert).
 2. Die Gebühr je Tier oder Partie (Tarifposten 1 und 2) wird je Einheit der Eingabe `anzahl` gerechnet; die Trichinenuntersuchung
    (TP 2) als Gebühr je Tier.
-3. Der Zuschlag nach § 2 Abs 1 trifft die Summe der Tarifposten eines Arbeitsgangs; die Mindestgebühr des § 1 Abs 2 gilt danach
-   (Reihenfolge ist der Text nicht ausdrücklich).
+3. Der Text sagt nicht, ob der Zuschlag nach § 2 Abs 1 vor oder nach der Mindestgebühr des § 1 Abs 2 kommt. Wo beide
+   Reihenfolgen denselben Betrag ergeben, steht er fest, sonst `offen`.
 4. Ein Samstag, der zugleich Feiertag ist, zählt als Sonn- und Feiertag (100 %), wie bei der Steiermärkischen Verordnung.
-5. Ein Samstag außerhalb 5:30 bis 22:00 Uhr steht in keinem Satz: `offen`.
+5. Samstage sind Werktage (§ 1 Abs 1: „an Werktagen, ausgenommen Samstage“). Ein Samstag außerhalb 5:30 bis 22:00 Uhr fällt
+   daher unter den Satz für Werktage zwischen 22:00 und 5:30 Uhr: 100 %.
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -46,11 +47,11 @@ ist nicht modelliert); für den 29. März 2024 selbst `offen` (der Text sagt „
 
 ## Befunde
 
-* **Die Ermäßigung für Schafe und Ziegen senkt nie über den Regelsatz hinaus (`slbg_ermaessigung_nie_hoeher`).** Der ermäßigte Satz
+* **Die Ermäßigung für Schafe und Ziegen ist nie höher als der Regelsatz (`slbg_ermaessigung_nie_hoeher`).** Der ermäßigte Satz
   der Tarifposten 1.5 und 1.6 (3,24 und 2,16 Euro) liegt unter dem Regelsatz (3,78 Euro). Ohne alle vier Voraussetzungen bleibt es
   beim Regelsatz.
 * **Werktags zwischen 5:30 und 22:00 Uhr gibt es keinen Zuschlag (`slbg_werktag_innen_kein_zuschlag`); am Samstag sind es 50 %, nachts und
-  an Sonn- und Feiertagen 100 %.** Ein Samstag außerhalb 5:30 bis 22:00 Uhr hat keinen Satz (`zuschlag_samstag_nacht_offen`).
+  an Sonn- und Feiertagen 100 %.** Das gilt auch für die Samstagnacht (Lesart 5, `zuschlag_samstag_nacht_hundert`).
 * **Die Mindestgebühr von 41,11 Euro greift bei einem einzelnen Schwein bis 25 kg (3,78 Euro) schon allein (`mindest_greift`).** Die
   Mindestentschädigung folgt einer eigenen Rechnung: 60 % der Gebühr, mindestens 38,67 Euro (`mindestentschaedigung`).
 * **Der Rückstandszuschlag des § 2 Abs 2 rechnet je Einheit (je 1 000 Hühner, je 100 Puten, Gänse, Enten und Kaninchen, je Tier
@@ -59,7 +60,7 @@ ist nicht modelliert); für den 29. März 2024 selbst `offen` (der Text sagt „
 ## Nicht modelliert
 
 § 1 Abs 3 (zwei Untersuchungsorgane bei Notschlachtung außerhalb des Schlachthofes: je Untersuchung ist `gebuehrArbeitsgang` einzeln
-aufzurufen, die Regel selbst ist nicht als Satz modelliert); die Trichinenuntersuchung (TP 2, 1,51 Euro) und die Überprüfung nach
+aufzurufen, die Regel selbst ist nicht als Satz modelliert); die Kontrollen nach § 54 LMSVG (TP 4, 30,21 Euro je angefangener Viertelstunde, auf die § 2 Abs 3 aufschlägt); die Trichinenuntersuchung (TP 2, 1,51 Euro) und die Überprüfung nach
 § 11 Abs 4 FlUVO (TP 3, 200 % von TP 1) sind nicht als Funktion modelliert; § 2 Abs 3 (Verwaltungsbeitrag 15,60 Euro je Kontrolle) und Abs 4 (Versand 1,70 Euro je Rechnung) sind nicht
 modelliert, weil sie keine Voraussetzung ändern; § 3 Abs 2 bis 5 (Wegentschädigung je Kilometer, Probenentnahme 16,90 Euro,
 Entschädigung je Viertelstunde in Betrieben über 1 000 GVE, Dokumentation 9,67 Euro) nicht modelliert; § 4 (Verweisungen auf FlUVO
@@ -156,7 +157,7 @@ example : grundGebuehr .schafZiegeUeber6 10 true = 3240 ∧ grundGebuehr .schafZ
 
 /-- Zuschlag in Prozent nach § 2 Abs 1 für einen Tag und eine Uhrzeit (Minuten seit Mitternacht, 0 bis 1439).
 Werktage (ohne Samstag) zwischen 5:30 und 22:00 Uhr: 0 %; Werktag außerhalb: 100 %; Samstag zwischen 5:30 und 22:00 Uhr: 50 %;
-Sonn- und Feiertage: 100 %. Samstag außerhalb: `none` (Lesart 5).
+Sonn- und Feiertage: 100 %. Samstag außerhalb: 100 % (Lesart 5).
 
 @key p2/abs1
 -/
@@ -169,26 +170,27 @@ inductive Tagesart where
   | sonnUndFeiertag
   deriving DecidableEq, Repr
 
-/-- Zuschlag in Prozent nach § 2 Abs 1; `none`, wo der Text keinen Satz nennt. -/
-def zuschlagProzent (tag : Tagesart) (minuten : Nat) : Option Nat :=
+/-- Zuschlag in Prozent nach § 2 Abs 1. -/
+def zuschlagProzent (tag : Tagesart) (minuten : Nat) : Nat :=
   match tag with
-  | .werktag => if 330 ≤ minuten ∧ minuten < 1320 then some 0 else some 100
-  | .samstag => if 330 ≤ minuten ∧ minuten < 1320 then some 50 else none
-  | .sonnUndFeiertag => some 100
+  | .werktag => if 330 ≤ minuten ∧ minuten < 1320 then 0 else 100
+  | .samstag => if 330 ≤ minuten ∧ minuten < 1320 then 50 else 100
+  | .sonnUndFeiertag => 100
 
 /-- Werktags zwischen 5:30 und 22:00 Uhr gibt es keinen Zuschlag. -/
 theorem slbg_werktag_innen_kein_zuschlag (m : Nat) (h1 : 330 ≤ m) (h2 : m < 1320) :
-    zuschlagProzent .werktag m = some 0 := by
+    zuschlagProzent .werktag m = 0 := by
   simp [zuschlagProzent, h1, h2]
 
-/-- Der Samstag außerhalb der Zeit hat keinen Satz im Text. -/
-theorem zuschlag_samstag_nacht_offen (m : Nat) (h : m < 330 ∨ 1320 ≤ m) :
-    zuschlagProzent .samstag m = none := by
+/-- Die Samstagnacht zählt wie die Werktagnacht (Lesart 5). -/
+theorem zuschlag_samstag_nacht_hundert (m : Nat) (h : m < 330 ∨ 1320 ≤ m) :
+    zuschlagProzent .samstag m = 100 := by
   have hn : ¬ (330 ≤ m ∧ m < 1320) := by omega
   simp [zuschlagProzent, hn]
 
-/-- Beispiel: Samstag um 22:30 Uhr hat keinen Satz; Sonntag um 10 Uhr kostet 100 %. -/
-example : zuschlagProzent .samstag 1350 = none ∧ zuschlagProzent .sonnUndFeiertag 600 = some 100 := by
+/-- Beispiel: Samstag um 22:30 Uhr und Sonntag um 10 Uhr 100 %, Samstag um 9 Uhr 50 %. -/
+example : zuschlagProzent .samstag 1350 = 100 ∧ zuschlagProzent .sonnUndFeiertag 600 = 100 ∧
+    zuschlagProzent .samstag 540 = 50 := by
   decide
 
 /-- Mindestgebühr des § 1 Abs 2 für einen Arbeitsgang am selben Ort (Cent).
@@ -198,8 +200,9 @@ example : zuschlagProzent .samstag 1350 = none ∧ zuschlagProzent .sonnUndFeier
 def mindestgebuehr : Nat := 4111
 
 /-- Gebühr eines Arbeitsgangs (Schlachttier- und Fleischuntersuchung, TP 1; Trichinen und Überprüfung nicht enthalten):
-Summe der Tarifposten, dann Zuschlag nach § 2 Abs 1 (Lesart 3), dann die Mindestgebühr. `posten`: Tierart und Anzahl.
-Der Zuschlag muss in ganzen Cent aufgehen, sonst `offen`. Vor dem 29. März 2024 gilt nichts (§ 5).
+Summe der Tarifposten, Zuschlag nach § 2 Abs 1 und Mindestgebühr (Lesart 3; `offen`, wo die Reihenfolge den Betrag ändert).
+Ohne Posten `offen`. `posten`: Tierart und Anzahl.
+Das Ergebnis muss in ganzen Cent aufgehen, sonst `offen`. Vor dem 29. März 2024 gilt nichts (§ 5).
 
 @key p5
 
@@ -213,11 +216,13 @@ def gebuehrArbeitsgang (stichtag : Datum) (tag : Tagesart) (minuten : Nat)
   else if Datum.le stichtag ⟨2024, 3, 29⟩ then .offen
   else
     let summe := (posten.map fun p => grundGebuehr p.1 p.2 voraussetzungen).sum
-    match zuschlagProzent tag minuten with
-    | none => .offen
-    | some p =>
-      if (summe * p) % 100 = 0 then .betrag (max (summe + summe * p / 100) mindestgebuehr)
-      else .offen
+    let p := zuschlagProzent tag minuten
+    -- in Hundertstel-Cent: Zuschlag vor bzw. nach der Mindestgebühr (Lesart 3)
+    let davor := max (summe * (100 + p)) (mindestgebuehr * 100)
+    let danach := max summe mindestgebuehr * (100 + p)
+    if summe = 0 then .offen
+    else if davor = danach ∧ davor % 100 = 0 then .betrag (davor / 100)
+    else .offen
 
 /-- Mindest greift: ein einzelnes Schwein bis 25 kg an einem Werktag um 10 Uhr kostet die Mindestgebühr 41,11 Euro. -/
 theorem mindest_greift :
@@ -228,8 +233,13 @@ theorem mindest_greift :
 example : gebuehrArbeitsgang ⟨2026, 6, 1⟩ .samstag 540 [(.rindEinhuferUeber6, 20)] false = .betrag 36240 := by
   decide
 
-/-- Beispiel: Samstag um 22:30 Uhr ist `offen`, auch wenn die Summe hoch ist. -/
-example : gebuehrArbeitsgang ⟨2026, 6, 1⟩ .samstag 1350 [(.rindEinhuferUeber6, 20)] false = .offen := by
+/-- Beispiel: 20 Rinder an einem Samstag um 22:30 Uhr: 241,60 Euro plus 100 %. -/
+example : gebuehrArbeitsgang ⟨2026, 6, 1⟩ .samstag 1350 [(.rindEinhuferUeber6, 20)] false = .betrag 48320 := by
+  decide
+
+/-- Ein einzelnes Ferkel am Sonntag: 41,11 oder 82,22 Euro je nach Reihenfolge, daher `offen`; ohne Posten ebenfalls `offen`. -/
+example : gebuehrArbeitsgang ⟨2026, 6, 1⟩ .sonnUndFeiertag 600 [(.schweinBis25, 1)] false = .offen ∧
+    gebuehrArbeitsgang ⟨2026, 6, 1⟩ .werktag 600 [] false = .offen := by
   decide
 
 /-- Beispiel: vor dem 29. März 2024 nicht im Modell, am 29. März selbst offen. -/
@@ -275,8 +285,7 @@ theorem rueckstand_volle_einheit (s : Nat) (h : s % 1000 ≠ 0) :
 example : rueckstandZuschlag .huhn 2000 = .betrag 380 ∧ rueckstandZuschlag .huhn 999 = .offen := by
   decide
 
-/-- Mindestentschädigung nach § 3 Abs 1: 60 % der Gebühr, mindestens 38,67 Euro (3867 Cent). Ergibt 60 % keine ganzen
-Cent, ist es `offen`.
+/-- Mindestentschädigung nach § 3 Abs 1: 60 % der Gebühr, mindestens 38,67 Euro (3867 Cent). Liegt 60 % nicht über 38,67 Euro, gilt der Mindestbetrag; sonst muss 60 % ganze Cent ergeben, sonst `offen`.
 
 @key p3/abs1
 
@@ -289,11 +298,14 @@ Cent, ist es `offen`.
 @nicht-modelliert p3/abs5: Dokumentation 9,67 Euro, eine feste Zahl ohne Voraussetzung
 -/
 def mindestentschaedigung (gebuehr : Nat) : Ergebnis :=
-  if (gebuehr * 60) % 100 = 0 then .betrag (max (gebuehr * 60 / 100) 3867) else .offen
+  if gebuehr * 60 ≤ 3867 * 100 then .betrag 3867
+  else if (gebuehr * 60) % 100 = 0 then .betrag (gebuehr * 60 / 100)
+  else .offen
 
 /-- Beispiel: Bei einer Gebühr von 50,00 Euro sind es 30,00 Euro, die Mindestentschädigung bleibt bei 38,67 Euro;
 bei 100,00 Euro sind es 60,00 Euro. -/
-example : mindestentschaedigung 5000 = .betrag 3867 ∧ mindestentschaedigung 10000 = .betrag 6000 := by
+example : mindestentschaedigung 5000 = .betrag 3867 ∧ mindestentschaedigung 4111 = .betrag 3867 ∧
+    mindestentschaedigung 10000 = .betrag 6000 ∧ mindestentschaedigung 10001 = .offen := by
   decide
 
 /-- Ein Betrag der Mindestentschädigung ist nie unter 38,67 Euro (3867 Cent). -/
@@ -301,7 +313,9 @@ theorem mindestentschaedigung_untergrenze (g : Nat) (v : Nat) (h : mindestentsch
     3867 ≤ v := by
   unfold mindestentschaedigung at h
   split at h
-  · cases h; exact Nat.le_max_right _ _
-  · cases h
+  · cases h; exact Nat.le_refl _
+  · split at h
+    · cases h; omega
+    · cases h
 
 end AustrianLawLean.SlbgFleischUGV.Gebuehren

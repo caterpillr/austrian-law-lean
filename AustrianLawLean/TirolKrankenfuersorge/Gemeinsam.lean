@@ -152,9 +152,9 @@ Der Nachweis vor dem Antritt (§ 14 Abs 2 Satz 1) ist eine Voraussetzung. Ohne D
 Grundregel nicht geprüft: § 14 Abs 6 verlangt dort eine angemessene Zahl an Anwendungen; das ergibt `offen`. -/
 def kuraufenthalt (tage : Nat) (beruecksichtigungswuerdig nachweis direktverrechnung : Wertung) (kurImJahr kurInFuenfJahren : Nat) : Wertung :=
   if 1 ≤ kurImJahr ∨ 2 ≤ kurInFuenfJahren then nein
-  else und nachweis (if tage = 21 then (if direktverrechnung = ja then ja else offen) else beruecksichtigungswuerdig)
+  else und nachweis (und (if tage = 21 then ja else beruecksichtigungswuerdig) (if direktverrechnung = ja then ja else offen))
 
-/-- § 14 Abs 6 Satz 2: mindestens 20 Anwendungen in drei Wochen gelten „jedenfalls“ als angemessen (hinreichende Bedingung). `tage` ist die Dauer des Aufenthalts in Tagen; über 21 Tage gilt der Satz nicht und das Ergebnis ist `offen`. Darunter ist das offen. -/
+/-- § 14 Abs 6 Satz 2: mindestens 20 Anwendungen in drei Wochen gelten „jedenfalls“ als angemessen (hinreichende Bedingung). `tage` ist die Dauer des Aufenthalts in Tagen; über 21 Tage gilt der Satz nicht und das Ergebnis ist `offen`. Weniger Anwendungen ergeben `offen`. -/
 def kuranwendungenAngemessen (anwendungen tage : Nat) : Wertung :=
   if 20 ≤ anwendungen ∧ tage ≤ 21 then ja else offen
 
@@ -243,6 +243,7 @@ example : kuraufenthalt 21 offen ja ja 1 0 = nein := by decide
 example : kuraufenthalt 21 offen ja ja 0 2 = nein := by decide
 /-- Beispiel: zehn Tage: nur mit besonders berücksichtigungswürdigen Gründen; ohne Befund bleibt es offen. -/
 example : kuraufenthalt 10 offen ja ja 0 0 = offen := by decide
+example : kuraufenthalt 10 ja ja nein 0 0 = offen := by decide
 example : kuraufenthalt 10 nein ja ja 0 0 = nein := by decide
 
 /-- Beispiel: 20 Anwendungen in drei Wochen sind angemessen, 19 bleiben offen. -/

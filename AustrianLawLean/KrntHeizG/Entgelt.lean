@@ -54,7 +54,7 @@ und Entscheidungstexten von VwGH, LVwG und VfGH ergaben nichts; beim OGH wurden 
 
 ## Befunde
 
-* **Ohne Änderungen wird die Dimensionierung nur einmal bezahlt** (`entgelt_werte`): Muss die Dimensionierung nicht wiederholt werden, sinkt der
+* **Inspektion ohne neue Dimensionierungsprüfung** (`entgelt_werte`): Muss die Dimensionierung nicht wiederholt werden, sinkt der
   Höchstbetrag der Inspektion auf denselben Betrag wie bei der Überprüfung nach § 15.
 
 ## Spannungen
@@ -127,12 +127,14 @@ def hoechstUeberpruefung (bundesrecht : Bool) (tag : Datum) : Option Nat := (tar
 def hoechstInspektion (bundesrecht : Bool) (tag : Datum) (wiederholung : Bool) : Option Nat :=
   (tarif bundesrecht tag).map fun t => if wiederholung then t.inspektion else t.inspektionOhneDimensionierung
 
-/-- § 22: Ist das verlangte Entgelt (in Cent) zulässig? `none`, wo kein Höchstbetrag gilt (vor dem 1. April 2015, § 5a).
+/-- § 22: Ist das verlangte Entgelt (in Cent) zulässig? `none`, wo kein Höchstbetrag gilt (vor dem 1. April 2015, § 5a). § 22 Abs 1 nennt
+nur Feuerungsanlagen: Motor-Blockheizkraftwerke sind keine (§ 3 Z 22 K-HeizG), für sie darf die Funktion nicht gefragt werden.
 @key 20000402/p22/abs1 -/
 def entgeltZulaessig (hoechst : Option Nat) (verlangt : Nat) : Option Bool := hoechst.map fun h => decide (verlangt ≤ h)
 
 /-- § 6a Abs 2: Ist die Abmeldung am Tag `gemeldet` rechtzeitig? Die Pflicht trifft Betreiber mittelgroßer Feuerungsanlagen
-(`brennstoffwaerme` nach der Zusammenrechnung des § 20a Abs 1 K-HeizG; kein Blockheizkraftwerk). Nach vier Wochen, aber innerhalb
+(`brennstoffwaerme` nach der Zusammenrechnung des § 20a Abs 1 K-HeizG, die nach Art II Abs 2 LGBl. Nr. 21/2018 nicht für vor dem
+20. Dezember 2018 in Betrieb genommene oder genehmigte Anlagen gilt; kein Blockheizkraftwerk). Nach vier Wochen, aber innerhalb
 des Monats, den § 20a Abs 5 K-HeizG nennt, ist die Antwort `offen`. `none`: keine solche Anlage, Betriebsvorschriften des Bundes
 (§ 5a), Außerbetriebnahme vor dem 1. Dezember 2019 oder Meldung vor der Außerbetriebnahme.
 @key 20000402/p6a/abs2 -/

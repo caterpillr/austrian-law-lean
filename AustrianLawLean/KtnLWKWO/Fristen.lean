@@ -79,7 +79,8 @@ def geltend (beginn t : Datum) : Bool := decide (2000 ≤ t.jahr) && rechenbarTa
 def fassung2025 : Datum := ⟨2025, 9, 1⟩
 
 /-- § 11 Abs 1 und § 12 Abs 1: Die Wahlleiter (§ 11) und die Vorschläge für die Beisitzer (§ 12) liegen spätestens am 14. Tag nach dem Stichtag.
-Die Regel gilt seit 1991 unverändert. -/
+Die Regel gilt seit 1991 unverändert. `some false` gilt vorbehaltlich § 10 Abs 5 (die Landeswahlbehörde kann eine Überschreitung für zulässig
+erklären). -/
 def vierzehnTageNachStichtag (stichtag tag : Datum) : Option Bool :=
   if !rechenbarTag stichtag then none else some (decide (tag.toTag ≤ stichtag.toTag + 14))
 

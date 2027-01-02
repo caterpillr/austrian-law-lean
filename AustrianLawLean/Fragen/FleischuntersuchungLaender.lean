@@ -20,11 +20,11 @@ theorem frage_slbg_ferkel_mindest :
     SlbgFleischUGV.Gebuehren.gebuehrArbeitsgang ⟨2026, 6, 1⟩ .werktag 600 [(.schweinBis25, 1)] false = .betrag 4111 := by
   decide
 
-/-- **Frage:** Ihr Betrieb in Salzburg braucht eine Untersuchung am Samstag um 22:30 Uhr. Gibt es dafür einen festen Zuschlag?
-    **Antwort:** Das ist offen. Die Verordnung nennt 50 % nur für Samstage zwischen 5:30 und 22:00 Uhr und 100 % für Werktage
-    zwischen 22:00 und 5:30 Uhr und Sonn- und Feiertage (§ 2 Abs 1). Einen Samstagabend nennt sie nicht. -/
+/-- **Frage:** Sie lassen in Salzburg am Samstag um 22:30 Uhr zwanzig Rinder untersuchen. Wird die Gebühr verdoppelt?
+    **Antwort:** Ja. Samstage zählen zu den Werktagen, und für Werktage zwischen 22:00 und 5:30 Uhr kommen 100 % dazu: statt 241,60
+    Euro sind es 483,20 Euro (§ 2 Abs 1 der Salzburger Verordnung). -/
 theorem frage_slbg_samstag_nacht :
-    SlbgFleischUGV.Gebuehren.gebuehrArbeitsgang ⟨2026, 6, 1⟩ .samstag 1350 [(.rindEinhuferUeber6, 20)] false = .offen := by
+    SlbgFleischUGV.Gebuehren.gebuehrArbeitsgang ⟨2026, 6, 1⟩ .samstag 1350 [(.rindEinhuferUeber6, 20)] false = .betrag 48320 := by
   decide
 
 /-- **Frage:** Ein Salzburger Betrieb lässt zwanzig Schafe über sechs Monate untersuchen. Zahlt er weniger als den Regelsatz?
@@ -43,9 +43,10 @@ theorem frage_stmk_zwei_einheiten :
     StmkFleischUEV.Entschaedigung.pauschaleGesamt ⟨2026, 3, 2⟩ .kleinbetrieb .werktag 600 false true 2 = .betrag 3495 := by
   decide
 
-/-- **Frage:** Als Aufsichtsorgan in der Steiermark sollen Sie am Samstag um 9 Uhr in einem Kleinbetrieb eine Einheit untersuchen. Bekommen
-    Sie einen Zuschlag, wenn der Betrieb nichts verlangt hat?
-    **Antwort:** Das ist offen. Der Zuschlag von 50 % ist nur für Untersuchungen auf ausdrückliches Verlangen des Unternehmers vorgesehen
+/-- **Frage:** Als Aufsichtsorgan in der Steiermark sollen Sie am Samstag um 9 Uhr in einem Kleinbetrieb eine Einheit untersuchen. Der
+    Betrieb hat das nicht ausdrücklich verlangt. Steht fest, wie viel Sie bekommen?
+    **Antwort:** Nein. Einen Zuschlag gibt es dann nicht, und ob am Samstag die Grundpauschale gebührt, sagt der Text nicht
+    ausdrücklich. Der Zuschlag von 50 % ist nur für Untersuchungen auf ausdrückliches Verlangen des Unternehmers vorgesehen
     (§ 2 Abs 2 Z 1). Verlangt er es, sind es 68,85 Euro statt 45,90 Euro. -/
 theorem frage_stmk_samstag_verlangt :
     StmkFleischUEV.Entschaedigung.pauschaleGesamt ⟨2026, 3, 2⟩ .kleinbetrieb .samstag 540 false false 1 = .offen ∧

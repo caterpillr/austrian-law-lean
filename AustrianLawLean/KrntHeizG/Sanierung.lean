@@ -62,7 +62,7 @@ und Entscheidungstexten von VwGH, LVwG und VfGH ergaben nichts; beim OGH wurden 
 
 * **Abgasverlust und CO aus verschiedenen Stufen** (`alt_zwei_stufen_offen`): Überschreitet eine Altanlage bei CO die Werte um 500 % und
   beim Abgasverlust um 50 %, passen die Zwei-Jahres- und die Fünf-Jahres-Stufe.
-* **Kleine Überschreitung, lange Frist** (`alt_kleine_ueberschreitung`): Eine Altanlage mit geringer Überschreitung, die erneuert werden
+* **Kleine Überschreitung, lange Frist** (`alt_kleine_ueberschreitung`): Eine Altanlage unter 1 MW mit geringer Überschreitung, die erneuert werden
   muss, bekommt bis zu acht Jahre, eine neuere Anlage unter 1 MW höchstens fünf.
 
 ## Nicht modelliert

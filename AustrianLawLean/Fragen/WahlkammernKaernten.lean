@@ -29,7 +29,7 @@ theorem frage_ktn_berichtigung_20_februar :
     KtnLWKWO.Fristen.berichtigungRechtzeitig ⟨2027, 2, 11⟩ ⟨2027, 2, 20⟩ = some .ja := by decide
 
 /-- **Frage:** Sie haben in Kärnten einen land- und forstwirtschaftlichen Betrieb von genau zwei Hektar gepachtet und führen ihn auf eigene Rechnung. Ihnen gehört keine Fläche, und Sie sind nicht hauptberuflich Landwirt. Dürfen Sie zur Landwirtschaftskammerwahl wählen?
-    **Antwort:** Nein. Als Pächter auf eigene Rechnung sind Sie wahlberechtigt, wenn der Betrieb zwei Hektar übersteigt; genau zwei Hektar reichen nicht (§ 17 Abs 1 Z 1 lit c K-LWKWO 1991). Ob Sie aus einem anderen Grund wahlberechtigt sind (etwa hauptberuflich auf eigene Rechnung tätig, lit d), ist damit nicht beantwortet. -/
+    **Antwort:** Nein, als Pächter allein nicht. Als Pächter auf eigene Rechnung sind Sie wahlberechtigt, wenn der Betrieb zwei Hektar übersteigt; genau zwei Hektar reichen nicht (§ 17 Abs 1 Z 1 lit c K-LWKWO 1991). Anders kann es sein, wenn Sie als Angehöriger, leitender Angestellter oder Übergeber eines Betriebs wahlberechtigt sind (lit e bis g). -/
 theorem frage_ktn_paechter_zwei_hektar :
     KtnLWKWO.Wahlrecht.grundlageAmStichtag 0 20000 false = false := by decide
 

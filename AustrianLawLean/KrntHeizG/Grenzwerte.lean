@@ -58,7 +58,7 @@ und Entscheidungstexten von VwGH, LVwG und VfGH ergaben nichts; beim OGH wurden 
 
 * **Wiederkehrende Messung bei Stroh oder Hackschnitzeln aus Holzresten:** Für nicht standardisierte biogene Brennstoffe nennt § 9 Abs 2
   nur Werte für die erstmalige Überprüfung (`wiederkehrend_nicht_standardisiert_offen`).
-* **Holzgas-Blockheizkraftwerke:** Der CO-Wert der Fußnote (560 mg/m³) ersetzt die Werte der Spalte in beiden Leistungsklassen
+* **Holzgas-Blockheizkraftwerke:** Der CO-Wert der Fußnote (560 mg/m³) ersetzt die Werte der Spalte in beiden Leistungsklassen unter 1 MW
   (`holzgas_co`).
 
 ## Nicht modelliert

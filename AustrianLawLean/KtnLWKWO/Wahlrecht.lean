@@ -42,11 +42,10 @@ Das Alter „am Tag der Wahl vollendet“ rechnet das Modell als Geburtstag bis 
 fällt der Geburtstag auf den Tag nach der Wahl, ist das Ergebnis `offen`, ab zwei Tagen danach `nein`.
 
 **Annahmen der Wahlberechtigung.** Die Voraussetzungen nach § 17 Abs 1 Z 1 (außer dem Wahlalter) sind Eingaben, am Stichtag
-zu beurteilen (§ 17 Abs 2). Fläche in Quadratmetern (1 Hektar = 10 000 m²). `paechter` heißt: Die Person betreibt die Land- und
-Forstwirtschaft als Pächter oder Fruchtnießer auf eigene Rechnung (lit c); sonst gilt die Fläche nach lit a. Die übrigen Gründe
+zu beurteilen (§ 17 Abs 2). Fläche in Quadratmetern (1 Hektar = 10 000 m²). `eigentumM2` ist der eigene Betrieb (lit a), `pachtM2` der gepachtete Betrieb auf eigene Rechnung (lit c). Die übrigen Gründe
 (lit b, d bis g) sind zusammen die Eingabe `sonstigeGrundlage`. Juristische Personen (§ 17 Abs 1 Z 2, Abs 3) sind nicht modelliert. Eine Pacht allein ist nur über zwei Hektar hinaus eine Grundlage (lit c); wer anders wirtschaftet, braucht lit a, b oder d bis g.
 
-**Nicht modelliert:** Ausschluss vom Landtagswahlrecht (Eingabe `nichtAusgeschlossen`), Ausschluss nach § 34 Abs 2 Satz 3, Abs 4 Z 1 und 3, Abs 5, §§ 35 (Abs 3: gilt als nicht eingebracht), 36, 39, 41 Abs 3 (Kostenerstattung), Angehörige in Hofgemeinschaft und
+**Nicht modelliert:** § 2 Abs 3 (Neuwahl ausschreiben), § 10 Abs 5 (die Landeswahlbehörde kann Überschreitungen der Termine der §§ 11, 12, 38, 42, 47 und 71 Abs 2 bei Verkehrsstörungen oder unabweislichen Gründen für zulässig erklären), Ausschluss vom Landtagswahlrecht (Eingabe `nichtAusgeschlossen`), Ausschluss nach § 34 Abs 2 Satz 3, Abs 4 Z 1 und 3, Abs 5, §§ 35 (Abs 3: gilt als nicht eingebracht), 36, 39, 41 Abs 3 (Kostenerstattung), Angehörige in Hofgemeinschaft und
 Betriebsübergabe (§ 17 Abs 1 Z 1 lit e und g: in `sonstigeGrundlage`), juristische Personen und ihre Vertretung (§ 17 Abs 1 Z 2, Abs 3, Abs 4 Satz 2),
 Wählerverzeichnisse und ihre Berichtigung (§§ 18 bis 29, außer den Fristen in `Fristen.lean`), Wahlkarte-Ausstellung (§§ 30 bis 32, außer der Frist),
 Wahlbehörden (§§ 4 bis 10, 13, 15, 16), Wahlzeugen (§ 47), Stimmabgabe und Ermittlung (§§ 42 bis 66, außer den Fristen in `Fristen.lean`), Befragung (§§ 68a bis 68b)
@@ -94,7 +93,7 @@ def alterErreicht (geburt wahltag : Datum) (n : Nat) : Wertung :=
   else if Datum.vollendetBisAblauf geburt wahltag n then .offen
   else .nein
 
-/-- Grundlage nach § 17 Abs 1 Z 1 lit a und c, am Stichtag beurteilt. `eigentumM2`: Betrieb oder Grundstück, dessen Eigentümer die Person ist
+/-- Grundlage nach § 17 Abs 1 Z 1 lit a und c, am Stichtag beurteilt. `eigentumM2`: Betrieb, dessen Eigentümer die Person ist (Grundstücke nach lit b nur über `sonstigeGrundlage`)
 (lit a: ‚mindestens ein Hektar‘, `10000 ≤ m²`). `pachtM2`: Betrieb, den die Person als Pächter oder Fruchtnießer auf eigene Rechnung
 führt (lit c: ‚übersteigt zwei Hektar‘, `20000 < m²`; 0, wenn nicht auf eigene Rechnung). Die Flächen sind getrennte Betriebe, die Grundlagen
 werden oder-verknüpft. `sonstigeGrundlage` fasst die übrigen Gründe (lit b, d bis g) als Tatsache zusammen. -/
@@ -112,7 +111,7 @@ def wahlberechtigtNatuerlich (geburt stichtag wahltag : Datum) (nichtAusgeschlos
     else alterErreicht geburt wahltag 16)
 
 /-- Wählbar nach § 33 für eine natürliche Person, die nach § 17 Abs 1 Z 1 wahlberechtigt ist (`wahlberechtigtAmStichtag`, Eingabe:
-Landtagswahlrecht und Grundlage am Stichtag erfüllt): das 18. Lebensjahr am Wahltag (`alterErreicht`) und ein Hauptwohnsitz in Kärnten. -/
+nicht vom Landtagswahlrecht ausgeschlossen und Grundlage am Stichtag erfüllt): das 18. Lebensjahr am Wahltag (`alterErreicht`) und ein Hauptwohnsitz in Kärnten. -/
 def waehlbar (geburt wahltag : Datum) (wahlberechtigtAmStichtag hauptwohnsitzKaernten : Bool) : Option Wertung :=
   if !gilt fassung2016 wahltag then none
   else some (if !wahlberechtigtAmStichtag || !hauptwohnsitzKaernten then .nein else alterErreicht geburt wahltag 18)
@@ -145,7 +144,8 @@ def wahlvorschlagEingebracht (wahltag eingang : Datum) (vor13Uhr : Bool) (unters
   | none => none
   | some rechtzeitig => some (rechtzeitig && unterschriftenAusreichend unterschriften && kostenBezahlt)
 
-/-- § 38: Ergänzungsvorschläge müssen spätestens am 24. Tag vor dem Wahltag einlangen. `none` vor der Fassung von 2016. -/
+/-- § 38: Ergänzungsvorschläge müssen spätestens am 24. Tag vor dem Wahltag einlangen. `none` vor der Fassung von 2016. `some false` gilt vorbehaltlich § 10 Abs 5:
+Die Landeswahlbehörde kann eine Überschreitung für zulässig erklären. -/
 def ergaenzungRechtzeitig (wahltag eingang : Datum) : Option Bool :=
   if !gilt fassung2016 wahltag then none else some (decide (eingang.toTag ≤ wahltag.toTag - 24))
 

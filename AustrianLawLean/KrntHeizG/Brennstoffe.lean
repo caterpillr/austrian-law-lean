@@ -49,8 +49,8 @@ und Entscheidungstexten von VwGH, LVwG und VfGH ergaben nichts; beim OGH wurden 
 
 ## Befunde
 
-* **Kein neu geliefertes Heizöl leicht in bestehenden Kesseln** (`heizoel_leicht_nur_neu`): In einer bestehenden Anlage darf seit 2018
-  unabhängig von der Leistung kein ab dem 1. April 2015 geliefertes Heizöl leicht mehr verfeuert werden; ältere Bestände erfasst § 12
+* **Kein neu geliefertes Heizöl leicht in bestehenden Kesseln** (`heizoel_leicht_nur_neu`): Im geprüften Beispiel (500 kW, Fassung seit
+  1. Dezember 2019) darf in einer bestehenden Anlage kein ab dem 1. April 2015 geliefertes Heizöl leicht mehr verfeuert werden; ältere Bestände erfasst § 12
   nicht (`altbestand_nicht_erfasst`).
 
 ## Nicht modelliert

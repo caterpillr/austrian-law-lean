@@ -33,7 +33,7 @@ Abfrage unter dem Gesetzestitel (VwGH, LVwG, VfGH): kein Rechtssatz gefunden (St
 
 * Der Grundsatz ist 90 v.H. (§ 3 Abs 1), die ärztliche Hilfe 95 v.H. (§ 3 Abs 7), die Leistungen der Liste des § 3 Abs 8 (darunter Zahnbehandlung für Angehörige bis 15 Jahre und Kieferregulierungen) 100 v.H. Zahnhilfe fällt nach dem Wortlaut nicht unter Abs 7; sie bekommt 90 v.H., wenn Abs 8 nicht greift.
 * Die Rezeptgebühr ist hier 7,55 Euro (Wortlaut). Sie wird nach § 3 Abs 2 ab 1. Jänner jedes Jahres mit der Aufwertungszahl vervielfacht
-  (Verordnungen über die Aufwertungszahl, Tirol, in den Nachbarnormen). Der Betrag des laufenden Jahres ist deshalb Eingabe.
+  (§ 108a Abs 1 ASVG). Der Betrag des laufenden Jahres ist deshalb Eingabe.
 * Der Ersatz ist „höchstens“ der Satz am Tarif: bei Kosten über dem Tarif gilt der Tarif, nicht die Rechnung (Satz `lehrer_abs1_deckel_tarif`).
 
 ## Annahmen
@@ -63,6 +63,8 @@ Abfrage unter dem Gesetzestitel (VwGH, LVwG, VfGH): kein Rechtssatz gefunden (St
 * @nicht-modelliert p9/abs3: Lichtschutz bei den Erkrankungen der Liste lit a bis k; der Tatbestand ist eine Eingabe, nicht gerechnet.
 * @nicht-modelliert p14/abs3: Höhe des Ersatzes für Sonderleistungen (vertraglich vereinbartes Entgelt oder Tarif); die Entgelte sind Eingaben.
 
+* Voraussetzungen, die die Funktionen dieses Moduls nicht prüfen (der Aufrufer muss sie ausschließen): Leistung durch Arzt oder Berechtigte (§ 2 Abs 1); kein Ersatz bei Behandlung durch sich selbst oder Angehörige (§ 6 Abs 2); Heilmittel außerhalb des Erstattungskodex nur mit Bewilligung und kein Ersatz für Gratisimpfungen (§ 7 Abs 3 und 5).
+* § 13: allgemeine Vorsorgeuntersuchung (einmal jährlich) und behördlich angeordnete Seuchenmaßnahmen mit 100 v.H. der Tarife; für sie gelten die Sätze der Funktionen dieses Moduls nicht.
 * Nicht gerechnet: § 8 Abs 6 Satz 2 (Instandsetzung; Gesamtgrenze 50 v.H. des Tarifes über mehrere Reparaturen, „einmalig“) und Satz 3 (medizinisch oder sozial begründete Fälle bis 90 v.H. des Tarifes); § 8 Abs 1 Vorbehalt „§ 43 Abs 3 BLKUFG 1998“ und Sehstärkebedingung der Zeile 14 (Sehbehelfe, 0,5 Dioptrien).
 * Nicht gerechnet: das Absehen von der Rezeptgebühr (§ 3 Abs 2 letzter Satz); § 4 (Leistungen in anderen Ländern und im Ausland, 100 v.H. in mehreren Fällen); § 5 (außerordentliche Unterstützung); § 11 (Anstaltspflege, 100 v.H. der Gebührenklasse); § 14 Abs 5 Satz 2 (ärztlich verordnete Kuranwendungen).
 * Zweiter Sehbehelf (§ 9 Abs 2 lit b): nur mit Kombination Gleitsicht zu Fern- oder Nahbehelf; ohne Kombination `offen`. Die Einmaligkeit ist nicht geprüft.
@@ -70,7 +72,7 @@ Abfrage unter dem Gesetzestitel (VwGH, LVwG, VfGH): kein Rechtssatz gefunden (St
 ## Vorschriften mit Bezug zu anderen Normen
 
 Die Tarife der Anlagen, die Höchstgrenzen und die Rezeptgebühr-Anpassung stehen nicht in dieser Datei. Der Text ist die Verordnung; die
-Aufwertungszahl-Verordnungen (Tirol, 20000729 bis 20000970) und das BLKUFG 1998 sind nicht in diesem Modul gerechnet.
+Die Aufwertungszahl nach § 108a ASVG und das BLKUFG 1998 sind nicht in diesem Modul gerechnet.
 
 -/
 
@@ -123,14 +125,14 @@ def aerztlicheHilfe (kosten tarif : Nat) (stationaerOderTagesklinisch zahnhilfe 
   else hoechstens aerztlichProzent kosten tarif
 
 /-- § 3 Abs 8: die Leistungen der Liste (lit a bis d) mit 100 v.H. der nachgewiesenen Kosten, höchstens 100 v.H. des Tarifbetrages. Liegt keine der
-Leistungen vor (`nein`), gilt Abs 1.
+Leistungen vor (`nein`), sagt dieser Absatz nichts: `offen` (Abs 1, 7, 9 oder § 13 können gelten).
 
 * @key p3/abs8
 -/
-def hundertProzentAbs8 (inListe : Wertung) (kosten tarif : Nat) (vkHundertFestgelegt : Wertung) : Ergebnis :=
+def hundertProzentAbs8 (inListe : Wertung) (kosten tarif : Nat) : Ergebnis :=
   match inListe with
   | ja => hoechstens 100 kosten tarif
-  | nein => kostenersatzAbs1 kosten tarif vkHundertFestgelegt
+  | nein => .offen
   | offen => .offen
 
 /-- § 3 Abs 9: Dienstunfall und Berufskrankheit, 100 v.H., solange die Verwaltungskommission nach § 61 Abs 3 lit b BLKUFG 1998 nichts anderes feststellt.
@@ -265,7 +267,7 @@ example : aerztlicheHilfe 10000 20000 false false = .betrag 9500 := by decide
 example : aerztlicheHilfe 10000 20000 false true = .offen := by decide
 
 /-- Beispiel: Abs 8 Liste (100 v.H.) und Abs 9 (Dienstunfall, nicht festgestellt): 10 000 Cent. -/
-example : hundertProzentAbs8 ja 10000 20000 nein = .betrag 10000 := by decide
+example : hundertProzentAbs8 ja 10000 20000 = .betrag 10000 := by decide
 example : dienstunfall 10000 20000 nein = .betrag 10000 := by decide
 example : dienstunfall 10000 20000 ja = .offen := by decide
 

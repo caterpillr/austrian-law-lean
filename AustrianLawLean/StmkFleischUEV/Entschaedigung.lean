@@ -48,16 +48,10 @@ die hier nicht modelliert sind: die Funktionen geben `nichtImModell`. Für 2027 
 
 ## Befunde
 
-* **Zwei Untersuchungseinheiten halbieren die Pauschale nicht zweimal (`pauschale_zwei_einheiten`).** Die Halbierung des § 2 Abs 1 Z 1 lit b
-  betrifft nur die erste Einheit, die Folgepauschale bleibt voll.
-* **Mehr als sechs Einheiten sind keine Pauschale (`sieben_einheiten_zeitgebuehr`).** Ab der siebten Einheit gilt die Zeitentschädigung
-  (Z 1 lit d). Die Sechs ist eine Grenze, kein fester Wert.
 * **Ohne Verlangen gibt es für einen Samstag keinen Satz (`ohne_verlangen_offen`).** Der Text sagt nur, welcher Zuschlag gilt,
   wenn verlangt wird; für Sonn- und Feiertage und für Werktage außerhalb der Zeit gilt dasselbe wie hier (`offen`). Dies ist ein Befund, keine Rechtsfolge: Ob der Aufsichtsdienst dann überhaupt kommt, regelt er nicht.
 * **Ein Werktag im Zeitfenster bekommt keinen Zuschlag (`stmk_werktag_innen_kein_zuschlag`).** Die Zeitfenster sind verschieden für
   Kleinbetriebe (19:30) und Großbetriebe (22:00); das zeigt `zeitfenster_unterscheiden`.
-* **Eine Zeitentschädigung in Cent ist nur bei ganzen Cent exakt (`zeit_exakt_oder_offen`).** 98,60 Euro je Stunde ergeben für 50
-  Minuten keine ganzen Cent; der Text rundet nicht.
 
 ## Nicht modelliert
 
@@ -65,7 +59,7 @@ die hier nicht modelliert sind: die Funktionen geben `nichtImModell`. Für 2027 
 ein Sechstel des Stundensatzes und 9,20 Euro je Probe; die Zeit je Probe ist im Text nicht als Maß gesetzt, deshalb offen); Z 1 lit f und Z 2 lit c (Rückstandsprobe 18,10 Euro)
 und Z 1 lit h (Hygienekontrolle 155,00 Euro) sind pauschal und nur als Zahl in der Verordnung, nicht als eigene Funktion; Z 2 lit b und § 2 Abs 1
 Z 3 lit c (Trichinen nach der Verdauungsmethode und gemeinsame Fleischuntersuchung nach einer mobilen Schlachtung) nicht modelliert;
-§ 3 (Inkrafttreten), § 3a (Novellen) und § 4 (Außerkrafttreten der Verordnung 2023) enthalten keine Rechtsfolge, die Beträge berechnen.
+die jährliche Anpassung der Beträge nach § 7a Abs 3 des Gesetzes (Verbraucherpreisindex, Kundmachung im Landesgesetzblatt); § 2 Abs 1 Z 1 lit g als eigene Funktion; § 3 (Inkrafttreten), § 3a (Novellen) und § 4 (Außerkrafttreten der Verordnung 2023) enthalten keine Rechtsfolge, die Beträge berechnen.
 
 -/
 
@@ -240,6 +234,8 @@ def zeitSatz : Betriebsart → Nat
   | .grossbetrieb => 9190
   | .mobil => 9860
 
+/-- Zeitentschädigung mit Zuschlag. Bei `.mobil` nur für die Lebenduntersuchung (Z 3 lit b); die Fleischuntersuchung wird dort mit
+der halben Pauschale vergütet. Z 1 lit g nennt denselben Satz von 98,60 Euro. -/
 def zeitGesamt (stichtag : Datum) (b : Betriebsart) (tag : Tagesart) (minuten : Nat) (verlangt : Bool)
     (dauer : Nat) : Ergebnis :=
   if Datum.lt stichtag ⟨2026, 1, 1⟩ then .nichtImModell

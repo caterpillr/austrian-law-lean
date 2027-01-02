@@ -16,7 +16,7 @@ Gelesene Vorfassungen: § 3 (`LSB40019248`, 1. März 2017 bis 17. Mai 2019), § 
 * § 4 gilt seit 1. März 2017 ohne den Erlöschensgrund der Sitzverlegung; bis 28. Februar 2017 gilt er, und das Modell rechnet beide Fassungen nach dem Stichtag.
 * § 5 gilt in der Fassung ab 18. Mai 2019 (LGBl. Nr. 33/2019); davor gibt das Modell `none` aus, weil die ältere Fassung nicht gelesen ist.
 * § 2 und § 6 haben nach der RIS-Liste keine Vorfassung; § 4 Abs 2 ist gegenüber der Vorfassung bis 28. Februar 2017 unverändert.
-* Art. 5 Abs 4 (Drucksorten, Schilder und Ehrenzeichen mit alter Darstellung bis 31. Dezember 1991) ist abgelaufen. Art. 5 Abs 3 (Bewilligungen von 1954 gelten als Verleihung) gilt weiter und ist nicht modelliert: das Modell nimmt die Verleihung als Eingabe.
+* Art. 5 Abs 4 Satz 1 (Drucksorten, Siegel und Stempel mit abweichender Darstellung bis 31. Dezember 1991) ist abgelaufen; Satz 2 bis 4 gelten weiter und sind nicht modelliert (siehe unten). Art. 5 Abs 3 (Bewilligungen von 1954 gelten als Verleihung) gilt weiter und ist nicht modelliert: das Modell nimmt die Verleihung als Eingabe.
 
 ## Annahmen
 
@@ -37,7 +37,8 @@ Gelesene Vorfassungen: § 3 (`LSB40019248`, 1. März 2017 bis 17. Mai 2019), § 
 * § 6 Abs 2 (Vorlage von Unterlagen): Verfahren; nicht gerechnet. § 6 Abs 3 macht Abs 1 auch für verwechselbar ähnliche Darstellungen anwendbar: die Funktion `untersagungPflicht` gilt dann, wenn der Aufrufer die Darstellung als Landeswappen behandelt.
 * § 7a (Verarbeitung personenbezogener Daten): Datenschutz, keine Rechtsfolge mit Zahl.
 * § 8 (Inkrafttreten): nur für die Stichtage oben.
-* Anl. 1 und Art. 5 Abs 1 bis 4 (Abbildungen, Übergang, Bildhauerwerke): nicht darstellbar beziehungsweise abgelaufen.
+* Art. 5 Abs 4 Satz 2 bis 4: Bei Inkrafttreten bei der Landesregierung vorhandene Schilder, Tafeln, Ehrenzeichen, Medaillen, Ausweisdrucksorten und Dienstabzeichen mit abweichender Darstellung dürfen weiter ausgegeben und verwendet werden, Sinngemäßes gilt für Verwaltungsabgabenmarken, ältere bildhauerische Darstellungen bleiben unberührt. Das Modell kennt diese Ausnahme nicht: Wer einen solchen Gegenstand verwendet, darf nicht als Verstoß nach § 7 Abs 2 eingegeben werden.
+* Anl. 1 (Abbildung des Landeswappens): nicht darstellbar.
 
 ## Rechtsprechung
 
@@ -47,10 +48,8 @@ Im RIS nach „Salzburger Landeswappengesetz“ und „Landeswappen“ bei OGH, 
 
 * **Sitzverlegung nur bis 28. Februar 2017 (`sitz_verlegung_nur_bis_2017_sbg`)**: Bis dahin beendete die Sitzverlegung einer juristischen Person das Recht;
   seitdem nicht mehr.
-* **Ehrenzeichen ohne Verstoß (`fuehrungVerstossFestgestellt`)**: Wer nach § 2 Abs 3 das Wappen führen darf, verstößt nicht nach § 2 Abs 2.
 * **Schlussteil nur für lit c und d (`schlussteil_nur_c_und_d_sbg`)**: Ein Vergehen nach § 248 StGB schließt die Bestrafung nur bei herabsetzender Führung und bei
   Führung trotz Untersagung aus, nicht bei der Führung ohne vorgeschriebene Weise.
-* **Widerruf bleibt offen, wo eine Wertung offen ist (`widerruf_offen_bleibt_sbg`)**: Ein offener Grund macht den Widerruf nicht zu „nein“.
 * **Gestattete Verwendung ist nie „nein“ (`verwendung_nie_nein_sbg`)**: § 5 erlaubt nur; ein Fall ohne Gestattung ist `offen`.
 
 -/
@@ -220,7 +219,7 @@ def beispielWahlausschluss : Berechtigter :=
   { art := .natuerlich, tot := false, wahlausschluss := true, bestehtNicht := false,
     sitzVerlegt := false, konkursOderAusgleich := false }
 
-/-- Ein Wahlausschluss beendet das Recht einer natürlichen Person; bei der Sitzverlegung einer natürlichen Person zählt nichts. -/
+/-- Ein Wahlausschluss beendet das Recht einer natürlichen Person; -/
 theorem wahlausschluss_erlischt_sbg :
     erloschen ⟨2027, 1, 2⟩ beispielWahlausschluss = true ∧
     erloschen ⟨2027, 1, 2⟩ { beispielWahlausschluss with wahlausschluss := false } = false := by
@@ -246,9 +245,10 @@ theorem widerruf_offen_bleibt_sbg :
   decide
 
 /-- Die Gestattung nach § 5 ist nie ein Verbot: Ergebnis `ja` oder `offen` (ein herabgesetztes Ansehen macht sie nicht zu „nein“, sondern zu „nicht gestattet“). -/
-theorem verwendung_nie_nein_sbg (e h : Wertung) :
-    befugnis (Wertung.und (Wertung.nicht e) (Wertung.nicht h)) ≠ .nein :=
-  befugnis_nie_nein_sbg _
+theorem verwendung_nie_nein_sbg (s : Datum) (e h : Wertung) :
+    verwendungGestattet s e h ≠ some .nein := by
+  unfold verwendungGestattet
+  split <;> simp [befugnis_nie_nein_sbg]
 
 /-- Eine Bestrafung durch das Land nach § 7 Abs 1 entfällt bei der Führung im geschäftlichen Verkehr; sonst bleibt es bei der unbefugten Führung oder Verwendung. -/
 theorem geschaeftlich_keine_landesstrafe_sbg :

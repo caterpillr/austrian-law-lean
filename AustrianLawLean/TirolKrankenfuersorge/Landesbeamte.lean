@@ -40,6 +40,7 @@ Abfrage unter dem Gesetzestitel (VwGH, LVwG, VfGH): kein Rechtssatz gefunden (St
 * Beträge in Cent; `nichtGanzCent`, wenn der Satz keinen ganzen Cent ergibt (kein Rundungsgebot im Text).
 * Eine Höchstgrenze ist für jede Leistung vorausgesetzt; fehlt sie, legt die Verwaltungskommission den Betrag fest (§ 3 Abs 1 Schlussteil), nicht gerechnet.
 * Tatsachen (stationär, Festlegung der Verwaltungskommission, Abs 8 Liste, Dienstunfall) sind Eingaben, nicht erfunden. Eine offene Festlegung ergibt `offen`.
+* § 8 Abs 2 nennt ‚Abs. 1 Z 9 und 13‘; in der Tabelle sind die Sehbehelfe die Zeilen 9 und 14, und so liest das Modell den Verweis.
 * Die Rezeptgebühr ist Eingabe: der Wortlaut nennt 7,55 Euro, sie wird ab 1. Jänner jedes Jahres mit der Aufwertungszahl vervielfacht.
 
 ## Nicht modelliert
@@ -59,6 +60,10 @@ Abfrage unter dem Gesetzestitel (VwGH, LVwG, VfGH): kein Rechtssatz gefunden (St
 * @nicht-modelliert p9/abs1: Wahl zwischen Brille und Kontaktlinsen (Satz 1) und Sehbehelf-Arten nach Abs 2 lit a; Eingabe, nicht gerechnet.
 * @nicht-modelliert p9/abs3: Lichtschutz bei den Erkrankungen der Liste lit a bis k; der Tatbestand ist Eingabe.
 * @nicht-modelliert p14/abs3: Höhe des Ersatzes für Sonderleistungen; Entgelte sind Eingaben.
+* Nicht gerechnet: § 8 Abs 6 Satz 2 (Instandsetzung; Gesamtgrenze 50 v.H. des Tarifes über mehrere Reparaturen, „einmalig“) und Satz 3 (medizinisch oder sozial begründete Fälle bis 90 v.H. des Tarifes); § 8 Abs 1 Vorbehalt „§ 43 Abs 3 BLKUFG 1998“ und Sehstärkebedingung der Zeile 14 (Sehbehelfe, 0,5 Dioptrien).
+* Nicht gerechnet: das Absehen von der Rezeptgebühr (§ 3 Abs 2 letzter Satz); § 4 (Leistungen in anderen Ländern und im Ausland, 100 v.H. in mehreren Fällen); § 5 (außerordentliche Unterstützung); § 11 (Anstaltspflege, 100 v.H. der Gebührenklasse); § 14 Abs 5 Satz 2 (ärztlich verordnete Kuranwendungen).
+* Voraussetzungen, die die Funktionen dieses Moduls nicht prüfen (der Aufrufer muss sie ausschließen): Leistung durch Arzt oder Berechtigte (§ 2 Abs 1); kein Ersatz bei Behandlung durch sich selbst oder Angehörige (§ 6 Abs 2); Heilmittel außerhalb des Erstattungskodex nur mit Bewilligung und kein Ersatz für Gratisimpfungen (§ 7 Abs 3 und 5).
+* § 13: allgemeine Vorsorgeuntersuchung (einmal jährlich) und behördlich angeordnete Seuchenmaßnahmen mit 100 v.H. der Tarife; für sie gelten die Sätze der Funktionen dieses Moduls nicht.
 
 -/
 
@@ -107,14 +112,14 @@ def aerztlicheHilfe (kosten tarif : Nat) (stationaerOderTagesklinisch : Bool) : 
   else hoechstens aerztlichProzent kosten tarif
 
 /-- § 3 Abs 8: die Leistungen der Liste (lit a bis c) mit 100 v.H. der nachgewiesenen Kosten, höchstens 100 v.H. des Tarifbetrages. Liegt keine der
-Leistungen vor (`nein`), gilt Abs 1.
+Leistungen vor (`nein`), sagt dieser Absatz nichts: `offen` (Abs 1, 7, 9 oder § 13 können gelten).
 
 * @key p3/abs8
 -/
-def hundertProzentAbs8 (inListe : Wertung) (kosten tarif : Nat) (vkHundertFestgelegt : Wertung) : Ergebnis :=
+def hundertProzentAbs8 (inListe : Wertung) (kosten tarif : Nat) : Ergebnis :=
   match inListe with
   | ja => hoechstens 100 kosten tarif
-  | nein => kostenersatzAbs1 kosten tarif vkHundertFestgelegt
+  | nein => .offen
   | offen => .offen
 
 /-- § 3 Abs 9: Dienstunfall und Berufskrankheit, 100 v.H., solange die Verwaltungskommission nach § 61 Abs 3 lit b BLKUFG 1998 nichts anderes feststellt
@@ -244,7 +249,7 @@ example : aerztlicheHilfe 10000 20000 false = .betrag 10000 := by decide
 example : aerztlicheHilfe 10000 20000 true = .offen := by decide
 
 /-- Beispiel: Liste des § 3 Abs 8 mit 100 v.H.; Dienstunfall nicht anders festgestellt: 10 000 Cent. -/
-example : hundertProzentAbs8 ja 10000 20000 nein = .betrag 10000 := by decide
+example : hundertProzentAbs8 ja 10000 20000 = .betrag 10000 := by decide
 example : dienstunfall 10000 20000 nein = .betrag 10000 := by decide
 
 /-- Beispiel: Heilmittel mit 10,00 Euro Kassenpreis und 7,55 Euro Rezeptgebühr: 2,45 Euro. Zwölf bezahlte Rezepte ergeben 48 Euro Rückerstattung. -/

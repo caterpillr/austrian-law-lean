@@ -1,1 +1,1 @@
-{"modul": "AustrianLawLean/Alltagsfristen/KrntHeizG.lean", "ab_wann": {"eintrittEreignis": "Feststellung des Mangels", "abschlussTaetigkeit": "Abschluss der Sanierung"}, "zeilen": [{"summe": "b3dbb07f9c", "id": "sanieren"}, {"summe": "c86650c162", "id": "nachpruefung"}]}
+{"modul": "AustrianLawLean/Alltagsfristen/KrntHeizG.lean", "ab_wann": {"eintrittEreignis": "Feststellung des Mangels", "abschlussTaetigkeit": "Abschluss der Sanierung"}, "zeilen": [{"summe": "e8cbb3fea3", "id": "sanieren"}, {"summe": "c86650c162", "id": "nachpruefung"}]}
