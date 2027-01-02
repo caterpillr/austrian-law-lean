@@ -66,7 +66,7 @@ theorem frage_krntheizvogrenzwerte_acht_wochen :
 /-- **Frage:** Ihr Kärntner Heizkessel von 2010 (30 kW) überschreitet den CO-Grenzwert nur wenig und muss ausgetauscht werden.
 Können Sie dafür mehr als fünf Jahre bekommen?
     **Antwort:** Ja. Für rechtmäßig vor dem 1. April 2015 errichtete Anlagen verlängert sich die Frist bei Überschreitungen bis 100 % beim
-    CO und bis 20 % beim Abgasverlust auf höchstens acht Jahre; die genaue Frist steht im Prüfbericht (§ 21 Abs 3 Z 3 K-HeizVO). -/
+    CO und bis 20 % beim Abgasverlust auf höchstens acht Jahre; die genaue Frist steht im Prüfbericht (§ 21 Abs 3 Z 3 und Abs 7 Z 5 K-HeizVO). -/
 theorem frage_altanlage_acht_jahre :
     hoechstfrist { musterFall with errichtet := ⟨2010, 1, 1⟩ } = some (.jahre 8) ∧ hoechstfrist musterFall = some (.jahre 5) := by
   decide +kernel

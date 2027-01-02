@@ -63,6 +63,7 @@ Abfrage unter dem Gesetzestitel (VwGH, LVwG, VfGH): kein Rechtssatz gefunden (St
 * Nicht gerechnet: § 8 Abs 6 Satz 2 (Instandsetzung; Gesamtgrenze 50 v.H. des Tarifes über mehrere Reparaturen, „einmalig“) und Satz 3 (medizinisch oder sozial begründete Fälle bis 90 v.H. des Tarifes); § 8 Abs 1 Vorbehalt „§ 43 Abs 3 BLKUFG 1998“ und Sehstärkebedingung der Zeile 14 (Sehbehelfe, 0,5 Dioptrien).
 * Nicht gerechnet: das Absehen von der Rezeptgebühr (§ 3 Abs 2 letzter Satz); § 4 (Leistungen in anderen Ländern und im Ausland, 100 v.H. in mehreren Fällen); § 5 (außerordentliche Unterstützung); § 11 (Anstaltspflege, 100 v.H. der Gebührenklasse); § 14 Abs 5 Satz 2 (ärztlich verordnete Kuranwendungen).
 * Voraussetzungen, die die Funktionen dieses Moduls nicht prüfen (der Aufrufer muss sie ausschließen): Leistung durch Arzt oder Berechtigte (§ 2 Abs 1); kein Ersatz bei Behandlung durch sich selbst oder Angehörige (§ 6 Abs 2); Heilmittel außerhalb des Erstattungskodex nur mit Bewilligung und kein Ersatz für Gratisimpfungen (§ 7 Abs 3 und 5).
+* Die Tiroler Aufwertungszahl-Verordnungen (20000729, 20000812) ergehen nach dem Tiroler Teilhabegesetz und betreffen die Rezeptgebühr nicht.
 * § 13: allgemeine Vorsorgeuntersuchung (einmal jährlich) und behördlich angeordnete Seuchenmaßnahmen mit 100 v.H. der Tarife; für sie gelten die Sätze der Funktionen dieses Moduls nicht.
 
 -/

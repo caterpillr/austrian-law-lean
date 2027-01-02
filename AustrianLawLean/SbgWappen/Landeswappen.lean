@@ -219,7 +219,7 @@ def beispielWahlausschluss : Berechtigter :=
   { art := .natuerlich, tot := false, wahlausschluss := true, bestehtNicht := false,
     sitzVerlegt := false, konkursOderAusgleich := false }
 
-/-- Ein Wahlausschluss beendet das Recht einer natürlichen Person; -/
+/-- Ein Wahlausschluss beendet das Recht einer natürlichen Person. -/
 theorem wahlausschluss_erlischt_sbg :
     erloschen ⟨2027, 1, 2⟩ beispielWahlausschluss = true ∧
     erloschen ⟨2027, 1, 2⟩ { beispielWahlausschluss with wahlausschluss := false } = false := by
