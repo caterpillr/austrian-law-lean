@@ -72,6 +72,8 @@ eingebracht werden, gibt `antragPruefung` `offen` aus (frühere Fassungen nicht 
 @nicht-modelliert 10000058/p5/abs4: Kundmachung der Entscheidung in der Kärntner Landeszeitung
 -/
 
+-- Modultabelle: § 1 Abs 2b, § 3 K-VbefrG (Drittel, Bestätigung, 7 500 Unterschriften, Bevollmächtigte) | `drittelErreicht`, `bestaetigungFruehestens`, `antragGenug`, `antragPruefung`
+
 namespace AustrianLawLean.KtnVolksbefragung.Antrag
 
 open AustrianLawLean.Grundlagen

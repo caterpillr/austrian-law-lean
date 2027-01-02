@@ -44,13 +44,15 @@ nicht geprüft. § 18 Abs 2 und 3 gelten in der Fassung seit 1975.
 @nicht-modelliert 10000058/p18/abs3/satz2: Zahlungsfrist von acht Wochen nach der Durchführung; Fristende mit ungeklärter Verschiebung
 -/
 
+-- Modultabelle: § 18 K-VbefrG und Bauschbetrag-Verordnung 20000964 (1,50 Euro je Person) | `bauschbetragCent`, `bauschbetragFuer`
+
 namespace AustrianLawLean.KtnVolksbefragung.Kosten
 
 open AustrianLawLean.Grundlagen
 
 /-- Der Bauschbetrag in Cent: 150 Cent je verzeichneter Person im Wählerverzeichnis (Verordnung § 1). Die Lesart, ob das der ganze
     Kostenersatz oder das Drittel des Landes ist (§ 18 Abs 2), ist im Kopf genannt und hier nicht entschieden.
-    @key 20000964/p1 -/
+    @key 20000964/p1@LKT40020095 -/
 def bauschbetragCent (personen : Nat) : Nat :=
   personen * 150
 
@@ -58,7 +60,7 @@ def bauschbetragCent (personen : Nat) : Nat :=
     Verordnung): davor gibt es keine geprüfte Verordnung, also `none`.
     Der Anspruch nach § 18 Abs 3 (Bauschbeträge, Kostenersatz nach der Durchführung) ist die Regel dahinter.
     @key 10000058/p18/abs3/satz1
-    @key 20000964/p2 -/
+    @key 20000964/p2@LKT40020096 -/
 def bauschbetragFuer (durchfuehrung : Datum) (personen : Nat) : Option Nat :=
   let stichtag : Datum := ⟨2025, 1, 16⟩
   if Datum.lt durchfuehrung stichtag then none

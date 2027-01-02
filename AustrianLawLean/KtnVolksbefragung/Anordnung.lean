@@ -68,6 +68,8 @@ Das Modell übernimmt den Satz als Eingabe `frageOhneWertung` (Pflichtangabe, ke
 @nicht-modelliert 10000058/p2/abs5: mehrere Volksbefragungen am selben Tag sind erlaubt; Folgen nur im Abstimmungsverfahren (§ 14 Abs 9), nicht hier
 -/
 
+-- Modultabelle: §§ 1, 2 K-VbefrG (Anlass, Pflicht und Ermessen, Inhalt und Kundmachung der Verordnung) | `anordnung`, `abstimmungstagZulaessig`, `kundmachungRechtzeitig`, `verordnungPruefung`
+
 namespace AustrianLawLean.KtnVolksbefragung.Anordnung
 
 open AustrianLawLean.Grundlagen
