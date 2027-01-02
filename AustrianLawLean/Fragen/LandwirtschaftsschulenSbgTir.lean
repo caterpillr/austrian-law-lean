@@ -1,16 +1,18 @@
 import AustrianLawLean.SbgLWSchG.Berufsschulpflicht
+import AustrianLawLean.SbgLWSchG.Schulverhaeltnis
+import AustrianLawLean.TirLWSchG.Schulverhaeltnis
 import AustrianLawLean.TirLWSchG.Berufsschulpflicht
 
 /-!
-# Fragen: Berufsschulpflicht in der Land- und Forstwirtschaft in Salzburg und Tirol
+# Fragen: Land- und forstwirtschaftliche Schulen in Salzburg und Tirol
 
-Beispielfragen an die Module `SbgLWSchG.Berufsschulpflicht` und `TirLWSchG.Berufsschulpflicht`. Die Antworten gelten im Modell
+Beispielfragen an die Module `SbgLWSchG` und `TirLWSchG` (Berufsschulpflicht und Schulverhältnis). Die Antworten gelten im Modell
 (siehe Dateikopf der Module). Tatsachen wie Lehrverhältnis, Fachschule und Ansuchen sind dort als Eingaben genannt. Ob eine
 Behinderung die Schule unzumutbar macht, ist eine Wertung und hier mit `offen` angegeben, wo das Modell nicht entscheidet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Fragen zur Berufsschulpflicht in Salzburg und Tirol | `frage_sbg_lehrling_ohne_ausnahme`, `frage_sbg_fachschule`, `frage_sbg_gleichwertig`, `frage_sbg_berufsschule_strafe`, `frage_tir_vorher_besucht`, `frage_tir_gleichwertig`, `frage_tir_strafe`
+-- Modultabelle: Fragen zur Berufsschulpflicht in Salzburg und Tirol | `frage_sbg_lehrling_ohne_ausnahme`, `frage_sbg_fachschule`, `frage_sbg_gleichwertig`, `frage_sbg_berufsschule_strafe`, `frage_tir_vorher_besucht`, `frage_tir_gleichwertig`, `frage_tir_strafe`, `frage_tir_ein_fleck`, `frage_sbg_ein_fleck_berufsschule`, `frage_tir_beschwerde`, `frage_sbg_widerspruch_email`, `frage_sbg_fernbleiben_schulpflicht`, `frage_tir_zweimal_wiederholen`
 
 namespace AustrianLawLean.Fragen.LandwirtschaftsschulenSbgTir
 
@@ -73,5 +75,59 @@ theorem frage_tir_gleichwertig :
     Lehrberechtigten, wenn der Lehrling bei ihm wohnt (§ 14). -/
 theorem frage_tir_strafe :
     AustrianLawLean.TirLWSchG.Berufsschulpflicht.strafe (.berufsschulpflichtige true) false true = .bisZu 100000 := by decide
+
+/-! ## Schulverhältnis -/
+
+/-- **Frage:** Sie besuchen eine landwirtschaftliche Fachschule in Tirol und haben im Jahreszeugnis genau ein „Nicht genügend“.
+    Dürfen Sie trotzdem aufsteigen?
+    **Antwort:** Ja, wenn alle Pflichtgegenstände beurteilt sind, Sie im selben Fach nicht schon im Jahr davor ein „Nicht genügend“
+    hatten, das Fach später noch unterrichtet wird, kein vorgeschriebenes Praktikum fehlt und die Klassenkonferenz die Eignung
+    feststellt (§ 89 Abs 3 und 4 Tiroler Landwirtschaftliches Schulgesetz 2012). -/
+theorem frage_tir_ein_fleck :
+    AustrianLawLean.TirLWSchG.Schulverhaeltnis.aufsteigen AustrianLawLean.TirLWSchG.Schulverhaeltnis.muster = .berechtigt := by
+  decide
+
+/-- **Frage:** Sie besuchen in Salzburg eine landwirtschaftliche Berufsschule und haben ein „Nicht genügend“ in einem Fach, das es
+    in keiner höheren Schulstufe gibt. Dürfen Sie aufsteigen?
+    **Antwort:** Nein. In Salzburg muss der Gegenstand auch an der Berufsschule in einer höheren Schulstufe vorgesehen sein (§ 58
+    Abs 2 Salzburger Landwirtschaftliches Schulgesetz 2018). Sie können aber eine Wiederholungsprüfung ablegen (§ 57 Abs 1), außer
+    die Note beruht auf einer Nachtragsprüfung. -/
+theorem frage_sbg_ein_fleck_berufsschule :
+    AustrianLawLean.SbgLWSchG.Schulverhaeltnis.aufsteigen
+        { AustrianLawLean.SbgLWSchG.Schulverhaeltnis.muster with fachschule := false, hoeherVorgesehen := false } = .nichtBerechtigt ∧
+      AustrianLawLean.SbgLWSchG.Schulverhaeltnis.wiederholungspruefung 1 0 = some true := by decide
+
+/-- **Frage:** Eine landwirtschaftliche Schule in Tirol hat Ihnen am 8. Juni 2026 den Bescheid zugestellt, dass Sie nicht aufsteigen
+    dürfen und Ihr Widerspruch erfolglos war. Können Sie sich mit der Beschwerde drei Wochen Zeit lassen?
+    **Antwort:** Nein. Sie haben fünf Tage, um die Beschwerde an das Landesverwaltungsgericht bei der Schule einzubringen, hier bis
+    15. Juni 2026; bei Versand mit der Post genügt die Aufgabe an diesem Tag (§ 117a Abs 1 Tiroler Landwirtschaftliches
+    Schulgesetz 2012, § 33 Abs 3 AVG). -/
+theorem frage_tir_beschwerde :
+    AustrianLawLean.TirLWSchG.Schulverhaeltnis.beschwerde ⟨2026, 6, 8⟩ ⟨2026, 6, 15⟩ = some .ja ∧
+      AustrianLawLean.TirLWSchG.Schulverhaeltnis.beschwerde ⟨2026, 6, 8⟩ ⟨2026, 6, 29⟩ = some .nein := by decide +kernel
+
+/-- **Frage:** Darf man in Salzburg den Widerspruch gegen eine Entscheidung der landwirtschaftlichen Schule per E-Mail schicken?
+    **Antwort:** Nein. Er ist schriftlich in Papierform oder per Telefax innerhalb von fünf Werktagen bei der Schule einzubringen
+    (§ 97 Abs 1 Salzburger Landwirtschaftliches Schulgesetz 2018). -/
+theorem frage_sbg_widerspruch_email :
+    AustrianLawLean.SbgLWSchG.Schulverhaeltnis.widerspruch ⟨2026, 6, 8⟩ ⟨2026, 6, 10⟩ .email = some .nein := by decide +kernel
+
+/-- **Frage:** Ihr schulpflichtiges Kind fehlt in Salzburg seit zwei Wochen unentschuldigt in der landwirtschaftlichen Fachschule.
+    Gilt es damit als abgemeldet?
+    **Antwort:** Nein. Die Abmeldung durch Fernbleiben gilt nur nach der allgemeinen Schulpflicht (§ 72 Abs 6 Salzburger
+    Landwirtschaftliches Schulgesetz 2018). Die Erziehungsberechtigten sind aber über das Fernbleiben zu informieren. -/
+theorem frage_sbg_fernbleiben_schulpflicht :
+    AustrianLawLean.SbgLWSchG.Schulverhaeltnis.abgemeldet
+      { AustrianLawLean.SbgLWSchG.Schulverhaeltnis.musterFern with schulpflichtErfuellt := false, tage := 14 }
+      ⟨2026, 6, 30⟩ = some .nein := by decide +kernel
+
+/-- **Frage:** Sie haben in Tirol an einer landwirtschaftlichen Fachschule schon einmal eine Schulstufe wiederholt. Dürfen Sie noch
+    einmal eine wiederholen?
+    **Antwort:** Nein, außer die Schulleitung verlängert auf Ihr Ansuchen die Höchstdauer um ein Schuljahr. Das kann sie, wenn der
+    längere Besuch durch Krankheit, eine freiwillige Wiederholung oder gleichwertige Gründe bedingt ist (§ 90 Abs 3 Tiroler
+    Landwirtschaftliches Schulgesetz 2012). -/
+theorem frage_tir_zweimal_wiederholen :
+    AustrianLawLean.TirLWSchG.Schulverhaeltnis.wiederholen false 1 false = .darfNicht ∧
+      AustrianLawLean.TirLWSchG.Schulverhaeltnis.wiederholen false 1 true = .darf := by decide
 
 end AustrianLawLean.Fragen.LandwirtschaftsschulenSbgTir
