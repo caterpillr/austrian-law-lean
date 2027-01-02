@@ -83,14 +83,14 @@ def abUndAuf (z n : Nat) : Nat × Nat := (z / n, (z + n - 1) / n)
 
 /-! ## Monatsentgelt und Dienstzulagen (§ 48o) -/
 
-/-- § 48o Abs 1: Aus welcher Spalte des § 90e Abs 1 das Monatsentgelt stammt. @key p48o/abs1/satz1 @key p48o/abs1/z1 @key p48o/abs1/z2 @key p48o/abs1/z3 -/
+/-- § 48o Abs 1: Aus welcher Spalte des § 90e Abs 1 das Monatsentgelt stammt. @key 10008115/p48o/abs1/satz1 @key 10008115/p48o/abs1/z1 @key 10008115/p48o/abs1/z2 @key 10008115/p48o/abs1/z3 -/
 def entgeltSpalte : PH → String
   | .ph1 => "l ph"
   | .ph2 => "l 1"
   | .ph3 => "l 2a 2"
 
 /-- § 48o Abs 2: Fixentgelt der Assistenz in Cent (abgerundet, aufgerundet): 83 % des Monatsentgelts l 1 Stufe 1 (Eingabe).
-    @key p48o/abs2/satz1 -/
+    @key 10008115/p48o/abs2/satz1 -/
 def fixentgeltAssistenz (l1Stufe1Cent : Nat) : Nat × Nat := abUndAuf (l1Stufe1Cent * 83) 100
 
 example : entgeltSpalte .ph1 = "l ph" ∧ entgeltSpalte .ph2 = "l 1" ∧ entgeltSpalte .ph3 = "l 2a 2" ∧
@@ -98,7 +98,7 @@ example : entgeltSpalte .ph1 = "l ph" ∧ entgeltSpalte .ph2 = "l 1" ∧ entgelt
 
 /-- § 48o Abs 3 und Abs 7: Dienstzulage in Cent am Tag `tag`. Nicht für die Assistenz (Fixentgelt). Während der Zuweisung an eine Schule
     (§ 48f Abs 2) ruht sie. Die Assistenz bekommt keine (0, Fixentgelt nach Abs 2). `none`: früher als 1. Juli 2026.
-    @key p48o/abs3/satz1 @key p48o/abs3/satz2 @key p48o/abs3/z1 @key p48o/abs3/z2 @key p48o/abs7 -/
+    @key 10008115/p48o/abs3/satz1 @key 10008115/p48o/abs3/satz2 @key 10008115/p48o/abs3/z1 @key 10008115/p48o/abs3/z2 @key 10008115/p48o/abs7 -/
 def dienstzulage (tag : Datum) (g : PH) (assistenz schulzuweisung : Bool) : Option Nat :=
   if Datum.lt tag stand2026 then none
   else if assistenz || schulzuweisung then some 0
@@ -106,17 +106,17 @@ def dienstzulage (tag : Datum) (g : PH) (assistenz schulzuweisung : Bool) : Opti
 
 /-- § 48o Abs 5: Zulage der Institutsleitung; ob neben oder statt Abs 3, sagt der Text nicht. Während der Zuweisung an eine Schule sagt er
     zu Abs 5 nichts.
-    @key p48o/abs5 -/
+    @key 10008115/p48o/abs5 -/
 def institutsleitungsZulage (tag : Datum) (institutsleitung schulzuweisung : Bool) : Option Nat :=
   if Datum.lt tag stand2026 || schulzuweisung then none else some (if institutsleitung then 83790 else 0)
 
 /-- § 48o Abs 3 Schlussteil: 71,35 % der Dienstzulage gelten als Abgeltung für zeitliche Mehrleistungen (Cent, abgerundet und aufgerundet).
-    @key p48o/abs3/s1 -/
+    @key 10008115/p48o/abs3/s1 -/
 def zeitanteil (zulageCent : Nat) : Nat × Nat := abUndAuf (zulageCent * 7135) 10000
 
 /-- § 48o Abs 4 Satz 1: Sind Mehrleistungen mit Monatsentgelt und Dienstzulage abgegolten? Für die Assistenz sagt Abs 2 Satz 1 dasselbe.
     Die §§ 16 bis 18 GehG gelten nicht (Satz 2 und Abs 2 Satz 2).
-    @key p48o/abs4/satz1 @key p48o/abs4/satz2 @key p48o/abs2/satz2 -/
+    @key 10008115/p48o/abs4/satz1 @key 10008115/p48o/abs4/satz2 @key 10008115/p48o/abs2/satz2 -/
 def mehrleistungsverguetungNachGehG (vertragshochschullehrperson : Bool) : Wertung := if vertragshochschullehrperson then .nein else .offen
 
 example : dienstzulage ⟨2027, 1, 1⟩ .ph1 false false = some 67610 ∧ dienstzulage ⟨2027, 1, 1⟩ .ph2 false false = some 37570 ∧
@@ -131,7 +131,7 @@ example : dienstzulage ⟨2027, 1, 1⟩ .ph1 false false = some 67610 ∧ dienst
 /-- § 48o Abs 6 Satz 1: Differenzzulage der Entlohnungsgruppe ph 3 mit den Erfordernissen für ph 2 (Anlage 1 Z 22b BDG): Entgelt ph 2 in
     der Überstellungsstufe minus eigenes Monatsentgelt. `none`: die ph-2-Stufe liegt nicht über dem eigenen Entgelt, dazu sagt der Satz
     nichts.
-    @key p48o/abs6/satz1 -/
+    @key 10008115/p48o/abs6/satz1 -/
 def differenzzulage (g : PH) (erfordernissePh2 : Bool) (entgeltPh2Cent eigenesEntgeltCent : Nat) : Option Nat :=
   if !(decide (g = .ph3) && erfordernissePh2) then some 0
   else if eigenesEntgeltCent < entgeltPh2Cent then some (entgeltPh2Cent - eigenesEntgeltCent) else none
@@ -141,7 +141,7 @@ example : differenzzulage .ph3 true 400000 350000 = some 50000 ∧ differenzzula
 
 /-- § 48o Abs 8: Bei der erstmaligen Einreihung in ph 2 oder ph 3 gilt jemand mit Bachelor of Education (180 ECTS) oder Akademiediplom bei
     § 15 Abs 4 und 5 als Vertragsbediensteter mit Hochschulbildung nach Z 1.12a der Anlage 1 zum BDG.
-    @key p48o/abs8/satz1 @key p48o/abs8/z1 @key p48o/abs8/z2 @key p48o/abs8/s1 -/
+    @key 10008115/p48o/abs8/satz1 @key 10008115/p48o/abs8/z1 @key 10008115/p48o/abs8/z2 @key 10008115/p48o/abs8/s1 -/
 def giltAlsHochschulbildung112a (ersteinreihungPh2Oder3 bachelorOfEducation akademiediplom : Bool) : Wertung :=
   if ersteinreihungPh2Oder3 && (bachelorOfEducation || akademiediplom) then .ja else .offen
 
@@ -156,7 +156,7 @@ inductive Lehrtyp
   deriving DecidableEq, Repr
 
 /-- § 48p Abs 1, 4 und 5: Grenzwert in Lehrveranstaltungsstunden vor Teilbeschäftigung und Kürzung.
-    @key p48p/abs1 @key p48p/abs4 @key p48p/abs5 -/
+    @key 10008115/p48p/abs1 @key 10008115/p48p/abs4 @key 10008115/p48p/abs5 -/
 def grenzwert : Lehrtyp → PH → Nat
   | .normal, _ => 320
   | .institutsleitung, _ => 64
@@ -167,22 +167,22 @@ def grenzwert : Lehrtyp → PH → Nat
 /-- § 48p Abs 5a und 6: Grenzwert in Zehntausendstel Stunden. `monate`: volle Monate nach Ende des Dienstverhältnisses während des
     Studienjahres mit Alterspension (0, wenn Abs 5a nicht greift); je Monat 8,33 % weniger. Abs 6: bei `promille` unter 1000 gilt statt 320
     der Anteil. `none`: ein ersetzter Grenzwert (64 oder 160) trifft mit Teilbeschäftigung zusammen, oder Teilbeschäftigung mit Abs 5a.
-    @key p48p/abs5a @key p48p/abs6 -/
+    @key 10008115/p48p/abs5a @key 10008115/p48p/abs6 -/
 def schwelle (t : Lehrtyp) (g : PH) (promille monate : Nat) : Option Nat :=
   if promille < 1000 then
     if grenzwert t g = 320 ∧ monate = 0 then some (320 * promille * 10) else none
   else some (grenzwert t g * (10000 - 833 * min monate 12))
 
 /-- § 48p Abs 7: Stunden an der Praxisschule zählen für den Anspruch nicht.
-    @key p48p/abs7 -/
+    @key 10008115/p48p/abs7 -/
 def anrechenbareStunden (gesamt praxisschule : Nat) : Nat := gesamt - praxisschule
 
-/-- § 48p Abs 2: Satz je 32 Stunden über dem Grenzwert, in Cent. @key p48p/abs2/satz1 @key p48p/abs2/z1 @key p48p/abs2/z2 -/
+/-- § 48p Abs 2: Satz je 32 Stunden über dem Grenzwert, in Cent. @key 10008115/p48p/abs2/satz1 @key 10008115/p48p/abs2/z1 @key 10008115/p48p/abs2/z2 -/
 def satzCent (g : PH) : Nat := if g = .ph1 then 12130 else 6050
 
 /-- § 48p Abs 2 Schlussteil: Monatliche Vergütung in Cent (abgerundet, aufgerundet), aliquot für Stunden, die kein Vielfaches von 32 erreichen.
     `none` vor dem 1. Juli 2026, bei offenem Grenzwert und für die Assistenz (Spannungen).
-    @key p48p/abs2/s1 -/
+    @key 10008115/p48p/abs2/s1 -/
 def lehrverguetung (tag : Datum) (g : PH) (assistenz : Bool) (t : Lehrtyp) (stunden promille monate : Nat) : Option (Nat × Nat) :=
   if Datum.lt tag stand2026 || assistenz then none
   else (schwelle t g promille monate).map (fun s => abUndAuf ((stunden * 10000 - s) * satzCent g) (32 * 10000))
@@ -220,7 +220,7 @@ example : lehrverguetung ⟨2027, 1, 1⟩ .ph1 false .normal 352 1000 0 = some (
 /-- § 48p Abs 3 mit § 15 Abs 5 GehG: Ruhenszeitraum bei längerer Abwesenheit. `beginn`: erster Abwesenheitstag, `letzterTag` der Abwesenheit,
     `ausgenommeneTage`: Urlaub mit Bezügen, Dienstunfall und akute Belastungsreaktion innerhalb der Abwesenheit. Vom letzten Tag der (so
     verlängerten) Monatsfrist bis zum letzten Abwesenheitstag; `none`: die Abwesenheit ist nicht länger als die Frist.
-    @key p48p/abs3 -/
+    @key 10008115/p48p/abs3 -/
 def ruhenszeitraum (beginn letzterTag : Datum) (ausgenommeneTage : Nat) : Option (Datum × Datum) :=
   let fristende := Datum.plusTage (Datum.vortag (Datum.plusMonate beginn 1)) ausgenommeneTage
   if Datum.lt fristende letzterTag then some (fristende, letzterTag) else none
@@ -233,21 +233,21 @@ example : ruhenszeitraum ⟨2027, 3, 1⟩ ⟨2027, 4, 15⟩ 0 = some (⟨2027, 3
 /-! ## Leistungsprämien (§ 48q) -/
 
 /-- § 48q Abs 3: Jährlich bereitzustellender Betrag in Cent (abgerundet, aufgerundet): 2,14 % der Entgeltsumme.
-    @key p48q/abs3/satz1 -/
+    @key 10008115/p48q/abs3/satz1 -/
 def praemienBudget (entgeltsummeCent : Nat) : Nat × Nat := abUndAuf (entgeltsummeCent * 214) 10000
 
 /-- § 48q Abs 1: Leistungsprämien „können“ gezahlt werden, jederzeit widerrufbar; ein Anspruch folgt nicht.
-    @key p48q/abs1 -/
+    @key 10008115/p48q/abs1 -/
 def anspruchAufLeistungspraemie : Wertung := .offen
 
 example : praemienBudget 100000000 = (2140000, 2140000) ∧ praemienBudget 10001 = (214, 215) ∧ anspruchAufLeistungspraemie = .offen := by decide
 
 /-! ## Nicht modellierte Stellen
 
-@nicht-modelliert p48o/abs6/satz2: Bemessung der Differenzzulage nach § 59e GehG (Änderungen bei Vorrückung); Gehaltsgesetz nicht formalisiert
-@nicht-modelliert p48q/abs2: Leistungsprämie nach Ermessen der Rektorin oder des Rektors in engem zeitlichem Zusammenhang; Maßstab ohne Zahl
-@nicht-modelliert p48q/abs3/satz2: Aufteilung der Mittel auf die Hochschulen nach Personalständen; Verteilung ohne Rechenregel
-@nicht-modelliert p48q/abs4: § 19 GehG (Belohnung) gilt nicht; daraus folgt keine Rechnung
+@nicht-modelliert 10008115/p48o/abs6/satz2: Bemessung der Differenzzulage nach § 59e GehG (Änderungen bei Vorrückung); Gehaltsgesetz nicht formalisiert
+@nicht-modelliert 10008115/p48q/abs2: Leistungsprämie nach Ermessen der Rektorin oder des Rektors in engem zeitlichem Zusammenhang; Maßstab ohne Zahl
+@nicht-modelliert 10008115/p48q/abs3/satz2: Aufteilung der Mittel auf die Hochschulen nach Personalständen; Verteilung ohne Rechenregel
+@nicht-modelliert 10008115/p48q/abs4: § 19 GehG (Belohnung) gilt nicht; daraus folgt keine Rechnung
 -/
 
 end AustrianLawLean.VBG.HochschulEntgelt
