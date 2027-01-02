@@ -5,35 +5,29 @@ import AustrianLawLean.Grundlagen.Datum
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, geltende Fassung am 2. Jänner 2027. Gesetzesnummer `20000421`. § 1 in der Fassung LGBl. Nr. 130/2015 und
-LGBl. Nr. 66/2026, in Kraft seit 1. 1. 2027 (LVB40045990); § 2 LVB40045991 (Fassung LGBl. Nr. 66/2026, Inkrafttreten
-1. 1. 2027). § 0 LVB40011105. Die frühere Fassung von § 1 (LVB40011112, 23. 12. 2015 bis 31. 12. 2026, und
-LVB40005994, 1. 10. 2013 bis 22. 12. 2015) hat eine andere Liste und ist hier **nicht** hinterlegt.
-Ermächtigung: § 33 Abs 5 des Kinder- und Jugendhilfegesetzes, LGBl. Nr. 29/2013 (Bezugsgesetz 20000417; dessen Text ist
-in diesem Modell nicht hinterlegt).
+Fassung: RIS, abgerufen am 2. Jänner 2027. Gesetzesnummer `20000421`. § 1 hat drei Fassungen: `LVB40005994` (1. 10. 2013
+bis 22. 12. 2015), `LVB40011112` (LGBl. Nr. 130/2015, 23. 12. 2015 bis 31. 12. 2026) und `LVB40045990` (LGBl. Nr. 66/2026, seit
+1. 1. 2027); § 2 `LVB40045991`. Ermächtigung: § 33 Abs 5 des Kinder- und Jugendhilfegesetzes, LGBl. Nr.
+29/2013 (`20000417`).
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Die Liste in § 1 gilt seit dem 1. 1. 2027 (LGBl. Nr. 66/2026, § 2 Abs 2). Das Inkrafttreten der Verordnung selbst ist der
-1. 10. 2013 (§ 2 Abs 1). Übergangsbestimmungen enthält der Text nicht; die Liste vor dem 1. 1. 2027 ist nicht hinterlegt, deshalb gibt das Modell
-für diese Tage `andereFassung` zurück.
+§ 2 Abs 1: Inkrafttreten am 1. 10. 2013; § 2 Abs 2: Die Änderung LGBl. Nr. 66/2026 trat am 1. 1. 2027 in Kraft. Bis 31. 12. 2026
+stand in der Liste auch § 30 (Tageseltern). Übergangsbestimmungen enthält der Text nicht; das Modell nimmt die Fassung des
+Tages der Entscheidung (`stichtag`). Vor dem 1. 10. 2013 sagt es nichts (`vorVerordnung`).
 
 Modelliert wird, für welche Paragraphen und Absätze des Kinder- und Jugendhilfegesetzes die Bezirkshauptmannschaft
-zuständig ist, nach dem Stand ab 1. 1. 2027.
+zuständig ist.
 
 ## Lesarten
 
-* **Stichtag.** Die Liste gilt ab 1. 1. 2027. Für einen früheren Stichtag gibt das Modell `andereFassung` zurück: Die damalige
-  Liste ist nicht hinterlegt, also ist nichts darüber gesagt, nicht „nein“.
 * **Absätze.** Die Liste nennt Paragraphen, bei drei davon mit Ausnahmen („mit Ausnahme des Abs. 2“). Ein Paragraph ohne
-  Ausnahme wird mit allen seinen Absätzen übertragen (Lesart des Satzes „werden … übertragen“). Ein Absatz, der ausgenommen
-  ist, bleibt bei der Landesregierung (`beiLandesregierung`), weil die Verordnung ihn ausdrücklich nicht überträgt.
-* **Eingabe `absatz`.** Für einen Paragraphen ohne Absatzzahl wird Abs 1 eingesetzt, weil bei diesen Paragraphen keine Ausnahme
-  ihn berührt. Das gilt nur für die hier genannten Paragraphen.
-* **Rechte und Pflichten (§ 1 Abs 2 der Verordnung).** Mit der Übertragung gehen die damit
-  korrespondierenden Rechte und Pflichten nach den Abschnitten 4 bis 6 des Gesetzes über, einschließlich der Bescheide nach
-  § 39 Abs 5. Das ist im Modell nicht als eigene Funktion geführt: Die Übertragung selbst ist die Antwort.
+  Ausnahme wird mit allen seinen Absätzen übertragen. Ein ausgenommener Absatz bleibt bei der Landesregierung. Ob es den
+  Absatz im Gesetz gibt, prüft das Modell nicht.
+* **§ 39 Abs 5 des Gesetzes** (Bescheid über eine Auskunft). § 1 Abs 2 lässt die Pflicht zur Erlassung solcher Bescheide mit der
+  übertragenen Zuständigkeit übergehen (`folgtDerAngelegenheit`). In der Fassung bis 22. 12. 2015 fehlt dieser Zusatz
+  (`nichtGeregelt`).
 
 ## Rechtsprechung
 
@@ -42,26 +36,23 @@ Vwgh, Lvwg und Vfgh, kein Rechtssatz. Keine Rechtsprechung im Modell.
 
 ## Befunde
 
-* **Pflegekindergeld, Abs 2 bleibt bei der Landesregierung.** Die Verordnung nimmt § 27 Abs 2 des Gesetzes ausdrücklich aus
-  (Beispiel `ueb_pflegekindergeld_absatz2`). Abs 1 geht an die Bezirkshauptmannschaft. Die Pflegekindergeldverordnung
-  (20000418) ist daneben nicht geprüft.
-* **Die Liste ändert sich zum 1. 1. 2027.** Was vor diesem Tag galt, kann das Modell nicht sagen (`andereFassung`). Eine Frage
-  über eine Entscheidung aus dem Jahr 2026 braucht die frühere Liste, die hier fehlt.
-* **§ 33 wird nur teilweise übertragen.** Abs 1 bis 3, 5 und 6 bleiben bei der Landesregierung; Abs 4 geht an die
-  Bezirkshauptmannschaft (`traegerAbsatz4`).
+* **Vom Pflegekindergeld bleibt nur die Verordnungsermächtigung bei der Landesregierung:** § 27 Abs 2 des Gesetzes ist der
+  Absatz, nach dem die Höhe durch Verordnung festgelegt wird; Abs 1 und 3 gehen an die Bezirkshauptmannschaft
+  (`ueb_pflegekindergeld_absatz2`).
+* **§ 33 wird nur teilweise übertragen.** Abs 1 bis 3, 5 und 6 bleiben bei der Landesregierung, Abs 4 geht an die
+  Bezirkshauptmannschaft (`ueb_traeger_absatz4`).
+* **§ 30 (Tageseltern) steht seit 2027 nicht mehr in der Liste** (`ueb_tageseltern_bis_2026`).
 
 ## Nicht modelliert
 
-* § 1 Abs 1 „örtlich zuständige Bezirkshauptmannschaft“: welche Bezirkshauptmannschaft für einen Ort zuständig ist, folgt aus
-  der Gemeindezuordnung und ist hier keine Eingabe.
-* § 2 Abs 2 Inkrafttreten der Änderung (LGBl. Nr. 66/2026) und § 2 Abs 1 (Inkrafttreten 1. 10. 2013): als Daten in der
-  Kopfzeile festgehalten, sonst keine Rechenregel.
-* Die Paragraphen des Gesetzes, die nicht in der Liste stehen (etwa § 25): sie fallen nicht unter diese
-  Verordnung; ob die Landesregierung oder eine andere Stelle zuständig ist, bestimmt das Gesetz (`nichtGeregelt`).
-* Das Bezugsgesetz (20000417) und die Pflegekindergeldverordnung (20000418, neben dieser Verordnung genannt): nicht
-  in der Bibliothek, nicht geprüft.
+* § 1 Abs 1 „örtlich zuständige Bezirkshauptmannschaft“: welche das ist, ist hier keine Eingabe.
+* § 1 Abs 2 sonst: der Übergang der Rechte und Pflichten nach den Abschnitten 4 bis 6 ist keine eigene Funktion.
+* Die Paragraphen des Gesetzes, die nicht in der Liste stehen (etwa § 25): Die Verordnung sagt dazu nichts (`nichtGeregelt`).
+* Die Tageseltern nach dem 31. 12. 2026 (LGBl. Nr. 52/2026, Tageseltern-Sammelnovelle): nicht geprüft.
 
 -/
+
+-- Modultabelle: Zuständigkeiten der Kinder- und Jugendhilfe, die in Vorarlberg an die Bezirkshauptmannschaften gehen | `ueb_pflegekindergeld_absatz2`, `ueb_tageseltern_bis_2026`
 
 namespace AustrianLawLean.VbgKJHUebertragung
 
@@ -75,24 +66,27 @@ inductive Zustaendigkeit where
   | beiLandesregierung
   /-- Die Verordnung nennt den Paragraphen nicht: Sie sagt dazu nichts (kein „nein“). -/
   | nichtGeregelt
-  /-- Der Stichtag liegt vor 1. 1. 2027: die frühere Liste ist hier nicht hinterlegt. -/
-  | andereFassung
+  /-- § 1 Abs 2: Die Pflicht zum Bescheid geht mit der jeweils übertragenen Zuständigkeit. -/
+  | folgtDerAngelegenheit
+  /-- Der Stichtag liegt vor dem 1. 10. 2013. -/
+  | vorVerordnung
   deriving DecidableEq, Repr
 
-/-- § 1 Abs 1 in der Fassung ab 1. 1. 2027: Paragraph und die davon ausgenommenen Absätze.
-    Ohne Ausnahme steht eine leere Liste. Für § 33 sind Abs 1 bis 3, 5 und 6 ausgenommen. @key p1/abs1 -/
+/-- § 1 Abs 1 in der Fassung seit 1. 1. 2027: Paragraph und die davon ausgenommenen Absätze (leer: ohne Ausnahme). -/
 def uebertragen : List (Nat × List Nat) :=
   [ (17, []), (18, []), (19, []), (20, []), (21, []), (22, []), (23, []), (24, []), (26, []),
     (27, [2]), (28, []), (29, [7]), (33, [1, 2, 3, 5, 6]) ]
 
-/-- Gilt die Liste am Stichtag? Ab dem 1. 1. 2027 (`Datum` ⟨2027, 1, 1⟩). @key p2/abs2 @nicht-modelliert p2/abs1: Inkrafttreten 1. 10. 2013: Datum im Kopf, keine Rechenregel -/
-def listeGilt (stichtag : Datum) : Bool :=
-  Datum.toTag (⟨2027, 1, 1⟩ : Datum) ≤ Datum.toTag stichtag
+/-- Die Liste am Stichtag: bis 31. 12. 2026 zusätzlich § 30 (Tageseltern). -/
+def liste (stichtag : Datum) : List (Nat × List Nat) :=
+  if Datum.toTag stichtag < Datum.toTag ⟨2027, 1, 1⟩ then (30, []) :: uebertragen else uebertragen
 
-/-- Zuständigkeit für einen Paragraphen und Absatz des Kinder- und Jugendhilfegesetzes am `stichtag`. @key p1/abs1 @key p1/abs2 @nicht-modelliert p0: Kopfzeile ohne Regel -/
+/-- Zuständigkeit für einen Paragraphen und Absatz des Kinder- und Jugendhilfegesetzes am `stichtag`. @key 20000421/p1@LVB40045990/abs1 @key 20000421/p1@LVB40045990/abs2 @key 20000421/p2@LVB40045991/abs1 @key 20000421/p2@LVB40045991/abs2 -/
 def zustaendigkeit (stichtag : Datum) (paragraph absatz : Nat) : Zustaendigkeit :=
-  if listeGilt stichtag = false then .andereFassung
-  else match uebertragen.find? (fun e => e.1 == paragraph) with
+  if Datum.toTag stichtag < Datum.toTag ⟨2013, 10, 1⟩ then .vorVerordnung
+  else if paragraph = 39 ∧ absatz = 5 then
+    if Datum.toTag stichtag < Datum.toTag ⟨2015, 12, 23⟩ then .nichtGeregelt else .folgtDerAngelegenheit
+  else match (liste stichtag).find? (fun e => e.1 == paragraph) with
     | none => .nichtGeregelt
     | some (_, ausnahmen) =>
         if ausnahmen.contains absatz then .beiLandesregierung else .bezirkshauptmannschaft
@@ -112,10 +106,18 @@ theorem ueb_traeger_absatz4 :
 /-- Beispiel: § 25 ist in der Liste nicht genannt: Die Verordnung sagt nichts, also `nichtGeregelt`, nicht „nein“. -/
 theorem ueb_nicht_genannt : zustaendigkeit ⟨2027, 1, 1⟩ 25 1 = .nichtGeregelt := by decide
 
-/-- Beispiel: Am 31. 12. 2026 gilt die frühere Liste, die hier nicht steht: `andereFassung`, am 1. 1. 2027 die neue. -/
-theorem ueb_stichtag_grenze :
-    zustaendigkeit ⟨2026, 12, 31⟩ 17 1 = .andereFassung ∧
-      zustaendigkeit ⟨2027, 1, 1⟩ 17 1 = .bezirkshauptmannschaft := by decide
+/-- Beispiel: § 30 (Tageseltern) bis 31. 12. 2026 bei der Bezirkshauptmannschaft, seit 1. 1. 2027 nicht mehr genannt. -/
+theorem ueb_tageseltern_bis_2026 :
+    zustaendigkeit ⟨2026, 12, 31⟩ 30 1 = .bezirkshauptmannschaft ∧ zustaendigkeit ⟨2027, 1, 1⟩ 30 1 = .nichtGeregelt ∧
+      zustaendigkeit ⟨2026, 12, 31⟩ 17 1 = .bezirkshauptmannschaft := by decide
+
+/-- Beispiel: Am 30. 9. 2013 gibt es die Verordnung noch nicht, am 1. 10. 2013 schon. -/
+theorem ueb_beginn :
+    zustaendigkeit ⟨2013, 9, 30⟩ 17 1 = .vorVerordnung ∧ zustaendigkeit ⟨2013, 10, 1⟩ 17 1 = .bezirkshauptmannschaft := by decide
+
+/-- Beispiel: der Bescheid über eine Auskunft (§ 39 Abs 5) vor und nach dem 23. 12. 2015. -/
+theorem ueb_auskunftsbescheid :
+    zustaendigkeit ⟨2015, 12, 22⟩ 39 5 = .nichtGeregelt ∧ zustaendigkeit ⟨2015, 12, 23⟩ 39 5 = .folgtDerAngelegenheit := by decide
 
 /-- Beispiel: § 29 Abs 7 (Adoption) bleibt bei der Landesregierung, Abs 1 geht an die Bezirkshauptmannschaft. -/
 theorem ueb_adoption_ausnahme :

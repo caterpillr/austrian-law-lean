@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Datum
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 2. Jänner 2027. Gesetzesnummer `20000720`, Dokumente (in Kraft seit 15. 5. 2018):
-§ 0 LTI40040947, § 1 LTI40040944 (Vergütung), § 2 LTI40040945 (Auszahlung), § 3 LTI40040946 (Inkrafttreten, Außerkrafttreten
+§ 1 LTI40040944 (Vergütung), § 2 LTI40040945 (Auszahlung), § 3 LTI40040946 (Inkrafttreten, Außerkrafttreten
 der Verordnung LGBl. Nr. 101/2001). Ermächtigung: § 10 Abs 6 des Tiroler Kinder- und Jugendhilfegesetzes, LGBl. Nr. 150/2013,
 zuletzt geändert LGBl. Nr. 32/2017 (Bezugsgesetz 20000550).
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -59,6 +59,8 @@ Lvwg und Vfgh, kein Rechtssatz. Keine Rechtsprechung im Modell.
 
 -/
 
+-- Modultabelle: Sitzungsvergütung des Kinder- und Jugendhilfebeirates Tirol | `tirol_keine_verguetung_k`, `tirol_dauer_grenze`
+
 namespace AustrianLawLean.TirKJHBeirat
 
 open AustrianLawLean.Grundlagen
@@ -90,14 +92,14 @@ inductive Ergebnis where
 def verguetungBetrag (vorsitz : Bool) : Nat := if vorsitz then 4000 else 2800
 
 /-- Vergütung einer Sitzung. Eingaben sind Tatsachen ohne Voreinstellung.
-    `vorsitz` gilt nur für die aus dem Kreis gewählte Vorsitzende (§ 1, „aus diesem Kreis gewählten“). @key p1 @nicht-modelliert p0: Kopfzeile ohne Regel -/
+    `vorsitz` gilt nur für die aus dem Kreis gewählte Vorsitzende (§ 1, „aus diesem Kreis gewählten“). @key 20000720/p1@LTI40040944 -/
 def verguetung (gruppe : Gruppe) (vorsitz teilgenommen : Bool) (dauerMinuten : Nat) : Ergebnis :=
   if verguetet gruppe = false then .keineVerguetung
   else if teilgenommen = false then .betrag 0
   else if 150 < dauerMinuten then .offen
   else .betrag (verguetungBetrag (vorsitz && verguetet gruppe))
 
-/-- Vergütung am Stichtag; vor dem 15. 5. 2018 (Beginn der RIS-Fassung) sagt das Modell nichts (`vorFassung`). @key p3/abs1 @nicht-modelliert p3/abs2: Außerkrafttreten der Verordnung LGBl. Nr. 101/2001: keine Rechenregel @nicht-modelliert p2: Auszahlung am Jahresende durch das Land: Fälligkeit, keine Rechenregel -/
+/-- Vergütung am Stichtag; vor dem 15. 5. 2018 (Beginn der RIS-Fassung) sagt das Modell nichts (`vorFassung`). @key 20000720/p3@LTI40040946/abs1 @nicht-modelliert 20000720/p3@LTI40040946/abs2: Außerkrafttreten der Verordnung LGBl. Nr. 101/2001: keine Rechenregel @nicht-modelliert 20000720/p2@LTI40040945: Auszahlung am Jahresende durch das Land: Fälligkeit, keine Rechenregel -/
 def verguetungAmStichtag (stichtag : Datum) (gruppe : Gruppe) (vorsitz teilgenommen : Bool) (dauerMinuten : Nat) :
     Ergebnis :=
   if Datum.toTag stichtag < Datum.toTag ⟨2018, 5, 15⟩ then .vorFassung
