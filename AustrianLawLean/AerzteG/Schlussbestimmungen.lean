@@ -11,7 +11,7 @@ Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Ärztegesetz 1998 
 § 227 (`NOR40107078`), § 228 (`NOR40114463`), § 229 (`NOR40114480`), § 231 (`NOR40141314`), § 232 (`NOR40150181`),
 § 233 (`NOR40150182`), § 234 (`NOR40163053`), § 236 (`NOR40170097`), § 237 (`NOR40190761`), § 238 (`NOR40190767`),
 § 239 (`NOR40203544`), § 240 (`NOR40205094`), § 243 (`NOR40225266`), § 244 (`NOR40228011`), § 245 (`NOR40235502`),
-§ 246 (`NOR40235503`), § 247 (`NOR40243892`), § 249 (`NOR40260715`), § 251 (`NOR40258985`), § 252 (`NOR40258977`), § 253 (`NOR40258986`),
+§ 246 (`NOR40235503`), § 247 (`NOR40243892`), § 249 (`NOR40260715`), § 251 (`NOR40258985`), § 252 (`NOR40258977`),
 § 254 (`NOR40258987`), § 254a (`NOR40271135`), § 255 (`NOR40260717`), § 263 (`NOR40260725`).
 
 Das Modul rechnet nur die rückwirkende Wiederkehr der vier befristeten Bestimmungen (§§ 243, 244, 246). Alle anderen Stellen
@@ -22,7 +22,6 @@ Zitate:
 * **§ 246 Abs 1:** „§ 27 Abs. 10, § 59 Abs. 3, § 117c Abs. 1 Z 6 und § 125 Abs. 4 treten rückwirkend mit 1. Juli 2021 in Kraft.“
 * **§ 249 Abs 1:** „§ 117c Abs. 3 in der Fassung der Ärztegesetz-Novelle 2022, BGBl. I Nr. 17/2023, tritt mit 31. Dezember
   2023 rückwirkend in Kraft.“
-* **§ 253 Abs 2** (Auszug): „ist bis zum Ende der Funktionsperiode 2027 vorzunehmen“
 
 ## Rechtsprechung
 
@@ -54,7 +53,8 @@ gilt, wird nicht gerechnet.
 
 **Art:** Wortlaut. **Wortlaut:** § 249 Abs 4 setzt § 27a samt Überschrift „in der jeweils geltenden Fassung“ mit Ablauf des
 31. Dezember 2022 außer Kraft; Abs 2 setzt einen neuen § 27a mit 1. Jänner 2023 in Kraft. Gelesen ist Abs 4 als Aufhebung
-des alten § 27a. **Modell:** Der neue § 27a steht in `Aerzteliste`; die Aufhebung wird nicht gerechnet.
+des alten § 27a. Dasselbe gilt für § 13a, den Abs 4 aufhebt und Abs 2 neu in Kraft setzt. **Modell:** Der neue § 27a steht
+in `Aerzteliste`, der neue § 13a in `Ausbildungsverfahren`; die Aufhebung wird nicht gerechnet.
 
 ### Ablauf am 30. Juni 2021
 
@@ -127,9 +127,10 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- @key 10011138/p243/abs2, 10011138/p244/abs2, 10011138/p246/abs1
-    §§ 243 Abs 2, 244 Abs 2 und 246 Abs 1: Galten § 27 Abs 10, § 59 Abs 3, § 117c Abs 1 Z 6 und § 125 Abs 4 (die Fassung
-    BGBl. I Nr. 86/2020) an diesem Tag? Ab 1. September 2020, mit dem rückwirkend geschlossenen Ende zum 30. Juni 2021. Spätere
-    Änderungen dieser vier Bestimmungen sind nicht gemeint. Vorher offen: Frühere Fassungen rechnet das Modul nicht. -/
+    §§ 243 Abs 2, 244 Abs 2 und 246 Abs 1: Galten § 27 Abs 10, § 59 Abs 3, § 117c Abs 1 Z 6 und § 125 Abs 4 an diesem Tag,
+    soweit es auf die Befristung zum 30. Juni 2021 ankommt? Ab 1. September 2020 ja, weil das Ende rückwirkend geschlossen
+    wurde. Mit welchem Inhalt sie gelten, ist nicht gesagt: Spätere Novellen haben sie geändert (§ 125 Abs 4 zuletzt BGBl. I
+    Nr. 65/2026). Vorher offen: Frühere Fassungen rechnet das Modul nicht. -/
 def befristeteBestimmungenGelten (tag : Datum) : Wertung :=
   if Datum.lt tag ⟨2020, 9, 1⟩ || tag == ⟨2021, 6, 30⟩ then .offen else .ja
 

@@ -138,12 +138,13 @@ def beginnNachNovelle2014Zulaessig (beginn : Datum) : Bool := Datum.le ⟨2015, 
     § 235 Abs 3 und § 260: Darf die begonnene Ausbildung so noch abgeschlossen werden? `ao2006`: sie läuft nach der
     Ausbildungsordnung 2006; `weg` und `abschluss` wie in `Facharztausbildung.darfAbschliessen` (bei einem Übertritt der Tag
     des Übertritts; vor dem 1. Juni 2026 ist noch keiner möglich, dann offen). Die Grenze des 30. Juni 2030 gilt nach dem
-    Wortlaut für „sämtliche“ Ausbildungen nach der Ausbildungsordnung 2006. Ohne passende Übergangsregel offen. -/
+    Wortlaut für „sämtliche“ Ausbildungen nach der Ausbildungsordnung 2006. Den Übertritt sieht § 260 nur für Ausbildungen
+    vor, die mit der Basisausbildung begonnen haben, nicht für solche nach § 235 Abs 3. Ohne passende Übergangsregel offen. -/
 def darfNachAltemRechtAbschliessen (a : Beginn) (ao2006 : Bool) (weg : Facharztausbildung.Weg260) (abschluss : Datum) :
     Wertung :=
-  if ao2006 && Datum.lt ⟨2030, 6, 30⟩ abschluss then .nein
+  if ao2006 && weg == .bisherigesRecht && Datum.lt ⟨2030, 6, 30⟩ abschluss then .nein
   else match anwendbaresRecht a with
-    | .fassung46aus2014 => .ja
+    | .fassung46aus2014 => if weg == .bisherigesRecht then .ja else .offen
     | .paragraph260 =>
       if weg == .uebertritt && Datum.lt abschluss ⟨2026, 6, 1⟩ then .offen
       else .ofBool (Facharztausbildung.darfAbschliessen a.beginn a.eingetragen weg abschluss)
@@ -253,13 +254,14 @@ inductive Siebenjahresbescheid where
   deriving DecidableEq, Repr
 
 /-- @key 10011138/p248/abs4/satz1, 10011138/p248/abs4/satz2
-    § 248 Abs 4: Gilt der Bescheid als unbefristet weiter? `letzterTag` ist der letzte Tag der sieben Jahre. War er vor dem
-    31. Dezember 2022 abgelaufen, sagt die Stelle nichts (`.offen`). -/
+    § 248 Abs 4: Gilt der Bescheid als unbefristet weiter? `letzterTag` ist der letzte Tag der sieben Jahre. § 248 gilt ab
+    1. Jänner 2023 (§ 249 Abs 2). „Weiter“ gelten kann nur, was da noch galt; endete der Bescheid spätestens mit dem
+    31. Dezember 2022, ist das Ergebnis offen. -/
 def giltUnbefristetWeiter (b : Siebenjahresbescheid) (letzterTag : Datum) : Wertung :=
   let erlassen := match b with
     | .spezV e => Datum.le e ⟨2022, 12, 31⟩
     | _ => true
-  if erlassen && Datum.le ⟨2022, 12, 31⟩ letzterTag then .ja else .offen
+  if erlassen && Datum.lt ⟨2022, 12, 31⟩ letzterTag then .ja else .offen
 
 /-! ## Alte Ausbildungseinrichtungen ab 1. Juni 2026 (§ 261) -/
 
@@ -281,10 +283,11 @@ def antragNeueAnerkennungRechtzeitig (antrag : Datum) : Wertung :=
 
 /-- @key 10011138/p261/abs3
     § 261 Abs 3: Gilt die alte Einrichtung als anerkannt für Allgemeinmedizin und Familienmedizin? Bis 31. Mai 2029, sofern der
-    Antrag bis 31. Mai 2027 gestellt wurde. `.offen` heißt: § 261 Abs 3 trägt nicht (eine neue Anerkennung selbst kann). -/
+    Antrag bis 31. Mai 2027 gestellt wurde. Ein Antrag, der am gefragten Tag noch nicht gestellt ist, zählt nicht: Ob die
+    Einrichtung vorher schon als anerkannt gilt, sagt die Stelle nicht. `.offen` heißt: § 261 Abs 3 trägt nicht (eine neue Anerkennung selbst kann). -/
 def alsNeueEinrichtungAnerkannt (anerkanntAllgemeinmedizin : Bool) (antrag : Option Datum) (tag : Datum) : Wertung :=
   if anerkanntAllgemeinmedizin && Datum.lt ⟨2026, 5, 31⟩ tag && Datum.le tag ⟨2029, 5, 31⟩ &&
-      (match antrag with | some a => antragNeueAnerkennungRechtzeitig a == .ja | none => false) then .ja
+      (match antrag with | some a => antragNeueAnerkennungRechtzeitig a == .ja && Datum.le a tag | none => false) then .ja
   else .offen
 
 /-! ## Sätze -/
@@ -315,6 +318,8 @@ theorem aerzteg_ao2006_bis_juni_2030 :
     darfNachAltemRechtAbschliessen (muster .facharzt ⟨2014, 1, 1⟩) true .bisherigesRecht ⟨2030, 6, 30⟩ = .ja ∧
     darfNachAltemRechtAbschliessen (muster .facharzt ⟨2014, 1, 1⟩) true .bisherigesRecht ⟨2030, 7, 1⟩ = .nein ∧
     darfNachAltemRechtAbschliessen (muster .facharzt ⟨2014, 1, 1⟩) false .bisherigesRecht ⟨2031, 1, 1⟩ = .ja ∧
+    darfNachAltemRechtAbschliessen (muster .allgemeinmedizin ⟨2014, 1, 1⟩) true .uebertritt ⟨2026, 6, 1⟩ = .offen ∧
+    darfNachAltemRechtAbschliessen (muster .allgemeinmedizin ⟨2014, 1, 1⟩) true .uebertritt ⟨2030, 7, 1⟩ = .offen ∧
     darfNachAltemRechtAbschliessen (muster .allgemeinmedizin ⟨2025, 1, 1⟩) false .bisherigesRecht ⟨2032, 5, 31⟩ = .ja ∧
     darfNachAltemRechtAbschliessen (muster .allgemeinmedizin ⟨2025, 1, 1⟩) false .bisherigesRecht ⟨2032, 6, 1⟩ = .nein ∧
     darfNachAltemRechtAbschliessen (muster .allgemeinmedizin ⟨2025, 1, 1⟩) false .uebertritt ⟨2026, 6, 1⟩ = .ja ∧
@@ -341,6 +346,8 @@ theorem aerzteg_alte_einrichtung_bis_2029 :
     alsNeueEinrichtungAnerkannt true (some ⟨2027, 5, 31⟩) ⟨2029, 6, 1⟩ = .offen ∧
     alsNeueEinrichtungAnerkannt true (some ⟨2026, 6, 1⟩) ⟨2026, 6, 1⟩ = .ja ∧
     alsNeueEinrichtungAnerkannt true (some ⟨2026, 6, 1⟩) ⟨2026, 5, 31⟩ = .offen ∧
+    alsNeueEinrichtungAnerkannt true (some ⟨2027, 5, 31⟩) ⟨2027, 5, 31⟩ = .ja ∧
+    alsNeueEinrichtungAnerkannt true (some ⟨2027, 5, 31⟩) ⟨2027, 5, 30⟩ = .offen ∧
     alsNeueEinrichtungAnerkannt true none ⟨2028, 1, 1⟩ = .offen ∧
     alsNeueEinrichtungAnerkannt false (some ⟨2027, 5, 31⟩) ⟨2028, 1, 1⟩ = .offen ∧
     antragNeueAnerkennungRechtzeitig ⟨2026, 5, 31⟩ = .offen ∧ antragNeueAnerkennungRechtzeitig ⟨2027, 5, 31⟩ = .ja ∧
@@ -367,7 +374,7 @@ example :
     lehrpraxisAuchFuerAbs3 false (muster .allgemeinmedizin ⟨2015, 5, 31⟩) = .offen ∧
     verfahrenNachAltemRecht ⟨2015, 5, 31⟩ = .ja ∧ verfahrenNachAltemRecht ⟨2015, 6, 1⟩ = .offen ∧
     alteEintragungOrdentlich true = true ∧ alteEintragungOrdentlich false = false ∧
-    giltUnbefristetWeiter .par9Abs4 ⟨2022, 12, 31⟩ = .ja ∧ giltUnbefristetWeiter .par9Abs4 ⟨2022, 12, 30⟩ = .offen ∧
+    giltUnbefristetWeiter .par9Abs4 ⟨2023, 1, 1⟩ = .ja ∧ giltUnbefristetWeiter .par9Abs4 ⟨2022, 12, 31⟩ = .offen ∧
     giltUnbefristetWeiter (.spezV ⟨2022, 12, 31⟩) ⟨2025, 1, 1⟩ = .ja ∧
     giltUnbefristetWeiter (.spezV ⟨2023, 1, 1⟩) ⟨2029, 12, 31⟩ = .offen := by
   decide

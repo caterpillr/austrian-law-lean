@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.AerzteG.Notarzt
 
 /-!
-# Ärztegesetz 1998: Berechtigungen, die aus altem Recht fortwirken (§§ 205, 209, 210, 212, 220, 241, 250, 254b Abs 1)
+# Ärztegesetz 1998: Berechtigungen, die aus altem Recht fortwirken (§§ 205, 209, 210, 212, 220, 241, 250, 254b Abs 1 und 4)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Ärztegesetz 1998 (ÄrzteG 1998, Gesetzesnummer `10011138`):
 § 205 (`NOR12142843`), § 209 (`NOR40080348`), § 210 (`NOR40072058`), § 212 (`NOR12142850`), § 220 (`NOR40072060`),
@@ -53,7 +53,9 @@ abgeschlossenen Lehrgang ist das Ergebnis offen (`altNotarzt`).
   Anwartschaft kürzen dürfen, sagt die Stelle nicht.
 * § 250: Nachweislich gestellt heißt, der Tag des Antrags ist nachgewiesen. Vor dem 1. August 2024 ist die Stellung „zum 31. Juli
   2024“ nicht feststellbar. Ob die Berechtigung nach § 36b in der Fassung BGBl. I Nr. 16/2020 wegen einer Pandemie oder einer
-  anderen Krise erteilt war, ist nicht Gegenstand.
+  anderen Krise erteilt war, ist nicht Gegenstand. Die alte Fassung des § 36b Abs 1 trat schon mit Ablauf des 30. Juni 2023
+  außer Kraft (§ 251 Abs 3); wer am 31. Juli 2024 noch über eine Berechtigung nach ihr verfügte, ist Eingabe.
+* § 254b Abs 2 bis 6 rechnet `Basisausbildung`, ausgenommen Abs 4, der hier steht.
 
 ## Nicht modelliert
 
@@ -66,7 +68,7 @@ abgeschlossenen Lehrgang ist das Ergebnis offen (`altNotarzt`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 205, 209, 210, 212, 220, 241, 250, 254b Abs 1 ÄrzteG (fortwirkende Berechtigungen, Ukraine nicht genannt, Hausapotheke) | `aerzteg_venia_facharzt_grenzen`, `aerzteg_zahnarzt_kammer`, `aerzteg_krisenberechtigung_bis_august_2028`, `aerzteg_alter_notarztlehrgang`
+-- Modultabelle: §§ 205, 209, 210, 212, 220, 241, 250, 254b Abs 1 und 4 ÄrzteG (fortwirkende Berechtigungen, Ukraine nicht genannt, Hausapotheke) | `aerzteg_venia_facharzt_grenzen`, `aerzteg_zahnarzt_kammer`, `aerzteg_krisenberechtigung_bis_august_2028`, `aerzteg_alter_notarztlehrgang`
 
 set_option autoImplicit false
 
@@ -296,13 +298,19 @@ def ausuebungNach250 (l : Lage250) (tag : Datum) (eingetragen inZusammenarbeit :
 /-- @key 10011138/p254b/abs1
     § 254b Abs 1: Wer muss melden? Selbständig Berechtigte, die am 1. Juli 2026 eine Bewilligung für eine ärztliche
     Hausapotheke nach § 29 ApoG hatten. -/
-def hausapothekeZuMelden (selbststaendigBerechtigt bewilligungAm1Juli2026 : Bool) : Bool :=
-  selbststaendigBerechtigt && bewilligungAm1Juli2026
+def hausapothekeZuMelden (selbstaendigBerechtigt bewilligungAm1Juli2026 : Bool) : Bool :=
+  selbstaendigBerechtigt && bewilligungAm1Juli2026
 
 /-- @key 10011138/p254b/abs1
     § 254b Abs 1: „bis spätestens 30. Juni 2027“ (ein Mittwoch). -/
 def hausapothekenMeldungRechtzeitig (meldung : Datum) : Wertung :=
   if Datum.lt meldung ⟨2026, 7, 1⟩ then .offen else .ofBool (Datum.le meldung ⟨2027, 6, 30⟩)
+
+/-- @key 10011138/p254b/abs4
+    § 254b Abs 4: Gilt ein Antrag nach § 14 Abs 1 Z 6 in der Fassung BGBl. I Nr. 21/2024 als zurückgezogen? Seit dem
+    1. August 2026 (§ 254c Abs 4). Für andere Anträge und frühere Tage sagt die Stelle nichts. -/
+def anrechnungsantragZurueckgezogen (nachPar14Abs1Z6Fassung2024 : Bool) (tag : Datum) : Wertung :=
+  if nachPar14Abs1Z6Fassung2024 && Datum.le ⟨2026, 8, 1⟩ tag then .ja else .offen
 
 /-! ## Sätze -/
 
@@ -377,7 +385,9 @@ example :
     hausapothekeZuMelden true true = true ∧ hausapothekeZuMelden false true = false ∧
     hausapothekeZuMelden true false = false ∧ hausapothekenMeldungRechtzeitig ⟨2026, 6, 30⟩ = .offen ∧
     hausapothekenMeldungRechtzeitig ⟨2026, 7, 1⟩ = .ja ∧ hausapothekenMeldungRechtzeitig ⟨2027, 6, 30⟩ = .ja ∧
-    hausapothekenMeldungRechtzeitig ⟨2027, 7, 1⟩ = .nein := by
+    hausapothekenMeldungRechtzeitig ⟨2027, 7, 1⟩ = .nein ∧
+    anrechnungsantragZurueckgezogen true ⟨2026, 8, 1⟩ = .ja ∧ anrechnungsantragZurueckgezogen true ⟨2026, 7, 31⟩ = .offen ∧
+    anrechnungsantragZurueckgezogen false ⟨2026, 8, 1⟩ = .offen := by
   decide
 
 end AustrianLawLean.AerzteG.UebergangBerechtigungen

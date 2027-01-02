@@ -8,7 +8,7 @@ import AustrianLawLean.AerzteG.UebergangBerechtigungen
 /-!
 # Meldepflichten nach dem Ärztegesetz 1998 für die Übersicht
 
-Die Zeilen der Seite „Meldepflichten“ zu § 13a Abs 3 (`NOR40260689`), § 29 Abs 1 (`NOR40225251`), § 54 Abs 4 bis 6 (`NOR40217871`) § 68 Abs 3 (`NOR40165465`), § 235 Abs 4 (`NOR40260714`)
+Die Zeilen der Seite „Meldepflichten“ zu § 13a Abs 3 (`NOR40260689`), § 29 Abs 1 (`NOR40225251`), § 54 Abs 4 bis 6 (`NOR40217871`), § 68 Abs 3 (`NOR40165465`), § 235 Abs 4 (`NOR40260714`)
 und § 254b Abs 1 (`NOR40279721`) Ärztegesetz 1998. Abgerufen am 1. Jänner 2027.
 
 Keine Rechtsauskunft. Siehe README.

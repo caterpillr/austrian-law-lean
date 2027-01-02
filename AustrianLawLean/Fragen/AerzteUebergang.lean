@@ -24,7 +24,7 @@ theorem frage_allgemeinmedizin_vor_juni_2026_bis_wann :
     darfNachAltemRechtAbschliessen (muster .allgemeinmedizin ⟨2015, 5, 31⟩) true .bisherigesRecht ⟨2030, 7, 1⟩ = .nein := by
   decide
 
-/-- **Frage:** Ich mache in Österreich die alte Ausbildung zum Arzt für Allgemeinmedizin. Kann ich in die neue Ausbildung wechseln? **Antwort:** Ja, ab 1. Juni 2026 dürfen Sie in die Ausbildung nach der Fassung BGBl. I Nr. 21/2024 übertreten (§ 260 Z 2 ÄrzteG). Voraussetzung ist, dass Sie bis 31. Mai 2026 mit der Basisausbildung begonnen haben und eingetragen sind. Wie lange dann Ihre Schwerpunktausbildung dauert, sagt das Gesetz für einen früheren Beginn nicht. Besprechen Sie den Wechsel mit Ihrer Ärztekammer. -/
+/-- **Frage:** Ich mache in Österreich die alte Ausbildung zum Arzt für Allgemeinmedizin. Kann ich in die neue Ausbildung wechseln? **Antwort:** Ja, ab 1. Juni 2026 dürfen Sie in die Ausbildung nach der Fassung BGBl. I Nr. 21/2024 übertreten (§ 260 Z 2 ÄrzteG). Voraussetzung ist, dass Sie bis 31. Mai 2026 mit der Basisausbildung begonnen haben und eingetragen sind. Wie lange dann Ihre Schwerpunktausbildung dauert, sagt das Gesetz für einen früheren Beginn nicht. Sie können auch die alte Ausbildung abschließen und danach bis 31. Mai 2032 die neue Facharztbezeichnung beantragen, mit Berufserfahrung oder Prüfung (§ 262). Besprechen Sie den Wechsel mit Ihrer Ärztekammer. -/
 theorem frage_wechsel_in_neue_ausbildung :
     darfNachAltemRechtAbschliessen (muster .allgemeinmedizin ⟨2026, 5, 31⟩) false .uebertritt ⟨2026, 6, 1⟩ = .ja ∧
     darfNachAltemRechtAbschliessen (muster .allgemeinmedizin ⟨2026, 5, 31⟩) false .uebertritt ⟨2026, 5, 31⟩ = .offen ∧
@@ -37,7 +37,7 @@ theorem frage_hausapotheke_melden :
     hausapothekenMeldungRechtzeitig ⟨2027, 6, 30⟩ = .ja ∧ hausapothekenMeldungRechtzeitig ⟨2027, 7, 1⟩ = .nein := by
   decide
 
-/-- **Frage:** Ich bin Arzt aus der Ukraine und habe in Österreich nur eine befristete Krisenberechtigung. Wie lange darf ich noch arbeiten? **Antwort:** Offen, denn das Ärztegesetz nennt die Ukraine nicht. Hatten Sie am 31. Juli 2024 eine Berechtigung nach § 36b in der Fassung BGBl. I Nr. 16/2020, fehlt Ihnen die Nostrifizierung und haben Sie diese bis 31. Dezember 2024 beantragt, dürfen Sie sich bis 1. August 2028 eintragen und in Zusammenarbeit mit selbständig berechtigten Ärzten arbeiten (§ 250). Diese Frist wird nicht verlängert. Treiben Sie die Nostrifizierung voran. -/
+/-- **Frage:** Ich bin Arzt aus der Ukraine und habe in Österreich nur eine befristete Krisenberechtigung. Wie lange darf ich noch arbeiten? **Antwort:** Offen, denn das Ärztegesetz nennt die Ukraine nicht. Hatten Sie am 31. Juli 2024 eine Berechtigung nach § 36b in der Fassung BGBl. I Nr. 16/2020, fehlt Ihnen die Nostrifizierung und haben Sie diese bis 31. Dezember 2024 beantragt, dürfen Sie sich bis 1. August 2028 eintragen und in Zusammenarbeit mit selbständig berechtigten Ärzten arbeiten (§ 250). Diese Frist wird nicht verlängert. Andere Wege sind die volle Eintragung nach § 4, sobald Sie alle Erfordernisse erfüllen, oder eine neue Krisenverordnung nach § 36b. Treiben Sie die Nostrifizierung voran und fragen Sie die Österreichische Ärztekammer. -/
 theorem frage_arzt_aus_der_ukraine :
     ausuebungNach250 muster250 ⟨2028, 8, 1⟩ true true = .ja ∧
     ausuebungNach250 muster250 ⟨2028, 8, 2⟩ true true = .offen ∧

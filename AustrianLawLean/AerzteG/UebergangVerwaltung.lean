@@ -70,11 +70,14 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-! ## Gruppenpraxen (§ 230 Abs 1 bis 3) -/
 
 /-- @key 10011138/p230/abs1, 10011138/p230/abs2
-    § 230 Abs 1 und 2: Ist ein Antrag auf Zulassung einer Gruppenpraxis nach § 52c zurückzuweisen? Ja ohne nach Inkrafttreten des
-    BGBl. I Nr. 61/2010 geschlossenen Gesamtvertrag, außer es liegt die wechselseitige schriftliche Zusage über einen
-    Sonder-Einzelvertrag vor (Abs 2). -/
-def zulassungsantragZurueckzuweisen (gesamtvertragNachInkrafttreten zusageSonderEinzelvertrag : Bool) : Bool :=
-  !gesamtvertragNachInkrafttreten && !zusageSonderEinzelvertrag
+    § 230 Abs 1 und 2: Ist ein Antrag auf Zulassung einer Gruppenpraxis nach diesen Absätzen zurückzuweisen? Ja ohne nach
+    Inkrafttreten des BGBl. I Nr. 61/2010 geschlossenen Gesamtvertrag mit der Gebietskrankenkasse, außer es liegt deren
+    wechselseitige schriftliche Zusage über einen Sonder-Einzelvertrag vor (Abs 2). Beide Absätze nennen nur Verfahren nach
+    § 52c in der Fassung BGBl. I Nr. 61/2010; ob sie für Anträge nach der heutigen Fassung gelten, ist offen. -/
+def zulassungsantragZurueckzuweisen (nachFassung61aus2010 gesamtvertragNachInkrafttreten zusageSonderEinzelvertrag : Bool) :
+    Wertung :=
+  if !nachFassung61aus2010 then .offen
+  else .ofBool (!gesamtvertragNachInkrafttreten && !zusageSonderEinzelvertrag)
 
 /-- @key 10011138/p230/abs3
     § 230 Abs 3: Braucht eine beim Inkrafttreten des BGBl. I Nr. 61/2010 eingetragene Gruppenpraxis die Zulassung nach §§ 52b,
@@ -144,8 +147,8 @@ theorem aerzteg_alte_gruppenpraxis_bleibt :
     zulassungNachAltbestandEntfaellt true = .ja ∧ zulassungNachAltbestandEntfaellt false = .offen ∧
     rechtsformwechselAnzeigen true true = .ja ∧ rechtsformwechselAnzeigen true false = .nein ∧
     rechtsformwechselAnzeigen false true = .offen ∧
-    zulassungsantragZurueckzuweisen false false = true ∧ zulassungsantragZurueckzuweisen true false = false ∧
-    zulassungsantragZurueckzuweisen false true = false := by
+    zulassungsantragZurueckzuweisen true false false = .ja ∧ zulassungsantragZurueckzuweisen true true false = .nein ∧
+    zulassungsantragZurueckzuweisen true false true = .nein ∧ zulassungsantragZurueckzuweisen false false false = .offen := by
   decide
 
 /-- Vor 2024 anhängige Verfahren führt die neue Kommission fort. -/
