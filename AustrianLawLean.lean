@@ -3496,6 +3496,7 @@ import AustrianLawLean.Fragen.KriegsopferHinterbliebene
 import AustrianLawLean.Fragen.KriegsopferVerfahren
 import AustrianLawLean.Fragen.KrntGTG
 import AustrianLawLean.Fragen.KrntHeizG
+import AustrianLawLean.Fragen.KrntHeizVOGrenzwerte
 import AustrianLawLean.Fragen.Krypto
 import AustrianLawLean.Fragen.KtnDienstrechtUrlaub
 import AustrianLawLean.Fragen.KtnGemeindehaushalt
@@ -5321,6 +5322,10 @@ import AustrianLawLean.KrntFleischUG.Gesetz
 import AustrianLawLean.KrntFleischUG.Tarif
 import AustrianLawLean.KrntGTG.Teilung
 import AustrianLawLean.KrntHeizG.Begriffe
+import AustrianLawLean.KrntHeizG.Brennstoffe
+import AustrianLawLean.KrntHeizG.Entgelt
+import AustrianLawLean.KrntHeizG.Grenzwerte
+import AustrianLawLean.KrntHeizG.Sanierung
 import AustrianLawLean.KrntHeizG.Ueberpruefung
 import AustrianLawLean.KrntHeizG.Verordnung
 import AustrianLawLean.KrntHSchG.Hinweisgeber

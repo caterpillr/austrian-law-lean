@@ -46,6 +46,176 @@
       "dateien": [
         "AustrianLawLean/KrntHeizG/Verordnung.lean"
       ]
+    },
+    {
+      "kurz": "K-HeizVO",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000402",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "LKT40016435",
+      "hash": "sha256:1341cb496cc466fab5b263eaa3125903667543794be2c6abb026113d964000cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntHeizG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "K-HeizVO",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000402",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40016444",
+      "hash": "sha256:32f23714eaed9c251f3d10f98786ed4081c30270f7d4409346d07468f885c276",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntHeizG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "K-HeizVO",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000402",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40016445",
+      "hash": "sha256:f87d758ecbe7f216a066e1a4bff7855895c767527eef7ab7ebd8d4639ac17ede",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntHeizG/Grenzwerte.lean"
+      ],
+      "historisch": [
+        "LKT40016408"
+      ]
+    },
+    {
+      "kurz": "K-HeizVO",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000402",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40016446",
+      "hash": "sha256:b5bd17bbcb26bd1c7ff4c5e959b08c21482d7d2df00cf3f3b36ed9dd50ed562c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntHeizG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "K-HeizVO",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000402",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LKT40016447",
+      "hash": "sha256:e9ccd1ba95ad317f95628b46e3302ccf5d558bdce8086bf48a97ea53b3f27445",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntHeizG/Grenzwerte.lean"
+      ],
+      "historisch": [
+        "LKT40016410"
+      ]
+    },
+    {
+      "kurz": "K-HeizVO",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000402",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "LKT40016461",
+      "hash": "sha256:c383155d954de9b28af5eaa99b0d5e880bbc00c4bc5dc86a0f2e3e2322612722",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntHeizG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "K-HeizVO",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000402",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40016448",
+      "hash": "sha256:4d868898dfe35e61d5080bfcd2dd5f522a37a34890cf4f5b4b46d195152bdc3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntHeizG/Brennstoffe.lean"
+      ],
+      "historisch": [
+        "LKT40016411"
+      ]
+    },
+    {
+      "kurz": "K-HeizVO",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000402",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40016412",
+      "hash": "sha256:14bd0ea9a73747db50ad8bdae9b243726aa48aea420c60392833974cc29cc5f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntHeizG/Brennstoffe.lean"
+      ]
+    },
+    {
+      "kurz": "K-HeizVO",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000402",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LKT40016418",
+      "hash": "sha256:39f978a49a9dda4624228c98f197ee40c833f5e2da62e894218b2f7b83854eff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntHeizG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "K-HeizVO",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000402",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LKT40016453",
+      "hash": "sha256:f40be218eb6975f4fcb3202d4181ab7dec981411277015767fab0a410aae0cdd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntHeizG/Sanierung.lean"
+      ],
+      "historisch": [
+        "LKT40016420"
+      ]
+    },
+    {
+      "kurz": "K-HeizVO",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000402",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LKT40019823",
+      "hash": "sha256:3304c3d1aab65faf668401b532292d4935d9b1a8a657c3890e44126de44e0651",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntHeizG/Entgelt.lean"
+      ],
+      "historisch": [
+        "LKT40016462",
+        "LKT40016421"
+      ]
     }
   ]
 }

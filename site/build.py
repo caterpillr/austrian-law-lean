@@ -2161,6 +2161,7 @@ FRAGEN_GRUPPE = {
     "StellenbesetzungLaender": 2,  # Leitungsfunktionen in Salzburg, Kärnten, Oberösterreich, Steiermark, Burgenland
     "SbgLehrerPVWO": 2,  # AustrianLawLean/Fragen/SbgLehrerPVWO.lean (Lehrer-Personalvertretungswahl Salzburg)
     "HeizungBurgenland": 3,  # AustrianLawLean/Fragen/HeizungBurgenland.lean (Heizungen: Überprüfung, Mängel, Strafen)
+    "KrntHeizVOGrenzwerte": 3,  # AustrianLawLean/Fragen/KrntHeizVOGrenzwerte.lean (K-HeizVO: Grenzwerte, Brennstoffe, Sanierung, Entgelt)
     "EnergiearmutKwk": 3,  # AustrianLawLean/Fragen/EnergiearmutKwk.lean (Energiearmuts-Definitions-Gesetz, KWK-Gesetz)
     "WaldWeide": 3,  # AustrianLawLean/Fragen/WaldWeide.lean (Vorarlberg und Tirol: Ablösung von Wald- und Weiderechten)
     "WaldWeideBgldKrnt": 3,  # AustrianLawLean/Fragen/WaldWeideBgldKrnt.lean (Burgenland: Waldteilung, Windschutzanlagen, Strafen)
