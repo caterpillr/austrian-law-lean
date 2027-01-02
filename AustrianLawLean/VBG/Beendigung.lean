@@ -91,7 +91,7 @@ hier zitierten § 43 Abs 2 VBO 1995 und § 130 Abs 2 W-BedG sind nicht unter den
 
 ## Mutation
 
-`tools/mutiere.py` (2. Jänner 2027): 179 Mutanten, 171 gültig, 166 getötet; 8 ungültig. Überlebende: in `grundausbildungFristMonate` `0 <` zu `0 ≤`
+`tools/mutiere.py` (2. Jänner 2027): 184 Mutanten, 176 gültig, 171 getötet; 8 ungültig. Überlebende: in `grundausbildungFristMonate` `0 <` zu `0 ≤`
 (ohne Karenz liefern beide Zweige dasselbe) und vier Zahlen in `Frist.grobTage` (Ordnungshilfe für `kuendigungsfrist_mono`, keine Rechtsregel).
 Ohne brechenden Mutanten: `hoechstdauerTage_mono` (die Monotonie gilt auch mit verschobenen Grenzen; die Grenzen binden die Beispiele) und der
 Hilfssatz `le_of_le_eq_false` (über `Datum.le`). `monatsletzterTag` hat keinen gültigen Mutanten.
