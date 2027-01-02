@@ -28,7 +28,7 @@ Abgefragt am 2. Jänner 2027 (`ris.py judikatur`, Gericht Justiz, Rechtssätze):
 
 ## Spannungen
 
-* **§ 91a Abs 3:** „für den gleichen Zeitraum“: Bei verlängerter Vollzahlung kann das 42 oder die Gesamtdauer sein; ab dem 43. halben Tag ist das Ergebnis offen.
+* **§ 91a Abs 3:** „für den gleichen Zeitraum“: Bei verlängerter Vollzahlung kann das 42 oder die Gesamtdauer sein; zwischen den beiden möglichen Enden (samt zuerkannter Verlängerung) ist das Ergebnis offen.
 * **§ 91k Abs 1:** nennt die Gruppen „l 2, l 1 und l pa“; § 90d kennt l pa nicht, Satz 2 ordnet l pa die Ansätze von l ph zu.
 * **§ 91g Abs 1:** „teilbeschäftigte Vertragslehrer“ steht unter der Überschrift des Schemas II L; ob auch Teilbeschäftigte in I L gemeint sind, bleibt offen.
 
@@ -49,10 +49,8 @@ Abgefragt am 2. Jänner 2027 (`ris.py judikatur`, Gericht Justiz, Rechtssätze):
 
 ## Mutation
 
-259 Mutanten, 246 gültig, 240 getötet, 6 überlebt; 13 ungültig. Alle sechs sind gleichwertig: `vertretungsVerguetung` (die Reste modulo
-10 000 sind gerade, `+ 9998` rundet wie `+ 9999`), `erhoehterSatz` (Reste Vielfache von 25) und vier Änderungen an der Bedingung
-`min vollVerlaengert 42 > 0` in `entgeltProzent` (ohne Verlängerung ist `tag ≤ voll + voll` an dieser Stelle schon ausgeschlossen, mit
-Verlängerung ist die Bedingung in allen vier Fassungen wahr). `leitungsbezeichnung`, `pensionsalterFuerErsatzleistung`, `entgeltLpa` und
+Vor der Endkontrolle: 259 Mutanten, 246 gültig, 240 getötet; die Überlebenden gleichwertig. Davon bestehen noch `vertretungsVerguetung` (die Reste
+modulo 10 000 sind gerade, `+ 9998` rundet wie `+ 9999`) und `erhoehterSatz` (Reste Vielfache von 25). `leitungsbezeichnung`, `pensionsalterFuerErsatzleistung`, `entgeltLpa` und
 `zusammengerechneteMonate` haben keinen gültigen Mutanten (Zeichenketten, Durchreichen, Summe).
 
 Keine Rechtsauskunft. Siehe README.
@@ -93,7 +91,7 @@ def ersetztParagraph24 (schemaIIL : Bool) : Wertung := if schemaIIL then .ja els
 /-- § 91a Abs 2 bis 4: Anteil des Monatsentgelts in Prozent am `tag`-ten Kalendertag der Verhinderung durch Unfall oder Krankheit nach Dienstantritt,
     ohne Vorsatz und grobe Fahrlässigkeit. `vollVerlaengert` (höchstens 42, „kann“, nur bei besonderer Eignung oder mangels Bewerbers) und
     `halbVerlaengert` (höchstens 42) sind die zuerkannten weiteren Tage. `none`: nach diesem Paragrafen offen (Verschulden, vor Dienstantritt,
-    oder der 50-%-Zeitraum bei verlängerter Vollzahlung über den 42. Tag hinaus); nach dem Ende des Dienstverhältnisses (`dienstverhaeltnisEndet`)
+    oder bei verlängerter Vollzahlung die Tage zwischen dem kürzeren und dem längeren möglichen 50-%-Zeitraum); nach dem Ende des Dienstverhältnisses (`dienstverhaeltnisEndet`)
     0. @key p91a/abs2/satz1 @key p91a/abs2/satz2 @key p91a/abs3/satz1 @key p91a/abs3/satz2 @key p91a/abs4 -/
 def entgeltProzent (nachDienstantritt unfallOderKrankheit : Bool) (verschulden : Wertung) (tag vollVerlaengert halbVerlaengert : Nat)
     (dienstverhaeltnisEndet : Bool) : Option Nat :=
@@ -102,14 +100,13 @@ def entgeltProzent (nachDienstantritt unfallOderKrankheit : Bool) (verschulden :
   else
     let voll := 42 + min vollVerlaengert 42
     if tag ≤ voll then some 100
-    else if tag ≤ voll + 42 then some 50
-    else if min vollVerlaengert 42 > 0 && tag ≤ voll + voll then none
-    else if tag ≤ voll + (if vollVerlaengert = 0 then 42 else voll) + min halbVerlaengert 42 then some 50
+    else if tag ≤ voll + 42 + min halbVerlaengert 42 then some 50
+    else if tag ≤ voll + voll + min halbVerlaengert 42 then none
     else some 0
 
 example : entgeltProzent true true .nein 84 50 0 false = some 100 ∧ entgeltProzent true true .nein 85 50 0 false = some 50 ∧
     entgeltProzent true true .nein 86 1 0 false = none ∧ entgeltProzent true true .nein 126 0 50 false = some 50 ∧
-    entgeltProzent true true .nein 127 0 50 false = some 0 ∧ entgeltProzent true true .nein 91 1 5 false = some 50 ∧
+    entgeltProzent true true .nein 127 0 50 false = some 0 ∧ entgeltProzent true true .nein 90 1 5 false = some 50 ∧ entgeltProzent true true .nein 91 1 5 false = none ∧
     entgeltProzent true true .nein 92 1 5 false = some 0 := by decide
 
 /-- § 91a Abs 5: Tritt innerhalb von sechs Monaten nach Wiederantritt abermals eine Verhinderung durch Krankheit oder infolge desselben Unfalles
@@ -134,7 +131,8 @@ theorem vbg_lalt_krankheit_halbes_entgelt_dann_ende :
 example : entgeltProzent true true .nein 43 20 0 false = some 100 ∧ entgeltProzent true true .nein 62 20 0 false = some 100 ∧
     entgeltProzent true true .nein 63 20 0 false = some 50 ∧ entgeltProzent true true .nein 104 20 0 false = some 50 ∧
     entgeltProzent true true .nein 105 20 0 false = none ∧ entgeltProzent true true .nein 124 20 0 false = none ∧
-    entgeltProzent true true .nein 125 20 10 false = some 50 ∧ entgeltProzent true true .nein 134 20 10 false = some 50 ∧
+    entgeltProzent true true .nein 114 20 10 false = some 50 ∧ entgeltProzent true true .nein 115 20 10 false = none ∧
+    entgeltProzent true true .nein 134 20 10 false = none ∧
     entgeltProzent true true .nein 135 20 10 false = some 0 ∧ entgeltProzent true true .nein 100 0 20 false = some 50 ∧
     entgeltProzent true true .nein 105 0 20 false = some 0 ∧ entgeltProzent true true .nein 85 0 1 false = some 50 := by decide
 example : entgeltProzent true true .ja 5 0 0 false = none ∧ entgeltProzent true true .offen 5 0 0 false = none ∧
@@ -283,8 +281,9 @@ def kuendigungsgrund91f (gesamtMonate : Nat) (nichtMehrBeschaeftigbar einschraen
   if ausnahme || decide (84 ≤ gesamtMonate) || !nichtMehrBeschaeftigbar then .offen
   else if einschraenkungEingehalten then .ja else .nein
 
-/-- § 91g Abs 1: Die Kündigungsbeschränkung des § 32 Abs 4 gilt für teilbeschäftigte Vertragslehrer nicht. @key p91g/abs1 -/
-def beschraenkung32Abs4Gilt (teilbeschaeftigt : Bool) : Wertung := if teilbeschaeftigt then .nein else .offen
+/-- § 91g Abs 1: Die Kündigungsbeschränkung des § 32 Abs 4 gilt für teilbeschäftigte Vertragslehrer des Schemas II L nicht. Für Teilbeschäftigte in
+    I L offen: der Wortlaut nennt sie nicht gesondert, die Überschrift nur II L (siehe Spannungen). @key p91g/abs1 -/
+def beschraenkung32Abs4Gilt (schemaIIL teilbeschaeftigt : Bool) : Wertung := if schemaIIL && teilbeschaeftigt then .nein else .offen
 
 /-- § 91g Abs 2: Im Schema II L beträgt die Kündigungsfrist für beide Teile einen Monat, endend mit dem Ablauf eines Kalendermonats.
     @key p91g/abs2/satz1 -/
@@ -304,8 +303,8 @@ def zaehltAlsVerlaengerung (auslandsAbkommen zweisprachigeSchule deutschlehrerOd
 
 example : ausnahme91i true true = true ∧ ausnahme91i true false = false ∧ ausnahme91i false true = false ∧ zeitVor1996Zaehlt = .ja ∧
     kuendigungsgrund91f 83 true true false = .ja ∧ kuendigungsgrund91f 84 true true false = .offen ∧ kuendigungsgrund91f 12 true false false = .nein ∧
-    kuendigungsgrund91f 12 false true false = .offen ∧ kuendigungsgrund91f 12 true true true = .offen ∧ beschraenkung32Abs4Gilt true = .nein ∧
-    beschraenkung32Abs4Gilt false = .offen ∧ paragraph33aAnwendbar true = .nein ∧ paragraph33aAnwendbar false = .offen ∧
+    kuendigungsgrund91f 12 false true false = .offen ∧ kuendigungsgrund91f 12 true true true = .offen ∧ beschraenkung32Abs4Gilt true true = .nein ∧
+    beschraenkung32Abs4Gilt true false = .offen ∧ beschraenkung32Abs4Gilt false true = .offen ∧ paragraph33aAnwendbar true = .nein ∧ paragraph33aAnwendbar false = .offen ∧
     zaehltAlsVerlaengerung true true false = .nein ∧ zaehltAlsVerlaengerung true false true = .nein ∧
     zaehltAlsVerlaengerung true false false = .offen ∧ zaehltAlsVerlaengerung false true true = .offen := by decide
 

@@ -34,9 +34,9 @@ def frei : Zeile → Frei
 
 /-- Mitteilung am 10. Jänner 2027: bis 10. Juli (Samstag) rechtzeitig, bis 12. Juli offen, danach zu spät. -/
 theorem vbg_lalt_zeiten_sechs_monate :
-    dauer .vbgNeufestsetzungZeiten = .monate 6 ∧ zeitenBeruecksichtigbar ⟨2027, 1, 10⟩ ⟨2027, 7, 10⟩ none = ja ∧
-    zeitenBeruecksichtigbar ⟨2027, 1, 10⟩ ⟨2027, 7, 12⟩ none = offen ∧
-    zeitenBeruecksichtigbar ⟨2027, 1, 10⟩ ⟨2027, 7, 13⟩ none = nein := by
+    dauer .vbgNeufestsetzungZeiten = .monate 6 ∧ zeitenBeruecksichtigbar ⟨2027, 1, 10⟩ ⟨2027, 7, 10⟩ none false = ja ∧
+    zeitenBeruecksichtigbar ⟨2027, 1, 10⟩ ⟨2027, 7, 12⟩ none false = offen ∧
+    zeitenBeruecksichtigbar ⟨2027, 1, 10⟩ ⟨2027, 7, 13⟩ none false = nein := by
   decide +kernel
 
 end AustrianLawLean.Alltagsfristen.VBG11

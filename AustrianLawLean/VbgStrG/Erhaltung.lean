@@ -88,7 +88,7 @@ inductive Gruppe where
 
 /-- **§ 7 Abs 2**: Muss die Fläche im Eigentum des Straßenerhalters stehen? Nur bei Landes- und Gemeindestraßen, nicht bei deren Tunnels.
     `false` heißt: § 7 Abs 2 verlangt es nicht. Zum Eigentum an alten Gehsteigen siehe § 64 Abs 3 (dort bleibt fremdes Eigentum unberührt).
-    @key 20000752/p7/abs2
+    @key 20000752/p7@LVB40041423/abs2
     @key 20000752/p64/abs3 -/
 def eigentumDesErhaltersNoetig (tag : Datum) (g : Gruppe) (tunnel altGehsteig : Bool) : Option Bool :=
   seit ab7 tag ((g == .landesstrasse || g == .gemeindestrasse) && !tunnel && !altGehsteig)
@@ -108,7 +108,7 @@ inductive Antragsteller where
   deriving DecidableEq, Repr
 
 /-- **§ 7 Abs 3**: Wer hat den Antrag zu stellen?
-    @key 20000752/p7/abs3 -/
+    @key 20000752/p7@LVB40041423/abs3 -/
 def antragsteller (tag : Datum) (a : Grundbuchsantrag) : Option Antragsteller :=
   seit ab7 tag (match a with | .eintragung => .strassenerhalter | .loeschung => .eigentuemer)
 

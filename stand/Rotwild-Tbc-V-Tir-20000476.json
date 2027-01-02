@@ -1,0 +1,23 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000476",
+  "indizes": [
+    "6400 Tierseuchen, Veterinärpolizei"
+  ],
+  "normen": [
+    {
+      "kurz": "Rotwild-Tbc-V Tir",
+      "gesetzesnummer": "20000476",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40035215",
+      "hash": "sha256:2d818cce95346208230cc5b35531694a4e0ddfe3a99a4bc01033570ea38ce6dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Fuetterung.lean"
+      ]
+    }
+  ]
+}
