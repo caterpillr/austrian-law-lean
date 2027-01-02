@@ -46,8 +46,8 @@ Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewie
 
 ## Nicht modelliert
 
-* Die übrigen Tatbestände (etwa Betriebsordnung, Pharmakovigilanz, klinische Prüfung, Pharmareferenten), die Strafzumessung, die Verjährung, gerichtlich strafbare Handlungen (§ 82b: Fälschung von Arzneimitteln), Einziehung (§ 82c), die Unterlassungsklage (§ 85a) und die Aufhebung der Zulassung
-  (§ 85).
+* Die übrigen Tatbestände stehen in `AMG.Verwaltungsstraftaten`, die Fälschung und Einziehung (§§ 82b, 82c) in `AMG.Faelschung`, Aufhebung und Unterlassungsklage (§§ 85, 85a) in `AMG.Aufhebung`. Strafzumessung und Verjährung sind
+  nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -88,10 +88,12 @@ structure Rahmen where
   verfallMoeglich : Bool
   deriving DecidableEq, Repr
 
-/-- Rahmen des § 83 Abs 1: bis 7 500 Euro, im Wiederholungsfall bis 14 000 Euro; kein Verfall. -/
+/-- Rahmen des § 83 Abs 1: bis 7 500 Euro, im Wiederholungsfall bis 14 000 Euro; kein Verfall.
+    * @key 10010441/p83/abs1/s1 -/
 def rahmen83 : Rahmen := ⟨750000, 1400000, false⟩
 
-/-- Rahmen des § 84 Abs 1: bis 25 000 Euro, im Wiederholungsfall bis 50 000 Euro. Verfall nach Abs 3 nur bei den dort genannten Ziffern (hier: Z 1, 5 und 9 unter den modellierten). -/
+/-- Rahmen des § 84 Abs 1: bis 25 000 Euro, im Wiederholungsfall bis 50 000 Euro. Verfall nach Abs 3 nur bei den dort genannten Ziffern (hier: Z 1, 5 und 9 unter den modellierten).
+    * @key p84/abs1/s1 -/
 def rahmen84 (verfall : Bool) : Rahmen := ⟨2500000, 5000000, verfall⟩
 
 /-- Der Rahmen je Tatbestand (§ 83 Abs 1, § 84 Abs 1 und 3). -/
