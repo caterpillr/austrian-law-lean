@@ -1,0 +1,289 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000544",
+  "indizes": [
+    "70 Landwirtschaft"
+  ],
+  "normen": [
+    {
+      "kurz": "TGFG",
+      "gesetzesnummer": "20000544",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40007032",
+      "hash": "sha256:d484cb5388489538df0eb63602f63021f843d0dfb1c7a6e6937ed061e609af05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFG/Tiergesundheitsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "TGFG",
+      "gesetzesnummer": "20000544",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40007033",
+      "hash": "sha256:0b6c0e928b9884640ce7eaaf27ac0d7c4384ff1c44a0f4b780595890bd192173",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFG/Tiergesundheitsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "TGFG",
+      "gesetzesnummer": "20000544",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40007034",
+      "hash": "sha256:26d0b7bc2578688e310ca2d96f5fd8bb327dbd4c482ed343eb358e4a7237a276",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFG/Tiergesundheitsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "TGFG",
+      "gesetzesnummer": "20000544",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40035965",
+      "hash": "sha256:8204e3d0e5be3bafe9283610b46a47b6986075d46e8a88cfa32f0e5fef8c824b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFG/Tiergesundheitsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "TGFG",
+      "gesetzesnummer": "20000544",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40042322",
+      "hash": "sha256:f96ab3b1fc5cf2ad008e4249f7ad4ac930872484692fa626c083ce0f485cde47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFG/Tiergesundheitsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "TGFG",
+      "gesetzesnummer": "20000544",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40035967",
+      "hash": "sha256:400dcd629c77f5697dddecb5e49b512276488594156b32a8a512d0eca22d5227",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFG/Tiergesundheitsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "TGFG",
+      "gesetzesnummer": "20000544",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40042323",
+      "hash": "sha256:a4279ccb96f48a7933665ab827030e5b937528ca32822ea45a4a71cbf0bbda83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFG/Tiergesundheitsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "TGFG",
+      "gesetzesnummer": "20000544",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LVB40035969",
+      "hash": "sha256:2370bd4198d2559cd908906b7089b7cbd4a44bca0842fac1091da8f30b2ff75a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFG/Tiergesundheitsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "TGFG",
+      "gesetzesnummer": "20000544",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LVB40007037",
+      "hash": "sha256:a4321f5c74cd9df290f3e34a10ed966a6108d37ef0f6d18e28775a390c75784e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFG/Tiergesundheitsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "TGFG",
+      "gesetzesnummer": "20000544",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40007047",
+      "hash": "sha256:087ee9d0857bcdcde98ac732e3ef07ec5447732aeb434f7d40c74b05d54d5f15",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFG/Tiergesundheitsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "TGFG",
+      "gesetzesnummer": "20000544",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LVB40007048",
+      "hash": "sha256:0bb72fa0602707dab3f16ce920be2e7c5ab0916b045f17c73ca1902719d80fd8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFG/Tiergesundheitsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "TGFG",
+      "gesetzesnummer": "20000544",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40035919",
+      "hash": "sha256:ed646a7274bcd3bf64efc31401a81107f219dfc18b92ee01e4afa456b6702923",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFG/Tiergesundheitsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "TGFG",
+      "gesetzesnummer": "20000544",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40007049",
+      "hash": "sha256:4bcfdeb5d630a77cb591b6a885ec97466144361fedd68e762654256a9976126c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFG/Tiergesundheitsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "TGFG",
+      "gesetzesnummer": "20000544",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40007050",
+      "hash": "sha256:455d9a657b080a25fbf2219671a38602e97b5ce01e2a304c0ea50afa894bd8ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFG/Tiergesundheitsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "TGFG",
+      "gesetzesnummer": "20000544",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LVB40007039",
+      "hash": "sha256:3bf1b163e0daf794d6924f9201748d7f4dc2ecc7f02f1511dd601eea575813d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFG/Tiergesundheitsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "TGFG",
+      "gesetzesnummer": "20000544",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LVB40007040",
+      "hash": "sha256:34d30ebd6fd7ff19a1eee67d53742ac6868450cc39a27714a23fa3821a33f773",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFG/Tiergesundheitsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "TGFG",
+      "gesetzesnummer": "20000544",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LVB40007041",
+      "hash": "sha256:e225d236fc9819d528e4971f3a87da53b37f7c6b25afcddb3de92be7c3d5c541",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFG/Tiergesundheitsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "TGFG",
+      "gesetzesnummer": "20000544",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LVB40007051",
+      "hash": "sha256:bef5c224fc6c51ccc545f8e7b2ffffbfc530888c31baeceecc55d01a335f6754",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFG/Tiergesundheitsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "TGFG",
+      "gesetzesnummer": "20000544",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LVB40035970",
+      "hash": "sha256:cb99efd9d76fc11996cad562a5a0abc1d3cd920db781163dcd8076b89d74b199",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFG/Tiergesundheitsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "TGFG",
+      "gesetzesnummer": "20000544",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LVB40042324",
+      "hash": "sha256:713cd095840262fa19adb9051aa3599f927c054d012f9bdbd993f640ef7d4593",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TGFG/Tiergesundheitsfonds.lean"
+      ]
+    }
+  ]
+}

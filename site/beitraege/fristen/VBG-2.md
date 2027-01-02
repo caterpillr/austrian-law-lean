@@ -1,0 +1,2 @@
+## Schaden und Verjährung
+| Vertragsbedienstete des Bundes: Geld oder andere Leistungen aus dem Dienstverhältnis verlangen (schriftlich beim Dienstgeber oder der Finanzprokuratur; danach muss in 3 Monaten nach der Ablehnung oder nach 12 Monaten ohne Entscheidung geklagt werden) | 3 Jahre | erbrachte Leistung oder entstandener Aufwand | nicht sicher, früher handeln | Der Anspruch ist verjährt | [§ 18a VBG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12113038/NOR12113038.html) · [Modell](AustrianLawLean/VBG/Bezuege.lean) |
