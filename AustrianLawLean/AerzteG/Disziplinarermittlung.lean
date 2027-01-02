@@ -18,8 +18,11 @@ Zitate:
 
 ## Rechtsprechung
 
-Abgefragt am 2. Jänner 2027 unter ‚ÄrzteG 1998 §N‘ bei VwGH und VfGH (§ 150: 6 VwGH-Treffer, § 154: 9; VfGH keine); Justiz keiner.
-Rechtssätze gelesen. Zur Parteistellung des Anzeigers ergaben die Suchen keinen Treffer.
+Abgefragt am 2. Jänner 2027 unter ‚ÄrzteG 1998 §N‘ bei VwGH und VfGH (§ 150: 6 VwGH-Treffer, § 151: 6 und 1, § 153: 7 VwGH-Treffer,
+§ 154: 9 VwGH-Treffer; §§ 152, 155 bis 157: keine); Justiz keiner. Rechtssätze gelesen.
+* **VfGH E427/2016** (2016-06-10, `ECLI:AT:VFGH:2016:E427.2016`): Wer angezeigt hat, hatte im Verfahren über den
+  Rücklegungsbeschluss keine Parteistellung; die Beschwerde wurde mangels Legitimation zurückgewiesen
+  (`beschwerdeGegenEinstellung`).
 * **VwGH Ra 2023/09/0001** (2023), **Ro 2015/09/0002** (2015), **Ra 2020/09/0012** (2020): Der Disziplinaranwalt setzt keine
   Verfolgungshandlungen; behördliche Befugnisse haben Untersuchungsführer und Kommission.
 * **VwGH Ra 2021/09/0242** (2022), **Ra 2022/09/0034** (2023), **Ra 2024/09/0064** (2024): Der Einleitungsbeschluss muss die
@@ -36,6 +39,8 @@ Rechtssätze gelesen. Zur Parteistellung des Anzeigers ergaben die Suchen keinen
 
 ## Nicht modelliert
 
+* `@nicht-modelliert 10011138/p154/abs1/satz1: Übersendung der Akten an den Disziplinaranwalt nach der Untersuchung`
+* `@nicht-modelliert 10011138/p154/abs1/satz2: Anträge des Anwalts nach der Untersuchung (Ergänzung, Einstellung, Verhandlung)`
 * `@nicht-modelliert 10011138/p151/abs3/satz2: Verständigung der Kammern vom Rücklegungsbeschluss`
 * `@nicht-modelliert 10011138/p151/abs4: Verständigung von Beschuldigtem und Anwalt über den Untersuchungsführer`
 * `@nicht-modelliert 10011138/p153/abs1/satz2: Vernehmungen, Sachverständige, Augenschein (Befugnis des Untersuchungsführers)`
@@ -122,9 +127,9 @@ inductive Vorsitzschritt where
 /-- @key 10011138/p151/abs1/satz1, 10011138/p151/abs1/satz2, 10011138/p151/abs1/satz3
     § 151 Abs 1: Tritt der Vorsitzende dem Antrag auf Erhebungen bei, beauftragt er den Untersuchungsführer, ohne an den
     Inhalt der Anträge gebunden zu sein; sieht er Grund zur Zurücklegung, beruft er die Kommission ein. -/
-def schrittDesVorsitzenden (tritttBei grundZurZuruecklegung : Bool) : Option Vorsitzschritt :=
+def schrittDesVorsitzenden (trittBei grundZurZuruecklegung : Bool) : Option Vorsitzschritt :=
   if grundZurZuruecklegung then some .kommissionEinberufen
-  else if tritttBei then some .untersuchungsfuehrerBeauftragen else none
+  else if trittBei then some .untersuchungsfuehrerBeauftragen else none
 
 /-- Ein Beschluss der Kommission über Grund zur Verfolgung. -/
 inductive Beschluss where
@@ -147,14 +152,13 @@ def kommissionBeschluss (vergehenVorhanden ausgeschlossen : Wertung) (erhebungen
     some (if erhebungenNoetig then .erhebungen else .einleitung)
   else none
 
-/-- @key 10011138/p154/abs1/satz1, 10011138/p154/abs1/satz2, 10011138/p154/abs1/satz3
-    § 154 Abs 1: Nach der Untersuchung gehen die Akten an den Anwalt; er beantragt weitere Erhebungen, Einstellung oder
-    Einleitung, und die Kommission entscheidet, ob Grund zur Verhandlung vorliegt. -/
-def nachUntersuchung (antragAufVerhandlung grundZurVerhandlung : Wertung) : Option Beschluss :=
-  match antragAufVerhandlung, grundZurVerhandlung with
-  | _, .ja => some .einleitung
-  | _, .nein => some .einstellung
-  | _, .offen => none
+/-- @key 10011138/p154/abs1/satz3
+    § 154 Abs 1 Satz 3: Nach der Untersuchung entscheidet die Kommission, ob Grund zur Verhandlung vorliegt. -/
+def nachUntersuchung (grundZurVerhandlung : Wertung) : Option Beschluss :=
+  match grundZurVerhandlung with
+  | .ja => some .einleitung
+  | .nein => some .einstellung
+  | .offen => none
 
 /-- @key 10011138/p154/abs2/satz1
     § 154 Abs 2 Satz 1: Ein Einleitungsbeschluss muss die Beschuldigungspunkte bestimmt bezeichnen; für andere Beschlüsse
@@ -193,10 +197,10 @@ def untersuchungsfuehrerTauglich (ausDerListe : Bool) (befangen ausgeschlossen :
 def erscheinenspflicht (alsZeugeVorgeladen : Bool) : Wertung := if alsZeugeVorgeladen then .ja else .offen
 
 /-- @key 10011138/p153/abs1/satz1, 10011138/p153/abs2/satz3
-    § 153 Abs 1 und 2: Die Untersuchung ist ordnungsgemäß nur, wenn der Beschuldigte Gelegenheit zur Stellungnahme hatte und der
-    Untersuchungsführer niemanden beeidet hat. -/
-def untersuchungOrdnungsgemaess (gelegenheitZurStellungnahme jemandBeeidet : Bool) : Bool :=
-  gelegenheitZurStellungnahme && !jemandBeeidet
+    § 153 Abs 1 und 2: Ohne Gelegenheit zur Stellungnahme für den Beschuldigten oder mit einer Beeidigung durch den
+    Untersuchungsführer ist die Untersuchung nicht ordnungsgemäß; sonst ist damit noch nichts bejaht. -/
+def untersuchungOrdnungsgemaess (gelegenheitZurStellungnahme jemandBeeidet : Bool) : Wertung :=
+  if !gelegenheitZurStellungnahme || jemandBeeidet then .nein else .offen
 
 /-- @key 10011138/p153/abs3/satz3
     § 153 Abs 3 Satz 3: Die Kosten der Erhebungen trägt vorläufig die Österreichische Ärztekammer. -/
@@ -312,12 +316,12 @@ example : schrittDesVorsitzenden true false = some .untersuchungsfuehrerBeauftra
 example : kommissionBeschluss .nein .nein false = some .ruecklegung ∧ kommissionBeschluss .ja .ja false = some .ruecklegung ∧
     kommissionBeschluss .ja .nein true = some .erhebungen ∧ kommissionBeschluss .ja .nein false = some .einleitung ∧
     kommissionBeschluss .offen .nein false = none ∧ kommissionBeschluss .ja .offen false = none := by decide
-example : nachUntersuchung .ja .ja = some .einleitung ∧ nachUntersuchung .nein .nein = some .einstellung ∧
-    nachUntersuchung .ja .offen = none := by decide
+example : nachUntersuchung .ja = some .einleitung ∧ nachUntersuchung .nein = some .einstellung ∧
+    nachUntersuchung .offen = none := by decide
 example : einleitungsbeschlussOrdentlich .einleitung .ja = .ja ∧ einleitungsbeschlussOrdentlich .einleitung .nein = .nein ∧
     einleitungsbeschlussOrdentlich .einstellung .nein = .offen := by decide
-example : untersuchungOrdnungsgemaess true false = true ∧ untersuchungOrdnungsgemaess false false = false ∧
-    untersuchungOrdnungsgemaess true true = false := by decide
+example : untersuchungOrdnungsgemaess true false = .offen ∧ untersuchungOrdnungsgemaess false false = .nein ∧
+    untersuchungOrdnungsgemaess true true = .nein := by decide
 example : beschwerdeGegenEinstellung .beschuldigter = .offen ∧ ladungUndFragerecht .anwalt = .ja ∧
     ladungUndFragerecht .beschuldigter = .ja ∧ ladungUndFragerecht .anzeiger = .offen := by decide
 example : untersuchungsfuehrerTauglich true .nein .nein = .ja ∧ untersuchungsfuehrerTauglich true .ja .nein = .nein ∧

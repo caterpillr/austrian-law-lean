@@ -24,6 +24,14 @@ Zitate:
 
 Abgefragt am 2. Jänner 2027 (`ris.py judikatur`, Rechtssätze) unter ‚ÄrzteG 1998 §N‘ und ‚ÄrzteG §N‘. Justiz: kein Treffer zu
 §§ 136 bis 194. VwGH: § 136 86 Treffer (die 20 neuesten gelesen), § 137 15; VfGH: § 136 15, § 137 2 (alle gelesen).
+* **VwGH Ra 2025/09/0076** (2026-02-23): Ein Verwaltungsstraftatbestand schließt die disziplinäre Verfolgung nicht aus
+  (§ 136 Abs 5; `sperrtStraftatbestand`, dort zur schon verhängten Strafe).
+* **VwGH Ra 2024/09/0079** (2025-04-24), **Ra 2025/09/0017** (2025-06-16): Das Disziplinarverfahren betrifft ein ‚civil right‘
+  (Art 6 EMRK, mündliche Verhandlung); bei Äußerungen von Ärzten gilt ein strengerer Maßstab, Kritik ist aber nicht schon
+  deshalb ein Vergehen.
+* **VwGH Ra 2026/09/0008**, **Ra 2025/09/0078** (2026), **Ra 2023/09/0002** (2024): Einzelfälle zu Abs 1 Z 1 und 2
+  (Impfbescheinigung, nicht zugelassene Arzneimittel, Aufklärung schon vor dem Behandlungsvertrag). Ob eine Tat ein Vergehen
+  ist, bleibt im Modell Eingabe (`tatbestand`).
 * **VfGH B446/09** (2009-12-17, `ECLI:AT:VFGH:2009:B446.2009`, im Volltext): Wer für dieselbe Werbung schon nach § 53 mit
   § 199 verwaltungsstrafrechtlich bestraft ist, darf nicht auch wegen Verletzung des Standesansehens disziplinär bestraft
   werden (Art 4 7. ZPEMRK). Im Parallelfall B1778/07 blieb die Verwaltungsstrafe bestehen.

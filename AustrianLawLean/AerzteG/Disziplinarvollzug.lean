@@ -19,7 +19,7 @@ Zitate:
 
 ## Rechtsprechung
 
-Abgefragt am 2. Jänner 2027 unter ‚ÄrzteG 1998 §N‘ bei VwGH und VfGH (§§ 185 bis 191: kein Treffer; § 194: 1 VwGH-Treffer); Justiz
+Abgefragt am 2. Jänner 2027 unter ‚ÄrzteG 1998 §N‘ bei VwGH und VfGH (§§ 185, 186, 188 bis 191: kein Treffer; § 194: 1 VwGH-Treffer); Justiz
 keiner.
 * **VwGH Ra 2022/09/0145** (2023-10-12, Rechtssatz): betrifft das Disziplinarrecht der Zahnärzte; die dortige Aussage zum
   gleichlautenden § 136 Abs 1 Z 1 ÄrzteG steht in `Disziplinarvergehen`. Zu § 194 selbst enthält er keine Aussage.

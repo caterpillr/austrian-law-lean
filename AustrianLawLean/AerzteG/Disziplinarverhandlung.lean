@@ -1,4 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.VwGVG.Beschwerde
+import AustrianLawLean.StPO.Fristberechnung84
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -21,8 +23,15 @@ Zitate:
 
 ## Rechtsprechung
 
-Abgefragt am 2. Jänner 2027 unter ‚ÄrzteG 1998 §N‘ bei VwGH und VfGH (§ 163: 3 und 1 Treffer, § 167d: 2 und 0, § 158: 0); Justiz
-keiner. Rechtssätze gelesen.
+Abgefragt am 2. Jänner 2027 unter ‚ÄrzteG 1998 §N‘ bei VwGH und VfGH (§ 158: 0, § 159: 0, § 160: 0 und 1 Treffer, § 161: 6 und 0,
+§ 162: 2 und 0, § 163: 3 und 1, § 164: 1 und 0, §§ 165 bis 167b: 0, § 167c: 1 und 0, § 167d: 2 und 0); Justiz keiner.
+Rechtssätze gelesen.
+* **VwGH Ra 2025/09/0061** (2026-05-28): Die nachträgliche Strafmilderung passt die Sanktion bei unberührtem Schuldspruch an
+  neu hervorgekommene Bemessungsgründe an (`strafmilderungZuPruefen`).
+* **VwGH Ra 2024/09/0064** (2024-12-17): Schuld- oder Freispruch muss sich auf bestimmte Anschuldigungspunkte beziehen
+  (`erkenntnisVollstaendig`).
+* **VwGH Ra 2019/09/0026** (2020-05-25), **Ra 2020/09/0009** (2022-02-28): Nach Einleitung und angeordneter Verhandlung kommt
+  keine Einstellung mehr in Betracht, nur Schuld- oder Freispruch (`einstellungNachVerhandlungsanordnung`).
 * **VwGH Ro 2020/09/0009** (2020-10-12): Das Erkenntnis ist nach Beratung sogleich zu verkünden, mit Kosten bei Schuldspruch;
   berücksichtigt werden darf nur, was in der Verhandlung vorkam (`verwertbar`).
 * **VwGH Ra 2015/09/0090** (2016): Kosten nach § 163 sind nicht schematisch nach der Zahl der Strafen zu kürzen.
@@ -40,8 +49,9 @@ Euro“; für Beträge zwischen beiden passen beide Fristen.
 
 ## Annahmen
 
-* Die Beschwerde gegen das Erkenntnis an das Verwaltungsgericht des Landes: Die Frist steht nicht im ÄrzteG; § 167d Abs 3
-  verweist auf das AVG, und das VwGVG gilt aus sich selbst. Das Modell rechnet sie nicht.
+* Das Disziplinarerkenntnis ist ein Bescheid: Die Beschwerde an das Verwaltungsgericht des Landes hat die Frist des § 7
+  Abs 4 VwGVG (Lesart: § 167d Abs 1 verweist für Fristen des dritten Hauptstücks auf die StPO, diese Frist steht aber im
+  VwGVG und wird nach ihm und dem AVG gerechnet).
 * Die 14 Tage des § 167c Abs 2 laufen ab der Zustellung der Aufforderung.
 
 ## Nicht modelliert
@@ -68,6 +78,9 @@ Keine Rechtsauskunft. Siehe README.
 set_option autoImplicit false
 
 namespace AustrianLawLean.AerzteG.Disziplinarverhandlung
+
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.StPO.Fristberechnung84 (fristende)
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -110,9 +123,11 @@ inductive Redner where
   deriving DecidableEq, Repr
 
 /-- @key 10011138/p159/abs5/satz1, 10011138/p159/abs5/satz2
-    § 159 Abs 5: Schlussvorträge des Anwalts, des Verteidigers und des Beschuldigten; das Schlusswort hat jedenfalls der
-    Beschuldigte. -/
-def schlussvortraege : List Redner := [.anwalt, .verteidiger, .beschuldigter]
+    § 159 Abs 5: Schlussvorträge des Anwalts, des Verteidigers und des Beschuldigten; das Schlusswort gebührt jedenfalls dem
+    Beschuldigten. Für die anderen sagt Satz 2 das nicht. -/
+def hatJedenfallsSchlusswort : Redner → Wertung
+  | .beschuldigter => .ja
+  | .anwalt | .verteidiger => .offen
 
 /-! ## Beratung und Erkenntnis (§§ 160 bis 162) -/
 
@@ -153,12 +168,18 @@ inductive Urteil where
   deriving DecidableEq, Repr
 
 /-- @key 10011138/p161/abs1, 10011138/p161/abs2/satz1, 10011138/p161/abs2/satz2
-    § 161: Freispruch oder Schuldspruch; der Schuldspruch nennt ausdrücklich die verletzten Pflichten oder die Beeinträchtigung
-    des Ansehens und die Strafe. -/
-def erkenntnisVollstaendig (u : Urteil) (pflichtOderAnsehenBenannt strafeBenannt : Bool) : Bool :=
-  match u with
+    § 161: Freispruch oder Schuldspruch, jeweils zu bestimmten Anschuldigungspunkten (VwGH Ra 2024/09/0064); der Schuldspruch
+    nennt ausdrücklich die verletzten Pflichten oder die Beeinträchtigung des Ansehens und die Strafe. -/
+def erkenntnisVollstaendig (u : Urteil) (punkteBezeichnet pflichtOderAnsehenBenannt strafeBenannt : Bool) : Bool :=
+  punkteBezeichnet && match u with
   | .freispruch => true
   | .schuld => pflichtOderAnsehenBenannt && strafeBenannt
+
+/-- @key 10011138/p161/abs1
+    § 161 Abs 1 mit VwGH Ra 2019/09/0026: Ist die Verhandlung angeordnet, endet die Sache mit Frei- oder Schuldspruch; eine
+    Einstellung kommt nicht mehr in Betracht. Davor sagt der Satz dazu nichts. -/
+def einstellungNachVerhandlungsanordnung (verhandlungAngeordnet : Bool) : Wertung :=
+  if verhandlungAngeordnet then .nein else .offen
 
 /-- Wer eine Ausfertigung bekommt. -/
 inductive Empfaenger where
@@ -181,6 +202,13 @@ def bekommtAusfertigung : Empfaenger → Wertung
   | .beschuldigter | .anwalt | .landeskammer | .bundeskammer => .ja
   | .anzeiger => .offen
 
+/-- Letzter Tag der Beschwerde gegen das Erkenntnis an das Verwaltungsgericht des Landes: vier Wochen ab Zustellung
+    (§ 7 Abs 4 VwGVG, gerechnet über `VwGVG.Beschwerde.beschwerdefristEnde`; § 162 ÄrzteG stellt die Ausfertigung zu). Das
+    ÄrzteG nennt die Frist nicht selbst. -/
+def beschwerdefristErkenntnisEnde (k : AustrianLawLean.AVG.Fristen.Kalender) (zustellung : AustrianLawLean.AVG.Fristen.Tag) :
+    AustrianLawLean.AVG.Fristen.Tag :=
+  AustrianLawLean.VwGVG.Beschwerde.beschwerdefristEnde k .bescheid zustellung
+
 /-! ## Kosten (§ 163) -/
 
 /-- Wer welche Kosten trägt. -/
@@ -201,11 +229,10 @@ def verfahrenskosten (u : Urteil) (uneinbringlich : Bool) : Traeger :=
 
 /-- @key 10011138/p163/abs1/satz2
     § 163 Abs 1 Satz 2: Die Kosten werden nach freiem Ermessen mit einem Pauschalbetrag unter Bedachtnahme auf Aufwand,
-    Besonderheiten und Vermögen festgesetzt; der Betrag ist eine Eingabe, `none` ohne Festsetzung. -/
-def pauschale (u : Urteil) (festgesetzt : Nat) : Option Nat :=
-  match u with
-  | .freispruch => none
-  | .schuld => some festgesetzt
+    Besonderheiten und Vermögen festgesetzt, und zwar für den Fall des Schuldspruchs; der Betrag selbst ist Ermessen. -/
+def pauschaleFestzusetzen : Urteil → Bool
+  | .freispruch => false
+  | .schuld => true
 
 /-- @key 10011138/p163/abs1/satz3, 10011138/p163/abs4/satz1, 10011138/p163/abs4/satz2
     § 163 Abs 1 Satz 3 und Abs 4: Kosten zu Handlungen ohne Schuldspruch werden, soweit tunlich, ausgeschieden; Erhebungskosten
@@ -322,14 +349,15 @@ def einbringungNachVvg (geldstrafeOderKosten : Bool) : Wertung := if geldstrafeO
 
 /-- @key 10011138/p167c/abs2
     § 167c Abs 2: Wird nicht unverzüglich nach Rechtskraft bezahlt, ist binnen 14 Tagen schriftlich aufzufordern; erst danach
-    wird zwangsweise eingetrieben. Letzter Tag der Frist. -/
-def zahlungsfristEnde (aufforderung : Datum) : Datum := aufforderung.plusTage 14
+    wird zwangsweise eingetrieben. Letzter Tag der Frist, nach § 84 StPO gerechnet (§ 167d Abs 1). -/
+def zahlungsfristEnde (k : Fristkalender) (aufforderung : Datum) : AustrianLawLean.AVG.Fristen.Tag :=
+  fristende k aufforderung.toTag 14
 
 /-- Darf zwangsweise eingetrieben werden? -/
-def zwangsweiseEintreibbar (aufforderung : Option Datum) (bezahlt : Bool) (heute : Datum) : Bool :=
+def zwangsweiseEintreibbar (k : Fristkalender) (aufforderung : Option Datum) (bezahlt : Bool) (heute : Datum) : Bool :=
   match aufforderung with
   | none => false
-  | some a => !bezahlt && Datum.lt (zahlungsfristEnde a) heute
+  | some a => !bezahlt && decide (zahlungsfristEnde k a < heute.toTag)
 
 /-- @key 10011138/p167c/abs3/satz1
     § 167c Abs 3 Satz 1: Aufschub auf Antrag durch Bescheid der Disziplinarkommission, wenn die sofortige Zahlung unbillig hart träfe. -/
@@ -407,19 +435,22 @@ example : darfAnwesendSein true .oeffentlichkeit = false ∧ darfAnwesendSein tr
 example : vertrauenspersonSchweigepflichtig true = .ja ∧ vertrauenspersonSchweigepflichtig false = .offen := by decide
 example : ausdehnungZulaessig true false false = true ∧ ausdehnungZulaessig false true true = true ∧
     ausdehnungZulaessig false true false = false ∧ ausdehnungZulaessig false false true = false := by decide
-example : schlussvortraege.getLast? = some .beschuldigter := by decide
+example : hatJedenfallsSchlusswort .beschuldigter = .ja ∧ hatJedenfallsSchlusswort .anwalt = .offen ∧
+    hatJedenfallsSchlusswort .verteidiger = .offen := by decide
 example : beiBeratungAnwesend true = .nein ∧ beiBeratungAnwesend false = .offen ∧ verwertbar .verhandlung = true ∧
     verwertbar .nurImAkt = false ∧ verwertbar .ausserhalb = false := by decide
 example : abstimmung 2 1 0 = some true ∧ abstimmung 1 2 0 = some false ∧ abstimmung 1 1 0 = some false ∧
     abstimmung 2 0 1 = none ∧ abstimmung 0 0 0 = none := by decide
-example : erkenntnisVollstaendig .freispruch false false = true ∧ erkenntnisVollstaendig .schuld true true = true ∧
-    erkenntnisVollstaendig .schuld true false = false ∧ erkenntnisVollstaendig .schuld false true = false := by decide
+example : erkenntnisVollstaendig .freispruch true false false = true ∧ erkenntnisVollstaendig .freispruch false true true = false ∧
+    erkenntnisVollstaendig .schuld true true true = true ∧ erkenntnisVollstaendig .schuld true true false = false ∧
+    erkenntnisVollstaendig .schuld true false true = false ∧ erkenntnisVollstaendig .schuld false true true = false := by decide
+example : einstellungNachVerhandlungsanordnung true = .nein ∧ einstellungNachVerhandlungsanordnung false = .offen := by decide
 example : bekommtAusfertigung .beschuldigter = .ja ∧ bekommtAusfertigung .anwalt = .ja ∧
     bekommtAusfertigung .landeskammer = .ja ∧ bekommtAusfertigung .bundeskammer = .ja ∧
     bekommtAusfertigung .anzeiger = .offen := by decide
 example : verfahrenskosten .schuld false = .beschuldigter ∧ verfahrenskosten .schuld true = .bundeskammer ∧
     verfahrenskosten .freispruch true = .bundeskammer := by decide
-example : pauschale .schuld 100 = some 100 ∧ pauschale .freispruch 100 = none := by decide
+example : pauschaleFestzusetzen .schuld = true ∧ pauschaleFestzusetzen .freispruch = false := by decide
 example : traegerErhebungskosten true = .beschuldigter ∧ traegerErhebungskosten false = .bundeskammer ∧
     verteidigerkosten .schuld = .beschuldigter := by decide
 example : niederschriftOrdentlich true true true = true ∧ niederschriftOrdentlich false true true = false ∧
@@ -445,10 +476,12 @@ example : andererVerteidigerAuftragbar false = .ja ∧ andererVerteidigerAuftrag
 example : ordnungsstrafeVollziehbar false false = true ∧ ordnungsstrafeVollziehbar true false = false ∧
     ordnungsstrafeVollziehbar true true = true ∧ ordnungsgeldFliesstBund true = .ja ∧ ordnungsgeldFliesstBund false = .offen ∧
     einbringungNachVvg true = .ja ∧ einbringungNachVvg false = .offen := by decide
-example : zwangsweiseEintreibbar none false ⟨2027, 6, 1⟩ = false ∧
-    zwangsweiseEintreibbar (some ⟨2027, 3, 1⟩) false ⟨2027, 3, 15⟩ = false ∧
-    zwangsweiseEintreibbar (some ⟨2027, 3, 1⟩) false ⟨2027, 3, 16⟩ = true ∧
-    zwangsweiseEintreibbar (some ⟨2027, 3, 1⟩) true ⟨2027, 3, 16⟩ = false := by decide +kernel
+example : zwangsweiseEintreibbar (argKalender .offen) none false ⟨2027, 6, 1⟩ = false ∧
+    zwangsweiseEintreibbar (argKalender .offen) (some ⟨2027, 3, 1⟩) false ⟨2027, 3, 15⟩ = false ∧
+    zwangsweiseEintreibbar (argKalender .offen) (some ⟨2027, 3, 1⟩) false ⟨2027, 3, 16⟩ = true ∧
+    zwangsweiseEintreibbar (argKalender .offen) (some ⟨2027, 3, 1⟩) true ⟨2027, 3, 16⟩ = false ∧
+    zwangsweiseEintreibbar (argKalender .offen) (some ⟨2027, 3, 6⟩) false ⟨2027, 3, 22⟩ = false ∧
+    zwangsweiseEintreibbar (argKalender .offen) (some ⟨2027, 3, 6⟩) false ⟨2027, 3, 23⟩ = true := by decide +kernel
 example : aufschubZuGewaehren true .ja = .ja ∧ aufschubZuGewaehren false .ja = .nein ∧ aufschubZuGewaehren true .offen = .offen := by
   decide
 example : strafmilderungZuPruefen true true .ja .ja = .ja ∧ strafmilderungZuPruefen false true .ja .ja = .nein ∧
@@ -457,5 +490,8 @@ example : strafmilderungZuPruefen true true .ja .ja = .ja ∧ strafmilderungZuPr
 example : anwendbar .fristberechnung = .stpo ∧ anwendbar .beratungUndAbstimmung = .stpo ∧ anwendbar .wiederaufnahme = .stpo ∧
     anwendbar .wiedereinsetzung = .stpo ∧ anwendbar .sonstiges = .avg ∧ wiedereinsetzungNichtAmVersehenAusgeschlossen true = .ja ∧
     wiedereinsetzungNichtAmVersehenAusgeschlossen false = .offen := by decide
+
+example : beschwerdefristErkenntnisEnde AustrianLawLean.AVG.Fristen.kalender2026 (AustrianLawLean.AVG.Fristen.tagNr 2026 12 4) =
+    AustrianLawLean.AVG.Fristen.tagNr 2027 1 4 := by decide
 
 end AustrianLawLean.AerzteG.Disziplinarverhandlung

@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.StPO.Fristberechnung84
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -24,8 +25,9 @@ Zitate:
 
 ## Rechtsprechung
 
-Abgefragt am 2. Jänner 2027 unter ‚ÄrzteG 1998 §N‘ bei VwGH und VfGH (§ 140: 4 und 3 Treffer, § 141: 10 und 0, § 146: 1 und 0);
-Justiz keiner. Rechtssätze gelesen.
+Abgefragt am 2. Jänner 2027 unter ‚ÄrzteG 1998 §N‘ bei VwGH und VfGH (§ 140: 4 und 3 Treffer, § 141: 10 und 0, § 145: 1 und 1,
+§ 146: 1 und 0, § 147: 0 und 1, §§ 142 bis 144, 148, 149: keine); Justiz keiner. Die Treffer zu §§ 145 und 147 sind
+Ro 2015/09/0002 (siehe `Disziplinarvergehen`) und G237/2022 (unten). Rechtssätze gelesen.
 * **VfGH G237/2022 ua** (2023-03-06, `ECLI:AT:VFGH:2023:G237.2022`): Aufgehoben wurde die Bestellung der Vorsitzenden durch den
   Bundesminister in § 140 Abs 3 (Frist bis 30. September 2024); ebenso G144/2023, G146/2023; E2420/2022 zum Anlassfall.
 * **VwGH Ra 2025/09/0043**, **Ra 2024/09/0079** (2025), **Ra 2023/09/0036** (2024): Erkenntnisse einer nach der Aufhebung unrichtig
@@ -43,8 +45,8 @@ Justiz keiner. Rechtssätze gelesen.
 
 ## Annahmen
 
-* Die zwei Wochen des § 147 Abs 2 laufen als Verfahrensfrist ab der Zustellung; der letzte Tag wird nicht verschoben, weil nur
-  die Bestimmungen der StPO über die Fristberechnung gelten (§ 167d Abs 1) und die Verschiebung hier offen bleibt.
+* Die zwei Wochen des § 147 Abs 2 und 3 werden nach § 84 StPO gerechnet (§ 167d Abs 1, Lesart ‚sinngemäß‘): Fällt das Ende auf
+  ein Wochenende oder einen Feiertag des Kalenders, gilt der nächste Werktag (`StPO.Fristberechnung84.wochenfristEnde`).
 
 ## Nicht modelliert
 
@@ -65,6 +67,9 @@ Keine Rechtsauskunft. Siehe README.
 set_option autoImplicit false
 
 namespace AustrianLawLean.AerzteG.Disziplinarrat
+
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.StPO.Fristberechnung84 (wochenfristEnde)
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -319,23 +324,27 @@ structure Antrag where
 /-- @key 10011138/p147/abs2/satz1, 10011138/p147/abs2/satz2, 10011138/p147/abs2/satz3
     § 147 Abs 2: zwei Wochen ab Zustellung des Einleitungsbeschlusses, sonst binnen zwei Wochen ab Bekanntwerden, mit
     glaubhaft gemachtem Zeitpunkt. Die Kommission selbst ist an die Frist nicht gebunden. -/
-def erstantragRechtzeitig (a : Antrag) : Bool :=
+def erstantragRechtzeitig (k : Fristkalender) (a : Antrag) : Bool :=
   if a.wer == .kommission then true
-  else Datum.le a.antrag (a.zustellung.plusTage 14) ||
+  else decide (a.antrag.toTag ≤ wochenfristEnde k a.zustellung.toTag 2) ||
     match a.bekannt with
     | none => false
-    | some t => a.glaubhaft && Datum.lt (a.zustellung.plusTage 14) t && Datum.le a.antrag (t.plusTage 14)
+    | some t => a.glaubhaft && decide (wochenfristEnde k a.zustellung.toTag 2 < t.toTag) &&
+        decide (a.antrag.toTag ≤ wochenfristEnde k t.toTag 2)
 
 /-- @key 10011138/p147/abs3/satz1, 10011138/p147/abs3/satz2, 10011138/p147/abs4
     § 147 Abs 3 und 4: Nach Ablehnung ist ein neuer Antrag nur zulässig, wenn die Tatsachen erst nach der Entscheidung
     eingetreten oder bekannt wurden, binnen zwei Wochen ab Bekanntwerden; sonst ist er zurückzuweisen. -/
-def antragZulaessig (a : Antrag) : Bool :=
+def antragZulaessig (k : Fristkalender) (a : Antrag) : Bool :=
   match a.abgelehnt with
-  | none => erstantragRechtzeitig a
+  | none => erstantragRechtzeitig k a
   | some e =>
     match a.bekannt with
     | none => false
-    | some t => a.glaubhaft && Datum.lt e t && Datum.le a.antrag (t.plusTage 14)
+    | some t => a.glaubhaft && Datum.lt e t && decide (a.antrag.toTag ≤ wochenfristEnde k t.toTag 2)
+
+/-- Kalender der Beispiele: nur Wochenenden und die festen Feiertage. -/
+def ohneFeiertage : Fristkalender := argKalender .offen
 
 /-! ## Anzeige und Unterbrechung (§ 148) -/
 
@@ -362,8 +371,8 @@ theorem aerzteg_kommission_rechtskundiger_vorsitz :
 
 /-- Der Übertragungsantrag ist am 14. Tag nach der Zustellung rechtzeitig, am 15. nicht. -/
 theorem aerzteg_uebertragung_zwei_wochen :
-    antragZulaessig ⟨.beschuldigter, ⟨2027, 3, 1⟩, ⟨2027, 3, 15⟩, none, false, none⟩ = true ∧
-    antragZulaessig ⟨.beschuldigter, ⟨2027, 3, 1⟩, ⟨2027, 3, 16⟩, none, false, none⟩ = false := by decide +kernel
+    antragZulaessig ohneFeiertage ⟨.beschuldigter, ⟨2027, 3, 1⟩, ⟨2027, 3, 15⟩, none, false, none⟩ = true ∧
+    antragZulaessig ohneFeiertage ⟨.beschuldigter, ⟨2027, 3, 1⟩, ⟨2027, 3, 16⟩, none, false, none⟩ = false := by decide +kernel
 
 /-- Ein späterer Wechsel des Berufssitzes ändert die Zuständigkeit nicht. -/
 theorem aerzteg_zustaendig_nach_zeitpunkt_der_kenntnis (b s : Lage) : zustaendigNachKenntnis b s = zustaendigerSprengel b := rfl
@@ -408,15 +417,15 @@ example : entscheidetUeberBefangenheit false false = .vorsitzender ∧
     entscheidetUeberBefangenheit false true = .kommission ∧ entscheidetUeberBefangenheit true true = .kommission := by decide
 example : uebertragungZulaessig .ja true = .ja ∧ uebertragungZulaessig .ja false = .nein ∧
     uebertragungZulaessig .offen true = .offen := by decide
-example : antragZulaessig ⟨.anwalt, ⟨2027, 3, 1⟩, ⟨2027, 4, 14⟩, some ⟨2027, 4, 1⟩, true, none⟩ = true ∧
-    antragZulaessig ⟨.anwalt, ⟨2027, 3, 1⟩, ⟨2027, 4, 16⟩, some ⟨2027, 4, 1⟩, true, none⟩ = false ∧
-    antragZulaessig ⟨.anwalt, ⟨2027, 3, 1⟩, ⟨2027, 4, 14⟩, some ⟨2027, 4, 1⟩, false, none⟩ = false ∧
-    antragZulaessig ⟨.anwalt, ⟨2027, 3, 1⟩, ⟨2027, 3, 16⟩, some ⟨2027, 3, 15⟩, true, none⟩ = false ∧
-    antragZulaessig ⟨.kommission, ⟨2027, 3, 1⟩, ⟨2027, 9, 1⟩, none, false, none⟩ = true := by decide +kernel
-example : antragZulaessig ⟨.beschuldigter, ⟨2027, 3, 1⟩, ⟨2027, 5, 14⟩, some ⟨2027, 5, 1⟩, true, some ⟨2027, 4, 1⟩⟩ = true ∧
-    antragZulaessig ⟨.beschuldigter, ⟨2027, 3, 1⟩, ⟨2027, 5, 14⟩, some ⟨2027, 4, 1⟩, true, some ⟨2027, 4, 1⟩⟩ = false ∧
-    antragZulaessig ⟨.beschuldigter, ⟨2027, 3, 1⟩, ⟨2027, 5, 16⟩, some ⟨2027, 5, 1⟩, true, some ⟨2027, 4, 1⟩⟩ = false ∧
-    antragZulaessig ⟨.beschuldigter, ⟨2027, 3, 1⟩, ⟨2027, 3, 5⟩, none, true, some ⟨2027, 3, 2⟩⟩ = false := by decide +kernel
+example : antragZulaessig ohneFeiertage ⟨.anwalt, ⟨2027, 3, 1⟩, ⟨2027, 4, 14⟩, some ⟨2027, 4, 1⟩, true, none⟩ = true ∧
+    antragZulaessig ohneFeiertage ⟨.anwalt, ⟨2027, 3, 1⟩, ⟨2027, 4, 16⟩, some ⟨2027, 4, 1⟩, true, none⟩ = false ∧
+    antragZulaessig ohneFeiertage ⟨.anwalt, ⟨2027, 3, 1⟩, ⟨2027, 4, 14⟩, some ⟨2027, 4, 1⟩, false, none⟩ = false ∧
+    antragZulaessig ohneFeiertage ⟨.anwalt, ⟨2027, 3, 1⟩, ⟨2027, 3, 16⟩, some ⟨2027, 3, 15⟩, true, none⟩ = false ∧
+    antragZulaessig ohneFeiertage ⟨.kommission, ⟨2027, 3, 1⟩, ⟨2027, 9, 1⟩, none, false, none⟩ = true := by decide +kernel
+example : antragZulaessig ohneFeiertage ⟨.beschuldigter, ⟨2027, 3, 1⟩, ⟨2027, 5, 14⟩, some ⟨2027, 5, 1⟩, true, some ⟨2027, 4, 1⟩⟩ = true ∧
+    antragZulaessig ohneFeiertage ⟨.beschuldigter, ⟨2027, 3, 1⟩, ⟨2027, 5, 14⟩, some ⟨2027, 4, 1⟩, true, some ⟨2027, 4, 1⟩⟩ = false ∧
+    antragZulaessig ohneFeiertage ⟨.beschuldigter, ⟨2027, 3, 1⟩, ⟨2027, 5, 19⟩, some ⟨2027, 5, 1⟩, true, some ⟨2027, 4, 1⟩⟩ = false ∧
+    antragZulaessig ohneFeiertage ⟨.beschuldigter, ⟨2027, 3, 1⟩, ⟨2027, 3, 5⟩, none, true, some ⟨2027, 3, 2⟩⟩ = false := by decide +kernel
 example : anzeigeAnStaatsanwaltschaft true .ja = .ja ∧ anzeigeAnStaatsanwaltschaft true .nein = .nein ∧
     anzeigeAnStaatsanwaltschaft false .ja = .offen := by decide
 example : unterbrechungMoeglich true false = true ∧ unterbrechungMoeglich true true = false ∧
