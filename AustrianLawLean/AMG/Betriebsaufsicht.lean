@@ -156,11 +156,8 @@ def massnahmeWirksam (massnahme heute : Datum) (bescheid : Option Datum) : Wertu
   else
     let ende := Datum.ofTag (massnahme.toTag + 14)
     match bescheid with
-    | some b => oder (rechtzeitigAvgOderArt5 ende b) (if Datum.lt b massnahme then .offen else .nein)
-    | none => match rechtzeitigAvgOderArt5 ende heute with
-        | .ja => .ja
-        | .nein => .nein
-        | .offen => .offen
+    | some b => if Datum.lt b massnahme then .offen else rechtzeitigAvgOderArt5 ende b
+    | none => rechtzeitigAvgOderArt5 ende heute
 
 /-- § 69a Abs 1 und § 70 Abs 1: Darf jemand als sachkundige Person, Herstellungs- oder Kontrolllaborleiter betraut werden? Nur mit Berufsvorbildung und praktischer Ausbildung; ob sie den Verordnungen
     genügen, ist damit nicht entschieden (`offen`).
@@ -264,6 +261,13 @@ theorem amg_personal_und_vermittler :
     vermittlerMeldung false .aenderung = .keine ∧ vermittlerRegistrierung false true = .versagenOderLoeschen ∧ vermittlerRegistrierung true false = .registriert ∧
     vermittlerRegistrierung true true = .registriertMitBestaetigung ∧ altvermittlerRechtzeitig ⟨2013, 5, 10⟩ = .ja ∧ altvermittlerRechtzeitig ⟨2013, 5, 13⟩ = .ja ∧
     altvermittlerRechtzeitig ⟨2013, 5, 14⟩ = .nein := by
+  decide +kernel
+
+/-- Randtage: 90. Tag für das Zertifikat, 14. Tag für den Bescheid nach einer Sofortmaßnahme. -/
+theorem amg_aufsicht_randtage :
+    zertifikatFristGewahrt ⟨2027, 3, 3⟩ ⟨2027, 3, 3⟩ = .ja ∧ zertifikatFristGewahrt ⟨2027, 3, 3⟩ ⟨2027, 6, 1⟩ = .ja ∧ zertifikatFristGewahrt ⟨2027, 3, 3⟩ ⟨2027, 6, 2⟩ = .nein ∧
+    massnahmeWirksam ⟨2027, 3, 2⟩ ⟨2027, 3, 2⟩ none = .ja ∧ massnahmeWirksam ⟨2027, 3, 2⟩ ⟨2027, 3, 16⟩ none = .ja ∧ massnahmeWirksam ⟨2027, 3, 2⟩ ⟨2027, 3, 17⟩ none = .nein ∧
+    massnahmeWirksam ⟨2027, 3, 2⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 3, 2⟩) = .ja ∧ massnahmeWirksam ⟨2027, 3, 2⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 3, 1⟩) = .offen := by
   decide +kernel
 
 end AustrianLawLean.AMG.Betriebsaufsicht

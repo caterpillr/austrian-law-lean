@@ -259,4 +259,14 @@ theorem amg_informationspflichten :
     systempflichten false ≠ systempflichten true ∧ (systempflichten true).length = 9 := by
   decide
 
+/-- Nach einem Audit mit Mängeln stehen alle Pflichten an; ohne Mängel alle außer dem Aktionsplan. -/
+theorem amg_systempflichten_vollstaendig (p : Systempflicht) : p ∈ systempflichten true ∧ (p ∈ systempflichten false ↔ p ≠ .aktionsplan) := by
+  cases p <;> decide
+
+/-- Randtage der Stammdokumentation: der Tag der Aufforderung und der siebte Tag danach zählen. -/
+theorem amg_stammdokumentation_randtage :
+    stammdokumentationRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 4, 1⟩ = .ja ∧ stammdokumentationRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 4, 8⟩ = .ja ∧
+    stammdokumentationRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 4, 9⟩ = .nein := by
+  decide +kernel
+
 end AustrianLawLean.AMG.Zulassungsinhaber

@@ -147,4 +147,10 @@ theorem amg_pharmareferent_keine_bestellungen :
     verstoesse true false false false true = [.bestellungAngenommen] := by
   decide
 
+/-- Randtage der vier Monate: Vorlagetag, und eine Vorlage im September endet im Jänner. -/
+theorem amg_pharmareferent_randtage :
+    entscheidungRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 11⟩ = .ja ∧ entscheidungRechtzeitig ⟨2027, 9, 13⟩ ⟨2028, 1, 13⟩ = .ja ∧
+    entscheidungRechtzeitig ⟨2027, 9, 13⟩ ⟨2028, 1, 14⟩ = .nein := by
+  decide +kernel
+
 end AustrianLawLean.AMG.Pharmareferent

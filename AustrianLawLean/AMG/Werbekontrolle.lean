@@ -100,4 +100,8 @@ theorem amg_infobeauftragter_und_kontrolle :
     kontrolleZulaessig .unterlagenAnfordern .offen true true = .offen := by
   decide
 
+/-- Den Inhaber treffen alle Pflichten. -/
+theorem amg_inhaber_alle_pflichten (p : Pflicht) : p ∈ pflichten .zulassungOderRegistrierung := by
+  cases p <;> decide
+
 end AustrianLawLean.AMG.Werbekontrolle

@@ -264,4 +264,10 @@ theorem amg_erteilung_und_aenderung :
     altbewilligungGilt ⟨2013, 3, 12⟩ true = true ∧ altbewilligungGilt ⟨2013, 3, 13⟩ true = false ∧ altbewilligungGilt ⟨2010, 1, 1⟩ false = false := by
   decide +kernel
 
+/-- Randtage: Der Tag des Einlangens zählt schon zur Frist. -/
+theorem amg_bewilligung_am_tag_des_einlangens :
+    entscheidungRechtzeitig ⟨2027, 1, 11⟩ 0 ⟨2027, 1, 11⟩ = .ja ∧ wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 1, 11⟩ true none false false false = .abwarten ∧
+    aenderungsFristGewahrt ⟨2027, 1, 11⟩ none 0 ⟨2027, 1, 11⟩ = .ja ∧ antragFruehGenug ⟨2027, 3, 13⟩ ⟨2027, 5, 12⟩ = .offen := by
+  decide +kernel
+
 end AustrianLawLean.AMG.Betriebsbewilligung

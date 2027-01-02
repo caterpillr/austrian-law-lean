@@ -186,4 +186,8 @@ theorem amg_fachwerbung_darf_ergaenzen :
     pruefeInhalt .laien false (nur .ergaenzungVerfaelscht .ja) = .keinGeprueftesVerbot := by
   decide
 
+/-- Die Prüfliste enthält jedes Merkmal. -/
+theorem amg_alle_merkmale_geprueft (m : Merkmal) : m ∈ alleMerkmale := by
+  cases m <;> decide
+
 end AustrianLawLean.AMG.Werbeinhalt

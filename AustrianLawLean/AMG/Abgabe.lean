@@ -234,4 +234,7 @@ theorem abgabe_beispiele :
     pruefeAbgabe .oeffentlicheApotheke ⟨false, false, false, false⟩ .fernabsatzInland true = .fernabsatzVerboten := by
   decide
 
+/-- Der Fernabsatz-Teil erlaubt nichts, was nicht Fernabsatz ist. -/
+theorem amg_kein_fernabsatzweg (p : Produkt) (z : Bool) : pruefeFernabsatz .oeffentlicheApotheke p .persoenlich z = .fernabsatzVerboten := rfl
+
 end AustrianLawLean.AMG.Abgabe

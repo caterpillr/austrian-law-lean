@@ -146,4 +146,10 @@ theorem amg_veroeffentlichung_richtigstellen :
     maengelfolge false (some true) = .keine ∧ maengelfolge false (some false) = .massnahmenNachP23 := by
   decide
 
+/-- Randtage der Weiterleitung: Eingangstag und 90. Tag. -/
+theorem amg_weiterleitung_randtage :
+    weiterleitungRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 3⟩ true = .ja ∧ weiterleitungRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 6, 1⟩ false = .ja ∧
+    weiterleitungRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 6, 2⟩ false = .nein := by
+  decide +kernel
+
 end AustrianLawLean.AMG.Pharmakovigilanz

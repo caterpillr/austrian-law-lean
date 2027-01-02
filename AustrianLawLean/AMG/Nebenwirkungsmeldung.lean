@@ -289,4 +289,11 @@ theorem amg_altes_recht :
     parallelimporteurInfoRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .offen := by
   decide +kernel
 
+/-- Randtage: sechs Monate über den Jahreswechsel, Meldung am Tag der Kenntnis, Literaturliste ohne Fund. -/
+theorem amg_meldefristen_randtage :
+    sechsMonateNach ⟨2027, 6, 15⟩ = ⟨2027, 12, 15⟩ ∧ sechsMonateNach ⟨2027, 7, 15⟩ = ⟨2028, 1, 15⟩ ∧
+    fristZulassungsinhaber .uebergang ⟨false, true⟩ true false .oesterreich = .tage 15 .bundesamt ∧
+    uebermittlungRechtzeitig (.tage 15 .bundesamt) ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja ∧ parallelimporteurInfoRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja := by
+  decide +kernel
+
 end AustrianLawLean.AMG.Nebenwirkungsmeldung
