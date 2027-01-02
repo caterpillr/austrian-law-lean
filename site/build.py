@@ -2052,6 +2052,7 @@ FRAGEN_GRUPPE = {
     "TirolKrankenfuersorge": 2,  # AustrianLawLean/Fragen/TirolKrankenfuersorge.lean
     "FleischuntersuchungLaender": 3,  # AustrianLawLean/Fragen/FleischuntersuchungLaender.lean
     "AerzteAusbildung": 1,  # AustrianLawLean/Fragen/AerzteAusbildung.lean (Turnus, Facharztausbildung, Anerkennung; §§ 1 bis 15 ÄrzteG)
+    "AerzteDisziplinar": 1,  # AustrianLawLean/Fragen/AerzteDisziplinar.lean (Anzeige, Strafen, Verjährung; §§ 136 bis 194 ÄrzteG)
     "AerzteKammerUndFonds": 1,  # AustrianLawLean/Fragen/AerzteKammerUndFonds.lean (Mitgliedschaft, Wohlfahrtsfonds, Schlichtung; §§ 66 bis 116a ÄrzteG)
     "AerzteKammerStrafen": 1,  # AustrianLawLean/Fragen/AerzteKammerStrafen.lean (Strafen, Solidarfonds, Aufsicht; §§ 117 bis 135, 195 bis 204 ÄrzteG)
     "SprengmittelFristen": 2,  # AustrianLawLean/Fragen/SprengmittelFristen.lean
