@@ -3188,6 +3188,7 @@ import AustrianLawLean.Fragen.FischereiTirol
 import AustrianLawLean.Fragen.FischereiVertiefung
 import AustrianLawLean.Fragen.FischereiVorarlberg
 import AustrianLawLean.Fragen.Fleischuntersuchung
+import AustrianLawLean.Fragen.FleischuntersuchungLaender
 import AustrianLawLean.Fragen.Flugabgabe
 import AustrianLawLean.Fragen.FlurbereinigungPlan
 import AustrianLawLean.Fragen.FlurFristenKtn
@@ -7039,6 +7040,7 @@ import AustrianLawLean.SlbgBauprodG.Zulassung
 import AustrianLawLean.SlbgBautenGrStBG.Befreiung
 import AustrianLawLean.SlbgBJG.Zulassung
 import AustrianLawLean.SlbgFiakerG.Unternehmen
+import AustrianLawLean.SlbgFleischUGV.Gebuehren
 import AustrianLawLean.SlbgTZG.Besamung
 import AustrianLawLean.SlbgTZG.Strafen
 import AustrianLawLean.SlbgTZG.Verfahren
@@ -7377,6 +7379,7 @@ import AustrianLawLean.StmkEinfG.Elementarholz
 import AustrianLawLean.StmkEinfG.Verfahren
 import AustrianLawLean.StmkFischG.Fangregeln
 import AustrianLawLean.StmkFischG.Fischerkarte
+import AustrianLawLean.StmkFleischUEV.Entschaedigung
 import AustrianLawLean.StmkFleischUGG.Gesetz
 import AustrianLawLean.StmkFleischUGV.Gebuehren
 import AustrianLawLean.StmkFTG.Fristen
