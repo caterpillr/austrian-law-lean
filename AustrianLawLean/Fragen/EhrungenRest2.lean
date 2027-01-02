@@ -17,10 +17,9 @@ open AustrianLawLean.SbgWappen.Landeswappen
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
 
 /-- **Frage:** Ich habe in Salzburg ein Schild mit dem Landeswappen über meinem Geschäft, ohne je eine Verleihung bekommen zu haben. Ist das erlaubt?
-    **Antwort:** Das ist offen. Erweckt das Schild den Eindruck einer öffentlichen Berechtigung oder Auszeichnung, ist es Führung, und die darf nur, wer berechtigt ist (§ 2 Abs 2 und 5). Erweckt es diesen Eindruck nicht und wird das Ansehen des Wappens nicht herabgesetzt, ist die Verwendung gestattet (§ 5). -/
+    **Antwort:** Nein. Ein Schild mit dem Wappen ist nach § 2 Abs 5 Führung, und die darf nur, wer berechtigt ist (§ 2 Abs 2). Ob ein anderes Landesgesetz Sie berechtigt, ist nicht geprüft. -/
 theorem frage_er2_sbg_schild :
-    verwendungGestattet ⟨2027, 1, 2⟩ .offen .nein = some .offen ∧
-    verwendungGestattet ⟨2027, 1, 2⟩ .nein .nein = some .ja := by
+    fuehrungVerstossFestgestellt false false = true := by
   decide
 
 /-- **Frage:** Ich habe das Recht zur Führung des Salzburger Landeswappens verliehen bekommen. Jetzt bin ich vom Wahlrecht zum Salzburger Landtag ausgeschlossen. Verliere ich das Recht?
