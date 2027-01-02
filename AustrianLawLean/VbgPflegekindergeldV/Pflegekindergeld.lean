@@ -23,6 +23,7 @@ Modelliert sind die Richtsätze (§ 1 Abs 1), der Monat des Alterssprungs (Abs 2
 
 * **Vollendung des Lebensjahres.** Für Kinder, die am Ersten eines Monats geboren sind, kann das Lebensjahr mit Ablauf des
   Vormonats oder am Geburtstag vollendet sein. Ändert das den Betrag, gibt das Modell keinen (`offen`).
+* **Aufenthalt.** Vorausgesetzt ist, dass § 4 des Gesetzes erfüllt ist (Hauptwohnsitz oder Aufenthalt in Vorarlberg).
 * **Volljährige.** Pflegekinder sind Kinder und Jugendliche (§ 5 Abs 6 des Gesetzes). Für Monate nach dem 18. Geburtstag
   (Hilfe für junge Erwachsene, § 24) sagt die Verordnung nicht ausdrücklich, ob das Pflegekindergeld weiterläuft (`offen`).
 * **30 Tage.** Beginnt das Pflegeverhältnis am Tag `t`, werden `31 − t` Dreißigstel gezählt (`ersterMonat`). Beginn am 31.
@@ -33,13 +34,15 @@ Modelliert sind die Richtsätze (§ 1 Abs 1), der Monat des Alterssprungs (Abs 2
 
 ## Rechtsprechung
 
-Abgefragt am 2. 1. 2027 (Nachtlauf zum Gesetz 20000417 und zur Verordnungsgruppe): Suche nach den Titeln in Vwgh, Lvwg und
-Vfgh, kein Rechtssatz. Keine Rechtsprechung im Modell.
+Abgefragt am 2. 1. 2027: Rechtssätze zu ‚Pflegekindergeld Vorarlberg‘ und ‚Pflegekindergeldverordnung‘ (Vwgh, Justiz, Vfgh,
+Lvwg) und Volltexte zu ‚Pflegekindergeld und Vorarlberg‘ (Vwgh, Justiz). Zu dieser Verordnung wurde nichts gefunden. Ein
+Rechtssatz des LVwG Vorarlberg (LVwG-371-1/2021-R20) betrifft Auskunftsrechte nach § 39 KJHG, nicht die Beträge. Keine
+Rechtsprechung im Modell.
 
 ## Befunde
 
 * **Der höhere Betrag gebührt für den ganzen Geburtstagsmonat** (§ 1 Abs 2), auch wenn der Geburtstag am Monatsletzten liegt
-  (`hoeherer_betrag_ganzer_monat`).
+  (`stufe_tag_egal`, Beispiel `hoeherer_betrag_ganzer_monat`).
 * **Für am Ersten Geborene lässt der Text den Monat des Sprungs offen** (`geboren_am_ersten`).
 
 ## Nicht modelliert
@@ -147,10 +150,15 @@ def ersterMonat (vollerBetrag beginnTag : Nat) : Option Nat :=
   if beginnTag < 1 ∨ 30 < beginnTag ∨ vollerBetrag * (31 - beginnTag) % 30 ≠ 0 then none
   else some (vollerBetrag * (31 - beginnTag) / 30)
 
+/-- § 1 Abs 5: die Zahl der gezählten Dreißigstel im Beginnmonat, auch wenn der Teilbetrag nicht in ganzen Cent aufgeht;
+    `none` bei Beginn am 31. oder bei keinem Tag. -/
+def dreissigstel (beginnTag : Nat) : Option Nat :=
+  if beginnTag < 1 ∨ 30 < beginnTag then none else some (31 - beginnTag)
+
 /-- § 2 Satz 2: Das erstmals zu gewährende Pflegekindergeld ist spätestens im Folgemonat des Beginns nachzuzahlen. Die
     Fassung stammt aus LGBl. Nr. 109/2016; für einen Beginn vor 2017 `none`. @key 20000418/p2@LVB40026734 -/
 def nachzahlungRechtzeitig (beginnJahr beginnMonat zahlJahr zahlMonat : Nat) : Option Bool :=
-  if beginnJahr < 2017 then none
+  if beginnJahr < 2017 ∨ beginnMonat < 1 ∨ 12 < beginnMonat ∨ zahlMonat < 1 ∨ 12 < zahlMonat then none
   else some (monatsNr zahlJahr zahlMonat ≤ monatsNr beginnJahr beginnMonat + 1)
 
 /-! ## Beispiele und Sätze -/
@@ -165,6 +173,10 @@ def musterUmstaende : Umstaende :=
 theorem hoeherer_betrag_ganzer_monat :
     monatsbetrag musterUmstaende 2020 3 31 2026 2 = .betrag 80200 ∧
       monatsbetrag musterUmstaende 2020 3 31 2026 3 = .betrag 90200 := by decide
+
+/-- § 1 Abs 2: Außer bei Geburt am Ersten kommt es auf den Geburtstag im Monat nicht an. -/
+theorem stufe_tag_egal (gj gm t t' j m : Nat) (h : t ≠ 1) (h' : t' ≠ 1) : stufe gj gm t j m = stufe gj gm t' j m := by
+  simp [stufe, h, h']
 
 /-- Geboren am 1. 4. 2020: Für März 2026 gehen die Lesarten auseinander, ab April steht Stufe b fest. -/
 theorem geboren_am_ersten :
@@ -206,11 +218,13 @@ theorem stationaer_und_ohne_volle_erziehung :
 /-- § 1 Abs 5: Beginn am 16. eines Monats: die Hälfte; am 1.: alles; am 31. offen; ungerade Anteile ohne Betrag. -/
 theorem erster_monat_beispiele :
     ersterMonat 90000 16 = some 45000 ∧ ersterMonat 90000 1 = some 90000 ∧ ersterMonat 90000 30 = some 3000 ∧
-      ersterMonat 90000 31 = none ∧ ersterMonat 80200 15 = none := by decide
+      ersterMonat 90000 31 = none ∧ ersterMonat 80200 15 = none ∧
+      dreissigstel 15 = some 16 ∧ dreissigstel 31 = none ∧ dreissigstel 0 = none := by decide
 
 /-- § 2: Beginn im Dezember 2026, Nachzahlung bis Jänner 2027 rechtzeitig, im Februar nicht. -/
 theorem nachzahlung_grenze :
     nachzahlungRechtzeitig 2026 12 2027 1 = some true ∧ nachzahlungRechtzeitig 2026 12 2027 2 = some false ∧
-      nachzahlungRechtzeitig 2016 12 2017 1 = none := by decide
+      nachzahlungRechtzeitig 2016 12 2017 1 = none ∧ nachzahlungRechtzeitig 2026 0 2026 1 = none ∧
+      nachzahlungRechtzeitig 2026 12 2027 13 = none := by decide
 
 end AustrianLawLean.VbgPflegekindergeldV

@@ -53,7 +53,8 @@ open AustrianLawLean.VbgKJHUebertragung in
     übertragen; nur die Festlegung der Höhe durch Verordnung bleibt bei der Landesregierung (§ 1 Abs 1 der
     Übertragungsverordnung). -/
 theorem jugendhilfe_frage_unterstuetzung :
-    zustaendigkeit ⟨2027, 2, 1⟩ 27 3 = .bezirkshauptmannschaft := by decide
+    zustaendigkeit ⟨2027, 2, 1⟩ 27 3 = .bezirkshauptmannschaft ∧ zustaendigkeit ⟨2027, 2, 1⟩ 27 1 = .bezirkshauptmannschaft ∧
+      zustaendigkeit ⟨2027, 2, 1⟩ 27 2 = .beiLandesregierung := by decide
 
 open AustrianLawLean.VbgKJHUebertragung in
 /-- **Frage:** In Vorarlberg geht es um Tageseltern. War dafür Ende 2026 die Bezirkshauptmannschaft zuständig?
@@ -75,10 +76,11 @@ theorem gremien_frage_beschlussfaehig :
 open AustrianLawLean.VbgKJHRGO in
 /-- **Frage:** Sie sind Mitglied des Kinder- und Jugendhilferates in Vorarlberg und verlangen zwölf Tage vor der Sitzung
     schriftlich einen neuen Tagesordnungspunkt. Muss er aufgenommen werden?
-    **Antwort:** Nein. Das müssen Sie spätestens drei Wochen vor der Sitzung verlangen (§ 5 Abs 1 der Geschäftsordnung). In der
-    Sitzung selbst kann der Punkt noch mit zwei Dritteln aufgenommen werden (§ 5 Abs 2). -/
+    **Antwort:** Nein. Das müssen Sie spätestens drei Wochen vor der Sitzung verlangen (§ 5 Abs 1 der Geschäftsordnung). Wird er
+    am Beginn der Sitzung beantragt, kann er noch mit zwei Dritteln der Stimmen aufgenommen werden (§ 5 Abs 2). -/
 theorem gremien_frage_antrag_vorlauf :
-    aufTagesordnung true true .ja ⟨2027, 3, 10⟩ ⟨2027, 3, 22⟩ = .nein := by decide
+    aufTagesordnung true true .ja ⟨2027, 3, 10⟩ ⟨2027, 3, 22⟩ = .nein ∧ zusatzpunktBeschlossen true 10 5 = true ∧
+      zusatzpunktBeschlossen false 10 5 = false := by decide
 
 open AustrianLawLean.VbgKJHRGO in
 /-- **Frage:** Sie sind als Landesbedienstete kraft Ihrer Funktion in den Kinder- und Jugendhilferat in Vorarlberg bestellt.
@@ -93,13 +95,13 @@ open AustrianLawLean.TirKJHBeirat in
 /-- **Frage:** Sie sind in Tirol als Kinder- und Jugendanwältin Mitglied des Kinder- und Jugendhilfebeirates. Bekommen Sie eine
     Sitzungsvergütung nach der Verordnung über den Beirat?
     **Antwort:** Nein. Die Verordnung zählt die vergüteten Mitglieder auf, Ihre Gruppe ist nicht dabei (§ 1 der Verordnung). -/
-theorem gremien_frage_anwaltschaft_tirol : verguetung .k false true 90 = .keineVerguetung := by decide
+theorem gremien_frage_anwaltschaft_tirol : verguetung .k true false true 90 = .keineVerguetung := by decide
 
 open AustrianLawLean.TirKJHBeirat in
 /-- **Frage:** Eine Sitzung des Kinder- und Jugendhilfebeirates in Tirol dauert drei Stunden. Bekommen Sie als vergütetes
     Mitglied die 28 Euro?
     **Antwort:** Das ist offen. Die Verordnung spricht von einem Ausmaß von längstens 2,5 Stunden und sagt nicht, was bei
     längeren Sitzungen gilt (§ 1 der Verordnung). -/
-theorem gremien_frage_dauer_tirol : verguetung .e false true 180 = .offen := by decide
+theorem gremien_frage_dauer_tirol : verguetung .e true false true 180 = .offen := by decide
 
 end AustrianLawLean.Fragen.KinderJugendhilfeGremien
