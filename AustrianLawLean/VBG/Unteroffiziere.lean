@@ -37,7 +37,9 @@ Abgefragt am 2. Jänner 2027: RIS Justiz, Rechtssätze zu §§ 85, 86 und 87 VBG
 
 * Die Beträge sind die der am 1. Jänner 2027 geltenden Fassung; eine Gehaltsanpassung 2027 ist nicht kundgemacht.
 * § 85 Satz 1: Zur Höhe nach § 131 GehG gehört die Erhöhung der Truppendienstzulage für Militärpiloten (§ 131 Abs 2 Z 2: Fünffaches des Betrags nach § 98 Abs 2 Z 1).
-* § 85 Satz 2: Die Kategorie (Sanitätshilfsdienst, medizinisch-technischer Dienst, Krankenpflegefachdienst) ist nach § 131 Abs 3 GehG bestimmt und Eingabe.
+* § 85 Satz 2: § 131 Abs 3 GehG stellt auch die Sanitätsprüfung und die Sanitätsausbildung des Bundesheers einer Gruppe gleich; eine Berechtigung
+  nach dem GuKG oder MTF-SHD-G ist dann für die Pflegedienstzulage nicht nötig. Ob die Prüfung auch die Berechtigung ersetzt, die § 124 Abs 1 GehG
+  für die Chargenzulage verlangt, sagt der Text nicht; das bleibt offen.
 * § 86 Abs 2 und 2a: Die Beträge des leitenden Dienstes sind in § 101 Abs 2 GehG an Militär-Verwendungsgruppen gebunden; für die Unteroffiziersfunktion bleiben sie offen.
 * § 87 Abs 7: Der verminderte Betrag wird kaufmännisch auf ganze Cent gerundet (§ 18 Abs 3) und sinkt nicht unter null.
 * § 87 Abs 6: Die Vergütung nach § 63 (Höhe nach § 112 GehG) ist Eingabe; § 63 Abs 2 und 3 (Ruhen, Teilzeit) gelten für sie.
@@ -76,26 +78,44 @@ inductive Pflegekategorie where
   | krankenpflegefachdienst
   deriving DecidableEq, Repr
 
-/-- § 85 Satz 2 mit §§ 123, 131 Abs 3 GehG: Pflegedienstzulage je Monat in Cent. `berechtigt`: nach GuKG, MTD-, MTF-SHD- oder Hebammengesetz
-    berechtigt und in der einschlägigen Verwendung; `stufe`: Entlohnungsstufe. Im Krankenpflegefachdienst bis zur Stufe 10 die niedrigere, ab der
-    Stufe 11 die höhere Zulage. `none`: nicht in Unteroffiziersfunktion oder Kategorie oder Stufe unbekannt.
+/-- Worauf die Einreihung in eine Gruppe beruht (§§ 123 Abs 1, 131 Abs 3 GehG), jeweils mit einschlägiger Verwendung. -/
+inductive Pflegegrundlage where
+  /-- Berechtigung nach GuKG, MTD-, MTF-SHD- oder Hebammengesetz. -/
+  | berufsrecht (kategorie : Pflegekategorie)
+  /-- Abgelegte Prüfung für Unteroffiziere des Truppendienstes mit der Fachrichtung „Sanitätsdienst“ (§ 131 Abs 3 Z 1 lit b): wie Krankenpflegefachdienst. -/
+  | sanitaetsunteroffizierPruefung
+  /-- Abgeschlossene Sanitätsgrundausbildung oder weitere Sanitätsausbildung im Bundesheer (§ 131 Abs 3 Z 2 lit b): wie Sanitätshilfsdienst. -/
+  | sanitaetsausbildungBundesheer
+  | keine
+  deriving DecidableEq, Repr
+
+/-- Die Gruppe, der die Person entspricht (§ 131 Abs 3 GehG); `none`: keiner. -/
+def pflegekategorie : Pflegegrundlage → Option Pflegekategorie
+  | .berufsrecht k => some k
+  | .sanitaetsunteroffizierPruefung => some .krankenpflegefachdienst
+  | .sanitaetsausbildungBundesheer => some .sanitaetshilfsdienst
+  | .keine => none
+
+/-- § 85 Satz 2 mit §§ 123, 131 Abs 3 GehG: Pflegedienstzulage je Monat in Cent. `stufe`: Entlohnungsstufe. Im Krankenpflegefachdienst bis zur
+    Stufe 10 die niedrigere, ab der Stufe 11 die höhere Zulage. `none`: nicht in Unteroffiziersfunktion oder Stufe unbekannt.
     @key 10008115/p85/t1/satz2 -/
-def pflegedienstzulage85 (unteroffiziersfunktion berechtigt : Bool) (kategorie : Option Pflegekategorie) (stufe : Nat) : Option Nat :=
+def pflegedienstzulage85 (unteroffiziersfunktion : Bool) (grundlage : Pflegegrundlage) (stufe : Nat) : Option Nat :=
   if !unteroffiziersfunktion then none
-  else if !berechtigt then some 0
-  else match kategorie with
-    | none => none
+  else match pflegekategorie grundlage with
+    | none => some 0
     | some .sanitaetshilfsdienst => some 8070
     | some .medizinischTechnisch => some 21070
     | some .krankenpflegefachdienst => if stufe = 0 then none else if stufe ≤ 10 then some 21070 else some 25290
 
-example : pflegedienstzulage85 true true (some .krankenpflegefachdienst) 10 = some 21070 ∧
-    pflegedienstzulage85 true true (some .krankenpflegefachdienst) 11 = some 25290 ∧
-    pflegedienstzulage85 true true (some .krankenpflegefachdienst) 0 = none ∧
-    pflegedienstzulage85 true true (some .sanitaetshilfsdienst) 11 = some 8070 ∧
-    pflegedienstzulage85 true true (some .medizinischTechnisch) 1 = some 21070 ∧
-    pflegedienstzulage85 true false (some .medizinischTechnisch) 1 = some 0 ∧ pflegedienstzulage85 true true none 1 = none ∧
-    pflegedienstzulage85 false true (some .medizinischTechnisch) 1 = none := by decide
+example : pflegedienstzulage85 true (.berufsrecht .krankenpflegefachdienst) 10 = some 21070 ∧
+    pflegedienstzulage85 true (.berufsrecht .krankenpflegefachdienst) 11 = some 25290 ∧
+    pflegedienstzulage85 true (.berufsrecht .krankenpflegefachdienst) 0 = none ∧
+    pflegedienstzulage85 true (.berufsrecht .sanitaetshilfsdienst) 11 = some 8070 ∧
+    pflegedienstzulage85 true (.berufsrecht .medizinischTechnisch) 1 = some 21070 ∧
+    pflegedienstzulage85 true .sanitaetsunteroffizierPruefung 11 = some 25290 ∧
+    pflegedienstzulage85 true .sanitaetsausbildungBundesheer 11 = some 8070 ∧
+    pflegedienstzulage85 true .keine 1 = some 0 ∧
+    pflegedienstzulage85 false (.berufsrecht .medizinischTechnisch) 1 = none := by decide
 
 /-- Funktionen der Pflegedienst-Chargenzulage (§ 124 Abs 2 GehG). -/
 inductive Charge where
@@ -107,20 +127,21 @@ inductive Charge where
   deriving DecidableEq, Repr
 
 /-- § 85 Satz 2 mit § 124 GehG: Pflegedienst-Chargenzulage je Monat in Cent; nur mit Berechtigung nach § 1 Z 1 GuKG und während der Funktion.
-    `none`: nicht in Unteroffiziersfunktion.
+    `none`: nicht in Unteroffiziersfunktion, oder statt der Berechtigung nur die Sanitätsprüfung (`pruefung`, siehe „Annahmen“).
     @key 10008115/p85/t1/satz2 -/
-def chargenzulage85 (unteroffiziersfunktion gukBerechtigt : Bool) (funktion : Option Charge) : Option Nat :=
+def chargenzulage85 (unteroffiziersfunktion gukBerechtigt pruefung : Bool) (funktion : Option Charge) : Option Nat :=
   if !unteroffiziersfunktion then none
-  else if !gukBerechtigt then some 0
+  else if !gukBerechtigt then (if pruefung && funktion.isSome then none else some 0)
   else match funktion with
     | none => some 0
     | some .station => some 31360
     | some .ober => some 40430
     | some .vorsteher => some 49270
 
-example : chargenzulage85 true true (some .station) = some 31360 ∧ chargenzulage85 true true (some .ober) = some 40430 ∧
-    chargenzulage85 true true (some .vorsteher) = some 49270 ∧ chargenzulage85 true true none = some 0 ∧
-    chargenzulage85 true false (some .station) = some 0 ∧ chargenzulage85 false true (some .station) = none := by decide
+example : chargenzulage85 true true false (some .station) = some 31360 ∧ chargenzulage85 true true false (some .ober) = some 40430 ∧
+    chargenzulage85 true true true (some .vorsteher) = some 49270 ∧ chargenzulage85 true true false none = some 0 ∧
+    chargenzulage85 true false false (some .station) = some 0 ∧ chargenzulage85 true false true (some .station) = none ∧
+    chargenzulage85 true false true none = some 0 ∧ chargenzulage85 false true false (some .station) = none := by decide
 
 /-- § 22 Abs 3 mit § 85: Wer die Heeresdienstzulage nach § 85 bezieht, hat keinen Anspruch auf die Verwaltungsdienstzulage. -/
 theorem vbg_unteroffizier_keine_verwaltungsdienstzulage (g : Zulagengruppe) (s m : Nat) (pilot : Bool) :

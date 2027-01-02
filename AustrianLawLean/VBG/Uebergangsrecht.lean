@@ -192,6 +192,7 @@ example : ausbildung90Bis true false = some ⟨2030, 8, 31⟩ ∧ ausbildung90Bi
 /-- § 100 Abs 107 Satz 1: Ausnahmsweiser Einsatz in der individuellen Lernzeit oder im Freizeitteil: Vertragslehrperson pd an allgemein bildender
     höherer Schule oder Praxisschule, bis zum Schuljahr 2026/2027, nur solange trotz Ausschreibung keine geeigneten Personen gefunden werden, mit
     Zustimmung und höchstens vier zu haltende Wochenstunden. `offen`: Die Ausnahme erfasst den Fall nicht, dann gilt § 40a Abs 2 Z 1.
+    `nein`: Eine Bedingung fehlt, diese Ausnahme trägt den Einsatz nicht.
     @key 10008115/p100/abs107/satz1 -/
 def lernzeitEinsatz (schuljahr : Nat) (pd ahsOderPraxisschule ausgeschrieben niemandGefunden zustimmung : Bool) (wochenstunden : Nat) : Wertung :=
   if 2026 < schuljahr || !pd || !ahsOderPraxisschule then .offen
