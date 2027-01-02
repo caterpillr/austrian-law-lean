@@ -1,0 +1,135 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000279",
+  "indizes": [
+    "11 Organisation der Gemeindeverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "K-KStR",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000279",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LKT40015012",
+      "hash": "sha256:d22fec0699b9d9f4441f39b52a30244251bd4403fab2bda0dcd6b08220eb1409",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntKStR/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "K-KStR",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000279",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LKT40015013",
+      "hash": "sha256:d2c35ae352013ce86cd065dcfd9503b3affc76736a948564d8a5cccf585cef43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntKStR/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "K-KStR",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000279",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LKT40020475",
+      "hash": "sha256:450c283abe15681e3d28750629079e01a72b392a2cde0e3333e68091980c8aa9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntKStR/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "K-KStR",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000279",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LKT40017219",
+      "hash": "sha256:b4fd1a57ca2b6e1daaf224c372217fbd2fd09a6e54ea2b7deb8a4e00b9cc7126",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntKStR/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "K-KStR",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000279",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LKT40015017",
+      "hash": "sha256:ff14fefcbc12964d8b68dada422a08b225d94774f88ccb9ad0f3e804c83de4ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntKStR/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "K-KStR",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000279",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LKT40017224",
+      "hash": "sha256:67ceb1529766818d86dfbf8b370ceefe82fc97785fd77c813ea736607ccba2fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntKStR/Sitzung.lean"
+      ]
+    },
+    {
+      "kurz": "K-KStR",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000279",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LKT12005219",
+      "hash": "sha256:d4e92a5d2f831aac959541fdbfd165095b25c5a557627d4c51cffab2ae45c664",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntKStR/Sitzung.lean"
+      ]
+    },
+    {
+      "kurz": "K-KStR",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000279",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LKT40015700",
+      "hash": "sha256:1ca9efb25332e4cfdfa2b301aa29bac4bee2e061654f93d31a7abdd8cbd9995a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntKStR/Sitzung.lean"
+      ]
+    },
+    {
+      "kurz": "K-KStR",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000279",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LKT40017236",
+      "hash": "sha256:92af313257277bd77576e74e57c34987e0c540fe2ac29525438874f003a19b53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntKStR/Sitzung.lean"
+      ]
+    }
+  ]
+}
