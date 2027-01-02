@@ -48,7 +48,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Das J
 
 Jede Funktion mit Datum gibt `none` vor dem Beginn der modellierten Fassung. § 15 in der Fassung vom 19. November 2020
 (`LTI40045009`) nannte die Annahme eines Pachtangebots nicht ausdrücklich; § 26 in der Fassung vom 1. Oktober 2015
-(`LTI40037554`) unterschied sich nur in den Verweisen auf § 8. Die früheren Fassungen der §§ 14, 22 bis 25 sind nicht gelesen.
+(`LTI40037554`) unterschied sich nur in den Verweisen auf § 8. Bei § 14 (Fassung vom 1. Oktober
+2015, `LTI40037545`) war nur ein Wort verdoppelt; § 22 (`LTI40037626`) hatte bis 17. April 2020 keinen Abs 5; § 23 (`LTI40046238`)
+hatte bis 18. Februar 2010 einen Abs 4; § 25 (`LTI40028245`) verwies bis 30. September 2015 in Abs 2 anders. § 24 gilt seit 2004.
 Für Fristen, die das Frühjahr 2020 berühren (§ 14), rechnet `GrundverkehrFrist` die Unterbrechung.
 
 ## Rechtsprechung
@@ -143,7 +145,7 @@ def zaehlFlaeche (gesamt ruhend gletscher : Nat) : Nat := gesamt - ruhend - glet
 /-- @key 10000088/p15/abs2 Darf ein schriftlich Bevollmächtigter `mitglieder` Mitglieder vertreten? Höchstens zwei. -/
 def vertretungZulaessig (schriftlich : Bool) (mitglieder : Nat) : Bool := schriftlich && mitglieder ≤ 2
 
-/-- @key 10000088/p15/abs3 Ist die Vollversammlung beschlussfähig? `vertreten` und `gesamt` in Stimmen; `gewartet`: eine
+/-- @key 10000088/p15/abs3 Ist die Vollversammlung beschlussfähig? `vertreten` und `gesamt` in Stimmen, nach einer Wartezeit der Stand zum festgesetzten Versammlungsbeginn; `gewartet`: eine
     halbe Stunde Wartezeit ist um; `hinweis`: die Einladung hat ausdrücklich darauf hingewiesen. Bei genau der Hälfte greift
     weder Satz 1 noch der Wortlaut von Satz 2 (`offen`). `none` vor dem 1. April 2022 oder wenn mehr Stimmen vertreten als
     vorhanden sind. -/
@@ -325,13 +327,16 @@ def auflageRechtzeitig (jahr : Nat) (beginn : Datum) : Option Wertung :=
         | .nein => .nein
         | _ => .offen
 
-/-- @key 10000088/p26/abs3 Ist der schriftliche Einspruch vom `tag` in der Auflagefrist ab `beginn`? Bis Tag 13 ja, am Tag
-    14 offen (Zählweise des Fristendes), danach nein. `none` vor Beginn der Auflage. -/
+/-- @key 10000088/p26/abs3 Ist der schriftliche Einspruch vom `tag` in der Auflagefrist ab `beginn`? Die zwei Wochen enden
+    je nach Zählweise am Tag 13 oder 14 nach dem Beginn; beide Enden rücken nach § 33 Abs 2 AVG bzw. Art 5 EuFrÜb
+    (`rechtzeitigAvgOderArt5`). Dazwischen `offen`. `none` vor Beginn der Auflage. -/
 def einspruchInFrist (beginn tag : Datum) : Option Wertung :=
   if Datum.lt tag beginn || Datum.lt beginn ⟨2022, 4, 1⟩ then none
-  else if Datum.le tag (beginn.plusTage 13) then some .ja
-  else if tag = beginn.plusTage 14 then some .offen
-  else some .nein
+  else some <| match rechtzeitigAvgOderArt5 (beginn.plusTage 13) tag with
+    | .ja => .ja
+    | _ => match rechtzeitigAvgOderArt5 (beginn.plusTage 14) tag with
+      | .nein => .nein
+      | _ => .offen
 
 /-- @key 10000088/p26/abs1
     @key 10000088/p26/abs4 Wer erstellt die Abrechnung, wer entscheidet über Einsprüche: der Jagdausschuss erstellt, die
@@ -475,8 +480,9 @@ theorem tirjagdg_auflage_grenze :
 
 /-- **Einspruch in den zwei Wochen der Auflage.** -/
 theorem tirjagdg_einspruch_grenze :
-    einspruchInFrist ⟨2027, 5, 3⟩ ⟨2027, 5, 16⟩ = some .ja ∧ einspruchInFrist ⟨2027, 5, 3⟩ ⟨2027, 5, 17⟩ = some .offen ∧
-      einspruchInFrist ⟨2027, 5, 3⟩ ⟨2027, 5, 18⟩ = some .nein ∧ einspruchInFrist ⟨2027, 5, 3⟩ ⟨2027, 5, 2⟩ = none := by
+    einspruchInFrist ⟨2027, 4, 6⟩ ⟨2027, 4, 20⟩ = some .offen ∧ einspruchInFrist ⟨2027, 4, 6⟩ ⟨2027, 4, 21⟩ = some .nein ∧
+      einspruchInFrist ⟨2027, 5, 3⟩ ⟨2027, 5, 18⟩ = some .ja ∧ einspruchInFrist ⟨2027, 5, 3⟩ ⟨2027, 5, 19⟩ = some .nein ∧
+      einspruchInFrist ⟨2027, 5, 3⟩ ⟨2027, 5, 2⟩ = none := by
   decide +kernel
 
 end AustrianLawLean.TirJagdG.Versteigerung
