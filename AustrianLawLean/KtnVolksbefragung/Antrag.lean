@@ -25,8 +25,6 @@ Fassung: RIS, Landesrecht in der Fassung vom 2. Jänner 2027 (Gesetz Nr. 1000005
   bezieht und daß die Voraussetzungen nach § 1 Abs. 3, § 2 Abs. 2 und § 3 erfüllt sind, so hat die Landesregierung die Volksbefragung
   anzuordnen.“
 
-Rechtsprechung: siehe Abschnitt oben.
-
 ## Rechtsprechung
 
 VfGH 30. 6. 2007, B1229/06, ECLI:AT:VFGH:2007:B1229.2006, Sammlungsnummer 18190: »kommen als Antragsteller für einen Antrag auf
@@ -50,8 +48,11 @@ eingebracht werden, gibt `antragPruefung` `offen` aus (frühere Fassungen nicht 
 * **Ein Drittel ist mindestens, nicht mehr (`drittelErreicht`).** Ob die Zahl der Landtagsmitglieder durch 3 teilbar ist, ist für den Text
   unerheblich: mindestens ein Drittel heißt `3 · Unterstützer ≥ Mitglieder`. Die Zahl der Mitglieder ist Eingabe (kein fester Wert im Modell).
 * **Ein Antrag, eine Frage (`antragPruefung`).** § 3 Abs 1 Satz 2 verlangt genau eine Frage; mehrere Fragen scheiden aus.
-* **Feststehend schlägt offen.** Eine individuelle Entscheidung (§ 1 Abs 3) scheidet fest aus, auch mit ausreichenden Unterschriften. Ist das
-  offen, ist das Ergebnis `offen`; ein festes Versagen der Zahl oder der Frage entscheidet `nein`.
+* **Feststehend schlägt offen.** Eine individuelle Entscheidung (§ 1 Abs 3) oder ein Gegenstand außerhalb des selbständigen Wirkungsbereichs
+  des Landes scheidet fest aus, auch mit ausreichenden Unterschriften. Ist eines offen, ist das Ergebnis `offen`; ein festes Versagen der Zahl
+  der Unterschriften oder der Fragen entscheidet `nein`.
+* **Ein Mangel nur der Formulierung führt nicht zu `nein` (§ 5 Abs 3).** Entspricht die Frage nicht § 2 Abs 2 (kurz, sachlich, eindeutig, ohne
+  wertende Beifügungen, Ja/Nein oder höchstens drei Möglichkeiten), regt die Landeswahlbehörde eine Änderung an; das Ergebnis ist `offen`.
 * **§ 5 Abs 1: drei Monate für die Entscheidung der Landeswahlbehörde sind nicht modelliert.** Es ist eine Frist nach Überreichung, die
   Zählweise nicht modelliert (siehe `Nicht modelliert`).
 
@@ -68,11 +69,11 @@ eingebracht werden, gibt `antragPruefung` `offen` aus (frühere Fassungen nicht 
 @nicht-modelliert 10000058/p4/abs4: die Gemeinde bestätigt eine Person nur einmal; Zählung ist Eingabe
 @nicht-modelliert 10000058/p5/abs1: drei Monate für die Entscheidung nach Überreichung; Zählweise nicht modelliert (§ 18b verweist auf § 87 K-LTWO: keine Verschiebung durch Sonntage)
 @nicht-modelliert 10000058/p5/abs2: Feststellung des Gegenstandes und der Voraussetzungen ist Eingabe (`antragPruefung`), nicht geprüft
-@nicht-modelliert 10000058/p5/abs3: Anhörung der Landesregierung, Umformulierung der Frage ohne Änderung des Gehalts
+@nicht-modelliert 10000058/p5/abs3: Anregung und neue Formulierung selbst; ein Mangel der Formulierung gibt `offen` (`antragPruefung`)
 @nicht-modelliert 10000058/p5/abs4: Kundmachung der Entscheidung in der Kärntner Landeszeitung
 -/
 
--- Modultabelle: § 1 Abs 2b, § 3 K-VbefrG (Drittel, Bestätigung, 7 500 Unterschriften, Bevollmächtigte) | `drittelErreicht`, `bestaetigungFruehestens`, `antragGenug`, `antragPruefung`
+-- Modultabelle: § 1 Abs 2b, § 3 K-VbefrG (Drittel, Bestätigung, 7 500 Unterschriften, Bevollmächtigte) | `nicht_eine_frage_nein`, `bestaetigungFruehestens`
 
 namespace AustrianLawLean.KtnVolksbefragung.Antrag
 
@@ -96,10 +97,12 @@ def drittelErreicht (mitglieder unterstuetzer : Nat) : Bool :=
   0 < mitglieder && unterstuetzer ≤ mitglieder && mitglieder ≤ 3 * unterstuetzer
 
 /-- § 3 Abs 2 K-VbefrG: eine Bestätigung ist nur gültig, wenn sie nicht vor dem 1. Jänner des Vorjahres der Antragstellung
-    erteilt wurde. Der Vorjahres-Jänner ist `⟨antragsjahr − 1, 1, 1⟩`.
+    erteilt wurde. Der Vorjahres-Jänner ist `⟨antragsjahr − 1, 1, 1⟩`. Liegt die Bestätigung nach der Antragstellung, rechnet das Modell
+    nicht (`none`).
     @key 10000058/p3/abs2 -/
-def bestaetigungFruehestens (antragsdatum bestaetigung : Datum) : Bool :=
-  Datum.le ⟨antragsdatum.jahr - 1, 1, 1⟩ bestaetigung
+def bestaetigungFruehestens (antragsdatum bestaetigung : Datum) : Option Bool :=
+  if Datum.lt antragsdatum bestaetigung then none
+  else some (Datum.le ⟨antragsdatum.jahr - 1, 1, 1⟩ bestaetigung)
 
 /-- § 3 Abs 2 und 4 K-VbefrG: mindestens 7 500 gültige Unterstützungserklärungen. Die Zahl ist eine Eingabe; die
     Bestätigungsfrist je Erklärung prüft `bestaetigungFruehestens`.
@@ -112,13 +115,16 @@ def antragGenug (gueltigeErklaerungen : Nat) : Bool :=
 structure Antrag where
   antragsdatum : Datum
   fragen : Nat
+  wirkungsbereichLand : Wertung.Wertung
   individuell : Wertung.Wertung
   gueltigeErklaerungen : Nat
   antworten : Nat
+  /-- § 2 Abs 2: die Frage ist kurz, sachlich, eindeutig und ohne wertende Beifügungen. -/
+  formulierung : Wertung.Wertung
 
 /-- Gesamtprüfung des Antrags, Kleene-Verknüpfung: ein festes `nein` entscheidet vor einem offenen Ausschluss (§ 1 Abs 3).
     Vor dem 1. 12. 2018 (Geltungsbeginn der Fassung von § 4) gibt das Modell `offen` aus (Stichtag, siehe Kopf).
-    Die Voraussetzungen des § 5 Abs 5 (Feststellung der Landeswahlbehörde) sind hier die Prüfung.
+    Geprüft werden die Voraussetzungen des § 5 Abs 5 aus den Eingaben; ein Mangel nur der Formulierung nach § 2 Abs 2 ergibt `offen` (§ 5 Abs 3).
     @key 10000058/p3/abs1
     @key 10000058/p5/abs5 -/
 def antragPruefung (a : Antrag) : Wertung.Wertung :=
@@ -130,8 +136,11 @@ def antragPruefung (a : Antrag) : Wertung.Wertung :=
     | .ja => .nein
     | .offen => .offen
   let zahl : Wertung.Wertung := Wertung.Wertung.ofBool (antragGenug a.gueltigeErklaerungen)
-  let antwort : Wertung.Wertung := Wertung.Wertung.ofBool (Anordnung.antwortenZulaessig a.antworten)
-  Wertung.Wertung.und (Wertung.Wertung.und (Wertung.Wertung.und frage individuell) zahl) antwort
+  let form : Wertung.Wertung :=
+    match Wertung.Wertung.und a.formulierung (Wertung.Wertung.ofBool (Anordnung.antwortenZulaessig a.antworten)) with
+    | .ja => .ja
+    | _ => .offen
+  Wertung.Wertung.und (Wertung.Wertung.und (Wertung.Wertung.und frage individuell) (Wertung.Wertung.und zahl a.wirkungsbereichLand)) form
 
 /-! ## Beispiele und Sätze -/
 
@@ -144,11 +153,12 @@ example : drittelErreicht 36 12 = true := by decide
 example : drittelErreicht 36 11 = false := by decide
 
 /-- Beispiel: Antrag im Jahr 2027. Eine Bestätigung vom 31. 12. 2025 gilt nicht, vom 1. 1. 2026 gilt. -/
-example : bestaetigungFruehestens ⟨2027, 5, 10⟩ ⟨2025, 12, 31⟩ = false := by decide
-example : bestaetigungFruehestens ⟨2027, 5, 10⟩ ⟨2026, 1, 1⟩ = true := by decide
+example : bestaetigungFruehestens ⟨2027, 5, 10⟩ ⟨2025, 12, 31⟩ = some false := by decide
+example : bestaetigungFruehestens ⟨2027, 5, 10⟩ ⟨2026, 1, 1⟩ = some true := by decide
+example : bestaetigungFruehestens ⟨2027, 5, 10⟩ ⟨2027, 5, 11⟩ = none := by decide
 
 /-- Eine Bestätigung vom 30. 12. 2026 gilt für einen Antrag am 2. 1. 2027: das Vorjahr reicht, es gibt keine Tagesgrenze. -/
-example : bestaetigungFruehestens ⟨2027, 1, 2⟩ ⟨2026, 12, 30⟩ = true := by decide
+example : bestaetigungFruehestens ⟨2027, 1, 2⟩ ⟨2026, 12, 30⟩ = some true := by decide
 
 /-- Beispiel: 7 499 Unterstützungserklärungen reichen nicht, 7 500 reichen. -/
 example : antragGenug 7499 = false := by decide
@@ -156,13 +166,31 @@ example : antragGenug 7500 = true := by decide
 
 /-- Beispiel: ein Antrag mit zwei Fragen scheidet aus (§ 3 Abs 1 Satz 2). -/
 def beispielAntrag : Antrag :=
-  { antragsdatum := ⟨2027, 5, 10⟩, fragen := 1, individuell := .nein, gueltigeErklaerungen := 7500, antworten := 2 }
+  { antragsdatum := ⟨2027, 5, 10⟩, fragen := 1, wirkungsbereichLand := .ja, individuell := .nein, gueltigeErklaerungen := 7500,
+    antworten := 2, formulierung := .ja }
 
 example : antragPruefung beispielAntrag = .ja := by decide
 example : antragPruefung { beispielAntrag with fragen := 2 } = .nein := by decide
 
 /-- Feststehend schlägt offen: ein festes Versagen der Zahl (7 499) entscheidet „nein“, auch wenn die Ausschlussfrage offen ist. -/
 example : antragPruefung { beispielAntrag with gueltigeErklaerungen := 7499, individuell := .offen } = .nein := by decide
+
+/-- Eine wertende Frage: die Behörde regt eine Änderung an, `offen` (§ 5 Abs 3). Eine Bundessache: `nein`. -/
+example : antragPruefung { beispielAntrag with formulierung := .nein } = .offen := by decide
+example : antragPruefung { beispielAntrag with wirkungsbereichLand := .nein } = .nein := by decide
+
+/-- Bezieht sich der Antrag auf mehr oder weniger als eine Frage, ist er seit dem 1. 12. 2018 unzulässig: `nein`, gleich was die anderen
+    Eingaben sagen, weil ein festes `nein` entscheidet. -/
+theorem nicht_eine_frage_nein (a : Antrag) (h : a.fragen ≠ 1) (t : Datum.lt a.antragsdatum ⟨2018, 12, 1⟩ = false) :
+    antragPruefung a = .nein := by
+  have hf : (a.fragen == 1) = false := beq_false_of_ne h
+  unfold antragPruefung
+  simp only [t, hf]
+  cases a.individuell <;> cases a.wirkungsbereichLand <;> cases antragGenug a.gueltigeErklaerungen <;>
+    cases a.formulierung <;> cases Anordnung.antwortenZulaessig a.antworten <;> rfl
+
+example : antragPruefung { beispielAntrag with fragen := 2 } = .nein :=
+  nicht_eine_frage_nein _ (by decide) (by decide)
 
 /-- Eine offene Ausschlussfrage bei ausreichender Zahl bleibt offen. -/
 example : antragPruefung { beispielAntrag with individuell := .offen } = .offen := by decide

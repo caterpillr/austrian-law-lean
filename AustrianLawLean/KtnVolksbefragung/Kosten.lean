@@ -17,7 +17,7 @@ Fassung: RIS, Landesrecht in der Fassung vom 2. Jänner 2027.
   ist das für die Volksbefragung abgeschlossene Wählerverzeichnis (Stimmverzeichnis) maßgebend.“
 
 Rechtsprechung: die Abfrage ‚Volksbefragung UND Bauschbetrag‘ hat im RIS (Justiz) keinen Treffer; die VfGH-Rechtssätze zur Volksbefragung
-erwähnen den Bauschbetrag nicht. Die Lvwg- und Vfgh-Abfragen zum Bauschbetrag sind nicht gesondert gelaufen (Prüfblatt der Arbeitsmappe, Abschnitt 3).
+erwähnen den Bauschbetrag nicht. Die Lvwg- und Vfgh-Abfragen zum Bauschbetrag sind nicht gesondert gelaufen.
 
 ## Geltungsbeginn
 
@@ -29,9 +29,9 @@ nicht geprüft. § 18 Abs 2 und 3 gelten in der Fassung seit 1975.
 * **Der Betrag ist 1,50 Euro je Person im abgeschlossenen Wählerverzeichnis (`bauschbetragCent`).**
   Die Verordnung nennt Wählerverzeichnis und Stimmverzeichnis in einem Atemzug (§ 1, § 2); § 18 Abs 3 nennt das abgeschlossene Wählerverzeichnis; beides ist in § 2 der Verordnung als dieselbe
   Zahl gemeint (Lesart, siehe unten).
-* **Lesart: Ist 1,50 Euro der ganze Kostenersatz oder das Drittel des Landes?** § 18 Abs 2 sagt, die Gemeindekosten würden „zu einem Drittel
-  vom Land ersetzt“. Die Verordnung setzt „den Kostenersatz“ auf 1,50 Euro je Person fest, ohne zu sagen, ob das der Drittelanteil ist. Das
-  Modell rechnet 1,50 Euro als den ganzen Kostenersatz, die Lesart ist nicht entschieden. Bei 120 000 Personen wären es 180 000 Euro.
+* **Der Bauschbetrag ist der ganze Kostenersatz, den die Gemeinde bekommt.** § 18 Abs 2 sagt, die Gemeindekosten würden „nach Maßgabe des
+  Abs. 3 zu einem Drittel vom Land ersetzt“, Abs 3, dass dieser Kostenersatz in Bauschbeträgen erfolgt, und die Verordnung setzt ihn mit
+  1,50 Euro je Person fest. Ein weiterer Teil der tatsächlichen Kosten wird nicht gerechnet.
 * **Der Betrag hängt an der Zahl, nicht an den Kosten (`bauschbetragCent`).** Die Gemeinden bekommen dieselbe Summe, gleich wie viel sie
   tatsächlich ausgegeben haben; das Gesetz nennt keine Obergrenze und keine Abrechnung.
 * **Acht Wochen Zahlungsfrist sind nicht modelliert.** Es ist eine Frist nach der Durchführung, deren Ende auf einen Sonntag oder Feiertag
@@ -40,7 +40,7 @@ nicht geprüft. § 18 Abs 2 und 3 gelten in der Fassung seit 1975.
 ## Nicht modelliert
 
 @nicht-modelliert 10000058/p18/abs1: die Kosten für Papier und Drucksorten trägt das Land; keine Rechnung
-@nicht-modelliert 10000058/p18/abs2: der Drittelanteil des Landes; die Lesart dazu steht im Kopf und wird nicht gerechnet
+@nicht-modelliert 10000058/p18/abs2: das Drittel wird nicht aus den tatsächlichen Kosten gerechnet, sondern durch den Bauschbetrag nach Abs 3 ersetzt
 @nicht-modelliert 10000058/p18/abs3/satz2: Zahlungsfrist von acht Wochen nach der Durchführung; Zählweise nicht modelliert (keine Verschiebung durch Sonntage nach § 18b, § 87 K-LTWO)
 -/
 
@@ -50,8 +50,8 @@ namespace AustrianLawLean.KtnVolksbefragung.Kosten
 
 open AustrianLawLean.Grundlagen
 
-/-- Der Bauschbetrag in Cent: 150 Cent je verzeichneter Person im Wählerverzeichnis (Verordnung § 1). Die Lesart, ob das der ganze
-    Kostenersatz oder das Drittel des Landes ist (§ 18 Abs 2), ist im Kopf genannt und hier nicht entschieden.
+/-- Der Bauschbetrag in Cent: 150 Cent je verzeichneter Person im Wählerverzeichnis (Verordnung § 1), der Kostenersatz des Landes nach
+    § 18 Abs 2 und 3.
     @key 20000964/p1@LKT40020095 -/
 def bauschbetragCent (personen : Nat) : Nat :=
   personen * 150

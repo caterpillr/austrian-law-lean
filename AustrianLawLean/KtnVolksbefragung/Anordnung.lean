@@ -38,10 +38,15 @@ Die Modelle rechnen mit der Fassung des § 1 seit dem 1. Jänner 2018. Für Volk
   der Mitglieder (lit b) verpflichten die Landesregierung. Ohne einen dieser Anlässe und ohne das Volksverlangen nach lit c steht die Anordnung
   im Ermessen (Abs 1 „kann“). Der Fall lit c kommt erst nach einer Entscheidung der Landeswahlbehörde zustande (§ 5 Abs 5); diese Entscheidung
   ist hier eine Eingabe, nicht berechnet (siehe `Antrag.lean`).
-* **Feststehend schlägt offen (§ 1 Abs 3).** Gegenstände, die nur eine individuelle Entscheidung verlangen, scheiden aus, auch mit einem
-  Landtagsbeschluss. Steht das aus den Tatsachen nicht fest, ist das Ergebnis `offen`, nicht `pflicht`.
+* **Feststehend schlägt offen (§ 1 Abs 1 und 3).** Gegenstände außerhalb des selbständigen Wirkungsbereichs des Landes und Gegenstände, die nur
+  eine individuelle Entscheidung verlangen, scheiden aus, auch mit einem Landtagsbeschluss (`individuell_ausgeschlossen`). Steht eines nicht
+  fest, ist das Ergebnis `offen`, nicht `pflicht`.
 * **Sechs Wochen sind 42 Tage zurück, ohne Verschiebung (`kundmachungRechtzeitig`).** Das Gesetz verbietet die Verschiebung durch Sonntage und
-  Feiertage (§ 18b, § 87 Abs 1 K-LTWO). Die Grenze ist ein fester Tag; Beispiele: Abstimmungstag Sonntag 7. 3. 2027, Grenze Sonntag 24. 1. 2027.
+  Feiertage (§ 18b seit 20. 10. 2026, § 87 Abs 1 K-LTWO `LKT40021291`: „Der Beginn und Lauf einer in diesem Gesetze vorgesehenen Frist wird
+  durch Sonntage oder andere gesetzliche Feiertage nicht behindert. Das gleiche gilt für Samstage und den Karfreitag.“). Die Grenze ist ein
+  fester Tag; Beispiel: Abstimmungstag Sonntag 7. 3. 2027, Grenze Sonntag 24. 1. 2027. Liegt die Grenze vor dem 20. 10. 2026 auf einem freien
+  Tag, ist eine Kundmachung bis zum nächsten Werktag `offen`, weil § 18b damals nicht galt. Die Frist richtet sich an den Bürgermeister; für das
+  Landesgesetzblatt nennt § 2 Abs 6 keine.
 * **Sonntag oder Feiertag, aber nicht am Wahltag (`abstimmungstagZulaessig`).** Der Wahltag ist eine Tatsache, die die Eingabe liefern muss.
 * **Zwei oder drei Entscheidungsmöglichkeiten (`antwortenZulaessig`).** Ja/Nein ist die Zahl 2, die Zahl 3 kommt nach § 11 Abs 3 lit d dazu.
 
@@ -49,6 +54,7 @@ Die Modelle rechnen mit der Fassung des § 1 seit dem 1. Jänner 2018. Für Volk
 (1) „Ja“ und „Nein“ zählen als zwei Entscheidungsmöglichkeiten (§ 2 Abs 2, § 11 Abs 3 lit c und d).
 (2) Ein Feiertag ist ein gesetzlicher Feiertag nach § 7 ARG (Modul `ARG.Feiertage`).
 (3) Die Landesregierung ordnet nur an; Sachverhalte, die § 5 Abs 2 prüft, sind hier nicht berechnet.
+(4) ‚Von besonderer Bedeutung‘ (§ 1 Abs 1) wird nicht geprüft; das Ergebnis setzt voraus, dass der Gegenstand das ist.
 
 ## Rechtsprechung
 
@@ -67,7 +73,7 @@ Das Modell übernimmt den Satz als Eingabe `frageOhneWertung` (Pflichtangabe, ke
 @nicht-modelliert 10000058/p2/abs5: mehrere Volksbefragungen am selben Tag sind erlaubt; Folgen nur im Abstimmungsverfahren (§ 14 Abs 9), nicht hier
 -/
 
--- Modultabelle: §§ 1, 2 K-VbefrG (Anlass, Pflicht und Ermessen, Inhalt und Kundmachung der Verordnung) | `anordnung`, `abstimmungstagZulaessig`, `kundmachungRechtzeitig`, `verordnungPruefung`
+-- Modultabelle: §§ 1, 2 K-VbefrG (Anlass, Pflicht und Ermessen, Inhalt und Kundmachung der Verordnung) | `individuell_ausgeschlossen`, `kundmachungRechtzeitig`
 
 namespace AustrianLawLean.KtnVolksbefragung.Anordnung
 
@@ -95,22 +101,23 @@ inductive Anordnung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 1 Abs 1 bis 3 K-VbefrG. `anlass` ist der Anlass des Abs 2 (`none`, wenn keiner vorliegt); `individuell` ist die Frage, ob der
-    Gegenstand nur eine individuelle behördliche Entscheidung verlangt (Abs 3, Tatsache, Pflichtangabe). Die Fassungsfrage vor 2018
-    gibt `offen` aus; sie wird mit dem Tag der Anordnung geprüft.
+/-- § 1 Abs 1 bis 3 K-VbefrG. `anlass` ist der Anlass des Abs 2 (`none`, wenn keiner vorliegt); `wirkungsbereichLand`: der Gegenstand liegt
+    im selbständigen Wirkungsbereich des Landes (Abs 1); `individuell`: er verlangt nur eine individuelle behördliche Entscheidung (Abs 3).
+    Beides sind Pflichtangaben. Die Fassungsfrage vor 2018 gibt `offen` aus; sie wird mit dem Tag der Anordnung geprüft.
     @key 10000058/p1/abs1
     @key 10000058/p1/abs2/lita
     @key 10000058/p1/abs2/litb
     @key 10000058/p1/abs2/litc
     @key 10000058/p1/abs3 -/
-def anordnung (anlass : Option Anlass) (individuell : Wertung.Wertung) (anordnungstag : Datum) : Anordnung :=
+def anordnung (anlass : Option Anlass) (wirkungsbereichLand individuell : Wertung.Wertung) (anordnungstag : Datum) : Anordnung :=
   if Datum.lt anordnungstag ⟨2018, 1, 1⟩ then .offen
-  else match individuell with
-    | .ja => .ausgeschlossen
-    | .offen => .offen
-    | .nein => match anlass with
+  else match wirkungsbereichLand, individuell with
+    | .nein, _ => .ausgeschlossen
+    | _, .ja => .ausgeschlossen
+    | .ja, .nein => match anlass with
       | some _ => .pflicht
       | none => .ermessen
+    | _, _ => .offen
 
 /-- § 2 Abs 3 K-VbefrG: Der Abstimmungstag ist ein Sonntag oder Feiertag, und an ihm findet keine Wahl in einen allgemeinen
     Vertretungskörper statt. Feiertage nach `ARG.Feiertage.istFeiertag`.
@@ -131,13 +138,16 @@ def antwortenZulaessig (anzahl : Nat) : Bool :=
   anzahl == 2 || anzahl == 3
 
 /-- § 2 Abs 6 K-VbefrG: die Kundmachung ist spätestens sechs Wochen vor dem Abstimmungstag vorzunehmen, also 42 Tage vorher.
-    Zurückgerechnet ohne Verschiebung: § 18b verweist auf § 87 Abs 1 K-LTWO (‚Beginn und Lauf einer Frist werden durch Sonntage und gesetzliche Feiertage nicht behindert‘). Vor dem Jahr 2000 gibt es keine Tageszahl, dann `offen`.
+    Zurückgerechnet ohne Verschiebung: § 18b verweist auf § 87 K-LTWO. § 18b gilt seit 20. 10. 2026; liegt die Grenze davor auf einem freien Tag,
+    ist eine Kundmachung bis zum nächsten Werktag `offen`. Vor dem Jahr 2000 gibt es keine Tageszahl, dann `offen`.
     Überschneidet die Frist den Zeitraum der COVID-19-Hemmung (22. 3. bis 30. 4. 2020), ist es `offen`: die Hemmung ist hier nicht gerechnet.
     @key 10000058/p2/abs6 -/
 def kundmachungRechtzeitig (kundmachung abstimmungstag : Datum) : Wertung.Wertung :=
   let grenze : Datum := Datum.ofTag (Datum.toTag abstimmungstag - 42)
   if Datum.lt abstimmungstag ⟨2000, 1, 1⟩ then .offen
   else if Datum.le ⟨2020, 3, 22⟩ abstimmungstag && Datum.le grenze ⟨2020, 4, 30⟩ then .offen
+  else if Datum.lt grenze ⟨2026, 10, 20⟩ then
+    (Fristende.Ende.aus grenze.toTag (Fristende.fristendeAvg33 grenze).toTag).rechtzeitig (Datum.toTag kundmachung)
   else
     (Fristende.Fristfunktion.zeitablauf.ende (Fristende.argKalender .offen)
       (Datum.toTag abstimmungstag - 42)).rechtzeitig (Datum.toTag kundmachung)
@@ -147,6 +157,7 @@ def kundmachungRechtzeitig (kundmachung abstimmungstag : Datum) : Wertung.Wertun
     @key 10000058/p2/abs1 -/
 structure Verordnung where
   anlass : Option Anlass
+  wirkungsbereichLand : Wertung.Wertung
   individuell : Wertung.Wertung
   anordnungstag : Datum
   abstimmungstag : Datum
@@ -159,7 +170,7 @@ structure Verordnung where
 
 /-- Gesamtprüfung der Verordnung: Kleene-Verknüpfung, also gilt „feststehend schlägt offen“ (ein festes `nein` entscheidet). -/
 def verordnungPruefung (v : Verordnung) : Wertung.Wertung :=
-  let a : Wertung.Wertung := match anordnung v.anlass v.individuell v.anordnungstag with
+  let a : Wertung.Wertung := match anordnung v.anlass v.wirkungsbereichLand v.individuell v.anordnungstag with
     | .pflicht => .ja
     | .ermessen => .ja
     | .ausgeschlossen => .nein
@@ -193,25 +204,37 @@ example : kundmachungRechtzeitig ⟨2027, 1, 28⟩ ⟨2027, 3, 10⟩ = .nein := 
     ist es rechtzeitig, am 25. 1. nicht. -/
 example : kundmachungRechtzeitig ⟨2027, 1, 24⟩ ⟨2027, 3, 7⟩ = .ja := by decide
 example : kundmachungRechtzeitig ⟨2027, 1, 25⟩ ⟨2027, 3, 7⟩ = .nein := by decide
+/-- Vor § 18b (20. 10. 2026): Abstimmung 4. 1. 2026, Grenze Sonntag 23. 11. 2025. Am Montag 24. 11. offen, am 25. 11. nein. -/
+example : kundmachungRechtzeitig ⟨2025, 11, 24⟩ ⟨2026, 1, 4⟩ = .offen := by decide
+example : kundmachungRechtzeitig ⟨2025, 11, 25⟩ ⟨2026, 1, 4⟩ = .nein := by decide
 /-- Corona-Fenster (22. 3. bis 30. 4. 2020): Abstimmung 10. 5. 2020, Grenze 29. 3. 2020 liegt im Fenster; das Modell gibt `offen` aus. -/
 example : kundmachungRechtzeitig ⟨2020, 3, 29⟩ ⟨2020, 5, 10⟩ = .offen := by decide
 
 /-- Ein Landtagsbeschluss verpflichtet (§ 1 Abs 2 lit a), ohne Anlass besteht Ermessen (Abs 1). -/
-example : anordnung (some .landtagsbeschluss) .nein ⟨2027, 2, 1⟩ = .pflicht := by decide
-example : anordnung none .nein ⟨2027, 2, 1⟩ = .ermessen := by decide
+example : anordnung (some .landtagsbeschluss) .ja .nein ⟨2027, 2, 1⟩ = .pflicht := by decide
+example : anordnung none .ja .nein ⟨2027, 2, 1⟩ = .ermessen := by decide
+/-- Eine Bundessache scheidet aus, auch mit Landtagsbeschluss (§ 1 Abs 1). -/
+example : anordnung (some .landtagsbeschluss) .nein .nein ⟨2027, 2, 1⟩ = .ausgeschlossen := by decide
+example : anordnung (some .landtagsbeschluss) .offen .nein ⟨2027, 2, 1⟩ = .offen := by decide
 
-/-- Feststehend schlägt offen: eine individuelle Entscheidung scheidet aus, auch mit Landtagsbeschluss (§ 1 Abs 3). -/
-example : anordnung (some .landtagsbeschluss) .ja ⟨2027, 2, 1⟩ = .ausgeschlossen := by decide
+/-- Feststehend schlägt offen: seit 2018 scheidet eine bloß individuelle Entscheidung bei jedem Anlass und jeder Antwort zum Wirkungsbereich
+    aus (§ 1 Abs 3). -/
+theorem individuell_ausgeschlossen (anlass : Option Anlass) (w : Wertung.Wertung) (tag : Datum)
+    (h : Datum.lt tag ⟨2018, 1, 1⟩ = false) : anordnung anlass w .ja tag = .ausgeschlossen := by
+  unfold anordnung; rw [h]; cases w <;> rfl
+
+example : anordnung (some .landtagsbeschluss) .ja .ja ⟨2027, 2, 1⟩ = .ausgeschlossen :=
+  individuell_ausgeschlossen _ _ _ (by decide)
 
 /-- Offene Ausschlussfrage: das Ergebnis bleibt offen, auch wenn ein Anlass vorliegt. -/
-example : anordnung (some .drittelVerlangen) .offen ⟨2027, 2, 1⟩ = .offen := by decide
+example : anordnung (some .drittelVerlangen) .ja .offen ⟨2027, 2, 1⟩ = .offen := by decide
 
 /-- Fassungsfrage vor 2018 bleibt offen (Geltungsbeginn). -/
-example : anordnung (some .landtagsbeschluss) .nein ⟨2017, 6, 1⟩ = .offen := by decide
+example : anordnung (some .landtagsbeschluss) .ja .nein ⟨2017, 6, 1⟩ = .offen := by decide
 
 /-- Eine Verordnung, die alle Voraussetzungen erfüllt: „ja“. Der Stichtag ist der Tag der Anordnung. -/
 def beispielVerordnung : Verordnung :=
-  { anlass := some .landtagsbeschluss, individuell := .nein, anordnungstag := ⟨2027, 2, 1⟩,
+  { anlass := some .landtagsbeschluss, wirkungsbereichLand := .ja, individuell := .nein, anordnungstag := ⟨2027, 2, 1⟩,
     abstimmungstag := ⟨2027, 3, 7⟩, wahlAnDiesemTag := false, stichtag := ⟨2027, 2, 1⟩,
     kundmachung := ⟨2027, 1, 22⟩, antworten := 2, frageOhneWertung := .ja }
 

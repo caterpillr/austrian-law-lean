@@ -1,6 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.ARG.Feiertage
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Wiener Petitionsgesetz: Voraussetzungen, Unterstützung und Behandlung einer Petition (Art. I §§ 1, 3 und Art. II)
@@ -27,31 +27,34 @@ Art. I § 3 `LWI40015599` (seit 1. 1. 2023; davor `LWI40010011` bis 31. 12. 2022
 * **Art. III Abs 2:** „Art. I Z 2 gilt nur für Petitionen, die nach dem Inkrafttreten dieses Gesetzes eingebracht werden.“
 
 Rechtsprechung: „Petitionsausschuss“ hat beim Lvwg 2 Treffer, die nicht dieses Gesetz betreffen, beim Vfgh keinen; „Petition UND Wien“ beim
-Vfgh 3 Treffer aus den Jahren 1961 bis 1970, beim Vwgh keinen, beim Lvwg 23, von denen keiner das Wiener Petitionsgesetz anwendet (Kopf der
-Arbeitsmappe, Prüfblatt Abschnitt 3).
+Vfgh 3 Treffer aus den Jahren 1961 bis 1970, beim Vwgh keinen, beim Lvwg 23, von denen keiner das Wiener Petitionsgesetz anwendet.
 
 ## Geltungsbeginn
 
-Das Modul rechnet mit der Fassung seit dem 1. Jänner 2023 (Art. I §§ 1 und 3). Für Unterschriften, die davor beim Magistrat einlangen, gibt
-`unterzeichnerGueltig` `offen` aus, weil die Fassungen von 2013 und 2014 nicht geprüft sind. Art. III Abs 2 verweist auf „Art. I Z 2“ des
-Ursprungsgesetzes. Welche Bestimmung der heutigen Fassung das ist, sagt der Text nicht; das Modell rechnet es deshalb nicht (siehe `Nicht modelliert`).
+Das Modul rechnet mit der Fassung seit dem 1. Jänner 2023 (Art. I §§ 1 und 3). Für Unterschriften, die davor beim Magistrat einlangen, und für
+die Unterstützungsfrist von Petitionen, die davor veröffentlicht wurden, ist das Ergebnis `offen`, weil die Fassungen von 2013 und 2014 nicht
+geprüft sind. Art. III Abs 2 verweist auf „Art. I Z 2“ des Ursprungsgesetzes. Welche Bestimmung der heutigen Fassung das ist, sagt der Text
+nicht; das Modell rechnet es deshalb nicht (siehe `Nicht modelliert`).
 
 ## Befunde
 
 * **Das Alter zählt zum Zeitpunkt des Einlangens beim Magistrat, nicht zum Tag der Unterschrift (`unterzeichnerGueltig`).** Maßgeblich ist das
   Einlangen (Abs 1 Z 1). Eine Person, die am 15. 6. 2026 sechzehn wird, zählt an einem Einlangen am 14. 6. 2026 nicht.
 * **Der Hauptwohnsitz in Wien ist eine Tatsache; eine Unterschrift mit Nebenwohnsitz zählt nicht (Z 1).** Die Eingabe ist eine Pflichtangabe.
-* **Das Quorum ist 500, eine Anzahl gültiger Unterschriften (`petitionAusschussPflicht`).** Der Ausschuss muss die Petition behandeln, wenn
-  beide Punkte erfüllt sind (Z 1 und Z 2); die Zahl allein reicht nicht. Der Schlussteil gilt für beide.
-* **Die Zulässigkeit kann der Ausschuss auch vor 500 Unterschriften feststellen (§ 3 Abs 1).** Dann ist das Ergebnis nicht `nein`, sondern
-  offen, denn das Modell weiß nicht, was der Ausschuss beschließt. Das Modell rechnet das nicht (siehe `Nicht modelliert`).
+* **Auch eine Angelegenheit des Landes Wien verpflichtet (`petitionAusschussPflicht`).** Nach Art. I § 1 Abs 1 Z 2 zählt eine Angelegenheit der
+  Verwaltung der Gemeinde, nach Art. II ebenso eine der Gesetzgebung oder Verwaltung des Landes Wien. In beiden Fällen braucht es 500 gültige
+  Unterschriften (`unter_500_keine_pflicht`).
+* **Vor 500 Unterschriften darf der Ausschuss über Z 2 entscheiden (§ 3 Abs 1),** ob also die Petition eine Angelegenheit der Gemeindeverwaltung
+  betrifft. Diese Vorabentscheidung ist nicht modelliert; eine Behandlungspflicht entsteht durch sie nicht.
 * **Einladung ohne Erscheinen beendet die Pflicht (`weiterbehandlungPflicht`).** Die Einladung muss den Hinweis auf die Rechtsfolge enthalten;
   fehlt er, ist die Pflicht nicht beendet (`offen`), denn der Text sagt nur, dass der Hinweis gegeben werden muss.
 * **Die Unterstützung endet ein Jahr nach der Veröffentlichung (`unterstuetzungFrist`).** Zählweise als Lesart: der Jahrestag ist der letzte
-  Tag, wie bei § 32 Abs 2 AVG; der Text sagt dazu nichts. Am Jahrestag ist das Ergebnis `offen`, davor `ja`, danach `nein`. Für den
-  29. Februar gilt die Klemmregel (`Datum.plusJahre`), auch das ist eine Lesart.
-* **Art. II: Landesangelegenheit, Landesregierung (`zustaendigeStelle`).** Betrifft die Petition eine Angelegenheit des Landes, gehen die
-  Empfehlungen an das Land, und der Bericht geht an den Landtag. Ist die Zuständigkeit ungeklärt, bleibt das Ergebnis `offen`.
+  Tag, wie bei § 32 Abs 2 AVG; der Text sagt dazu nichts. Davor `ja`. Vom Jahrestag bis zum nächsten Werktag nach § 33 Abs 2 AVG (auch nach
+  Karfreitag und 24. Dezember) ist das Ergebnis `offen`, danach `nein`. Für den 29. Februar gilt die Klemmregel (`Datum.plusJahre`), auch das
+  ist eine Lesart.
+* **Art. II: Landesangelegenheit, Landesregierung (`zustaendigeStelle`).** Erfüllt die Petition Z 1 (500 Unterschriften) und betrifft sie eine
+  Angelegenheit des Landes, treten die Organe des Landes an die Stelle derer der Gemeinde, und der Bericht geht an den Landtag. Betrifft sie
+  weder Gemeindeverwaltung noch Land, oder fehlt Z 1, ist die Stelle hier nicht bestimmt; betrifft sie beides, ist es `offen`.
 
 **Annahmen (Lesarten):**
 (1) Ein Lebensjahr ist vollendet am Jahrestag der Geburt (`Datum.plusJahre … 16 ≤ Einlangen`).
@@ -59,6 +62,7 @@ Ursprungsgesetzes. Welche Bestimmung der heutigen Fassung das ist, sagt der Text
 
 ## Nicht modelliert
 
+@nicht-modelliert p1/abs1/satz2: in der Petition sind eine einbringende Person und eine Zustelladresse anzugeben; nicht geprüft
 @nicht-modelliert p1/abs2: Form der Einbringung (Papier, elektronisch mit Bürgerkarte oder E-ID, Originalunterschrift) ist nicht geprüft
 @nicht-modelliert p1/abs3: Veröffentlichung der Voraussetzungen für Online-Einbringung; keine Rechtsfolge im Modell
 @nicht-modelliert p1/abs4: Veröffentlichung der Petition im Internet und personenbezogener Daten; Datenschutz nicht geprüft
@@ -77,7 +81,7 @@ Ursprungsgesetzes. Welche Bestimmung der heutigen Fassung das ist, sagt der Text
 @nicht-modelliert art3/abs3: Verfassungsbestimmung (Art. II) mit Inkrafttreten am Tag nach der Kundmachung
 -/
 
--- Modultabelle: Art. 1 §§ 1, 3 und Art. 2 Wiener Petitionsgesetz (500 Unterschriften, Hauptwohnsitz, Jahresfrist, Behandlung) | `unterzeichnerGueltig`, `petitionAusschussPflicht`, `unterstuetzungFrist`, `zustaendigeStelle`
+-- Modultabelle: Art. 1 §§ 1, 3 und Art. 2 Wiener Petitionsgesetz (500 Unterschriften, Hauptwohnsitz, Jahresfrist, Behandlung) | `unter_500_keine_pflicht`, `unterstuetzungFrist`
 
 namespace AustrianLawLean.WrPetitionen.Voraussetzungen
 
@@ -93,17 +97,19 @@ def unterzeichnerGueltig (geburt einlangen : Datum) (hauptwohnsitzWien : Bool) :
   else if Datum.le (Datum.plusJahre geburt 16) einlangen then .ja
   else .nein
 
-/-- Art. I § 1 Abs 1 Z 1: die Zahl der gültigen Unterschriften erreicht 500 (`ja`) oder nicht (`nein`). Die Zahl selbst ist eine Eingabe.
+/-- Art. I § 1 Abs 1 Z 1: die Zahl der gültigen Unterschriften erreicht 500 (`true`) oder nicht. Die Zahl selbst ist eine Eingabe.
     @key p1/abs1/z1 -/
 def quorumErreicht (gueltige : Nat) : Bool :=
   500 ≤ gueltige
 
-/-- Art. I § 1 Abs 1 (mit Schlussteil): Behandlungspflicht des Petitionsausschusses, wenn Z 1 (Quorum) und Z 2 (Verwaltungsangelegenheit
-    der Gemeinde) erfüllt sind. Ein festes Versagen entscheidet `nein` (Kleene-Verknüpfung).
+/-- Art. I § 1 Abs 1 (mit Schlussteil) und Art. II: Behandlungspflicht des Petitionsausschusses, wenn Z 1 (Quorum) erfüllt ist und die Petition
+    eine Angelegenheit der Gemeindeverwaltung (Z 2) oder der Gesetzgebung oder Verwaltung des Landes Wien (Art. II) betrifft. Ein festes
+    Versagen entscheidet `nein` (Kleene-Verknüpfung).
     @key p1/abs1/z2
     @key p1/abs1/s1 -/
-def petitionAusschussPflicht (gueltige : Nat) (verwaltungsangelegenheit : Wertung.Wertung) : Wertung.Wertung :=
-  Wertung.Wertung.und (Wertung.Wertung.ofBool (quorumErreicht gueltige)) verwaltungsangelegenheit
+def petitionAusschussPflicht (gueltige : Nat) (gemeindeangelegenheit landesangelegenheit : Wertung.Wertung) : Wertung.Wertung :=
+  Wertung.Wertung.und (Wertung.Wertung.ofBool (quorumErreicht gueltige))
+    (Wertung.Wertung.oder gemeindeangelegenheit landesangelegenheit)
 
 /-- Art. I § 3 Abs 3: nach einer Einladung mit Hinweis bleibt die Pflicht nur, wenn die einbringende Person erscheint oder die Vertretung.
     Ohne Hinweis in der Einladung ist die Rechtsfolge nicht geregelt: `offen`.
@@ -116,31 +122,35 @@ def weiterbehandlungPflicht (einladungMitHinweis : Bool) (erschienen : Wertung.W
       | .nein => .nein
       | _ => .offen
 
-/-- Art. I § 1 Abs 5: die Unterstützung ist möglich bis zum Ablauf eines Jahres ab der Veröffentlichung. Der Jahrestag der
-    Veröffentlichung ist `offen` (Lesart, Kopf); davor `ja`. Danach `nein`, außer der Jahrestag fällt auf einen Samstag, Sonntag oder
-    Feiertag: dann ist der nächste Werktag noch möglich (Lesart nach § 33 Abs 2 AVG), also `offen`.
+/-- Art. I § 1 Abs 5: die Unterstützung ist möglich bis zum Ablauf eines Jahres ab der Veröffentlichung. Vor dem Jahrestag `ja`; vom Jahrestag
+    (Lesart, Kopf) bis zum nächsten Werktag nach § 33 Abs 2 AVG (`fristendeAvg33`) `offen`; danach `nein`. Für Petitionen, die vor dem
+    1. 1. 2023 veröffentlicht wurden, `offen` (Fassung nicht geprüft).
     @key p1/abs5 -/
 def unterstuetzungFrist (veroeffentlicht am : Datum) : Wertung.Wertung :=
   let ende := Datum.plusJahre veroeffentlicht 1
-  if Datum.lt am ende then .ja
-  else if am == ende then .offen
-  else if Datum.wochentag ende == 5 || AustrianLawLean.ARG.Feiertage.istSonntag ende || AustrianLawLean.ARG.Feiertage.istFeiertag ende then .offen
+  if Datum.lt veroeffentlicht ⟨2023, 1, 1⟩ then .offen
+  else if Datum.lt am ende then .ja
+  else if Datum.le am (Fristende.fristendeAvg33 ende) then .offen
   else .nein
 
-/-- Art. II Wiener Petitionsgesetz: betrifft die Petition eine Angelegenheit des Landes (`ja`), geht sie an das Land; `nein` bleibt bei der
-    Gemeinde; `offen` bleibt offen.
-    @key art2 -/
+/-- Die Stelle, deren Organe nach Art. I oder Art. II zuständig sind. -/
 inductive Zustaendigkeit where
   | gemeinde
   | land
+  /-- Weder Gemeinde- noch Landesangelegenheit, oder (bei einer Landesangelegenheit) Z 1 nicht erfüllt: hier nicht geregelt. -/
+  | nichtErfasst
   | offen
   deriving DecidableEq, Repr
 
-def zustaendigeStelle (landesangelegenheit : Wertung.Wertung) : Zustaendigkeit :=
-  match landesangelegenheit with
-  | .ja => .land
-  | .nein => .gemeinde
-  | .offen => .offen
+/-- Art. I § 1 Abs 1 Z 2 und Art. II: die Organe der Gemeinde bei einer Angelegenheit der Gemeindeverwaltung; die des Landes, wenn die Petition
+    Z 1 erfüllt und eine Angelegenheit des Landes Wien betrifft. Betrifft sie beides, sagt der Text nichts: `offen`.
+    @key art2 -/
+def zustaendigeStelle (gueltige : Nat) (gemeindeangelegenheit landesangelegenheit : Wertung.Wertung) : Zustaendigkeit :=
+  match gemeindeangelegenheit, landesangelegenheit with
+  | .ja, .nein => .gemeinde
+  | .nein, .ja => if quorumErreicht gueltige then .land else .nichtErfasst
+  | .nein, .nein => .nichtErfasst
+  | _, _ => .offen
 
 
 /-! ## Beispiele und Sätze -/
@@ -160,24 +170,45 @@ example : unterzeichnerGueltig ⟨2000, 1, 1⟩ ⟨2022, 12, 31⟩ true = .offen
 example : quorumErreicht 499 = false := by decide
 example : quorumErreicht 500 = true := by decide
 
-/-- Feststehend schlägt offen: 499 Unterschriften entscheiden „nein“, auch bei einer offenen Verwaltungsangelegenheit. Beispiel: das
-    Quorum fehlt fest, Z 2 ist offen. -/
-example : petitionAusschussPflicht 499 .offen = .nein := by decide
-example : petitionAusschussPflicht 500 .ja = .ja := by decide
-example : petitionAusschussPflicht 500 .offen = .offen := by decide
+/-- Unter 500 Unterschriften entsteht keine Behandlungspflicht, gleich welche Angelegenheit (feststehend schlägt offen). -/
+theorem unter_500_keine_pflicht (g : Nat) (h : g < 500) (a b : Wertung.Wertung) : petitionAusschussPflicht g a b = .nein := by
+  have hq : quorumErreicht g = false := by
+    unfold quorumErreicht; exact decide_eq_false (by omega)
+  unfold petitionAusschussPflicht; rw [hq]; cases a <;> cases b <;> rfl
 
-/-- Jahresfrist (Lesart): veröffentlicht am 2. 1. 2027. Am 1. 1. 2028 ja, am 2. 1. 2028 offen, am 3. 1. 2028 offen (Jahrestag ein Sonntag). -/
+/-- 499 Unterschriften mit offener Angelegenheit: `nein`. 500 mit einer Landesangelegenheit: Pflicht (Art. II). -/
+example : petitionAusschussPflicht 499 .offen .offen = .nein := unter_500_keine_pflicht 499 (by decide) _ _
+example : petitionAusschussPflicht 500 .ja .nein = .ja := by decide
+example : petitionAusschussPflicht 500 .nein .ja = .ja := by decide
+example : petitionAusschussPflicht 500 .nein .nein = .nein := by decide
+example : petitionAusschussPflicht 500 .offen .nein = .offen := by decide
+
+/-- Jahresfrist (Lesart): veröffentlicht am 2. 1. 2027. Am 1. 1. 2028 ja; der Jahrestag ist ein Sonntag, er und der Montag sind offen, ab
+    Dienstag nein. -/
 example : unterstuetzungFrist ⟨2027, 1, 2⟩ ⟨2028, 1, 1⟩ = .ja := by decide
 example : unterstuetzungFrist ⟨2027, 1, 2⟩ ⟨2028, 1, 2⟩ = .offen := by decide
 example : unterstuetzungFrist ⟨2027, 1, 2⟩ ⟨2028, 1, 3⟩ = .offen := by decide
+example : unterstuetzungFrist ⟨2027, 1, 2⟩ ⟨2028, 1, 4⟩ = .nein := by decide
 /-- Jahrestag ist ein Dienstag (veröffentlicht Montag 4. 1. 2027): am 5. 1. 2028 ist es nein. -/
 example : unterstuetzungFrist ⟨2027, 1, 4⟩ ⟨2028, 1, 5⟩ = .nein := by decide
+/-- Jahrestag ist Karfreitag (26. 3. 2027): Ostermontag ist frei, Dienstag 30. 3. ist noch offen. -/
+example : unterstuetzungFrist ⟨2026, 3, 26⟩ ⟨2027, 3, 30⟩ = .offen := by decide
+example : unterstuetzungFrist ⟨2026, 3, 26⟩ ⟨2027, 3, 31⟩ = .nein := by decide
+/-- Jahrestag 24. 12. 2027 (Freitag): der 27. 12. ist noch offen. -/
+example : unterstuetzungFrist ⟨2026, 12, 24⟩ ⟨2027, 12, 27⟩ = .offen := by decide
+/-- Vor 2023 veröffentlicht: offen. -/
+example : unterstuetzungFrist ⟨2021, 5, 3⟩ ⟨2022, 1, 3⟩ = .offen := by decide
 
 /-- Einladung ohne Hinweis: offen, auch wenn die Person nicht erscheint. Mit Hinweis und Nichterscheinen endet die Pflicht. -/
 example : weiterbehandlungPflicht false .nein = .offen := by decide
 example : weiterbehandlungPflicht true .nein = .nein := by decide
 
-/-- Beispiel Landesangelegenheit: Art. II führt auf das Land. -/
-example : zustaendigeStelle .ja = .land := by decide
+/-- Beispiele: Art. II führt bei 500 Unterschriften auf das Land, darunter ist nichts bestimmt; eine reine Gemeindesache bleibt bei der
+    Gemeinde; eine Bundessache ist nicht erfasst. -/
+example : zustaendigeStelle 500 .nein .ja = .land := by decide
+example : zustaendigeStelle 499 .nein .ja = .nichtErfasst := by decide
+example : zustaendigeStelle 500 .ja .nein = .gemeinde := by decide
+example : zustaendigeStelle 500 .nein .nein = .nichtErfasst := by decide
+example : zustaendigeStelle 500 .ja .ja = .offen := by decide
 
 end AustrianLawLean.WrPetitionen.Voraussetzungen
