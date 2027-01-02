@@ -1,0 +1,94 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20001063",
+  "indizes": [
+    "2200 LBedienstete"
+  ],
+  "normen": [
+    {
+      "kurz": "BeamteKFO",
+      "gesetzesnummer": "20001063",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40055153",
+      "hash": "sha256:13d47c0f8684460db8d287f3882c569c2b8ac4a092a2356313b8b477a5481221",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirolKrankenfuersorge/Landesbeamte.lean"
+      ],
+      "notiz": "Fassung ab 14. 7. 2026; Vorfassung (VBl. 9/2026) nicht gelesen"
+    },
+    {
+      "kurz": "BeamteKFO",
+      "gesetzesnummer": "20001063",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40055159",
+      "hash": "sha256:4f3a6297d0d795a233a664868de427e1657eb91c220815bc0a8b657b8e8100c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirolKrankenfuersorge/Landesbeamte.lean"
+      ]
+    },
+    {
+      "kurz": "BeamteKFO",
+      "gesetzesnummer": "20001063",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40055160",
+      "hash": "sha256:853d0f6a3e369b74500a551cb81970d5382065fa758514c84c0828557bb7fc88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirolKrankenfuersorge/Landesbeamte.lean"
+      ]
+    },
+    {
+      "kurz": "BeamteKFO",
+      "gesetzesnummer": "20001063",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40055163",
+      "hash": "sha256:c35b3226b1977dbcc86533bfd03bd1e5ca6dd5aace5d59c6a379b2aec31b3b6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirolKrankenfuersorge/Landesbeamte.lean"
+      ]
+    },
+    {
+      "kurz": "BeamteKFO",
+      "gesetzesnummer": "20001063",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LTI40055165",
+      "hash": "sha256:c8d65fa09af557babe55bcf3687f993f5edc647ae658ebaff03291dce8b64d00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirolKrankenfuersorge/Landesbeamte.lean"
+      ]
+    },
+    {
+      "kurz": "BeamteKFO",
+      "gesetzesnummer": "20001063",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "LTI40055154",
+      "hash": "sha256:0fa767fcfba2b78f717816e5cc4e85ef332b3400c79e7011437ac259773410c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirolKrankenfuersorge/Landesbeamte.lean"
+      ]
+    }
+  ]
+}
