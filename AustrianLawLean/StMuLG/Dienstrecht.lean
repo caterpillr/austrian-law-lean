@@ -16,7 +16,7 @@ aus dem abgerufenen Gesetzestext der Fassung (`fleet/state/topics/lehrer-diensth
 * § 1 Geltungsbereich: Es gilt nur für Personen, die bis zum 31. Juli 2014 in ein Dienstverhältnis als Musiklehrerin oder Musiklehrer
   zu einer Gemeinde aufgenommen wurden und **keine** Erklärung nach § 14 Abs 1 des Steiermärkischen Musiklehrergesetzes 2014
   (LGBl. Nr. 93/2014) abgegeben haben. Das Gesetz 2014 selbst ist nicht gelesen; die Erklärung ist eine Tatsache und wird als Eingabe übernommen.
-* § 8 Abs 3 und 7 (Lehrverpflichtung, Leiterstunden): in der Fassung vom 14. 10. 2020. § 8 Abs 4 (sieben Stunden am Tag): seit 14. 9. 2020 (`LST40026897`). Frühere Fassungen sind nicht gelesen.
+* § 8 Abs 3 und 7 (Lehrverpflichtung, Leiterstunden): in der Fassung vom 14. 10. 2020. § 8 Abs 4 (sieben Stunden am Tag): seit 14. 9. 2020. Frühere Fassungen sind nicht gelesen.
 
 ## Inhalt
 
@@ -80,7 +80,7 @@ theorem vollbeschaeftigt_minuten : vollbeschaeftigtWochenstunden * unterrichtsst
 def tagesHoechstStunden : Nat := 7
 
 /-- Ist das Tagesmaß eingehalten (§ 8 Abs 4)? Gemessen in ganzen Unterrichtsstunden pro Tag. Die Fassung mit sieben Stunden gilt
-    seit 14. 9. 2020 (`LST40026897`); für einen früheren Tag ist die frühere Fassung nicht gelesen. -/
+    seit 14. 9. 2020; für einen früheren Tag ist die frühere Fassung nicht gelesen. -/
 def tagesmassEingehalten (stunden : Nat) : Bool := stunden ≤ tagesHoechstStunden
 
 /-- Beispiel: Sieben Stunden am Tag sind noch zulässig, acht nicht. -/
