@@ -1,0 +1,5 @@
+## 2. Ausbildung, Arbeit und Soziales
+
+- **Pauschalen für Beamtinnen und Beamte ruhen erst bei mehr als einem Monat Abwesenheit.** Bei Beamtinnen und Beamten des Bundes ruht eine pauschalierte Nebengebühr, wenn sie länger als einen Monat nicht im Dienst sind; Urlaub mit Bezügen und Dienstunfälle zählen dabei nicht mit (§ 15 Abs 5 Gehaltsgesetz, `gehg_pauschale_ruht_erst_nach_einem_monat`).
+- **Beim Tod im Dienst bekommen die Hinterbliebenen gemeinsam einen Betrag.** Endet das Dienstverhältnis einer Beamtin oder eines Beamten des Bundes durch den Tod, gebührt den Hinterbliebenen eine Zuwendung von 1,5 Referenzbeträgen, gleich wie viele sie sind (§ 20c Abs 6 Gehaltsgesetz, `gehg_jubilaeum_hinterbliebene`).
+- **Der Familienzuschlag im Ausland ruht ab dem 92. Abwesenheitstag.** Bleibt die Ehegattin, der Ehegatte oder ein Kind einer Beamtin oder eines Beamten des Bundes länger als 91 Tage im Kalenderjahr vom Dienstort weg, ruht der Zuschlag an jedem weiteren Tag; außerordentliche Ereignisse und Behandlung im Inland mangels Versorgung zählen nicht mit (§ 21g Abs 7 Gehaltsgesetz, `gehg_familie_ruht_ab_tag_92`).
