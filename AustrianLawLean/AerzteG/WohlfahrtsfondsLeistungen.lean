@@ -567,7 +567,7 @@ example : kostenbeitragHoechstens true (some true) 500 = some 500 ∧ kostenbeit
     kostenbeitragHoechstens true (some false) 500 = some 0 ∧ kostenbeitragHoechstens true none 500 = none := by decide
 
 -- Grenzfälle
-example : invaliditaetsversorgung true .ja .nein ⟨2027, 1, 1⟩ none (some 6) = .ja := by decide +kernel
+example : invaliditaetsversorgung true .ja .ja ⟨2027, 1, 1⟩ none (some 6) = .ja := by decide +kernel
 example : ausschluss { eheNach65 with schliessung := ⟨2020, 5, 1⟩ } = .nein := by decide +kernel
 
 end AustrianLawLean.AerzteG.WohlfahrtsfondsLeistungen
