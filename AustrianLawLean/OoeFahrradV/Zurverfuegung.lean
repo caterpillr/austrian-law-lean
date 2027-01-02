@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 **Landesrecht (Oberösterreich).** Verordnung, mit der Durchführungsvorschriften zum Oö. Gehaltsgesetz 2001 und zum Oö.
 Landes-Gehaltsgesetz erlassen werden (Zurverfügungstellung von Fahrrädern), Gesetzesnummer 20001339. Fassung: RIS, Landesrecht
-Oberösterreich, Abruf am 1. Jänner 2027, in Kraft am 2. Jänner 2027 (zuletzt geändert durch LGBl. Nr. 27/2026, in Kraft seit 19. März 2026).
+Oberösterreich, abgerufen am 1. Jänner 2027 (zuletzt geändert durch LGBl. Nr. 27/2026, in Kraft seit 19. März 2026).
 
 Fassung: 20001339 § 1 (`LOO40026736`), § 2 (`LOO40026737`), § 3 (`LOO40026738`), § 4 (`LOO40026739`), § 5 (`LOO40026740`), § 6 (`LOO40025788`).
 
@@ -35,15 +35,15 @@ Modelliert ist die Fassung ab 19. März 2026 (LGBl. Nr. 27/2026). Die Vorfassung
 ändern: die Dauer nach § 3 Abs 1 Z 3 betrug vier Jahre (heute zwei) und zählte die Überlassung nicht an (heute ja); § 3 Abs 1 Z 2 verlangte
 ein unbefristetes Dienstverhältnis (heute „Entfallen“); § 3 Abs 3 sah nach Ablauf einer Zurverfügungstellung eine Wartezeit von zwei Jahren
 vor (heute nicht mehr); die Betragsgrenzen waren 750 und 7.000 Euro und erhöhten sich ab 1. Jänner 2025 (heute 776 und 8.000 Euro).
-Für Stichtage vor dem 19. März 2026 gibt `zulassung` deshalb `offen` zurück. Die Fassung des § 4 vor dem 19. März 2026 ist nicht gelesen.
+Für Stichtage vor dem 19. März 2026 gibt `zulassung` deshalb `offen` zurück. § 4 in der früheren Fassung ist nicht modelliert.
 
 Ab 1. Jänner 2027 gilt die Fassung weiter, soweit der Text bekannt ist; die erhöhten Betragsgrenzen stehen nicht im Text. Deshalb
-bleibt dort die Preisprüfung `offen`, während die übrigen feststehenden Ausschlüsse weiter gelten.
+bleibt dort die Obergrenze `offen`; ein Preis unter 776 Euro und die übrigen feststehenden Ausschlüsse gelten weiter.
 
 ## Rechtsprechung
 
-Am 2. Jänner 2027 im RIS nach dem Titel der Verordnung gesucht (Vwgh, Lvwg, Vfgh): kein Rechtssatz gefunden. Eine Entscheidung, die
-eine der Bestimmungen unten auslegt, wäre eine Auslegung im Sinn des Modells und ist nicht geprüft.
+Am 2. Jänner 2027 im RIS nach dem Titel der Verordnung gesucht (Vwgh, Lvwg, Vfgh): kein Rechtssatz gefunden. Die Justiz
+(Arbeitsgerichte, zuständig für Vertragsbedienstete) ist nicht abgefragt.
 
 ## Spannungen
 
@@ -63,8 +63,8 @@ Keine.
   Ein Abstand von genau 48 Monaten ist nicht „mehr als vier Jahre“.
 * **Lesart, § 4 Abs 1 Satz 3 („ausgehend von zwölf Monatsbezügen“):** Das Modell rechnet nur den Verteilungsweg: der Aufwandsbeitrag wird
   auf die `laufzeitMonate` verteilt, und der monatliche Abzug wird gegen ein Zehntel des Bruttomonatsbezugs geprüft (`abzugInGrenze`).
-  Der Zusatz „ausgehend von zwölf Monatsbezügen“ ist eine andere Basis (zwölf Bezüge statt des Monatsbezugs) und wird hier nicht gerechnet.
-  Die Gegenlesart ist nicht gesichert: ergibt der Zusatz eine andere Grenze, wäre das Ergebnis nahe der Grenze falsch. Offen.
+  Den Zusatz „ausgehend von zwölf Monatsbezügen“ liest das Modell so, dass je Jahr auf zwölf Bezüge (ohne Sonderzahlungen) verteilt
+  wird; eine andere Lesart des Zusatzes ist nicht ausgeschlossen.
 * **Lesart, Betragsgrenzen (§ 3 Abs 4 Satz 1):** Beide Grenzen sind eingeschlossen („nicht übersteigen“, „nicht unterschreiten“).
 * **Annahme, Tatsachen:** Die Eingaben `fahrradImSinn` (§ 2 Z 1), `exekutionOderInsolvenz`, `dienstzeitMonate`, `altersteilzeitOderSabbatical`,
   `karenzOderFreistellung`, `schlechteBeurteilung` und `bereitsFahrrad` sind vom Antragsteller bzw. vom Dienstgeber festzustellen und werden
@@ -73,7 +73,8 @@ Keine.
   und geldwerten Leistungen. Das Modell prüft diese Definition nicht; die Eingabe muss sie erfüllen.
 * **Annahme, Zeiträume:** Die Monatszahlen (`dienstzeitMonate`, `laufzeitMonate`, `monateEndeBisPensionsalter`) sind volle Monate, genau
   gerechnet. Überschießende Tage enthält die Eingabe nicht; bei Grenzfällen (48 oder 60 Monate plus Tage) muss der Aufrufer die Tage in
-  die Monatszahl einrechnen. Das Modell rechnet damit nicht selbst.
+  die Monatszahl einrechnen. Das Modell rechnet damit nicht selbst. Dienstzeit: nur vollendete Monate. Laufzeit und Abstand zum
+  Pensionsalter: angebrochene Monate aufrunden (60 Monate und ein Tag sind mehr als fünf Jahre, 48 Monate und ein Tag mehr als vier).
 * **Annahme, Wertungen:** `existenzminimum`, `steuerbegunstigung` (§ 3 Abs 1 Z 9), `budgetMittel` und `keineDienstlichenInteressen` (§ 3 Abs 2)
   sind `Wertung`-Eingaben ohne Voreinstellung. `offen` heißt: nicht entschieden, nicht „ja“.
 * **Annahme, Stichtag:** `stichtag` ist der Tag, an dem die Voraussetzungen geprüft werden (Annahme: Tag der Antragstellung).
@@ -84,8 +85,8 @@ Keine.
   einer genannten Grenze fest, dass ein Ausschluss gilt, ist das Ergebnis `ausgeschlossen`, auch wenn eine Wertung `offen` ist.
 * **Das Modell gibt nie „Anspruch“:** Der Typ `Zulassung` hat kein Ergebnis „Anspruch“; `genannteVoraussetzungenErfuellt` ist nur die Feststellung,
   dass die genannten Voraussetzungen erfüllt sind (`beispiel_genannt`). Die Bewilligung bleibt Ermessen.
-* **Vor der Fassung bleibt das Ergebnis offen, und ab 1. Jänner 2027 nur die Preisprüfung** (`ooefahrradv_ausserhalb_offen`, `ooefahrradv_fassung_grenzen`):
-  Vor dem 19. März 2026 entscheidet das Modell nichts. Ab 1. Jänner 2027 entscheidet es feststehende Ausschlüsse weiter; nur die Preisprüfung bleibt offen.
+* **Vor der Fassung bleibt das Ergebnis offen, und ab 1. Jänner 2027 die Obergrenze** (`ooefahrradv_ausserhalb_offen`, `ooefahrradv_fassung_grenzen`):
+  Vor dem 19. März 2026 entscheidet das Modell nichts. Ab 1. Jänner 2027 entscheidet es feststehende Ausschlüsse weiter, auch einen Preis unter 776 Euro; sonst bleibt der Preis offen.
 * **Die Grenzen sind scharf** (`kaufpreis_grenzen`, `ooefahrradv_dienstzeit_grenze`, `ooefahrradv_pension_grenze`, `ooefahrradv_laufzeit_grenze`):
   776 Euro und 8.000 Euro sind erlaubt, 775,99 Euro und 8.000,01 Euro nicht; 24 Monate Dienstzeit genügen, 23 nicht; 49 Monate bis zum
   Pensionsalter genügen, 48 nicht; 60 Monate Laufzeit sind erlaubt, 61 nicht.
@@ -97,7 +98,7 @@ Keine.
 ## Nicht modelliert
 
 * **§ 1 (Geltungsbereich):** Welche Dienstverhältnisse unter diese Verordnung fallen (Oö. GG 2001, LGG, LVBG, LBG, L-PG). Die Zuordnung
-  ist eine Eingabe (`dienstart`); die anderen Gesetze sind nicht gelesen.
+  wird nicht geprüft; `dienstart` steuert nur § 3 Abs 1 Z 7. Die anderen Gesetze sind nicht gelesen.
 * **§ 2 Z 1 (Begriff „Fahrrad“):** Die Fahrzeugart (antriebslos oder Pedelec, CO2-Wert 0; ausgenommen E-Scooter, E-Motorrad, S-Pedelec) ist
   eine Tatsache der Eingabe (`fahrradImSinn`). Die Fahrradverordnung ist nicht gelesen.
 * **§ 2 Z 3 (Anschaffungs- und Leasingkosten):** Der Betrag wird als Eingabe übernommen, also als Kaufpreis oder Leasingentgelt zuzüglich Ausstattung.
@@ -109,7 +110,7 @@ Keine.
 * **§ 3 Abs 5 (Abzug vom Nettomonatsbezug):** Gilt erst, wenn eine steuerliche Begünstigung wegfällt; „sofern nichts anderes vereinbart wird“.
 * **§ 4 Abs 1 Satz 4 und 5 (Abzugsverfahren, Umwandlung):** Die Form des Abzugs von Amts wegen ist keine Zahl und wird nicht gerechnet.
 * **§ 5 (Ausstattung, Schloss, Nutzung, Haftung, Instandhaltung, Versicherung):** Pflichten des Bediensteten; keine Rechnung.
-* **§ 6 (Inkrafttreten):** Der Tag der Kundmachung im Landesgesetzblatt ist eine Eingabe und wird nicht aus dem Text berechnet.
+* **§ 6 (Inkrafttreten):** Der Tag der Kundmachung wird nicht gerechnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -121,7 +122,7 @@ namespace AustrianLawLean.OoeFahrradV
 open AustrianLawLean.Grundlagen
 
 /-- Datum der Fassung, die das Modell trägt: § 3 in Kraft seit 19. März 2026 (LGBl. Nr. 27/2026).
-@nicht-modelliert 20001339/p6: Inkrafttreten mit der Kundmachung, der Tag ist eine Eingabe -/
+@nicht-modelliert 20001339/p6: Inkrafttreten mit der Kundmachung, der Tag wird nicht gerechnet -/
 def fassungsbeginn : Datum := ⟨2026, 3, 19⟩
 
 /-- Letzter Tag, für den die Betragsgrenzen des § 3 Abs 4 feststehen; ab 1. Jänner 2027 erhöhen sie sich nach einem Satz, den der Text nicht nennt.
@@ -192,7 +193,7 @@ def bemessung : Leistung → Bemessung
   | .treueabgeltung => .ungekuerzt
   | .sonstigerAnspruch => .verminderterBruttomonatsbezug
 
-/-- Nur der sonstige Anspruch wird verringert. -/
+/-- Nur der sonstige Anspruch wird verringert (ausgewiesen: entfaltet `bemessung`). -/
 theorem nur_sonstige_gekuerzt (l : Leistung) :
     bemessung l = .verminderterBruttomonatsbezug ↔ l = .sonstigerAnspruch := by
   cases l <;> decide
@@ -204,7 +205,7 @@ inductive Dienstart where
   | vertragsbedienstet
   deriving DecidableEq, Repr
 
-/-- Ergebnis der Zulassung nach § 3 Abs 1 bis 3. `genannteVoraussetzungenErfuellt` heißt nicht „ja“: die Zurverfügungstellung steht im
+/-- Ergebnis der Zulassung nach § 3 Abs 1 bis 4. `genannteVoraussetzungenErfuellt` heißt nicht „ja“: die Zurverfügungstellung steht im
 Ermessen („kann“), und ungenannte Voraussetzungen sind nicht geprüft. -/
 inductive Zulassung where
   | ausgeschlossen
@@ -289,10 +290,11 @@ def pensionsabstandZuKurz (a : Antrag) : Bool :=
     | some m => decide (m ≤ 48)
     | none => false
 
-/-- Der Kaufpreis liegt feststehend außerhalb der Grenzen (beide eingeschlossen). Die Grenzen gelten nur, solange sie feststehen. -/
+/-- Der Kaufpreis liegt feststehend außerhalb der Grenzen (beide eingeschlossen). Unter 776 Euro liegt er auch nach der Erhöhung ab
+2027 (Lesart: die Grenzen ‚erhöhen sich‘, sinken also nicht); die Obergrenze steht nur bis 31. Dezember 2026 fest. -/
 def kaufpreisAusserhalb (a : Antrag) : Bool :=
-  betragsgrenzenBekannt a.stichtag &&
-    (decide (a.kaufpreisCent < kaufpreisUntergrenzeCent) || decide (kaufpreisObergrenzeCent < a.kaufpreisCent))
+  decide (a.kaufpreisCent < kaufpreisUntergrenzeCent) ||
+    (betragsgrenzenBekannt a.stichtag && decide (kaufpreisObergrenzeCent < a.kaufpreisCent))
 
 /-- Der Abzug ist feststehend über einem Zehntel des Bruttomonatsbezugs. -/
 def abzugZuHoch (a : Antrag) : Bool :=
@@ -325,7 +327,7 @@ def offenBleibt (a : Antrag) : Bool :=
     || wertungUnentschieden a.existenzminimum || wertungUnentschieden a.steuerbegunstigung
     || wertungUnentschieden a.budgetMittel || wertungUnentschieden a.keineDienstlichenInteressen
 
-/-- **Zulassung nach § 3 Abs 1 bis 3** (Fassung ab 19. März 2026): Vor der Fassung `offen`. Sonst zuerst der feststehende Ausschluss, dann
+/-- **Zulassung nach § 3 Abs 1 bis 4** (Fassung ab 19. März 2026): Vor der Fassung `offen`. Sonst zuerst der feststehende Ausschluss, dann
 das Offene, sonst `genannteVoraussetzungenErfuellt` (kein Anspruch, siehe Kopf). -/
 def zulassung (a : Antrag) : Zulassung :=
   if !fassungGilt a.stichtag then .offen
@@ -333,13 +335,13 @@ def zulassung (a : Antrag) : Zulassung :=
   else if offenBleibt a then .offen
   else .genannteVoraussetzungenErfuellt
 
-/-- Vor der Fassung entscheidet das Modell nie. -/
+/-- Vor der Fassung entscheidet das Modell nie (ausgewiesen: entfaltet `zulassung`). -/
 theorem ooefahrradv_ausserhalb_offen (a : Antrag) (h : fassungGilt a.stichtag = false) :
     zulassung a = .offen := by
   unfold zulassung
   simp [h]
 
-/-- Ein Ausschluss kommt nur aus einem feststehenden Grund. -/
+/-- Ein Ausschluss kommt nur aus einem feststehenden Grund (ausgewiesen: entfaltet `zulassung`). -/
 theorem ausgeschlossen_nur_feststehend (a : Antrag) (h : zulassung a = .ausgeschlossen) :
     feststehendAusgeschlossen a = true := by
   unfold zulassung at h
@@ -351,7 +353,7 @@ theorem ausgeschlossen_nur_feststehend (a : Antrag) (h : zulassung a = .ausgesch
       · cases h
       · cases h
 
-/-- Ein feststehender Ausschluss schlägt ein offenes Feld (ab der Fassung). -/
+/-- Ein feststehender Ausschluss schlägt ein offenes Feld, ab der Fassung (ausgewiesen: entfaltet `zulassung`). -/
 theorem ausgeschlossen_vor_offen (a : Antrag) (hz : fassungGilt a.stichtag = true)
     (hf : feststehendAusgeschlossen a = true) : zulassung a = .ausgeschlossen := by
   unfold zulassung
@@ -447,13 +449,14 @@ theorem ab_2027_offen :
     zulassung { beispielAntrag with stichtag := ⟨2027, 1, 2⟩, kaufpreisCent := 850000 } = .offen := by
   decide
 
-/-- Die Grenztage der Fassung: vom 19. März bis 31. Dezember 2026 entscheidet das Modell den Preis; ab 1. Januar 2027 bleibt die Preisprüfung
-offen, feststehende Ausschlüsse gelten weiter. -/
+/-- Die Grenztage der Fassung: vom 19. März bis 31. Dezember 2026 entscheidet das Modell den Preis; ab 1. Jänner 2027 bleibt die Obergrenze
+offen, feststehende Ausschlüsse (auch ein Preis unter 776 Euro) gelten weiter. -/
 theorem ooefahrradv_fassung_grenzen :
     zulassung { beispielAntrag with stichtag := ⟨2026, 3, 19⟩ } = .genannteVoraussetzungenErfuellt ∧
     zulassung { beispielAntrag with stichtag := ⟨2026, 12, 31⟩ } = .genannteVoraussetzungenErfuellt ∧
     zulassung { beispielAntrag with stichtag := ⟨2027, 1, 1⟩ } = .offen ∧
-    zulassung { beispielAntrag with stichtag := ⟨2027, 1, 1⟩, dienstzeitMonate := 23 } = .ausgeschlossen := by
+    zulassung { beispielAntrag with stichtag := ⟨2027, 1, 1⟩, dienstzeitMonate := 23 } = .ausgeschlossen ∧
+    zulassung { beispielAntrag with stichtag := ⟨2027, 1, 1⟩, kaufpreisCent := 77599 } = .ausgeschlossen := by
   decide
 
 end AustrianLawLean.OoeFahrradV

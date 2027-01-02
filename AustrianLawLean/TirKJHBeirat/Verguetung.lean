@@ -30,7 +30,7 @@ Vor dem 15. 5. 2018 sagt das Modell nichts (`verguetungAmStichtag` gibt `vorFass
   erhält 40,00 Euro je Sitzung **statt** 28,00 Euro, nicht beides zusammen (Beispiel `tirol_vorsitz_ersetzt`). Das ist eine Lesart;
   der Wortlaut sagt nicht ausdrücklich, dass der Betrag ersetzt, nicht erhöht.
 * **„im Ausmaß von längstens 2,5 Stunden“.** Dieser Zusatz kann die Dauer begrenzen, für die vergütet wird, oder festlegen,
-  dass nur Sitzungen bis 2,5 Stunden vergütet werden. Der Wortlaut entscheidet das nicht. Das Modell gibt bei mehr als
+  dass nur Sitzungen bis 2,5 Stunden vergütet werden; er könnte auch nur den Betrag der Vorsitzenden betreffen. Der Wortlaut entscheidet das nicht. Das Modell gibt bei mehr als
   150 Minuten `offen` zurück, nie 0 und nie den vollen Betrag.
 * **Teilnahme.** „pro teilgenommener Sitzung“: Wer nicht teilnimmt, bekommt 0 Euro, für diese Sitzung.
 * **Stichtag.** Die Verordnung gilt ab ihrer Kundmachung (§ 3 Abs 1); die RIS-Fassung gilt seit 15. 5. 2018. Für einen
@@ -44,10 +44,10 @@ Abgefragt am 1. 1. 2027: Suche nach dem Titel der Verordnung in Vwgh, Lvwg und V
 
 * **Die Kinder- und Jugendanwältin bekommt nach dieser Verordnung nichts** (Beispiel `tirol_keine_verguetung_k`), obwohl sie nach § 10
   Abs 2 lit k Mitglied ist. Die Verordnung nennt die Gruppen e bis j und l; lit k fehlt in der Aufzählung.
-* **Die Landesregierung und die Amtsleitungen (lit a bis d) bekommen nach dieser Verordnung keine Vergütung.** Das ist
+* **Die Mitglieder nach lit a bis d (darunter die Landesregierung) bekommen nach dieser Verordnung keine Vergütung.** Das ist
   ein „nein“ aus diesem Text, kein Schweigen: Die Verordnung nennt die Gruppen, denen sie gebührt.
 * **Der Betrag ist seit 2018 unverändert.** Die RIS-Fassung zeigt keine spätere Änderung. Ob ein Betrag inzwischen
-  durch eine andere Verordnung angepasst wurde, ist im Nachtlauf nicht geprüft.
+  durch eine andere Verordnung angepasst wurde, ist nicht geprüft.
 
 ## Nicht modelliert
 

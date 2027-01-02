@@ -48,3 +48,69 @@ Kein Fund.
 | 6 | Beide Fragen beweisen jetzt, was die Antwort sagt; „am Beginn der Sitzung“ ergänzt. |
 | 7 | Barauslagen und § 4 KJHG genannt; `stufe_tag_egal` allgemein bewiesen. |
 | 8 | Satznummer, `@key`, Samstag, Ermächtigung in Tirol und interne Pfade berichtigt; `nachzahlungRechtzeitig` weist Monat 0 und 13 ab. § 2 Tirol bleibt ohne Rechenregel: „am Ende eines jeden Jahres“ nennt keinen Tag. |
+
+
+## Zweite Gegenprüfung (frischer Gutachter)
+
+### Zweite Gegenprüfung: Pflegekindergeld, Jugendhilferat, Übertragung (Vorarlberg), Beiratsvergütung (Tirol)
+
+Gegen die Verordnungstexte (`20000418`, `20000420`, `20000421`, `20000720`), frühere Fassungen und Teile des Vlbg KJHG
+aus dem Zwischenspeicher. Nicht gebaut, RIS nicht abgefragt. Keine Rechtsauskunft.
+Nicht nachprüfbar (Text nicht im Zwischenspeicher): §§ 27 und 33 Vlbg KJHG, § 10 TKJHG (Buchstaben lit a bis l, Abs 8 und 9).
+
+#### Vorab beantwortet (ohne Antworten und Rümpfe)
+März-Geburtstag: ganzer März höher. Kinderbetreuungsgeld: Abzug (Jänner 2026 435, ab Februar 442). Beginn am 16.:
+15/30. Nachzahlung im Folgemonat: ja. Tageseltern Ende 2026: BH. 7 von 15: nein. Antrag 12 Tage vorher: kein Muss,
+aber § 5 Abs 2. Kraft Funktion: nein. Drei Stunden in Tirol: offen. Keine Abweichung im Ergebnis.
+Grenzen (10 und 21 Tage zurück, 2/3 von 15 = 10, Hälfte = 8, Richtsätze je Februar, Geburt am Ersten) stimmen.
+
+#### Klasse 1
+Kein Fund.
+
+#### Klasse 2
+Kein Fund.
+
+#### Klasse 3
+**1. COVID-Regel ohne Begründung auf Fristen des Rates angewendet.** `mitFruehjahr2020`, `einberufungBinnenDrei`,
+`niederschriftFrist`. Der Kopf sagt nur, sie sei „angewendet“, nicht warum das COVID-19-VwBG (nach seinem Titel für
+Verwaltungsverfahren) Einberufung und Niederschrift eines Beirats erfasst. `einberufungBinnenDrei ⟨2020,4,1⟩
+⟨2020,5,22⟩ = .offen`, nach der GO allein wäre es „nein“. Vorschlag: als offene Lesart mit Gegenlesart unter
+„Lesarten“ führen oder streichen.
+
+#### Klasse 4
+**2.** `TirKJHBeirat`, `## Befunde`: „Die Landesregierung und die Amtsleitungen (lit a bis d)“. Nach dem Dateikopf ist
+lit d „drei Vertreterinnen der Bezirksverwaltungsbehörden“, keine Amtsleitung.
+
+**3.** `kjhr_allfaelliges_nie`: „der sonstige Punkt schon“ (einen Beschluss tragen) sagt mehr als `beschlussVerboten
+.sonstiger = false`; der Docstring der Definition sagt selbst das Gegenteil („heißt nur, dass dieser Absatz nicht
+entgegensteht“). Der Befund „bei jeder Zahl von Stimmen“: die Funktion liest keine Stimmen.
+
+**4.** Fragen beweisen nicht alles, was die Antwort sagt: `jugendhilfe_frage_tageseltern` (nichts zu 2027),
+`pflege_frage_geburtstagsmonat` („statt 802“), `gremien_frage_beschlussfaehig` („bei 15 also acht“). Je eine
+Konjunktion genügt.
+
+**5.** `pflege_frage_kinderbetreuungsgeld` fragt nach „2026“, die Antwort nennt nur „ab Februar 2026 … 442 Euro“;
+im Jänner 2026 sind es 435 Euro (`kbgAbzug`).
+
+**6.** `VbgKJHRGO`, `## Geltungsbeginn`: „Vor diesem Tag sagt das Modell nichts“ gilt nur für `beschlussfaehigAm`;
+`einberufungBinnenDrei`, `antragRechtzeitig`, `niederschriftFrist`, `anspruch` antworten auch für 2012.
+
+**7.** `TirKJHBeirat`, Lesart „längstens 2,5 Stunden“: Es fehlt die grammatisch mögliche dritte Lesart, dass der
+Zusatz nur zum Betrag der Vorsitzenden gehört (dann 28 Euro auch bei 180 Minuten). `offen` bleibt richtig.
+
+**8.** `TirKJHBeirat`, `## Befunde`: „im Nachtlauf nicht geprüft“ ist ein interner Ausdruck.
+
+#### PRUEFBLATT, drei Abschnitte „ohne Wirkung“ nachgelesen
+§ 1 GO (Aufgabe): zu Recht. § 3 Abs 3 GO (Ersatzmitglied verständigen): Pflicht ohne genannte Folge, zu Recht.
+§ 5 Abs 3 und 5 GO: Abs 5 ist Verfahren. Abs 3 („unzulässig“) hat eine Rechtsfolge wie der modellierte Abs 4;
+die Begründung „ohne Rechtsfolge“ trägt nicht ganz (Klasse 4, mit Fund 3 erledigbar).
+
+#### Vergleich mit `reviews/2027-01-02-jugendhilfe-gremien-vlbg-tirol-fertig.md`
+Die dortigen Funde sind, soweit oben nicht genannt, im Code erledigt. Neu sind 1 bis 8.
+
+## Erledigung der zweiten Gegenprüfung
+
+| Fund | Erledigung |
+|---|---|
+| 1 | Als offene Lesart mit Gegenlesart unter „Lesarten“ geführt. |
+| 2 bis 8 | Behoben (Befunde, Docstring, Fragen, Geltungsbeginn, Lesart zu 2,5 Stunden). |

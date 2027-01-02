@@ -76,7 +76,8 @@ Entlassung und Amtsverlust ist **Analogie**.
 ## Nicht modelliert
 
 § 165 Abs 2 Z 1 bis 6 nur als Monate je Gruppe (Anrechnung von Vordienstzeiten nach § 145), Abs 4 (‚kann‘ an die Hinterbliebenen)
-nur als Eingabe; § 149 Abs 4 (ABGB-Regeln zur Hemmung) nur als Wertung; Sonderregeln für die Verjährung einzelner Ansprüche.
+nur als Eingabe; § 149 Abs 4 (ABGB-Regeln zur Hemmung) nur als Wertung; Sonderregeln für die Verjährung einzelner Ansprüche, etwa Art VIII Abs 5 LGBl. Nr. 81/2021 (bei nachgerechneten Vordienstzeiten
+zählt die Zeit ab 8. Mai 2019 nicht mit; `verjaehrt` kann dort zu Unrecht `ja` sagen).
 -/
 
 -- Modultabelle: §§ 149, 165, 165a, 170a K-DRG 1994 (Jubiläumszuwendung, Urlaubsersatzleistung, Verjährung) | `offeneStunden_nie_negativ`
@@ -124,7 +125,7 @@ def beimAusscheidenVoraussetzungen (monate : Nat) (geburt stichtag : Datum) : We
 def naechsterJaennerOderJuli (m : Nat) : Nat := (m / 6 + 1) * 6
 
 /-- **§ 165 Abs 5 und 6:** Auszahlungsmonat: der nächste Jänner oder Juli nach dem Monat des Jubiläums (oder des Ausscheidens nach
-    Abs 3), bei Karenz, Karenzurlaub, Hospiz oder Außerdienststellung nach deren Ende; spätestens mit dem Ausscheiden aus dem
+    Abs 3), bei Karenzurlaub oder Außerdienststellung (Karenz und Hospizfreistellung ebenso: Lesart) nach deren Ende; spätestens mit dem Ausscheiden aus dem
     Dienstverhältnis.
     @key 20000360/p165/abs5
     @key 20000360/p165/abs6 -/
@@ -171,7 +172,8 @@ inductive Beendigungsart where
     Dienstverhältnis zum Land. Ab 1. März 2021: nach dem Wortlaut kein Anspruch bei Entlassung und Amtsverlust (§ 20 Abs 1 Z 3
     und 4); wegen des Unionsrechts (siehe Spannungen) antwortet das Modell dort `offen`. Davor gebührte die Leistung nur, soweit
     der Beamte das Unterbleiben nicht zu vertreten hatte (`sonstZuVertreten` für Gründe, die Abs 2 nicht nennt; die Aufzählung ist
-    nicht abschließend). War der Verbrauch durch Krankheit, Unfall oder Gebrechen ausgeschlossen, ist er nicht zu vertreten.
+    nicht abschließend; Austritt und Entlassung bleiben dort `offen`). Die alte Fassung kennt keine Regel für Erben, das
+    Modell antwortet bei Tod dennoch nach der Grundregel (Lesart). War der Verbrauch durch Krankheit, Unfall oder Gebrechen ausgeschlossen, ist er nicht zu vertreten.
     @key 20000360/p170a/abs1
     @key 20000360/p170a/abs2
     @key 20000360/p170a/abs7 -/
@@ -278,7 +280,7 @@ example : demGrundeNach ⟨2027, 1, 1⟩ .austritt false false .offen = .ja ∧ 
 
 example : nachHinwirken 40 24 false = 16 ∧ nachHinwirken 40 24 true = 40 ∧ nachHinwirken 8 24 false = 0 := by decide
 
-/-- 40 Stunden Woche, volles Ausmaß, halbes Jahr 2027 (182 von 365 Tagen) und voller Urlaub davon verbraucht. -/
+/-- 40-Stunden-Woche: Ausmaß, offene Stunden, Bemessungsgrundlage und Ersatz je Stunde an Zahlen. -/
 example : ausmass 40 1 365 365 = 160 ∧ ausmass 40 (1 / 2) 365 365 = 80 ∧ offeneStunden 160 40 = 120
     ∧ offeneStunden 40 160 = 0 ∧ bemessungsgrundlage 300000 0 0 = 350000 ∧ ersatz 346400 1 = 2000
     ∧ ersatz 350000 120 = 105000000 / 433 := by decide +kernel

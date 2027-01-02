@@ -137,3 +137,57 @@ verändert außer dieser Datei.
 | 3 `ruhestandOderTod` | Parameter `versetzungInRuhestandOderTod` |
 | 4 Übertritt vor 2020 | `none` bis Jahrgang 1954 |
 | 4 Fragen | ‚Gebrechen‘ und ‚ruhegenussfähige Gesamtdienstzeit‘ ergänzt |
+
+
+## Zweite Gegenprüfung (frischer Gutachter)
+
+### Semantische Gegenprüfung (zweite Runde): K-DRG 1994 §§ 13 bis 16, 20 bis 22, 149, 165, 165a, 170a bis 172
+
+Gegen die Texte in `.ris-cache/` und den Übergang im Anhang (LKT40021134). Nichts gebaut; alle Ausgaben sind aus dem Code gelesen, nicht ausgewertet. Keine Rechtsauskunft.
+
+#### Klasse 1 (falsches Ergebnis)
+1.1 `KtnDRG.Ruhestand.wirktBei` / `korridorWirksam`: Die Sperre „nach dem Übertritt höchstens offen“ entfällt für am Monatsersten Geborene, weil `uebertrittMonat` dort `none` ist.
+Beispiel: Geburt 1. 3. 1969, Abgabe 10. 9. 2031, `bestimmt := some (2040*12)` → `.ja`; der Übertritt liegt im Februar oder März 2034. Vorschlag: bei `none` mit dem späteren der beiden Lesarten-Monate prüfen.
+
+#### Klasse 2 (fehlende Bedingung, Aussage weiter als der Beweis oder das Modell)
+2.1 `Ruhestand.amtswegigZulaessig`: kein Vergleich mit § 13. `amtswegigZulaessig ⟨1962,5,15⟩ (2040*12) .ja .ja = .ja`, obwohl der Beamte seit Mai 2027 kraft Gesetzes im Ruhestand ist.
+`korridorWirksam` gibt im selben Fall höchstens `.offen`. Vorschlag: dieselbe Übertrittssperre (780. Lebensmonat und 65. Lebensjahr fallen zusammen).
+2.2 Frage `frage_ktn_korridor`: „im März 1969 geboren … im August 2031 … darum nicht“ gilt nicht für den 1. 3. 1969. Das 63. Lebensjahr ist dann je nach Lesart schon am 29. 2. 2032 vollendet;
+`korridorWirksam { musterErklaerung with geburt := ⟨1969,3,1⟩, abgabe := ⟨2031,8,10⟩ }` ist `.offen`. Vorschlag: „am 20. März 1969 geboren“.
+2.3 Kopf `KtnDRG/Ruhestand.lean`, Lesarten: „Widerruf und Wartezeit bei einer Erklärung vor 2025, die ab 2025 wirkt: … wo die Fassungen verschieden ausgehen, ist die Antwort offen.“ Für den Widerruf stimmt das nicht:
+`widerrufWirkt` kennt nur den Tag des Widerrufs. `widerrufWirkt ⟨2025,1,5⟩ (2025*12+3) false false false = .nein` (alte Frist 3 Monate: rechtzeitig), `⟨2024,11,30⟩ (2025*12+2)` = `.ja` (6 Monate: zu spät).
+Vorschlag: Satz auf die Wartezeit beschränken und die Widerrufslesart (Fassung am Tag des Widerrufs) nennen, oder beide Fristen rechnen.
+
+#### Klasse 3 (Prosa, Lesarten, Gleichlauf)
+3.1 `Ruhestand.korridorMonat` rechnet nur mit der Wartezeit am Tag der Erklärung: Abgabe November 2024 → Februar 2025 als feste Zahl, während `korridorWirksam` wegen 3 oder 6 Monaten `.offen` gibt.
+3.2 `widerrufWirkt`: Die Unterbrechung im Frühjahr 2020 hängt am Tag des Widerrufs (`< 1. 5. 2020`), nicht wie in `dienstantrittRechtzeitig` und `rueckerstattungVerjaehrt` am Fristende.
+Frist bis 31. 3. 2020 (3 Monate, Wirksamwerden Juni 2020), Widerruf 4. 5. 2020 → `.nein`. Umgekehrt sind auch klar rechtzeitige Widerrufe vor Mai 2020 `.offen`; der Docstring sagt beides nicht.
+3.3 `frage_ktn_urlaubsersatz`: „Wird Ihr nicht verbrauchter Urlaub ausbezahlt? Ja“ lässt den verfallenen Urlaub weg (§ 170a Abs 3: „nicht verbrauchter und nicht verfallener Anspruch“). Auch „unmissverständlich“ beim Hinwirken fehlt.
+3.4 `frage_ktn_abfertigung_kind`: Die Bedingungen nennen die Probezeit nicht (§ 171 Abs 2 lit a); der Satz setzt sie still auf `false`.
+3.5 `frage_ktn_verjaehrung`: „vor mehr als drei Jahren … Ja, wenn nichts gehemmt“ gilt nicht am nächsten Werktag nach einem freien Fristende: `verjaehrt ⟨2027,2,9⟩ ⟨2030,2,11⟩ .nein = .offen`. Auch das Frühjahr 2020 bleibt offen.
+3.6 `Beendigung.imSperrzeitraum`, `Abfertigung.rueckzuerstatten`: Ende 30. 9. plus sechs Monate endet am 30. 3.; der 31. 3. ist ein festes `nein`. Bei Monatsenden ist „bis Ende März“ vertretbar (bei § 20 als Lesart genannt, aber nicht offen geführt; bei § 172 Abs 4 gar nicht genannt).
+
+#### Klasse 4 (Kosmetik)
+4.1 `KtnDRG/Jubilaeum.lean`, letztes `ausmass`-Beispiel: Docstring „halbes Jahr 2027 (182 von 365 Tagen) und voller Urlaub davon verbraucht“, das Beispiel rechnet nichts davon.
+4.2 `korridorLebensmonat`: „ab Februar 2026 die Übergangstabelle; der Jänner 2026 … gehört dazu“ widerspricht sich; der Code nimmt die Tabelle ab Jänner 2026.
+4.3 `wiederaufnahmeNichtAusgeschlossen`: Satzbau „Außerdem nötig: dienstliche Gründe, das 60. Lebensjahr nicht vollendet ist …“.
+4.4 Zeile in `site/beitraege/altersgrenzen/KtnDRG.md`: „mit Ende des Monats, in dem Sie 65 werden“; für am Monatsersten Geborene lässt das Modell den Monat offen.
+4.5 `demGrundeNach` vor März 2021: `.tod` und `.sonst` können `.ja` sein, obwohl die alte Fassung keinen Abs 7 (Erben) hat; auch dass Austritt und Entlassung dort `.offen` sind, steht weder im Docstring noch in den Spannungen.
+4.6 `auszahlungsMonat`: § 165 Abs 6 nennt nur das Ende von Karenzurlaub und Außerdienststellung; dass Karenz und Hospizfreistellung ebenso zählen, ist eine ungenannte Lesart.
+4.7 `verjaehrt`: Art VIII Abs 5 (LGBl 81/2021) rechnet bei nachgerechneten Vordienstzeiten den Zeitraum ab 8. 5. 2019 nicht an; nur pauschal unter „Sonderregeln“ erwähnt, ein `.ja` kann dort falsch sein.
+
+#### Prüfblatt
+Nachgesehen: § 22a (Text deckt „gelesen, nicht modelliert“), §§ 20 bis 22 und § 171 („keine frühere Fassung“: im Stand je nur ein Dokument). Kein Widerspruch. Die Rechtsprechungstreffer sind nicht nachgeprüft (kein RIS).
+Bei „COVID“ fehlt § 15b Abs 4 (siehe 3.2). Die Funde der ersten Runde sind eingearbeitet; 2.5 dort nur unvollständig (hier 1.1).
+
+## Erledigung der zweiten Gegenprüfung
+
+| Fund | Erledigung |
+|---|---|
+| 1.1, 2.1 | Behoben: `uebertrittSperreAb` gilt in `korridorWirksam` und `amtswegigZulaessig`, auch bei Geburt am Monatsersten; Beispiel ergänzt. |
+| 2.2, 2.3 | Behoben: Frage nennt den 20. März 1969; Lesart zum Widerruf gesondert. |
+| 3.1 | Behoben: `korridorMonat` gibt `none`, wenn die Fassungen verschiedene Monate ergeben. |
+| 3.2 | Behoben: rechtzeitige Widerrufe sind `ja`; ein `nein` wird bei Fristende im Frühjahr 2020 zu `offen`. |
+| 3.3 bis 3.5 | Behoben: Fragen ergänzt. |
+| 3.6 | Keine Änderung: Das Monatsende der Frist richtet sich nach der Zahl des Anfangstags (§ 32 Abs 2 AVG, § 902 Abs 2 ABGB). |
+| 4.1 bis 4.7 | Behoben (Docstrings, Kopf, Übersichtszeile). |

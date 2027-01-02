@@ -20,12 +20,13 @@ open AustrianLawLean.VbgPflegekindergeldV in
     **Antwort:** Ja. Der höhere Betrag gebührt ab Beginn des Monats, in dem das Kind das Lebensjahr vollendet: 902 statt 802 Euro
     (§ 1 Abs 2 der Pflegekindergeldverordnung). -/
 theorem pflege_frage_geburtstagsmonat :
-    monatsbetrag musterUmstaende 2020 3 31 2026 3 = .betrag 90200 := by decide
+    monatsbetrag musterUmstaende 2020 3 31 2026 3 = .betrag 90200 ∧
+      monatsbetrag musterUmstaende 2020 3 31 2026 2 = .betrag 80200 := by decide
 
 open AustrianLawLean.VbgPflegekindergeldV in
 /-- **Frage:** Sie sind in Vorarlberg Pflegeeltern im Rahmen der vollen Erziehung und haben Anspruch auf
     Kinderbetreuungsgeld. Bekommen Sie 2026 trotzdem das volle Pflegekindergeld?
-    **Antwort:** Nein. Ab Februar 2026 werden monatlich 442 Euro abgezogen (§ 1 Abs 3 der Pflegekindergeldverordnung). Bei
+    **Antwort:** Nein. Im Jänner 2026 werden monatlich 435 Euro abgezogen, ab Februar 2026 442 Euro (§ 1 Abs 3 der Pflegekindergeldverordnung). Bei
     einem Baby bleiben so 360 Euro von 802 Euro. -/
 theorem pflege_frage_kinderbetreuungsgeld :
     monatsbetrag { musterUmstaende with kbgAnspruch := true } 2025 6 15 2026 6 = .betrag 36000 := by decide
@@ -61,7 +62,8 @@ open AustrianLawLean.VbgKJHUebertragung in
     **Antwort:** Ja. Bis 31. Dezember 2026 waren die Zuständigkeiten für Tageseltern übertragen; seit 2027 nennt die Verordnung
     sie nicht mehr (§ 1 Abs 1 der Übertragungsverordnung). -/
 theorem jugendhilfe_frage_tageseltern :
-    zustaendigkeit ⟨2026, 12, 31⟩ 30 1 = .bezirkshauptmannschaft := by decide
+    zustaendigkeit ⟨2026, 12, 31⟩ 30 1 = .bezirkshauptmannschaft ∧
+      zustaendigkeit ⟨2027, 1, 1⟩ 30 1 ≠ .bezirkshauptmannschaft := by decide
 
 /-! ## Vorarlberg: Kinder- und Jugendhilferat -/
 
@@ -71,7 +73,8 @@ open AustrianLawLean.VbgKJHRGO in
     **Antwort:** Nein. Mindestens die Hälfte der Mitglieder muss anwesend sein, bei 15 also acht (§ 4 Abs 1 der
     Geschäftsordnung). -/
 theorem gremien_frage_beschlussfaehig :
-    beschlussfaehigAm ⟨2027, 1, 2⟩ 15 7 true false = some false := by decide
+    beschlussfaehigAm ⟨2027, 1, 2⟩ 15 7 true false = some false ∧
+      beschlussfaehigAm ⟨2027, 1, 2⟩ 15 8 true false = some true := by decide
 
 open AustrianLawLean.VbgKJHRGO in
 /-- **Frage:** Sie sind Mitglied des Kinder- und Jugendhilferates in Vorarlberg und verlangen zwölf Tage vor der Sitzung

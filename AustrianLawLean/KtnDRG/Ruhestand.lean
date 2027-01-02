@@ -51,8 +51,9 @@ Abgefragt am 2. Jänner 2027: `ris.py judikatur "DienstrechtsG Krnt 1994 §14" -
 * **Vollendung eines Lebensjahres** (Tag vor dem Geburtstag oder Geburtstag): Hängt der Monat davon ab (Geburt am Ersten), ist das
   Ergebnis `none` oder `offen`.
 * **Lebensmonat:** vollendet am Monatstag der Geburt im Zielmonat oder am Vortag; dieselbe Behandlung.
-* **Widerruf und Wartezeit bei einer Erklärung vor 2025, die ab 2025 wirkt:** Eine Übergangsregel dazu ist nicht gefunden; wo die
-  Fassungen verschieden ausgehen, ist die Antwort `offen`.
+* **Wartezeit bei einer Erklärung vor 2025, die ab 2025 wirkt:** Eine Übergangsregel dazu ist nicht gefunden; wo die Fassungen
+  verschieden ausgehen, ist die Antwort `offen`.
+* **Widerrufsfrist:** Maßgeblich ist die Fassung am Tag des Widerrufs.
 
 ## Befunde
 
@@ -132,6 +133,12 @@ def versetzungWegenDienstunfaehigkeit (f : Dienstfaehigkeit) : Wertung :=
 def wirksamMonat (rechtskraft : Nat) (festgesetzt : Option Nat) (massnahmeLaeuft : Bool) : Option Nat :=
   if massnahmeLaeuft then none else some (max rechtskraft (festgesetzt.getD rechtskraft))
 
+/-- Frühester Monat, mit dessen Ablauf der Übertritt nach § 13 in Betracht kommt (bei Geburt am Ersten der Vormonat; bis
+    Geburtsjahr 1959 das Jahresende). Nach ihm ist eine Versetzung höchstens `offen`. -/
+def uebertrittSperreAb (geburt : Datum) : Nat :=
+  if geburt.jahr ≤ 1959 then (geburt.jahr + 65) * 12 + 11
+  else monatsIndex (Datum.vortag (Datum.plusJahre geburt 65))
+
 /-! ## § 15a: Versetzung von Amts wegen -/
 
 /-- **§ 15a Abs 4:** Der Lebensmonat, der an die Stelle des 780. tritt. `none` für den 2. Jänner 1953, der in zwei Zeilen steht. -/
@@ -150,14 +157,16 @@ def lebensmonatVollendet (geburt : Datum) (n wirksam : Nat) : Wertung :=
   else if monatsIndex (Datum.vortag t) ≤ wirksam then .offen else .nein
 
 /-- **§ 15a Abs 1:** dienstliches Interesse nach § 38 Abs 4 Z 1, 3, 4 oder 5, Lebensmonat bei Wirksamkeit und die für den vollen
-    Ruhegenuss nötige Gesamtdienstzeit. `wirksam` ist der in der Entscheidung festgesetzte Monat (Abs 2).
+    Ruhegenuss nötige Gesamtdienstzeit. `wirksam` ist der in der Entscheidung festgesetzte Monat (Abs 2). Liegt er nach dem Übertritt nach
+    § 13, ist die Antwort höchstens `offen`.
     @key 20000360/p15a/abs1
     @key 20000360/p15a/abs2
     @key 20000360/p15a/abs4 -/
 def amtswegigZulaessig (geburt : Datum) (wirksam : Nat) (interesse volleDienstzeit : Wertung) : Wertung :=
   let stichtag := 2020 * 12
+  let sperre : Wertung := if uebertrittSperreAb geburt < wirksam then .offen else .ja
   if wirksam < stichtag then .offen
-  else match amtswegigLebensmonat geburt with
+  else sperre.und <| match amtswegigLebensmonat geburt with
   | none =>
     let a := lebensmonatVollendet geburt 738 wirksam
     let b := lebensmonatVollendet geburt 739 wirksam
@@ -203,8 +212,7 @@ def wartezeitAm (d : Datum) (leitungsfunktion : Bool) : Nat :=
   if d.lt ⟨2025, 1, 1⟩ then (if leitungsfunktion then 6 else if d.lt ⟨2021, 3, 1⟩ then 1 else 3) else 6
 
 /-- Lebensmonat der Korridorpension, wenn sie mit Ablauf des Monats `wirksam` wirksam werden soll: vor 2026 der 738. (beim
-    Pensionsgesetz 2010 der 744.), ab Februar 2026 die Übergangstabelle; der Jänner 2026 (Wirksamkeit ‚nach Ablauf des 1. Jänner
-    2026‘) gehört dazu. -/
+    Pensionsgesetz 2010 der 744.), ab Jänner 2026 die Übergangstabelle (Wirksamkeit ‚nach Ablauf des 1. Jänner 2026‘). -/
 def korridorLebensmonat (p : Pensionsrecht) (geburt : Datum) (wirksam : Nat) : Option Nat :=
   if wirksam < 2026 * 12 then some (match p with | .kdrg => 738 | .kpg2010 => 744)
   else korridorAlterMonate geburt
@@ -254,9 +262,7 @@ def wirktBei (e : Erklaerung) (w : Nat) : Wertung :=
       let a := bei 738 450
       let b := bei 756 504
       if a = b then a else .offen
-  match uebertrittMonat e.geburt with
-  | some u => if u < m then (Wertung.ofBool e.schriftlich).und (ergebnis.und .offen) else ergebnis
-  | none => ergebnis
+  if uebertrittSperreAb e.geburt < m then (Wertung.ofBool e.schriftlich).und (ergebnis.und .offen) else ergebnis
 
 /-- **§ 15b Abs 1, 2, 4 erster Satz und 5:** Kann die Erklärung die Versetzung bewirken? Die Wartezeit wird nach der Fassung am Tag
     der Erklärung und nach der am Wirksamwerden geltenden gerechnet; weichen die Ergebnisse ab, ist die Antwort `offen`.
@@ -276,10 +282,12 @@ def korridorWirksam (e : Erklaerung) : Wertung :=
   if a = b ∧ wirksamBei e w₁ = wirksamBei e w₂ then a else .offen
 
 /-- **§ 15b Abs 3:** Während einer Maßnahme nach § 114 wird die Erklärung frühestens mit Ablauf des Monats wirksam, in dem die
-    Maßnahme geendet hat.
+    Maßnahme geendet hat. `none`, wenn die Wartezeit der beiden Fassungen zu verschiedenen Monaten führt.
     @key 20000360/p15b/abs3 -/
-def korridorMonat (e : Erklaerung) (massnahmeEndMonat : Option Nat) : Nat :=
-  amtswegigWirksam (wirksamBei e (wartezeitAm e.abgabe e.leitungsfunktion)) massnahmeEndMonat
+def korridorMonat (e : Erklaerung) (massnahmeEndMonat : Option Nat) : Option Nat :=
+  let m₁ := wirksamBei e (wartezeitAm e.abgabe e.leitungsfunktion)
+  let m₂ := wirksamBei e (wartezeitAm ⟨m₁ / 12, m₁ % 12 + 1, 1⟩ e.leitungsfunktion)
+  if m₁ = m₂ then some (amtswegigWirksam m₁ massnahmeEndMonat) else none
 
 /-- Widerrufsfrist in Monaten vor dem Wirksamwerden nach der Fassung am Tag des Widerrufs: bis 31. Dezember 2024 drei Monate, mit
     Leitungsfunktion nach § 13 des Objektivierungsgesetzes sechs, seither sechs. -/
@@ -289,20 +297,21 @@ def widerrufMonate (widerruf : Datum) (leitungsfunktion : Bool) : Nat :=
 /-- **§ 15b Abs 4 Sätze 2 bis 4:** Wirkt ein Widerruf? Rechtzeitig, wenn zwischen dem Monat des Widerrufs und dem Wirksamwerden
     (Monatsende `wirksam`) mindestens die Frist in vollen Monaten liegt; sonst nur mit ausdrücklicher Zustimmung der Dienstbehörde;
     während einer Maßnahme nach § 114 jederzeit. Ist der letzte Tag der Frist frei, ist die Antwort bis zum nächsten Werktag
-    `offen` (Verschiebung einer rückwärts gerechneten Frist: Lesart).
+    `offen` (Verschiebung einer rückwärts gerechneten Frist: Lesart). Liegt das Fristende zwischen 22. März und 30. April 2020,
+    wird ein `nein` zu `offen`.
     @key 20000360/p15b/abs4 -/
 def widerrufWirkt (widerruf : Datum) (wirksam : Nat) (leitungsfunktion massnahme zugestimmt : Bool) : Wertung :=
   let a := wirksam + 1 - widerrufMonate widerruf leitungsfunktion
   let letzter := Datum.toTag ⟨a / 12, a % 12 + 1, 1⟩ - 1
   if massnahme || zugestimmt then .ja
-  else if widerruf.lt ⟨2020, 5, 1⟩ then .offen
   else if Datum.toTag widerruf ≤ letzter then .ja
-  else if Datum.toTag widerruf ≤ Fristende.werktagAvg letzter then .offen else .nein
+  else if Datum.toTag widerruf ≤ Fristende.werktagAvg letzter then .offen
+  else if Datum.toTag ⟨2020, 3, 22⟩ ≤ letzter ∧ letzter ≤ Datum.toTag ⟨2020, 4, 30⟩ then .offen else .nein
 
 /-! ## § 16: Wiederaufnahme in den Dienststand -/
 
 /-- **§ 16 Abs 1 und 2:** Nach einer Versetzung nach § 14 Abs 1 muss die Dienstfähigkeit wieder erlangt sein; ob § 16 auch
-    andere Ruhestandsbeamte erfasst (‚im Fall des § 14 Abs. 1‘), ist offen. Außerdem nötig: dienstliche Gründe, das 60. Lebensjahr nicht vollendet ist und noch mindestens fünf Jahre wahrscheinlich sind. Ein
+    andere Ruhestandsbeamte erfasst (‚im Fall des § 14 Abs. 1‘), ist offen. Außerdem nötig: dienstliche Gründe, ein Alter unter 60 Jahren und die Wahrscheinlichkeit von noch mindestens fünf Dienstjahren. Ein
     `ja` heißt nur, dass § 16 nicht entgegensteht; die Behörde ‚kann‘ ernennen.
     @key 20000360/p16/abs1
     @key 20000360/p16/abs2 -/
@@ -389,7 +398,7 @@ example : wirksamMonat (2027 * 12 + 2) none false = some (2027 * 12 + 2)
 example : amtswegigZulaessig ⟨1962, 5, 15⟩ (2027 * 12 + 4) .ja .ja = .ja
     ∧ amtswegigZulaessig ⟨1962, 5, 15⟩ (2027 * 12 + 3) .ja .ja = .nein
     ∧ amtswegigZulaessig ⟨1962, 5, 1⟩ (2027 * 12 + 3) .ja .ja = .offen
-    ∧ amtswegigZulaessig ⟨1953, 1, 2⟩ (2027 * 12) .ja .ja = .ja
+    ∧ amtswegigZulaessig ⟨1953, 1, 2⟩ (2027 * 12) .ja .ja = .offen
     ∧ amtswegigZulaessig ⟨1953, 1, 2⟩ (2027 * 12) .nein .ja = .nein := by decide +kernel
 
 example : amtswegigWirksam 24300 (some 24303) = 24303 ∧ amtswegigWirksam 24300 none = 24300 := by decide
@@ -405,6 +414,11 @@ example : korridorWirksam musterErklaerung = .ja ∧ wirksamBei musterErklaerung
     ∧ korridorWirksam { musterErklaerung with abgabe := ⟨2031, 2, 10⟩, bestimmt := some (2032 * 12 + 2) } = .nein
     ∧ korridorWirksam { musterErklaerung with schriftlich := false } = .nein := by decide +kernel
 
+/-- Für am Monatsersten Geborene bleibt nach dem Übertritt nichts sicher (Vormonat oder Monat): Korridor und amtswegige
+    Versetzung sind dann höchstens `offen`. -/
+example : korridorWirksam ⟨⟨1969, 3, 1⟩, .kdrg, ⟨2031, 9, 10⟩, some (2040 * 12), 0, true, false⟩ = .offen
+    ∧ amtswegigZulaessig ⟨1962, 5, 15⟩ (2040 * 12) .ja .ja = .offen := by decide +kernel
+
 /-- Leitungsfunktion bis 2024: sechs Monate Wartezeit; 2022 abgegeben ohne die Ein-Jahres-Grenze. -/
 example : korridorWirksam ⟨⟨1961, 1, 10⟩, .kdrg, ⟨2022, 4, 5⟩, some (2022 * 12 + 6), 0, true, true⟩ = .ja
     ∧ wirksamBei ⟨⟨1961, 1, 10⟩, .kdrg, ⟨2022, 4, 5⟩, none, 0, true, true⟩ (wartezeitAm ⟨2022, 4, 5⟩ true) = 2022 * 12 + 9
@@ -419,8 +433,8 @@ example : korridorDienstzeit ⟨1969, 3, 20⟩ = some 480
     ∧ korridorWirksam { musterErklaerung with recht := .kpg2010, dienstzeitMonate := 480 } = .ja
     ∧ korridorWirksam { musterErklaerung with recht := .kpg2010, dienstzeitMonate := 479 } = .nein := by decide +kernel
 
-example : korridorMonat musterErklaerung none = 2032 * 12 + 2
-    ∧ korridorMonat musterErklaerung (some (2032 * 12 + 5)) = 2032 * 12 + 5 := by decide +kernel
+example : korridorMonat musterErklaerung none = some (2032 * 12 + 2)
+    ∧ korridorMonat musterErklaerung (some (2032 * 12 + 5)) = some (2032 * 12 + 5) := by decide +kernel
 
 /-- Widerruf: Bei Wirksamwerden Ende März 2032 endet die Frist mit 30. September 2031 (Dienstag). Für Wirksamwerden Ende
     Dezember 2024 reichen ohne Leitungsfunktion drei Monate. -/

@@ -70,3 +70,66 @@ Gelesen: Rechtstext (geltende Fassung), alter § 3, `OoeFahrradV/Zurverfuegung.l
 | K3.2 Frage ohne Stichtag | erledigt: „Am 1. September 2026“ |
 | K3.3 Grenztage ohne Beispiel | erledigt: `ooefahrradv_fassung_grenzen` (19. März, 31. Dezember 2026, 1. Jänner 2027) |
 | K3.4 Stichtag zweideutig | erledigt: „Tag, an dem die Voraussetzungen geprüft werden (Annahme: Tag der Antragstellung)“ |
+
+
+## Zweite Gegenprüfung (frischer Gutachter)
+
+### Gegenprüfung: `OoeFahrradV` (Oö. Fahrrad-Verordnung, Gesetzesnummer 20001339)
+
+Gelesen: §§ 1 bis 6 (geltende Fassung), alte §§ 3 und 4, `AustrianLawLean/OoeFahrradV/Zurverfuegung.lean`, `AustrianLawLean/Fragen/OoeFahrrad.lean`. Nichts ausgeführt, kein Netz.
+
+#### Klasse 1: falsches Ergebnis
+
+1. **Ab 2027 ist ein Preis unter 776 Euro `offen` statt `ausgeschlossen`** (`kaufpreisAusserhalb`, `offenBleibt`, `zulassung`).
+   § 3 Abs 4 Satz 2: Die Grenzen „erhöhen sich“. Ein Preis unter 776 Euro liegt damit erst recht unter der neuen Untergrenze.
+   Beispiel: `{ beispielAntrag with stichtag := ⟨2027, 1, 2⟩, kaufpreisCent := 50000, aufwandsbeitragCent := 50000 }` ergibt `offen`.
+   Vorschlag: Untergrenze ab Fassungsbeginn immer prüfen, nur die Obergrenze (und Preise nahe 776) ab 2027 offen; Satz dazu.
+   `reviews/2027-01-02-ooe-fahrrad-dienstrecht.md` (K1.1) hat diesen Fall genannt; die Erledigung setzt ihn nicht um.
+
+#### Klasse 2: Bedingung verloren oder Aussage zu stark
+
+1. **Erste Frage verschweigt die Versicherung** (`frage_ooe_fahrrad_genannt`, `beispielAntrag`). 2.400 Euro / 12 Monate sind bei
+   2.000 Euro Bezug genau 10 %. § 2 Z 2 und § 4 Abs 1 Satz 2 rechnen Versicherungskosten in den Aufwandsbeitrag, § 5 Abs 3 verlangt
+   eine Versicherung. Ohne ausgleichenden Dienstgeberbeitrag liegt der Abzug also über 10 % und der Antrag ist ausgeschlossen. Die Antwort
+   („können erfüllt sein, wenn keine der Tatsachen dagegen spricht und … bejaht“) nennt weder die 10 % noch den angenommenen
+   Aufwandsbeitrag (auch Z 9 fehlt). Vorschlag: Bezug höher wählen (etwa 3.000 Euro) oder den Gesamtbetrag samt Versicherung in die Frage schreiben.
+
+#### Klasse 3: Lücken
+
+1. **Ganze Monate ohne Rundungsrichtung** (Kopf „Annahme, Zeiträume“): „Tage in die Monatszahl einrechnen“ sagt nicht wie. Bei Z 3
+   muss abgerundet werden, bei Z 7 (48 Monate und ein Tag ist „mehr als vier Jahre“) und bei der Laufzeit (60 Monate und ein Tag ist mehr als
+   fünf Jahre) aufgerundet. Eine Zeile je Feld genügt.
+2. **Keine Zeile in den Übersichten:** Die Preisgrenzen 776 und 8.000 Euro stehen in keiner Datei unter `site/beitraege/betraege/`
+   (AGENTS.md, „Übersichtsseiten mitziehen“).
+
+#### Klasse 4: Prosa
+
+1. `Fragen/OoeFahrrad.lean`, Kopf: „Die Betragsgrenzen gelten bis 31. Dezember 2026“. Sie gelten weiter und werden erhöht; bekannt ist ihre Höhe nur bis dahin.
+2. `frage_ooe_fahrrad_2027`: „Bis dahin gilt die Grenze von 8.000 Euro“ passt nicht zum gerechneten Stichtag 2. Jänner 2027, den die Frage nicht nennt.
+   Besser: „Am 2. Jänner 2027 … Bis 31. Dezember 2026 galten 8.000 Euro.“ „Dieser Satz“ meint den Erhöhungsprozentsatz.
+3. Kopf: „Abruf am 1. Jänner 2027, in Kraft am 2. Jänner 2027“ ist unverständlich.
+4. Kopf „Geltungsbeginn“: nennt `LOO40025786` als alten § 4 und sagt dann, diese Fassung sei nicht gelesen. Im Zwischenspeicher liegt sie;
+   sie unterscheidet sich, soweit gesehen, nur im Wort ‚Jobrad‘.
+5. Kopf, Lesart § 4 Abs 1 Satz 3: „zwölf Bezüge statt des Monatsbezugs“ und „nahe der Grenze falsch“ sind nicht nachvollziehbar. Der Zusatz
+   sagt, dass auf zwölf Bezüge je Jahr verteilt wird (nicht auf Sonderzahlungen, vgl. § 4 Abs 2); genau das rechnet `abzugInGrenze`.
+6. Kopf „Rechtsprechung“: Gesucht wurde nur Vwgh, Lvwg, Vfgh, nicht Justiz (Arbeitsgerichte für Vertragsbedienstete). Der Satz „wäre eine Auslegung im Sinn des Modells“ ist unverständlich.
+7. `fassungsbeginn` (`@nicht-modelliert p6`) und Kopf § 6: „der Tag ist eine Eingabe“; eine solche Eingabe gibt es nicht.
+8. „Nicht modelliert“ § 1: `dienstart` ordnet nicht den Geltungsbereich zu; § 1 wird gar nicht geprüft.
+9. `nur_sonstige_gekuerzt`, `ooefahrradv_ausserhalb_offen`, `ausgeschlossen_nur_feststehend`, `ausgeschlossen_vor_offen` entfalten nur die
+   Definition, sind aber nicht so ausgewiesen (drei davon stehen als Beleg in den Befunden).
+10. Docstrings `Zulassung` und `zulassung`: „§ 3 Abs 1 bis 3“, geprüft wird auch Abs 4. `ooefahrradv_fassung_grenzen`: „Januar“ statt „Jänner“.
+
+#### Ohne Fund
+Richtung und Grenzwerte (23/24, 48/49, 60/61, 10 %, 776/8.000 bis 2026, 19. März 2026), `abzug_monoton`, die Angaben zur alten Fassung von § 3.
+Prüfblatt ‚no effect‘: § 3 Abs 2 Satz 3 und § 6 halten; § 5 hält nicht ganz (Abs 3, siehe Klasse 2). § 43a Oö. GG 2001 wurde nicht gelesen.
+
+## Erledigung der zweiten Gegenprüfung
+
+| Fund | Erledigung |
+|---|---|
+| Klasse 1.1 | Behoben: `kaufpreisAusserhalb` prüft die Untergrenze immer; Satz in `ooefahrradv_fassung_grenzen`. |
+| Klasse 2.1 | Behoben: die Frage nennt den Aufwandsbeitrag samt Versicherung und die 10 %. |
+| Klasse 3.1 | Behoben: Rundungsrichtung der Monate im Kopf. |
+| Klasse 3.2 | Keine Zeile: die Seite „Beträge“ führt Jahresspalten, der Wert für 2027 steht nicht im Text. |
+| Klasse 4.1 bis 4.8, 4.10 | Behoben (Prosa in Kopf, Docstrings und Fragen). |
+| Klasse 4.9 | Die vier Sätze sind als ausgewiesen gekennzeichnet. |

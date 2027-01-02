@@ -16,8 +16,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-§ 8: Inkrafttreten am 1. 10. 2013. Übergangsbestimmungen enthält der Text nicht. Vor diesem Tag sagt das Modell nichts
-(`beschlussfaehigAm` gibt `none`). Die Fassung ist seit dem Inkrafttreten unverändert (RIS, Stand 2. 1. 2027).
+§ 8: Inkrafttreten am 1. 10. 2013. Übergangsbestimmungen enthält der Text nicht. Vor diesem Tag gibt `beschlussfaehigAm` `none`; die übrigen
+Funktionen prüfen den Stichtag nicht. Die Fassung ist seit dem Inkrafttreten unverändert (RIS, Stand 2. 1. 2027).
 Die Fristhemmung des Frühjahrs 2020 (COVID-19-VwBG, 22. 3. bis 30. 4. 2020) ist für die Fristen des Rates selbst angewendet:
 Berührt eine Frist diese Tage, wird ein `nein` zu `offen`, längstens bis zu einer vom 1. 5. 2020 an neu laufenden
 Frist (`mitFruehjahr2020`). Für Fristen der Mitglieder untereinander
@@ -47,6 +47,8 @@ Sitzungsführung (§ 3 Abs 4 und 5, § 5 Abs 5), Höhe der Entschädigung (Veror
   Vorwärts laufende Fristen („binnen drei Wochen“, „innerhalb von vier Wochen“) gelten in derselben Weise: Ein Ende auf einen freien Tag
   ist nach der Lesart ohne Verschiebung (`Ende.aus`) und mit der Verschiebung nach § 33 Abs 2 AVG als Rahmen zu nehmen; das Landesrecht
   sagt dazu nichts (`rechtzeitigMitOderOhneVerschiebung`).
+* **Frühjahr 2020.** Das COVID-19-VwBG regelt Fristen in Verwaltungsverfahren. Ob es Einberufung und Niederschrift eines Beirats
+  erfasst, ist nicht gesichert; das Modell gibt deshalb `offen` statt `nein`. Gegenlesart: es gilt nur die Geschäftsordnung.
 * **Entschädigung.** § 7 Abs 2 nennt „insbesondere“ Landesbedienstete, den Kinder- und Jugendanwalt und Vertreter privater
   Einrichtungen. Das sind Beispiele für den Grundsatz „kraft ihrer beruflichen Funktion bestellt“, keine abschließende Liste.
   Das Modell nimmt den Grundsatz als Eingabe `kraftFunktion`.
@@ -63,8 +65,7 @@ Abgefragt am 1. 1. 2027: Suche nach dem Titel der Geschäftsordnung in Vwgh, Lvw
   Modell gibt `gleichstand` und die Stimme als Eingabe.
 * **Die beiden Zwei-Drittel-Schwellen haben verschiedene Bezugsgrößen:** beim Verlangen auf Einberufung die Mitglieder, beim
   Zusatzpunkt die Stimmen.
-* **Allfälliges** (§ 5 Abs 4) ist kein Ort für Beschlüsse: `beschlussVerboten` ist für diesen Punkt `true`, bei jeder Zahl
-  von Stimmen.
+* **Allfälliges** (§ 5 Abs 4) ist kein Ort für Beschlüsse: `beschlussVerboten` ist für diesen Punkt `true`.
 * **Frist am freien Tag:** Fällt der späteste Tag eines Vorlaufs auf einen Sonntag oder Feiertag, ist das Ergebnis für den
   Tag dazwischen `offen` (Beispiele `kjhr_vorlauf_offen`, `kjhr_einladung_wochenende`), nicht `nein`. Der Samstag zählt hier als
   Werktag (`vorangehenderWerktag`, § 903 ABGB).
@@ -74,7 +75,7 @@ Abgefragt am 1. 1. 2027: Suche nach dem Titel der Geschäftsordnung in Vwgh, Lvw
 * § 1 und § 2 (Aufgabe: Beratung der Landesregierung in Planungsfragen; Besetzung, Ersatzmitglieder, Anhörung der
   Organisationen in § 2 Abs 3): keine Rechenregel außer der Anzahl.
 * § 3 Abs 4 (Beiziehung von Sachverständigen), Abs 5 (nicht öffentlich): keine Rechenregel.
-* § 5 Abs 3 (Anträge auf Ablehnung sind unzulässig): eine Verfahrensregel ohne Rechtsfolge, die zu rechnen wäre.
+* § 5 Abs 3 (Anträge auf Ablehnung sind unzulässig): eine Verfahrensregel, die nicht gerechnet wird.
 * § 5 Abs 5 (Reihenfolge der Abstimmung, Vorrang von Schluss der Debatte und Vertagung): Verfahren, keine Zahl.
 * § 7 Abs 1 Höhe (Fahrtauslagen, Entschädigung für Zeitversäumnis): verweist auf die Verordnung über Kollegialbehörden,
   Kommissionen und Beiräte, deren Text hier nicht hinterlegt ist.
@@ -269,7 +270,7 @@ theorem kjhr_zusatzpunkt_zwei_drittel :
     zusatzpunktBeschlossen true 10 5 = true ∧ zusatzpunktBeschlossen true 9 6 = false ∧
       zusatzpunktBeschlossen false 10 5 = false ∧ zusatzpunktBeschlossen true 0 0 = false := by decide
 
-/-- Beispiel: Allfälliges kann nie einen Beschluss tragen, der sonstige Punkt schon. -/
+/-- Beispiel: Bei Allfälligem steht § 5 Abs 4 einem Beschluss entgegen, beim sonstigen Punkt nicht. -/
 theorem kjhr_allfaelliges_nie : beschlussVerboten .allfaelliges = true ∧ beschlussVerboten .sonstiger = false := by decide
 
 /-- Beispiel: Sitzung am Montag, 22. 3. 2027: ein Antrag am Montag, 1. 3. (21 Tage vorher, Werktag), ist rechtzeitig, am 2. 3. nicht. -/

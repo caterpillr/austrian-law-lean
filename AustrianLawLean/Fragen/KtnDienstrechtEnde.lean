@@ -15,7 +15,7 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.KtnDRG
 
-/-- **Frage:** Sie sind Landesbeamtin in Kärnten, im März 1969 geboren, und wollen mit der Korridorpension gehen. Reicht eine
+/-- **Frage:** Sie sind Landesbeamtin in Kärnten, am 20. März 1969 geboren, und wollen mit der Korridorpension gehen. Reicht eine
     Erklärung ohne späteren Termin, die Sie im September 2031 schriftlich abgeben, für Ende März 2032? **Antwort:** Ja, weil Sie im März 2032
     63 werden und die Erklärung frühestens mit Ende des sechsten Monats nach der Abgabe wirkt; im August 2031 ohne Termin
     abgegeben würde sie schon mit Ende Februar 2032 wirken, also vor Ihrem 63. Geburtstag, und darum nicht. Fallen Sie unter das Kärntner Pensionsgesetz 2010, brauchen Sie außerdem die nötige
@@ -41,7 +41,7 @@ theorem frage_ktn_bedingte_strafe :
 
 /-- **Frage:** Sie sind Landesbeamtin in Kärnten und wollen nach der Geburt Ihres Kindes aus dem Dienst austreten. Bekommen Sie
     eine Abfertigung? **Antwort:** Ja, wenn Erklärung und Austritt innerhalb von sechs Jahren nach der Geburt Ihres
-    lebenden Kindes liegen, Sie keinen Anspruch auf Ruhegenuss haben und diese Abfertigung für das Kind nicht schon bezahlt wurde
+    lebenden Kindes liegen, Sie nicht in der Probezeit sind, keinen Anspruch auf Ruhegenuss haben und diese Abfertigung für das Kind nicht schon bezahlt wurde
     oder vorrangig dem anderen Elternteil zusteht. Ohne so
     einen Anlass gibt es beim freiwilligen Austritt keine (§ 171 Kärntner Dienstrechtsgesetz). -/
 theorem frage_ktn_abfertigung_kind :
@@ -62,9 +62,9 @@ theorem frage_ktn_jubilaeum_38 :
     Jubilaeum.beimAusscheidenVoraussetzungen 456 ⟨1970, 6, 10⟩ ⟨2030, 6, 10⟩ = .ja
       ∧ Jubilaeum.beimAusscheidenVoraussetzungen 455 ⟨1970, 6, 10⟩ ⟨2030, 6, 10⟩ = .nein := by decide +kernel
 
-/-- **Frage:** Sie treten 2027 als Kärntner Landesbeamtin freiwillig aus. Wird Ihr nicht verbrauchter Urlaub ausbezahlt?
+/-- **Frage:** Sie treten 2027 als Kärntner Landesbeamtin freiwillig aus. Wird Ihr nicht verbrauchter und nicht verfallener Urlaub ausbezahlt?
     **Antwort:** Ja, auch beim freiwilligen Austritt,
-    außer Sie wechseln direkt in ein anderes Dienstverhältnis zum Land. Nicht ausbezahlt wird, was Sie trotz rechtzeitiger und nachweisbarer
+    außer Sie wechseln direkt in ein anderes Dienstverhältnis zum Land. Nicht ausbezahlt wird, was Sie trotz rechtzeitiger, unmissverständlicher und nachweisbarer
     Aufforderung nicht genommen haben, außer Krankheit, Unfall oder Gebrechen haben das verhindert; bei Entlassung oder Amtsverlust
     gibt es nach dem Gesetzestext nichts, ob das Unionsrecht dem widerspricht, ist offen (§ 170a Kärntner Dienstrechtsgesetz). -/
 theorem frage_ktn_urlaubsersatz :
@@ -73,8 +73,8 @@ theorem frage_ktn_urlaubsersatz :
       ∧ Jubilaeum.nachHinwirken 40 24 false = 16 := by decide
 
 /-- **Frage:** Sie haben als Kärntner Landesbeamter vor mehr als drei Jahren eine Leistung erbracht, für die Ihnen Geld
-    zusteht, und fordern es erst jetzt. Ist der Anspruch verjährt? **Antwort:** Ja, wenn nichts die Frist gehemmt oder unterbrochen hat; ohne diese Klarheit ist
-    es offen (§ 149 Kärntner Dienstrechtsgesetz). -/
+    zusteht, und fordern es erst jetzt. Ist der Anspruch verjährt? **Antwort:** Ja, wenn nichts die Frist gehemmt oder unterbrochen hat und das Fristende nicht erst vor wenigen, freien Tagen
+    oder im Frühjahr 2020 lag; sonst ist es offen (§ 149 Kärntner Dienstrechtsgesetz). -/
 theorem frage_ktn_verjaehrung :
     Jubilaeum.verjaehrt ⟨2027, 2, 10⟩ ⟨2030, 2, 12⟩ .nein = .ja
       ∧ Jubilaeum.verjaehrt ⟨2027, 2, 10⟩ ⟨2030, 2, 12⟩ .offen = .offen := by decide +kernel
