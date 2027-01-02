@@ -15,7 +15,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Noch nicht ergänzt, siehe Bericht.
+Abgefragt am 2. Jänner 2027 mit „AMG §N“ und „AMG 1983 §N“ bei Justiz, VwGH und VfGH, nur in den Rechtssätzen (nicht in den Entscheidungstexten). Für §§ 85 und 85b keine Treffer. Zu § 85a:
+
+* RS0122177 (OGH, 4 Ob 81/07a und andere): „Der Unterlassungsanspruch nach § 85a AMG erfordert - anders als jener nach § 1 UWG - kein subjektiv vorwerfbares Verhalten.“ Nur der Rechtssatz wurde gelesen. Deshalb verlangt `unterlassungsklage` kein Verschulden.
 
 ## Spannungen
 
@@ -84,7 +86,7 @@ inductive Klaeger where
   | aerztekammer
   | apothekerkammer
   /-- Stelle eines anderen EU-Staates, die im Amtsblatt veröffentlicht ist (Abs 3). -/
-  | euEinrichtung (veroeffentlicht interessenBeeintraechtigt zweckRechtfertigt : Bool)
+  | euEinrichtung (veroeffentlichtUndNachgewiesen interessenBeeintraechtigt zweckRechtfertigt : Bool)
   | andere
   deriving DecidableEq, Repr
 
@@ -137,6 +139,9 @@ theorem amg_aufhebung_ab_drei_strafen :
     zulassungAufhebbar [.p83 .gebrauchsinformation, .p83 .gebrauchsinformation, .p83 .gebrauchsinformation] = true ∧
     bewilligungAufhebbar [.p84 .transport, .p84 .transport, .p84 .transport] = true ∧
     bewilligungAufhebbar [.p84 .werbung, .p84 .werbung, .p84 .werbung] = false ∧
+    (zulassungsTatbestaende.all (fun x => zulassungAufhebbar [x, x, x])) = true ∧ zulassungsTatbestaende.length = 7 ∧
+    (bewilligungsTatbestaende.all (fun x => bewilligungAufhebbar [x, x, x])) = true ∧ bewilligungsTatbestaende.length = 7 ∧
+    bewilligungAufhebbar [.p84 .transport, .p84 .transport] = false ∧
     taetigkeitUntersagbar 3 = true ∧ taetigkeitUntersagbar 2 = false := by decide
 
 /-- Unterlassungserklärung nach Abmahnung nimmt die Gefahr, ohne angemessene Strafe nicht. -/

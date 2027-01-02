@@ -15,7 +15,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Noch nicht ergänzt, siehe Bericht.
+Abgefragt am 2. Jänner 2027 mit „AMG §N“ und „AMG 1983 §N“ bei Justiz, VwGH und VfGH, nur in den Rechtssätzen (nicht in den Entscheidungstexten). Für §§ 76 und 76a keine Treffer.
 
 ## Spannungen
 
@@ -29,6 +29,8 @@ Keine gefunden.
 ## Nicht modelliert
 
 * @nicht-modelliert p76/abs1: Kontrollauftrag an die Behörden; keine Rechtsfolge für Betriebe außer den folgenden Absätzen.
+* @nicht-modelliert p76a/abs3/satz1: Befugnis der Aufsichtsorgane, dort, wo Waren in Verkehr gebracht werden, Nachschau zu halten und Proben zu nehmen; außer der Zeit (Satz 3) nennt das Gesetz keine Bedingung.
+* @nicht-modelliert p76a/abs3/satz2: Zutritt zu allen Orten, an denen sich Waren befinden; ohne weitere Bedingung.
 * @nicht-modelliert p76a/abs3/satz4: Gebot, den Geschäftsbetrieb möglichst nicht zu stören; Verhaltensvorschrift ohne Rechtsfolge.
 * @nicht-modelliert p76a/abs5/satz1: Ausfertigung des Begleitschreibens; Verfahrensvorschrift an das Organ.
 * @nicht-modelliert p76a/abs5/satz2: Gestaltung des Begleitschreibens durch den Minister.
@@ -127,9 +129,9 @@ def teilung (lebensmittelKontrolle teilbar beurteilungBleibt : Bool) : Teilung :
     * @key p76/abs7/satz1 -/
 def testkauf (fernabsatzAngebot basgUnerkanntAngefordert : Bool) : Wertung := if fernabsatzAngebot && basgUnerkanntAngefordert then .ja else .offen
 
-/-- § 76 Abs 7 Satz 2: Muss das Bundesamt den Unternehmer danach unterrichten? Erst nach Erhalt der verdeckt angeforderten Probe.
+/-- § 76 Abs 7 Satz 2: Muss das Bundesamt den Unternehmer danach unterrichten? Nur bei der verdeckt angeforderten Probe aus einem Fernabsatzangebot und erst nach deren Erhalt.
     * @key p76/abs7/satz2 -/
-def unterrichtungGeschuldet (verdecktAngefordert probeErhalten : Bool) : Bool := verdecktAngefordert && probeErhalten
+def unterrichtungGeschuldet (fernabsatzAngebot verdecktAngefordert probeErhalten : Bool) : Bool := fernabsatzAngebot && verdecktAngefordert && probeErhalten
 
 /-- § 76a Abs 1: Fällt eine Ware unter die Überwachung durch den Landeshauptmann? Lebensmittel im Verkehr mit Arzneimittelverdacht oder Verdacht verbotener Wirkstoffe nach dem Anti-Doping-Gesetz.
     * @key p76a/abs1 -/
@@ -145,8 +147,6 @@ def besondersGeschult (arztMitPhysikatspruefung ausbildungNachLMSVG : Bool) : We
   if arztMitPhysikatspruefung || ausbildungNachLMSVG then .ja else .offen
 
 /-- § 76a Abs 3: Ist die Nachschau zu dieser Zeit zulässig? Außerhalb der Geschäftsstunden nur bei Beförderungsmitteln oder Gefahr im Verzug.
-    * @key p76a/abs3/satz1
-    * @key p76a/abs3/satz2
     * @key p76a/abs3/satz3 -/
 def nachschauZulaessig (inGeschaeftsstunden befoerderungsmittel gefahrImVerzug : Bool) : Bool :=
   inGeschaeftsstunden || befoerderungsmittel || gefahrImVerzug
@@ -175,7 +175,7 @@ theorem amg_probennahme_ort :
 /-- Testkauf und Lebensmittelkontrolle. -/
 theorem amg_testkauf_und_lebensmittel :
     testkauf true true = .ja ∧ testkauf true false = .offen ∧ testkauf false true = .offen ∧
-    unterrichtungGeschuldet true true = true ∧ unterrichtungGeschuldet true false = false ∧ unterrichtungGeschuldet false true = false ∧
+    unterrichtungGeschuldet true true true = true ∧ unterrichtungGeschuldet true true false = false ∧ unterrichtungGeschuldet true false true = false ∧ unterrichtungGeschuldet false true true = false ∧
     warenDesLandeshauptmanns true true false = true ∧ warenDesLandeshauptmanns true false true = true ∧
     warenDesLandeshauptmanns true false false = false ∧ warenDesLandeshauptmanns false true true = false ∧
     besondersGeschult true false = .ja ∧ besondersGeschult false true = .ja ∧ besondersGeschult false false = .offen ∧

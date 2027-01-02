@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 # Arzneimittel: Gebühren, Daten, Geheimhaltung und Unbefangenheit (§§ 79, 80, 81, 81a, 82, 82a AMG)
 
 Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 79 (`NOR12139716`), § 80 (`NOR40256851`), § 81 (`NOR12133254`), § 81a (`NOR40256852`),
-§ 82 (`NOR40271156`, seit 1. September 2025), § 82a (`NOR40107459`).
+§ 82 (`NOR40271156`) in der seit 1. September 2025 geltenden Fassung, § 82a (`NOR40107459`).
 
 Zitate:
 * **§ 79 Abs 4:** „Für Barauslagen hat die Partei unabhängig von den im Tarif festgelegten Gebühren gemäß § 76 des Allgemeinen Verwaltungsverfahrensgesetzes 1991, BGBl. Nr. 51, aufzukommen.“
@@ -16,7 +16,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Noch nicht ergänzt, siehe Bericht.
+Abgefragt am 2. Jänner 2027 mit „AMG §N“ und „AMG 1983 §N“ bei Justiz, VwGH und VfGH, nur in den Rechtssätzen (nicht in den Entscheidungstexten). Keine Treffer für §§ 80, 81, 81a, 82 und 82a. Zu § 79 in der damals geltenden Fassung (gelesen nur die Rechtssätze):
+
+* VwGH 2.7.1987, 87/09/0039 (ECLI:AT:VWGH:1987:1987090039.X01): § 79 Abs 1 Satz 1 ist seinem Inhalt nach eine Verordnungsermächtigung.
+* VwGH 2.7.1987, 87/09/0039 (ECLI:AT:VWGH:1987:1987090039.X02): Die Gebühren des Tarifs dürfen nur unter den dort genannten Voraussetzungen vorgeschrieben werden (Auslegung des § 10 Gebührentarif 1986).
+* VwGH, 87/09/0056 (ECLI:AT:VWGH:1987:1987090056.X03 und X04): Die bloße Bearbeitung eines Zulassungsantrags ist keine Begutachtung; Aufwendungen für andere als die in § 79 Abs 1 genannten Amtshandlungen dürfen nicht unter den Tarif gezogen werden.
+
+Das Modell nimmt den Tarifbetrag als Eingabe und prüft ihn nicht.
 
 ## Spannungen
 
@@ -29,6 +35,8 @@ Keine gefunden.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p79/abs1/z1: Notwendigkeit der Tätigkeit aus dem Gesetz oder Verordnungen; Voraussetzung für die Aufnahme in den Tarif, die der Minister prüft.
+* @nicht-modelliert p79/abs1/z2: Notwendigkeit aus Rechtsakten der EU; wie Z 1.
 * @nicht-modelliert p79/abs1/s1/satz2: Kundmachung des Tarifs.
 * @nicht-modelliert p79/abs1/s1/satz3: Ausfertigungen des Tarifs gegen Kostenersatz.
 * @nicht-modelliert p80/abs1: Ermächtigung zur Verarbeitung für die Vollziehung; ohne eigene Grenze im Gesetz.
@@ -50,8 +58,6 @@ open Grundlagen.Wertung.Wertung
 
 /-- § 79 Abs 1 und 2 sowie Abs 4: Was hat die Partei zu zahlen (in Cent)? Tarifgebühr, sonst die tatsächlichen Kosten; Barauslagen nach § 76 AVG kommen immer dazu.
     * @key p79/abs1/satz1
-    * @key p79/abs1/z1
-    * @key p79/abs1/z2
     * @key p79/abs1/s1/satz1
     * @key p79/abs2
     * @key p79/abs4 -/

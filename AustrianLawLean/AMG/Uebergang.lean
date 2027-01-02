@@ -20,7 +20,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Noch nicht ergänzt, siehe Bericht.
+Abgefragt am 2. Jänner 2027 mit „AMG §N“ und „AMG 1983 §N“ bei Justiz, VwGH und VfGH, nur in den Rechtssätzen (nicht in den Entscheidungstexten). Keine Treffer für §§ 86, 87, 90, 92, 93, 94, 94c, 95, 96 und 97; §§ 88a, 89a, 91a und 94a, 94b, 94f, 94g wurden nicht gesucht.
+
+* RS0118235 (OGH, 4 Ob 202/03i): § 89 betrifft jene homöopathischen Arzneispezialitäten, die vor dem 1. Jänner 1984 im Verkehr und nicht zulassungspflichtig waren und durch das AMG zulassungspflichtig wurden.
+* RS0118237 (OGH, 4 Ob 202/03i): Die unterschiedliche Behandlung der vor Inkrafttreten zulässig in Verkehr gebrachten Arzneimittel ist sachlich gerechtfertigt.
+* VwGH 29.2.2012, 2011/10/0137 (ECLI:AT:VWGH:2012:2011100137.X02): Über einen 1976 gestellten, später wiederholten Antrag war nach dem AMG 1983 zu entscheiden (§ 91 Abs 1).
+* VwGH 17.2.1989, 88/18/0294 (ECLI:AT:VWGH:1989:1988180294.X03): Die Novelle BGBl 1988/748 hat offenen Anträgen nach § 88 Abs 3 die Sachentscheidung entzogen.
+
+Nur die Rechtssätze wurden gelesen; die Fristen des § 89 sind abgelaufen und werden nicht gerechnet.
 
 ## Spannungen
 

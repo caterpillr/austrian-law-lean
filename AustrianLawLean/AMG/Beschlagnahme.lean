@@ -19,7 +19,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Noch nicht ergänzt, siehe Bericht.
+Abgefragt am 2. Jänner 2027 mit `ris.py judikatur "AMG §N"` und `"AMG 1983 §N"` (Justiz, VwGH, VfGH), nur Rechtssätze, keine Volltexte.
+
+* VwGH 2012/10/0211 (ECLI:AT:VWGH:2014:2012100211.X01): Der Verfall nach § 76b Abs 9 ist eine Sicherungsmaßnahme ohne Strafcharakter.
+* VwGH 2013/10/0103 (ECLI:AT:VWGH:2014:2013100103.Y05): Der Verfall setzt nach den Materialien zu BGBl. I Nr. 110/2012 mehr voraus als die Nichtentsprechung nach § 77, nämlich eine erhebliche Gefährdung und die fehlende
+  Gewähr (damalige Fassung).
 
 ## Spannungen
 
@@ -37,6 +41,7 @@ Keine gefunden.
 * @nicht-modelliert p76b/abs5/satz1: Belassen der Waren im Betrieb; Ausführung durch das Organ.
 * @nicht-modelliert p76b/abs5/satz2: Verschluss und Kennzeichnung; Ausführung durch das Organ.
 * @nicht-modelliert p76b/abs5/satz3: Belehrung über die strafrechtlichen Folgen; Ausführung durch das Organ.
+* @nicht-modelliert p76b/abs6/satz1: Obhutspflicht des bisherigen Verfügungsberechtigten ohne Bedingung und ohne eigene Rechtsfolge.
 * @nicht-modelliert p76b/abs8: sinngemäße Anwendung der §§ 87 und 106 StPO (Rechtsbehelfe); deren Voraussetzungen stehen in der StPO.
 * @nicht-modelliert p76b/abs10/satz1: Kosten im Strafverfahren nach § 381 Abs 1 Z 3 StPO; Regel steht dort.
 
@@ -107,7 +112,6 @@ def verfuegungsberechtigt (d : Delikt) (bescheidErlassen berichtBeiStA anklageEi
 
 /-- § 76b Abs 6: Darf eine besondere Maßnahme zum Schutz der Waren so getroffen werden? Vorher ist die anordnende Stelle zu verständigen; außer bei Gefahr im Verzug nur in Anwesenheit eines Organs. Ist keine besondere Maßnahme nötig, sagt der
     Absatz dazu nichts.
-    * @key p76b/abs6/satz1
     * @key p76b/abs6/satz2
     * @key p76b/abs6/satz3 -/
 def besondereMassnahme (noetig vorherVerstaendigt gefahrImVerzug organAnwesend : Bool) : Wertung :=
@@ -179,6 +183,8 @@ theorem amg_beschlagnahme_vier_wochen :
     beschlagnahmeAufrecht .verwaltungsuebertretung ⟨2027, 4, 1⟩ ⟨2027, 4, 10⟩ (some ⟨2027, 5, 20⟩) = .ja ∧
     beschlagnahmeAufrecht .verwaltungsuebertretung ⟨2027, 4, 1⟩ ⟨2027, 3, 31⟩ none = .offen ∧
     beschlagnahmeAufrecht .verwaltungsuebertretung ⟨2027, 4, 1⟩ ⟨2027, 4, 10⟩ (some ⟨2027, 3, 31⟩) = .offen ∧
+    beschlagnahmeAufrecht .verwaltungsuebertretung ⟨2027, 4, 1⟩ ⟨2027, 4, 1⟩ none = .ja ∧
+    beschlagnahmeAufrecht .verwaltungsuebertretung ⟨2027, 4, 1⟩ ⟨2027, 5, 3⟩ (some ⟨2027, 4, 1⟩) = .ja ∧
     beschlagnahmeAufrecht .gerichtlichStrafbar ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ none = .offen := by decide +kernel
 
 /-- Verfall nur, wenn Gefährdung ausgeht und keine Gewähr besteht. -/

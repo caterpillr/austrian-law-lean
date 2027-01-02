@@ -14,7 +14,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Noch nicht ergänzt, siehe Bericht.
+Abgefragt am 2. Jänner 2027 mit „AMG §N“ und „AMG 1983 §N“ bei Justiz, VwGH und VfGH, nur in den Rechtssätzen (nicht in den Entscheidungstexten). Für §§ 82b, 82c und 82d keine Treffer.
 
 ## Spannungen
 
@@ -32,6 +32,7 @@ Noch nicht ergänzt, siehe Bericht.
 
 * @nicht-modelliert p82c/abs2/satz1: Verfahren nach §§ 443 bis 446 StPO.
 * @nicht-modelliert p82c/abs2/satz2: Behandlung als allgemein verbotene Gegenstände für die Anwendung der StPO.
+* @nicht-modelliert p82d/abs1/satz2: Bericht der Zollorgane an die Staatsanwaltschaft; folgt unmittelbar auf jede Sicherstellung, ohne eigene Voraussetzung.
 * @nicht-modelliert p82d/abs2: Datenverarbeitung der Zollbehörden; Ermächtigung ohne eigene Grenze außer der Erforderlichkeit.
 
 Keine Rechtsauskunft. Siehe README.
@@ -118,7 +119,6 @@ inductive Zoll where
 
 /-- § 82d Abs 1: Was gilt für die Sicherstellung durch Zollorgane? `staVerneintVoraussetzungen`: Die Staatsanwaltschaft hat erklärt, dass die Voraussetzungen des § 110 StPO fehlen.
     * @key p82d/abs1/satz1
-    * @key p82d/abs1/satz2
     * @key p82d/abs1/satz3 -/
 def zollSicherstellung (tatsachenFuerFaelschung befoerdertNachOderAusOesterreich staVerneintVoraussetzungen : Bool) : Zoll :=
   if !(tatsachenFuerFaelschung && befoerdertNachOderAusOesterreich) then .keineBefugnis

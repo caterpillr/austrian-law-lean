@@ -2241,6 +2241,16 @@
       "dateien": [
         "AustrianLawLean/AMG/Uebergang.lean"
       ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40271156",
+      "dateien": [
+        "AustrianLawLean/AMG/Verwaltungsdaten.lean"
+      ]
     }
   ],
   "judikatur": [

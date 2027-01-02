@@ -186,7 +186,8 @@ theorem mehrkosten_beispiele :
 /-- Beispiel Wirkstoffe (fiktive Zahlen): Einkaufspreis 200 Euro, Entsorgung 10 Euro, Lagerkosten 15 Euro (gedeckelt auf 10 Euro), Gewinn 3 Euro, Euribor 2,00 %: 20 000 + 450 + 1 000 + (1 000 − 300) = 22 150 Cent. -/
 theorem wirkstoff_beispiele :
     wirkstoffKosten ⟨2027, 6, 1⟩ 20000 1000 1500 300 200 = .betrag 22150 ∧
-    wirkstoffKosten ⟨2028, 6, 1⟩ 20000 1000 1500 300 200 = .keinAnspruch := by
+    wirkstoffKosten ⟨2028, 6, 1⟩ 20000 1000 1500 300 200 = .keinAnspruch ∧
+    wirkstoffKosten ⟨2023, 12, 31⟩ 20000 1000 1500 300 200 = .keinAnspruch := by
   decide
 
 /-- Gewinn bis zu den gedeckelten Lagerkosten (1 000) ist eindeutig; darüber gibt es eine Spanne zwischen Abzug von der Summe und nur von den Lagerkosten. -/

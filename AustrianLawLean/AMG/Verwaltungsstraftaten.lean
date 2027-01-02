@@ -17,7 +17,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Noch nicht ergänzt, siehe Bericht.
+Abgefragt am 2. Jänner 2027 mit „AMG §N“ und „AMG 1983 §N“ bei Justiz, VwGH und VfGH, nur in den Rechtssätzen (nicht in den Entscheidungstexten). Für § 84a keine Treffer. Zu §§ 83 und 84 nennt RIS viele Rechtssätze zu früheren Fassungen (die Ziffern haben sich seither verschoben); gelesen wurden die ersten zehn je Suche, und davon sind diese hier bedeutsam:
+
+* VwGH 20.11.2013, 2012/10/0237 (ECLI:AT:VWGH:2013:2012100237.X01): Verstöße nach § 83 Abs 1 Z 2 und § 84 Abs 1 Z 3 sind Ungehorsamsdelikte (§ 5 Abs 1 Satz 2 VStG); der Beschuldigte muss glaubhaft machen, dass ihn kein Verschulden trifft.
+* VwGH 20.11.2013, 2012/10/0237 (ECLI:AT:VWGH:2013:2012100237.X02): Da es keine Mindeststrafe gibt, kommt die außerordentliche Milderung nach § 20 VStG nicht in Betracht.
+* VwGH 18.5.1992, 92/10/0019 (ECLI:AT:VWGH:1992:1992100019.X01 und X02): § 83 Z 6 ist nur erfüllt, wenn Tatbestandsteile der verwiesenen Normen verwirklicht sind; „Abgabe“ schließt dort das Bereithalten zum Verkauf nicht ein.
+
+Das Modell rechnet nur Tatbestand, Rahmen und Verfall; Verschulden und Milderung rechnet es nicht.
 
 ## Spannungen
 

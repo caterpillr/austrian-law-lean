@@ -16,7 +16,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Noch nicht ergänzt, siehe Bericht.
+Abgefragt am 2. Jänner 2027 mit „AMG §N“ und „AMG 1983 §N“ bei Justiz, VwGH und VfGH, nur in den Rechtssätzen (nicht in den Entscheidungstexten). Für §§ 94d und 94e keine Treffer.
 
 ## Spannungen
 
@@ -191,6 +191,7 @@ theorem amg_krise_uebrige :
     ausnahmeVerordnungPflicht .ja .nein .ja .ja = .nein ∧ ausnahmeVerordnungPflicht .ja .ja .nein .ja = .nein ∧ ausnahmeVerordnungPflicht .ja .offen .ja .ja = .offen ∧
     versorgungsVerordnungMoeglich .oeffentlicheApotheke .ja .ja .ja = .ja ∧ versorgungsVerordnungMoeglich .hersteller .nein .ja .ja = .nein ∧
     versorgungsVerordnungMoeglich .andere .ja .ja .ja = .offen ∧
+    versorgungsVerordnungMoeglich .hersteller .ja .nein .ja = .nein ∧ versorgungsVerordnungMoeglich .hersteller .ja .ja .nein = .nein ∧
     impfstoffDirektAbgabe true true .hersteller .gebietskoerperschaft = .ja ∧ impfstoffDirektAbgabe true true .zulassungsinhaber .verteilungszentrum = .ja ∧
     impfstoffDirektAbgabe false true .hersteller .gebietskoerperschaft = .offen ∧ impfstoffDirektAbgabe true false .hersteller .gebietskoerperschaft = .offen ∧
     impfstoffDirektAbgabe true true .andere .gebietskoerperschaft = .offen ∧ impfstoffDirektAbgabe true true .hersteller .impfstelle = .offen ∧

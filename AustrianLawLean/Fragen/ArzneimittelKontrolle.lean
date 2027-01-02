@@ -22,8 +22,8 @@ open AMG.Probennahme in
 theorem frage_probe_apotheke_ersatz : ersatz false .kleinverkaeufer = .gleicheStuecke ∧ teilung false true true = .gegenprobe := by decide
 
 open AMG.Beschlagnahme in
-/-- **Frage:** Ein Aufsichtsorgan in Österreich hat am 5. April 2027 Ware in meinem Laden vorläufig beschlagnahmt, und es geht um eine Verwaltungsübertretung. Wie lange gilt das ohne Bescheid? **Antwort:** Das gilt höchstens vier Wochen:
-    Am 4. Mai 2027 ist die Beschlagnahme erloschen, wenn bis dahin kein Beschlagnahmebescheid erlassen wurde (§ 76b Abs 3 AMG). Fragen Sie bei der Bezirksverwaltungsbehörde nach. Bis dahin dürfen Sie die Ware nicht verändern oder wegbringen. -/
+/-- **Frage:** Die Lebensmittelaufsicht des Landes (wegen Arzneimittel- oder Dopingverdachts) oder das Bundesamt für Sicherheit im Gesundheitswesen hat am 5. April 2027 Ware in meinem Betrieb in Österreich vorläufig beschlagnahmt, und es geht um eine Verwaltungsübertretung. Wie lange gilt das ohne Bescheid? **Antwort:** Das gilt höchstens vier Wochen:
+    Am 4. Mai 2027 ist die Beschlagnahme erloschen, wenn bis dahin kein Beschlagnahmebescheid erlassen wurde (§§ 76b Abs 3 und 78a AMG). Fragen Sie bei der Bezirksverwaltungsbehörde nach. Bis dahin dürfen Sie die Ware nicht verändern oder wegbringen. -/
 theorem frage_beschlagnahme_ohne_bescheid : beschlagnahmeAufrecht .verwaltungsuebertretung ⟨2027, 4, 5⟩ ⟨2027, 5, 4⟩ none = .nein := by decide +kernel
 
 /-! ## Daten und Fälschungen -/
