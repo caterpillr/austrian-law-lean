@@ -2702,6 +2702,13 @@ FRAGEN_GRUPPE = {
     "Landessanitaetsrat": 2,  # AustrianLawLean/Fragen/Landessanitaetsrat.lean (Landessanitätsrat Salzburg und Niederösterreich: Amtsdauer, Beschlüsse)
     "GemeindearztLSR": 7,  # AustrianLawLean/Fragen/GemeindearztLSR.lean
     "LandeskontrolleOmbud": 2,  # AustrianLawLean/Fragen/LandeskontrolleOmbud.lean (Kontrollinitiative Steiermark, Landesvolksanwalt Tirol, Landesumweltanwaltschaft Burgenland)
+    "LandtagUntersuchung": 7,  # AustrianLawLean/Fragen/LandtagUntersuchung.lean (Untersuchungsausschüsse Kärnten, Salzburg)
+    "RechnungshofAnwalt": 7,  # AustrianLawLean/Fragen/RechnungshofAnwalt.lean (Landesrechnungshof Tirol, NÖ Volksanwaltschaft)
+    "Haftungsobergrenzen": 2,  # AustrianLawLean/Fragen/Haftungsobergrenzen.lean (Gemeinde-Haftungsobergrenzen Burgenland und Salzburg)
+    "Ehrungen2": 2,  # AustrianLawLean/Fragen/Ehrungen2.lean (Hybridsaatgut Steiermark, Rettungsmedaille NÖ, Wiener Symbole)
+    "Bedienstetenschutz": 6,  # AustrianLawLean/Fragen/Bedienstetenschutz.lean (Präventionszeit, Aufbewahrung, Bildschirmarbeit: OÖ und Salzburg)
+    "RisikoaverseFinanzgebarung": 7,  # AustrianLawLean/Fragen/RisikoaverseFinanzgebarung.lean (Salzburg, NÖ, Burgenland)
+    "UnfallfuersorgeWien": 2,  # AustrianLawLean/Fragen/UnfallfuersorgeWien.lean (Versehrtenrente der Wiener Beamten)
 }
 
 
