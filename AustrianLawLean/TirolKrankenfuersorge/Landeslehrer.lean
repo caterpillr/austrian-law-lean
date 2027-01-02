@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Datum
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Tirol, Landeslehrer-Krankenfürsorgeordnung (Gesetzesnummer `20001062`), Abruf für den 2. Jänner 2027:
-§ 3 (`LTI40055023`), § 8 (`LTI40055029`), § 9 (`LTI40055030`), § 12 (`LTI40055033`), § 14 (`LTI40055035`). Die Verordnung ist eine Verordnung der Verwaltungskommission
+§ 3 (`LTI40055023`), § 3a (`LTI40055024`), § 8 (`LTI40055029`), § 9 (`LTI40055030`), § 12 (`LTI40055033`), § 14 (`LTI40055035`). Die Verordnung ist eine Verordnung der Verwaltungskommission
 der Kranken- und Unfallfürsorge der Landeslehrer auf Grund des Beamten- und Lehrer-Kranken- und Unfallfürsorgegesetzes 1998 (BLKUFG 1998).
 Das Bundesgesetz ist nicht gelesen.
 
@@ -27,19 +27,21 @@ Die Verordnung gilt seit ihrer Kundmachung (§ 16 Abs 1), die Fassung in der Abf
 
 ## Rechtsprechung
 
-Abfrage unter dem Gesetzestitel: kein Rechtssatz und kein Entscheidungstext (Stand 2. Jänner 2027).
+Abfrage unter dem Gesetzestitel (VwGH, LVwG, VfGH): kein Rechtssatz gefunden (Stand 2. Jänner 2027); Entscheidungstexte und Einzelbestimmungen nicht abgefragt.
 
 ## Befunde
 
-* Der Grundsatz ist 90 v.H. (§ 3 Abs 1), die ärztliche Hilfe 95 v.H. (§ 3 Abs 7), die Leistungen der Liste des § 3 Abs 8 (darunter Zahnbehandlung
-  und Kieferregulierung für Angehörige bis 15 Jahre) 100 v.H. Zahnhilfe fällt nach dem Wortlaut nicht unter Abs 7; sie bekommt 90 v.H., wenn Abs 8 nicht greift.
+* Der Grundsatz ist 90 v.H. (§ 3 Abs 1), die ärztliche Hilfe 95 v.H. (§ 3 Abs 7), die Leistungen der Liste des § 3 Abs 8 (darunter Zahnbehandlung für Angehörige bis 15 Jahre und Kieferregulierungen) 100 v.H. Zahnhilfe fällt nach dem Wortlaut nicht unter Abs 7; sie bekommt 90 v.H., wenn Abs 8 nicht greift.
 * Die Rezeptgebühr ist hier 7,55 Euro (Wortlaut). Sie wird nach § 3 Abs 2 ab 1. Jänner jedes Jahres mit der Aufwertungszahl vervielfacht
   (Verordnungen über die Aufwertungszahl, Tirol, in den Nachbarnormen). Der Betrag des laufenden Jahres ist deshalb Eingabe.
-* Der Ersatz ist „höchstens“ der Satz am Tarif: bei Kosten über dem Tarif gilt der Tarif, nicht die Rechnung (Satz `abs1_deckel_tarif`).
+* Der Ersatz ist „höchstens“ der Satz am Tarif: bei Kosten über dem Tarif gilt der Tarif, nicht die Rechnung (Satz `lehrer_abs1_deckel_tarif`).
 
 ## Annahmen
 
 * Beträge in Cent; `nichtGanzCent` ist das Ergebnis, wenn der Satz keinen ganzen Cent ergibt (kein Rundungsgebot im Text).
+* Eine Höchstgrenze ist für jede Leistung vorausgesetzt. Fehlt sie, legt die Verwaltungskommission den Betrag fest (§ 3 Abs 1 Schlussteil); das ist nicht gerechnet.
+* § 8 Abs 2 verweist auf „Abs. 1 Z 9 und 13“. Gerechnet wird mit den Zeilen 9 und 14 (Sehbehelfe); Zeile 13 (Rollstühle) fällt nicht darunter. Der Beleg ist `gebrauchsdauerMonate .rollstuhl 14 = 60` (Gemeinsam).
+* Kontaktlinsen sind die Zeile 9 „Kontaktlinsen (weich)“; harte Linsen sind nicht gerechnet.
 * Die Tatsachen (stationär, Zahnhilfe, Festlegung der Verwaltungskommission nach § 3 Abs 1 Satz 2, Abs 8 Liste, Dienstunfall) sind Eingaben.
   Eine Festlegung der Verwaltungskommission ist `offen`, solange sie nicht bekannt ist.
 
@@ -48,15 +50,22 @@ Abfrage unter dem Gesetzestitel: kein Rechtssatz und kein Entscheidungstext (Sta
 * @nicht-modelliert p3/abs4: Heilmittel im Ausland: Apothekenverkaufspreis, Rezeptgebühr und Rückerstattung; eigener Rechenweg, nicht gerechnet.
 * @nicht-modelliert p3/abs5: Differenzbetrag als Kostenanteil; folgt aus Abs 1 und 7 (Kosten minus Ersatz), nicht als eigene Funktion.
 * @nicht-modelliert p3/abs6: Kostenanteil für Heilbehelfe (10 v.H. des Kassenpreises) und Mindestkostenanteil; der Mindestkostenanteil ist nicht gelesen.
-* @nicht-modelliert p3/abs10: Umsatzsteuer und Vorsteuerausgleichszuschlag nach BGBl. Nr. 746/1996 (Gesundheits- und Sozialbereich-Beihilfengesetz); Bundesgesetz nicht gelesen.
+* @nicht-modelliert p3/abs10: Umsatzsteuer und Vorsteuerausgleichszuschlag nach BGBl. Nr. 746/1996 (Gesundheits- und Sozialbereich-Beihilfengesetz); Bundesgesetz nicht gelesen. Die Privatleistung eines Vertragspartners gibt keinen Kostenersatz (Satz 3); nicht gerechnet, das Modell rechnet den Satz ohne diesen Ausschluss.
 * @nicht-modelliert p3/abs11: Kostennachweis; die Form ist Eingabe, nicht gerechnet.
+* @nicht-modelliert p3a/abs1: Angehörige mit eigener Krankenversicherung oder Anspruch nach einer Krankenfürsorgeeinrichtung bekommen nur die Sonderklasse (Anstaltspflege); die Funktionen dieses Moduls gelten für sie nicht. Die Eingabe muss das ausschließen.
+* @nicht-modelliert p3a/abs2: Kieferregulierung und Sehbehelfe für Kinder bis 18 Jahre aus Angehörigen-Sicht; nicht gerechnet.
 * @nicht-modelliert p8/abs3: Heilbehelfe ohne Mindestgebrauchsdauer; Abnutzung ist Eingabe.
 * @nicht-modelliert p8/abs4: Leihweise überlassene Heilbehelfe; kein Ersatz für Anschaffung oder Miete (Ausnahme akut notwendige), Ausnahme nicht gerechnet.
 * @nicht-modelliert p8/abs5: Miete von Heilbehelfen zu 100 v.H. (ohne Sehbehelfe); eigene Zeile später.
 * @nicht-modelliert p8/abs8: Rückgabe wiederverwendbarer Heilbehelfe; Pflicht ohne Rechenwert.
 * @nicht-modelliert p8/abs9: Höchsttarif (100 v.H. des Gehalts eines Landesbeamten der Dienstklasse V, Stufe 2); das Gehalt ist nicht gelesen.
+* @nicht-modelliert p9/abs1: Wahl zwischen Brille und Kontaktlinsen (Satz 1) und Sehbehelf-Arten nach Abs 2 lit a; Eingabe, nicht gerechnet.
 * @nicht-modelliert p9/abs3: Lichtschutz bei den Erkrankungen der Liste lit a bis k; der Tatbestand ist eine Eingabe, nicht gerechnet.
 * @nicht-modelliert p14/abs3: Höhe des Ersatzes für Sonderleistungen (vertraglich vereinbartes Entgelt oder Tarif); die Entgelte sind Eingaben.
+
+* Nicht gerechnet: § 8 Abs 6 Satz 2 (Instandsetzung; Gesamtgrenze 50 v.H. des Tarifes über mehrere Reparaturen, „einmalig“) und Satz 3 (medizinisch oder sozial begründete Fälle bis 90 v.H. des Tarifes); § 8 Abs 1 Vorbehalt „§ 43 Abs 3 BLKUFG 1998“ und Sehstärkebedingung der Zeile 14 (Sehbehelfe, 0,5 Dioptrien).
+* Nicht gerechnet: das Absehen von der Rezeptgebühr (§ 3 Abs 2 letzter Satz); § 4 (Leistungen in anderen Ländern und im Ausland, 100 v.H. in mehreren Fällen); § 5 (außerordentliche Unterstützung); § 11 (Anstaltspflege, 100 v.H. der Gebührenklasse); § 14 Abs 5 Satz 2 (ärztlich verordnete Kuranwendungen).
+* Zweiter Sehbehelf (§ 9 Abs 2 lit b): nur mit Kombination Gleitsicht zu Fern- oder Nahbehelf; ohne Kombination `offen`. Die Einmaligkeit ist nicht geprüft.
 
 ## Vorschriften mit Bezug zu anderen Normen
 
@@ -157,7 +166,7 @@ def gebrauchsdauer (b : Heilbehelf) (vollendeteJahre : Nat) : Nat :=
   gebrauchsdauerMonate b vollendeteJahre
 
 /-- § 8 Abs 6 Satz 1: Neuanschaffung nach Verlust innerhalb der Mindestgebrauchsdauer, 90 v.H. des Rechnungsbetrages, höchstens 50 v.H. des Tarifes.
-Außerhalb der Dauer ist das `offen`.
+Außerhalb der Dauer ist das `offen`. Nicht gerechnet: Instandsetzung (Satz 2) und Härtefall (Satz 3), siehe Kopf.
 
 * @key p8/abs6
 -/
@@ -187,9 +196,11 @@ def sehbehelfErster (tarif : Nat) : Ergebnis :=
   anteil sehbehelfErsterProzent tarif
 
 /-- § 9 Abs 2 lit b: weiterer Sehbehelf innerhalb der Mindestgebrauchsdauer, 90 v.H. des Rechnungsbetrages, höchstens 50 v.H. des Tarifes. -/
-def zweiterSehbehelf (rechnung tarif : Nat) (innerhalbDauer : Wertung) : Ergebnis :=
-  match innerhalbDauer with
-  | ja => zweiSaetze 90 rechnung 50 tarif
+def zweiterSehbehelf (rechnung tarif : Nat) (innerhalbDauer kombination : Wertung) : Ergebnis :=
+  match kombination with
+  | ja => (match innerhalbDauer with
+    | ja => zweiSaetze 90 rechnung 50 tarif
+    | _ => .offen)
   | _ => .offen
 
 /-- § 12 Abs 1: Krankentransporte und notwendige Transporte von Schwangeren: die nachgewiesenen Kosten, höchstens 100 v.H. des Tarifbetrages.
@@ -216,15 +227,15 @@ Der Genesungsaufenthalt nach § 14 Abs 2 Satz 2 ist nicht gerechnet.
 * @key p14/abs4
 * @key p14/abs5
 -/
-def kur (tage : Nat) (beruecksichtigungswuerdig nachweis : Wertung) (kurImJahr kurInFuenfJahren : Nat) : Wertung :=
-  kuraufenthalt tage beruecksichtigungswuerdig nachweis kurImJahr kurInFuenfJahren
+def kur (tage : Nat) (beruecksichtigungswuerdig nachweis direktverrechnung : Wertung) (kurImJahr kurInFuenfJahren : Nat) : Wertung :=
+  kuraufenthalt tage beruecksichtigungswuerdig nachweis direktverrechnung kurImJahr kurInFuenfJahren
 
 /-- § 14 Abs 6 Satz 2: mindestens 20 Anwendungen in drei Wochen gelten als angemessen.
 
 * @key p14/abs6
 -/
-def kuranwendungen (anwendungen : Nat) : Wertung :=
-  kuranwendungenAngemessen anwendungen
+def kuranwendungen (anwendungen tage : Nat) : Wertung :=
+  kuranwendungenAngemessen anwendungen tage
 
 /-- Fassung seit 7. Juli 2026 (RIS): vor diesem Tag gilt die Vorfassung, deren Wortlaut nicht gelesen ist; die Funktion `kostenersatzAm` gibt dann `offen`. -/
 def fassungAb : Datum := ⟨2026, 7, 7⟩
@@ -276,8 +287,8 @@ example : gebrauchsdauer .kontaktlinse 15 = 12 := by decide
 example : sehbehelfErster 20000 = .betrag 18000 := by decide
 
 /-- Beispiel: Kur in drei Wochen mit Nachweis; eine Kur im letzten Jahr schließt eine zweite aus. -/
-theorem lehrer_kur_zweiter_im_jahr_nein : kur 21 offen ja 1 0 = nein := by decide
-example : kur 21 offen ja 0 0 = ja := by decide
+theorem lehrer_kur_zweiter_im_jahr_nein : kur 21 offen ja ja 1 0 = nein := by decide
+example : kur 21 offen ja ja 0 0 = ja := by decide
 
 /-- Beispiel: 90 000 Meter (90 Kilometer) sind notwendig und nächstgelegen: Fahrtkosten werden ersetzt. -/
 example : fahrtkostenErsatz 90000 ja = ja := by decide

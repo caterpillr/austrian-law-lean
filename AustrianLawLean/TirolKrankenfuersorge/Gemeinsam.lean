@@ -29,7 +29,7 @@ Die Funktionen hier kennen kein Datum; die Stichtagsfunktionen stehen in den Mod
 
 ## Rechtsprechung
 
-Abfrage zu den beiden Verordnungen und dem Gesetz (Stand 2. Jänner 2027): kein Rechtssatz und kein Entscheidungstext gefunden.
+Abfrage zu den beiden Verordnungen und dem Gesetz (Stand 2. Jänner 2027): kein Rechtssatz gefunden (Entscheidungstexte und Einzelbestimmungen nicht abgefragt).
 
 ## Befunde
 
@@ -47,7 +47,9 @@ Abfrage zu den beiden Verordnungen und dem Gesetz (Stand 2. Jänner 2027): kein 
 ## Nicht modelliert
 
 * Die Tarife der Anlagen (Abschnitte I bis VII) und die Höchstgrenzen je Leistung sind Eingaben; die Anlagen selbst sind im Text leer.
-* Die Umsatzsteuer und der Vorsteuerausgleichszuschlag nach BGBl. Nr. 746/1996 (§ 3 Abs 10).
+* Die Umsatzsteuer und der Vorsteuerausgleichszuschlag nach BGBl. Nr. 746/1996 (§ 3 Abs 10); die Privatleistung ohne Kostenersatz (§ 3 Abs 10 Satz 3).
+* Kuraufenthalt ohne Direktverrechnung: die angemessene Zahl der Anwendungen ist nur als Eingabe und für das Zeitfenster von 21 Tagen berücksichtigt; die Grundregel bleibt `offen`.
+* § 14 Abs 5 Satz 2 (ärztlich verordnete Kuranwendungen trotz Sperre); § 12 Abs 2 Satz 2 bis 4 (billigstes Verkehrsmittel, halber amtlicher Kilometersatz, Begleitperson).
 -/
 
 namespace AustrianLawLean.TirolKrankenfuersorge.Gemeinsam
@@ -134,7 +136,7 @@ def monate : Heilbehelf → Nat
 
 /-- § 8 Abs 2: die Mindestgebrauchsdauer für Sehbehelfe beträgt bis zur Vollendung des 15. Lebensjahres sechs Monate. Der Text verweist auf
 „Abs. 1 Z 9 und 13“. In der Tabelle sind die Sehbehelfe die Zeilen 9 (Kontaktlinsen) und 14; Zeile 13 sind Rollstühle und Rollatoren. Das Modell
-liest den Verweis als Zeilen 9 und 14 (Lesart, Hinweis im Modul `Landeslehrer.lean`). -/
+liest den Verweis als Zeilen 9 und 14 (Lesart, siehe Kopf von `Landeslehrer.lean`). -/
 def gebrauchsdauerMonate (b : Heilbehelf) (vollendeteJahre : Nat) : Nat :=
   if vollendeteJahre < 15 ∧ (b = .kontaktlinse ∨ b = .sehbehelf) then 6 else monate b
 
@@ -146,14 +148,15 @@ def beideSehbehelfe (minderung differenz : Nat) : Wertung :=
 
 /-- § 14 Abs 1, 4 und 5: Kostenersatz für einen Kuraufenthalt. Die Zahl der Kuraufenthalte im Jahr und in fünf Jahren ist Eingabe. Dauer genau
 drei Wochen (21 Tage) ist die Grundregel; eine andere Dauer braucht besonders berücksichtigungswürdige Gründe (`beruecksichtigungswuerdig`).
-Der Nachweis vor dem Antritt (§ 14 Abs 2 Satz 1) ist eine Voraussetzung. -/
-def kuraufenthalt (tage : Nat) (beruecksichtigungswuerdig nachweis : Wertung) (kurImJahr kurInFuenfJahren : Nat) : Wertung :=
+Der Nachweis vor dem Antritt (§ 14 Abs 2 Satz 1) ist eine Voraussetzung. Ohne Direktverrechnung (`direktverrechnung` nicht `ja`) ist die
+Grundregel nicht geprüft: § 14 Abs 6 verlangt dort eine angemessene Zahl an Anwendungen; das ergibt `offen`. -/
+def kuraufenthalt (tage : Nat) (beruecksichtigungswuerdig nachweis direktverrechnung : Wertung) (kurImJahr kurInFuenfJahren : Nat) : Wertung :=
   if 1 ≤ kurImJahr ∨ 2 ≤ kurInFuenfJahren then nein
-  else und nachweis (if tage = 21 then ja else beruecksichtigungswuerdig)
+  else und nachweis (if tage = 21 then (if direktverrechnung = ja then ja else offen) else beruecksichtigungswuerdig)
 
-/-- § 14 Abs 6 Satz 2: mindestens 20 Anwendungen in drei Wochen gelten „jedenfalls“ als angemessen (hinreichende Bedingung). Darunter ist das offen. -/
-def kuranwendungenAngemessen (anwendungen : Nat) : Wertung :=
-  if 20 ≤ anwendungen then ja else offen
+/-- § 14 Abs 6 Satz 2: mindestens 20 Anwendungen in drei Wochen gelten „jedenfalls“ als angemessen (hinreichende Bedingung). `tage` ist die Dauer des Aufenthalts in Tagen; über 21 Tage gilt der Satz nicht und das Ergebnis ist `offen`. Darunter ist das offen. -/
+def kuranwendungenAngemessen (anwendungen tage : Nat) : Wertung :=
+  if 20 ≤ anwendungen ∧ tage ≤ 21 then ja else offen
 
 /-- § 12 Abs 2 Satz 1: Fahrtkosten zur nächstgelegenen geeigneten Behandlungsstelle werden ersetzt, wenn die Entfernung mehr als 20 Kilometer in
 eine Fahrtrichtung beträgt (Entfernung in Metern). Die Notwendigkeit und die Nähe sind Eingabe. -/
@@ -194,8 +197,8 @@ theorem fahrtkosten_verlangt_entfernung (e : Nat) (w : Wertung) (h : fahrtkosten
     cases w <;> simp [fahrtkosten, und, ofBool, hn] at h
 
 /-- Der zweite Kuraufenthalt innerhalb eines Jahres ist ausgeschlossen, egal wie berücksichtigungswürdig er wäre (§ 14 Abs 5 Satz 1). -/
-theorem kur_ein_jahr_sperrt (t : Nat) (b n : Wertung) (j f : Nat) (h : 1 ≤ j) :
-    kuraufenthalt t b n j f = nein := by
+theorem kur_ein_jahr_sperrt (t : Nat) (b n d : Wertung) (j f : Nat) (h : 1 ≤ j) :
+    kuraufenthalt t b n d j f = nein := by
   simp [kuraufenthalt, h]
 
 /-- Beispiele: 90 v.H. von 10 000 Cent sind 9 000 Cent; bei 10 Cent sind 90 v.H. nicht ganz, der Text rundet nicht. -/
@@ -232,18 +235,20 @@ example : gebrauchsdauerMonate .sehbehelf 14 = 6 := by decide
 example : gebrauchsdauerMonate .rollstuhl 14 = 60 := by decide
 
 /-- Beispiel: drei Wochen (21 Tage), Nachweis vorhanden, kein Kuraufenthalt in den letzten Jahren: Kostenersatz. -/
-example : kuraufenthalt 21 offen ja 0 0 = ja := by decide
+example : kuraufenthalt 21 offen ja ja 0 0 = ja := by decide
+example : kuraufenthalt 21 offen ja nein 0 0 = offen := by decide
 /-- Beispiel: ein Aufenthalt in den zwölf Monaten vor dem Antritt schließt einen zweiten aus. -/
-example : kuraufenthalt 21 offen ja 1 0 = nein := by decide
+example : kuraufenthalt 21 offen ja ja 1 0 = nein := by decide
 /-- Beispiel: zwei in fünf Jahren schließen einen dritten aus. -/
-example : kuraufenthalt 21 offen ja 0 2 = nein := by decide
+example : kuraufenthalt 21 offen ja ja 0 2 = nein := by decide
 /-- Beispiel: zehn Tage: nur mit besonders berücksichtigungswürdigen Gründen; ohne Befund bleibt es offen. -/
-example : kuraufenthalt 10 offen ja 0 0 = offen := by decide
-example : kuraufenthalt 10 nein ja 0 0 = nein := by decide
+example : kuraufenthalt 10 offen ja ja 0 0 = offen := by decide
+example : kuraufenthalt 10 nein ja ja 0 0 = nein := by decide
 
 /-- Beispiel: 20 Anwendungen in drei Wochen sind angemessen, 19 bleiben offen. -/
-example : kuranwendungenAngemessen 20 = ja := by decide
-example : kuranwendungenAngemessen 19 = offen := by decide
+example : kuranwendungenAngemessen 20 21 = ja := by decide
+example : kuranwendungenAngemessen 19 21 = offen := by decide
+example : kuranwendungenAngemessen 20 22 = offen := by decide
 
 /-- Beispiel: 20 000 Meter sind nicht mehr als 20 Kilometer; 20 001 Meter schon. -/
 example : fahrtkosten 20000 ja = nein := by decide

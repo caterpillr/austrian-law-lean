@@ -33,10 +33,10 @@ theorem tirol_kf_frage_lehrer_fahrt_25km :
 /-- **Frage:** Sie sind Landeslehrer in Tirol. Ihr Kuraufenthalt dauerte drei Wochen, und im letzten Jahr hatten Sie schon einen Kuraufenthalt. Bekommen Sie einen zweiten ersetzt?
     **Antwort:** Nein. Kuraufenthalte werden innerhalb eines Jahres nur einmal gewährt (§ 14 Abs 5). Das Modell zählt die zwölf Monate vor dem Antritt (Lesart). -/
 theorem tirol_kf_frage_lehrer_kur_zweiter :
-    Landeslehrer.kur 21 offen ja 1 0 = nein := by
+    Landeslehrer.kur 21 offen ja ja 1 0 = nein := by
   decide
 
-/-- **Frage:** Sie sind Landesbeamtin in Tirol und haben zwölf Rezepte mit Rezeptgebühr bezahlt. Bekommen Sie dafür 48 Euro im Jahr zurück?
+/-- **Frage:** Sie sind Landesbeamtin in Tirol und haben zwölf Rezepte mit Rezeptgebühr bezahlt. Bekommen Sie dafür insgesamt 48 Euro zurück?
     **Antwort:** Ja. Die Verwaltungskommission erstattet 4 Euro je bezahlter Rezeptgebühr zurück (§ 3 Abs 3 Landesbeamten-Krankenfürsorgeordnung; zwölf mal 4 Euro). -/
 theorem tirol_kf_frage_beamte_rezept_48 :
     Landesbeamte.rueckerstattung 12 = 4800 := by
