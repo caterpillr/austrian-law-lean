@@ -31,7 +31,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Suche im RIS nach dem Titel „Wiener Energieeffizienzgesetz“ (Vwgh, Lvwg, Vfgh): kein Treffer zu diesem Gesetz (Stand 1. Jänner 2027).
+Suche im RIS nach dem Titel Wiener Energieeffizienzgesetz (Vwgh, Lvwg, Vfgh): kein Treffer zu diesem Gesetz (Stand 1. Jänner 2027).
 Das Gesetz ist neu (2026), deshalb gibt es noch keine Auslegung durch Gerichte. Jede Antwort ist eine Lesart des Wortlauts.
 
 ## Geltungsbeginn
