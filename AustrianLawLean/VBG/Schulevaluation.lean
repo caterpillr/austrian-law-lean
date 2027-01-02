@@ -1,4 +1,5 @@
 import AustrianLawLean.VBG.Vertragsassistenten
+import AustrianLawLean.VBG.SqmEntgelt
 
 /-!
 # Vertragsbedienstete in der Schulevaluation (§§ 58d, 58e VBG)
@@ -6,7 +7,7 @@ import AustrianLawLean.VBG.Vertragsassistenten
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Vertragsbedienstetengesetz 1948 (VBG, Gesetzesnummer `10008115`),
 § 58d (`NOR40274551`), § 58e (`NOR40220578`).
 
-Ergänzend gelesen: § 48r Abs 4 VBG (`NOR40274540`).
+Ergänzend gelesen: § 48r Abs 4 VBG (`NOR40274540`), §§ 48v und 48x VBG (über `VBG.SqmEntgelt`).
 
 Personenkreis: Vertragsbedienstete des Bundes in der Schulevaluation. Nicht Beamtinnen und Beamte, nicht Lehrpersonen an Schulen, nicht Landes-
 und Gemeindebedienstete.
@@ -26,7 +27,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-RIS Justiz, „VBG §58d“ am 2. Jänner 2027: 0 Rechtssätze. § 58e nicht abgefragt. VwGH und VfGH nicht abgefragt, Entscheidungstexte nicht
+RIS Justiz, „VBG §58d“ am 2. Jänner 2027: 0 Rechtssätze. § 58e nicht abgefragt.
+Die Monatsentgelte gelten seit 1. Juli 2026; für frühere Tage keine Antwort. VwGH und VfGH nicht abgefragt, Entscheidungstexte nicht
 durchsucht.
 
 ## Spannungen
@@ -46,19 +48,19 @@ durchsucht.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p58d/abs1: Anwendungsbereich des Abschnitts; er ist der Personenkreis dieses Moduls.
 * @nicht-modelliert p58d/abs2/satz2: Anwendung des Ausschreibungsgesetzes 1989 mit Begutachtungskommission im Einzelfall; das AusG ist nicht formalisiert. Die Ausschreibung selbst ist Eingabe von `besetzung`.
 * @nicht-modelliert p58d/abs4/satz2: Außenstelle außerhalb von Wien; Organisationsermessen.
 * @nicht-modelliert p58d/abs6/satz2: Verordnungsermächtigung zu Umfang und Inhalt der Weiterbildung; die Verordnung ist nicht gelesen.
-* @nicht-modelliert p58e/t1: Verweis auf die §§ 48v und 48x (Monatsentgelt, Vorrückung, Vergütung wie im Schulqualitätsmanagement); gerechnet in deren Modell, hier nicht wiederholt.
 
 ## Mutation
 
-33 von 34 gültigen Mutanten getötet; der Überlebende ändert den Musterwert.
+32 von 33 gültigen Mutanten getötet; der Überlebende ändert den Musterwert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 58d, 58e VBG (Schulevaluation: Besetzung, Dienstrecht, Voraussetzungen) | `vbg_sev_praxis_zehn_jahre`
+-- Modultabelle: §§ 58d, 58e VBG (Schulevaluation: Besetzung, Dienstrecht, Entgelt, Voraussetzungen) | `vbg_sev_praxis_zehn_jahre`
 
 namespace AustrianLawLean.VBG.Schulevaluation
 
@@ -67,9 +69,6 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.VBG.Vertragsassistenten (Stelle)
 
 /-! ## Besetzung (§ 58d Abs 1 bis 4) -/
-
-/-- § 58d Abs 1: Der Abschnitt gilt für Vertragsbedienstete in der Schulevaluation, für andere nicht. @key p58d/abs1 -/
-def anwendbar (inSchulevaluation : Bool) : Bool := inSchulevaluation
 
 /-- § 58d Abs 2 Satz 1: Vor der Besetzung braucht es eine öffentliche Ausschreibung; ohne sie ist die Besetzung nicht ordnungsgemäß, mit ihr
     folgt daraus allein noch nichts. @key p58d/abs2/satz1 -/
@@ -87,7 +86,7 @@ def phase (vergangen : Nat) : Phase := if vergangen < 6 then .dienstzuteilungMit
 /-- § 58d Abs 4 Satz 1: Dienststelle ist die Zentralstelle. @key p58d/abs4/satz1 -/
 def dienststelle : String := "Zentralstelle"
 
-example : anwendbar true = true ∧ anwendbar false = false ∧ besetzung true = .offen ∧ besetzung false = .nein ∧
+example : besetzung true = .offen ∧ besetzung false = .nein ∧
     phase 0 = .dienstzuteilungMitAusbildung ∧ phase 5 = .dienstzuteilungMitAusbildung ∧ phase 6 = .danach ∧
     dienststelle = "Zentralstelle" := by decide
 
@@ -130,6 +129,19 @@ def verwendungsbezeichnung (weiblich : Bool) : String := if weiblich then "Schul
 
 example : anzuwenden .probe = .nein ∧ anzuwenden .herabsetzung20Abs1Z1 = .nein ∧ anzuwenden .paragraf29g = .nein ∧ anzuwenden .andere = .offen ∧
     verwendungsbezeichnung true = "Schulevaluatorin" ∧ verwendungsbezeichnung false = "Schulevaluator" := by decide
+
+/-! ## Entgelt (§ 58e mit §§ 48v, 48x) -/
+
+/-- § 58e mit § 48v Abs 1: Monatsentgelt in Cent wie im Schulqualitätsmanagement (`VBG.SqmEntgelt.monatsentgelt`); Vorrückung nach
+    `VBG.SqmEntgelt.stufe`. @key p58e/t1 -/
+def monatsentgelt (tag : Datum) (stufe : Nat) : Option Nat := AustrianLawLean.VBG.SqmEntgelt.monatsentgelt tag stufe
+
+/-- § 58e mit § 48x Abs 1: Vergütung in Cent (abgerundet, aufgerundet); Anspruch, Ruhen und Teilzeit nach § 48x Abs 2 wie dort.
+    @key p58e/t1 -/
+def verguetung (entgeltCent : Nat) : Nat × Nat := AustrianLawLean.VBG.SqmEntgelt.verguetung entgeltCent
+
+example : monatsentgelt ⟨2027, 1, 1⟩ 1 = some 727490 ∧ monatsentgelt ⟨2027, 1, 1⟩ 4 = none ∧ monatsentgelt ⟨2026, 6, 30⟩ 1 = none ∧
+    verguetung 727490 = (25462, 25463) := by decide +kernel
 
 /-! ## Voraussetzungen (§ 58d Abs 9) -/
 

@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.VBG.Entlohnung
+import AustrianLawLean.VBG.HochschulEntgelt
 
 /-!
 # Vertragsassistentinnen und -assistenten nach Abschnitt III: Entgelt, Forschungszulage, Dienstzulage, Vergütung, Abfertigung (§§ 54 bis 54f VBG)
@@ -265,8 +266,7 @@ def bleibtAusserBetracht : Abwesenheit → Bool
     Frist bis zum letzten Tag des Unterbleibens. `ausgenommeneTage`: Tage nach Z 1 bis 3 innerhalb der Abwesenheit. `none`: kein Ruhen.
     @key p54e/abs2/satz1 -/
 def ruhenszeitraum (beginn letzterTag : Datum) (ausgenommeneTage : Nat) : Option (Datum × Datum) :=
-  let fristende := Datum.plusTage (Datum.vortag (Datum.plusMonate beginn 1)) ausgenommeneTage
-  if Datum.lt fristende letzterTag then some (fristende, letzterTag) else none
+  AustrianLawLean.VBG.HochschulEntgelt.ruhenszeitraum beginn letzterTag ausgenommeneTage
 
 example : ruhenszeitraum ⟨2027, 3, 1⟩ ⟨2027, 4, 15⟩ 0 = some (⟨2027, 3, 31⟩, ⟨2027, 4, 15⟩) ∧
     ruhenszeitraum ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ 0 = none ∧ ruhenszeitraum ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ 0 = some (⟨2027, 3, 31⟩, ⟨2027, 4, 1⟩) ∧
