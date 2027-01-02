@@ -267,7 +267,8 @@ theorem amg_erteilung_und_aenderung :
 /-- Randtage: Der Tag des Einlangens zählt schon zur Frist. -/
 theorem amg_bewilligung_am_tag_des_einlangens :
     entscheidungRechtzeitig ⟨2027, 1, 11⟩ 0 ⟨2027, 1, 11⟩ = .ja ∧ wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 1, 11⟩ true none false false false = .abwarten ∧
-    aenderungsFristGewahrt ⟨2027, 1, 11⟩ none 0 ⟨2027, 1, 11⟩ = .ja ∧ antragFruehGenug ⟨2027, 3, 13⟩ ⟨2027, 5, 12⟩ = .offen := by
+    aenderungsFristGewahrt ⟨2027, 1, 11⟩ none 0 ⟨2027, 1, 11⟩ = .ja ∧ antragFruehGenug ⟨2027, 3, 13⟩ ⟨2027, 5, 12⟩ = .offen ∧ antragFruehGenug ⟨2027, 12, 24⟩ ⟨2028, 2, 22⟩ = .offen ∧
+    antragFruehGenug ⟨2027, 12, 27⟩ ⟨2028, 2, 22⟩ = .nein ∧ antragFruehGenug ⟨2027, 3, 26⟩ ⟨2027, 5, 25⟩ = .offen := by
   decide +kernel
 
 end AustrianLawLean.AMG.Betriebsbewilligung
