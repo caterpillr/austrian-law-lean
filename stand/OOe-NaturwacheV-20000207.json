@@ -1,0 +1,65 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000207",
+  "indizes": [
+    "60 Naturschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "OOe-NaturwacheV",
+      "gesetzesnummer": "20000207",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40004168",
+      "hash": "sha256:94dbff3469c6f36d5f9db6f777856c59d4cd0961b9802a50cd4a0a123e0c372b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoNaturwacheV/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "OOe-NaturwacheV",
+      "gesetzesnummer": "20000207",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40004169",
+      "hash": "sha256:c303490f02982f1b59a9b28c324f795f484f22a57c9f11df02ecfdef8a1307fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoNaturwacheV/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "OOe-NaturwacheV",
+      "gesetzesnummer": "20000207",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40004170",
+      "hash": "sha256:018baa872a3995f978b1a36b083a8e78bc1fad652aea2fa7070f6fdbb5cb07f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoNaturwacheV/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "OOe-NaturwacheV",
+      "gesetzesnummer": "20000207",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO40004171",
+      "hash": "sha256:af6277d6cb4c75b52297130cb2e675d5381fd3a06d934b8050aee2f66a790547",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoNaturwacheV/Eignung.lean"
+      ]
+    }
+  ]
+}

@@ -308,13 +308,15 @@ example : hereinbringung true false = .abzug ∧ hereinbringung false true = .zu
 
 /-- § 13b Abs 1, 2 und 4 GehG: Ist der Anspruch am Tag der Geltendmachung noch nicht verjährt? Drei Jahre ab `beginn` (Abs 1: ab Erbringung der anspruchsbegründenden Leistung oder
     Entstehen des Aufwands; Abs 2, Rückforderung zu Unrecht entrichteter Leistungen: ab Entrichtung). Fällt der letzte Tag auf einen
-    freien Tag, ist die Geltendmachung bis zum nächsten Werktag `offen` (keine stille Verschiebung). Abs 4 wendet Hemmung und Unterbrechung des
+    freien Tag, ist die Geltendmachung bis zum nächsten Werktag `offen` (keine stille Verschiebung). Vor `beginn` ist die Antwort `offen`: Ob eine
+    Geltendmachung vor der Leistung zählt, sagt das Gesetz nicht. Abs 4 wendet Hemmung und Unterbrechung des
     bürgerlichen Rechts an; ob eine solche vorliegt, ist Eingabe: nur ein verneintes Merkmal macht den Ablauf sicher. Die Geltendmachung im
     Verwaltungsverfahren steht einer Klage gleich.
     @key p13b/abs1 @key p13b/abs2 @key p13b/abs4 -/
 def nichtVerjaehrt (beginn geltendGemacht : Datum) (hemmungOderUnterbrechung : Wertung) : Wertung :=
   let ende := plusJahre beginn 3
-  if le geltendGemacht ende then .ja
+  if lt geltendGemacht beginn then .offen
+  else if le geltendGemacht ende then .ja
   else if le geltendGemacht (fristendeAvg33 ende) then .offen
   else match hemmungOderUnterbrechung with
     | .nein => .nein
@@ -326,7 +328,7 @@ theorem gehg_verjaehrung_drei_jahre :
     nichtVerjaehrt ⟨2024, 3, 1⟩ ⟨2027, 3, 1⟩ .nein = .ja ∧ nichtVerjaehrt ⟨2024, 3, 1⟩ ⟨2027, 3, 2⟩ .nein = .nein ∧
     nichtVerjaehrt ⟨2024, 3, 1⟩ ⟨2027, 3, 2⟩ .ja = .offen ∧ nichtVerjaehrt ⟨2024, 3, 1⟩ ⟨2027, 3, 2⟩ .offen = .offen ∧
     nichtVerjaehrt ⟨2024, 1, 2⟩ ⟨2027, 1, 2⟩ .nein = .ja ∧ nichtVerjaehrt ⟨2024, 1, 2⟩ ⟨2027, 1, 4⟩ .nein = .offen ∧
-    nichtVerjaehrt ⟨2024, 1, 2⟩ ⟨2027, 1, 5⟩ .nein = .nein := by decide +kernel
+    nichtVerjaehrt ⟨2024, 1, 2⟩ ⟨2027, 1, 5⟩ .nein = .nein ∧ nichtVerjaehrt ⟨2024, 3, 1⟩ ⟨2024, 2, 29⟩ .nein = .offen := by decide +kernel
 
 /-- § 13b Abs 3 GehG: Was trotz Verjährung geleistet wurde, kann nicht zurückgefordert werden.
     @key p13b/abs3 -/

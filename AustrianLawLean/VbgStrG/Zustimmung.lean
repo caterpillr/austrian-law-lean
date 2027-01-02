@@ -77,8 +77,8 @@ def seit {α : Type} (ab tag : Datum) (x : α) : Option α := if tag.lt ab then 
 
 /-- **§ 5 Abs 2 Satz 3, § 6 Abs 1 Satz 4**: Kann die Zustimmung widerrufen werden? Aus wichtigen Gründen; der Wegfall der
     ursprünglichen Voraussetzungen ist ein genannter Fall. `ja` heißt: sie kann widerrufen werden, nicht: sie muss.
-    @key 20000752/p5/abs2/satz3
-    @key 20000752/p6/abs1/satz4 -/
+    @key 20000752/p5@LVB40009669/abs2/satz3
+    @key 20000752/p6@LVB40009670/abs1/satz4 -/
 def widerrufbar (tag : Datum) (voraussetzungenWeggefallen : Bool) (wichtigerGrund : Wertung) : Option Wertung :=
   seit ab2013 tag (Wertung.oder (Wertung.ofBool voraussetzungenWeggefallen) wichtigerGrund)
 
@@ -92,14 +92,14 @@ inductive Art where
 
 /-- **§ 6 Abs 1 Satz 5**: Gilt eine dem Rechtsvorgänger erteilte, noch aufrechte Zustimmung für den neuen Eigentümer? Bei der
     Gebrauchserlaubnis ja (**Lesart** der dinglichen Wirkung); für § 5 sagt der Text nichts.
-    @key 20000752/p6/abs1/satz5 -/
+    @key 20000752/p6@LVB40009670/abs1/satz5 -/
 def giltFuerNachfolger (tag : Datum) (a : Art) : Option Wertung :=
   seit ab2013 tag (match a with | .zufahrt => .ja | .sondergebrauch => .offen)
 
 /-- **§ 6 Abs 3**: Kann der Straßenerhalter Beseitigung oder Änderung auf Kosten des Betroffenen verlangen? Bei einem ohne seine
     Zustimmung herbeigeführten Zustand. Wurde der Zustand mit Zustimmung hergestellt und diese später widerrufen, sagt Abs 3 nichts
     (`some none`). Die Abänderung nach § 5 Abs 3 bleibt daneben (`VbgStrG.Benuetzung.abaenderungVerlangbar`).
-    @key 20000752/p6/abs3 -/
+    @key 20000752/p6@LVB40009670/abs3 -/
 def beseitigungVerlangbar (tag : Datum) (ohneZustimmungHergestellt spaeterWiderrufen : Bool) : Option (Option Bool) :=
   seit ab2013 tag (
     if ohneZustimmungHergestellt then some true else if spaeterWiderrufen then none else some false)

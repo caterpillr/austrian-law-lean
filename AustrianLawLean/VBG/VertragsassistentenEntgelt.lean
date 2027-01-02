@@ -2,6 +2,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.VBG.Entlohnung
 import AustrianLawLean.VBG.HochschulEntgelt
+import AustrianLawLean.VBG.LehramtAltEntgelt
 
 /-!
 # Vertragsassistentinnen und -assistenten nach Abschnitt III: Entgelt, Forschungszulage, Dienstzulage, Vergütung, Abfertigung (§§ 54 bis 54f VBG)
@@ -87,6 +88,13 @@ def abUndAuf (z n : Nat) : Nat × Nat := (z / n, (z + n - 1) / n)
 /-- § 54: Monatsentgelt in Cent aus dem Monatsentgelt l 1 der Vertragslehrperson derselben Stufe (Eingabe). Vollbeschäftigt: der ganze Betrag;
     nicht vollbeschäftigt: der Teil nach § 21 Abs 1. @key p54/t1 -/
 def monatsentgelt (l1Cent teil voll : Nat) : Nat := AustrianLawLean.VBG.Entlohnung.teilentgelt l1Cent teil voll
+
+/-- § 54 mit § 90e Abs 1: Monatsentgelt aus der Tabelle l 1 in der Entlohnungsstufe `stufe`; `none`: diese Stufe gibt es in l 1 nicht.
+    @key p54/t1 -/
+def monatsentgeltStufe (stufe teil voll : Nat) : Option Nat := (LehramtAltEntgelt.entgelt .l1 stufe).map (monatsentgelt · teil voll)
+
+example : monatsentgeltStufe 1 40 40 = some 347560 ∧ monatsentgeltStufe 2 20 40 = some 179245 ∧ monatsentgeltStufe 18 40 40 = some 765860 ∧
+    monatsentgeltStufe 19 40 40 = none := by decide
 
 example : monatsentgelt 400000 40 40 = 400000 ∧ monatsentgelt 400000 20 40 = 200000 ∧ monatsentgelt 400000 30 40 = 300000 := by decide
 

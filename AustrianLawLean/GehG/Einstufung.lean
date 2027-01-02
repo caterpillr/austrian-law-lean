@@ -91,7 +91,8 @@ theorem gehg_stufe_ohne_betrag :
     gehaltBeiStufe [none, some 500, some 600] 4 = none ∧ gehaltBeiStufe [some 400, none, some 600] 2 = some 400 ∧
     gehaltBeiStufe [some 400, none] 2 = none ∧ gehaltBeiStufe [some 400] 0 = none := by decide
 
-/-- § 8 Abs 3 GehG: Wessen Übertritt in den Ruhestand aufgeschoben wurde, erreicht nach dem Ablauf des Monats des 65. Geburtstags keine höhere Einstufung
+/-- § 8 Abs 3 GehG: Wessen Übertritt in den Ruhestand aufgeschoben wurde, erreicht nach dem Ablauf des Monats, in dem das 65. Lebensjahr vollendet ist (am Tag
+    vor dem 65. Geburtstag; bei einer Geburt am Monatsersten also der Vormonat), keine höhere Einstufung
     mehr, wenn die Anwartschaft auf den vollen Ruhegenuss schon erlangt ist. `normal` ist die Stufe nach § 8 Abs 2, `stufeImMonat65` die des 65.
     Geburtstags.
     @key p8/abs3 -/
@@ -100,7 +101,7 @@ def stufeNachAlter (aufgeschoben volleAnwartschaft : Bool) (geburt tag : Datum) 
   if aufgeschoben && volleAnwartschaft && lt ⟨vollendet.jahr, vollendet.monat, tageImMonat vollendet.jahr vollendet.monat⟩ tag
   then min normal stufeImMonat65 else normal
 
-/-- Befund: Die Deckelung setzt erst nach dem Monat des 65. Geburtstags ein und nur bei Aufschub und voller Anwartschaft. -/
+/-- Befund: Die Deckelung setzt erst nach dem Monat ein, in dem das 65. Lebensjahr vollendet ist, und nur bei Aufschub und voller Anwartschaft. -/
 theorem gehg_deckelung_65 :
     stufeNachAlter true true ⟨1962, 3, 15⟩ ⟨2027, 3, 31⟩ 18 17 = 18 ∧ stufeNachAlter true true ⟨1962, 3, 15⟩ ⟨2027, 4, 1⟩ 18 17 = 17 ∧
     stufeNachAlter false true ⟨1962, 3, 15⟩ ⟨2027, 4, 1⟩ 18 17 = 18 ∧ stufeNachAlter true false ⟨1962, 3, 15⟩ ⟨2027, 4, 1⟩ 18 17 = 18 ∧
@@ -383,7 +384,8 @@ def regelstudiendauerBeamte (art : VBG.Einstufung.Studienart) (ects : Nat) : Nat
 
 /-- § 12a Abs 1 Z 1 bis 3 und Abs 3 Satz 1 GehG: Anlässe, bei denen der Vorbildungsausgleich zu bemessen und jedes Mal vollständig neu zu bemessen ist. -/
 inductive Anlass where
-  | begruendungDienstverhaeltnis
+  /-- Begründung des Dienstverhältnisses; Abs 2 Satz 1 verlangt die Zugehörigkeit zu einer akademischen Gruppe. -/
+  | begruendungDienstverhaeltnis (inAkademischerGruppe : Bool)
   | ueberstellungInAkademischeGruppe
   /-- Abschluss eines Studiums nach Z 1.12 oder 1.12a, wenn schon in einer akademischen Gruppe. -/
   | studienabschluss (inAkademischerGruppe : Bool)
@@ -391,14 +393,16 @@ inductive Anlass where
   deriving DecidableEq, Repr
 
 /-- @key p12a/abs1/satz5 @key p12a/abs1/z1 @key p12a/abs1/z2 @key p12a/abs1/z3 @key p12a/abs1/s1/satz1 @key p12a/abs3/satz1 @key p12a/abs3/satz2
-    Ist der Vorbildungsausgleich (neu) zu bemessen? Bei einem anderen Anlass nennt § 12a Abs 1 keine Bemessung. -/
+    Ist der Vorbildungsausgleich (neu) zu bemessen? Außerhalb der akademischen Gruppen nein (Abs 2 Satz 1). Bei einem anderen Anlass nennt § 12a Abs 1 keine Bemessung. -/
 def zuBemessen : Anlass → Wertung
-  | .begruendungDienstverhaeltnis | .ueberstellungInAkademischeGruppe | .studienabschluss true => .ja
-  | .studienabschluss false | .anderes => .offen
+  | .begruendungDienstverhaeltnis true | .ueberstellungInAkademischeGruppe | .studienabschluss true => .ja
+  | .begruendungDienstverhaeltnis false | .studienabschluss false => .nein
+  | .anderes => .offen
 
-/-- § 12a Abs 2 Satz 2 GehG: Mit der Überstellung in eine nicht akademische Gruppe entfällt ein bemessener Ausgleich.
+/-- § 12a Abs 2 Satz 2 GehG: Mit der Überstellung in eine nicht akademische Gruppe entfällt ein bemessener Ausgleich
+    (`some 0`). In einer akademischen Gruppe ist er neu zu bemessen (Abs 1 Z 2, Abs 3 Satz 1): `none`, zu rechnen mit `vorbildungsausgleich`.
     @key p12a/abs2/satz2 -/
-def nachUeberstellung (bisher : Nat) (neu : Gruppe) : Nat := if bereich neu = none then 0 else bisher
+def nachUeberstellung (neu : Gruppe) : Option Nat := if bereich neu = none then some 0 else none
 
 /-- § 12a Abs 1 Schlussteil Satz 2: Überstellung ist die Ernennung in eine andere Besoldungs- oder Verwendungsgruppe.
     @key p12a/abs1/s1/satz2 -/
@@ -410,9 +414,9 @@ example : istUeberstellungBeamte .a1Master .l1 = true ∧ istUeberstellungBeamte
     @key p12a/abs6/satz1 @key p12a/abs6/satz2 -/
 def gesonderterBescheid (gesondertAusgewiesen neuNachAbs1Z2oder3 : Bool) : Bool := !gesondertAusgewiesen || neuNachAbs1Z2oder3
 
-example : zuBemessen .begruendungDienstverhaeltnis = .ja ∧ zuBemessen .ueberstellungInAkademischeGruppe = .ja ∧
-    zuBemessen (.studienabschluss true) = .ja ∧ zuBemessen (.studienabschluss false) = .offen ∧ zuBemessen .anderes = .offen ∧
-    nachUeberstellung 24 .nichtAkademisch = 0 ∧ nachUeberstellung 24 .k1 = 24 ∧ gesonderterBescheid true false = false ∧
+example : zuBemessen (.begruendungDienstverhaeltnis true) = .ja ∧ zuBemessen (.begruendungDienstverhaeltnis false) = .nein ∧ zuBemessen .ueberstellungInAkademischeGruppe = .ja ∧
+    zuBemessen (.studienabschluss true) = .ja ∧ zuBemessen (.studienabschluss false) = .nein ∧ zuBemessen .anderes = .offen ∧
+    nachUeberstellung .nichtAkademisch = some 0 ∧ nachUeberstellung .k1 = none ∧ gesonderterBescheid true false = false ∧
     gesonderterBescheid false false = true ∧ gesonderterBescheid true true = true := by decide
 
 end AustrianLawLean.GehG.Einstufung
