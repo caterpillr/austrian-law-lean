@@ -73,7 +73,7 @@ Mit Begründung:
 
 ## Rechtsprechung
 
-Keine. Die Suche im RIS nach „Tiergesundheitsfondsgesetz“ (Vwgh, Lvwg, Vfgh) ergab keine Rechtssätze zu diesem Gesetz (Abruf
+Keine. Die Suche im RIS nach Tiergesundheitsfondsgesetz (Vwgh, Lvwg, Vfgh) ergab keine Rechtssätze zu diesem Gesetz (Abruf
 1. Jänner 2027). Die Sätze dieses Moduls stützen sich auf den Wortlaut und die Lesarten oben.
 
 ## Befunde

@@ -59,7 +59,7 @@ Verordnungen nicht eingreifen (nicht gelesen).
 
 ## Rechtsprechung
 
-Keine. Die Suche im RIS nach dem Titel „Tiergesundheitsfonds-Verordnung“ (Vwgh, Lvwg, Vfgh) ergab keine Rechtssätze zu dieser Verordnung
+Keine. Die Suche im RIS nach dem Titel Tiergesundheitsfonds-Verordnung (Vwgh, Lvwg, Vfgh) ergab keine Rechtssätze zu dieser Verordnung
 (Abruf 1. Jänner 2027). Die Sätze dieses Moduls stützen sich auf den Wortlaut.
 
 ## Befunde
