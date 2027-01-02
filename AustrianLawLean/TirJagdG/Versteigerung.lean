@@ -94,7 +94,16 @@ open AustrianLawLean.Grundlagen.Fristende
 open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist behoerdenfrist)
 open AustrianLawLean.Grundlagen.DatumZurueck (monateZurueck)
 
-/-- Beginn der modellierten Fassung des § 15. -/
+/-- Beginn der modellierten Fassung des § 15.
+
+    @nicht-modelliert 10000088/p14/abs2: Ersatzvornahme nach angemessener Frist, in diesem Paket nicht modelliert.
+    @nicht-modelliert 10000088/p14/abs3: Zuständigkeit für Streitigkeiten aus dem Genossenschaftsverhältnis, nicht modelliert.
+    @nicht-modelliert 10000088/p15/abs4b: Umlaufbeschlüsse nur während COVID-19-Einschränkungen, nicht modelliert.
+    @nicht-modelliert 10000088/p15/abs6: Einsicht in den Pachtvertrag und Kopien, nicht modelliert.
+    @nicht-modelliert 10000088/p22/abs5: Wiederholung der Kundmachung bei Termin im COVID-19-Zeitraum, nicht modelliert.
+    @nicht-modelliert 10000088/p23/abs2/satz2: Verwahrung und Rückstellung der Vadien durch den Obmann, in diesem Paket nicht modelliert.
+    @nicht-modelliert 10000088/p24/abs1: Anzeige der Versteigerung an die Bezirksverwaltungsbehörde ohne Frist, nicht modelliert.
+    @nicht-modelliert 10000088/p26/abs2/satz4: Sinngemäße Anwendung des § 8 Abs 7 und 8 bei angegliederten Flächen, in diesem Paket nicht modelliert. -/
 def giltAb15 : Datum := ⟨2022, 4, 1⟩
 
 /-- Beginn der modellierten Fassung des § 22. -/
