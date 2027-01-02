@@ -16,6 +16,7 @@ Zitate:
 RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze): zu §§ 81 bis 90 Justiz kein Treffer; VwGH/VfGH: § 83 15/1, § 84 6/1, § 85 0/1, § 87 3/0, § 89 0/1 (die Treffer zu §§ 85 und 89 betreffen nicht die Regeln dieses Moduls); §§ 81, 82, 86, 88 und 90 beim VwGH und VfGH nicht gesondert abgefragt.
 
 * VwGH Ro 2016/11/0010 (2016-09-08): Das Veto setzt voraus, dass der Beschluss die Interessen der anderen Kurie wesentlich berührt; Rechtswidrigkeit ist nicht nötig. Wesentlich ist etwa eine unsachliche Benachteiligung, nicht schon ein für die andere Kurie ungünstiger Inhalt. Ein rechtswidriges Veto kann die Aufsichtsbehörde nach § 195 Abs 4 aufheben (`vetoWirksam`, Eingang `wesentlicheBeruehrung`).
+* VfGH G101/2022 (2022-09-28): § 84 Abs 4 Z 7 ist verfassungsgemäß. Die Kurienversammlung regelt nur, wie der Not- und Bereitschaftsdienst eingerichtet wird (Dienstzeiten, Sprengel, Vertretung, Honorar); ob es ihn gibt, bestimmt der Gesamtvertrag oder ein anderes Gesetz.
 * VfGH E2263/2015 (2016-06-10): Teilt der Präsident einer gewählten Vizepräsidentin mit, dass ihre Funktion durch eine Satzungsänderung weggefallen ist, ist das ein Bescheid.
 
 ## Spannungen
