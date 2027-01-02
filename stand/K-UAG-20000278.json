@@ -1,0 +1,144 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000278",
+  "indizes": [
+    "05 Landtag, Landesregierung"
+  ],
+  "normen": [
+    {
+      "kurz": "K-UAG",
+      "gesetzesnummer": "20000278",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40019474",
+      "hash": "sha256:2da1ea34c15a8abc49a9ce004dc031a9049730e9816bbb7362120d65eea81e10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnUAG/Verlangen.lean"
+      ],
+      "historisch": [
+        "LKT40011558"
+      ]
+    },
+    {
+      "kurz": "K-UAG",
+      "gesetzesnummer": "20000278",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40010510",
+      "hash": "sha256:5832f2d659621d7d644e75ab550b9741e5eb5068cb84d9876da2dcc8aa2a4b03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnUAG/Beweisaufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "K-UAG",
+      "gesetzesnummer": "20000278",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40010511",
+      "hash": "sha256:97c5b19234fbf2b8f018e6c002c46cbde78e8fcc798b556e5ac2fa2fd26dc1d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnUAG/Beweisaufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "K-UAG",
+      "gesetzesnummer": "20000278",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40019479",
+      "hash": "sha256:d466de752bcea7c7d3abb7c66bcd266a7be5e5a81ee74c73d3215ecb748f8710",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnUAG/Verlangen.lean"
+      ],
+      "historisch": [
+        "LKT40011561"
+      ]
+    },
+    {
+      "kurz": "K-UAG",
+      "gesetzesnummer": "20000278",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40011562",
+      "hash": "sha256:31ecad1cabd5e9ab47231699f43bf0615ed542d3d2623d30536ce1745b78573e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnUAG/Verlangen.lean"
+      ],
+      "historisch": [
+        "LKT40010518"
+      ]
+    },
+    {
+      "kurz": "K-UAG",
+      "gesetzesnummer": "20000278",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LKT40010538",
+      "hash": "sha256:566a443fa282a725eb73e752c8d04f995edb2520b22d2f19e7c1d1d3561aa08b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnUAG/Beweisaufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "K-UAG",
+      "gesetzesnummer": "20000278",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LKT40010542",
+      "hash": "sha256:833caf6df36204edbe8e93ae83f5c1ece90c193b8bf7e8e784d192b9c8bc516a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnUAG/Beweisaufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "K-UAG",
+      "gesetzesnummer": "20000278",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LKT40010546",
+      "hash": "sha256:73f3f33c94c8f3d6e5fa4f1602346a7cbebddd9a5ad9b992b9950ed737f212e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnUAG/Beweisaufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "K-UAG",
+      "gesetzesnummer": "20000278",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40010512",
+      "hash": "sha256:a47349b368b4c0a9c4f648e3591242a39a1b3a7b29b3af276267489b5974d150",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnUAG/Beweisaufnahme.lean"
+      ]
+    }
+  ]
+}

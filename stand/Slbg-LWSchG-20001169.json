@@ -74,6 +74,174 @@
       "dateien": [
         "AustrianLawLean/SbgLWSchG/Berufsschulpflicht.lean"
       ]
+    },
+    {
+      "kurz": "Slbg LWSchG",
+      "gesetzesnummer": "20001169",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LSB40022343",
+      "hash": "sha256:2d8d85eb5837cc97e33ed8ee9befe0e4c17f4ec0f4d250e279425ecb6296d17e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWSchG/Schulverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg LWSchG",
+      "gesetzesnummer": "20001169",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LSB40021180",
+      "hash": "sha256:b60c6dd612c6f7117961d39c8e7df26f14e9cb95d64a4ad73e3a7fe6dd045330",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWSchG/Schulverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg LWSchG",
+      "gesetzesnummer": "20001169",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "LSB40022345",
+      "hash": "sha256:4b43caefd40fe11ac9fb2a5e2c2a6efa8bac8513528ab5d8e6e9e172684c3030",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWSchG/Schulverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg LWSchG",
+      "gesetzesnummer": "20001169",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LSB40021182",
+      "hash": "sha256:b649d9fae269dfb9000a82636a7d35615f30ac6a1fed47ed3a0082cc246459b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWSchG/Schulverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg LWSchG",
+      "gesetzesnummer": "20001169",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LSB40021183",
+      "hash": "sha256:ac7d6bd482ff7fe209757b162d5a61723e76c271ce52c58df7e93d535d5cdf31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWSchG/Schulverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg LWSchG",
+      "gesetzesnummer": "20001169",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "LSB40021184",
+      "hash": "sha256:80cf720a08e6b99e3cc2431c6c926887545b628e2c1f07ec42e0c223fd621731",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWSchG/Schulverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg LWSchG",
+      "gesetzesnummer": "20001169",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "LSB40021195",
+      "hash": "sha256:5a1bf6ac553a6710faa07813fc6629ec59a2b147220c87b63fb4d6291ddda7f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWSchG/Schulverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg LWSchG",
+      "gesetzesnummer": "20001169",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "LSB40021199",
+      "hash": "sha256:c6532870817daeee98b6575a34cbf618efe36cf092114e70a4a60d9244163b4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWSchG/Schulverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg LWSchG",
+      "gesetzesnummer": "20001169",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "LSB40021220",
+      "hash": "sha256:41da26109e9088f35786ca288498ebef61a737a75873677f64b05044206a982a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWSchG/Schulverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg LWSchG",
+      "gesetzesnummer": "20001169",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "LSB40021222",
+      "hash": "sha256:f2dd08051f4be8a586ac6dd6139761af9cdd2d38ae5fb291874f7abcb92de335",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWSchG/Schulverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg LWSchG",
+      "gesetzesnummer": "20001169",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "LSB40021223",
+      "hash": "sha256:1014b401b2b93f3d5af98a31b16fb8306393d5dd154831af66ba2a7af0d126c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWSchG/Schulverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg LWSchG",
+      "gesetzesnummer": "20001169",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "LSB40021217",
+      "hash": "sha256:5527c0f51d2d501ef3dc0f1a1f05e54a0f80fafab8681d89a34e34a798e1fdcd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWSchG/Schulverhaeltnis.lean"
+      ]
     }
   ]
 }

@@ -1,0 +1,51 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001032",
+  "indizes": [
+    "30 Haushaltsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ FinMindest",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001032",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40010948",
+      "hash": "sha256:71315340e10eacef8c6335393f08efe48582daf4fa7868f84e81d75fddd6cc3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/NOeFinMindest/Risikoaversion.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ FinMindest",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001032",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40010950",
+      "hash": "sha256:9471e94ce2b4bf454952a34e0a15ff4f5157ad48f2196959e7ff74a2035e5526",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/NOeFinMindest/Risikoaversion.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ FinMindest",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001032",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40010955",
+      "hash": "sha256:7d7e33f8136caa04c4bf11cf0f29978ff7b12ee7f358006faf6efaff9e3ffec9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/NOeFinMindest/Risikoaversion.lean"
+      ]
+    }
+  ]
+}

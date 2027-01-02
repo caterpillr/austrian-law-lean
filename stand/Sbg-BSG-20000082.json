@@ -1,0 +1,37 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000082",
+  "indizes": [
+    "19 Dienstrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. BSG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000082",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40001344",
+      "hash": "sha256:b7e9701f14e8a33d763eb00ead1c1a1bc139d6f770f688029325fbb977b89f84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgBSV/Bildschirm.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. BSG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000082",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LSB40001384",
+      "hash": "sha256:20fef86aa46fc12c440ee8a55db6479c18a68a9ee21bad397b7501a34adadc84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgBSV/Bildschirm.lean"
+      ]
+    }
+  ]
+}

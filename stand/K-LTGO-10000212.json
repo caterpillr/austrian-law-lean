@@ -189,6 +189,20 @@
       "dateien": [
         "AustrianLawLean/KLTGO/Anfragen.lean"
       ]
+    },
+    {
+      "kurz": "K-LTGO",
+      "gesetzesnummer": "10000212",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LKT40020585",
+      "hash": "sha256:d36b623e18fa3f4a8986c9d978c1b840d4e9391537cf566c08c7ab5f71a1c922",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnUAG/Beweisaufnahme.lean"
+      ]
     }
   ]
 }

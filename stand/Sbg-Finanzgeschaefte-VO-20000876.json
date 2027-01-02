@@ -1,0 +1,23 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000876",
+  "indizes": [
+    "1 Landesverfassung und Landesverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. Finanzgeschäfte-VO",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000876",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40018838",
+      "hash": "sha256:b5d8345c05bf939f3bc16265f675116a383f2d3f6d474c82e6da7776f9c14936",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgFinGebG/Finanzgeschaeft.lean"
+      ]
+    }
+  ]
+}
