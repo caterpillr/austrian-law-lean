@@ -4078,6 +4078,7 @@ import AustrianLawLean.Fragen.Vertragsbedienstete
 import AustrianLawLean.Fragen.VertragsbediensteteBeendigung
 import AustrianLawLean.Fragen.VertragsbediensteteBezuege
 import AustrianLawLean.Fragen.VertragsbediensteteBundAbwesenheit
+import AustrianLawLean.Fragen.VertragsbediensteteBundAltUniversitaet
 import AustrianLawLean.Fragen.VertragsbediensteteBundDienstvertrag
 import AustrianLawLean.Fragen.VertragsbediensteteBundEnde
 import AustrianLawLean.Fragen.VertragsbediensteteBundEntgelt
@@ -8760,6 +8761,7 @@ import AustrianLawLean.VBG.LehrpersonenKuendigung
 import AustrianLawLean.VBG.LehrpersonenPflichten
 import AustrianLawLean.VBG.Nebengebuehren
 import AustrianLawLean.VBG.PaedagogischerDienst
+import AustrianLawLean.VBG.Schulevaluation
 import AustrianLawLean.VBG.Schulleitung
 import AustrianLawLean.VBG.Schulqualitaetsmanagement
 import AustrianLawLean.VBG.SqmEntgelt
@@ -8768,6 +8770,10 @@ import AustrianLawLean.VBG.Universitaetsassistenten
 import AustrianLawLean.VBG.Universitaetslehrer
 import AustrianLawLean.VBG.Universitaetsprofessoren
 import AustrianLawLean.VBG.Urlaub
+import AustrianLawLean.VBG.Vertragsassistenten
+import AustrianLawLean.VBG.VertragsassistentenEntgelt
+import AustrianLawLean.VBG.Vertragsdozenten
+import AustrianLawLean.VBG.Vertragsprofessoren
 import AustrianLawLean.VBG.Verwaltungspraktikum
 import AustrianLawLean.VBG.Verwendung
 import AustrianLawLean.VbgAbgG.Strafen
