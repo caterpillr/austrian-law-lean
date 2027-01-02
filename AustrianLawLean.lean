@@ -6790,6 +6790,7 @@ import AustrianLawLean.SbgLVBG.Teilzeit
 import AustrianLawLean.SbgLVBG.Urlaub
 import AustrianLawLean.SbgLVBG.Zulagen
 import AustrianLawLean.SbgLWSchG.Berufsschulpflicht
+import AustrianLawLean.SbgLWSchG.Schulverhaeltnis
 import AustrianLawLean.SbgMBG.Abfertigung
 import AustrianLawLean.SbgMBG.Kuendigung
 import AustrianLawLean.SbgMBG.Urlaub
@@ -8013,6 +8014,7 @@ import AustrianLawLean.TirLPG.Hundehaltung
 import AustrianLawLean.TirLTWO.Wahlrecht
 import AustrianLawLean.TirLVwG.Ruhestand
 import AustrianLawLean.TirLWSchG.Berufsschulpflicht
+import AustrianLawLean.TirLWSchG.Schulverhaeltnis
 import AustrianLawLean.TirMSchG.Foerderung
 import AustrianLawLean.TirMSchG.Schulgeld
 import AustrianLawLean.TirNSchG.Baeume
