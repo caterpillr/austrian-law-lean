@@ -1,0 +1,5 @@
+## 2. Ausbildung, Arbeit und Soziales
+
+- **Nach der letzten Gehaltsstufe sagt der Wortlaut das Anfangsgehalt.** Steht in der Tabelle für die Entlohnungsstufe eines Vertragsbediensteten des Bundes kein Betrag, gebührt nach dem Wortlaut das Entgelt der niedrigsten Stufe mit Betrag; ob das auch über dem Ende der Tabelle gilt oder der letzte Betrag bleibt, ist offen (§ 19 Abs 1 VBG, `vbg_stufe_ueber_letztem_betrag_offen`).
+- **Die vierte Sonderzahlung kommt schon im November.** Beim Bund wird die Sonderzahlung für das vierte Vierteljahr am 15. November ausgezahlt, an freien Tagen davor (§ 18 Abs 2 VBG, `vbg_sonderzahlung_viertes_quartal_november`).
+- **Die Leistungsprämie nach der Flexibilisierungsklausel hängt an einem außer Kraft getretenen Gesetz.** Das Gehaltsgesetz knüpft sie an Bestimmungen des Bundeshaushaltsgesetzes 1986, das seit 2013 nicht mehr gilt; ob sie Vertragsbediensteten des Bundes noch gewährt werden kann, ist offen (§ 22b VBG mit § 112j Gehaltsgesetz, `vbg_leistungspraemie_nach_haushaltsrecht_offen`).
