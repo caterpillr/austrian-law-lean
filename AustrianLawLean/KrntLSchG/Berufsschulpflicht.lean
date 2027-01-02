@@ -63,7 +63,11 @@ Das Modell folgt deshalb dem Wortlaut.
   nicht: Die Pflicht besteht.
 * **Frühere Erfüllung vor dem 23. Dezember 2026**: § 21 K-LSchG alt nennt sie nicht. § 30 Abs 1 LFBAG 2024 (`NOR40261402`, seit
   19. April 2024) nimmt die in einem früheren Lehrverhältnis oder durch eine Fachschule erfüllte Schulpflicht aus: ab diesem Tag
-  `erfuellt`, davor `offen`.
+  `erfuellt`. Davor ist das Ergebnis `offen`, nach dem vollendeten 18. Lebensjahr aber `endetMit18`: Dann besteht so oder so keine
+  Pflicht.
+* **§ 30 Abs 1 LFBAG 2024 und die Altersgrenze**: Derselbe Satz beginnt: „Während der Lehrzeit ist die Absolvierung der land- und
+  forstwirtschaftlichen Berufsschule im Rahmen der bestehenden Schulvorschriften Pflicht“. Lesart: Er verlängert die Pflicht nicht über
+  die Altersgrenze des § 21 K-LSchG alt hinaus; bis 22. Dezember 2026 gilt auch nach dem 19. April 2024 `endetMit18`.
 * **Widersprüchliche Eingabe**: Ein am Stichtag bestehendes Lehrverhältnis, das erst später beginnt, ergibt `none`.
 * **Vollendung des 18. Lebensjahres (§ 21 Abs 1 alt)**: Das Ende fällt auf den Tag, an dem das 18. Lebensjahr vollendet ist
   (`plusJahre`). Bei einem Geburtstag am 29. Februar klemmt die Rechnung auf den 28. Februar; dieser Tag ist `offen`.
@@ -119,10 +123,10 @@ Das Modell folgt deshalb dem Wortlaut.
   sie am 22. Dezember 2026 noch nicht 18 war.
 * **Befreiung wegen des Schulweges braucht beides** (`weg_ohne_heim_ueberfuellt`): Der unzumutbare Schulweg genügt nicht; die Aufnahme
   in ein Schülerheim muss außerdem wegen Überfüllung nicht möglich sein.
-* **Arbeit ist keine Rechtfertigung** (`arbeit_keine_rechtfertigung`): außer sie fällt unter ein außergewöhnliches Ereignis (Abs 4 lit d).
+* **Arbeit ist keine Rechtfertigung** (`nein_nur_bei_arbeit`): außer sie fällt unter ein außergewöhnliches Ereignis (Abs 4 lit d).
 -/
 
--- Modultabelle: §§ 20 bis 26 und 110 Kärntner landwirtschaftliches Schulgesetz 1993 (Berufsschulpflicht vor und nach LGBl. Nr. 94/2026, Schulweg, Befreiung, Fernbleiben, Strafe) | `neu_ohne_altersgrenze`, `achtzehnter_endet`, `schulweg_ueber_120_nie_nein`, `weg_ohne_heim_ueberfuellt`
+-- Modultabelle: §§ 20 bis 26 und 110 Kärntner landwirtschaftliches Schulgesetz 1993 (Berufsschulpflicht vor und nach LGBl. Nr. 94/2026, Schulweg, Befreiung, Fernbleiben, Strafe) | `neu_ohne_altersgrenze`, `befreiung_person_genuegt`, `schulweg_ueber_120_nie_nein`, `weg_ohne_heim_ueberfuellt`
 
 namespace AustrianLawLean.KrntLSchG.Berufsschulpflicht
 
@@ -190,7 +194,8 @@ def pflichtAlt (l : Lage) (tag : Datum) : Pflicht :=
   if l.integrativ then .offen
   else if l.lehrverhaeltnis = false then .keinLehrverhaeltnis
   else if l.fachschuleAbgeschlossen then .erfuellt
-  else if l.vorherErfuellt then (if tag.lt lfbagAb then .offen else .erfuellt)
+  else if l.vorherErfuellt then
+    if tag.lt lfbagAb then (if !klemmeOffen l.geburt tag && (achtzehnter l.geburt).le tag then .endetMit18 else .offen) else .erfuellt
   else if l.allgemeineSchulpflichtErfuellt = false then .nochNichtBegonnen
   else if klemmeOffen l.geburt tag then .offen
   else if (achtzehnter l.geburt).le tag then .endetMit18
@@ -373,7 +378,8 @@ def strafeAm (tag : Datum) (verstossGegen26 : Wertung) : Option Strafdrohung :=
 
 /-! ## Beweise -/
 
-/-- Bis 22. Dezember 2026: Am oder nach der Vollendung des 18. Lebensjahres ist die Pflicht beendet (§ 21 Abs 1 alt). -/
+/-- Ausgewiesen (entfaltet die Definition). Bis 22. Dezember 2026: Am oder nach der Vollendung des 18. Lebensjahres ist die Pflicht beendet
+    (§ 21 Abs 1 alt). -/
 theorem achtzehnter_endet (l : Lage) (tag : Datum) (h1 : l.integrativ = false) (h2 : l.lehrverhaeltnis = true)
     (h3 : l.fachschuleAbgeschlossen = false) (h4 : l.allgemeineSchulpflichtErfuellt = true)
     (h5 : klemmeOffen l.geburt tag = false) (h6 : (achtzehnter l.geburt).le tag = true) (h7 : l.vorherErfuellt = false) :
@@ -381,11 +387,15 @@ theorem achtzehnter_endet (l : Lage) (tag : Datum) (h1 : l.integrativ = false) (
   simp [pflichtAlt, h1, h2, h3, h4, h5, h6, h7]
 
 /-- Seit 23. Dezember 2026 gibt es keine Altersgrenze: Wer in der Lehre steht, die Pflicht noch nicht erfüllt hat und entweder die Lehre
-    ab dem 23. Dezember 2026 begonnen hat oder an diesem Tag noch nicht 18 war, ist pflichtig, an jedem Tag der Lehre. -/
-theorem neu_ohne_altersgrenze (l : Lage) (h1 : l.integrativ = false) (h2 : l.lehrverhaeltnis = true)
+    ab dem 23. Dezember 2026 begonnen hat oder an diesem Tag noch nicht 18 war, ist pflichtig, an jedem Tag der Lehre ab dem
+    23. Dezember 2026. -/
+theorem neu_ohne_altersgrenze (l : Lage) (t : Datum) (ht : t.lt neuAb = false) (hf : t.lt fassungsbeginn = false)
+    (hl : t.lt l.lehrbeginn = false) (h1 : l.integrativ = false) (h2 : l.lehrverhaeltnis = true)
     (h3 : l.vorherErfuellt = false) (h4 : l.fachschuleAbgeschlossen = false)
-    (h5 : l.lehrbeginn.lt neuAb = false ∨ (achtzehnter l.geburt).lt neuAb = false) : pflichtNeu l = .besteht := by
-  rcases h5 with h5 | h5 <;> simp [pflichtNeu, h1, h2, h3, h4, h5]
+    (h5 : l.lehrbeginn.lt neuAb = false ∨ (achtzehnter l.geburt).lt neuAb = false) : pflichtAm t l = some .besteht := by
+  have h : pflichtNeu l = .besteht := by
+    rcases h5 with h5 | h5 <;> simp [pflichtNeu, h1, h2, h3, h4, h5]
+  simp [pflichtAm, ht, hf, hl, h]
 
 /-- Bis 120 Minuten ist der Schulweg zumutbar (§ 23 Abs 4 Satz 3). -/
 theorem schulweg_bis_120_zumutbar (m : Nat) (h : m ≤ 120) : schulwegZumutbar (some m) = .ja := by
@@ -403,7 +413,7 @@ theorem weg_ohne_heim_ueberfuellt (w : Wertung) : befreiung ⟨true, true, .nein
 theorem befreiung_person_genuegt (j : Bool) (b w : Wertung) (h : Bool) : befreiung ⟨true, j, b, w, h, .ja⟩ = .geboten := by
   cases j <;> cases b <;> cases w <;> cases h <;> rfl
 
-/-- Arbeit in Haushalt oder Landwirtschaft ist keine Rechtfertigung (§ 24 Abs 5). -/
+/-- Ausgewiesen (entfaltet die Definition): Arbeit in Haushalt oder Landwirtschaft ist keine Rechtfertigung (§ 24 Abs 5). -/
 theorem arbeit_keine_rechtfertigung : rechtfertigt .arbeit = .nein := rfl
 
 /-- Kein anderer Grund ergibt ein sicheres Nein: Die Liste des § 24 Abs 4 ist nicht abschließend. -/
@@ -418,6 +428,16 @@ theorem nein_nur_bei_arbeit (g : Grund) (h : rechtfertigt g = .nein) : g = .arbe
 
 /-- Lehrling, geboren am 10. Mai 2009, allgemeine Schulpflicht erfüllt. -/
 def musterLehrling : Lage := ⟨true, false, true, false, false, ⟨2009, 5, 10⟩, ⟨2025, 9, 1⟩⟩
+
+/-- Anwendung der allgemeinen Sätze auf Daten. -/
+example : pflichtAm ⟨2027, 5, 10⟩ musterLehrling = some .besteht :=
+  neu_ohne_altersgrenze musterLehrling _ (by decide) (by decide) (by decide) rfl rfl rfl rfl (Or.inr (by decide))
+example : pflichtAlt musterLehrling ⟨2027, 5, 10⟩ = .endetMit18 :=
+  achtzehnter_endet musterLehrling _ rfl rfl rfl rfl (by decide) (by decide) rfl
+example : befreiung ⟨true, true, .nein, .nein, false, .ja⟩ = .geboten := befreiung_person_genuegt true .nein .nein false
+/-- Früher erfüllt, vor dem 19. April 2024, aber schon über 18: keine Pflicht. -/
+example : pflichtAm ⟨2024, 1, 10⟩ { musterLehrling with vorherErfuellt := true, geburt := ⟨2000, 1, 1⟩, lehrbeginn := ⟨2023, 9, 1⟩ }
+    = some .endetMit18 := by decide
 
 /-- Vor dem 18. Geburtstag pflichtig; der Tag vor LGBl. Nr. 94/2026 kennt noch die Altersgrenze. -/
 example : pflichtAm ⟨2026, 9, 1⟩ musterLehrling = some .besteht := by decide

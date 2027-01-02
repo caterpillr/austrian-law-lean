@@ -44,6 +44,8 @@ Abgefragt am 2. Jänner 2027 (`K-LSchG`, Verfassungsgerichtshof, Oberster Gerich
 * **Vorbildung bei § 29 Abs 4 lit d** (Fachschule für Erwachsene): § 7 Abs 4 der Schulverordnung nennt den Lehrabschluss oder die 11.
   Schulstufe, ohne positiven Abschluss eine Eignungsprüfung. § 31 Abs 4 lit b verlangt eine Schulausbildung nach der allgemeinen
   Schulpflicht oder einen Lehrabschluss. Wer nur die Prüfung bestanden hat und weder das eine noch das andere hat, ist `offen`.
+* **„Bei fehlendem positiven Abschluss“ (§ 7 Abs 4 der Schulverordnung)**: Irgendeine Schulausbildung nach der allgemeinen Schulpflicht
+  zusammen mit der Eignungsprüfung genügt im Modell. Gegenlesart: Die Prüfung ersetzt nur den positiven Abschluss der 11. Schulstufe.
 
 ## Nicht modelliert
 

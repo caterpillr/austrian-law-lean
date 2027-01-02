@@ -73,7 +73,7 @@ Landesverwaltungsgerichte, nur Rechtssätze): kein Rechtssatz gefunden. Das Mode
   (§ 44 Abs 2 Z 2); eine Pflicht folgt daraus nicht.
 * Ausschluss (§ 51) und Befreiung von einzelnen Gegenständen (§ 29 Abs 3 mit § 7).
 * § 6 Abs 1, 2, 4 bis 6 (Fachrichtung, Anordnung der Fachschule, Schulzeit in anderen Ländern, nicht öffentliche Schulen).
-* § 7 Abs 1 Satz 2 „mit oder ohne Verpflichtung zur Ablegung von Prüfungen“, § 7 Abs 2 (Widerruf).
+* § 7 Abs 1 Satz 2 „mit oder ohne Verpflichtung zur Ablegung von Prüfungen“.
 * § 8 Abs 2 Satz 1 (Benachrichtigung ohne Aufschub), § 8 Abs 4 (Unterrichtsmittel nach Leistungsfähigkeit).
 * § 9 (Zuweisung), § 96 Abs 2 (Privatschulen).
 * § 10 bis § 95 (Schulorganisation, Unterricht, Prüfungen, Schulverhältnis); zur Aufnahme in die Fachschule siehe `OoeLFSchG.Fachschule`.
@@ -99,7 +99,7 @@ Landesverwaltungsgerichte, nur Rechtssätze): kein Rechtssatz gefunden. Das Mode
 
 -/
 
--- Modultabelle: §§ 5 bis 8 und 96 Oö. Land- und forstwirtschaftliches Schulgesetz (Berufsschulpflicht, Befreiung, Verantwortung, Meldung, Strafe) | `vorher_erfuellt_nicht_pflichtig`, `befugnis_keine_pflicht`, `minderjaehrig_neben`
+-- Modultabelle: §§ 5 bis 8 und 96 Oö. Land- und forstwirtschaftliches Schulgesetz (Berufsschulpflicht, Befreiung, Verantwortung, Meldung, Strafe) | `freiwillig_nur_nach_allgemeiner`, `behinderung_geboten`, `minderjaehrig_nie_allein`
 
 namespace AustrianLawLean.OoeLFSchG.Berufsschulpflicht
 
@@ -277,13 +277,13 @@ def strafeAm (tag : Datum) (verletzt : Absatz) : Option Strafdrohung :=
 
 /-! ## Beweise -/
 
-/-- Wer die Schulpflicht vor Beginn des Lehrverhältnisses erfüllt hat, ist während des Lehrverhältnisses nicht mehr pflichtig (§ 5 Abs 1). -/
+/-- Ausgewiesen (entfaltet die Definition). Wer die Schulpflicht vor Beginn des Lehrverhältnisses erfüllt hat, ist während des Lehrverhältnisses nicht mehr pflichtig (§ 5 Abs 1). -/
 theorem vorher_erfuellt_nicht_pflichtig (l : Lage) (h1 : l.lehrverhaeltnis = true) (h2 : l.vorherErfuellt = true) :
     pflicht l = .erfuelltVorLehrzeit := by
   unfold pflicht
   simp [h1, h2]
 
-/-- Ein Lehrling, der nicht vorher erfüllt hat, ist pflichtig (§ 5 Abs 1, „soweit“). -/
+/-- Ein Lehrling, der nicht vorher und nicht durch eine Fachschule erfüllt hat, ist pflichtig (§ 5 Abs 1, „soweit“; § 6 Abs 3). -/
 theorem lehrling_pflichtig (l : Lage) (h1 : l.lehrverhaeltnis = true) (h2 : l.vorherErfuellt = false) (h3 : l.durchFachschule = false) :
     pflicht l = .besteht := by
   unfold pflicht
@@ -296,17 +296,20 @@ theorem freiwillig_nur_nach_allgemeiner (l : Lage) (h1 : l.lehrverhaeltnis = fal
   simp only [h1, h2]
   cases l.hauptteilLandwirtschaft <;> simp
 
-/-- Die Befugnis aus persönlichen Gründen ist keine Pflicht zur Befreiung (§ 7 Abs 1 Satz 2). -/
-theorem befugnis_keine_pflicht : befreiung true true .nein .ja ≠ .geboten := by
-  decide
+/-- Ausgewiesen (entfaltet die Definition): Ohne den Fall des Satzes 1 geben persönliche Gründe eine Befugnis, keine Pflicht zur
+    Befreiung (§ 7 Abs 1 Satz 2). -/
+theorem befugnis_keine_pflicht (j : Bool) : befreiung true j .nein .ja = .befugnis := by
+  cases j <;> rfl
 
 /-- Eine behinderte Jugendliche, der der Besuch nicht zumutbar ist, ist zu befreien (§ 7 Abs 1 Satz 1). -/
 theorem behinderung_geboten (g : Wertung) : befreiung true true .ja g = .geboten := by
   cases g <;> rfl
 
-/-- Minderjährige sind nicht selbst verantwortlich; sie stehen neben den Erziehungsberechtigten (§ 8 Abs 1). -/
-theorem minderjaehrig_neben (e w : Bool) : verantwortlich true e w ≠ .selbst := by
-  cases e <;> cases w <;> simp [verantwortlich]
+/-- Minderjährige sind nie allein verantwortlich (nie `selbst`): Neben ihnen stehen die Erziehungsberechtigten oder an deren Stelle der
+    Lehrberechtigte (§ 8 Abs 1 Satz 2 und 4). Dass sie daneben selbst verantwortlich sind, steckt in der Bedeutung der Konstruktoren. -/
+theorem minderjaehrig_nie_allein (e : Bool) :
+    verantwortlich true e false = .erziehungsberechtigte ∧ verantwortlich true e true = .lehrberechtigter := by
+  cases e <;> exact ⟨rfl, rfl⟩
 
 /-- Volljährig und nicht entscheidungsfähig: der Text sagt nichts, das Ergebnis ist `offen` (§ 8 Abs 1). -/
 theorem volljaehrig_unentschieden_offen (w : Bool) : verantwortlich false false w = .offen := by
@@ -318,6 +321,10 @@ theorem volljaehrig_unentschieden_offen (w : Bool) : verantwortlich false false 
 def musterLehrling : Lage := ⟨true, false, false, true, .nein⟩
 
 example : pflicht musterLehrling = .besteht := rfl
+/-- Anwendung der allgemeinen Sätze auf Daten. -/
+example : pflicht musterLehrling = .besteht := lehrling_pflichtig musterLehrling rfl rfl rfl
+example : befreiung true false .nein .ja = .befugnis := befugnis_keine_pflicht false
+example : verantwortlich true true false = .erziehungsberechtigte := (minderjaehrig_nie_allein true).1
 example : zuWiderrufen .nein = .ja := rfl
 example : zuWiderrufen .ja = .nein := rfl
 example : pflicht { musterLehrling with vorherErfuellt := true } = .erfuelltVorLehrzeit := rfl
