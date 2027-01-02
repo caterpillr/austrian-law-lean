@@ -1,0 +1,72 @@
+import AustrianLawLean.KrntElWOG.Genehmigung
+import AustrianLawLean.KrntElWOG.Strafen
+import AustrianLawLean.OoeElWOG.Bewilligung
+import AustrianLawLean.OoeElWOG.Strafen
+import AustrianLawLean.StmkElWOG.Genehmigung
+import AustrianLawLean.StmkElWOG.Strafen
+
+/-!
+# Fragen: Erzeugungsanlagen nach den Elektrizitätswirtschaftsgesetzen von Kärnten, Oberösterreich und Steiermark
+
+Beispielfragen an die Module `KrntElWOG` (K-ElWOG 2011, §§ 6, 9, 15, 71), `OoeElWOG` (Oö. ElWOG 2006, §§ 6, 16, 63) und `StmkElWOG`
+(StmkElWOG 2005, §§ 5, 17, 64). Fassungen: siehe die Köpfe der Module. Die Antworten gelten für den Stand 2. Jänner 2027 und setzen
+voraus, dass keine weitere Ausnahme vorliegt, die der Text in § 6 Abs 2 (Kärnten), § 6 Abs 2 Z 3 bis 6 (Oberösterreich) oder § 5
+Abs 2 Z 1 bis 4 (Steiermark) nennt.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.ElWOGLaender
+
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+
+/-- **Frage:** Sie wollen in Kärnten eine Stromerzeugungsanlage mit 800 kW errichten, die keinem Notstrom dient. Brauchen Sie eine
+    Genehmigung nach dem Elektrizitätsrecht des Landes?
+    **Antwort:** Ja. Die Anlage hat mehr als 500 kW, also ist sie nach § 6 Abs 1 genehmigungspflichtig, es sei denn, eine Ausnahme nach
+    § 6 Abs 2 trifft zu. Weil sie höchstens 1000 kW hat, gilt das vereinfachte Verfahren (§ 9 Abs 1 lit b K-ElWOG 2011). -/
+theorem frage_krnt_800kw_genehmigung :
+    AustrianLawLean.KrntElWOG.genehmigungspflicht ⟨2026, 1, 2⟩ 800 nein = ja := by decide
+
+/-- **Frage:** Ihre Genehmigung in Kärnten ist am 10. Jänner 2024 rechtskräftig geworden, und Sie haben mit dem Bau noch nicht begonnen.
+    Erlischt die Genehmigung am 12. Jänner 2027?
+    **Antwort:** Ja. Die Frist von drei Jahren (§ 15 Abs 1 lit a K-ElWOG 2011) endet am Sonntag 10. Jänner 2027 und wird nach § 33 Abs 2 AVG auf
+    Montag 11. Jänner 2027 verschoben. Am 11. Jänner ist es offen, ob die Verschiebung für das Land gilt; am 12. Jänner ist die Genehmigung
+    erloschen, außer die Behörde hat die Frist verlängert. -/
+theorem frage_krnt_baubeginn_erloeschen :
+    AustrianLawLean.KrntElWOG.erloeschenLitA ⟨2024, 1, 10⟩ ⟨2027, 1, 12⟩ nein nein = ja := by decide
+
+/-- **Frage:** Sie wollen in Oberösterreich eine Wasserkraftanlage mit 350 kW bauen. Brauchen Sie eine elektrizitätsrechtliche Bewilligung?
+    **Antwort:** Nein. Wasserkraftanlagen bis 400 kW sind nach § 6 Abs 2 Z 1 Oö. ElWOG 2006 bewilligungsfrei. Vor der Errichtung müssen Sie das
+    Einvernehmen mit dem Netzbetreiber herstellen (§ 6 Abs 4). -/
+theorem frage_ooe_wasserkraft_350kw :
+    AustrianLawLean.OoeElWOG.bewilligungspflicht ⟨2026, 1, 2⟩ .wasserkraft 350 nein nein = nein := by decide
+
+/-- **Frage:** In Oberösterreich wollen Sie eine Photovoltaikanlage mit 1 200 kW auf dem Dach eines bestehenden Parkdecks errichten.
+    Brauchen Sie eine Bewilligung?
+    **Antwort:** Nein, wenn das Parkdeck eine künstliche Struktur ist, deren Hauptziel nicht die Solarenergie ist. Dann befreit § 6 Abs 2
+    Z 1a Oö. ElWOG 2006 auch Anlagen über 1 000 kW. Ohne diese Befreiung brauchen Sie eine Bewilligung. -/
+theorem frage_ooe_pv_parkdeck :
+    AustrianLawLean.OoeElWOG.bewilligungspflicht ⟨2026, 1, 2⟩ .photovoltaik 1200 ja nein = nein := by decide
+
+/-- **Frage:** Ein Verteilernetzbetreiber in Oberösterreich mit 60 000 angeschlossenen Kunden betreibt ein Netz ohne Konzession. Welche Strafe
+    droht ihm?
+    **Antwort:** Das ist offen. § 63 Abs 1 Z 4 Oö. ElWOG 2006 bestraft dieses Verhalten nur, wenn an das Netz mindestens 100 000 Kunden
+    angeschlossen sind (50 000 bis 100 000 Euro). Für das kleinere Netz nennt der Text keinen Rahmen; ob ein anderer Absatz greift, ist
+    nicht geprüft. -/
+theorem frage_ooe_netz_ohne_konzession_klein :
+    AustrianLawLean.OoeElWOG.Strafen.strafe ⟨2026, 1, 2⟩ 60000 .verteilerGross ja = .offen := by decide
+
+/-- **Frage:** Sie wollen in der Steiermark eine Photovoltaikanlage mit 800 kWp errichten. Brauchen Sie eine Genehmigung?
+    **Antwort:** Nein. Photovoltaikanlagen mit weniger als 1 000 kWp sind nach § 5 Abs 2 Z 5 StmkElWOG 2005 ausgenommen. Ab 1 000 kWp
+    brauchen Sie eine Genehmigung, auch wenn die Anlage nur 1 000 kWp hat. -/
+theorem frage_stmk_pv_800kwp :
+    AustrianLawLean.StmkElWOG.genehmigungspflicht ⟨2026, 1, 2⟩ 800 true nein = nein := by decide
+
+/-- **Frage:** Ihre Erzeugungsanlage in der Steiermark steht seit dem 20. Mai 2020 still. Erlischt die Genehmigung am 1. Juli 2025?
+    **Antwort:** Ja, wenn der Betrieb bis dahin nicht wieder aufgenommen ist und die Behörde die Frist nicht verlängert hat. Nach § 17 Abs 1
+    Z 2 StmkElWOG 2005 erlischt die Genehmigung, wenn der Betrieb der gesamten Anlage mehr als fünf Jahre unterbrochen ist. Fragen Sie vorher
+    nach einer Verlängerung nach § 17 Abs 2. -/
+theorem frage_stmk_stillstand_erloeschen :
+    AustrianLawLean.StmkElWOG.erloeschenZ2 ⟨2020, 5, 20⟩ ⟨2025, 7, 1⟩ nein nein = ja := by decide
+
+end AustrianLawLean.Fragen.ElWOGLaender

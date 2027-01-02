@@ -1,0 +1,184 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Elektrizitaet.Erloeschen
+
+/-!
+# Kärntner Elektrizitätswirtschafts- und -organisationsgesetz 2011: Genehmigung, vereinfachtes Verfahren und Erlöschen (§§ 6, 9, 15)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht Kärnten, Kärntner Elektrizitätswirtschafts- und -organisationsgesetz 2011 (K-ElWOG 2011),
+Gesetzesnummer 20000239, Gesamtfassung am 2. Jänner 2027. Dokumentnummern: § 6 `LKT40019724` (in Kraft seit 15. August 2024),
+§ 9 `LKT40019726` (seit 15. August 2024), § 15 `LKT40006978` (seit 1. März 2012; eine frühere Fassung führt das RIS nicht).
+Der Tag 15. August 2024 steht in der Inkrafttretensbestimmung des Änderungsgesetzes, die im Text nach § 75 steht („Dieses Landesgesetz
+tritt am 15. August 2024 in Kraft.“). Für Tage davor ist die Fassung nicht gelesen; die Funktionen geben dort `offen`.
+
+Zitate (Wortlaut der Gesamtfassung):
+* **§ 6 Abs 1:** „Die Errichtung und der Betrieb einer Erzeugungsanlage mit einer elektrischen Engpassleistung von mehr als 500 kW
+  bedürfen, unbeschadet der nach anderen Rechtsvorschriften erforderlichen Bewilligungen, einer elektrizitätswirtschaftsrechtlichen
+  Genehmigung.“
+* **§ 9 Abs 1:** „Erzeugungsanlagen, die nicht schon gemäß § 6 von der Bewilligungspflicht ausgenommen sind, a) die ausschließlich zur
+  ortsfesten Notstromversorgung bestimmt sind oder b) deren elektrische Engpassleistung höchstens 1000 kW beträgt, sind
+  elektrizitätswirtschaftsrechtlich in einem vereinfachten Verfahren zu genehmigen.“
+* **§ 15 Abs 1:** „Die elektrizitätswirtschaftsrechtliche Genehmigung erlischt, wenn a) mit der Errichtung der Erzeugungsanlage nicht
+  innerhalb von drei Jahren ab der Rechtskraft des Genehmigungsbescheides begonnen wird; b) die Voraussetzungen für den Betrieb der
+  Erzeugungsanlage nach Ablauf von fünf Jahren ab der Rechtskraft des Genehmigungsbescheides noch nicht vorliegen; c) der Betrieb nicht
+  innerhalb eines Jahres nach Vorliegen der Voraussetzungen für die Inbetriebnahme aufgenommen wird; d) der Inhaber der Genehmigung nach
+  § 14 Abs. 2 anzeigt, dass die Erzeugungsanlage stillgelegt wird, oder e) der Betrieb der Erzeugungsanlage ohne sachlich gerechtfertigten
+  Grund durch mehr als fünf Jahre unterbrochen wird.“
+* **§ 15 Abs 2:** „Die Behörde darf die Fristen nach Abs. 1 lit. a bis lit. c und lit. e erstrecken, wenn der Inhaber der
+  elektrizitätswirtschaftsrechtlichen Genehmigung glaubhaft nachweist, dass die Fristerstreckung wegen der erforderlichen Planungs- oder
+  Bauarbeiten oder aus betriebstechnischen Gründen erforderlich ist.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+**Lesarten und Annahmen:**
+* Die Leistung in § 6 und § 9 ist die Engpassleistung in ganzen kW. Der Text sagt nicht, ob eine Anlage mit 500,4 kW
+  „mehr als 500 kW“ hat; das Modell nimmt ganze kW.
+* § 6 Abs 2 (Ausnahmen, Z 1 bis 4: abfall-, gewerberechtliche und ähnliche Anlagen, Notstrom) ist nicht modelliert; die Antwort
+  darauf ist die Eingabe `ausnahme`. Ein Ausschluss nach einem anderen Gesetz (Abs 1 „unbeschadet …“) ist ebenfalls Eingabe.
+* § 9 setzt voraus, dass die Anlage nach § 6 genehmigungspflichtig ist („nicht schon gemäß § 6 ausgenommen“). Das Modell verknüpft
+  beides mit `und`.
+* Die Fristen des § 15 Abs 1 zählen ab der Rechtskraft, die Frist der lit c ab dem Vorliegen der Voraussetzungen für die
+  Inbetriebnahme; die Zählweise steht in `Elektrizitaet.Erloeschen`.
+
+## Geltungsbeginn
+
+Vor dem 15. August 2024 geben `genehmigungspflicht`, `vereinfacht` und `vereinfachtesVerfahren` `offen` aus; die Fassung
+davor ist nicht gelesen. Die Fristen des § 15 gelten seit dem 1. März 2012 (K-ElWOG 2011); für Tage davor geben die Funktionen `offen` aus.
+
+## Befunde
+
+* **Die Schwelle hat zwei Seiten (`genehmigungspflichtLeistung`).** Bei höchstens 500 kW steht fest, dass die Anlage nicht
+  genehmigungspflichtig ist (`nein`), auch wenn die Ausnahmen offen sind. Bei mehr als 500 kW entscheidet allein die Ausnahme.
+* **Das vereinfachte Verfahren ist breiter als die Schwelle von 500 kW:** Anlagen mit bis zu 1000 kW bekommen es, ohne dass
+  die Notstromfrage geklärt wäre (`vereinfacht`). Das ist im Wortlaut so angelegt („oder“).
+* **Erlöschen ist nach dem Fristende `ja`, nicht vorher.** Vor dem rechnerischen Ende ist die Genehmigung nie erloschen, auch nicht
+  bei noch nicht begonnenem Bau (`erloschen` ist dort `nein`).
+
+## Nicht modelliert
+
+* § 6 Abs 2 Z 1 bis 4 (Ausnahmen nach abfall-, gewerbe-, berg- und ähnlichen Vorschriften): Eingabe, nicht geprüft.
+* § 6 Abs 3 (Wesentlichkeit der Änderung), § 7 (Antrag), §§ 8, 10, 11 (Verfahren und Voraussetzungen: Nachbarn, Gefährdung),
+  § 9a bis 9c (Anlaufstelle und Beschleunigung für erneuerbare Energie, Fristen von 30 und 45 Tagen; Fassung seit 21. Februar 2026).
+* § 15 Abs 3 (Feststellung des Erlöschens, Beseitigung), § 15 Abs 2 (Erstreckung: nur als Eingabe `verlaengert`).
+* Die Kärntner Photovoltaikanlagen-Verordnung 2024 (K-PhV 2024, Gesetzesnummer 20000941) steht mit eigenen Bestimmungen neben dem
+  Gesetz und ist nicht gelesen.
+-/
+
+-- Modultabelle: §§ 6, 9, 15 K-ElWOG 2011 (Genehmigungspflicht über 500 kW, vereinfachtes Verfahren bis 1000 kW, Erlöschen) | `krnt_genehmigungspflicht_schwelle`, `krnt_vereinfacht_schwelle`, `krnt_erloeschen_litb`
+
+namespace AustrianLawLean.KrntElWOG
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Elektrizitaet.Erloeschen
+
+/-- Beginn der Fassung von § 6 und § 9 (Änderungsgesetz, in Kraft 15. August 2024). -/
+def fassungAb : Datum := ⟨2024, 8, 15⟩
+
+/-- § 6 Abs 1: Genehmigungspflicht bei mehr als 500 kW. `ausnahme` ist die Antwort auf § 6 Abs 2 und anderes Recht. Bis 500 kW
+    steht die Genehmigungspflicht fest nicht. -/
+def genehmigungspflichtLeistung (kw : Nat) (ausnahme : Wertung) : Wertung :=
+  if kw ≤ 500 then nein else nicht ausnahme
+
+/-- `genehmigungspflichtLeistung` für das Datum `stichtag`; vor dem 15. August 2024 `offen`. -/
+def genehmigungspflicht (stichtag : Datum) (kw : Nat) (ausnahme : Wertung) : Wertung :=
+  if Datum.le fassungAb stichtag then genehmigungspflichtLeistung kw ausnahme else offen
+
+/-- § 9 Abs 1 lit a und b: vereinfachtes Verfahren, wenn die Anlage ausschließlich zur ortsfesten Notstromversorgung bestimmt ist
+    (`notstrom`) oder höchstens 1000 kW hat. Bis 1000 kW steht es fest. -/
+def vereinfachtLeistung (kw : Nat) (notstrom : Wertung) : Wertung :=
+  if kw ≤ 1000 then ja else notstrom
+
+/-- `vereinfachtLeistung` für das Datum `stichtag`; vor dem 15. August 2024 `offen`. -/
+def vereinfacht (stichtag : Datum) (kw : Nat) (notstrom : Wertung) : Wertung :=
+  if Datum.le fassungAb stichtag then vereinfachtLeistung kw notstrom else offen
+
+/-- § 9 insgesamt: die Anlage ist nach § 6 genehmigungspflichtig (`und`) und fällt unter lit a oder b. -/
+def vereinfachtesVerfahren (stichtag : Datum) (kw : Nat) (ausnahme notstrom : Wertung) : Wertung :=
+  und (genehmigungspflicht stichtag kw ausnahme) (vereinfacht stichtag kw notstrom)
+
+/-- Beginn der Fassung von § 15 (K-ElWOG 2011 in Kraft 1. März 2012); davor galt das Gesetz von 2006, nicht gelesen: `offen`. -/
+def fassungAb15 : Datum := ⟨2012, 3, 1⟩
+
+/-- § 15 Abs 1 lit a: Beginn der Errichtung binnen drei Jahren ab Rechtskraft (`begonnen` = bis zum Fristende begonnen). -/
+def erloeschenLitA (rechtskraft stichtag : Datum) (begonnen verlaengert : Wertung) : Wertung :=
+  if Datum.le fassungAb15 stichtag then erloschenNachFrist rechtskraft 3 stichtag begonnen verlaengert else offen
+
+/-- § 15 Abs 1 lit b: Voraussetzungen für den Betrieb binnen fünf Jahren ab Rechtskraft. -/
+def erloeschenLitB (rechtskraft stichtag : Datum) (voraussetzungen verlaengert : Wertung) : Wertung :=
+  if Datum.le fassungAb15 stichtag then erloschenNachFrist rechtskraft 5 stichtag voraussetzungen verlaengert else offen
+
+/-- § 15 Abs 1 lit c: Betriebsaufnahme binnen eines Jahres ab dem Vorliegen der Voraussetzungen für die Inbetriebnahme
+    (`vorliegend` ist dieses Datum). -/
+def erloeschenLitC (vorliegend stichtag : Datum) (aufgenommen verlaengert : Wertung) : Wertung :=
+  if Datum.le fassungAb15 stichtag then erloschenNachFrist vorliegend 1 stichtag aufgenommen verlaengert else offen
+
+/-- § 15 Abs 1 lit d: Anzeige der Stilllegung durch den Inhaber (`ja`: erloschen). -/
+def erloeschenLitD (angezeigt : Wertung) : Wertung := angezeigt
+
+/-- § 15 Abs 1 lit e: Unterbrechung des Betriebs durch mehr als fünf Jahre ohne sachlich gerechtfertigten Grund. `erledigt` heißt:
+    der Betrieb ist bis zum Fristende wieder aufgenommen oder die Unterbrechung ist sachlich gerechtfertigt. -/
+def erloeschenLitE (unterbrochenSeit stichtag : Datum) (erledigt verlaengert : Wertung) : Wertung :=
+  if Datum.le fassungAb15 stichtag then erloschenNachFrist unterbrochenSeit 5 stichtag erledigt verlaengert else offen
+
+/-- § 15 Abs 1 insgesamt: erloschen, wenn eine der Regeln lit a bis lit e erfüllt ist. -/
+def erloschen (rechtskraft vorliegend unterbrochenSeit stichtag : Datum)
+    (begonnen voraussetzungen aufgenommen unterbrechungErledigt angezeigt verlaengert : Wertung) : Wertung :=
+  if Datum.le fassungAb15 stichtag then
+    oder (oder (oder (oder (erloeschenLitA rechtskraft stichtag begonnen verlaengert)
+                            (erloeschenLitB rechtskraft stichtag voraussetzungen verlaengert))
+                       (erloeschenLitC vorliegend stichtag aufgenommen verlaengert))
+                  (erloeschenLitE unterbrochenSeit stichtag unterbrechungErledigt verlaengert))
+          (erloeschenLitD angezeigt)
+  else offen
+
+/-! ## Beispiele -/
+
+/-- Leistung an der Schwelle: 500 kW ist nicht genehmigungspflichtig, 501 kW schon (ohne Ausnahme). -/
+example : genehmigungspflichtLeistung 500 offen = nein := by decide
+example : genehmigungspflichtLeistung 501 nein = ja := by decide
+
+/-- Eine bewilligte Ausnahme nimmt eine Anlage über 500 kW heraus; eine offene Ausnahme lässt es offen. -/
+example : genehmigungspflichtLeistung 800 ja = nein := by decide
+example : genehmigungspflichtLeistung 800 offen = offen := by decide
+
+/-- Vor dem 15. August 2024 gibt es kein Ergebnis, auch bei 10 000 kW. -/
+example : genehmigungspflicht ⟨2024, 8, 14⟩ 10000 nein = offen := by decide
+example : genehmigungspflicht ⟨2024, 8, 15⟩ 10000 nein = ja := by decide
+
+/-- Vereinfachtes Verfahren: 1000 kW ja, 1001 kW nur mit Notstrom. -/
+example : vereinfachtLeistung 1000 nein = ja := by decide
+example : vereinfachtLeistung 1001 nein = nein := by decide
+example : vereinfachtLeistung 1001 ja = ja := by decide
+
+/-- Eine Anlage von 400 kW ist nach § 6 genehmigungspflichtig? Nein: 400 kW liegen unter der Schwelle, also ist § 9 nicht einschlägig. -/
+example : vereinfachtesVerfahren ⟨2026, 1, 2⟩ 400 nein nein = nein := by decide
+
+/-- Erlöschen nach § 15 lit a: Rechtskraft am Mittwoch 10. Jänner 2024; das Fristende 10. Jänner 2027 ist ein Sonntag, verschoben
+    wird auf Montag 11. Jänner 2027. Zwischen 10. und 11. Jänner ist es `offen`, danach `ja`, wenn nichts begonnen ist. -/
+example : erloeschenLitA ⟨2024, 1, 10⟩ ⟨2027, 1, 10⟩ nein nein = nein := by decide
+example : erloeschenLitA ⟨2024, 1, 10⟩ ⟨2027, 1, 11⟩ nein nein = offen := by decide
+example : erloeschenLitA ⟨2024, 1, 10⟩ ⟨2027, 1, 12⟩ nein nein = ja := by decide
+example : erloeschenLitA ⟨2024, 1, 10⟩ ⟨2027, 1, 12⟩ ja nein = nein := by decide
+
+/-- Erlöschen nach § 15 lit c: Voraussetzungen am 1. März 2026 vorliegend; Betrieb bis 2. März 2027 nicht aufgenommen: ja. -/
+example : erloeschenLitC ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ nein nein = nein := by decide
+example : erloeschenLitC ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ nein nein = ja := by decide
+
+/-- Ganzes Erlöschen: ist alles erledigt, erlischt nichts; bleibt nur die Unterbrechung (lit e) offen, erlischt die Genehmigung. -/
+example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2025, 5, 21⟩
+    ja ja ja ja nein nein = nein := by decide
+example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2025, 5, 21⟩
+    ja ja ja nein nein nein = ja := by decide
+/-- Die Anzeige der Stilllegung (lit d) allein genügt. -/
+example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 21⟩
+    ja ja ja ja ja nein = ja := by decide
+/-- Vor dem 1. März 2012 gilt der Text nicht: `offen`. -/
+example : erloschen ⟨2010, 5, 20⟩ ⟨2010, 5, 20⟩ ⟨2010, 5, 20⟩ ⟨2011, 12, 31⟩
+    nein nein nein nein nein nein = offen := by decide
+
+end AustrianLawLean.KrntElWOG
