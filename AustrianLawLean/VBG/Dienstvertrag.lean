@@ -50,6 +50,7 @@ Abgefragt am 1. Jänner 2027: `ris.py judikatur "VBG §4"` (28 Treffer, die erst
 
 ## Nicht modelliert
 
+* Vertretungszeiten vor 1999 zählen nach § 80 höchstens ein Jahr; die gekürzte Zeit rechnet `VBG.GeheimhaltungBefristung.befristungsstand80`.
 * Die Rechtsfolge eines fehlenden Schriftstücks oder Mangels der Angaben: Das VBG nennt keine.
 * Die Angaben des § 4 Abs 2 sind Listeneinträge; ihr Inhalt im Einzelnen wird nicht geprüft.
 

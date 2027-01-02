@@ -124,8 +124,8 @@ def impfstoffDirektAbgabe (whoPandemieAusgerufen zugelassenH1N1Impfstoff : Bool)
 /-- § 94e Abs 1 Z 2: Darf von der Gebietskörperschaft oder dem Verteilungszentrum an eine Impfstelle weitergegeben werden? Dritte dürfen dabei helfen.
     * @key p94e/abs1/z2/satz1
     * @key p94e/abs1/z2/satz2 -/
-def impfstoffWeitergabe (whoPandemieAusgerufen : Bool) (von_ an_ : Impfempfaenger) : Wertung :=
-  if whoPandemieAusgerufen && (von_ = .gebietskoerperschaft || von_ = .verteilungszentrum) && an_ = .impfstelle then .ja else .offen
+def impfstoffWeitergabe (whoPandemieAusgerufen zugelassenH1N1Impfstoff : Bool) (von_ an_ : Impfempfaenger) : Wertung :=
+  if whoPandemieAusgerufen && zugelassenH1N1Impfstoff && (von_ = .gebietskoerperschaft || von_ = .verteilungszentrum) && an_ = .impfstelle then .ja else .offen
 
 /-- Wer bevorratete Arzneimittel zurückbekommen darf (§ 94e Abs 2). -/
 inductive Ruecknehmer where
@@ -197,9 +197,9 @@ theorem amg_krise_uebrige :
     impfstoffDirektAbgabe true true .hersteller .gebietskoerperschaft = .ja ∧ impfstoffDirektAbgabe true true .zulassungsinhaber .verteilungszentrum = .ja ∧
     impfstoffDirektAbgabe false true .hersteller .gebietskoerperschaft = .offen ∧ impfstoffDirektAbgabe true false .hersteller .gebietskoerperschaft = .offen ∧
     impfstoffDirektAbgabe true true .andere .gebietskoerperschaft = .offen ∧ impfstoffDirektAbgabe true true .hersteller .impfstelle = .offen ∧
-    impfstoffWeitergabe true .gebietskoerperschaft .impfstelle = .ja ∧ impfstoffWeitergabe true .verteilungszentrum .impfstelle = .ja ∧
-    impfstoffWeitergabe true .andere .impfstelle = .offen ∧ impfstoffWeitergabe true .gebietskoerperschaft .andere = .offen ∧
-    impfstoffWeitergabe false .gebietskoerperschaft .impfstelle = .offen ∧
+    impfstoffWeitergabe true true .gebietskoerperschaft .impfstelle = .ja ∧ impfstoffWeitergabe true true .verteilungszentrum .impfstelle = .ja ∧
+    impfstoffWeitergabe true true .andere .impfstelle = .offen ∧ impfstoffWeitergabe true true .gebietskoerperschaft .andere = .offen ∧
+    impfstoffWeitergabe false true .gebietskoerperschaft .impfstelle = .offen ∧ impfstoffWeitergabe true false .gebietskoerperschaft .impfstelle = .offen ∧
     krisenVorratRueckgabe true true .oeffentlicheApotheke = .ja ∧ krisenVorratRueckgabe true true .andere = .offen ∧
     krisenVorratRueckgabe false true .hersteller = .offen ∧ krisenVorratRueckgabe true false .hersteller = .offen ∧
     abgelaufenAusKrisenvorrat true true .vorraetigHalten = .ja ∧ abgelaufenAusKrisenvorrat true true .abgabeZurVorratshaltung = .ja ∧

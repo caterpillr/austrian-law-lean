@@ -99,7 +99,7 @@ inductive Empfaenger where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 80 Abs 3: Darf das Bundesamt übermitteln? `notwendig`: zur Erfüllung der Aufgaben der Stelle erforderlich; `zusatz`: die Zusatzbedingung der Ziffer (Z 3 Aufgaben zugewiesen, Z 4 im Interesse der Volksgesundheit tätig,
+/-- § 80 Abs 3: Darf das Bundesamt übermitteln? `notwendig`: im Sinn des Zwecks nach Abs 1 (Arzneimittelsicherheit, Schutz von Leben und Gesundheit) und zur Erfüllung der Aufgaben der Stelle erforderlich; `zusatz`: die Zusatzbedingung der Ziffer (Z 3 Aufgaben zugewiesen, Z 4 im Interesse der Volksgesundheit tätig,
     Z 5 wesentliche Voraussetzung ihrer Aufgaben, Z 6 bringt Arzneimittel in Verkehr oder wendet sie an und Sicherheit verlangt es, Z 8 Übermittlungspflicht besteht). Wer nicht in der Liste steht, ist offen.
     * @key p80/abs3/satz1
     * @key p80/abs3/satz2
