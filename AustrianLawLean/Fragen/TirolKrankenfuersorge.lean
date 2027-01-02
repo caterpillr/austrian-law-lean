@@ -30,7 +30,7 @@ theorem tirol_kf_frage_lehrer_fahrt_25km :
     Landeslehrer.fahrtkostenErsatz 25000 ja = ja := by
   decide
 
-/-- **Frage:** Sie sind Landeslehrer in Tirol. Ihr Kuraufenthalt dauerte drei Wochen, und im letzten Jahr hatten Sie schon einen Kuraufenthalt. Bekommen Sie einen zweiten ersetzt?
+/-- **Frage:** Sie sind Landeslehrer in Tirol. Ihr Kuraufenthalt dauerte drei Wochen, und ein halbes Jahr davor hatten Sie schon einen Kuraufenthalt. Bekommen Sie einen zweiten ersetzt?
     **Antwort:** Nein. Kuraufenthalte werden innerhalb eines Jahres nur einmal gewährt (§ 14 Abs 5). Das Modell zählt die zwölf Monate vor dem Antritt (Lesart). Die Kosten ärztlich verordneter Kuranwendungen können bei medizinischer Notwendigkeit trotzdem ersetzt werden (Satz 2). -/
 theorem tirol_kf_frage_lehrer_kur_zweiter :
     Landeslehrer.kur 21 offen ja ja 1 1 = nein := by

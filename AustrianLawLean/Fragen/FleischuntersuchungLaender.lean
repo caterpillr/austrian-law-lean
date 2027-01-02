@@ -21,7 +21,7 @@ theorem frage_slbg_ferkel_mindest :
   decide
 
 /-- **Frage:** Sie lassen in Salzburg am Samstag um 22:30 Uhr zwanzig Rinder (über sechs Monate) untersuchen. Wird die Gebühr verdoppelt?
-    **Antwort:** Ja. Samstage zählen zu den Werktagen, und für Werktage zwischen 22:00 und 5:30 Uhr kommen 100 % dazu: statt 241,60
+    **Antwort:** Ja, in der Lesart des Modells: Samstage zählen zu den Werktagen (§ 1 Abs 1: „an Werktagen, ausgenommen Samstage“), und für Werktage zwischen 22:00 und 5:30 Uhr kommen 100 % dazu: statt 241,60
     Euro sind es 483,20 Euro (§ 2 Abs 1 der Salzburger Verordnung). -/
 theorem frage_slbg_samstag_nacht :
     SlbgFleischUGV.Gebuehren.gebuehrArbeitsgang ⟨2026, 6, 6⟩ .samstag 1350 [(.rindEinhuferUeber6, 20)] false = .betrag 48320 := by

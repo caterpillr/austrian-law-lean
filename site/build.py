@@ -2684,7 +2684,7 @@ FRAGEN_GRUPPE = {
     "ZulagenBund": 3,  # AustrianLawLean/Fragen/ZulagenBund.lean (Einsatzzulage im Bundesheer, Prüfungstaxen des Bundes)
     "IPPCAnlagen": 6,  # AustrianLawLean/Fragen/IPPCAnlagen.lean (Bgld. IAG, Ktn. IPPC-AnlG)
     "Fleischuntersuchung": 2,  # AustrianLawLean/Fragen/Fleischuntersuchung.lean (Kärnten, Steiermark)
-    "EhrungenRest2": 2,  # AustrianLawLean/Fragen/EhrungenRest2.lean (Salzburger Landeswappen: Führung, Erlöschen, Sitzverlegung)
+    "EhrungenRest2": 7,  # AustrianLawLean/Fragen/EhrungenRest2.lean (Salzburger Landeswappen: Führung, Erlöschen, Sitzverlegung)
     "WahlkammernKaernten": 7,  # AustrianLawLean/Fragen/WahlkammernKaernten.lean (K-LWKWO 1991, Kärnten)
     "KrntHeizVOGrenzwerte": 3,  # AustrianLawLean/Fragen/KrntHeizVOGrenzwerte.lean (K-HeizVO: Grenzwerte, Brennstoffe, Sanierung, Entgelt)
     "OoGemUnfallVO": 2,  # AustrianLawLean/Fragen/OoGemUnfallVO.lean (OÖ Abfindung Gemeinde-Unfallfürsorge)
