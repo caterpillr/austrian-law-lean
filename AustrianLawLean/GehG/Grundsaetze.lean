@@ -42,6 +42,8 @@ Für §§ 1 bis 6 sind die Personen Beamtinnen und Beamte des Bundes (Dienststan
 
 ## Nicht modelliert
 
+* Die Fristenunterbrechungen des Jahres 2020 (COVID-19) sind bei der Verjährung nicht eingerechnet; kommt eine in Betracht, ist `hemmungOderUnterbrechung`
+  mit `offen` einzugeben.
 * § 2 ist nur als Aufzählung modelliert; welche Bezüge je Gruppe gebühren, steht in den besonderen Abschnitten.
 * Die Geringfügigkeitsgrenze nach § 5 Abs 2 ASVG ist Eingabe, ebenso die Entscheidung, welche Person vorgeht (`GehG.Bezuege.gehtVor`).
 * Keine Rechnung zur Höhe der Nachzahlung nach § 13.
