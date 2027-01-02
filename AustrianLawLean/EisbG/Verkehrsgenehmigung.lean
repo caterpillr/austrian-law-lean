@@ -36,7 +36,7 @@ Treffer VwGH/VfGH/OGH: § 15 1/0/0, §§ 15a bis 15k 0/0/0. Der Treffer zu § 15
 
 * Zeitlich: Gerechnet wird die geltende Fassung. § 9b, § 12 Abs 1a, § 14c, § 15c, § 15j Abs 2, § 17 und § 17c gelten in der Fassung BGBl I 115/2024 erst ab dem Tag nach dessen Kundmachung (§ 245 Abs 14); für Sachverhalte davor ist das Modell nicht anwendbar.
 * Die Fünfjahreszeiträume des § 15h Abs 1 werden fortlaufend ab der Verkehrseröffnung gezählt.
-* „Sechs Monate lang eingestellt“ ist erfüllt, wenn seit dem ersten Tag der Einstellung mehr als sechs Monate vergangen sind (also erst am Tag nach dem Monatstag).
+* Die sechsmonatige Einstellung ist erfüllt, wenn seit dem ersten Tag der Einstellung mehr als sechs Monate vergangen sind (also erst am Tag nach dem Monatstag).
 * Die Frist des § 15f ist eine Höchstfrist der Behörde; fällt ihr Ende auf einen freien Tag, ist die Rechtzeitigkeit dazwischen `offen`. Was bei Säumnis gilt, sagt § 15f nicht.
 * Richtlinie 2012/34/EU ist nicht nachgelesen; Verweise darauf werden nicht ausgelegt.
 

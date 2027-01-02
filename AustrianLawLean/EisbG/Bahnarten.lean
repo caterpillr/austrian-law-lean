@@ -43,8 +43,8 @@ Treffer VwGH/VfGH/OGH: § 1 20/0/1, § 1a 3/1/0, § 1b 4/0/0, § 2 0/2/0, § 3 2
 * @nicht-modelliert 10011302/p1f: reine Begriffsbestimmung (Stadt- und Vorortverkehr); wann ein Dienst dazu gehört, ist Eingabe bei § 16.
 * @nicht-modelliert 10011302/p1g: reine Begriffsbestimmung (Regionalverkehr); Eingabe bei § 16.
 * @nicht-modelliert 10011302/p7/t1/satz2: Anschlussbahnen werden nach der Art der Betriebsführung eingeteilt, ohne Rechtsfolge in diesen Paragrafen.
-* @nicht-modelliert 10011302/p7/z1: Art „Eigenbetrieb mit Triebfahrzeugen“, ohne eigene Folge.
-* @nicht-modelliert 10011302/p7/z2: Art „Eigenbetrieb mit Verschubeinrichtungen“, ohne eigene Folge.
+* @nicht-modelliert 10011302/p7/z1: Art Eigenbetrieb mit Triebfahrzeugen, ohne eigene Folge.
+* @nicht-modelliert 10011302/p7/z2: Art Eigenbetrieb mit Verschubeinrichtungen, ohne eigene Folge.
 * @nicht-modelliert 10011302/p7/z3: Art „ohne Eigenbetrieb“, ohne eigene Folge.
 * @nicht-modelliert 10011302/p9: Beschreibung der gemeinsamen Sicherheitsmethoden, die die Europäische Kommission erlässt; Folgen im 11. Teil.
 * @nicht-modelliert 10011302/p9a: Beschreibung der gemeinsamen Sicherheitsziele der Europäischen Kommission; Folgen im 11. Teil.
@@ -371,7 +371,7 @@ inductive Regelquelle where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 9b Abs 3: Ist die Quelle eine „anerkannte Regel der Technik“? `ersatzfall`: keine TSI anwendbar oder keine in den TSI angeführte Norm kommt zur Anwendung. Die Aufzählung ist mit „insbesondere“ nicht abschließend.
+/-- § 9b Abs 3: Ist die Quelle eine anerkannte Regel der Technik? `ersatzfall`: keine TSI anwendbar oder keine in den TSI angeführte Norm kommt zur Anwendung. Die Aufzählung ist mit „insbesondere“ nicht abschließend.
     * @key 10011302/p9b/abs3 -/
 def anerkannteRegel (q : Regelquelle) (ersatzfall : Bool) : Wertung :=
   match q with
