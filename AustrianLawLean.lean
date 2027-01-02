@@ -2090,9 +2090,17 @@ import AustrianLawLean.BVG.VolksanwaltschaftOrganisationAllaussagen
 import AustrianLawLean.BVG.Vollziehung
 import AustrianLawLean.BVwAbgV.Tarif
 import AustrianLawLean.BWAG.Abgabe
+import AustrianLawLean.BWG.Ausnahmen
 import AustrianLawLean.BWG.Bankgeheimnis
 import AustrianLawLean.BWG.Bankgeschaefte
+import AustrianLawLean.BWG.Begriffe
+import AustrianLawLean.BWG.Erloeschen
+import AustrianLawLean.BWG.Konzession
+import AustrianLawLean.BWG.Kreditinstitut
+import AustrianLawLean.BWG.Mutterunternehmen
+import AustrianLawLean.BWG.Niederlassung
 import AustrianLawLean.BWG.Sparbuch
+import AustrianLawLean.BWG.Voraussetzungen
 import AustrianLawLean.BZG.Betriebszeiten
 import AustrianLawLean.CHlG.Hilfeleistungen
 import AustrianLawLean.DevG.Inlaender
@@ -3032,6 +3040,7 @@ import AustrianLawLean.Fragen.AutoUmbauUndImport
 import AustrianLawLean.Fragen.AutoUndKennzeichen
 import AustrianLawLean.Fragen.AVRAG
 import AustrianLawLean.Fragen.BankenEinlagen
+import AustrianLawLean.Fragen.BankKonzession
 import AustrianLawLean.Fragen.Basiskonto
 import AustrianLawLean.Fragen.BauAbstaendeAufzug
 import AustrianLawLean.Fragen.Bauen
