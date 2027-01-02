@@ -3995,6 +3995,7 @@ import AustrianLawLean.Fragen.StiftungUmwelthaftung
 import AustrianLawLean.Fragen.StmkBedienstetenschutz
 import AustrianLawLean.Fragen.StmkGemVerbOG
 import AustrianLawLean.Fragen.StmkHKanl
+import AustrianLawLean.Fragen.StmkLehrerDiensthoheit
 import AustrianLawLean.Fragen.StmkStrassenOeffentlich
 import AustrianLawLean.Fragen.StmkZusammenlegung
 import AustrianLawLean.Fragen.Strafprozess
@@ -7527,6 +7528,8 @@ import AustrianLawLean.StKJHG.Kostentragung
 import AustrianLawLean.StKJHG.Pflege
 import AustrianLawLean.StKJHG.Strafen
 import AustrianLawLean.StKJHG.Zustaendigkeit
+import AustrianLawLean.StLLDAG.Gesetz
+import AustrianLawLean.StLLDAG.Verordnung
 import AustrianLawLean.StLSG.Hundekunde
 import AustrianLawLean.StLSG.Strafrahmen
 import AustrianLawLean.StLSG.Tatbestaende
@@ -7745,6 +7748,8 @@ import AustrianLawLean.StmkWFG.Mietzins
 import AustrianLawLean.StmkWFG.Nutzung
 import AustrianLawLean.StmkWFG.Sanierung
 import AustrianLawLean.StmkZLG.Zusammenlegung
+import AustrianLawLean.StMuLG.Besoldung
+import AustrianLawLean.StMuLG.Dienstrecht
 import AustrianLawLean.StPO.AbbrechungErmittlungsverfahren
 import AustrianLawLean.StPO.AbsehenEinleitung
 import AustrianLawLean.StPO.AbstimmungWahrspruch
