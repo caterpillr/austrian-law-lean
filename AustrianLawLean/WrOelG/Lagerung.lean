@@ -98,7 +98,7 @@ def pflichtWandMitOeffnung : Mengenklasse → Option Nat
   | .b => some 10
   | .c => none
 
-/-- Pflichtabstand zu „sonstigen Wänden und brennbaren Lagerungen“ (§ 10 Abs 1 lit a Z 3). Klasse b nennt dafür keinen Abstand. -/
+/-- Pflichtabstand zu „sonstigen Wänden und zu brennbaren Lagerungen“ (§ 10 Abs 1 lit a Z 3). Klasse b nennt dafür keinen Abstand. -/
 def pflichtSonstigeWand : Mengenklasse → Option Nat
   | .a => some 12
   | .b => none
