@@ -6,14 +6,18 @@ import AustrianLawLean.GehG.Gehaltsschema
 Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Vertragsbedienstetengesetz 1948 (VBG, Gesetzesnummer 10008115)
 § 19 (`NOR40172464`), § 21 (`NOR40133907`), § 71 (`NOR40274556`, Fassungsbeginn 1. Juli 2026), § 77 (`NOR40172501`). Eine Fassung dieser Paragraphen mit Wirkung
 ab 1. Jänner 2027 oder später ist im RIS nicht kundgemacht (Abfrage mit Fassungsdatum 1. 6. 2027: dieselben Dokumentnummern); ein Abschluss für 2027 ist nicht
-bekannt und nicht modelliert. Die Beendigung des Dienstverhältnisses steht im Modul `VBG.Beendigung`.
+bekannt und nicht modelliert. Die Beendigung des Dienstverhältnisses steht im Modul `VBG.Beendigung`, die Entlohnungsschemata I und II in `VBG.Entgeltschemata`, der Vorbildungsausgleich
+und die Überstellung in `VBG.Einstufung`, Anfall, Auszahlung und Verjährung in `VBG.Bezuege`.
 
 Zitate:
 * **§ 19 Abs 1 Satz 4 und Abs 2 Satz 1 VBG:** „Für die Einstufung und die weitere Vorrückung ist das Besoldungsdienstalter maßgebend. (2) Die Vorrückung in die
   nächsthöhere Entlohnungsstufe erfolgt mit dem ersten Tag jenes Monats, der auf den Tag folgt, an dem die oder der Vertragsbedienstete weitere zwei Jahre ihres oder seines
   Besoldungsdienstalters vollendet (Vorrückungstermin).“ Das ist, bis auf die Bezeichnung der Personen und der Stufe, der Wortlaut von § 8 Abs 2 Satz 1 GehG; das Modell verwendet dieselbe
   Rechnung (`GehG.Gehaltsschema.stufeAm`).
+* **§ 19 Abs 1 Satz 1 und 2 VBG:** „Das Monatsentgelt beginnt in der Entlohnungsstufe 1. Wenn für die Entlohnungsstufe der oder des Vertragsbediensteten kein Betrag angeführt ist, gebührt ihr oder ihm das Monatsentgelt der niedrigsten Entlohnungsstufe derselben Entlohnungsgruppe, für die ein Betrag angeführt ist.“
+* **§ 19 Abs 2 Satz 2 und 3 VBG:** „Ebenso werden Maßnahmen und Ansprüche, die sich aus der Vollendung eines bestimmten Besoldungsdienstalters ergeben, mit dem ersten Tag des auf die Vollendung folgenden Monats wirksam. Jede Änderung des Besoldungsdienstalters, ob durch tatsächlichen Zeitablauf oder durch rechtliche Anordnung, wird unmittelbar für die Einstufung und für die Verweildauer in der sich aus dem Besoldungsdienstalter ergebenden Entlohnungsstufe wirksam.“
 * **§ 21 Abs 1 VBG:** „Nicht vollbeschäftigte Vertragsbedienstete erhalten den ihrer Arbeitszeit entsprechenden Teil des Monatsentgelts.“
+* **§ 21 Abs 2 VBG:** „§ 12f GehG ist sinngemäß anzuwenden.“ (§ 12f GehG, `NOR40133915`: Vertretungsabgeltung für die ständige Stellvertretung teilbeschäftigter Vorgesetzter mit abgegoltenen Mehrleistungen.)
 * **§ 71 Abs 1 VBG (Auszug):** „Das Monatsentgelt des vollbeschäftigten Vertragsbediensteten des Entlohnungsschemas v wird durch die Entlohnungsgruppe und in ihr durch die
   Entlohnungsstufe bestimmt und beträgt in der Entlohnungsstufe in der Entlohnungsgruppe v1 v2 v3 v4 v5 Euro 1 3 635,2 2 845,8 2 560,6 2 419,3 2 325,3 2 4 029,1 2 906,0 2 603,9 2 449,2 2 345,1 […]
   18 5 922,9 4 422,1 3 355,5 3 021,4 2 637,7“ (alle 21 Stufen als `monatsentgeltTabelle`, mit den Stufen 19 bis 21, in denen v1 und v2 keinen Betrag haben (im RIS-Text zwei Bindestriche); die Beträge stammen aus
@@ -41,20 +45,34 @@ Zur Rechnung mit zwei Jahren und dem Monatsersten (§ 19 Abs 2) und zu den Betr�
   und damit (ohne Höchststufe) genau eine Entlohnungsstufe weniger; ein späterer Abschluss holt sie wieder auf. Bei 48 Monaten Besoldungsdienstalter sind das in v1 monatlich 249,60 Euro (Stufe 3 gegen Stufe 2) (`v1_stufe3_gegen_stufe2`).
 * **Höhere Verwendung (`hoehereVerwendungEntgelt_beispiele`):** Erst eine Verwendung auf einem Arbeitsplatz der höheren Gruppe über **mehr als** sechs Monate führt zum höheren Entgelt, nach genau sechs Monaten noch nicht.
 
-**Annahmen:** Wie bei `GehG.Gehaltsschema`: Alle Zeiten in ganzen Monaten, Besoldungsdienstalter als Beginn `bdaBeginn`. Die Rundung des Teilentgelts (§ 21 Abs 1 sagt nichts) nimmt das Modell wie § 7 Abs 3 GehG kaufmännisch (**Lesart**).
+## Spannungen
+
+### § 19 Abs 1 Satz 2 VBG: Stufen über dem letzten Betrag
+**Art:** Wortlaut
+**Wortlaut:** Fehlt für die Stufe ein Betrag, gebührt das Entgelt „der niedrigsten Entlohnungsstufe“, für die ein Betrag angeführt ist. Nach dem Wortlaut erhielte jemand über der letzten Stufe mit Betrag (v1 ab Stufe 19) das Anfangsentgelt.
+**Rechtsprechung:** keine gefunden.
+**Modell:** Fehlt der Betrag oberhalb der letzten Stufe, ist die Höhe offen; zwei Lesarten (`lesartNiedrigste`, `lesartHoechste`) sind benannt. Fehlen Beträge am Anfang einer Tabelle, gilt die niedrigste Stufe mit Betrag.
+
+**Annahmen:** Wie bei `GehG.Gehaltsschema`: Alle Zeiten in ganzen Monaten, Besoldungsdienstalter als Beginn `bdaBeginn`. Das Teilentgelt ist kaufmännisch auf ganze Cent gerundet (§ 18 Abs 3 VBG, `VBG.Bezuege`).
 Die Stufe im besonderen Vorbildungsausgleich wird nur für eine nicht gedeckelte Stufe verglichen.
 
 ## Nicht modelliert
 
-* Die Entlohnungsstufe in der höheren Gruppe bei vorübergehender Verwendung (§ 71 Abs 1a Satz 2 mit §§ 15, 77: Parameter), die Entlohnungsschemata I, II (§§ 11, 14), h (§ 71 Abs 2) und die fixen Monatsentgelte (§ 74), Funktionszulagen, Verwaltungsdienstzulage, Leistungsprämie, Ergänzungszulage und andere Zulagen.
-* Der Vorbildungsausgleich nach § 15 (fester und individueller Ausgleich, Master- und Bachelorbereich) und die Anrechnung von Vordienstzeiten (§§ 26 ff. VBG), die Einstufung in die Entlohnungsgruppe selbst.
-* Die Hemmung der Vorrückung für Vertragsbedienstete (§ 19 Abs 3 und folgende, sinngemäß GehG § 10), das Ruhen und die Sonderzahlung des Vertragsbediensteten, die Pensionsversicherung (ASVG, nicht PG 1965).
+@nicht-modelliert 10008115/p71/abs1a/satz2: Die Stufe in der höheren Gruppe nach §§ 15 und 77 ist Eingabe (höherer Betrag als Parameter)
+@nicht-modelliert 10008115/p71/abs2: Monatsentgelt des Entlohnungsschemas h (handwerkliche Verwendung), Tabelle in einem späteren Paket
+
+* Die Entlohnungsstufe in der höheren Gruppe bei vorübergehender Verwendung (§ 71 Abs 1a Satz 2 mit §§ 15, 77: Parameter), das Entlohnungsschema h (§ 71 Abs 2) und die fixen Monatsentgelte (§ 74), Funktionszulagen und andere Zulagen.
+* Die Anrechnung von Vordienstzeiten (§ 26 VBG), die Einstufung in die Entlohnungsgruppe selbst.
+* Die Pensionsversicherung (ASVG, nicht PG 1965).
 * Die Anpassung der Entgelte nach 2026 (Gehaltsabschlüsse): im RIS nicht kundgemacht.
+
+Mutation: Die Überlebenden an `monatsentgeltTabelle` sind einzelne Beträge, die keine Beispiele festhalten; die an `vertretungMuster` sind
+Beispieldaten.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 19, 21, 71, 77 VBG (Monatsentgelt Entlohnungsschema v, Vorrückung, Teilentgelt, besonderer Vorbildungsausgleich) | `monatsentgeltTabelle_steigend`, `vbg_stufe_wie_beamte`, `teilentgelt_nie_mehr_als_voll`, `hoehereVerwendungEntgelt_beispiele`, `ohne_hochschulbildung_eine_stufe_weniger`, `v1_unter_zwei_jahren_stufe_eins`, `v1_stufe3_gegen_stufe2`
+-- Modultabelle: §§ 19, 21, 71, 77 VBG (Monatsentgelt Entlohnungsschema v, Vorrückung, Teilentgelt, besonderer Vorbildungsausgleich) | `vbg_teilzeit_vertretung_nur_ohne_eigene_abgeltung`, `vbg_stufe_ueber_letztem_betrag_offen`, `monatsentgeltTabelle_steigend`, `vbg_stufe_wie_beamte`, `teilentgelt_nie_mehr_als_voll`, `hoehereVerwendungEntgelt_beispiele`, `ohne_hochschulbildung_eine_stufe_weniger`, `v1_unter_zwei_jahren_stufe_eins`, `v1_stufe3_gegen_stufe2`
 
 namespace AustrianLawLean.VBG.Entlohnung
 
@@ -75,7 +93,7 @@ inductive Entlohnungsgruppe where
   deriving DecidableEq, Repr
 
 /-- § 71 Abs 1 VBG: Das Monatsentgelt des vollbeschäftigten Vertragsbediensteten in Cent je Entlohnungsstufe 1, 2, … (Stufen ohne Betrag fehlen am Ende der Liste). Beträge aus dem RIS-Text vom
-    9. 12. 2026 (Fassung seit 1. Juli 2026). -/
+    9. 12. 2026 (Fassung seit 1. Juli 2026). @key 10008115/p71/abs1 -/
 def monatsentgeltTabelle : Entlohnungsgruppe → List Nat
   | .v1 => [363520, 402910, 427870, 449070, 471450, 492670, 506850, 518580, 526200, 533780, 541400, 549000, 556460, 564030, 571520, 579110, 586700, 592290]
   | .v2 => [284580, 290600, 302310, 316200, 330230, 344000, 358490, 367680, 375090, 382440, 389860, 397330, 404940, 412370, 419860, 427270, 434740, 442210, 449660, 451790]
@@ -89,6 +107,11 @@ def hoechsteEntlohnungsstufe (g : Entlohnungsgruppe) : Nat := (monatsentgeltTabe
 /-- § 71 Abs 1 VBG: Das Monatsentgelt in Cent in der Entlohnungsstufe `stufe` (ab 1); `none`, wenn kein Betrag angeführt ist. -/
 def monatsentgelt (g : Entlohnungsgruppe) (stufe : Nat) : Option Nat :=
   if stufe = 0 then none else (monatsentgeltTabelle g)[stufe - 1]?
+
+/-- Befund: Die Spaltensummen stimmen mit einer getrennten Auslesung der Tabelle des § 71 Abs 1 im RIS überein. -/
+theorem vbg_schema_v_spaltensummen :
+    (monatsentgeltTabelle .v1).sum = 9233410 ∧ (monatsentgeltTabelle .v2).sum = 7581650 ∧ (monatsentgeltTabelle .v3).sum = 6343440 ∧
+    (monatsentgeltTabelle .v4).sum = 5818920 ∧ (monatsentgeltTabelle .v5).sum = 5272860 := by decide
 
 /-- Befund: Je höher die Entlohnungsstufe, desto höher das Monatsentgelt, in jeder Entlohnungsgruppe. -/
 theorem monatsentgeltTabelle_steigend (g : Entlohnungsgruppe) :
@@ -113,7 +136,8 @@ theorem vbg_stufe_wie_beamte :
     monatsentgelt .v2 (stufeAm ⟨2020, 3, 17⟩ ⟨2026, 12, 9⟩ (hoechsteEntlohnungsstufe .v2)) = some 316200 := by
   decide
 
-/-- § 21 Abs 1 VBG: Das Monatsentgelt eines nicht vollbeschäftigten Vertragsbediensteten in Cent: der Teil `teil` von `voll` (gleiche Einheit); kaufmännisch gerundet (**Lesart**, § 7 Abs 3 GehG). -/
+/-- § 21 Abs 1 VBG: Das Monatsentgelt eines nicht vollbeschäftigten Vertragsbediensteten in Cent: der Teil `teil` von `voll` (gleiche Einheit); kaufmännisch gerundet (§ 18 Abs 3).
+    @key 10008115/p21/abs1 -/
 def teilentgelt (monatsentgelt teil voll : Nat) : Nat := teilbezug monatsentgelt teil voll
 
 /-- Befund: Das Teilentgelt ist nie höher als das volle Monatsentgelt. -/
@@ -124,7 +148,8 @@ theorem teilentgelt_nie_mehr_als_voll (e t v : Nat) (hv : 0 < v) (ht : t ≤ v) 
 example : teilentgelt 316200 20 40 = 158100 := by decide
 
 /-- § 71 Abs 1a VBG: Das Monatsentgelt bei vorübergehender Betrauung mit einem Arbeitsplatz der höheren Entlohnungsgruppe: erst nach **mehr als** sechs Monaten das der höheren Gruppe (`hoeher`), davor das eigene (`eigenes`).
-    Die Entlohnungsstufe in der höheren Gruppe ist nach § 71 Abs 1a Satz 2 „nach Maßgabe der §§ 15 und 77 zu ermitteln“ (nicht modelliert, `hoeher` ist ein Parameter). -/
+    Die Entlohnungsstufe in der höheren Gruppe ist nach § 71 Abs 1a Satz 2 „nach Maßgabe der §§ 15 und 77 zu ermitteln“ (nicht modelliert, `hoeher` ist ein Parameter).
+    @key 10008115/p71/abs1a/satz1 -/
 def hoehereVerwendungEntgelt (eigenes hoeher dauerMonate : Nat) : Nat := if 6 < dauerMonate then hoeher else eigenes
 
 /-- Beispiele (beide Ausgänge): Wer in v2 Stufe 4 (3 162,00 Euro) mit einem Arbeitsplatz der Gruppe v1 betraut ist, hat nach genau sechs Monaten noch das eigene Entgelt, nach sieben das der höheren Gruppe (hier v1 Stufe 4: 4 490,70 Euro; die Stufe ist
@@ -138,7 +163,7 @@ theorem hoehereVerwendungEntgelt_beispiele :
 /-- Die Entlohnungsstufe aus dem Besoldungsdienstalter in Monaten: 1 plus die vollen zwei Jahre (ohne Höchststufe). -/
 def stufeAusBda (bdaMonate : Nat) : Nat := 1 + bdaMonate / 24
 
-/-- § 77 Abs 1 und 2 VBG: Das Besoldungsdienstalter in Monaten in der Entlohnungsgruppe v1: ohne abgeschlossene Hochschulbildung zwei Jahre (24 Monate) weniger, sonst unverändert (der Abschluss verbessert es um zwei Jahre). -/
+/-- § 77 Abs 1 und 2 VBG, @key 10008115/p77/abs1 @key 10008115/p77/abs2 : Das Besoldungsdienstalter in Monaten in der Entlohnungsgruppe v1: ohne abgeschlossene Hochschulbildung zwei Jahre (24 Monate) weniger, sonst unverändert (der Abschluss verbessert es um zwei Jahre). -/
 def bdaMonateV1 (bdaMonate : Nat) (hochschulbildung : Bool) : Nat := if hochschulbildung then bdaMonate else bdaMonate - 24
 
 /-- Befund: Wer in v1 ohne abgeschlossene Hochschulbildung eingereiht ist und mindestens zwei Jahre Besoldungsdienstalter hat, hat genau eine Entlohnungsstufe weniger als mit Hochschulbildung
@@ -161,5 +186,94 @@ theorem v1_stufe3_gegen_stufe2 :
     monatsentgelt .v1 3 = some 427870 ∧ monatsentgelt .v1 2 = some 402910 ∧
     (427870 - 402910 : Nat) = 24960 := by
   decide
+
+/-! ## Stufe ohne Betrag (§ 19 Abs 1) und Wirksamkeit (§ 19 Abs 2) -/
+
+/-- § 19 Abs 1 Satz 1 VBG: Die Entlohnungsstufe am Beginn. @key 10008115/p19/abs1/satz1 -/
+def anfangsstufe : Nat := 1
+
+/-- § 19 Abs 1 Satz 2 VBG: Entgelt in der Stufe `stufe` einer Tabelle, deren Einträge `none` für Stufen ohne Betrag sind (Stufe 1 zuerst). Nennt die
+    Tabelle einen Betrag, gilt er. Fehlt er, gilt der Betrag der niedrigsten Stufe mit Betrag, wenn die Lücke vor dieser liegt; liegt sie oberhalb der
+    letzten Stufe mit Betrag, ist die Höhe offen (`none`). Die Einstufung und die Vorrückung bleiben unberührt (Satz 2 des Abs 1: nur der Betrag).
+    @key 10008115/p19/abs1/satz1 @key 10008115/p19/abs1/satz2 -/
+def entgeltInStufe (tabelle : List (Option Nat)) (stufe : Nat) : Option Nat :=
+  if stufe = 0 then none
+  else match tabelle[stufe - 1]? with
+    | some (some b) => some b
+    | _ =>
+      if (tabelle.drop stufe).any Option.isSome then (tabelle.filterMap id).head? else none
+
+/-- Lesart 1 (Wortlaut): auch oberhalb der letzten Stufe gilt der Betrag der niedrigsten Stufe mit Betrag. -/
+def lesartNiedrigste (tabelle : List (Option Nat)) : Option Nat := (tabelle.filterMap id).head?
+
+/-- Lesart 2 (Zweck): oberhalb der letzten Stufe bleibt es beim letzten Betrag. -/
+def lesartHoechste (tabelle : List (Option Nat)) : Option Nat := (tabelle.filterMap id).getLast?
+
+/-- Beispiele (alle Zweige, mit verschiedenen Beträgen): Betrag vorhanden, Lücke am Anfang, Lücke in der Mitte, über dem Ende, Stufe 0. Die beiden
+    Lesarten geben über dem Ende Verschiedenes. -/
+example : entgeltInStufe [none, some 500, some 700] 3 = some 700 ∧ entgeltInStufe [none, some 500, some 700] 1 = some 500 ∧
+    entgeltInStufe [some 500, none, some 700] 2 = some 500 ∧ entgeltInStufe [some 500, some 700, none] 3 = none ∧
+    entgeltInStufe [some 500, some 700] 4 = none ∧ entgeltInStufe [some 500, some 700] 0 = none ∧
+    lesartNiedrigste [some 500, some 700] = some 500 ∧ lesartHoechste [some 500, some 700] = some 700 := by decide
+
+/-- Befund: Oberhalb der letzten Stufe mit Betrag sagt der Wortlaut Anfangsentgelt, der Zweck das letzte Entgelt; die Höhe bleibt offen. -/
+theorem vbg_stufe_ueber_letztem_betrag_offen :
+    entgeltInStufe [some 500, some 700] 4 = none ∧ lesartNiedrigste [some 500, some 700] = some 500 ∧
+    lesartHoechste [some 500, some 700] = some 700 := by decide
+
+/-- § 19 Abs 2 Satz 2 und 3 VBG: Ansprüche aus der Vollendung eines Besoldungsdienstalters von `monate` Monaten, dessen Lauf am `beginn`
+    (`bdaBeginn`) anfing, werden mit dem ersten Tag des auf die Vollendung folgenden Monats wirksam. Jede Änderung des Besoldungsdienstalters
+    wirkt unmittelbar (ein neues `beginn` wird sofort verwendet). @key 10008115/p19/abs2/satz2 @key 10008115/p19/abs2/satz3 -/
+def wirksamNachVollendung (beginn : Datum) (monate : Nat) : Datum := folgemonatserster (vortag (plusMonate beginn monate))
+
+/-- § 19 Abs 1 Satz 3 und Abs 2 Satz 1 VBG: Die Entlohnungsstufe am `tag` bei Besoldungsdienstalter seit `beginn`, höchstens `hoechst`.
+    @key 10008115/p19/abs1/satz3 @key 10008115/p19/abs2/satz1 -/
+def entlohnungsstufe (beginn tag : Datum) (hoechst : Nat) : Nat := stufeAm beginn tag hoechst
+
+/-- Beispiele: Beginn 17. 3. 2020, sechs Jahre: wirksam 1. 4. 2026; Beginn am 1. März: die Vollendung am 28. Februar, wirksam 1. März; Stufe 4 am 9. 12. 2026 und
+    Anfangsstufe am Tag des Beginns. -/
+example : wirksamNachVollendung ⟨2020, 3, 17⟩ 72 = ⟨2026, 4, 1⟩ ∧ wirksamNachVollendung ⟨2020, 3, 1⟩ 72 = ⟨2026, 3, 1⟩ ∧
+    entlohnungsstufe ⟨2020, 3, 17⟩ ⟨2026, 12, 9⟩ 18 = 4 ∧ entlohnungsstufe ⟨2026, 3, 17⟩ ⟨2026, 3, 17⟩ 18 = anfangsstufe := by decide
+
+/-! ## Vertretungsabgeltung (§ 21 Abs 2 mit § 12f GehG) -/
+
+/-- Angaben zur Vertretung einer teilbeschäftigten Vorgesetzten oder eines teilbeschäftigten Vorgesetzten (§ 12f GehG, sinngemäß). -/
+structure Vertretung where
+  /-- Die vertretene Person hat Vorgesetztenfunktion, ist teilbeschäftigt oder teilfreigestellt und ihre Mehrleistungen gelten als abgegolten. -/
+  vertreteneAbgegoltenTeilbeschaeftigt : Bool
+  /-- Die Stellvertretung ist ständig. -/
+  staendig : Bool
+  /-- Die Stellvertreterin oder der Stellvertreter bezieht Besoldungsbestandteile, mit denen alle Mehrleistungen abgegolten sind. -/
+  stellvertretungBereitsAbgegolten : Bool
+  /-- Bemessungsbasis in Cent: die Besoldungsbestandteile, die der Stellvertretung als Vorgesetzter gebührten. -/
+  bemessungsbasis : Nat
+  /-- Kürzung der vertretenen Person nach § 12e Abs 1 GehG in Prozent. -/
+  kuerzungProzent : Nat
+  /-- Zahl der ständigen Stellvertreterinnen und Stellvertreter. -/
+  anzahl : Nat
+
+/-- § 12f GehG, auf Vertragsbedienstete nach § 21 Abs 2 VBG sinngemäß: Vertretungsabgeltung in Cent je Stellvertreterin und Monat (kaufmännisch
+    gerundet); bei mehreren anteilig (hier gleiche Anteile, **Annahme**). Nichts ohne die Voraussetzungen oder wenn die Stellvertretung schon abgegolten ist.
+    @key 10008115/p21/abs2 -/
+def vertretungsabgeltung (v : Vertretung) : Nat :=
+  if !v.vertreteneAbgegoltenTeilbeschaeftigt || !v.staendig || v.stellvertretungBereitsAbgegolten || v.anzahl = 0 then 0
+  else rundeKaufm (v.bemessungsbasis * v.kuerzungProzent) (100 * v.anzahl)
+
+/-- Muster: eine Stellvertretung, Basis 40 000 Cent, Kürzung 25 Prozent. -/
+def vertretungMuster : Vertretung :=
+  { vertreteneAbgegoltenTeilbeschaeftigt := true, staendig := true, stellvertretungBereitsAbgegolten := false, bemessungsbasis := 40000,
+    kuerzungProzent := 25, anzahl := 1 }
+
+/-- Befund: Wer schon Bestandteile bezieht, mit denen alle Mehrleistungen abgegolten sind, bekommt keine Vertretungsabgeltung. -/
+theorem vbg_teilzeit_vertretung_nur_ohne_eigene_abgeltung (v : Vertretung) (h : v.stellvertretungBereitsAbgegolten = true) :
+    vertretungsabgeltung v = 0 := by
+  simp [vertretungsabgeltung, h]
+
+/-- Beispiele (alle Zweige): ein Viertel der Basis, zwei Stellvertretungen teilen, sonst nichts. -/
+example : vertretungsabgeltung vertretungMuster = 10000 ∧ vertretungsabgeltung { vertretungMuster with anzahl := 2 } = 5000 ∧
+    vertretungsabgeltung { vertretungMuster with staendig := false } = 0 ∧
+    vertretungsabgeltung { vertretungMuster with vertreteneAbgegoltenTeilbeschaeftigt := false } = 0 ∧
+    vertretungsabgeltung { vertretungMuster with stellvertretungBereitsAbgegolten := true } = 0 ∧
+    vertretungsabgeltung { vertretungMuster with anzahl := 0 } = 0 := by decide
 
 end AustrianLawLean.VBG.Entlohnung

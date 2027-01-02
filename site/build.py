@@ -2054,6 +2054,7 @@ FRAGEN_GRUPPE = {
     "SlbgBauprodG": 6,  # AustrianLawLean/Fragen/SlbgBauprodG.lean (Bauprodukte Salzburg: Strafen, Zulassung)
     "FoerdertransparenzLaender": 2,  # AustrianLawLean/Fragen/FoerdertransparenzLaender.lean (Tirol, Steiermark: Fristen der Transparenzgesetze)
     "BeamtenLaufbahn": 2,  # AustrianLawLean/Fragen/BeamtenLaufbahn.lean (§§ 10, 11, 16, 20, 21 BDG)
+    "BeamtenErnennung": 2,  # AustrianLawLean/Fragen/BeamtenErnennung.lean (Anlage 1 BDG)
     "BeamtenOptionen": 2,  # AustrianLawLean/Fragen/BeamtenOptionen.lean (§§ 232 bis 286 BDG)
     "UrheberrechtDurchsetzung": 7,  # AustrianLawLean/Fragen/UrheberrechtDurchsetzung.lean
     "UrheberrechtVertraege": 7,  # AustrianLawLean/Fragen/UrheberrechtVertraege.lean
@@ -2379,6 +2380,7 @@ FRAGEN_GRUPPE = {
     "OoeLandesbedienstete": 2,  # AustrianLawLean/Fragen/OoeLandesbedienstete.lean (Landesrecht: Vertragsbedienstete Oberösterreich)
     "OoeLandesbedienstete2": 2,  # AustrianLawLean/Fragen/OoeLandesbedienstete2.lean (Landesrecht: Vertragsbedienstete Oberösterreich, Teil 2)
     "Vertragsbedienstete": 2,  # AustrianLawLean/Fragen/Vertragsbedienstete.lean (Landesrecht: Landes-Vertragsbedienstete)
+    "VertragsbediensteteBundEntgelt": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBundEntgelt.lean (VBG §§ 10 bis 22b, Bund)
     "VertragsbediensteteBundDienstvertrag": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBundDienstvertrag.lean (VBG §§ 4 bis 7, Bund)
     "SbgLandesbedienstete": 2,  # AustrianLawLean/Fragen/SbgLandesbedienstete.lean (Landesrecht: Vertragsbedienstete Salzburg)
     "SbgLandesdienstAuszeiten": 2,  # AustrianLawLean/Fragen/SbgLandesdienstAuszeiten.lean (Landesrecht: Auszeiten im Salzburger Landesdienst)

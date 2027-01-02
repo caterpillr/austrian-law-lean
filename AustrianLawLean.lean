@@ -662,6 +662,7 @@ import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.Alltagsfristen.UG
 import AustrianLawLean.Alltagsfristen.UrhG
 import AustrianLawLean.Alltagsfristen.UVG
+import AustrianLawLean.Alltagsfristen.VBG2
 import AustrianLawLean.Alltagsfristen.VbgHSchG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
 import AustrianLawLean.Alltagsfristen.VbgSpielG
@@ -1451,6 +1452,11 @@ import AustrianLawLean.BBPG.Hinterbliebene
 import AustrianLawLean.BBPG.Ruhegenuss
 import AustrianLawLean.BBPG.Waisen
 import AustrianLawLean.BBPG.Witwen
+import AustrianLawLean.BDG.Anlage1ExekutivMilitaer
+import AustrianLawLean.BDG.Anlage1LehrDienst
+import AustrianLawLean.BDG.Anlage1Schema
+import AustrianLawLean.BDG.Anlage1Uebrige
+import AustrianLawLean.BDG.Anlage1Verwaltung
 import AustrianLawLean.BDG.Aufloesung
 import AustrianLawLean.BDG.Dienstpflichten
 import AustrianLawLean.BDG.Dienstverhaeltnis
@@ -3008,6 +3014,7 @@ import AustrianLawLean.Fragen.BausparkassenAufsicht
 import AustrianLawLean.Fragen.BautechnikOoe
 import AustrianLawLean.Fragen.Bautraeger
 import AustrianLawLean.Fragen.Beamtendienstzeit
+import AustrianLawLean.Fragen.BeamtenErnennung
 import AustrianLawLean.Fragen.Beamtengehalt
 import AustrianLawLean.Fragen.Beamtenkrankenleistungen
 import AustrianLawLean.Fragen.BeamtenLaufbahn
@@ -4006,6 +4013,7 @@ import AustrianLawLean.Fragen.Vertragsbedienstete
 import AustrianLawLean.Fragen.VertragsbediensteteBeendigung
 import AustrianLawLean.Fragen.VertragsbediensteteBezuege
 import AustrianLawLean.Fragen.VertragsbediensteteBundDienstvertrag
+import AustrianLawLean.Fragen.VertragsbediensteteBundEntgelt
 import AustrianLawLean.Fragen.VertragsbediensteteOoeZeit
 import AustrianLawLean.Fragen.Verwaltungsabgaben
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
@@ -5848,6 +5856,7 @@ import AustrianLawLean.Meldepflichten.TirPVG
 import AustrianLawLean.Meldepflichten.TirTZG
 import AustrianLawLean.Meldepflichten.TKZVO
 import AustrianLawLean.Meldepflichten.Uebersicht
+import AustrianLawLean.Meldepflichten.VBG2
 import AustrianLawLean.Meldepflichten.VbgPflegeheimG
 import AustrianLawLean.Meldepflichten.VbgSFG
 import AustrianLawLean.Meldepflichten.VlbgPflSchG
@@ -8609,10 +8618,15 @@ import AustrianLawLean.VAG.Mindestkapital
 import AustrianLawLean.VBefrG.Volksbefragung
 import AustrianLawLean.VBG.Aufnahme
 import AustrianLawLean.VBG.Beendigung
+import AustrianLawLean.VBG.Bezuege
 import AustrianLawLean.VBG.Dienstpflichten
 import AustrianLawLean.VBG.Dienstvertrag
+import AustrianLawLean.VBG.Dienstzeit
+import AustrianLawLean.VBG.Einstufung
+import AustrianLawLean.VBG.Entgeltschemata
 import AustrianLawLean.VBG.Entlohnung
 import AustrianLawLean.VBG.Geltung
+import AustrianLawLean.VBG.Nebengebuehren
 import AustrianLawLean.VBG.Verwendung
 import AustrianLawLean.VbgAbgG.Strafen
 import AustrianLawLean.VbgADG.Entschaedigung
