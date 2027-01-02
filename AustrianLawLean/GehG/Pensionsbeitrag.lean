@@ -186,18 +186,20 @@ inductive Minderung where
 
 /-- Nach welcher Bestimmung die Höhe der Geldleistungen in der Grundlage folgt. -/
 inductive Hoehe where
-  | p12eAbs1und4 | p12eAbs2 | p12gAbs1und2
+  | p12eAbs1und4 | p12eAbs1 | p12eAbs2 | p12gAbs1und2
   deriving DecidableEq, Repr
 
-/-- § 22 Abs 3, 3a, 5 und 12: Die Grundlage umfasst die Geldleistungen in der Höhe nach § 12e Abs 1 und 4, § 12e Abs 2 oder § 12g Abs 1 und 2
-    (`GehG.Kuerzungen`). @key 10008163/p22/abs3/satz1 @key 10008163/p22/abs3/z1 @key 10008163/p22/abs3/z2 @key 10008163/p22/abs3/s1
+/-- § 22 Abs 3, 3a, 5 und 12: Die Grundlage umfasst die Geldleistungen in der Höhe nach § 12e Abs 1 und 4 (Abs 3), § 12e Abs 1 (Abs 3a),
+    § 12e Abs 2 (Abs 5) oder § 12g Abs 1 und 2 (Abs 12), siehe `GehG.Kuerzungen`. Zu Abs 3a steht im RIS seit der Fassung ab 2014 „§ 12e Abs. 2“;
+    kundgemacht ist „§ 12e Abs. 1“ (BGBl. I Nr. 87/2002 Z 16a, seither nicht geändert). Gerechnet wird mit dem kundgemachten Text. @key 10008163/p22/abs3/satz1 @key 10008163/p22/abs3/z1 @key 10008163/p22/abs3/z2 @key 10008163/p22/abs3/s1
     @key 10008163/p22/abs3a/satz1 @key 10008163/p22/abs5 @key 10008163/p22/abs12 -/
 def hoehe : Minderung → Hoehe
   | .herabsetzungOderElternteilzeit => .p12eAbs1und4
-  | .herabsetzung78d | .lehrverpflichtungErmaessigt => .p12eAbs2
+  | .herabsetzung78d => .p12eAbs1
+  | .lehrverpflichtungErmaessigt => .p12eAbs2
   | .rahmenzeit => .p12gAbs1und2
 
-example : hoehe .herabsetzungOderElternteilzeit = .p12eAbs1und4 ∧ hoehe .herabsetzung78d = .p12eAbs2 ∧ hoehe .lehrverpflichtungErmaessigt = .p12eAbs2 ∧
+example : hoehe .herabsetzungOderElternteilzeit = .p12eAbs1und4 ∧ hoehe .herabsetzung78d = .p12eAbs1 ∧ hoehe .lehrverpflichtungErmaessigt = .p12eAbs2 ∧
     hoehe .rahmenzeit = .p12gAbs1und2 ∧ bemessungsgrundlage 300000 20000 5000 = 325000 := by decide
 
 /-! ## Entfallene Bezüge, Bezug ohne Anspruch (§ 22 Abs 6 bis 11a) -/
@@ -298,11 +300,14 @@ example : grundlageBeiFreistellung false 400000 = some 400000 ∧ grundlageBeiFr
 /-! ## Sonderfälle (§ 22 Abs 13 bis 14) -/
 
 /-- § 22 Abs 13: Außerdienststellung nach Art 147 Abs 2 vierter Satz B-VG: Die Zeit zählt für zeitabhängige Rechte nur, wenn binnen dem ersten Jahr der
-    Außerdienststellung beantragt; dann sind Beiträge von den entfallenden Bezügen und Sonderzahlungen zu entrichten. `ja`: zählt und Beitrag.
+    Außerdienststellung beantragt; dann sind Beiträge von den entfallenden Bezügen und Sonderzahlungen zu entrichten. `ja`: zählt und Beitrag. Ein Antrag vor Beginn der Außerdienststellung
+    ist nicht geregelt (`offen`).
     @key 10008163/p22/abs13/satz1 @key 10008163/p22/abs13/satz2 -/
-def zaehlt147 (beginn antrag : Datum) : Bool := Datum.lt antrag (Datum.plusMonate beginn 12)
+def zaehlt147 (beginn antrag : Datum) : Wertung :=
+  if Datum.lt antrag beginn then .offen else if Datum.lt antrag (Datum.plusMonate beginn 12) then .ja else .nein
 
-example : zaehlt147 ⟨2027, 3, 1⟩ ⟨2028, 2, 28⟩ = true ∧ zaehlt147 ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = false := by decide +kernel
+example : zaehlt147 ⟨2027, 3, 1⟩ ⟨2028, 2, 29⟩ = .ja ∧ zaehlt147 ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = .nein ∧
+    zaehlt147 ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja ∧ zaehlt147 ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .offen := by decide +kernel
 
 /-- § 22 Abs 13a: Mitglieder des Verfassungsgerichtshofs können beantragen, dass die Grundlage auch die durch Herabsetzung der Wochendienstzeit oder
     Auslastung entfallenen Bezüge umfasst, auch ganz oder teilweise für die Zeit seit der Ernennung. @key 10008163/p22/abs13a/satz1

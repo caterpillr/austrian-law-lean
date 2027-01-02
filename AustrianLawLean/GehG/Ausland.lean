@@ -265,7 +265,8 @@ def ruhendeTage (abwesendTage ausgenommeneTage : Nat) : Nat := abwesendTage - au
 theorem gehg_familie_ruht_ab_tag_92 : ruhendeTage 91 0 = 0 ∧ ruhendeTage 92 0 = 1 ∧ ruhendeTage 100 0 = 9 ∧ ruhendeTage 100 10 = 0 := by decide
 
 /-- § 21g Abs 7 Satz 4: Liegen die Voraussetzungen der Z 1 länger als sechs Monate vor, endet der Anspruch auf den Zuschlag mit Ablauf des sechsten
-    Monats nach ihrem Eintreten; sonst `none`. **Lesart:** der sechste volle Kalendermonat nach dem Monat des Eintretens. @key 10008163/p21g/abs7/s1/satz2 -/
+    Monats nach ihrem Eintreten; sonst `none`. **Lesart:** der sechste volle Kalendermonat nach dem Monat des Eintretens.
+    **Gegenlesart:** sechs Monate vom Tag des Eintretens an (bei Eintritt am 10. Jänner also bis 10. Juli). @key 10008163/p21g/abs7/s1/satz2 -/
 def endeNachSechsMonaten (laengerAlsSechsMonate : Bool) (eintritt : Datum) : Option Datum :=
   if !laengerAlsSechsMonate then none
   else

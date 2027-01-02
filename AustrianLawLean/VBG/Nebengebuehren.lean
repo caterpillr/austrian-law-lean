@@ -56,8 +56,8 @@ Wochendienstzeit (Abs 4 sinngemäß). „Entsprechend verwendet“ ist Eingabe.
 
 @nicht-modelliert p22/abs1/satz5: § 20c Abs 6 GehG (Zuwendung an Hinterbliebene) gilt nicht; daraus folgt in diesem Modul keine Rechnung
 
-* Die Nebengebühren selbst (Überstunden-, Sonn- und Feiertagsvergütung und die weiteren nach §§ 16 bis 20d GehG, Fahrtkostenzuschuss, Mobilitätsförderung, Vergütung für Nebentätigkeit): Rechnung im Gehaltsgesetz, eigenes Paket.
-* Die Auslandsverwendungszulagen der §§ 21 bis 21h GehG und die Verordnungen dazu.
+* Die Nebengebühren selbst (Überstunden-, Sonn- und Feiertagsvergütung und die weiteren nach §§ 16 bis 20d GehG, Fahrtkostenzuschuss, Mobilitätsförderung, Vergütung für Nebentätigkeit): gerechnet in `GehG.Nebengebuehren`, `GehG.Mehrdienste` und `GehG.Zulagen`.
+* Die Auslandsverwendungszulagen der §§ 21 bis 21h GehG: gerechnet in `GehG.Ausland`; die Verordnungen dazu sind nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
