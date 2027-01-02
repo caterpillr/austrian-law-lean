@@ -146,13 +146,13 @@ inductive Holding where
   | andereAusland
   deriving DecidableEq, Repr
 
-/-- § 7b Abs 1: Braucht die Gesellschaft eine Konzession? Befreit ist, wer die Befreiungsvoraussetzungen (Abs 6 oder Art 21a Abs 4
-    RL) erfüllt; andere im Inland nur bei Teilkonsolidierung oder wenn sie nach Abs 6 Z 4 verantwortlich benannt werden sollen.
+/-- § 7b Abs 1: Braucht die Gesellschaft eine Konzession? Nicht, soweit die Behörde sie befreit hat (`befreit`, nach Abs 6 oder
+    Art 21a Abs 4 RL); dass die Voraussetzungen erfüllt sind, genügt allein nicht. Andere im Inland nur bei Teilkonsolidierung oder wenn sie nach Abs 6 Z 4 verantwortlich benannt werden sollen.
     Entfallen die Befreiungsvoraussetzungen, ist die Konzession zu beantragen. * @key p7b/abs1 -/
-def konzessionsbeduerftig (h : Holding) (befreiungErfuellt teilkonsolidierung alsVerantwortlicheBenannt : Bool) : Bool :=
+def konzessionsbeduerftig (h : Holding) (befreit teilkonsolidierung alsVerantwortlicheBenannt : Bool) : Bool :=
   match h with
-  | .mutter => !befreiungErfuellt
-  | .andereImInland => (teilkonsolidierung && !befreiungErfuellt) || alsVerantwortlicheBenannt
+  | .mutter => !befreit
+  | .andereImInland => (teilkonsolidierung && !befreit) || alsVerantwortlicheBenannt
   | .andereAusland => false
 
 /-- § 7b Abs 2: Wohin ist der Antrag zu richten? `fmaKonsolidierendeAufsicht`: Ist die FMA die konsolidierende Behörde? Sonst
@@ -254,7 +254,7 @@ def abweisungRechtzeitig (fristbeginn zugestellt : Datum) : Wertung :=
   if Datum.lt zugestellt fristbeginn then .offen else Fristende.rechtzeitigMitOderOhneVerschiebung (fristbeginn.plusMonate 4) zugestellt
 
 /-- § 7b Abs 13 Satz 3: War die Entscheidung (Erteilung oder Abweisung) rechtzeitig zugestellt? Sechs Monate ab Eingang des
-    Antrags, ohne Rücksicht auf die Vollständigkeit. * @key p7b/abs13 -/
+    Antrags, ohne Rücksicht auf die Vollständigkeit; der Satz nennt nur den Antrag auf Konzession, nicht den auf Befreiung. * @key p7b/abs13 -/
 def entscheidungRechtzeitig (antragEingang zugestellt : Datum) : Wertung :=
   if Datum.lt zugestellt antragEingang then .offen else Fristende.rechtzeitigMitOderOhneVerschiebung (antragEingang.plusMonate 6) zugestellt
 

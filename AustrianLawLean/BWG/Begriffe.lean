@@ -21,7 +21,8 @@ Abgefragt: Justiz und VfGH „BWG §2“ ohne Treffer, VwGH 9 Treffer. Sie betre
 die Haupttätigkeit, wirtschaftliches Eigentum, Nebendienstleistungen, Finanzinstrumente und das WAG; zu den hier gerechneten
 Begriffen (§ 2 Z 1, 1b, 5, 8, 13, 17, 22, 33) ist nichts dabei, nicht übernommen.
 
-**Annahmen:** „Vorgesehen“ bedeutet nach Gesetz oder Satzung berufen; die Eintragung im Firmenbuch wird nur bei der
+**Annahmen:** § 2 Z 1 lit d sagt bei Zweigstellen aus dem EWR nur „Personen“, die lit a bis c sagen „natürliche Personen“; das
+Modell verlangt überall natürliche Personen. „Vorgesehen“ bedeutet nach Gesetz oder Satzung berufen; die Eintragung im Firmenbuch wird nur bei der
 Genossenschaft verlangt.
 
 ## Nicht modelliert

@@ -187,7 +187,8 @@ theorem bwg_wertpapierfirma_uebergang :
     ausnahmeMoeglich false true = false ∧ ausnahmeMoeglich true false = false := by
   decide
 
-/-- § 4 Abs 2: Wirkt die Konzession? Nur wenn schriftlich erteilt (sonst nichtig).
+/-- § 4 Abs 2: Ist die Konzession nichtig? Ja, wenn sie nicht schriftlich erteilt ist. Bedingungen, Auflagen und die
+    Beschränkung auf einzelne Geschäfte oder Teile davon stehen im Bescheid und sind hier nicht gerechnet.
     * @key p4/abs2 -/
 def konzessionNichtig (schriftlich : Bool) : Bool := !schriftlich
 
@@ -271,23 +272,29 @@ structure Zweigstellenunterlagen where
   erklaerungAufsicht : Bool
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 4: zusätzlich zu Abs 3 Z 1 bis 3, 5 und 6.
+/-- § 4 Abs 4: zusätzlich zu Abs 3 Z 1 bis 3, 5 und 6. Zu Z 3 gehören die Budgetrechnung (lit a) und, wenn der Antrag Einlagen
+    umfasst, die Einlagenprognose (lit b).
     * @key p4/abs4/satz1
     * @key p4/abs4/z1
     * @key p4/abs4/z2
     * @key p4/abs4/z3
     * @key p4/abs4/z4
     * @key p4/abs4/z5 -/
-def zweigstelleVollstaendig (u : Antragsunterlagen) (z : Zweigstellenunterlagen) (qualifiziertBeteiligte : Bool) : Bool :=
-  u.sitzUndRechtsform && u.satzung && u.geschaeftsplan && (if qualifiziertBeteiligte then u.qualifizierteEigentuemer else true) &&
+def zweigstelleVollstaendig (u : Antragsunterlagen) (z : Zweigstellenunterlagen) (einlagen qualifiziertBeteiligte : Bool) : Bool :=
+  u.sitzUndRechtsform && u.satzung && u.geschaeftsplan && u.budget && (!einlagen || u.einlagenprognose) &&
+  (if qualifiziertBeteiligte then u.qualifizierteEigentuemer else true) &&
   u.geschaeftsleiter && z.jahresabschluesse && z.geschaefteUndStandorte && z.anfangsdotation && z.entscheidungsbefugnisse &&
   z.erklaerungAufsicht
 
-/-- **Zweigstelle:** Ohne Erklärung der Heimataufsicht unvollständig; Anfangskapital nach Abs 3 Z 4 ist dort nicht verlangt. -/
+/-- **Zweigstelle:** Ohne Erklärung der Heimataufsicht oder ohne Budgetrechnung unvollständig, ohne Einlagenprognose nur bei
+    Einlagen; Anfangskapital nach Abs 3 Z 4 ist dort nicht verlangt. -/
 theorem bwg_zweigstelle_unterlagen :
-    zweigstelleVollstaendig musterUnterlagen ⟨true, true, true, true, true⟩ true = true ∧
-    zweigstelleVollstaendig musterUnterlagen ⟨true, true, true, true, false⟩ true = false ∧
-    zweigstelleVollstaendig { musterUnterlagen with anfangskapital := false } ⟨true, true, true, true, true⟩ true = true := by
+    zweigstelleVollstaendig musterUnterlagen ⟨true, true, true, true, true⟩ true true = true ∧
+    zweigstelleVollstaendig { musterUnterlagen with budget := false } ⟨true, true, true, true, true⟩ false false = false ∧
+    zweigstelleVollstaendig { musterUnterlagen with einlagenprognose := false } ⟨true, true, true, true, true⟩ true true = false ∧
+    zweigstelleVollstaendig { musterUnterlagen with einlagenprognose := false } ⟨true, true, true, true, true⟩ false true = true ∧
+    zweigstelleVollstaendig musterUnterlagen ⟨true, true, true, true, false⟩ true true = false ∧
+    zweigstelleVollstaendig { musterUnterlagen with anfangskapital := false } ⟨true, true, true, true, true⟩ true true = true := by
   decide
 
 /-- **Ausnahmen und Eigentümer:** Jede Vollausnahme des § 3 befreit von der Konzessionspflicht; bei qualifiziert Beteiligten
@@ -296,8 +303,8 @@ theorem bwg_ausnahmen_befreien :
     konzessionErforderlich true .ganzAusserUebertrageneAufgaben .keiner = .ausgenommen ∧
     konzessionErforderlich true .insoweitEigentuemlich .keiner = .ausgenommen ∧
     konzessionErforderlich true .insoweitMitGegenausnahmen .keiner = .ausgenommen ∧
-    zweigstelleVollstaendig { musterUnterlagen with qualifizierteEigentuemer := false } ⟨true, true, true, true, true⟩ true = false ∧
-    zweigstelleVollstaendig { musterUnterlagen with qualifizierteEigentuemer := false } ⟨true, true, true, true, true⟩ false = true := by
+    zweigstelleVollstaendig { musterUnterlagen with qualifizierteEigentuemer := false } ⟨true, true, true, true, true⟩ true true = false ∧
+    zweigstelleVollstaendig { musterUnterlagen with qualifizierteEigentuemer := false } ⟨true, true, true, true, true⟩ true false = true := by
   decide
 
 /-! ## Anhörungen, Information, Warnung -/

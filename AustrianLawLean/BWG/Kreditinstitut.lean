@@ -198,7 +198,9 @@ def ziffer : Vorgang → Bankgeschaeft
   | .vorsorgekasse => .vorsorgekassengeschaeft
   | .wechsel _ => .wechselstube
 
-/-- Nimmt die Ziffer selbst den Vorgang aus (oder verlangt sie ein Merkmal, das fehlt)?
+/-- Nimmt die Ziffer selbst den Vorgang aus (oder verlangt sie ein Merkmal, das fehlt)? Das Ergebnis gilt nur für diese Ziffer:
+    Derselbe Vorgang kann unter eine andere fallen, etwa der Handel mit ausländischen Zahlungsmitteln, der nicht am Schalter
+    stattfindet, unter Z 7 lit a.
     * @key p1/abs1/z7/s1
     * @key p1/abs1/z7a
     * @key p1/abs1/z8
@@ -380,7 +382,8 @@ inductive Zusatzgeschaeft where
   | kartenzahlung
   /-- Ausgabe von E-Geld. -/
   | egeld
-  /-- Vermittlung eines Bankgeschäfts nach Abs 1 Z 18 lit a bis d; `fuer` ist das vermittelte Geschäft (Z 1, 3, 7 oder 8). -/
+  /-- Vermittlung eines Bankgeschäfts nach Abs 1 Z 18 lit a bis d; `fuer` ist das vermittelte Geschäft (Z 1, 3, 7 oder 8; bei
+      Z 7 nur das Devisengeschäft, Z 18 lit c). -/
   | vermittlungBankgeschaeft (fuer : Bankgeschaeft)
   /-- Vermögenswertereferenzierte Token oder Kryptowerte-Dienstleistungen; `micaVoraussetzungen` erfüllt. -/
   | kryptowerte (micaVoraussetzungen : Bool)
@@ -405,10 +408,12 @@ def nachAbs3Gewoehnlich (u : List Bankgeschaeft) : Zusatzgeschaeft → Wertung
   | .kryptowerte v => ofBool v
 
 /-- Darf ein Kreditinstitut mit dem Konzessionsumfang `u` die Tätigkeit ohne weitere Konzession durchführen? Für Institute,
-    die zum Vorsorgekassengeschäft berechtigt sind, gilt § 1 Abs 3 nicht (§ 3 Abs 7 lit c), für Investmentfondsverwalter nur,
-    soweit das InvFG 2011 es anordnet (§ 3 Abs 4): dann `offen`. -/
+    die zum Vorsorgekassengeschäft berechtigt sind, gilt § 1 Abs 3 nicht (§ 3 Abs 7 lit c), ebenso nicht für den Betrieb des
+    Wechselstubengeschäfts (§ 3 Abs 1 Z 9, hier: wer nur diese Konzession hat), für Investmentfondsverwalter nur, soweit das
+    InvFG 2011 es anordnet (§ 3 Abs 4): dann `offen`. Ein leerer Umfang ergibt auch `offen`: § 1 Abs 3 spricht nur über
+    Kreditinstitute. -/
 def erlaubtNachAbs3 (u : List Bankgeschaeft) (g : Zusatzgeschaeft) : Wertung :=
-  if u.contains .vorsorgekassengeschaeft || u.contains .investmentgeschaeft then .offen else nachAbs3Gewoehnlich u g
+  if u.contains .vorsorgekassengeschaeft || u.contains .investmentgeschaeft || u.all (· == .wechselstube) then .offen else nachAbs3Gewoehnlich u g
 
 /-- § 1 Abs 3 Satz 6: Ohne diese Konzessionen braucht ein Kreditinstitut für Zahlungsdienste und E-Geld eine eigene Konzession
     der FMA nach den Voraussetzungen des BWG. `nein` heißt hier: nicht ohne Konzession.
@@ -431,18 +436,20 @@ theorem bwg_nebentaetigkeiten :
     erlaubtNachAbs3 [.kreditgeschaeft] (.vermittlungBankgeschaeft .kreditgeschaeft) = .ja ∧
     erlaubtNachAbs3 [.kreditgeschaeft] (.vermittlungBankgeschaeft .einlagengeschaeft) = .nein ∧
     erlaubtNachAbs3 [.depotgeschaeft] (.vermittlungBankgeschaeft .depotgeschaeft) = .nein ∧
-    erlaubtNachAbs3 [] (.datenbereitstellung false) = .nein ∧ erlaubtNachAbs3 [] (.edelmetallhandel true) = .ja ∧
-    erlaubtNachAbs3 [] (.hilfstaetigkeit .offen) = .offen ∧ erlaubtNachAbs3 [] (.kryptowerte false) = .nein ∧
+    erlaubtNachAbs3 [.depotgeschaeft] (.datenbereitstellung false) = .nein ∧ erlaubtNachAbs3 [.depotgeschaeft] (.edelmetallhandel true) = .ja ∧
+    erlaubtNachAbs3 [.depotgeschaeft] (.hilfstaetigkeit .offen) = .offen ∧ erlaubtNachAbs3 [.depotgeschaeft] (.kryptowerte false) = .nein ∧
     erlaubtNachAbs3 [.zahlungsmittel] .kartenzahlung = .ja ∧ erlaubtNachAbs3 [.zahlungsmittel] .egeld = .ja ∧
     erlaubtNachAbs3 [.vorsorgekassengeschaeft] .safes = .offen ∧ erlaubtNachAbs3 [.investmentgeschaeft] .safes = .offen ∧
-    erlaubtNachAbs3 [] .safes = .ja ∧
-    erlaubtNachAbs3 [] .wechselstube = .ja ∧ erlaubtNachAbs3 [] .finanztaetigkeit = .ja ∧
-    erlaubtNachAbs3 [] .finanztransfer = .ja ∧ erlaubtNachAbs3 [] .zadigNebentaetigkeit = .ja ∧
-    erlaubtNachAbs3 [] .wertpapierdienstleistung = .ja ∧
+    erlaubtNachAbs3 [.depotgeschaeft] .safes = .ja ∧
+    erlaubtNachAbs3 [.depotgeschaeft] .wechselstube = .ja ∧ erlaubtNachAbs3 [.depotgeschaeft] .finanztaetigkeit = .ja ∧
+    erlaubtNachAbs3 [.depotgeschaeft] .finanztransfer = .ja ∧ erlaubtNachAbs3 [.depotgeschaeft] .zadigNebentaetigkeit = .ja ∧
+    erlaubtNachAbs3 [.depotgeschaeft] .wertpapierdienstleistung = .ja ∧
     erlaubtNachAbs3 [.einlagengeschaeft] (.vermittlungBankgeschaeft .einlagengeschaeft) = .ja ∧
     erlaubtNachAbs3 [.handel] (.vermittlungBankgeschaeft .handel) = .ja ∧
     erlaubtNachAbs3 [.garantiegeschaeft] (.vermittlungBankgeschaeft .garantiegeschaeft) = .ja ∧
-    erlaubtNachAbs3 [] (.vermittlungBankgeschaeft .handel) = .nein := by
+    erlaubtNachAbs3 [.depotgeschaeft] (.vermittlungBankgeschaeft .handel) = .nein ∧
+    erlaubtNachAbs3 [] .safes = .offen ∧ erlaubtNachAbs3 [.wechselstube] .safes = .offen ∧
+    erlaubtNachAbs3 [.wechselstube, .kreditgeschaeft] .safes = .ja := by
   decide
 
 /-- **Keine Ausnahme:** Bei den Ziffern ohne eigene Ausnahme bleibt jeder gewerbliche Vorgang ein Bankgeschäft, und jeder

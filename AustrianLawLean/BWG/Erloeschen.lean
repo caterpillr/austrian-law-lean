@@ -74,14 +74,15 @@ open Grundlagen Grundlagen.Wertung
 /-! ## Rücknahme nach Ermessen (§ 6 Abs 1) -/
 
 /-- § 6 Abs 1 Z 1: Liegt der Rücknahmegrund vor, dass nicht begonnen wurde? `aufgenommen` ist der Tag der Aufnahme, falls es
-    einen gab; `heute` der Tag der Entscheidung. Liegt die Aufnahme oder der Tag vor der Erteilung, ist es `offen`.
+    einen gab; `heute` der Tag der Entscheidung. Eine Aufnahme nach `heute` zählt noch nicht. Liegt die Aufnahme oder der Tag
+    vor der Erteilung, ist es `offen`.
     * @key p6/abs1/satz1
     * @key p6/abs1/z1 -/
 def nichtAufgenommen (erteilt : Datum) (aufgenommen : Option Datum) (heute : Datum) : Wertung :=
   if Datum.lt heute erteilt || aufgenommen.any (fun t => Datum.lt t erteilt) then .offen
   else
     let ende := erteilt.plusMonate 12
-    match aufgenommen with
+    match aufgenommen.filter (fun t => Datum.le t heute) with
     | some t => Wertung.ofBool (Datum.lt ende t)
     | none => Wertung.ofBool (Datum.lt ende heute)
 
@@ -96,6 +97,8 @@ theorem bwg_ruecknahme_ermessen :
     nichtAufgenommen ⟨2027, 1, 15⟩ none ⟨2028, 1, 15⟩ = .nein ∧ nichtAufgenommen ⟨2027, 1, 15⟩ none ⟨2028, 1, 16⟩ = .ja ∧
     nichtAufgenommen ⟨2027, 1, 15⟩ (some ⟨2027, 6, 1⟩) ⟨2029, 1, 1⟩ = .nein ∧
     nichtAufgenommen ⟨2027, 1, 15⟩ (some ⟨2028, 2, 1⟩) ⟨2029, 1, 1⟩ = .ja ∧
+    nichtAufgenommen ⟨2027, 1, 15⟩ (some ⟨2028, 2, 1⟩) ⟨2027, 6, 1⟩ = .nein ∧
+    nichtAufgenommen ⟨2027, 1, 15⟩ (some ⟨2028, 2, 1⟩) ⟨2028, 2, 1⟩ = .ja ∧
     nichtAufgenommen ⟨2027, 1, 15⟩ none ⟨2027, 1, 14⟩ = .offen ∧
     nichtAufgenommen ⟨2027, 1, 15⟩ (some ⟨2027, 1, 14⟩) ⟨2028, 1, 16⟩ = .offen ∧
     langeRuhend ⟨2027, 1, 31⟩ ⟨2027, 7, 31⟩ = .nein ∧ langeRuhend ⟨2027, 1, 31⟩ ⟨2027, 8, 1⟩ = .ja ∧
@@ -221,7 +224,8 @@ inductive Erloeschensgrund where
   | aufloesendeBedingung
   /-- Z 3: Zurücklegung. -/
   | zuruecklegung
-  /-- Z 6: Eintragung der Verschmelzung, Spaltung oder Einbringung (§ 92) im Firmenbuch. -/
+  /-- Z 6: Eintragung der Verschmelzung, Spaltung oder Einbringung (§ 92) im Firmenbuch; bei der Einbringung nur für den
+      doppelten oder mehrfachen Konzessionsbestand. -/
   | verschmelzungSpaltungEinbringung
   /-- Z 7: Eintragung der SE oder SCE im neuen Sitzstaat. -/
   | sitzverlegungSeSce
@@ -269,7 +273,7 @@ theorem bwg_erloeschen_je_grund :
 /-- § 7a Abs 1: Letzter Tag, an dem die FMA schriftlich zu informieren ist. * @key p7a/abs1/satz1 -/
 def spaetesterInformationstag (versammlung : Datum) : Datum := Datum.ofTag (versammlung.toTag - 21)
 
-/-- § 7a Abs 1: Ist der Auflösungsbeschluss deshalb nichtig? `informiertAm` ist der Tag der schriftlichen Information;
+/-- § 7a Abs 1: Ist der Auflösungsbeschluss deshalb nichtig? Die Heilung nach § 200 Abs 2 AktG ist nicht gerechnet. `informiertAm` ist der Tag der schriftlichen Information;
     `stellungnahmeZugestellt` und `verlesen` betreffen die Stellungnahme der FMA; `fmaZustimmtNachtraeglich` heilt.
     Sinngemäß auch für andere Rechtsformen. * @key p7a/abs1/satz2
     * @key p7a/abs1/satz3
@@ -302,10 +306,10 @@ theorem bwg_aufloesungsbeschluss :
 /-! ## Gläubiger (§ 7a Abs 3 bis 6) -/
 
 /-- § 7a Abs 4 und Abs 6 Satz 2: Muss der Gläubiger einzeln verständigt werden? `bekannt`: den Abwicklern bekannt;
-    `imEuAusland`: gewöhnlicher Aufenthalt, Wohnsitz oder Sitz in einem anderen Mitgliedstaat als Österreich.
+    `inAnderemMitgliedstaat`: gewöhnlicher Aufenthalt, Wohnsitz oder Sitz in einem anderen Mitgliedstaat als Österreich.
     * @key p7a/abs4
     * @key p7a/abs6/satz2 -/
-def einzelverstaendigung (bekannt imEuAusland : Bool) : Bool := bekannt && imEuAusland
+def einzelverstaendigung (bekannt inAnderemMitgliedstaat : Bool) : Bool := bekannt && inAnderemMitgliedstaat
 
 /-- § 7a Abs 5: Darf ein Gläubiger die Forderung in dieser Sprache anmelden? `amtsspracheSeinesStaates`: Amtssprache des
     Mitgliedstaates, in dem er wohnt oder sitzt; mit deutscher Überschrift. Die Abwickler dürfen eine Übersetzung verlangen.
@@ -314,7 +318,7 @@ def anmeldungInEigenerSprache (wohntInAnderemMitgliedstaat amtsspracheSeinesStaa
   wohntInAnderemMitgliedstaat && amtsspracheSeinesStaates && deutscheUeberschrift
 
 /-- **Auslandsgläubiger:** Anmeldung in der eigenen Amtssprache nur mit deutscher Überschrift; Einzelverständigung nur für
-    bekannte Gläubiger im EU-Ausland. -/
+    bekannte Gläubiger in einem anderen Mitgliedstaat (das ist nach § 2 Z 5 jeder EWR-Staat). -/
 theorem bwg_glaeubiger_im_ausland :
     anmeldungInEigenerSprache true true true = true ∧ anmeldungInEigenerSprache true true false = false ∧
     anmeldungInEigenerSprache false true true = false ∧ einzelverstaendigung true true = true ∧

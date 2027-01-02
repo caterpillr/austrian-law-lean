@@ -123,14 +123,17 @@ theorem bwg_zweifel_zuverlaessigkeit :
     zuverlaessig .ja true false = .nein ∧ zuverlaessig .ja true true = .ja ∧ zuverlaessig .offen false false = .offen := by
   decide
 
-/-- § 5 Abs 1 Z 8: Fachliche Eignung ist anzunehmen bei mindestens drei Jahren leitender Tätigkeit bei einem Unternehmen
-    vergleichbarer Größe und Geschäftsart; sonst entscheidet die Wertung. * @key p5/abs1/z8/satz1 -/
+/-- § 5 Abs 1 Z 8: Fachliche Eignung ist anzunehmen bei mindestens drei Jahren nachgewiesener leitender Tätigkeit bei einem
+    Unternehmen vergleichbarer Größe und Geschäftsart; sonst entscheidet die Wertung. Steht trotz der drei Jahre fest, dass
+    Kenntnisse oder Erfahrung fehlen, ist das Ergebnis `offen`: Die Stelle sagt nicht, ob die Annahme widerlegt werden kann.
+    * @key p5/abs1/z8/satz1 -/
 def fachlichGeeignet (leitendeJahreVergleichbar : Nat) (sonstGeeignetUndErfahren : Wertung) : Wertung :=
-  if 3 ≤ leitendeJahreVergleichbar then .ja else sonstGeeignetUndErfahren
+  if 3 ≤ leitendeJahreVergleichbar then (if sonstGeeignetUndErfahren == .nein then .offen else .ja)
+  else sonstGeeignetUndErfahren
 
-/-- **Drei Jahre:** Drei Jahre genügen für die Annahme, zwei nicht. -/
+/-- **Drei Jahre:** Drei Jahre genügen für die Annahme, zwei nicht; stehen fehlende Kenntnisse fest, bleibt es offen. -/
 theorem bwg_fachliche_eignung :
-    fachlichGeeignet 3 .nein = .ja ∧ fachlichGeeignet 2 .nein = .nein ∧ fachlichGeeignet 2 .offen = .offen := by
+    fachlichGeeignet 3 .offen = .ja ∧ fachlichGeeignet 3 .ja = .ja ∧ fachlichGeeignet 3 .nein = .offen ∧ fachlichGeeignet 2 .nein = .nein ∧ fachlichGeeignet 2 .offen = .offen := by
   decide
 
 /-! ## Mandate (Z 9a) -/
