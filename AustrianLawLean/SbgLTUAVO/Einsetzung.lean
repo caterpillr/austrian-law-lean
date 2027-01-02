@@ -27,8 +27,9 @@ gestellt werden. Ob eine Partei dafür ein eigenes Viertel der Mitglieder brauch
 eine Landtagspartei (Eingabe `istLandtagspartei`) allein verlangen kann, einmal je Periode; das ist eine Lesart, nicht offen
 gelassen, und sie steht unter dieser Annahme.
 
-**Tage der Einwendung (§ 17 Abs 2):** Der Text nennt „drei Tage“ ohne Angabe, ob Werktage oder Kalendertage. Das Modell
-vergleicht nur die Zahl der Tage seit der Einsichtnahme. Ende an einem Samstag, Sonntag oder Feiertag ist nicht geprüft.
+**Tage der Einwendung (§ 17 Abs 2):** Der Text nennt „drei Tage“ ohne Angabe, ob Werktage oder Kalendertage und ob ein Ende
+an einem arbeitsfreien Tag verschoben wird. Bis zum dritten Tag ist die Einwendung rechtzeitig. Danach ist sie verspätet, wenn
+der dritte Tag ein Arbeitstag war; war er arbeitsfrei, antwortet das Modell `none` (offen).
 
 **Viertel ohne Rundung (§ 1 Abs 1):** Wie beim Nachbarn Kärnten: `n ≤ 4 · k`. Der Text sagt nichts zu Bruchteilen.
 
@@ -45,11 +46,13 @@ auslegt. Die Funktionen sind der Gesetzeswortlaut.
   allein verlangen. Ein Viertel der Mitglieder bleibt davon unberührt (§ 1 Abs 1).
 * **Mehrheit der Mitglieder, nicht der Anwesenden (`ausschluss_mehrheit_der_mitglieder`):** Bei acht Mitgliedern genügen
   fünf, vier sind nicht die Mehrheit (§ 8 Abs 2).
-* **Drei Tage, Grenzfall (`einwendung_drei_tage`):** Am dritten Tag ist die Einwendung noch rechtzeitig, am vierten nicht
-  (§ 17 Abs 2, Zählung in Tagen, siehe Lesart).
+* **Drei Tage, Grenzfall (`einwendung_drei_tage`):** Am dritten Tag ist die Einwendung noch rechtzeitig. Am vierten ist sie
+  nur dann sicher verspätet, wenn der dritte Tag ein Arbeitstag war (§ 17 Abs 2, siehe Lesart).
 
 ## Nicht modelliert
 
+* § 1 Abs 1: Der Gegenstand muss zum selbstständigen Wirkungsbereich des Landes gehören; das ist hier als erfüllt
+  angenommen (keine Eingabe).
 * § 1 Abs 2: Der Antrag auf Festlegung des Gegenstandes ist gleichzeitig mit dem Verlangen einzubringen; das Modell nimmt
   das als erfüllt an (keine Eingabe). Gegen den Willen der Antragsteller wird der Gegenstand nur konkretisiert oder erweitert,
   wenn der Kern unberührt bleibt und keine wesentliche Verzögerung zu erwarten ist: Wertung des Landtages, nicht modelliert.
@@ -71,7 +74,8 @@ namespace AustrianLawLean.SbgLTUAVO.Einsetzung
 /-- Ein Viertel der Mitglieder (§ 1 Abs 1): `k` von `n` erreichen es genau dann, wenn `n ≤ 4 · k` (Lesart: ohne Rundung). -/
 def viertelErreicht (n k : Nat) : Bool := decide (n ≤ 4 * k)
 
-/-- Verlangen auf Einsetzung (§ 1 Abs 1 und 4): Ein früherer Bericht muss abschließend behandelt sein
+/-- Verlangen auf Einsetzung (§ 1 Abs 1 und 4; angenommen ist ein Gegenstand des selbstständigen Wirkungsbereiches des
+    Landes): Ein früherer Bericht muss abschließend behandelt sein
     (`berichtAbgeschlossen`), und es verlangt ein Viertel der `n` Mitglieder oder eine Landtagspartei
     (`istLandtagspartei`), die noch nicht verlangt hat (`parteiSchonGestellt = false`; Lesart, siehe Kopf). -/
 def verlangenMoeglich (n k : Nat) (istLandtagspartei parteiSchonGestellt berichtAbgeschlossen : Bool) : Bool :=
@@ -83,10 +87,11 @@ def verlangenMoeglich (n k : Nat) (istLandtagspartei parteiSchonGestellt bericht
 def ausschlussVerlangbar (mitglieder ja : Nat) : Bool :=
   decide (mitglieder < 2 * ja)
 
-/-- Einwendung gegen die Übertragung (§ 17 Abs 2): binnen drei Tagen nach der Einsichtnahme. Gezählt werden die Tage
-    seit der Einsichtnahme ohne Verschiebung bei Wochenende oder Feiertag (nicht geprüft, siehe Kopf). -/
-def einwendungInFrist (tageSeitEinsicht : Nat) : Bool :=
-  decide (tageSeitEinsicht ≤ 3)
+/-- Einwendung gegen die Übertragung (§ 17 Abs 2): binnen drei Tagen nach der Einsichtnahme. `dritterTagArbeitsfrei`: der
+    dritte Tag ist ein Samstag, Sonntag oder Feiertag. Dann ist eine spätere Einwendung offen (`none`), weil der Text eine
+    Verschiebung weder anordnet noch ausschließt. -/
+def einwendungInFrist (tageSeitEinsicht : Nat) (dritterTagArbeitsfrei : Bool) : Option Bool :=
+  if tageSeitEinsicht ≤ 3 then some true else if dritterTagArbeitsfrei then none else some false
 
 -- Einsetzung (§ 1 Abs 1 und 4)
 
@@ -124,7 +129,8 @@ theorem ausschluss_sieben_vier : ausschlussVerlangbar 7 4 = true ∧ ausschlussV
 
 -- Einwendungen (§ 17 Abs 2)
 
-theorem einwendung_drei_tage : einwendungInFrist 3 = true ∧ einwendungInFrist 4 = false := by
+theorem einwendung_drei_tage : einwendungInFrist 3 false = some true ∧ einwendungInFrist 4 false = some false ∧
+    einwendungInFrist 4 true = none := by
   decide
 
 end AustrianLawLean.SbgLTUAVO.Einsetzung

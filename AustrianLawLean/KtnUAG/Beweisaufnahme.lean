@@ -28,16 +28,12 @@ Verfahren nach dem 8. März 2024 begonnen hat. Ob ein Ausschuss davor begonnen h
 
 ## Lesarten
 
-**Abgegebene Stimmen (§ 8 Abs 1):** § 8 Abs 1 sagt nicht, ob eine Stimmenthaltung eine abgegebene Stimme ist. Das Modell bildet
-beides: `enthaltungZaehlt = false` zählt nur Ja und Nein, `true` zählt die Enthaltungen in den Nenner der Mehrheit, nicht als Ja.
-Beispiel unten: zehn Anwesende, vier Ja, drei Nein, drei Enthaltungen. Bei der ersten Lesart genügen die Ja-Stimmen (4 von 7),
-bei der zweiten nicht (4 von 10 ist nicht mehr als die Hälfte).
-
-**Geschäftsordnung des Landtages:** Nach § 10 gilt das Gesetz über die Geschäftsordnung des Kärntner Landtages (K-LTGO)
-subsidiär, „Soweit dieses Gesetz nichts anderes bestimmt“. § 65 Abs 2 K-LTGO sagt: „Stimmenthaltung gilt als Gegenstimme.“
-Das spricht für die zweite Lesart (`true`), weil eine Gegenstimme im Nenner steht und nicht als Ja zählt (im Modell ist die Enthaltung wie eine Nein-Stimme zu zählen, die Schwelle bleibt gleich). Ob § 65 Abs 2 auf
-Ausschüsse passt, sagt der Text des K-UAG nicht; das Modell entscheidet es nicht. Welche Lesart gilt, ist deshalb `offen`
-(die Geschäftsordnung stützt die zweite).
+**Stimmenthaltung (§ 8 Abs 1, § 10):** § 8 sagt selbst nichts zur Enthaltung. Nach § 10 gilt die Geschäftsordnung des
+Landtages (K-LTGO), „Soweit dieses Gesetz nichts anderes bestimmt“. § 38 Abs 3 K-LTGO (`LKT40020585`, Fassung seit 1. Jänner
+2026) lässt in Ausschüssen für die Abstimmung unter anderem „die §§ 61, 62, 65 bis 67, 69, 78 und 79 sinngemäß“ gelten, und
+§ 65 Abs 2 sagt: „Stimmenthaltung gilt als Gegenstimme.“ Das Modell zählt die Enthaltung deshalb als abgegebene Stimme, die
+nicht Ja ist. Dass die sinngemäße Geltung auch den Untersuchungsausschuss erfasst, folgt aus § 10; eine Entscheidung dazu
+ist nicht bekannt.
 
 **Anwesenheit bei Abs 2 (offen):** § 8 Abs 2 nennt nur die Mehrheit der abgegebenen Stimmen. Ob das Anwesenheitsquorum des
 Abs 1 auch für die Zwei-Drittel-Fälle gilt, sagt der Text nicht; die Funktion `zweiDrittelMehrheit` prüft es nicht (`offen`).
@@ -53,19 +49,19 @@ Abfrage im RIS nach dem Titel des Gesetzes (Vwgh, Lvwg, Vfgh): keine Entscheidun
 
 * **Zwei Drittel nur mit Stimmen (`zweiDrittel_ohne_stimmen`):** Null Stimmen erreichen keine Zwei-Drittel-Mehrheit.
 * **Zwei Drittel sind mehr als die Hälfte (`zweiDrittel_impl_mehrheit`):** Jede Vertraulicherklärung und jede Bestellung
-  mit zwei Dritteln der abgegebenen Stimmen erreicht auch die einfache Mehrheit, nicht umgekehrt (zwei von drei gegen eins).
-* **Enthaltung als Lesart (`enthaltung_entscheidet`):** Bei der Beschlussmehrheit entscheidet die Lesart der Enthaltung
-  über das Ergebnis; das Beispiel zeigt einen Fall, in dem beide Lesarten verschieden ausgehen. Die Geschäftsordnung
-  (§ 10 mit § 65 Abs 2 K-LTGO) stützt die zweite Lesart, der Ausschuss-Text tut es nicht ausdrücklich.
+  mit zwei Dritteln der abgegebenen Stimmen erreicht auch die einfache Mehrheit, nicht umgekehrt (drei von fünf sind mehr als
+  die Hälfte, aber keine zwei Drittel).
+* **Enthaltung zählt als Gegenstimme (`enthaltung_gegenstimme`):** Vier Ja, drei Nein und drei Enthaltungen sind kein
+  Beschluss (§ 10 mit § 38 Abs 3 und § 65 Abs 2 K-LTGO).
 * **Beugestrafe erstmals und wiederholt (`wiederholt_unter_2000_nein`):** Nach einer Wiederholung gilt die höhere
   Untergrenze von 2 000 Euro. 1 500 Euro sind erstmals zulässig, im Wiederholungsfall nicht.
-* **Zwölf Monate und eine Verlängerung (`zweite_verlaengerung_nein`):** Die Beweisaufnahme endet nach höchstens 18 Monaten,
-  und die Verlängerung ist einmal möglich.
+* **Zwölf Monate und eine Verlängerung (`zweite_verlaengerung_nein`):** Die Beweisaufnahme endet nach zwölf Monaten
+  zuzüglich der einen Verlängerung um höchstens sechs Monate.
 
 ## Nicht modelliert
 
-* § 9 Abs 1 und 3 (Öffentlichkeit, Rechtsbeistand, Regierungsmitglieder bei nichtöffentlichen Sitzungen):
-  nicht modelliert, weil sie keine Schwelle nennen.
+* § 9 Abs 1 und 3 (Öffentlichkeit und Teilnahme bei nichtöffentlichen Sitzungen): nicht modelliert, weil sie keine
+  Schwelle nennen.
 * § 40 Abs 1 Satz 1 vorletzter Halbsatz: „jedenfalls aber fünf Monate vor Ablauf der Gesetzgebungsperiode“ und das Ende bei
   Auflösung des Landtages (Art 14 K-LVG). Diese Fristen hängen an Wahltermin und Landtagsperiode und brauchen das Datum der
   Einsetzung; nicht gerechnet.
@@ -90,25 +86,29 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.KtnUAG.Beweisaufnahme
 
 /-- Beschluss des Ausschusses (§ 8 Abs 1): Mindestens die Hälfte der `n` Mitglieder ist anwesend (`n ≤ 2 · anwesend`), und
-    mehr als die Hälfte der abgegebenen Stimmen ist Ja (`abgegeben < 2 · ja`). Abgegeben sind Ja und Nein; mit
-    `enthaltungZaehlt` zählen zusätzlich die `enthaltung` (Lesart, siehe Kopf). Anwesend kann nicht mehr als `n` sein;
-    sonst gibt die Funktion `false`. -/
-def beschlussGueltig (n anwesend ja nein enthaltung : Nat) (enthaltungZaehlt : Bool) : Bool :=
-  let abgegeben := if enthaltungZaehlt then ja + nein + enthaltung else ja + nein
-  decide (anwesend ≤ n) && decide (n ≤ 2 * anwesend) && decide (0 < abgegeben) && decide (abgegeben < 2 * ja)
+    mehr als die Hälfte der abgegebenen Stimmen ist Ja. Abgegeben sind Ja, Nein und Enthaltungen: Die Enthaltung gilt als
+    Gegenstimme (§ 10 mit § 38 Abs 3 und § 65 Abs 2 K-LTGO). Mehr Anwesende als Mitglieder oder mehr Stimmen als Anwesende
+    sind unmöglich; dann gibt die Funktion `false`. -/
+def beschlussGueltig (n anwesend ja nein enthaltung : Nat) : Bool :=
+  let abgegeben := ja + nein + enthaltung
+  decide (anwesend ≤ n) && decide (abgegeben ≤ anwesend) && decide (n ≤ 2 * anwesend) && decide (0 < abgegeben) &&
+    decide (abgegeben < 2 * ja)
 
 /-- Zwei Drittel der abgegebenen Stimmen (§ 8 Abs 2 für die Vertraulicherklärung nach § 9 Abs 2 und die Bestellung nach
-    § 36 Abs 1): `ja` von `abgegeben` Stimmen, mit mindestens einer Stimme und `2 · abgegeben ≤ 3 · ja`. -/
+    § 36 Abs 1): `ja` von `abgegeben` Stimmen (Enthaltungen sind mitzuzählen), mit mindestens einer Stimme und
+    `2 · abgegeben ≤ 3 · ja`. Mehr Ja als abgegebene Stimmen sind unmöglich (`false`). -/
 def zweiDrittelMehrheit (ja abgegeben : Nat) : Bool :=
-  decide (0 < abgegeben) && decide (2 * abgegeben ≤ 3 * ja)
+  decide (0 < abgegeben) && decide (ja ≤ abgegeben) && decide (2 * abgegeben ≤ 3 * ja)
 
 /-- Verlängerung der Beweisaufnahme (§ 40 Abs 2): einmal, vor Ablauf der Frist, um höchstens sechs Monate. -/
 def verlaengerungZulaessig (schonVerlaengert vorAblauf : Bool) (monate : Nat) : Bool :=
   !schonVerlaengert && vorAblauf && decide (1 ≤ monate) && decide (monate ≤ 6)
 
-/-- Höchstdauer der Beweisaufnahme in Monaten nach der Einsetzung (§ 40 Abs 1 und 2): zwölf, mit Verlängerung achtzehn. -/
-def hoechstdauerMonate (verlaengert : Bool) : Nat :=
-  if verlaengert then 18 else 12
+/-- Höchstdauer der Beweisaufnahme in Monaten nach der Einsetzung (§ 40 Abs 1 und 2): zwölf, mit der beschlossenen
+    Verlängerung um `verlaengerungMonate` (0 = keine) entsprechend mehr, höchstens achtzehn. Eine Verlängerung um mehr als
+    sechs Monate gibt es nicht (`none`). -/
+def hoechstdauerMonate (verlaengerungMonate : Nat) : Option Nat :=
+  if verlaengerungMonate ≤ 6 then some (12 + verlaengerungMonate) else none
 
 /-- Beugestrafe für eine Ladung (§ 44 Abs 1): 500 bis 5 000 Euro, im Wiederholungsfall 2 000 bis 10 000 Euro. Beträge in
     ganzen Euro. -/
@@ -125,13 +125,16 @@ def beugestrafeVerweigerungZulaessig (betrag : Nat) : Bool :=
 
 -- Beschluss (§ 8 Abs 1)
 
-theorem beschluss_halbe_anwesend : beschlussGueltig 36 18 10 8 0 false = true ∧
-    beschlussGueltig 36 17 10 8 0 false = false := by
+theorem beschluss_halbe_anwesend : beschlussGueltig 36 18 10 8 0 = true ∧
+    beschlussGueltig 36 17 10 7 0 = false := by
   decide
 
-/-- Enthaltung als Lesart: Bei zehn Anwesenden und 4 Ja, 3 Nein, 3 Enthaltungen entscheidet die Lesart über den Beschluss. -/
-theorem enthaltung_entscheidet : beschlussGueltig 10 10 4 3 3 false = true ∧
-    beschlussGueltig 10 10 4 3 3 true = false := by
+/-- Bei zehn Anwesenden sind 4 Ja, 3 Nein und 3 Enthaltungen kein Beschluss, 6 Ja und 4 Enthaltungen schon. -/
+theorem enthaltung_gegenstimme : beschlussGueltig 10 10 4 3 3 = false ∧ beschlussGueltig 10 10 6 0 4 = true := by
+  decide
+
+/-- Mehr Stimmen als Anwesende sind keine Abstimmung. -/
+theorem mehr_stimmen_als_anwesende : beschlussGueltig 36 18 30 0 0 = false ∧ zweiDrittelMehrheit 5 3 = false := by
   decide
 
 -- Zwei Drittel (§ 8 Abs 2, § 9 Abs 2, § 36 Abs 1)
@@ -157,7 +160,8 @@ theorem verlaengerung_sechs_ja : verlaengerungZulaessig false true 6 = true ∧
 theorem zweite_verlaengerung_nein : verlaengerungZulaessig true true 3 = false := by
   decide
 
-theorem hoechstdauer_achtzehn : hoechstdauerMonate true = 18 ∧ hoechstdauerMonate false = 12 := by
+theorem hoechstdauer_achtzehn : hoechstdauerMonate 6 = some 18 ∧ hoechstdauerMonate 3 = some 15 ∧
+    hoechstdauerMonate 0 = some 12 ∧ hoechstdauerMonate 7 = none := by
   decide
 
 -- Beugestrafe (§ 44)

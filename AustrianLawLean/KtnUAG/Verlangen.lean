@@ -66,8 +66,8 @@ auslegt. Die Funktionen sind der Gesetzeswortlaut.
 * § 13 Abs 2 (Inhalt der ergänzenden Beweisanforderung, Frist) und Abs 3 Satz 2 bis 4 (Gutachten, Fristen): nicht modelliert.
 * § 15 (Ladung durch Beschluss): kein Viertelverlangen, nicht modelliert.
 * Übergang nach Anl. 1 Art IV Abs 3 (siehe Geltungsbeginn): kein Eingabewert für den Stand vor dem Inkrafttreten.
-* Ob die Ladung bei § 16 Abs 2 auch für ein zweites Verlangen zu demselben Gegenstand zählt: der Text zählt „Verlangen gemäß Abs. 1“;
-  das Modell zählt jede Ladung aufgrund eines Verlangens mit.
+* Ob eine neuerliche Ladung nach § 21 Abs 2 auf die zwei Ladungen des § 16 Abs 2 angerechnet wird: nicht entschieden;
+  `bisherigeLadungen` ist eine Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -81,7 +81,8 @@ namespace AustrianLawLean.KtnUAG.Verlangen
 def viertelErreicht (n k : Nat) : Bool := decide (n ≤ 4 * k)
 
 /-- Klubverlangen (§ 1 Abs 1 zweiter Satz): Alle `unterschriften` der `klubMitglieder` müssen unterschreiben, und
-    der Klub darf in dieser Gesetzgebungsperiode noch nicht verlangt haben (`schonGestellt`). -/
+    der Klub darf in dieser Gesetzgebungsperiode noch nicht verlangt haben (`schonGestellt`). Angenommen ist, dass das
+    Verlangen ausdrücklich durch den betreffenden Klub gestellt wird (§ 1 Abs 2). -/
 def klubverlangenWirksam (klubMitglieder unterschriften : Nat) (schonGestellt : Bool) : Bool :=
   decide (0 < klubMitglieder) && decide (unterschriften = klubMitglieder) && !schonGestellt
 

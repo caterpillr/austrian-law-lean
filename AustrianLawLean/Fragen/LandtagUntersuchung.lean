@@ -60,10 +60,10 @@ theorem frage_salzburg_bericht_offen :
   decide
 
 /-- **Frage:** Kann in Salzburg eine Landtagspartei allein, ohne Viertel der Mitglieder, einen Untersuchungsausschuss verlangen?
-    **Antwort:** Offen. § 1 Abs 1 erlaubt es einer Landtagspartei einmal je Gesetzgebungsperiode, sagt aber nicht ausdrücklich,
-    ob sie dafür kein Viertel braucht. Das Modell nimmt es an (`verlangenMoeglich` mit `istLandtagspartei`); der Text entscheidet
-    es nicht. -/
-theorem frage_salzburg_partei_allein_offen :
+    **Antwort:** Ja, einmal je Gesetzgebungsperiode. Nach § 1 Abs 1 der Salzburger Verfahrensordnung kann das Verlangen
+    „auch“ von jeder Landtagspartei gestellt werden. Nicht möglich ist es, solange der Bericht eines früheren Ausschusses noch
+    nicht abschließend behandelt ist. -/
+theorem frage_salzburg_partei_allein :
     SbgLTUAVO.Einsetzung.verlangenMoeglich 36 8 true false true = true ∧
     SbgLTUAVO.Einsetzung.verlangenMoeglich 36 8 true true true = false := by
   decide
