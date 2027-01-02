@@ -149,6 +149,8 @@ example : neubewertungAntrag true ⟨2027, 10, 24⟩ ⟨2027, 12, 27⟩ = .ja �
 theorem neubewertung_ohne_ereignis_nein (u a : Datum) : neubewertungAntrag false u a = .nein := by
   simp [neubewertungAntrag]
 
+example : neubewertungAntrag false ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ = .nein := neubewertung_ohne_ereignis_nein _ _
+
 /-- Vor der Übernahme gestellt: `offen` (der Text sagt nichts dazu). -/
 example : neubewertungAntrag true ⟨2027, 3, 15⟩ ⟨2027, 3, 1⟩ = .offen := by
   decide

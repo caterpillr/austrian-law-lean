@@ -137,6 +137,9 @@ theorem stmkjagd_zu_bestellen_gdw (pruefung bestellung : Datum) (h : Datum.lt be
   unfold imSinneDerVerordnung
   cases hc : Datum.lt (Datum.plusJahre pruefung 5) bestellung <;> simp [h]
 
+example : imSinneDerVerordnung false ⟨2021, 3, 1⟩ ⟨2026, 3, 2⟩ = some ja :=
+  (stmkjagd_zu_bestellen_gdw _ _ (by decide)).2 (by decide)
+
 /-- Beispiel zum Höchstbetrag: 80 Euro sind zulässig, 80,01 Euro nicht; vor dem Inkrafttreten gibt es keinen Höchstbetrag. -/
 theorem stmkjagdkursv_kostenbeitrag_beispiele :
     kostenbeitragZulaessig ⟨2026, 1, 1⟩ 8000 = some true ∧

@@ -227,6 +227,8 @@ theorem rueckerstattung_haelfte (b r : Nat) (h : rueckerstattungCent b = some r)
     omega
   · simp at h
 
+example : 2 * 8000 = 16000 := rueckerstattung_haelfte 16000 8000 (by decide)
+
 /-- Ein zweites Mal ohne Kurs gibt es nie (§ 5 Abs 1 Satz 3: „einmal“). -/
 theorem zweite_wiederholung_nein (negativ wieder : Datum) (bisher : Nat) (h : 1 ≤ bisher)
     (hn : Datum.lt negativ novelle2025 = false) (hw : Datum.lt wieder negativ = false) :

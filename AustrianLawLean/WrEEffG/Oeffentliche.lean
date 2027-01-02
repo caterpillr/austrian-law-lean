@@ -291,16 +291,24 @@ theorem wien_renovierung_einsparung_ohne_strafe (t : Traeger) (v : Verstoss)
     (hv : v = .renovierung ∨ v = .einsparung) : strafe t v = .keineUebertretung := by
   rcases hv with rfl | rfl <;> cases t <;> rfl
 
+example (t : Traeger) : strafe t .renovierung = .keineUebertretung :=
+  wien_renovierung_einsparung_ohne_strafe t _ (Or.inl rfl)
+
 /-- Ausgewiesen (entfaltet `uebertragJahre`): Ab 1. Jänner 2027 gilt die Übererfüllung zwei Jahre (§ 6 Abs 6), für alle Jahre ab 2027. -/
 theorem wien_uebertrag_ab_2027 (j : Nat) (h : 2027 ≤ j) : uebertragJahre j = 2 := by
   have hn : ¬ (j ≤ 2026) := by omega
   simp [uebertragJahre, hn]
+
+example : uebertragJahre 2027 = 2 := wien_uebertrag_ab_2027 _ (by decide)
 
 /-- Eine höhere Renovierung erfüllt die Quote weiterhin (Monotonie von § 6 Abs 1). -/
 theorem wien_quote_monoton (a r s : Nat) (hrs : r ≤ s)
     (h : renovierungsquoteErfuellt a r = true) : renovierungsquoteErfuellt a s = true := by
   simp only [renovierungsquoteErfuellt, decide_eq_true_eq] at h ⊢
   omega
+
+example : renovierungsquoteErfuellt 1000 40 = true :=
+  wien_quote_monoton 1000 30 40 (by decide) (by decide)
 
 /-- Die kumulative Lesart ist ab dem ersten Jahr seit 2021 nicht milder als die Lesart je Jahr (Beweis über die Schranke 981). -/
 theorem wien_kumulativ_impliziert_je_jahr (basis verbrauch : Nat) (j : Int) (hj : 1 ≤ j)
@@ -313,5 +321,8 @@ theorem wien_kumulativ_impliziert_je_jahr (basis verbrauch : Nat) (j : Int) (hj 
   have hmul : (basis : Int) * (1000 - 19 * j) ≤ (basis : Int) * 981 :=
     Int.mul_le_mul_of_nonneg_left hk hb
   exact Int.le_trans h hmul
+
+example : einsparzielErreicht .jeJahr 10000 9620 2 = true :=
+  wien_kumulativ_impliziert_je_jahr 10000 9620 2 (by decide) (by decide)
 
 end AustrianLawLean.WrEEffG

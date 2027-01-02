@@ -107,17 +107,26 @@ theorem oonaturwachev_ohne_staatsbuergerschaft_nein (geburt tag : Datum) (eignun
     bestellbar false ausgeschlossen geburt tag eignung verlaesslich s m = some nein := by
   simp [bestellbar, h]
 
+example : bestellbar false false ⟨1990, 1, 1⟩ ⟨2027, 1, 2⟩ .offen .offen .offen .offen = some nein :=
+  oonaturwachev_ohne_staatsbuergerschaft_nein _ _ _ _ _ _ _ (by decide)
+
 /-- Wer das 21. Lebensjahr noch nicht vollendet hat, ist nicht bestellbar, auch wenn alle Wertungen offen sind (ab dem Geltungsbeginn). -/
 theorem oonaturwachev_unter_21_nein (staatsbuerger ausgeschlossen : Bool) (geburt tag : Datum) (eignung verlaesslich s m : Wertung)
     (h : Datum.lt tag giltAb = false) (ha : alterVollendet geburt tag = false) :
     bestellbar staatsbuerger ausgeschlossen geburt tag eignung verlaesslich s m = some nein := by
   simp [bestellbar, h, ha]
 
+example : bestellbar true false ⟨2007, 1, 1⟩ ⟨2027, 1, 2⟩ .ja .ja .ja .ja = some nein :=
+  oonaturwachev_unter_21_nein _ _ _ _ _ _ _ _ (by decide) (by decide)
+
 /-- Wer nach § 54 Abs 4 NSchG ausgeschlossen ist, ist nicht bestellbar (ab dem Geltungsbeginn). -/
 theorem oonaturwachev_verurteilt_nein (staatsbuerger : Bool) (geburt tag : Datum) (eignung verlaesslich s m : Wertung)
     (h : Datum.lt tag giltAb = false) :
     bestellbar staatsbuerger true geburt tag eignung verlaesslich s m = some nein := by
   simp [bestellbar, h]
+
+example : bestellbar true true ⟨1990, 1, 1⟩ ⟨2027, 1, 2⟩ .ja .ja .ja .ja = some nein :=
+  oonaturwachev_verurteilt_nein _ _ _ _ _ _ _ (by decide)
 
 example : bestellbar true true ⟨1990, 1, 1⟩ ⟨2026, 1, 1⟩ ja ja ja ja = some nein := by decide +kernel
 example : bestellbar true false ⟨2006, 1, 3⟩ ⟨2027, 1, 2⟩ offen offen offen offen = some nein := by decide +kernel

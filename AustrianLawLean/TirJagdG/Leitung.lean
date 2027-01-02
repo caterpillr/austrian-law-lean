@@ -363,6 +363,9 @@ theorem bestraft_im_fenster_nein (rk heute : Datum) (a : Option Datum) (s : Wert
   | none => cases s <;> rfl
   | some b => cases h2 : imDreiJahresFenster b heute <;> cases s <;> simp [Wertung.oder, Wertung.nicht, Wertung.und]
 
+example : verlaesslich (some ⟨2026, 1, 1⟩) none .ja ⟨2027, 1, 2⟩ = .nein :=
+  bestraft_im_fenster_nein _ _ _ _ (by decide)
+
 example : verlaesslich (some ⟨2025, 5, 10⟩) none .ja ⟨2027, 1, 2⟩ = .nein := by decide +kernel
 
 /-- Dasselbe für die rechtskräftige Auflösung des Pachtvertrags im Dreijahresfenster. -/
@@ -372,6 +375,9 @@ theorem aufloesung_im_fenster_nein (rk : Option Datum) (auf heute : Datum) (s : 
   have ha : regelfall (some auf) heute = .ja := h
   rw [ha]
   cases regelfall rk heute <;> cases s <;> rfl
+
+example : verlaesslich none (some ⟨2026, 1, 1⟩) .ja ⟨2027, 1, 2⟩ = .nein :=
+  aufloesung_im_fenster_nein _ _ _ _ (by decide)
 
 example : verlaesslich none (some ⟨2025, 5, 10⟩) .ja ⟨2027, 1, 2⟩ = .nein := by decide +kernel
 
@@ -387,6 +393,8 @@ theorem jahrestag_offen :
 /-- Ausgewiesen (entfaltet `verlaesslich`). **„insbesondere“:** Ohne Regelfall entscheidet die übrige Wertung. -/
 theorem ohne_regelfall (s : Wertung) (heute : Datum) : verlaesslich none none s heute = s := by
   cases s <;> rfl
+
+example : verlaesslich none none .offen ⟨2027, 1, 2⟩ = .offen := ohne_regelfall _ _
 
 /-- Musterfall für die Beispiele: eine Person, die alle Voraussetzungen erfüllt. -/
 def musterAnwaerter : Anwaerter := ⟨true, true, .ja, .ja, .ja⟩
@@ -485,6 +493,9 @@ theorem gast_braucht_pirschfuehrer (v : Bool) :
       pirschfuehrung ⟨2027, 1, 2⟩ true v .murmeltier = some .gesetzlich ∧
       pirschfuehrung ⟨2027, 1, 2⟩ true v .huehnervogel = some .gesetzlich := by
   cases v <;> decide +kernel
+
+example : pirschfuehrung ⟨2027, 1, 2⟩ true false .murmeltier = some .gesetzlich :=
+  (gast_braucht_pirschfuehrer false).2.1
 
 /-- **Sonst nur auf Vorschreibung.** -/
 theorem sonst_auf_vorschreibung :
