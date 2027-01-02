@@ -27,17 +27,24 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "AMG §94k" --gericht Vwgh` (0 Treffer, 9. Dezember 2026). Eine Rechtsprechung zu den Entschädigungsansprüchen wurde nicht gefunden.
 
+## Spannungen
+
+### § 94l Abs 2: Wovon wird der Gewinn abgezogen?
+
+**Art:** Materialien. **Wortlaut:** „abzüglich des aus dem Verkauf des zu bevorratenden Wirkstoffs erzielten Gewinns“ steht als Schlussteil nach der Aufzählung Z 1 bis 4, gehört im RIS also zu allen Ziffern. **Rechtsprechung:** keine
+gefunden. Materialien (AB 2367 BlgNR XXVII. GP zu § 94l): „Im Gegensatz zur Bevorratung der Endprodukte fließen bei der Lagerung von Wirkstoffen die Mehrkosten (insbesondere laufende Lagerkosten) in die Gestaltung des
+Preises ein, sodass die Kosten für die verpflichtende Lagerung durch den Verkauf gedeckt werden.“ und zu ersetzen seien „der Wert der verfallenen Wirkstoffe (in Höhe des Einkaufspreises), die Mehrkosten für das gebundene
+Kapital sowie die Entsorgungskosten“. **Modell:** Beide Lesarten; Abzug von der Summe (Schlussteil) als untere, Abzug nur von den Lagerkosten als obere Grenze.
+
 ## Annahmen (Lesart)
 
+* **Verpflichtung und Antrag:** Dass die Pflicht zur Bevorratung aus einer Verordnung nach § 57a besteht, der Antragsteller zu den genannten gehört und der Antrag gestellt ist, setzt die Rechnung voraus.
 * **Zeitpunkt der Entstehung:** Wann der Anspruch „entstanden“ ist (mit der Pflicht aus der Verordnung, mit dem Anfall der Kosten oder mit dem Antrag), sagt das Gesetz nicht; das Modell nimmt den Tag der Entstehung als Parameter (`entstehung`).
 * **Euribor:** Der 3-Monats-Euribor-Satz ist ein Marktwert, den das Gesetz nicht festlegt; Parameter in Basispunkten (`euribor3MBp`, ganzzahlig, 1 Basispunkt = 0,01 Prozentpunkte). Ein negativer Gesamtsatz wird als null genommen (kein Abzug von den Mehrkosten, Annahme).
 * **Zeitraum der Zinskosten:** Der Wortlaut nennt keinen Zeitraum („berechnet auf den Fabrikabgabepreis pro Arzneispezialität“). Das Modell wendet den Satz auf den Preis an, ohne Zeitanteil (die Zeit, für die bevorratet wurde, ist nicht modelliert; ein Jahressatz auf einen kürzeren
   Zeitraum wäre geringer).
 * **Rundung:** Beträge in ganzen Cent, abgerundet (5 % und Zinsen); das Gesetz sagt nichts zur Rundung.
-* **§ 94l Abs 2 Z 4, Abzug des Gewinns:** Der Abzug „des aus dem Verkauf … erzielten Gewinns“ steht am Ende der Z 4 und wird nur von den Lagerkosten abgezogen, nicht von den übrigen Kosten (Lesart des Satzbaus), nie unter null. Lesart, gestützt auf die Materialien, keine Entscheidung (Rechtsprechung gibt es nicht): Der Ausschussbericht 2367 der Beilagen XXVII. GP (BGBl. I Nr. 193/2023; Erläuterungen zum Initiativantrag 3762/A) sagt zu § 94l: „Im Gegensatz zur Bevorratung der Endprodukte fließen bei der Lagerung von Wirkstoffen die Mehrkosten
-  (insbesondere laufende Lagerkosten) in die Gestaltung des Preises ein, sodass die Kosten für die verpflichtende Lagerung durch den Verkauf gedeckt werden.“ und zur Deckelung: „Hinsichtlich der Mehrkosten für die Lagerung wird eine Deckelung in Höhe von 5 % des Fabrikabgabepreises vorgesehen. [...] Gleiches gilt für die Deckelung in § 94l.“ (der Wortlaut des § 94l nennt 5 % des Einkaufspreises). Zu Abs 2 sagen sie: „dass der Wert der
-  verfallenen Wirkstoffe (in Höhe des Einkaufspreises), die Mehrkosten für das gebundene Kapital sowie die Entsorgungskosten zu ersetzen sind“. Der Gewinn aus dem Verkauf soll also die Lagerkosten decken; Einkaufspreis, Kapitalkosten und Entsorgung bleiben ungekürzt. Das stützt den Abzug nur bei den Lagerkosten. Dass der Abzug nie unter null geht, sagen die Materialien nicht; es folgt aus der Natur der Lagerkosten als Kosten
-  (kein Anspruch auf negative Entschädigung) und bleibt Lesart.
+* **§ 94l Abs 2, Abzug des Gewinns:** Siehe Spannungen. Bis zur Höhe der gedeckelten Lagerkosten geben beide Lesarten dasselbe; übersteigt der Gewinn sie, gibt das Modell die Spanne.
 * **Anspruch erst ab 1. Jänner 2024:** Ein Anspruch, der vor dem Inkrafttreten der §§ 94k und 94l entstanden sein soll, besteht nach ihnen nicht (`ersterTag`, 1. Jänner 2024, aus den Fassungsabfragen des RIS erschlossen, nicht aus dem Bundesgesetzblatt gelesen).
 * **Fristende der Antragsfrist:** Das Modell verschiebt den 31. Dezember nicht, wenn er auf einen Samstag, Sonntag oder Feiertag fällt (der 31. Dezember 2028 ist ein Sonntag); ob § 33 Abs 2 AVG auf diese Antragsfrist anzuwenden ist und den Antrag bis zum nächsten Werktag zuließe, ist offen (keine Rechtsprechung gefunden). Das Modell ist hier strenger als das Gesetz vielleicht verlangt (Lesart).
 * **Antragsfrist:** „bis 31. Dezember jedes Jahres für die im Vorjahr anfallenden Kosten“: Für die Kosten des Jahres `j` ist der Antrag bis 31. Dezember des Jahres `j + 1` zu stellen; ob der Antrag nach dem Außerkrafttreten für Kosten des Jahres 2027 noch bis 31. Dezember 2028
@@ -53,6 +60,11 @@ Abgefragt: `ris.py judikatur "AMG §94k" --gericht Vwgh` (0 Treffer, 9. Dezember
 
 ## Nicht modelliert
 
+* @nicht-modelliert p94k/abs3/satz2: Beilage der Nachweise zum Antrag.
+* @nicht-modelliert p94k/abs3/satz3: Bestätigung durch einen unabhängigen Wirtschaftsprüfer; Nachweisvorschrift.
+* @nicht-modelliert p94k/abs4: Nichtigkeit von Bescheiden bei unrichtigen Angaben (§ 68 Abs 4 Z 4 AVG); Wirkung richtet sich nach dem AVG.
+* @nicht-modelliert p94k/abs5: Zuständigkeit des Bundesamts.
+* @nicht-modelliert p94k/abs6: Verordnungsermächtigung.
 * Die Verordnung nach § 57a Abs 2 und 3 (Pflicht zur Bevorratung selbst: ob und wann sie besteht, Umfang), die Frage, welche Mehrkosten über die übliche Bevorratung „hinausgehen“, der Nachweis der Kosten durch einen unabhängigen Wirtschaftsprüfer (§ 94k Abs 3 Satz 2 und 3), die Nichtigkeit
   von Bescheiden bei unrichtigen Angaben (Abs 4), die Verordnung zur Berechnung (Abs 6), das Verfahren vor dem Bundesamt.
 
@@ -75,7 +87,9 @@ def ersterTag : Datum := ⟨2024, 1, 1⟩
 def imGesetz (stichtag : Datum) : Bool := Datum.le stichtag letzterTag
 
 /-- Sind §§ 94k und 94l auf einen Anspruch anzuwenden, der am Tag `entstehung` entstanden ist? Ja, wenn er nach dem Inkrafttreten (`ersterTag`) und bis zum Ablauf des 31. Dezember 2027 entstanden ist (§ 95 Abs 23 Satz 2); die Fassung
-    des Stichtags spielt dann keine Rolle, weil die Weiteranwendung auch nach dem Außerkrafttreten gilt. -/
+    des Stichtags spielt dann keine Rolle, weil die Weiteranwendung auch nach dem Außerkrafttreten gilt.
+    * @key p95/abs23/satz1
+    * @key p95/abs23/satz2 -/
 def anwendbar (entstehung : Datum) : Bool := Datum.le ersterTag entstehung && Datum.le entstehung letzterTag
 
 /-- Ergebnis: Betrag in Cent oder kein Anspruch nach diesen Paragraphen. -/
@@ -84,6 +98,8 @@ inductive Entschaedigung where
   | betrag (cent : Nat)
   /-- Kein Anspruch nach §§ 94k, 94l: Der Anspruch ist vor dem 1. Jänner 2024 oder nach dem 31. Dezember 2027 entstanden. -/
   | keinAnspruch
+  /-- Die Höhe hängt von der Lesart ab (§ 94l Abs 2, Abzug des Gewinns): zwischen `unten` und `oben` (Cent). -/
+  | spanne (unten oben : Nat)
   deriving DecidableEq, Repr
 
 /-- Der Zinssatz in Basispunkten: 3-Monats-Euribor-Satz zuzüglich 0,25 Prozentpunkte (25 Basispunkte); ein negativer Wert wird als 0 genommen (Annahme). -/
@@ -96,18 +112,34 @@ def zinsen (preisCent : Nat) (euribor3MBp : Int) : Nat := preisCent * zinssatzBp
 def lagerGedeckelt (lagerCent preisCent : Nat) : Nat := min lagerCent (preisCent * 5 / 100)
 
 /-- § 94k Abs 1 und 2: Entschädigung für die Mehrkosten der Bevorratung einer Arzneispezialität, in Cent. `lagerMehrkostenCent`: tatsächlich entstandene Mehrkosten der Lagerung, `fapCent`: Fabrikabgabepreis,
-    `entstehung`: Tag der Entstehung des Anspruchs. -/
+    `entstehung`: Tag der Entstehung des Anspruchs.
+    * @key 10010441/p94k/abs1
+    * @key p94k/abs2/satz1
+    * @key p94k/abs2/z1
+    * @key p94k/abs2/z2 -/
 def mehrkosten (entstehung : Datum) (lagerMehrkostenCent fapCent : Nat) (euribor3MBp : Int) : Entschaedigung :=
   if anwendbar entstehung then .betrag (lagerGedeckelt lagerMehrkostenCent fapCent + zinsen fapCent euribor3MBp)
   else .keinAnspruch
 
-/-- § 94l Abs 1 und 2: Entschädigung für nicht abgegebene Wirkstoffe, in Cent: Einkaufspreis, Zinsen darauf, Entsorgungskosten und gedeckelte Lagerkosten abzüglich des Gewinns (nicht unter null). -/
+/-- § 94l Abs 1 und 2: Entschädigung für nicht abgegebene Wirkstoffe, in Cent: Einkaufspreis, Zinsen darauf, Entsorgungskosten und gedeckelte Lagerkosten, abzüglich des Gewinns (nicht unter null). Übersteigt der Gewinn die Lagerkosten,
+    ist die Höhe zwischen dem Abzug von der Summe und dem Abzug nur von den Lagerkosten offen.
+    * @key p94l/abs1
+    * @key p94l/abs2/satz1
+    * @key p94l/abs2/z1
+    * @key p94l/abs2/z2
+    * @key p94l/abs2/z3
+    * @key p94l/abs2/z4
+    * @key p94l/abs2/s1 -/
 def wirkstoffKosten (entstehung : Datum) (einkaufspreisCent entsorgungCent lagerCent gewinnCent : Nat) (euribor3MBp : Int) : Entschaedigung :=
   if anwendbar entstehung then
-    .betrag (einkaufspreisCent + zinsen einkaufspreisCent euribor3MBp + entsorgungCent + (lagerGedeckelt lagerCent einkaufspreisCent - gewinnCent))
+    let ohneLager := einkaufspreisCent + zinsen einkaufspreisCent euribor3MBp + entsorgungCent
+    let lager := lagerGedeckelt lagerCent einkaufspreisCent
+    if gewinnCent ≤ lager then .betrag (ohneLager + lager - gewinnCent) else .spanne (ohneLager + lager - gewinnCent) ohneLager
   else .keinAnspruch
 
-/-- § 94k Abs 3: Der späteste Tag für den Antrag auf Entschädigung der Kosten des Jahres `kostenjahr`: der 31. Dezember des folgenden Jahres. -/
+/-- § 94k Abs 3: Der späteste Tag für den Antrag auf Entschädigung der Kosten des Jahres `kostenjahr`: der 31. Dezember des folgenden Jahres.
+    * @key p94k/abs3/satz1
+    * @key p94l/abs3 -/
 def antragSpaetestens (kostenjahr : Nat) : Datum := ⟨kostenjahr + 1, 12, 31⟩
 
 /-- Ist der Antrag am Tag `heute` für die Kosten des Jahres `kostenjahr` rechtzeitig? -/
@@ -155,6 +187,13 @@ theorem mehrkosten_beispiele :
 theorem wirkstoff_beispiele :
     wirkstoffKosten ⟨2027, 6, 1⟩ 20000 1000 1500 300 200 = .betrag 22150 ∧
     wirkstoffKosten ⟨2028, 6, 1⟩ 20000 1000 1500 300 200 = .keinAnspruch := by
+  decide
+
+/-- Gewinn bis zu den gedeckelten Lagerkosten (1 000) ist eindeutig; darüber gibt es eine Spanne zwischen Abzug von der Summe und nur von den Lagerkosten. -/
+theorem wirkstoff_gewinn_ueber_lagerkosten :
+    wirkstoffKosten ⟨2027, 6, 1⟩ 20000 1000 1500 1000 200 = .betrag 21450 ∧
+    wirkstoffKosten ⟨2027, 6, 1⟩ 20000 1000 1500 1001 200 = .spanne 21449 21450 ∧
+    wirkstoffKosten ⟨2027, 6, 1⟩ 20000 1000 1500 30000 200 = .spanne 0 21450 := by
   decide
 
 /-- Beispiele zur Antragsfrist: Für Kosten des Jahres 2026 ist der Antrag bis 31. Dezember 2027 zu stellen. -/
