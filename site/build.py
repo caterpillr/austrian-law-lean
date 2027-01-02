@@ -2127,6 +2127,7 @@ FRAGEN_GRUPPE = {
     "VlbgKontrolle": 7,  # AustrianLawLean/Fragen/VlbgKontrolle.lean
     "LandessanitaetsratSteiermark": 7,  # AustrianLawLean/Fragen/LandessanitaetsratSteiermark.lean
     "Landtag": 7,  # AustrianLawLean/Fragen/Landtag.lean
+    "LandtagUntersuchung": 7,  # AustrianLawLean/Fragen/LandtagUntersuchung.lean (Untersuchungsausschüsse Kärnten, Salzburg)
     "LandtagAnfragen": 7,  # AustrianLawLean/Fragen/LandtagAnfragen.lean (Anfragen in drei Landtagen)
     "StmkBedienstetenschutz": 2,  # AustrianLawLean/Fragen/StmkBedienstetenschutz.lean (Bedienstetenschutz Steiermark)
     "NoeGemeindeabgaben": 5,  # AustrianLawLean/Fragen/NoeGemeindeabgaben.lean (NÖ Gemeinde-Verwaltungsabgaben 2027)

@@ -3512,6 +3512,7 @@ import AustrianLawLean.Fragen.LandtagsklubsFinanzierung
 import AustrianLawLean.Fragen.Landtagswahl
 import AustrianLawLean.Fragen.LandtagswahlSalzburg
 import AustrianLawLean.Fragen.LandtagswahlVerfahren
+import AustrianLawLean.Fragen.LandtagUntersuchung
 import AustrianLawLean.Fragen.LandwirtschaftskammerwahlNOe
 import AustrianLawLean.Fragen.LandwirtschaftsschulenSbgTir
 import AustrianLawLean.Fragen.Langzeitpension
@@ -5506,6 +5507,8 @@ import AustrianLawLean.KtnStrG.Schutz
 import AustrianLawLean.KtnStrG.Strafen
 import AustrianLawLean.KtnStrG.Tunnel
 import AustrianLawLean.KtnStrG.Umgebungslaerm
+import AustrianLawLean.KtnUAG.Beweisaufnahme
+import AustrianLawLean.KtnUAG.Verlangen
 import AustrianLawLean.KtnVAG.Anzeige
 import AustrianLawLean.KtnVAG.Betrieb
 import AustrianLawLean.KtnVAG.Geltung
@@ -6770,6 +6773,7 @@ import AustrianLawLean.SbgLEG.Strafen
 import AustrianLawLean.SbgLehrerPVWO.Wahl
 import AustrianLawLean.SbgLSG.Draussen
 import AustrianLawLean.SbgLSG.Hundehaltung
+import AustrianLawLean.SbgLTUAVO.Einsetzung
 import AustrianLawLean.SbgLTWO.Stimmzettel
 import AustrianLawLean.SbgLTWO.Waehlerverzeichnis
 import AustrianLawLean.SbgLTWO.Wahlkarte
