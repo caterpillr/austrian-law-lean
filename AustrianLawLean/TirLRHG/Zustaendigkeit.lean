@@ -60,8 +60,8 @@ open AustrianLawLean.Grundlagen.Wertung
 def fassungAb : Datum := ⟨2013, 5, 24⟩
 
 /-- Ein Ergebnis, das nur für die gelesene Fassung gilt: `offen` vor deren Beginn. -/
-def mitFassung (d : Datum) (b : Bool) : Wertung :=
-  if Datum.le fassungAb d then Wertung.ofBool b else .offen
+def mitFassung (stichtag : Datum) (b : Bool) : Wertung :=
+  if Datum.le fassungAb stichtag then Wertung.ofBool b else .offen
 
 /-- § 1 Abs 1 lit c bis e: „Gemeinden mit weniger als 10.000 Einwohnern“ (strikt kleiner).
 @key p1/abs1/litc -/
@@ -108,12 +108,12 @@ def unternehmenPruefbar (beteiligte : List (Beteiligter × Nat)) (gesamtkapital 
     && decide (gesamtkapital ≤ 2 * anteilPruefbar beteiligte))
 
 /-- § 1 Abs 1 lit c bis e für eine Gemeinde, mit der Fassung. -/
-def gemeindePruefbarAm (d : Datum) (einwohner : Nat) : Wertung :=
-  mitFassung d (gemeindeKlein einwohner)
+def gemeindePruefbarAm (stichtag : Datum) (einwohner : Nat) : Wertung :=
+  mitFassung stichtag (gemeindeKlein einwohner)
 
 /-- § 1 Abs 1 lit e, mit der Fassung und der Prüfung der Eingabe: `offen`, wenn die Anteile das Kapital übersteigen. -/
-def unternehmenPruefbarAm (d : Datum) (beteiligte : List (Beteiligter × Nat)) (gesamtkapital : Nat) (betrieben : Bool) : Wertung :=
-  if eingabeMoeglich beteiligte gesamtkapital then mitFassung d (unternehmenPruefbar beteiligte gesamtkapital betrieben) else .offen
+def unternehmenPruefbarAm (stichtag : Datum) (beteiligte : List (Beteiligter × Nat)) (gesamtkapital : Nat) (betrieben : Bool) : Wertung :=
+  if eingabeMoeglich beteiligte gesamtkapital then mitFassung stichtag (unternehmenPruefbar beteiligte gesamtkapital betrieben) else .offen
 
 /-- Wer eine Sonderprüfung aus dem Bereich des Landes verlangen kann (§ 3 Abs 3 lit a bis e). -/
 inductive Verlangen where
@@ -147,8 +147,8 @@ def sonderpruefungAuftrag (gesamt : Nat) (schriftlich gegenstandUmfang : Bool) (
   schriftlich && gegenstandUmfang && verlangenWirksam gesamt v
 
 /-- Ein Ergebnis mit der Fassung (§ 3 Abs 3 und 4). -/
-def sonderpruefungAm (d : Datum) (gesamt : Nat) (schriftlich gegenstandUmfang : Bool) (v : Verlangen) : Wertung :=
-  mitFassung d (sonderpruefungAuftrag gesamt schriftlich gegenstandUmfang v)
+def sonderpruefungAm (stichtag : Datum) (gesamt : Nat) (schriftlich gegenstandUmfang : Bool) (v : Verlangen) : Wertung :=
+  mitFassung stichtag (sonderpruefungAuftrag gesamt schriftlich gegenstandUmfang v)
 
 /-- § 3 Abs 2: Übersicht der geplanten Initiativprüfungen für das nächste Kalenderjahr bis zum 15. November. Ein Eingang bis dahin ist `ja`;
 danach `offen`, weil die Verschiebung des Fristendes nicht entschieden ist.
