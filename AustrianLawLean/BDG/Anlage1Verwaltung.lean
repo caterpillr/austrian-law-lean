@@ -38,7 +38,7 @@ Nicht abgefragt.
   Definitivstellungs-, nicht Ernennungserfordernis, jene für A 3 nach Z 3.11 lit b dagegen Ernennungserfordernis (nur Z 3.35 betrifft
   die Definitivstellung).
 * Z 3.17 spricht von den „Erfordernissen der Z 3.23“ als Ersetztem, obwohl Z 3.23 selbst Z 3.11 ersetzt; das Modell führt die
-  Befähigung als eigenen Weg.
+  Befähigung als eigenen Weg. In der Gruppe C (Z 47.1), wo Z 3.23 nicht gilt, ist die Befähigung allein offen.
 * Bei den Kraftwagenlenkern (Z 3.21) sagt der Text weder „zusätzlich“ noch „an Stelle“: erfüllt sie beides, ist es ein Ja, erfüllt
   sie nur Z 3.21, ist es offen.
 
@@ -49,6 +49,16 @@ Nicht abgefragt.
 * „Fähigkeiten“ und „Kenntnisse“ (Z 4.5, 5.5, 7.1) sind die Eingabe Eignung.
 * Der Arbeitsaufwand der Wissensgebiete nach Z 1.19 Abs 2 zählt das ganze Studium; „angemessener Umfang“ je Gebiet ist eine
   Beurteilung.
+
+* „Wird ersetzt“ und „kann … ersetzt werden“ fügen einen Weg hinzu, die bisherigen bleiben (Z 2.23, 3.18). Gegenlesart:
+  Der bisherige Weg fällt weg.
+* „An Stelle der Erfordernisse der Z X“ in einer besonderen Bestimmung lässt nur den neuen Weg: Das ersetzte Erfordernis
+  entfällt, und was Z X anderswo ersetzt (Z 3.12, 3.23), hat nichts zu ersetzen (Z 3.28, 3.32). Gegenlesart: Die Ersatzwege
+  bleiben daneben.
+* Z 3.16 ersetzt nur Z 3.11 lit b und 3.12 lit c: ob im Badebetrieb der Meisterweg der Z 3.23 bleibt, ist offen.
+* Z 4.14 sagt weder „zusätzlich“ noch „an Stelle“ der Z 4.9: mit beidem ja, mit Patent und Funkzeugnis allein offen.
+* Die qualifizierte Betriebspraxis und die Zeiten im Inspektionsdienst (Z 2.15 Abs 2, 2.23a Abs 2) sind getrennte Wege; ob
+  beide zusammengerechnet werden können, ist offen.
 
 ## Nicht modelliert
 
@@ -64,7 +74,7 @@ die nichts vom Recht sagen. Die Wortlaut-Tabelle hält die Werte fest; sie prüf
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Anlage 1 Z 1 bis 7 BDG (Ausbildung, Praxis und Grundausbildung in A 1 bis A 7, Ersatz) | `bdg_anlage_a1_beispiele`, `bdg_anlage_a2_beispiele`, `bdg_anlage_a3_beispiele`, `bdg_anlage_a4_bis_7_beispiele`, `bdg_anlage_rechtsstudium_beispiele`, `bdg_anlage_verwaltung_wortlaut`, `bdg_anlage_pflichtgebiete`
+-- Modultabelle: Anlage 1 Z 1 bis 7 BDG (Ausbildung, Praxis und Grundausbildung in A 1 bis A 7, Ersatz) | `bdg_anlage_a1_beispiele`, `bdg_anlage_a2_beispiele`, `bdg_anlage_a3_beispiele`, `bdg_anlage_a4_bis_7_beispiele`, `bdg_anlage_rechtsstudium_beispiele`, `bdg_anlage_verwaltung_wortlaut`, `bdg_anlage_pflichtgebiete`, `bdg_anlage_verwaltung_nacharbeit`
 
 namespace AustrianLawLean.BDG.Anlage1Verwaltung
 
@@ -151,7 +161,7 @@ def definitivA1 : Sonder → Erfordernis
 
 /-- Beispiele zu A 1. -/
 theorem bdg_anlage_a1_beispiele :
-    let p (m : List Merkmal) (z : Nat) : Person := ⟨m, [(.rechtsberuflich, z)], .offen⟩
+    let p (m : List Merkmal) (z : Nat) : Person := ⟨m, [(.rechtsberuflich, z)], .offen, []⟩
     pruefe (a1 .allgemein) (p [.bachelor] 0) = .ja ∧ pruefe (a1 .allgemein) (p [] 0) = .nein ∧
     pruefe (a1 (.apotheker false)) (p [.hochschulbildung, .apothekerpruefung] 0) = .ja ∧
     pruefe (a1 (.apotheker true)) (p [.hochschulbildung, .apothekerpruefung] 0) = .nein ∧
@@ -182,7 +192,9 @@ def a2Mit (g : GA) : Sonder → Option Erfordernis
   | .allgemein => some matura
   | .arbeitsmarktverwaltung => some (matura ++ [[.zeit .amvFachdienst 72, .zeit .amvProbeGehoben 36]])
   | .arbeitsinspektion => some (zusaetzlich matura ([[.zeit .praxisBetrieb 24]] ++ weg [.htl])
-      ++ [[.zeit .arbeitsinspektion 96, .m (.grundausbildung g)]])
+      ++ [[.zeit .arbeitsinspektion 96, .m (.grundausbildung g)],
+        [.zeit .qualifiziertePraxisBetrieb 96, .m (.grundausbildung g)],
+        [.zeitMit .arbeitsinspektion .qualifiziertePraxisBetrieb 96 96, .m (.grundausbildung g), .offen]])
   | .graveur => some [[.m .graveurkunst, .zeit .hauptmuenzamt 96]]
   | .kellereiinspektor => some (zusaetzlich matura [[.zeit .praxis 60]])
   | .landwirtschaft => some (zusaetzlich matura [[.zeit .praxis 24]])
@@ -190,9 +202,12 @@ def a2Mit (g : GA) : Sonder → Option Erfordernis
   | .reitschule => some [[.m .hoheSchule, .zeit .reitschuleDienst 96]]
   | .sozialerBetreuungsdienst => some (matura ++ weg [.sozialeLehranstalt])
   | .staatsdruckerei => some (matura ++ [[.zeit .staatsdruckereiFachdienst 72]] ++
-      [[.m .technischeFachschule, .zeit .staatsdruckereiFachdienst 48]])
-  | .verkehrsArbeitsinspektion => some (zusaetzlich matura ([[.zeit .praxisBetrieb 24]] ++ [[.m .htl, .zeit .praxisNachHtl 24]])
-      ++ [[.zeit .verkehrsInspektion 96, .m (.grundausbildung g)]])
+      [[.m .fachschuleReproDruck, .zeit .staatsdruckereiFachdienst 48],
+       [.m .fachschuleReproDruck, .urteil .gleichzuwertendePraxisDruck], [.urteil .gleichzuwertendePraxisDruck, .offen]])
+  | .verkehrsArbeitsinspektion => some (zusaetzlich matura ([[.zeit .praxisVerkehrsbetrieb 24]] ++ [[.m .htl, .zeit .praxisNachHtl 24]])
+      ++ [[.zeit .verkehrsInspektion 96, .m (.grundausbildung g)],
+        [.zeit .qualifiziertePraxisVerkehr 96, .m (.grundausbildung g)],
+        [.zeitMit .verkehrsInspektion .qualifiziertePraxisVerkehr 96 96, .m (.grundausbildung g), .offen]])
   | .veterinaer => some (zusaetzlich matura (weg [.veterinaerLehrgang]))
   | _ => none
 
@@ -203,7 +218,7 @@ def definitivA2 : Sonder → Erfordernis
 
 /-- Beispiele zu A 2. -/
 theorem bdg_anlage_a2_beispiele :
-    let p (m : List Merkmal) (z : List (Zeitart × Nat)) : Person := ⟨m, z, .offen⟩
+    let p (m : List Merkmal) (z : List (Zeitart × Nat)) : Person := ⟨m, z, .offen, []⟩
     pruefe (a2Mit .a2 .allgemein) (p [.matura] []) = .ja ∧
     pruefe (a2Mit .a2 .allgemein) (p [.lehrabschluss, .fachakademie, .studienberechtigung] []) = .ja ∧
     pruefe (a2Mit .a2 .allgemein) (p [.lehrabschluss, .fachakademie] []) = .nein ∧
@@ -222,9 +237,9 @@ theorem bdg_anlage_a2_beispiele :
     pruefe (a2Mit .a2 .rechnungsdienst) (p [.matura] []) = .nein ∧
     pruefe (a2Mit .a2 .reitschule) (p [.hoheSchule] [(.reitschuleDienst, 95)]) = .nein ∧
     pruefe (a2Mit .a2 .sozialerBetreuungsdienst) (p [.sozialeLehranstalt] []) = .ja ∧
-    pruefe (a2Mit .a2 .staatsdruckerei) (p [.technischeFachschule] [(.staatsdruckereiFachdienst, 48)]) = .ja ∧
+    pruefe (a2Mit .a2 .staatsdruckerei) (p [.fachschuleReproDruck] [(.staatsdruckereiFachdienst, 48)]) = .ja ∧
     pruefe (a2Mit .a2 .staatsdruckerei) (p [] [(.staatsdruckereiFachdienst, 72)]) = .ja ∧
-    pruefe (a2Mit .a2 .staatsdruckerei) (p [] [(.staatsdruckereiFachdienst, 71)]) = .nein ∧
+    pruefe (a2Mit .a2 .staatsdruckerei) (p [] [(.staatsdruckereiFachdienst, 71)]) = .offen ∧
     pruefe (a2Mit .a2 .verkehrsArbeitsinspektion) (p [.matura, .htl] []) = .nein ∧
     pruefe (a2Mit .a2 .verkehrsArbeitsinspektion) (p [.matura, .htl] [(.praxisNachHtl, 24)]) = .ja ∧
     pruefe (a2Mit .a2 .veterinaer) (p [.matura, .veterinaerLehrgang] []) = .ja ∧ pruefe (a2Mit .a2 .sport) (p [] []) = .offen ∧
@@ -235,20 +250,34 @@ theorem bdg_anlage_a2_beispiele :
 /-- Z 3.13: Erlernung eines Lehrberufes (Berufsausbildungsgesetz, Land- und Forstwirtschaft oder Facharbeiter-Aufstieg). -/
 def lehrberuf : Erfordernis := weg [.lehrberufErlernt] ++ weg [.facharbeiterAufstieg]
 
-/-- Z 3.11, 3.12 und 3.23 mit der Grundausbildung `g` (A 3, in der alten Gruppe C: Z 47.1). -/
-def a3Grund (g : GA) : Erfordernis :=
+/-- Z 3.11: vier Jahre und Grundausbildung `g` (A 3, in der alten Gruppe C: Z 47.1); im Bereich der Landesverteidigung zählen
+    die Zeiten nach Z 3.22 mit. -/
+def a311 (g : GA) : Erfordernis :=
   [[.zeit .mittlererDienst 48, .m (.grundausbildung g)],
-   [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung g)],
-   [.m .meisterpruefung, .m .lehrberufErlernt, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf],
-   [.m .meisterpruefung, .m .lehrberufErlernt, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf]]
+   [.m .bereichLandesverteidigung, .zeitMit .mittlererDienst .wehrdienst322 48 48, .m (.grundausbildung g)]]
 
-/-- Z 3.11 bis 3.34. -/
+/-- Z 3.12: Lehrabschluss, Meisterprüfung und Grundausbildung. -/
+def a312 (g : GA) : Erfordernis := [[.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung g)]]
+
+/-- Z 3.23: Meisterprüfung im erlernten Lehrberuf (Z 3.13) und Leitungs- oder besonders qualifizierte Funktion. -/
+def a323 : Erfordernis :=
+  zusaetzlich [[.m .meisterpruefung, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf],
+    [.m .meisterpruefung, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf]] lehrberuf
+
+/-- Z 3.11, 3.12 und 3.23. -/
+def a3Grund (g : GA) : Erfordernis := a311 g ++ a312 g ++ a323
+
+/-- Z 3.11 bis 3.34. „An Stelle“ ist der einzige Weg, „wird ersetzt“ ein weiterer (siehe Kopf). -/
 def a3Mit (g : GA) : Sonder → Option Erfordernis
   | .allgemein => some (a3Grund g)
   | .arbeitsmarktverwaltung => some (a3Grund g ++
       [[.zeit .lehreNachVerwendung 48, .zeit .bundVerwendung 24, .m .lehrberufEinschlaegig, .m (.grundausbildung g)]])
-  | .badebetrieb => some [[.zeit .mittlererDienst 48, .m .sportlehrer], [.m .lehrabschluss, .m .meisterpruefung, .m .sportlehrer]]
-  | .militaerLuftfahrt => some (a3Grund g ++ weg [.luftfahrtBefaehigung])
+  -- Z 3.16 ersetzt nur die Grundausbildung der Z 3.11 und 3.12; ob Z 3.23 daneben bleibt, sagt der Text nicht.
+  | .badebetrieb => some ([[.zeit .mittlererDienst 48, .m .sportlehrerAusbildung],
+      [.m .bereichLandesverteidigung, .zeitMit .mittlererDienst .wehrdienst322 48 48, .m .sportlehrerAusbildung],
+      [.m .lehrabschluss, .m .meisterpruefung, .m .sportlehrerAusbildung]] ++ zusaetzlich a323 [[.offen]])
+  -- Z 3.17: an Stelle der Z 3.23 der Befähigungsnachweis.
+  | .militaerLuftfahrt => some (a311 g ++ a312 g ++ weg [.militaerLuftfahrtWart])
   | .ehemaligerExekutivdienst => some (a3Grund g ++ [[.m .ausgeschiedenNurGesundheit, .zeit .mittlererDienst 72,
       .m (.grundausbildung .wachebeamte), .m .fachdienstArbeitsplatz]])
   | .gebaeudeaufsichtLeiter => some (zusaetzlich (a3Grund g) (weg [.lehrberufEinschlaegig]))
@@ -259,18 +288,18 @@ def a3Mit (g : GA) : Sonder → Option Erfordernis
   | .rechnungsdienst => some (zusaetzlich (a3Grund g) (weg [.haushaltsrechtKenntnisse]))
   | .schifffahrtsaufsicht => some (zusaetzlich (a3Grund g)
       (weg [.schifffahrtsaufsichtsorgan, .schiffsfuehrerPatent20m, .ukwSprechfunkzeugnis]))
-  | .spezialarbeiter => some (a3Grund g ++
-      weg [.lehrberufErlernt, .arbeitsplatzDerGruppeImLehrberuf, .keineMeisterpruefungVorgesehen])
-  | .spezialarbeiterSchifffahrt => some (weg [.lehrberufErlernt, .arbeitsplatzDerGruppeImLehrberuf,
-      .schiffsfuehrerPatentA, .funkZeugnis])
+  -- Z 3.28: „an Stelle der Erfordernisse der Z 3.11“.
+  | .spezialarbeiter => some (zusaetzlich lehrberuf (weg [.arbeitsplatzDerGruppeImLehrberuf, .keineMeisterpruefungVorgesehen]))
+  | .spezialarbeiterSchifffahrt => some (zusaetzlich lehrberuf
+      (weg [.arbeitsplatzDerGruppeImLehrberuf, .schiffsfuehrerPatentA, .funkZeugnis]))
   | .strassenmeister => some (zusaetzlich (a3Grund g)
       ([[.m .fachschuleBauMaschinen, .m .lenkerberechtigung]] ++
-       [[.m .lehrberufStrassenbau, .zeit .strassenbau 48, .m .lenkerberechtigung]]))
+       [[.m .lehrberufStrassenbau, .zeit .strassenbauZusaetzlich 48, .m .lenkerberechtigung]]))
   | .technischerDienst | .wirtschaftsdienst => some (a3Grund g ++
       [[.zeitMit .mittlererDienst .mittlereLehranstalt 24 48, .m (.grundausbildung g)]])
   | .verhandlungsschriftfuehrer => some (zusaetzlich (a3Grund g)
       [[.zeit .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung]])
-  | .geraetekommandant => some ([[.m .technischeFachschule, .m .geraetekommandantVerwendung, .m (.grundausbildung g)],
+  | .geraetekommandant => some ([[.m .fachschuleMechElektro, .m .geraetekommandantVerwendung, .m (.grundausbildung g)],
       [.zeit .wasserbauVerwendung 96, .m .motorenwaerterpruefung, .m .geraetekommandantVerwendung, .m (.grundausbildung g)]])
   | .kapitaenWasserbau => some (weg [.motorschiffBerechtigung, .kapitaenVerwendung, .grundausbildung g])
   | _ => none
@@ -297,7 +326,7 @@ example : mittlererDienstErreicht [(.verwendungsgruppe .a4, 48)] 48 = .ja ∧
 
 /-- Beispiele zu A 3. -/
 theorem bdg_anlage_a3_beispiele :
-    let p (m : List Merkmal) (z : List (Zeitart × Nat)) : Person := ⟨m, z, .offen⟩
+    let p (m : List Merkmal) (z : List (Zeitart × Nat)) : Person := ⟨m, z, .offen, []⟩
     let g : Merkmal := .grundausbildung .a3
     pruefe (a3Mit .a3 .allgemein) (p [g] [(.mittlererDienst, 48)]) = .ja ∧
     pruefe (a3Mit .a3 .allgemein) (p [g] [(.mittlererDienst, 47)]) = .nein ∧
@@ -310,8 +339,8 @@ theorem bdg_anlage_a3_beispiele :
     pruefe (a3Mit .a3 .arbeitsmarktverwaltung)
       (p [g, .lehrberufEinschlaegig] [(.lehreNachVerwendung, 48), (.bundVerwendung, 24)]) = .ja ∧
     pruefe (a3Mit .a3 .badebetrieb) (p [g] [(.mittlererDienst, 48)]) = .nein ∧
-    pruefe (a3Mit .a3 .badebetrieb) (p [.sportlehrer] [(.mittlererDienst, 48)]) = .ja ∧
-    pruefe (a3Mit .a3 .militaerLuftfahrt) (p [.luftfahrtBefaehigung] []) = .ja ∧
+    pruefe (a3Mit .a3 .badebetrieb) (p [.sportlehrerAusbildung] [(.mittlererDienst, 48)]) = .ja ∧
+    pruefe (a3Mit .a3 .militaerLuftfahrt) (p [.militaerLuftfahrtWart] []) = .ja ∧
     pruefe (a3Mit .a3 .ehemaligerExekutivdienst)
       (p [.ausgeschiedenNurGesundheit, .grundausbildung .wachebeamte, .fachdienstArbeitsplatz] [(.mittlererDienst, 72)]) = .ja ∧
     pruefe (a3Mit .a3 .gebaeudeaufsichtLeiter) (p [g] [(.mittlererDienst, 48)]) = .nein ∧
@@ -329,14 +358,14 @@ theorem bdg_anlage_a3_beispiele :
       (p [.lehrberufErlernt, .arbeitsplatzDerGruppeImLehrberuf, .schiffsfuehrerPatentA, .funkZeugnis] []) = .ja ∧
     pruefe (a3Mit .a3 .strassenmeister) (p [g, .fachschuleBauMaschinen, .lenkerberechtigung] [(.mittlererDienst, 48)]) = .ja ∧
     pruefe (a3Mit .a3 .strassenmeister)
-      (p [g, .lehrberufStrassenbau, .lenkerberechtigung] [(.mittlererDienst, 48), (.strassenbau, 47)]) = .nein ∧
+      (p [g, .lehrberufStrassenbau, .lenkerberechtigung] [(.mittlererDienst, 48), (.strassenbauZusaetzlich, 47)]) = .nein ∧
     pruefe (a3Mit .a3 .technischerDienst) (p [g] [(.mittlererDienst, 24), (.mittlereLehranstalt, 36)]) = .ja ∧
     pruefe (a3Mit .a3 .wirtschaftsdienst) (p [g] [(.mittlererDienst, 23), (.mittlereLehranstalt, 36)]) = .nein ∧
     pruefe (a3Mit .a3 .verhandlungsschriftfuehrer)
       (p [g, .stenotypiepruefung] [(.mittlererDienst, 48), (.verhandlungsschriftfuehrer, 48)]) = .ja ∧
     pruefe (a3Mit .a3 .geraetekommandant)
       (p [g, .geraetekommandantVerwendung, .motorenwaerterpruefung] [(.wasserbauVerwendung, 96)]) = .ja ∧
-    pruefe (a3Mit .a3 .geraetekommandant) (p [g, .technischeFachschule] []) = .nein ∧
+    pruefe (a3Mit .a3 .geraetekommandant) (p [g, .fachschuleMechElektro] []) = .nein ∧
     pruefe (a3Mit .a3 .kapitaenWasserbau) (p [g, .motorschiffBerechtigung, .kapitaenVerwendung] []) = .ja ∧
     pruefe (a3Mit .a3 .leitenderFacharbeiterWasserbau) (p [g] []) = .offen ∧
     wert (p [] []) (definitivA3 .badebetrieb) = .nein ∧ wert (p [] []) (definitivA3 .allgemein) = .ja := by decide
@@ -349,12 +378,18 @@ def a4 : Sonder → Option Erfordernis
   | .gebaeudeaufsicht => some [[.eignung, .m .lehrberufEinschlaegig]]
   | .berufskraftfahrer => some (zusaetzlich [[.eignung]] (weg [.fuehrerscheinC, .lehrberufBerufskraftfahrer, .berufskraftfahrerVerwendung]))
   | .facharbeiter => some (zusaetzlich [[.eignung, .m .verwendungImLehrberuf]] lehrberuf)
-  | .leitenderFacharbeiter => some
+  -- Z 4.10: „im erlernten Lehrberuf“.
+  | .leitenderFacharbeiter => some (zusaetzlich
       [[.eignung, .m .verwendungImLehrberuf, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf],
-       [.eignung, .m .verwendungImLehrberuf, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf]]
-  | .militaerLuftfahrt => some (weg [.luftfahrtBefaehigung])
-  | .munitionsfacharbeiter => some (zusaetzlich [[.eignung]] (weg [.munitionsLehrgang, .facharbeiterAufstieg, .verwendungImLehrberuf]))
-  | .facharbeiterSchifffahrt => some [[.eignung, .m .schiffsfuehrerPatentA, .m .funkZeugnis]]
+       [.eignung, .m .verwendungImLehrberuf, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf]] lehrberuf)
+  | .militaerLuftfahrt => some (weg [.militaerLuftfahrtAssistent])
+  -- Z 4.12 gilt nur, wenn das Berufsausbildungsgesetz die Tätigkeit nicht erfasst.
+  | .munitionsfacharbeiter => some [[.eignung, .m .taetigkeitNichtVomBAG, .m .munitionsLehrgang, .m .facharbeiterAufstieg,
+      .m .verwendungMunitionsfacharbeiter], [.eignung, .m .taetigkeitVomBAG, .offen]]
+  -- Z 4.14 sagt weder „zusätzlich“ noch „an Stelle“ der Z 4.9.
+  | .facharbeiterSchifffahrt => some (zusaetzlich
+      [[.eignung, .m .schiffsfuehrerPatentA, .m .funkZeugnis, .m .verwendungImLehrberuf]] lehrberuf ++
+      [[.eignung, .m .schiffsfuehrerPatentA, .m .funkZeugnis, .offen]])
   | _ => none
 
 /-- Z 4.16: Grundausbildung A 4, außer bei den Verwendungen der Z 4.8 bis 4.15. -/
@@ -393,7 +428,7 @@ def a7 : Sonder → Option Erfordernis
 
 /-- Beispiele zu A 4 bis A 7. -/
 theorem bdg_anlage_a4_bis_7_beispiele :
-    let p (m : List Merkmal) (z : List (Zeitart × Nat)) (e : Wertung) : Person := ⟨m, z, e⟩
+    let p (m : List Merkmal) (z : List (Zeitart × Nat)) (e : Wertung) : Person := ⟨m, z, e, []⟩
     pruefe (a4 .allgemein) (p [] [] .ja) = .ja ∧ pruefe (a4 .allgemein) (p [] [] .offen) = .offen ∧
     pruefe (a4 .gebaeudeaufsicht) (p [] [] .ja) = .nein ∧
     pruefe (a4 .berufskraftfahrer) (p [.fuehrerscheinC, .lehrberufBerufskraftfahrer, .berufskraftfahrerVerwendung] [] .ja) = .ja ∧
@@ -402,13 +437,13 @@ theorem bdg_anlage_a4_bis_7_beispiele :
     pruefe (a4 .facharbeiter) (p [.verwendungImLehrberuf, .facharbeiterAufstieg] [] .ja) = .ja ∧
     pruefe (a4 .facharbeiter) (p [.verwendungImLehrberuf, .lehrberufErlernt] [] .nein) = .nein ∧
     pruefe (a4 .leitenderFacharbeiter)
-      (p [.verwendungImLehrberuf, .leitungsfunktion, .arbeitsplatzDerGruppeImLehrberuf] [] .ja) = .ja ∧
+      (p [.verwendungImLehrberuf, .leitungsfunktion, .arbeitsplatzDerGruppeImLehrberuf, .lehrberufErlernt] [] .ja) = .ja ∧
     pruefe (a4 .leitenderFacharbeiter)
-      (p [.verwendungImLehrberuf, .besondersQualifiziert, .arbeitsplatzDerGruppeImLehrberuf] [] .ja) = .ja ∧
-    pruefe (a4 .militaerLuftfahrt) (p [.luftfahrtBefaehigung] [] .nein) = .ja ∧
+      (p [.verwendungImLehrberuf, .besondersQualifiziert, .arbeitsplatzDerGruppeImLehrberuf, .lehrberufErlernt] [] .ja) = .ja ∧
+    pruefe (a4 .militaerLuftfahrt) (p [.militaerLuftfahrtAssistent] [] .nein) = .ja ∧
     pruefe (a4 .munitionsfacharbeiter)
-      (p [.munitionsLehrgang, .facharbeiterAufstieg, .verwendungImLehrberuf] [] .ja) = .ja ∧
-    pruefe (a4 .facharbeiterSchifffahrt) (p [.schiffsfuehrerPatentA, .funkZeugnis] [] .ja) = .ja ∧
+      (p [.taetigkeitNichtVomBAG, .munitionsLehrgang, .facharbeiterAufstieg, .verwendungMunitionsfacharbeiter] [] .ja) = .ja ∧
+    pruefe (a4 .facharbeiterSchifffahrt) (p [.schiffsfuehrerPatentA, .funkZeugnis, .verwendungImLehrberuf, .lehrberufErlernt] [] .ja) = .ja ∧
     pruefe (a4 .spezialarbeiterWasserbau) (p [] [] .ja) = .offen ∧
     pruefe (a5Mit .a5 .allgemein) (p [] [] .ja) = .ja ∧ pruefe (a5Mit .a5 .facharbeiter) (p [] [] .ja) = .nein ∧
     pruefe (a5Mit .a5 .hilfsdienstHoehererArt) (p [.grundausbildung .a5] [(.hilfsdienstGebietskoerperschaft, 48)] .ja) = .ja ∧
@@ -445,10 +480,12 @@ private def alle : List Sonder :=
     .sanitaetsunteroffizier, .garageWerkmeister, .unteroffiziersfunktion, .funktionsgruppe12,
     .allgemeinerVerwaltungsdienst, .sondervertragGrenzdienst, .dienststufeUeberGrundstufe, .kunstfach, .facharzt,
     .religion, .lebendeFremdsprache, .keinLehramtVorgesehen, .wirtschaftspaedagogik, .haushaltsoekonomie,
-    .allgemeinbildend, .sozialfach, .pflegeSonderausbildung, .musikfach, .bildnerisch, .kindergartenPraxis, .sport,
+    .allgemeinbildend, .sozialfach, .musikfach, .bildnerisch, .kindergartenPraxis, .sport,
     .fachpraktisch, .landForstFachunterricht, .pflichtschulPraxisschule, .bundessportakademie, .landForstPraktisch,
     .werkerziehung, .pt2Gehoben, .mitLehrberuf, .fernmeldebauOderPostautowerkstaette, .oberin, .staendigeVertretung,
-    .lehrhebamme, .kinderpflege, .psychiatrisch, .sanitaetshilfsdienst, .pflegehilfe]
+    .lehrhebamme, .kinderpflege, .psychiatrisch, .sanitaetshilfsdienst, .pflegehilfe, .kunstUniversitaet, .hortHeimPraxis,
+    .minderheitenschulwesen, .kasernierungVerlangt, .kasernierungNichtVerlangt, .musikoffizierDienstklasse 5,
+    .musikoffizierDienstklasse 6, .musikoffizierDienstklasse 8]
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 2000000 in
@@ -476,206 +513,337 @@ theorem bdg_anlage_verwaltung_wortlaut :
         [.zeit .amvFachdienst 72, .zeit .amvProbeGehoben 36]]), (.arbeitsinspektion, [[.m .matura, .zeit
         .praxisBetrieb 24], [.m .matura, .m .htl], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung,
         .zeit .praxisBetrieb 24], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung, .m .htl], [.zeit
-        .arbeitsinspektion 96, .m (.grundausbildung .a2)]]), (.graveur, [[.m .graveurkunst, .zeit .hauptmuenzamt
-        96]]), (.kellereiinspektor, [[.m .matura, .zeit .praxis 60], [.m .lehrabschluss, .m .fachakademie, .m
-        .studienberechtigung, .zeit .praxis 60]]), (.landwirtschaft, [[.m .matura, .zeit .praxis 24], [.m
-        .lehrabschluss, .m .fachakademie, .m .studienberechtigung, .zeit .praxis 24]]), (.rechnungsdienst, [[.m
-        .matura, .m .haushaltsrechtKenntnisse], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung, .m
-        .haushaltsrechtKenntnisse]]), (.reitschule, [[.m .hoheSchule, .zeit .reitschuleDienst 96]]),
-        (.sozialerBetreuungsdienst, [[.m .matura], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung], [.m
-        .sozialeLehranstalt]]), (.staatsdruckerei, [[.m .matura], [.m .lehrabschluss, .m .fachakademie, .m
-        .studienberechtigung], [.zeit .staatsdruckereiFachdienst 72], [.m .technischeFachschule, .zeit
-        .staatsdruckereiFachdienst 48]]), (.verkehrsArbeitsinspektion, [[.m .matura, .zeit .praxisBetrieb 24], [.m
-        .matura, .m .htl, .zeit .praxisNachHtl 24], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung,
-        .zeit .praxisBetrieb 24], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung, .m .htl, .zeit
-        .praxisNachHtl 24], [.zeit .verkehrsInspektion 96, .m (.grundausbildung .a2)]]), (.veterinaer, [[.m .matura,
-        .m .veterinaerLehrgang], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung, .m
+        .arbeitsinspektion 96, .m (.grundausbildung .a2)], [.zeit .qualifiziertePraxisBetrieb 96, .m (.grundausbildung
+        .a2)], [.zeitMit .arbeitsinspektion .qualifiziertePraxisBetrieb 96 96, .m (.grundausbildung .a2), .offen]]),
+        (.graveur, [[.m .graveurkunst, .zeit .hauptmuenzamt 96]]), (.kellereiinspektor, [[.m .matura, .zeit .praxis
+        60], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung, .zeit .praxis 60]]), (.landwirtschaft,
+        [[.m .matura, .zeit .praxis 24], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung, .zeit .praxis
+        24]]), (.rechnungsdienst, [[.m .matura, .m .haushaltsrechtKenntnisse], [.m .lehrabschluss, .m .fachakademie,
+        .m .studienberechtigung, .m .haushaltsrechtKenntnisse]]), (.reitschule, [[.m .hoheSchule, .zeit
+        .reitschuleDienst 96]]), (.sozialerBetreuungsdienst, [[.m .matura], [.m .lehrabschluss, .m .fachakademie, .m
+        .studienberechtigung], [.m .sozialeLehranstalt]]), (.staatsdruckerei, [[.m .matura], [.m .lehrabschluss, .m
+        .fachakademie, .m .studienberechtigung], [.zeit .staatsdruckereiFachdienst 72], [.m .fachschuleReproDruck,
+        .zeit .staatsdruckereiFachdienst 48], [.m .fachschuleReproDruck, .urteil .gleichzuwertendePraxisDruck],
+        [.urteil .gleichzuwertendePraxisDruck, .offen]]), (.verkehrsArbeitsinspektion, [[.m .matura, .zeit
+        .praxisVerkehrsbetrieb 24], [.m .matura, .m .htl, .zeit .praxisNachHtl 24], [.m .lehrabschluss, .m
+        .fachakademie, .m .studienberechtigung, .zeit .praxisVerkehrsbetrieb 24], [.m .lehrabschluss, .m
+        .fachakademie, .m .studienberechtigung, .m .htl, .zeit .praxisNachHtl 24], [.zeit .verkehrsInspektion 96, .m
+        (.grundausbildung .a2)], [.zeit .qualifiziertePraxisVerkehr 96, .m (.grundausbildung .a2)], [.zeitMit
+        .verkehrsInspektion .qualifiziertePraxisVerkehr 96 96, .m (.grundausbildung .a2), .offen]]), (.veterinaer,
+        [[.m .matura, .m .veterinaerLehrgang], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung, .m
         .veterinaerLehrgang]])] ∧
     alle.filterMap (fun s => (a3Mit .a3 s).map (fun e => (s, e))) =
-      [(.allgemein, [[.zeit .mittlererDienst 48, .m (.grundausbildung .a3)], [.m .lehrabschluss, .m .meisterpruefung,
-        .m (.grundausbildung .a3)], [.m .meisterpruefung, .m .lehrberufErlernt, .m .leitungsfunktion, .m
-        .arbeitsplatzDerGruppeImLehrberuf], [.m .meisterpruefung, .m .lehrberufErlernt, .m .besondersQualifiziert, .m
-        .arbeitsplatzDerGruppeImLehrberuf]]), (.arbeitsmarktverwaltung, [[.zeit .mittlererDienst 48, .m
-        (.grundausbildung .a3)], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .a3)], [.m
-        .meisterpruefung, .m .lehrberufErlernt, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf], [.m
-        .meisterpruefung, .m .lehrberufErlernt, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf],
-        [.zeit .lehreNachVerwendung 48, .zeit .bundVerwendung 24, .m .lehrberufEinschlaegig, .m (.grundausbildung
-        .a3)]]), (.rechnungsdienst, [[.zeit .mittlererDienst 48, .m (.grundausbildung .a3), .m
-        .haushaltsrechtKenntnisse], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .a3), .m
-        .haushaltsrechtKenntnisse], [.m .meisterpruefung, .m .lehrberufErlernt, .m .leitungsfunktion, .m
-        .arbeitsplatzDerGruppeImLehrberuf, .m .haushaltsrechtKenntnisse], [.m .meisterpruefung, .m .lehrberufErlernt,
-        .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m .haushaltsrechtKenntnisse]]),
-        (.badebetrieb, [[.zeit .mittlererDienst 48, .m .sportlehrer], [.m .lehrabschluss, .m .meisterpruefung, .m
-        .sportlehrer]]), (.militaerLuftfahrt, [[.zeit .mittlererDienst 48, .m (.grundausbildung .a3)], [.m
-        .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .a3)], [.m .meisterpruefung, .m .lehrberufErlernt,
-        .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf], [.m .meisterpruefung, .m .lehrberufErlernt, .m
-        .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf], [.m .luftfahrtBefaehigung]]),
-        (.ehemaligerExekutivdienst, [[.zeit .mittlererDienst 48, .m (.grundausbildung .a3)], [.m .lehrabschluss, .m
-        .meisterpruefung, .m (.grundausbildung .a3)], [.m .meisterpruefung, .m .lehrberufErlernt, .m
-        .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf], [.m .meisterpruefung, .m .lehrberufErlernt, .m
-        .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf], [.m .ausgeschiedenNurGesundheit, .zeit
+      [(.allgemein, [[.zeit .mittlererDienst 48, .m (.grundausbildung .a3)], [.m .bereichLandesverteidigung,
+        .zeitMit .mittlererDienst .wehrdienst322 48 48, .m (.grundausbildung .a3)], [.m .lehrabschluss, .m
+        .meisterpruefung, .m (.grundausbildung .a3)], [.m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt], [.m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg], [.m .meisterpruefung, .m .besondersQualifiziert,
+        .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt], [.m .meisterpruefung, .m .besondersQualifiziert,
+        .m .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg]]), (.arbeitsmarktverwaltung, [[.zeit
+        .mittlererDienst 48, .m (.grundausbildung .a3)], [.m .bereichLandesverteidigung, .zeitMit .mittlererDienst
+        .wehrdienst322 48 48, .m (.grundausbildung .a3)], [.m .lehrabschluss, .m .meisterpruefung, .m
+        (.grundausbildung .a3)], [.m .meisterpruefung, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m
+        .lehrberufErlernt], [.m .meisterpruefung, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m
+        .facharbeiterAufstieg], [.m .meisterpruefung, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf,
+        .m .lehrberufErlernt], [.m .meisterpruefung, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf,
+        .m .facharbeiterAufstieg], [.zeit .lehreNachVerwendung 48, .zeit .bundVerwendung 24, .m
+        .lehrberufEinschlaegig, .m (.grundausbildung .a3)]]), (.rechnungsdienst, [[.zeit .mittlererDienst 48, .m
+        (.grundausbildung .a3), .m .haushaltsrechtKenntnisse], [.m .bereichLandesverteidigung, .zeitMit
+        .mittlererDienst .wehrdienst322 48 48, .m (.grundausbildung .a3), .m .haushaltsrechtKenntnisse], [.m
+        .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .a3), .m .haushaltsrechtKenntnisse], [.m
+        .meisterpruefung, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt, .m
+        .haushaltsrechtKenntnisse], [.m .meisterpruefung, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf,
+        .m .facharbeiterAufstieg, .m .haushaltsrechtKenntnisse], [.m .meisterpruefung, .m .besondersQualifiziert, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt, .m .haushaltsrechtKenntnisse], [.m .meisterpruefung,
+        .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg, .m
+        .haushaltsrechtKenntnisse]]), (.badebetrieb, [[.zeit .mittlererDienst 48, .m .sportlehrerAusbildung], [.m
+        .bereichLandesverteidigung, .zeitMit .mittlererDienst .wehrdienst322 48 48, .m .sportlehrerAusbildung], [.m
+        .lehrabschluss, .m .meisterpruefung, .m .sportlehrerAusbildung], [.m .meisterpruefung, .m .leitungsfunktion,
+        .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt, .offen], [.m .meisterpruefung, .m
+        .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg, .offen], [.m
+        .meisterpruefung, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt,
+        .offen], [.m .meisterpruefung, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m
+        .facharbeiterAufstieg, .offen]]), (.militaerLuftfahrt, [[.zeit .mittlererDienst 48, .m (.grundausbildung
+        .a3)], [.m .bereichLandesverteidigung, .zeitMit .mittlererDienst .wehrdienst322 48 48, .m (.grundausbildung
+        .a3)], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .a3)], [.m .militaerLuftfahrtWart]]),
+        (.ehemaligerExekutivdienst, [[.zeit .mittlererDienst 48, .m (.grundausbildung .a3)], [.m
+        .bereichLandesverteidigung, .zeitMit .mittlererDienst .wehrdienst322 48 48, .m (.grundausbildung .a3)], [.m
+        .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .a3)], [.m .meisterpruefung, .m .leitungsfunktion,
+        .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt], [.m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg], [.m .meisterpruefung, .m .besondersQualifiziert,
+        .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt], [.m .meisterpruefung, .m .besondersQualifiziert,
+        .m .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg], [.m .ausgeschiedenNurGesundheit, .zeit
         .mittlererDienst 72, .m (.grundausbildung .wachebeamte), .m .fachdienstArbeitsplatz]]),
         (.gebaeudeaufsichtLeiter, [[.zeit .mittlererDienst 48, .m (.grundausbildung .a3), .m .lehrberufEinschlaegig],
-        [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .a3), .m .lehrberufEinschlaegig], [.m
-        .meisterpruefung, .m .lehrberufErlernt, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m
-        .lehrberufEinschlaegig], [.m .meisterpruefung, .m .lehrberufErlernt, .m .besondersQualifiziert, .m
-        .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufEinschlaegig]]), (.kraftfahrerPraesidentschaft, [[.m
-        .lenkerberechtigung, .m .kurierErfordernisse, .m .kraftfahrerUeberwiegend, .m .sicherheitsEignung, .zeit
-        .mittlererDienst 48, .m (.grundausbildung .a3)], [.m .lenkerberechtigung, .m .kurierErfordernisse, .m
-        .kraftfahrerUeberwiegend, .m .sicherheitsEignung, .m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung
-        .a3)], [.m .lenkerberechtigung, .m .kurierErfordernisse, .m .kraftfahrerUeberwiegend, .m .sicherheitsEignung,
-        .m .meisterpruefung, .m .lehrberufErlernt, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf], [.m
-        .lenkerberechtigung, .m .kurierErfordernisse, .m .kraftfahrerUeberwiegend, .m .sicherheitsEignung, .m
-        .meisterpruefung, .m .lehrberufErlernt, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf], [.m
+        [.m .bereichLandesverteidigung, .zeitMit .mittlererDienst .wehrdienst322 48 48, .m (.grundausbildung .a3), .m
+        .lehrberufEinschlaegig], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .a3), .m
+        .lehrberufEinschlaegig], [.m .meisterpruefung, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m
+        .lehrberufErlernt, .m .lehrberufEinschlaegig], [.m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg, .m .lehrberufEinschlaegig], [.m .meisterpruefung,
+        .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt, .m
+        .lehrberufEinschlaegig], [.m .meisterpruefung, .m .besondersQualifiziert, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg, .m .lehrberufEinschlaegig]]),
+        (.kraftfahrerPraesidentschaft, [[.m .lenkerberechtigung, .m .kurierErfordernisse, .m .kraftfahrerUeberwiegend,
+        .m .sicherheitsEignung, .zeit .mittlererDienst 48, .m (.grundausbildung .a3)], [.m .lenkerberechtigung, .m
+        .kurierErfordernisse, .m .kraftfahrerUeberwiegend, .m .sicherheitsEignung, .m .bereichLandesverteidigung,
+        .zeitMit .mittlererDienst .wehrdienst322 48 48, .m (.grundausbildung .a3)], [.m .lenkerberechtigung, .m
+        .kurierErfordernisse, .m .kraftfahrerUeberwiegend, .m .sicherheitsEignung, .m .lehrabschluss, .m
+        .meisterpruefung, .m (.grundausbildung .a3)], [.m .lenkerberechtigung, .m .kurierErfordernisse, .m
+        .kraftfahrerUeberwiegend, .m .sicherheitsEignung, .m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt], [.m .lenkerberechtigung, .m .kurierErfordernisse, .m
+        .kraftfahrerUeberwiegend, .m .sicherheitsEignung, .m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg], [.m .lenkerberechtigung, .m
+        .kurierErfordernisse, .m .kraftfahrerUeberwiegend, .m .sicherheitsEignung, .m .meisterpruefung, .m
+        .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt], [.m .lenkerberechtigung,
+        .m .kurierErfordernisse, .m .kraftfahrerUeberwiegend, .m .sicherheitsEignung, .m .meisterpruefung, .m
+        .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg], [.m
         .lenkerberechtigung, .m .kurierErfordernisse, .m .kraftfahrerUeberwiegend, .m .sicherheitsEignung, .offen]]),
         (.kraftfahrerBezuegeG, [[.m .lenkerberechtigung, .m .kraftfahrerUeberwiegend, .m .sicherheitsAusbildung, .zeit
         .mittlererDienst 48, .m (.grundausbildung .a3)], [.m .lenkerberechtigung, .m .kraftfahrerUeberwiegend, .m
-        .sicherheitsAusbildung, .m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .a3)], [.m
-        .lenkerberechtigung, .m .kraftfahrerUeberwiegend, .m .sicherheitsAusbildung, .m .meisterpruefung, .m
-        .lehrberufErlernt, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf], [.m .lenkerberechtigung, .m
-        .kraftfahrerUeberwiegend, .m .sicherheitsAusbildung, .m .meisterpruefung, .m .lehrberufErlernt, .m
-        .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf], [.m .lenkerberechtigung, .m
+        .sicherheitsAusbildung, .m .bereichLandesverteidigung, .zeitMit .mittlererDienst .wehrdienst322 48 48, .m
+        (.grundausbildung .a3)], [.m .lenkerberechtigung, .m .kraftfahrerUeberwiegend, .m .sicherheitsAusbildung, .m
+        .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .a3)], [.m .lenkerberechtigung, .m
+        .kraftfahrerUeberwiegend, .m .sicherheitsAusbildung, .m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt], [.m .lenkerberechtigung, .m
+        .kraftfahrerUeberwiegend, .m .sicherheitsAusbildung, .m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg], [.m .lenkerberechtigung, .m
+        .kraftfahrerUeberwiegend, .m .sicherheitsAusbildung, .m .meisterpruefung, .m .besondersQualifiziert, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt], [.m .lenkerberechtigung, .m
+        .kraftfahrerUeberwiegend, .m .sicherheitsAusbildung, .m .meisterpruefung, .m .besondersQualifiziert, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg], [.m .lenkerberechtigung, .m
         .kraftfahrerUeberwiegend, .m .sicherheitsAusbildung, .offen]]), (.schifffahrtsaufsicht, [[.zeit
         .mittlererDienst 48, .m (.grundausbildung .a3), .m .schifffahrtsaufsichtsorgan, .m .schiffsfuehrerPatent20m,
-        .m .ukwSprechfunkzeugnis], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .a3), .m
+        .m .ukwSprechfunkzeugnis], [.m .bereichLandesverteidigung, .zeitMit .mittlererDienst .wehrdienst322 48 48, .m
+        (.grundausbildung .a3), .m .schifffahrtsaufsichtsorgan, .m .schiffsfuehrerPatent20m, .m
+        .ukwSprechfunkzeugnis], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .a3), .m
         .schifffahrtsaufsichtsorgan, .m .schiffsfuehrerPatent20m, .m .ukwSprechfunkzeugnis], [.m .meisterpruefung, .m
-        .lehrberufErlernt, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m .schifffahrtsaufsichtsorgan,
-        .m .schiffsfuehrerPatent20m, .m .ukwSprechfunkzeugnis], [.m .meisterpruefung, .m .lehrberufErlernt, .m
-        .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m .schifffahrtsaufsichtsorgan, .m
-        .schiffsfuehrerPatent20m, .m .ukwSprechfunkzeugnis]]), (.spezialarbeiter, [[.zeit .mittlererDienst 48, .m
-        (.grundausbildung .a3)], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .a3)], [.m
-        .meisterpruefung, .m .lehrberufErlernt, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf], [.m
-        .meisterpruefung, .m .lehrberufErlernt, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf], [.m
-        .lehrberufErlernt, .m .arbeitsplatzDerGruppeImLehrberuf, .m .keineMeisterpruefungVorgesehen]]),
-        (.spezialarbeiterSchifffahrt, [[.m .lehrberufErlernt, .m .arbeitsplatzDerGruppeImLehrberuf, .m
-        .schiffsfuehrerPatentA, .m .funkZeugnis]]), (.strassenmeister, [[.zeit .mittlererDienst 48, .m
-        (.grundausbildung .a3), .m .fachschuleBauMaschinen, .m .lenkerberechtigung], [.zeit .mittlererDienst 48, .m
-        (.grundausbildung .a3), .m .lehrberufStrassenbau, .zeit .strassenbau 48, .m .lenkerberechtigung], [.m
-        .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .a3), .m .fachschuleBauMaschinen, .m
-        .lenkerberechtigung], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .a3), .m
-        .lehrberufStrassenbau, .zeit .strassenbau 48, .m .lenkerberechtigung], [.m .meisterpruefung, .m
-        .lehrberufErlernt, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m .fachschuleBauMaschinen, .m
-        .lenkerberechtigung], [.m .meisterpruefung, .m .lehrberufErlernt, .m .leitungsfunktion, .m
-        .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufStrassenbau, .zeit .strassenbau 48, .m .lenkerberechtigung],
-        [.m .meisterpruefung, .m .lehrberufErlernt, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf,
-        .m .fachschuleBauMaschinen, .m .lenkerberechtigung], [.m .meisterpruefung, .m .lehrberufErlernt, .m
-        .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufStrassenbau, .zeit .strassenbau 48,
-        .m .lenkerberechtigung]]), (.technischerDienst, [[.zeit .mittlererDienst 48, .m (.grundausbildung .a3)], [.m
-        .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .a3)], [.m .meisterpruefung, .m .lehrberufErlernt,
-        .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf], [.m .meisterpruefung, .m .lehrberufErlernt, .m
-        .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf], [.zeitMit .mittlererDienst .mittlereLehranstalt
-        24 48, .m (.grundausbildung .a3)]]), (.verhandlungsschriftfuehrer, [[.zeit .mittlererDienst 48, .m
-        (.grundausbildung .a3), .zeit .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung], [.m .lehrabschluss, .m
-        .meisterpruefung, .m (.grundausbildung .a3), .zeit .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung],
-        [.m .meisterpruefung, .m .lehrberufErlernt, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .zeit
-        .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung], [.m .meisterpruefung, .m .lehrberufErlernt, .m
-        .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .zeit .verhandlungsschriftfuehrer 48, .m
-        .stenotypiepruefung]]), (.geraetekommandant, [[.m .technischeFachschule, .m .geraetekommandantVerwendung, .m
-        (.grundausbildung .a3)], [.zeit .wasserbauVerwendung 96, .m .motorenwaerterpruefung, .m
-        .geraetekommandantVerwendung, .m (.grundausbildung .a3)]]), (.kapitaenWasserbau, [[.m
-        .motorschiffBerechtigung, .m .kapitaenVerwendung, .m (.grundausbildung .a3)]]), (.wirtschaftsdienst, [[.zeit
-        .mittlererDienst 48, .m (.grundausbildung .a3)], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung
-        .a3)], [.m .meisterpruefung, .m .lehrberufErlernt, .m .leitungsfunktion, .m
-        .arbeitsplatzDerGruppeImLehrberuf], [.m .meisterpruefung, .m .lehrberufErlernt, .m .besondersQualifiziert, .m
-        .arbeitsplatzDerGruppeImLehrberuf], [.zeitMit .mittlererDienst .mittlereLehranstalt 24 48, .m
-        (.grundausbildung .a3)]])] ∧
+        .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt, .m .schifffahrtsaufsichtsorgan,
+        .m .schiffsfuehrerPatent20m, .m .ukwSprechfunkzeugnis], [.m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg, .m .schifffahrtsaufsichtsorgan, .m
+        .schiffsfuehrerPatent20m, .m .ukwSprechfunkzeugnis], [.m .meisterpruefung, .m .besondersQualifiziert, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt, .m .schifffahrtsaufsichtsorgan, .m
+        .schiffsfuehrerPatent20m, .m .ukwSprechfunkzeugnis], [.m .meisterpruefung, .m .besondersQualifiziert, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg, .m .schifffahrtsaufsichtsorgan, .m
+        .schiffsfuehrerPatent20m, .m .ukwSprechfunkzeugnis]]), (.spezialarbeiter, [[.m .lehrberufErlernt, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .keineMeisterpruefungVorgesehen], [.m .facharbeiterAufstieg, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .keineMeisterpruefungVorgesehen]]), (.spezialarbeiterSchifffahrt, [[.m
+        .lehrberufErlernt, .m .arbeitsplatzDerGruppeImLehrberuf, .m .schiffsfuehrerPatentA, .m .funkZeugnis], [.m
+        .facharbeiterAufstieg, .m .arbeitsplatzDerGruppeImLehrberuf, .m .schiffsfuehrerPatentA, .m .funkZeugnis]]),
+        (.strassenmeister, [[.zeit .mittlererDienst 48, .m (.grundausbildung .a3), .m .fachschuleBauMaschinen, .m
+        .lenkerberechtigung], [.zeit .mittlererDienst 48, .m (.grundausbildung .a3), .m .lehrberufStrassenbau, .zeit
+        .strassenbauZusaetzlich 48, .m .lenkerberechtigung], [.m .bereichLandesverteidigung, .zeitMit .mittlererDienst
+        .wehrdienst322 48 48, .m (.grundausbildung .a3), .m .fachschuleBauMaschinen, .m .lenkerberechtigung], [.m
+        .bereichLandesverteidigung, .zeitMit .mittlererDienst .wehrdienst322 48 48, .m (.grundausbildung .a3), .m
+        .lehrberufStrassenbau, .zeit .strassenbauZusaetzlich 48, .m .lenkerberechtigung], [.m .lehrabschluss, .m
+        .meisterpruefung, .m (.grundausbildung .a3), .m .fachschuleBauMaschinen, .m .lenkerberechtigung], [.m
+        .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .a3), .m .lehrberufStrassenbau, .zeit
+        .strassenbauZusaetzlich 48, .m .lenkerberechtigung], [.m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt, .m .fachschuleBauMaschinen, .m .lenkerberechtigung],
+        [.m .meisterpruefung, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt, .m
+        .lehrberufStrassenbau, .zeit .strassenbauZusaetzlich 48, .m .lenkerberechtigung], [.m .meisterpruefung, .m
+        .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg, .m .fachschuleBauMaschinen,
+        .m .lenkerberechtigung], [.m .meisterpruefung, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m
+        .facharbeiterAufstieg, .m .lehrberufStrassenbau, .zeit .strassenbauZusaetzlich 48, .m .lenkerberechtigung],
+        [.m .meisterpruefung, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt,
+        .m .fachschuleBauMaschinen, .m .lenkerberechtigung], [.m .meisterpruefung, .m .besondersQualifiziert, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt, .m .lehrberufStrassenbau, .zeit
+        .strassenbauZusaetzlich 48, .m .lenkerberechtigung], [.m .meisterpruefung, .m .besondersQualifiziert, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg, .m .fachschuleBauMaschinen, .m
+        .lenkerberechtigung], [.m .meisterpruefung, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf,
+        .m .facharbeiterAufstieg, .m .lehrberufStrassenbau, .zeit .strassenbauZusaetzlich 48, .m
+        .lenkerberechtigung]]), (.technischerDienst, [[.zeit .mittlererDienst 48, .m (.grundausbildung .a3)], [.m
+        .bereichLandesverteidigung, .zeitMit .mittlererDienst .wehrdienst322 48 48, .m (.grundausbildung .a3)], [.m
+        .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .a3)], [.m .meisterpruefung, .m .leitungsfunktion,
+        .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt], [.m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg], [.m .meisterpruefung, .m .besondersQualifiziert,
+        .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt], [.m .meisterpruefung, .m .besondersQualifiziert,
+        .m .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg], [.zeitMit .mittlererDienst
+        .mittlereLehranstalt 24 48, .m (.grundausbildung .a3)]]), (.verhandlungsschriftfuehrer, [[.zeit
+        .mittlererDienst 48, .m (.grundausbildung .a3), .zeit .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung],
+        [.m .bereichLandesverteidigung, .zeitMit .mittlererDienst .wehrdienst322 48 48, .m (.grundausbildung .a3),
+        .zeit .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung], [.m .lehrabschluss, .m .meisterpruefung, .m
+        (.grundausbildung .a3), .zeit .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung], [.m .meisterpruefung,
+        .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt, .zeit
+        .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung], [.m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg, .zeit .verhandlungsschriftfuehrer 48, .m
+        .stenotypiepruefung], [.m .meisterpruefung, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf,
+        .m .lehrberufErlernt, .zeit .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung], [.m .meisterpruefung, .m
+        .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg, .zeit
+        .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung]]), (.geraetekommandant, [[.m .fachschuleMechElektro,
+        .m .geraetekommandantVerwendung, .m (.grundausbildung .a3)], [.zeit .wasserbauVerwendung 96, .m
+        .motorenwaerterpruefung, .m .geraetekommandantVerwendung, .m (.grundausbildung .a3)]]), (.kapitaenWasserbau,
+        [[.m .motorschiffBerechtigung, .m .kapitaenVerwendung, .m (.grundausbildung .a3)]]), (.wirtschaftsdienst,
+        [[.zeit .mittlererDienst 48, .m (.grundausbildung .a3)], [.m .bereichLandesverteidigung, .zeitMit
+        .mittlererDienst .wehrdienst322 48 48, .m (.grundausbildung .a3)], [.m .lehrabschluss, .m .meisterpruefung, .m
+        (.grundausbildung .a3)], [.m .meisterpruefung, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m
+        .lehrberufErlernt], [.m .meisterpruefung, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m
+        .facharbeiterAufstieg], [.m .meisterpruefung, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf,
+        .m .lehrberufErlernt], [.m .meisterpruefung, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf,
+        .m .facharbeiterAufstieg], [.zeitMit .mittlererDienst .mittlereLehranstalt 24 48, .m (.grundausbildung
+        .a3)]])] ∧
     alle.filterMap (fun s => (a3Mit .c s).map (fun e => (s, e))) =
-      [(.allgemein, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)], [.m .lehrabschluss, .m .meisterpruefung,
-        .m (.grundausbildung .c)], [.m .meisterpruefung, .m .lehrberufErlernt, .m .leitungsfunktion, .m
-        .arbeitsplatzDerGruppeImLehrberuf], [.m .meisterpruefung, .m .lehrberufErlernt, .m .besondersQualifiziert, .m
-        .arbeitsplatzDerGruppeImLehrberuf]]), (.arbeitsmarktverwaltung, [[.zeit .mittlererDienst 48, .m
-        (.grundausbildung .c)], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c)], [.m
-        .meisterpruefung, .m .lehrberufErlernt, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf], [.m
-        .meisterpruefung, .m .lehrberufErlernt, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf],
-        [.zeit .lehreNachVerwendung 48, .zeit .bundVerwendung 24, .m .lehrberufEinschlaegig, .m (.grundausbildung
-        .c)]]), (.rechnungsdienst, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c), .m
-        .haushaltsrechtKenntnisse], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c), .m
-        .haushaltsrechtKenntnisse], [.m .meisterpruefung, .m .lehrberufErlernt, .m .leitungsfunktion, .m
-        .arbeitsplatzDerGruppeImLehrberuf, .m .haushaltsrechtKenntnisse], [.m .meisterpruefung, .m .lehrberufErlernt,
-        .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m .haushaltsrechtKenntnisse]]),
-        (.badebetrieb, [[.zeit .mittlererDienst 48, .m .sportlehrer], [.m .lehrabschluss, .m .meisterpruefung, .m
-        .sportlehrer]]), (.militaerLuftfahrt, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)], [.m
-        .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c)], [.m .meisterpruefung, .m .lehrberufErlernt, .m
-        .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf], [.m .meisterpruefung, .m .lehrberufErlernt, .m
-        .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf], [.m .luftfahrtBefaehigung]]),
-        (.ehemaligerExekutivdienst, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)], [.m .lehrabschluss, .m
-        .meisterpruefung, .m (.grundausbildung .c)], [.m .meisterpruefung, .m .lehrberufErlernt, .m .leitungsfunktion,
-        .m .arbeitsplatzDerGruppeImLehrberuf], [.m .meisterpruefung, .m .lehrberufErlernt, .m .besondersQualifiziert,
-        .m .arbeitsplatzDerGruppeImLehrberuf], [.m .ausgeschiedenNurGesundheit, .zeit .mittlererDienst 72, .m
-        (.grundausbildung .wachebeamte), .m .fachdienstArbeitsplatz]]), (.gebaeudeaufsichtLeiter, [[.zeit
-        .mittlererDienst 48, .m (.grundausbildung .c), .m .lehrberufEinschlaegig], [.m .lehrabschluss, .m
-        .meisterpruefung, .m (.grundausbildung .c), .m .lehrberufEinschlaegig], [.m .meisterpruefung, .m
-        .lehrberufErlernt, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufEinschlaegig], [.m
-        .meisterpruefung, .m .lehrberufErlernt, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m
-        .lehrberufEinschlaegig]]), (.kraftfahrerPraesidentschaft, [[.m .lenkerberechtigung, .m .kurierErfordernisse,
-        .m .kraftfahrerUeberwiegend, .m .sicherheitsEignung, .zeit .mittlererDienst 48, .m (.grundausbildung .c)], [.m
-        .lenkerberechtigung, .m .kurierErfordernisse, .m .kraftfahrerUeberwiegend, .m .sicherheitsEignung, .m
-        .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c)], [.m .lenkerberechtigung, .m
+      [(.allgemein, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)], [.m .bereichLandesverteidigung, .zeitMit
+        .mittlererDienst .wehrdienst322 48 48, .m (.grundausbildung .c)], [.m .lehrabschluss, .m .meisterpruefung, .m
+        (.grundausbildung .c)], [.m .meisterpruefung, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m
+        .lehrberufErlernt], [.m .meisterpruefung, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m
+        .facharbeiterAufstieg], [.m .meisterpruefung, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf,
+        .m .lehrberufErlernt], [.m .meisterpruefung, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf,
+        .m .facharbeiterAufstieg]]), (.arbeitsmarktverwaltung, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)],
+        [.m .bereichLandesverteidigung, .zeitMit .mittlererDienst .wehrdienst322 48 48, .m (.grundausbildung .c)], [.m
+        .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c)], [.m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt], [.m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg], [.m .meisterpruefung, .m .besondersQualifiziert,
+        .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt], [.m .meisterpruefung, .m .besondersQualifiziert,
+        .m .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg], [.zeit .lehreNachVerwendung 48, .zeit
+        .bundVerwendung 24, .m .lehrberufEinschlaegig, .m (.grundausbildung .c)]]), (.rechnungsdienst, [[.zeit
+        .mittlererDienst 48, .m (.grundausbildung .c), .m .haushaltsrechtKenntnisse], [.m .bereichLandesverteidigung,
+        .zeitMit .mittlererDienst .wehrdienst322 48 48, .m (.grundausbildung .c), .m .haushaltsrechtKenntnisse], [.m
+        .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c), .m .haushaltsrechtKenntnisse], [.m
+        .meisterpruefung, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt, .m
+        .haushaltsrechtKenntnisse], [.m .meisterpruefung, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf,
+        .m .facharbeiterAufstieg, .m .haushaltsrechtKenntnisse], [.m .meisterpruefung, .m .besondersQualifiziert, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt, .m .haushaltsrechtKenntnisse], [.m .meisterpruefung,
+        .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg, .m
+        .haushaltsrechtKenntnisse]]), (.badebetrieb, [[.zeit .mittlererDienst 48, .m .sportlehrerAusbildung], [.m
+        .bereichLandesverteidigung, .zeitMit .mittlererDienst .wehrdienst322 48 48, .m .sportlehrerAusbildung], [.m
+        .lehrabschluss, .m .meisterpruefung, .m .sportlehrerAusbildung], [.m .meisterpruefung, .m .leitungsfunktion,
+        .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt, .offen], [.m .meisterpruefung, .m
+        .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg, .offen], [.m
+        .meisterpruefung, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt,
+        .offen], [.m .meisterpruefung, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m
+        .facharbeiterAufstieg, .offen]]), (.militaerLuftfahrt, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)],
+        [.m .bereichLandesverteidigung, .zeitMit .mittlererDienst .wehrdienst322 48 48, .m (.grundausbildung .c)], [.m
+        .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c)], [.m .militaerLuftfahrtWart]]),
+        (.ehemaligerExekutivdienst, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)], [.m
+        .bereichLandesverteidigung, .zeitMit .mittlererDienst .wehrdienst322 48 48, .m (.grundausbildung .c)], [.m
+        .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c)], [.m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt], [.m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg], [.m .meisterpruefung, .m .besondersQualifiziert,
+        .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt], [.m .meisterpruefung, .m .besondersQualifiziert,
+        .m .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg], [.m .ausgeschiedenNurGesundheit, .zeit
+        .mittlererDienst 72, .m (.grundausbildung .wachebeamte), .m .fachdienstArbeitsplatz]]),
+        (.gebaeudeaufsichtLeiter, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c), .m .lehrberufEinschlaegig],
+        [.m .bereichLandesverteidigung, .zeitMit .mittlererDienst .wehrdienst322 48 48, .m (.grundausbildung .c), .m
+        .lehrberufEinschlaegig], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c), .m
+        .lehrberufEinschlaegig], [.m .meisterpruefung, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m
+        .lehrberufErlernt, .m .lehrberufEinschlaegig], [.m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg, .m .lehrberufEinschlaegig], [.m .meisterpruefung,
+        .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt, .m
+        .lehrberufEinschlaegig], [.m .meisterpruefung, .m .besondersQualifiziert, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg, .m .lehrberufEinschlaegig]]),
+        (.kraftfahrerPraesidentschaft, [[.m .lenkerberechtigung, .m .kurierErfordernisse, .m .kraftfahrerUeberwiegend,
+        .m .sicherheitsEignung, .zeit .mittlererDienst 48, .m (.grundausbildung .c)], [.m .lenkerberechtigung, .m
+        .kurierErfordernisse, .m .kraftfahrerUeberwiegend, .m .sicherheitsEignung, .m .bereichLandesverteidigung,
+        .zeitMit .mittlererDienst .wehrdienst322 48 48, .m (.grundausbildung .c)], [.m .lenkerberechtigung, .m
+        .kurierErfordernisse, .m .kraftfahrerUeberwiegend, .m .sicherheitsEignung, .m .lehrabschluss, .m
+        .meisterpruefung, .m (.grundausbildung .c)], [.m .lenkerberechtigung, .m .kurierErfordernisse, .m
+        .kraftfahrerUeberwiegend, .m .sicherheitsEignung, .m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt], [.m .lenkerberechtigung, .m .kurierErfordernisse, .m
+        .kraftfahrerUeberwiegend, .m .sicherheitsEignung, .m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg], [.m .lenkerberechtigung, .m
         .kurierErfordernisse, .m .kraftfahrerUeberwiegend, .m .sicherheitsEignung, .m .meisterpruefung, .m
-        .lehrberufErlernt, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf], [.m .lenkerberechtigung, .m
-        .kurierErfordernisse, .m .kraftfahrerUeberwiegend, .m .sicherheitsEignung, .m .meisterpruefung, .m
-        .lehrberufErlernt, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf], [.m .lenkerberechtigung,
-        .m .kurierErfordernisse, .m .kraftfahrerUeberwiegend, .m .sicherheitsEignung, .offen]]),
+        .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt], [.m .lenkerberechtigung,
+        .m .kurierErfordernisse, .m .kraftfahrerUeberwiegend, .m .sicherheitsEignung, .m .meisterpruefung, .m
+        .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg], [.m
+        .lenkerberechtigung, .m .kurierErfordernisse, .m .kraftfahrerUeberwiegend, .m .sicherheitsEignung, .offen]]),
         (.kraftfahrerBezuegeG, [[.m .lenkerberechtigung, .m .kraftfahrerUeberwiegend, .m .sicherheitsAusbildung, .zeit
         .mittlererDienst 48, .m (.grundausbildung .c)], [.m .lenkerberechtigung, .m .kraftfahrerUeberwiegend, .m
-        .sicherheitsAusbildung, .m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c)], [.m
-        .lenkerberechtigung, .m .kraftfahrerUeberwiegend, .m .sicherheitsAusbildung, .m .meisterpruefung, .m
-        .lehrberufErlernt, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf], [.m .lenkerberechtigung, .m
-        .kraftfahrerUeberwiegend, .m .sicherheitsAusbildung, .m .meisterpruefung, .m .lehrberufErlernt, .m
-        .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf], [.m .lenkerberechtigung, .m
+        .sicherheitsAusbildung, .m .bereichLandesverteidigung, .zeitMit .mittlererDienst .wehrdienst322 48 48, .m
+        (.grundausbildung .c)], [.m .lenkerberechtigung, .m .kraftfahrerUeberwiegend, .m .sicherheitsAusbildung, .m
+        .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c)], [.m .lenkerberechtigung, .m
+        .kraftfahrerUeberwiegend, .m .sicherheitsAusbildung, .m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt], [.m .lenkerberechtigung, .m
+        .kraftfahrerUeberwiegend, .m .sicherheitsAusbildung, .m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg], [.m .lenkerberechtigung, .m
+        .kraftfahrerUeberwiegend, .m .sicherheitsAusbildung, .m .meisterpruefung, .m .besondersQualifiziert, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt], [.m .lenkerberechtigung, .m
+        .kraftfahrerUeberwiegend, .m .sicherheitsAusbildung, .m .meisterpruefung, .m .besondersQualifiziert, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg], [.m .lenkerberechtigung, .m
         .kraftfahrerUeberwiegend, .m .sicherheitsAusbildung, .offen]]), (.schifffahrtsaufsicht, [[.zeit
         .mittlererDienst 48, .m (.grundausbildung .c), .m .schifffahrtsaufsichtsorgan, .m .schiffsfuehrerPatent20m, .m
-        .ukwSprechfunkzeugnis], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c), .m
-        .schifffahrtsaufsichtsorgan, .m .schiffsfuehrerPatent20m, .m .ukwSprechfunkzeugnis], [.m .meisterpruefung, .m
-        .lehrberufErlernt, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m .schifffahrtsaufsichtsorgan,
-        .m .schiffsfuehrerPatent20m, .m .ukwSprechfunkzeugnis], [.m .meisterpruefung, .m .lehrberufErlernt, .m
-        .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m .schifffahrtsaufsichtsorgan, .m
-        .schiffsfuehrerPatent20m, .m .ukwSprechfunkzeugnis]]), (.spezialarbeiter, [[.zeit .mittlererDienst 48, .m
-        (.grundausbildung .c)], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c)], [.m
-        .meisterpruefung, .m .lehrberufErlernt, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf], [.m
-        .meisterpruefung, .m .lehrberufErlernt, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf], [.m
-        .lehrberufErlernt, .m .arbeitsplatzDerGruppeImLehrberuf, .m .keineMeisterpruefungVorgesehen]]),
-        (.spezialarbeiterSchifffahrt, [[.m .lehrberufErlernt, .m .arbeitsplatzDerGruppeImLehrberuf, .m
-        .schiffsfuehrerPatentA, .m .funkZeugnis]]), (.strassenmeister, [[.zeit .mittlererDienst 48, .m
-        (.grundausbildung .c), .m .fachschuleBauMaschinen, .m .lenkerberechtigung], [.zeit .mittlererDienst 48, .m
-        (.grundausbildung .c), .m .lehrberufStrassenbau, .zeit .strassenbau 48, .m .lenkerberechtigung], [.m
-        .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c), .m .fachschuleBauMaschinen, .m
-        .lenkerberechtigung], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c), .m
-        .lehrberufStrassenbau, .zeit .strassenbau 48, .m .lenkerberechtigung], [.m .meisterpruefung, .m
-        .lehrberufErlernt, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m .fachschuleBauMaschinen, .m
-        .lenkerberechtigung], [.m .meisterpruefung, .m .lehrberufErlernt, .m .leitungsfunktion, .m
-        .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufStrassenbau, .zeit .strassenbau 48, .m .lenkerberechtigung],
-        [.m .meisterpruefung, .m .lehrberufErlernt, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf,
-        .m .fachschuleBauMaschinen, .m .lenkerberechtigung], [.m .meisterpruefung, .m .lehrberufErlernt, .m
-        .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufStrassenbau, .zeit .strassenbau 48,
-        .m .lenkerberechtigung]]), (.technischerDienst, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)], [.m
-        .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c)], [.m .meisterpruefung, .m .lehrberufErlernt, .m
-        .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf], [.m .meisterpruefung, .m .lehrberufErlernt, .m
-        .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf], [.zeitMit .mittlererDienst .mittlereLehranstalt
-        24 48, .m (.grundausbildung .c)]]), (.verhandlungsschriftfuehrer, [[.zeit .mittlererDienst 48, .m
-        (.grundausbildung .c), .zeit .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung], [.m .lehrabschluss, .m
-        .meisterpruefung, .m (.grundausbildung .c), .zeit .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung], [.m
-        .meisterpruefung, .m .lehrberufErlernt, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .zeit
-        .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung], [.m .meisterpruefung, .m .lehrberufErlernt, .m
-        .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .zeit .verhandlungsschriftfuehrer 48, .m
-        .stenotypiepruefung]]), (.geraetekommandant, [[.m .technischeFachschule, .m .geraetekommandantVerwendung, .m
-        (.grundausbildung .c)], [.zeit .wasserbauVerwendung 96, .m .motorenwaerterpruefung, .m
-        .geraetekommandantVerwendung, .m (.grundausbildung .c)]]), (.kapitaenWasserbau, [[.m .motorschiffBerechtigung,
-        .m .kapitaenVerwendung, .m (.grundausbildung .c)]]), (.wirtschaftsdienst, [[.zeit .mittlererDienst 48, .m
-        (.grundausbildung .c)], [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c)], [.m
-        .meisterpruefung, .m .lehrberufErlernt, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf], [.m
-        .meisterpruefung, .m .lehrberufErlernt, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf],
-        [.zeitMit .mittlererDienst .mittlereLehranstalt 24 48, .m (.grundausbildung .c)]])] ∧
+        .ukwSprechfunkzeugnis], [.m .bereichLandesverteidigung, .zeitMit .mittlererDienst .wehrdienst322 48 48, .m
+        (.grundausbildung .c), .m .schifffahrtsaufsichtsorgan, .m .schiffsfuehrerPatent20m, .m .ukwSprechfunkzeugnis],
+        [.m .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c), .m .schifffahrtsaufsichtsorgan, .m
+        .schiffsfuehrerPatent20m, .m .ukwSprechfunkzeugnis], [.m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt, .m .schifffahrtsaufsichtsorgan, .m
+        .schiffsfuehrerPatent20m, .m .ukwSprechfunkzeugnis], [.m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg, .m .schifffahrtsaufsichtsorgan, .m
+        .schiffsfuehrerPatent20m, .m .ukwSprechfunkzeugnis], [.m .meisterpruefung, .m .besondersQualifiziert, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt, .m .schifffahrtsaufsichtsorgan, .m
+        .schiffsfuehrerPatent20m, .m .ukwSprechfunkzeugnis], [.m .meisterpruefung, .m .besondersQualifiziert, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg, .m .schifffahrtsaufsichtsorgan, .m
+        .schiffsfuehrerPatent20m, .m .ukwSprechfunkzeugnis]]), (.spezialarbeiter, [[.m .lehrberufErlernt, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .keineMeisterpruefungVorgesehen], [.m .facharbeiterAufstieg, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .keineMeisterpruefungVorgesehen]]), (.spezialarbeiterSchifffahrt, [[.m
+        .lehrberufErlernt, .m .arbeitsplatzDerGruppeImLehrberuf, .m .schiffsfuehrerPatentA, .m .funkZeugnis], [.m
+        .facharbeiterAufstieg, .m .arbeitsplatzDerGruppeImLehrberuf, .m .schiffsfuehrerPatentA, .m .funkZeugnis]]),
+        (.strassenmeister, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c), .m .fachschuleBauMaschinen, .m
+        .lenkerberechtigung], [.zeit .mittlererDienst 48, .m (.grundausbildung .c), .m .lehrberufStrassenbau, .zeit
+        .strassenbauZusaetzlich 48, .m .lenkerberechtigung], [.m .bereichLandesverteidigung, .zeitMit .mittlererDienst
+        .wehrdienst322 48 48, .m (.grundausbildung .c), .m .fachschuleBauMaschinen, .m .lenkerberechtigung], [.m
+        .bereichLandesverteidigung, .zeitMit .mittlererDienst .wehrdienst322 48 48, .m (.grundausbildung .c), .m
+        .lehrberufStrassenbau, .zeit .strassenbauZusaetzlich 48, .m .lenkerberechtigung], [.m .lehrabschluss, .m
+        .meisterpruefung, .m (.grundausbildung .c), .m .fachschuleBauMaschinen, .m .lenkerberechtigung], [.m
+        .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c), .m .lehrberufStrassenbau, .zeit
+        .strassenbauZusaetzlich 48, .m .lenkerberechtigung], [.m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt, .m .fachschuleBauMaschinen, .m .lenkerberechtigung],
+        [.m .meisterpruefung, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt, .m
+        .lehrberufStrassenbau, .zeit .strassenbauZusaetzlich 48, .m .lenkerberechtigung], [.m .meisterpruefung, .m
+        .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg, .m .fachschuleBauMaschinen,
+        .m .lenkerberechtigung], [.m .meisterpruefung, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m
+        .facharbeiterAufstieg, .m .lehrberufStrassenbau, .zeit .strassenbauZusaetzlich 48, .m .lenkerberechtigung],
+        [.m .meisterpruefung, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt,
+        .m .fachschuleBauMaschinen, .m .lenkerberechtigung], [.m .meisterpruefung, .m .besondersQualifiziert, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt, .m .lehrberufStrassenbau, .zeit
+        .strassenbauZusaetzlich 48, .m .lenkerberechtigung], [.m .meisterpruefung, .m .besondersQualifiziert, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg, .m .fachschuleBauMaschinen, .m
+        .lenkerberechtigung], [.m .meisterpruefung, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf,
+        .m .facharbeiterAufstieg, .m .lehrberufStrassenbau, .zeit .strassenbauZusaetzlich 48, .m
+        .lenkerberechtigung]]), (.technischerDienst, [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)], [.m
+        .bereichLandesverteidigung, .zeitMit .mittlererDienst .wehrdienst322 48 48, .m (.grundausbildung .c)], [.m
+        .lehrabschluss, .m .meisterpruefung, .m (.grundausbildung .c)], [.m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt], [.m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg], [.m .meisterpruefung, .m .besondersQualifiziert,
+        .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt], [.m .meisterpruefung, .m .besondersQualifiziert,
+        .m .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg], [.zeitMit .mittlererDienst
+        .mittlereLehranstalt 24 48, .m (.grundausbildung .c)]]), (.verhandlungsschriftfuehrer, [[.zeit
+        .mittlererDienst 48, .m (.grundausbildung .c), .zeit .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung],
+        [.m .bereichLandesverteidigung, .zeitMit .mittlererDienst .wehrdienst322 48 48, .m (.grundausbildung .c),
+        .zeit .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung], [.m .lehrabschluss, .m .meisterpruefung, .m
+        (.grundausbildung .c), .zeit .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung], [.m .meisterpruefung, .m
+        .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt, .zeit
+        .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung], [.m .meisterpruefung, .m .leitungsfunktion, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg, .zeit .verhandlungsschriftfuehrer 48, .m
+        .stenotypiepruefung], [.m .meisterpruefung, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf,
+        .m .lehrberufErlernt, .zeit .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung], [.m .meisterpruefung, .m
+        .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg, .zeit
+        .verhandlungsschriftfuehrer 48, .m .stenotypiepruefung]]), (.geraetekommandant, [[.m .fachschuleMechElektro,
+        .m .geraetekommandantVerwendung, .m (.grundausbildung .c)], [.zeit .wasserbauVerwendung 96, .m
+        .motorenwaerterpruefung, .m .geraetekommandantVerwendung, .m (.grundausbildung .c)]]), (.kapitaenWasserbau,
+        [[.m .motorschiffBerechtigung, .m .kapitaenVerwendung, .m (.grundausbildung .c)]]), (.wirtschaftsdienst,
+        [[.zeit .mittlererDienst 48, .m (.grundausbildung .c)], [.m .bereichLandesverteidigung, .zeitMit
+        .mittlererDienst .wehrdienst322 48 48, .m (.grundausbildung .c)], [.m .lehrabschluss, .m .meisterpruefung, .m
+        (.grundausbildung .c)], [.m .meisterpruefung, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m
+        .lehrberufErlernt], [.m .meisterpruefung, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m
+        .facharbeiterAufstieg], [.m .meisterpruefung, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf,
+        .m .lehrberufErlernt], [.m .meisterpruefung, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf,
+        .m .facharbeiterAufstieg], [.zeitMit .mittlererDienst .mittlereLehranstalt 24 48, .m (.grundausbildung .c)]])] ∧
     alle.filterMap (fun s => (a4 s).map (fun e => (s, e))) =
-      [(.allgemein, [[.eignung]]), (.militaerLuftfahrt, [[.m .luftfahrtBefaehigung]]), (.gebaeudeaufsicht, [[.eignung,
-        .m .lehrberufEinschlaegig]]), (.berufskraftfahrer, [[.eignung, .m .fuehrerscheinC, .m
+      [(.allgemein, [[.eignung]]), (.militaerLuftfahrt, [[.m .militaerLuftfahrtAssistent]]), (.gebaeudeaufsicht,
+        [[.eignung, .m .lehrberufEinschlaegig]]), (.berufskraftfahrer, [[.eignung, .m .fuehrerscheinC, .m
         .lehrberufBerufskraftfahrer, .m .berufskraftfahrerVerwendung]]), (.facharbeiter, [[.eignung, .m
         .verwendungImLehrberuf, .m .lehrberufErlernt], [.eignung, .m .verwendungImLehrberuf, .m
         .facharbeiterAufstieg]]), (.leitenderFacharbeiter, [[.eignung, .m .verwendungImLehrberuf, .m
-        .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf], [.eignung, .m .verwendungImLehrberuf, .m
-        .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf]]), (.munitionsfacharbeiter, [[.eignung, .m
-        .munitionsLehrgang, .m .facharbeiterAufstieg, .m .verwendungImLehrberuf]]), (.facharbeiterSchifffahrt,
-        [[.eignung, .m .schiffsfuehrerPatentA, .m .funkZeugnis]])] ∧
+        .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m .lehrberufErlernt], [.eignung, .m
+        .verwendungImLehrberuf, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg],
+        [.eignung, .m .verwendungImLehrberuf, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf, .m
+        .lehrberufErlernt], [.eignung, .m .verwendungImLehrberuf, .m .besondersQualifiziert, .m
+        .arbeitsplatzDerGruppeImLehrberuf, .m .facharbeiterAufstieg]]), (.munitionsfacharbeiter, [[.eignung, .m
+        .taetigkeitNichtVomBAG, .m .munitionsLehrgang, .m .facharbeiterAufstieg, .m .verwendungMunitionsfacharbeiter],
+        [.eignung, .m .taetigkeitVomBAG, .offen]]), (.facharbeiterSchifffahrt, [[.eignung, .m .schiffsfuehrerPatentA,
+        .m .funkZeugnis, .m .verwendungImLehrberuf, .m .lehrberufErlernt], [.eignung, .m .schiffsfuehrerPatentA, .m
+        .funkZeugnis, .m .verwendungImLehrberuf, .m .facharbeiterAufstieg], [.eignung, .m .schiffsfuehrerPatentA, .m
+        .funkZeugnis, .offen]])] ∧
     alle.filterMap (fun s => (a5Mit .a5 s).map (fun e => (s, e))) =
       [(.allgemein, [[.eignung]]), (.facharbeiter, [[.eignung, .m .lehrberufErlernt], [.eignung, .m
         .facharbeiterAufstieg]]), (.hilfsdienstHoehererArt, [[.eignung, .zeit .hilfsdienstGebietskoerperschaft 48, .m
@@ -708,15 +876,65 @@ theorem bdg_anlage_verwaltung_wortlaut :
     hochschule = [[.m .hochschulbildung], [.m .bachelor]] ∧
     matura = [[.m .matura], [.m .lehrabschluss, .m .fachakademie, .m .studienberechtigung]] ∧
     lehrberuf = [[.m .lehrberufErlernt], [.m .facharbeiterAufstieg]] ∧
-    a3Grund .a3 = [[.zeit .mittlererDienst 48, .m (.grundausbildung .a3)], [.m .lehrabschluss, .m .meisterpruefung, .m
-        (.grundausbildung .a3)], [.m .meisterpruefung, .m .lehrberufErlernt, .m .leitungsfunktion, .m
-        .arbeitsplatzDerGruppeImLehrberuf], [.m .meisterpruefung, .m .lehrberufErlernt, .m .besondersQualifiziert,
-        .m .arbeitsplatzDerGruppeImLehrberuf]] := by
+    a3Grund .a3 =
+      [[.zeit .mittlererDienst 48, .m (.grundausbildung .a3)], [.m .bereichLandesverteidigung, .zeitMit
+        .mittlererDienst .wehrdienst322 48 48, .m (.grundausbildung .a3)], [.m .lehrabschluss, .m .meisterpruefung, .m
+        (.grundausbildung .a3)], [.m .meisterpruefung, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m
+        .lehrberufErlernt], [.m .meisterpruefung, .m .leitungsfunktion, .m .arbeitsplatzDerGruppeImLehrberuf, .m
+        .facharbeiterAufstieg], [.m .meisterpruefung, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf,
+        .m .lehrberufErlernt], [.m .meisterpruefung, .m .besondersQualifiziert, .m .arbeitsplatzDerGruppeImLehrberuf,
+        .m .facharbeiterAufstieg]] := by
   repeat' apply And.intro
   all_goals rfl
 
 /-- Z 1.19 Abs 2: sechs Wissensgebiete sind immer Pflicht; die sonstigen (Z 6) nur „erforderlichenfalls“. -/
 theorem bdg_anlage_pflichtgebiete :
     pflichtGebiete = [.buergerlich, .straf, .verfassungVerwaltung, .unternehmenArbeitSteuer, .europaVoelker, .grundlagen] := by rfl
+
+/-- Nacharbeit nach dem Review: je Fund ein Fall aus dem Gesetzestext mit Gegenfall. -/
+theorem bdg_anlage_verwaltung_nacharbeit :
+    let p (m : List Merkmal) (z : List (Zeitart × Nat)) : Person := ⟨m, z, .ja, []⟩
+    let g2 : Merkmal := .grundausbildung .a2
+    let g3 : Merkmal := .grundausbildung .a3
+    -- Z 2.15 Abs 2 und 2.23a Abs 2: acht Jahre qualifizierte Betriebspraxis mit der Grundausbildung
+    pruefe (a2Mit .a2 .arbeitsinspektion) (p [g2] [(.qualifiziertePraxisBetrieb, 96)]) = .ja ∧
+    pruefe (a2Mit .a2 .arbeitsinspektion) (p [g2] [(.qualifiziertePraxisBetrieb, 95)]) = .nein ∧
+    pruefe (a2Mit .a2 .verkehrsArbeitsinspektion) (p [g2] [(.qualifiziertePraxisVerkehr, 96)]) = .ja ∧
+    pruefe (a2Mit .a2 .verkehrsArbeitsinspektion) (p [g2] [(.qualifiziertePraxisBetrieb, 96)]) = .nein ∧
+    -- Z 2.23 lit a: „oder eine gleichzuwertende Praxis in einem einschlägigen Betrieb“ ist eine Beurteilung
+    pruefe (a2Mit .a2 .staatsdruckerei) ⟨[.fachschuleReproDruck], [], .offen, [(.gleichzuwertendePraxisDruck, .ja)]⟩ = .ja ∧
+    pruefe (a2Mit .a2 .staatsdruckerei) (p [.fachschuleReproDruck] []) = .offen ∧
+    -- Z 3.13 lit c: die Facharbeiter-Aufstiegsausbildung ersetzt die Erlernung (Wege nach Z 3.23 und 3.28)
+    pruefe (a3Mit .a3 .allgemein)
+      (p [.meisterpruefung, .facharbeiterAufstieg, .leitungsfunktion, .arbeitsplatzDerGruppeImLehrberuf] []) = .ja ∧
+    pruefe (a3Mit .a3 .spezialarbeiter)
+      (p [.facharbeiterAufstieg, .arbeitsplatzDerGruppeImLehrberuf, .keineMeisterpruefungVorgesehen] []) = .ja ∧
+    pruefe (a3Mit .a3 .spezialarbeiter)
+      (p [.arbeitsplatzDerGruppeImLehrberuf, .keineMeisterpruefungVorgesehen] []) = .nein ∧
+    -- Z 3.16 ersetzt nur Z 3.11 lit b und 3.12 lit c: ob der Meisterweg der Z 3.23 bleibt, ist offen
+    pruefe (a3Mit .a3 .badebetrieb)
+      (p [.meisterpruefung, .lehrberufErlernt, .leitungsfunktion, .arbeitsplatzDerGruppeImLehrberuf] []) = .offen ∧
+    pruefe (a3Mit .a3 .badebetrieb) (p [.meisterpruefung, .lehrberufErlernt] []) = .nein ∧
+    -- Z 3.29 Abs 2 lit b: „eine zusätzliche vierjährige Verwendung“ im Straßenbau
+    pruefe (a3Mit .a3 .strassenmeister)
+      (p [g3, .lehrberufStrassenbau, .lenkerberechtigung] [(.mittlererDienst, 48), (.strassenbauZusaetzlich, 48)]) = .ja ∧
+    pruefe (a3Mit .a3 .strassenmeister)
+      (p [g3, .lehrberufStrassenbau, .lenkerberechtigung] [(.mittlererDienst, 48)]) = .nein ∧
+    -- Z 4.14: ob neben Patent und Funkzeugnis die Z 4.9 gilt, sagt der Text nicht
+    pruefe (a4 .facharbeiterSchifffahrt) (p [.schiffsfuehrerPatentA, .funkZeugnis] []) = .offen ∧
+    pruefe (a4 .facharbeiterSchifffahrt) (p [.schiffsfuehrerPatentA] []) = .nein ∧
+    -- Z 4.12: nur für Tätigkeiten, die das Berufsausbildungsgesetz nicht erfasst
+    pruefe (a4 .munitionsfacharbeiter)
+      (p [.taetigkeitVomBAG, .munitionsLehrgang, .facharbeiterAufstieg, .verwendungMunitionsfacharbeiter] []) = .offen ∧
+    pruefe (a4 .munitionsfacharbeiter)
+      (p [.munitionsLehrgang, .facharbeiterAufstieg, .verwendungImLehrberuf] []) = .nein ∧
+    -- Z 3.18, 3.28 und 3.32: „an Stelle“ lässt nur den genannten Weg
+    pruefe (a3Mit .a3 .spezialarbeiter) (p [g3] [(.mittlererDienst, 48)]) = .nein ∧
+    -- Z 2.23, 3.32, 3.17, 4.11, 3.16: verschiedene Nachweise sind verschiedene Angaben
+    pruefe (a3Mit .a3 .geraetekommandant) (p [g3, .fachschuleReproDruck, .geraetekommandantVerwendung] []) = .nein ∧
+    pruefe (a3Mit .a3 .geraetekommandant) (p [g3, .fachschuleMechElektro, .geraetekommandantVerwendung] []) = .ja ∧
+    pruefe (a3Mit .a3 .militaerLuftfahrt) (p [.militaerLuftfahrtAssistent] []) = .nein ∧
+    pruefe (a4 .militaerLuftfahrt) (p [.militaerLuftfahrtWart] []) = .nein ∧
+    pruefe (a3Mit .a3 .badebetrieb) (p [.sportlehrerLeibeserziehungSchulen] [(.mittlererDienst, 48)]) = .nein := by decide
 
 end AustrianLawLean.BDG.Anlage1Verwaltung

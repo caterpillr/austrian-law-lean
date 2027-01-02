@@ -22,7 +22,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Ein Erfordernis ist eine Liste von Wegen, jeder Weg eine Liste von Bausteinen (alle nötig). Eine Ziffer der Anlage wird so ein
 Wert dieser Form; „wird ersetzt durch“ fügt einen Weg hinzu, „zusätzlich“ fügt jedem Weg Bausteine hinzu. Was der Text offen
-lässt, ist ein Baustein `offen`: der Weg trägt dann nie ein Ja, sondern höchstens ein „nicht entschieden“. Was eine Person
+lässt, ist ein Baustein `offen`: der Weg trägt dann nie ein Ja, sondern höchstens ein „nicht entschieden“. Beurteilungen
+(Bewährung, besondere Leistungen, gleichzuwertende Praxis) sind Bausteine `urteil`; ohne Angabe sind sie offen. Was eine Person
 hat, sind Angaben des Aufrufers (Nachweise, Zeiten in Monaten, Eignung als Wertung).
 
 ## Rechtsprechung
@@ -103,7 +104,15 @@ inductive Sonder
   | dienststufeUeberGrundstufe
   -- Universität, PH, Schule
   | kunstfach | facharzt | religion | lebendeFremdsprache | keinLehramtVorgesehen | wirtschaftspaedagogik
-  | haushaltsoekonomie | allgemeinbildend | sozialfach | pflegeSonderausbildung | musikfach | bildnerisch
+  | haushaltsoekonomie | allgemeinbildend | sozialfach | musikfach | bildnerisch
+  /-- Universitäten der Künste (Z 19.3): jedes Fach; `kunstfach` sind die künstlerischen Fächer (Z 19.4, 21.1 lit b, 21a.1). -/
+  | kunstUniversitaet
+  /-- Hort- und Heimpraxis (Z 25.1 Abs 6). -/
+  | hortHeimPraxis
+  | minderheitenschulwesen
+  /-- E 2c und E 2b: ob die Dienstbehörde die Selbstverpflichtung zur Kasernierung verlangt (Z 11 lit b). -/
+  | kasernierungVerlangt | kasernierungNichtVerlangt
+  | musikoffizierDienstklasse (nummer : Nat)
   | kindergartenPraxis | sport | fachpraktisch | landForstFachunterricht | pflichtschulPraxisschule | bundessportakademie
   | landForstPraktisch | werkerziehung
   -- PT und PF
@@ -120,7 +129,28 @@ inductive GA
   | i | ii | iii | iv | a | b | c | d | dienstfuehrende | kriminalbeamte | w1 | w2 | h1 | h2 | h3 | p3
   deriving DecidableEq, Repr
 
-/-- Nachweise, die eine Person hat (Angaben des Aufrufers; was nicht angegeben ist, fehlt). -/
+/-- Beurteilungen, die die Anlage neben der Eignung verlangt. Jede ist eine eigene Angabe; was nicht angegeben ist, ist offen. -/
+inductive Urteil
+  /-- Bewährung bei den Aufgaben gemäß § 200d (Z 22a Abs 2 lit b). -/
+  | bewaehrungHochschule
+  /-- Die entsprechend der Ausschreibung vorgesehene Lehr- oder Berufspraxis liegt vor (Z 22b Abs 2). -/
+  | praxisAusschreibung
+  /-- Sonstige Berufspraxis, die für die Verwendung von Bedeutung ist (Z 37.3 lit c). -/
+  | sonstigeBerufspraxis
+  /-- Mehrjährige erfolgreiche Unterrichtstätigkeit (Z 29.1 lit b). -/
+  | mehrjaehrigeUnterrichtstaetigkeit
+  /-- Die Lehr- oder Schulleitungspraxis war erfolgreich (Z 28 lit b). -/
+  | erfolgreicheSchulpraxis
+  /-- Besondere Leistungen facheinschlägiger Richtung (Z 26.1 lit c sublit aa). -/
+  | besondereLeistungenFachrichtung
+  /-- Besondere Leistungen auf dem in Betracht kommenden Fachgebiet (Z 26.1 lit g). -/
+  | besondereLeistungenLandForst
+  /-- Gleichzuwertende Praxis in einem einschlägigen Betrieb (Z 2.23 lit a). -/
+  | gleichzuwertendePraxisDruck
+  deriving DecidableEq, Repr
+
+/-- Nachweise, die eine Person hat (Angaben des Aufrufers; was nicht angegeben ist, fehlt). Ist ein Merkmal eine Eignung,
+    so heißt es: sie ist festgestellt. -/
 inductive Merkmal
   | aufstiegskurs
   /-- Die Erlernung eines einschlägigen Lehrberufes ist für die Verwendung nicht von wesentlicher Bedeutung (Z 47.2 Abs 2). -/
@@ -136,18 +166,44 @@ inductive Merkmal
   | htl | sozialeLehranstalt | haushaltsrechtKenntnisse | graveurkunst | hoheSchule | veterinaerLehrgang
   | mtdBerechtigung | leiterLehrgang
   | grundausbildung (g : GA)
-  | sportlehrer | luftfahrtBefaehigung | ausgeschiedenNurGesundheit | fachdienstArbeitsplatz | leitungsfunktion
+  /-- Ausbildung zum Sportlehrer (Z 3.16). -/
+  | sportlehrerAusbildung
+  /-- Abschlussprüfung der staatlichen Sportlehrerausbildung mit dem Spezialfach Leibeserziehung an Schulen an einer
+      Bundessportakademie (Z 26.3 lit b). -/
+  | sportlehrerLeibeserziehungSchulen
+  /-- Befähigung als Militär-Luftfahrtwart, Wart I. Klasse oder Militär-Luftfahrtmeister (Z 3.17). -/
+  | militaerLuftfahrtWart
+  /-- Befähigung als Militär-Luftfahrttechnischer Assistent in Ausbildung zum Wart (Z 4.11). -/
+  | militaerLuftfahrtAssistent
+  | ausgeschiedenNurGesundheit | fachdienstArbeitsplatz | leitungsfunktion
   | besondersQualifiziert | lenkerberechtigung | kurierErfordernisse | sicherheitsEignung | sicherheitsAusbildung
   | schifffahrtsaufsichtsorgan | schiffsfuehrerPatent20m | ukwSprechfunkzeugnis | schiffsfuehrerPatentA | funkZeugnis
-  | fachschuleBauMaschinen | lehrberufStrassenbau | stenotypiepruefung | technischeFachschule | motorenwaerterpruefung
+  | fachschuleBauMaschinen | lehrberufStrassenbau | stenotypiepruefung
+  /-- Fachschule für Reproduktions- und Drucktechnik (Z 2.23 lit a). -/
+  | fachschuleReproDruck
+  /-- Technische Fachschule mechanischer oder elektrotechnischer Richtung (Z 3.32 Abs 1 lit a). -/
+  | fachschuleMechElektro
+  | motorenwaerterpruefung
   | geraetekommandantVerwendung | motorschiffBerechtigung | kapitaenVerwendung | fuehrerscheinC | lehrberufBerufskraftfahrer
   | berufskraftfahrerVerwendung | lenkerberechtigungSpezial | munitionsLehrgang | facharbeiterAufstieg
   | verwendungImLehrberuf | arbeitsplatzDerGruppeImLehrberuf | keineMeisterpruefungVorgesehen | kraftfahrerUeberwiegend
+  /-- Die Tätigkeit des Munitionsfacharbeiters ist vom Berufsausbildungsgesetz nicht erfasst, oder sie ist erfasst (Z 4.12). -/
+  | taetigkeitNichtVomBAG | taetigkeitVomBAG
+  | verwendungMunitionsfacharbeiter
+  /-- Bereich des Bundesministeriums für Landesverteidigung (Z 3.22). -/
+  | bereichLandesverteidigung
+  /-- Lehre als Kraftfahrzeug- oder Landmaschinenmechaniker spätestens am 1. September 1992 begonnen und bis 1. September
+      1997 abgeschlossen (Z 36.5). -/
+  | lehreKfzFristgerecht
+  /-- Fernmeldetechnischer, kraftfahrzeugtechnischer, posttechnischer oder Post- und Fernmeldedienst nach Z 46.3 oder 46.4. -/
+  | dienstNachZ463oder464
   | militaerhundeVerwendung | spezialfahrzeugBerechtigung | strassenwaerterVerwendung | sprengberechtigung | unterwasserSprengen
   | taucherVerwendung | anlernFaehigkeit | dauerndeVerwendung
   -- Militär
   | fhMilitaerischeFuehrung | praesenzdienst | rechtOderWirtschaftsstudium | truppenoffiziersAuswahl
   | fhBachelorMilitaer | truppenoffizierslehrgang | truppenoffizierAltBegonnen | zulassungOhneMatura | milizoffizierAusbildung
+  /-- Studienberechtigungsprüfung für eine in Z 13.13 Abs 1 lit a sublit bb genannte Studienrichtung. -/
+  | studienberechtigungMilitaer
   | musikstudium | gukgBerechtigung | sanitaetsArbeitsplatz | leutnant | kioEinheit | leistungssportBehindert
   | fuehrungskraefteTraining | aufnahmepruefung | kasernierungVerpflichtung | stabsoffizierAusbildung
   | milizStabsoffizier | dienstAlsUnteroffizier
@@ -155,14 +211,26 @@ inductive Merkmal
   | lehrbefugnis | lehrbefugnisGleichwertig | paedagogischeEignung | fuehrungEinrichtung | internationaleForschung
   | ausseruniPraxisOderNichtMoeglich | kuenstlerischeLeistung | kuenstlerischeEignung | doktorat | doktoratHeilkunde
   | facharztAusbildung | lehramtDiplom | kirchlicheBefaehigung | wissenschaftlichePublikationen | didaktikLehrgang60
-  | akademiediplom | lehramtZweiFaecher | wirtschaftspaedagogikPraxis | unterrichtspraktikum | anderesStudiumFachgebiet
+  | akademiediplom | lehramtZweiFaecher | wirtschaftspaedagogikStudium | unterrichtspraktikum
+  | kunstpaedagogischeLeistung
+  /-- Berufspraktikum von mindestens 30 Wochen Vollbeschäftigung im Studium (Z 24.1 Abs 3). -/
+  | berufspraktikum30Wochen
+  /-- Lehramt und Befähigungsprüfung für den land- und forstwirtschaftlichen Beratungs- und Förderungsdienst (Z 24.1 Abs 1). -/
+  | landForstLehramtBefaehigung
+  /-- Lehrbefähigung oder Bachelor aus zwei Fächern; wer sie hat, gibt auch `musikLehrbefaehigung` oder `bachelorMusik` an. -/
+  | musikLehrbefaehigungZwei | bachelorMusikZwei
+  | schwerpunktZweitesInstrument | lehrerAnHochschule
+  /-- Bachelor of Education oder Diplom für das Lehramt an Volksschulen (Z 24.3 Abs 2). -/
+  | lehramtVolksschule
+  | anBildungsanstalt | einschlaegigeFachlicheAusbildung | keineHochschulausbildungVorgesehen | schuleFuerSozialberufe
+  | bundessportAusbildungDreisemestrig | anderesStudiumFachgebiet
   | keinLehramtOderMintHtl | bachelorEducation | theologieStudium | lehrbefaehigungVergleichbar | musikLehrbefaehigung
   | bachelorMusik | masterMusik | kunststudium | sozialakademie | pflegeSonderausbildung | kindergartenReife
   | zusatzpruefungDidaktik | befaehigungLehrerEinschlaegig | leibeserzieherPruefung | erzieherReife
-  | lehrberufLandForst | mittlereSchule | einschlaegigeAusbildung | sozialfachAusbildung | mehrjaehrigeUnterrichtstaetigkeit
+  | lehrberufLandForst | mittlereSchule | einschlaegigeAusbildung | sozialfachAusbildung
   | lehrpersonErfordernisse | minderheitenErfordernisse | ldgAnlageZ1Oder2
   -- PT, K, alte Gruppen
-  | hauptschulabschluss | eignungspruefungPost | pflichtschule | berufsausbildungEinschlaegig | befaehigungsnachweisPost
+  | hauptschulabschluss | eignungspruefungPost | pflichtschule | aufnahmsPruefungPost | berufsausbildungEinschlaegig | befaehigungsnachweisPost
   | mtdSonderausbildung | mtfBerechtigung | hebammenBerechtigung | kinderpflegeBerechtigung | psychiatrieBerechtigung
   | pflegehilfeBerechtigung | sanitaetshilfeBerechtigung | gukgWeiterbildung
   deriving DecidableEq, Repr
@@ -171,10 +239,29 @@ inductive Merkmal
 inductive Zeitart
   | rechtsberuflich | praxisBetrieb | praxisNachHtl | hauptmuenzamt | praxis | reitschuleDienst | staatsdruckereiFachdienst
   | amvFachdienst | amvProbeGehoben | bundesdienst | ptaBereich | ptaHandwerk | definitivC | arbeitsinspektion | verkehrsInspektion
-  | mittlererDienst | mittlereLehranstalt | lehreNachVerwendung | bundVerwendung | strassenbau | wasserbauVerwendung
+  | mittlererDienst | mittlereLehranstalt | lehreNachVerwendung | bundVerwendung
+  /-- Verwendung im Straßenbau zusätzlich zu den vier Jahren der Z 3.11 (Z 3.29 Abs 2 lit b). -/
+  | strassenbauZusaetzlich
+  | wasserbauVerwendung
+  /-- Zeiten nach Z 3.22 (Militärperson auf Zeit, Zeitsoldat, verlängerter Grundwehrdienst). -/
+  | wehrdienst322
+  /-- Militärseelsorge (Z 12.20). -/
+  | militaerseelsorge
+  /-- Qualifizierte Praxis in einem Betrieb (Z 2.15 Abs 2) oder in einem Betrieb des Nachrichten- oder Verkehrswesens
+      (Z 2.23a Abs 2); die einfache Praxis in einem solchen Betrieb (Z 2.23a Abs 1). -/
+  | qualifiziertePraxisBetrieb | qualifiziertePraxisVerkehr | praxisVerkehrsbetrieb
+  /-- Lehrpraxis in einer Verwendung L 2, auf die Berufspraxis anzurechnen (Z 24.1 Abs 2, 25.1 Abs 1 und 2). -/
+  | lehrpraxisL2
+  /-- Facheinschlägige Berufspraxis im Zeitraum der Z 23.1 Abs 2 lit a oder b. -/
+  | praxisUmWirtschaftspaedagogik
+  | berufspraxisNach18
+  /-- Verwendung als Berufskraftfahrer für Fahrzeuge über 7 500 kg (Z 36.5). -/
+  | berufskraftfahrerSchwer
+  /-- Verwendung als Angehöriger des Bundesheeres (Z 48.10). -/
+  | bundesheer
   | berufskraftfahrer | hilfsdienstGebietskoerperschaft | verhandlungsschriftfuehrer | praktischE2a | praktischE2b
   | gesamtdienstzeit | exekutivPraktisch | aussendienst | einsatzFuehrung | berufsmilitaerMBO2 | berufsoffizierH2
-  | ausbildungsdienstUeberschuss | praktischW2 | wacheKriminal | hochschullehrperson | lehrpraxis | berufspraxis
+  | ausbildungsdienstUeberschuss | praktischW2 | hochschullehrperson | lehrpraxis | berufspraxis
   | berufsOderLehrpraxis | sechsjahreBerufspraxis | zivildienstvertragExekutiv | vbExekutiv | assistent | pt2oder3 | pt3oder4Post
   | pt4 | pt5bis6 | pt6bis9 | pt8 | pt9 | mittlererPta | einschlaegigProbeFachdienst | technischerDienst
   | ptaProbe | lehrberufVerwendung | unteroffizier
@@ -188,6 +275,8 @@ inductive Baustein
   | zeitMit (a b : Zeitart) (hoechst mindest : Nat)
   /-- Die Eignung oder die erforderlichen Kenntnisse: eine Beurteilung. -/
   | eignung
+  /-- Eine weitere Beurteilung. -/
+  | urteil (u : Urteil)
   /-- Der Text entscheidet nicht, ob der Weg trägt. -/
   | offen
   deriving DecidableEq, Repr
@@ -209,6 +298,11 @@ structure Person where
   zeiten : List (Zeitart × Nat)
   /-- Beurteilung der Eignung oder der erforderlichen Kenntnisse. -/
   eignung : Wertung
+  /-- Die übrigen Beurteilungen; was fehlt, ist offen. -/
+  urteile : List (Urteil × Wertung)
+
+/-- Die Beurteilung `u` der Person; ohne Angabe offen. -/
+def Person.urteil (p : Person) (u : Urteil) : Wertung := ((p.urteile.find? (fun x => x.1 = u)).map Prod.snd).getD .offen
 
 /-- Die zusammengezählten Monate einer Zeitart. -/
 def Person.monate (p : Person) (a : Zeitart) : Nat := (p.zeiten.filterMap (fun z => if z.1 = a then some z.2 else none)).sum
@@ -219,6 +313,7 @@ def bausteinWert (p : Person) : Baustein → Wertung
   | .zeit a n => if n ≤ p.monate a then .ja else .nein
   | .zeitMit a b h n => if n ≤ p.monate a + min h (p.monate b) then .ja else .nein
   | .eignung => p.eignung
+  | .urteil u => p.urteil u
   | .offen => .offen
 
 /-- Wertung eines Weges: alle Bausteine. -/
@@ -256,7 +351,7 @@ theorem bdg_anlage_ernennung_braucht_alles (b : Bool) (a : Ernennbarkeit) (v s :
 
 /-- Beispiele zum Schema: Wege, Ersatz, Zusatz, angerechnete Zeit und offene Bausteine. -/
 theorem bdg_anlage_schema_beispiele :
-    let p : Person := ⟨[.matura], [(.praxis, 20), (.praxis, 4), (.mittlererDienst, 24), (.mittlereLehranstalt, 30)], .offen⟩
+    let p : Person := ⟨[.matura], [(.praxis, 20), (.praxis, 4), (.mittlererDienst, 24), (.mittlereLehranstalt, 30)], .offen, []⟩
     wert p (weg [.matura]) = .ja ∧ wert p (weg [.matura, .htl]) = .nein ∧ wert p (weg [.htl] ++ weg [.matura]) = .ja ∧
     wert p (zusaetzlich (weg [.matura]) [[.zeit .praxis 24]]) = .ja ∧ wert p (zusaetzlich (weg [.matura]) [[.zeit .praxis 25]]) = .nein ∧
     wert p [[.zeitMit .mittlererDienst .mittlereLehranstalt 24 48]] = .ja ∧
