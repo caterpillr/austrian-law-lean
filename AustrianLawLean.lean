@@ -3008,6 +3008,7 @@ import AustrianLawLean.Fragen.BeamtenOptionen
 import AustrianLawLean.Fragen.BeamtenUebergang
 import AustrianLawLean.Fragen.Beamtenurlaub
 import AustrianLawLean.Fragen.Beamtenversicherung
+import AustrianLawLean.Fragen.Bedienstetenschutz
 import AustrianLawLean.Fragen.Befunde
 import AustrianLawLean.Fragen.Beglaubigung
 import AustrianLawLean.Fragen.Behindertengremien
@@ -6315,6 +6316,8 @@ import AustrianLawLean.OoeBMBezG.Pension
 import AustrianLawLean.OoeBQAG.Anerkennung
 import AustrianLawLean.OoeBQAG.Dienstleistung
 import AustrianLawLean.OoeBQAG.Fristen
+import AustrianLawLean.OoeBSG.Aufbewahrung
+import AustrianLawLean.OoeBSG.Praeventionszeit
 import AustrianLawLean.OoeBZG.Bienenstand
 import AustrianLawLean.OoeBZG.Strafen
 import AustrianLawLean.OoeBZG.Wanderung
@@ -6705,6 +6708,7 @@ import AustrianLawLean.SbgBSFG.Bergfuehrer
 import AustrianLawLean.SbgBSFG.Pflichten
 import AustrianLawLean.SbgBSFG.Umfang
 import AustrianLawLean.SbgBSFG.Verband
+import AustrianLawLean.SbgBSV.Bildschirm
 import AustrianLawLean.SbgCampG.Ausserhalb
 import AustrianLawLean.SbgCampG.Begriff
 import AustrianLawLean.SbgCampG.Betrieb
