@@ -63,7 +63,7 @@ Landesregierung über eine Volksbefragung über Windkraftanlagen auf Bergen und 
 Frage. »Die damit lediglich selektive Hervorhebung eines einzelnen – mit dem Verbot von Windkraftanlagen verbundenen – Interesses ist geeignet,
 die Antwort auf die Fragestellung in eine bestimmte Richtung zu lenken.« Das ist ein Rechtssatz über § 2 Abs 2 (Auslegung), nicht bloß der Wortlaut.
 VfGH 9. 12. 2025, WIII1/2025, ECLI:AT:VFGH:2025:WIII1.2025: Das Verfahren der Volksbefragung vom 12. 1. 2025 wurde zur Gänze aufgehoben (Anlassfall).
-Das Modell übernimmt den Satz als Eingabe `frageOhneWertung` (Pflichtangabe, keine Voreinstellung); die Folge der Aufhebung rechnet es nicht.
+Das Modell übernimmt den Satz als Eingabe `formulierung` (Pflichtangabe, keine Voreinstellung); die Folge der Aufhebung rechnet es nicht.
 
 ## Nicht modelliert
 
@@ -132,7 +132,7 @@ def stichtagZulaessig (stichtag anordnungstag : Datum) : Bool :=
   !(Datum.lt stichtag anordnungstag)
 
 /-- § 2 Abs 2 K-VbefrG (Zahl der Möglichkeiten; die Zahl 2 und 3 nach § 11 Abs 3 lit c und d): zwei Entscheidungsmöglichkeiten (Ja/Nein)
-    oder drei. Dass die Frage ohne wertende Beifügung formuliert ist, ist eine Eingabe im Feld `frageOhneWertung` (VfGH V218/2025).
+    oder drei. Dass die Frage kurz, sachlich, eindeutig und ohne wertende Beifügung formuliert ist, ist eine Eingabe im Feld `formulierung` (VfGH V218/2025).
     @key 10000058/p2/abs2 -/
 def antwortenZulaessig (anzahl : Nat) : Bool :=
   anzahl == 2 || anzahl == 3
@@ -153,10 +153,15 @@ def kundmachungRechtzeitig (kundmachung abstimmungstag : Datum) : Wertung.Wertun
       (Datum.toTag abstimmungstag - 42)).rechtzeitig (Datum.toTag kundmachung)
 
 /-- Die Verordnung nach § 2 Abs 1 und die Prüfung ihrer Voraussetzungen (Tatsachen sind Pflichtangaben, keine Voreinstellungen).
-    Der Inhalt nach § 2 Abs 1 lit a bis d (Frage, Gebiet, Tag, Stichtag) sind die Felder dieser Struktur.
+    Der Inhalt nach § 2 Abs 1: lit a (Frage enthalten) und lit b (Abstimmungsgebiet) sind `frageEnthalten` und `gebietEnthalten`, lit c und d
+    sind `abstimmungstag` und `stichtag`.
     @key 10000058/p2/abs1 -/
 structure Verordnung where
   anlass : Option Anlass
+  /-- § 2 Abs 1 lit a: die Verordnung enthält die Frage. -/
+  frageEnthalten : Wertung.Wertung
+  /-- § 2 Abs 1 lit b: die Verordnung enthält das Abstimmungsgebiet (§ 1 Abs 4). -/
+  gebietEnthalten : Wertung.Wertung
   wirkungsbereichLand : Wertung.Wertung
   individuell : Wertung.Wertung
   anordnungstag : Datum
@@ -165,11 +170,13 @@ structure Verordnung where
   stichtag : Datum
   kundmachung : Datum
   antworten : Nat
-  /-- § 2 Abs 2: die Frage ohne wertende Beifügung (Eingabe; Rechtsprechung im Kopf). -/
-  frageOhneWertung : Wertung.Wertung
+  /-- § 2 Abs 2: die Frage ist möglichst kurz, sachlich und eindeutig und hat keine wertende Beifügung (Eingabe; Rechtsprechung im Kopf). -/
+  formulierung : Wertung.Wertung
 
-/-- Gesamtprüfung der Verordnung: Kleene-Verknüpfung, also gilt „feststehend schlägt offen“ (ein festes `nein` entscheidet). -/
+/-- Gesamtprüfung der Verordnung: Kleene-Verknüpfung, also gilt „feststehend schlägt offen“ (ein festes `nein` entscheidet).
+    Unmögliche Daten (Kundmachung oder Abstimmung vor der Anordnung) werden nicht beurteilt: `offen`. -/
 def verordnungPruefung (v : Verordnung) : Wertung.Wertung :=
+  if Datum.lt v.kundmachung v.anordnungstag || Datum.lt v.abstimmungstag v.anordnungstag then .offen else
   let a : Wertung.Wertung := match anordnung v.anlass v.wirkungsbereichLand v.individuell v.anordnungstag with
     | .pflicht => .ja
     | .ermessen => .ja
@@ -179,7 +186,9 @@ def verordnungPruefung (v : Verordnung) : Wertung.Wertung :=
   let c : Wertung.Wertung := Wertung.Wertung.ofBool (stichtagZulaessig v.stichtag v.anordnungstag)
   let d : Wertung.Wertung := Wertung.Wertung.ofBool (antwortenZulaessig v.antworten)
   let e : Wertung.Wertung := kundmachungRechtzeitig v.kundmachung v.abstimmungstag
-  Wertung.Wertung.und (Wertung.Wertung.und (Wertung.Wertung.und (Wertung.Wertung.und a b) (Wertung.Wertung.und c d)) e) v.frageOhneWertung
+  let inhalt := Wertung.Wertung.und v.frageEnthalten v.gebietEnthalten
+  Wertung.Wertung.und (Wertung.Wertung.und (Wertung.Wertung.und (Wertung.Wertung.und a b) (Wertung.Wertung.und c d))
+    (Wertung.Wertung.und e inhalt)) v.formulierung
 
 /-! ## Beispiele und Sätze -/
 
@@ -234,9 +243,10 @@ example : anordnung (some .landtagsbeschluss) .ja .nein ⟨2017, 6, 1⟩ = .offe
 
 /-- Eine Verordnung, die alle Voraussetzungen erfüllt: „ja“. Der Stichtag ist der Tag der Anordnung. -/
 def beispielVerordnung : Verordnung :=
-  { anlass := some .landtagsbeschluss, wirkungsbereichLand := .ja, individuell := .nein, anordnungstag := ⟨2027, 2, 1⟩,
-    abstimmungstag := ⟨2027, 3, 7⟩, wahlAnDiesemTag := false, stichtag := ⟨2027, 2, 1⟩,
-    kundmachung := ⟨2027, 1, 22⟩, antworten := 2, frageOhneWertung := .ja }
+  { anlass := some .landtagsbeschluss, frageEnthalten := .ja, gebietEnthalten := .ja,
+    wirkungsbereichLand := .ja, individuell := .nein, anordnungstag := ⟨2027, 1, 15⟩,
+    abstimmungstag := ⟨2027, 3, 7⟩, wahlAnDiesemTag := false, stichtag := ⟨2027, 1, 15⟩,
+    kundmachung := ⟨2027, 1, 22⟩, antworten := 2, formulierung := .ja }
 
 example : verordnungPruefung beispielVerordnung = .ja := by decide
 
@@ -245,7 +255,11 @@ example : verordnungPruefung
     { beispielVerordnung with abstimmungstag := ⟨2027, 3, 9⟩, kundmachung := ⟨2027, 1, 26⟩, individuell := .offen } = .nein := by decide
 
 /-- Eine wertende Beifügung in der Frage (VfGH V218/2025) macht die Verordnung gesetzwidrig: `nein`, auch wenn alles andere stimmt. -/
-example : verordnungPruefung { beispielVerordnung with frageOhneWertung := .nein } = .nein := by decide
+example : verordnungPruefung { beispielVerordnung with formulierung := .nein } = .nein := by decide
+
+/-- Ohne Abstimmungsgebiet (§ 2 Abs 1 lit b): `nein`. Kundmachung vor der Anordnung ist unmöglich: `offen`. -/
+example : verordnungPruefung { beispielVerordnung with gebietEnthalten := .nein } = .nein := by decide
+example : verordnungPruefung { beispielVerordnung with kundmachung := ⟨2027, 1, 10⟩ } = .offen := by decide
 
 /-- Eine offene Ausschlussfrage führt zu „offen“, wenn sonst alles stimmt. -/
 example : verordnungPruefung { beispielVerordnung with individuell := .offen } = .offen := by decide

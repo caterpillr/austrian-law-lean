@@ -46,7 +46,8 @@ nicht; das Modell rechnet es deshalb nicht (siehe `Nicht modelliert`).
   Unterschriften (`unter_500_keine_pflicht`).
 * **Vor 500 Unterschriften darf der Ausschuss über Z 2 entscheiden (§ 3 Abs 1),** ob also die Petition eine Angelegenheit der Gemeindeverwaltung
   betrifft. Diese Vorabentscheidung ist nicht modelliert; eine Behandlungspflicht entsteht durch sie nicht.
-* **Einladung ohne Erscheinen beendet die Pflicht (`weiterbehandlungPflicht`).** Die Einladung muss den Hinweis auf die Rechtsfolge enthalten;
+* **Wer der Einladung nicht nachkommt, verliert den Anspruch auf weitere Behandlung (`weiterbehandlungPflicht`).** Nachkommen kann man
+  schriftlich oder mündlich, nach freier Wahl, selbst oder durch eine Vertretung. Die Einladung muss den Hinweis auf die Rechtsfolge enthalten;
   fehlt er, ist die Pflicht nicht beendet (`offen`), denn der Text sagt nur, dass der Hinweis gegeben werden muss.
 * **Die Unterstützung endet ein Jahr nach der Veröffentlichung (`unterstuetzungFrist`).** Zählweise als Lesart: der Jahrestag ist der letzte
   Tag, wie bei § 32 Abs 2 AVG; der Text sagt dazu nichts. Davor `ja`. Vom Jahrestag bis zum nächsten Werktag nach § 33 Abs 2 AVG (auch nach
@@ -58,7 +59,8 @@ nicht; das Modell rechnet es deshalb nicht (siehe `Nicht modelliert`).
 
 **Annahmen (Lesarten):**
 (1) Ein Lebensjahr ist vollendet am Jahrestag der Geburt (`Datum.plusJahre … 16 ≤ Einlangen`).
-(2) Die Unterstützungsfrist „ein Jahr“ endet am Jahrestag der Veröffentlichung, nicht am Tag davor (Lesart, Analogie zu § 32 Abs 2 AVG).
+(2) Die Unterstützungsfrist „ein Jahr“ endet am Jahrestag der Veröffentlichung (Lesart, Analogie zu § 32 Abs 2 AVG). Nach der Gegenlesart
+endet sie am Tag davor; deshalb gibt das Modell auch an einem Jahrestag, der ein Werktag ist, `offen` aus.
 
 ## Nicht modelliert
 
@@ -111,14 +113,15 @@ def petitionAusschussPflicht (gueltige : Nat) (gemeindeangelegenheit landesangel
   Wertung.Wertung.und (Wertung.Wertung.ofBool (quorumErreicht gueltige))
     (Wertung.Wertung.oder gemeindeangelegenheit landesangelegenheit)
 
-/-- Art. I § 3 Abs 3: nach einer Einladung mit Hinweis bleibt die Pflicht nur, wenn die einbringende Person erscheint oder die Vertretung.
+/-- Art. I § 3 Abs 3: nach einer Einladung mit Hinweis bleibt die Pflicht nur, wenn die einbringende Person oder eine von ihr benannte Vertretung
+    der Einladung nachkommt (`nachgekommen`: schriftliche oder mündliche Erläuterung nach freier Wahl).
     Ohne Hinweis in der Einladung ist die Rechtsfolge nicht geregelt: `offen`.
     @key p3/abs3 -/
-def weiterbehandlungPflicht (einladungMitHinweis : Bool) (erschienen : Wertung.Wertung) : Wertung.Wertung :=
-  match erschienen with
+def weiterbehandlungPflicht (einladungMitHinweis : Bool) (nachgekommen : Wertung.Wertung) : Wertung.Wertung :=
+  match nachgekommen with
   | .ja => .ja
   | _ => if !einladungMitHinweis then .offen
-    else match erschienen with
+    else match nachgekommen with
       | .nein => .nein
       | _ => .offen
 
@@ -149,6 +152,9 @@ def zustaendigeStelle (gueltige : Nat) (gemeindeangelegenheit landesangelegenhei
   match gemeindeangelegenheit, landesangelegenheit with
   | .ja, .nein => .gemeinde
   | .nein, .ja => if quorumErreicht gueltige then .land else .nichtErfasst
+  | .ja, .ja => if quorumErreicht gueltige then .offen else .gemeinde
+  | .ja, .offen => if quorumErreicht gueltige then .offen else .gemeinde
+  | .nein, .offen => if quorumErreicht gueltige then .offen else .nichtErfasst
   | .nein, .nein => .nichtErfasst
   | _, _ => .offen
 
@@ -199,7 +205,7 @@ example : unterstuetzungFrist ⟨2026, 12, 24⟩ ⟨2027, 12, 27⟩ = .offen := 
 /-- Vor 2023 veröffentlicht: offen. -/
 example : unterstuetzungFrist ⟨2021, 5, 3⟩ ⟨2022, 1, 3⟩ = .offen := by decide
 
-/-- Einladung ohne Hinweis: offen, auch wenn die Person nicht erscheint. Mit Hinweis und Nichterscheinen endet die Pflicht. -/
+/-- Einladung ohne Hinweis: offen, auch wenn die Person nicht nachkommt. Mit Hinweis und ohne Nachkommen endet die Pflicht. -/
 example : weiterbehandlungPflicht false .nein = .offen := by decide
 example : weiterbehandlungPflicht true .nein = .nein := by decide
 
@@ -210,5 +216,8 @@ example : zustaendigeStelle 499 .nein .ja = .nichtErfasst := by decide
 example : zustaendigeStelle 500 .ja .nein = .gemeinde := by decide
 example : zustaendigeStelle 500 .nein .nein = .nichtErfasst := by decide
 example : zustaendigeStelle 500 .ja .ja = .offen := by decide
+/-- Ohne 500 Unterschriften greift Art. II nicht. -/
+example : zustaendigeStelle 499 .ja .ja = .gemeinde := by decide
+example : zustaendigeStelle 499 .nein .offen = .nichtErfasst := by decide
 
 end AustrianLawLean.WrPetitionen.Voraussetzungen

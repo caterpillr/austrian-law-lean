@@ -80,10 +80,11 @@ namespace AustrianLawLean.KtnVolksbefragung.Antrag
 open AustrianLawLean.Grundlagen
 
 /-- § 3 Abs 5 K-VbefrG mit VfGH B1229/06: Bevollmächtigter oder Stellvertreter ist eine natürliche Person mit Wahlrecht zum Landtag
-    (`natuerlichePerson`, `wahlberechtigt` sind Tatsachen). Eine politische Partei scheidet aus.
+    (`natuerlichePerson`, `wahlberechtigt` und die Eintragung in die
+    Wählerevidenz einer Gemeinde des Landes Kärnten, `inWaehlerevidenz`, sind Tatsachen). Eine politische Partei scheidet aus.
     @key 10000058/p3/abs5 -/
-def bevollmaechtigterZulaessig (natuerlichePerson wahlberechtigt : Bool) : Bool :=
-  natuerlichePerson && wahlberechtigt
+def bevollmaechtigterZulaessig (natuerlichePerson wahlberechtigt inWaehlerevidenz : Bool) : Bool :=
+  natuerlichePerson && wahlberechtigt && inWaehlerevidenz
 
 /-- § 1 Abs 2b K-VbefrG: jedes Mitglied unterstützt pro Gesetzgebungsperiode nur ein Verlangen nach lit b.
     @key 10000058/p1/abs2b -/
@@ -114,6 +115,8 @@ def antragGenug (gueltigeErklaerungen : Nat) : Bool :=
 /-- Der Antrag nach § 3 Abs 1 bis 4 (ohne die formalen Angaben des Abs 3). Tatsachen sind Pflichtangaben. -/
 structure Antrag where
   antragsdatum : Datum
+  /-- VfGH B1229/06: Antragsteller sind zum Landtag wahlberechtigte physische Personen, keine politische Partei. -/
+  antragstellerBerechtigt : Wertung.Wertung
   fragen : Nat
   wirkungsbereichLand : Wertung.Wertung
   individuell : Wertung.Wertung
@@ -124,7 +127,9 @@ structure Antrag where
 
 /-- Gesamtprüfung des Antrags, Kleene-Verknüpfung: ein festes `nein` entscheidet vor einem offenen Ausschluss (§ 1 Abs 3).
     Vor dem 1. 12. 2018 (Geltungsbeginn der Fassung von § 4) gibt das Modell `offen` aus (Stichtag, siehe Kopf).
-    Geprüft werden die Voraussetzungen des § 5 Abs 5 aus den Eingaben; ein Mangel nur der Formulierung nach § 2 Abs 2 ergibt `offen` (§ 5 Abs 3).
+    Geprüft werden die Voraussetzungen des § 5 Abs 5 aus den Eingaben und die
+    Antragstellerschaft nach VfGH B1229/06 (`antragstellerBerechtigt`); der Bevollmächtigte (`bevollmaechtigterZulaessig`) und die formalen
+    Angaben des § 3 Abs 3 gehen nicht ein; ein Mangel nur der Formulierung nach § 2 Abs 2 ergibt `offen` (§ 5 Abs 3).
     @key 10000058/p3/abs1
     @key 10000058/p5/abs5 -/
 def antragPruefung (a : Antrag) : Wertung.Wertung :=
@@ -140,13 +145,15 @@ def antragPruefung (a : Antrag) : Wertung.Wertung :=
     match Wertung.Wertung.und a.formulierung (Wertung.Wertung.ofBool (Anordnung.antwortenZulaessig a.antworten)) with
     | .ja => .ja
     | _ => .offen
-  Wertung.Wertung.und (Wertung.Wertung.und (Wertung.Wertung.und frage individuell) (Wertung.Wertung.und zahl a.wirkungsbereichLand)) form
+  Wertung.Wertung.und a.antragstellerBerechtigt
+    (Wertung.Wertung.und (Wertung.Wertung.und (Wertung.Wertung.und frage individuell) (Wertung.Wertung.und zahl a.wirkungsbereichLand)) form)
 
 /-! ## Beispiele und Sätze -/
 
 /-- Beispiel: eine politische Partei kann nicht Bevollmächtigte sein (VfGH B1229/06), auch wenn sie wahlberechtigt wäre. -/
-example : bevollmaechtigterZulaessig false true = false := by decide
-example : bevollmaechtigterZulaessig true true = true := by decide
+example : bevollmaechtigterZulaessig false true true = false := by decide
+example : bevollmaechtigterZulaessig true true false = false := by decide
+example : bevollmaechtigterZulaessig true true true = true := by decide
 
 /-- Beispiel: 36 Mitglieder, 12 Unterstützer reichen, 11 nicht (Grenze beider Seiten; 36 ist nur ein Beispiel). -/
 example : drittelErreicht 36 12 = true := by decide
@@ -166,11 +173,14 @@ example : antragGenug 7500 = true := by decide
 
 /-- Beispiel: ein Antrag mit zwei Fragen scheidet aus (§ 3 Abs 1 Satz 2). -/
 def beispielAntrag : Antrag :=
-  { antragsdatum := ⟨2027, 5, 10⟩, fragen := 1, wirkungsbereichLand := .ja, individuell := .nein, gueltigeErklaerungen := 7500,
+  { antragsdatum := ⟨2027, 5, 10⟩, antragstellerBerechtigt := .ja, fragen := 1, wirkungsbereichLand := .ja, individuell := .nein, gueltigeErklaerungen := 7500,
     antworten := 2, formulierung := .ja }
 
 example : antragPruefung beispielAntrag = .ja := by decide
 example : antragPruefung { beispielAntrag with fragen := 2 } = .nein := by decide
+
+/-- Ein Antrag einer politischen Partei scheidet aus (VfGH B1229/06). -/
+example : antragPruefung { beispielAntrag with antragstellerBerechtigt := .nein } = .nein := by decide
 
 /-- Feststehend schlägt offen: ein festes Versagen der Zahl (7 499) entscheidet „nein“, auch wenn die Ausschlussfrage offen ist. -/
 example : antragPruefung { beispielAntrag with gueltigeErklaerungen := 7499, individuell := .offen } = .nein := by decide
@@ -186,7 +196,7 @@ theorem nicht_eine_frage_nein (a : Antrag) (h : a.fragen ≠ 1) (t : Datum.lt a.
   have hf : (a.fragen == 1) = false := beq_false_of_ne h
   unfold antragPruefung
   simp only [t, hf]
-  cases a.individuell <;> cases a.wirkungsbereichLand <;> cases antragGenug a.gueltigeErklaerungen <;>
+  cases a.antragstellerBerechtigt <;> cases a.individuell <;> cases a.wirkungsbereichLand <;> cases antragGenug a.gueltigeErklaerungen <;>
     cases a.formulierung <;> cases Anordnung.antwortenZulaessig a.antworten <;> rfl
 
 example : antragPruefung { beispielAntrag with fragen := 2 } = .nein :=

@@ -17,18 +17,20 @@ Fassung: RIS, Landesrecht in der Fassung vom 2. Jänner 2027.
   ist das für die Volksbefragung abgeschlossene Wählerverzeichnis (Stimmverzeichnis) maßgebend.“
 
 Rechtsprechung: die Abfrage ‚Volksbefragung UND Bauschbetrag‘ hat im RIS (Justiz) keinen Treffer; die VfGH-Rechtssätze zur Volksbefragung
-erwähnen den Bauschbetrag nicht. Die Lvwg- und Vfgh-Abfragen zum Bauschbetrag sind nicht gesondert gelaufen.
+erwähnen den Bauschbetrag nicht. Die Abfrage ‚Volksbefragung UND Bauschbetrag‘ beim Vfgh (Rechtssätze, Nachprüfung vom 2. Jänner 2027) hat
+0 Treffer. Die Lvwg-Abfrage ist nicht gelaufen.
 
 ## Geltungsbeginn
 
-Die Verordnung gilt seit dem 16. Jänner 2025. Für Volksbefragungen davor gibt `bauschbetragCent` `none` aus: Die frühere Verordnung ist hier
+Die Verordnung gilt seit dem 16. Jänner 2025. Als Lesart richtet sich die Anwendung nach dem Tag der Abstimmung, nicht nach dem Tag der
+Zahlung (bis acht Wochen später). Für Volksbefragungen davor gibt `bauschbetragCent` `none` aus: Die frühere Verordnung ist hier
 nicht geprüft. § 18 Abs 2 und 3 gelten in der Fassung seit 1975.
 
 ## Befunde
 
 * **Der Betrag ist 1,50 Euro je Person im abgeschlossenen Wählerverzeichnis (`bauschbetragCent`).**
-  Die Verordnung nennt Wählerverzeichnis und Stimmverzeichnis in einem Atemzug (§ 1, § 2); § 18 Abs 3 nennt das abgeschlossene Wählerverzeichnis; beides ist in § 2 der Verordnung als dieselbe
-  Zahl gemeint (Lesart, siehe unten).
+  Die Verordnung nennt Wählerverzeichnis und Stimmverzeichnis in einem Atemzug (§ 1, § 2); § 18 Abs 3 nennt das abgeschlossene Wählerverzeichnis; das Modell versteht beides als dieselbe
+  Zahl (Lesart).
 * **Der Bauschbetrag ist der ganze Kostenersatz, den die Gemeinde bekommt.** § 18 Abs 2 sagt, die Gemeindekosten würden „nach Maßgabe des
   Abs. 3 zu einem Drittel vom Land ersetzt“, Abs 3, dass dieser Kostenersatz in Bauschbeträgen erfolgt, und die Verordnung setzt ihn mit
   1,50 Euro je Person fest. Ein weiterer Teil der tatsächlichen Kosten wird nicht gerechnet.

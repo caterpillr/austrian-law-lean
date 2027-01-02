@@ -55,9 +55,9 @@ theorem frage_ktnvbefr_bauschbetrag :
 
 /-- **Frage:** Darf die Frage einer Landesvolksbefragung in Kärnten einen Zusatz wie „zum Schutz der Natur“ enthalten, der für die eine Seite spricht?
     **Antwort:** Nein. Die Frage darf keine wertende Beifügung haben (§ 2 Abs 2 K-VbefrG); der VfGH hat eine Verordnung aufgehoben, deren Frage
-    nur den Naturschutz nannte (V218/2025, 9. 12. 2025). Das Modell gibt `nein`, wenn die Frage wertend ist. -/
+    nur den Schutz der Natur und des Landschaftsbildes hervorhob (V218/2025, 9. 12. 2025). Das Modell gibt `nein`, wenn die Frage wertend ist. -/
 theorem frage_ktnvbefr_wertung :
-    Anordnung.verordnungPruefung { Anordnung.beispielVerordnung with frageOhneWertung := .nein } = .nein := by
+    Anordnung.verordnungPruefung { Anordnung.beispielVerordnung with formulierung := .nein } = .nein := by
   decide
 
 end AustrianLawLean.Fragen.VolksbefragungKaernten
