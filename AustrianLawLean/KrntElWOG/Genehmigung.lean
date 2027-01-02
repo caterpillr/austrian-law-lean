@@ -9,7 +9,9 @@ import AustrianLawLean.Elektrizitaet.Erloeschen
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Kärnten, Kärntner Elektrizitätswirtschafts- und -organisationsgesetz 2011 (K-ElWOG 2011),
-Gesetzesnummer 20000239, Gesamtfassung am 2. Jänner 2027. Dokumentnummern: § 6 `LKT40019724` (in Kraft seit 15. August 2024),
+Gesetzesnummer 20000239, Gesamtfassung am 2. Jänner 2027. Änderung: LGBl. Nr. 96/2026 (Kundmachung 23. Dezember 2026, Artikel V,
+in Kraft 1. Jänner 2027): § 1 Abs 2 neu (das EABG bestimmt, ob das Gesetz für erneuerbare Anlagen gilt), §§ 9a bis 9c entfallen, § 73
+Abs 2 lit m. Das RIS-Textfeld vom 2. Jänner 2027 zeigt die Änderung noch nicht; die Funktionen dieses Moduls berühren §§ 9a bis 9c nicht. Dokumentnummern: § 6 `LKT40019724` (in Kraft seit 15. August 2024),
 § 9 `LKT40019726` (seit 15. August 2024), § 15 `LKT40006978` (seit 1. März 2012; eine frühere Fassung führt das RIS nicht).
 Der Tag 15. August 2024 steht in der Inkrafttretensbestimmung des Änderungsgesetzes, die im Text nach § 75 steht (‚Inkrafttreten 15. August 2024‘, keine wörtliche Norm; der Wortlaut dort ist nicht in der Zitatprüfung). Für Tage davor ist die Fassung nicht gelesen; die Funktionen geben dort `offen`.
 
@@ -38,6 +40,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * § 6 Abs 2 (Ausnahmen lit a bis f: u. a. abfall-, gewerberechtliche Anlagen (lit a), mobile Notstromanlagen (lit b),
   Photovoltaik auf bestehenden baulichen Anlagen (lit c), Wasserkraft ohne unzumutbare Belästigung (lit f)) ist nicht modelliert;
   die Antwort darauf ist die Eingabe `ausnahme`. Andere Bewilligungen bleiben nach Abs 1 daneben erforderlich und sind hier nicht geprüft.
+* Ab dem 1. Januar 2027 gibt das Modell für erneuerbare Anlagen (`erneuerbar` nicht `nein`) `offen` aus: ob das K-ElWOG für sie gilt,
+  bestimmt nach § 1 Abs 2 das EABG, dessen Wortlaut hier nicht gelesen ist.
 * § 9 setzt voraus, dass die Anlage nach § 6 genehmigungspflichtig ist („nicht schon gemäß § 6 von der Bewilligungspflicht ausgenommen“). Das Modell verknüpft
   beides mit `und`.
 * Die Fristen des § 15 Abs 1 zählen ab der Rechtskraft, die Frist der lit c ab dem Vorliegen der Voraussetzungen für die
@@ -62,7 +66,8 @@ davor ist nicht gelesen. Die Fristen des § 15 gelten seit dem 1. März 2012 (K-
 * § 6 Abs 2 lit a bis f (Ausnahmen, darunter die Photovoltaik auf bestehenden baulichen Anlagen nach lit c): Eingabe, nicht geprüft.
   Die Ausnahme lit c ist für die Praxis der wichtigste Fall und braucht eine eigene Eingabe, bevor das Ergebnis verlässlich ist.
 * § 6 Abs 3 (Wesentlichkeit der Änderung), § 7 (Antrag), §§ 8, 10, 11 (Verfahren und Voraussetzungen: Nachbarn, Gefährdung),
-  § 9a bis 9c (Anlaufstelle und Beschleunigung für erneuerbare Energie, Fristen von 30 und 45 Tagen; Fassung seit 21. Februar 2026).
+  § 9a bis 9c (Anlaufstelle und Beschleunigung für erneuerbare Energie, Fristen von 30 und 45 Tagen; Fassung seit 21. Februar 2026),
+  die mit 1. Januar 2027 entfallen (LGBl. Nr. 96/2026, Artikel V Z 2).
 * § 15 Abs 3 (Feststellung des Erlöschens, Beseitigung), § 15 Abs 2 (Erstreckung: nur als Eingaben `verlaengertA` bis `verlaengertE`, je Frist).
 * Die Kärntner Photovoltaikanlagen-Verordnung 2024 (K-PhV 2024, Gesetzesnummer 20000941) steht mit eigenen Bestimmungen neben dem
   Gesetz und ist nicht gelesen.
@@ -85,22 +90,39 @@ def fassungAb : Datum := ⟨2024, 8, 15⟩
 def genehmigungspflichtLeistung (kw : Nat) (ausnahme : Wertung) : Wertung :=
   if kw ≤ 500 then nein else nicht ausnahme
 
-/-- `genehmigungspflichtLeistung` für das Datum `stichtag`; vor dem 15. August 2024 `offen`. -/
-def genehmigungspflicht (stichtag : Datum) (kw : Nat) (ausnahme : Wertung) : Wertung :=
-  if Datum.le fassungAb stichtag then genehmigungspflichtLeistung kw ausnahme else offen
+/-- Ab dem 1. Januar 2027 bestimmt das Erneuerbaren-Ausbau-Beschleunigungsgesetz, ob und inwieweit das Landesgesetz für erneuerbare
+    Anlagen gilt (§ 1 Abs 2 K-ElWOG in der Fassung LGBl. Nr. 96/2026). `erneuerbar` = ja/offen: das Modell sagt dort `offen`. -/
+def eabgAb : Datum := ⟨2027, 1, 1⟩
+
+/-- `genehmigungspflichtLeistung` für das Datum `stichtag`; vor dem 15. August 2024 `offen`; ab dem 1. Januar 2027 bei erneuerbaren
+    Anlagen (`erneuerbar` nicht `nein`) `offen`. -/
+def genehmigungspflicht (stichtag : Datum) (kw : Nat) (erneuerbar ausnahme : Wertung) : Wertung :=
+  if Datum.le fassungAb stichtag then
+    (if Datum.le eabgAb stichtag then
+      (match erneuerbar with
+       | nein => genehmigungspflichtLeistung kw ausnahme
+       | _ => offen)
+     else genehmigungspflichtLeistung kw ausnahme)
+  else offen
 
 /-- § 9 Abs 1 lit a und b: vereinfachtes Verfahren, wenn die Anlage ausschließlich zur ortsfesten Notstromversorgung bestimmt ist
     (`notstrom`) oder höchstens 1000 kW hat. Bis 1000 kW steht es fest. -/
 def vereinfachtLeistung (kw : Nat) (notstrom : Wertung) : Wertung :=
   if kw ≤ 1000 then ja else notstrom
 
-/-- `vereinfachtLeistung` für das Datum `stichtag`; vor dem 15. August 2024 `offen`. -/
-def vereinfacht (stichtag : Datum) (kw : Nat) (notstrom : Wertung) : Wertung :=
-  if Datum.le fassungAb stichtag then vereinfachtLeistung kw notstrom else offen
+/-- `vereinfachtLeistung` für das Datum `stichtag`; vor dem 15. August 2024 `offen`; ab 1. Januar 2027 bei erneuerbaren Anlagen `offen`. -/
+def vereinfacht (stichtag : Datum) (kw : Nat) (erneuerbar notstrom : Wertung) : Wertung :=
+  if Datum.le fassungAb stichtag then
+    (if Datum.le eabgAb stichtag then
+      (match erneuerbar with
+       | nein => vereinfachtLeistung kw notstrom
+       | _ => offen)
+     else vereinfachtLeistung kw notstrom)
+  else offen
 
 /-- § 9 insgesamt: die Anlage ist nach § 6 genehmigungspflichtig (`und`) und fällt unter lit a oder b. -/
-def vereinfachtesVerfahren (stichtag : Datum) (kw : Nat) (ausnahme notstrom : Wertung) : Wertung :=
-  und (genehmigungspflicht stichtag kw ausnahme) (vereinfacht stichtag kw notstrom)
+def vereinfachtesVerfahren (stichtag : Datum) (kw : Nat) (erneuerbar ausnahme notstrom : Wertung) : Wertung :=
+  und (genehmigungspflicht stichtag kw erneuerbar ausnahme) (vereinfacht stichtag kw erneuerbar notstrom)
 
 /-- Beginn der Fassung von § 15 (K-ElWOG 2011 in Kraft 1. März 2012); davor galt das Gesetz von 2006, nicht gelesen: `offen`. -/
 def fassungAb15 : Datum := ⟨2012, 3, 1⟩
@@ -150,8 +172,12 @@ example : genehmigungspflichtLeistung 800 ja = nein := by decide
 example : genehmigungspflichtLeistung 800 offen = offen := by decide
 
 /-- Vor dem 15. August 2024 gibt es kein Ergebnis, auch bei 10 000 kW. -/
-example : genehmigungspflicht ⟨2024, 8, 14⟩ 10000 nein = offen := by decide
-example : genehmigungspflicht ⟨2024, 8, 15⟩ 10000 nein = ja := by decide
+example : genehmigungspflicht ⟨2024, 8, 14⟩ 10000 nein nein = offen := by decide
+example : genehmigungspflicht ⟨2024, 8, 15⟩ 10000 nein nein = ja := by decide
+
+/-- Ab dem 1. Januar 2027: eine erneuerbare Anlage ist offen (EABG), eine andere wie bisher. -/
+example : genehmigungspflicht ⟨2027, 1, 1⟩ 10000 ja nein = offen := by decide
+example : genehmigungspflicht ⟨2027, 1, 1⟩ 10000 nein nein = ja := by decide
 
 /-- Vereinfachtes Verfahren: 1000 kW ja, 1001 kW nur mit Notstrom. -/
 example : vereinfachtLeistung 1000 nein = ja := by decide
@@ -159,7 +185,7 @@ example : vereinfachtLeistung 1001 nein = nein := by decide
 example : vereinfachtLeistung 1001 ja = ja := by decide
 
 /-- Eine Anlage von 400 kW ist nach § 6 genehmigungspflichtig? Nein: 400 kW liegen unter der Schwelle, also ist § 9 nicht einschlägig. -/
-example : vereinfachtesVerfahren ⟨2026, 1, 2⟩ 400 nein nein = nein := by decide
+example : vereinfachtesVerfahren ⟨2026, 1, 2⟩ 400 nein nein nein = nein := by decide
 
 /-- Erlöschen nach § 15 lit a: Rechtskraft am Mittwoch 10. Jänner 2024; das Fristende 10. Jänner 2027 ist ein Sonntag, verschoben
     wird auf Montag 11. Jänner 2027. Zwischen 10. und 11. Jänner ist es `offen`, danach `ja`, wenn nichts begonnen ist. -/

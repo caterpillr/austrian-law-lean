@@ -9,8 +9,7 @@ import AustrianLawLean.KrntElWOG.Genehmigung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Kärnten, K-ElWOG 2011, Gesetzesnummer 20000239, Gesamtfassung am 2. Jänner 2027. Dokumentnummer des
-§ 71: `LKT40019729` (in Kraft seit 15. August 2024; davor `LKT40012783` 1. April 2019 bis 14. August 2024, `LKT40010034`
-18. November 2014 bis 31. März 2019 und ältere). Für Taten vor dem 15. August 2024 gibt das Modell `offen` aus; die älteren
+§ 71: `LKT40019729` (in Kraft seit 15. August 2024; davor 1. April 2019 bis 14. August 2024, 18. November 2014 bis 31. März 2019 und ältere). Für Taten vor dem 15. August 2024 gibt das Modell `offen` aus; die älteren
 Strafrahmen sind nicht gelesen.
 
 Zitate (Wortlaut der Gesamtfassung):
@@ -128,8 +127,8 @@ def strafe (stichtag : Datum) (kunden : Nat) (tat : Tat) (verstoss strengere : W
 
 /-- Abs 3 lit a: genehmigungspflichtige Anlage ohne Genehmigung oder abweichend davon. Der Verstoß setzt voraus, dass die Anlage nach
     § 6 Abs 1 genehmigungspflichtig ist (`KrntElWOG.genehmigungspflicht`). -/
-def abs3Genehmigung (stichtag : Datum) (kw : Nat) (ausnahme ohneGenehmigung strengere : Wertung) : Ausgang :=
-  strafe stichtag 0 .abs3 (und (genehmigungspflicht stichtag kw ausnahme) ohneGenehmigung) strengere
+def abs3Genehmigung (stichtag : Datum) (kw : Nat) (erneuerbar ausnahme ohneGenehmigung strengere : Wertung) : Ausgang :=
+  strafe stichtag 0 .abs3 (und (genehmigungspflicht stichtag kw erneuerbar ausnahme) ohneGenehmigung) strengere
 
 /-! ## Beispiele -/
 
@@ -151,10 +150,10 @@ example : strafe ⟨2025, 6, 1⟩ 100000 .abs1 nein nein = .keinVerstoss := by d
 example : strafe ⟨2025, 6, 1⟩ 5 .abs3 ja nein = .geldstrafe ⟨0, euro 20000⟩ := by decide
 
 /-- Abs 3 lit a: eine Anlage von 600 kW ohne Genehmigung, die nach § 6 Abs 1 genehmigungspflichtig ist (ohne Ausnahme). -/
-example : abs3Genehmigung ⟨2025, 6, 1⟩ 600 nein ja nein = .geldstrafe ⟨0, euro 20000⟩ := by decide
+example : abs3Genehmigung ⟨2025, 6, 1⟩ 600 nein nein ja nein = .geldstrafe ⟨0, euro 20000⟩ := by decide
 
 /-- Dieselbe Anlage mit 500 kW ist nicht genehmigungspflichtig: kein Verstoß nach lit a. -/
-example : abs3Genehmigung ⟨2025, 6, 1⟩ 500 nein ja nein = .keinVerstoss := by decide
+example : abs3Genehmigung ⟨2025, 6, 1⟩ 500 nein nein ja nein = .keinVerstoss := by decide
 
 /-- Vor dem 15. August 2024 sagt das Modell nichts. -/
 example : strafe ⟨2024, 8, 14⟩ 100000 .abs1 ja nein = .offen := by decide

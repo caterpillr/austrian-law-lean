@@ -10,7 +10,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Steiermark, Steiermärkisches Elektrizitätswirtschafts- und -organisationsgesetz 2005 (StmkElWOG 2005),
 Gesetzesnummer 20000343, Gesamtfassung am 2. Jänner 2027. Dokumentnummern: § 5 `LST40031050` (in Fassung seit 15. Juli 2023; davor
-`LST40029485` 30. Juni 2022 bis 14. Juli 2023 und ältere), § 17 `LST40029492` (seit 30. Juni 2022; davor `LST40022500` 21. März 2018 bis
+30. Juni 2022 bis 14. Juli 2023 und ältere), § 17 `LST40029492` (seit 30. Juni 2022; davor 21. März 2018 bis
 29. Juni 2022 und ältere). Vor dem jeweiligen Fassungsdatum gibt das Modell `offen` aus; die älteren Fassungen sind nicht gelesen.
 
 Zitate (Wortlaut der Gesamtfassung):
@@ -38,6 +38,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   (`anhaengig`) hemmt die Frist bis zur Entscheidung: `nein`. Eine bewilligte Verlängerung (`verlaengert`) gibt `offen`, weil das
   neue Ende nicht bekannt ist.
 * § 17 Abs 1 Z 2 zählt „durch mehr als fünf Jahre unterbrochen ist“ ab dem Beginn der Unterbrechung (`Elektrizitaet.Erloeschen`).
+* Ab dem 1. Januar 2027 gilt für erneuerbare Anlagen das EABG; `erneuerbar` nicht `nein` ergibt `offen` bei `genehmigungspflicht`. Erlöschen
+  und Strafen sind für erneuerbare Anlagen nicht gesperrt (nicht geprüft).
 
 ## Geltungsbeginn
 
@@ -58,6 +60,9 @@ Vor dem 15. Juli 2023 gibt `genehmigungspflicht` `offen` aus, vor dem 30. Juni 2
   `angezeigt` im Erlöschen.
 * § 17 Abs 1 Z 3 (Verzicht) als Eingabe; § 17 Abs 4 (Vorkehrungen bei Betriebsunterbrechung, Anzeigepflicht nach einem Monat) und Abs 5.
 * § 19a (Enteignung) und § 20 bis 20a (Netzzugang, Regelzonen): nicht berührt.
+* Die Verordnung über die Einbeziehung weiterer Stadtteile in das Schutzgebiet nach dem Grazer Altstadterhaltungsgesetz 2008
+  (Steiermark, Gesetzesnummer 20001516) und die Steiermärkische Beschleunigungsgebietsverordnung (20001953): im Volltext nicht gelesen;
+  ob sie Erzeugungsanlagen in diesen Gebieten berühren, prüft das Modell nicht.
 -/
 
 -- Modultabelle: §§ 5 und 17 StmkElWOG 2005 (Genehmigungspflicht über 500 kW, PV-Befreiung unter 1 000 kWp, Erlöschen nach fünf Jahren) | `stmk_genehmigung_pv`, `stmk_erloeschen_fristen`
@@ -82,9 +87,17 @@ def genehmigungspflichtLeistung (kw : Nat) (photovoltaik : Bool) (ausnahme : Wer
   else if photovoltaik && decide (kw < 1000) then nein
   else nicht ausnahme
 
-/-- `genehmigungspflichtLeistung` für das Datum `stichtag`; vor dem 15. Juli 2023 `offen`. -/
-def genehmigungspflicht (stichtag : Datum) (kw : Nat) (photovoltaik : Bool) (ausnahme : Wertung) : Wertung :=
-  if Datum.le fassungAb5 stichtag then genehmigungspflichtLeistung kw photovoltaik ausnahme else offen
+/-- Ab dem 1. Januar 2027 bestimmt das Erneuerbaren-Ausbau-Beschleunigungsgesetz den Geltungsbereich für Anlagen aus erneuerbarer
+    Energie; das Modell prüft das nicht und gibt für erneuerbare Anlagen `offen` aus. -/
+def eabgAb : Datum := ⟨2027, 1, 1⟩
+
+/-- `genehmigungspflichtLeistung` für das Datum `stichtag`; vor dem 15. Juli 2023 `offen`; ab 1. Januar 2027 bei erneuerbaren Anlagen
+    (`erneuerbar` nicht `nein`) `offen`. -/
+def genehmigungspflicht (stichtag : Datum) (kw : Nat) (photovoltaik : Bool) (erneuerbar ausnahme : Wertung) : Wertung :=
+  if Datum.le fassungAb5 stichtag then
+    (if Datum.le eabgAb stichtag && !(erneuerbar = nein) then offen
+     else genehmigungspflichtLeistung kw photovoltaik ausnahme)
+  else offen
 
 /-- § 17 Abs 1 Z 1: Fertigstellung und Inbetriebnahme nicht innerhalb von fünf Jahren nach Rechtskraft angezeigt. `anhaengig`: ein
     vor Fristablauf gestellter Verlängerungsantrag ist noch nicht entschieden (hemmt die Frist, Abs 2). -/
@@ -118,8 +131,8 @@ example : genehmigungspflichtLeistung 1000 true nein = ja := by decide
 example : genehmigungspflichtLeistung 800 false ja = nein := by decide
 
 /-- Vor dem 15. Juli 2023 gibt es kein Ergebnis. -/
-example : genehmigungspflicht ⟨2023, 7, 14⟩ 10000 false nein = offen := by decide
-example : genehmigungspflicht ⟨2023, 7, 15⟩ 10000 false nein = ja := by decide
+example : genehmigungspflicht ⟨2023, 7, 14⟩ 10000 false nein nein = offen := by decide
+example : genehmigungspflicht ⟨2023, 7, 15⟩ 10000 false nein nein = ja := by decide
 
 /-- Erlöschen Z 1: Rechtskraft am Mittwoch 10. Jänner 2024; das Fünfjahresende ist Mittwoch 10. Jänner 2029. -/
 example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 10⟩ nein nein nein = nein := by decide

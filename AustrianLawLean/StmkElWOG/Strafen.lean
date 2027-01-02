@@ -8,7 +8,7 @@ import AustrianLawLean.Elektrizitaet.Strafrahmen
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Steiermark, StmkElWOG 2005, Gesetzesnummer 20000343, Gesamtfassung am 2. Jänner 2027. Dokumentnummer des
-§ 64: `LST40015493` (in Fassung seit 1. Jänner 2014; davor `LST40005872` 20. September 2011 bis 31. Dezember 2013 und ältere). Für Taten
+§ 64: `LST40015493` (in Fassung seit 1. Jänner 2014; davor 20. September 2011 bis 31. Dezember 2013 und ältere). Für Taten
 vor dem 1. Jänner 2014 gibt das Modell `offen` aus.
 
 Zitate (Wortlaut der Gesamtfassung):
