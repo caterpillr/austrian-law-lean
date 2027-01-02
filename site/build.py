@@ -2105,6 +2105,7 @@ FRAGEN_GRUPPE = {
     "WahlkammernSbgKtnLak": 7,  # AustrianLawLean/Fragen/WahlkammernSbgKtnLak.lean (Salzburg, Kärnten: Landwirtschafts- und Landarbeiterkammer)
     "SanktionenKriegsmaterial": 6,  # AustrianLawLean/Fragen/SanktionenKriegsmaterial.lean (KMG, SanktG 2024)
     "SFBG": 3,  # AustrianLawLean/Fragen/SFBG.lean (Straßenfahrzeug-Beschaffungsgesetz)
+    "WienADG": 2,  # AustrianLawLean/Fragen/WienADG.lean (Wiener Antidiskriminierungsgesetz, Schadenersatz und Klage)
     "AntidiskriminierungOeSbgStmk": 2,  # AustrianLawLean/Fragen/AntidiskriminierungOeSbgStmk.lean
     "VolksrechteLaender2": 7,  # AustrianLawLean/Fragen/VolksrechteLaender2.lean (Burgenland, Salzburg)
     "MagistratsBedienstete": 2,  # AustrianLawLean/Fragen/MagistratsBedienstete.lean (Salzburg MBG)

@@ -4213,6 +4213,7 @@ import AustrianLawLean.Fragen.WettenLaender
 import AustrianLawLean.Fragen.WettenSalzburgKunden
 import AustrianLawLean.Fragen.WettenSorgfalt
 import AustrianLawLean.Fragen.WettenVoraussetzungen
+import AustrianLawLean.Fragen.WienADG
 import AustrianLawLean.Fragen.WienerKindergarten
 import AustrianLawLean.Fragen.WienFischereirecht
 import AustrianLawLean.Fragen.WienFischfang
@@ -9423,6 +9424,7 @@ import AustrianLawLean.WHLKG.Mittelgross
 import AustrianLawLean.WHLKG.Pruefberechtigte
 import AustrianLawLean.WHLKG.Strafen
 import AustrianLawLean.WHLKG.Ueberpruefung
+import AustrianLawLean.WienADG.Geltendmachung
 import AustrianLawLean.WienVergaberechtsschutz.Fristen
 import AustrianLawLean.WienVergaberechtsschutz.Rechtsfolgen
 import AustrianLawLean.WienWIWG.Ersuchen

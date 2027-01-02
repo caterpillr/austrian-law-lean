@@ -1,0 +1,39 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000171",
+  "indizes": [
+    "40 Innere Verwaltung, Veranstaltungs- und Schulrecht (I)",
+    "40/10 Angelegenheiten der inneren Verwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "WrADG",
+      "gesetzesnummer": "20000171",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40018511",
+      "historisch": [
+        "LWI40003251"
+      ],
+      "dateien": [
+        "AustrianLawLean/WienADG/Geltendmachung.lean"
+      ]
+    },
+    {
+      "kurz": "WrADG",
+      "gesetzesnummer": "20000171",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "LWI40018512",
+      "historisch": [
+        "LWI40003252"
+      ],
+      "dateien": [
+        "AustrianLawLean/WienADG/Geltendmachung.lean",
+        "AustrianLawLean/Fragen/WienADG.lean"
+      ]
+    }
+  ]
+}
