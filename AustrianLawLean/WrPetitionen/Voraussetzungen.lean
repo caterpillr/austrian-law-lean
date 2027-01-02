@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.ARG.Feiertage
 
 /-!
 # Wiener Petitionsgesetz: Voraussetzungen, Unterstützung und Behandlung einer Petition (Art. I §§ 1, 3 und Art. II)
@@ -27,7 +28,7 @@ Art. I § 3 `LWI40015599` (seit 1. 1. 2023; davor `LWI40010011` bis 31. 12. 2022
 
 Rechtsprechung: „Petitionsausschuss“ hat beim Lvwg 2 Treffer, die nicht dieses Gesetz betreffen, beim Vfgh keinen; „Petition UND Wien“ beim
 Vfgh 3 Treffer aus den Jahren 1961 bis 1970, beim Vwgh keinen, beim Lvwg 23, von denen keiner das Wiener Petitionsgesetz anwendet (Kopf der
-Arbeitsmappe `PRUEFBLATT.md`).
+Arbeitsmappe, Prüfblatt Abschnitt 3).
 
 ## Geltungsbeginn
 
@@ -43,7 +44,7 @@ Ursprungsgesetzes. Welche Bestimmung der heutigen Fassung das ist, sagt der Text
 * **Das Quorum ist 500, eine Anzahl gültiger Unterschriften (`petitionAusschussPflicht`).** Der Ausschuss muss die Petition behandeln, wenn
   beide Punkte erfüllt sind (Z 1 und Z 2); die Zahl allein reicht nicht. Der Schlussteil gilt für beide.
 * **Die Zulässigkeit kann der Ausschuss auch vor 500 Unterschriften feststellen (§ 3 Abs 1).** Dann ist das Ergebnis nicht `nein`, sondern
-  offen, denn das Modell weiß nicht, was der Ausschuss beschließt. Das steht als `ausschussVorabOffen`.
+  offen, denn das Modell weiß nicht, was der Ausschuss beschließt. Das Modell rechnet das nicht (siehe `Nicht modelliert`).
 * **Einladung ohne Erscheinen beendet die Pflicht (`weiterbehandlungPflicht`).** Die Einladung muss den Hinweis auf die Rechtsfolge enthalten;
   fehlt er, ist die Pflicht nicht beendet (`offen`), denn der Text sagt nur, dass der Hinweis gegeben werden muss.
 * **Die Unterstützung endet ein Jahr nach der Veröffentlichung (`unterstuetzungFrist`).** Zählweise als Lesart: der Jahrestag ist der letzte
@@ -63,6 +64,7 @@ Ursprungsgesetzes. Welche Bestimmung der heutigen Fassung das ist, sagt der Text
 @nicht-modelliert p1/abs4: Veröffentlichung der Petition im Internet und personenbezogener Daten; Datenschutz nicht geprüft
 @nicht-modelliert p2/abs1: Weiterleitung durch die amtsführende Stadträtin mit begründeter Empfehlung; Zuständigkeit nicht geprüft
 @nicht-modelliert p2/abs2: Zusammensetzung des Petitionsausschusses nach § 50 der Wiener Stadtverfassung
+@nicht-modelliert p3/abs1: Vorabentscheidung des Ausschusses über die Zulässigkeit ohne Quorum; das Ergebnis des Beschlusses ist nicht bekannt und wird nicht berechnet
 @nicht-modelliert p3/abs2: Behandlung ohne Verzug, auch in der sitzungsfreien Zeit; keine Frist im Modell
 @nicht-modelliert p3/abs4: Maßnahmen des Ausschusses (Stellungnahmen, Empfehlungen, begründeter Abschluss) sind Entscheidungen, nicht berechnet
 @nicht-modelliert p3/abs5: Veröffentlichung der Stellungnahmen; Datenschutz nicht geprüft
@@ -75,7 +77,7 @@ Ursprungsgesetzes. Welche Bestimmung der heutigen Fassung das ist, sagt der Text
 @nicht-modelliert art3/abs3: Verfassungsbestimmung (Art. II) mit Inkrafttreten am Tag nach der Kundmachung
 -/
 
--- Modultabelle: Art. 1 §§ 1, 3, 5 und Art. 2 Wiener Petitionsgesetz (500 Unterschriften, Hauptwohnsitz, Jahresfrist, Behandlung) | `unterzeichnerGueltig`, `petitionAusschussPflicht`, `unterstuetzungFrist`, `zustaendigeStelle`
+-- Modultabelle: Art. 1 §§ 1, 3 und Art. 2 Wiener Petitionsgesetz (500 Unterschriften, Hauptwohnsitz, Jahresfrist, Behandlung) | `unterzeichnerGueltig`, `petitionAusschussPflicht`, `unterstuetzungFrist`, `zustaendigeStelle`
 
 namespace AustrianLawLean.WrPetitionen.Voraussetzungen
 
@@ -103,31 +105,26 @@ def quorumErreicht (gueltige : Nat) : Bool :=
 def petitionAusschussPflicht (gueltige : Nat) (verwaltungsangelegenheit : Wertung.Wertung) : Wertung.Wertung :=
   Wertung.Wertung.und (Wertung.Wertung.ofBool (quorumErreicht gueltige)) verwaltungsangelegenheit
 
-/-- Art. I § 3 Abs 1: der Ausschuss kann die Zulässigkeit auch vor dem Quorum feststellen. Wenn er das tut, ist das Ergebnis
-    `offen` (das Modell kennt den Beschluss nicht), außer es liegt schon fest, dass Z 2 nicht erfüllt ist.
-    @key p3/abs1 -/
-def ausschussVorabOffen (gueltige : Nat) (verwaltungsangelegenheit : Wertung.Wertung) : Wertung.Wertung :=
-  match verwaltungsangelegenheit with
-  | .nein => .nein
-  | _ => if quorumErreicht gueltige then .ja else .offen
-
 /-- Art. I § 3 Abs 3: nach einer Einladung mit Hinweis bleibt die Pflicht nur, wenn die einbringende Person erscheint oder die Vertretung.
     Ohne Hinweis in der Einladung ist die Rechtsfolge nicht geregelt: `offen`.
     @key p3/abs3 -/
 def weiterbehandlungPflicht (einladungMitHinweis : Bool) (erschienen : Wertung.Wertung) : Wertung.Wertung :=
-  if !einladungMitHinweis then .offen
-  else match erschienen with
-    | .ja => .ja
-    | .nein => .nein
-    | .offen => .offen
+  match erschienen with
+  | .ja => .ja
+  | _ => if !einladungMitHinweis then .offen
+    else match erschienen with
+      | .nein => .nein
+      | _ => .offen
 
 /-- Art. I § 1 Abs 5: die Unterstützung ist möglich bis zum Ablauf eines Jahres ab der Veröffentlichung. Der Jahrestag der
-    Veröffentlichung ist `offen` (Lesart, Kopf); davor `ja`, danach `nein`.
+    Veröffentlichung ist `offen` (Lesart, Kopf); davor `ja`. Danach `nein`, außer der Jahrestag fällt auf einen Samstag, Sonntag oder
+    Feiertag: dann ist der nächste Werktag noch möglich (Lesart nach § 33 Abs 2 AVG), also `offen`.
     @key p1/abs5 -/
 def unterstuetzungFrist (veroeffentlicht am : Datum) : Wertung.Wertung :=
   let ende := Datum.plusJahre veroeffentlicht 1
   if Datum.lt am ende then .ja
   else if am == ende then .offen
+  else if Datum.wochentag ende == 5 || AustrianLawLean.ARG.Feiertage.istSonntag ende || AustrianLawLean.ARG.Feiertage.istFeiertag ende then .offen
   else .nein
 
 /-- Art. II Wiener Petitionsgesetz: betrifft die Petition eine Angelegenheit des Landes (`ja`), geht sie an das Land; `nein` bleibt bei der
@@ -169,14 +166,12 @@ example : petitionAusschussPflicht 499 .offen = .nein := by decide
 example : petitionAusschussPflicht 500 .ja = .ja := by decide
 example : petitionAusschussPflicht 500 .offen = .offen := by decide
 
-/-- Vorabentscheidung des Ausschusses: ohne Quorum bleibt das Ergebnis offen, außer Z 2 fehlt fest. -/
-example : ausschussVorabOffen 120 .ja = .offen := by decide
-example : ausschussVorabOffen 120 .nein = .nein := by decide
-
-/-- Jahresfrist (Lesart): veröffentlicht am 2. 1. 2027. Am 1. 1. 2028 ja, am 2. 1. 2028 offen, am 3. 1. 2028 nein. -/
+/-- Jahresfrist (Lesart): veröffentlicht am 2. 1. 2027. Am 1. 1. 2028 ja, am 2. 1. 2028 offen, am 3. 1. 2028 offen (Jahrestag ein Sonntag). -/
 example : unterstuetzungFrist ⟨2027, 1, 2⟩ ⟨2028, 1, 1⟩ = .ja := by decide
 example : unterstuetzungFrist ⟨2027, 1, 2⟩ ⟨2028, 1, 2⟩ = .offen := by decide
-example : unterstuetzungFrist ⟨2027, 1, 2⟩ ⟨2028, 1, 3⟩ = .nein := by decide
+example : unterstuetzungFrist ⟨2027, 1, 2⟩ ⟨2028, 1, 3⟩ = .offen := by decide
+/-- Jahrestag ist ein Dienstag (veröffentlicht Montag 4. 1. 2027): am 5. 1. 2028 ist es nein. -/
+example : unterstuetzungFrist ⟨2027, 1, 4⟩ ⟨2028, 1, 5⟩ = .nein := by decide
 
 /-- Einladung ohne Hinweis: offen, auch wenn die Person nicht erscheint. Mit Hinweis und Nichterscheinen endet die Pflicht. -/
 example : weiterbehandlungPflicht false .nein = .offen := by decide

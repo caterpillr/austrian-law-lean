@@ -29,21 +29,20 @@ theorem frage_ktnvbefr_zahl :
   decide
 
 /-- **Frage:** Darf die Landesvolksbefragung in Kärnten an einem Sonntag stattfinden, an dem zugleich eine Gemeinderatswahl ist?
-    **Antwort:** Nein. Der Abstimmungstag ist ein Sonntag oder Feiertag, aber nicht ein Tag mit einer Wahl in einen allgemeinen
-    Vertretungskörper (§ 2 Abs 3 K-VbefrG). Ein Sonntag ohne Wahl reicht. -/
+    **Antwort:** Nein, an einem Sonntag mit Wahl in einen allgemeinen Vertretungskörper darf die Volksbefragung nicht stattfinden
+    (§ 2 Abs 3 K-VbefrG). Ein Sonntag ohne Wahl reicht. -/
 theorem frage_ktnvbefr_abstimmungstag :
     Anordnung.abstimmungstagZulaessig ⟨2027, 1, 3⟩ true = false ∧
     Anordnung.abstimmungstagZulaessig ⟨2027, 1, 3⟩ false = true := by
   decide
 
 /-- **Frage:** Wie lange vor der Landesvolksbefragung in Kärnten muss die Verordnung spätestens kundgemacht sein?
-    **Antwort:** Ja, wenn sie spätestens sechs Wochen vorher kundgemacht ist (§ 2 Abs 6 K-VbefrG), das sind 42 Tage. Bei einer Abstimmung am
-    Mittwoch 10. 3. 2027 ist die Grenze der Mittwoch 27. 1. 2027: Am 27. 1. ist die Kundmachung rechtzeitig, am 28. 1. nicht. Fällt die Grenze
-    auf einen Sonntag oder Feiertag, ist es bis zum vorangehenden Werktag rechtzeitig, danach offen bis zur Grenze und nach ihr nicht mehr. -/
+    **Antwort:** Ja, wenn sie spätestens sechs Wochen vorher kundgemacht ist (§ 2 Abs 6 K-VbefrG, durch den Bürgermeister oder die
+    Landesregierung), das sind 42 Tage, ohne Verschiebung durch Sonntage (§ 18b, § 87 Abs 1 K-LTWO). Bei einer Abstimmung am Sonntag 7. 3. 2027
+    ist die Grenze der Sonntag 24. 1. 2027: Am 24. 1. ist die Kundmachung rechtzeitig, am 25. 1. nicht. -/
 theorem frage_ktnvbefr_kundmachung :
-    Anordnung.kundmachungRechtzeitig ⟨2027, 1, 27⟩ ⟨2027, 3, 10⟩ = .ja ∧
-    Anordnung.kundmachungRechtzeitig ⟨2027, 1, 28⟩ ⟨2027, 3, 10⟩ = .nein ∧
-    Anordnung.kundmachungRechtzeitig ⟨2027, 1, 24⟩ ⟨2027, 3, 7⟩ = .offen := by
+    Anordnung.kundmachungRechtzeitig ⟨2027, 1, 24⟩ ⟨2027, 3, 7⟩ = .ja ∧
+    Anordnung.kundmachungRechtzeitig ⟨2027, 1, 25⟩ ⟨2027, 3, 7⟩ = .nein := by
   decide
 
 /-- **Frage:** Wie viel Geld bekommt eine Gemeinde in Kärnten für eine Landesvolksbefragung, wenn 30 000 Personen im Wählerverzeichnis stehen?
