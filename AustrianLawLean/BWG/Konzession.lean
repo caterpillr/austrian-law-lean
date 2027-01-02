@@ -13,8 +13,9 @@ Zitate:
   Konzession gemäß dem ersten Satz jedoch nicht zulässig, es sei denn, das Unternehmen erfüllt die Voraussetzungen gemäß
   Art. 4 Abs. 1 Nr. 1 Buchstabe b der Verordnung (EU) Nr. 575/2013.“
 * **§ 4 Abs 2:** „Die Konzession ist bei sonstiger Nichtigkeit schriftlich zu erteilen; […]“.
-* **§ 103 Z 5 (zu § 4 Abs 1):** „Soweit ein Kreditinstitut bei Inkrafttreten dieses Bundesgesetzes nach den bisherigen
-  gesetzlichen Bestimmungen Bankgeschäfte betreiben durfte, ist eine Konzession gemäß § 4 Abs. 1 nicht erforderlich.“
+
+Nicht wörtlich zitiert: Nach § 103 Z 5 (Übergang zu § 4 Abs 1) braucht keine Konzession, wer beim Inkrafttreten des Gesetzes nach
+den früheren Bestimmungen Bankgeschäfte betreiben durfte, soweit die Berechtigung reicht.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 

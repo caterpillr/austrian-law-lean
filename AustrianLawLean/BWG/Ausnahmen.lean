@@ -21,7 +21,7 @@ Zitate:
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Künftige Fassung:** Nach § 107 Abs 122 (BGBl. I Nr. 88/2026) tritt § 3 Abs 7 mit Ablauf des 31. Dezember 2027 außer Kraft,
-Abs 8 erhält mit 1. Jänner 2028 eine neue Fassung (abgefragt mit `--datum 2028-01-01`, `NOR40280868`). § 3 Abs 9 ist ab
+Abs 8 erhält mit 1. Jänner 2028 eine neue Fassung (abgefragt mit `--datum 2028-01-01`). § 3 Abs 9 ist ab
 20. November 2026 anzuwenden (§ 107 Abs 121).
 
 ## Rechtsprechung
@@ -231,7 +231,7 @@ theorem bwg_abs1_je_ziffer :
 
 /-! ## Abs 2 und 2a: Liquiditätsregeln -/
 
-/-- Was § 3 Abs 2 je Ziffer verlangt; „ohne Spareinlagenkonzession“ steht im Feld `keineSpareinlagenkonzession`. -/
+/-- Was § 3 Abs 2 je Ziffer verlangt; dass keine Spareinlagenkonzession bestehen darf, steht im Feld `keineSpareinlagenkonzession`. -/
 inductive Spezialinstitut where
   /-- Z 1: laut Satzung ausschließlich oder überwiegend Geldmarkt-, Konsortial-, Treuhand- oder Auftragsgeschäfte. -/
   | geldmarktUndAuftrag (ausschliesslichOderUeberwiegend : Bool)

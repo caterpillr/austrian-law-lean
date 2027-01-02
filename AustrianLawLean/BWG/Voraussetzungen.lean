@@ -17,8 +17,9 @@ Zitate:
   kann auf Antrag eine Überschreitung der Begrenzung um eine Tätigkeit als Mitglied eines Aufsichtsrates genehmigen;“.
 * **§ 5 Abs 4:** „Ein Kreditinstitut ist von erheblicher Bedeutung, wenn seine Bilanzsumme im Durchschnitt zu den jeweiligen
   Stichtagen der letzten drei abgeschlossenen Geschäftsjahre 5 Milliarden Euro erreicht oder überschritten hat; […]“.
-* **§ 103q Anm. (zu § 5 Abs 1 Z 9a):** „§ 5 Abs. 1 Z 9a dritter Satz ist auf Tätigkeiten als Mitglied eines Aufsichtsrates,
-  die ein Geschäftsleiter bereits am 31. Dezember 2013 innehatte, nicht anzuwenden. […]“.
+
+Nicht wörtlich zitiert: Nach dem Übergangsteil (zu § 5 Abs 1 Z 9a) zählen Aufsichtsratsmandate, die ein Geschäftsleiter schon am
+31. Dezember 2013 innehatte, nicht mit, außer bei Instituten mit Systemgefährdung.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
