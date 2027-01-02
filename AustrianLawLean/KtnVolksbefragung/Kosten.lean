@@ -1,0 +1,85 @@
+import AustrianLawLean.Grundlagen.Datum
+
+/-!
+# Kärntner Volksbefragung: Bauschbetrag für die Gemeinden (§ 18 K-VbefrG und Verordnung 20000964)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht in der Fassung vom 2. Jänner 2027.
+* Gesetz Nr. 10000058, § 18 (Dokumentnummer `LKT12000470`, seit 19. 3. 1975 unverändert). Abs 2: „Die übrigen Kosten werden von den
+  Gemeinden getragen. Die den Gemeinden erwachsenden Kosten werden nach Maßgabe des Abs. 3 zu einem Drittel vom Land ersetzt.“
+  Abs 3: „Der Kostenersatz nach Abs. 2 hat binnen acht Wochen nach der Durchführung einer Volksbefragung in Bauschbeträgen zu erfolgen.
+  Diese sind durch Verordnung der Landesregierung festzusetzen. Für die Berechnung des Kostenersatzes ist die Anzahl der im abgeschlossenen
+  Wählerverzeichnis verzeichneten Personen maßgebend.“
+* Gesetz Nr. 20000964, Verordnung „Volksbefragungsgesetz; Bauschbeträge bei der Durchführung einer Landesvolksbefragung“ (Dokumentnummern
+  `LKT40020095` für § 1, `LKT40020096` für § 2, in Kraft seit 16. 1. 2025). § 1: „Für die übrigen den Gemeinden erwachsenden Kosten wird ein
+  Betrag von € 1,50 je verzeichneter Person im Wählerverzeichnis (Stimmverzeichnis), als Kostenersatz festgesetzt.“ § 2: „Für die Berechnung
+  ist das für die Volksbefragung abgeschlossene Wählerverzeichnis (Stimmverzeichnis) maßgebend.“
+
+Rechtsprechung: die Abfrage „Volksbefragung UND Bauschbetrag“ hat im RIS (Justiz) keinen Treffer; die VfGH-Rechtssätze zur Volksbefragung
+erwähnen den Bauschbetrag nicht. Die Lvwg- und Vfgh-Abfragen zum Bauschbetrag sind nicht gesondert gelaufen (siehe `PRUEFBLATT.md`).
+
+## Geltungsbeginn
+
+Die Verordnung gilt seit dem 16. Jänner 2025. Für Volksbefragungen davor gibt `bauschbetragCent` `none` aus: Die frühere Verordnung ist hier
+nicht geprüft. § 18 Abs 2 und 3 gelten in der Fassung seit 1975.
+
+## Befunde
+
+* **Der Betrag ist 1,50 Euro je Person im abgeschlossenen Wählerverzeichnis, nicht im Stimmverzeichnis der Gemeinde (`bauschbetragCent`).**
+  Die Verordnung spricht vom Stimmverzeichnis, § 18 Abs 3 vom abgeschlossenen Wählerverzeichnis; beides ist in § 2 der Verordnung als dieselbe
+  Zahl gemeint (Lesart, siehe unten).
+* **Lesart: Ist 1,50 Euro der ganze Kostenersatz oder das Drittel des Landes?** § 18 Abs 2 sagt, die Gemeindekosten würden „zu einem Drittel
+  vom Land ersetzt“. Die Verordnung setzt „den Kostenersatz“ auf 1,50 Euro je Person fest, ohne zu sagen, ob das der Drittelanteil ist. Das
+  Modell rechnet 1,50 Euro als den ganzen Kostenersatz, die Lesart ist nicht entschieden. Bei 120 000 Personen wären es 180 000 Euro.
+* **Der Betrag hängt an der Zahl, nicht an den Kosten (`bauschbetragCent`).** Die Gemeinden bekommen dieselbe Summe, gleich wie viel sie
+  tatsächlich ausgegeben haben; das Gesetz nennt keine Obergrenze und keine Abrechnung.
+* **Acht Wochen Zahlungsfrist sind nicht modelliert.** Es ist eine Frist nach der Durchführung, deren Ende auf einen Sonntag oder Feiertag
+  fallen kann; das Gesetz sagt nichts zur Verschiebung. Siehe `Nicht modelliert`.
+
+## Nicht modelliert
+
+@nicht-modelliert 10000058/p18/abs1: die Kosten für Papier und Drucksorten trägt das Land; keine Rechnung
+@nicht-modelliert 10000058/p18/abs2: der Drittelanteil des Landes; die Lesart dazu steht im Kopf und wird nicht gerechnet
+@nicht-modelliert 10000058/p18/abs3/satz2: Zahlungsfrist von acht Wochen nach der Durchführung; Fristende mit ungeklärter Verschiebung
+-/
+
+namespace AustrianLawLean.KtnVolksbefragung.Kosten
+
+open AustrianLawLean.Grundlagen
+
+/-- Der Bauschbetrag in Cent: 150 Cent je verzeichneter Person im Wählerverzeichnis (Verordnung § 1). Die Lesart, ob das der ganze
+    Kostenersatz oder das Drittel des Landes ist (§ 18 Abs 2), ist im Kopf genannt und hier nicht entschieden.
+    @key 20000964/p1 -/
+def bauschbetragCent (personen : Nat) : Nat :=
+  personen * 150
+
+/-- Der Bauschbetrag für eine Volksbefragung, die am Tag `durchfuehrung` stattfindet. Stichtag 16. 1. 2025 (Geltungsbeginn der
+    Verordnung): davor gibt es keine geprüfte Verordnung, also `none`.
+    Der Anspruch nach § 18 Abs 3 (Bauschbeträge, Kostenersatz nach der Durchführung) ist die Regel dahinter.
+    @key 10000058/p18/abs3/satz1
+    @key 20000964/p2 -/
+def bauschbetragFuer (durchfuehrung : Datum) (personen : Nat) : Option Nat :=
+  let stichtag : Datum := ⟨2025, 1, 16⟩
+  if Datum.lt durchfuehrung stichtag then none
+  else some (bauschbetragCent personen)
+
+/-! ## Beispiele und Sätze -/
+
+/-- Beispiel: 120 000 Personen im abgeschlossenen Wählerverzeichnis ergeben 18 000 000 Cent, also 180 000 Euro. -/
+example : bauschbetragCent 120000 = 18000000 := by decide
+
+/-- Beispiel: keine verzeichnete Person ergibt 0 Cent; das ist die Zahl, nicht das Fehlen einer Angabe. -/
+example : bauschbetragCent 0 = 0 := by decide
+
+/-- Beispiel (Grenze der Geltung): am 15. 1. 2025 gibt es keine geprüfte Verordnung, am 16. 1. 2025 schon. -/
+example : bauschbetragFuer ⟨2025, 1, 15⟩ 1000 = none := by decide
+example : bauschbetragFuer ⟨2025, 1, 16⟩ 1000 = some 150000 := by decide
+
+/-- Die Summe ist additiv über die Personen: zwei Wählerverzeichnisse, die zusammen abgerechnet werden, ergeben dieselbe Summe wie
+    getrennt (ausgewiesen, nur die Definition entfaltet). -/
+theorem bauschbetrag_additiv (a b : Nat) : bauschbetragCent (a + b) = bauschbetragCent a + bauschbetragCent b := by
+  unfold bauschbetragCent
+  omega
+
+end AustrianLawLean.KtnVolksbefragung.Kosten
