@@ -16,7 +16,7 @@ Fassung: RIS, Landesrecht in der Fassung vom 2. Jänner 2027.
   Betrag von € 1,50 je verzeichneter Person im Wählerverzeichnis (Stimmverzeichnis), als Kostenersatz festgesetzt.“ § 2: „Für die Berechnung
   ist das für die Volksbefragung abgeschlossene Wählerverzeichnis (Stimmverzeichnis) maßgebend.“
 
-Rechtsprechung: die Abfrage „Volksbefragung UND Bauschbetrag“ hat im RIS (Justiz) keinen Treffer; die VfGH-Rechtssätze zur Volksbefragung
+Rechtsprechung: die Abfrage ‚Volksbefragung UND Bauschbetrag‘ hat im RIS (Justiz) keinen Treffer; die VfGH-Rechtssätze zur Volksbefragung
 erwähnen den Bauschbetrag nicht. Die Lvwg- und Vfgh-Abfragen zum Bauschbetrag sind nicht gesondert gelaufen (Prüfblatt der Arbeitsmappe, Abschnitt 3).
 
 ## Geltungsbeginn

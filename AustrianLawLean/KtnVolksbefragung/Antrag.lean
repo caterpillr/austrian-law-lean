@@ -57,7 +57,7 @@ eingebracht werden, gibt `antragPruefung` `offen` aus (frühere Fassungen nicht 
 
 **Annahmen (Lesarten):**
 (1) „Mindestens ein Drittel“ der Mitglieder: Bruch wird nicht gerundet, `3 · u ≥ m`.
-(2) „Nur ein Verlangen pro Mitglied und Gesetzgebungsperiode“ (Abs 2b): die Zählung der Verlangen ist eine Eingabe.
+(2) ‚Nur ein Verlangen pro Mitglied und Gesetzgebungsperiode‘ (Abs 2b): die Zählung der Verlangen ist eine Eingabe.
 
 ## Nicht modelliert
 

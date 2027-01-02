@@ -131,8 +131,7 @@ def antwortenZulaessig (anzahl : Nat) : Bool :=
   anzahl == 2 || anzahl == 3
 
 /-- § 2 Abs 6 K-VbefrG: die Kundmachung ist spätestens sechs Wochen vor dem Abstimmungstag vorzunehmen, also 42 Tage vorher.
-    Zurückgerechnet ohne Verschiebung: § 18b verweist auf § 87 Abs 1 K-LTWO („Der Beginn und Lauf einer … Frist wird durch Sonntage oder
-    andere gesetzliche Feiertage nicht behindert“). Vor dem Jahr 2000 gibt es keine Tageszahl, dann `offen`.
+    Zurückgerechnet ohne Verschiebung: § 18b verweist auf § 87 Abs 1 K-LTWO (‚Beginn und Lauf einer Frist werden durch Sonntage und gesetzliche Feiertage nicht behindert‘). Vor dem Jahr 2000 gibt es keine Tageszahl, dann `offen`.
     Überschneidet die Frist den Zeitraum der COVID-19-Hemmung (22. 3. bis 30. 4. 2020), ist es `offen`: die Hemmung ist hier nicht gerechnet.
     @key 10000058/p2/abs6 -/
 def kundmachungRechtzeitig (kundmachung abstimmungstag : Datum) : Wertung.Wertung :=
