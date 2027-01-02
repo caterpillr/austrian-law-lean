@@ -1,0 +1,116 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000103",
+  "indizes": [
+    "20 Dienstrecht (D)",
+    "20/10 Dienst-, Besoldungs- und Pensionsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr UFG 1967",
+      "gesetzesnummer": "20000103",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40012600",
+      "hash": "sha256:379e2f1b3a55049a850ef679a41bb02d7dd5ff0bed9e8d9aecb26be942ac8ab8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrUFG/Versehrtenrente.lean"
+      ],
+      "notiz": "Fassung ab 1. 1. 2018 (Vorfassung nicht gelesen)"
+    },
+    {
+      "kurz": "Wr UFG 1967",
+      "gesetzesnummer": "20000103",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40002201",
+      "hash": "sha256:41e3b0307c03365166dad347c6047efb4e0e6aed75192d4f8cf2cecd36a8dd31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrUFG/Versehrtenrente.lean"
+      ]
+    },
+    {
+      "kurz": "Wr UFG 1967",
+      "gesetzesnummer": "20000103",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40002203",
+      "hash": "sha256:6db0e0555c417d43d26a5c1b347da50a5715051e9fc75e1845f73d9784542762",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrUFG/Versehrtenrente.lean"
+      ]
+    },
+    {
+      "kurz": "Wr UFG 1967",
+      "gesetzesnummer": "20000103",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LWI40002209",
+      "hash": "sha256:914c21405e69e4ed4cc70377e3c82421d34967d4322cca88fd67c8645fe0bda4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrUFG/Versehrtenrente.lean"
+      ]
+    },
+    {
+      "kurz": "Wr UFG 1967",
+      "gesetzesnummer": "20000103",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LWI40015910",
+      "hash": "sha256:73f38d1257a759cd766f65448accf00b30a42ddeb5a04026b03424ecfa9d641c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrUFG/Versehrtenrente.lean"
+      ],
+      "notiz": "nur die Eingabe Bemessungsgrundlage (Abs 1) zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Wr UFG 1967 §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrUFG/Versehrtenrente.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wr UFG 1967 §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrUFG/Versehrtenrente.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wr UFG 1967 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrUFG/Versehrtenrente.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wr UFG 1967 §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrUFG/Versehrtenrente.lean"
+      ]
+    }
+  ]
+}

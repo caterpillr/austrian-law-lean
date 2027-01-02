@@ -1,0 +1,57 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10001125",
+  "indizes": [
+    "1 Landesverfassung und Landesverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "LT-UAVO",
+      "gesetzesnummer": "10001125",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40009259",
+      "hash": "sha256:3d917234624a615cc04f9048addfc938e41b8a5532fa423df7096e6c780048ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLTUAVO/Einsetzung.lean"
+      ],
+      "historisch": [
+        "LSB12014201"
+      ]
+    },
+    {
+      "kurz": "LT-UAVO",
+      "gesetzesnummer": "10001125",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40000340",
+      "hash": "sha256:1952864abf3591a900a74ddb886a879c49da9ddb5c671c24fe43ae4969654f86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLTUAVO/Einsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "LT-UAVO",
+      "gesetzesnummer": "10001125",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LSB40009262",
+      "hash": "sha256:a336a6253ef382989273a179c6c97fcf2a7da6a4c36751eabed2a921afdf9285",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLTUAVO/Einsetzung.lean"
+      ],
+      "historisch": [
+        "LSB12014217"
+      ]
+    }
+  ]
+}

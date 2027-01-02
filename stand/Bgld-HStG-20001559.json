@@ -1,0 +1,51 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001559",
+  "indizes": [
+    "3210 Landeshaushalt"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. HStG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001559",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40029104",
+      "hash": "sha256:a986f51838a909990dfb16e9f12b54011751792ee7e6349b941e748a462dd237",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BgldHStG/Haushaltsstabilitaet.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. HStG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001559",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG40029107",
+      "hash": "sha256:3f5869d768a62a3007cf647cf0bf96a9483fa52658f5c2fb6f1040066c1fb7ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BgldHStG/Haushaltsstabilitaet.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. HStG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001559",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG40029109",
+      "hash": "sha256:8877e67b3431ff0852495d7c7062b3d1bec49203bda5e4b9578e1cb16b51e2ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BgldHStG/Haushaltsstabilitaet.lean"
+      ]
+    }
+  ]
+}
