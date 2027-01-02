@@ -39,6 +39,17 @@ Zu den neuen Bestimmungen ist keine Entscheidung übernommen.
 
 **Modell:** Die Wesentlichkeit beginnt bei genau 15 vH (Abs 2 ist die Definition).
 
+### Schwelle nur auf konsolidierter Lage erreicht
+
+**Art:** Wortlaut
+
+**Wortlaut:** § 20c Abs 3 regelt, wer anzeigt, wenn der Schwellenwert „nur auf Einzelbasis“ oder „auf Einzelbasis und auf Basis der
+konsolidierten Lage“ überschritten wird, nicht den Fall nur auf konsolidierter Lage.
+
+**Rechtsprechung:** keine übernommen.
+
+**Modell:** Bei Kreditinstituten ist dieser Fall für beide Behörden `offen`.
+
 ### Wer bei einer konzessionierten Finanzholding anzuzeigen ist
 
 **Art:** Wortlaut
@@ -86,6 +97,7 @@ namespace AustrianLawLean.BWG.Transaktionen
 open Grundlagen Grundlagen.Wertung
 open AustrianLawLean.BWG.Beurteilungsverfahren
 open AustrianLawLean.BWG.Beteiligung
+open AustrianLawLean.BWG.Geltungsausnahme
 
 /-- § 20c Abs 2: wesentlich ab 15 vH der anrechenbaren Eigenmittel (Cent). * @key p20c/abs2 -/
 def wesentlich (beteiligung eigenmittel : Nat) : Bool := decide (0 < eigenmittel ∧ 15 * eigenmittel ≤ beteiligung * 100)
@@ -115,16 +127,17 @@ structure Empfaenger where
     * @key p20c/abs3/satz2
     * @key p20c/abs3/satz4
     * @key p20c/abs4 -/
-def empfaenger (e : Erwerber) (einzeln konsolidiert fmaIstKonsolidierende : Bool) : Empfaenger :=
-  match e with
+def empfaenger (s : Sonderstellung) (e : Erwerber) (einzeln konsolidiert fmaIstKonsolidierende : Bool) : Empfaenger :=
+  let roh : Empfaenger := match e with
   | .kreditinstitut =>
     if einzeln then ⟨.ja, Wertung.ofBool konsolidiert⟩
-    else if konsolidiert then ⟨.ja, .offen⟩
+    else if konsolidiert then ⟨.offen, .offen⟩
     else ⟨.nein, .nein⟩
   | .holding7b =>
     if konsolidiert then ⟨Wertung.ofBool fmaIstKonsolidierende, .ja⟩ else ⟨.nein, .nein⟩
   | .holding21a =>
     if konsolidiert then ⟨Wertung.ofBool fmaIstKonsolidierende, .ja⟩ else ⟨.nein, .nein⟩
+  ⟨unter s roh.fma, unter s roh.konsolidierende⟩
 
 /-- § 20d Abs 1 Satz 1: Bestätigung binnen zehn Arbeitstagen. * @key p20d/abs1/satz1 -/
 def bestaetigungWesentlich (k : Kalender) (vollstaendig bestaetigt : Datum) : Wertung :=
@@ -183,15 +196,16 @@ def vorgabeZulaessig : Vorgabe → Bool
   | .kriterium => true
 
 /-- § 20g: Muss die beabsichtigte Veräußerung vorher schriftlich angezeigt werden? * @key p20g/t1/satz1 -/
-def veraeusserungAnzeigepflicht (beabsichtigtVeraeussert : Bool) (beteiligung eigenmittel : Nat) : Bool :=
-  beabsichtigtVeraeussert && wesentlich beteiligung eigenmittel
+def veraeusserungAnzeigepflicht (s : Sonderstellung) (beabsichtigtVeraeussert : Bool) (beteiligung eigenmittel : Nat) : Wertung :=
+  unter s (Wertung.ofBool (beabsichtigtVeraeussert && wesentlich beteiligung eigenmittel))
 
 /-- § 20h Satz 1: Muss die FMA einschreiten? Bei fehlender Anzeige oder Erwerb entgegen Untersagung. * @key p20h/t1/satz1 -/
 def fmaEinschreitenWesentlich (ohneAnzeige gegenUntersagung : Bool) : Bool := ohneAnzeige || gegenUntersagung
 
 /-- § 20h Satz 2: Ruhen die Stimmrechte? Nur bei Erwerb entgegen einer Untersagung, bis zur Feststellung, dass ihr Grund
     weggefallen ist. * @key p20h/t1/satz2 -/
-def ruhenWesentlich (gegenUntersagung grundWeggefallenFestgestellt : Bool) : Bool := gegenUntersagung && !grundWeggefallenFestgestellt
+def ruhenWesentlich (s : Sonderstellung) (gegenUntersagung grundWeggefallenFestgestellt : Bool) : Wertung :=
+  unter s (Wertung.ofBool (gegenUntersagung && !grundWeggefallenFestgestellt))
 
 /-- § 20i Abs 4: Welche Übertragungen bleiben außer Betracht? -/
 inductive Ausnahme where
@@ -249,8 +263,9 @@ def uebertragungWesentlich (innerhalbDerGruppe : Bool) (vermoegen verbindlichkei
     * @key p20i/abs1/satz1
     * @key p20i/abs2/satz1
     * @key p20i/abs2/satz2 -/
-def uebertragungAnzeigepflicht (kreditinstitutOderHolding7b : Bool) (wesentlichFuerDiesesUnternehmen : Wertung) : Wertung :=
-  (Wertung.ofBool kreditinstitutOderHolding7b).und wesentlichFuerDiesesUnternehmen
+def uebertragungAnzeigepflicht (s : Sonderstellung) (kreditinstitutOderHolding7b : Bool)
+    (wesentlichFuerDiesesUnternehmen : Wertung) : Wertung :=
+  unter s ((Wertung.ofBool kreditinstitutOderHolding7b).und wesentlichFuerDiesesUnternehmen)
 
 /-- § 20i Abs 1 Satz 2: Bestätigung der FMA binnen zehn Arbeitstagen. * @key p20i/abs1/satz2 -/
 def bestaetigungUebertragung (k : Kalender) (erhalten bestaetigt : Datum) : Wertung :=
@@ -264,17 +279,20 @@ def massnahmenUebertragung (anzeigepflichtig angezeigtVorher : Bool) : Bool := a
 /-- **Wesentliche Beteiligung:** ab genau 15 vH; Anzeigeempfänger je Erwerber; bei Kreditinstituten nur konsolidiert `offen`. -/
 theorem bwg_wesentlich :
     wesentlich 1500 10000 = true ∧ wesentlich 1499 10000 = false ∧ wesentlich 0 0 = false ∧ wesentlich 5 0 = false ∧
-    empfaenger .kreditinstitut true false false = ⟨.ja, .nein⟩ ∧ empfaenger .kreditinstitut true true false = ⟨.ja, .ja⟩ ∧
-    empfaenger .kreditinstitut false true false = ⟨.ja, .offen⟩ ∧ empfaenger .kreditinstitut false false true = ⟨.nein, .nein⟩ ∧
-    empfaenger .holding7b true true false = ⟨.nein, .ja⟩ ∧ empfaenger .holding7b true true true = ⟨.ja, .ja⟩ ∧
-    empfaenger .holding7b true false true = ⟨.nein, .nein⟩ ∧ empfaenger .holding21a false true false = ⟨.nein, .ja⟩ ∧
-    empfaenger .holding21a false false true = ⟨.nein, .nein⟩ ∧
-    veraeusserungAnzeigepflicht true 1500 10000 = true ∧ veraeusserungAnzeigepflicht false 1500 10000 = false ∧
-    veraeusserungAnzeigepflicht true 1400 10000 = false ∧
+    empfaenger .keine .kreditinstitut true false false = ⟨.ja, .nein⟩ ∧ empfaenger .keine .kreditinstitut true true false = ⟨.ja, .ja⟩ ∧
+    empfaenger .keine .kreditinstitut false true false = ⟨.offen, .offen⟩ ∧ empfaenger .keine .kreditinstitut false false true = ⟨.nein, .nein⟩ ∧
+    empfaenger .keine .holding7b true true false = ⟨.nein, .ja⟩ ∧ empfaenger .keine .holding7b true true true = ⟨.ja, .ja⟩ ∧
+    empfaenger .keine .holding7b true false true = ⟨.nein, .nein⟩ ∧ empfaenger .keine .holding21a false true false = ⟨.nein, .ja⟩ ∧
+    empfaenger .keine .holding21a false false true = ⟨.nein, .nein⟩ ∧
+    veraeusserungAnzeigepflicht .keine true 1500 10000 = .ja ∧ veraeusserungAnzeigepflicht .keine false 1500 10000 = .nein ∧
+    veraeusserungAnzeigepflicht .keine true 1400 10000 = .nein ∧ veraeusserungAnzeigepflicht .foerderKreditinstitut true 1500 10000 = .nein ∧
+    empfaenger .foerderKreditinstitut .kreditinstitut true true false = ⟨.nein, .nein⟩ ∧
+    empfaenger .investmentgeschaeft .kreditinstitut true false false = ⟨.offen, .nein⟩ ∧
     fmaEinschreitenWesentlich true false = true ∧ fmaEinschreitenWesentlich false true = true ∧
     fmaEinschreitenWesentlich false false = false ∧
-    ruhenWesentlich true false = true ∧ ruhenWesentlich true true = false ∧ ruhenWesentlich false false = false ∧
-    stimmrechteRuhen (some .keineAnzeige) false false = true ∧
+    ruhenWesentlich .keine true false = .ja ∧ ruhenWesentlich .keine true true = .nein ∧ ruhenWesentlich .keine false false = .nein ∧
+    ruhenWesentlich .foerderKreditinstitut true false = .nein ∧ ruhenWesentlich .investmentgeschaeft true false = .offen ∧
+    stimmrechteRuhen .keine (some .keineAnzeige) false false = .ja ∧
     erstreckungsgrundWesentlich true false = true ∧ erstreckungsgrundWesentlich false true = true ∧
     erstreckungsgrundWesentlich false false = false ∧
     absehenZulaessig true false = true ∧ absehenZulaessig false true = true ∧ absehenZulaessig false false = false ∧
@@ -299,7 +317,8 @@ theorem bwg_uebertragung :
     ausserBetracht .deckungsstock true = true ∧ ausserBetracht .deckungsstock false = false ∧
     ausserBetracht .verbriefung true = true ∧ ausserBetracht .verbriefung false = false ∧
     ausserBetracht .abwicklung false = true ∧
-    uebertragungAnzeigepflicht true .ja = .ja ∧ uebertragungAnzeigepflicht false .ja = .nein ∧
+    uebertragungAnzeigepflicht .keine true .ja = .ja ∧ uebertragungAnzeigepflicht .keine false .ja = .nein ∧
+    uebertragungAnzeigepflicht .foerderKreditinstitut true .ja = .nein ∧
     massnahmenUebertragung true false = true ∧ massnahmenUebertragung true true = false ∧
     massnahmenUebertragung false false = false := by
   decide +kernel

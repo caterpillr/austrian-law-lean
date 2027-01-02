@@ -1,4 +1,5 @@
 import AustrianLawLean.BWG.Beurteilungsverfahren
+import AustrianLawLean.BWG.Geltungsausnahme
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
@@ -48,7 +49,8 @@ Vorschriften bei Bewilligungen nach § 21 Abs 1 sinngemäß gelten; die Bewillig
 Wer eine Anzeige nicht vorher erstattet, verliert die Stimmrechte von Gesetzes wegen, bis die FMA feststellt, dass der Erwerb
 nicht untersagt worden wäre.
 
-**Annahmen:** Die Anteile sind nach dem Börsegesetz 2018 zugerechnet (§ 20 Abs 7). Anteile in Hundertstel Prozent. Der erstmalige
+**Annahmen:** Für Förder-Kreditinstitute und Investmentgeschäft gilt `BWG.Geltungsausnahme`; das Verfahren (§ 20a) setzt voraus, dass die
+Anzeigepflicht besteht. Die Anteile sind nach dem Börsegesetz 2018 zugerechnet (§ 20 Abs 7). Anteile in Hundertstel Prozent. Der erstmalige
 Erwerb einer qualifizierten Beteiligung ist anzeigepflichtig (das stützt Abs 1 Satz 2, Abs 3); der Nachsatz „mit der Folge“ gilt
 für die Erhöhung. Wer genau auf einer Schwelle steht und darüber hinausgeht: `offen` (Wortlaut „erreichen oder überschreiten“).
 
@@ -79,6 +81,7 @@ namespace AustrianLawLean.BWG.Beteiligung
 
 open Grundlagen Grundlagen.Wertung
 open AustrianLawLean.BWG.Beurteilungsverfahren
+open AustrianLawLean.BWG.Geltungsausnahme
 
 /-- Die Beteiligung eines Erwerbers oder der gemeinsam handelnden Personen. Anteile in Hundertstel Prozent (1000 = 10 vH). -/
 structure Lage where
@@ -110,27 +113,27 @@ def schwelleErreicht (vorher nachher t : Nat) : Wertung :=
   else .nein
 
 /-- § 20 Abs 1: Muss der beschlossene Erwerb oder die Erhöhung vorher angezeigt werden? * @key p20/abs1/satz1 -/
-def anzeigepflichtErwerb (vorher nachher : Lage) : Wertung :=
+def anzeigepflichtErwerb (s : Sonderstellung) (vorher nachher : Lage) : Wertung :=
   let erstmals : Wertung := (qualifiziert vorher).nicht.und (qualifiziert nachher)
   let stufe : Wertung :=
     [2000, 3000, 5000].foldl (fun w t =>
       w.oder ((schwelleErreicht vorher.stimmen nachher.stimmen t).oder (schwelleErreicht vorher.kapital nachher.kapital t)))
       Wertung.nein
   let tochter : Wertung := Wertung.ofBool (!vorher.tochter && nachher.tochter)
-  erstmals.oder ((stufe.oder tochter).und (qualifiziert nachher))
+  unter s (erstmals.oder ((stufe.oder tochter).und (qualifiziert nachher)))
 
 /-- Unterschreiten einer Schwelle. -/
 def schwelleUnterschritten (vorher nachher t : Nat) : Bool := decide (t ≤ vorher ∧ nachher < t)
 
 /-- § 20 Abs 2: Muss die beschlossene Aufgabe oder das Unterschreiten vorher angezeigt werden? Der Verlust der Stellung als
     Mutterunternehmen ist keine der „Grenzen“ und für sich `offen`. * @key p20/abs2 -/
-def anzeigepflichtAufgabe (vorher nachher : Lage) : Wertung :=
+def anzeigepflichtAufgabe (s : Sonderstellung) (vorher nachher : Lage) : Wertung :=
   let aufgabe : Wertung := (qualifiziert vorher).und (qualifiziert nachher).nicht
   let stufe : Wertung := Wertung.ofBool
     ([2000, 3000, 5000].any (fun t =>
       schwelleUnterschritten vorher.stimmen nachher.stimmen t || schwelleUnterschritten vorher.kapital nachher.kapital t))
   let tochterweg : Wertung := if vorher.tochter && !nachher.tochter then .offen else .nein
-  (aufgabe.oder (stufe.und (qualifiziert vorher))).oder tochterweg
+  unter s ((aufgabe.oder (stufe.und (qualifiziert vorher))).oder tochterweg)
 
 /-- Wurde vorher (und schriftlich) angezeigt? Anzeige am Tag des Vollzugs: `offen`. * @key p20/abs1/satz1 -/
 def zuvorAngezeigt (schriftlich : Bool) (angezeigt : Option Datum) (vollzug : Datum) : Wertung :=
@@ -143,12 +146,15 @@ def zuvorAngezeigt (schriftlich : Bool) (angezeigt : Option Datum) (vollzug : Da
     else .nein
 
 /-- § 20 Abs 3: Muss die Bank der FMA anzeigen? Sobald sie Kenntnis hat. * @key p20/abs3 -/
-def bankMussAnzeigen (aenderungAnBeteiligungOderSchwelle kenntnis : Bool) : Bool := aenderungAnBeteiligungOderSchwelle && kenntnis
+def bankMussAnzeigen (s : Sonderstellung) (aenderungAnBeteiligungOderSchwelle kenntnis : Bool) : Wertung :=
+  unter s (Wertung.ofBool (aenderungAnBeteiligungOderSchwelle && kenntnis))
 
 /-- Die Fälle des § 20 Abs 4 Satz 1. -/
 inductive Verstoss where
-  /-- Die vorherige Anzeige wurde nicht erstattet. -/
+  /-- Die vorherige Anzeige des Erwerbs wurde nicht erstattet. -/
   | keineAnzeige
+  /-- Die vorherige Anzeige der Aufgabe oder des Unterschreitens wurde nicht erstattet. -/
+  | keineAnzeigeDerAufgabe
   /-- Erwerb entgegen einer Untersagung (§ 20a Abs 2). -/
   | gegenUntersagung
   /-- Erwerb während des Beurteilungszeitraums (§ 20a Abs 1). -/
@@ -158,14 +164,23 @@ inductive Verstoss where
   deriving DecidableEq, Repr
 
 /-- § 20 Abs 4 Satz 1: Muss die FMA geeignete Maßnahmen ergreifen? * @key p20/abs4/satz1 -/
-def fmaMussEinschreiten (v : Option Verstoss) : Bool := v.isSome
+def fmaMussEinschreiten (s : Sonderstellung) (v : Option Verstoss) : Wertung := unter s (Wertung.ofBool v.isSome)
 
 /-- § 20 Abs 4 Satz 2: Ruhen die Stimmrechte von Gesetzes wegen? Bis die FMA feststellt, dass der Erwerb nicht untersagt worden
-    wäre, oder dass der Grund der erfolgten Untersagung nicht mehr besteht. * @key p20/abs4/satz2
+    wäre, oder dass der Grund der erfolgten Untersagung nicht mehr besteht. Beide Endgründe betreffen einen Erwerb; ob die
+    Stimmrechte auch bei unterlassener Anzeige einer Aufgabe ruhen, ist `offen`. * @key p20/abs4/satz2
     * @key p20/abs4/z1
     * @key p20/abs4/z2 -/
-def stimmrechteRuhen (v : Option Verstoss) (waereNichtUntersagtFestgestellt grundWeggefallenFestgestellt : Bool) : Bool :=
-  v.isSome && !(waereNichtUntersagtFestgestellt || grundWeggefallenFestgestellt)
+def stimmrechteRuhen (s : Sonderstellung) (v : Option Verstoss)
+    (waereNichtUntersagtFestgestellt grundWeggefallenFestgestellt : Bool) : Wertung :=
+  let beendet := waereNichtUntersagtFestgestellt || grundWeggefallenFestgestellt
+  unter s (match v with
+    | none => .nein
+    | some .keineAnzeigeDerAufgabe => if beendet then .nein else .offen
+    | some .keineAnzeige => Wertung.ofBool (!beendet)
+    | some .gegenUntersagung => Wertung.ofBool (!beendet)
+    | some .imBeurteilungszeitraum => Wertung.ofBool (!beendet)
+    | some .ohneBewilligung => Wertung.ofBool (!beendet))
 
 /-- Die ruhenden Stimmrechte: alle Anteile, die die betreffenden Aktionäre halten. -/
 def ruhendeAnteile (ruhen : Bool) (gehalten : Nat) : Nat := if ruhen then gehalten else 0
@@ -317,35 +332,48 @@ private def kein (s k : Nat) : Lage := ⟨s, k, .nein, false⟩
 /-- **Schwellen:** Erstmals 10 vH, dann 20, 30, 50 vH oder Tochter. Genau 20 zu 25 ist `offen`, eine Erhöhung ohne Schwelle nicht
     anzeigepflichtig; gemeinsam Handelnde werden zusammengerechnet; Aufgabe und Unterschreiten ebenso. -/
 theorem bwg_anzeige_schwellen :
-    anzeigepflichtErwerb (kein 900 900) (kein 1000 900) = .ja ∧
-    anzeigepflichtErwerb (kein 900 900) (kein 999 999) = .nein ∧
-    anzeigepflichtErwerb (kein 1500 1500) (kein 1999 1999) = .nein ∧
-    anzeigepflichtErwerb (kein 1500 1500) (kein 2000 1500) = .ja ∧
-    anzeigepflichtErwerb (kein 1500 1500) (kein 1500 3100) = .ja ∧
-    anzeigepflichtErwerb (kein 2500 2500) (kein 4999 4999) = .ja ∧
-    anzeigepflichtErwerb (kein 3100 3100) (kein 4999 4999) = .nein ∧
-    anzeigepflichtErwerb (kein 4000 4000) (kein 5000 4000) = .ja ∧
-    anzeigepflichtErwerb (kein 2000 1500) (kein 2500 1500) = .offen ∧
-    anzeigepflichtErwerb (kein 1500 1500) ⟨1600, 1500, .nein, true⟩ = .ja ∧
-    anzeigepflichtErwerb ⟨500, 500, .nein, false⟩ ⟨500, 500, .ja, false⟩ = .ja ∧
-    anzeigepflichtErwerb (kein 0 0) (zusammen (kein 600 600) (kein 500 500)) = .ja ∧
+    anzeigepflichtErwerb .keine (kein 900 900) (kein 1000 900) = .ja ∧
+    anzeigepflichtErwerb .keine (kein 900 900) (kein 999 999) = .nein ∧
+    anzeigepflichtErwerb .keine (kein 1500 1500) (kein 1999 1999) = .nein ∧
+    anzeigepflichtErwerb .keine (kein 1500 1500) (kein 2000 1500) = .ja ∧
+    anzeigepflichtErwerb .keine (kein 1500 1500) (kein 1500 3100) = .ja ∧
+    anzeigepflichtErwerb .keine (kein 2500 2500) (kein 4999 4999) = .ja ∧
+    anzeigepflichtErwerb .keine (kein 3100 3100) (kein 4999 4999) = .nein ∧
+    anzeigepflichtErwerb .keine (kein 4000 4000) (kein 5000 4000) = .ja ∧
+    anzeigepflichtErwerb .keine (kein 2000 1500) (kein 2500 1500) = .offen ∧
+    anzeigepflichtErwerb .keine (kein 1500 1500) ⟨1600, 1500, .nein, true⟩ = .ja ∧
+    anzeigepflichtErwerb .keine ⟨500, 500, .nein, false⟩ ⟨500, 500, .ja, false⟩ = .ja ∧
+    anzeigepflichtErwerb .keine (kein 0 0) (zusammen (kein 600 600) (kein 500 500)) = .ja ∧
     (zusammen (kein 600 600) (kein 500 500)) = kein 1100 1100 ∧
-    anzeigepflichtAufgabe (kein 1500 1500) (kein 900 900) = .ja ∧
-    anzeigepflichtAufgabe (kein 2000 2000) (kein 1999 2000) = .ja ∧
-    anzeigepflichtAufgabe (kein 2500 2500) (kein 2000 2000) = .nein ∧
-    anzeigepflichtAufgabe (kein 1900 1900) (kein 1500 1500) = .nein ∧
-    anzeigepflichtAufgabe (kein 900 900) (kein 0 0) = .nein ∧
-    anzeigepflichtAufgabe ⟨1500, 1500, .nein, true⟩ ⟨1500, 1500, .nein, false⟩ = .offen := by
+    anzeigepflichtAufgabe .keine (kein 1500 1500) (kein 900 900) = .ja ∧
+    anzeigepflichtAufgabe .keine (kein 2000 2000) (kein 1999 2000) = .ja ∧
+    anzeigepflichtAufgabe .keine (kein 2500 2500) (kein 2000 2000) = .nein ∧
+    anzeigepflichtAufgabe .keine (kein 1900 1900) (kein 1500 1500) = .nein ∧
+    anzeigepflichtAufgabe .keine (kein 900 900) (kein 0 0) = .nein ∧
+    anzeigepflichtAufgabe .keine ⟨1500, 1500, .nein, true⟩ ⟨1500, 1500, .nein, false⟩ = .offen ∧
+    anzeigepflichtErwerb .foerderKreditinstitut (kein 900 900) (kein 1000 900) = .nein ∧
+    anzeigepflichtErwerb .investmentgeschaeft (kein 900 900) (kein 1000 900) = .offen ∧
+    anzeigepflichtAufgabe .foerderKreditinstitut (kein 1500 1500) (kein 900 900) = .nein ∧
+    anzeigepflichtAufgabe .investmentgeschaeft (kein 1500 1500) (kein 900 900) = .offen := by
   decide
 
 /-- **Anzeige und Ruhen:** Ohne Anzeige ruhen die Stimmrechte bis zur Feststellung; das gerichtliche Ruhen setzt eine Anordnung
     voraus. Die Anzeige am Vollzugstag ist offen. -/
 theorem bwg_ruhen :
     let d : Datum := ⟨2027, 5, 10⟩
-    stimmrechteRuhen (some .keineAnzeige) false false = true ∧ stimmrechteRuhen (some .gegenUntersagung) false true = false ∧
-    stimmrechteRuhen (some .imBeurteilungszeitraum) true false = false ∧ stimmrechteRuhen none false false = false ∧
+    stimmrechteRuhen .keine (some .keineAnzeige) false false = .ja ∧ stimmrechteRuhen .keine (some .gegenUntersagung) false true = .nein ∧
+    stimmrechteRuhen .keine (some .imBeurteilungszeitraum) true false = .nein ∧ stimmrechteRuhen .keine none false false = .nein ∧
+    stimmrechteRuhen .keine (some .ohneBewilligung) false false = .ja ∧
+    stimmrechteRuhen .keine (some .gegenUntersagung) false false = .ja ∧
+    stimmrechteRuhen .keine (some .imBeurteilungszeitraum) false false = .ja ∧
+    stimmrechteRuhen .keine (some .keineAnzeigeDerAufgabe) false false = .offen ∧
+    stimmrechteRuhen .keine (some .keineAnzeigeDerAufgabe) true false = .nein ∧
+    stimmrechteRuhen .foerderKreditinstitut (some .keineAnzeige) false false = .nein ∧
+    stimmrechteRuhen .investmentgeschaeft (some .keineAnzeige) false false = .offen ∧
     ruhendeAnteile true 1500 = 1500 ∧ ruhendeAnteile false 1500 = 0 ∧
-    fmaMussEinschreiten (some .ohneBewilligung) = true ∧ fmaMussEinschreiten none = false ∧
+    fmaMussEinschreiten .keine (some .ohneBewilligung) = .ja ∧ fmaMussEinschreiten .keine none = .nein ∧
+    fmaMussEinschreiten .keine (some .keineAnzeigeDerAufgabe) = .ja ∧
+    fmaMussEinschreiten .foerderKreditinstitut (some .keineAnzeige) = .nein ∧
     gerichtlichesRuhen none false false = false ∧ gerichtlichesRuhen (some .dauerDerGefahr) false true = true ∧
     gerichtlichesRuhen (some .dauerDerGefahr) true false = false ∧ gerichtlichesRuhen (some .bisZumVerkauf) true false = true ∧
     gerichtlichesRuhen (some .bisZumVerkauf) false true = false ∧
@@ -356,7 +384,8 @@ theorem bwg_ruhen :
     rechtsmittelGegenVerguetung false false = false ∧
     anzeigeGemeinsamGenuegt true false false = true ∧ anzeigeGemeinsamGenuegt false false false = false ∧
     anzeigeGemeinsamGenuegt false true false = true ∧ anzeigeGemeinsamGenuegt false false true = true ∧
-    bankMussAnzeigen true true = true ∧ bankMussAnzeigen true false = false ∧ bankMussAnzeigen false true = false ∧
+    bankMussAnzeigen .keine true true = .ja ∧ bankMussAnzeigen .keine true false = .nein ∧ bankMussAnzeigen .keine false true = .nein ∧
+    bankMussAnzeigen .foerderKreditinstitut true true = .nein ∧
     zuvorAngezeigt true (some ⟨2027, 5, 9⟩) d = .ja ∧ zuvorAngezeigt true (some d) d = .offen ∧
     zuvorAngezeigt true (some ⟨2027, 5, 11⟩) d = .nein ∧ zuvorAngezeigt false (some ⟨2027, 5, 9⟩) d = .nein ∧
     zuvorAngezeigt true none d = .nein := by

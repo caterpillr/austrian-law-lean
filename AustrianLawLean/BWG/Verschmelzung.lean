@@ -28,6 +28,8 @@ Zu den neuen Bestimmungen ist keine Entscheidung übernommen.
 * § 20m Abs 2 verneint die Genehmigung, wenn § 20n Abs 1 Z 1 bis 4 „nicht erfüllt“ oder Z 5 „erfüllt“ ist; Abs 2 Satz 1 hat „diese“
   ohne „Kriterien“. Das Modell liest die Kriterien.
 * § 20m Abs 1 spricht vom „interessierten Erwerber“, obwohl es keinen Erwerber gibt.
+* § 20m Abs 7 schließt die Beurteilung aus, wenn eine Konzession nötig ist, Abs 8 verbietet den Abschluss vor der
+  Stellungnahme; was dann gilt, sagt der Text nicht. Das Modell sagt `offen`.
 
 ## Befunde
 
@@ -63,6 +65,7 @@ namespace AustrianLawLean.BWG.Verschmelzung
 open Grundlagen Grundlagen.Wertung
 open AustrianLawLean.BWG.Beurteilungsverfahren
 open AustrianLawLean.BWG.Beteiligung
+open AustrianLawLean.BWG.Geltungsausnahme
 
 /-- Die Vorgänge nach § 20k Z 1 (Verschmelzung) und Z 2 (Spaltung). -/
 inductive Vorgang where
@@ -197,10 +200,15 @@ def gruppenErgebnis (k : Kalender) (nurGruppeOderVerbund : Bool) (bestaetigt : O
   else some (ergebnis k bestaetigt .keines (hemmungsHoechstdauer (drittlandBezug || fiuAustauschNoetig) erstreckt) a u heute)
 
 /-- § 20m Abs 8: Darf der Vorgang abgeschlossen werden? Mit bewilligender Stellungnahme ja; sonst nur, wenn in Gruppe oder
-    Verbund der Zeitraum ohne Untersagung vorbei ist (Fiktion). * @key p20m/abs8/satz1
+    Verbund der Zeitraum ohne Untersagung vorbei ist (Fiktion). Ist eine Konzession nötig (Abs 7), gibt es keine Beurteilung und
+    damit keine Stellungnahme: `offen`. Für die Sonderstellungen des § 3 ist das Ergebnis `offen` (die Frage nach dem Abschluss
+    stellt sich dort nicht nach diesen Bestimmungen). * @key p20m/abs8/satz1
     * @key p20m/abs8/satz2 -/
-def abschlussZulaessig (bewilligt nurGruppeOderVerbund : Bool) (ergebnisInGruppe : Option Ergebnis) : Wertung :=
-  if bewilligt then .ja
+def abschlussZulaessig (s : Sonderstellung) (bewilligt nurGruppeOderVerbund konzessionNoetig : Bool)
+    (ergebnisInGruppe : Option Ergebnis) : Wertung :=
+  if s != .keine then .offen
+  else if bewilligt then .ja
+  else if konzessionNoetig then .offen
   else if !nurGruppeOderVerbund then .nein
   else match ergebnisInGruppe with
     | none => .offen
@@ -216,8 +224,8 @@ def firmenbuchEintragbar (rechtskraeftig urschriftOderBeglaubigteAbschrift : Boo
 
 /-- § 20p: Muss die FMA Maßnahmen ergreifen? Soweit sie zuständig ist, bei fehlender Anzeige oder Abschluss ohne vorherige
     Genehmigung. * @key p20p/t1 -/
-def massnahmenVorgang (fmaZustaendigkeit ohneAnzeige ohneGenehmigungAbgeschlossen : Bool) : Bool :=
-  fmaZustaendigkeit && (ohneAnzeige || ohneGenehmigungAbgeschlossen)
+def massnahmenVorgang (s : Sonderstellung) (fmaZustaendigkeit ohneAnzeige ohneGenehmigungAbgeschlossen : Bool) : Wertung :=
+  unter s (Wertung.ofBool (fmaZustaendigkeit && (ohneAnzeige || ohneGenehmigungAbgeschlossen)))
 
 /-! ## Beispiele -/
 
@@ -245,13 +253,16 @@ theorem bwg_bewilligung_verschmelzung :
     gruppenErgebnis k true (some b) true false true (some ⟨⟨2027, 3, 8⟩, some ⟨2027, 6, 30⟩⟩) none ⟨2027, 7, 5⟩ = some .laeuft ∧
     gruppenErgebnis k true (some b) false true true (some ⟨⟨2027, 3, 8⟩, some ⟨2027, 6, 30⟩⟩) none ⟨2027, 7, 6⟩ = some .genehmigt ∧
     gruppenErgebnis k true (some b) false false true (some ⟨⟨2027, 3, 8⟩, some ⟨2027, 6, 30⟩⟩) none ⟨2027, 6, 22⟩ = some .genehmigt ∧
-    abschlussZulaessig true false none = .ja ∧ abschlussZulaessig false false (some .genehmigt) = .nein ∧
-    abschlussZulaessig false true (some .genehmigt) = .ja ∧ abschlussZulaessig false true (some .laeuft) = .nein ∧
-    abschlussZulaessig false true (some .untersagt) = .nein ∧ abschlussZulaessig false true (some .offen) = .offen ∧
-    abschlussZulaessig false true none = .offen ∧
+    abschlussZulaessig .keine true false false none = .ja ∧ abschlussZulaessig .keine false false false (some .genehmigt) = .nein ∧
+    abschlussZulaessig .keine false true false (some .genehmigt) = .ja ∧ abschlussZulaessig .keine false true false (some .laeuft) = .nein ∧
+    abschlussZulaessig .keine false true false (some .untersagt) = .nein ∧
+    abschlussZulaessig .keine false true false (some .offen) = .offen ∧ abschlussZulaessig .keine false true false none = .offen ∧
+    abschlussZulaessig .keine false false true none = .offen ∧ abschlussZulaessig .keine false true true (some .genehmigt) = .offen ∧
+    abschlussZulaessig .foerderKreditinstitut true false false none = .offen ∧
     firmenbuchEintragbar true true = true ∧ firmenbuchEintragbar false true = false ∧ firmenbuchEintragbar true false = false ∧
-    massnahmenVorgang true true false = true ∧ massnahmenVorgang true false true = true ∧
-    massnahmenVorgang true false false = false ∧ massnahmenVorgang false true true = false := by
+    massnahmenVorgang .keine true true false = .ja ∧ massnahmenVorgang .keine true false true = .ja ∧
+    massnahmenVorgang .keine true false false = .nein ∧ massnahmenVorgang .keine false true true = .nein ∧
+    massnahmenVorgang .foerderKreditinstitut true true true = .nein := by
   decide +kernel
 
 /-- **Anzeige, Zuständigkeit und Beurteilung:** nach Planannahme und vor Abschluss; bei Spaltungen zählt das durchführende
