@@ -119,7 +119,6 @@ def summeTage (f : List Freiheitsstrafe) (g : List Geldstrafe) : Nat :=
     Monaten und 28 oder mehr Tagen ist die Umrechnung offen. -/
 def mehrAlsSechsMonate (monate tage : Nat) : Wertung :=
   if 6 < monate ∨ (monate = 6 ∧ 0 < tage) then .ja
-  else if monate = 6 then .nein
   else if tage < 28 then .nein else .offen
 
 /-- @key 10011138/p136/abs2/s1/satz2
@@ -520,5 +519,13 @@ example : verjaehrt ⟨none, ⟨2026, 3, 1⟩, none, none, 0, 0, none, none, ⟨
     verjaehrt ⟨none, ⟨2026, 3, 2⟩, none, none, 0, 0, none, some (⟨2032, 1, 1⟩, ⟨2037, 1, 1⟩), ⟨2033, 3, 3⟩⟩ = .ja := by
   decide +kernel
 example : verjaehrt ⟨none, ⟨2027, 3, 1⟩, none, none, 0, 0, none, none, ⟨2027, 2, 28⟩⟩ = .offen := by decide +kernel
+
+example : summeTage [⟨3, 10⟩] [⟨100, 0, 5⟩] = 15 ∧ geldstrafenSchwelle [⟨1, 0, 0⟩, ⟨0, 1, 0⟩] = .offen := by decide
+example : unterliegt .ordentlich = true ∧ unterliegt .ausserordentlich = true ∧ unterliegt .paragraf35 = true ∧
+    unterliegt .paragraf36 = true ∧ unterliegt .paragraf37 = true ∧ unterliegt .keine = false := by decide
+example : mitNeuerem ⟨2030, 1, 1⟩ (some (⟨2030, 1, 1⟩, ⟨2031, 1, 1⟩)) = ⟨2031, 1, 1⟩ ∧ fristJahreBeschluss (some 6) = 6 := by
+  decide +kernel
+example : verjaehrt ⟨none, ⟨2027, 3, 1⟩, none, none, 0, 0, none, none, ⟨2027, 3, 1⟩⟩ = .nein ∧
+    verjaehrt ⟨some ⟨2027, 5, 1⟩, ⟨2027, 3, 1⟩, none, none, 0, 0, none, none, ⟨2027, 4, 1⟩⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.AerzteG.Disziplinarvergehen

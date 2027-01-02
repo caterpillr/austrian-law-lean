@@ -12,7 +12,7 @@ Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Ärztegesetz 1998 
 Wie die Disziplinarkommissionen besetzt sind, wer nicht mitwirken darf, welche Kommission zuständig ist und wann das Verfahren
 übertragen wird.
 
-Übergang (§ 251): Die Bestellung der Vorsitzenden und ihrer Stellvertreter für die Funktionsperiode 2022 bis 2027 wurde mit
+Übergang (§ 253 Abs 1, Fassung BGBl I 195/2023): Die Bestellung der Vorsitzenden und ihrer Stellvertreter für die Funktionsperiode 2022 bis 2027 wurde mit
 dem 1. Jänner 2024 aufgehoben; anhängige Verfahren führen die neu zusammengesetzten Kommissionen fort. Anlass war das
 Erkenntnis des VfGH G237/2022.
 
