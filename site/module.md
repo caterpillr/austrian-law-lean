@@ -7952,6 +7952,7 @@
 | [`WrTZG/Besamung.lean`](AustrianLawLean/WrTZG/Besamung.lean) | §§ 7 bis 12 Wr. TZG 2021 (Natursprung, Samen, Embryonen, Besamungstechniker) | `samen_anderer_betrieb_ohne_pruefung` |
 | [`WrTZG/Strafen.lean`](AustrianLawLean/WrTZG/Strafen.lean) | § 19 Wr. TZG 2021 (Strafrahmen, Magistrat, Versuch) | `strafparagraph` |
 | [`WrTZG/Verfahren.lean`](AustrianLawLean/WrTZG/Verfahren.lean) | §§ 2, 3, 18 Wr. TZG 2021 (Fristen der Anerkennung, Überprüfungsantrag, Genehmigung durch Schweigen, Daten) | `bescheidAusserKraft` |
+| [`WrUFG/Versehrtenrente.lean`](AustrianLawLean/WrUFG/Versehrtenrente.lean) | §§ 7, 8, 10, 16 Wr UFG 1967 (Versehrtenrente, Zusatzrente, Versehrtengeld) | `wr_ufg_vollrente_zwei_drittel`, `anspruch_15_bis_19_offen`, `stufe_grenzen_50`, `wr_ufg_stufe_monoton` |
 | [`WrUnterweisung/Helmpflicht.lean`](AustrianLawLean/WrUnterweisung/Helmpflicht.lean) | § 3 WrUnterweisung (Helmpflicht Wien) | `helmPflichtErziehungsberechtigte` |
 | [`WrUnterweisung/Lehrberechtigung.lean`](AustrianLawLean/WrUnterweisung/Lehrberechtigung.lean) | §§ 1, 10, 11, 12, 13, 15, 16, 17, 18 WrUnterweisung (Unterweisung in Wintersportarten, Wien) | `berechtigung`, `fuehrer_nicht_unterweisung`, `verstossErwerb`, `zeugnisJung`, `zulassungDiplom` |
 | [`WrVbegG/Antrag.lean`](AustrianLawLean/WrVbegG/Antrag.lean) | §§ 3, 4, 5, 7, 8 WVBegG (Antrag, Bestätigung, Einstellung) | `antrag_grenzen_wvbegg`, `eintragung_nachgeholt`, `bestaetigung_grenzen`, `einstellung_gdw_wvbegg` |

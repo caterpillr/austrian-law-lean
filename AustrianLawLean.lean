@@ -3943,6 +3943,7 @@ import AustrianLawLean.Fragen.UmwelthaftungAnlagen
 import AustrianLawLean.Fragen.UmwelthaftungLaender
 import AustrianLawLean.Fragen.Umweltinformation
 import AustrianLawLean.Fragen.Unfall
+import AustrianLawLean.Fragen.UnfallfuersorgeWien
 import AustrianLawLean.Fragen.UnfallHinterbliebene
 import AustrianLawLean.Fragen.Unfallversicherung
 import AustrianLawLean.Fragen.Unionsrecht
@@ -9317,6 +9318,7 @@ import AustrianLawLean.WrTHG.Strafen
 import AustrianLawLean.WrTZG.Besamung
 import AustrianLawLean.WrTZG.Strafen
 import AustrianLawLean.WrTZG.Verfahren
+import AustrianLawLean.WrUFG.Versehrtenrente
 import AustrianLawLean.WrUnterweisung.Helmpflicht
 import AustrianLawLean.WrUnterweisung.Lehrberechtigung
 import AustrianLawLean.WrVbegG.Antrag
