@@ -2100,6 +2100,7 @@ FRAGEN_GRUPPE = {
     "SanktionenKriegsmaterial": 6,  # AustrianLawLean/Fragen/SanktionenKriegsmaterial.lean (KMG, SanktG 2024)
     "SFBG": 3,  # AustrianLawLean/Fragen/SFBG.lean (Straßenfahrzeug-Beschaffungsgesetz)
     "AntidiskriminierungOeSbgStmk": 2,  # AustrianLawLean/Fragen/AntidiskriminierungOeSbgStmk.lean
+    "OoeFahrrad": 2,  # AustrianLawLean/Fragen/OoeFahrrad.lean (Oö. Fahrrad-Verordnung: Zulassung, Betragsgrenzen, §§ 2 bis 4)
     "VolksrechteLaender2": 7,  # AustrianLawLean/Fragen/VolksrechteLaender2.lean (Burgenland, Salzburg)
     "MagistratsBedienstete": 2,  # AustrianLawLean/Fragen/MagistratsBedienstete.lean (Salzburg MBG)
     "SbgMBGAbfertigung": 2,  # AustrianLawLean/Fragen/SbgMBGAbfertigung.lean (Salzburg MBG)

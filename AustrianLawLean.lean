@@ -3735,6 +3735,7 @@ import AustrianLawLean.Fragen.OGGesellschafterpflichtenAllaussagen
 import AustrianLawLean.Fragen.OGGewinn
 import AustrianLawLean.Fragen.OldtimerUndAutostrafen
 import AustrianLawLean.Fragen.OoeEnergieeffizienz
+import AustrianLawLean.Fragen.OoeFahrrad
 import AustrianLawLean.Fragen.OoeGemeindeMandat
 import AustrianLawLean.Fragen.OoeGemeindeNovelle2027
 import AustrianLawLean.Fragen.OoeJugendschutzAllaussagen
@@ -6483,6 +6484,7 @@ import AustrianLawLean.OoeBZG.Zucht
 import AustrianLawLean.OoeEEffG.Oeffentliche
 import AustrianLawLean.OoeElWOG.Bewilligung
 import AustrianLawLean.OoeElWOG.Strafen
+import AustrianLawLean.OoeFahrradV.Zurverfuegung
 import AustrianLawLean.OoeFGSVG.Gesetz
 import AustrianLawLean.OoeFischG.Legitimation
 import AustrianLawLean.OoeFischG.Schonzeit
