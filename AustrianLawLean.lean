@@ -3335,6 +3335,7 @@ import AustrianLawLean.Fragen.GaragenTechnik
 import AustrianLawLean.Fragen.GaragenUmfang
 import AustrianLawLean.Fragen.Gebuehrengruende
 import AustrianLawLean.Fragen.GehaltBeamteBezuege
+import AustrianLawLean.Fragen.GehaltBeamteLehreUndSchule
 import AustrianLawLean.Fragen.GehaltBeamteNebengebuehren
 import AustrianLawLean.Fragen.Gelegenheitsverkehr
 import AustrianLawLean.Fragen.Gemeindeabgaben1
@@ -4412,11 +4413,16 @@ import AustrianLawLean.GehG.Bezuege
 import AustrianLawLean.GehG.Einstufung
 import AustrianLawLean.GehG.Gehaltsschema
 import AustrianLawLean.GehG.Grundsaetze
+import AustrianLawLean.GehG.HochschulGehalt
+import AustrianLawLean.GehG.Kollegiengeld
 import AustrianLawLean.GehG.Kuerzungen
+import AustrianLawLean.GehG.LehrpersonenGehalt
+import AustrianLawLean.GehG.Leiterzulage
 import AustrianLawLean.GehG.Mehrdienste
 import AustrianLawLean.GehG.Nebengebuehren
 import AustrianLawLean.GehG.Pensionsbeitrag
 import AustrianLawLean.GehG.Ueberstellung
+import AustrianLawLean.GehG.Universitaetsgehalt
 import AustrianLawLean.GehG.Zulagen
 import AustrianLawLean.GelverkG.Ausuebung
 import AustrianLawLean.GelverkG.Berufszugang
