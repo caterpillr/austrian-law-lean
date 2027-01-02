@@ -23,9 +23,9 @@ Kein Satz mit unerfüllbaren Hypothesen und kein `_gdw` ohne Äquivalenz gefunde
 6. `StmkFischKursV/Kurs.lean` und `StmkJagdKursV/Kurs.lean`, Kopf „Vor dem … gibt das Modell kein Ergebnis (`none`)“: `dauerZulaessig`,
    `teilnahmeZulaessig`, `rueckerstattungCent`, `zahlungRechtzeitig` prüfen kein Datum. Abhilfe: Satz auf die Funktionen mit Datum
    einschränken.
-7. `StmkFischKursV/Kurs.lean`, Befund „um 20 Euro (Aufseherkurs) bzw. 20 Euro (Fortbildungskurs) (`kostenbeitrag_stichtag`)“ und
+7. `StmkFischKursV/Kurs.lean`, Befund „um 20 Euro (Aufseherkurs) bzw. 20 Euro (Fortbildungskurs) (`stmkfischkursv_kostenbeitrag_stichtag`)“ und
    APneu („140 und 80 Euro“): Die Beträge des Fortbildungskurses beweist kein Satz. Abhilfe: 8000 und 10000 in den Satz aufnehmen.
-8. `StmkJagdKursV/Kurs.lean`, Befund „nur dann …“ und „für bestellte Organe offen“ (`geltungsbereich_grenze`): nur Beispiele mit einem
+8. `StmkJagdKursV/Kurs.lean`, Befund „nur dann …“ und „für bestellte Organe offen“ (`stmkjagdkursv_geltungsbereich_grenze`): nur Beispiele mit einem
    Prüfungstag. Abhilfe: allgemeiner Satz über `imSinneDerVerordnung`.
 9. `OoNaturwacheV/Eignung.lean`, Befund „oder 21 noch nicht vollendet hat, … auch wenn Eignung und Prüfung noch offen sind“: Für das
    Alter gibt es weder einen allgemeinen Satz noch ein Beispiel mit offenen Wertungen. Abhilfe: Satz

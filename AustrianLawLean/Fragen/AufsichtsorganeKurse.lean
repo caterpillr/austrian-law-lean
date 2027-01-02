@@ -48,9 +48,9 @@ theorem frage_jagd_beitrag_nein : kostenbeitragZulaessig ⟨2026, 1, 1⟩ 8500 =
 /-! ## Oberösterreich: Naturwacheorgane -/
 
 open OoNaturwacheV.Eignung in
-/-- **Frage:** Sie sind österreichische Staatsbürgerin und am 1. Januar 2027 20 Jahre alt. Können Sie als Naturwacheorgan bestellt werden?
-    **Antwort:** Nein. Man muss am Tag der Bestellung das 21. Lebensjahr vollendet haben (§ 1 Abs 1 Z 2). Das Alter sagt nichts über Ihre
-    Eignung aus; die Frage ist damit mit „nein“ beantwortet, auch wenn alles andere passt. -/
+/-- **Frage:** Sie sind österreichische Staatsbürgerin und am 1. Jänner 2027 20 Jahre alt. Können Sie als Naturwacheorgan bestellt werden?
+    **Antwort:** Nein. Man muss am Tag der Bestellung das 21. Lebensjahr vollendet haben (§ 1 Abs 1 Z 2). Das gilt auch, wenn
+    alle anderen Voraussetzungen erfüllt sind. -/
 theorem frage_ooe_alter_nein :
     bestellbar true false ⟨2006, 1, 2⟩ ⟨2027, 1, 1⟩ ja ja ja ja = some nein := by decide +kernel
 

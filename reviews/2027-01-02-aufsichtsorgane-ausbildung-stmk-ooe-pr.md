@@ -41,7 +41,7 @@ bestellt werden darf, regeln § 54 Abs 3 und 4; Abs 6 enthält die Evidenz und d
 `Option Wertung` mit `none` vor `novelle2025`; in den Köpfen den Satz auf die Funktionen beschränken, die prüfen.
 
 **5. Beträge des Fortbildungskurses sind nicht bewiesen.** Der Befund „um 20 Euro … bzw. 20 Euro (Fortbildungskurs)
-(`kostenbeitrag_stichtag`)“ und die Zeile in `APneu.md` („100 Euro“, vorher „80“) nennen Zahlen, zu denen kein Satz existiert: Der
+(`stmkfischkursv_kostenbeitrag_stichtag`)“ und die Zeile in `APneu.md` („100 Euro“, vorher „80“) nennen Zahlen, zu denen kein Satz existiert: Der
 genannte Satz prüft nur den Aufseherkurs (für die Fortbildung nur `none` vor 2014). Eine Änderung von 10000 oder 8000 bricht
 nichts. Vorschlag: beide Werte in den Satz aufnehmen.
 
@@ -81,7 +81,7 @@ geltende Fassung modellierbar.
 | 1, § 54 Abs 4 Oö. NSchG | Eingabe `ausgeschlossen` mit Satz und Beispiel; Zitat und Norm eingetragen. |
 | 2 und 3, §§ 2 und 3, § 54 | Begründung berichtigt, Verweis auf § 54 Abs 3 und 4. |
 | 4 und 11, Geltungsbeginn, Wiederholung | Köpfe nennen, welche Funktionen ein Datum prüfen; `wiederholungOhneKurs` gibt vor dem 1. Juni 2025 und vor dem Test `none`. |
-| 5, Fortbildungsbeträge | In `kostenbeitrag_stichtag` aufgenommen. |
+| 5, Fortbildungsbeträge | In `stmkfischkursv_kostenbeitrag_stichtag` aufgenommen. |
 | 6, 7, 12 | Kommentare berichtigt. |
 | 8 | Lesart als solche bezeichnet; die Antwort für bestellte Organe bleibt `offen` (vorsichtige Richtung). |
 | 9 und 10 | Nebengesetze als nicht modelliert bezeichnet; § 6 Abs 1 bleibt als Verweis unter „Nicht modelliert“. |

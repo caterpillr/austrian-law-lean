@@ -68,6 +68,12 @@ durchsucht). Ältere Rechtssätze nennen die heutige Regel des § 17 Abs 6 noch 
 * @nicht-modelliert 20000625/p17/abs2: Geldabfindung nur mit Zustimmung der Partei und der Rechteinhaber; die Zustimmungen sind Wertungen ohne Rechenschritt.
 * @nicht-modelliert 20000625/p17/abs3: Verwendung des Geldes (allgemeines Interesse, gemeinsame Anlagen, Grundzuteilungen gegen Geld); Wertungen.
 * @nicht-modelliert 20000625/p17/abs4: Form der Zustimmung (schriftlich oder niederschriftlich) ist als Eingabe `zustimmungGueltig` zu Abs 9 vorausgesetzt, nicht eigens gebaut.
+* @nicht-modelliert 20000625/p17/abs5/satz1: „angemessene Genauigkeit“ ist ohne eigenes Maß; gerechnet ist die 5-%-Grenze des Satzes 2.
+* @nicht-modelliert 20000625/p17/abs5/satz3: Ausgleich von Wertänderungen nach § 12 Abs 2 in Geld; kein Betrag genannt.
+* @nicht-modelliert 20000625/p17/abs6/satz1: günstige Form und Größe, ausreichende Erschließung; Wertungen, die neben den Grenzen erfüllt sein müssen.
+* @nicht-modelliert 20000625/p17/abs6/satz2: Entsprechung in Art und Bewirtschaftung, mindestens gleicher Betriebserfolg; Wertungen, die neben den Grenzen erfüllt sein müssen.
+* @nicht-modelliert 20000625/p17/abs6/satz3: Das Verhältnis hat „möglichst“ zu entsprechen; gerechnet ist die Grenze des Satzes 4.
+* @nicht-modelliert 20000625/p17/abs6/satz5: keine vollständige Umstellung des Wirtschaftsbetriebes; Wertung, die neben den Grenzen erfüllt sein muss.
 * @nicht-modelliert 20000625/p17/abs8: Austausch der Grundabfindung in einem anderen Verfahren; Festlegung durch den Zusammenlegungsplan jenes Verfahrens.
 * § 24 Abs 4 (Geldausgleich für den Waldbestand) und § 26a (gesetzwidrige Abfindung als Verletzung der Abs 5 und 6, Frist): nicht modelliert.
 * § 17 Abs 5 Satz 1 (angemessene Genauigkeit der Bemessung): Wertung ohne Zahl.

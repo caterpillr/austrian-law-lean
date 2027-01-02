@@ -2073,7 +2073,7 @@ FRAGEN_GRUPPE = {
     "VbgPflegeheimG": 2,  # AustrianLawLean/Fragen/VbgPflegeheimG.lean
     "AltstadtRest": 3,  # AustrianLawLean/Fragen/AltstadtRest.lean (Tirol §§ 3, 4, 9 VerkBezG; Salzburg §§ 2, 5, 8, 13 HebeanlG)
     "DienstleistungLandesrecht": 7,  # AustrianLawLean/Fragen/DienstleistungLandesrecht.lean (Fristen der Landesdienstleistungsgesetze)
-    "AufsichtsorganeKurse": 4,  # AustrianLawLean/Fragen/AufsichtsorganeKurse.lean (Fischerei- und Jagdaufsichtsorgane Steiermark, Naturwacheorgane Oberösterreich)
+    "AufsichtsorganeKurse": 2,  # AustrianLawLean/Fragen/AufsichtsorganeKurse.lean (Fischerei- und Jagdaufsichtsorgane Steiermark, Naturwacheorgane Oberösterreich)
     "Saatgut": 2,  # AustrianLawLean/Fragen/Saatgut.lean (PflSchG 2018 §§ 7, 14, 19; RebenVV §§ 6, 7)
     "HinweisgeberLaender2": 2,  # AustrianLawLean/Fragen/HinweisgeberLaender2.lean (NÖ und Vlbg. Hinweisgeberschutz)
     "WeinVerordnungen": 5,  # AustrianLawLean/Fragen/WeinVerordnungen.lean (Formblätter, Begleitpapier, Fristen, Brennwert, Einspruch)

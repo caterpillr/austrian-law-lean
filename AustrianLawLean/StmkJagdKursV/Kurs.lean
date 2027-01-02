@@ -40,7 +40,7 @@ Datum und setzen die Geltung voraus.
 
 ## Befunde
 
-* **Für zu bestellende Organe gehört der Kurs nur dann zum Geltungsbereich, wenn die Prüfung mehr als fünf Jahre zurückliegt (`geltungsbereich_grenze`); für bestellte Organe ist es bei jüngerer Prüfung offen (§ 1 Abs 2).** Der Grenzwert
+* **Für zu bestellende Organe gehört der Kurs nur dann zum Geltungsbereich, wenn die Prüfung mehr als fünf Jahre zurückliegt (`stmkjagdkursv_geltungsbereich_grenze`); für bestellte Organe ist es bei jüngerer Prüfung offen (§ 1 Abs 2).** Der Grenzwert
   ist derselbe wie in § 34 Abs 5 des Jagdgesetzes (`kurs_grenze` im Modul `StmkJagdG/Jagdschutz`).
 * **Die Mindestdauer ist vier Stunden (`stmkjagdkursv_dauer_grenze`).**
 
@@ -69,7 +69,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
--- Modultabelle: § 1 Abs 2, § 3 Abs 2, § 6 Steiermark Weiterbildungskurse Jagdaufsichtsorgane (Gesetzesnummer 20001256) | `geltungsbereich_grenze`, `stmkjagdkursv_dauer_grenze`
+-- Modultabelle: § 1 Abs 2, § 3 Abs 2, § 6 Steiermark Weiterbildungskurse Jagdaufsichtsorgane (Gesetzesnummer 20001256) | `stmkjagdkursv_geltungsbereich_grenze`, `stmkjagdkursv_dauer_grenze`
 
 /-- Inkrafttreten der Verordnung (§ 7): der Tag nach der Kundmachung, der 7. Juli 2015.
     @key 20001256/p7 -/
@@ -118,7 +118,7 @@ def zahlungRechtzeitig (bezahltAm : Option Datum) (kursbeginn : Datum) : Bool :=
   | some b => Datum.le b kursbeginn
 
 /-- Der Tag des fünften Jahrestags genügt (die Prüfung liegt noch nicht länger zurück), am Tag danach ist die Verordnung anzuwenden. -/
-theorem geltungsbereich_grenze :
+theorem stmkjagdkursv_geltungsbereich_grenze :
     imSinneDerVerordnung false ⟨2021, 3, 1⟩ ⟨2026, 3, 1⟩ = some nein ∧
     imSinneDerVerordnung false ⟨2021, 3, 1⟩ ⟨2026, 3, 2⟩ = some ja ∧
     imSinneDerVerordnung true ⟨2021, 3, 1⟩ ⟨2026, 3, 1⟩ = some offen ∧

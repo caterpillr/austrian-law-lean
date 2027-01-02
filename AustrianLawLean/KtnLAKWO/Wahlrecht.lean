@@ -45,7 +45,8 @@ in `Fristen.lean`), § 13 (Abschluss des Wählerverzeichnisses), § 4 Abs 2 (Kam
 (Wahlkarte, Inhalt), § 20 bis § 27 (Stimmzettel, Stimmabgabe, Prüfung, Abschluss der Wahl, außergewöhnliche Ereignisse), § 30
 (Ersatzmitglieder), § 32 (Kosten), § 33 (Datenschutz). Die Zählung der Stimmen ist nicht gerechnet: das Modell nimmt die Summen
 der Gruppen als Eingabe. Die Dezimalstellen in § 28 Abs 2 (drei Stellen hinter dem Komma) rechnet das Modell nicht nach: es nimmt
-exakte Brüche (Lesart, siehe `mandateKammer`).
+exakte Brüche (Lesart, siehe `mandateKammer`). Verschiedene Teilzahlen fallen durch das Runden nicht zusammen; eine aufgerundete Wahlzahl (etwa 66,667 statt
+200/3) wäre aber streng genommen in der Stimmensumme einmal weniger enthalten, was dem Zweck des Verfahrens widerspricht.
 
 ## Rechtsprechung
 

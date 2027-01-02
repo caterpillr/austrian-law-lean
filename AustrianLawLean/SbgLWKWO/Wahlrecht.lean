@@ -15,8 +15,8 @@ Wählbarkeit, Wahlvorschlagsfrist) mit `none`. Unterschriften- und Mandatsregeln
 Zitate (wörtlich aus dem RIS):
 * **§ 20 Abs 2 Satz 2** (`LSB40028580`): „Die Unterschriften der Wahlberechtigten können in beiden Fällen durch die Unterschrift eines gewählten Mitgliedes der Vollversammlung der Landwirtschaftskammer ersetzt werden; bei den Bezirkswahlvorschlägen genügt auch die Unterschrift eines gewählten Mitgliedes der betreffenden Bezirksbauernkammer.“ (Eingaben `mitgliedUnterschrieben` und `mitgliedBezirksbauernkammer`).
 * **§ 13 Abs 2 Satz 2** (`LSB40028573`): „Für Mitglieder gemäß § 4 Z 3 lit b LWK-G gilt zusätzlich, dass die die Mitgliedschaft begründende Pflichtversicherung über einen durchgehenden Zeitraum von zumindest sechs Monaten vor dem Stichtag vorliegen muss.“
-* **§ 2 Abs 4 Satz 1** (`LSB40028562`): „Als Stichtag ist ein mindestens eine Woche nach dem Tag der Kundmachung der Wahlausschreibung gelegener Tag festzusetzen.“
-* **§ 2 Abs 4 Satz 2** (`LSB40028562`): „Als Wahltag ist ein mindestens elf Wochen nach dem Stichtag gelegener Tag zu bestimmen.“
+* **§ 2 Abs 4 Satz 2** (`LSB40028562`): „Als Stichtag ist ein mindestens eine Woche nach dem Tag der Kundmachung der Wahlausschreibung gelegener Tag festzusetzen.“
+* **§ 2 Abs 4 Satz 3** (`LSB40028562`): „Als Wahltag ist ein mindestens elf Wochen nach dem Stichtag gelegener Tag zu bestimmen.“
 * **§ 13 Abs 1 Z 1 lit a** (`LSB40028573`): „bis zum Ende des Wahltages das 16. Lebensjahr vollendet haben“
 * **§ 13 Abs 2 Satz 1** (`LSB40028573`): „Das Vorliegen der Voraussetzungen für das aktive Wahlrecht ist, abgesehen von der Voraussetzung des Abs 1 Z 1 lit a, nach dem Stichtag (§ 2 Abs 4) zu beurteilen.“
 * **§ 19** (`LSB40028579`): „… die bis zum Ende des Wahltages das 18. Lebensjahr vollendet haben und am Stichtag … österreichische Staatsbürger … sind.“
@@ -88,10 +88,10 @@ def waehlbar (geburt wahltag : Datum) (wahlberechtigtAmStichtag staatsangehoerig
   if geltend wahltag then some (vollendet geburt wahltag 18 && wahlberechtigtAmStichtag && staatsangehoerigkeitAmStichtag)
   else none
 
-/-- § 2 Abs 4 Satz 1: der Stichtag liegt mindestens eine Woche nach dem Tag der Kundmachung. -/
+/-- § 2 Abs 4 Satz 2: der Stichtag liegt mindestens eine Woche nach dem Tag der Kundmachung. -/
 def stichtagRechtens (kundmachung stichtag : Datum) : Bool := Datum.le (kundmachung.plusTage 7) stichtag
 
-/-- § 2 Abs 4 Satz 2: der Wahltag liegt mindestens elf Wochen (77 Tage) nach dem Stichtag. -/
+/-- § 2 Abs 4 Satz 3: der Wahltag liegt mindestens elf Wochen (77 Tage) nach dem Stichtag. -/
 def wahltagRechtens (stichtag wahltag : Datum) : Bool := Datum.le (stichtag.plusTage 77) wahltag
 
 /-- Die Zahl der Mitglieder der Landwirtschaftskammer (§ 1 Abs 1). -/

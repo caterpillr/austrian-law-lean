@@ -68,6 +68,7 @@ Lvwg: kein Treffer.
 * @nicht-modelliert 20000625/p11/abs5: Waldbestand nach wissenschaftlichen Erkenntnissen gesondert bewertet; Methode, keine Zahl.
 * @nicht-modelliert 20000625/p11/abs6: Berücksichtigung von Mehr- und Minderwerten nur mit Zustimmung des Ausschusses; Wertung ohne Rechenschritt.
 * @nicht-modelliert 20000625/p12/abs1: Bewertungsplan als Bescheid, Ausweisung nach Eigentümern und planliche Darstellung; Verfahrensform.
+* @nicht-modelliert 20000625/p12/abs2/satz3: Bescheid über die Neubewertung (Neubewertungsplan); Verfahrensform.
 * @nicht-modelliert 20000625/p12/abs3: Nichtigkeit des Bewertungsplans bei unrichtiger Bewertung; Rechtsfolge nach § 68 Abs 4 Z 4 AVG, keine Zahl.
 
 -/

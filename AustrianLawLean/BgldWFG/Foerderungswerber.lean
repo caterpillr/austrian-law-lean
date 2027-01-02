@@ -81,21 +81,21 @@ bearbeiten (§ 24 Abs 5).
 * Übergang: Ansuchen, die am 1. September 2018 anhängig waren, sind nach bisherigem Recht zu bearbeiten (§ 24 Abs 5); für
   Ansuchen vor diesem Tag antworten die Funktionen `none`. Wohnbeihilfen nach dem Gesetz 2005 (§ 24 Abs 2) sind nicht modelliert.
 
-* @nicht-modelliert 20001187/p3/t1: Einleitung der Begriffsbestimmungen.
-* @nicht-modelliert 20001187/p3/z1: Begriff der Eigenheime; die Objektart ist Eingabe.
-* @nicht-modelliert 20001187/p3/z2: Begriff der Reihenhäuser; Eingabe.
-* @nicht-modelliert 20001187/p3/z3: Begriff Gruppenwohnbau.
-* @nicht-modelliert 20001187/p3/z4: Begriff Wohnhaus.
-* @nicht-modelliert 20001187/p3/z5: Begriff der Wohnung; Ausstattung nach Richtlinien.
-* @nicht-modelliert 20001187/p3/z6: Begriff ‚gefördertes Objekt‘; Tatsache.
-* @nicht-modelliert 20001187/p3/z7: Begriff Wohnheim.
-* @nicht-modelliert 20001187/p3/z8: Berechnung der förderbaren Nutzfläche aus dem Plan; die modellierten Voraussetzungen lesen sie nicht.
-* @nicht-modelliert 20001187/p3/z9: Baukosten einer Wohnung; von den modellierten Voraussetzungen nicht berechnet.
-* @nicht-modelliert 20001187/p3/z11: Begriff der nahestehenden Person.
-* @nicht-modelliert 20001187/p3/z12: Begriffserweiterung Mietvertrag.
-* @nicht-modelliert 20001187/p3/z13: Begriffserweiterung Mietwohnung.
-* @nicht-modelliert 20001187/p3/z14: Begriffserweiterung Mieterin und Mieter.
-* @nicht-modelliert 20001187/p3/z15: Begriffserweiterung Mietzins.
+* @nicht-modelliert 20001187/p3@LBG40020305/t1: Einleitung der Begriffsbestimmungen.
+* @nicht-modelliert 20001187/p3@LBG40020305/z1: Begriff der Eigenheime; die Objektart ist Eingabe.
+* @nicht-modelliert 20001187/p3@LBG40020305/z2: Begriff der Reihenhäuser; Eingabe.
+* @nicht-modelliert 20001187/p3@LBG40020305/z3: Begriff Gruppenwohnbau.
+* @nicht-modelliert 20001187/p3@LBG40020305/z4: Begriff Wohnhaus.
+* @nicht-modelliert 20001187/p3@LBG40020305/z5: Begriff der Wohnung; Ausstattung nach Richtlinien.
+* @nicht-modelliert 20001187/p3@LBG40020305/z6: Begriff ‚gefördertes Objekt‘; Tatsache.
+* @nicht-modelliert 20001187/p3@LBG40020305/z7: Begriff Wohnheim.
+* @nicht-modelliert 20001187/p3@LBG40020305/z8: Berechnung der förderbaren Nutzfläche aus dem Plan; die modellierten Voraussetzungen lesen sie nicht.
+* @nicht-modelliert 20001187/p3@LBG40020305/z9: Baukosten einer Wohnung; von den modellierten Voraussetzungen nicht berechnet.
+* @nicht-modelliert 20001187/p3@LBG40020305/z11: Begriff der nahestehenden Person.
+* @nicht-modelliert 20001187/p3@LBG40020305/z12: Begriffserweiterung Mietvertrag.
+* @nicht-modelliert 20001187/p3@LBG40020305/z13: Begriffserweiterung Mietwohnung.
+* @nicht-modelliert 20001187/p3@LBG40020305/z14: Begriffserweiterung Mieterin und Mieter.
+* @nicht-modelliert 20001187/p3@LBG40020305/z15: Begriffserweiterung Mietzins.
 * @nicht-modelliert 20001187/p14/abs6: Nachweispflicht für den Bezug ohne genannte Rechtsfolge.
 * @nicht-modelliert 20001187/p18/abs2: Ermächtigung zu Richtlinien.
 
@@ -322,7 +322,7 @@ def sanierungsAnsuchen (s : Sanierer) (richtlinie : Wertung) : Wertung :=
   | .andere => .nein
 
 /-- § 3 Z 10: förderungswürdige Person. `zulaessigNach13` und `kriterienErfuellt` nach § 13 Abs 1 bzw. den Förderrichtlinien.
-    @key 20001187/p3/z10 -/
+    @key 20001187/p3@LBG40020305/z10 -/
 def foerderungswuerdig (zulaessigNach13 verpflichtetZumHauptwohnsitz weiteresGefoerdertesObjekt kriterienErfuellt : Bool) :
     Bool :=
   zulaessigNach13 && verpflichtetZumHauptwohnsitz && !weiteresGefoerdertesObjekt && kriterienErfuellt

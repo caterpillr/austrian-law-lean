@@ -52,9 +52,9 @@ berührt; die Wiederholungsfrist des § 5 liegt ab 2025. Vor dem 25. September 2
 
 * **Die Mindestdauer gilt für die Summe aller Module eines Kurses (`stmkfischkursv_dauer_grenze`).** „Die auch in Modulen absolviert werden
   können“ stellt die Summe aller Module auf die Mindestdauer.
-* **Ab 1. Juni 2025 steigt der Höchstbetrag um je 20 Euro (Aufseher- und Fortbildungskurs) (`kostenbeitrag_stichtag`).**
+* **Ab 1. Juni 2025 steigt der Höchstbetrag um je 20 Euro (Aufseher- und Fortbildungskurs) (`stmkfischkursv_kostenbeitrag_stichtag`).**
   Frühere Beträge stehen nur in der früheren Fassung von § 8, nicht in der geltenden.
-* **Der Abschlusstest gilt erst ab 1. Juni 2025 (`test_grenze`).** Vor diesem Tag gibt es in der Verordnung keinen Test; `none`.
+* **Der Abschlusstest gilt erst ab 1. Juni 2025 (`stmkfischkursv_test_grenze`).** Vor diesem Tag gibt es in der Verordnung keinen Test; `none`.
 * **Eine zweite Wiederholung ohne Kurs gibt es nicht (`zweite_wiederholung_nein`).**
 * **Die Rückerstattung ist genau die Hälfte, nie mehr (`rueckerstattung_haelfte`).**
 
@@ -92,7 +92,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
--- Modultabelle: § 3 Abs 2, § 5 Abs 1, § 6 Abs 2, § 8 Steiermark Fischereiaufseherkurse (Gesetzesnummer 20001187, Novelle 29/2025) | `stmkfischkursv_dauer_grenze`, `test_grenze`, `kostenbeitrag_stichtag`
+-- Modultabelle: § 3 Abs 2, § 5 Abs 1, § 6 Abs 2, § 8 Steiermark Fischereiaufseherkurse (Gesetzesnummer 20001187, Novelle 29/2025) | `stmkfischkursv_dauer_grenze`, `stmkfischkursv_test_grenze`, `stmkfischkursv_kostenbeitrag_stichtag`
 
 /-- Inkrafttreten der Verordnung (§ 9): der Tag nach der Kundmachung, der 25. September 2014.
     @key 20001187/p9 -/
@@ -203,7 +203,7 @@ theorem stmkfischkursv_dauer_grenze :
 
 /-- Die Beispiele: Ein Test mit 15 richtigen Antworten ist negativ, einer mit 16 positiv; ab 21 richtigen gibt es keine mögliche
     Eingabe. Vor dem 1. Juni 2025 gibt es keinen Test. -/
-theorem test_grenze :
+theorem stmkfischkursv_test_grenze :
     testErgebnis ⟨2025, 6, 1⟩ 15 = some false ∧ testErgebnis ⟨2025, 6, 1⟩ 16 = some true ∧
     testErgebnis ⟨2025, 6, 1⟩ 20 = some true ∧ testErgebnis ⟨2025, 6, 1⟩ 21 = none ∧
     testErgebnis ⟨2025, 5, 31⟩ 20 = none := by
@@ -211,7 +211,7 @@ theorem test_grenze :
 
 /-- Der Höchstbetrag wechselt am 1. Juni 2025 (§ 8 in zwei Fassungen). Beispiel: 160 Euro ist am 31. Mai 2025 zu viel, am 1. Juni
     2025 zulässig; 140 Euro ist am 31. Mai 2025 zulässig. Vor dem Inkrafttreten (25. September 2014) gibt es keinen Höchstbetrag. -/
-theorem kostenbeitrag_stichtag :
+theorem stmkfischkursv_kostenbeitrag_stichtag :
     hoechstbetragCent .aufseher ⟨2025, 5, 31⟩ = some 14000 ∧ hoechstbetragCent .aufseher ⟨2025, 6, 1⟩ = some 16000 ∧
     kostenbeitragZulaessig .aufseher ⟨2025, 5, 31⟩ 16000 = some false ∧
     kostenbeitragZulaessig .aufseher ⟨2025, 6, 1⟩ 16000 = some true ∧

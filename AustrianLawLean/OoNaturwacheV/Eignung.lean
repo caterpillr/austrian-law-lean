@@ -47,7 +47,7 @@ Verordnung LGBl. Nr. 95/1983 gilt vor diesem Tag, sie ist nicht gelesen. Vor dem
 
 * **Ein Fehlen einer Tatsache entscheidet vor einem offenen Urteil (`oonaturwachev_ohne_staatsbuergerschaft_nein`, `fakt_schlaegt_offen`).** Wer nicht
   Österreicher ist oder 21 noch nicht vollendet hat, kann nicht bestellt werden, auch wenn Eignung und Prüfung noch offen sind.
-* **Das 21. Lebensjahr ist am Geburtstag erreicht, nicht schon am Vortag (`alter_21_grenze`).**
+* **Das 21. Lebensjahr ist am Geburtstag erreicht, nicht schon am Vortag (`oonaturwachev_alter_21_grenze`).**
 
 ## Nicht modelliert
 
@@ -69,7 +69,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
--- Modultabelle: § 1 Abs 1 und 2, Oberösterreich Naturwacheorgane (Gesetzesnummer 20000207) | `oonaturwachev_ohne_staatsbuergerschaft_nein`, `alter_21_grenze`
+-- Modultabelle: § 1 Abs 1 und 2, Oberösterreich Naturwacheorgane (Gesetzesnummer 20000207) | `oonaturwachev_ohne_staatsbuergerschaft_nein`, `oonaturwachev_alter_21_grenze`
 
 /-- Geltungsbeginn der Verordnung nach dem RIS (29. November 2002); der Kundmachungstag steht nicht im Volltext.
     @nicht-modelliert 20000207/p1/t1: Überschrift „§ 1“, der Wortlaut steht in Abs 1 und 2.
@@ -97,7 +97,7 @@ def bestellbar (staatsbuerger ausgeschlossen : Bool) (geburt tag : Datum) (eignu
   else some (und (und eignung verlaesslich) (und pruefungSchriftlich pruefungMuendlich))
 
 /-- Beispiele zum Alter: Wer am 2. Januar 2005 geboren ist, ist am 1. Januar 2026 noch 20 und am 2. Januar 2026 21 Jahre alt. -/
-theorem alter_21_grenze :
+theorem oonaturwachev_alter_21_grenze :
     alterVollendet ⟨2005, 1, 2⟩ ⟨2026, 1, 1⟩ = false ∧ alterVollendet ⟨2005, 1, 2⟩ ⟨2026, 1, 2⟩ = true := by
   decide +kernel
 

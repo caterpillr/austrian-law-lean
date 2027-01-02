@@ -53,7 +53,7 @@ alte Darlehen wendet das Modell §§ 7 und 8 an (**Lesart:** § 7 nennt ‚laufe
   unter diesem Vorbehalt.
 * § 41 EPG (sinngemäß bei Auflösung der eingetragenen Partnerschaft) und § 98 Ehegesetz.
 
-* @nicht-modelliert 20001187/p7/abs5: Eintritt in Zusicherung und Darlehensvertrag; deren Inhalt steht nicht im Gesetz.
+* @nicht-modelliert 20001187/p7@LBG40020309/abs5: Eintritt in Zusicherung und Darlehensvertrag; deren Inhalt steht nicht im Gesetz.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -108,9 +108,9 @@ inductive Uebernahmeausgang where
   deriving DecidableEq, Repr
 
 /-- § 7 Abs 1 bis 3: Ist die Übernahme möglich?
-    @key 20001187/p7/abs1
-    @key 20001187/p7/abs2
-    @key 20001187/p7/abs3 -/
+    @key 20001187/p7@LBG40020309/abs1
+    @key 20001187/p7@LBG40020309/abs2
+    @key 20001187/p7@LBG40020309/abs3 -/
 def ausgang (u : Uebernahme) : Uebernahmeausgang :=
   match u.von, u.an with
   | .natuerlichePerson, .natuerlichePerson =>
@@ -128,7 +128,7 @@ def uebernahme (u : Uebernahme) (stichtag : Datum) : Option Uebernahmeausgang :=
   if Datum.lt stichtag Foerderungswerber.seit || u.altNichtZugezaehlt then none else some (ausgang u)
 
 /-- § 7 Abs 6: Übernahme im Todesfall durch eine natürliche Person: Abs 1 gilt sinngemäß, samt Zustimmung des Landes.
-    @key 20001187/p7/abs6 -/
+    @key 20001187/p7@LBG40020309/abs6 -/
 def imTodesfall (u : Uebernahme) (stichtag : Datum) : Option Uebernahmeausgang :=
   if Datum.lt stichtag Foerderungswerber.seit || u.altNichtZugezaehlt then none
   else some (if !abs1 u then .voraussetzungenFehlen
@@ -141,7 +141,7 @@ inductive Haftung where
   deriving DecidableEq, Repr
 
 /-- § 7 Abs 4 Satz 1: zumindest Ausfallsbürge (`ausfallsbuerge` ist die Mindesthaftung), wenn das Land der gänzlichen Entlassung nicht zustimmt.
-    @key 20001187/p7/abs4 -/
+    @key 20001187/p7@LBG40020309/abs4 -/
 def haftungNachScheidung (entlassungZugestimmt altNichtZugezaehlt : Bool) (stichtag : Datum) : Option Haftung :=
   if Datum.lt stichtag Foerderungswerber.seit || altNichtZugezaehlt then none
   else some (if entlassungZugestimmt then .entlassen else .ausfallsbuerge)
@@ -169,9 +169,9 @@ def entfallZulaessig (s : Sicherstellung) : Bool :=
 /-- § 8 Abs 1 und 3: genügt die Sicherstellung? Die Voraussetzungen der Richtlinien bleiben unberührt (Abs 1: ‚Unbeschadet‘)
     und sind nicht geprüft; `ja` heißt nur, dass § 8 nicht entgegensteht. Ein anderer Rang als der erste ist wegen ‚grundsätzlich‘ `offen`.
     Die Treuhanderklärung nach Abs 2 ist nur eine Zwischensicherung: dann `offen`.
-    @key 20001187/p8/abs1
-    @key 20001187/p8/abs2
-    @key 20001187/p8/abs3 -/
+    @key 20001187/p8@LBG40020310/abs1
+    @key 20001187/p8@LBG40020310/abs2
+    @key 20001187/p8@LBG40020310/abs3 -/
 def genuegtNach8 (s : Sicherstellung) : Wertung :=
   if entfallZulaessig s then .ja
   else if !s.grundbuecherlich then (if s.treuhanderklaerung then .offen else .nein)
