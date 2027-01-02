@@ -51,7 +51,8 @@ theorem frage_vbgalt_ueberstunden :
 open AustrianLawLean.VBG.Vertragsprofessoren in
 /-- **Frage:** Meine befristete Vertragsprofessur nach Abschnitt IV des Vertragsbedienstetengesetzes in Österreich läuft nach fünf Jahren aus.
 Bekomme ich eine Abfertigung?
-**Antwort:** Der Zeitablauf schadet nach fünf Jahren ununterbrochener Tätigkeit nicht. Keine Abfertigung gibt es, wenn Sie nebenbei mindestens
+**Antwort:** Der Zeitablauf schadet nach fünf Jahren ununterbrochener Tätigkeit nicht; die übrigen Voraussetzungen des § 84
+müssen aber erfüllt sein. Keine Abfertigung gibt es, wenn Sie nebenbei mindestens
 halbtags bei einer Gebietskörperschaft oder Universität angestellt sind. -/
 theorem frage_vbgalt_professur_abfertigung :
     abfertigungZeitablauf professurMuster = .zeitablaufUnschaedlich ∧

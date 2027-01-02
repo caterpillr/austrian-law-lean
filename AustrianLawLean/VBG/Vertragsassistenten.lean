@@ -91,18 +91,20 @@ structure Stelle where
 /-! ## Vertragslehrpersonen an Universitäten (§ 50) -/
 
 /-- § 50 Abs 1 und 3: Gilt die Bestimmung des BDG für Vertragslehrpersonen, die ausschließlich an Universitäten verwendet werden (sinngemäß, L 1 =
-    l 1)? Ja: §§ 155 bis 160a und der Unterabschnitt E des 6. Abschnitts (§§ 190 bis 200). Nein: die Dienstzeit der §§ 47a bis 50. Sonst offen:
-    Abs 2 regelt nur das VBG. @key p50/abs1 @key p50/abs3 -/
+    l 1)? Ja: §§ 155 bis 160a und der Unterabschnitt E des 6. Abschnitts (§§ 190 bis 200). Nein: die Dienstzeit der §§ 47a bis 50
+    (samt §§ 48a bis 48f; § 50a folgt erst danach). Sonst offen, auch §§ 200a ff: Abs 2 regelt nur das VBG. @key p50/abs1 @key p50/abs3 -/
 def bdgVertragslehrer (s : Stelle) : Wertung :=
-  if (s.paragraf == 47 && 1 ≤ s.buchstabe) || (48 ≤ s.paragraf && s.paragraf ≤ 50 && s.buchstabe == 0) then .nein
-  else if (155 ≤ s.paragraf && s.paragraf ≤ 160) || (190 ≤ s.paragraf && s.paragraf ≤ 200) then .ja
+  if (s.paragraf == 47 && 1 ≤ s.buchstabe) || s.paragraf == 48 || s.paragraf == 49 || (s.paragraf == 50 && s.buchstabe == 0) then .nein
+  else if (155 ≤ s.paragraf && s.paragraf ≤ 160) || (190 ≤ s.paragraf && s.paragraf ≤ 199) ||
+      (s.paragraf == 200 && s.buchstabe == 0) then .ja
   else .offen
 
 example : bdgVertragslehrer ⟨155, 0, 0, 0⟩ = .ja ∧ bdgVertragslehrer ⟨160, 1, 0, 0⟩ = .ja ∧ bdgVertragslehrer ⟨190, 0, 0, 0⟩ = .ja ∧
     bdgVertragslehrer ⟨200, 0, 0, 0⟩ = .ja ∧ bdgVertragslehrer ⟨154, 0, 0, 0⟩ = .offen ∧ bdgVertragslehrer ⟨161, 0, 0, 0⟩ = .offen ∧
     bdgVertragslehrer ⟨189, 0, 0, 0⟩ = .offen ∧ bdgVertragslehrer ⟨201, 0, 0, 0⟩ = .offen ∧ bdgVertragslehrer ⟨47, 0, 0, 0⟩ = .offen ∧
     bdgVertragslehrer ⟨47, 1, 0, 0⟩ = .nein ∧ bdgVertragslehrer ⟨48, 0, 0, 0⟩ = .nein ∧ bdgVertragslehrer ⟨50, 0, 0, 0⟩ = .nein ∧
-    bdgVertragslehrer ⟨50, 1, 0, 0⟩ = .offen ∧ bdgVertragslehrer ⟨51, 0, 0, 0⟩ = .offen := by decide
+    bdgVertragslehrer ⟨48, 1, 0, 0⟩ = .nein ∧ bdgVertragslehrer ⟨49, 0, 0, 0⟩ = .nein ∧ bdgVertragslehrer ⟨199, 0, 0, 0⟩ = .ja ∧
+    bdgVertragslehrer ⟨200, 1, 0, 0⟩ = .offen ∧ bdgVertragslehrer ⟨50, 1, 0, 0⟩ = .offen ∧ bdgVertragslehrer ⟨51, 0, 0, 0⟩ = .offen := by decide
 
 /-- § 50 Abs 2 Z 1: Vom Abschnitt I des VBG gelten für diese Vertragslehrpersonen § 1 Abs 3 Z 2 und § 30 Abs 5 und 6 nicht.
     @key p50/abs2/z1 -/
