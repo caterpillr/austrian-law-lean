@@ -1,0 +1,5 @@
+## 2. Ausbildung, Arbeit und Soziales
+
+- **Vertretungszeiten vor 1999 zählen beim Bund nur mit höchstens einem Jahr.** Für die Grenze von fünf Jahren, ab der ein Vertretungsvertrag als unbefristet gilt, werden befristete Vertretungszeiten vor dem 1. Jänner 1999 höchstens mit einem Jahr gerechnet (§ 80 VBG, `vbg_vertretung_vor_1999_hoechstens_ein_jahr`).
+- **Sonderentgelte aus alten Sonderverträgen steigen mit 1. Juli 2026 um 3,3 Prozent.** Das gilt für Sonderverträge, die vor diesem Tag geschlossen wurden, sofern die Erhöhung sich nicht schon aus dem Vertrag ergibt und dort nicht an andere Anlässe als Bezugserhöhungen geknüpft ist; ist nur eine der beiden Bedingungen erfüllt, ist der Wortlaut unklar (§ 95 Abs 1 VBG, `vbg_sonderentgelt_erhoehung_nur_altvertraege`).
+- **Vertragslehrerinnen im Schema II L mit Dienstbeginn vor 2011 bekommen im Mutterschutz eine Ergänzung.** Liegt das Wochengeld unter den vollen Bezügen, zahlt der Bund den Unterschied, und nicht mehr (§ 100 Abs 57 VBG mit § 46 Abs 7 alte Fassung, `vbg_ii_l_altbestand_ergaenzung_nie_ueber_bezuege`).

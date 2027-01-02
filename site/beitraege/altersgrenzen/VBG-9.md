@@ -1,0 +1,2 @@
+## Ab 30 Jahren
+| 50 | Arbeit | Als Vertragsbedienstete oder Vertragsbediensteter des Bundes im Verwaltungsdienst oder handwerklichen Dienst mit zehn Jahren in diesem Dienstverhältnis kann man Sie auch ohne Ihre Zustimmung in eine niedrigere Bewertungsgruppe Ihrer Entlohnungsgruppe einstufen; eine niedrigere Entlohnungsgruppe braucht weiter Ihr Einverständnis. | am Geburtstag | [§ 69 VBG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40212522/NOR40212522.html) · [Modell](AustrianLawLean/VBG/VerwaltungFunktionen.lean) |

@@ -233,7 +233,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-02",
       "dateien": [
-        "AustrianLawLean/VBG/StaffScientists.lean"
+        "AustrianLawLean/VBG/StaffScientists.lean",
+        "AustrianLawLean/VBG/VerwaltungBezuege.lean"
       ],
       "notiz": "Vergütung für ärztliche Mitwirkung im Klinischen Bereich (nur die zwei Beträge)"
     },
@@ -255,6 +256,72 @@
       "kurz": "GehG 1956",
       "gesetzesnummer": "10008163",
       "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40274362",
+      "hash": "sha256:697964c53cd086046f2799ab4f8b39251a42dba6cf0dcd738e9c9e48a3cb0a4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/VerwaltungBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "40a",
+      "dokumentnummer": "NOR40274364",
+      "hash": "sha256:87a16bade16320a711e3f2982710cdcec4dc7cdead6b002d7efcd5945ba40981",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/VerwaltungBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "40b",
+      "dokumentnummer": "NOR40274365",
+      "hash": "sha256:453c21cbf2ecb3adeb8d9119791669957da591a95c4f32ef6515d0c5e37fb0b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Unteroffiziere.lean",
+        "AustrianLawLean/VBG/VerwaltungBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR40274418",
+      "hash": "sha256:4478649d7a41dfdb998ef08ef6cc8bbe3a08a743d8e45eda934b1f5321cf861e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Krankenpflege.lean"
+      ]
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "NOR40274419",
+      "hash": "sha256:dd7c1cb2cd051b5ec1210f27956188f518de057d5697ef6fb2ec7f53d0aecdaf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Krankenpflege.lean"
+      ]
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
       "nummer": "15",
       "dokumentnummer": "NOR40274318",
       "hash": "sha256:907d67c3dc13f9adeaae36dba1f3b3c9eafa80e803c71214fb731758c2044cff",
@@ -264,6 +331,71 @@
         "AustrianLawLean/VBG/HochschulEntgelt.lean"
       ],
       "notiz": "nur § 15 Abs 5 (Ruhen pauschalierter Nebengebühren)"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR40274413",
+      "hash": "sha256:49a77141b6504ee6d8c144fdc20b7ef357aa0aa0acfe110735f02a51c1223fad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Unteroffiziere.lean"
+      ]
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "NOR40274414",
+      "hash": "sha256:9c4ac41162afef227905066564caeff931451d9704a55f06172774e88fb0b50e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Unteroffiziere.lean"
+      ]
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR40274428",
+      "hash": "sha256:7dd8478fa6202a5c03f084fe47156017c7a4a74d035f76f7ad2db7ca55b5e041",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Unteroffiziere.lean"
+      ]
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "124",
+      "dokumentnummer": "NOR40274429",
+      "hash": "sha256:b32569bcae6afa25223b3cc2d8ecea78c1070ba2eb75a858016f125b63430a9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Unteroffiziere.lean"
+      ]
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "131",
+      "dokumentnummer": "NOR40274431",
+      "hash": "sha256:2fe597e24dc3d611c9a01191980d65d526b4faec15ba480d634f4e1f019ee804",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Unteroffiziere.lean"
+      ]
     }
   ],
   "judikatur": [
