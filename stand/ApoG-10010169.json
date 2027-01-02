@@ -58,6 +58,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/AMG/Abgabe.lean",
         "AustrianLawLean/ApothekenG/Hausapotheke.lean"
       ],
       "notiz": "Funktion ärztlicher Hausapotheken; nur Abs 3 (sechs Straßenkilometer) als Parameter"
