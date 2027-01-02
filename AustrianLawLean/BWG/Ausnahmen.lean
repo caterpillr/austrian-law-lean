@@ -26,7 +26,7 @@ Abs 8 erhält mit 1. Jänner 2028 eine neue Fassung (abgefragt mit `--datum 2028
 
 ## Rechtsprechung
 
-VwGH Ra 2021/02/0068 (ECLI:AT:VWGH:2023:RA2021020068.L04) zu § 3 Abs 3 Z 3: »sind gemeinnützige Bauvereinigungen für die ihnen eigentümlichen Geschäfte vom BWG 1993 eximiert.« Abgefragt: Justiz „BWG §3“ (0 Treffer); VwGH- und VfGH-Treffer zu § 3 wurden über die Abfragen zu § 1 gesichtet.
+VwGH Ra 2021/02/0068 (ECLI:AT:VWGH:2023:RA2021020068.L04) zu § 3 Abs 3 Z 3: »sind gemeinnützige Bauvereinigungen für die ihnen eigentümlichen Geschäfte vom BWG 1993 eximiert.« Abgefragt: Justiz „BWG §3“ (0 Treffer); VwGH „BWG §3“ (1 Treffer, dieser), VfGH „BWG §3“ (0 Treffer).
 
 ## Befunde
 

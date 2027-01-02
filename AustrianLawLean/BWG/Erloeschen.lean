@@ -30,7 +30,9 @@ Vorgaben des § 6 Abs 4 BWG, also die Änderung des Unternehmensgegenstands und 
 
 Abgefragt: Justiz „BWG §6“ (RS0133441), VwGH „BWG §6“ (2000/17/0237 zur Wirkung des Abs 4; aufschiebende-Wirkung-Beschlüsse
 AW 2012/17/0056 und AW 2001/17/0045 nicht übernommen, weil sie nur den vorläufigen Rechtsschutz betreffen), VfGH „BWG §6“
-(G 224/2021 zur Amtshaftung nach dem FMABG, nicht übernommen), Justiz und VwGH zu § 7 und § 7a ohne Treffer.
+(G 224/2021 zur Amtshaftung nach dem FMABG, nicht übernommen), Justiz zu § 7 und § 7a, VwGH zu § 7a und VfGH zu §§ 7 und 7a ohne Treffer; VwGH zu § 7 ein
+Treffer (VwGH 2013/17/0199: Erlöschen nach § 93 Abs 1 bei Ausscheiden aus der Einlagensicherung, nach früherer Fassung; der
+geltende § 93 ordnet kein Erlöschen an, nicht übernommen).
 
 **Annahmen:** Die Fristen nach § 6 Abs 1 beginnen mit dem Tag der Erteilung bzw. dem ersten Tag ohne Geschäftsbetrieb; das Gesetz
 regelt den Beginn der sechs Monate nicht ausdrücklich. Die drei Wochen nach § 7a Abs 1 werden als 21 Tage vor dem Tag der

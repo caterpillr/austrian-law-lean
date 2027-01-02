@@ -23,7 +23,7 @@ Finanzholdinggesellschaften bis 28. Juni 2021 zu stellen.
 
 ## Rechtsprechung
 
-Abgefragt: Justiz, VwGH und VfGH „BWG §5a“ und „BWG §7b“, keine verwertbaren Treffer.
+Abgefragt: Justiz, VwGH und VfGH „BWG §5a“ und „BWG §7b“, alle ohne Treffer.
 
 **Annahmen:** Die Verfahrensfristen nach § 7b Abs 13 sind Behördenfristen; fällt ihr Ende auf ein Wochenende oder einen
 Feiertag, ist offen, ob sie sich verschieben (`Fristende.rechtzeitigMitOderOhneVerschiebung`). Die vier Monate zählen ab Eingang,

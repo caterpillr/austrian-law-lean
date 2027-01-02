@@ -23,7 +23,7 @@ durchlaufen haben.
 
 ## Rechtsprechung
 
-Abgefragt: Justiz, VwGH und VfGH „BWG §9“, VwGH ohne Treffer.
+Abgefragt: Justiz, VwGH und VfGH „BWG §9“, alle ohne Treffer.
 
 **Annahmen:** Die zweimonatige Frist läuft ab der Übermittlung der Angaben an die FMA (das Gesetz nennt den Beginn in Abs 4 nicht
 eigens). Sie ist eine Wartefrist und verlängert sich durch ein Wochenende nicht. „Berechtigt“ nach Abs 1 heißt nach der

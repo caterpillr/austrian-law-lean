@@ -95,6 +95,12 @@ def rechtsformZulaessig : Rechtsform → Bool
   | .sparkasse => true
   | .andere => false
 
+/-- **Rechtsform:** Kapitalgesellschaft, Genossenschaft und Sparkasse, nichts anderes. -/
+theorem bwg_rechtsform :
+    rechtsformZulaessig .kapitalgesellschaft = true ∧ rechtsformZulaessig .genossenschaft = true ∧
+    rechtsformZulaessig .sparkasse = true ∧ rechtsformZulaessig .andere = false := by
+  decide
+
 /-- § 5 Abs 1 Z 5 mit § 3 Abs 7 lit a: Mindestbetrag in Euro. Für Vorsorgekassen 1,5 Millionen, bis Ende 2027 (danach entfällt
     § 3 Abs 7, § 107 Abs 122). * @key p5/abs1/z5 -/
 def mindestkapitalEuro (vorsorgekasse : Bool) (antragstag : Datum) : Nat :=

@@ -40,8 +40,8 @@ theorem frage_firma_darlehen_von_privaten :
 
 /-- **Frage:** Eine Firma steht mit dem Geschäftszweig „Kreditinstitut“ im Firmenbuch. Hat sie eine Konzession?
     **Antwort:** Offen. Eintragen darf das Gericht einen solchen Zweck nur mit den rechtskräftigen Bescheiden; ohne Bescheid ist die
-    Eintragung aber für Betriebe nach § 9, § 11, § 13 oder § 103 Z 5 BWG zulässig (§ 5 Abs 2 BWG). Ob eine Berechtigung besteht, sagt
-    der Bescheid oder die Berechtigung im Herkunftsstaat. -/
+    Eintragung aber für Betriebe nach § 9, § 11, § 13 oder § 103 Z 5 BWG zulässig (§ 5 Abs 2 BWG). Nachsehen kann ich den Umfang der
+    Konzession in der Datenbank der FMA im Internet (§ 4 Abs 8 BWG). -/
 theorem frage_bank_im_firmenbuch :
     Voraussetzungen.eintragungZulaessig true true false = true ∧ Voraussetzungen.eintragungZulaessig true false true = true ∧
     Voraussetzungen.eintragungZulaessig true false false = false := by

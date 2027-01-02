@@ -17,7 +17,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Zu den Begriffen des § 2 nicht eigens abgefragt; die Justiz- und VwGH-Treffer zu §§ 1, 4, 5 sind in den anderen Modulen.
+Abgefragt: Justiz und VfGH „BWG §2“ ohne Treffer, VwGH 9 Treffer. Sie betreffen den früheren Begriff des Finanzinstituts und
+die Haupttätigkeit, wirtschaftliches Eigentum, Nebendienstleistungen, Finanzinstrumente und das WAG; zu den hier gerechneten
+Begriffen (§ 2 Z 1, 1b, 5, 8, 13, 17, 22, 33) ist nichts dabei, nicht übernommen.
 
 **Annahmen:** „Vorgesehen“ bedeutet nach Gesetz oder Satzung berufen; die Eintragung im Firmenbuch wird nur bei der
 Genossenschaft verlangt.
