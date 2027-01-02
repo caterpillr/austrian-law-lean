@@ -72,6 +72,7 @@ Dienstzulagenstufen; das Modell nimmt die Dienstzulagenstufe (**Lesart**, `haelf
 * Die Verordnung wird nur für mittlere und höhere Schulen und nur mit Klassenzahl gerechnet; die Vertretungsvergütungen des § 106 LDG nicht.
 @nicht-modelliert p57/abs1/satz2: Die Gruppe richtet sich nach Bedeutung und Umfang der Anstalt; Folge: sie ist nach der Verordnung Eingabe (für mittlere und höhere Schulen `gruppeMittlereHoehere`)
 @nicht-modelliert p58/abs2/satz2: Anmerkung zum aufgehobenen Abs 3, kein Normtext
+@nicht-modelliert p57/abs9a/z3: Ermittlung der Schülerzahl nach § 207n Abs 3 BDG; Folge: die Schülerzahlen sind Eingabe
 @nicht-modelliert p57/abs8: Die Abs 1 bis 7 gelten sinngemäß für zu Direktorinnen und Direktoren ernannte Institutsleiter und Konviktsleiter; `leiterZulage` wird für sie gleich gerufen, ohne eigene Rechtsfolge
 
 Mutation: siehe Bericht.
@@ -293,13 +294,10 @@ def clusterZulageLdg (schueler bdaMonate erhoehung voPromille gruppen : Nat) : O
   | some b, some gr => some (mitErhoehung b (erhoehung + gr))
   | _, _ => none
 
-/-- § 57 Abs 9a Z 3 mit § 207n Abs 3 BDG: Ermittlung der Schülerzahl (Verweis); die Zahlen sind Eingabe. @key p57/abs9a/z3 -/
-def schuelerZahlEingabe (ermittelt : Nat) : Nat := ermittelt
-
 example : gruppenZahl [200, 21, 1] = 13 ∧ gruppenZahlLdg [13, 14] [20, 21] = 8 ∧ clusterZulageBdg 258 150 0 10 = some (146832, 146832) ∧
     clusterZulageBdg 0 0 150 41 = some (135228, 135228) ∧ clusterZulageLdg 201 0 0 0 10 = some (82640, 82640) ∧
     clusterZulageLdg 200 0 0 0 10 = some (56470, 56470) ∧ clusterZulageLdg 201 258 150 0 10 = some (107801, 107801) ∧
-    clusterZulageLdg 201 0 0 150 41 = some (99168, 99168) ∧ schuelerZahlEingabe 7 = 7 := by decide
+    clusterZulageLdg 201 0 0 150 41 = some (99168, 99168) := by decide
 
 /-! ## Auflassung, Ende der Funktion, Abschmelzung, mehrere Schulen (§ 57 Abs 10 bis 13) -/
 
@@ -352,9 +350,12 @@ theorem gehg_leiter_abschmelzung :
     nachClusterProzent 3 none = 100 ∧ nachClusterProzent 4 none = 90 ∧ nachClusterProzent 5 none = 75 ∧ nachClusterProzent 6 none = 50 ∧
     nachClusterProzent 7 none = 0 ∧ nachClusterProzent 1 (some .inspektion) = 0 := by decide
 
-/-- § 57 Abs 13: Zusätzliche Leitung weiterer Schulen: eine Zulage wie für eine einzige Schule (Gruppe und Klassen zusammen, Eingabe), nicht je
-    Schule eine. @key p57/abs13/satz1 @key p57/abs13/satz2 -/
-def klassenZusammen (klassenJeSchule : List Nat) : Nat := klassenJeSchule.sum
+/-- § 57 Abs 13: Zusätzliche Leitung weiterer Schulen: eine Zulage, bemessen wie für eine einzige Schule, nicht je Schule eine. Gerechnet für mittlere
+    und höhere Schulen: Gruppe und Erhöhung nach der Verordnung aus den zusammengezählten Klassen. `none`: wie bei `leiterZulage`, oder keine
+    Klassen. @key p57/abs13/satz1 @key p57/abs13/satz2 -/
+def mehrereSchulen (v : LeiterVG) (bdaMonate : Nat) (zeit : Zeit) (klassenJeSchule : List Nat) : Option (Nat × Nat) :=
+  let k := klassenJeSchule.sum
+  (gruppeMittlereHoehere k).bind (fun g => leiterZulage v g bdaMonate zeit (erhoehungVOMittlereHoehere k) k false false true)
 
 example : niedrigster .l1 3 = some 76700 ∧ niedrigster .l3 1 = some 7810 ∧ niedrigster .lph 2 = some 80900 ∧
     haelftige .l1 3 0 = some (38350, 38350) ∧ haelftige .l1 1 150 = some (38875, 38876) ∧ haelftige .l3 1 0 = some (3905, 3905) ∧
@@ -362,7 +363,10 @@ example : niedrigster .l1 3 = some 76700 ∧ niedrigster .l3 1 = some 7810 ∧ n
 
 example : erloschenAb ⟨2027, 3, 15⟩ false ⟨2028, 1, 31⟩ = ⟨2028, 4, 1⟩ ∧ erloschenAb ⟨2027, 3, 15⟩ true ⟨2028, 1, 31⟩ = ⟨2029, 2, 1⟩ ∧
     erloschenAbNachEnde ⟨2027, 8, 31⟩ = ⟨2028, 9, 1⟩ ∧ abs11Grund .p207kBdgAlt = true ∧ abs11Grund .p26bAbs5Ldg = true ∧
-    abs11Grund .anderes = false ∧ klassenZusammen [8, 5] = 13 ∧ nachClusterProzent 0 none = 0 := by decide
+    abs11Grund .anderes = false ∧ nachClusterProzent 0 none = 0 := by decide
+
+example : mehrereSchulen .l1 0 ⟨0, 0⟩ [8, 5] = some (112690, 112690) ∧ mehrereSchulen .l1 0 ⟨0, 0⟩ [4, 5] = some (101280, 101280) ∧
+    mehrereSchulen .l1 0 ⟨0, 0⟩ [20, 11] = some (129593, 129594) ∧ mehrereSchulen .l1 0 ⟨0, 0⟩ [] = none := by decide
 
 /-! ## Stellvertretungen und Funktionen (§ 58 Abs 1 und 2) -/
 
