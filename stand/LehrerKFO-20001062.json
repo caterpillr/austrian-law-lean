@@ -1,0 +1,81 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20001062",
+  "indizes": [
+    "2200 LBedienstete",
+    "2600 Lehrer"
+  ],
+  "normen": [
+    {
+      "kurz": "LehrerKFO",
+      "gesetzesnummer": "20001062",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40055023",
+      "hash": "sha256:63a4c7b9f07bc87b4a62b6a2692dd2abc32576881dfe0187e95e1f8bb468fe2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirolKrankenfuersorge/Landeslehrer.lean"
+      ],
+      "notiz": "Fassung ab 7. 7. 2026; Vorfassung (VBl. 5/2026) nicht gelesen"
+    },
+    {
+      "kurz": "LehrerKFO",
+      "gesetzesnummer": "20001062",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40055029",
+      "hash": "sha256:d3b9eb31a6680c358347782400e5311d6a66e97af0eee68572e95167733ec8ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirolKrankenfuersorge/Landeslehrer.lean"
+      ]
+    },
+    {
+      "kurz": "LehrerKFO",
+      "gesetzesnummer": "20001062",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40055030",
+      "hash": "sha256:0f02312baea58c3410e52faaa0805644158bedaabbad1c6e0eae28b05026904a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirolKrankenfuersorge/Landeslehrer.lean"
+      ]
+    },
+    {
+      "kurz": "LehrerKFO",
+      "gesetzesnummer": "20001062",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40055033",
+      "hash": "sha256:c35b3226b1977dbcc86533bfd03bd1e5ca6dd5aace5d59c6a379b2aec31b3b6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirolKrankenfuersorge/Landeslehrer.lean"
+      ]
+    },
+    {
+      "kurz": "LehrerKFO",
+      "gesetzesnummer": "20001062",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LTI40055035",
+      "hash": "sha256:c8d65fa09af557babe55bcf3687f993f5edc647ae658ebaff03291dce8b64d00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirolKrankenfuersorge/Landeslehrer.lean"
+      ]
+    }
+  ]
+}

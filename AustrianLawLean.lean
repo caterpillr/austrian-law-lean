@@ -3941,6 +3941,7 @@ import AustrianLawLean.Fragen.TirGVBGEntlohnungssystem
 import AustrianLawLean.Fragen.TirGVBGTeilzeit
 import AustrianLawLean.Fragen.TirLehrerDienst
 import AustrianLawLean.Fragen.TirMindestsicherungVerfahren
+import AustrianLawLean.Fragen.TirolKrankenfuersorge
 import AustrianLawLean.Fragen.TirolRGV
 import AustrianLawLean.Fragen.TirWFGAlt
 import AustrianLawLean.Fragen.TirWFGMiete
@@ -8080,6 +8081,10 @@ import AustrianLawLean.TirNSchG.Baeume
 import AustrianLawLean.TirOBG.Bewilligung
 import AustrianLawLean.TirOBG.Strafen
 import AustrianLawLean.TirOBG.Verfahren
+import AustrianLawLean.TirolKrankenfuersorge.Gemeinsam
+import AustrianLawLean.TirolKrankenfuersorge.Innsbruck
+import AustrianLawLean.TirolKrankenfuersorge.Landesbeamte
+import AustrianLawLean.TirolKrankenfuersorge.Landeslehrer
 import AustrianLawLean.TirolRGV.Reisegebuehr
 import AustrianLawLean.TirolStrassenNum.Bezeichnung
 import AustrianLawLean.TirolStrassenNum.Nummerierung
