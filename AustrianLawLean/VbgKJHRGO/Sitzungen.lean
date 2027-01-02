@@ -19,7 +19,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 § 8: Inkrafttreten am 1. 10. 2013. Übergangsbestimmungen enthält der Text nicht. Vor diesem Tag sagt das Modell nichts
 (`beschlussfaehigAm` gibt `none`). Die Fassung ist seit dem Inkrafttreten unverändert (RIS, Stand 2. 1. 2027).
 Die Fristhemmung des Frühjahrs 2020 (COVID-19-VwBG, 22. 3. bis 30. 4. 2020) ist für die Fristen des Rates selbst angewendet:
-Berührt eine Frist diese Tage, wird ein `nein` zu `offen` (`mitFruehjahr2020`). Für Fristen der Mitglieder untereinander
+Berührt eine Frist diese Tage, wird ein `nein` zu `offen`, längstens bis zu einer vom 1. 5. 2020 an neu laufenden
+Frist (`mitFruehjahr2020`). Für Fristen der Mitglieder untereinander
 (Vorlauf der Einladung und des Antrags) ist das nicht angewendet; der Text sagt dazu nichts.
 
 Modelliert sind: Einberufung (§ 3 Abs 1), Vorlauf der Einladung (§ 3 Abs 2), Beschlussfähigkeit (§ 4 Abs 1),
@@ -41,7 +42,7 @@ Sitzungsführung (§ 3 Abs 4 und 5, § 5 Abs 5), Höhe der Entschädigung (Veror
   abgegebenen Stimmen (Stimmenthaltung ist nach § 4 Abs 2 nicht zulässig, also sind das alle Anwesenden).
 * **Fristen in Tagen.** Die Geschäftsordnung sagt nichts zur Zählweise und nichts zur Verschiebung eines Fristendes. Vorlauf
   („mindestens zehn Tage vor der Sitzung“, „spätestens drei Wochen vor der Sitzung“) ist eine Frist rückwärts vom Termin. Der späteste
-  Tag ist der Termin minus die Zahl der Tage. Ob ein Samstag, Sonntag oder Feiertag ihn nach vorn verschiebt, ist nicht entschieden:
+  Tag ist der Termin minus die Zahl der Tage. Ob ein Sonntag oder Feiertag ihn nach vorn verschiebt, ist nicht entschieden (der Samstag zählt in der Rechnung als Werktag):
   `ja` bis zum früheren Tag, `nein` nach dem späteren, dazwischen `offen` (`vorlaufEnde`).
   Vorwärts laufende Fristen („binnen drei Wochen“, „innerhalb von vier Wochen“) gelten in derselben Weise: Ein Ende auf einen freien Tag
   ist nach der Lesart ohne Verschiebung (`Ende.aus`) und mit der Verschiebung nach § 33 Abs 2 AVG als Rahmen zu nehmen; das Landesrecht
@@ -52,8 +53,7 @@ Sitzungsführung (§ 3 Abs 4 und 5, § 5 Abs 5), Höhe der Entschädigung (Veror
 
 ## Rechtsprechung
 
-Abgefragt im Nachtlauf vom 1. 1. 2027 (`state/topics/jugendhilfe-2/INDEX.md`): Suche nach dem Titel der Geschäftsordnung in Vwgh,
-Lvwg und Vfgh, kein Rechtssatz. Keine Rechtsprechung im Modell.
+Abgefragt am 1. 1. 2027: Suche nach dem Titel der Geschäftsordnung in Vwgh, Lvwg und Vfgh, kein Rechtssatz. Keine Rechtsprechung im Modell.
 
 ## Befunde
 
@@ -90,10 +90,13 @@ open AustrianLawLean.Grundlagen.Fristende
 
 /-! ## Einberufung und Vorlauf (§ 3, § 5 Abs 1) -/
 
+/-- § 2 Abs 1: höchstens 1 + 1 + 1 + 3 + 4 + 5 Mitglieder (lit a bis f). @key 20000420/p2@LVB40005986/abs1 -/
+def hoechstMitglieder : Nat := 1 + 1 + 1 + 3 + 4 + 5
+
 /-- § 3 Abs 1 Satz 2: Zwei Drittel der Mitglieder verlangen unter Angabe eines Grundes die Einberufung
     (`2 · mitglieder ≤ 3 · verlangt`). `none` bei unmöglichen Zahlen. Das „nach Bedarf“ des Satzes 1 bleibt daneben. @key 20000420/p3@LVB40005987/abs1/satz2 @nicht-modelliert 20000420/p3@LVB40005987/abs1/satz1: Einberufung nach Bedarf, mindestens einmal jährlich: Pflicht ohne Rechenregel -/
 def einberufungspflicht (mitglieder verlangt : Nat) (grundAngegeben : Bool) : Option Bool :=
-  if mitglieder = 0 ∨ mitglieder < verlangt then none
+  if mitglieder = 0 ∨ hoechstMitglieder < mitglieder ∨ mitglieder < verlangt then none
   else some (grundAngegeben && decide (2 * mitglieder ≤ 3 * verlangt))
 
 /-- Spätestes Ende eines Vorlaufs: der Termin minus `n` Tage. `ja` bis zum früheren Tag, `nein` nach dem späteren,
@@ -116,18 +119,22 @@ def einladungOrdnungsgemaess (einladung sitzung : Datum) (schriftlichOderElektro
 def fruehjahr2020Beruehrt (von bis : Datum) : Bool :=
   Datum.toTag von ≤ Datum.toTag ⟨2020, 4, 30⟩ && Datum.toTag ⟨2020, 3, 22⟩ ≤ Datum.toTag bis
 
-/-- Ein `nein` wird bei einer berührten Frist zu `offen` (bis zum verlängerten Ende); `ja` und `offen` bleiben. -/
-def mitFruehjahr2020 (von bis : Datum) (w : Wertung.Wertung) : Wertung.Wertung :=
-  if fruehjahr2020Beruehrt von bis then
-    (match w with
-      | .nein => .offen
-      | x => x)
-  else w
+/-- Ein `nein` wird bei einer berührten Frist zu `offen`, aber nur, wenn die Handlung eine vom 1. 5. 2020 an neu laufende
+    Frist von `n` Tagen wahren würde (späteste denkbare Verlängerung); `ja` und `offen` bleiben. -/
+def mitFruehjahr2020 (von bis : Datum) (n : Nat) (am : Datum) (w : Wertung.Wertung) : Wertung.Wertung :=
+  match w with
+  | .nein =>
+    if fruehjahr2020Beruehrt von bis then
+      (match rechtzeitigMitOderOhneVerschiebung (Datum.plusTage ⟨2020, 4, 30⟩ n) am with
+        | .nein => .nein
+        | _ => .offen)
+    else .nein
+  | x => x
 
 /-- § 3 Abs 1 Satz 2 („binnen drei Wochen“): die Einberufung nach einem Verlangen, 21 Tage, mit der Verschiebung als Rahmen. @key 20000420/p3@LVB40005987/abs1/satz2 -/
 def einberufungBinnenDrei (verlangtAm einberufenAm : Datum) : Wertung.Wertung :=
   let rechnerisch := Datum.plusTage verlangtAm 21
-  mitFruehjahr2020 verlangtAm rechnerisch (rechtzeitigMitOderOhneVerschiebung rechnerisch einberufenAm)
+  mitFruehjahr2020 verlangtAm rechnerisch 21 einberufenAm (rechtzeitigMitOderOhneVerschiebung rechnerisch einberufenAm)
 
 /-- § 5 Abs 1: Zeitpunkt des Verlangens, spätestens drei Wochen vor der Sitzung. -/
 def antragRechtzeitig (antrag sitzung : Datum) : Wertung.Wertung :=
@@ -141,7 +148,7 @@ def aufTagesordnung (mitglied schriftlich : Bool) (wirkungsbereich : Wertung.Wer
 
 /-! ## Beschlussfähigkeit und Abstimmung (§ 4) -/
 
-/-- § 4 Abs 1 Satz 1: mindestens die Hälfte der Mitglieder anwesend (`mitglieder ≤ 2 · anwesend`). @key 20000420/p2@LVB40005986/abs1 @key 20000420/p4@LVB40005988/abs1/satz1 @nicht-modelliert 20000420/p1@LVB40005985: Aufgabe der Beratung, keine Rechenregel @nicht-modelliert 20000420/p2@LVB40005986/abs2: Ersatzmitglieder und Stellvertretung: Besetzung, keine Rechenregel @nicht-modelliert 20000420/p2@LVB40005986/abs3: Anhörung der Organisationen: Verfahren -/
+/-- § 4 Abs 1 Satz 1: mindestens die Hälfte der Mitglieder anwesend (`mitglieder ≤ 2 · anwesend`). @key 20000420/p4@LVB40005988/abs1/satz1 @nicht-modelliert 20000420/p1@LVB40005985: Aufgabe der Beratung, keine Rechenregel @nicht-modelliert 20000420/p2@LVB40005986/abs2: Ersatzmitglieder und Stellvertretung: Besetzung, keine Rechenregel @nicht-modelliert 20000420/p2@LVB40005986/abs3: Anhörung der Organisationen: Verfahren -/
 def genugAnwesend (mitglieder anwesend : Nat) : Bool := mitglieder ≤ 2 * anwesend
 
 /-- § 4 Abs 1: beschlussfähig, wenn die Einladung ordnungsgemäß war oder die Mängel geheilt sind und genug Mitglieder anwesend sind.
@@ -155,7 +162,7 @@ def geltungsbeginn : Datum := ⟨2013, 10, 1⟩
 /-- `beschlussfaehig` am Stichtag; `none` vor dem 1. 10. 2013 und bei unmöglichen Zahlen. -/
 def beschlussfaehigAm (stichtag : Datum) (mitglieder anwesend : Nat) (ladungOrdnungsgemaess maengelGeheilt : Bool) :
     Option Bool :=
-  if Datum.toTag stichtag < Datum.toTag geltungsbeginn ∨ mitglieder = 0 ∨ mitglieder < anwesend then none
+  if Datum.toTag stichtag < Datum.toTag geltungsbeginn ∨ mitglieder = 0 ∨ hoechstMitglieder < mitglieder ∨ mitglieder < anwesend then none
   else some (beschlussfaehig mitglieder anwesend ladungOrdnungsgemaess maengelGeheilt)
 
 /-- Ausgang einer Abstimmung nach § 4 Abs 2: Stimmenthaltung ist nicht zulässig, also zählen nur ja- und nein-Stimmen. -/
@@ -201,9 +208,9 @@ def beschlussVerboten : Punkt → Bool
 /-- § 6 Abs 3 Satz 1: Übermittlung der Niederschrift innerhalb von vier Wochen (28 Tage) nach der Sitzung, mit der Verschiebung als Rahmen. @key 20000420/p6@LVB40005990/abs3/satz1 @nicht-modelliert 20000420/p6@LVB40005990/abs1: Inhalt der Niederschrift: Pflichtangaben ohne Rechenregel @nicht-modelliert 20000420/p6@LVB40005990/abs2: Unterfertigung: Verfahren @nicht-modelliert 20000420/p6@LVB40005990/abs3/satz2: elektronische Übermittlung: Form -/
 def niederschriftFrist (sitzung uebermittelt : Datum) : Wertung.Wertung :=
   let rechnerisch := Datum.plusTage sitzung 28
-  mitFruehjahr2020 sitzung rechnerisch (rechtzeitigMitOderOhneVerschiebung rechnerisch uebermittelt)
+  mitFruehjahr2020 sitzung rechnerisch 28 uebermittelt (rechtzeitigMitOderOhneVerschiebung rechnerisch uebermittelt)
 
-/-- § 6 Abs 4 Satz 2: Die Niederschrift gilt als genehmigt, wenn bei der nächsten Sitzung keine Einwendung vorgebracht wird. @key 20000420/p6@LVB40005990/abs4/satz1 @nicht-modelliert 20000420/p6@LVB40005990/abs4/satz2: Berichtigungen: Verfahren -/
+/-- § 6 Abs 4 Satz 1: Die Niederschrift gilt als genehmigt, wenn bei der nächsten Sitzung keine Einwendung vorgebracht wird. @key 20000420/p6@LVB40005990/abs4/satz1 @nicht-modelliert 20000420/p6@LVB40005990/abs4/satz2: Berichtigungen: Verfahren -/
 def niederschriftGenehmigt (naechsteSitzungStattgefunden eingewendet : Bool) : Wertung.Wertung :=
   if naechsteSitzungStattgefunden && !eingewendet then .ja else .offen
 
@@ -231,6 +238,18 @@ theorem kjhr_quorum_15 : genugAnwesend 15 7 = false ∧ genugAnwesend 15 8 = tru
 /-- Beispiel: 15 Mitglieder, zwei Drittel der Mitglieder verlangen die Einberufung. -/
 theorem kjhr_verlangen_15 : einberufungspflicht 15 9 true = some false ∧ einberufungspflicht 15 10 true = some true ∧
     einberufungspflicht 15 10 false = some false ∧ einberufungspflicht 15 16 true = none := by decide
+
+/-- Beispiel: Mehr als 15 Mitglieder kann der Rat nicht haben (§ 2 Abs 1). -/
+theorem kjhr_hoechstens_fuenfzehn :
+    hoechstMitglieder = 15 ∧ beschlussfaehigAm ⟨2027, 1, 2⟩ 16 16 true false = none ∧
+      einberufungspflicht 16 16 true = none ∧ beschlussfaehigAm ⟨2027, 1, 2⟩ 15 15 true false = some true := by decide
+
+/-- Beispiel: Frühjahr 2020. Ein Verlangen am 1. 4. 2020: eine Einberufung am 22. 5. 2020 ist noch offen, am 2. 6. 2020 zu
+    spät. Eine Niederschrift zur Sitzung vom 10. 3. 2020 ist am 28. 5. offen, am 3. 6. 2020 zu spät. -/
+theorem kjhr_fruehjahr_2020 :
+    einberufungBinnenDrei ⟨2020, 4, 1⟩ ⟨2020, 5, 22⟩ = .offen ∧ einberufungBinnenDrei ⟨2020, 4, 1⟩ ⟨2020, 6, 2⟩ = .nein ∧
+      niederschriftFrist ⟨2020, 3, 10⟩ ⟨2020, 5, 28⟩ = .offen ∧ niederschriftFrist ⟨2020, 3, 10⟩ ⟨2020, 6, 3⟩ = .nein := by
+  decide
 
 /-- Beispiel: Vor dem 1. 10. 2013 sagt das Modell nichts, danach gilt die Regel. -/
 theorem kjhr_beschlussfaehig_am :

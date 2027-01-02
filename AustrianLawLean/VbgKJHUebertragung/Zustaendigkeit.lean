@@ -24,18 +24,23 @@ zuständig ist.
 
 * **Absätze.** Die Liste nennt Paragraphen, bei drei davon mit Ausnahmen („mit Ausnahme des Abs. 2“). Ein Paragraph ohne
   Ausnahme wird mit allen seinen Absätzen übertragen. Ein ausgenommener Absatz bleibt bei der Landesregierung. Ob es den
-  Absatz im Gesetz gibt, prüft das Modell nicht.
+  Absatz im Gesetz gibt, prüft das Modell nicht, außer bei § 29.
+* **§ 29 Abs 7 ist weggefallen.** Die Verordnung überträgt § 29 „mit Ausnahme des Abs. 7“. Bis 4. 9. 2025 war § 29 Abs 7 des
+  Gesetzes die Mitwirkung an grenzüberschreitenden Adoptionen. Seit dem 5. 9. 2025 (LGBl.
+  Nr. 44/2025) steht diese Aufgabe in Abs 6, und einen Abs 7 gibt es nicht; die Verordnung wurde auch mit LGBl.
+  Nr. 66/2026 nicht angepasst. Nach dem Wortlaut wäre Abs 6 übertragen, erkennbar gemeint war die Ausnahme. Für Abs 6 gibt das
+  Modell seit dem 5. 9. 2025 `verweisOffen`.
 * **§ 39 Abs 5 des Gesetzes** (Bescheid über eine Auskunft). § 1 Abs 2 lässt die Pflicht zur Erlassung solcher Bescheide mit der
   übertragenen Zuständigkeit übergehen (`folgtDerAngelegenheit`). In der Fassung bis 22. 12. 2015 fehlt dieser Zusatz
   (`nichtGeregelt`).
 
 ## Rechtsprechung
 
-Abgefragt im Nachtlauf vom 1. 1. 2027 (`state/topics/jugendhilfe-2/INDEX.md`): Suche nach dem Titel der Verordnung in
-Vwgh, Lvwg und Vfgh, kein Rechtssatz. Keine Rechtsprechung im Modell.
+Abgefragt am 1. 1. 2027: Suche nach dem Titel der Verordnung in Vwgh, Lvwg und Vfgh, kein Rechtssatz. Keine Rechtsprechung im Modell.
 
 ## Befunde
 
+* **Die Ausnahme des § 29 Abs 7 geht seit dem 5. 9. 2025 ins Leere** (`ueb_adoption_ausnahme`, siehe Lesarten).
 * **Vom Pflegekindergeld bleibt nur die Verordnungsermächtigung bei der Landesregierung:** § 27 Abs 2 des Gesetzes ist der
   Absatz, nach dem die Höhe durch Verordnung festgelegt wird; Abs 1 und 3 gehen an die Bezirkshauptmannschaft
   (`ueb_pflegekindergeld_absatz2`).
@@ -46,7 +51,8 @@ Vwgh, Lvwg und Vfgh, kein Rechtssatz. Keine Rechtsprechung im Modell.
 ## Nicht modelliert
 
 * § 1 Abs 1 „örtlich zuständige Bezirkshauptmannschaft“: welche das ist, ist hier keine Eingabe.
-* § 1 Abs 2 sonst: der Übergang der Rechte und Pflichten nach den Abschnitten 4 bis 6 ist keine eigene Funktion.
+* § 1 Abs 2 sonst: der Übergang der Rechte und Pflichten nach den Abschnitten 4 bis 6 ist keine eigene Funktion. Das Gesetz hat
+  heute fünf Abschnitte; der Verweis ist nicht geprüft.
 * Die Paragraphen des Gesetzes, die nicht in der Liste stehen (etwa § 25): Die Verordnung sagt dazu nichts (`nichtGeregelt`).
 * Die Tageseltern nach dem 31. 12. 2026 (LGBl. Nr. 52/2026, Tageseltern-Sammelnovelle): nicht geprüft.
 
@@ -68,6 +74,8 @@ inductive Zustaendigkeit where
   | nichtGeregelt
   /-- § 1 Abs 2: Die Pflicht zum Bescheid geht mit der jeweils übertragenen Zuständigkeit. -/
   | folgtDerAngelegenheit
+  /-- § 29 Abs 6 seit dem 5. 9. 2025: Die Ausnahme nennt noch den weggefallenen Abs 7 (siehe Lesarten). -/
+  | verweisOffen
   /-- Der Stichtag liegt vor dem 1. 10. 2013. -/
   | vorVerordnung
   deriving DecidableEq, Repr
@@ -86,6 +94,8 @@ def zustaendigkeit (stichtag : Datum) (paragraph absatz : Nat) : Zustaendigkeit 
   if Datum.toTag stichtag < Datum.toTag ⟨2013, 10, 1⟩ then .vorVerordnung
   else if paragraph = 39 ∧ absatz = 5 then
     if Datum.toTag stichtag < Datum.toTag ⟨2015, 12, 23⟩ then .nichtGeregelt else .folgtDerAngelegenheit
+  else if paragraph = 29 ∧ (absatz = 6 ∨ absatz = 7) ∧ Datum.toTag ⟨2025, 9, 5⟩ ≤ Datum.toTag stichtag then
+    if absatz = 6 then .verweisOffen else .nichtGeregelt
   else match (liste stichtag).find? (fun e => e.1 == paragraph) with
     | none => .nichtGeregelt
     | some (_, ausnahmen) =>
@@ -119,9 +129,11 @@ theorem ueb_beginn :
 theorem ueb_auskunftsbescheid :
     zustaendigkeit ⟨2015, 12, 22⟩ 39 5 = .nichtGeregelt ∧ zustaendigkeit ⟨2015, 12, 23⟩ 39 5 = .folgtDerAngelegenheit := by decide
 
-/-- Beispiel: § 29 Abs 7 (Adoption) bleibt bei der Landesregierung, Abs 1 geht an die Bezirkshauptmannschaft. -/
+/-- Beispiel: Die grenzüberschreitende Adoption stand bis 4. 9. 2025 in § 29 Abs 7 und blieb bei der Landesregierung; seit
+    dem 5. 9. 2025 steht sie in Abs 6, und die Zuständigkeit ist nach dem Verweis offen. Abs 1 ist übertragen. -/
 theorem ueb_adoption_ausnahme :
-    zustaendigkeit ⟨2027, 6, 1⟩ 29 7 = .beiLandesregierung ∧
+    zustaendigkeit ⟨2025, 9, 4⟩ 29 7 = .beiLandesregierung ∧ zustaendigkeit ⟨2025, 9, 4⟩ 29 6 = .bezirkshauptmannschaft ∧
+      zustaendigkeit ⟨2025, 9, 5⟩ 29 6 = .verweisOffen ∧ zustaendigkeit ⟨2025, 9, 5⟩ 29 7 = .nichtGeregelt ∧
       zustaendigkeit ⟨2027, 6, 1⟩ 29 1 = .bezirkshauptmannschaft := by decide
 
 end AustrianLawLean.VbgKJHUebertragung

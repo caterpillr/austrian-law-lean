@@ -7,12 +7,12 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 2. Jänner 2027. Gesetzesnummer `20000720`, Dokumente (in Kraft seit 15. 5. 2018):
 § 1 LTI40040944 (Vergütung), § 2 LTI40040945 (Auszahlung), § 3 LTI40040946 (Inkrafttreten, Außerkrafttreten
-der Verordnung LGBl. Nr. 101/2001). Ermächtigung: § 10 Abs 6 des Tiroler Kinder- und Jugendhilfegesetzes, LGBl. Nr. 150/2013,
-zuletzt geändert LGBl. Nr. 32/2017 (Bezugsgesetz 20000550).
+der Verordnung LGBl. Nr. 101/2001). Die Verordnung nennt als Ermächtigung § 10 Abs 6 des Tiroler Kinder- und Jugendhilfegesetzes, LGBl. Nr. 150/2013,
+zuletzt geändert LGBl. Nr. 32/2017 (Bezugsgesetz 20000550); heute steht die Vergütung in § 10 Abs 8 Satz 2 und 3, und nach
+§ 10 Abs 9 gilt das für Ersatzmitglieder nur, wenn sie in Vertretung tätig werden.
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-Die Mitglieder des Beirates stehen in § 10 Abs 2 des Tiroler Kinder- und Jugendhilfegesetzes (Fassung der Cache-Datei
-`GF_LrT_20000550_2026-12-27.html`, gelesen am 2. 1. 2027): lit a Mitglied der Landesregierung, lit b und c Leiterinnen
+Die Mitglieder des Beirates stehen in § 10 Abs 2 des Tiroler Kinder- und Jugendhilfegesetzes (RIS, gelesen am 2. 1. 2027): lit a Mitglied der Landesregierung, lit b und c Leiterinnen
 der Organisationseinheiten, lit d drei Vertreterinnen der Bezirksverwaltungsbehörden, lit e drei Vertreterinnen der
 Wissenschaft, lit f drei Vertreterinnen der privaten Kinder- und Jugendhilfe, lit g Justiz, lit h Gemeindeverband,
 lit i Berufsverband der Sozialarbeit, lit j Berufsverband der Erzieherinnen und Sozialpädagoginnen, lit k Kinder- und
@@ -38,8 +38,7 @@ Vor dem 15. 5. 2018 sagt das Modell nichts (`verguetungAmStichtag` gibt `vorFass
 
 ## Rechtsprechung
 
-Abgefragt im Nachtlauf vom 1. 1. 2027 (`state/topics/jugendhilfe-2/INDEX.md`): Suche nach dem Titel der Verordnung in Vwgh,
-Lvwg und Vfgh, kein Rechtssatz. Keine Rechtsprechung im Modell.
+Abgefragt am 1. 1. 2027: Suche nach dem Titel der Verordnung in Vwgh, Lvwg und Vfgh, kein Rechtssatz. Keine Rechtsprechung im Modell.
 
 ## Befunde
 
@@ -55,7 +54,8 @@ Lvwg und Vfgh, kein Rechtssatz. Keine Rechtsprechung im Modell.
 * Die Verordnung über private Kinder- und Jugendhilfeeinrichtungen (`20000867`, Modul `TirKJHEV`): Bewilligung und Betrieb,
   nichts zur Vergütung des Beirats.
 * § 2 (Auszahlung durch das Land am Ende eines jeden Jahres von Amts wegen): eine Fälligkeit, keine Rechenregel.
-* § 10 Abs 3 bis 6 TKJHG (Bestellung, Amtsdauer, Geschäftsordnung): nicht Gegenstand der Verordnung.
+* Der Ersatz der Barauslagen und Reisekosten (§ 10 Abs 8 Satz 1 TKJHG): nicht Gegenstand der Verordnung.
+* Bestellung, Amtsdauer und Geschäftsordnung des Beirats (§ 10 TKJHG): nicht Gegenstand der Verordnung.
 * Die Vergütung nach der Verordnung über den Naturschutzbeirat (20000179) und die übrigen Vergütungsverordnungen des
   Landes: eigene Gesetze mit eigenen Beträgen, nicht geprüft.
 
@@ -93,44 +93,48 @@ inductive Ergebnis where
     4 000 Cent für die aus dem Kreis gewählte Vorsitzende (Lesart: ersetzt, nicht addiert). -/
 def verguetungBetrag (vorsitz : Bool) : Nat := if vorsitz then 4000 else 2800
 
-/-- Vergütung einer Sitzung. Eingaben sind Tatsachen ohne Voreinstellung.
+/-- Vergütung einer Sitzung. Eingaben sind Tatsachen ohne Voreinstellung. `mitgliedOderVertretung` ist `true` für das
+    Mitglied selbst und für ein Ersatzmitglied, das in Vertretung tätig wird (§ 10 Abs 9 TKJHG).
     `vorsitz` gilt nur für die aus dem Kreis gewählte Vorsitzende (§ 1, „aus diesem Kreis gewählten“). @key 20000720/p1@LTI40040944 -/
-def verguetung (gruppe : Gruppe) (vorsitz teilgenommen : Bool) (dauerMinuten : Nat) : Ergebnis :=
-  if verguetet gruppe = false then .keineVerguetung
+def verguetung (gruppe : Gruppe) (mitgliedOderVertretung vorsitz teilgenommen : Bool) (dauerMinuten : Nat) : Ergebnis :=
+  if verguetet gruppe = false ∨ mitgliedOderVertretung = false then .keineVerguetung
   else if teilgenommen = false then .betrag 0
   else if 150 < dauerMinuten then .offen
   else .betrag (verguetungBetrag (vorsitz && verguetet gruppe))
 
 /-- Vergütung am Stichtag; vor dem 15. 5. 2018 (Beginn der RIS-Fassung) sagt das Modell nichts (`vorFassung`). @key 20000720/p3@LTI40040946/abs1 @nicht-modelliert 20000720/p3@LTI40040946/abs2: Außerkrafttreten der Verordnung LGBl. Nr. 101/2001: keine Rechenregel @nicht-modelliert 20000720/p2@LTI40040945: Auszahlung am Jahresende durch das Land: Fälligkeit, keine Rechenregel -/
-def verguetungAmStichtag (stichtag : Datum) (gruppe : Gruppe) (vorsitz teilgenommen : Bool) (dauerMinuten : Nat) :
+def verguetungAmStichtag (stichtag : Datum) (gruppe : Gruppe) (mitgliedOderVertretung vorsitz teilgenommen : Bool) (dauerMinuten : Nat) :
     Ergebnis :=
   if Datum.toTag stichtag < Datum.toTag ⟨2018, 5, 15⟩ then .vorFassung
-  else verguetung gruppe vorsitz teilgenommen dauerMinuten
+  else verguetung gruppe mitgliedOderVertretung vorsitz teilgenommen dauerMinuten
 
 /-! ## Beispiele und Sätze -/
 
 /-- Beispiel: Ein Mitglied aus Gruppe e, 90 Minuten, nicht Vorsitz: 28,00 Euro. -/
-theorem tirol_mitglied_e : verguetung .e false true 90 = .betrag 2800 := by decide
+theorem tirol_mitglied_e : verguetung .e true false true 90 = .betrag 2800 := by decide
 
 /-- Beispiel: Die aus dem Kreis gewählte Vorsitzende (Gruppe f): 40,00 Euro und nicht 68,00 Euro. -/
-theorem tirol_vorsitz_ersetzt : verguetung .f true true 120 = .betrag 4000 := by decide
+theorem tirol_vorsitz_ersetzt : verguetung .f true true true 120 = .betrag 4000 := by decide
 
 /-- Beispiel: Die Kinder- und Jugendanwältin (lit k) bekommt nichts nach dieser Verordnung. -/
-theorem tirol_keine_verguetung_k : verguetung .k false true 90 = .keineVerguetung := by decide
+theorem tirol_keine_verguetung_k : verguetung .k true false true 90 = .keineVerguetung := by decide
 
 /-- Beispiel: Die Landesregierung (lit a) als Mitglied bekommt nichts, auch nicht als Vorsitz (Vorsitz nur aus dem Kreis). -/
-theorem tirol_keine_verguetung_a : verguetung .a true true 90 = .keineVerguetung := by decide
+theorem tirol_keine_verguetung_a : verguetung .a true true true 90 = .keineVerguetung := by decide
 
 /-- Beispiel: Nicht teilgenommen: 0 Cent, egal wie lang die Sitzung gedauert hätte. -/
-theorem tirol_nicht_teilgenommen : verguetung .e false false 400 = .betrag 0 := by decide
+theorem tirol_nicht_teilgenommen : verguetung .e true false false 400 = .betrag 0 := by decide
 
 /-- Beispiel: 150 Minuten sind noch vergütet, 151 Minuten sind offen (Lesart des Zusatzes „längstens 2,5 Stunden“). -/
 theorem tirol_dauer_grenze :
-    verguetung .e false true 150 = .betrag 2800 ∧ verguetung .e false true 151 = .offen := by decide
+    verguetung .e true false true 150 = .betrag 2800 ∧ verguetung .e true false true 151 = .offen := by decide
+
+/-- Beispiel: Ein Ersatzmitglied der Gruppe e, das niemanden vertritt, bekommt nichts (§ 10 Abs 9 TKJHG). -/
+theorem tirol_ersatz_ohne_vertretung : verguetung .e false false true 90 = .keineVerguetung := by decide
 
 /-- Beispiel: Vor dem 15. 5. 2018 sagt das Modell nichts, am 15. 5. 2018 gilt der Betrag. -/
 theorem tirol_stichtag_grenze :
-    verguetungAmStichtag ⟨2018, 5, 14⟩ .e false true 90 = .vorFassung ∧
-      verguetungAmStichtag ⟨2018, 5, 15⟩ .e false true 90 = .betrag 2800 := by decide
+    verguetungAmStichtag ⟨2018, 5, 14⟩ .e true false true 90 = .vorFassung ∧
+      verguetungAmStichtag ⟨2018, 5, 15⟩ .e true false true 90 = .betrag 2800 := by decide
 
 end AustrianLawLean.TirKJHBeirat
