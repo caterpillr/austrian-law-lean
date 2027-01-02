@@ -54,8 +54,8 @@ Abgefragt (VwGH, nur Rechtssätze): § 38 (32 Treffer, die ersten 10 mit Text ge
 
 ## Mutationsprüfung
 
-Geprüft am 2. Jänner 2027 mit `tools/mutiere.py`: 198 Mutanten, 180 gültig, 178 getötet, 2 überlebt, beide gleichwertig (`≤` statt `<` nach dem Fall gleicher
-Ränge; `getD 1` bei stets vorhandenem Wert in `exekutivdienstzulage`). `durchgehendeDauer`, `gefaehrdungsverguetung` und `ruhen` haben keinen gültigen Mutanten.
+Geprüft am 2. Jänner 2027 mit `tools/mutiere.py`: 201 Mutanten, 183 gültig, 181 getötet, 2 überlebt, beide gleichwertig (`≤` statt `<` nach dem Fall gleicher
+Ränge; `getD 1` bei stets vorhandenem Wert in `exekutivdienstzulage`). `gefaehrdungsverguetung` und `ruhen` haben keinen gültigen Mutanten.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -192,12 +192,12 @@ theorem gehg_abgeltung_funktion_nie_ueber_zulage (a z e t : Nat) (h : z + e ≤ 
   simp [deckelung]
   omega
 
-/-- § 37 Abs 9 und § 38 Abs 7: Aufeinanderfolgende Vertretungen auf wechselnden Arbeitsplätzen zählen durchgehend; die Höhe ist anteilsmäßig je Arbeitsplatz (arbeitsfreie Tage zur unmittelbar
-    vorher ausgeübten Tätigkeit). Dauer der Gesamttätigkeit in Tagen.
+/-- § 37 Abs 9 und § 38 Abs 7: Aufeinanderfolgende Vertretungen auf wechselnden Arbeitsplätzen werden wie eine durchgehende gewertet: die 29 Tage gelten für die Summe der
+    Abschnitte (Tage je Arbeitsplatz, arbeitsfreie Tage zur unmittelbar vorher ausgeübten Tätigkeit). Die Höhe ist anteilsmäßig je Arbeitsplatz (`anteilFuerTage`).
     @key p37/abs9/satz1 @key p37/abs9/satz2 @key p37/abs9/satz3 @key p38/abs7/satz1 @key p38/abs7/satz2 @key p38/abs7/satz3 -/
-def durchgehendeDauer (abschnitte : List Nat) : Nat := abschnitte.sum
+def durchgehendeMindestdauer (abschnitte : List Nat) : Bool := decide (29 ≤ abschnitte.sum)
 
-example : durchgehendeDauer [15, 14] = 29 ∧ durchgehendeDauer [] = 0 := by decide
+example : durchgehendeMindestdauer [15, 14] = true ∧ durchgehendeMindestdauer [15, 13] = false ∧ durchgehendeMindestdauer [] = false := by decide
 
 /-! ## Verwendungsabgeltung (§ 38) -/
 
