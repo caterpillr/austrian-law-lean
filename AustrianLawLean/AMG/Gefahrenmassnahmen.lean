@@ -31,7 +31,9 @@ Abgefragt am 2. Jänner 2027 mit `ris.py judikatur "AMG §N"` und `"AMG 1983 §N
 
 ### § 78 Abs 2: Frist nur im Fall der Z 2
 
-**Art:** Wortlaut. **Wortlaut:** „Im Fall der Z 2 ist jedoch innerhalb von zwei Wochen […] ein schriftlicher Bescheid zu erlassen“; Z 1 nennt Maßnahmen „ohne vorausgegangenes Verfahren“ ohne diese Frist. **Rechtsprechung:** keine gelesen.
+**Art:** Wortlaut
+
+**Wortlaut:** „Im Fall der Z 2 ist jedoch innerhalb von zwei Wochen […] ein schriftlicher Bescheid zu erlassen“; Z 1 nennt Maßnahmen „ohne vorausgegangenes Verfahren“ ohne diese Frist. **Rechtsprechung:** keine gelesen.
 **Modell:** Im Fall der Z 1 ist offen, ob die Maßnahme ohne Bescheid wegfällt.
 
 ## Annahmen

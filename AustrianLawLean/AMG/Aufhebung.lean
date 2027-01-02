@@ -23,8 +23,17 @@ Abgefragt am 2. Jänner 2027 mit „AMG §N“ und „AMG 1983 §N“ bei Justiz
 
 ### § 85a und § 84 Abs 1 Z 19 ziehen verschieden weit
 
-**Art:** Wortlaut. **Wortlaut:** § 85a Abs 1 erfasst Werbung, die nicht den „§§ 50 bis 56“ entspricht, die Strafe des § 84 Abs 1 Z 19 die, die nicht den „§§ 50 bis 55b“ entspricht. **Rechtsprechung:** keine gelesen.
+**Art:** Wortlaut
+
+**Wortlaut:** § 85a Abs 1 erfasst Werbung, die nicht den „§§ 50 bis 56“ entspricht, die Strafe des § 84 Abs 1 Z 19 die, die nicht den „§§ 50 bis 55b“ entspricht. **Rechtsprechung:** keine gelesen.
 **Modell:** Die Klage reicht weiter (§§ 56, 56a eingeschlossen), der Strafrahmen nach Z 19 nicht.
+
+### § 85b nennt § 47 Abs 6 und 7a
+
+**Art:** Wortlaut
+
+**Wortlaut:** Hilfe zur Ausübung der Befugnisse „gemäß §§ 47 Abs. 6 und 7a“; § 47 regelt heute Gebühren der klinischen Prüfung und hat diese Absätze nicht mehr. **Rechtsprechung:** keine gelesen.
+**Modell:** `offen`, ob eine Befugnis gemeint ist, die heute an anderer Stelle steht.
 
 ## Annahmen
 
@@ -116,6 +125,7 @@ def unterlassungsklage (verstoss50bis56 : Bool) (gefahrBeseitigt : Wertung) : We
 
 /-- Befugnisse, bei deren Ausübung der Sicherheitsdienst hilft (§ 85b). -/
 inductive Befugnis where
+  /-- § 47 Abs 6 und 7a: im Text genannt, im heutigen § 47 nicht vorhanden. -/
   | p47
   | p56a
   | p67bis69
@@ -129,8 +139,8 @@ inductive Befugnis where
     * @key p85b/t1 -/
 def amtshilfePflicht (ersucht : Bool) (b : Befugnis) (imWirkungsbereich : Bool) : Wertung :=
   match b with
-  | .sonstige => .offen
-  | _ => if ersucht && imWirkungsbereich then .ja else .nein
+  | .sonstige | .p47 => .offen
+  | .p56a | .p67bis69 | .p75f | .p76bis76b | .p77bis78b => if ersucht && imWirkungsbereich then .ja else .nein
 
 /-- Drei Strafen wegen derselben Übertretung: Zulassung aufhebbar; zwei oder verschiedene genügen nicht. -/
 theorem amg_aufhebung_ab_drei_strafen :
@@ -158,6 +168,6 @@ theorem amg_unterlassungserklaerung :
     klageberechtigt (.euEinrichtung false true true) true = .nein ∧ klageberechtigt (.euEinrichtung true false true) true = .nein ∧
     klageberechtigt (.euEinrichtung true true false) true = .nein ∧
     amtshilfePflicht true .p75f true = .ja ∧ amtshilfePflicht false .p75f true = .nein ∧ amtshilfePflicht true .p56a false = .nein ∧
-    amtshilfePflicht true .sonstige true = .offen := by decide
+    amtshilfePflicht true .sonstige true = .offen ∧ amtshilfePflicht true .p47 true = .offen := by decide
 
 end AustrianLawLean.AMG.Aufhebung

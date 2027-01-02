@@ -30,12 +30,16 @@ Das Modell rechnet nur Tatbestand, Rahmen und Verfall; Verschulden und Milderung
 
 ### § 56: Zwei Strafrahmen für dieselbe Pflicht
 
-**Art:** Wortlaut. **Wortlaut:** § 83 Abs 1 Z 4a straft die Verletzung der Pflichten „nach § 56“ bis 7 500 Euro, § 84 Abs 1 Z 21 die der Pflichten „nach § 56 Abs. 1“ bis 25 000 Euro. **Rechtsprechung:** keine gelesen.
+**Art:** Wortlaut
+
+**Wortlaut:** § 83 Abs 1 Z 4a straft die Verletzung der Pflichten „nach § 56“ bis 7 500 Euro, § 84 Abs 1 Z 21 die der Pflichten „nach § 56 Abs. 1“ bis 25 000 Euro. **Rechtsprechung:** keine gelesen.
 **Modell:** Bei einem Verstoß gegen Abs 1 ist offen, welcher Rahmen gilt.
 
 ### § 83 Abs 1 Z 2 verweist auf § 16b
 
-**Art:** Wortlaut. **Wortlaut:** „entgegen den §§ 16 bis 16b“; das Gesetz enthält zwischen § 16a und § 16c keinen § 16b (§ 94f Abs 4 spricht von § 16b in der Fassung vor 2009). **Rechtsprechung:** keine gelesen.
+**Art:** Wortlaut
+
+**Wortlaut:** „entgegen den §§ 16 bis 16b“; das Gesetz enthält zwischen § 16a und § 16c keinen § 16b (§ 94f Abs 4 spricht von § 16b in der Fassung vor 2009). **Rechtsprechung:** keine gelesen.
 **Modell:** Der Rahmen gilt für die Verstöße gegen §§ 16 und 16a.
 
 ## Annahmen

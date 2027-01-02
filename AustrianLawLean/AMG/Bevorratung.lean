@@ -31,7 +31,9 @@ Abgefragt: `ris.py judikatur "AMG §94k" --gericht Vwgh` (0 Treffer, 9. Dezember
 
 ### § 94l Abs 2: Wovon wird der Gewinn abgezogen?
 
-**Art:** Materialien. **Wortlaut:** „abzüglich des aus dem Verkauf des zu bevorratenden Wirkstoffs erzielten Gewinns“ steht als Schlussteil nach der Aufzählung Z 1 bis 4, gehört im RIS also zu allen Ziffern. **Rechtsprechung:** keine
+**Art:** Materialien
+
+**Wortlaut:** „abzüglich des aus dem Verkauf des zu bevorratenden Wirkstoffs erzielten Gewinns“ steht als Schlussteil nach der Aufzählung Z 1 bis 4, gehört im RIS also zu allen Ziffern. **Rechtsprechung:** keine
 gefunden. Materialien (AB 2367 BlgNR XXVII. GP zu § 94l): „Im Gegensatz zur Bevorratung der Endprodukte fließen bei der Lagerung von Wirkstoffen die Mehrkosten (insbesondere laufende Lagerkosten) in die Gestaltung des
 Preises ein, sodass die Kosten für die verpflichtende Lagerung durch den Verkauf gedeckt werden.“ und zu ersetzen seien „der Wert der verfallenen Wirkstoffe (in Höhe des Einkaufspreises), die Mehrkosten für das gebundene
 Kapital sowie die Entsorgungskosten“. **Modell:** Beide Lesarten; Abzug von der Summe (Schlussteil) als untere, Abzug nur von den Lagerkosten als obere Grenze.

@@ -20,7 +20,9 @@ Abgefragt am 2. Jänner 2027 mit „AMG §N“ und „AMG 1983 §N“ bei Justiz
 
 ### § 82b Abs 4: „Ebenso“ ohne ausdrückliche Bezugsstrafe
 
-**Art:** Wortlaut. **Wortlaut:** Abs 4 „Ebenso ist zu bestrafen“ steht nach Abs 3 (fünf Jahre); Abs 2 verweist mit demselben Wort auf Abs 1 (drei Jahre). **Rechtsprechung:** keine gelesen. **Modell:** fünf Jahre
+**Art:** Wortlaut
+
+**Wortlaut:** Abs 4 „Ebenso ist zu bestrafen“ steht nach Abs 3 (fünf Jahre); Abs 2 verweist mit demselben Wort auf Abs 1 (drei Jahre). **Rechtsprechung:** keine gelesen. **Modell:** fünf Jahre
 (Lesart: Bezug auf den unmittelbar vorangehenden Abs 3; sonst ginge Abs 4 ins Leere, weil Abs 1 und 2 ohnehin drei Jahre vorsehen).
 
 ## Annahmen
