@@ -70,6 +70,7 @@ durchsucht). Ältere Rechtssätze nennen die heutige Regel des § 17 Abs 6 noch 
 * @nicht-modelliert 20000625/p17/abs4: Form der Zustimmung (schriftlich oder niederschriftlich) ist als Eingabe `zustimmungGueltig` zu Abs 9 vorausgesetzt, nicht eigens gebaut.
 * @nicht-modelliert 20000625/p17/abs8: Austausch der Grundabfindung in einem anderen Verfahren; Festlegung durch den Zusammenlegungsplan jenes Verfahrens.
 * § 24 Abs 4 (Geldausgleich für den Waldbestand) und § 26a (gesetzwidrige Abfindung als Verletzung der Abs 5 und 6, Frist): nicht modelliert.
+* § 17 Abs 5 Satz 1 (angemessene Genauigkeit der Bemessung): Wertung ohne Zahl.
 * § 17 Abs 5 Satz 3: Wertänderungen nach § 12 Abs 2 sind in Geld auszugleichen (Betrag nach Neubewertung, nicht modelliert).
 * Die Zahl der Grundzuteilungen und Geldleistungen (§ 17 Abs 2 bis 4) ist eine Eingabe, nicht geprüft. Das Verhältnis der Punkte zu den Ertragswerten nach § 11 Abs 2 Z 2 ist im Modul `NOeFLG.Bewertung` nicht gebaut.
 

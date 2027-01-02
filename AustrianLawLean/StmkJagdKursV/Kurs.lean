@@ -97,7 +97,7 @@ def dauerZulaessig (minuten : Nat) : Bool := decide (240 ≤ minuten)
 def hoechstbetragCent (tag : Datum) : Option Nat :=
   if Datum.lt tag inkraft then none else some 8000
 
-/-- Der Kostenbeitrag bleibt unter dem Höchstbetrag (§ 6).
+/-- Der Kostenbeitrag übersteigt den Höchstbetrag nicht (§ 6).
     @key 20001256/p6 -/
 def kostenbeitragZulaessig (tag : Datum) (betragCent : Nat) : Option Bool :=
   (hoechstbetragCent tag).map (fun h => decide (betragCent ≤ h))

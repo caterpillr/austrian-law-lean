@@ -38,8 +38,8 @@ Die Fassung des § 12 gilt seit 1. Jänner 2015; die Funktionen sagen `offen` f�
 
 ## Befunde
 
-* Der Antrag nach § 12 Abs 2 setzt voraus, dass die Wertänderung durch ein Elementarereignis vor der Übernahme eingetreten ist;
-  steht das fest, gibt es keinen Antrag: `nein`, auch wenn die Frist noch läuft (Satz 1 vor Satz 2).
+* Der Antrag nach § 12 Abs 2 setzt voraus, dass eine Wertänderung durch ein Elementarereignis nach der Bewertung und vor der Übernahme
+  eingetreten ist. Steht fest, dass es keine solche gab, ist das Ergebnis `nein`, auch wenn die Frist noch läuft (Satz 1 vor Satz 2).
 * Die zwei Monate ergeben sich erst aus dem Tag der vorläufigen Übernahme. Das Fristende wird nicht als `Tag + n` gerechnet.
 
 ## Rechtsprechung

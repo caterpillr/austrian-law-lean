@@ -28,6 +28,8 @@ Anlage (LGBl Nr 47/2025) nicht auf Änderungen an den gerechneten Stellen geprü
 
 ## Zählweise (Annahmen)
 
+* **Tag der Wahl.** Gewählt wird brieflich (§ 19 Abs 4); die Ausschreibung nennt den Stichtag und das Ende der Einlauffrist (§ 3 Abs 1),
+  aber keinen Wahltag. Welcher Tag der „Tag der Wahl“ ist, ist offen; `wahltag` ist deshalb eine Eingabe.
 * Das Lebensalter wird mit `Datum.plusJahre` gerechnet (Klemmregel: ein 29. Februar fällt in einem Nichtschaltjahr auf den
   28. Februar). Eine Lesart; der Text sagt dazu nichts.
 * Der Tag „vor Ablauf der Frist gemäß § 3 Abs 1“ ist das Ende der Frist für das Einlangen der Wahlkuverts (`ende`). Die

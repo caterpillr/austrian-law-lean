@@ -91,3 +91,14 @@ sagen, dass das Modell es nicht rechnet).
 | 3, Frage zu 49 Unterschriften | Frage schließt die Ersatzunterschrift aus. |
 | 4, § 31 Abs 2 | Kopf nennt § 31 Abs 2; das Ende der Einsicht bleibt Eingabe. |
 | 5 bis 8 | Köpfe und Docstrings berichtigt. |
+
+## Nachtrag: letzter Tag der Einsicht (Schlussprüfung, 2. Jänner 2027)
+
+`KtnLAKWO.Fristen.berichtigungRechtzeitig` und `SbgLWKWO.Fristen.einspruchInEinsicht` antworteten für den ganzen letzten Tag der
+Einsicht mit „rechtzeitig“. Beide Wahlordnungen legen das Verzeichnis nur während der Amtsstunden auf (K-LAKWO § 11 Abs 1, Salzburg § 15
+Abs 1), und das LVwG Kärnten hat zur Landwirtschaftskammer-Wahlordnung einen Antrag nach dem Ende der kundgemachten Einsichtszeit als
+verspätet behandelt (KLVwG-2091/4/2016). Geändert: Am letzten Tag entscheidet die Eingabe `inEinsichtszeit`; die Entscheidung steht als
+Analogie in den Köpfen, je ein Satz deckt den Tag davor, den letzten und den folgenden Tag ab.
+
+Dazu im Kopf von `KtnLAKWO.Wahlrecht`: Die Ausschreibung nennt keinen Wahltag, der „Tag der Wahl“ ist eine Eingabe. Die Stelle zur
+Neubewertung in `NOeFLG.Bewertung` (Befunde) war sprachlich verdreht und ist berichtigt.

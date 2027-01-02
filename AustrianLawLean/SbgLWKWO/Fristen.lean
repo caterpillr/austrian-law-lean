@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.SbgLWKWO.Wahlrecht
 
 /-!
@@ -35,6 +36,7 @@ Die Verordnung gilt seit 17. September 2024 (§ 67 Abs 1). Für Stichtage, Wahlt
 * Nach § 55 Abs 2 bleibt ein Fristende auf einem Sonntag oder Feiertag das Ende; es wird nicht auf einen Werktag verschoben.
   Die Funktionen verschieben deshalb nie. Ein Samstag ist im Text nicht als Ruhetag genannt und wird wie jeder Tag gezählt.
 * Das Einsichtsende (§ 15 Abs 1: acht Werktage) ist eine Eingabe, weil der Begriff „Werktag“ im Text nicht erklärt ist.
+  Am letzten Tag entscheidet die Eingabe `inEinsichtszeit`: Ob die Frist mit den Amtsstunden oder erst mit dem Kalendertag endet, sagt der Text nicht.
 * Die Vergleiche rechnen vorwärts („Ende + N“, „Einlangen + N ≤ Wahltag“), weil das Ergebnis dasselbe ist wie „Einlangen ≤ Wahltag − N“
   und das Modell so keine Tage zurückzählt.
 
@@ -51,7 +53,10 @@ Verordnung am 17. September 2024.
 
 ## Rechtsprechung
 
-Im RIS kein Rechtssatz zur Wahlordnung (Titelsuche ohne Treffer, Vwgh, Vfgh, Lvwg).
+Im RIS kein Rechtssatz zur Wahlordnung (Titelsuche ohne Treffer, Vwgh, Vfgh, Lvwg). Zur Kärntner Landwirtschaftskammer-Wahlordnung:
+LVwG Kärnten 4. Oktober 2016, KLVwG-2091/4/2016 (ECLI:AT:LVWGKA:2016:KLVwG.2091.4.2016): Ein Berichtigungsantrag, der nach dem Ende der
+kundgemachten Einsichtszeit einlangt, ist verspätet, auch wenn der Kalendertag noch läuft. Für Salzburg ist das nur eine **Analogie**;
+siehe `einspruchInEinsicht`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -61,6 +66,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.SbgLWKWO.Fristen
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.SbgLWKWO.Wahlrecht (geltend)
 
 /-- § 15 Abs 1: die Auflage des Wählerverzeichnisses beginnt spätestens am 32. Tag nach dem Stichtag. `none` vor dem Inkrafttreten. -/
@@ -72,9 +78,12 @@ def verlangenFruehzeitig (stichtag verlangen : Datum) : Option Bool :=
   if !geltend stichtag then none else some (Datum.le verlangen (stichtag.plusTage 15))
 
 /-- § 17 Abs 1: ein Einspruch gegen das Wählerverzeichnis muss innerhalb der Einsichtsfrist einlangen. Das Einsichtsende ist eine
-Eingabe (Dateikopf). -/
-def einspruchInEinsicht (einsichtsende einlangen : Datum) : Option Bool :=
-  if !geltend einsichtsende then none else some (Datum.le einlangen einsichtsende)
+Eingabe (Dateikopf). Am letzten Tag kommt es auf `inEinsichtszeit` an: ob der Einspruch noch in der kundgemachten Einsichtszeit eingelangt
+ist oder diese nicht zählt (Dateikopf, Rechtsprechung: nur Analogie). -/
+def einspruchInEinsicht (einsichtsende einlangen : Datum) (inEinsichtszeit : Wertung) : Option Wertung :=
+  if !geltend einsichtsende then none
+  else some (if Datum.lt einlangen einsichtsende then .ja
+    else if einlangen == einsichtsende then inEinsichtszeit else .nein)
 
 /-- § 18 Abs 1: die Ortswahlbehörde entscheidet innerhalb von fünf Tagen nach Ablauf der Einspruchsfrist. -/
 def entscheidungRechtzeitig (einspruchsfristEnde entscheidung : Datum) : Option Bool :=
@@ -124,9 +133,12 @@ example : auflageRechtzeitig ⟨2024, 9, 16⟩ ⟨2024, 10, 1⟩ = none := by de
 example : verlangenFruehzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some true := by decide +kernel
 example : verlangenFruehzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 17⟩ = some false := by decide +kernel
 
--- Einsicht: das Einlangen am letzten Tag der Einsichtsfrist ist noch rechtzeitig, am folgenden Tag nicht.
-example : einspruchInEinsicht ⟨2027, 4, 2⟩ ⟨2027, 4, 2⟩ = some true := by decide +kernel
-example : einspruchInEinsicht ⟨2027, 4, 2⟩ ⟨2027, 4, 3⟩ = some false := by decide +kernel
+/-- Einspruch gegen das Wählerverzeichnis, Ende der Einsicht am 2. April 2027: am Tag davor rechtzeitig, am Tag danach verspätet; am
+letzten Tag entscheidet die Einsichtszeit. Vor dem Inkrafttreten `none`. -/
+theorem sbg_lwk_einspruch_letzter_tag (w : Wertung) :
+    einspruchInEinsicht ⟨2027, 4, 2⟩ ⟨2027, 4, 1⟩ w = some .ja ∧ einspruchInEinsicht ⟨2027, 4, 2⟩ ⟨2027, 4, 2⟩ w = some w ∧
+      einspruchInEinsicht ⟨2027, 4, 2⟩ ⟨2027, 4, 3⟩ w = some .nein ∧ einspruchInEinsicht ⟨2024, 9, 16⟩ ⟨2024, 9, 16⟩ w = none := by
+  cases w <;> decide +kernel
 
 -- Entscheidung: fünf Tage nach dem Ende der Einspruchsfrist (7. April 2027).
 example : entscheidungRechtzeitig ⟨2027, 4, 7⟩ ⟨2027, 4, 12⟩ = some true := by decide +kernel

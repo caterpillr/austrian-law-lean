@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.KtnLAKWO.Wahlrecht
 
 /-!
@@ -37,6 +38,8 @@ Die hier gerechneten Regeln gelten in der Fassung, die das RIS seit 2010 bzw. 20
   Lauf nicht hindern und die Wahlbehörde vorsorgt. Die Funktionen verschieben nie. Der Postlauf zählt mit (§ 31 Abs 4).
 * Das Einsichtsende (§ 11 Abs 1: zwei Wochen) ist eine Eingabe. Wie Tages- und Wochenfristen zählen, sagt § 31 Abs 2; das Ende der Einsicht
   rechnet das Modell nicht.
+* Am letzten Tag der Einsicht entscheidet die Eingabe `inEinsichtszeit`, ob ein Berichtigungsantrag noch rechtzeitig ist: Aufgelegt wird
+  während der Amtsstunden (§ 11 Abs 1), und ob die Frist mit ihnen oder erst mit dem Kalendertag endet, sagt § 12 Abs 2 nicht.
 
 ## Was nicht modelliert ist
 
@@ -49,7 +52,10 @@ Der Frühjahr-2020-Vorbehalt (COVID-19-VwBG, 1. COVID-19-JuBG; `KtnLAKWO.Wahlrec
 
 ## Rechtsprechung
 
-Im RIS kein Rechtssatz zur Landarbeiterkammerwahlordnung (Titelsuche ohne Treffer, Vwgh, Vfgh, Lvwg).
+Im RIS kein Rechtssatz zur Landarbeiterkammerwahlordnung (Titelsuche ohne Treffer, Vwgh, Vfgh, Lvwg). Zur Kärntner
+Landwirtschaftskammer-Wahlordnung: LVwG Kärnten 4. Oktober 2016, KLVwG-2091/4/2016 (ECLI:AT:LVWGKA:2016:KLVwG.2091.4.2016): Ein Berichtigungsantrag,
+der nach dem Ende der kundgemachten Einsichtszeit einlangt, ist verspätet, auch wenn der Kalendertag noch läuft. Für die
+Landarbeiterkammer ist das nur eine **Analogie**; siehe `berichtigungRechtzeitig`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -59,6 +65,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.KtnLAKWO.Fristen
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.KtnLAKWO.Wahlrecht (geltend)
 
 /-- § 3 Abs 1 Satz 3: der Stichtag liegt nicht vor dem Tag der Wahlausschreibung. Ohne Datumsfassung: vergleicht zwei Eingaben. -/
@@ -69,9 +76,12 @@ def stichtagNichtVorAusschreibung (ausschreibung stichtag : Datum) : Bool :=
 def auflageRechtzeitig (stichtag auflage : Datum) : Option Bool :=
   if !geltend stichtag then none else some (Datum.le auflage (stichtag.plusTage 31))
 
-/-- § 12 Abs 2: Berichtigungsanträge müssen noch vor Ablauf der Einsichtsfrist einlangen (`einsichtsende` ist eine Eingabe). Ohne Datumsfassung: vergleicht zwei Eingaben. -/
-def berichtigungRechtzeitig (einsichtsende einlangen : Datum) : Bool :=
-  Datum.le einlangen einsichtsende
+/-- § 12 Abs 2: Berichtigungsanträge müssen noch vor Ablauf der Einsichtsfrist einlangen (`einsichtsende`, der letzte Tag der Einsicht, ist eine
+Eingabe). Am letzten Tag kommt es auf `inEinsichtszeit` an: ob der Antrag noch in der kundgemachten Einsichtszeit eingelangt ist oder diese
+nicht zählt (Dateikopf, Rechtsprechung: nur Analogie). Ohne Datumsfassung: vergleicht zwei Eingaben. -/
+def berichtigungRechtzeitig (einsichtsende einlangen : Datum) (inEinsichtszeit : Wertung) : Wertung :=
+  if Datum.lt einlangen einsichtsende then .ja
+  else if einlangen == einsichtsende then inEinsichtszeit else .nein
 
 /-- § 15 Abs 1: der Wahlvorschlag liegt spätestens am 38. Tag vor dem Ende der Frist bis 13:00 Uhr bei der Wahlbehörde.
 `vor13Uhr` ist die Eingabe, ob am Einbringungstag bis 13:00 Uhr eingelangt. -/
@@ -110,6 +120,13 @@ theorem ktn_lak_fristen_auflage : auflageRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4
 example : auflageRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = some false := by decide +kernel
 -- Anker vor der Fassung (vor 1. September 2025): `none`, nicht `true`.
 example : auflageRechtzeitig ⟨2024, 3, 1⟩ ⟨2024, 4, 1⟩ = none := by decide +kernel
+
+/-- Berichtigungsantrag, Ende der Einsicht am 15. April 2027: am Tag davor rechtzeitig, am Tag danach verspätet; am letzten Tag entscheidet
+die Einsichtszeit. -/
+theorem ktn_lak_berichtigung_letzter_tag (w : Wertung) :
+    berichtigungRechtzeitig ⟨2027, 4, 15⟩ ⟨2027, 4, 14⟩ w = .ja ∧ berichtigungRechtzeitig ⟨2027, 4, 15⟩ ⟨2027, 4, 15⟩ w = w ∧
+      berichtigungRechtzeitig ⟨2027, 4, 15⟩ ⟨2027, 4, 16⟩ w = .nein := by
+  cases w <;> decide +kernel
 
 -- Wahlvorschlag: 38. Tag vor dem 30. April 2027 ist der 23. März; 13:00 Uhr ja, 14:00 Uhr nein, der 24. März nein.
 theorem ktn_lak_fristen_wahlvorschlag : wahlvorschlagRechtzeitig ⟨2027, 4, 30⟩ ⟨2027, 3, 23⟩ true = some true := by decide +kernel

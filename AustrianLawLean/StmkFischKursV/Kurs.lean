@@ -71,10 +71,11 @@ berührt; die Wiederholungsfrist des § 5 liegt ab 2025. Vor dem 25. September 2
   ohne Text im Modell.
 * § 9a Abs 1 und 2: Übergangsregeln für die Fassungen 2020 und 2021 (nicht in Kraft, siehe § 8a).
 
-## Nebenvorschriften (nicht gelesen)
+## Nebenvorschriften (nicht modelliert)
 
-* Steiermärkisches Fischereigesetz 2000 (20000870): die Grundlage der Verordnung (§ 8 Abs 4). Nicht modelliert; die Verordnung
-  ist hier nur nach ihrem eigenen Wortlaut modelliert.
+* Steiermärkisches Fischereigesetz 2000 (20000870): die Grundlage der Verordnung (§ 8 Abs 4). Gelesen ist nur § 8: Den Nachweis kann auch eine einschlägige
+  Berufsausbildung oder eine gleichwertige Ausbildung erbringen (Abs 2 Z 2), und die Bestellung erlischt, wenn nicht alle fünf Jahre eine
+  Bescheinigung über einen Fortbildungskurs vorgelegt wird (Abs 3). Nicht modelliert; das Modell folgt nur dem Wortlaut der Verordnung.
 * Fachausbildungs- und Fortbildungskurse für sachverständige Fischereiberechtigte (20001885) und Schulungskurse für
   Fischereiberechtigte (20001884): eigene Verordnungen für andere Personen, nicht gelesen.
 
@@ -175,7 +176,7 @@ def hoechstbetragCent (kursart : Kursart) (tag : Datum) : Option Nat :=
       | .aufseher => 16000
       | .fortbildung => 10000)
 
-/-- Der Kostenbeitrag bleibt unter dem Höchstbetrag des Tages (§ 8 Satz 1). `none`, wenn der Höchstbetrag an dem Tag nicht gilt.
+/-- Der Kostenbeitrag übersteigt den Höchstbetrag des Tages nicht (§ 8 Satz 1). `none`, wenn der Höchstbetrag an dem Tag nicht gilt.
     @key 20001187/p8@LST40034316 -/
 def kostenbeitragZulaessig (kursart : Kursart) (tag : Datum) (betragCent : Nat) : Option Bool :=
   (hoechstbetragCent kursart tag).map (fun h => decide (betragCent ≤ h))
