@@ -9,7 +9,7 @@ Keine Rechtsauskunft. Siehe README.
 Quelle: RIS, Buchführungs- und Gebarungsverordnung für atypische Gemeindegutsagrargemeinschaften (Tirol, Gesetzesnummer `20000564`),
 Gesamtfassung abgerufen am 2. Jänner 2027 (Zwischenspeicher `.ris-cache/GF_LrT_20000564_2027-01-02.html`).
 Fassung: § 1 (`LTI40036690`, seit 15. Juli 2014), § 9 (`LTI40039285`, seit 1. Jänner 2017; die Fassung vom 15. Juli 2014 bis
-31. Dezember 2016, `LTI40036698`, ist nicht gelesen), § 11 (`LTI40036700`, seit 15. Juli 2014).
+31. Dezember 2016 ist nicht gelesen), § 11 (`LTI40036700`, seit 15. Juli 2014).
 
 Wortlaut (Auszug):
 

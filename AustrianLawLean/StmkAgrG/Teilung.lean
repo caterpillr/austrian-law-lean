@@ -9,7 +9,7 @@ Keine Rechtsauskunft. Siehe README.
 Quelle: RIS, Agrargemeinschaftengesetz 1985 (Steiermark, Gesetzesnummer `20000882`), Gesamtfassung abgerufen am 2. Jänner 2027
 (Zwischenspeicher `.ris-cache/GF_LrStmk_20000882_2027-01-02.html`).
 Fassung: § 11 (`LST40012619`, seit 23. Jänner 1986, unverändert), § 2 (`LST40012610`, seit 16. November 2001; die Fassung von 1986 bis
-15. November 2001, `LST40034186`, ist nicht gelesen).
+15. November 2001 ist nicht gelesen).
 
 Wortlaut (Auszug):
 
