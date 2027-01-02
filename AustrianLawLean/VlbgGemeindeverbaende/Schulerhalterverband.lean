@@ -5,8 +5,8 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Schulerhalterverband Hauptschule Sulz-Röthis: Kostenschlüssel, Organe, Vergabe (Verordnung 20000780)
 
-Gesetzesnummer `20000780` (Vorarlberg, „Verordnung der Landesregierung über die Bildung des Gemeindeverbandes
-‚Schulerhalterverband Hauptschule Sulz-Röthis‘“). Die Verordnung bildet den Verband aus Sulz und Röthis.
+Gesetzesnummer `20000780` (Vorarlberg, Verordnung der Landesregierung über die Bildung des Gemeindeverbandes
+Schulerhalterverband Hauptschule Sulz-Röthis). Die Verordnung bildet den Verband aus Sulz und Röthis.
 Quelle: RIS, Gesamtfassung (Abruf 1. Jänner 2027, Geltung 2. Jänner 2027), Dokumentnummern: `LVB40010175` (§ 2),
 `LVB40010176` (§ 4), `LVB40010178` (§ 9), `LVB40010181` (§ 12), `LVB40010182` (§ 13), `LVB40010184` (§ 3), `LVB40010185` (§ 6, seit 2002-01-01), `LVB40010186` (§ 7, seit 2002-01-01),
 `LVB40010187` (§ 8, seit 2002-01-01). § 2 stammt in dieser Fassung von 1983.
