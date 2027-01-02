@@ -41,16 +41,18 @@ theorem frage_aerzteg_kammer_melden :
 /-- **Frage:** In Österreich: Sie sind angestellte Ärztin ohne unkündbares Dienstverhältnis. Können Sie sich wegen Ihrer Pensionsversicherung vom Wohlfahrtsfonds befreien lassen?
     **Antwort:** Nein. § 112 Abs 1 verlangt einen gleichwertigen Anspruch aus einem rechtlich unkündbaren öffentlichen Dienstverhältnis; bloß schwer kündbar genügt nicht.
     Daneben gibt es eine Befreiung für gleichwertige Ansprüche aus dem Fonds einer anderen Ärztekammer oder einem Versorgungswerk im Europäischen Wirtschaftsraum (§ 112 Abs 2).
-    Auch wenn Sie pragmatisiert sind, bleibt bei freiberuflicher Nebentätigkeit der Beitrag zur Grundleistung; stellen Sie den Antrag beim Wohlfahrtsfonds Ihrer Kammer. -/
+    Auch wenn Sie pragmatisiert sind, bleibt bei freiberuflicher Tätigkeit daneben der Beitrag zur Grundleistung.
+    Sonst bleibt ein Antrag auf Ermäßigung, wenn die Satzung sie vorsieht (§ 111); beide Anträge stellen Sie beim Wohlfahrtsfonds Ihrer Kammer. -/
 theorem frage_aerzteg_fonds_angestellt :
-    WohlfahrtsfondsBeitraege.befreiungAbs1 true false true false (some false) = none ∧
-    (WohlfahrtsfondsBeitraege.befreiungAbs1 true true true true (some false)).map (·.grundleistung) = some .ja := by
+    WohlfahrtsfondsBeitraege.befreiungAbs1 true true false true false (some false) = none ∧
+    (WohlfahrtsfondsBeitraege.befreiungAbs1 true true true true true (some false)).map (·.grundleistung) = some .ja := by
   decide
 
-/-- **Frage:** In Österreich: Sie verlegen Ihren Berufssitz dauernd in ein anderes Bundesland. Nimmt Ihr bisher eingezahltes Geld in den Wohlfahrtsfonds mit?
+/-- **Frage:** In Österreich: Sie verlegen Ihren Berufssitz dauernd in ein anderes Bundesland. Geht Ihr bisher in den Wohlfahrtsfonds eingezahltes Geld mit?
     **Antwort:** Ja. Mindestens 70 vH Ihrer Beiträge sind an die neue Kammer zu überweisen, ohne die Teile für Bestattungsbeihilfe, Hinterbliebenen- und Krankenunterstützung (§ 115 Abs 1).
     Während der Ausbildung wird nichts überwiesen, erst nach der Eintragung als Allgemeinmedizinerin oder Fachärztin, dann mindestens 90 vH (§ 115 Abs 2).
-    Welcher Fonds dann zuständig ist, richtet sich nach § 109 Abs 1; melden Sie den Wechsel beiden Kammern und der Ärzteliste. -/
+    Behalten Sie daneben die Tätigkeit im ersten Bundesland, bleibt dessen Fonds zuständig (§ 109 Abs 1).
+    Melden Sie die Verlegung binnen einer Woche schriftlich der Österreichischen Ärztekammer (§ 29 Abs 1) und fragen Sie beide Fonds nach der Überweisung. -/
 theorem frage_aerzteg_wechsel_bundesland :
     WohlfahrtsfondsBeitraege.ueberweisungMindestens true false false 100000 0 = 70000 ∧
     WohlfahrtsfondsBeitraege.ueberweisungMindestens true true false 100000 0 = 0 := by
@@ -90,7 +92,8 @@ theorem frage_aerzteg_fonds_pension :
 /-- **Frage:** In Österreich: Wegen einer längeren Krankheit ist Ihr Einkommen eingebrochen. Muss die Kammer Ihre Fondsbeiträge ermäßigen?
     **Antwort:** Offen. Die Satzung kann auf Antrag eine Ermäßigung oder in Härtefällen den Nachlass vorsehen, und es kommt auf Ihre wirtschaftliche Lage an (§ 111).
     Vorhandene Ersparnisse oder anderes Einkommen können dagegen sprechen.
-    Stellen Sie den Antrag beim Wohlfahrtsfonds, auch schon vor der Festsetzung der Beiträge, und belegen Sie Einkommen und Ausgaben. -/
+    Daneben gibt es Krankenunterstützung nach der Satzung, höchstens für 52 Wochen (§ 106).
+    Stellen Sie beide Anträge beim Wohlfahrtsfonds, den auf Ermäßigung auch schon vor der Festsetzung der Beiträge, und belegen Sie Einkommen und Ausgaben. -/
 theorem frage_aerzteg_beitrag_nachlass :
     WohlfahrtsfondsBeitraege.ermaessigung (some true) true .ja = .offen := by
   decide
@@ -100,10 +103,11 @@ theorem frage_aerzteg_beitrag_nachlass :
 /-- **Frage:** In Österreich: Sie wollen einen Kollegen wegen eines Streits bei der Berufsausübung klagen. Müssen Sie sich zuerst an die Ärztekammer wenden?
     **Antwort:** Ja. Streitigkeiten zwischen Kammerangehörigen aus der Berufsausübung sind vor Klage oder Privatanklage dem Schlichtungsausschuss vorzulegen (§ 94 Abs 1).
     Klagen dürfen Sie erst, wenn das Verfahren beendet ist oder drei Monate verstrichen sind (§ 94 Abs 4); der Kauf einer Ordination fällt nach der Rechtsprechung nicht darunter.
-    Rufen Sie die zuständige Kammer an und prüfen Sie Verjährung und andere Fristen, bevor Sie warten. -/
+    Sind Sie bei einer öffentlichen Körperschaft angestellt, gilt das nicht für Streit über Dienstverhältnis oder Dienststellung.
+    Rufen Sie den Schlichtungsausschuss Ihrer Kammer vor Ablauf der Verjährung an: Die Zeit dort zählt bis zu drei Monate nicht mit (§ 94 Abs 3). -/
 theorem frage_aerzteg_schlichtung_vor_klage :
     Kammerumlage.schlichtungPflicht ⟨true, .berufsausuebung, false, false, false⟩ = .ja ∧
-    Kammerumlage.klageEinbringbar (some ⟨2027, 1, 11⟩) none ⟨2027, 2, 1⟩ = .nein := by
+    Kammerumlage.klageEinbringbar Kammerumlage.berufsstreit (some ⟨2027, 1, 11⟩) none ⟨2027, 2, 1⟩ = .nein := by
   decide +kernel
 
 end AustrianLawLean.Fragen.AerzteKammerUndFonds

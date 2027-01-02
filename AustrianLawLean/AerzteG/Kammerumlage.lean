@@ -16,7 +16,7 @@ RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §94" --text`, Justiz
 
 * RS0134527 (OGH, 9Ob28/23t, 2023-07-26): »Bei einer Streitigkeit zwischen zwei Ärzten über den Abschluss eines Kaufvertrags über eine Ordination handelt es sich um keine Streitigkeit „bei Ausübung des ärztlichen Berufes“, weshalb vor Einbringung der Zivilrechtsklage die Streitigkeit nicht einem Schlichtungsausschuss der Ärztekammer zur Schlichtung nach § 94 Abs 1 ÄrzteG 1998 vorzulegen ist.« (`Gegenstand.ordinationskauf`)
 * RS0119991 (OGH, 6Ob32/05g, 2005-05-19): »Das Schlichtungsverfahren nach § 94 ÄrzteG ist auch vor gerichtlicher Geltendmachung von Ansprüchen auf Unterlassung nach § 1330 ABGB durchzuführen, wenn diese ehrenrührige oder kreditschädigende Behauptungen über ein mit der ärztlichen Berufsausübung zusammenhängendes Verhalten betreffen.«
-* RS0131721 (OGH, 15Os117/17w, 2017-10-24): §&nbsp;94 ist anders als §&nbsp;8 Abs 1 VereinsG ein Verfolgungshindernis und hemmt die Frist (nur Rechtssatz).
+* RS0131721 (OGH, 15Os117/17w, 2017-10-24, zu § 8 Abs 1 VereinsG, im Gegenschluss zu § 94): § 94 normiert ein zeitweiliges Verfolgungshindernis und eine Hemmung der Frist (`klageEinbringbar`, `nichtEingerechnetBis`; nur Rechtssatz).
 
 Zu §§ 91, 93 und 95 Justiz kein Treffer. VwGH: § 91 62 Treffer, § 95 8, § 94 1 (Ro 2014/09/0052 zum ZahnärztekammerG), § 93 keiner; VfGH: § 91 6, § 95 10.
 
@@ -227,9 +227,8 @@ def zustaendigeKammer (verschiedeneKammern : Bool) (zuerstAngerufen : Nat) (eige
 /-- Ende der drei Monate ab Anrufung. -/
 def dreiMonateEnde (anrufung : Datum) : Datum := Datum.plusMonate anrufung 3
 
-/-- @key 10011138/p94/abs3, 10011138/p94/abs4
-    § 94 Abs 3 und 4: Klage erst, wenn die Befassung drei Monate gedauert hat oder vorher beendet ist. `beendet`: Tag, an dem das Verfahren endete. Am Endtag selbst ist die Frist noch nicht verstrichen. -/
-def klageEinbringbar (anrufung : Option Datum) (beendet : Option Datum) (heute : Datum) : Wertung :=
+/-- Ob die Schlichtung abgewartet ist: Die Befassung hat drei Monate gedauert oder ist vorher beendet. `beendet`: Tag, an dem das Verfahren endete. Am Endtag selbst ist die Frist noch nicht verstrichen. -/
+def schlichtungAbgewartet (anrufung : Option Datum) (beendet : Option Datum) (heute : Datum) : Wertung :=
   match anrufung with
   | none => .nein
   | some a =>
@@ -238,7 +237,13 @@ def klageEinbringbar (anrufung : Option Datum) (beendet : Option Datum) (heute :
       | some b => if Datum.le b heute then .ja else .ofBool (Datum.lt (dreiMonateEnde a) heute)
       | none => .ofBool (Datum.lt (dreiMonateEnde a) heute)
 
-/-- Die nicht in die Verjährung einzurechnende Zeit: die Befassung, höchstens drei Monate (Abs 3). -/
+/-- @key 10011138/p94/abs4
+    § 94 Abs 4: Muss geschlichtet werden, ist die Klage oder Privatanklage erst nach der Schlichtung zulässig. Ohne Schlichtungspflicht steht § 94 der Klage nicht entgegen; ist die Pflicht unklar, ist vorher offen. -/
+def klageEinbringbar (s : Streit) (anrufung : Option Datum) (beendet : Option Datum) (heute : Datum) : Wertung :=
+  (schlichtungPflicht s).nicht.oder (schlichtungAbgewartet anrufung beendet heute)
+
+/-- @key 10011138/p94/abs3
+    § 94 Abs 3: Die Zeit der Befassung wird in Verjährung und andere Klagefristen nicht eingerechnet, höchstens drei Monate. Ergebnis: der letzte Tag dieser Zeit. -/
 def nichtEingerechnetBis (anrufung : Datum) (beendet : Option Datum) : Datum :=
   match beendet with
   | some b => if Datum.lt b (dreiMonateEnde anrufung) then b else dreiMonateEnde anrufung
@@ -275,12 +280,15 @@ theorem aerzteg_kammerumlage_hoechstens_drei_prozent :
     umlageImRahmen 3000 100000 100000 0 = .ja ∧ umlageImRahmen 3001 100000 100000 0 = .nein ∧
     umlageImRahmen 3001 100000 100000 4000 = .offen ∧ umlageImRahmen 2000 100000 50000 0 = .offen := by decide
 
-/-- Ohne Anrufung keine Klage; sonst erst nach drei Monaten oder nach dem Ende des Verfahrens. -/
+/-- Zwei Ärzte streiten aus der Berufsausübung. -/
+def berufsstreit : Streit := ⟨true, .berufsausuebung, false, false, false⟩
+
+/-- Muss geschlichtet werden, gibt es ohne Anrufung keine Klage; sonst erst nach drei Monaten oder nach dem Ende des Verfahrens. -/
 theorem aerzteg_klage_erst_nach_drei_monaten :
-    klageEinbringbar (some ⟨2027, 1, 11⟩) none ⟨2027, 4, 11⟩ = .nein ∧
-    klageEinbringbar (some ⟨2027, 1, 11⟩) none ⟨2027, 4, 12⟩ = .ja ∧
-    klageEinbringbar (some ⟨2027, 1, 11⟩) (some ⟨2027, 2, 1⟩) ⟨2027, 2, 1⟩ = .ja ∧
-    klageEinbringbar none none ⟨2027, 5, 1⟩ = .nein := by decide +kernel
+    klageEinbringbar berufsstreit (some ⟨2027, 1, 11⟩) none ⟨2027, 4, 11⟩ = .nein ∧
+    klageEinbringbar berufsstreit (some ⟨2027, 1, 11⟩) none ⟨2027, 4, 12⟩ = .ja ∧
+    klageEinbringbar berufsstreit (some ⟨2027, 1, 11⟩) (some ⟨2027, 2, 1⟩) ⟨2027, 2, 1⟩ = .ja ∧
+    klageEinbringbar berufsstreit none none ⟨2027, 5, 1⟩ = .nein := by decide +kernel
 
 /-- Die Ordnungsstrafe ist höchstens 1 450 Euro und braucht vorher Gehör, außer bei Störung. -/
 theorem aerzteg_ordnungsstrafe_hoechstens_1450 :
@@ -313,10 +321,14 @@ example : vvgEinbringbar true = .ja ∧ vvgEinbringbar false = .nein ∧ zinssat
 example : schlichtungPflicht ⟨false, .berufsausuebung, true, false, false⟩ = .nein ∧ schlichtungPflicht ⟨true, .berufsausuebung, false, true, true⟩ = .nein ∧
     schlichtungPflicht ⟨true, .berufsausuebung, false, true, false⟩ = .ja ∧ schlichtungPflicht ⟨true, .sonstiges, true, false, false⟩ = .ja ∧
     schlichtungPflicht ⟨true, .unklar, false, false, true⟩ = .offen ∧ schlichtungPflicht ⟨true, .sonstiges, false, false, false⟩ = .nein := by decide
+example : klageEinbringbar ⟨true, .ordinationskauf, false, false, false⟩ none none ⟨2027, 2, 1⟩ = .ja ∧
+    klageEinbringbar ⟨true, .berufsausuebung, false, true, true⟩ none none ⟨2027, 2, 1⟩ = .ja ∧
+    klageEinbringbar ⟨true, .unklar, false, false, false⟩ none none ⟨2027, 2, 1⟩ = .offen ∧
+    klageEinbringbar ⟨true, .unklar, false, false, false⟩ (some ⟨2027, 1, 11⟩) none ⟨2027, 4, 12⟩ = .ja := by decide +kernel
 example : zustaendigeKammer true 1 2 = 1 ∧ zustaendigeKammer false 1 2 = 2 := by decide
-example : klageEinbringbar (some ⟨2027, 1, 11⟩) (some ⟨2027, 3, 1⟩) ⟨2027, 2, 1⟩ = .nein ∧
-    klageEinbringbar (some ⟨2027, 1, 11⟩) (some ⟨2027, 6, 1⟩) ⟨2027, 4, 12⟩ = .ja ∧
-    klageEinbringbar (some ⟨2027, 1, 11⟩) none ⟨2027, 1, 10⟩ = .nein := by decide +kernel
+example : klageEinbringbar berufsstreit (some ⟨2027, 1, 11⟩) (some ⟨2027, 3, 1⟩) ⟨2027, 2, 1⟩ = .nein ∧
+    klageEinbringbar berufsstreit (some ⟨2027, 1, 11⟩) (some ⟨2027, 6, 1⟩) ⟨2027, 4, 12⟩ = .ja ∧
+    klageEinbringbar berufsstreit (some ⟨2027, 1, 11⟩) none ⟨2027, 1, 10⟩ = .nein := by decide +kernel
 example : nichtEingerechnetBis ⟨2027, 1, 11⟩ none = ⟨2027, 4, 11⟩ ∧ nichtEingerechnetBis ⟨2027, 1, 11⟩ (some ⟨2027, 2, 1⟩) = ⟨2027, 2, 1⟩ ∧
     nichtEingerechnetBis ⟨2027, 1, 11⟩ (some ⟨2027, 5, 1⟩) = ⟨2027, 4, 11⟩ := by decide +kernel
 example : hoechststrafe .stoerung = 145000 ∧ hoechststrafe (.pflichten true) = 0 := by decide
@@ -326,7 +338,7 @@ example : umlageImRahmen 4000 100000 100000 4000 = .offen ∧ verhaengungZulaess
     verhaengungZulaessig .stoerung 0 false = false := by decide
 example : abfuhrTraegerRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 11⟩ = .ja ∧ abfuhrDienstgeberRechtzeitig 2027 11 ⟨2027, 12, 16⟩ = .nein ∧
     abfuhrDienstgeberRechtzeitig 2027 12 ⟨2028, 1, 14⟩ = .ja ∧ abfuhrDienstgeberRechtzeitig 2027 12 ⟨2028, 1, 18⟩ = .nein := by decide +kernel
-example : klageEinbringbar (some ⟨2027, 1, 11⟩) (some ⟨2027, 1, 11⟩) ⟨2027, 1, 11⟩ = .ja ∧
-    klageEinbringbar (some ⟨2027, 1, 11⟩) (some ⟨2027, 6, 1⟩) ⟨2027, 4, 11⟩ = .nein := by decide +kernel
+example : klageEinbringbar berufsstreit (some ⟨2027, 1, 11⟩) (some ⟨2027, 1, 11⟩) ⟨2027, 1, 11⟩ = .ja ∧
+    klageEinbringbar berufsstreit (some ⟨2027, 1, 11⟩) (some ⟨2027, 6, 1⟩) ⟨2027, 4, 11⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.AerzteG.Kammerumlage

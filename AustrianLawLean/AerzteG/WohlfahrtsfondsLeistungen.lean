@@ -36,7 +36,7 @@ RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze m
 
 ### Vorübergehende Berufsunfähigkeit doppelt
 
-**Art:** Wortlaut. **Wortlaut:** § 100 Abs 2 Satz 2 und Abs 3 Satz 1 sind wortgleich.
+**Art:** Wortlaut. **Wortlaut:** § 100 Abs 2 Satz 2 und Abs 3 Satz 1 sind wortgleich; der VfGH hält das für ein Redaktionsversehen (V62/2014).
 **Modell:** `invaliditaetsversorgung` rechnet die Grenze von drei Monaten einmal; die Wiederholung ändert nichts.
 
 ### Eingetragene Partner bei Zahl der Zahlungen und Abfindung
@@ -54,6 +54,7 @@ RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze m
 * Ein Lebensjahr ist mit Beginn des Geburtstags vollendet (§ 902 Abs 2, § 903 ABGB).
 * Drei Jahre Ehedauer sind mit dem Ablauf des Tages vor dem dritten Jahrestag erreicht; Tod genau an diesem Vortag ist offen.
 * Drei Monate Berufsunfähigkeit sind vom Beginn bis zum Vortag des Monatstags drei Monate später.
+* Ansprüche und Anwartschaften, die beim Außerkrafttreten des Ärztegesetzes 1984 bestanden, bleiben unberührt (§ 212); sie richten sich nicht nach diesem Modul.
 * Der Betrag nach § 5 FLAG (eigene Einkünfte) ist eine Eingabe in Cent.
 * Anteile in Hundertsätzen werden bei Mindestbeträgen aufgerundet.
 
@@ -80,7 +81,6 @@ RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze m
 * `@nicht-modelliert 10011138/p102/abs5/satz6: Überschreitung der Höchstgrenze, Satzungsermächtigung`
 * `@nicht-modelliert 10011138/p102/abs5/satz7: Anteile und Kürzung, Satzung`
 * `@nicht-modelliert 10011138/p104/abs2: Ausmaß in der Satzung`
-* `@nicht-modelliert 10011138/p106/abs2: Höhe und Voraussetzungen in der Satzung`
 * `@nicht-modelliert 10011138/p106/abs4/satz1: Vereinbarungen mit privaten Versicherern, Kann-Bestimmung`
 * `@nicht-modelliert 10011138/p106/abs4/satz2: Gruppenkrankenversicherung, Zulässigkeit nach § 5 GSVG`
 * `@nicht-modelliert 10011138/p106/abs7: Kostenersatz, Satzungsermächtigung`
@@ -213,7 +213,7 @@ def altersversorgung (geburt stichtag : Datum) (anfallsalter : Option Nat) (eins
 /-! ## Invalidität (§ 100) -/
 
 /-- @key 10011138/p100/abs1/satz1, 10011138/p100/abs1/satz2, 10011138/p100/abs2/satz1, 10011138/p100/abs2/satz2, 10011138/p100/abs3/satz1
-    § 100: Unfähigkeit zum ärztlichen oder zahnärztlichen Beruf (jede ärztliche Tätigkeit, nicht nur die bisherige, VwGH 2009/11/0233) infolge körperlicher oder geistiger Gebrechen, dauernd oder vorübergehend. Vorübergehend liegt sie vor, wenn sie in absehbarer Zeit behebbar ist; unter drei Monaten nie. Ab welchem Zeitraum die vorübergehende Versorgung gebührt, kann die Satzung festlegen (`satzungMonate`, `none` unbekannt, `some 0` keine Wartezeit). -/
+    § 100: Unfähigkeit zum ärztlichen oder zahnärztlichen Beruf (jede ärztliche Tätigkeit, nicht nur die bisherige, VwGH 2009/11/0233) infolge körperlicher oder geistiger Gebrechen, dauernd oder vorübergehend. Vorübergehend liegt sie vor, wenn sie in absehbarer Zeit behebbar ist; unter drei Monaten nie. Ab welchem Zeitraum die vorübergehende Versorgung gebührt, kann die Satzung festlegen (`satzungMonate`, `none` unbekannt, `some 0` keine Wartezeit). Ist die Dauer nicht absehbar (`voraussichtlichesEnde` `none`), ist die vorübergehende Versorgung offen. -/
 def invaliditaetsversorgung (gebrechen : Bool) (unfaehig behebbarInAbsehbarerZeit : Wertung)
     (beginn : Datum) (voraussichtlichesEnde : Option Datum) (satzungMonate : Option Nat) : Wertung :=
   if !gebrechen then .nein
@@ -224,12 +224,10 @@ def invaliditaetsversorgung (gebrechen : Bool) (unfaehig behebbarInAbsehbarerZei
       | none => false
     let vor : Wertung :=
       if weniger then .nein else
-        match satzungMonate with
-        | some 0 => .ja
-        | some n => match voraussichtlichesEnde with
-          | some e => .ofBool (!Datum.lt e (Datum.vortag (Datum.plusMonate beginn n)))
-          | none => .ja
-        | none => .offen
+        match satzungMonate, voraussichtlichesEnde with
+        | some 0, some _ => .ja
+        | some n, some e => .ofBool (!Datum.lt e (Datum.vortag (Datum.plusMonate beginn n)))
+        | _, _ => .offen
     -- Ist auch die vorübergehende Versorgung sicher, kommt es auf die Dauerhaftigkeit nicht an.
     unfaehig.und (if vor = .ja then .ja else dauernd.oder (behebbarInAbsehbarerZeit.und vor))
 
@@ -334,11 +332,11 @@ inductive Unterhaltstitel where
   deriving DecidableEq, Repr
 
 /-- @key 10011138/p102/abs3/satz1, 10011138/p102/abs3/satz2
-    § 102 Abs 3: Dem früheren Ehegatten oder Partner auf Antrag, wenn beim Tod Unterhalt aus einem der Titel zu leisten war und kein Ausschluss greift; befristeter Unterhalt: längstens bis zum Fristende; neue Ehe oder Partnerschaft (Abs 6) beendet den Anspruch. Die Höhe muss aus dem Titel bestimmt oder ohne weiteres Verfahren bestimmbar sein (VwGH Ro 2019/11/0008). -/
-def frueherEheAnspruch (antrag neueBindung : Bool) (titel : Unterhaltstitel) (hoeheBestimmbar : Bool) (unterhaltBis : Option Datum) (e : Ehe) (stichtag : Datum) : Wertung :=
+    § 102 Abs 3: Dem früheren Ehegatten oder Partner auf Antrag, wenn beim Tod Unterhalt aus einem der Titel zu leisten war und kein Ausschluss greift; befristeter Unterhalt: längstens bis zum Fristende; neue Ehe oder Partnerschaft (Abs 6) beendet den Anspruch. Für die drei Jahre nach Abs 2 zählt die Dauer der Ehe bis zu ihrer Auflösung (`aufloesung`), nicht bis zum Tod. Die Höhe muss aus dem Titel bestimmt oder ohne weiteres Verfahren bestimmbar sein (VwGH Ro 2019/11/0008). -/
+def frueherEheAnspruch (antrag neueBindung : Bool) (titel : Unterhaltstitel) (hoeheBestimmbar : Bool) (unterhaltBis : Option Datum) (e : Ehe) (aufloesung stichtag : Datum) : Wertung :=
   if !antrag || neueBindung || titel == .keiner || !hoeheBestimmbar then .nein
   else if (unterhaltBis.map (fun b => Datum.lt b stichtag)).getD false then .nein
-  else (ausschluss e).nicht
+  else (ausschluss { e with tod := if Datum.lt aufloesung e.tod then aufloesung else e.tod }).nicht
 
 /-- Die drei Bedingungen, unter denen der Deckel für den früheren Ehegatten entfällt. -/
 structure Scheidung where
@@ -431,9 +429,13 @@ def todesfallLeistung (satzungSieht : Option Bool) : Wertung :=
 
 /-! ## Krankheit (§§ 105, 106) -/
 
-/-- @key 10011138/p105/t1, 10011138/p106/abs1
-    §§ 105 und 106 Abs 1: Krankenunterstützung wird gewährt, wenn Krankheit oder Unfall unfähig zur Berufsausübung machen. -/
-def krankenunterstuetzung (krankheitOderUnfall unfaehig : Bool) : Bool := krankheitOderUnfall && unfaehig
+/-- @key 10011138/p105/t1, 10011138/p106/abs1, 10011138/p106/abs2
+    §§ 105 und 106 Abs 1, 2 und 5: Krankenunterstützung wird gewährt, wenn Krankheit oder Unfall unfähig zur Berufsausübung machen; bei nicht angestellten Ärztinnen steht das Beschäftigungsverbot nach dem Mutterschutzgesetz gleich (Dauer: `mutterschutzGleichgestellteWochen`). Die Anspruchsvoraussetzungen regelt die Satzung: `satzungErfuellt` `none`, wenn unbekannt. -/
+def krankenunterstuetzung (krankheitOderUnfall unfaehig beschaeftigungsverbot angestellt : Bool) (satzungErfuellt : Option Bool) : Wertung :=
+  if !((krankheitOderUnfall && unfaehig) || (beschaeftigungsverbot && !angestellt)) then .nein
+  else match satzungErfuellt with
+    | some b => .ofBool b
+    | none => .offen
 
 /-- @key 10011138/p106/abs3
     § 106 Abs 3: Berechnet wird für die in der Satzung festgesetzte Dauer, höchstens 52 Wochen. -/
@@ -509,7 +511,7 @@ example : altersversorgung ⟨1962, 5, 20⟩ ⟨2027, 5, 19⟩ (some 65) (some f
     altersversorgung ⟨1962, 5, 20⟩ ⟨2027, 5, 20⟩ (some 65) none false = .offen := by decide +kernel
 example : invaliditaetsversorgung false .ja .nein ⟨2027, 1, 1⟩ none (some 0) = .nein ∧
     invaliditaetsversorgung true .nein .nein ⟨2027, 1, 1⟩ none (some 0) = .nein ∧
-    invaliditaetsversorgung true .ja .ja ⟨2027, 1, 1⟩ none (some 0) = .ja ∧
+    invaliditaetsversorgung true .ja .ja ⟨2027, 1, 1⟩ none (some 0) = .offen ∧
     invaliditaetsversorgung true .ja .ja ⟨2027, 1, 1⟩ (some ⟨2027, 6, 30⟩) (some 6) = .ja ∧
     invaliditaetsversorgung true .ja .ja ⟨2027, 1, 1⟩ (some ⟨2027, 6, 29⟩) (some 6) = .nein ∧
     invaliditaetsversorgung true .ja .ja ⟨2027, 1, 1⟩ (some ⟨2027, 6, 30⟩) none = .offen ∧
@@ -533,13 +535,18 @@ example : ausschluss { eheNach65 with schliessung := ⟨2020, 3, 9⟩, tod := �
     witwenversorgungAnspruch false false eheNach65 = .nein ∧ witwenversorgungAnspruch true false { eheNach65 with kindAusDerEhe := true } = .ja ∧
     witwenversorgungAnspruch true true { eheNach65 with kindAusDerEhe := true } = .nein := by decide +kernel
 def alteEhe : Ehe := { eheNach65 with schliessung := ⟨1990, 1, 1⟩ }
-example : frueherEheAnspruch true false .urteil true none alteEhe ⟨2027, 1, 1⟩ = .ja ∧ frueherEheAnspruch false false .urteil true none alteEhe ⟨2027, 1, 1⟩ = .nein ∧
-    frueherEheAnspruch true true .urteil true none alteEhe ⟨2027, 1, 1⟩ = .nein ∧ frueherEheAnspruch true false .urteil false none alteEhe ⟨2027, 1, 1⟩ = .nein ∧
-    frueherEheAnspruch true false .vergleich true none alteEhe ⟨2027, 1, 1⟩ = .ja ∧ frueherEheAnspruch true false .vertragBeiAufloesung true none alteEhe ⟨2027, 1, 1⟩ = .ja ∧
-    frueherEheAnspruch true false .keiner true none alteEhe ⟨2027, 1, 1⟩ = .nein ∧
-    frueherEheAnspruch true false .urteil true (some ⟨2027, 1, 1⟩) alteEhe ⟨2027, 1, 1⟩ = .ja ∧
-    frueherEheAnspruch true false .urteil true (some ⟨2026, 12, 31⟩) alteEhe ⟨2027, 1, 1⟩ = .nein ∧
-    frueherEheAnspruch true false .urteil true none eheNach65 ⟨2027, 1, 1⟩ = .nein := by decide +kernel
+example : frueherEheAnspruch true false .urteil true none alteEhe ⟨2010, 1, 1⟩ ⟨2027, 1, 1⟩ = .ja ∧ frueherEheAnspruch false false .urteil true none alteEhe ⟨2010, 1, 1⟩ ⟨2027, 1, 1⟩ = .nein ∧
+    frueherEheAnspruch true true .urteil true none alteEhe ⟨2010, 1, 1⟩ ⟨2027, 1, 1⟩ = .nein ∧ frueherEheAnspruch true false .urteil false none alteEhe ⟨2010, 1, 1⟩ ⟨2027, 1, 1⟩ = .nein ∧
+    frueherEheAnspruch true false .vergleich true none alteEhe ⟨2010, 1, 1⟩ ⟨2027, 1, 1⟩ = .ja ∧ frueherEheAnspruch true false .vertragBeiAufloesung true none alteEhe ⟨2010, 1, 1⟩ ⟨2027, 1, 1⟩ = .ja ∧
+    frueherEheAnspruch true false .keiner true none alteEhe ⟨2010, 1, 1⟩ ⟨2027, 1, 1⟩ = .nein ∧
+    frueherEheAnspruch true false .urteil true (some ⟨2027, 1, 1⟩) alteEhe ⟨2010, 1, 1⟩ ⟨2027, 1, 1⟩ = .ja ∧
+    frueherEheAnspruch true false .urteil true (some ⟨2026, 12, 31⟩) alteEhe ⟨2010, 1, 1⟩ ⟨2027, 1, 1⟩ = .nein ∧
+    frueherEheAnspruch true false .urteil true none eheNach65 ⟨2026, 1, 1⟩ ⟨2027, 1, 1⟩ = .nein := by decide +kernel
+-- Ehe mit 70 geschlossen, nach zwei Jahren geschieden, Tod fünf Jahre später: Die Ehe hat keine drei Jahre bestanden.
+def kurzeSpaeteEhe : Ehe := { eheNach65 with schliessung := ⟨2025, 5, 1⟩, tod := ⟨2032, 5, 1⟩ }
+example : frueherEheAnspruch true false .urteil true none kurzeSpaeteEhe ⟨2027, 5, 1⟩ ⟨2032, 6, 1⟩ = .nein ∧
+    frueherEheAnspruch true false .urteil true none kurzeSpaeteEhe ⟨2028, 5, 1⟩ ⟨2032, 6, 1⟩ = .ja ∧
+    frueherEheAnspruch true false .urteil true none { kurzeSpaeteEhe with kindAusDerEhe := true } ⟨2027, 5, 1⟩ ⟨2032, 6, 1⟩ = .ja := by decide +kernel
 def scheidung : Scheidung := ⟨true, true, true, false, false⟩
 example : deckelEntfaellt scheidung = true ∧ deckelEntfaellt { scheidung with ausspruch61 := false } = false ∧
     deckelEntfaellt { scheidung with mindestens15Jahre := false } = false ∧
@@ -559,7 +566,10 @@ example : bestattungsEmpfaenger true true true true true true true = .namhaftGem
 example : kostenersatz 5000 3000 = 3000 ∧ kostenersatz 2000 3000 = 2000 ∧ zurUngeteiltenHand .waisen 2 = true ∧ zurUngeteiltenHand .erben 3 = true ∧
     zurUngeteiltenHand .waisen 1 = false ∧ zurUngeteiltenHand .partner 2 = false := by decide
 example : todesfallLeistung (some true) = .ja ∧ todesfallLeistung (some false) = .nein ∧ todesfallLeistung none = .offen := by decide
-example : krankenunterstuetzung true true = true ∧ krankenunterstuetzung true false = false ∧ krankenunterstuetzung false true = false := by decide
+example : krankenunterstuetzung true true false true (some true) = .ja ∧ krankenunterstuetzung true false false false (some true) = .nein ∧
+    krankenunterstuetzung false true false false (some true) = .nein ∧ krankenunterstuetzung false false true false (some true) = .ja ∧
+    krankenunterstuetzung false false true true (some true) = .nein ∧ krankenunterstuetzung true true false false none = .offen ∧
+    krankenunterstuetzung true true false false (some false) = .nein := by decide
 example : krankengeldWochen 60 (some 80) = some 52 ∧ krankengeldWochen 60 (some 26) = some 26 ∧ krankengeldWochen 10 (some 26) = some 10 ∧
     krankengeldWochen 10 none = none := by decide
 example : mutterschutzGleichgestellteWochen false 16 = 16 ∧ mutterschutzGleichgestellteWochen false 28 = 20 ∧ mutterschutzGleichgestellteWochen true 16 = 0 := by decide
@@ -567,7 +577,7 @@ example : kostenbeitragHoechstens true (some true) 500 = some 500 ∧ kostenbeit
     kostenbeitragHoechstens true (some false) 500 = some 0 ∧ kostenbeitragHoechstens true none 500 = none := by decide
 
 -- Grenzfälle
-example : invaliditaetsversorgung true .ja .ja ⟨2027, 1, 1⟩ none (some 6) = .ja := by decide +kernel
+example : invaliditaetsversorgung true .ja .ja ⟨2027, 1, 1⟩ none (some 6) = .offen := by decide +kernel
 example : ausschluss { eheNach65 with schliessung := ⟨2020, 5, 1⟩ } = .nein := by decide +kernel
 
 end AustrianLawLean.AerzteG.WohlfahrtsfondsLeistungen

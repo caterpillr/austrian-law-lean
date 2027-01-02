@@ -34,8 +34,14 @@ RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze):
 **Art:** Wortlaut. **Wortlaut:** § 68 Abs 4 Z 1 lässt die Zugehörigkeit erlöschen, wenn Berufssitz, Dienstort „oder“ beim Wohnsitzarzt der Wohnsitz verlegt wird; nach Abs 1 Z 2 bleibt Mitglied, wer den Beruf im Bereich weiter ausübt.
 **Modell:** Bleibt ein anderer Anknüpfungspunkt, antwortet `zugehoerigkeitErlischt` offen.
 
+### Vertragsarzt ohne eigenen Berufssitz
+
+**Art:** Wortlaut. **Wortlaut:** § 71 Abs 2 Z 1 lit. a und b weist ausschließlich Angestellte und Angestellte ohne Berufssitz den Angestellten zu, Abs 3 Z 2 und 3 Vertragsärzte „unabhängig davon, ob sie ihren Beruf auch im Rahmen eines Dienstverhältnisses ausüben“ den Niedergelassenen.
+**Modell:** Trifft beides zu, antwortet `kurie` offen, bis der Vorstand entscheidet (Abs 6).
+
 ## Annahmen
 
+* Zahnärzte, die am 31. Dezember 2005 auch als Ärzte eingetragen waren, bleiben ordentliche Angehörige (§ 220 Abs 1); sie sind wie andere Eingetragene einzugeben. Wer damals außerordentlicher Angehöriger war, bleibt es meist (§ 220 Abs 3 und 4).
 * Die Meldefrist nach § 68 Abs 3 sind 28 Tage ab dem Erhalt; ob ein Ende am Wochenende auf den Werktag rückt, ist offen.
 * Die zwölfte Stunde endet um 12 Uhr (720 Minuten). Fällt der siebente Tag vor der Wahlanordnung auf einen freien Tag, ist nach dem vorangehenden Werktag offen.
 * Die Kurienzuordnung eines Zahnarztes ist nicht Gegenstand (ZÄKG).
@@ -255,15 +261,16 @@ def kurienStichtag : Datum := ⟨2018, 7, 1⟩
 /-- Die Zuordnung aus dem Wortlaut der Abs 2 bis 4, ohne Zweifelsentscheidung. -/
 def kurieNachWortlaut (t : Taetigkeit) : Zuordnung :=
   if !t.angestellt && !t.freiberuflich then .offen
-  else if t.vertragOegk && !t.freiberuflich then .offen
+  else if t.angestellt && !(t.freiberuflich && t.mitBerufssitz) && !t.leitungsfunktion &&
+      (t.vertragOegk || (t.andereKvVertraege ≥ 2 && !t.erklaerungSatz2)) then .offen
   else if !t.freiberuflich then .kurie .angestellte
   else if t.leitungsfunktion && t.angestellt then
     if t.erklaerungSatz1 && (t.vertragOegk || t.andereKvVertraege ≥ 1 || t.vertragKfa) then .kurie .niedergelassene
     else .kurie .angestellte
   else if !t.angestellt then .kurie .niedergelassene
   else if !t.mitBerufssitz then .kurie .angestellte
-  else if t.vertragOegk && !t.leitungsfunktion then .kurie .niedergelassene
-  else if t.andereKvVertraege ≥ 2 && !t.leitungsfunktion then
+  else if t.vertragOegk then .kurie .niedergelassene
+  else if t.andereKvVertraege ≥ 2 then
     if t.erklaerungSatz2 then .kurie .angestellte else .kurie .niedergelassene
   else if t.erklaerungSatz3 then .kurie .niedergelassene else .kurie .angestellte
 
@@ -340,18 +347,18 @@ structure Eintragungen where
   deriving DecidableEq, Repr
 
 /-- @key 10011138/p72/abs2/satz1, 10011138/p72/abs2/satz2, 10011138/p72/abs2/satz3, 10011138/p72/abs2/satz4, 10011138/p72/abs2/satz5
-    § 72 Abs 2: genau eine Sektion. Bei doppelter Berechtigung die der letzten Eintragung, außer die Person bestimmt sie selbst. Approbierte, die auch Facharzt sind, nennt Satz 3 nicht (offen). Nur die eigene Wahl unter den offenstehenden Sektionen zählt. -/
+    § 72 Abs 2: genau eine Sektion. Bei doppelter Berechtigung die der letzten Eintragung, außer die Person bestimmt sie selbst. Approbierte, die auch Facharzt sind, nennt Satz 3 nicht; ob sie wählen dürfen, ist offen (`none`, im Zweifel entscheidet der Vorstand). Nur die eigene Wahl unter den offenstehenden Sektionen zählt. -/
 def sektion (k : Kurie) (e : Eintragungen) : Option Sektion :=
   let (a, b, beide) : Sektion × Sektion × Bool :=
     match k with
     | .angestellte => (.selbstaendige, .turnus, e.selbstaendig && e.turnus)
     | .niedergelassene => (.allgemein, .fachaerzte, (e.allgemeinmedizin || e.approbiert) && e.facharzt)
   if beide then
-    match e.eigeneWahl with
+    if k = .niedergelassene && !e.allgemeinmedizin then none
+    else match e.eigeneWahl with
     | some w => if w = a || w = b then some w else none
     | none =>
-      if k = .niedergelassene && !e.allgemeinmedizin then none
-      else if e.letzteEintragung = a || e.letzteEintragung = b then some e.letzteEintragung else none
+      if e.letzteEintragung = a || e.letzteEintragung = b then some e.letzteEintragung else none
   else
     match k with
     | .angestellte => if e.turnus then some .turnus else if e.selbstaendig then some .selbstaendige else none
@@ -439,6 +446,17 @@ example : kurie ⟨2027, 1, 1⟩ { nurAngestellt with angestellt := false, freib
     kurie ⟨2027, 1, 1⟩ { nurAngestellt with angestellt := false, vorstandsentscheidung := some .angestellte } = .kurie .angestellte ∧
     kurie ⟨2027, 1, 1⟩ { nurAngestellt with vertragOegk := true } = .offen ∧
     kurie ⟨2027, 1, 1⟩ { nurAngestellt with vorstandsentscheidung := some .niedergelassene } = .kurie .angestellte := by decide
+-- Kassenvertrag trifft auf Dienstverhältnis ohne Berufssitz: Abs 2 und Abs 3 widersprechen einander.
+def ohneSitz : Taetigkeit := { gemischt with mitBerufssitz := false }
+example : kurie ⟨2027, 1, 1⟩ { ohneSitz with vertragOegk := true } = .offen ∧
+    kurie ⟨2027, 1, 1⟩ { ohneSitz with andereKvVertraege := 2 } = .offen ∧
+    kurie ⟨2027, 1, 1⟩ { ohneSitz with andereKvVertraege := 1 } = .kurie .angestellte ∧
+    kurie ⟨2027, 1, 1⟩ { ohneSitz with andereKvVertraege := 2, erklaerungSatz2 := true } = .kurie .angestellte ∧
+    kurie ⟨2027, 1, 1⟩ { ohneSitz with vertragOegk := true, leitungsfunktion := true } = .kurie .angestellte ∧
+    kurie ⟨2027, 1, 1⟩ { nurAngestellt with andereKvVertraege := 2 } = .offen ∧
+    kurie ⟨2027, 1, 1⟩ { nurAngestellt with vertragOegk := true, leitungsfunktion := true } = .kurie .angestellte ∧
+    kurie ⟨2027, 1, 1⟩ { ohneSitz with angestellt := false, vertragOegk := true } = .kurie .niedergelassene ∧
+    kurie ⟨2027, 1, 1⟩ { ohneSitz with vertragOegk := true, vorstandsentscheidung := some .niedergelassene } = .kurie .niedergelassene := by decide
 -- Wahlanordnung Montag, 15. März 2027: der siebente Tag davor ist Montag, 8. März.
 example : erklaerungRechtzeitig false ⟨2027, 3, 15⟩ ⟨2027, 3, 8⟩ 720 = .ja ∧
     erklaerungRechtzeitig false ⟨2027, 3, 15⟩ ⟨2027, 3, 8⟩ 721 = .nein ∧
@@ -467,7 +485,7 @@ example : sektion .angestellte beide = some .turnus ∧ sektion .angestellte { b
 example : sektion .niedergelassene { beide with letzteEintragung := .fachaerzte } = some .fachaerzte ∧
     sektion .niedergelassene { beide with letzteEintragung := .turnus } = none ∧
     sektion .niedergelassene { beide with allgemeinmedizin := false, approbiert := true } = none ∧
-    sektion .niedergelassene { beide with allgemeinmedizin := false, approbiert := true, eigeneWahl := some .allgemein } = some .allgemein ∧
+    sektion .niedergelassene { beide with allgemeinmedizin := false, approbiert := true, eigeneWahl := some .allgemein } = none ∧
     sektion .niedergelassene { beide with facharzt := false } = some .allgemein ∧
     sektion .niedergelassene { beide with allgemeinmedizin := false } = some .fachaerzte ∧
     sektion .niedergelassene { beide with allgemeinmedizin := false, facharzt := false } = none := by decide

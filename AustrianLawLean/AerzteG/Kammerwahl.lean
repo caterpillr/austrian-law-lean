@@ -18,7 +18,7 @@ RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze):
 
 * VfGH WIV1/2022 (2022-06-23): Nichtwahlberechtigte haben keine Anfechtungslegitimation gegen eine Kammerwahl (`anfechtungZulaessig`).
 * VfGH WI-8/99 (2000-06-29): Die Wahl in die Vollversammlung ist nach Art 141 B-VG anfechtbar.
-* VfGH WII1/2014 (2015-03-11): Die Streichung aus der Ärzteliste als Mandatsverlust ist weder im ÄrzteG noch in der Wahlordnung ausdrücklich geregelt.
+* VfGH WII1/2014 (2015-03-11): Die Streichung aus der Ärzteliste als Mandatsverlust war in der damaligen Fassung weder im ÄrzteG noch in der Wahlordnung ausdrücklich geregelt; heute gilt § 77 Abs 4 Z 3.
 
 ## Spannungen
 
@@ -236,9 +236,10 @@ def waehlerlistenAenderungZulaessig (nachErsterAuflage berichtigungKommission be
 /-! ## Stimmen und Briefwahl (§§ 75 Abs 4, 75c) -/
 
 /-- @key 10011138/p75/abs4/satz1, 10011138/p75/abs4/satz2, 10011138/p75/abs4/satz3, 10011138/p75/abs4/satz4, 10011138/p75b/abs10/satz5
-    § 75 Abs 4: Stimmabgabe mit amtlichem Stimmzettel im amtlichen Kuvert; ein anderer Zettel oder ein nicht eindeutig erkennbarer Wille macht die Stimme ungültig. -/
+    § 75 Abs 4: Stimmabgabe mit amtlichem Stimmzettel im amtlichen Kuvert; ein anderer Zettel oder ein nicht eindeutig erkennbarer Wille macht die Stimme ungültig. Für ein anderes Kuvert bei persönlicher Abgabe nennt das Gesetz keine Folge (offen); bei der Briefwahl schließt es aus (`behandlung`). -/
 def stimmeGueltig (amtlicherStimmzettel amtlichesKuvert : Bool) (willeEindeutig : Wertung) : Wertung :=
-  if !(amtlicherStimmzettel && amtlichesKuvert) then .nein else willeEindeutig
+  if !amtlicherStimmzettel then .nein
+  else if amtlichesKuvert then willeEindeutig else willeEindeutig.und .offen
 
 /-- Ein Briefwahlkuvert. -/
 structure Rueckkuvert where
@@ -519,7 +520,7 @@ example : anfechtungZulaessig true ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .ja ∧ 
     anfechtungZulaessig false ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = .offen ∧ anfechtungZulaessig true ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .offen := by decide +kernel
 example : waehlerlistenAenderungZulaessig true false false = .nein ∧ waehlerlistenAenderungZulaessig true true false = .ja ∧
     waehlerlistenAenderungZulaessig true false true = .ja ∧ waehlerlistenAenderungZulaessig false false false = .offen := by decide
-example : stimmeGueltig true true .ja = .ja ∧ stimmeGueltig false true .ja = .nein ∧ stimmeGueltig true false .ja = .nein ∧
+example : stimmeGueltig true true .ja = .ja ∧ stimmeGueltig false true .ja = .nein ∧ stimmeGueltig true false .ja = .offen ∧ stimmeGueltig true false .nein = .nein ∧
     stimmeGueltig true true .nein = .nein ∧ stimmeGueltig true true .offen = .offen := by decide
 def gutesKuvert : Rueckkuvert := ⟨true, false, true, false, false, true, false, false⟩
 example : behandlung gutesKuvert = .inDieUrne ∧ behandlung { gutesKuvert with rechtzeitig := false, nochAmWahltag := true } = .zuSpaet ∧

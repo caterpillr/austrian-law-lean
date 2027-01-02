@@ -123,6 +123,8 @@ structure Berufsweg where
   gewaehlt : Option Nat
   /-- Die Tätigkeit dort ist noch aufrecht. -/
   ersteAufrecht : Bool
+  /-- Die Tätigkeit dort ist endgültig beendet (Verlegung, Streichung), nicht bloß unterbrochen. -/
+  endgueltigBeendet : Bool
   /-- Unterbrechung dort in vollen Monaten (0, wenn keine). -/
   unterbrechungMonate : Nat
   /-- Die Tätigkeit anderswo beruht auf dienstrechtlichen Vorschriften (§ 68 Abs 4). -/
@@ -130,9 +132,9 @@ structure Berufsweg where
   deriving DecidableEq, Repr
 
 /-- @key 10011138/p109/abs1/satz1, 10011138/p109/abs1/satz2, 10011138/p109/abs1/satz3, 10011138/p109/abs1/satz4
-    § 109 Abs 1: Beiträge an den Fonds der Kammer, in deren Bereich zuerst begonnen wurde, solange die Tätigkeit dort aufrecht ist; Unterbrechung unter sechs Monaten und dienstrechtliche Abwesenheit zählen als ununterbrochen; bei gleichzeitigem Beginn Wahl. Ohne Fortdauer sagt das Gesetz nichts (`none`). -/
+    § 109 Abs 1: Beiträge an den Fonds der Kammer, in deren Bereich zuerst begonnen wurde, solange die Tätigkeit dort aufrecht ist; Unterbrechung unter sechs Monaten und dienstrechtliche Abwesenheit zählen als ununterbrochen; bei gleichzeitigem Beginn Wahl. Ist die Tätigkeit dort endgültig beendet oder sechs Monate unterbrochen, gilt diese Zuständigkeit nicht mehr (`none`); nach einer Verlegung ist die neue Kammer zuständig (§ 115 Abs 1). -/
 def fondsKammer (b : Berufsweg) : Option Nat :=
-  if b.ersteAufrecht || b.unterbrechungMonate < 6 || b.dienstrechtlicheAbwesenheit then
+  if b.ersteAufrecht || (!b.endgueltigBeendet && (b.unterbrechungMonate < 6 || b.dienstrechtlicheAbwesenheit)) then
     (match b.erste with
       | some k => some k
       | none => b.gewaehlt)
@@ -237,19 +239,21 @@ def ermaessigung (satzungSieht : Option Bool) (antrag : Bool) (umstaende : Wertu
 structure Restpflicht where
   /-- Grundleistung. -/
   grundleistung : Wertung
-  /-- Ergänzungsleistungen, Todesfallbeihilfe, Unterstützungsleistungen. -/
-  zusatz : Wertung
+  /-- Ergänzungsleistungen (nur bei Tätigkeit nach § 45 Abs 2). -/
+  ergaenzung : Wertung
+  /-- Todesfallbeihilfe und Unterstützungsleistungen. -/
+  todesfallUndUnterstuetzung : Wertung
   deriving DecidableEq, Repr
 
 /-- @key 10011138/p112/abs1/satz1, 10011138/p112/abs1/satz2, 10011138/p112/abs1/satz3, 10011138/p112/abs1/satz4
-    § 112 Abs 1: Befreiung auf Antrag bei gleichwertigem Anspruch aus einem rechtlich unkündbaren öffentlichen Dienstverhältnis (faktische Unkündbarkeit genügt nicht, VwGH 2012/11/0214; auch ein Anspruch nach dem ASVG daraus zählt, VwGH Ra 2017/11/0061). Wer eine Tätigkeit nach § 45 Abs 2 (§ 23 Z 1 ZÄG) ausübt, zahlt jedenfalls zur Grundleistung; ob zu den übrigen Leistungen, sagt die Satzung (ebenso ohne Tätigkeit zu Todesfallbeihilfe und Unterstützung). `none`, wenn keine Befreiung. -/
-def befreiungAbs1 (antrag deIureUnkuendbar nachweisGleichwertig freiberuflichTaetig : Bool) (satzungBehaeltZusatz : Option Bool) : Option Restpflicht :=
-  if !(antrag && deIureUnkuendbar && nachweisGleichwertig) then none
+    § 112 Abs 1: Befreiung auf Antrag bei gleichwertigem Anspruch aus einem rechtlich unkündbaren öffentlichen Dienstverhältnis (faktische Unkündbarkeit genügt nicht, VwGH 2012/11/0214; auch ein Anspruch nach dem ASVG daraus zählt, VwGH Ra 2017/11/0061). Wer eine Tätigkeit nach § 45 Abs 2 (§ 23 Z 1 ZÄG) ausübt, zahlt jedenfalls zur Grundleistung; ob auch zu Ergänzungsleistungen, Todesfallbeihilfe und Unterstützung, sagt die Satzung. Ohne solche Tätigkeit kann die Satzung nur die Beiträge zu Todesfallbeihilfe und Unterstützung belassen. `oeffentlicheKoerperschaft`: Dienstgeber ist eine Gebietskörperschaft oder andere öffentlich-rechtliche Körperschaft. `none`, wenn keine Befreiung. -/
+def befreiungAbs1 (antrag oeffentlicheKoerperschaft deIureUnkuendbar nachweisGleichwertig freiberuflichTaetig : Bool) (satzungBehaeltZusatz : Option Bool) : Option Restpflicht :=
+  if !(antrag && oeffentlicheKoerperschaft && deIureUnkuendbar && nachweisGleichwertig) then none
   else
     let z : Wertung := match satzungBehaeltZusatz with
       | some b => .ofBool b
       | none => .offen
-    some ⟨.ofBool freiberuflichTaetig, z⟩
+    some ⟨.ofBool freiberuflichTaetig, if freiberuflichTaetig then z else .nein, z⟩
 
 /-- Der Grund der Befreiung nach Abs 2. -/
 inductive Versorgung where
@@ -277,8 +281,9 @@ def nachzahlungspflichtig (nach35Beitragspflichtig : Bool) (satzungSieht : Optio
     | none => .offen
 
 /-- @key 10011138/p112/abs5
-    § 112 Abs 5: Bei Befreiung sind Leistungen entsprechend dem Ausmaß der Befreiung ganz oder teilweise ausgeschlossen. -/
-def leistungAusgeschlossenBei (befreit : Bool) : Wertung := if befreit then .offen else .nein
+    § 112 Abs 5: Bei Befreiung sind Leistungen entsprechend dem Ausmaß der Befreiung ganz oder teilweise ausgeschlossen: bei gänzlicher Befreiung ganz, sonst kommt es auf das Ausmaß an (offen). -/
+def leistungAusgeschlossenBei (befreit zurGaenze : Bool) : Wertung :=
+  if !befreit then .nein else if zurGaenze then .ja else .offen
 
 /-! ## Verwaltungsausschuss und Überprüfung (§§ 113, 114) -/
 
@@ -311,11 +316,11 @@ def ueberweisungMindestens (dauernd inAusbildung ueberweisungNachAusbildung : Bo
 def rueckersatzMindestens (gestrichen keineAuslandsversicherungBestaetigt : Bool) (beitraege zweckgebunden : Nat) : Nat :=
   if !gestrichen || !keineAuslandsversicherungBestaetigt then 0 else massgeblich beitraege zweckgebunden * 50 / 100
 
-/-- § 115 Abs 1: Bei Streichung wegen Einstellung (§ 59 Abs 1 Z 3) oder Verzicht (Z 6) erst nach drei Jahren, sofern keine neue Eintragung und kein Leistungsanspruch; sonst sofort. -/
+/-- § 115 Abs 1: Bei Streichung wegen Einstellung (§ 59 Abs 1 Z 3) oder Verzicht (Z 6) erst nach drei Jahren, sofern keine neue Eintragung und kein Leistungsanspruch; bei anderer Streichung sofort. Eine Untersagung bis drei Monate führt zu keiner Streichung und zu keinem Rückersatz. -/
 def rueckersatzFaellig (grund : AustrianLawLean.AerzteG.Erloeschen.Grund) (ereignis heute : Datum) (neuEingetragen leistungsanspruch : Bool) : Bool :=
   match grund with
   | .einstellung | .verzicht => !neuEingetragen && !leistungsanspruch && Datum.lt (Datum.plusJahre ereignis 3) heute
-  | _ => true
+  | g => AustrianLawLean.AerzteG.Erloeschen.verfahren g != .keineStreichung
 
 /-! ## Sätze und Beispiele -/
 
@@ -324,12 +329,13 @@ theorem aerzteg_beitrag_hoechstens_18_prozent :
     beitragZulaessig 1800 10000 (some false) = .ja ∧ beitragZulaessig 1801 10000 (some false) = .nein ∧
     beitragZulaessig 1801 10000 (some true) = .ja ∧ beitragZulaessig 1801 10000 none = .offen := by decide
 
-def weg : Berufsweg := { erste := some 2, gewaehlt := none, ersteAufrecht := true, unterbrechungMonate := 0, dienstrechtlicheAbwesenheit := false }
+def weg : Berufsweg := { erste := some 2, gewaehlt := none, ersteAufrecht := true, endgueltigBeendet := false, unterbrechungMonate := 0, dienstrechtlicheAbwesenheit := false }
 
 /-- Die Kammer der ersten Aufnahme bleibt, auch bei kurzer Unterbrechung. -/
 theorem aerzteg_erste_kammer_bleibt :
     fondsKammer weg = some 2 ∧ fondsKammer { weg with ersteAufrecht := false, unterbrechungMonate := 5 } = some 2 ∧
     fondsKammer { weg with ersteAufrecht := false, unterbrechungMonate := 6 } = none ∧
+    fondsKammer { weg with ersteAufrecht := false, endgueltigBeendet := true, unterbrechungMonate := 1 } = none ∧
     fondsKammer { weg with ersteAufrecht := false, unterbrechungMonate := 12, dienstrechtlicheAbwesenheit := true } = some 2 ∧
     fondsKammer { weg with erste := none, gewaehlt := some 5 } = some 5 ∧ fondsKammer { weg with erste := none } = none := by decide
 
@@ -340,10 +346,10 @@ theorem aerzteg_ueberweisung_70_und_90 :
 
 /-- Wer weiter freiberuflich tätig ist, kann sich von der Grundleistung nicht befreien. -/
 theorem aerzteg_grundleistung_bleibt_bei_taetigkeit :
-    (befreiungAbs1 true true true true (some false)).map (·.grundleistung) = some .ja ∧
-    (befreiungAbs1 true true true false (some false)).map (·.grundleistung) = some .nein ∧
-    befreiungAbs1 false true true true (some false) = none ∧ befreiungAbs1 true false true true (some false) = none ∧
-    befreiungAbs1 true true false true (some false) = none := by decide
+    (befreiungAbs1 true true true true true (some false)).map (·.grundleistung) = some .ja ∧
+    (befreiungAbs1 true true true true false (some false)).map (·.grundleistung) = some .nein ∧
+    befreiungAbs1 false true true true true (some false) = none ∧ befreiungAbs1 true true false true true (some false) = none ∧
+    befreiungAbs1 true true true false true (some false) = none := by decide
 
 example : hoechstbeitragZulaessig true true false false = true ∧ hoechstbeitragZulaessig false true false false = false ∧
     hoechstbeitragZulaessig true false false false = false ∧ hoechstbeitragZulaessig true true true false = false ∧
@@ -368,13 +374,16 @@ example : vvgEinbringbar true = .ja ∧ vvgEinbringbar false = .nein ∧ zinsenZ
     zinsenZulaessig false 1 = false ∧ abzug true true = true ∧ abzug false true = false := by decide
 example : ermaessigung (some true) true .ja = .offen ∧ ermaessigung (some true) true .nein = .nein ∧ ermaessigung (some true) false .ja = .nein ∧
     ermaessigung (some false) true .ja = .nein ∧ ermaessigung none true .ja = .offen ∧ ermaessigung none false .ja = .nein := by decide
-example : (befreiungAbs1 true true true true (some true)).map (·.zusatz) = some .ja ∧ (befreiungAbs1 true true true true none).map (·.zusatz) = some .offen := by decide
+example : befreiungAbs1 true true true true true (some true) = some ⟨.ja, .ja, .ja⟩ ∧ befreiungAbs1 true true true true true none = some ⟨.ja, .offen, .offen⟩ ∧
+    befreiungAbs1 true true true true false (some true) = some ⟨.nein, .nein, .ja⟩ := by decide
+example : befreiungAbs1 true false true true true (some false) = none := by decide
 example : befreiungAbs2 true .andererFondsGleichwertig = true ∧ befreiungAbs2 true .ewrWerkAnnaehernd = true ∧ befreiungAbs2 true .keiner = false ∧
     befreiungAbs2 false .andererFondsGleichwertig = false := by decide
 example : rueckwirkungZulaessig ⟨2005, 1, 1⟩ = true ∧ rueckwirkungZulaessig ⟨2004, 12, 31⟩ = false := by decide
 example : nachzahlungspflichtig true (some true) false = .ja ∧ nachzahlungspflichtig true (some false) false = .nein ∧
     nachzahlungspflichtig true none false = .offen ∧ nachzahlungspflichtig false (some true) false = .nein ∧
-    nachzahlungspflichtig true (some true) true = .nein ∧ leistungAusgeschlossenBei true = .offen ∧ leistungAusgeschlossenBei false = .nein := by decide
+    nachzahlungspflichtig true (some true) true = .nein ∧ leistungAusgeschlossenBei true false = .offen ∧ leistungAusgeschlossenBei true true = .ja ∧
+    leistungAusgeschlossenBei false true = .nein := by decide
 example : vorsitzGewaehlt 5 3 = true ∧ vorsitzGewaehlt 6 3 = false ∧ vorsitzGewaehlt 5 6 = false := by decide
 example : ausschussBeschluss 6 3 2 1 = true ∧ ausschussBeschluss 6 2 2 0 = false ∧ ausschussBeschluss 6 7 2 0 = false ∧ ausschussBeschluss 6 4 2 2 = false := by decide
 example : pruefungGesetzmaessig 1 1 2 3 false = true ∧ pruefungGesetzmaessig 0 1 2 3 false = false ∧ pruefungGesetzmaessig 1 0 2 3 false = false ∧
@@ -385,7 +394,8 @@ example : rueckersatzFaellig .verzicht ⟨2027, 1, 1⟩ ⟨2030, 1, 1⟩ false f
     rueckersatzFaellig .verzicht ⟨2027, 1, 1⟩ ⟨2030, 1, 2⟩ false false = true ∧
     rueckersatzFaellig .einstellung ⟨2027, 1, 1⟩ ⟨2030, 1, 2⟩ true false = false ∧
     rueckersatzFaellig .einstellung ⟨2027, 1, 1⟩ ⟨2030, 1, 2⟩ false true = false ∧
-    rueckersatzFaellig .streichung ⟨2027, 1, 1⟩ ⟨2027, 1, 2⟩ false false = true := by decide +kernel
+    rueckersatzFaellig .streichung ⟨2027, 1, 1⟩ ⟨2027, 1, 2⟩ false false = true ∧
+    rueckersatzFaellig (.befristeteUntersagung ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩) ⟨2027, 1, 1⟩ ⟨2031, 1, 1⟩ false false = false := by decide +kernel
 
 -- Grenzfälle
 example : grundgehalt 100 60 40 = some 0 ∧ vorsitzGewaehlt 5 5 = true ∧ ausschussBeschluss 6 6 2 1 = true := by decide
