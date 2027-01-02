@@ -4188,6 +4188,8 @@
 | [`KtnLSiG/Draussen.lean`](AustrianLawLean/KtnLSiG/Draussen.lean) | Lärm (§ 2) und Betteln (§ 27) im K-LSiG | `ktn_stilles_gewerbsmaessig`, `ktn_kind` |
 | [`KtnLSiG/Hundehaltung.lean`](AustrianLawLean/KtnLSiG/Hundehaltung.lean) | § 8 Kärntner Landessicherheitsgesetz | `ktn_leine_maulkorb_pflicht` |
 | [`KtnLVwG/Ruhestand.lean`](AustrianLawLean/KtnLVwG/Ruhestand.lean) | § 21 Abs 5, § 5 Abs 2 lit b Kärntner LVwGG | `ruhestandEnde`, `ruhestandJahr` |
+| [`KtnLWKWO/Fristen.lean`](AustrianLawLean/KtnLWKWO/Fristen.lean) | §§ 11, 14, 24 bis 28, 40, 57a, 66, 67 K-LWKWO 1991 (Fristen, Wählerverzeichnis, Ermittlung, Mandate) | `ktn_berichtigung_grenze`, `ktn_abschluss_fenster`, `ktn_mandate_beispiel` |
+| [`KtnLWKWO/Wahlrecht.lean`](AustrianLawLean/KtnLWKWO/Wahlrecht.lean) | §§ 2, 17, 31, 33, 34, 37, 38, 41 K-LWKWO 1991 (Wahlrecht, Wählbarkeit, Wahlvorschläge) | `ktn_flaeche_grenze_paechter`, `ktn_wahlvorschlag_frist_grenze`, `ktn_wahlberechtigt_ausgeschlossen` |
 | [`KtnLWO/Wahlrecht.lean`](AustrianLawLean/KtnLWO/Wahlrecht.lean) | §§ 1, 17, 39 Kärntner Landtagswahlordnung: Wahlrecht und Wählbarkeit, Stichtag, Übergang | `ktn_zuzug_nach_stichtag`, `ktn_alte_tat`, `ktn_waehlbar_ja_wahlberechtigt` |
 | [`KtnMSchG/Finanzierung.lean`](AustrianLawLean/KtnMSchG/Finanzierung.lean) | §§ 4 und 9 K-MSchG 2012 (Aufnahme, Vorzug, Sachaufwand der Gemeinden, Beitragsschüler) | `nichtBeigetreten_hoechstens`, `ueber_grenze_befreit` |
 | [`KtnMSchG/Schulgeld.lean`](AustrianLawLean/KtnMSchG/Schulgeld.lean) | § 12 K-MSchG 2012 (Schulgeld, Ermäßigung, Rückerstattung) | ausgewiesene Sätze zu Anhörung und voller Zahlung |

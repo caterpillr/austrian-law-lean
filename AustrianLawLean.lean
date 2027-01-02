@@ -4053,6 +4053,7 @@ import AustrianLawLean.Fragen.WaffenStrafenUndReform
 import AustrianLawLean.Fragen.WaffenWeitergeben
 import AustrianLawLean.Fragen.WahlenLandGemeinde
 import AustrianLawLean.Fragen.Wahlkammern
+import AustrianLawLean.Fragen.WahlkammernKaernten
 import AustrianLawLean.Fragen.WahlkammernRest
 import AustrianLawLean.Fragen.WaldBegriff
 import AustrianLawLean.Fragen.WaldFlaechen
@@ -5493,6 +5494,8 @@ import AustrianLawLean.KtnLSiG.Draussen
 import AustrianLawLean.KtnLSiG.Hundehaltung
 import AustrianLawLean.KtnLVwG.Bezuege
 import AustrianLawLean.KtnLVwG.Ruhestand
+import AustrianLawLean.KtnLWKWO.Fristen
+import AustrianLawLean.KtnLWKWO.Wahlrecht
 import AustrianLawLean.KtnLWO.Wahlrecht
 import AustrianLawLean.KtnMSchG.Finanzierung
 import AustrianLawLean.KtnMSchG.Schulgeld

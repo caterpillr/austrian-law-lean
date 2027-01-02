@@ -2086,6 +2086,7 @@ FRAGEN_GRUPPE = {
     "KatastrophenhilfeKrntSbgStmk": 5,  # AustrianLawLean/Fragen/KatastrophenhilfeKrntSbgStmk.lean
     "Sozialunterstuetzung2Rest": 5,  # AustrianLawLean/Fragen/Sozialunterstuetzung2Rest.lean (Sonderbedarfe Sbg, Wohnbeihilfe NÖ 1990)
     "LandwirtschaftskammerwahlNOe": 7,  # AustrianLawLean/Fragen/LandwirtschaftskammerwahlNOe.lean
+    "WahlkammernKaernten": 7,  # AustrianLawLean/Fragen/WahlkammernKaernten.lean (K-LWKWO 1991, Kärnten)
     "SanktionenKriegsmaterial": 6,  # AustrianLawLean/Fragen/SanktionenKriegsmaterial.lean (KMG, SanktG 2024)
     "SFBG": 3,  # AustrianLawLean/Fragen/SFBG.lean (Straßenfahrzeug-Beschaffungsgesetz)
     "AntidiskriminierungOeSbgStmk": 2,  # AustrianLawLean/Fragen/AntidiskriminierungOeSbgStmk.lean
