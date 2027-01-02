@@ -9,7 +9,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Salzburg, Salzburger Landwirtschaftliches Schulgesetz 2018, Gesetzesnummer `20001169`, abgerufen am
 30. Dezember 2026, Stand 31. Dezember 2026. Fassung: § 54 (`LSB40022343`), § 57 (`LSB40021180`), § 58 (`LSB40022345`),
-§ 59 (`LSB40021182`), § 60 (`LSB40021183`), § 61 (`LSB40021184`), § 72 (`LSB40021195`), § 76 (`LSB40021199`), § 97
+§ 59 (`LSB40021182`), § 60 (`LSB40021183`), § 61 (`LSB40021184`), § 72 (`LSB40021195`), § 76 (`LSB40021199`), § 94 (`LSB40021217`), § 97
 (`LSB40021220`), § 99 (`LSB40021222`), § 100 (`LSB40021223`).
 
 Zitate:
@@ -49,6 +49,8 @@ Rechtssatz gefunden. Das Modell folgt deshalb dem Wortlaut.
 
 ## Wortlautfragen ohne eigenen Rechtssatz
 
+* **Nachfrist der Erziehungsberechtigten:** § 94 Abs 4 lässt ihre Befugnis erst mit dem Fristablauf entstehen. Ob sie schon davor
+  handeln können, ist offen.
 * **Fünf Werktage:** Ob der Samstag mitzählt, sagt der Text nicht. Das Modell rechnet beide Zählungen; dazwischen `offen`.
 * **Die zwei Wochen** der Beschwerde rechnet das Modell nach § 33 Abs 2 AVG (Verfahren vor dem Landesverwaltungsgericht).
 * **Die Woche nach der Aufforderung** läuft ab ihrer Zustellung (§ 61 Abs 2 lit c); endet sie an einem freien Tag, ist bis zum
@@ -56,6 +58,8 @@ Rechtssatz gefunden. Das Modell folgt deshalb dem Wortlaut.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20001169/p94/abs1: allgemeine Vertretung durch Erziehungs- und Lehrberechtigte
+* @nicht-modelliert 20001169/p94/abs3: Volljährigkeit; als Eingabe `volljaehrig` beim Antrag, sonst ändert sie kein abgebildetes Ergebnis
 * @nicht-modelliert 20001169/p54/abs1: Maßstab der Leistungsbeurteilung, Wertung der Lehrperson
 * @nicht-modelliert 20001169/p54/abs2: Anlass und Verständigung der Feststellungsprüfung
 * @nicht-modelliert 20001169/p54/abs5: Aufzeichnungen und weitere Regeln zu den Prüfungen
@@ -98,7 +102,7 @@ Rechtssatz gefunden. Das Modell folgt deshalb dem Wortlaut.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 54, 57 bis 61, 72, 76, 97, 99 und 100 Salzburger Landwirtschaftliches Schulgesetz 2018 (Aufsteigen, Wiederholen, Abmeldung, Ausschluss, Rechtsmittel) | `berufsschule_braucht_hoehere_stufe`, `schulpflichtige_ohne_sicherung`
+-- Modultabelle: §§ 54, 57 bis 61, 72, 76, 94, 97, 99 und 100 Salzburger Landwirtschaftliches Schulgesetz 2018 (Aufsteigen, Wiederholen, Abmeldung, Ausschluss, Rechtsmittel) | `berufsschule_braucht_hoehere_stufe`, `schulpflichtige_ohne_sicherung`
 
 namespace AustrianLawLean.SbgLWSchG.Schulverhaeltnis
 
@@ -208,18 +212,30 @@ example : wiederholungspruefung 1 2 = none := by decide
 example : wiederholungspruefungFrei 2 = true := by decide
 example : wiederholungspruefungFrei 3 = false := by decide
 
-/-- Die Feststellungsprüfung wird auf mindestens acht, höchstens zwölf Wochen gestundet (§ 54 Abs 3), in Tagen; für Berufsschulen
-    ist die Grenze nach oben der Beginn des nächsten Lehrgangs (hier nicht gerechnet).
+/-- Ist die Dauer der Stundung zulässig (Satz 1)? Mindestens acht und höchstens zwölf Wochen, in Tagen. `bisLehrgang` ist bei
+    Berufsschulen die Zahl der Tage bis zum Beginn des nächsten der Schulstufe entsprechenden
+    Lehrganges, sonst `none`; länger darf dort nicht gestundet werden. Ob dieser Beginn neben oder statt der zwölf Wochen begrenzt,
+    sagt der Text nicht deutlich (dazwischen `offen`), ebenso nicht, was gilt, wenn er vor Ablauf von acht Wochen liegt. Geprüft wird
+    nur die Dauer, nicht „ohne eigenes Verschulden“ und nicht die Erfolgsaussicht.
 
 @key 20001169/p54/abs3/satz1 -/
-def stundungZulaessig (tage : Nat) (berufsschule : Bool) : Wertung :=
-  if tage < 56 then .nein else if tage ≤ 84 then .ja else if berufsschule then .offen else .nein
+def stundungZulaessig (tage : Nat) (bisLehrgang : Option Nat) : Wertung :=
+  match bisLehrgang with
+  | none => if 56 ≤ tage && tage ≤ 84 then .ja else .nein
+  | some g =>
+    if g < tage then .nein
+    else if 56 ≤ tage then (if tage ≤ 84 then .ja else .offen)
+    else if g < 56 then .offen else .nein
 
-example : stundungZulaessig 55 false = .nein := by decide
-example : stundungZulaessig 56 false = .ja := by decide
-example : stundungZulaessig 84 false = .ja := by decide
-example : stundungZulaessig 85 false = .nein := by decide
-example : stundungZulaessig 85 true = .offen := by decide
+example : stundungZulaessig 55 none = .nein := by decide
+example : stundungZulaessig 56 none = .ja := by decide
+example : stundungZulaessig 84 none = .ja := by decide
+example : stundungZulaessig 85 none = .nein := by decide
+example : stundungZulaessig 84 (some 70) = .nein := by decide
+example : stundungZulaessig 70 (some 70) = .ja := by decide
+example : stundungZulaessig 85 (some 200) = .offen := by decide
+example : stundungZulaessig 55 (some 200) = .nein := by decide
+example : stundungZulaessig 40 (some 40) = .offen := by decide
 
 /-- Der `n`-te Tag nach `t`, der nicht `frei` ist (höchstens `fuel` Tage geprüft). -/
 def nterWerktag (frei : Nat → Bool) : Nat → Nat → Nat → Nat
@@ -242,16 +258,62 @@ example : werktagsfrist 5 ⟨2026, 6, 8⟩ ⟨2026, 6, 13⟩ = .ja := by decide 
 example : werktagsfrist 5 ⟨2026, 6, 8⟩ ⟨2026, 6, 15⟩ = .offen := by decide +kernel
 example : werktagsfrist 5 ⟨2026, 6, 8⟩ ⟨2026, 6, 16⟩ = .nein := by decide +kernel
 
-/-- Antrag auf Wiederholung einer nicht bestandenen Nachtragsprüfung: „spätestens am dritten Werktag“ (§ 54 Abs 3 Satz 2).
+/-- Wer den Antrag auf Wiederholung der Nachtragsprüfung wann stellt. -/
+structure Antrag where
+  /-- Tag der nicht bestandenen Nachtragsprüfung. -/
+  pruefung : Datum
+  /-- Tag des Antrags. -/
+  eingang : Datum
+  /-- Die Schülerin oder der Schüler ist volljährig (§ 94 Abs 3). -/
+  volljaehrig : Bool
+  /-- Den Antrag stellen die Erziehungsberechtigten. -/
+  vonEltern : Bool
+  /-- § 94 Abs 2: Die Erziehungsberechtigten haben die Handlungsfähigkeit durch Erklärung gegenüber der Schule eingeschränkt
+  (bedeutsam nur bei Minderjährigen). -/
+  eingeschraenkt : Bool
 
-@key 20001169/p54/abs3/satz2 -/
-def antragNachtragRechtzeitig (pruefung antrag : Datum) : Option Wertung :=
-  geltend pruefung (werktagsfrist 3 pruefung antrag)
+/-- Antrag der Erziehungsberechtigten einer minderjährigen Person. Ohne Einschränkung entsteht ihre Befugnis erst mit dem
+    Fristablauf und erlischt nach drei Werktagen (§ 94 Abs 4); solange die Frist noch läuft oder laufen kann, ist `offen`. Mit
+    Einschränkung vertreten sie von Anfang an (Abs 1); ob die Nachfrist dann auch gilt, ist `offen`. Beide Zählungen der Werktage
+    zusammen ergeben sechs Werktage nach der Prüfung. -/
+def antragEltern (eingeschraenkt : Bool) (pruefung eingang : Datum) : Wertung :=
+  let frist := werktagsfrist 3 pruefung eingang
+  let nachfrist := werktagsfrist 6 pruefung eingang
+  if eingeschraenkt then (if frist = .ja then .ja else if nachfrist = .nein then .nein else .offen)
+  else (if frist = .nein then nachfrist else .offen)
 
-/- Prüfung am Mittwoch, 10. Juni 2026: dritter Werktag Samstag, 13. Juni, ohne Samstag Montag, 15. Juni. -/
-example : antragNachtragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 6, 13⟩ = some .ja := by decide +kernel
-example : antragNachtragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 6, 15⟩ = some .offen := by decide +kernel
-example : antragNachtragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 6, 16⟩ = some .nein := by decide +kernel
+/-- Ist der Antrag auf Wiederholung einer nicht bestandenen Nachtragsprüfung rechtzeitig? „spätestens am dritten Werktag“
+    (§ 54 Abs 3 Satz 2). Bei Minderjährigen kommt die Nachfrist der Erziehungsberechtigten dazu; ist die Handlungsfähigkeit
+    eingeschränkt, ist der eigene Antrag nicht sicher wirksam.
+
+@key 20001169/p54/abs3/satz2
+@key 20001169/p94/abs2/litf
+@key 20001169/p94/abs4 -/
+def antragNachtragRechtzeitig (a : Antrag) : Option Wertung :=
+  geltend a.pruefung <|
+    if a.vonEltern then
+      if a.volljaehrig then .nein else antragEltern a.eingeschraenkt a.pruefung a.eingang
+    else
+      let w := werktagsfrist 3 a.pruefung a.eingang
+      if !a.volljaehrig && a.eingeschraenkt then Wertung.und .offen w else w
+
+/-- Muster: Prüfung am Mittwoch, 10. Juni 2026, eigener Antrag einer minderjährigen Person. Dritter Werktag Samstag, 13. Juni,
+    ohne Samstag Montag, 15. Juni. -/
+def musterAntrag : Antrag := ⟨⟨2026, 6, 10⟩, ⟨2026, 6, 13⟩, false, false, false⟩
+
+example : antragNachtragRechtzeitig musterAntrag = some .ja := by decide +kernel
+example : antragNachtragRechtzeitig { musterAntrag with eingang := ⟨2026, 6, 15⟩ } = some .offen := by decide +kernel
+example : antragNachtragRechtzeitig { musterAntrag with eingang := ⟨2026, 6, 16⟩ } = some .nein := by decide +kernel
+example : antragNachtragRechtzeitig { musterAntrag with eingeschraenkt := true } = some .offen := by decide +kernel
+example : antragNachtragRechtzeitig { musterAntrag with vonEltern := true } = some .offen := by decide +kernel
+example : antragNachtragRechtzeitig { musterAntrag with vonEltern := true, eingang := ⟨2026, 6, 16⟩ } = some .ja := by
+  decide +kernel
+example : antragNachtragRechtzeitig { musterAntrag with vonEltern := true, eingang := ⟨2026, 6, 19⟩ } = some .nein := by
+  decide +kernel
+example : antragNachtragRechtzeitig { musterAntrag with vonEltern := true, eingeschraenkt := true } = some .ja := by
+  decide +kernel
+example : antragNachtragRechtzeitig { musterAntrag with vonEltern := true, volljaehrig := true } = some .nein := by
+  decide +kernel
 
 /-- Prüfung wegen versäumten praktischen Unterrichts (§ 54 Abs 4): mehr als 20 vH ohne eigenes Verschulden versäumt und durch
     facheinschlägige Praxis nachgeholt. Anteil in Hundertsteln Prozent (`2000` = 20 vH).
@@ -292,19 +354,34 @@ example : wiederholen false 1 true = .darf := by decide
 example : wiederholen false 2 true = .darfNicht := by decide
 example : wiederholen true 0 false = .nurAufAnsuchen := by decide
 
+/-- Die Höchstdauer kann nur verlängert werden, wenn der längere Schulbesuch durch Krankheit, eine Wiederholung nach § 59 Abs 2
+    oder gleichwertige Gründe bedingt ist; ob dann verlängert wird, ist hier nicht entschieden (`offen`).
+
+@key 20001169/p60/abs2 -/
+def verlaengerungMoeglich (krankheit freiwilligWiederholt gleichwertig : Bool) : Wertung :=
+  if krankheit || freiwilligWiederholt || gleichwertig then .offen else .nein
+
+example : verlaengerungMoeglich false false false = .nein := by decide
+example : verlaengerungMoeglich true false false = .offen := by decide
+example : verlaengerungMoeglich false true false = .offen := by decide
+example : verlaengerungMoeglich false false true = .offen := by decide
+
 /-- Die Schulleitung muss die freiwillige Wiederholung bewilligen, wenn ein Rückstand aus den genannten Gründen aufgeholt werden
     soll und die Einordnung zu erwarten ist (§ 59 Abs 2); nur einmal im Bildungsgang und nur, wenn eine Wiederholung nach Abs 3
-    nicht ausgeschlossen ist.
+    nicht ausgeschlossen ist (`wiederholen`). Gefragt ist das Ansuchen einer zum Aufsteigen berechtigten Person.
 
 @key 20001169/p59/abs2/satz1
 @key 20001169/p59/abs2/satz2 -/
-def freiwilligBewilligen (rueckstandGrund einordnung : Wertung) (schonFreiwillig : Bool) (bisher : Nat) : Wertung :=
-  if schonFreiwillig || decide (1 ≤ bisher) then .nein else Wertung.und rueckstandGrund einordnung
+def freiwilligBewilligen (rueckstandGrund einordnung : Wertung) (schonFreiwillig : Bool) (bisher : Nat)
+    (verlaengert : Bool) : Wertung :=
+  if schonFreiwillig || wiederholen false bisher verlaengert != .darf then .nein else Wertung.und rueckstandGrund einordnung
 
-example : freiwilligBewilligen .ja .ja false 0 = .ja := by decide
-example : freiwilligBewilligen .ja .offen false 0 = .offen := by decide
-example : freiwilligBewilligen .ja .ja true 0 = .nein := by decide
-example : freiwilligBewilligen .ja .ja false 1 = .nein := by decide
+example : freiwilligBewilligen .ja .ja false 0 false = .ja := by decide
+example : freiwilligBewilligen .ja .offen false 0 false = .offen := by decide
+example : freiwilligBewilligen .ja .ja true 0 false = .nein := by decide
+example : freiwilligBewilligen .ja .ja false 1 false = .nein := by decide
+example : freiwilligBewilligen .ja .ja false 1 true = .ja := by decide
+example : freiwilligBewilligen .ja .ja false 2 true = .nein := by decide
 
 /-! ## Abmeldung durch Fernbleiben (§ 72 Abs 6, § 61 Abs 2 lit c) -/
 
@@ -430,6 +507,14 @@ example : beschwerde ⟨2024, 2, 15⟩ ⟨2024, 3, 1⟩ = some .nein := by decid
 /- Zustellung am Samstag, 13. Juni 2026: der 14. Tag ist Samstag, 27. Juni, das Ende Montag, 29. Juni. -/
 example : beschwerde ⟨2026, 6, 13⟩ ⟨2026, 6, 29⟩ = some .ja := by decide +kernel
 example : beschwerde ⟨2026, 6, 13⟩ ⟨2026, 6, 30⟩ = some .nein := by decide +kernel
+
+/-- Zwei Wochen für die Beschwerde: Bei Zustellung am 8. Juni 2026 ist der 22. Juni noch rechtzeitig, der 23. nicht. -/
+theorem sbg_beschwerde_zwei_wochen :
+    beschwerde ⟨2026, 6, 8⟩ ⟨2026, 6, 22⟩ = some .ja ∧ beschwerde ⟨2026, 6, 8⟩ ⟨2026, 6, 23⟩ = some .nein := by decide +kernel
+
+/-- Fünf Werktage für den Widerspruch: Bei Beginn am 8. Juni 2026 ist der 13. Juni rechtzeitig, der 16. nicht. -/
+theorem sbg_widerspruch_fuenf_werktage : widerspruch ⟨2026, 6, 8⟩ ⟨2026, 6, 13⟩ .papier = some .ja ∧
+    widerspruch ⟨2026, 6, 8⟩ ⟨2026, 6, 16⟩ .papier = some .nein := by decide +kernel
 
 inductive Sache where
   /-- Ansuchen in einer Angelegenheit des § 95 Abs 2. -/
