@@ -46,7 +46,15 @@ Die Funktionen geben `none` vor dem 20. August 2024 (§ 46) bzw. dem 1. Jänner 
 
 ## Rechtsprechung
 
-Nicht abgefragt: Zu § 46 und § 46a sind die Treffer der Abfrage `judikatur "JagdG Tir 2004"` nicht durchgesehen.
+* VwGH Ra 2019/03/0123 vom 9. Dezember 2019 (`ECLI:AT:VWGH:2019:RA2019030123.L06`): Schneefälle ab Mitte November sind
+  nach dem Rechtssatz zu § 46 Abs 1 und 4 »jedenfalls nicht als außergewöhnliche Ereignisse« anzusehen
+  (`schneefall_im_winter_gewoehnlich`).
+* VwGH Ra 2019/03/0123 (`ECLI:AT:VWGH:2019:RA2019030123.L05`): Die Pflicht nach § 46 Abs 1 besteht nur, soweit die
+  Fütterung erforderlich ist (Eingabe `erforderlich`).
+* VwGH Ra 2022/03/0018 vom 23. Juni 2022 (`ECLI:AT:VWGH:2022:RA2022030018.L01`, `…L02`): Die Einzäunung nach § 46a Abs 7
+  trifft den Jagdausübungsberechtigten und ist so lange aufrecht zu halten, als die Anlage betrieben wird.
+* VwGH Ra 2021/03/0146 vom 19. Dezember 2022 (`ECLI:AT:VWGH:2022:RA2021030146.L08`): Ob eine Einzäunung ‚rotwildsicher‘ ist,
+  ist ohne nähere Vorschriften im Einzelfall zu ermitteln.
 
 ## Befunde
 
@@ -181,6 +189,12 @@ def salzVerboten (anFuetterungsanlage : Bool) (w : Wild) (d : Datum) : Option Bo
     ausreichendem Maß erfüllt wird? -/
 def vorschreibungPflicht (pflicht ausreichendErfuellt : Wertung) : Wertung := pflicht.und ausreichendErfuellt.nicht
 
+/-- Ist ein Schneefall an diesem Tag ein ‚außergewöhnliches Ereignis‘ im Sinn des § 46 Abs 4? Im Zeitraum der
+    Rotwildfütterung ab 16. November nein (VwGH Ra 2019/03/0123), sonst eine Frage des Einzelfalls. `none` vor dem
+    20. August 2024. -/
+def schneefallAussergewoehnlich (d : Datum) : Option Wertung :=
+  if Datum.lt d giltAb46 then none else some (if inFuetterungszeit .rotwild d then .nein else .offen)
+
 /-! ## Anzeige und Untersagung (§ 46a) -/
 
 /-- @key 10000088/p46a/abs1/satz2
@@ -297,6 +311,13 @@ theorem steinwild_nie (l : Lage) (h : l.wild = .steinwild ∨ l.wild = .gamswild
   unfold fuetterung
   simp only [ht, Bool.false_eq_true, ite_false]
   rw [ite_eq_left h]
+
+/-- **Rechtsprechungssatz** (VwGH Ra 2019/03/0123, `ECLI:AT:VWGH:2019:RA2019030123.L06`): Ein Schneefall am 20. November
+    ist nicht außergewöhnlich, einer am 20. Oktober kann es sein. -/
+theorem schneefall_im_winter_gewoehnlich :
+    schneefallAussergewoehnlich ⟨2026, 11, 20⟩ = some .nein ∧
+      schneefallAussergewoehnlich ⟨2026, 10, 20⟩ = some .offen := by
+  decide
 
 /-- Musterfall für die Beispiele: Rehwild im Dezember 2026, Fütterung erforderlich, keine Verordnung. -/
 def musterLage : Lage := ⟨.rehwild, ⟨2026, 12, 1⟩, .ja, false, false, .keine⟩
