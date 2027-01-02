@@ -3671,6 +3671,7 @@ import AustrianLawLean.Fragen.NationalratswahlBehoerden
 import AustrianLawLean.Fragen.NationalratswahlVorgang
 import AustrianLawLean.Fragen.Naturabgaben
 import AustrianLawLean.Fragen.NoeElternkarenz
+import AustrianLawLean.Fragen.NOeFLG
 import AustrianLawLean.Fragen.NOeGBezG
 import AustrianLawLean.Fragen.NoeGemeindeabgaben
 import AustrianLawLean.Fragen.NOeLandesbedienstete
@@ -6161,6 +6162,8 @@ import AustrianLawLean.NOeCPG.Verfahren
 import AustrianLawLean.NOeFinMindest.Risikoaversion
 import AustrianLawLean.NOeFischG.Fischereirecht
 import AustrianLawLean.NOeFischG.Fischerkarte
+import AustrianLawLean.NOeFLG.Abfindung
+import AustrianLawLean.NOeFLG.Bewertung
 import AustrianLawLean.NOeFTG.Fristen
 import AustrianLawLean.NOeFwG.Brandfall
 import AustrianLawLean.NOeFwG.Brandverhuetung
