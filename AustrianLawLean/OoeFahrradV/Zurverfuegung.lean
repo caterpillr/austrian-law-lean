@@ -160,7 +160,8 @@ def inErhoehtenGrenzen (p basis wert : Nat) : Bool :=
 das Modell Satz 2 in zwei Lesarten (siehe Kopf): Erhöhung gegenüber dem Betrag am Jahresende 2026 (3.515,2 Euro) oder gegenüber dem Betrag beim
 Inkrafttreten der Fassung (3.402,9 Euro); gehen sie auseinander, `offen`. Ab 2028 steht nur fest, dass ein Preis unter 776 Euro zu niedrig ist.
 @key 20001339/p3/abs4/satz1
-@key 20001339/p3/abs4/satz2 -/
+@key 20001339/p3/abs4/satz2
+@key 20001339/p3/abs4/satz3 -/
 def kaufpreisInGrenzen (d : Datum) (p : Nat) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
   if Datum.le d letzterTag then .ofBool (inErhoehtenGrenzen p 1 1)
   else match bezugswert2027 d with
@@ -174,7 +175,8 @@ def kaufpreisInGrenzen (d : Datum) (p : Nat) : AustrianLawLean.Grundlagen.Wertun
 Dienstgebers, dazu die Versicherungskosten und die Servicegebühren. Ein Dienstgeberbeitrag, der die Kosten übersteigt, ist eine
 unmögliche Eingabe und ergibt `none`.
 @key 20001339/p2/z2
-@key 20001339/p4/abs1/satz1 -/
+@key 20001339/p4/abs1/satz1
+@key 20001339/p4/abs1/satz2 -/
 def aufwandsbeitrag (kostenCent dienstgeberCent versicherungCent serviceCent : Nat) : Option Nat :=
   if dienstgeberCent ≤ kostenCent then
     some (kostenCent - dienstgeberCent + versicherungCent + serviceCent)
@@ -187,7 +189,10 @@ ist `10 · beitrag ≤ monate · brutto`. `none`, wenn die Laufzeit null Monate 
 nicht gerechnet (Lesart, siehe Kopf).
 @key 20001339/p4/abs1/satz3
 @nicht-modelliert 20001339/p4/abs1/satz4: Abzugsverfahren von Amts wegen, keine Zahl
-@nicht-modelliert 20001339/p4/abs1/satz5: Umwandlung überkollektivvertraglicher Bezüge, keine Zahl -/
+@nicht-modelliert 20001339/p4/abs1/satz5: Umwandlung überkollektivvertraglicher Bezüge, keine Zahl
+@nicht-modelliert 20001339/p4/abs1/satz6: Anmerkung zur Fassung, kein Normtext
+@nicht-modelliert 20001339/p4/abs1/satz7: Anmerkung zur Fassung, kein Normtext
+@nicht-modelliert 20001339/p3/abs4/satz4: Anmerkung zur Fassung, kein Normtext -/
 def abzugInGrenze (beitragCent monate bruttoCent : Nat) : Option Bool :=
   if monate = 0 then none else some (decide (10 * beitragCent ≤ monate * bruttoCent))
 

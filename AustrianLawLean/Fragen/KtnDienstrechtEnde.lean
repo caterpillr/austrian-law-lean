@@ -31,7 +31,7 @@ theorem frage_ktn_30_juni :
     Ruhestand.korridorAlterMonate ⟨1965, 6, 30⟩ = none := Ruhestand.korridor_luecke_30_juni_1965.2.1
 
 /-- **Frage:** Sie sind Kärntner Landesbeamter im Ruhestand und wurden von einem österreichischen Strafgericht wegen eines
-    vorsätzlichen Delikts zu vierzehn Monaten auf Bewährung verurteilt. Verlieren Sie Ihren Beamtenstatus? **Antwort:** Ja, bei mehr als einem Jahr zählt auch die bedingt
+    vorsätzlichen Delikts zu vierzehn Monaten bedingter Freiheitsstrafe verurteilt. Verlieren Sie Ihren Beamtenstatus? **Antwort:** Ja, bei mehr als einem Jahr zählt auch die bedingt
     nachgesehene Strafe. Nein bleibt es nur, wenn das Gericht auch diese Rechtsfolge selbst bedingt nachgesehen hat und die
     Nachsicht nicht widerrufen wird (§ 20 Abs 2 Kärntner Dienstrechtsgesetz). -/
 theorem frage_ktn_bedingte_strafe :
@@ -48,8 +48,8 @@ theorem frage_ktn_abfertigung_kind :
     Abfertigung.gebuehrt ⟨2031, 3, 31⟩ false false .freiwilligerAustritt (some Abfertigung.musterAnlass) = .ja
       ∧ Abfertigung.gebuehrt ⟨2031, 3, 31⟩ false false .freiwilligerAustritt none = .nein := by decide +kernel
 
-/-- **Frage:** Wie viele Monatsbezüge sind das nach zwölf Jahren ruhegenussfähiger Gesamtdienstzeit für eine Kärntner Landesbeamtin, die aus diesem Anlass
-    austritt? **Antwort:** Das Vierfache des Monatsbezugs, ab 15 Jahren wäre es das Sechsfache (§ 172 Abs 2 Kärntner
+/-- **Frage:** Sie treten als Kärntner Landesbeamtin nach der Geburt Ihres Kindes aus und haben zwölf Jahre ruhegenussfähige Gesamtdienstzeit.
+    Wie hoch ist Ihre Abfertigung, wenn sie gebührt? **Antwort:** Das Vierfache des Monatsbezugs, ab 15 Jahren wäre es das Sechsfache (§ 172 Abs 2 Kärntner
     Dienstrechtsgesetz). -/
 theorem frage_ktn_abfertigung_hoehe :
     Abfertigung.faktorAnlass 144 = some 4 ∧ Abfertigung.faktorAnlass 180 = some 6 := by decide

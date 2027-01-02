@@ -11,8 +11,8 @@ Keine Rechtsauskunft. Siehe README.
 Gesetzesnummer 20000360, Fassung: RIS, geltende Fassung am 2. Jänner 2027. § 13 (LKT40015346, ab 1. Jänner 2025), § 14
 (LKT40015347, ab 1. März 2021), § 15a (LKT40013376), § 15b (LKT40020702, ab 1. Jänner 2026), § 16 (LKT40013378). Gelesen sind
 auch die früheren Fassungen LKT40013373 (§ 13, bis 31. Dezember 2023), LKT40018551 (§ 13, 2024), LKT40013374 (§ 14),
-LKT40013377, LKT40015349 und LKT40018553 (§ 15b) sowie die Übergangsbestimmung zu § 15b Abs 1, 4 und 5 im Anhang des
-Gesamttextes (Wirksamwerden nach dem 1. Jänner 2026). Personenkreis: Beamte des Landes Kärnten, nicht Vertragsbedienstete und
+LKT40013377, LKT40015349 und LKT40018553 (§ 15b) sowie die Übergangsbestimmung zu § 15b Abs 1, 4 und 5 in Anlage 11
+Abs 3 und 4 (Wirksamwerden nach dem 1. Jänner 2026). Personenkreis: Beamte des Landes Kärnten, nicht Vertragsbedienstete und
 nicht Landeslehrer (§ 1 Abs 4).
 
 ## Geltungsbeginn
