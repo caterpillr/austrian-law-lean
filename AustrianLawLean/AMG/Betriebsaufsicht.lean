@@ -19,7 +19,11 @@ Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fass
 
 ## Rechtsprechung
 
-Nicht abgefragt.
+Abgefragt am 2. Jänner 2027 mit `ris.py judikatur` (Justiz und VwGH, nur Rechtssätze, Volltexte nicht gelesen) zu §§ 67 bis 71a:
+
+* VwGH 2002/10/0175 (ECLI:AT:VWGH:2005:2002100175.X01 bis X04): Der Entzug der Berechtigung nach §§ 69 und 78 wegen der bei der Betriebsprüfung festgestellten Mängel war nicht rechtswidrig, auch wenn die Behörde keine gelinderen Mittel als gegeben ansah; auf spätere Einstellung eines Präparats kommt es nicht an.
+
+Zu §§ 67, 68, 70, 71 und 71a kein Treffer.
 
 ## Spannungen
 

@@ -19,7 +19,10 @@ Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fass
 
 ## Rechtsprechung
 
-Nicht abgefragt.
+Abgefragt am 2. Jänner 2027 mit `ris.py judikatur` (Justiz und VwGH, nur Rechtssätze, Volltexte nicht gelesen) zu § 58:
+
+* RS0118594 (OGH, ECLI:AT:OGH0002:2004:RS0118594): »Die mengenmäßige Beschränkung der Abgabe von unverkäuflichen Ärztemustern soll verhindern, dass der für den Zweck der Einführung und Erprobung neu auf dem Markt befindlicher Arzneimittel angemessene Umfang der Abgabe überschritten wird.«
+* RS0118595 (OGH, ECLI:AT:OGH0002:2004:RS0118595): Werbung aus Anlass der zulässigen Abgabe von Gratismustern ist nicht schon deshalb verboten (zum damaligen Recht).
 
 ## Spannungen
 

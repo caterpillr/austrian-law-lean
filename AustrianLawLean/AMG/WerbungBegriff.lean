@@ -17,7 +17,14 @@ Seit 1. Jänner 2024 gilt Abs 2 Z 3 in der heutigen Fassung (§ 95 Abs 22, BGBl.
 
 ## Rechtsprechung
 
-Siehe `AMG.Werbung`.
+Abgefragt am 2. Jänner 2027 mit `ris.py judikatur` (Justiz und VwGH, nur Rechtssätze, Volltexte nicht gelesen) zu § 50:
+
+* RS0108558 (OGH, ECLI:AT:OGH0002:1997:RS0108558): »Arzneimittelwerbung liegt nicht nur dann vor, wenn die Bezeichnung des Arzneimittels genannt wird, sondern auch dann, wenn den angesprochenen Verkehrs- kreisen aufgrund der Werbeaussagen klar ist, für welches Arzneimittel geworben wird.«
+* RS0117614 (OGH, ECLI:AT:OGH0002:2003:RS0117614): »Arzneimittelwerbung iS des § 51 AMG ist bei richtlinienkonformer Auslegung jede Maßnahme, die der Absatzförderung dient.«
+* RS0117613 (OGH, ECLI:AT:OGH0002:2003:RS0117613): Maßgeblich ist die objektive Zweckbestimmung der Angaben, nicht die Absicht des Werbenden.
+* VwGH 99/10/0209 (ECLI:AT:VWGH:2002:1999100209.X02): »Die Versendung von Briefsendungen, die Werbeaussagen enthalten, stellt eine Maßnahme der "Werbung" im Sinn des § 50 Abs. 1 AMG dar.«
+
+Das Modell nimmt die Absatzförderung als Eingabe (`werbung`); ob ein Text sie bezweckt, ist keine Rechenfrage.
 
 ## Spannungen
 

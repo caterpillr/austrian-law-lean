@@ -27,9 +27,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "AMG §59" --gericht Vwgh` (5 Treffer, 9. Dezember 2026). Die Rechtssätze betreffen die Abgrenzungsverordnung 1995 (Abgabe durch Drogisten) und das Verwaltungsstrafrecht, nicht die hier
-modellierte Regel (Beispiel: VwGH 99/10/0127, ECLI:AT:VWGH:1999:1999100127.X01: »Andere Arzneimittel unterliegen nicht der AbgrenzungsV 1995.«, zur früheren Verordnung auf Grund des § 59 Abs 3). Das Modell führt die
-Freigabe für Drogisten als Parameter (`drogistenfreigabe`).
+Abgefragt am 2. Jänner 2027 mit `ris.py judikatur` (Justiz und VwGH, nur Rechtssätze, Volltexte nicht gelesen) zu § 59 und § 59a:
+
+* RS0124010 (OGH, ECLI:AT:OGH0002:2008:RS0124010): Die Abgabe ist im Sinn eines Inverkehrbringens durch einen Verkaufsvorgang zu verstehen, von der Anwendung zu unterscheiden.
+* RS0088817 (OGH, ECLI:AT:OGH0002:1995:RS0088817): »Der österreichische Apothekenvorbehalt gilt für alle, die Arzneimittel in Verkehr bringen«.
+* RS0121929 und RS0121930 (OGH, ECLI:AT:OGH0002:2007:RS0121929, …RS0121930): zum früheren Versandhandelsverbot; für nicht verschreibungspflichtige Arzneimittel aus dem EWR hielt es dem Gemeinschaftsrecht nicht stand. Die geltende Fassung regelt das in § 59 Abs 9.
+* VwGH 99/10/0127 (ECLI:AT:VWGH:1999:1999100127.X01): »Andere Arzneimittel unterliegen nicht der AbgrenzungsV 1995.«, zur früheren Verordnung auf Grund des § 59 Abs 3.
+
+Das Modell führt die Freigabe für Drogisten als Parameter (`drogistenfreigabe`).
 
 ## Annahmen (Lesart)
 

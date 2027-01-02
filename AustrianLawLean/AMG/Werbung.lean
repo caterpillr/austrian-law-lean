@@ -20,8 +20,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "AMG §51" --gericht Vwgh` (1 Treffer, 9. Dezember 2026). Der Treffer betrifft nicht die Frage, für welche Arzneispezialitäten Laienwerbung verboten ist; eine Rechtsprechung zu § 50a wurde nicht gefunden. Der
-Begriff „Laienwerbung“ ist in § 50 Abs 1 Z 1 geregelt („Arzneimittelwerbung, die für Verbraucher bestimmt ist“) und im Modell ein Parameter der Zielgruppe (`AMG.WerbungBegriff`).
+Abgefragt am 2. Jänner 2027 mit `ris.py judikatur` (Justiz und VwGH, nur Rechtssätze, Volltexte nicht gelesen) zu §§ 50a und 51:
+
+* RS0124950 (OGH, ECLI:AT:OGH0002:2009:RS0124950): »§ 50a Abs 1 AMG erlaubt Werbung für Arzneimittel allein in den dort taxativ aufgezählten Fällen«; eine Einfuhrbewilligung nach dem AWEG genügt nicht.
+* RS0111379 (OGH, ECLI:AT:OGH0002:1998:RS0111379): »Das Verbot der Öffentlichkeitswerbung für rezeptpflichtige Arzneimittel soll verhindern, daß die Entscheidung für oder gegen ein Arzneimittel aus anderen als aus medizinischen Überlegungen getroffen wird.«
+* VwGH Ra 2021/09/0270 (ECLI:AT:VWGH:2022:RA2021090270.L01): Vorlage an den EuGH zu einem Verbot der Preiswerbung; der Ausgang ist nicht nachgesehen.
+
+Der Begriff „Laienwerbung“ ist in § 50 Abs 1 Z 1 geregelt und im Modell ein Parameter der Zielgruppe (`AMG.WerbungBegriff`).
 
 ## Annahmen (Lesart)
 

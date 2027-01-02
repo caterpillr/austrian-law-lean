@@ -15,7 +15,7 @@ Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fass
 
 ## Rechtsprechung
 
-Siehe `AMG.Nebenwirkungsmeldung`.
+Abgefragt am 2. Jänner 2027 mit `ris.py judikatur` (Justiz und VwGH, nur Rechtssätze, Volltexte nicht gelesen) für „AMG §N“ zu §§ 75 bis 75f: kein einschlägiger Treffer.
 
 ## Spannungen
 

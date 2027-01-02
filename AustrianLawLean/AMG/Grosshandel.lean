@@ -16,7 +16,7 @@ Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fass
 
 ## Rechtsprechung
 
-Siehe `AMG.Abgabe`.
+Abgefragt am 2. Jänner 2027 mit `ris.py judikatur` (Justiz und VwGH, nur Rechtssätze, Volltexte nicht gelesen) zu §§ 57, 57a und 57b: nur VwGH 88/18/0316 (ECLI:AT:VWGH:1988:1988180316.X01, X04) zum früheren § 57 Abs 4 (Verantwortlichkeit des gewerberechtlichen Geschäftsführers und Rezept bei Fütterungsarzneimitteln); für die hier modellierten Abnehmer nichts.
 
 ## Spannungen
 

@@ -16,7 +16,14 @@ Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fass
 
 ## Rechtsprechung
 
-Siehe `AMG.Werbung`.
+Abgefragt am 2. Jänner 2027 mit `ris.py judikatur` (Justiz und VwGH, nur Rechtssätze, Volltexte nicht gelesen) zu §§ 50a und 53:
+
+* RS0121785 (OGH, ECLI:AT:OGH0002:2007:RS0121785): »Bei Beurteilung der Irreführungseignung einer Arzneimittelwerbung ist auch dann ein strenger Maßstab anzulegen, wenn sie sich an Fachleute richtet.«
+* RS0122128 (OGH, ECLI:AT:OGH0002:2007:RS0122128): »mit guten Gründen vertretbar«, dass Werbeaussagen nicht positiv von der Fachinformation gedeckt sein müssen; verboten sind Angaben, die mit ihr im engeren Sinn unvereinbar sind.
+* RS0122129 (OGH, ECLI:AT:OGH0002:2007:RS0122129): Werbung mit einer höheren Dosierung als in der Fachinformation verstößt gegen § 50a Abs 3 Z 3.
+* RS0122840 (OGH, ECLI:AT:OGH0002:2007:RS0122840): Auf den Wahrheitsgehalt kommt es bei § 50a Abs 3 Z 3 nicht an.
+
+Ob ein Merkmal vorliegt, ist Eingabe (`liegtVor`, auch „offen“).
 
 ## Spannungen
 

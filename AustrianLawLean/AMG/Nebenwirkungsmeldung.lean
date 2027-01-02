@@ -22,7 +22,7 @@ Früheres Recht (Fassung vom 1. Jänner 2012): § 75a (Dokument NOR40107445), §
 
 ## Rechtsprechung
 
-Siehe den Bericht; zu §§ 75g und 75j wird keine Entscheidung übernommen.
+Abgefragt am 2. Jänner 2027 mit `ris.py judikatur` (Justiz und VwGH, nur Rechtssätze, Volltexte nicht gelesen) für „AMG §N“ zu §§ 75g, 75h und 75j: kein einschlägiger Treffer.
 
 ## Spannungen
 
