@@ -8,7 +8,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 75g (`NOR40256843`), § 75h (`NOR40143568`), § 75j (`NOR40143570`), § 94h (`NOR40153274`).
 
-Früheres Recht (Fassung vom 1. Jänner 2012): § 75a (Dokument NOR40107445), § 75b (Dokument NOR40107446).
+Früheres Recht (Fassung vom 1. Jänner 2012): §§ 75a und 75b.
 
 * **§ 75g Abs 1:** Ärzte, Zahnärzte, Tierärzte, Dentisten, Hebammen und, soweit sie nicht § 75j unterliegen, Apotheker, befugte Gewerbetreibende und Drogisten melden vermutete Nebenwirkungen,
   Nebenwirkungen beim Menschen und das Ausbleiben der Wirksamkeit, „die im Inland aufgetreten sind und ihnen auf Grund ihrer beruflichen Tätigkeit bekannt geworden sind, … unverzüglich“.

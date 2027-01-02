@@ -7,8 +7,8 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 72 (`NOR40241778`), § 73 (`NOR40071276`), § 74 (`NOR12133247`).
 
-* **§ 72 Abs 1:** nur wer „1. ein Universitätsstudium aus den Studienrichtungen Humanmedizin, Zahnmedizin, Veterinärmedizin oder Pharmazie … erfolgreich abgeschlossen [hat] oder die Qualifikation einer
-  sachkundigen Person“ hat, „2. durch eine Prüfung nachgewiesen [hat], daß ihre Berufsvorbildung … der Berufsvorbildung gemäß Z 1 gleichzuhalten ist“.
+* **§ 72 Abs 1:** Nötig ist ein abgeschlossenes Studium der Humanmedizin, Zahnmedizin, Veterinärmedizin oder Pharmazie (auch EWR oder Schweiz) oder die Qualifikation einer sachkundigen Person, oder eine Prüfung,
+  die die Berufsvorbildung als „gleichzuhalten“ nachweist.
 * **Prüfung (Abs 4 Z 3):** Voraussetzung mindestens allgemeine Universitätsreife, Abschluss eines außerordentlichen Studiums oder Berufsberechtigung im gehobenen Dienst für Gesundheits- und
   Krankenpflege.
 * **EWR und Schweiz (Abs 5 bis 7):** Zulassung bei Befähigungsnachweis; Eignungsprüfung bei wesentlich abweichenden Kenntnissen; Entscheidung „innerhalb von vier Monaten ab Vorlage“.

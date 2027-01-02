@@ -31,7 +31,7 @@ Keine gefunden.
 
 ## Annahmen
 
-* **Wertungen:** „objektiv“, „übertrieben“, „nahelegen“, „missbräuchlich, besorgniserregend oder irreführend“ sind Wertungen je Merkmal; der Aufrufer stellt sie fest.
+* **Wertungen:** „objektiv“, „übertrieben“, „nahelegen“, „in missbräuchlicher, besorgniserregender oder irreführender Weise“ sind Wertungen je Merkmal; der Aufrufer stellt sie fest.
 * **§ 53 Abs 3:** Die Vorschrift steht im Abschnitt über die Laienwerbung; Muster an Ärzte regelt § 58.
 * **Ergebnis:** `keinGeprueftesVerbot` heißt nicht zulässig. Weiter gelten §§ 50a Abs 1, 51, 52 Abs 2 bis 4 und das Wettbewerbsrecht.
 
