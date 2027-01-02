@@ -44,8 +44,9 @@ Die Verordnung gilt in dieser Gesamtfassung seit 15. Juli 2014 (RIS). Die Funkti
 
 ## Rechtsprechung
 
-Eine Suche nach dem Titel der Verordnung ergab im RIS keinen Rechtssatz (Vwgh, Lvwg, Vfgh; Abfrage vom 2. Jänner 2027). Der Wortlaut
-gilt ohne Auslegung durch Gerichte.
+Abfragen im RIS ergaben keinen Rechtssatz: Vwgh nach dem Titel der Verordnung, Lvwg nach Stichwörtern zu Gemeindegut und Buchführung
+(Abfrage vom 2. Jänner 2027). Eine Abfrage beim Vfgh ist nicht gemacht. Der Wortlaut gilt ohne Auslegung durch Gerichte, soweit die
+Abfragen reichen.
 
 ## Nicht modelliert
 
@@ -108,13 +109,14 @@ def formAm (tag : Datum) (a : Anordnung) : Wertung :=
 def haushaltszulaessig (laufendesJahr haushaltsrechtlichErfuellt : Bool) : Wertung :=
   if laufendesJahr && !haushaltsrechtlichErfuellt then .nein else .offen
 
-/-- § 8 Abs 2: Die Ermächtigung zur Abbuchung „darf nur dann erteilt werden, wenn“ lit a (zu erwartende ordnungsgemäße Abrechnung),
-    lit b (Forderung zeitlich und der Höhe nach abschätzbar) und lit c (Gutschrift bei Widerspruch gewährleistet) vorliegen.
+/-- § 8 Abs 2: Die Ermächtigung zur Abbuchung „darf nur dann erteilt werden, wenn“ lit a (zu erwartende ordnungsgemäße Abrechnung) und
+    lit b (Forderung zeitlich und der Höhe nach abschätzbar) vorliegen. lit c (Gutschrift bei Widerspruch) nennt nur das
+    Lastschrifteinzugsverfahren; beim Dauerauftrag ist lit c nach dem Wortlaut nicht Bedingung (`lastschrift` ist die Verfahrensart, Eingabe).
     Eine nicht erfüllte Bedingung ist `nein`; alle erfüllt heißt nur `offen`, weil die Erteilung selbst nicht geregelt ist.
     @key p8/abs2
     -/
-def lastschriftErmaechtigung (a b c : Wertung) : Wertung :=
-  match Wertung.und (Wertung.und a b) c with
+def lastschriftErmaechtigung (lastschrift : Bool) (a b c : Wertung) : Wertung :=
+  match (if lastschrift then Wertung.und (Wertung.und a b) c else Wertung.und a b) with
   | .nein => .nein
   | _ => .offen
 
@@ -190,7 +192,8 @@ example : haushaltszulaessig true false = .nein ∧ haushaltszulaessig true true
     haushaltszulaessig false false = .offen := by decide
 
 /-- Lastschrift: eine fehlende Bedingung macht es `nein`, auch wenn die anderen `ja` sind. -/
-example : lastschriftErmaechtigung .ja .nein .ja = .nein ∧ lastschriftErmaechtigung .ja .ja .ja = .offen := by decide
+example : lastschriftErmaechtigung true .ja .nein .ja = .nein ∧ lastschriftErmaechtigung true .ja .ja .ja = .offen ∧
+    lastschriftErmaechtigung false .ja .ja .nein = .offen := by decide
 
 /-- Ein fehlender Nachweis ist `nein`; ein Vermerk ohne Unterschrift ist `nein`; ein vollständiger Vermerk ist nur `offen`. -/
 example : barauszahlungNichtAusgeschlossen .keiner = .nein ∧

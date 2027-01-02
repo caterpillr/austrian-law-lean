@@ -43,14 +43,17 @@ Tag davor sagt `vorlageAm` `offen`, weil der ältere Wortlaut nicht gelesen ist.
 
 ## Rechtsprechung
 
-Keine Rechtssätze im RIS zur Verordnung (Abfrage vom 2. Jänner 2027, siehe `Zahlungen.lean`).
+Keine Rechtssätze im RIS zur Verordnung (Abfragen vom 2. Jänner 2027, siehe `Zahlungen.lean`).
 
 ## Nicht modelliert
 
 * @nicht-modelliert 20000564/p9/abs2: Grundsätze der ordnungsgemäßen Buchführung, Vollständigkeit und Bilanzkontinuität; Wertungen ohne Zahl.
 * @nicht-modelliert 20000564/p9/abs3: Grundsätze der Richtigkeit, Vollständigkeit und Bilanzkontinuität; Wertungen ohne Zahl.
-* Die Fristen für Voranschlag und Abschluss (§ 2 Abs 1 lit h, Abs 2 lit i) stehen im Gesetz nicht; ihr Maß ist nicht gebaut.
-* § 9 Abs 1 Anlage 1 (Formblatt): Form der Vorlage, keine Rechtsfolge.
+* Die Vorlage des Voranschlags und des Abschlusses an die Agrarbehörde nennt die Verordnung nur als „fristgerecht“ und „rechtzeitig“
+  (§ 2 Abs 1 lit h, Abs 2 lit h und i); ein Maß an Tagen steht nicht im Text, daher nicht gebaut.
+* @nicht-modelliert 20000564/p9/abs1/satz1: Stichtag 31. Dezember für Erstellung und Abschluss; keine Rechtsfolge, die das Modell braucht.
+* @nicht-modelliert 20000564/p9/abs1/satz3: Abschluss des Abrechnungskontos der Nutzungsberechtigten und Voranschlag nach dem Formblatt (Anlage 1), Vorlage digital „tunlichst“; nicht gebaut.
+* Vorlage des Abschlusses durch den Obmann: nicht gebaut (`vorlageGemaess` gilt für die Jahresrechnung des Substanzverwalters).
 -/
 
 namespace AustrianLawLean.TirBGV.Jahresrechnung
@@ -71,6 +74,8 @@ inductive Umfang where
   | nurGemeindegutTeil
   /-- Mehrere Gemeinden: Die Verordnung gilt nach Maßgabe des § 36j TFLG 1996 (§ 1 Abs 2); dessen Inhalt ist nicht gebaut. -/
   | nachMassgabe36j
+  /-- Mehrere Gemeinden und nur teilweise auf Gemeindegut: nach § 36j TFLG 1996 und nur für den Gemeindegutteil (§ 1 Abs 2 und 3). -/
+  | nachMassgabe36jNurTeil
   deriving DecidableEq, Repr
 
 /-- § 1 Abs 1 bis 3: Wer nicht auf Gemeindegut steht, fällt nicht unter die Verordnung. Bei mehreren Gemeinden gilt § 36j TFLG 1996,
@@ -82,13 +87,14 @@ inductive Umfang where
     -/
 def umfang (gemeindegut teilweise mehrereGemeinden : Bool) : Umfang :=
   if !gemeindegut then .nicht
+  else if mehrereGemeinden && teilweise then .nachMassgabe36jNurTeil
   else if mehrereGemeinden then .nachMassgabe36j
   else if teilweise then .nurGemeindegutTeil
   else .vollstaendig
 
-/-- § 9 Abs 1: Die Sachkonten sind die des Portals und die Vorlage erfolgt ausschließlich digital. Fehlt eines davon, `nein`; sonst
-    entspricht die Vorlage dieser Vorschrift (`ja`).
-    @key p9/abs1
+/-- § 9 Abs 1 Satz 2 für die Jahresrechnung des Substanzverwalters: Die Sachkonten sind die des Portals und die Vorlage erfolgt ausschließlich
+    digital. Fehlt eines davon, `nein`; sonst entspricht die Vorlage dieser Vorschrift (`ja`).
+    @key p9/abs1/satz2
     -/
 def vorlageGemaess (sachkontenDesPortals digitalVorgelegt : Bool) : Wertung :=
   if sachkontenDesPortals && digitalVorgelegt then .ja else .nein
@@ -96,9 +102,6 @@ def vorlageGemaess (sachkontenDesPortals digitalVorgelegt : Bool) : Wertung :=
 /-- `vorlageGemaess` mit dem Stichtag: vor dem 1. Jänner 2017 gilt der nicht gelesene ältere Wortlaut von § 9, also `offen`. -/
 def vorlageAm (tag : Datum) (sachkontenDesPortals digitalVorgelegt : Bool) : Wertung :=
   if Datum.lt tag geltungsbeginnNeu then .offen else vorlageGemaess sachkontenDesPortals digitalVorgelegt
-
-/-- § 9 Abs 1: Der Abschluss erfolgt zum 31. Dezember des Jahres (ausgewiesen: Datum des Stichtags). -/
-def abschlussStichtag (jahr : Nat) : Datum := ⟨jahr, 12, 31⟩
 
 /-- § 11: Die Veröffentlichung der Jahresrechnung ist nur dann Pflicht, wenn sie vollständig und rechnerisch richtig ist. Sonst sagt
     die Vorschrift nichts, also `offen` und nicht `nein`.
@@ -119,8 +122,9 @@ example : umfang true false false = .vollstaendig := by decide
 /-- Beispiel: auf Gemeindegut, aber nur teilweise; es gilt nur der Gemeindegutteil. -/
 example : umfang true true false = .nurGemeindegutTeil := by decide
 
-/-- Beispiel: mehrere Gemeinden, dann § 36j TFLG 1996, auch wenn der Bestand teilweise ist. -/
-example : umfang true true true = .nachMassgabe36j := by decide
+/-- Beispiel: mehrere Gemeinden, dann § 36j TFLG 1996; ist der Bestand nur teilweise auf Gemeindegut, gilt die Verordnung zusätzlich nur für
+    diesen Teil. -/
+example : umfang true false true = .nachMassgabe36j ∧ umfang true true true = .nachMassgabe36jNurTeil := by decide
 
 /-- Beispiel: nicht auf Gemeindegut; die Verordnung gilt nicht, obwohl die Vorlage sonst stimmte. -/
 example : umfang false false false = .nicht := by decide

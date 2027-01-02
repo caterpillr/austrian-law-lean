@@ -22,8 +22,9 @@ Wortlaut (Auszug):
 
 ## Geltungsbeginn
 
-§ 11 gilt seit 23. Jänner 1986 unverändert. § 2 gilt in dieser Fassung seit 16. November 2001; für einen Tag davor sagt das Modell nichts
-(`koerperschaftPflicht` gilt für die heutige Fassung; der ältere Wortlaut ist nicht gelesen).
+§ 11 gilt seit 23. Jänner 1986 unverändert. § 2 gilt seit 16. November 2001. Die Anmerkung zu Abs 3 nennt die Novelle LGBl. Nr. 78/2001,
+§ 69 Abs 3 nennt für § 2 nur Abs 2; welche Fassung von Abs 3 gilt, ist nicht geklärt. Vor dem 16. November 2001 sagt `koerperschaftPflichtAm`
+deshalb `offen`.
 
 ## Lesarten und Annahmen
 
@@ -31,15 +32,17 @@ Wortlaut (Auszug):
   Einleitung die Antragslegitimation; die Voraussetzungen des § 11 Abs 3 werden dann nicht geprüft. Die Teilung selbst hängt an § 11 Abs 3.
 * **Drittel.** „Mindestens ein Drittel“ heißt: Zahl der Zustimmenden mal drei ist mindestens Zahl der Parteien (Kopfzahl, nicht nach
   Anteilen). Die Parteien werden gezählt; ob eine Partei beteiligt ist, ist Eingabe.
-* **Negativbedingungen (§ 11 Abs 3).** Nach VwGH 97/07/0075 (2001-04-26) sind die beiden Bedingungen kumulativ und Negativbedingungen:
-  Ein Teilungshindernis ist `nein`, sonst bleibt die Teilung „nicht ausgeschlossen“ (`offen`), weil der Text keine positive Zulassung
-  ausspricht. Ein rein privates Interesse begründet keine Zulässigkeit (LVwG Steiermark 53.27-390/2025, 2025-10-22).
+* **Negativbedingungen (§ 11 Abs 3).** Nach VwGH 97/07/0075 (2001-04-26) sind die beiden Bedingungen kumulativ und Negativbedingungen.
+  Ein Teilungshindernis ist `nein`. Kommt keines hervor, ist nach dem Rechtssatz die Teilung zu bewilligen; das Modell gibt dort `offen`,
+  weil das Ergebnis des Verfahrens (welche Hindernisse hervorkommen) nicht im Modell liegt und die Bewilligung selbst nicht gebaut ist.
+  Für die Singularteilung (Ausscheidung einzelner Mitglieder) begründet ein rein privates Interesse keine Zulässigkeit (LVwG Steiermark
+  53.27-390/2025, 2025-10-22).
 * **Körperschaft (§ 2 Abs 3).** Die Pflicht gilt ab fünf Mitgliedern. Darunter sagt der Text nichts, daher `offen`. VwGH 2004/06/0119
   (2005-11-29) hält Agrargemeinschaften nach diesem Gesetz für Körperschaften des öffentlichen Rechts, auch ohne ausdrückliche Bestimmung;
   das Modell nimmt das nicht in die Pflicht auf.
-* **Kein Schluss über die Anzahl der Eigentümer (§ 2 Abs 2).** VwGH 98/07/0074 (2001-07-27) sagt, dass die drei Eigentümer nicht die einzige
-  Bedingung für ein agrargemeinschaftliches Grundstück sind. Darum wird hier keine Zahl der Eigentümer als `nein` gewertet; die Vorschrift
-  ist nicht gebaut.
+* **Keine Zahl der Eigentümer als `nein` (§ 2 Abs 2).** VwGH 98/07/0074 (2001-07-27) sagt, dass die Dreizahl nicht die einzige Bedingung ist:
+  Auch drei walzende Anteilsberechtigte können genügen. Darum wird keine Zahl der Eigentümer als `nein` gewertet; die Vorschrift ist nicht
+  gebaut.
 
 ## Befunde
 
@@ -52,17 +55,17 @@ Wortlaut (Auszug):
 
 * VwGH Ra 2026/07/0039 (2026-06-23), ECLI:AT:VWGH:2026:RA2026070039.L03: Teilung, nicht schon die Einleitung, nur zulässig, wenn die
   Bedingungen des § 11 Abs 3 erfüllt sind; für die Einleitung kommt es nur auf die Antragslegitimation an (§ 11 Abs 1). Auslegung.
-* VwGH 2009/07/0036 (2011-12-22), RS zur Einleitung bei Singularteilungsantrag ohne Prüfung des § 11 Abs 3 (Auslegung, Analogie nicht
-  berührt).
+* VwGH 2009/07/0036 (2011-12-22), RS: Bei einem Antrag auf Singularteilung ist das Verfahren einzuleiten, ohne dass vorab § 11 Abs 3
+  geprüft wird (Auslegung).
 * VwGH 97/07/0075 (2001-04-26), RS: die Bedingungen des § 11 Abs 3 sind kumulative Negativbedingungen.
 * LVwG Steiermark 53.27-390/2025 (2025-10-22), RS: ein rein privates Interesse begründet keine Zulässigkeit.
-* VwGH 98/07/0074 (2001-07-27), RS zu § 2 Abs 2 (nicht die einzige Bedingung).
+* VwGH 98/07/0074 (2001-07-27), RS zu § 2 Abs 2 (die Dreizahl ist nicht die einzige Bedingung).
 * VwGH 2004/06/0119 (2005-11-29), RS zur Körperschaft des öffentlichen Rechts.
 
 ## Nicht modelliert
 
 * @nicht-modelliert 20000882/p2/abs1: Entstehung der Agrargemeinschaft durch die Stammsitzliegenschaften; Begriff, keine Zahl.
-* @nicht-modelliert 20000882/p2/abs2: Grundstücke als agrargemeinschaftlich (drei Eigentümer oder andere Bedingungen); die Zahl ist nach VwGH 98/07/0074 keine einzige Bedingung.
+* @nicht-modelliert 20000882/p2/abs2: Grundstücke als agrargemeinschaftlich (drei Eigentümer oder andere Bedingungen, VwGH 98/07/0074); gebaut ist keine Zahl.
 * @nicht-modelliert 20000882/p11/abs2: Amtswegige Einleitung (Allgemeinheit, Entwässerung); Ermessen, keine Zahl.
 * Die Wirkung einer Teilung auf Mitglieder und Nutzungsrechte (§§ 7 bis 10, 14 bis 18) ist nicht gebaut.
 -/
@@ -79,12 +82,19 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 def koerperschaftPflicht (mitglieder : Nat) : Wertung :=
   if 5 ≤ mitglieder then .ja else .offen
 
-/-- Erster Tag der Fassung von § 2 Abs 3 (16. November 2001). -/
+/-- Erster Tag der Fassung von § 2 Abs 3 nach der Anmerkung (16. November 2001); siehe Dateikopf. -/
 def geltungsbeginn2Abs3 : Datum := ⟨2001, 11, 16⟩
 
 /-- `koerperschaftPflicht` mit dem Stichtag: vor dem 16. November 2001 ist die Fassung nicht gelesen, also `offen`. -/
 def koerperschaftPflichtAm (tag : Datum) (mitglieder : Nat) : Wertung :=
   if Datum.lt tag geltungsbeginn2Abs3 then .offen else koerperschaftPflicht mitglieder
+
+/-- § 11 Abs 1 Satz 2: Soll die Teilung nur durch Ausscheidung einzelner Mitglieder unter Aufrechterhaltung der Gemeinschaft erfolgen,
+    genügt der Antrag der ausscheidenden Mitglieder. `ja`, wenn sie es beantragen; sonst `offen`.
+    @key p11/abs1/satz2
+    -/
+def ausscheidungAntrag (ausscheidendBegehrt : Bool) : Wertung :=
+  if ausscheidendBegehrt then .ja else .offen
 
 /-- § 11 Abs 1: Einleitung der Spezialteilung über Antrag, wenn mindestens ein Drittel der Parteien zustimmt. Kopfzahl; `3 * zustimmend`
     muss mindestens die Zahl der Parteien erreichen. `ja`, wenn der Drittelanteil erreicht ist; sonst `offen`, weil dann der Antrag
@@ -111,6 +121,9 @@ def teilungZulaessig (gefaehrdet abtraeglich : Wertung) : Wertung :=
 
 /-- Beispiel: Vor dem 16. November 2001 ist die Pflicht nicht gelesen (`offen`), danach gilt die Grenze von fünf Mitgliedern. -/
 example : koerperschaftPflichtAm ⟨2001, 11, 15⟩ 5 = .offen ∧ koerperschaftPflichtAm ⟨2001, 11, 16⟩ 5 = .ja := by decide
+
+/-- Beispiel: Für das Ausscheiden einzelner Mitglieder genügt ihr Antrag; ohne Antrag bleibt es offen. -/
+example : ausscheidungAntrag true = .ja ∧ ausscheidungAntrag false = .offen := by decide
 
 /-- Beispiel: Bei vier Parteien reicht eine Zustimmung nicht (ein Viertel), zwei reichen (mehr als ein Drittel). -/
 example : drittelAntrag 4 1 = some .offen ∧ drittelAntrag 4 2 = some .ja := by decide
