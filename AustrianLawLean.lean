@@ -658,6 +658,7 @@ import AustrianLawLean.Alltagsfristen.UrhG
 import AustrianLawLean.Alltagsfristen.UVG
 import AustrianLawLean.Alltagsfristen.VBG2
 import AustrianLawLean.Alltagsfristen.VBG3
+import AustrianLawLean.Alltagsfristen.VBG6
 import AustrianLawLean.Alltagsfristen.VbgHSchG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
 import AustrianLawLean.Alltagsfristen.VbgSpielG
@@ -4019,6 +4020,7 @@ import AustrianLawLean.Fragen.VertragsbediensteteBundAbwesenheit
 import AustrianLawLean.Fragen.VertragsbediensteteBundDienstvertrag
 import AustrianLawLean.Fragen.VertragsbediensteteBundEntgelt
 import AustrianLawLean.Fragen.VertragsbediensteteOoeZeit
+import AustrianLawLean.Fragen.VertragshochschullehrpersonenBund
 import AustrianLawLean.Fragen.Verwaltungsabgaben
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
 import AustrianLawLean.Fragen.VerwaltungspraxisWertpapiere
@@ -8648,8 +8650,13 @@ import AustrianLawLean.VBG.Entgeltschemata
 import AustrianLawLean.VBG.Entlohnung
 import AustrianLawLean.VBG.Freistellung
 import AustrianLawLean.VBG.Geltung
+import AustrianLawLean.VBG.HochschulEntgelt
+import AustrianLawLean.VBG.Hochschullehrpersonen
 import AustrianLawLean.VBG.Karenz
+import AustrianLawLean.VBG.LehrpersonenKuendigung
 import AustrianLawLean.VBG.Nebengebuehren
+import AustrianLawLean.VBG.Schulqualitaetsmanagement
+import AustrianLawLean.VBG.SqmEntgelt
 import AustrianLawLean.VBG.Urlaub
 import AustrianLawLean.VBG.Verwendung
 import AustrianLawLean.VbgAbgG.Strafen

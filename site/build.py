@@ -2382,6 +2382,7 @@ FRAGEN_GRUPPE = {
     "VertragsbediensteteBundEntgelt": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBundEntgelt.lean (VBG §§ 10 bis 22b, Bund)
     "VertragsbediensteteBundDienstvertrag": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBundDienstvertrag.lean (VBG §§ 4 bis 7, Bund)
     "VertragsbediensteteBundAbwesenheit": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBundAbwesenheit.lean (VBG §§ 23 bis 29p, Bund)
+    "VertragshochschullehrpersonenBund": 2,  # AustrianLawLean/Fragen/VertragshochschullehrpersonenBund.lean (VBG §§ 48 bis 48y, Bund)
     "SbgLandesbedienstete": 2,  # AustrianLawLean/Fragen/SbgLandesbedienstete.lean (Landesrecht: Vertragsbedienstete Salzburg)
     "SbgLandesdienstAuszeiten": 2,  # AustrianLawLean/Fragen/SbgLandesdienstAuszeiten.lean (Landesrecht: Auszeiten im Salzburger Landesdienst)
     "SeilbahnBetrieb": 6,  # AustrianLawLean/Fragen/SeilbahnBetrieb.lean
