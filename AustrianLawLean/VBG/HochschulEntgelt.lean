@@ -8,7 +8,7 @@ Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Vertragsbedienstet
 § 48o (`NOR40274538`), § 48p (`NOR40274539`), § 48q (`NOR40139738`). § 48o und § 48p lauten so seit 1. Juli 2026; für frühere Tage geben die
 Betragsfunktionen keine Antwort.
 
-Ergänzend gelesen: § 15 Abs 5 des Gehaltsgesetzes 1956 (`NOR40274318`).
+Ergänzend gelesen: § 15 Abs 5 des Gehaltsgesetzes 1956, Fassung vom 1. Jänner 2027.
 
 Personenkreis: Vertragshochschullehrpersonen des Bundes; nicht Beamtinnen und Beamte.
 
@@ -58,7 +58,7 @@ Keine zusätzlichen Befunde über den Wortlaut hinaus.
 Die Beträge des Monatsentgelts nach § 90e Abs 1 VBG (anderes Paket; hier Eingabe), die Bemessung der Differenzzulage nach § 59e GehG, die
 Vergabe der Leistungsprämien (Ermessen), die besoldungsrechtlichen Bestimmungen für Lehrpersonen während der Zuweisung an eine Schule.
 
-Mutationsprüfung: siehe Bericht.
+Mutationsprüfung (`tools/mutiere.py`): 127 von 130 gültigen Mutanten im ersten Lauf getötet; die drei Überlebenden (Rundung, Grenzen 1000 Promille und 12 Monate) sind durch Beispiele ergänzt. Ohne gültigen Mutanten: entgeltSpalte (reine Zuordnung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -90,7 +90,7 @@ def entgeltSpalte : PH → String
 def fixentgeltAssistenz (l1Stufe1Cent : Nat) : Nat × Nat := abUndAuf (l1Stufe1Cent * 83) 100
 
 example : entgeltSpalte .ph1 = "l ph" ∧ entgeltSpalte .ph2 = "l 1" ∧ entgeltSpalte .ph3 = "l 2a 2" ∧
-    fixentgeltAssistenz 300000 = (249000, 249000) ∧ fixentgeltAssistenz 300001 = (249000, 249001) := by decide
+    fixentgeltAssistenz 300000 = (249000, 249000) ∧ fixentgeltAssistenz 300001 = (249000, 249001) ∧ abUndAuf 11 10 = (1, 2) := by decide
 
 /-- § 48o Abs 3 und Abs 7: Dienstzulage in Cent am Tag `tag`. Nicht für die Assistenz (Fixentgelt). Während der Zuweisung an eine Schule
     (§ 48f Abs 2) ruht sie. Die Assistenz bekommt keine (0, Fixentgelt nach Abs 2). `none`: früher als 1. Juli 2026.
@@ -195,6 +195,7 @@ example : grenzwert .normal .ph1 = 320 ∧ grenzwert .institutsleitung .ph2 = 64
     grenzwert .forschungMehrAlsHalb .ph2 = 160 ∧ grenzwert .forschungMehrAlsHalb .ph3 = 320 ∧ grenzwert .fortbildung .ph3 = 160 ∧
     grenzwert .schulentwicklung .ph1 = 160 ∧ satzCent .ph1 = 12130 ∧ satzCent .ph2 = 6050 ∧ satzCent .ph3 = 6050 ∧
     schwelle .normal .ph2 1000 0 = some 3200000 ∧ schwelle .normal .ph2 500 0 = some 1600000 ∧
+    schwelle .normal .ph2 999 0 = some 3196800 ∧ schwelle .normal .ph2 1000 13 = some 1280 ∧
     schwelle .normal .ph2 1000 2 = some 2666880 ∧ schwelle .normal .ph2 1000 12 = some 1280 ∧
     schwelle .institutsleitung .ph2 1000 0 = some 640000 ∧ schwelle .institutsleitung .ph2 500 0 = none ∧
     schwelle .fortbildung .ph2 500 0 = none ∧ schwelle .normal .ph2 500 1 = none ∧

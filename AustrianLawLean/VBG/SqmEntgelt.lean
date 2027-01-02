@@ -57,7 +57,7 @@ Keine zusätzlichen Befunde über den Wortlaut hinaus.
 
 Auszahlung im Voraus mit dem Monatsbezug (§ 15 Abs 4 GehG, sinngemäß), die Verwaltungsvorschriften zur Nebengebühr jenseits des Ruhens.
 
-Mutationsprüfung: siehe Bericht.
+Mutationsprüfung (`tools/mutiere.py`): 83 von 86 gültigen Mutanten im ersten Lauf getötet; die drei Überlebenden (Deckel 60 Monate, Stufe 3 bei gemischten Zeiten, Stichtag 1. Juli 2026) sind durch Beispiele ergänzt. Ohne gültigen Mutanten: ruhen (reine Zuordnung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -118,7 +118,7 @@ example : stufe 35 24 0 = some 1 ∧ stufe 36 24 0 = some 2 ∧ stufe 95 24 0 = 
 -- Andere Zeiten des Abs 4: die Verweildauer in Stufe 2 wächst mit, Stufe 3 erst nach 120 Monaten.
 example : stufe 36 0 24 = some 2 ∧ stufe 119 0 24 = some 2 ∧ stufe 120 0 24 = some 3 ∧ stufe 0 0 90 = some 2 := by decide
 -- Gemischte Zeiten über 60 Monate: zwischen den Lesarten offen.
-example : stufe 60 40 40 = some 2 ∧ stufe 65 40 40 = some 2 ∧ stufe 80 40 40 = none ∧ stufe 100 40 40 = some 3 := by decide
+example : stufe 59 61 0 = some 2 ∧ stufe 99 40 40 = none ∧ stufe 60 40 40 = some 2 ∧ stufe 65 40 40 = some 2 ∧ stufe 80 40 40 = none ∧ stufe 100 40 40 = some 3 := by decide
 
 /-- Befund: Zeiten als Schulleitung in l 1 (24 Monate) bringen bei 96 Monaten Funktion schon Stufe 3, dieselbe Dauer aus anderen
     Zeiten des Abs 4 erst Stufe 2. -/
@@ -149,7 +149,7 @@ def leitungszulage (tag : Datum) (a : Leitungsart) : Option Nat :=
 
 example : leitungszulage ⟨2027, 1, 1⟩ (.bestellt 60) = some 133890 ∧ leitungszulage ⟨2027, 1, 1⟩ (.bestellt 61) = some 159170 ∧
     leitungszulage ⟨2027, 1, 1⟩ .betraut = some 133890 ∧ leitungszulage ⟨2027, 1, 1⟩ (.minderheitenAufsicht 61) = some 159170 ∧
-    leitungszulage ⟨2027, 1, 1⟩ (.minderheitenAufsicht 12) = some 133890 ∧ leitungszulage ⟨2026, 6, 30⟩ .betraut = none := by decide
+    leitungszulage ⟨2027, 1, 1⟩ (.minderheitenAufsicht 12) = some 133890 ∧ leitungszulage ⟨2026, 7, 1⟩ .betraut = some 133890 ∧ leitungszulage ⟨2026, 6, 30⟩ .betraut = none := by decide
 
 /-! ## Vergütung (§ 48x) -/
 

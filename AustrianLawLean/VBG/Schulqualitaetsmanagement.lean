@@ -47,7 +47,7 @@ Keine zusätzlichen Befunde über den Wortlaut hinaus.
 Die Aufgaben (§ 48r Abs 6 und 7, § 48s Abs 1), die Verordnungen über Aufgaben und Weiterbildung (§ 48r Abs 6 und 8, nicht gelesen), das
 Ausschreibungsgesetz 1989, die Bezeichnungen nach dem Minderheiten-Schulgesetz jenseits der Verwendungsbezeichnung.
 
-Mutationsprüfung: siehe Bericht.
+Mutationsprüfung (`tools/mutiere.py`): 36 von 36 gültigen Mutanten getötet. Ohne gültigen Mutanten: betrauungZustaendig und leitungEnde (Weiterleitungen nach BDG).
 
 Keine Rechtsauskunft. Siehe README.
 -/

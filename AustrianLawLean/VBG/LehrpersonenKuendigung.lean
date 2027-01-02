@@ -54,7 +54,7 @@ Keine zusätzlichen Befunde über den Wortlaut hinaus.
 Die Ausschreibungs- und Bewerbungsverfahren nach den §§ 203 bis 207m BDG (auch § 37a Abs 2 VBG), soweit § 48a sie nur mit geänderten
 Zuständigkeiten anwendet.
 
-Mutationsprüfung: siehe Bericht.
+Mutationsprüfung (`tools/mutiere.py`): 135 von 144 gültigen Mutanten im ersten Lauf getötet; die Überlebenden der Kommissionslisten und der Periodengrenzen sind durch Beispiele oder das Streichen der überflüssigen Untergrenze erledigt. Übrig: ein Endtag 32. August statt 31. (gleichwertig, kein solches Datum). Ohne gültigen Mutanten: fristbeginn und fristende (Auswahl bzw. Weiterleitung, durch Beispiele belegt).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -88,11 +88,10 @@ def fristbeginn (z : Studienziffer) (erstmaligeAnstellung ausbildungsphaseEnde d
   | .paedagogisch => dienstbeginn
 
 /-- § 48 Abs 1 Schlussteil mit § 32 Abs 3: Länge der Frist in Monaten: 96 samt Verlängerung um Zeiten des Mutterschutzes und der Karenz
-    (höchstens 36) und um Zeiten der Z 2 (höchstens 24, zusammen höchstens 36).
+    (höchstens 36) und um Zeiten der Z 2 (höchstens 24, zusammen höchstens 36), gerechnet wie `VBG.Beendigung.grundausbildungFristMonate`.
     @key p48/abs1/s1 -/
 def fristMonate (mutterschutzKarenzMonate dienstKarenzMonate : Nat) : Nat :=
-  96 + if 0 < mutterschutzKarenzMonate then min 36 (mutterschutzKarenzMonate + min 24 dienstKarenzMonate)
-       else min 24 dienstKarenzMonate
+  Beendigung.grundausbildungFristMonate 8 mutterschutzKarenzMonate dienstKarenzMonate
 
 /-- Letzter Tag der Frist. -/
 def fristende (beginn : Datum) (mutterschutzKarenzMonate dienstKarenzMonate : Nat) : Datum :=
@@ -100,7 +99,7 @@ def fristende (beginn : Datum) (mutterschutzKarenzMonate dienstKarenzMonate : Na
 
 /-- Befund: Die Frist ist ohne Verlängerung 96 Monate lang, mit Verlängerung nie länger als 132 Monate (acht plus drei Jahre). -/
 theorem vbg_masterfrist_acht_jahre (m d : Nat) : 96 ≤ fristMonate m d ∧ fristMonate m d ≤ 132 := by
-  unfold fristMonate; split <;> omega
+  unfold fristMonate Beendigung.grundausbildungFristMonate; split <;> omega
 
 example : fristMonate 0 0 = 96 ∧ fristMonate 0 30 = 120 ∧ fristMonate 40 0 = 132 ∧ fristMonate 6 30 = 126 ∧ fristMonate 20 30 = 132 ∧
     fristMonate 12 8 = 116 ∧ fristende ⟨2019, 9, 1⟩ 0 0 = ⟨2027, 9, 1⟩ ∧
@@ -196,7 +195,8 @@ def stimmberechtigte : List Mitglied := [.rektorat, .ministeriumsExpertin, .zent
     @key p48a/abs3/z8/satz1 @key p48a/abs3/z8/lita @key p48a/abs3/z8/litb @key p48a/abs3/z8/litc @key p48a/abs3/z8/s1 -/
 def beratende : List Mitglied := [.personalberatung, .elternvertretung, .gleichbehandlung]
 
-example : stimmberechtigte.length = 4 ∧ beratende.length = 3 ∧ Mitglied.elternvertretung ∉ stimmberechtigte ∧
+example : stimmberechtigte = [.rektorat, .ministeriumsExpertin, .zentralausschuss, .gewerkschaft] ∧
+    beratende = [.personalberatung, .elternvertretung, .gleichbehandlung] ∧ Mitglied.elternvertretung ∉ stimmberechtigte ∧
     Mitglied.gewerkschaft ∈ stimmberechtigte := by decide
 
 /-- § 48a Abs 3 Z 9: Sind § 207i Abs 3 und § 207h Abs 4 BDG ausgeschlossen? Nur bei einer Lehrperson mit aufrechtem (karenziertem)
@@ -269,7 +269,7 @@ def periodenjahr (d : Datum) : Nat := if 9 ≤ d.monat then d.jahr else d.jahr -
 def mitverwendungZulaessig (antragRektorat : Bool) (von bis : Datum) (begruendet : Bool) (promille : Nat) : Bool :=
   let j := periodenjahr von
   let ganze := decide (von = ⟨j, 9, 1⟩) && decide (bis = ⟨j + 1, 8, 31⟩)
-  let teil := Datum.le ⟨j, 9, 1⟩ von && Datum.le von bis && Datum.le bis ⟨j + 1, 8, 31⟩
+  let teil := Datum.le von bis && Datum.le bis ⟨j + 1, 8, 31⟩
   antragRektorat && decide (promille ≤ 500) && (ganze || (begruendet && teil))
 
 /-- Befund: Über die Hälfte einer vollen Beschäftigung hinaus ist die Mitverwendung nie zulässig. -/
@@ -285,7 +285,9 @@ example : mitverwendungZulaessig true ⟨2027, 9, 1⟩ ⟨2028, 8, 31⟩ false 5
     mitverwendungZulaessig true ⟨2027, 10, 1⟩ ⟨2028, 8, 31⟩ true 400 = true ∧
     mitverwendungZulaessig true ⟨2028, 1, 10⟩ ⟨2028, 8, 31⟩ true 400 = true ∧
     mitverwendungZulaessig true ⟨2027, 10, 1⟩ ⟨2028, 9, 1⟩ true 400 = false ∧
-    mitverwendungZulaessig true ⟨2027, 10, 2⟩ ⟨2027, 10, 1⟩ true 400 = false ∧ periodenjahr ⟨2027, 8, 31⟩ = 2026 ∧
+    mitverwendungZulaessig true ⟨2027, 10, 2⟩ ⟨2027, 10, 1⟩ true 400 = false ∧
+    mitverwendungZulaessig true ⟨2027, 9, 1⟩ ⟨2027, 12, 31⟩ true 400 = true ∧
+    mitverwendungZulaessig true ⟨2027, 11, 1⟩ ⟨2027, 11, 1⟩ true 400 = true ∧ periodenjahr ⟨2027, 8, 31⟩ = 2026 ∧
     periodenjahr ⟨2027, 9, 1⟩ = 2027 := by decide
 
 /-! ## Überleitung an Pädagogischen Hochschulen 2013 (§ 48d) -/

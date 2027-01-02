@@ -58,7 +58,7 @@ Keine zusätzlichen Befunde über den Wortlaut hinaus.
 Aufgabenbeschreibungen (§§ 48g, 48i Abs 1), Verordnungen nach § 48h Abs 9 (nicht gelesen), Veröffentlichungsrecht und Mitautorenschaft
 (§ 48m), das Sabbatical nach § 48n Abs 2 Z 5 mit §§ 20a, 20b und 91d VBG (anderes Paket).
 
-Mutationsprüfung: siehe Bericht.
+Mutationsprüfung (`tools/mutiere.py`): 131 von 134 gültigen Mutanten getötet; bei beauftragung durch Beispiele ergänzt. Übrig: in einreihungPh1 und freistellung ein ja statt offen in einer Verknüpfung mit offen (gleichwertig). Ohne gültigen Mutanten: regelnBeiZuweisung, zustaendigFreistellung und bdgAusgeschlossen (reine Zuordnungen bzw. Weiterleitung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -216,6 +216,7 @@ example : beauftragung (.normal .ph2 .keine) 320 1000 false false = .ja ∧ beau
     beauftragung (.normal .ph1 .keine) 545 1000 true false = .nein ∧ beauftragung (.normal .ph1 .keine) 545 1000 true true = .ja ∧
     beauftragung (.normal .ph2 .qualitaetssicherung) 240 1000 false false = .ja ∧
     beauftragung (.normal .ph2 .keine) 160 500 false false = .ja ∧ beauftragung (.normal .ph2 .keine) 800 1000 false true = .nein ∧
+    beauftragung (.normal .ph2 .keine) 481 1000 false true = .nein ∧ beauftragung (.normal .ph2 .keine) 481 1000 true false = .ja ∧
     beauftragung (.assistenz false) 159 1000 false false = .nein ∧ beauftragung (.assistenz false) 160 1000 false false = .offen ∧
     beauftragung (.assistenz true) 80 1000 false false = .offen ∧ beauftragung (.assistenz true) 79 1000 false false = .nein ∧
     beauftragung (.assistenz false) 10 500 false false = .offen ∧ beauftragung .institutsleitung 192 1000 false true = .ja ∧
