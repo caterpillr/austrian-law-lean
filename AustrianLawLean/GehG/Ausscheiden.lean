@@ -160,6 +160,8 @@ structure Urlaubsjahr where
 
 /-- § 13e Abs 1 bis 4 GehG: Ersatzleistungsfähige Minuten als Bruch (Zähler, Nenner): Vierfaches der Wochendienstzeit (laufendes Jahr: mal
     Dienstzeit durch Jahr; nichts, wenn der Urlaub verfallen ist), vermindert um Verbrauch, abzuziehende Beurlaubung und die trotz Hinwirkens nicht verbrauchten Teile; nie negativ.
+    **Lesart:** Die Teile des Abs 2 mindern das ersatzleistungsfähige Ausmaß. Zählt man sie zuerst auf den Urlaub an, der über das Vierfache
+    hinausgeht, bleibt mehr; der Text entscheidet das nicht.
     @key p13e/abs2 @key p13e/abs3/satz1 @key p13e/abs3/satz2 @key p13e/abs3/satz3 @key p13e/abs4/satz1 @key p13e/abs4/satz2
     @key p13e/abs4/z1 @key p13e/abs4/z2 -/
 def ersatzMinuten (j : Urlaubsjahr) : Nat × Nat :=
