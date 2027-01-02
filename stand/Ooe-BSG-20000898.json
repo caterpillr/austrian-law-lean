@@ -46,6 +46,21 @@
       "dateien": [
         "AustrianLawLean/OoeBSG/Praeventionszeit.lean"
       ]
+    },
+    {
+      "kurz": "OÖ BSG 2017",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000898",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40017607",
+      "hash": "sha256:466ae79494dac42adbac91891eaa6dcdc2106461ecaccc5cf547c634452d30bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeBSG/Aufbewahrung.lean",
+        "AustrianLawLean/OoeBSG/Praeventionszeit.lean"
+      ]
     }
   ]
 }

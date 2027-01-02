@@ -47,6 +47,8 @@ Annahmen und Lesarten:
 Rechtsprechung: RIS-Abfragen am 2. Jänner 2027 nach ‚Präventionszeit Sicherheitsfachkraft‘ (LVwG) und nach ‚Bildschirmarbeit‘
 (VwGH), jeweils in den Rechtssätzen: 0 Treffer. Zum Gesetzestitel gab es nach dem Index keinen Rechtssatz.
 
+Fassung: Gesetzesnummer `20000898`: § 1 (`LOO40017607`).
+
 ## Geltungsbeginn
 
 § 40 gilt in der gerechneten Fassung seit 1. März 2017. Vorher gab es das Oö. Landesbediensteten-Schutzgesetz 1998 und das

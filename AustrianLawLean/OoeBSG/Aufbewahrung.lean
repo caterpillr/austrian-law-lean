@@ -32,6 +32,8 @@ Annahmen und Lesarten:
 Rechtsprechung: Zum Gesetzestitel gab es nach dem Index keinen Rechtssatz; die RIS-Abfragen sind im Kopf von
 `Praeventionszeit.lean` genannt.
 
+Fassung: Gesetzesnummer `20000898`: § 1 (`LOO40017607`).
+
 ## Geltungsbeginn
 
 Beide Bestimmungen gelten seit 1. März 2017. Vorher galten das Oö. Landesbediensteten-Schutzgesetz 1998 und das Oö.
