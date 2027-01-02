@@ -1,0 +1,179 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Elektrizitaet.Erloeschen
+
+/-!
+# Oö. Elektrizitätswirtschafts- und -organisationsgesetz 2006: Bewilligungspflicht und Erlöschen (§ 6 Abs 1 und 2, § 16 Abs 1)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht Oberösterreich, Oö. Elektrizitätswirtschafts- und -organisationsgesetz 2006 (Oö. ElWOG 2006), Gesetzesnummer
+20000397, Gesamtfassung am 2. Jänner 2027. Dokumentnummern: § 6 `LOO40025542` (in Fassung seit 22. November 2024; davor
+`LOO40023726` 21. Dezember 2022 bis 21. November 2024, `LOO40023490` 20. April 2022 bis 20. Dezember 2022, `LOO40018833` 23. Juni 2018
+bis 19. April 2022 und ältere), § 16 `LOO40018838` (seit 23. Juni 2018; davor `LOO40008979` 30. August 2008 bis 22. Juni 2018).
+Vor dem jeweiligen Fassungsdatum sind die Fassungen nicht gelesen; die Funktionen geben dort `offen`.
+
+Zitate (Wortlaut der Gesamtfassung):
+* **§ 6 Abs 1:** „Die Errichtung, wesentliche Änderung und der Betrieb von Stromerzeugungsanlagen bedürfen einer
+  elektrizitätsrechtlichen Bewilligung.“
+* **§ 6 Abs 2 Z 1:** „Wasserkraftanlagen mit einer installierten Engpassleistung bis 400 kW;“
+* **§ 6 Abs 2 Z 1a:** „Photovoltaikanlagen mit einer installierten Engpassleistung bis 1.000 kW und Photovoltaikanlagen auf bestehenden
+  oder künftigen künstlichen Strukturen, mit Ausnahme künstlicher Wasserflächen, sofern das Hauptziel dieser künstlichen Strukturen nicht
+  in der Erzeugung von Solarenergie besteht;“
+* **§ 6 Abs 2 Z 1b:** „Energiespeicheranlagen, die nicht Nebenanlagen zu einer anderen Stromerzeugungsanlage darstellen, bis zu einer
+  netzwirksamen Leistung am Netzanschlusspunkt von 1.000 kW;“
+* **§ 6 Abs 2 Z 2:** „sonstige Stromerzeugungsanlagen mit einer installierten Engpassleistung bis zu 5 kW;“
+* **§ 6 Abs 2 Z 2a:** „Stromerzeugungsanlagen, die ausschließlich zur Reserveversorgung bestimmt sind, mit einer installierten
+  Engpassleistung bis 400 kW;“
+* **§ 16 Abs 1 Z 1:** „die Fertigstellung der Stromerzeugungsanlage nicht innerhalb von fünf Jahren nach Rechtskraft der Bewilligung
+  angezeigt wird oder“; Z 2: „der regelmäßige Betrieb nicht innerhalb eines Jahres nach Fertigstellung der Stromerzeugungsanlage
+  aufgenommen wird oder“; Z 3: „der Betrieb der gesamten Stromerzeugungsanlage durch mehr als fünf Jahre unterbrochen wird oder“.
+* **§ 16 Abs 2:** „Die Behörde hat eine Frist gemäß Abs. 1 auf Grund eines vor Ablauf dieser Frist gestellten Antrags zu verlängern, wenn
+  es Art und Umfang des Vorhabens erfordern oder die Fertigstellung oder die Inbetriebnahme des Vorhabens unvorhergesehenen
+  Schwierigkeiten begegnet. Durch den Antrag wird der Ablauf der Frist bis zur Entscheidung gehemmt.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+**Lesarten und Annahmen:**
+* Die Größengrenzen sind Engpassleistungen in ganzen kW. Bei Photovoltaik steht in Z 1a eine zweite Befreiung ohne Größengrenze
+  („auf … künstlichen Strukturen“): sie ist Eingabe `aufStruktur`, weil der Text die Strukturen nicht näher bestimmt.
+* Speicher gelten als befreit nur, wenn sie keine Nebenanlage sind. Das Modell nimmt `art = speicher` nur für selbständige
+  Speicheranlagen an; die Prüfung der Nebenanlage liegt beim Aufrufer.
+* Z 3 bis 6 (Krankenanstalten, Bergrecht, Gewerberecht, Leitungsanlagen) sind als Eingabe `ausnahme` übernommen, nicht gelesen.
+* Die Frist des § 16 Abs 1 Z 2 beginnt mit der Fertigstellung (Z 1), die des Z 3 mit dem Beginn der Unterbrechung; das Modell rechnet
+  die Fristen mit `Elektrizitaet.Erloeschen`.
+* § 16 Abs 2 sagt „hat … zu verlängern“: Ein bewilligter oder anhängiger Verlängerungsantrag (`verlaengert`) gibt `offen`, weil das neue
+  Ende nicht bekannt ist und der Antrag die Frist hemmt.
+
+## Geltungsbeginn
+
+Vor dem 22. November 2024 gibt `bewilligungspflicht` `offen` aus, vor dem 23. Juni 2018 ebenso `erloschen` (§ 16).
+
+## Befunde
+
+* **Bewilligungsfrei ist ein Teil der Anlagen nach Größe, nicht alle (`bewilligungspflicht`).** Eine Wasserkraftanlage mit 401 kW braucht
+  eine Bewilligung, eine PV-Anlage bis 1000 kW nicht. Bei einer sonstigen Stromerzeugungsanlage endet die Befreiung schon bei 5 kW.
+* **Die Befreiung nach Größe schlägt die offene Ausnahme:** Steht die Anlage in einer befreiten Gruppe, ist das Ergebnis `nein`, auch
+  wenn die Z 3 bis 6 offen sind. Das ist die Reihenfolge „feststehend schlägt offen“.
+* **Befreit heißt nicht ohne Pflicht:** Abs 3 verlangt, dass die Voraussetzungen des § 12 Abs 1 Z 1 bis 3 auch bei befreiten Anlagen
+  gelten; Abs 4 verlangt das Einvernehmen mit dem Netzbetreiber. Das Modell sagt nur, ob eine Bewilligung nötig ist.
+* **Das Erlöschen nach Fristablauf ist `ja` nur, wenn keine Verlängerung im Raum steht.** Ein Antrag auf Verlängerung hemmt die Frist,
+  darum `offen` und nicht `ja`.
+
+## Nicht modelliert
+
+* § 6 Abs 3 bis 5 (Voraussetzungen, Einvernehmen mit dem Netzbetreiber, wesentliche Änderung), § 7 bis § 15 (Verfahren, Parteien,
+  Nachbarn, Mindestabstände), § 12 Abs 5 (gesetzte Fertigstellungsfrist: Eingabe `frist12`, nicht gelesen), § 18 (Betriebsbewilligung),
+  § 19 und 20 (Herstellung des gesetzmäßigen Zustands, Sicherheitsmaßnahmen).
+* § 16 Abs 1 Z 4 und Z 5 (Frist nach § 12 Abs 5, dauerhafte Einstellung): Eingaben `frist12` und `einstellung`.
+* Die Übergangsbestimmungen des § 65 (Bewilligungen nach dem Oö. ElWOG 2001 gelten weiter): nicht modelliert; sie betreffen ältere
+  Anlagen und sind bei jeder Anlage vor 2006 gesondert zu prüfen.
+-/
+
+-- Modultabelle: §§ 6 und 16 Oö. ElWOG 2006 (Bewilligungspflicht nach Größe und Art, Erlöschen der Bewilligung) | `ooe_bewilligung_frei`, `ooe_erloeschen_frist`
+
+namespace AustrianLawLean.OoeElWOG
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Elektrizitaet.Erloeschen
+
+/-- Beginn der Fassung von § 6 (22. November 2024). -/
+def fassungAb6 : Datum := ⟨2024, 11, 22⟩
+
+/-- Beginn der Fassung von § 16 (23. Juni 2018). -/
+def fassungAb16 : Datum := ⟨2018, 6, 23⟩
+
+/-- Die Arten von Stromerzeugungsanlagen, die § 6 Abs 2 nach Größe befreit. -/
+inductive Art where
+  | wasserkraft
+  | photovoltaik
+  | speicher
+  | reserve
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- Größengrenze in kW für die Befreiung nach Art (§ 6 Abs 2 Z 1, 1a, 1b, 2 und 2a): Wasserkraft 400, PV 1000, Speicher 1000,
+    Reserve 400, sonstige 5. -/
+def schwelleKW : Art → Nat
+  | .wasserkraft => 400
+  | .photovoltaik => 1000
+  | .speicher => 1000
+  | .reserve => 400
+  | .sonstige => 5
+
+/-- Befreit nach Größe: höchstens die Grenze der Art (ganze kW). -/
+def befreitNachGroesse (art : Art) (kw : Nat) : Bool := decide (kw ≤ schwelleKW art)
+
+/-- § 6 Abs 1 und 2: Bewilligungspflicht für die Errichtung, wesentliche Änderung oder den Betrieb. `aufStruktur`: Photovoltaik auf
+    künstlichen Strukturen (Z 1a zweiter Halbsatz); `ausnahme`: Z 3 bis 6, nicht geprüft. Vor dem 22. November 2024 `offen`. -/
+def bewilligungspflicht (stichtag : Datum) (art : Art) (kw : Nat) (aufStruktur ausnahme : Wertung) : Wertung :=
+  if Datum.le fassungAb6 stichtag then
+    (if befreitNachGroesse art kw then nein
+     else if art = .photovoltaik then und (nicht aufStruktur) (nicht ausnahme)
+     else nicht ausnahme)
+  else offen
+
+/-- § 16 Abs 1 Z 1: die Fertigstellung ist nicht innerhalb von fünf Jahren nach Rechtskraft angezeigt. -/
+def erloeschenZ1 (rechtskraft stichtag : Datum) (fertigAngezeigt verlaengert : Wertung) : Wertung :=
+  if Datum.le fassungAb16 stichtag then erloschenNachFrist rechtskraft 5 stichtag fertigAngezeigt verlaengert else offen
+
+/-- § 16 Abs 1 Z 2: der regelmäßige Betrieb wird nicht innerhalb eines Jahres nach der Fertigstellung aufgenommen. -/
+def erloeschenZ2 (fertig stichtag : Datum) (aufgenommen verlaengert : Wertung) : Wertung :=
+  if Datum.le fassungAb16 stichtag then erloschenNachFrist fertig 1 stichtag aufgenommen verlaengert else offen
+
+/-- § 16 Abs 1 Z 3: der Betrieb der gesamten Anlage ist durch mehr als fünf Jahre unterbrochen (Beginn der Unterbrechung `seit`,
+    `wiederBetrieb`: bis zum Fristende wieder in Betrieb). -/
+def erloeschenZ3 (seit stichtag : Datum) (wiederBetrieb verlaengert : Wertung) : Wertung :=
+  if Datum.le fassungAb16 stichtag then erloschenNachFrist seit 5 stichtag wiederBetrieb verlaengert else offen
+
+/-- § 16 Abs 1 insgesamt: erloschen, wenn Z 1 bis Z 3 gelten oder Z 4 (`frist12`: Frist des § 12 Abs 5 abgelaufen) oder Z 5
+    (`einstellung`: dauerhafte Einstellung angezeigt). -/
+def erloschen (rechtskraft fertig seit stichtag : Datum)
+    (fertigAngezeigt aufgenommen wiederBetrieb frist12 einstellung verlaengert : Wertung) : Wertung :=
+  if Datum.le fassungAb16 stichtag then
+    oder (oder (oder (oder (erloeschenZ1 rechtskraft stichtag fertigAngezeigt verlaengert)
+                           (erloeschenZ2 fertig stichtag aufgenommen verlaengert))
+                      (erloeschenZ3 seit stichtag wiederBetrieb verlaengert))
+                 frist12)
+          einstellung
+  else offen
+
+/-! ## Beispiele -/
+
+/-- Wasserkraft: 400 kW befreit, 401 kW bewilligungspflichtig (Ausnahme offen: offen, sonst ja). -/
+example : bewilligungspflicht ⟨2025, 1, 1⟩ .wasserkraft 400 nein offen = nein := by decide
+example : bewilligungspflicht ⟨2025, 1, 1⟩ .wasserkraft 401 nein nein = ja := by decide
+example : bewilligungspflicht ⟨2025, 1, 1⟩ .wasserkraft 401 nein offen = offen := by decide
+
+/-- Sonstige Anlagen: 5 kW befreit, 6 kW nicht. -/
+example : bewilligungspflicht ⟨2025, 1, 1⟩ .sonstige 5 nein nein = nein := by decide
+example : bewilligungspflicht ⟨2025, 1, 1⟩ .sonstige 6 nein nein = ja := by decide
+
+/-- Photovoltaik: bis 1000 kW befreit, 1001 kW bewilligungspflichtig; eine Anlage über 1000 kW auf einer künstlichen Struktur ist befreit. -/
+example : bewilligungspflicht ⟨2025, 1, 1⟩ .photovoltaik 1000 nein nein = nein := by decide
+example : bewilligungspflicht ⟨2025, 1, 1⟩ .photovoltaik 1001 nein nein = ja := by decide
+example : bewilligungspflicht ⟨2025, 1, 1⟩ .photovoltaik 1001 ja nein = nein := by decide
+
+/-- Vor dem 22. November 2024 gibt es kein Ergebnis. -/
+example : bewilligungspflicht ⟨2024, 11, 21⟩ .sonstige 6 nein nein = offen := by decide
+example : bewilligungspflicht ⟨2024, 11, 22⟩ .sonstige 6 nein nein = ja := by decide
+
+/-- Erlöschen Z 1: Rechtskraft am Mittwoch 10. Jänner 2024, Fertigstellung nicht angezeigt; das Fünfjahresende ist Mittwoch 10. Jänner 2029. -/
+example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 10⟩ nein nein = nein := by decide
+example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 11⟩ nein nein = ja := by decide
+example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 11⟩ nein ja = offen := by decide
+
+/-- Erlöschen Z 2: Fertigstellung am 1. März 2026, Betrieb nicht aufgenommen: nach einem Jahr (1. März 2027) erloschen. -/
+example : erloeschenZ2 ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ nein nein = nein := by decide
+example : erloeschenZ2 ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ nein nein = ja := by decide
+
+/-- Ganzes Erlöschen: die Einstellung (Z 5) genügt allein. -/
+example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩
+    ja ja ja nein nein nein = nein := by decide
+example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩
+    ja ja ja nein ja nein = ja := by decide
+
+end AustrianLawLean.OoeElWOG

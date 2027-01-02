@@ -1,0 +1,89 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
+
+/-!
+# Elektrizitätsrecht der Länder: Erlöschen einer Genehmigung nach Fristen in Jahren
+
+Keine Rechtsauskunft. Siehe README.
+
+Gemeinsamer Baustein für die Erlöschensregeln der Landes-Elektrizitätswirtschaftsgesetze von Kärnten (K-ElWOG 2011, § 15 Abs 1
+lit a, b, c und e), Oberösterreich (Oö. ElWOG 2006, § 16 Abs 1 Z 1 bis 3) und Steiermark (StmkElWOG 2005, § 17 Abs 1 Z 1 und 2).
+Alle drei Regeln haben denselben Bau: Eine Frist in vollen Jahren läuft ab einem Bezugstag (Rechtskraft, Fertigstellung,
+Vorliegen der Voraussetzungen, Beginn der Unterbrechung). Ist die Handlung bis zum Fristende nicht erledigt, erlischt die
+Genehmigung nach dem Fristende.
+
+**Annahmen (der Text sagt dazu nichts):**
+* Die Frist in Jahren endet am Jahrestag des Bezugstages (`Datum.plusJahre`); ab dem folgenden Tag erlischt die Genehmigung.
+  Am Jahrestag selbst ist sie noch nicht erloschen.
+* Fällt das rechnerische Ende auf einen Samstag, Sonntag, gesetzlichen Feiertag, Karfreitag oder 24. Dezember, wird es nach
+  § 33 Abs 2 AVG auf den nächsten Werktag verschoben (`Fristende.fristendeAvg33`). Ob dieser Rahmen für das Landesrecht gilt,
+  sagt der Text nicht. Das Modell nimmt ihn an und weist den Zeitraum zwischen rechnerischem und verschobenem Ende als
+  `offen` aus, denn die andere Lesart (keine Verschiebung) führt dort zu einem anderen Ergebnis.
+* Die Verlängerung durch die Behörde (in den drei Gesetzen eine Ermessensnorm, ein vor Fristablauf gestellter Antrag
+  verlängert die Frist) ist als Eingabe `verlaengert` da. Ist sie bewilligt, kennt das Modell das neue Ende nicht: `offen`.
+
+## Geltungsbeginn
+
+Der Baustein hat keinen eigenen Zeitbezug; die Fassungen der Gesetze bestimmen die Bezugstage in den Modulen der Länder.
+
+## Befunde
+
+* Ein `nein` heißt: die Genehmigung erlischt (noch) nicht. Vor dem rechnerischen Ende ist das immer `nein`, auch wenn die
+  Handlung noch nicht erledigt ist, denn die Frist läuft noch.
+* In der Zone zwischen rechnerischem und verschobenem Ende ist das Ergebnis bei nicht erledigter Handlung `offen`, nie `ja`.
+
+## Nicht modelliert
+
+* Die Hemmung durch die COVID-19-Gesetze (Frühjahr 2020) ist nicht geprüft und nicht angewendet: Der Erlöschensgrund ist eine
+  Frist des materiellen Rechts ohne Verfahren der Behörde; ob die Zeiträume 22. März bis 30. April 2020 sie trotzdem verlängern, sagt das
+  Modell nicht. Für ein Ende in diesem Zeitraum ist das Ergebnis deshalb nicht gesichert.
+* Die Unterbrechung nach § 17 Abs 1 Z 2 des Steiermärkischen Gesetzes und § 15 Abs 1 lit e des Kärntner Gesetzes ist als
+  Bezugstag des Beginns der Unterbrechung eingegeben; ob eine Unterbrechung `sachlich gerechtfertigt` ist, entscheidet der
+  Aufrufer (`Wertung`).
+-/
+
+namespace AustrianLawLean.Elektrizitaet.Erloeschen
+
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen (Datum)
+
+/-- Erlöschen nach einer Frist in vollen Jahren ab `beginn`. `erledigt` heißt: die Handlung ist bis zum rechnerischen Fristende
+    erledigt (ja, nein, offen). `verlaengert` heißt: die Behörde hat die Frist verlängert (ja, nein, offen). Ergebnis `ja` heißt:
+    die Genehmigung ist nach dieser Regel erloschen. -/
+def erloschenNachFrist (beginn : Datum) (jahre : Nat) (stichtag : Datum) (erledigt verlaengert : Wertung) : Wertung :=
+  let rechnerisch := beginn.plusJahre jahre
+  let ende := AustrianLawLean.Grundlagen.Fristende.fristendeAvg33 rechnerisch
+  if Datum.le stichtag rechnerisch then nein
+  else if Datum.le stichtag ende then
+    (match erledigt with
+     | ja => nein
+     | _ => offen)
+  else
+    (match erledigt with
+     | ja => nein
+     | offen => offen
+     | nein =>
+       (match verlaengert with
+        | nein => ja
+        | _ => offen))
+
+/-- Beispiel: Bezugstag Mittwoch 10. Jänner 2024, drei Jahre: das rechnerische Ende ist Sonntag 10. Jänner 2027, verschoben wird
+    auf Montag 11. Jänner 2027. Am rechnerischen Ende ist nichts erloschen, am verschobenen Ende noch nicht, danach schon. -/
+example : erloschenNachFrist ⟨2024, 1, 10⟩ 3 ⟨2027, 1, 10⟩ nein nein = nein := by decide
+
+example : erloschenNachFrist ⟨2024, 1, 10⟩ 3 ⟨2027, 1, 11⟩ nein nein = offen := by decide
+
+example : erloschenNachFrist ⟨2024, 1, 10⟩ 3 ⟨2027, 1, 12⟩ nein nein = ja := by decide
+
+/-- Beispiel: erledigt ist die Handlung nicht, die Frist ist abgelaufen, eine Verlängerung ist nicht bewilligt: erloschen. Mit
+    bewilligter Verlängerung ist es offen, weil das neue Ende nicht bekannt ist. -/
+example : erloschenNachFrist ⟨2020, 5, 20⟩ 5 ⟨2025, 5, 21⟩ nein nein = ja := by decide
+
+example : erloschenNachFrist ⟨2020, 5, 20⟩ 5 ⟨2025, 5, 21⟩ nein ja = offen := by decide
+
+/-- Beispiel: die Handlung ist erledigt; dann erlischt nichts, auch nicht nach dem Fristende. -/
+example : erloschenNachFrist ⟨2020, 5, 20⟩ 5 ⟨2025, 5, 21⟩ ja nein = nein := by decide
+
+end AustrianLawLean.Elektrizitaet.Erloeschen
