@@ -24,8 +24,8 @@ Einsetzungen nach der früheren Fassung von § 1 sind nicht verglichen.
 
 **Partei ohne Viertel (§ 1 Abs 1 zweiter Satz):** Der Text sagt, das Verlangen „kann auch von jeder Landtagspartei einmal“
 gestellt werden. Ob eine Partei dafür ein eigenes Viertel der Mitglieder braucht, sagt er nicht. Das Modell nimmt an, dass
-eine Partei allein verlangen kann (einmal je Periode); ob das gilt, ist `offen` zu lesen, bis der Text oder eine Entscheidung
-es klärt.
+eine Landtagspartei (Eingabe `istLandtagspartei`) allein verlangen kann, einmal je Periode; das ist eine Lesart, nicht offen
+gelassen, und sie steht unter dieser Annahme.
 
 **Tage der Einwendung (§ 17 Abs 2):** Der Text nennt „drei Tage“ ohne Angabe, ob Werktage oder Kalendertage. Das Modell
 vergleicht nur die Zahl der Tage seit der Einsichtnahme. Ende an einem Samstag, Sonntag oder Feiertag ist nicht geprüft.
@@ -50,8 +50,9 @@ auslegt. Die Funktionen sind der Gesetzeswortlaut.
 
 ## Nicht modelliert
 
-* § 1 Abs 2 (Gegenstand durch Landtagsbeschluss, Konkretisierung und Erweiterung nur mit Zustimmung des Kerns): Wertung des
-  Landtages; nicht modelliert.
+* § 1 Abs 2: Der Antrag auf Festlegung des Gegenstandes ist gleichzeitig mit dem Verlangen einzubringen; das Modell nimmt
+  das als erfüllt an (keine Eingabe). Gegen den Willen der Antragsteller wird der Gegenstand nur konkretisiert oder erweitert,
+  wenn der Kern unberührt bleibt und keine wesentliche Verzögerung zu erwarten ist: Wertung des Landtages, nicht modelliert.
 * § 1 Abs 3 (Einladung des Richters) und § 2 (Bildung, Vorsitz, Ersatzmitglieder): keine Schwelle und keine Frist.
 * § 8 Abs 2 zweiter Satz (der Richter schließt aus, wenn überwiegende Interessen des Einzelnen, Betriebs- oder Geschäftsgeheimnisse
   oder die wahrheitsgemäße Aussage es erfordern): Wertung des Richters, kein Eingabewert.
@@ -71,18 +72,19 @@ namespace AustrianLawLean.SbgLTUAVO.Einsetzung
 def viertelErreicht (n k : Nat) : Bool := decide (n ≤ 4 * k)
 
 /-- Verlangen auf Einsetzung (§ 1 Abs 1 und 4): Ein früherer Bericht muss abschließend behandelt sein
-    (`berichtAbgeschlossen`), und es verlangt ein Viertel der `n` Mitglieder oder eine Partei, die noch nicht verlangt hat
-    (`parteiSchonGestellt = false`; Lesart, siehe Kopf). -/
-def verlangenMoeglich (n k : Nat) (parteiSchonGestellt berichtAbgeschlossen : Bool) : Bool :=
-  berichtAbgeschlossen && (viertelErreicht n k || !parteiSchonGestellt)
+    (`berichtAbgeschlossen`), und es verlangt ein Viertel der `n` Mitglieder oder eine Landtagspartei
+    (`istLandtagspartei`), die noch nicht verlangt hat (`parteiSchonGestellt = false`; Lesart, siehe Kopf). -/
+def verlangenMoeglich (n k : Nat) (istLandtagspartei parteiSchonGestellt berichtAbgeschlossen : Bool) : Bool :=
+  berichtAbgeschlossen && (viertelErreicht n k || (istLandtagspartei && !parteiSchonGestellt))
 
-/-- Ausschluss der Öffentlichkeit auf Verlangen (§ 8 Abs 2 erster Satz): die Mehrheit der `mitglieder` des Ausschusses,
-    also mehr als die Hälfte (`mitglieder < 2 · ja`), nicht der Anwesenden. -/
+/-- Mehrheit für den Ausschluss der Öffentlichkeit auf Verlangen (§ 8 Abs 2 erster Satz): die Mehrheit der `mitglieder`
+    des Ausschusses, also mehr als die Hälfte (`mitglieder < 2 · ja`), nicht der Anwesenden. Ob überwiegende schutzwürdige
+    Interessen der Allgemeinheit es gebieten (die Bedingung des Satzes), prüft die Funktion nicht; das ist eine Wertung. -/
 def ausschlussVerlangbar (mitglieder ja : Nat) : Bool :=
   decide (mitglieder < 2 * ja)
 
 /-- Einwendung gegen die Übertragung (§ 17 Abs 2): binnen drei Tagen nach der Einsichtnahme. Gezählt werden die Tage
-    seit der Einsichtnahme (Zählweise nicht geprüft, siehe Kopf). -/
+    seit der Einsichtnahme ohne Verschiebung bei Wochenende oder Feiertag (nicht geprüft, siehe Kopf). -/
 def einwendungInFrist (tageSeitEinsicht : Nat) : Bool :=
   decide (tageSeitEinsicht ≤ 3)
 
@@ -91,19 +93,23 @@ def einwendungInFrist (tageSeitEinsicht : Nat) : Bool :=
 theorem viertel_36_neun : viertelErreicht 36 9 = true ∧ viertelErreicht 36 8 = false := by
   decide
 
-theorem verlangen_viertel_ohne_partei : verlangenMoeglich 36 9 true true = true ∧
-    verlangenMoeglich 36 8 true true = false := by
+theorem verlangen_viertel_ohne_partei : verlangenMoeglich 36 9 false false true = true ∧
+    verlangenMoeglich 36 8 false false true = false := by
   decide
 
-/-- Partei, die noch nicht verlangt hat, kann auch ohne Viertel verlangen (Lesart). -/
-theorem partei_allein_lesart : verlangenMoeglich 36 8 false true = true := by
+/-- Landtagspartei, die noch nicht verlangt hat, kann auch ohne Viertel verlangen (Lesart). -/
+theorem partei_allein_lesart : verlangenMoeglich 36 8 true false true = true := by
   decide
 
-theorem verlangen_sperre_bericht : verlangenMoeglich 36 9 false false = false := by
+/-- Keine Partei ohne Eingabe: acht Abgeordnete ohne Landtagspartei genügen nicht. -/
+theorem keine_partei_keine_einsetzung : verlangenMoeglich 36 8 false false true = false := by
+  decide
+
+theorem verlangen_sperre_bericht : verlangenMoeglich 36 9 false false false = false := by
   decide
 
 /-- Eine Partei, die schon verlangt hat, braucht ein Viertel: acht von 36 Mitgliedern genügen dann nicht. -/
-theorem partei_zweites_mal_nicht : verlangenMoeglich 36 8 true true = false := by
+theorem partei_zweites_mal_nicht : verlangenMoeglich 36 8 true true true = false := by
   decide
 
 -- Ausschluss der Öffentlichkeit (§ 8 Abs 2)

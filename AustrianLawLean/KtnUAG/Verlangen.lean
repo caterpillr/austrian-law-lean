@@ -33,9 +33,8 @@ dafür besteht.
 `n ≤ 4 · k` (exakt, ohne Rundung). Bei 36 Mitgliedern genügen 9, bei 37 braucht es 10 (9 sind 36, also weniger als ein
 Viertel von 37).
 
-**Klub und Viertel:** Das Klubverlangen (§ 1 Abs 1 zweiter Satz) ist ein eigener Weg. Das Modell fragt ein Viertel und einen
-Klub getrennt; ob der Klub ein eigenes Viertel braucht, sagt der Text nicht, er ist ausdrücklich als „Verlangen eines Klubs“
-genannt und braucht nur alle Klubmitglieder als Unterschrift.
+**Klub und Viertel:** Das Klubverlangen (§ 1 Abs 1 zweiter Satz, „Darüber hinaus“) ist ein eigener Weg neben dem Viertel. Es
+verlangt kein Viertel, sondern alle Unterschriften der Klubmitglieder; das Modell fragt Viertel und Klub getrennt.
 
 **Wirksamkeit bei Bestreiten:** § 13 Abs 1 und § 16 Abs 1 sprechen von der „Mehrheit der Mitglieder“ (nicht der
 anwesenden). Das Modell zählt die Bestreitenden gegen die Mitgliederzahl `n` (`2 · ja ≤ n` heißt: nicht bestritten).
@@ -51,6 +50,8 @@ auslegt. Die Funktionen sind der Gesetzeswortlaut.
   aufnimmt, ist auch ein Verlangen mit einem Viertel oder einem Klub nicht möglich (§ 1 Abs 1 dritter Satz).
 * **Klub nur einmal je Gesetzgebungsperiode (`klub_zweites_mal_nicht`):** Dieselbe Klubunterschrift zu einem zweiten Zeitpunkt
   wirkt nicht, auch wenn sie vollständig ist.
+* **Annahmen zur Form:** Schriftlichkeit, Sitzung, Benennung der Auskunftspersonen und Begründung (§ 13 Abs 1, § 16 Abs 1)
+  sind als erfüllt angenommen; das Modell prüft sie nicht.
 * **Dritte Ladung ausgeschlossen (`ladung_dritte_nicht`):** Das Viertel kann eine Auskunftsperson zweimal laden lassen, nicht
   öfter (§ 16 Abs 2). Das gilt für Ladungen aufgrund eines Verlangens; eine Ladung durch Beschluss (§ 15) steht nicht darunter.
 * **Bestreiten ohne Bedenken (`bestreitung_ohne_bedenken`):** Bestreitet die Mehrheit den Zusammenhang, wird das Verlangen erst
@@ -93,7 +94,8 @@ def einsetzungsverlangenMoeglich (beweisaufnahmeLaeuft viertel klub : Bool) : Bo
 def verlangenWirksam (n k bestreitungJa : Nat) (praesidentBedenken : Bool) : Bool :=
   viertelErreicht n k && (decide (2 * bestreitungJa ≤ n) || praesidentBedenken)
 
-/-- Ladung durch Verlangen (§ 16 Abs 1 und 2): wirksames Verlangen und höchstens zwei Ladungen bisher. -/
+/-- Ladung durch Verlangen (§ 16 Abs 1 und 2): wirksames Verlangen, und die Auskunftsperson ist bisher weniger als zweimal
+    aufgrund eines Verlangens geladen (`bisherigeLadungen < 2`). -/
 def ladungVerlangbar (n k bestreitungJa : Nat) (praesidentBedenken : Bool) (bisherigeLadungen : Nat) : Bool :=
   verlangenWirksam n k bestreitungJa praesidentBedenken && decide (bisherigeLadungen < 2)
 

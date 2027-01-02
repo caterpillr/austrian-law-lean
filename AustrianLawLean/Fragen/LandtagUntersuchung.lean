@@ -15,11 +15,13 @@ namespace AustrianLawLean.Fragen.LandtagUntersuchung
 open AustrianLawLean.KtnUAG.Verlangen
 open AustrianLawLean.KtnUAG.Beweisaufnahme
 
-/-- **Frage:** Kann der Kärntner Landtag einen Untersuchungsausschuss einsetzen, wenn neun von 36 Abgeordneten das schriftlich
+/-- **Frage:** Muss der Kärntner Landtag einen Untersuchungsausschuss einsetzen, wenn neun von 36 Abgeordneten das schriftlich
     verlangen und gerade kein anderer Ausschuss Beweise aufnimmt?
-    **Antwort:** Ja. Ein Viertel von 36 Mitgliedern sind neun (§ 1 Abs 1 des Kärntner Gesetzes über Untersuchungsausschüsse).
-    Ob der Gegenstand zur Landesverwaltung gehört, prüft die Präsidialkonferenz (§ 1 Abs 5); das ist nicht Teil dieser Antwort.
-    Acht Unterschriften reichen nicht. -/
+    **Antwort:** Ja, sofern Gegenstand und Form des Verlangens stimmen. Ein Viertel von 36 Mitgliedern sind neun (§ 1 Abs 1 des
+    Kärntner Gesetzes über Untersuchungsausschüsse). Der Präsident weist ein Verlangen zurück, wenn der Gegenstand nicht zur
+    Landesverwaltung zählt; vorher berät die Präsidialkonferenz (§ 1 Abs 3 bis 5). Das ist nicht Teil dieser Antwort.
+    Acht Unterschriften reichen für das Viertel nicht; ein Klub mit allen seinen Mitgliedern kann nach § 1 Abs 1 zweiter Satz
+    auch mit weniger verlangen. -/
 theorem frage_kaernten_einsetzung_neun_von_36 :
     einsetzungsverlangenMoeglich false (KtnUAG.Verlangen.viertelErreicht 36 9) false = true ∧
     einsetzungsverlangenMoeglich false (KtnUAG.Verlangen.viertelErreicht 36 8) false = false := by
@@ -42,7 +44,9 @@ theorem frage_kaernten_beugestrafe_wiederholt :
 /-- **Frage:** Kann in Salzburg der Untersuchungsausschuss die Öffentlichkeit ausschließen, wenn vier von acht Mitgliedern es
     verlangen?
     **Antwort:** Nein. Verlangt wird die Mehrheit der Mitglieder, also mehr als die Hälfte: fünf von acht (§ 8 Abs 2 der
-    Salzburger Verfahrensordnung). Der Richter schließt die Öffentlichkeit unter anderen Voraussetzungen selbst aus. -/
+    Salzburger Verfahrensordnung). Dazu muss außerdem ein überwiegendes schutzwürdiges Interesse der Allgemeinheit gebieten,
+    dass die Öffentlichkeit ausgeschlossen wird; das prüft das Modell nicht. Der Richter schließt die Öffentlichkeit unter
+    anderen Voraussetzungen selbst aus. -/
 theorem frage_salzburg_ausschluss_vier_von_acht :
     SbgLTUAVO.Einsetzung.ausschlussVerlangbar 8 4 = false ∧ SbgLTUAVO.Einsetzung.ausschlussVerlangbar 8 5 = true := by
   decide
@@ -52,14 +56,16 @@ theorem frage_salzburg_ausschluss_vier_von_acht :
     **Antwort:** Nein. Bis zur abschließenden Behandlung des Berichts kann kein anderer Ausschuss verlangt werden (§ 1 Abs 4).
     Eine Einsetzung nach einem Viertel der Mitglieder wäre sonst möglich gewesen: neun von 36 ändern daran nichts. -/
 theorem frage_salzburg_bericht_offen :
-    SbgLTUAVO.Einsetzung.verlangenMoeglich 36 9 false false = false := by
+    SbgLTUAVO.Einsetzung.verlangenMoeglich 36 9 false false false = false := by
   decide
 
-/-- **Frage:** Kann in Salzburg eine Partei allein, ohne Viertel der Mitglieder, einen Untersuchungsausschuss verlangen?
-    **Antwort:** Das ist offen. § 1 Abs 1 erlaubt es einer Landtagspartei einmal je Gesetzgebungsperiode, sagt aber nicht
-    ausdrücklich, ob sie dafür kein Viertel braucht. Das Modell nimmt es an (`verlangenMoeglich`), der Text entscheidet es nicht. -/
+/-- **Frage:** Kann in Salzburg eine Landtagspartei allein, ohne Viertel der Mitglieder, einen Untersuchungsausschuss verlangen?
+    **Antwort:** Offen. § 1 Abs 1 erlaubt es einer Landtagspartei einmal je Gesetzgebungsperiode, sagt aber nicht ausdrücklich,
+    ob sie dafür kein Viertel braucht. Das Modell nimmt es an (`verlangenMoeglich` mit `istLandtagspartei`); der Text entscheidet
+    es nicht. -/
 theorem frage_salzburg_partei_allein_offen :
-    SbgLTUAVO.Einsetzung.verlangenMoeglich 36 8 false true = true ∧ SbgLTUAVO.Einsetzung.verlangenMoeglich 36 8 true true = false := by
+    SbgLTUAVO.Einsetzung.verlangenMoeglich 36 8 true false true = true ∧
+    SbgLTUAVO.Einsetzung.verlangenMoeglich 36 8 true true true = false := by
   decide
 
 end AustrianLawLean.Fragen.LandtagUntersuchung
