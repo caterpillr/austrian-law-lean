@@ -298,18 +298,22 @@ structure Vertretung where
   kuerzungProzent : Nat
   /-- Zahl der ständigen Stellvertreterinnen und Stellvertreter. -/
   anzahl : Nat
+  /-- Die Abgeltung ruht: der Monatsbezug entfällt (§ 12f Abs 3 Satz 3 GehG) oder § 15 Abs 5 GehG greift sinngemäß (§ 12f Abs 3 Satz 2 GehG:
+      Abwesenheit von mehr als einem Monat). -/
+  ruht : Bool
 
 /-- § 12f GehG, auf Vertragsbedienstete nach § 21 Abs 2 VBG sinngemäß: Vertretungsabgeltung in Cent je Stellvertreterin und Monat (kaufmännisch
-    gerundet); bei mehreren anteilig (hier gleiche Anteile, **Annahme**). Nichts ohne die Voraussetzungen oder wenn die Stellvertretung schon abgegolten ist.
+    gerundet); bei mehreren anteilig (hier gleiche Anteile, **Annahme**). Nichts ohne die Voraussetzungen, wenn die Stellvertretung schon abgegolten ist
+    oder solange sie ruht.
     @key 10008115/p21/abs2 -/
 def vertretungsabgeltung (v : Vertretung) : Nat :=
-  if !v.vertreteneAbgegoltenTeilbeschaeftigt || !v.staendig || v.stellvertretungBereitsAbgegolten || v.anzahl = 0 then 0
+  if !v.vertreteneAbgegoltenTeilbeschaeftigt || !v.staendig || v.stellvertretungBereitsAbgegolten || v.anzahl = 0 || v.ruht then 0
   else rundeKaufm (v.bemessungsbasis * v.kuerzungProzent) (100 * v.anzahl)
 
 /-- Muster: eine Stellvertretung, Basis 40 000 Cent, Kürzung 25 Prozent. -/
 def vertretungMuster : Vertretung :=
   { vertreteneAbgegoltenTeilbeschaeftigt := true, staendig := true, stellvertretungBereitsAbgegolten := false, bemessungsbasis := 40000,
-    kuerzungProzent := 25, anzahl := 1 }
+    kuerzungProzent := 25, anzahl := 1, ruht := false }
 
 /-- Befund: Wer schon Bestandteile bezieht, mit denen alle Mehrleistungen abgegolten sind, bekommt keine Vertretungsabgeltung. -/
 theorem vbg_teilzeit_vertretung_nur_ohne_eigene_abgeltung (v : Vertretung) (h : v.stellvertretungBereitsAbgegolten = true) :
@@ -320,6 +324,7 @@ theorem vbg_teilzeit_vertretung_nur_ohne_eigene_abgeltung (v : Vertretung) (h : 
 example : vertretungsabgeltung vertretungMuster = 10000 ∧ vertretungsabgeltung { vertretungMuster with anzahl := 2 } = 5000 ∧
     vertretungsabgeltung { vertretungMuster with staendig := false } = 0 ∧
     vertretungsabgeltung { vertretungMuster with vertreteneAbgegoltenTeilbeschaeftigt := false } = 0 ∧
+    vertretungsabgeltung { vertretungMuster with ruht := true } = 0 ∧
     vertretungsabgeltung { vertretungMuster with stellvertretungBereitsAbgegolten := true } = 0 ∧
     vertretungsabgeltung { vertretungMuster with anzahl := 0 } = 0 := by decide
 

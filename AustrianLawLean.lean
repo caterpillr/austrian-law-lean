@@ -543,6 +543,7 @@ import AustrianLawLean.Alltagsfristen.FAGG1
 import AustrianLawLean.Alltagsfristen.ForstG
 import AustrianLawLean.Alltagsfristen.GBRG
 import AustrianLawLean.Alltagsfristen.GebAG
+import AustrianLawLean.Alltagsfristen.GEHG1
 import AustrianLawLean.Alltagsfristen.GenInsG
 import AustrianLawLean.Alltagsfristen.GenSpaltG
 import AustrianLawLean.Alltagsfristen.GentechnikVorsorge
@@ -3315,6 +3316,7 @@ import AustrianLawLean.Fragen.Garagen
 import AustrianLawLean.Fragen.GaragenTechnik
 import AustrianLawLean.Fragen.GaragenUmfang
 import AustrianLawLean.Fragen.Gebuehrengruende
+import AustrianLawLean.Fragen.GehaltBeamteBezuege
 import AustrianLawLean.Fragen.Gelegenheitsverkehr
 import AustrianLawLean.Fragen.Gemeindeabgaben1
 import AustrianLawLean.Fragen.Gemeindeabgaben2
@@ -4382,8 +4384,13 @@ import AustrianLawLean.GebG.Eingaben
 import AustrianLawLean.GebG.Mietvertrag
 import AustrianLawLean.GebG.Reisedokumente
 import AustrianLawLean.GebG.Wettgebuehr
+import AustrianLawLean.GehG.Ausscheiden
 import AustrianLawLean.GehG.Bezuege
+import AustrianLawLean.GehG.Einstufung
 import AustrianLawLean.GehG.Gehaltsschema
+import AustrianLawLean.GehG.Grundsaetze
+import AustrianLawLean.GehG.Kuerzungen
+import AustrianLawLean.GehG.Ueberstellung
 import AustrianLawLean.GelverkG.Ausuebung
 import AustrianLawLean.GelverkG.Berufszugang
 import AustrianLawLean.GelverkG.Betriebsordnung
@@ -5933,6 +5940,7 @@ import AustrianLawLean.Meldepflichten.BSVG7
 import AustrianLawLean.Meldepflichten.DevG
 import AustrianLawLean.Meldepflichten.DMG
 import AustrianLawLean.Meldepflichten.ForstG
+import AustrianLawLean.Meldepflichten.GEHG1
 import AustrianLawLean.Meldepflichten.GewO
 import AustrianLawLean.Meldepflichten.GSVG1
 import AustrianLawLean.Meldepflichten.GSVG7
