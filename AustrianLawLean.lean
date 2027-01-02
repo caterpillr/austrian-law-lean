@@ -3010,6 +3010,7 @@ import AustrianLawLean.Fragen.Aufbewahren
 import AustrianLawLean.Fragen.Aufenthalt
 import AustrianLawLean.Fragen.AufnahmeUndLehrgaenge
 import AustrianLawLean.Fragen.Aufsichtsorgane
+import AustrianLawLean.Fragen.AufsichtsorganeKurse
 import AustrianLawLean.Fragen.AufsichtsorganeSbgStmk
 import AustrianLawLean.Fragen.Aufzuege
 import AustrianLawLean.Fragen.AufzuegeKaernten
@@ -6580,6 +6581,7 @@ import AustrianLawLean.OoeWVG.Ausnahmen
 import AustrianLawLean.OoGemUnfallVO.Abfindung
 import AustrianLawLean.OoGemUnfallVO.Voraussetzungen
 import AustrianLawLean.OoGFG2013.Beschlussfassung
+import AustrianLawLean.OoNaturwacheV.Eignung
 import AustrianLawLean.OoPatBestellung.Verfahren
 import AustrianLawLean.OoPatEntschaedigung.Entschaedigung
 import AustrianLawLean.ORFBeitrG.Befreiung
@@ -7454,6 +7456,7 @@ import AustrianLawLean.StmkEinfG.Elementarholz
 import AustrianLawLean.StmkEinfG.Verfahren
 import AustrianLawLean.StmkFischG.Fangregeln
 import AustrianLawLean.StmkFischG.Fischerkarte
+import AustrianLawLean.StmkFischKursV.Kurs
 import AustrianLawLean.StmkFleischUGG.Gesetz
 import AustrianLawLean.StmkFleischUGV.Gebuehren
 import AustrianLawLean.StmkFTG.Fristen
@@ -7519,6 +7522,7 @@ import AustrianLawLean.StmkJagdG.Strafen
 import AustrianLawLean.StmkJagdG.Verbote
 import AustrianLawLean.StmkJagdG.Vorkehrungen
 import AustrianLawLean.StmkJagdG.Wildschaden
+import AustrianLawLean.StmkJagdKursV.Kurs
 import AustrianLawLean.StmkKanalG.Anschluss
 import AustrianLawLean.StmkKatMedaille.Verleihung
 import AustrianLawLean.StmkKBBG.Aufnahme
