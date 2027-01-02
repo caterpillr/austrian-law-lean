@@ -157,8 +157,8 @@ def massnahmeWirksam (massnahme heute : Datum) (bescheid : Option Datum) : Wertu
   else
     let ende := Datum.ofTag (massnahme.toTag + 14)
     match bescheid with
-    | some b => if Datum.lt b massnahme then .offen else rechtzeitigAvgOderArt5 ende (if Datum.lt heute b then heute else b)
-    | none => rechtzeitigAvgOderArt5 ende heute
+    | some b => if Datum.lt b massnahme then .offen else rechtzeitigMitOderOhneVerschiebung ende (if Datum.lt heute b then heute else b)
+    | none => rechtzeitigMitOderOhneVerschiebung ende heute
 
 /-- § 69a Abs 1 und § 70 Abs 1: Darf jemand als sachkundige Person, Herstellungs- oder Kontrolllaborleiter betraut werden? Nur mit Berufsvorbildung und praktischer Ausbildung; ob sie den Verordnungen
     genügen, ist damit nicht entschieden (`offen`).
@@ -268,6 +268,8 @@ theorem amg_personal_und_vermittler :
 theorem amg_aufsicht_randtage :
     zertifikatFristGewahrt ⟨2027, 3, 3⟩ ⟨2027, 3, 3⟩ = .ja ∧ zertifikatFristGewahrt ⟨2027, 3, 3⟩ ⟨2027, 6, 1⟩ = .ja ∧ zertifikatFristGewahrt ⟨2027, 3, 3⟩ ⟨2027, 6, 2⟩ = .nein ∧
     massnahmeWirksam ⟨2027, 3, 2⟩ ⟨2027, 3, 2⟩ none = .ja ∧ massnahmeWirksam ⟨2027, 3, 2⟩ ⟨2027, 3, 16⟩ none = .ja ∧ massnahmeWirksam ⟨2027, 3, 2⟩ ⟨2027, 3, 17⟩ none = .nein ∧
+    massnahmeWirksam ⟨2027, 2, 27⟩ ⟨2027, 3, 13⟩ none = .ja ∧ massnahmeWirksam ⟨2027, 2, 27⟩ ⟨2027, 3, 15⟩ none = .offen ∧ massnahmeWirksam ⟨2027, 2, 27⟩ ⟨2027, 3, 16⟩ none = .nein ∧
+    massnahmeWirksam ⟨2027, 2, 27⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 3, 15⟩) = .offen ∧
     massnahmeWirksam ⟨2027, 3, 2⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 3, 2⟩) = .ja ∧ massnahmeWirksam ⟨2027, 3, 2⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 3, 1⟩) = .offen := by
   decide +kernel
 
