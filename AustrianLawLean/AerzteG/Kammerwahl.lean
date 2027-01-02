@@ -5,8 +5,8 @@ import AustrianLawLean.NRWO.Mandatsverteilung
 # Ärztegesetz 1998: Vollversammlung, Wahl, Briefwahl, Wahlrecht, Erweiterte Vollversammlung (§§ 74 bis 80c)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Ärztegesetz 1998 (ÄrzteG 1998, Gesetzesnummer `10011138`):
-§ 74 (`NOR40152958`), § 75 (`NOR40190771`), § 75a (`NOR40190766`), § 75b (`NOR40260706`), § 75c (`NOR40190768`), § 76 (`NOR40071992`), § 77 (`NOR40190772`), § 78 (`NOR12142715`),
-§ 79 (`NOR40152959`), § 80 (`NOR40152960`), § 80a (`NOR40152961`), § 80b (`NOR40152962`), § 80c (`NOR40071997`).
+§ 74 (`NOR40071983`), § 75 (`NOR40190747`), § 75a (`NOR40190762`), § 75b (`NOR40260701`), § 75c (`NOR40190764`), § 76 (`NOR40071985`), § 77 (`NOR40190766`), § 78 (`NOR12142716`),
+§ 79 (`NOR40071986`), § 80 (`NOR40150146`), § 80a (`NOR40071988`), § 80b (`NOR40150147`), § 80c (`NOR40071990`).
 
 Zitate:
 * **§ 75 Abs 4 ÄrzteG** (Auszug): „Die Stimme ist auch dann ungültig, wenn aus der Kennzeichnung des amtlichen Stimmzettels der Wille des Wählers nicht eindeutig erkennbar ist.“
@@ -39,6 +39,7 @@ RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze):
 
 ## Annahmen
 
+* Die Fristenunterbrechung 2020 (COVID-19) bleibt außer Betracht: Gerechnet wird die Fassung am 1. Jänner 2027.
 * Die Mandate nach d'Hondt rechnet `NRWO.Mandatsverteilung.dhondtListe`; bei gleicher Wahlzahl entscheidet das Los, dann gibt das Modul nichts aus.
 * Sechs Monate Eintragung (§ 77 Abs 2 Z 2) werden als volle Monate eingegeben.
 * § 77 Abs 2 in der Fassung BGBl. I Nr. 25/2017 gilt ab 1. Juli 2018 (§ 238 Abs 5), Abs 4 und 5 für Ereignisse ab den Wahlen 2017 (§ 238 Abs 3); früher offen.
@@ -575,5 +576,18 @@ example : aufloesungBeschlossen (sitzung 6 3) 5 = true ∧ aufloesungBeschlossen
     aufloesungBeschlossen { sitzung 6 3 with anwesende := 9 } 5 = false ∧ aufloesungBeschlossen (sitzung 0 0) 5 = false := by decide
 example : satzungswfBeschlossen { sitzung 8 4 with anwesende := 14 } = true ∧ satzungswfBeschlossen { sitzung 8 4 with anwesende := 13 } = false ∧
     satzungswfBeschlossen { sitzung 8 5 with anwesende := 14 } = false ∧ satzungswfBeschlossen { sitzung 0 0 with anwesende := 14 } = false := by decide
+
+-- Grenzfälle: Gleichstände, Stichtage selbst, genau erreichte Quoten.
+example : dhondtMitLos [600, 600] 1 = none ∧ dhondtMitLos [1, 1] 1 = none ∧ dhondtMitLos [0, 600, 600] 1 = none := by decide
+example : mandatsverteilung [300, 900] 12 = some [3, 9] ∧ mandatsverteilung [200, 1000] 12 = none := by decide
+example : einspruchRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja ∧ anfechtungZulaessig true ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja ∧
+    eroeffnungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = true ∧ ausserordentlicheRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja := by decide +kernel
+example : huerdeErreicht 1 1 = true ∧ huerdeErreicht 0 0 = false ∧ huerdeErreicht 100 2501 = false ∧
+    ausserordentlicheEinzuberufen 1 1 false true true = true ∧ briefstimmeZaehlt gutesKuvert = true := by decide
+example : viertelDerKurie ⟨4, 1, 1⟩ = .ja ∧ viertelDerKurie ⟨20, 21, 5⟩ = .offen ∧ viertelDerKurie ⟨20, 20, 5⟩ = .ja ∧
+    gewaehltAlsPraesident 40 40 (kurieK 5) (kurieK 5) = .ja := by decide
+example : beschlussfaehig ⟨20, 20, 6, 4, false, true⟩ = true ∧ angenommen (sitzung 1 1) = true ∧
+    aufloesungBeschlossen (sitzung 1 0) 5 = true ∧ satzungswfBeschlossen { sitzung 1 0 with anwesende := 14 } = true ∧
+    satzungswfBeschlossen ⟨21, 14, 8, 4, false, true⟩ = true ∧ satzungswfBeschlossen ⟨20, 20, 8, 4, false, true⟩ = true := by decide
 
 end AustrianLawLean.AerzteG.Kammerwahl

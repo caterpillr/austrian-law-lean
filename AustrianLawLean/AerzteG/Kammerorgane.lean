@@ -4,8 +4,8 @@ import AustrianLawLean.AerzteG.Kammerwahl
 # Ärztegesetz 1998: Kammervorstand, Präsident, Kurienversammlungen, Präsidium, Kammeramt, Geheimhaltung, Haushalt (§§ 81 bis 90)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Ärztegesetz 1998 (ÄrzteG 1998, Gesetzesnummer `10011138`):
-§ 81 (`NOR40152963`), § 82 (`NOR40109944`), § 83 (`NOR40152964`), § 84 (`NOR40260707`), § 84a (`NOR40152965`), § 84b (`NOR40190779`), § 85 (`NOR40114445`), § 86 (`NOR40279719`),
-§ 87 (`NOR40161974`), § 88 (`NOR12142726`), § 89 (`NOR40269757`), § 90 (`NOR40114446`).
+§ 81 (`NOR40114448`), § 82 (`NOR40114449`), § 83 (`NOR40071993`), § 84 (`NOR40260705`), § 84a (`NOR40071995`), § 84b (`NOR40071996`), § 85 (`NOR40071997`), § 86 (`NOR40279715`),
+§ 87 (`NOR40163051`), § 88 (`NOR40022911`), § 89 (`NOR40271132`), § 90 (`NOR40114451`).
 
 Zitate:
 * **§ 89 Abs 1 ÄrzteG** (Auszug): „soweit und solange dies aus den in § 6 Abs. 1 des Informationsfreiheitsgesetzes – IFG, BGBl. I Nr. 5/2024, genannten Gründen erforderlich und verhältnismäßig ist.“
@@ -24,6 +24,7 @@ RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze):
 
 ## Annahmen
 
+* Die Fristenunterbrechung 2020 (COVID-19) bleibt außer Betracht: Gerechnet wird die Fassung am 1. Jänner 2027.
 * § 89 in der Fassung des BGBl. I Nr. 50/2025 gilt ab 1. September 2025 (§ 254a); früher offen.
 * Die Höchstbeitragsgrundlage (§ 108 ASVG) ist eine Eingabe in Cent je Monat; Beträge werden auf volle Cent abgerundet.
 * § 86 Abs 3 und 4 in der Fassung BGBl. I Nr. 65/2026 gilt ab dem Tag nach deren Kundmachung; das Modul rechnet die Fassung am 1. Jänner 2027.
@@ -33,6 +34,7 @@ RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze):
 
 Bestellungen, Vorschlagsrechte, Zusammensetzungen und Verwaltung.
 
+* `@nicht-modelliert 10011138/p86/abs4/satz5: Stimmrecht des gewählten Vizepräsidenten nur ohne den Präsidenten; bestimmt die Eingabe „stimmberechtigt“ von praesidiumBeschluss`
 * `@nicht-modelliert 10011138/p86/abs4/satz6: Vorlage dringender Beschlüsse an den Vorstand, Organhandeln`
 * `@nicht-modelliert 10011138/p83/abs1/satz5: Mitzeichnung finanzieller Geschäftsstücke durch den Finanzreferenten`
 * `@nicht-modelliert 10011138/p81/abs8: Besorgung durch das Präsidium in dringenden Fällen, Kann-Bestimmung`
@@ -200,17 +202,13 @@ def zweiterMitLeitungZwingend (obmannOderErsterMitLeitung verfuegbar : Bool) : B
 /-- Der einzige verfügbare Arzt mit Leitungsfunktion gilt ohne Wahl als gewählt, wenn er nicht verzichtet. -/
 def giltAlsGewaehlt (einziger verzichtet : Bool) : Bool := einziger && !verzichtet
 
-/-- @key 10011138/p84/abs2/satz10
-    § 84 Abs 2: Der Präsident darf nicht Kurienobmann oder Stellvertreter sein. -/
-def kurienfunktionWaehlbar (praesident : Bool) : Bool := !praesident
-
 /-- @key 10011138/p84/abs2/satz11, 10011138/p84/abs2/satz13, 10011138/p84/abs2/satz17
     § 84 Abs 2: Vertrauensentzug mit zwei Dritteln der gültigen Stimmen, sonst Mehrheiten wie in der Vollversammlung. -/
 def kurieVertrauenEntzogen (ja nein : Nat) : Bool := 0 < ja && 2 * (ja + nein) ≤ 3 * ja
 
-/-- @key 10011138/p84/abs2/satz1, 10011138/p84/abs2/satz2, 10011138/p84/abs2/satz3, 10011138/p84/abs2/satz4, 10011138/p84/abs2/satz5
-    § 84 Abs 2: Wahl des Obmanns und der Stellvertreter mit absoluter Mehrheit; sonst engere Wahl der zwei Stimmenstärksten, bei Gleichstand Los. Erster Wahlgang ergibt die Gewählten oder die engere Wahl. -/
-def obmannGewaehlt (gueltig ja : Nat) : Bool := ja ≤ gueltig && gueltig < 2 * ja
+/-- @key 10011138/p84/abs2/satz10, 10011138/p84/abs2/satz1, 10011138/p84/abs2/satz2, 10011138/p84/abs2/satz3, 10011138/p84/abs2/satz4, 10011138/p84/abs2/satz5
+    § 84 Abs 2: Wahl des Obmanns und der Stellvertreter mit absoluter Mehrheit; sonst engere Wahl der zwei Stimmenstärksten, bei Gleichstand Los. Erster Wahlgang ergibt die Gewählten oder die engere Wahl. Der Präsident darf nicht Kurienobmann oder Stellvertreter sein. -/
+def obmannGewaehlt (kandidatIstPraesident : Bool) (gueltig ja : Nat) : Bool := !kandidatIstPraesident && ja ≤ gueltig && gueltig < 2 * ja
 
 /-- Ergebnis der engeren Wahl; Gleichstand ist Losentscheid. -/
 def engereWahl (a b : Nat) : Option Bool := if a = b then none else some (b < a)
@@ -236,10 +234,6 @@ def neuwahlRechtzeitig (entzug einberufung tagung : Datum) : Wertung :=
     (rechtzeitigMitOderOhneVerschiebung (einberufung.plusTage 14) tagung)
 
 /-! ## Präsidium (§ 86) -/
-
-/-- @key 10011138/p86/abs4/satz5
-    § 86 Abs 4: Ein von der Vollversammlung gewählter Vizepräsident stimmt nur, wenn der Präsident nicht teilnimmt. -/
-def zusatzvizeStimmt (praesidentNimmtTeil : Bool) : Bool := !praesidentNimmtTeil
 
 /-- @key 10011138/p86/abs4/satz1, 10011138/p86/abs4/satz2, 10011138/p86/abs4/satz3, 10011138/p86/abs4/satz4
     § 86 Abs 4: beschlussfähig mit der Hälfte der Stimmberechtigten, absolute Mehrheit, bei Gleichstand entscheidet der Präsident; Enthaltungen zählen nicht. -/
@@ -361,10 +355,9 @@ example : vertrauenEntzogen (abwahl 8 4 10) (kurieK 5) (kurieK 5) = .ja ∧ vert
 example : ersterStellvertreterAus .selbstaendig = .turnus ∧ ersterStellvertreterAus .turnus = .selbstaendig ∧
     ersterStellvertreterAus .allgemein = .facharzt ∧ ersterStellvertreterAus .facharzt = .allgemein := by decide
 example : zweiterMitLeitungZwingend false true = true ∧ zweiterMitLeitungZwingend true true = false ∧ zweiterMitLeitungZwingend false false = false ∧
-    giltAlsGewaehlt true false = true ∧ giltAlsGewaehlt true true = false ∧ giltAlsGewaehlt false false = false ∧
-    kurienfunktionWaehlbar true = false ∧ kurienfunktionWaehlbar false = true := by decide
+    giltAlsGewaehlt true false = true ∧ giltAlsGewaehlt true true = false ∧ giltAlsGewaehlt false false = false := by decide
 example : kurieVertrauenEntzogen 8 4 = true ∧ kurieVertrauenEntzogen 8 5 = false ∧ kurieVertrauenEntzogen 0 0 = false := by decide
-example : obmannGewaehlt 10 6 = true ∧ obmannGewaehlt 10 5 = false ∧ obmannGewaehlt 10 11 = false ∧ engereWahl 6 4 = some true ∧
+example : obmannGewaehlt false 10 6 = true ∧ obmannGewaehlt false 10 5 = false ∧ obmannGewaehlt false 10 11 = false ∧ obmannGewaehlt true 10 6 = false ∧ engereWahl 6 4 = some true ∧
     engereWahl 4 6 = some false ∧ engereWahl 5 5 = none := by decide
 example : schriftlichBeschlossen true true 10 5 3 2 = true ∧ schriftlichBeschlossen true true 10 4 3 1 = false ∧
     schriftlichBeschlossen false true 10 5 3 2 = false ∧ schriftlichBeschlossen true false 10 5 3 2 = false ∧
@@ -375,7 +368,6 @@ example : neuwahlRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ ⟨2027, 3, 29�
     neuwahlRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ ⟨2027, 3, 31⟩ = .nein ∧
     neuwahlRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ ⟨2027, 3, 30⟩ = .offen ∧ neuwahlRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ ⟨2027, 3, 1⟩ = .offen ∧
     neuwahlRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ ⟨2027, 3, 14⟩ = .offen := by decide +kernel
-example : zusatzvizeStimmt true = false ∧ zusatzvizeStimmt false = true := by decide
 example : praesidiumBeschluss 4 2 2 0 false = true ∧ praesidiumBeschluss 4 1 1 0 true = false ∧ praesidiumBeschluss 4 2 1 1 true = true ∧
     praesidiumBeschluss 4 2 1 1 false = false ∧ praesidiumBeschluss 4 5 3 0 true = false ∧ praesidiumBeschluss 4 2 0 0 true = false := by decide
 example : personalSchriftlich true 4 3 = true ∧ personalSchriftlich true 4 2 = false ∧ personalSchriftlich false 4 3 = false ∧
@@ -395,5 +387,15 @@ example : vorlageHaushaltRechtzeitig true 2027 ⟨2027, 12, 15⟩ = true ∧ vor
     vorlageHaushaltRechtzeitig false 2027 ⟨2027, 6, 30⟩ = true ∧ vorlageHaushaltRechtzeitig false 2027 ⟨2027, 7, 1⟩ = false := by decide
 example : provisoriumGrenze false 1200 2400 0 = none ∧ verpflichtungBeiFaelligkeit true true = .ja ∧
     verpflichtungBeiFaelligkeit true false = .offen ∧ verpflichtungBeiFaelligkeit false true = .offen := by decide
+
+-- Grenzfälle: Stichtage selbst, genau erreichte Quoten, kleinste Zahlen.
+example : weitereMitgliederZulaessig 2 2 = true ∧ weitereMitgliederZulaessig 1 1 = false := by decide
+example : vorstandssitzungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ 1 1 true true = .ja ∧ einberufungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja ∧
+    vetoWirksam .ja false ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja ∧ vorlageRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja ∧
+    vorlageRechtzeitig ⟨2027, 6, 1⟩ ⟨2027, 6, 30⟩ = .nein ∧ neuwahlRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja := by decide +kernel
+example : zuweisungAnKurieBeschlossen 1 0 = true ∧ kurieVertrauenEntzogen 1 0 = true ∧ obmannGewaehlt false 10 10 = true ∧
+    vertrauenEntzogen (abwahl 1 0 10) (kurieK 5) (kurieK 5) = .ja ∧ schriftlichBeschlossen true true 10 10 6 4 = true := by decide
+example : praesidiumBeschluss 3 1 1 0 false = false ∧ praesidiumBeschluss 4 4 3 1 false = true ∧ praesidiumBeschluss 4 3 1 2 true = false ∧
+    personalSchriftlich true 4 4 = true ∧ provisoriumGrenze false 1200 2400 12 = some 200 := by decide
 
 end AustrianLawLean.AerzteG.Kammerorgane

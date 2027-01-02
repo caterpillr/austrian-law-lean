@@ -6,8 +6,8 @@ import AustrianLawLean.AerzteG.Erloeschen
 # Ärztegesetz 1998: Ärztekammern in den Bundesländern, Mitgliedschaft, Kurien, Sektionen (§§ 66 bis 73)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Ärztegesetz 1998 (ÄrzteG 1998, Gesetzesnummer `10011138`):
-§ 66 (`NOR40114444`), § 66a (`NOR40250636`), § 66b (`NOR40279718`), § 66c (`NOR40071983`), § 67 (`NOR12142704`), § 68 (`NOR40107052`), § 69 (`NOR12142706`),
-§ 70 (`NOR40071986`), § 71 (`NOR40190765`), § 72 (`NOR40260705`), § 73 (`NOR40152957`).
+§ 66 (`NOR40114444`), § 66a (`NOR40250636`), § 66b (`NOR40279714`), § 66c (`NOR40114466`), § 67 (`NOR40225256`), § 68 (`NOR40165465`), § 69 (`NOR12142707`),
+§ 70 (`NOR40114446`), § 71 (`NOR40215273`), § 72 (`NOR40260700`), § 73 (`NOR40150145`).
 
 Zitate:
 * **§ 68 Abs 1 ÄrzteG** (Auszug): „Bezieher einer Alters- oder ständigen Invaliditätsversorgung aus dem Wohlfahrtsfonds sind ordentliche Kammerangehörige, wenn sie auf Grund regelmäßiger ärztlicher Tätigkeit fortlaufend Beiträge zum Wohlfahrtsfonds und die Kammerumlage entrichten.“
@@ -477,5 +477,11 @@ example : zusaetzlicherVizeWaehlbar true .angestellte .niedergelassene = true �
     vizepraesident false false true = false := by decide
 example : ordentlich { muster with amtsarzt := true, nurAmtsaerztlich := true } = false ∧ ordentlich { muster with amtsarzt := true } = true ∧
     ausserordentlichEintragbar { muster with amtsarzt := true, nurAmtsaerztlich := true } = true := by decide
+
+-- Grenzfälle
+example : kurie ⟨2027, 1, 1⟩ { nurAngestellt with freiberuflich := true, erklaerungSatz3 := true } = .kurie .angestellte ∧
+    kurie ⟨2027, 1, 1⟩ { gemischt with andereKvVertraege := 1 } = .kurie .angestellte := by decide +kernel
+example : bekanntgabeRechtzeitig true ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ true true = .ja := by decide +kernel
+example : sektion .angestellte { beide with allgemeinmedizin := false } = some .turnus := by decide
 
 end AustrianLawLean.AerzteG.Kammerzugehoerigkeit

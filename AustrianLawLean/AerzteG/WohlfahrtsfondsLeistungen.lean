@@ -5,8 +5,8 @@ import AustrianLawLean.Grundlagen.Wertung
 # Ärztegesetz 1998: Leistungen des Wohlfahrtsfonds: Alter, Invalidität, Kinder, Hinterbliebene, Krankheit (§§ 96 bis 107)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Ärztegesetz 1998 (ÄrzteG 1998, Gesetzesnummer `10011138`):
-§ 96 (`NOR40152967`), § 96a (`NOR40071966`), § 97 (`NOR40072015`), § 98 (`NOR40107053`), § 99 (`NOR40072017`), § 100 (`NOR40190773`), § 101 (`NOR40152968`), § 102 (`NOR40114447`),
-§ 103 (`NOR40022283`), § 104 (`NOR40072018`), § 105 (`NOR12142743`), § 106 (`NOR40071975`), § 107 (`NOR40114448`).
+§ 96 (`NOR40072003`), § 96a (`NOR40072004`), § 97 (`NOR40072005`), § 98 (`NOR40114424`), § 99 (`NOR40072007`), § 100 (`NOR40072008`), § 101 (`NOR40114425`), § 102 (`NOR40114426`),
+§ 103 (`NOR40022930`), § 104 (`NOR40114427`), § 105 (`NOR12142743`), § 106 (`NOR40114428`), § 107 (`NOR40114429`).
 
 **Gesetz und Satzung:** Was nur die Satzung bestimmt, ist ein eigener Eingang; ist er unbekannt, ist das Ergebnis offen. Pflichtleistungen (§ 98 Abs 1) und Kannleistungen (§ 98 Abs 1a) bleiben getrennt.
 
@@ -565,5 +565,9 @@ example : krankengeldWochen 60 (some 80) = some 52 ∧ krankengeldWochen 60 (som
 example : mutterschutzGleichgestellteWochen false 16 = 16 ∧ mutterschutzGleichgestellteWochen false 28 = 20 ∧ mutterschutzGleichgestellteWochen true 16 = 0 := by decide
 example : kostenbeitragHoechstens true (some true) 500 = some 500 ∧ kostenbeitragHoechstens false (some true) 500 = some 0 ∧
     kostenbeitragHoechstens true (some false) 500 = some 0 ∧ kostenbeitragHoechstens true none 500 = none := by decide
+
+-- Grenzfälle
+example : invaliditaetsversorgung true .ja .nein ⟨2027, 1, 1⟩ none (some 6) = .ja := by decide +kernel
+example : ausschluss { eheNach65 with schliessung := ⟨2020, 5, 1⟩ } = .nein := by decide +kernel
 
 end AustrianLawLean.AerzteG.WohlfahrtsfondsLeistungen

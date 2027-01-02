@@ -6,7 +6,7 @@ import AustrianLawLean.AerzteG.Verschwiegenheit
 /-!
 # Meldepflichten nach dem Ärztegesetz 1998 für die Übersicht
 
-Die Zeilen der Seite „Meldepflichten“ zu § 13a Abs 3 (`NOR40260689`), § 29 Abs 1 (`NOR40225251`), § 54 Abs 4 bis 6 (`NOR40217871`) und § 68 Abs 3 (`NOR40107052`)
+Die Zeilen der Seite „Meldepflichten“ zu § 13a Abs 3 (`NOR40260689`), § 29 Abs 1 (`NOR40225251`), § 54 Abs 4 bis 6 (`NOR40217871`) und § 68 Abs 3 (`NOR40165465`)
 Ärztegesetz 1998. Abgerufen am 1. Jänner 2027.
 
 Keine Rechtsauskunft. Siehe README.

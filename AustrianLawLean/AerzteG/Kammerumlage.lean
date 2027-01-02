@@ -4,7 +4,7 @@ import AustrianLawLean.AerzteG.Kammerzugehoerigkeit
 # Ärztegesetz 1998: Kammerumlage, Kurienumlage, Rückstände, Schlichtung vor Klage, Ordnungsstrafen (§§ 91 bis 95)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Ärztegesetz 1998 (ÄrzteG 1998, Gesetzesnummer `10011138`):
-§ 91 (`NOR40152966`), § 93 (`NOR40072014`), § 94 (`NOR40260708`), § 95 (`NOR40072013`). § 92 ist nicht mehr enthalten.
+§ 91 (`NOR40150148`), § 93 (`NOR40072001`), § 94 (`NOR40260706`), § 95 (`NOR40022923`). § 92 ist nicht mehr enthalten.
 
 Zitate:
 * **§ 91 Abs 3 ÄrzteG** (Auszug): „Die Höchstgrenze der Kammerumlage beträgt 3 vH der Einnahmen (Einkünfte) aus ärztlicher Tätigkeit einschließlich der Umsatzanteile an Gruppenpraxen.“
@@ -320,5 +320,13 @@ example : klageEinbringbar (some ⟨2027, 1, 11⟩) (some ⟨2027, 3, 1⟩) ⟨2
 example : nichtEingerechnetBis ⟨2027, 1, 11⟩ none = ⟨2027, 4, 11⟩ ∧ nichtEingerechnetBis ⟨2027, 1, 11⟩ (some ⟨2027, 2, 1⟩) = ⟨2027, 2, 1⟩ ∧
     nichtEingerechnetBis ⟨2027, 1, 11⟩ (some ⟨2027, 5, 1⟩) = ⟨2027, 4, 11⟩ := by decide +kernel
 example : hoechststrafe .stoerung = 145000 ∧ hoechststrafe (.pflichten true) = 0 := by decide
+
+-- Grenzfälle
+example : umlageImRahmen 4000 100000 100000 4000 = .offen ∧ verhaengungZulaessig .stoerung 1 false = true ∧
+    verhaengungZulaessig .stoerung 0 false = false := by decide
+example : abfuhrTraegerRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 11⟩ = .ja ∧ abfuhrDienstgeberRechtzeitig 2027 11 ⟨2027, 12, 16⟩ = .nein ∧
+    abfuhrDienstgeberRechtzeitig 2027 12 ⟨2028, 1, 14⟩ = .ja ∧ abfuhrDienstgeberRechtzeitig 2027 12 ⟨2028, 1, 18⟩ = .nein := by decide +kernel
+example : klageEinbringbar (some ⟨2027, 1, 11⟩) (some ⟨2027, 1, 11⟩) ⟨2027, 1, 11⟩ = .ja ∧
+    klageEinbringbar (some ⟨2027, 1, 11⟩) (some ⟨2027, 6, 1⟩) ⟨2027, 4, 11⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.AerzteG.Kammerumlage

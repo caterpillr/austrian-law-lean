@@ -5,8 +5,8 @@ import AustrianLawLean.AerzteG.Erloeschen
 # Ärztegesetz 1998: Wohlfahrtsfonds: Beiträge, Befreiung, Überweisung, Rückersatz, Verwaltung (§§ 96a, 108 bis 116a)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Ärztegesetz 1998 (ÄrzteG 1998, Gesetzesnummer `10011138`):
-§ 108 (`NOR40072021`), § 108a (`NOR40032975`), § 109 (`NOR40250637`), § 110 (`NOR40071977`), § 110a (`NOR40072022`), § 111 (`NOR40072023`), § 112 (`NOR40107054`), § 113 (`NOR40152970`), § 114 (`NOR40152971`),
-§ 115 (`NOR40072027`), § 116 (`NOR40152972`), § 116a (`NOR40072029`).
+§ 108 (`NOR40072012`), § 108a (`NOR40072000`), § 109 (`NOR40250637`), § 110 (`NOR40072014`), § 110a (`NOR40072015`), § 111 (`NOR40022938`), § 112 (`NOR40080336`), § 113 (`NOR40150149`), § 114 (`NOR40150150`),
+§ 115 (`NOR40072019`), § 116 (`NOR40150151`), § 116a (`NOR40072021`).
 
 Zitate:
 * **§ 109 Abs 1 ÄrzteG** (Auszug): „in deren Bereich sie zuerst den ärztlichen oder zahnärztlichen Beruf aufgenommen haben, solange diese Tätigkeit aufrecht ist.“
@@ -386,5 +386,8 @@ example : rueckersatzFaellig .verzicht ⟨2027, 1, 1⟩ ⟨2030, 1, 1⟩ false f
     rueckersatzFaellig .einstellung ⟨2027, 1, 1⟩ ⟨2030, 1, 2⟩ true false = false ∧
     rueckersatzFaellig .einstellung ⟨2027, 1, 1⟩ ⟨2030, 1, 2⟩ false true = false ∧
     rueckersatzFaellig .streichung ⟨2027, 1, 1⟩ ⟨2027, 1, 2⟩ false false = true := by decide +kernel
+
+-- Grenzfälle
+example : grundgehalt 100 60 40 = some 0 ∧ vorsitzGewaehlt 5 5 = true ∧ ausschussBeschluss 6 6 2 1 = true := by decide
 
 end AustrianLawLean.AerzteG.WohlfahrtsfondsBeitraege
