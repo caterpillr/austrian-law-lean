@@ -8,7 +8,7 @@ import AustrianLawLean.Elektrizitaet.Strafrahmen
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Oberösterreich, Oö. ElWOG 2006, Gesetzesnummer 20000397, Gesamtfassung am 2. Jänner 2027. Dokumentnummer
-des § 63: `LOO40018850` (in Fassung seit 23. Juni 2018; davor `LOO40015787` 18. Dezember 2014 bis 22. Juni 2018 und ältere). Für Taten
+des § 63: `LOO40018850` (in Fassung seit 23. Juni 2018; davor 18. Dezember 2014 bis 22. Juni 2018 und ältere). Für Taten
 vor dem 23. Juni 2018 gibt das Modell `offen` aus.
 
 Zitate (Wortlaut der Gesamtfassung):

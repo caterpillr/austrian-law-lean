@@ -25,10 +25,10 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
     **Antwort:** Ja. Die Anlage hat mehr als 500 kW, also ist sie nach § 6 Abs 1 genehmigungspflichtig, es sei denn, eine Ausnahme nach
     § 6 Abs 2 trifft zu. Weil sie höchstens 1000 kW hat, gilt das vereinfachte Verfahren (§ 9 Abs 1 lit b K-ElWOG 2011). -/
 theorem frage_krnt_800kw_genehmigung :
-    AustrianLawLean.KrntElWOG.genehmigungspflicht ⟨2026, 1, 2⟩ 800 nein = ja := by decide
+    AustrianLawLean.KrntElWOG.genehmigungspflicht ⟨2026, 1, 2⟩ 800 nein nein = ja := by decide
 
 theorem frage_krnt_800kw_vereinfacht :
-    AustrianLawLean.KrntElWOG.vereinfachtesVerfahren ⟨2026, 1, 2⟩ 800 nein nein = ja := by decide
+    AustrianLawLean.KrntElWOG.vereinfachtesVerfahren ⟨2026, 1, 2⟩ 800 nein nein nein = ja := by decide
 
 /-- **Frage:** Ihre Genehmigung in Kärnten ist am 10. Jänner 2024 rechtskräftig geworden, und Sie haben mit dem Bau noch nicht begonnen.
     Erlischt die Genehmigung am 12. Jänner 2027?
@@ -42,14 +42,14 @@ theorem frage_krnt_baubeginn_erloeschen :
     **Antwort:** Nein. Wasserkraftanlagen bis 400 kW sind nach § 6 Abs 2 Z 1 Oö. ElWOG 2006 bewilligungsfrei. Vor der Errichtung müssen Sie das
     Einvernehmen mit dem Netzbetreiber herstellen (§ 6 Abs 4). -/
 theorem frage_ooe_wasserkraft_350kw :
-    AustrianLawLean.OoeElWOG.bewilligungspflicht ⟨2026, 1, 2⟩ .wasserkraft 350 nein nein = nein := by decide
+    AustrianLawLean.OoeElWOG.bewilligungspflicht ⟨2026, 1, 2⟩ .wasserkraft 350 nein nein nein = nein := by decide
 
 /-- **Frage:** In Oberösterreich wollen Sie eine Photovoltaikanlage mit 1 200 kW auf dem Dach eines bestehenden Parkdecks errichten.
     Brauchen Sie eine Bewilligung?
     **Antwort:** Nein, wenn das Parkdeck eine künstliche Struktur ist, deren Hauptziel nicht die Solarenergie ist. Dann befreit § 6 Abs 2
     Z 1a Oö. ElWOG 2006 auch Anlagen über 1 000 kW. Ohne diese Befreiung brauchen Sie eine Bewilligung. -/
 theorem frage_ooe_pv_parkdeck :
-    AustrianLawLean.OoeElWOG.bewilligungspflicht ⟨2026, 1, 2⟩ .photovoltaik 1200 ja nein = nein := by decide
+    AustrianLawLean.OoeElWOG.bewilligungspflicht ⟨2026, 1, 2⟩ .photovoltaik 1200 nein ja nein = nein := by decide
 
 /-- **Frage:** Ein Verteilernetzbetreiber in Oberösterreich mit 60 000 angeschlossenen Kunden betreibt ein Netz ohne Konzession. Welche Strafe
     droht ihm?
@@ -62,7 +62,7 @@ theorem frage_ooe_netz_ohne_konzession_klein :
     **Antwort:** Nein. Photovoltaikanlagen mit weniger als 1 000 kWp sind nach § 5 Abs 2 Z 5 StmkElWOG 2005 ausgenommen. Ab 1 000 kWp
     brauchen Sie eine Genehmigung, auch wenn die Anlage nur 1 000 kWp hat. -/
 theorem frage_stmk_pv_800kwp :
-    AustrianLawLean.StmkElWOG.genehmigungspflicht ⟨2026, 1, 2⟩ 800 true nein = nein := by decide
+    AustrianLawLean.StmkElWOG.genehmigungspflicht ⟨2026, 1, 2⟩ 800 true nein nein = nein := by decide
 
 /-- **Frage:** Ihre Erzeugungsanlage in der Steiermark steht seit dem 20. Mai 2020 still. Erlischt die Genehmigung am 1. Juli 2025?
     **Antwort:** Ja, wenn der Betrieb bis dahin nicht wieder aufgenommen ist und die Behörde die Frist nicht verlängert hat. Nach § 17 Abs 1

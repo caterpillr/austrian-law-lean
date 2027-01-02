@@ -10,8 +10,8 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Oberösterreich, Oö. Elektrizitätswirtschafts- und -organisationsgesetz 2006 (Oö. ElWOG 2006), Gesetzesnummer
 20000397, Gesamtfassung am 2. Jänner 2027. Dokumentnummern: § 6 `LOO40025542` (in Fassung seit 22. November 2024; davor
-`LOO40023726` 21. Dezember 2022 bis 21. November 2024, `LOO40023490` 20. April 2022 bis 20. Dezember 2022, `LOO40018833` 23. Juni 2018
-bis 19. April 2022 und ältere), § 16 `LOO40018838` (seit 23. Juni 2018; davor `LOO40008979` 30. August 2008 bis 22. Juni 2018).
+21. Dezember 2022 bis 21. November 2024, 20. April 2022 bis 20. Dezember 2022, 23. Juni 2018
+bis 19. April 2022 und ältere), § 16 `LOO40018838` (seit 23. Juni 2018; davor 30. August 2008 bis 22. Juni 2018).
 Vor dem jeweiligen Fassungsdatum sind die Fassungen nicht gelesen; die Funktionen geben dort `offen`.
 
 Zitate (Wortlaut der Gesamtfassung):
@@ -43,6 +43,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * Z 3 bis 6 (Krankenanstalten, Bergrecht, Gewerberecht, Leitungsanlagen) sind als Eingabe `ausnahme` übernommen, nicht gelesen.
 * Die Frist des § 16 Abs 1 Z 2 beginnt mit der Fertigstellung (Z 1), die des Z 3 mit dem Beginn der Unterbrechung; das Modell rechnet
   die Fristen mit `Elektrizitaet.Erloeschen`.
+* Ab dem 1. Januar 2027 gilt für erneuerbare Anlagen das Erneuerbaren-Ausbau-Beschleunigungsgesetz (EABG); ob das Landesgesetz daneben
+  gilt, hat das Modell nicht geprüft: `erneuerbar` nicht `nein` ergibt `offen`. Die Erlöschensregeln und Strafen sind nicht so gesperrt.
 * § 16 Abs 2 sagt „hat … zu verlängern“ bei einem Antrag vor Fristablauf. Ein anhängiger Antrag (`anhaengig`) hemmt die Frist bis zur
   Entscheidung: das Modell rechnet ihn als erledigt, also `nein`. Eine bewilligte Verlängerung (`verlaengert`) gibt `offen`, weil das
   neue Ende nicht bekannt ist.
@@ -108,11 +110,17 @@ def schwelleKW : Art → Nat
 /-- Befreit nach Größe: höchstens die Grenze der Art (ganze kW). -/
 def befreitNachGroesse (art : Art) (kw : Nat) : Bool := decide (kw ≤ schwelleKW art)
 
-/-- § 6 Abs 1 und 2: Bewilligungspflicht für die Errichtung, wesentliche Änderung oder den Betrieb. `aufStruktur`: Photovoltaik auf
-    künstlichen Strukturen (Z 1a zweiter Halbsatz); `ausnahme`: Z 3 bis 6, nicht geprüft. Vor dem 22. November 2024 `offen`. -/
-def bewilligungspflicht (stichtag : Datum) (art : Art) (kw : Nat) (aufStruktur ausnahme : Wertung) : Wertung :=
+/-- Ab dem 1. Januar 2027 bestimmt das Erneuerbaren-Ausbau-Beschleunigungsgesetz den Geltungsbereich für Anlagen aus erneuerbarer
+    Energie (vgl. `Elektrizitaet/Strafrahmen`); das Modell prüft das nicht und gibt für erneuerbare Anlagen `offen` aus. -/
+def eabgAb : Datum := ⟨2027, 1, 1⟩
+
+/-- § 6 Abs 1 und 2: Bewilligungspflicht für die Errichtung, wesentliche Änderung oder den Betrieb. `erneuerbar`: Anlage aus erneuerbarer
+    Energie (ab 1. Januar 2027 `offen`, wenn nicht `nein`); `aufStruktur`: Photovoltaik auf künstlichen Strukturen (Z 1a zweiter
+    Halbsatz); `ausnahme`: Z 3 bis 6, nicht geprüft. Vor dem 22. November 2024 `offen`. -/
+def bewilligungspflicht (stichtag : Datum) (art : Art) (kw : Nat) (erneuerbar aufStruktur ausnahme : Wertung) : Wertung :=
   if Datum.le fassungAb6 stichtag then
-    (if befreitNachGroesse art kw then nein
+    (if Datum.le eabgAb stichtag && !(erneuerbar = nein) then offen
+     else if befreitNachGroesse art kw then nein
      else if art = .photovoltaik then und (nicht aufStruktur) (nicht ausnahme)
      else nicht ausnahme)
   else offen
@@ -146,22 +154,22 @@ def erloschen (rechtskraft fertig seit stichtag : Datum)
 /-! ## Beispiele -/
 
 /-- Wasserkraft: 400 kW befreit, 401 kW bewilligungspflichtig (Ausnahme offen: offen, sonst ja). -/
-example : bewilligungspflicht ⟨2025, 1, 1⟩ .wasserkraft 400 nein offen = nein := by decide
-example : bewilligungspflicht ⟨2025, 1, 1⟩ .wasserkraft 401 nein nein = ja := by decide
-example : bewilligungspflicht ⟨2025, 1, 1⟩ .wasserkraft 401 nein offen = offen := by decide
+example : bewilligungspflicht ⟨2025, 1, 1⟩ .wasserkraft 400 nein nein offen = nein := by decide
+example : bewilligungspflicht ⟨2025, 1, 1⟩ .wasserkraft 401 nein nein nein = ja := by decide
+example : bewilligungspflicht ⟨2025, 1, 1⟩ .wasserkraft 401 nein nein offen = offen := by decide
 
 /-- Sonstige Anlagen: 5 kW befreit, 6 kW nicht. -/
-example : bewilligungspflicht ⟨2025, 1, 1⟩ .sonstige 5 nein nein = nein := by decide
-example : bewilligungspflicht ⟨2025, 1, 1⟩ .sonstige 6 nein nein = ja := by decide
+example : bewilligungspflicht ⟨2025, 1, 1⟩ .sonstige 5 nein nein nein = nein := by decide
+example : bewilligungspflicht ⟨2025, 1, 1⟩ .sonstige 6 nein nein nein = ja := by decide
 
 /-- Photovoltaik: bis 1000 kW befreit, 1001 kW bewilligungspflichtig; eine Anlage über 1000 kW auf einer künstlichen Struktur ist befreit. -/
-example : bewilligungspflicht ⟨2025, 1, 1⟩ .photovoltaik 1000 nein nein = nein := by decide
-example : bewilligungspflicht ⟨2025, 1, 1⟩ .photovoltaik 1001 nein nein = ja := by decide
-example : bewilligungspflicht ⟨2025, 1, 1⟩ .photovoltaik 1001 ja nein = nein := by decide
+example : bewilligungspflicht ⟨2025, 1, 1⟩ .photovoltaik 1000 nein nein nein = nein := by decide
+example : bewilligungspflicht ⟨2025, 1, 1⟩ .photovoltaik 1001 nein nein nein = ja := by decide
+example : bewilligungspflicht ⟨2025, 1, 1⟩ .photovoltaik 1001 nein ja nein = nein := by decide
 
 /-- Vor dem 22. November 2024 gibt es kein Ergebnis. -/
-example : bewilligungspflicht ⟨2024, 11, 21⟩ .sonstige 6 nein nein = offen := by decide
-example : bewilligungspflicht ⟨2024, 11, 22⟩ .sonstige 6 nein nein = ja := by decide
+example : bewilligungspflicht ⟨2024, 11, 21⟩ .sonstige 6 nein nein nein = offen := by decide
+example : bewilligungspflicht ⟨2024, 11, 22⟩ .sonstige 6 nein nein nein = ja := by decide
 
 /-- Erlöschen Z 1: Rechtskraft am Mittwoch 10. Jänner 2024, Fertigstellung nicht angezeigt; das Fünfjahresende ist Mittwoch 10. Jänner 2029. -/
 example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 10⟩ nein nein nein = nein := by decide
