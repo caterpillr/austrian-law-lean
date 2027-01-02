@@ -1,0 +1,31 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001269",
+  "indizes": [
+    "94 Sanitätsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ LSR-G",
+      "gesetzesnummer": "20001269",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40075213",
+      "dateien": [
+        "AustrianLawLean/NOeLSRG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LSR-G",
+      "gesetzesnummer": "20001269",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40075216",
+      "dateien": [
+        "AustrianLawLean/NOeLSRG/Gesetz.lean"
+      ]
+    }
+  ]
+}

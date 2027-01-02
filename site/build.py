@@ -2692,6 +2692,13 @@ FRAGEN_GRUPPE = {
     "KulturFoerderung": 5,  # AustrianLawLean/Fragen/KulturFoerderung.lean (Kulturförderung Tirol, Vorarlberg, Oberösterreich: Immunität, Kunst am Bau, Beiräte)
     "GeodatenLaender": 2,  # AustrianLawLean/Fragen/GeodatenLaender.lean
     "PersonalvertretungVorarlberg": 2,  # AustrianLawLean/Fragen/PersonalvertretungVorarlberg.lean (LPVG und GPVG Vorarlberg: Wahlen)
+    "VlbgSchulerhaltung": 2,  # AustrianLawLean/Fragen/VlbgSchulerhaltung.lean
+    "GemeindeverbaendeVorarlberg": 7,  # AustrianLawLean/Fragen/GemeindeverbaendeVorarlberg.lean (Gemeindeverbände Vbg.: Vergaben, Ausschuss, Austritt)
+    "Tieraerztekammer": 2,  # AustrianLawLean/Fragen/Tieraerztekammer.lean (TÄKG: Mitgliedschaft, Versorgungsfonds, Notstandsfonds, Disziplin)
+    "Tiergesundheitsfonds": 6,  # AustrianLawLean/Fragen/Tiergesundheitsfonds.lean (Vorarlberg: Beiträge, Bagatellgrenze, Entschädigung)
+    "Landessanitaetsrat": 2,  # AustrianLawLean/Fragen/Landessanitaetsrat.lean (Landessanitätsrat Salzburg und Niederösterreich: Amtsdauer, Beschlüsse)
+    "GemeindearztLSR": 7,  # AustrianLawLean/Fragen/GemeindearztLSR.lean
+    "LandeskontrolleOmbud": 2,  # AustrianLawLean/Fragen/LandeskontrolleOmbud.lean (Kontrollinitiative Steiermark, Landesvolksanwalt Tirol, Landesumweltanwaltschaft Burgenland)
 }
 
 

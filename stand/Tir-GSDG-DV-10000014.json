@@ -1,0 +1,86 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "10000014",
+  "indizes": [
+    "9400 Gemeindesanitätsdienst, Sprengelärzte"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir GSDG-DV",
+      "gesetzesnummer": "10000014",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40014000",
+      "dateien": [
+        "AustrianLawLean/TirGSDGDV/Durchfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir GSDG-DV",
+      "gesetzesnummer": "10000014",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40014001",
+      "dateien": [
+        "AustrianLawLean/TirGSDGDV/Durchfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir GSDG-DV",
+      "gesetzesnummer": "10000014",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40014002",
+      "dateien": [
+        "AustrianLawLean/TirGSDGDV/Durchfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir GSDG-DV",
+      "gesetzesnummer": "10000014",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40014003",
+      "dateien": [
+        "AustrianLawLean/TirGSDGDV/Durchfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir GSDG-DV",
+      "gesetzesnummer": "10000014",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40014004",
+      "dateien": [
+        "AustrianLawLean/TirGSDGDV/Durchfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir GSDG-DV",
+      "gesetzesnummer": "10000014",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40014005",
+      "dateien": [
+        "AustrianLawLean/TirGSDGDV/Durchfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir GSDG-DV",
+      "gesetzesnummer": "10000014",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40014006",
+      "dateien": [
+        "AustrianLawLean/TirGSDGDV/Durchfuehrung.lean"
+      ]
+    }
+  ]
+}

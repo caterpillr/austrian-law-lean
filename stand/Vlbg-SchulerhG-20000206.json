@@ -1,0 +1,42 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000206",
+  "indizes": [
+    "30 Schulwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Vlbg. SchulerhG",
+      "gesetzesnummer": "20000206",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LVB40042046",
+      "dateien": [
+        "AustrianLawLean/VlbgSchulerhaltungsG/Beitraege.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vlbg. SchulerhG",
+      "gesetzesnummer": "20000206",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LVB40036089",
+      "dateien": [
+        "AustrianLawLean/VlbgSchulerhaltungsG/Beitraege.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vlbg. SchulerhG",
+      "gesetzesnummer": "20000206",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LVB40036090",
+      "dateien": [
+        "AustrianLawLean/VlbgSchulerhaltungsG/Verfahren.lean"
+      ],
+      "land": "Vorarlberg"
+    }
+  ]
+}

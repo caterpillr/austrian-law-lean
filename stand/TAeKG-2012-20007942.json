@@ -29,6 +29,78 @@
       "dateien": [
         "AustrianLawLean/TAeKG/Disziplinar.lean"
       ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40237570",
+      "historisch": [
+        "NOR40141826",
+        "NOR40150270",
+        "NOR40237568"
+      ],
+      "dateien": [
+        "AustrianLawLean/TAeKG/Mitgliedschaft.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40233150",
+      "historisch": [
+        "NOR40141867"
+      ],
+      "dateien": [
+        "AustrianLawLean/TAeKG/Fonds.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40259237",
+      "historisch": [
+        "NOR40141897"
+      ],
+      "dateien": [
+        "AustrianLawLean/TAeKG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40271102",
+      "historisch": [
+        "NOR40141899"
+      ],
+      "dateien": [
+        "AustrianLawLean/TAeKG/Strafen.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "TÄKG 2012 §45",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Fonds.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TÄKG 2012 §58",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Fonds.lean"
+      ]
     }
   ]
 }

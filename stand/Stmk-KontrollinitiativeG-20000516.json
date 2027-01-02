@@ -1,0 +1,69 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000516",
+  "indizes": [
+    "0012 Landesrechnungshof"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk. KontrollinitiativeG",
+      "gesetzesnummer": "20000516",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40008226",
+      "historisch": [
+        "LST40021584"
+      ],
+      "dateien": [
+        "AustrianLawLean/StmkKontrollG/Kontrollinitiative.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. KontrollinitiativeG",
+      "gesetzesnummer": "20000516",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40008227",
+      "dateien": [
+        "AustrianLawLean/StmkKontrollG/Kontrollinitiative.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. KontrollinitiativeG",
+      "gesetzesnummer": "20000516",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40008228",
+      "notiz": "ergänzend gelesen (Wahlberechtigung)",
+      "dateien": [
+        "AustrianLawLean/StmkKontrollG/Kontrollinitiative.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. KontrollinitiativeG",
+      "gesetzesnummer": "20000516",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40021352",
+      "notiz": "ergänzend gelesen (Antragslisten, Abs 2 und 3)",
+      "dateien": [
+        "AustrianLawLean/StmkKontrollG/Kontrollinitiative.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. KontrollinitiativeG",
+      "gesetzesnummer": "20000516",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40008230",
+      "dateien": [
+        "AustrianLawLean/StmkKontrollG/Kontrollinitiative.lean"
+      ]
+    }
+  ]
+}

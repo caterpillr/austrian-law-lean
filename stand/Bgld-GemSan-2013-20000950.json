@@ -1,0 +1,75 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000950",
+  "indizes": [
+    "9400 Gemeindesanitätsdienst, Sprengelärzte/innen"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld GemSan 2013",
+      "gesetzesnummer": "20000950",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40014750",
+      "dateien": [
+        "AustrianLawLean/BgldGSG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GemSan 2013",
+      "gesetzesnummer": "20000950",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40028494",
+      "dateien": [
+        "AustrianLawLean/BgldGSG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GemSan 2013",
+      "gesetzesnummer": "20000950",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40014752",
+      "dateien": [
+        "AustrianLawLean/BgldGSG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GemSan 2013",
+      "gesetzesnummer": "20000950",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40014753",
+      "dateien": [
+        "AustrianLawLean/BgldGSG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GemSan 2013",
+      "gesetzesnummer": "20000950",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG40014754",
+      "dateien": [
+        "AustrianLawLean/BgldGSG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GemSan 2013",
+      "gesetzesnummer": "20000950",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG40028495",
+      "dateien": [
+        "AustrianLawLean/BgldGSG/Gesetz.lean"
+      ]
+    }
+  ]
+}

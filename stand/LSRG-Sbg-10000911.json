@@ -1,0 +1,42 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000911",
+  "indizes": [
+    "10 Sanitätswesen und Umweltschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "LSRG Sbg",
+      "gesetzesnummer": "10000911",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB12010235",
+      "dateien": [
+        "AustrianLawLean/SbgLSRG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "LSRG Sbg",
+      "gesetzesnummer": "10000911",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB12010237",
+      "dateien": [
+        "AustrianLawLean/SbgLSRG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "LSRG Sbg",
+      "gesetzesnummer": "10000911",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB12010240",
+      "dateien": [
+        "AustrianLawLean/SbgLSRG/Gesetz.lean"
+      ]
+    }
+  ]
+}

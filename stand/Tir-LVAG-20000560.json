@@ -1,0 +1,38 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000560",
+  "indizes": [
+    "0003 Volksanwalt"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. LVAG",
+      "gesetzesnummer": "20000560",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40053534",
+      "historisch": [
+        "LTI40052507",
+        "LTI40040596"
+      ],
+      "dateien": [
+        "AustrianLawLean/TirLVAG/Landesvolksanwalt.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. LVAG",
+      "gesetzesnummer": "20000560",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40049094",
+      "historisch": [
+        "LTI40036250"
+      ],
+      "dateien": [
+        "AustrianLawLean/TirLVAG/Landesvolksanwalt.lean"
+      ]
+    }
+  ]
+}

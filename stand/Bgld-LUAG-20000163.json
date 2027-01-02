@@ -1,0 +1,75 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000163",
+  "indizes": [
+    "8050 Umweltanwaltschaft, Umweltinformation, Umweltschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. LUAG",
+      "gesetzesnummer": "20000163",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40025308",
+      "notiz": "ergänzend gelesen (Parteistellung; nicht modelliert)",
+      "dateien": [
+        "AustrianLawLean/BgldLUAG/Umweltanwaltschaft.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LUAG",
+      "gesetzesnummer": "20000163",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG40025309",
+      "historisch": [
+        "LBG40002849"
+      ],
+      "dateien": [
+        "AustrianLawLean/BgldLUAG/Umweltanwaltschaft.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LUAG",
+      "gesetzesnummer": "20000163",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG40025310",
+      "historisch": [
+        "LBG40002850"
+      ],
+      "dateien": [
+        "AustrianLawLean/BgldLUAG/Umweltanwaltschaft.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LUAG",
+      "gesetzesnummer": "20000163",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LBG40026236",
+      "historisch": [
+        "LBG40025311"
+      ],
+      "dateien": [
+        "AustrianLawLean/BgldLUAG/Umweltanwaltschaft.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LUAG",
+      "gesetzesnummer": "20000163",
+      "land": "Burgenland",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LBG40026238",
+      "notiz": "nicht gelesen: im Zwischenspeicher leer",
+      "dateien": [
+        "AustrianLawLean/BgldLUAG/Umweltanwaltschaft.lean"
+      ]
+    }
+  ]
+}
