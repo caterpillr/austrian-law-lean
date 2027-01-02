@@ -229,9 +229,10 @@ inductive Zugeteilt
 
 /-- § 48b Abs 1 bis 3: Gilt die Regel für eine Person, die an eine Pädagogische Hochschule außerhalb der Praxisschule zugeteilt ist?
     § 48b Abs 1 und 2 nennen „Lehrpersonen“, Abs 3 auch Landesvertragslehrpersonen. § 48i gilt „gegebenenfalls“ (offen).
+    Für Zugeteilte an der Praxisschule sagt § 48b nichts (offen).
     @key p48b/abs1/satz1 @key p48b/abs1/satz2 @key p48b/abs2 @key p48b/abs3 -/
 def regelAnwendbar (wer : Zugeteilt) (ausserhalbPraxisschule : Bool) (r : Regel48b) : Wertung :=
-  if !ausserhalbPraxisschule then .nein
+  if !ausserhalbPraxisschule then .offen
   else match r, wer with
     | .p48oAbs3Bis6, _ | .p48p, _ | .p48q, _ => .ja
     | .p40a, .lehrperson | .blvg, .lehrperson => .nein
@@ -247,7 +248,7 @@ example : regelAnwendbar .lehrperson true .p48gBis48h = .ja ∧ regelAnwendbar .
     regelAnwendbar .lehrperson true .blvg = .nein ∧ regelAnwendbar .lehrperson true .p48p = .ja ∧
     regelAnwendbar .lehrperson true .p48q = .ja ∧ regelAnwendbar .landesvertragslehrperson true .p48oAbs3Bis6 = .ja ∧
     regelAnwendbar .landesvertragslehrperson true .p48gBis48h = .offen ∧
-    regelAnwendbar .landesvertragslehrperson true .blvg = .offen ∧ regelAnwendbar .lehrperson false .p48p = .nein := by decide
+    regelAnwendbar .landesvertragslehrperson true .blvg = .offen ∧ regelAnwendbar .lehrperson false .p48p = .offen := by decide
 
 /-- § 48b Abs 1 Satz 2: 240 Urlaubsstunden, wenn die Dienstzuteilung vor dem 1. September 2013 begonnen hat und seither ununterbrochen
     andauert; sonst nennt der Satz kein Ausmaß (`none`, § 27a VBG).

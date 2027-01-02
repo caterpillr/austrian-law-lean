@@ -16,9 +16,10 @@ namespace AustrianLawLean.Fragen.VertragshochschullehrpersonenBund
 
 open AustrianLawLean.VBG.Hochschullehrpersonen in
 /-- **Frage:** Ich bin seit mehr als fünf Jahren mit befristeten Verträgen an einer Pädagogischen Hochschule in Österreich angestellt (Bund,
-Vertragshochschullehrperson). Bin ich jetzt unbefristet?
-**Antwort:** Ja, ab dem Überschreiten der fünf Jahre gilt Ihr letzter Vertrag als unbefristet. Genau fünf Jahre genügen noch nicht. -/
-theorem frage_vbgph_befristung : gilteAlsUnbefristet 60 0 = false ∧ gilteAlsUnbefristet 60 1 = true := by decide
+Vertragshochschullehrperson, nicht in der Funktion Assistenz). Bin ich jetzt unbefristet?
+**Antwort:** Ja, ab dem Überschreiten der fünf Jahre gilt Ihr letzter Vertrag als unbefristet. Genau fünf Jahre genügen noch nicht. Die
+Verträge müssen aufeinander folgen. Für die Assistenz ist die Frage offen. -/
+theorem frage_vbgph_befristung : gilteAlsUnbefristet false 60 0 = .nein ∧ gilteAlsUnbefristet false 60 1 = .ja := by decide
 
 /-! ## Lehrverpflichtung und Vergütung -/
 
@@ -32,10 +33,11 @@ theorem frage_vbgph_stunden :
     beauftragung (.normal .ph2 .keine) 801 1000 true true = .nein := by decide
 
 open AustrianLawLean.VBG.HochschulEntgelt in
-/-- **Frage:** Ich bin Vertragshochschullehrperson ph 1 an einer österreichischen Pädagogischen Hochschule, voll beschäftigt, ohne Sonderfall,
+/-- **Frage:** Ich bin Vertragshochschullehrperson ph 1 an einer österreichischen Pädagogischen Hochschule, voll beschäftigt, ohne Sonderfall (keine
+Institutsleitung, nicht überwiegend Forschung, Fortbildung oder Schulentwicklung),
 mit 352 Lehrveranstaltungsstunden. Bekomme ich im Jahr 2027 eine Lehrvergütung?
 **Antwort:** Ja, 121,30 Euro im Monat. Sie gebührt für die Stunden über 320; je 32 Stunden sind es in ph 1 121,30 Euro. -/
-theorem frage_vbgph_verguetung : lehrverguetung ⟨2027, 1, 1⟩ .ph1 .normal 352 1000 0 = some (12130, 12130) := by decide
+theorem frage_vbgph_verguetung : lehrverguetung ⟨2027, 1, 1⟩ .ph1 false .normal 352 1000 0 = some (12130, 12130) := by decide
 
 /-! ## Vertragslehrpersonen an Schulen -/
 

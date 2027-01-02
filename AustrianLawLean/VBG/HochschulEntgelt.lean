@@ -40,8 +40,11 @@ abgefragt.
 
 * **§ 48o Abs 3 und 5.** Die Institutsleitung fällt auch unter Abs 3 (Abs 2 ist nicht anzuwenden), Abs 5 sagt nicht, ob seine Zulage an die
   Stelle der Zulage nach Abs 3 tritt oder dazukommt. Die Funktionen geben beide Beträge getrennt und keine Summe.
-* **§ 48p Abs 5 und 6, Abs 5a.** Treffen ein niedrigerer Grenzwert (64 oder 160) und Teilbeschäftigung oder die Kürzung nach Abs 5a zusammen,
-  ist offen, ob Abs 6 und Abs 5a den ersetzten Grenzwert erfassen.
+* **§ 48p Abs 4 bis 6.** Abs 6 kürzt bei Teilbeschäftigung nur die „320 Lehrveranstaltungsstunden (Abs. 1)“; ob das auch für den ersetzten
+  Grenzwert (64 oder 160) gilt, sagt er nicht. Abs 5a nennt dagegen die Zahlen der Abs 1, 4 und 5 ausdrücklich. Wie Abs 5a und Teilbeschäftigung
+  zusammenwirken, ist nicht geregelt.
+* **§ 48o Abs 2 und § 48p.** Mit dem Fixentgelt der Assistenz sind alle Mehrleistungen abgegolten, § 48p nimmt die Assistenz aber nicht aus. Ob ihr
+  eine Lehrvergütung gebührt, lässt das Modell offen.
 
 ## Befunde
 
@@ -178,15 +181,15 @@ def anrechenbareStunden (gesamt praxisschule : Nat) : Nat := gesamt - praxisschu
 def satzCent (g : PH) : Nat := if g = .ph1 then 12130 else 6050
 
 /-- § 48p Abs 2 Schlussteil: Monatliche Vergütung in Cent (abgerundet, aufgerundet), aliquot für Stunden, die kein Vielfaches von 32 erreichen.
-    `none` vor dem 1. Juli 2026 oder bei offenem Grenzwert.
+    `none` vor dem 1. Juli 2026, bei offenem Grenzwert und für die Assistenz (Spannungen).
     @key p48p/abs2/s1 -/
-def lehrverguetung (tag : Datum) (g : PH) (t : Lehrtyp) (stunden promille monate : Nat) : Option (Nat × Nat) :=
-  if Datum.lt tag stand2026 then none
+def lehrverguetung (tag : Datum) (g : PH) (assistenz : Bool) (t : Lehrtyp) (stunden promille monate : Nat) : Option (Nat × Nat) :=
+  if Datum.lt tag stand2026 || assistenz then none
   else (schwelle t g promille monate).map (fun s => abUndAuf ((stunden * 10000 - s) * satzCent g) (32 * 10000))
 
 /-- Befund: Ohne Sonderfall entsteht bei voller Beschäftigung erst über 320 Stunden eine Vergütung. -/
 theorem vbg_ph_lehrverguetung_erst_ueber_320_stunden (g : PH) (n : Nat) (h : n ≤ 320) :
-    lehrverguetung ⟨2027, 1, 1⟩ g .normal n 1000 0 = some (0, 0) := by
+    lehrverguetung ⟨2027, 1, 1⟩ g false .normal n 1000 0 = some (0, 0) := by
   have e : n * 10000 - 320 * 10000 = 0 := by omega
   have t : Datum.lt ⟨2027, 1, 1⟩ stand2026 = false := by decide
   have s : schwelle .normal g 1000 0 = some (320 * 10000) := by simp [schwelle, grenzwert]
@@ -202,14 +205,15 @@ example : grenzwert .normal .ph1 = 320 ∧ grenzwert .institutsleitung .ph2 = 64
     schwelle .fortbildung .ph2 500 0 = none ∧ schwelle .normal .ph2 500 1 = none ∧
     anrechenbareStunden 400 30 = 370 ∧ anrechenbareStunden 20 30 = 0 := by decide
 
-example : lehrverguetung ⟨2027, 1, 1⟩ .ph1 .normal 352 1000 0 = some (12130, 12130) ∧
-    lehrverguetung ⟨2027, 1, 1⟩ .ph2 .normal 352 1000 0 = some (6050, 6050) ∧
-    lehrverguetung ⟨2027, 1, 1⟩ .ph2 .normal 321 1000 0 = some (189, 190) ∧
-    lehrverguetung ⟨2027, 1, 1⟩ .ph2 .institutsleitung 96 1000 0 = some (6050, 6050) ∧
-    lehrverguetung ⟨2027, 1, 1⟩ .ph2 .normal 192 500 0 = some (6050, 6050) ∧
-    lehrverguetung ⟨2027, 1, 1⟩ .ph2 .institutsleitung 200 500 0 = none ∧
-    lehrverguetung ⟨2026, 6, 30⟩ .ph2 .normal 352 1000 0 = none ∧
-    lehrverguetung ⟨2026, 7, 1⟩ .ph2 .normal 352 1000 0 = some (6050, 6050) := by decide
+example : lehrverguetung ⟨2027, 1, 1⟩ .ph1 false .normal 352 1000 0 = some (12130, 12130) ∧
+    lehrverguetung ⟨2027, 1, 1⟩ .ph2 false .normal 352 1000 0 = some (6050, 6050) ∧
+    lehrverguetung ⟨2027, 1, 1⟩ .ph2 false .normal 321 1000 0 = some (189, 190) ∧
+    lehrverguetung ⟨2027, 1, 1⟩ .ph2 false .institutsleitung 96 1000 0 = some (6050, 6050) ∧
+    lehrverguetung ⟨2027, 1, 1⟩ .ph2 false .normal 192 500 0 = some (6050, 6050) ∧
+    lehrverguetung ⟨2027, 1, 1⟩ .ph2 false .institutsleitung 200 500 0 = none ∧
+    lehrverguetung ⟨2027, 1, 1⟩ .ph2 true .normal 352 1000 0 = none ∧
+    lehrverguetung ⟨2026, 6, 30⟩ .ph2 false .normal 352 1000 0 = none ∧
+    lehrverguetung ⟨2026, 7, 1⟩ .ph2 false .normal 352 1000 0 = some (6050, 6050) := by decide
 
 /-! ## Ruhen der Vergütung (§ 48p Abs 3, § 15 Abs 5 GehG) -/
 

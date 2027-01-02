@@ -97,14 +97,16 @@ example : istVertragshochschullehrperson true true false = true ∧ istVertragsh
     abschnittIAnwendbar false true false = false ∧ abschnittIAnwendbar false false true = false ∧
     befristetDurchPerioden true = .ja ∧ befristetDurchPerioden false = .offen := by decide
 
-/-- § 48e Abs 6 Satz 2: Übersteigt die Gesamtdauer der befristeten Dienstverhältnisse fünf Jahre? Dauer in ganzen Monaten und weiteren Tagen.
+/-- § 48e Abs 6 Satz 2: Gilt das zuletzt eingegangene befristete Dienstverhältnis als unbefristet, weil die aufeinanderfolgenden Dienstverhältnisse
+    zusammen fünf Jahre übersteigen? Dauer in ganzen Monaten und weiteren Tagen. Für die Assistenz über fünf Jahre `offen` (Spannungen).
     § 4 Abs 4 gilt nicht (Satz 1). @key p48e/abs6/satz1 @key p48e/abs6/satz2 -/
-def gilteAlsUnbefristet (monate tage : Nat) : Bool := decide (60 < monate) || (decide (monate = 60) && decide (0 < tage))
+def gilteAlsUnbefristet (assistenz : Bool) (monate tage : Nat) : Wertung :=
+  if 60 < monate ∨ (monate = 60 ∧ 0 < tage) then (if assistenz then .offen else .ja) else .nein
 
 /-- Befund: Genau fünf Jahre übersteigen nicht, ein Tag mehr schon. -/
 theorem vbg_ph_befristet_nach_fuenf_jahren :
-    gilteAlsUnbefristet 60 0 = false ∧ gilteAlsUnbefristet 60 1 = true ∧ gilteAlsUnbefristet 61 0 = true ∧
-    gilteAlsUnbefristet 59 30 = false := by decide
+    gilteAlsUnbefristet false 60 0 = .nein ∧ gilteAlsUnbefristet false 60 1 = .ja ∧ gilteAlsUnbefristet false 61 0 = .ja ∧
+    gilteAlsUnbefristet false 59 30 = .nein ∧ gilteAlsUnbefristet true 60 0 = .nein ∧ gilteAlsUnbefristet true 60 1 = .offen := by decide
 
 /-- § 48e Abs 6 Satz 3: Neuerliches Dienstverhältnis oder Verwendung über die fünf Jahre hinaus nur bei Bewährung; die Bewährung genügt
     allein nicht.
