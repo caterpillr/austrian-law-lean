@@ -1,0 +1,51 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000898",
+  "indizes": [
+    "10 Dienst- und Personalvertretungsrecht der Landesbediensteten"
+  ],
+  "normen": [
+    {
+      "kurz": "OÖ BSG 2017",
+      "gesetzesnummer": "20000898",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LOO40017620",
+      "hash": "sha256:bc330dc3102d180ede35200c6f794b03ee53e59d8b200f8ebb215321c4f72510",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeBSG/Aufbewahrung.lean"
+      ]
+    },
+    {
+      "kurz": "OÖ BSG 2017",
+      "gesetzesnummer": "20000898",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LOO40017638",
+      "hash": "sha256:07e8509119232be4c7f0a821a0e673edbddd6ee913dfc9735d80112a75d2ce68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeBSG/Aufbewahrung.lean"
+      ]
+    },
+    {
+      "kurz": "OÖ BSG 2017",
+      "gesetzesnummer": "20000898",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LOO40017646",
+      "hash": "sha256:fa60f21060a9cd976b39930f474e1ee505619918720fcb8fecd01db8d1de547b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeBSG/Praeventionszeit.lean"
+      ]
+    }
+  ]
+}

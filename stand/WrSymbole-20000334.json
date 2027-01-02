@@ -1,0 +1,133 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000334",
+  "indizes": [
+    "70 Verfassungs- und Organisationsrecht (V)",
+    "70/20 Symbole und Ehrenzeichen"
+  ],
+  "normen": [
+    {
+      "kurz": "WrSymbole",
+      "land": "Wien",
+      "gesetzesnummer": "20000334",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40006301",
+      "hash": "sha256:bb95073171710f46b000ea9e0c0381eec21e571438ef3950ecbf82b322916d0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrSymbole/Wappen.lean"
+      ]
+    },
+    {
+      "kurz": "WrSymbole",
+      "land": "Wien",
+      "gesetzesnummer": "20000334",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40006302",
+      "hash": "sha256:778fc45d39509ea8a531480c2784c9be87abfe1b6832ff97fcadf1b15f153778",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrSymbole/Wappen.lean"
+      ]
+    },
+    {
+      "kurz": "WrSymbole",
+      "land": "Wien",
+      "gesetzesnummer": "20000334",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40006305",
+      "hash": "sha256:69ed0d61a81a7c9c4d8d0e4fd64a698374d7ee4cfa071284232e58b5fa55aebd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrSymbole/Wappen.lean"
+      ]
+    },
+    {
+      "kurz": "WrSymbole",
+      "land": "Wien",
+      "gesetzesnummer": "20000334",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40011281",
+      "hash": "sha256:bc3f2890cbec7e669280b7454ec3c96095a4ba7fa51a187cb73d5c436754fa96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrSymbole/Wappen.lean"
+      ]
+    },
+    {
+      "kurz": "WrSymbole",
+      "land": "Wien",
+      "gesetzesnummer": "20000334",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40006303",
+      "hash": "sha256:c0b84a1367538ba4f09c6477dd5d0e4a648f4a55cc3c5539af578443fc0c7d6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrSymbole/Wappen.lean"
+      ]
+    },
+    {
+      "kurz": "WrSymbole",
+      "land": "Wien",
+      "gesetzesnummer": "20000334",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40006304",
+      "hash": "sha256:187d6b3e70d42fbee2f6d0060a02e183f36921ceb5254a6b47522f78eec37123",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrSymbole/Wappen.lean"
+      ]
+    },
+    {
+      "kurz": "WrSymbole",
+      "land": "Wien",
+      "gesetzesnummer": "20000334",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40006307",
+      "hash": "sha256:b87403db653742452c21efd677fe44a8124d2e61f4c088643cb89a585181b7f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrSymbole/Wappen.lean"
+      ]
+    },
+    {
+      "kurz": "WrSymbole",
+      "land": "Wien",
+      "gesetzesnummer": "20000334",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40006308",
+      "hash": "sha256:cea1aab67bc584c28667a71e8d41ba8bd795f1c857f2966747ca93bc9fa11873",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrSymbole/Wappen.lean"
+      ]
+    },
+    {
+      "kurz": "WrSymbole",
+      "land": "Wien",
+      "gesetzesnummer": "20000334",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LWI40006309",
+      "dateien": [
+        "AustrianLawLean/WrSymbole/Wappen.lean"
+      ]
+    }
+  ]
+}

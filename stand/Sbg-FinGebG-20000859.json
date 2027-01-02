@@ -1,0 +1,37 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000859",
+  "indizes": [
+    "1 Landesverfassung und Landesverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. FinGebG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000859",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40015067",
+      "hash": "sha256:5ac06708518daa2d26c61027c3c8a0c51ca7746a1a94b30526b3ce53d8e97fcb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgFinGebG/Finanzgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. FinGebG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000859",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40024068",
+      "hash": "sha256:81afa6a707704a9cf5d0c9769071b8cc6583fc5143ea53acde57d588267f3b6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgFinGebG/Finanzgeschaeft.lean"
+      ]
+    }
+  ]
+}

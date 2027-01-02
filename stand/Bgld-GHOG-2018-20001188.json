@@ -1,0 +1,79 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001188",
+  "indizes": [
+    "1000 Gemeindeordnung"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. GHOG 2018",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001188",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40020329",
+      "hash": "sha256:9e81cf94022931e7bc3e38ccb7f03eb6644dbb663a9c81621cda411cc2d1b503",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BgldGHOG/Haftungsobergrenze.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GHOG 2018",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001188",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40020330",
+      "hash": "sha256:69cd3a589b46578fe2fb1c8e8f946c6aa57dd55a0043cc81e35025e13a74c38c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BgldGHOG/Haftungsobergrenze.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GHOG 2018",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001188",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40020331",
+      "hash": "sha256:7f14b217bf6d715b5f8aacd48f0b461dbdb1a02524086da2997f4251c6c13a40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BgldGHOG/Haftungsobergrenze.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GHOG 2018",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001188",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG40020332",
+      "hash": "sha256:495fd4d8cf078a1bfbf96d4b77ee558cd6d184e5f6ab5e93b3140a46df90bacc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BgldGHOG/Haftungsobergrenze.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GHOG 2018",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001188",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG40020334",
+      "hash": "sha256:ab4def6e870f37b83cfae16cf59cbb3088b81456830c8ff417c4b41ee1321e1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BgldGHOG/Haftungsobergrenze.lean"
+      ]
+    }
+  ]
+}
