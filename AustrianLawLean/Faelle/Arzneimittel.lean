@@ -121,7 +121,7 @@ theorem drogerie :
 
 /-- Frage 7: Laienwerbung für ein zugelassenes, rezeptpflichtiges Arzneimittel: unzulässig; Strafrahmen bis 25 000 Euro, im Wiederholungsfall bis 50 000 Euro, ohne Verfall. -/
 theorem werbung_inserat :
-    AMG.Werbung.pruefeWerbung ⟨.zugelassen, true, false⟩ .laien false = .unzulaessigRezeptpflichtigAnLaien ∧
+    AMG.Werbung.pruefeWerbung ⟨.zugelassen, true, false⟩ .laien false false = .unzulaessigRezeptpflichtigAnLaien ∧
     AMG.Strafen.strafbarkeit .werbungUnzulaessig false false = .verwaltungsstrafe 2500000 false ∧
     AMG.Strafen.strafbarkeit .werbungUnzulaessig false true = .verwaltungsstrafe 5000000 false := by
   decide
