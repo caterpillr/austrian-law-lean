@@ -38,7 +38,7 @@ theorem frage_vbg_funktionszulage_altanspruch :
   decide
 
 open AustrianLawLean.VBG.Entlohnung in
-/-- **Frage:** Ich bin Vertragsbedienstete beim Bund in Österreich in v1, Entlohnungsstufe 1, und habe die frühere Ausbildungsphase noch 2022 abgeschlossen. Wie viel bekomme ich?
+/-- **Frage:** Ich bin Vertragsbedienstete beim Bund in Österreich in v1, Entlohnungsstufe 1, und habe die frühere Ausbildungsphase bis Ende 2022 abgeschlossen. Wie viel bekomme ich?
 **Antwort:** Bis Sie Stufe 2 erreichen, 3 814,00 Euro brutto im Monat statt 3 635,20 Euro (Vollzeit, Stand 2027). -/
 theorem frage_vbg_v1_stufe1_altfall : monatsentgeltMit84c .v1 1 true = some 381400 ∧ monatsentgeltMit84c .v1 1 false = some 363520 := by
   decide
