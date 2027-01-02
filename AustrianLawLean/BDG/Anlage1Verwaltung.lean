@@ -52,8 +52,8 @@ Nicht abgefragt.
 
 * „Wird ersetzt“ und „kann … ersetzt werden“ fügen einen Weg hinzu, die bisherigen bleiben (Z 2.23, 3.18). Gegenlesart:
   Der bisherige Weg fällt weg.
-* „An Stelle der Erfordernisse der Z X“ in einer besonderen Bestimmung lässt nur den neuen Weg: Das ersetzte Erfordernis
-  entfällt, und was Z X anderswo ersetzt (Z 3.12, 3.23), hat nichts zu ersetzen (Z 3.28, 3.32). Gegenlesart: Die Ersatzwege
+* „An Stelle“ einer anderen Ziffer in einer besonderen Bestimmung lässt nur den neuen Weg: Das ersetzte Erfordernis
+  entfällt, und was diese Ziffer anderswo ersetzt (Z 3.12, 3.23), hat nichts zu ersetzen (Z 3.28, 3.32). Gegenlesart: Die Ersatzwege
   bleiben daneben.
 * Z 3.16 ersetzt nur Z 3.11 lit b und 3.12 lit c: ob im Badebetrieb der Meisterweg der Z 3.23 bleibt, ist offen.
 * Z 4.14 sagt weder „zusätzlich“ noch „an Stelle“ der Z 4.9: mit beidem ja, mit Patent und Funkzeugnis allein offen.

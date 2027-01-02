@@ -54,7 +54,7 @@ Nicht abgefragt.
 * Z 47.1 ändert nur Z 3.11 lit b: der Meisterweg der Z 3.12 verlangt wörtlich die Grundausbildung A 3, mit jener für C ist er
   offen. Gegenlesart: Die Maßgabe gilt auch für Z 3.12.
 * Z 36.6 („im PTA-Bereich“) ist auf die Gruppe PT 7 insgesamt gelesen. Gegenlesart: nur auf Verwendungen im PTA-Bereich.
-* Z 36.5: „Lehre bis 1992 begonnen und bis 1997 abgeschlossen“ ist eine Angabe (lehreKfzFristgerecht).
+* Z 36.5: Lehre bis 1992 begonnen und bis 1997 abgeschlossen ist eine Angabe (lehreKfzFristgerecht).
 * Z 51.3 und 52.3 verweisen nicht auf die Eignung (Z 4.5, 5.5); sie wird dort nicht verlangt.
 * Anlage 2 ist eine Liste älterer Prüfungsvorschriften, die nach § 234 Abs 1 als Bundesgesetze weiter gelten.
 
@@ -441,7 +441,7 @@ def definitivAlt : Gruppe → Sonder → Erfordernis
   | .allgB, .graveur | .allgB, .reitschule | .allgB, .medizinischTechnisch | .allgB, .veterinaer => [[]]
   | .allgB, _ => weg [.grundausbildung .b]
   | .allgC, .badebetrieb | .allgC, .ptaTechnik | .allgC, .garageWerkmeister | .allgC, .ptaDienst => weg [.grundausbildung .c]
-  -- Z 48.12 „für alle Verwendungen (ausgenommen Z 48.4 bis 48.11 und Kurier)“.
+  -- Z 48.12: für alle Verwendungen, ausgenommen Z 48.4 bis 48.11 und den Kurier.
   | .allgD, .hilfsdienstHoehererArt | .allgD, .kraftwagenlenker | .allgD, .ptaDienst | .allgD, .ptaTechnik
   | .allgD, .sanitaetshilfsdienst | .allgD, .unteroffiziersfunktion | .allgD, .kurierPraesidentschaft => [[]]
   | .allgD, .allgemein | .allgD, .gebaeudeaufsicht => weg [.grundausbildung .d]

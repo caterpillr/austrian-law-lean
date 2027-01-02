@@ -40,7 +40,7 @@ Nicht abgefragt.
 
 * Z 8.18: „können … ersetzt werden“ fügt für den Allgemeinen Verwaltungsdienst einen Weg mit den Erfordernissen der lit a bis c
   hinzu, die Wege der Z 8.15 und 8.16 bleiben. Gegenlesart: Für diesen Dienst gilt nur Z 8.18.
-* Z 8.18 lit c wird als „Grundausbildung und zwei Jahre Praxis, oder acht Jahre Erfahrung“ gelesen; ob die acht Jahre ohne die
+* Z 8.18 lit c wird so gelesen: Grundausbildung und zwei Jahre Praxis, oder acht Jahre Erfahrung; ob die acht Jahre ohne die
   Grundausbildung genügen, ist offen. Gegenlesart: Die acht Jahre ersetzen auch die Grundausbildung.
 * Z 12.19: Für die sechs Monate nach lit a oder c zählen die Zeiten nach lit a, b und c zusammen. Reichen Monate aus a und c
   nicht, Übungstage nach lit b aber dazu vorliegen, ist offen, wie Tage in Monate umzurechnen sind. „Nicht vom Bediensteten zu
