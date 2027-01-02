@@ -313,7 +313,7 @@ example : lehrbefaehigungAllgemein 180 60 0 false 0 0 false false false 0 = true
 
 /-- § 38 Abs 2b und 4: Berufsbildung: Bachelor (Lehramt, 180 ECTS) und drei Jahre Berufspraxis nach dem Bachelorgrad. Fehlt das
     Bachelorstudium, steht dies der Einreihung nicht entgegen, wenn sich die Person verpflichtet, es innerhalb von acht Jahren
-    berufsbegleitend nachzuholen.
+    berufsbegleitend nachzuholen; als Praxis zählt dann die berufliche Tätigkeit, für die die Berufsausbildung geeignet qualifiziert (Abs 6 Satz 2).
     @key p38/abs2b/satz1 @key p38/abs2b/z1/lita @key p38/abs2b/z1/litb @key p38/abs2b/z2 @key p38/abs4 -/
 def zuordnungBerufsbildung (bachelorEcts praxisMonateNachBachelor : Nat) (verpflichtungAchtJahre : Bool) : Bool :=
   (decide (180 ≤ bachelorEcts) || verpflichtungAchtJahre) && decide (36 ≤ praxisMonateNachBachelor)

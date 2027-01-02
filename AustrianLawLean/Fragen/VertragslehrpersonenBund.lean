@@ -16,7 +16,8 @@ namespace AustrianLawLean.Fragen.VertragslehrpersonenBund
 
 open AustrianLawLean.VBG.PaedagogischerDienst in
 /-- **Frage:** Ich bin Vertragslehrerin beim Bund in Österreich und habe nur befristete Verträge. Bin ich nach fünf Jahren unbefristet?
-**Antwort:** Ja, sobald die befristeten Verträge zusammen länger als fünf Jahre dauern. Genau fünf Jahre reichen noch nicht. -/
+**Antwort:** Ja, sobald die befristeten Verträge zusammen länger als fünf Jahre dauern. Genau fünf Jahre reichen noch nicht.
+Das gilt im neuen Dienstrecht (pädagogischer Dienst), nicht für Verträge nach dem alten Lehramtsrecht. -/
 theorem frage_vbg_lp_befristung : unbefristetAbFuenfJahren 60 true = true ∧ unbefristetAbFuenfJahren 60 false = false := by
   decide
 
@@ -25,7 +26,7 @@ theorem frage_vbg_lp_befristung : unbefristetAbFuenfJahren 60 true = true ∧ un
 open AustrianLawLean.VBG.LehrpersonenPflichten in
 /-- **Frage:** Wie viele Wochenstunden muss ich als vollbeschäftigte Vertragslehrerin beim Bund in Österreich leisten?
 **Antwort:** 24 Wochenstunden. 22 davon sind Unterricht oder Lernzeitbetreuung, zwei sind weitere Aufgaben. In der Oberstufe zählt eine
-Stunde in Fächern der Lehrverpflichtungsgruppen I und II als 1,1 Stunden. -/
+Stunde in Fächern der Lehrverpflichtungsgruppen I und II als 1,1 Stunden. Das gilt im neuen Dienstrecht (pädagogischer Dienst). -/
 theorem frage_vbg_lp_stunden : unterrichtsverpflichtungWochenstunden = 24 ∧ unterrichtErfuellt (angerechneteZehntelstunden 20 0) = true ∧
     unterrichtErfuellt (angerechneteZehntelstunden 0 20) = false := by
   decide
@@ -34,7 +35,8 @@ open AustrianLawLean.VBG.LehrpersonenEntgelt in
 /-- **Frage:** Ich bin Vertragslehrerin beim Bund in Österreich, vollbeschäftigt, und supplieren kommt oft vor. Werden die Vertretungsstunden
 bezahlt?
 **Antwort:** Erst ab der 25. Vertretungsstunde im Unterrichtsjahr, dann mit 50,80 € je Stunde. Bei Teilzeit ist die Zahl der unbezahlten
-Stunden entsprechend kleiner. Das gilt für Vertretungen außerhalb Ihrer Diensteinteilung. -/
+Stunden entsprechend kleiner. Das gilt für Vertretungen außerhalb Ihrer Diensteinteilung und im neuen
+Dienstrecht (pädagogischer Dienst). -/
 theorem frage_vbg_lp_supplieren : vertretungsverguetung 24 1 1 = 0 ∧ vertretungsverguetung 25 1 1 = 5080 ∧
     vertretungsverguetung 13 1 2 = 5080 := by
   decide
@@ -44,7 +46,7 @@ theorem frage_vbg_lp_supplieren : vertretungsverguetung 24 1 1 = 0 ∧ vertretun
 open AustrianLawLean.VBG.LehrpersonenEntgelt in
 /-- **Frage:** Wie hoch ist 2027 das Einstiegsgehalt einer vollbeschäftigten Vertragslehrerin beim Bund in Österreich?
 **Antwort:** In Stufe 1 sind es 3 636,40 € brutto im Monat, ohne Zulagen. Während der Ausbildungsphase nach § 40 Abs 2 Z 6 VBG gibt es nur 85 %, also
-3 090,94 €. -/
+3 090,94 €. Das gilt im neuen Dienstrecht (pädagogischer Dienst), in das Neueinsteigerinnen kommen. -/
 theorem frage_vbg_lp_einstieg : monatsentgelt 1 false = some 363640 ∧ monatsentgelt 1 true = some 309094 := by
   decide
 

@@ -242,14 +242,16 @@ example : einsatzImMasterstudium true true .klassenvorstand = true ∧ einsatzIm
 
 /-- § 39b Abs 4 Satz 2 und 3: Hat die Personalstelle den Studienerfolg verlangt und fehlt er für mindestens zwei Studienjahre auch bis zum Ende
     des zweiten Unterrichtsjahres, besteht kein Anspruch auf weitere Erleichterungen; aus besonders berücksichtigungswürdigen Gründen kann die
-    Personalstelle um bis zu zwei Schuljahre verlängern. (Lesart: gezählt werden die nicht nachgewiesenen Studienjahre.)
+    Personalstelle um bis zu zwei Schuljahre verlängern. Fehlt er nur für ein Studienjahr, ist das
+    Ergebnis `offen`: „für mindestens zwei Studienjahre nicht … nachgewiesen“ kann heißen, dass zwei Jahre fehlen oder dass nicht zwei belegt sind.
     @key p39b/abs4/satz2 @key p39b/abs4/satz3 -/
-def erleichterungAnspruch (nachweisVerlangt fristAbgelaufen : Bool) (fehlendeStudienjahre verlaengerungSchuljahre : Nat) (verlaengert : Bool) : Bool :=
-  !(nachweisVerlangt && fristAbgelaufen && decide (2 ≤ fehlendeStudienjahre)) || (verlaengert && decide (verlaengerungSchuljahre ≤ 2))
+def erleichterungAnspruch (nachweisVerlangt fristAbgelaufen : Bool) (fehlendeStudienjahre verlaengerungSchuljahre : Nat) (verlaengert : Bool) : Wertung :=
+  if !(nachweisVerlangt && fristAbgelaufen) || fehlendeStudienjahre = 0 || (verlaengert && decide (verlaengerungSchuljahre ≤ 2)) then .ja
+  else if fehlendeStudienjahre = 1 then .offen else .nein
 
-example : erleichterungAnspruch true false 2 0 false = true ∧ erleichterungAnspruch true true 2 0 false = false ∧
-    erleichterungAnspruch true true 1 0 false = true ∧ erleichterungAnspruch false true 5 0 false = true ∧
-    erleichterungAnspruch true true 2 2 true = true ∧ erleichterungAnspruch true true 2 3 true = false := by decide
+example : erleichterungAnspruch true false 2 0 false = .ja ∧ erleichterungAnspruch true true 2 0 false = .nein ∧
+    erleichterungAnspruch true true 1 0 false = .offen ∧ erleichterungAnspruch true true 0 0 false = .ja ∧ erleichterungAnspruch false true 5 0 false = .ja ∧
+    erleichterungAnspruch true true 2 2 true = .ja ∧ erleichterungAnspruch true true 2 3 true = .nein ∧ erleichterungAnspruch true true 2 2 false = .nein := by decide
 
 /-- § 39b Abs 5: Absolventinnen des sechssemestrigen Bachelors erfüllen die Voraussetzungen, wenn sie sich zum Master binnen fünf Jahren
     verpflichten.

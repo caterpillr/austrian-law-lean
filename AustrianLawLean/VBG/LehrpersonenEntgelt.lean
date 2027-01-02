@@ -117,12 +117,14 @@ example : stufeNachMonaten 0 = 1 ∧ stufeNachMonaten 41 = 1 ∧ stufeNachMonate
 
 /-- § 46 Abs 8: Wer erstmals ab dem Schuljahr 2025/26 aufgenommen ist und das Lehramts-Master (§ 38 Abs 2 Z 2) nicht innerhalb von acht Jahren
     ab der ersten Anstellung abgeschlossen hat, rückt bis zum Abschluss nicht vor.
+    `masterVorgeschrieben`: Für die Verwendung ist das Masterstudium nach § 38 Abs 2 Z 2 vorgeschrieben (nicht etwa in der Berufsbildung nach Abs 2b).
     @key p46/abs8 -/
-def vorrueckungGehemmt (erstaufnahmeSchuljahr : Nat) (ersteAnstellung stichtag : Datum) (masterAbgeschlossen : Bool) : Bool :=
-  decide (2025 ≤ erstaufnahmeSchuljahr) && !masterAbgeschlossen && (ersteAnstellung.plusJahre 8).lt stichtag
+def vorrueckungGehemmt (erstaufnahmeSchuljahr : Nat) (ersteAnstellung stichtag : Datum) (masterVorgeschrieben masterAbgeschlossen : Bool) : Bool :=
+  masterVorgeschrieben && decide (2025 ≤ erstaufnahmeSchuljahr) && !masterAbgeschlossen && (ersteAnstellung.plusJahre 8).lt stichtag
 
-example : vorrueckungGehemmt 2025 ⟨2025, 9, 1⟩ ⟨2033, 9, 2⟩ false = true ∧ vorrueckungGehemmt 2025 ⟨2025, 9, 1⟩ ⟨2033, 9, 1⟩ false = false ∧
-    vorrueckungGehemmt 2024 ⟨2024, 9, 1⟩ ⟨2040, 9, 1⟩ false = false ∧ vorrueckungGehemmt 2025 ⟨2025, 9, 1⟩ ⟨2033, 9, 2⟩ true = false := by decide +kernel
+example : vorrueckungGehemmt 2025 ⟨2025, 9, 1⟩ ⟨2033, 9, 2⟩ true false = true ∧ vorrueckungGehemmt 2025 ⟨2025, 9, 1⟩ ⟨2033, 9, 1⟩ true false = false ∧
+    vorrueckungGehemmt 2024 ⟨2024, 9, 1⟩ ⟨2040, 9, 1⟩ true false = false ∧ vorrueckungGehemmt 2025 ⟨2025, 9, 1⟩ ⟨2033, 9, 2⟩ true true = false ∧
+    vorrueckungGehemmt 2025 ⟨2025, 9, 1⟩ ⟨2033, 9, 2⟩ false false = false := by decide +kernel
 
 /-- § 46 Abs 3 Satz 1: Nützliche berufliche Zeiten (§ 26 Abs 3) zählen bei pd bis zwölf Jahre (Monate).
     @key p46/abs3/satz1 -/
