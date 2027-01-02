@@ -1,0 +1,93 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000564",
+  "indizes": [
+    "6650 Flurverfassung"
+  ],
+  "normen": [
+    {
+      "kurz": "BuchfVO Tirol Gemeindegut",
+      "gesetzesnummer": "20000564",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40036690",
+      "hash": "sha256:156c886607f36b07f3ca7b0939cf6bab741b09c80d7499b99a0970014ba036f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirBGV/Jahresrechnung.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "BuchfVO Tirol Gemeindegut",
+      "gesetzesnummer": "20000564",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40036695",
+      "hash": "sha256:2b22e0100ddce7540fa26fad4ff0016852e791914ea3c05a162b8dbb96f5ec1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirBGV/Zahlungen.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "BuchfVO Tirol Gemeindegut",
+      "gesetzesnummer": "20000564",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40039284",
+      "hash": "sha256:2e4f11c7a22e40a2048998b9f0829fdcf89fd21b6d91b5c36608d4fc37ede4b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirBGV/Zahlungen.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "BuchfVO Tirol Gemeindegut",
+      "gesetzesnummer": "20000564",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40036697",
+      "hash": "sha256:e074a8c3aadaeab96b975e85a214e5522f7e040170471e96697570d167c9c425",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirBGV/Zahlungen.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "BuchfVO Tirol Gemeindegut",
+      "gesetzesnummer": "20000564",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40039285",
+      "hash": "sha256:d239cdb462536000f8df1954f2a245eac752456656e0f3836223fbe694472329",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirBGV/Jahresrechnung.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "BuchfVO Tirol Gemeindegut",
+      "gesetzesnummer": "20000564",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40036700",
+      "hash": "sha256:1fbcc49b8260beeab7a87ba5db7ffe67f04a2dea1b4e10ef728d200e81cb2c75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirBGV/Jahresrechnung.lean"
+      ],
+      "land": "Tirol"
+    }
+  ]
+}

@@ -185,6 +185,7 @@
         "NOR40088993"
       ],
       "dateien": [
+        "AustrianLawLean/GehG/Ausland.lean",
         "AustrianLawLean/Gruppen/Kaufkraftzulagen.lean"
       ],
       "notiz": "Abs 1 bis 3: Kaufkraftausgleichszulage, monatliche Hundertsätze durch Verordnung; Fassung 2007: NOR40088993"
@@ -199,6 +200,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
       "dateien": [
+        "AustrianLawLean/GehG/Pensionsbeitrag.lean",
         "AustrianLawLean/UG/Personalueberleitung.lean"
       ]
     },
@@ -340,6 +342,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-02",
       "dateien": [
+        "AustrianLawLean/GehG/Nebengebuehren.lean",
         "AustrianLawLean/VBG/HochschulEntgelt.lean"
       ],
       "notiz": "nur § 15 Abs 5 (Ruhen pauschalierter Nebengebühren)"
@@ -403,6 +406,33 @@
       "nummer": "131",
       "dokumentnummer": "NOR40274431",
       "hash": "sha256:2fe597e24dc3d611c9a01191980d65d526b4faec15ba480d634f4e1f019ee804",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Unteroffiziere.lean"
+      ]
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40133938",
+      "hash": "sha256:f87508bad06f22408fad96d24e12c404d9c165113dad20e20eb2e45742a02b84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Abfertigung.lean"
+      ],
+      "notiz": "nur Abs 3 zitiert (§ 84a VBG)"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "101a",
+      "dokumentnummer": "NOR40274415",
+      "hash": "sha256:07a86f94a1b9e20bf012c3b856e4669eae2d75366f82c31dc3ef4db4109227f9",
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-02",
       "dateien": [
@@ -953,6 +983,357 @@
       "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/GehG/Abgeltungen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12099085",
+      "hash": "sha256:572a3ebdce28bb510f8952edf36cb5c338bb3a4a7c1cd16f399d413d4fb03bbd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Nebengebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40274349",
+      "hash": "sha256:ce99895876541517a62dfe44117a82f44b2d60515bc36352967e6df10b2ffba4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Nebengebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40249980",
+      "hash": "sha256:2612fc89ddaf2aba4ede801721893bc2b63dfd6ad3bb23becd94131055bbb57e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Mehrdienste.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "NOR40274319",
+      "hash": "sha256:44fbd59ec932623e4bbc2a48ea655dc7548481b29dd5596e76fc3aeae363e873",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Mehrdienste.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40265634",
+      "hash": "sha256:f9faebdd5b9abd2b3bb843e2e7107d1a457c1947a4bba3e80c9bedd77007af9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Mehrdienste.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "17a",
+      "dokumentnummer": "NOR40274320",
+      "hash": "sha256:b2d2c004ed3e7f68713447234ed7eb2fe5bc64395f4410767de76f342d295d0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Mehrdienste.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "17b",
+      "dokumentnummer": "NOR40274321",
+      "hash": "sha256:270f1bbfd5df5acf092979ade55c87433f0e1b8f87016adac50db206d3ce30a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Mehrdienste.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40274322",
+      "hash": "sha256:74db8f6c601680f9da74dc2d8380f111f72986fe315e631ef3874d32076854b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Zulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40047524",
+      "hash": "sha256:8ec794a99fa8669aa1a9d256bc97cb7ec9cf4cb76543a6474bfd2aa27617578b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Zulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "NOR40274323",
+      "hash": "sha256:5a55d04daa45192e46b126f7c530e5a247ef3213431e58bde31503e5853159a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Zulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "19b",
+      "dokumentnummer": "NOR40274324",
+      "hash": "sha256:173ac804a2b3f7e24f1a873e5d21798d452d2c277028f54baf4ecb9516b5ce3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Zulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12104570",
+      "hash": "sha256:e6652d7767e14677497cb5237696d8614b1b2eb7ea8f670a4b126cb08d907b66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Zulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "NOR40274325",
+      "hash": "sha256:82510c568bf0182e34902cf27d9057b60ee3df76dec493b03a55f70ab7857e4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Zulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "20b",
+      "dokumentnummer": "NOR40274326",
+      "hash": "sha256:aa3633519ce5ce6634c3b7d5038e3db9051c0b1f88f12d48d42c7ec9b6a95f90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Zulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "20c",
+      "dokumentnummer": "NOR40265636",
+      "hash": "sha256:47f9a690e2d816ed2bfb77f09e935cf3104e4f8b3f6731094a6b190f583259c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Zulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "20d",
+      "dokumentnummer": "NOR40274327",
+      "hash": "sha256:67c1411f1eaa5ea7aba154a87931bc070ddc0ade87c2b60556cf89d6603dc099",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Zulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "20e",
+      "dokumentnummer": "NOR40249981",
+      "hash": "sha256:ccda8d3ad96a78e1784865de83351b7ec10296b7aee6063eb73932d81616d266",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Zulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40060312",
+      "hash": "sha256:0c044efa9787eef69f9d97ed6f07ae61d25bf4f340e4ec9eea1576d4166478bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Ausland.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "21a",
+      "dokumentnummer": "NOR40133919",
+      "hash": "sha256:0e3b881ad97ce14635a594746fd96b0c6e79c2fd99e8403542b7aefe592fd3b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Ausland.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "21c",
+      "dokumentnummer": "NOR40088994",
+      "hash": "sha256:5f2f5db65279e86d78daaf8546ec8ecd4499f92bbb0988e57c80eb5232d27661",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Ausland.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "21d",
+      "dokumentnummer": "NOR40133920",
+      "hash": "sha256:6e4be912eec5641b1065d8c2c0fe295ec293d400c0b537076c29e10da06ab2d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Ausland.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "21e",
+      "dokumentnummer": "NOR40088995",
+      "hash": "sha256:c2d347f1eb6ce722e93de85289b80ccdbf3613549aca72393430e8a778fd8a05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Ausland.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "21f",
+      "dokumentnummer": "NOR40060318",
+      "hash": "sha256:999f5cb1a771c9a582e8551c00511fd2382ee0c3f67977d95f074928e0938cd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Ausland.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "21g",
+      "dokumentnummer": "NOR40274329",
+      "hash": "sha256:93f38bc48a225926679df9ee4c82322950ea55db2a3547eb96400e7578feaae0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Ausland.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "21h",
+      "dokumentnummer": "NOR40274330",
+      "hash": "sha256:d3755a352990c077d16c8046026b3549b73f20cb4c0dbfc38598a8673267342a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Ausland.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "22a",
+      "dokumentnummer": "NOR40274331",
+      "hash": "sha256:b585d8cf62d3edcb1209dea7bc26303397c7542932ae38c2e56506681d53b5a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Pensionsbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "22b",
+      "dokumentnummer": "NOR40172397",
+      "hash": "sha256:b5da685fb34d005698592cb182f8a0268abfea7ad59cebc369a98a3277567f84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Pensionsbeitrag.lean"
       ]
     }
   ],

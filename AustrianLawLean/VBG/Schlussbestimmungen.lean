@@ -2,13 +2,14 @@ import AustrianLawLean.GehG.Bezuege
 import AustrianLawLean.VBG.Geltung
 
 /-!
-# Vertragsbedienstete des Bundes: Sonderverträge und Teuerung, Verweisungen, Vollziehung, Inkrafttreten (§§ 95, 97, 98, 99 VBG)
+# Vertragsbedienstete des Bundes: Sonderverträge und Teuerung, Übergangsrecht, Verweisungen, Vollziehung, Inkrafttreten (§§ 79a, 81a, 95 bis 99 VBG)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Vertragsbedienstetengesetz 1948 (VBG, Gesetzesnummer `10008115`):
-§ 95 (`NOR40274572`), § 97 (`NOR12116851`), § 98 (`NOR12116863`), § 99 (`NOR12116846`).
+§ 79a (`NOR40274560`), § 81a (`NOR40034714`), § 95 (`NOR40274572`), § 95a (`NOR40093709`), § 96b (`NOR40274573`), § 97 (`NOR12116851`), § 97a (`NOR40274574`),
+§ 98 (`NOR12116863`), § 99 (`NOR12116846`).
 
 Personenkreis: § 95 Abs 1 und 2 Vertragsbedienstete des Bundes mit Sondervertrag nach § 36, geschlossen vor dem 1. Juli 2026; § 99 Abs 2 der
-Anwendungsbereich des § 1. Beamtinnen und Beamte, Landes- und Gemeindebedienstete sind nicht erfasst.
+Anwendungsbereich des § 1; § 97a betrifft Rechtsakte oberster Organe, keine einzelnen Bediensteten. Beamtinnen und Beamte, Landes- und Gemeindebedienstete sind nicht erfasst.
 
 Zitate:
 * **§ 95 Abs 1 VBG:** „Das monatliche Sonderentgelt jener Vertragsbediensteten, mit denen vor dem 1. Juli 2026 gemäß § 36 ein Sondervertrag abgeschlossen worden ist, wird ab 1. Juli 2026 um 3,3% erhöht, sofern 1. sich diese Erhöhung nicht bereits aus dem Sondervertrag ergibt oder 2. im Sondervertrag die Erhöhung des Sonderentgeltes nicht an andere Anlassfälle als Bezugserhöhungen oder Teuerungsabgeltungen im öffentlichen Dienst geknüpft ist.“
@@ -36,6 +37,14 @@ Abgefragt am 2. Jänner 2027: RIS Justiz, Rechtssätze zu §§ 95, 97, 98 und 99
 
 ## Nicht modelliert
 
+@nicht-modelliert 10008115/p79a/abs1: Weitergeltung des § 2 der Personalstellenverordnung, bis die Bundesministerin oder der Bundesminister eine Verordnung nach § 2e Abs 1a erlässt; welche Dienststelle Personalstelle ist, folgt aus Verordnungen und wird hier nicht beantwortet
+@nicht-modelliert 10008115/p79a/abs2/satz1: Weitergeltung der Verordnungen nach § 2e Abs 1 (Fassung 2002); Folge für Personalstellen, die hier nicht ermittelt werden
+@nicht-modelliert 10008115/p79a/abs2/satz2: Änderungen dieser Verordnungen brauchen das Einvernehmen mit der Bundeskanzlerin oder dem Bundeskanzler; Verfahren zwischen Ressorts
+@nicht-modelliert 10008115/p79a/abs3: Weitergeltung der Verordnungen nach § 2e Abs 1 (Fassung 2010)
+@nicht-modelliert 10008115/p81a: Übergang für Vorschüsse, um die vor oder ab 1. Jänner 2003 angesucht wird; Anträge davor sind über 24 Jahre alt, für heutige Anträge gilt § 25 (`VBG.Dienstverhinderung`)
+@nicht-modelliert 10008115/p95a: Einmalzahlung von 175 Euro im Mai 2008 (samt Aliquotierung und Kranken- oder Wochengeld); ein abgeschlossener Auszahlungsmonat, ob noch offene Ansprüche verjährt sind (§ 18a), ist nicht beurteilt
+@nicht-modelliert 10008115/p96b/t1/satz1: Weiterverrechnung der Ausgleichstaxe nach dem Behinderteneinstellungsgesetz innerhalb des Bundeshaushalts; ohne Rechtsfolge für Bedienstete
+@nicht-modelliert 10008115/p96b/t1/satz2: Satz 1 gilt abweichend von § 1 für alle vertraglich Bediensteten des Bundes; folgt der Weiterverrechnung
 @nicht-modelliert 10008115/p95/abs3: Ermächtigung der Bundesregierung, durch Verordnung Teuerungszulagen in Hundertsätzen festzusetzen (eine solche Verordnung wurde nicht gesucht)
 @nicht-modelliert 10008115/p95/abs4: Teuerungszulagen teilen das rechtliche Schicksal des Bezugsteils, zu dem sie gewährt werden; ohne Rechnung
 @nicht-modelliert 10008115/p97: Auslegungsregel: Verweise auf andere Bundesgesetze gelten in der jeweils geltenden Fassung, sofern nicht ausdrücklich anderes angeordnet ist; die Module rechnen mit der heutigen Fassung
@@ -46,7 +55,7 @@ Abgefragt am 2. Jänner 2027: RIS Justiz, Rechtssätze zu §§ 95, 97, 98 und 99
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 95, 97 bis 99 VBG (Erhöhung der Sonderentgelte, Verträge nach anderen Bestimmungen) | `vbg_sonderentgelt_erhoehung_nur_altvertraege`
+-- Modultabelle: §§ 95, 97, 97a, 98, 99 VBG (Erhöhung der Sonderentgelte, Verträge nach anderen Bestimmungen, Mitwirkungsbefugnisse) | `vbg_sonderentgelt_erhoehung_nur_altvertraege`
 
 namespace AustrianLawLean.VBG.Schlussbestimmungen
 
@@ -97,5 +106,27 @@ def anderesRechtZulaessig (a : Anwendung) : Option Bool :=
 
 example : anderesRechtZulaessig .anwendbar = some false ∧ anderesRechtZulaessig .demSinneNach = none ∧
     anderesRechtZulaessig .verwaltungspraktikum = none ∧ anderesRechtZulaessig .nichtGeregelt = none := by decide
+
+/-- Die Organe des § 97a. -/
+inductive Organ where
+  | bundespraesidentin
+  | praesidentNationalrat
+  | praesidentVfgh
+  | praesidentVwgh
+  | praesidentRechnungshof
+  | vorsitzVolksanwaltschaft
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 97a: Beziehen sich Mitwirkungsbefugnisse der Bundesregierung oder des Bundeskanzlers, die das VBG bei Rechtsakten anderer Stellen vorsieht, auf
+    Rechtsakte dieser Stelle? Bei den genannten Organen nein; bei anderen hängt es von der einzelnen Bestimmung ab (`offen`).
+    @key 10008115/p97a/t1 -/
+def mitwirkungBezogen : Organ → Wertung
+  | .andere => .offen
+  | _ => .nein
+
+example : mitwirkungBezogen .bundespraesidentin = .nein ∧ mitwirkungBezogen .praesidentNationalrat = .nein ∧ mitwirkungBezogen .praesidentVfgh = .nein ∧
+    mitwirkungBezogen .praesidentVwgh = .nein ∧ mitwirkungBezogen .praesidentRechnungshof = .nein ∧ mitwirkungBezogen .vorsitzVolksanwaltschaft = .nein ∧
+    mitwirkungBezogen .andere = .offen := by decide
 
 end AustrianLawLean.VBG.Schlussbestimmungen

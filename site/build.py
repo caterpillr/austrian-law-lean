@@ -2051,6 +2051,7 @@ FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "GehaltBeamteBezuege": 2,  # AustrianLawLean/Fragen/GehaltBeamteBezuege.lean
     "GehaltBeamteZulagen": 2,  # AustrianLawLean/Fragen/GehaltBeamteZulagen.lean
+    "GehaltBeamteNebengebuehren": 2,  # AustrianLawLean/Fragen/GehaltBeamteNebengebuehren.lean
     "BankKonzession": 4,  # AustrianLawLean/Fragen/BankKonzession.lean (Bankgeschäft, Konzession, EU-Pass; §§ 1 bis 9 BWG)
     "TirolKrankenfuersorge": 2,  # AustrianLawLean/Fragen/TirolKrankenfuersorge.lean
     "FleischuntersuchungLaender": 3,  # AustrianLawLean/Fragen/FleischuntersuchungLaender.lean
@@ -2591,7 +2592,7 @@ FRAGEN_GRUPPE = {
     "BerufsreifepruefungLehrgang": 2,  # AustrianLawLean/Fragen/BerufsreifepruefungLehrgang.lean
     "FSVGPensionsfonds": 2,  # AustrianLawLean/Fragen/FSVGPensionsfonds.lean
     "TirMindestsicherungVerfahren": 2,  # AustrianLawLean/Fragen/TirMindestsicherungVerfahren.lean
-    "Hochschuldienstrecht": 2, "Unternehmenssteuern": 5, "Erdgasabgabe": 5, "KommunalsteuerAllaussagen": 5, "Unternehmensabgaben": 5, "Bundesgebuehren": 5, "Tourismusabgaben": 5, "Landesabgabenuebersicht": 5, "Vergnuegungssteuer": 5, "Abfallgebuehren": 5, "Kohleabgabe": 5, "Gemeindeabgaben1": 5, "Gemeindeabgaben2": 5, "Gebuehrengruende": 5, "Gemeindegrundabgabe": 5, "Landesabgaben1": 5, "Landesabgaben2": 5, "Sonderabgaben": 5, "Windkraftabgabe": 5, "Naturabgaben": 5, "Verwaltungsabgaben": 5, "Jagdabgaben": 5, "Landesumlagen": 5, "Abschluss1": 5, "Abschluss2": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3, "LandarbeitsG": 2, "LandarbeitElternUndBetrieb": 2, "LandarbeitVertragUndLohn": 2, "LandarbeitSchutz": 2, "LandarbeitSicherheit": 2, "LandarbeitLehrlinge": 2, "LandarbeitBetriebsrat": 2, "LandarbeitKuendigungsschutz": 2, "LandarbeitMitbestimmung": 2, "LandarbeitZusammenschluss": 2, "Urlaubskarenz": 2, "Personenstand": 1, "Schulorganisation": 2, "Schulversuche": 2, "Lehrplaene": 2, "Lebensmittel": 4, "Kontrollgebuehren": 4, "Lehrerdienstrecht": 2, "Pensionskasse": 2, "Nationalrat": 7, "Freiberufler": 2, "FsvgBeitragAllaussagen": 2, "Abgabenexekution": 5, "Eisenbahn": 6, "PensionskasseErtrag": 2, "EisenbahnkreuzungAllgemein": 6, "Paketsteuer": 5, "Umweltinformation": 7, "SalzburgAnlagenUmweltschaden": 7, "Finanzgebarung": 7,
+    "Hochschuldienstrecht": 2, "Unternehmenssteuern": 5, "Erdgasabgabe": 5, "KommunalsteuerAllaussagen": 5, "Unternehmensabgaben": 5, "Bundesgebuehren": 5, "Tourismusabgaben": 5, "Landesabgabenuebersicht": 5, "Vergnuegungssteuer": 5, "Abfallgebuehren": 5, "Kohleabgabe": 5, "Gemeindeabgaben1": 5, "Gemeindeabgaben2": 5, "Gebuehrengruende": 5, "Gemeindegrundabgabe": 5, "Landesabgaben1": 5, "Landesabgaben2": 5, "Sonderabgaben": 5, "Windkraftabgabe": 5, "Naturabgaben": 5, "Verwaltungsabgaben": 5, "Jagdabgaben": 5, "Landesumlagen": 5, "Abschluss1": 5, "Abschluss2": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3, "LandarbeitsG": 2, "LandarbeitElternUndBetrieb": 2, "LandarbeitVertragUndLohn": 2, "LandarbeitSchutz": 2, "LandarbeitSicherheit": 2, "LandarbeitLehrlinge": 2, "LandarbeitBetriebsrat": 2, "LandarbeitKuendigungsschutz": 2, "LandarbeitMitbestimmung": 2, "LandarbeitZusammenschluss": 2, "Urlaubskarenz": 2, "Personenstand": 1, "Schulorganisation": 2, "Schulversuche": 2, "Lehrplaene": 2, "Lebensmittel": 4, "Kontrollgebuehren": 4, "Lehrerdienstrecht": 2, "Pensionskasse": 2, "Nationalrat": 7, "Freiberufler": 2, "FsvgBeitragAllaussagen": 2, "Abgabenexekution": 5, "Eisenbahn": 6, "PensionskasseErtrag": 2, "EisenbahnkreuzungAllgemein": 6, "EisenbahnZulassung": 6, "Paketsteuer": 5, "Umweltinformation": 7, "SalzburgAnlagenUmweltschaden": 7, "Finanzgebarung": 7,
     "Verwaltungsstrafe": 6,  # AustrianLawLean/Fragen/Verwaltungsstrafe.lean
     "Kurabgabe": 5,  # AustrianLawLean/Fragen/Kurabgabe.lean
     "Alkoholkontrolle": 6,  # AustrianLawLean/Fragen/Alkoholkontrolle.lean
@@ -2664,6 +2665,7 @@ FRAGEN_GRUPPE = {
     "AmtshilfeDienstrecht": 6, "Beamtendienstzeit": 2,  # AustrianLawLean/Fragen/AmtshilfeDienstrecht.lean (DVG 1984, EU-VollstrAHG)
     "Flurverfassung": 2,  # AustrianLawLean/Fragen/Flurverfassung.lean (Landesrecht: Flurverfassung, Zusammenlegung und Agrargemeinschaften)
     "FlurverfassungAbfindung": 2,  # AustrianLawLean/Fragen/FlurverfassungAbfindung.lean (Landesrecht: Abfindung in der Zusammenlegung)
+    "AgrargemeinschaftStmkTir": 4,  # AustrianLawLean/Fragen/AgrargemeinschaftStmkTir.lean (Steiermark AgrGG 1985, Tirol Buchführungs-VO Gemeindegut)
     "FlurverfassungSalzburg": 2,  # AustrianLawLean/Fragen/FlurverfassungSalzburg.lean (Landesrecht: Agrargemeinschaften in Salzburg)
     "FlurverfassungWirkungen": 2,  # AustrianLawLean/Fragen/FlurverfassungWirkungen.lean (Landesrecht: Flurverfassung, Wirkungen und Gemeinschaften)
     "CampingplatzBetrieb": 3,  # AustrianLawLean/Fragen/CampingplatzBetrieb.lean (wie die übrigen Campingplatzgesetze)
@@ -2703,7 +2705,9 @@ FRAGEN_GRUPPE = {
     "KrntHeizVOGrenzwerte": 3,  # AustrianLawLean/Fragen/KrntHeizVOGrenzwerte.lean (K-HeizVO: Grenzwerte, Brennstoffe, Sanierung, Entgelt)
     "OoGemUnfallVO": 2,  # AustrianLawLean/Fragen/OoGemUnfallVO.lean (OÖ Abfindung Gemeinde-Unfallfürsorge)
     "Stadtrechte": 1,  # AustrianLawLean/Fragen/Stadtrechte.lean (Villacher Stadtrecht K-VStR 1998, Sportbeirat-Statut Vorarlberg)
+    "StadtrechteKrntLinz": 7,  # AustrianLawLean/Fragen/StadtrechteKrntLinz.lean (Klagenfurter Stadtrecht K-KStR 1998, Statut Linz 1992)
     "ElektrizitaetLaender": 2,  # AustrianLawLean/Fragen/ElektrizitaetLaender.lean (Strafen Salzburg und Vorarlberg)
+    "ElWOGLaender": 5,  # AustrianLawLean/Fragen/ElWOGLaender.lean (Genehmigung und Strafen in Kärnten, Oberösterreich, Steiermark)
     "StrassenInteressentschaft": 3,  # AustrianLawLean/Fragen/StrassenInteressentschaft.lean (Straßeninteressentschaft und Bewilligung in Tirol)
     "TheaterUndGutsdienst": 2,  # AustrianLawLean/Fragen/TheaterUndGutsdienst.lean (TAG §§ 8, 18, 21, 41; GutsAngG §§ 21 bis 34)
     "VertragsbediensteteOoeZeit": 2,  # AustrianLawLean/Fragen/VertragsbediensteteOoeZeit.lean (Landesrecht: Vertragsbedienstete Oberösterreich)

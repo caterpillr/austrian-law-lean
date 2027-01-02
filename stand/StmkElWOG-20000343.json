@@ -1,0 +1,52 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000343",
+  "indizes": [
+    "7800 Elektrizität, Energie"
+  ],
+  "normen": [
+    {
+      "kurz": "StmkElWOG",
+      "gesetzesnummer": "20000343",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40031050",
+      "hash": "sha256:8a3ebb85ad2eee9fdea2c74a89844e3b9fe1660009171242bdcbce85da91edac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkElWOG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "StmkElWOG",
+      "gesetzesnummer": "20000343",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LST40029492",
+      "hash": "sha256:008b7ebd5899fb50bd9074699c010db49b2ca531bdd5e619a1a279b7c7403b22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkElWOG/Genehmigung.lean",
+        "AustrianLawLean/Elektrizitaet/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "StmkElWOG",
+      "gesetzesnummer": "20000343",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LST40015493",
+      "hash": "sha256:91c7be1ed0c78e13d15d46473723a181d7fd6576b1f2405ff2d8f6fd2ea31aea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkElWOG/Strafen.lean"
+      ]
+    }
+  ]
+}
