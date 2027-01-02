@@ -16,7 +16,7 @@ Zitate:
 ## Rechtsprechung
 
 RIS am 2. Jänner 2027 (Rechtssätze). Justiz: kein Treffer zu § 118 (beide Schreibweisen) und zur Volltextsuche
-„Solidarfonds und Ärztekammer“; VwGH: kein Treffer. VfGH: gelesen (nur Rechtssatz):
+`Solidarfonds und Ärztekammer`; VwGH: kein Treffer. VfGH: gelesen (nur Rechtssatz):
 * **VfGH G187/06** (2007-10-10, `ECLI:AT:VFGH:2007:G187.2006`): Die Pflicht zur Einrichtung des Solidarfonds (damals § 118
   Abs 3a) ist keine unverhältnismäßige Eigentumsbeschränkung; der Fonds ist rechtlich unselbständig.
 

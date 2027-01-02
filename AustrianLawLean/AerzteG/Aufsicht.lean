@@ -19,8 +19,8 @@ Zitate:
   gebotenen Maßnahmen ergreift, hat der Bundesminister für Gesundheit diese Organe ihres Amtes zu entheben, sofern ihnen
   Vorsatz oder grobe Fahrlässigkeit zur Last fällt und kein anderes vom Bundesminister für Gesundheit ergreifbares Mittel zur
   Herstellung des gebotenen Zustands ausreicht.“
-* **Art 120b Abs 1 Satz 1 B-VG:** „Die Selbstverwaltungskörper haben das Recht, ihre Aufgaben in eigener Verantwortung frei von
-  Weisungen zu besorgen und im Rahmen der Gesetze Satzungen zu erlassen.“ (wie in `BVG/Gemeindeaufsicht` gelesen)
+* **Art 120b Abs 1 Satz 1 B-VG** (sinngemäß; Wortlaut in `BVG/Gemeindeaufsicht`): Selbstverwaltungskörper besorgen ihre Aufgaben
+  eigenverantwortlich und weisungsfrei und erlassen im Rahmen der Gesetze Satzungen.
 
 ## Rechtsprechung
 

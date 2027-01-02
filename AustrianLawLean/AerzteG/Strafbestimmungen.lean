@@ -19,9 +19,8 @@ Zitate:
 * **§ 199 Abs 3** (Auszug): „… begeht, sofern die Tat nicht den Tatbestand einer in die Zuständigkeit der Gerichte fallenden
   strafbaren Handlung bildet, eine Verwaltungsübertretung und ist mit Geldstrafe bis zu 2 180 Euro zu bestrafen. Der Versuch ist
   strafbar.“
-* **§ 22 Abs 1 VStG:** „Soweit die Verwaltungsvorschriften nicht anderes bestimmen, ist eine Tat als Verwaltungsübertretung nur
-  dann strafbar, wenn sie nicht den Tatbestand einer in die Zuständigkeit der Gerichte fallenden strafbaren Handlung bildet.“
-  (Wortlaut wie in `KtnCPG/Strafen` gelesen.)
+* **§ 22 Abs 1 VStG** (sinngemäß; Wortlaut in `KtnCPG/Strafen`): Bestimmt die Verwaltungsvorschrift nichts anderes, ist eine Tat
+  nicht als Verwaltungsübertretung strafbar, wenn sie einen gerichtlichen Tatbestand erfüllt.
 
 ## Rechtsprechung
 
@@ -34,7 +33,7 @@ acht Rechtssätze, gelesen (nur Rechtssatz). Wortlaut der Rechtssätze zu § 2 s
   (`abs1u2`, Eingang `aerztlich`, mit `Berufsausuebung.aerztlicheTaetigkeit` zu bestimmen.)
 * **VwGH 2002/11/0075** (`ECLI:AT:VWGH:2004:2002110075.X01`): Wer als eingeteilter Notarzt bei Verdacht auf Herzinfarkt nicht
   kommt, handelt § 48 zuwider (§ 199 Abs 3).
-* **VwGH 2012/11/0095** (`ECLI:AT:VWGH:2013:2012110095.X02`): „von P zertifizierter Aurachirurgie-Trainer“ täuscht keine
+* **VwGH 2012/11/0095** (`ECLI:AT:VWGH:2013:2012110095.X02`): Die Bezeichnung als zertifizierter Aurachirurgie-Trainer täuscht keine
   ärztliche Berufsberechtigung vor (§ 43 Abs 3 in Verbindung mit § 199 Abs 3).
 * **VwGH Ra 2022/11/0150** (`ECLI:AT:VWGH:2022:RA2022110150.L01`) betrifft die vorläufige Untersagung (§ 62), nicht die Strafe.
 * **VfGH B1778/07, B446/09** (2009-12-17, `ECLI:AT:VFGH:2009:B1778.2007`): Keine Bedenken gegen das Werbeverbot des § 53; wer
@@ -44,7 +43,7 @@ acht Rechtssätze, gelesen (nur Rechtssatz). Wortlaut der Rechtssätze zu § 2 s
 Zum Ärztegesetz 1984 (`ris.py judikatur "ÄrzteG 1984 §108"`, `"ÄrzteG §108"`; Justiz kein Treffer, VwGH fünf Rechtssätze zu zwei
 Geschäftszahlen, ältere Fassung):
 * **VwGH 89/18/0156** (1990-09-07, `ECLI:AT:VWGH:1990:1989180156.X02` bis `.X05`): Ankündigungen und die bloße Behauptung, heilen
-  zu können, beweisen keine Ausübung; „ohne die erforderliche Ausbildung“ ist kein gesetzliches Tatbild.
+  zu können, beweisen keine Ausübung; die Formel von der fehlenden erforderlichen Ausbildung ist kein gesetzliches Tatbild.
 * **VwGH 98/11/0144** (1998-08-25): kein Rechtssatz.
 
 ## Spannungen
