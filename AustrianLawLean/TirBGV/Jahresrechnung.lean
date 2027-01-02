@@ -81,9 +81,9 @@ inductive Umfang where
 /-- § 1 Abs 1 bis 3: Wer nicht auf Gemeindegut steht, fällt nicht unter die Verordnung. Bei mehreren Gemeinden gilt § 36j TFLG 1996,
     sonst bei teilweisem Bestand nur für den Gemeindegutteil, sonst ganz.
     Gemeindegut, Teilbestand und mehrere Gemeinden sind Eingaben.
-    @key p1/abs1
-    @key p1/abs2
-    @key p1/abs3
+    @key p1@LTI40036690/abs1
+    @key p1@LTI40036690/abs2
+    @key p1@LTI40036690/abs3
     -/
 def umfang (gemeindegut teilweise mehrereGemeinden : Bool) : Umfang :=
   if !gemeindegut then .nicht

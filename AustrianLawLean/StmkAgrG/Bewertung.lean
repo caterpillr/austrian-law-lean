@@ -37,10 +37,10 @@ Zu § 21 ergab die Abfrage im RIS keinen Rechtssatz (Vwgh 0 Treffer, Lvwg 0 Tref
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20000882/p21/satz2: Regel für fehlende Nachweise oder nicht jährliche Leistungen (Ermittlung auf anderer angemessener
-  Grundlage); der Text nennt keine Methode, daher nicht gebaut.
-* @nicht-modelliert 20000882/p21/satz3: Verminderungen, die rechtlich nicht begründet sind, bleiben außer Betracht; die Beurteilung ist eine
-  Tatsache und Eingabe, keine Regel.
+* Regel für fehlende Nachweise oder nicht jährliche Leistungen (Ermittlung auf anderer angemessener Grundlage, zweiter Satz des Paragraphen):
+  der Text nennt keine Methode, daher nicht gebaut.
+* Verminderungen, die rechtlich nicht begründet sind, bleiben außer Betracht (dritter Satz): die Beurteilung ist eine Tatsache und Eingabe,
+  keine Regel.
 -/
 
 namespace AustrianLawLean.StmkAgrG.Bewertung
@@ -52,7 +52,7 @@ def geltungsbeginn : Datum := ⟨1986, 1, 23⟩
 
 /-- § 21 Satz 1: das Zwanzigfache des festgestellten Jahresbetrags in Cent; ist der Betrag nicht festgestellt, `none`.
     Der Jahresbetrag ist der reine Wert der auf das Jahr entfallenden Abgabe oder Verbindlichkeit.
-    @key p21/satz1
+    @key p21/t1
     -/
 def gegenleistungswert (rechtstitelJahresbetrag : Option Nat) : Option Nat :=
   rechtstitelJahresbetrag.map (fun j => 20 * j)
