@@ -56,6 +56,13 @@ Dienstzulagenstufen; das Modell nimmt die Dienstzulagenstufe (**Lesart**, `haelf
 **Wortlaut:** § 58 Abs 2 verweist auf § 57 Abs 1 und 8; dass die Erhöhung nach Abs 6 bis 15 % zählt, folgt nur aus dem Schlusssatz des Abs 6
 (**Lesart**); die Erhöhungen der Abs 3 und 4 zählen nicht.
 
+**Wortlaut:** § 57 Abs 6 Satz 2 setzt bei mehr als 40 Klassen höhere Sätze „an die Stelle der Erhöhung um 15 vH“. Sieht die Verordnung weniger als
+15 vH vor, ist offen, ob das gilt (`none`).
+
+**Wortlaut:** § 57 Abs 9a nennt für den Schulcluster nach LDG nur den zweiten Satz des Abs 6, nicht den ersten (Verordnung). **Lesart:** Bei mehr als
+40 Gruppen gelten die Sätze des zweiten Satzes ohne Verordnung, darunter gibt es keine Erhöhung. Gegenlesart: Ohne Erhöhung nach dem ersten Satz gibt
+es nichts, an dessen Stelle sie treten können.
+
 ## Befunde
 
 * Die Stufe der Leiterzulage folgt dem Besoldungsdienstalter und ist mindestens 1 (`gehg_leiter_stufe_nach_bda`).
@@ -182,20 +189,23 @@ theorem gehg_leiter_funktionszeit :
 
 /-- § 57 Abs 6: Erhöhung in Promille für Leiter der größten Anstalten der Gruppe I: nur wenn die Verordnung sie vorsieht (`voPromille`, 0 = nicht,
     höchstens 150); mit mehr als 40 Klassen 200 (41 bis 50), 225 (51 bis 60), 250 (über 60) statt 15 %; an Berufsschulen die Klassenzahlen um je
-    20 höher. `none`: die Verordnung nennt mehr als 15 %. @key p57/abs6/satz1 @key p57/abs6/satz2 @key p57/abs6/z1 @key p57/abs6/z2
+    20 höher. `none`: die Verordnung nennt mehr als 15 %, oder mehr als 40 Klassen bei weniger als 15 % (Satz 2 ersetzt nur „die Erhöhung um 15 vH“). @key p57/abs6/satz1 @key p57/abs6/satz2 @key p57/abs6/z1 @key p57/abs6/z2
     @key p57/abs6/z3 @key p57/abs6/s1 -/
 def erhoehungGross (g : Gruppe) (voPromille klassen : Nat) (berufsschule : Bool) : Option Nat :=
   if g ≠ .i || voPromille = 0 then some 0
   else if 150 < voPromille then none
   else
     let b := if berufsschule then 20 else 0
-    if 60 + b < klassen then some 250 else if 50 + b < klassen then some 225 else if 40 + b < klassen then some 200 else some voPromille
+    if klassen ≤ 40 + b then some voPromille
+    else if voPromille ≠ 150 then none
+    else if 60 + b < klassen then some 250 else if 50 + b < klassen then some 225 else some 200
 
 example : erhoehungGross .i 150 40 false = some 150 ∧ erhoehungGross .i 150 41 false = some 200 ∧ erhoehungGross .i 150 50 false = some 200 ∧
     erhoehungGross .i 150 51 false = some 225 ∧ erhoehungGross .i 150 60 false = some 225 ∧ erhoehungGross .i 150 61 false = some 250 ∧
     erhoehungGross .i 150 60 true = some 150 ∧ erhoehungGross .i 150 61 true = some 200 ∧ erhoehungGross .i 150 81 true = some 250 ∧
     erhoehungGross .i 150 71 true = some 225 ∧ erhoehungGross .i 75 30 false = some 75 ∧ erhoehungGross .ii 150 70 false = some 0 ∧
-    erhoehungGross .i 0 70 false = some 0 ∧ erhoehungGross .i 151 70 false = none := by decide
+    erhoehungGross .i 0 70 false = some 0 ∧ erhoehungGross .i 75 40 false = some 75 ∧ erhoehungGross .i 75 41 false = none ∧
+    erhoehungGross .i 149 61 false = none ∧ erhoehungGross .i 151 70 false = none := by decide
 
 /-! ## Die Dienstzulage (§ 57 Abs 1 bis 6) -/
 
@@ -278,9 +288,9 @@ def gruppenZahlLdg (sonderschulen uebrige : List Nat) : Nat :=
 
 /-- § 57 Abs 9: Dienstzulage der Leitung eines Schulclusters nach BDG: Beträge der lit b (L 1), Gruppe I, Stufe nach Abs 2a; Abs 3 und 4 sind
     anzuwenden (`erhoehung` in Promille, `erhoehungL1` oder `erhoehungL2` je nach Verwendungsgruppe), Abs 6 mit der Zahl der Gruppen zu 20 statt der
-    Klassen. `voPromille`: Erhöhung nach Abs 6 Satz 1. @key p57/abs9 -/
-def clusterZulageBdg (bdaMonate erhoehung voPromille gruppen : Nat) : Option (Nat × Nat) :=
-  match betrag .l1 .i (stufe .lphL1L2a bdaMonate), erhoehungGross .i voPromille gruppen false with
+    Klassen. `s`: Schwellen des Abs 2a der eigenen Verwendungsgruppe. `voPromille`: Erhöhung nach Abs 6 Satz 1. @key p57/abs9 -/
+def clusterZulageBdg (s : Schwelle) (bdaMonate erhoehung voPromille gruppen : Nat) : Option (Nat × Nat) :=
+  match betrag .l1 .i (stufe s bdaMonate), erhoehungGross .i voPromille gruppen false with
   | some b, some gr => some (mitErhoehung b (erhoehung + gr))
   | _, _ => none
 
@@ -292,19 +302,22 @@ def ldgZ10 (gross : Bool) : Nat × Nat × Nat := if gross then (82640, 88260, 93
 example : ldgZ10 true = (82640, 88260, 93740) ∧ ldgZ10 false = (56470, 60380, 64140) := by decide
 
 /-- § 57 Abs 9a Satz 1 und 2: Dienstzulage der Leitung eines Schulclusters nach § 26d LDG: Beträge der Z 10 mit Stufe nach Abs 2a, Gruppe I über
-    200 Schülerinnen und Schüler, sonst IV; dazu die Erhöhungen der Abs 3 oder 4 (`erhoehung` in Promille) und der großen Anstalten (`voPromille`,
-    Abs 6 Satz 2 mit Gruppen). @key p57/abs9a/satz1 -/
-def clusterZulageLdg (schueler bdaMonate erhoehung voPromille gruppen : Nat) : Option (Nat × Nat) :=
+    200 Schülerinnen und Schüler, sonst IV; dazu die Erhöhungen der Abs 3 oder 4 (`erhoehung` in Promille) und bei mehr als 40 Gruppen die des Abs 6
+    Satz 2 (ohne Verordnung, siehe Spannungen). `s`: Schwellen des Abs 2a der eigenen Verwendungsgruppe. @key p57/abs9a/satz1 -/
+def clusterZulageLdg (s : Schwelle) (schueler bdaMonate erhoehung gruppen : Nat) : Option (Nat × Nat) :=
   let g : Gruppe := if 200 < schueler then .i else .iv
-  match stufenwert (ldgZ10 (decide (200 < schueler))) (stufe .lphL1L2a bdaMonate), erhoehungGross g voPromille gruppen false with
+  match stufenwert (ldgZ10 (decide (200 < schueler))) (stufe s bdaMonate),
+      (if gruppen ≤ 40 then some 0 else erhoehungGross g 150 gruppen false) with
   | some b, some gr => some (mitErhoehung b (erhoehung + gr))
   | _, _ => none
 
-example : gruppenZahl [200, 21, 1] = 13 ∧ gruppenZahlLdg [13, 14] [20, 21] = 8 ∧ clusterZulageBdg 258 150 0 10 = some (146832, 146832) ∧
-    clusterZulageBdg 0 0 150 41 = some (135228, 135228) ∧ clusterZulageLdg 201 0 0 0 10 = some (82640, 82640) ∧
-    clusterZulageLdg 200 0 0 0 10 = some (56470, 56470) ∧ clusterZulageLdg 201 258 150 0 10 = some (107801, 107801) ∧
-    clusterZulageLdg 201 0 0 150 41 = some (99168, 99168) ∧
-    clusterZulageLdg 200 0 0 150 41 = some (56470, 56470) := by decide
+example : gruppenZahl [200, 21, 1] = 13 ∧ gruppenZahlLdg [13, 14] [20, 21] = 8 ∧ clusterZulageBdg .lphL1L2a 258 150 0 10 = some (146832, 146832) ∧
+    clusterZulageBdg .lphL1L2a 0 0 150 41 = some (135228, 135228) ∧ clusterZulageBdg .l2b1 258 150 0 10 = some (138368, 138368) ∧
+    clusterZulageLdg .lphL1L2a 201 0 0 10 = some (82640, 82640) ∧
+    clusterZulageLdg .lphL1L2a 200 0 0 10 = some (56470, 56470) ∧ clusterZulageLdg .lphL1L2a 201 258 150 10 = some (107801, 107801) ∧
+    clusterZulageLdg .l2b1 201 258 0 10 = some (88260, 88260) ∧ clusterZulageLdg .lphL1L2a 201 0 0 40 = some (82640, 82640) ∧
+    clusterZulageLdg .lphL1L2a 201 0 0 41 = some (99168, 99168) ∧
+    clusterZulageLdg .lphL1L2a 200 0 0 41 = some (56470, 56470) := by decide
 
 /-! ## Auflassung, Ende der Funktion, Abschmelzung, mehrere Schulen (§ 57 Abs 10 bis 13) -/
 
@@ -408,6 +421,6 @@ example : zulageAbs1 .fachvorstandHotelfachschule = true ∧ zulageAbs1 .andere 
     stellvertretungsZulage .stellvertretungBerufsschule .l2a1 .ii 174 0 10 true = some (24460, 24460) ∧
     stellvertretungsZulage .andere .l1 .i 0 0 10 false = none := by decide
 
-example : stellvertretungsZulage .abteilungsvorstandSport .l1 .i 0 75 45 false = some (86395, 86396) := by decide
+example : stellvertretungsZulage .abteilungsvorstandSport .l1 .i 0 75 35 false = some (80761, 80762) := by decide
 
 end AustrianLawLean.GehG.Leiterzulage
