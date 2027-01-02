@@ -138,7 +138,7 @@ def psurPflicht (a : Psurart) (auflage angeordnet : Bool) : Bool :=
 def psurTerminLautBescheid (rechtskraft : Datum) (rhythmusMonate : Nat) : Datum :=
   rechtskraft.plusMonate rhythmusMonate
 
-/-- § 75k Abs 4 Z 1 und 2: Höchstabstand der Berichte in Monaten für Zulassungen ohne bescheidmäßig festgesetzten Rhythmus. `ersteAbgabe`: Tag des ersten Inverkehrbringens (`none`: noch nicht);
+/-- § 75k Abs 4 Z 1 und 2: Höchstabstand der Berichte in Monaten, wenn der Rhythmus nicht im Bescheid steht (Zulassung vor der Novelle BGBl. I Nr. 110/2012 oder nur in Österreich, Abs 5). `ersteAbgabe`: Tag des ersten Inverkehrbringens (`none`: noch nicht);
     `stichtag`: Tag, für den gefragt ist. Vor dem Inverkehrbringen sechs, in den ersten zwei Jahren sechs, in den folgenden zwei zwölf, danach 36.
     * @key p75k/abs4/satz1
     * @key p75k/abs4/z1

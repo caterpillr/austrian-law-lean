@@ -166,7 +166,7 @@ def massnahmeWirksam (massnahme heute : Datum) (bescheid : Option Datum) : Wertu
     * @key p70/abs1 -/
 def betrauung (berufsvorbildung praktischeAusbildung : Bool) : Wertung := if berufsvorbildung && praktischeAusbildung then .offen else .nein
 
-/-- § 71 Abs 1: Muss die beschäftigte Person unverzüglich melden? Wenn eine der Z 1 bis 3 zutrifft: Krankheit, die die Beschaffenheit beeinflussen kann; Ansteckung ausgesetzt oder Verbreitungsgefahr
+/-- § 71 Abs 1: Muss die beschäftigte Person, die mit Arzneimitteln, Behältnissen oder Herstellungsstoffen in Berührung kommt, unverzüglich melden? Wenn eine der Z 1 bis 3 zutrifft: Krankheit, die die Beschaffenheit beeinflussen kann; Ansteckung ausgesetzt oder Verbreitungsgefahr
     einer anzeigepflichtigen Krankheit; Verdacht darauf.
     * @key p71/abs1/satz1
     * @key p71/abs1/z1

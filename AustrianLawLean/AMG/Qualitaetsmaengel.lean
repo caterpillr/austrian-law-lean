@@ -41,6 +41,8 @@ Abgefragt am 2. Jänner 2027 mit `ris.py judikatur` (Justiz und VwGH, nur Rechts
 
 * @nicht-modelliert p75n/abs4: Verordnungsermächtigung.
 * @nicht-modelliert p75n/abs5: Information der Blutspendeeinrichtung durch die Behörde.
+* @nicht-modelliert p75q/abs7/satz3: Schon getroffene Maßnahmen des Zulassungsinhabers berücksichtigt die Behörde beim Inhalt der Information; ob sie warnt, ändert das nicht.
+* @nicht-modelliert p75q/abs7/satz4: Überprüfung der Veröffentlichung auf Antrag wie nach § 75c Abs 2; dieselbe Funktion (`Pharmakovigilanz.veroeffentlichungKorrektur`).
 * @nicht-modelliert p75p/abs1: Verweis auf die Rückverfolgbarkeit des Gewebesicherheitsgesetzes; dessen Regeln.
 * @nicht-modelliert p75p/abs2: Verweis auf die Meldepflichten des Gewebesicherheitsgesetzes; dessen Regeln.
 
@@ -125,15 +127,15 @@ inductive Warnung where
   | schnellwarnung
   /-- Zusätzlich Information der Öffentlichkeit binnen 24 Stunden. -/
   | schnellwarnungUndOeffentlichkeit
+  /-- Nur die Information der Öffentlichkeit binnen 24 Stunden (Satz 2 setzt keine erhebliche Gefahr für die öffentliche Gesundheit voraus). -/
+  | nurOeffentlichkeit
   deriving DecidableEq, Repr
 
 /-- § 75q Abs 7: `erheblicheGefahrOeffentlicheGesundheit`; `beiPatienten`: vermutlich schon bei Patienten; `unmittelbareGefahr`.
     * @key p75q/abs7/satz1
-    * @key p75q/abs7/satz2
-    * @key p75q/abs7/satz3
-    * @key p75q/abs7/satz4 -/
+    * @key p75q/abs7/satz2 -/
 def behoerdeWarnt (erheblicheGefahrOeffentlicheGesundheit beiPatienten unmittelbareGefahr : Bool) : Warnung :=
-  if beiPatienten && unmittelbareGefahr then .schnellwarnungUndOeffentlichkeit
+  if beiPatienten && unmittelbareGefahr then (if erheblicheGefahrOeffentlicheGesundheit then .schnellwarnungUndOeffentlichkeit else .nurOeffentlichkeit)
   else if erheblicheGefahrOeffentlicheGesundheit then .schnellwarnung else .keine
 
 /-- § 75q Abs 8: Gelten die Abs 2 bis 4, 6 und 7 auch für gefälschte Arzneimittel? Ja, sinngemäß; Abs 1 und 5 nicht.
@@ -194,7 +196,7 @@ theorem amg_qualitaetsmangel_fristen :
 /-- Die Behörde warnt die Öffentlichkeit nur bei vermutlich betroffenen Patienten und unmittelbarer Gefahr. -/
 theorem amg_warnung_und_haemovigilanz :
     behoerdeWarnt false false false = .keine ∧ behoerdeWarnt true false false = .schnellwarnung ∧ behoerdeWarnt true true false = .schnellwarnung ∧
-    behoerdeWarnt false true true = .schnellwarnungUndOeffentlichkeit ∧ behoerdeWarnt false true false = .keine ∧ behoerdeWarnt false false true = .keine ∧
+    behoerdeWarnt true true true = .schnellwarnungUndOeffentlichkeit ∧ behoerdeWarnt false true true = .nurOeffentlichkeit ∧ behoerdeWarnt false true false = .keine ∧ behoerdeWarnt false false true = .keine ∧
     haemovigilanzMeldung .blutbetrieb true false = .ja ∧ haemovigilanzMeldung .blutbetrieb false true = .offen ∧ haemovigilanzMeldung .niedergelassenerArzt false true = .ja ∧
     haemovigilanzMeldung .depotOderAerztlicheLeitung true false = .ja ∧ haemovigilanzMeldung .niedergelassenerArzt false false = .offen ∧
     haemovigilanzMeldung .andere true true = .offen ∧ rueckrufverfahrenGenuegt true true = true ∧ rueckrufverfahrenGenuegt false true = false ∧
