@@ -92,7 +92,8 @@ def pauschale : Nat := 8700
 
 /-- @key 10011138/p197/abs2
     § 197 Abs 2: Wer nach Abs 1 herangezogen wird, erhält 87 Euro und allenfalls die Kilometervergütung der
-    Reisegebührenvorschrift (`kfzVerguetung`, Cent; 0 ohne eigenes Fahrzeug). Nur Gemeindeärzte (VwGH 2004/11/0032). -/
+    Reisegebührenvorschrift (`kfzVerguetung`, Cent; 0 ohne eigenes Fahrzeug). Nur Gemeindeärzte (VwGH 2004/11/0032); andere Ärzte
+    bekommen nach § 197 nichts, über ein Entgelt aus anderem Grund sagt die Stelle nichts. -/
 def abgeltung (a : Gemeindearzt) (herangezogen : Bool) (kfzVerguetung : Nat) : Option Nat :=
   match a with
   | .andererArzt => some 0

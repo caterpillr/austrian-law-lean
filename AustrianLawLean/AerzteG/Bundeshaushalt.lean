@@ -184,11 +184,14 @@ def gemeinsamerFondsMoeglich (kammern : Nat) (gleichlautendeBeschluesse : Bool) 
 def grossschaden (faelle : Nat) (dieselbeUrsache lebenslang : Bool) (barwertSumme grundleistung : Nat) : Bool :=
   2 ≤ faelle && dieselbeUrsache && lebenslang && 666 * grundleistung < barwertSumme
 
-/-- @key 10011138/p134/abs2/satz3, 10011138/p134/abs2/satz4, 10011138/p134/abs2/satz5,
-    @key 10011138/p134/abs2/satz6, 10011138/p134/abs2/satz7
-    § 134 Abs 2: Ein Verwaltungsausschuss der beteiligten Kammern verwaltet; Obmann und Stellvertreter mit absoluter Mehrheit,
-    sonst engere Wahl, bei Gleichstand Los (`Kammerorgane.engereWahl`). Im ersten Wahlgang gewählt? -/
+/-- @key 10011138/p134/abs2/satz3, 10011138/p134/abs2/satz4
+    § 134 Abs 2: Der Verwaltungsausschuss wählt Obmann und Stellvertreter mit absoluter Mehrheit. Im ersten Wahlgang gewählt? -/
 def ausschussObmannGewaehlt (gueltig ja : Nat) : Bool := ja ≤ gueltig && gueltig < 2 * ja
+
+/-- @key 10011138/p134/abs2/satz5, 10011138/p134/abs2/satz6, 10011138/p134/abs2/satz7
+    § 134 Abs 2: Engere Wahl der zwei Stimmenstärksten; bei Gleichstand entscheidet das Los (`none`), wie
+    `Kammerorgane.engereWahl`. -/
+def engereWahlAusschuss (a b : Nat) : Option Bool := Kammerorgane.engereWahl a b
 
 /-- @key 10011138/p134/abs3
     § 134 Abs 3: Die Österreichische Ärztekammer kann die Geschäftsführung einer beteiligten Kammer übertragen. -/
@@ -255,7 +258,8 @@ example : grossschaden 2 false true 1000 1 = false ∧ grossschaden 2 true false
 example : ausschussObmannGewaehlt 5 3 = true ∧ ausschussObmannGewaehlt 6 3 = false ∧ ausschussObmannGewaehlt 2 3 = false ∧
     geschaeftsfuehrungUebertragbar true = .ja ∧ geschaeftsfuehrungUebertragbar false = .offen ∧
     genehmigungsbehoerde true = .bundesminister ∧ genehmigungsbehoerde false = .landesregierung := by decide
-example : disziplinarArzt true false false = true := by decide
+example : disziplinarArzt true false false = true ∧ engereWahlAusschuss 3 3 = none ∧ engereWahlAusschuss 2 3 = some false := by
+  decide
 
 -- Grenzfälle.
 example : umlageAnteil 5 1 1 = some 5 ∧ ordnungsstrafeZulaessig 1 .ja true false = .ja ∧

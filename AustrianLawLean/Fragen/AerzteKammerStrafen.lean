@@ -43,7 +43,7 @@ theorem frage_aerzteg_masseur_kosmetik :
 /-- **Frage:** In Österreich: Ihre Ärztin hat entgegen § 51 keine Aufzeichnungen über Ihre Behandlung geführt. Ist das mit Verwaltungsstrafe bedroht?
     **Antwort:** Ja. § 199 Abs 3 bedroht Verstöße gegen § 51 mit Geldstrafe bis 2 180 Euro, auch den Versuch.
     Das gilt nicht, wenn die Tat einen gerichtlichen Tatbestand erfüllt.
-    Wenden Sie sich an die Bezirksverwaltungsbehörde, und verlangen Sie bei der Ärztin Auskunft und Einsicht (§ 51 Abs 1). -/
+    Wenden Sie sich an die Bezirksverwaltungsbehörde oder an die Ärztekammer, und verlangen Sie bei der Ärztin Auskunft und Einsicht (§ 51 Abs 1). -/
 theorem frage_aerzteg_dokumentation_strafe :
     Strafbestimmungen.abs3 ⟨2027, 1, 2⟩ .p51 .vollendet .ja .nein = .bisEuro 2180 ∧
     Strafbestimmungen.abs3 ⟨2027, 1, 2⟩ .p51 .vollendet .ja .ja = .keine := by
@@ -70,7 +70,7 @@ theorem frage_aerzteg_anzeigepflicht_strafe :
 
 /-- **Frage:** In Österreich: Ein niedergelassener Arzt hat Sie schuldhaft und rechtswidrig geschädigt, und auch die Versicherung zahlt nicht. Bekommen Sie Geld aus dem Solidarfonds?
     **Antwort:** Offen. Vom Zweck des Fonds ist Ihr Fall erfasst, wenn Sie in angemessener Zeit keine andere angemessene Entschädigung zu erwarten haben (§ 118 Abs 1), ob und wie viel gezahlt wird, regeln aber Satzung oder Verordnung (§ 118 Abs 3).
-    Fehler angestellter Spitalsärzte erfasst der Fonds nicht.
+    Fehler, die Spitalsärzte im Dienstverhältnis begehen, erfasst der Fonds nicht.
     Den Haftpflichtversicherer des Arztes können Sie direkt in Anspruch nehmen (§ 52d Abs 6), Anträge an den Fonds richten Sie an die Österreichische Ärztekammer. -/
 theorem frage_aerzteg_solidarfonds :
     Solidarfonds.zweckErfasst Solidarfonds.muster = .ja ∧ Solidarfonds.leistung Solidarfonds.muster .offen = .offen ∧

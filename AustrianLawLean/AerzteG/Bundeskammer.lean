@@ -22,6 +22,9 @@ RIS am 2. Jänner 2027 (Rechtssätze). Justiz: kein Treffer zu §§ 117 bis 117f
   Wirkungsbereich der Österreichischen Ärztekammer; über Anrechnungen nach § 14 entscheidet ihr Präsident.
 * **VwGH Ro 2019/11/0004** (`ECLI:AT:VWGH:2019:RO2019110004.J01`): Auch Feststellung und Streichung nach § 59 Abs 3
   gehörten bis zum Außerkrafttreten der aufgehobenen Wortfolgen zum übertragenen Wirkungsbereich.
+* **VfGH G237/2022 ua** (2023-03-06, `ECLI:AT:VFGH:2023:G237.2022`): Das ärztliche Disziplinarrecht dürfen berufsständische
+  Organe im eigenen Wirkungsbereich vollziehen (§ 117b Abs 1 Z 23); aufgehoben wurde nur die damalige Bestellung der
+  Disziplinarkommission (§ 140 Abs 3 alte Fassung).
 
 ## Spannungen
 
@@ -106,7 +109,11 @@ gilt seit 1. November 2021 nicht mehr (BGBl I Nr. 190/2021); § 174 TKG 2021 ist
 * `@nicht-modelliert 10011138/p120/t1/satz1: Organekatalog („insbesondere“); die Organe rechnet Bundesorgane`
 * `@nicht-modelliert 10011138/p120/z1-9: Organekatalog`
 * `@nicht-modelliert 10011138/p129/abs1/satz1: Errichtung der Bundessektionen (kann)`
+* `@nicht-modelliert 10011138/p129/abs1/z1: Bundessektion Turnusärzte`
+* `@nicht-modelliert 10011138/p129/abs1/z2: Bundessektion Allgemeinmedizin und Familienmedizin`
+* `@nicht-modelliert 10011138/p129/abs1/z3/satz1: Bundessektion Fachärzte`
 * `@nicht-modelliert 10011138/p129/abs1/z3/satz2: Bundesfachgruppen`
+* `@nicht-modelliert 10011138/p129/abs3/z2: je eine Obfrau der beiden anderen Bundessektionen, ebenfalls aus dem Vorstand`
 * `@nicht-modelliert 10011138/p129/abs2/satz1: Mitglieder der Bundessektionen`
 * `@nicht-modelliert 10011138/p129/abs2/satz2: Mitgliedschaft der Fachgruppenobmänner`
 * `@nicht-modelliert 10011138/p129/abs2/satz3: Entsendung je Sonderfach`
@@ -284,8 +291,7 @@ def datenAnPraesidenten (pruefungNach27oder59 ersuchenDesPraesidenten benoetigt 
 
 /-! ## Bundessektionen (§ 129) -/
 
-/-- @key 10011138/p129/abs1/z1, 10011138/p129/abs1/z2, 10011138/p129/abs1/z3/satz1, 10011138/p129/abs3/satz1,
-    @key 10011138/p129/abs3/z1, 10011138/p129/abs3/z2
+/-- @key 10011138/p129/abs3/satz1, 10011138/p129/abs3/z1
     § 129 Abs 3: Obleute der Bundessektionen wählt die Vollversammlung aus den Vorstandsmitgliedern; Obfrau und Stellvertreter
     der Bundessektion Fachärzte dürfen nicht derselben Bundeskurie angehören. -/
 def obleuteFachaerzteZulaessig (obleuteVorstandsmitglieder : Bool) (obfrau stellvertreter : Kurie) : Bool :=

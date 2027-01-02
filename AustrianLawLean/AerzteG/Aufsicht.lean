@@ -28,6 +28,10 @@ RIS am 2. Jänner 2027 (Rechtssätze), Justiz: kein Treffer zu §§ 195 bis 195h
 * **VwGH Ro 2016/11/0010** (2016-09-08, `ECLI:AT:VWGH:2016:RO2016110010.J08` und `.J09`): Auch das Veto des Präsidenten einer
   Landesärztekammer (§ 83 Abs 3) ist ein Beschluss, den die Aufsichtsbehörde bei Rechtswidrigkeit nach § 195 Abs 4 aufheben
   kann. (`beschlussAufzuheben`)
+* **VfGH E3591/2025** (2026-09-29, `ECLI:AT:VFGH:2026:E3591.2025`), Ablehnung: Zum Einwand, eine Satzung des Wohlfahrtsfonds
+  sei nicht genehmigt und gesetzwidrig kundgemacht, verweist der VfGH auf § 195a Abs 2 und 6 bis 9 (Kundmachung im Internet,
+  Vorlage und Aufhebung statt Genehmigung).
+* **VfGH G237/2022 ua** (2023-03-06): Disziplinarrecht im eigenen Wirkungsbereich, siehe `Bundeskammer`.
 * **VfGH G187/06** (2007-10-10): Die damalige Genehmigungsfiktion des § 195 ist ein Aufsichtsmittel; ältere Fassung.
 * **VfGH B560/99** (1999-10-13) und **V84/99** (2000-03-04): Inkrafttreten und Kundmachung der Satzung des
   Wohlfahrtsfonds; ältere Fassung (Genehmigung statt Freigabe).
@@ -152,22 +156,26 @@ inductive Weisungsgeber where
 
 /-- @key 10011138/p195f/abs1, 10011138/p195f/abs2
     § 195f: An Weisungen gebunden ist die Österreichische Ärztekammer (samt beigezogenen Dritten) im übertragenen
-    Wirkungsbereich; bei der Vollziehung an Landeshauptmann und Bundesminister, bei Verordnungen an den Bundesminister. Im
-    eigenen Wirkungsbereich gibt es keine (Art 120b Abs 1 B-VG). -/
-def weisungsgeber (aufgabe : Aufgabe) (alsVerordnung : Bool) : Option Weisungsgeber :=
-  match wirkungsbereich aufgabe with
-  | .eigen => none
-  | .uebertragen => some (if alsVerordnung then .bundesminister else .landeshauptmannUndBundesminister)
+    Wirkungsbereich; bei der Vollziehung (§ 117c Abs 1) an Landeshauptmann und Bundesminister, bei Verordnungen (§ 117c Abs 2)
+    an den Bundesminister. Im eigenen Wirkungsbereich gibt es keine (Art 120b Abs 1 B-VG). -/
+def weisungsgeber : Aufgabe → Option Weisungsgeber
+  | .aerzteliste | .notarztDiplom => some .landeshauptmannUndBundesminister
+  | .gebuehrenUebertragen | .berufspflichtenVerordnung | .sprachpruefungsVerordnung | .spezialisierungsVerordnung =>
+    some .bundesminister
+  | .vertraegeSozialversicherung | .kollektivvertrag | .solidarfonds | .begutachtung | .disziplinar | .satzung
+  | .solidarfondsVerordnung | .fortbildungsVerordnung | .werbeVerordnung | .gebuehrenEigen => none
 
 /-! ## Verordnungen (§§ 195a, 195d, 195g) -/
 
 /-- @key 10011138/p195a/abs3, 10011138/p195d/abs3
     § 195a Abs 3 und § 195d Abs 3: Ohne andere Bestimmung tritt die Verordnung mit Ablauf des Tages der Freigabe zur Abfrage
-    in Kraft. -/
-def inkrafttreten (eigenerTag : Option Datum) (freigabe : Datum) : Datum :=
+    in Kraft. Ein eigener Tag, der nicht nach der Freigabe liegt, wirkt zurück; das erlauben nur § 195a Abs 4 und 5 und § 195d
+    Abs 4 (`umlagenRueckwirkungErlaubt`, `fondsRueckwirkungErlaubt`). Ohne diese Erlaubnis kein Ergebnis (`none`). Für
+    Verordnungen des übertragenen Wirkungsbereichs fehlt in § 195g eine solche Regel. -/
+def inkrafttreten (eigenerTag : Option Datum) (freigabe : Datum) (rueckwirkungErlaubt : Bool) : Option Datum :=
   match eigenerTag with
-  | some t => t
-  | none => freigabe.folgetag
+  | some t => if Datum.lt freigabe t || rueckwirkungErlaubt then some t else none
+  | none => some freigabe.folgetag
 
 /-- @key 10011138/p195a/abs4
     § 195a Abs 4: Die Umlagenordnung darf mit 1. Jänner des Jahres, für das sie erlassen ist, in Kraft gesetzt werden; früher
@@ -189,8 +197,8 @@ def bundUmlagenRueckwirkungErlaubt (jahrDerOrdnung : Nat) (inkraft : Datum) : Bo
 /-- @key 10011138/p195a/abs7, 10011138/p195d/abs6
     § 195a Abs 7 und § 195d Abs 6: Gesetzwidrige Verordnungen hat die Aufsichtsbehörde aufzuheben. Für Verordnungen des
     übertragenen Wirkungsbereichs (§ 195g) sieht das Gesetz keine Aufhebung vor. -/
-def verordnungAufzuheben (k : Kammer) (aufgabe : Aufgabe) (verstoesstGegenGesetz : Wertung) : Wertung :=
-  if k = .bund && wirkungsbereich aufgabe = .uebertragen then .offen else verstoesstGegenGesetz
+def verordnungAufzuheben (k : Kammer) (b : Bereich) (verstoesstGegenGesetz : Wertung) : Wertung :=
+  if k = .bund && b = .uebertragen then .offen else verstoesstGegenGesetz
 
 /-- @key 10011138/p195a/abs8, 10011138/p195d/abs7
     § 195a Abs 8 und § 195d Abs 7: Sind nur einzelne Bestimmungen gesetzwidrig und bleibt die Verordnung vollziehbar, kann
@@ -268,9 +276,11 @@ def aufloesungZulaessig (nichtBeseitigtInAngemessenerZeit andersNichtGewaehrleis
 
 /-- Weisungen binden die Österreichische Ärztekammer nur im übertragenen Bereich. -/
 theorem aerzteg_weisungen_nur_im_uebertragenen_bereich :
-    weisungsgeber .aerzteliste false = some .landeshauptmannUndBundesminister ∧
-    weisungsgeber .berufspflichtenVerordnung true = some .bundesminister ∧ weisungsgeber .solidarfonds false = none ∧
-    weisungsgeber .satzung true = none := by decide
+    weisungsgeber .aerzteliste = some .landeshauptmannUndBundesminister ∧
+    weisungsgeber .berufspflichtenVerordnung = some .bundesminister ∧
+    ∀ a : Aufgabe, (weisungsgeber a).isSome = true ↔ wirkungsbereich a = .uebertragen := by
+  refine ⟨rfl, rfl, fun a => ?_⟩
+  cases a <;> decide
 
 /-- Ohne Vorsatz oder grobe Fahrlässigkeit gibt es keine Amtsenthebung, auch bei Beschlussunfähigkeit. -/
 theorem aerzteg_amtsenthebung_braucht_verschulden :
@@ -287,13 +297,18 @@ example : aufsichtsbehoerde .land .eigen = some .landesregierung ∧ aufsichtsbe
     aufsichtsbehoerde .bund .eigen = some .bundesminister ∧ aufsichtsbehoerde .bund .uebertragen = none := by decide
 example : beschlussAufzuheben true .ja = .ja ∧ beschlussAufzuheben true .nein = .nein ∧ beschlussAufzuheben false .ja = .offen ∧
     verordnungsRecht true = .ja ∧ verordnungsRecht false = .offen := by decide
-example : inkrafttreten none ⟨2027, 12, 31⟩ = ⟨2028, 1, 1⟩ ∧ inkrafttreten (some ⟨2027, 5, 1⟩) ⟨2027, 4, 1⟩ = ⟨2027, 5, 1⟩ := by
-  decide +kernel
+example : weisungsgeber .notarztDiplom = some .landeshauptmannUndBundesminister ∧
+    weisungsgeber .gebuehrenUebertragen = some .bundesminister ∧ weisungsgeber .sprachpruefungsVerordnung = some .bundesminister ∧
+    weisungsgeber .spezialisierungsVerordnung = some .bundesminister := by decide
+example : inkrafttreten none ⟨2027, 12, 31⟩ false = some ⟨2028, 1, 1⟩ ∧
+    inkrafttreten (some ⟨2027, 5, 1⟩) ⟨2027, 4, 1⟩ false = some ⟨2027, 5, 1⟩ ∧
+    inkrafttreten (some ⟨2027, 1, 1⟩) ⟨2027, 4, 1⟩ false = none ∧ inkrafttreten (some ⟨2027, 4, 1⟩) ⟨2027, 4, 1⟩ false = none ∧
+    inkrafttreten (some ⟨2027, 1, 1⟩) ⟨2027, 4, 1⟩ true = some ⟨2027, 1, 1⟩ := by decide +kernel
 example : umlagenRueckwirkungErlaubt 2027 ⟨2027, 1, 1⟩ = true ∧ umlagenRueckwirkungErlaubt 2027 ⟨2026, 12, 31⟩ = false := by
   decide
-example : verordnungAufzuheben .land .satzung .ja = .ja ∧ verordnungAufzuheben .bund .satzung .ja = .ja ∧
-    verordnungAufzuheben .bund .aerzteliste .ja = .offen ∧ verordnungAufzuheben .land .aerzteliste .ja = .ja ∧
-    verordnungAufzuheben .bund .satzung .nein = .nein ∧ teilaufhebungMoeglich .ja .ja = .ja ∧
+example : verordnungAufzuheben .land .eigen .ja = .ja ∧ verordnungAufzuheben .bund .eigen .ja = .ja ∧
+    verordnungAufzuheben .bund .uebertragen .ja = .offen ∧ verordnungAufzuheben .land .uebertragen .ja = .ja ∧
+    verordnungAufzuheben .bund .eigen .nein = .nein ∧ teilaufhebungMoeglich .ja .ja = .ja ∧
     teilaufhebungMoeglich .ja .nein = .nein ∧ teilaufhebungMoeglich .offen .ja = .offen := by decide
 example : giltNochTrotzAufhebung ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = true ∧ giltNochTrotzAufhebung ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = false := by
   decide

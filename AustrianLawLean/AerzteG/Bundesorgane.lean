@@ -41,6 +41,13 @@ RIS am 2. Jänner 2027 (Rechtssätze): Justiz kein Treffer zu §§ 121 bis 128a 
 als Abs 4 bezeichnete Absätze und es sei unklar, welcher durch BGBl I 65/2026 ersetzt wurde.
 **Modell:** `mitzeichnungFinanzreferent` und `praesidentEntscheidetMitBescheid` rechnen den abgedruckten Abs 4.
 
+### Nachwahl „aus ihrer Mitte“
+
+**Art:** Wortlaut. **Wortlaut:** § 122 Z 1 und § 125 Abs 2 lassen zum Präsidenten und in die anderen Ämter nur Präsidenten der
+Ärztekammern wählen; bei der Nachwahl nach § 125 Abs 9 wählt die Vollversammlung „aus ihrer Mitte“, und ihr gehören auch
+Kurienobleute an (§ 121 Abs 1).
+**Modell:** `nachwaehlbar` bejaht Kammerpräsidenten und lässt andere Mitglieder der Vollversammlung offen.
+
 ### Gegenzeichnung verweist auf Abs 4
 
 **Art:** Wortlaut. **Wortlaut:** § 127 Abs 2 verlangt die Gegenzeichnung des Präsidenten „(§ 125 Abs. 4)“; die Gegenzeichnung
@@ -72,6 +79,7 @@ Abs 5, die Anweisung konnte laut RIS nicht eingearbeitet werden. Gemeint ist off
 * `@nicht-modelliert 10011138/p121/abs1/satz2: Sitzrecht`
 * `@nicht-modelliert 10011138/p121/abs2: Einberufung durch den Präsidenten`
 * `@nicht-modelliert 10011138/p121/abs3/satz1: ordentliche Tagungen im Frühjahr und Herbst`
+* `@nicht-modelliert 10011138/p121/abs3/satz5: Der Präsident darf jederzeit von sich aus einberufen`
 * `@nicht-modelliert 10011138/p121/abs4: Vorsitz`
 * `@nicht-modelliert 10011138/p121/abs8/satz4: Vertretung des verhinderten Kurienobmanns nach § 85 Abs 1`
 * `@nicht-modelliert 10011138/p121/abs10: Besorgung durch das Präsidium in dringenden Fällen (kann)`
@@ -180,7 +188,7 @@ def stichtagStimmgewicht (beschluss : Datum) : Datum := Datum.ofTag (Datum.toTag
 def vollversammlungBeschluss (stimmberechtigt anwesend ja nein : Nat) : Bool :=
   2 * stimmberechtigt ≤ 3 * anwesend && anwesend ≤ stimmberechtigt && 0 < ja && 2 * (ja + nein) ≤ 3 * ja
 
-/-- @key 10011138/p121/abs3/satz2, 10011138/p121/abs3/satz3, 10011138/p121/abs3/satz4, 10011138/p121/abs3/satz5
+/-- @key 10011138/p121/abs3/satz2, 10011138/p121/abs3/satz3, 10011138/p121/abs3/satz4
     § 121 Abs 3: Auf Verlangen von mindestens zwei Kammern (mit Beratungsgegenständen, schriftlich, Präsident mit
     Gegenzeichnung des Vizepräsidenten) ist eine außerordentliche Tagung binnen drei Wochen ab Einlangen abzuhalten. Der
     Präsident darf immer von sich aus einberufen. -/
@@ -202,13 +210,20 @@ def vorstandSitzungenErfuellt (imJahr : Nat) : Bool := 6 ≤ imJahr
 
 /-! ## Präsident (§ 125) -/
 
-/-- @key 10011138/p125/abs2/satz1, 10011138/p125/abs2/satz2, 10011138/p125/abs2/satz3, 10011138/p125/abs9
-    § 125 Abs 2 und 9: Wahl für fünf Jahre aus den Präsidenten der Kammern mit absoluter Mehrheit der gültigen Stimmen; endet
-    die Funktion als Kammerpräsident, wird für die restliche Dauer nachgewählt. Gewählt im ersten Wahlgang? -/
+/-- @key 10011138/p125/abs2/satz1, 10011138/p125/abs2/satz2, 10011138/p125/abs2/satz3
+    § 125 Abs 2: Wahl für fünf Jahre aus den Präsidenten der Kammern mit absoluter Mehrheit der gültigen Stimmen. Gewählt im
+    ersten Wahlgang? Zur Nachwahl siehe `nachwaehlbar`. -/
 def praesidentGewaehlt (kammerpraesident : Bool) (gueltig ja : Nat) : Bool := kammerpraesident && ja ≤ gueltig && gueltig < 2 * ja
 
-/-- @key 10011138/p125/abs2/satz4, 10011138/p125/abs2/satz5, 10011138/p125/abs2/satz6
-    § 125 Abs 2: In der engeren Wahl der zwei Stimmenstärksten siegt die Mehrheit; bei Gleichstand entscheidet das Los
+/-- @key 10011138/p125/abs9
+    § 125 Abs 9: Endet die Funktion als Kammerpräsident, wird für die restliche Dauer „aus ihrer Mitte“ nachgewählt, mit
+    derselben absoluten Mehrheit. Wer ist wählbar? -/
+def nachwaehlbar (kammerpraesident mitgliedDerVollversammlung : Bool) : Wertung :=
+  if kammerpraesident then .ja else if mitgliedDerVollversammlung then .offen else .nein
+
+/-- @key 10011138/p125/abs2/satz4, 10011138/p125/abs2/satz5, 10011138/p125/abs2/satz6,
+    @key 10011138/p126/abs1/satz9, 10011138/p126/abs1/satz10, 10011138/p126/abs1/satz11
+    § 125 Abs 2 und § 126 Abs 1: In der engeren Wahl der zwei Stimmenstärksten siegt die Mehrheit; bei Gleichstand entscheidet das Los
     (`none`). Wortgleich mit den Landeskammern (`Kammerorgane.engereWahl`). -/
 def engereWahlPraesident (a b : Nat) : Option Bool := engereWahl a b
 
@@ -254,8 +269,13 @@ def beiziehungAndereKurie (praesident finanzreferent : Kurie) : Bool := praeside
 def gegenzeichnungAblehnbarBund (kompetenzUeberschritten rechtswidrigZustande vetoInZweiWochen : Bool) : Bool :=
   Kammerorgane.gegenzeichnungAblehnbar kompetenzUeberschritten rechtswidrigZustande vetoInZweiWochen
 
-/-- @key 10011138/p125/abs6/satz1, 10011138/p125/abs6/satz2, 10011138/p125/abs6/satz3, 10011138/p125/abs6/satz4
-    § 125 Abs 6: Bundeskurienbeschlüsse binnen vier Wochen vorlegen; Veto binnen zwei Wochen ab Vorlage bei wesentlicher
+/-- @key 10011138/p125/abs6/satz1
+    § 125 Abs 6: Bundeskurienbeschlüsse sind binnen vier Wochen ab Beschlussfassung vorzulegen (wie
+    `Kammerorgane.vorlageRechtzeitig`). -/
+def vorlageBundRechtzeitig (beschluss vorlage : Datum) : Wertung := Kammerorgane.vorlageRechtzeitig beschluss vorlage
+
+/-- @key 10011138/p125/abs6/satz2, 10011138/p125/abs6/satz3, 10011138/p125/abs6/satz4
+    § 125 Abs 6: Veto binnen zwei Wochen ab Vorlage bei wesentlicher
     Berührung der anderen Kurie, nicht in Arbeits- und Dienstrecht (`Kammerorgane.vetoWirksam`). -/
 def vetoBundWirksam (wesentlich : Wertung) (arbeitsOderDienstrecht : Bool) (vorlage veto : Datum) : Wertung :=
   Kammerorgane.vetoWirksam wesentlich arbeitsOderDienstrecht vorlage veto
@@ -274,8 +294,7 @@ def praesidentStimmtInBundeskurie (istPraesident : Bool) : Wertung := if istPrae
 
 /-! ## Bundeskurien (§§ 126, 127) -/
 
-/-- @key 10011138/p126/abs1/satz3, 10011138/p126/abs1/satz8, 10011138/p126/abs1/satz9, 10011138/p126/abs1/satz10,
-    @key 10011138/p126/abs1/satz11
+/-- @key 10011138/p126/abs1/satz3, 10011138/p126/abs1/satz8
     § 126 Abs 1: Obleute und zwei Stellvertreter mit absoluter Mehrheit in getrennten Wahlgängen; sonst engere Wahl, bei
     Gleichstand Los. Im ersten Wahlgang gewählt? -/
 def bundeskurienObmannGewaehlt (gueltig ja : Nat) : Bool := ja ≤ gueltig && gueltig < 2 * ja
@@ -285,10 +304,13 @@ def bundeskurienObmannGewaehlt (gueltig ja : Nat) : Bool := ja ≤ gueltig && gu
     (wie in den Landeskammern, `Kammerorgane.ersterStellvertreterAus`). -/
 def ersterStellvertreterBund (obmann : Kammerorgane.Fach) : Kammerorgane.Fach := Kammerorgane.ersterStellvertreterAus obmann
 
-/-- @key 10011138/p126/abs1/satz5, 10011138/p126/abs1/satz6
-    § 126 Abs 1: Ohne Leitungsfunktion bei Obmann und erstem Stellvertreter ist ein solcher Arzt zweiter Stellvertreter, wenn
-    einer zur Verfügung steht; der einzige gilt als gewählt, wenn er nicht verzichtet (`Kammerorgane.zweiterMitLeitungZwingend`,
-    `giltAlsGewaehlt`). -/
+/-- @key 10011138/p126/abs1/satz6
+    § 126 Abs 1: Der einzige verfügbare Arzt mit Leitungsfunktion gilt als gewählt, wenn er nicht verzichtet. -/
+def zweiterGiltAlsGewaehltBund (einziger verzichtet : Bool) : Bool := Kammerorgane.giltAlsGewaehlt einziger verzichtet
+
+/-- @key 10011138/p126/abs1/satz5
+    § 126 Abs 1 (Bundeskurie der Angestellten): Ohne Leitungsfunktion bei Obmann und erstem Stellvertreter ist ein solcher Arzt
+    zweiter Stellvertreter, wenn einer zur Verfügung steht (`Kammerorgane.zweiterMitLeitungZwingend`). -/
 def zweiterStellvertreterZwingendBund (obmannOderErsterMitLeitung verfuegbar : Bool) : Bool :=
   Kammerorgane.zweiterMitLeitungZwingend obmannOderErsterMitLeitung verfuegbar
 
@@ -379,7 +401,8 @@ def gegenzeichnungBundeskurieErforderlich (geschaeftsstueckDerBundeskurie : Bool
 
 /-- @key 10011138/p128/abs3/satz2, 10011138/p128/abs3/satz3, 10011138/p128/abs3/satz4
     § 128 Abs 3: Personalbeschlüsse auch schriftlich: alle angeschrieben, Antwort mindestens der Hälfte. In den Landeskammern
-    braucht es mehr als die Hälfte (`Kammerorgane.personalSchriftlich`). -/
+    braucht es mehr als die Hälfte (`Kammerorgane.personalSchriftlich`). Die Funktion prüft nur diese Mindestbeteiligung, nicht
+    die Mehrheit. -/
 def praesidiumSchriftlich (alleAngeschrieben : Bool) (mitglieder antworten : Nat) : Bool :=
   alleAngeschrieben && mitglieder ≤ 2 * antworten && antworten ≤ mitglieder
 
@@ -387,7 +410,7 @@ def praesidiumSchriftlich (alleAngeschrieben : Bool) (mitglieder antworten : Nat
     § 128 Abs 4: gültig ab drei Stimmabgaben, absolute Mehrheit, bei Gleichstand entscheidet die Stimme des Präsidenten;
     Enthaltungen, leere und ungültige Zettel zählen nicht. -/
 def praesidiumBeschluss (stimmabgaben ja nein : Nat) (praesidentStimmtJa : Bool) : Bool :=
-  3 ≤ stimmabgaben && (nein < ja || (ja = nein && 0 < ja && praesidentStimmtJa))
+  3 ≤ stimmabgaben && ja + nein ≤ stimmabgaben && (nein < ja || (ja = nein && 0 < ja && praesidentStimmtJa))
 
 /-! ## Ausbildungskommission (§ 128a) -/
 
@@ -490,7 +513,12 @@ example : kommissionZusammensetzungZulaessig 11 2 9 = true ∧ kommissionZusamme
 example : vollversammlungBeschluss 3 3 1 0 = true ∧ vorstandBeschluss 3 3 1 0 = true ∧ vorstandBeschluss 3 3 2 1 = true ∧
     praesidentGewaehlt true 1 1 = true ∧ bundeskurienObmannGewaehlt 1 1 = true ∧ bundeskurieBeschluss true 1 0 = true ∧
     praesidiumSchriftlich true 4 4 = true := by decide
-example : praesidiumBeschluss 3 1 1 true = true ∧ praesidiumBeschluss 3 1 2 true = false := by decide
+example : praesidiumBeschluss 3 1 1 true = true ∧ praesidiumBeschluss 3 1 2 true = false ∧ praesidiumBeschluss 3 3 1 true = false ∧
+    praesidiumBeschluss 3 3 0 false = true := by decide
+example : nachwaehlbar true true = .ja ∧ nachwaehlbar false true = .offen ∧ nachwaehlbar false false = .nein ∧
+    zweiterGiltAlsGewaehltBund true false = true ∧ zweiterGiltAlsGewaehltBund true true = false := by decide
+example : vorlageBundRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 26⟩ = .ja ∧ vorlageBundRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .nein := by
+  decide +kernel
 example : ausbildungskommissionBeschluss 11 1 0 = true ∧ ausbildungskommissionBeschluss 11 2 1 = true := by decide
 
 -- Tagung am Tag des Einlangens, Einberufung und Tagung am Tag des Vertrauensentzugs.

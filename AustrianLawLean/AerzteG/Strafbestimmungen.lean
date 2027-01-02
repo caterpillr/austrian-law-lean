@@ -56,9 +56,11 @@ nicht enthalten); beide enthalten kein Gebot mehr.
 
 ### Verweise auf Regeln ohne eigenes Gebot für Einzelne
 
-**Art:** Wortlaut. **Wortlaut:** § 12a Abs 4 richtet sich an die anerkennende Stelle, § 35 Abs 7 erklärt nur §§ 27 und 59 für
-anwendbar, § 130 Abs 4 sagt nur „§ 89 gilt.“ Ein Verhalten, das „zuwiderhandelt“, ist daraus allein nicht bestimmt.
-**Modell:** `abs3Erfasst` antwortet offen.
+**Art:** Wortlaut. **Wortlaut:** § 12a Abs 4 richtet sich an die anerkennende Stelle, § 35 Abs 7 erklärt §§ 27 und 59 nur für
+entsprechend anwendbar, § 50 Abs 3 gibt dem Arzt einen Vergütungsanspruch. Was hier „zuwiderhandelt“, ist daraus nicht
+bestimmt. Das Gebot in der Nähe, § 50 Abs 2, nennt die Liste nicht.
+**Modell:** `abs3Erfasst` antwortet offen. § 130 Abs 4 („§ 89 gilt.“) übernimmt dagegen die Geheimhaltungspflicht des § 89 Abs 1
+für die Österreichische Ärztekammer und ist erfasst.
 
 ### Anzeigepflicht nicht genannt
 
@@ -72,6 +74,7 @@ anwendbar, § 130 Abs 4 sagt nur „§ 89 gilt.“ Ein Verhalten, das „zuwider
   hindert, ist nicht modelliert.
 * Abs 2 setzt eine Tat nach Abs 1 voraus; der höhere Rahmen gilt, wenn Gefahr oder zwei Vorstrafen vorliegen. „Bereits
   zweimal“ wird als mindestens zweimal gelesen.
+* Ob getilgte Bestrafungen (§ 55 VStG) bei „bereits zweimal“ mitzählen, sagt § 199 Abs 2 nicht; die Zahl ist Eingabe.
 * Versuch und Vollendung werden gleich behandelt; bloße Vorbereitung ist nicht mit Strafe bedroht.
 * Ob § 199 Abs 3 durch ein Gebot gedeckt ist, sagt die Liste; ob im Einzelfall zuwidergehandelt wurde, ist Eingabe.
 
@@ -210,7 +213,7 @@ inductive Anordnung where
   | p49aAbs1
   /-- § 50 Abs 1 (Rücktritt von der Behandlung). -/
   | p50Abs1
-  /-- § 50 Abs 3 (Vergütung). -/
+  /-- § 50 Abs 3 (Vergütungsanspruch des Arztes, kein Gebot). -/
   | p50Abs3
   /-- § 50a (Übertragung auf Laien). -/
   | p50a
@@ -238,7 +241,7 @@ inductive Anordnung where
   | p63
   /-- § 89 Abs 1 (Geheimhaltung der Kammerfunktionäre). -/
   | p89Abs1
-  /-- § 130 Abs 4. -/
+  /-- § 130 Abs 4 (Geheimhaltung nach § 89 in der Österreichischen Ärztekammer). -/
   | p130Abs4
   /-- § 194 Satz 1 (Mitteilungen über Disziplinarverfahren). -/
   | p194Satz1
@@ -264,8 +267,11 @@ inductive Anordnung where
 def abs3Erfasst : Anordnung → Wertung
   | .p12Abs3 | .p32Abs3 => .nein
   | .p43Abs2a | .p49aAbs2 | .p50Abs2 | .p52Abs1 | .p52d | .p54Abs4 | .p56Abs4 => .nein
-  | .p12aAbs4 | .p35Abs7 | .p130Abs4 => .offen
-  | _ => .ja
+  | .p12aAbs4 | .p35Abs7 | .p50Abs3 => .offen
+  | .p5aAbs1b | .p7Abs3 | .p8Abs2 | .p15Abs1Satz2 | .p15Abs5 | .p27Abs2 | .p29Abs1 | .p31Abs3 | .p36 | .p37Abs1 | .p37Abs8
+  | .p43Abs2 | .p43Abs3 | .p43Abs4 | .p43Abs6 | .p45Abs3 | .p45Abs4 | .p46 | .p47Abs1 | .p48 | .p49 | .p49aAbs1 | .p50Abs1
+  | .p50a | .p50b | .p51 | .p52Abs2 | .p53Abs1 | .p53Abs2 | .p53Abs3 | .p54Abs1 | .p55 | .p56Abs1 | .p57Abs1 | .p63 | .p89Abs1
+  | .p130Abs4 | .p194Satz1 => .ja
 
 /-- @key 10011138/p199/abs3/satz2
     Höchststrafe nach Abs 3 (2 180 Euro), auch für den Versuch, nur ohne gerichtlich strafbare Tat. -/
@@ -362,13 +368,20 @@ example : abs3 ⟨2025, 8, 31⟩ .p48 .vollendet .ja .nein = .offen ∧ abs3 ⟨
     abs3 ⟨2027, 1, 2⟩ .p48 .versuch .ja .nein = .bisEuro 2180 ∧ abs3 ⟨2027, 1, 2⟩ .p48 .vorbereitung .ja .nein = .keine ∧
     abs3 ⟨2027, 1, 2⟩ .p48 .vollendet .nein .nein = .keine ∧ abs3 ⟨2027, 1, 2⟩ .p48 .vollendet .offen .nein = .offen ∧
     abs3 ⟨2027, 1, 2⟩ .p48 .vollendet .ja .offen = .offen ∧ abs3 ⟨2027, 1, 2⟩ .p12aAbs4 .vollendet .ja .nein = .offen ∧
-    abs3 ⟨2027, 1, 2⟩ .p35Abs7 .vollendet .ja .nein = .offen ∧ abs3 ⟨2027, 1, 2⟩ .p130Abs4 .vollendet .ja .nein = .offen := by
+    abs3 ⟨2027, 1, 2⟩ .p35Abs7 .vollendet .ja .nein = .offen ∧ abs3 ⟨2027, 1, 2⟩ .p130Abs4 .vollendet .ja .nein = .bisEuro 2180 ∧
+    abs3 ⟨2027, 1, 2⟩ .p50Abs3 .vollendet .ja .nein = .offen := by
   decide
 
 example : abs3Erfasst .p5aAbs1b = .ja ∧ abs3Erfasst .p43Abs3 = .ja ∧ abs3Erfasst .p194Satz1 = .ja ∧
     abs3Erfasst .p89Abs1 = .ja ∧ abs3Erfasst .p53Abs3 = .ja ∧ abs3Erfasst .p43Abs2a = .nein ∧ abs3Erfasst .p49aAbs2 = .nein ∧
     abs3Erfasst .p50Abs2 = .nein ∧ abs3Erfasst .p52Abs1 = .nein ∧ abs3Erfasst .p52d = .nein ∧ abs3Erfasst .p56Abs4 = .nein := by
   decide
+
+-- Alle Stellen mit einem Gebot oder Verbot, die § 199 Abs 3 nennt.
+example : ([.p5aAbs1b, .p7Abs3, .p8Abs2, .p15Abs1Satz2, .p15Abs5, .p27Abs2, .p29Abs1, .p31Abs3, .p36, .p37Abs1, .p37Abs8, .p43Abs2,
+    .p43Abs3, .p43Abs4, .p43Abs6, .p45Abs3, .p45Abs4, .p46, .p47Abs1, .p48, .p49, .p49aAbs1, .p50Abs1, .p50a, .p50b, .p51, .p52Abs2,
+    .p53Abs1, .p53Abs2, .p53Abs3, .p54Abs1, .p55, .p56Abs1, .p57Abs1, .p63, .p89Abs1, .p130Abs4, .p194Satz1] : List Anordnung).all
+    (fun a => abs3Erfasst a == .ja) = true := by decide
 
 example : abs4 ⟨2025, 9, 1⟩ true .vollendet .ja .nein = .bisEuro 2180 := by decide
 
