@@ -1,3 +1,4 @@
+import AustrianLawLean.AerzteG.Kammerzugehoerigkeit
 import AustrianLawLean.AerzteG.Aerzteliste
 import AustrianLawLean.AerzteG.Ausbildungsverfahren
 import AustrianLawLean.AerzteG.Verschwiegenheit
@@ -5,12 +6,12 @@ import AustrianLawLean.AerzteG.Verschwiegenheit
 /-!
 # Meldepflichten nach dem Ärztegesetz 1998 für die Übersicht
 
-Die Zeilen der Seite „Meldepflichten“ zu § 13a Abs 3 (`NOR40260689`), § 29 Abs 1 (`NOR40225251`) und § 54 Abs 4 bis 6 (`NOR40217871`)
+Die Zeilen der Seite „Meldepflichten“ zu § 13a Abs 3 (`NOR40260689`), § 29 Abs 1 (`NOR40225251`), § 54 Abs 4 bis 6 (`NOR40217871`) und § 68 Abs 3 (`NOR40165465`)
 Ärztegesetz 1998. Abgerufen am 1. Jänner 2027.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Meldepflichten: Meldung der Ausbildung binnen einem Monat (§ 13a Abs 3 ÄrzteG), Änderungen binnen einer Woche (§ 29), Anzeige bei Verdacht (§ 54) | `aerzte_meldung_ausbildung`, `aerzteg_zeile_aenderungen`, `aerzteg_zeile_anzeige`
+-- Modultabelle: Übersichtsseite Meldepflichten: Meldung der Ausbildung binnen einem Monat (§ 13a Abs 3 ÄrzteG), Änderungen binnen einer Woche (§ 29), Anzeige bei Verdacht (§ 54), Meldung bei der Ärztekammer (§ 68 Abs 3) | `aerzte_meldung_ausbildung`, `aerzteg_zeile_aenderungen`, `aerzteg_zeile_anzeige`, `aerzteg_zeile_kammer`
 
 set_option autoImplicit false
 
@@ -38,5 +39,11 @@ theorem aerzteg_zeile_anzeige :
     AustrianLawLean.AerzteG.Verschwiegenheit.anzeige
       (AustrianLawLean.AerzteG.Verschwiegenheit.ohneAusnahme none) = .keinVerdacht := by
   decide
+
+/-- Bestätigung am 10. März 2027 erhalten: Am 7. April ist die Meldung bei der Kammer rechtzeitig, am 8. April nicht mehr. -/
+theorem aerzteg_zeile_kammer :
+    AustrianLawLean.AerzteG.Kammerzugehoerigkeit.meldungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 4, 7⟩ = .ja ∧
+    AustrianLawLean.AerzteG.Kammerzugehoerigkeit.meldungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 4, 8⟩ = .nein := by
+  decide +kernel
 
 end AustrianLawLean.Meldepflichten.AerzteG

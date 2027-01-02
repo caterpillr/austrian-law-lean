@@ -1,0 +1,2 @@
+## Gesundheit und andere Berufe
+| Inhaber einer Zulassung oder Registrierung für ein Arzneimittel (etwa eine Apotheke mit eigener Arzneispezialität) oder Parallelimporteur: den Originalwortlaut der Meldungen über Qualitätsmängel, die an Sie gehen | mindestens 5 Jahre | Erhalt der Meldung | Pflicht | [§ 75q AMG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256846/NOR40256846.html) · [Modell](AustrianLawLean/AMG/Qualitaetsmaengel.lean) |
