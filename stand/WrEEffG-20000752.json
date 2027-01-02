@@ -1,0 +1,121 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000752",
+  "indizes": [
+    "10/20 Brand- und Katastrophenschutz, Energierecht"
+  ],
+  "normen": [
+    {
+      "kurz": "WrEEffG",
+      "gesetzesnummer": "20000752",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40018259",
+      "hash": "sha256:274a1028aae5718e778dc9d7275e2af95ef5646ba647a1848a5904ef6018714b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrEEffG/Oeffentliche.lean"
+      ]
+    },
+    {
+      "kurz": "WrEEffG",
+      "gesetzesnummer": "20000752",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40018260",
+      "hash": "sha256:e07123a7a722f820119152a765457520e81c31d8b815fe40fdd2f6c47aa4b761",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrEEffG/Oeffentliche.lean"
+      ]
+    },
+    {
+      "kurz": "WrEEffG",
+      "gesetzesnummer": "20000752",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40018261",
+      "hash": "sha256:8ffbf748004aec7fa1f270992df02dd6cf5368c76b27af3e8e572c91d7f6d3b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrEEffG/Oeffentliche.lean"
+      ]
+    },
+    {
+      "kurz": "WrEEffG",
+      "gesetzesnummer": "20000752",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40018262",
+      "hash": "sha256:8d81e11d4a7ac47821679cfa7b9b083a47b727b52ba65b6dafafe950897bcd50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrEEffG/Oeffentliche.lean"
+      ]
+    },
+    {
+      "kurz": "WrEEffG",
+      "gesetzesnummer": "20000752",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40018265",
+      "hash": "sha256:6a968f0f0f358cb728086b3ff806a46b411e97395202770efe31db7dc036fd0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrEEffG/Oeffentliche.lean"
+      ]
+    },
+    {
+      "kurz": "WrEEffG",
+      "gesetzesnummer": "20000752",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LWI40018274",
+      "hash": "sha256:0629cd10653cbdf56333fe63bbd0b5a69be351f9804192ec002437763241b9fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrEEffG/Oeffentliche.lean"
+      ]
+    },
+    {
+      "kurz": "WrEEffG",
+      "gesetzesnummer": "20000752",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LWI40018275",
+      "hash": "sha256:d13090a4319885a456615312669ebc2d6a04c1ab6007bcd92aa9bb5821f0473d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrEEffG/Oeffentliche.lean"
+      ]
+    },
+    {
+      "kurz": "WrEEffG",
+      "gesetzesnummer": "20000752",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LWI40018279",
+      "hash": "sha256:e6bb171b0c53dc3a0a46816462f5ef8303059f9093fdefb56600bc5fd8ac7519",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrEEffG/Oeffentliche.lean"
+      ]
+    }
+  ]
+}

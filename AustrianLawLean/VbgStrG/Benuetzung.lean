@@ -52,17 +52,17 @@ Zustimmungen nach dem Bundesstraßengesetz 1971 und die nach § 63 Abs 6 weiterg
 * § 39 Abs 1 und 2 (Erhaltungszustand, Verordnung); § 93 StVO selbst.
 
 Zuordnung der übrigen Stellen:
-* @nicht-modelliert 20000752/p4/abs3/satz2: Zuständigkeit und Parteistellung, Verfahrensablauf
-* @nicht-modelliert 20000752/p4/abs4: Zuständigkeit und Parteistellung, Verfahrensablauf
-* @nicht-modelliert 20000752/p4/abs5: Zuständigkeit und Parteistellung, Verfahrensablauf
-* @nicht-modelliert 20000752/p7/abs1: Zuständigkeit und Parteistellung, Verfahrensablauf
-* @nicht-modelliert 20000752/p4/abs6/satz2: Höhe von Entgelt und Kostenersatz sowie Rechtsweg, nicht modelliert
-* @nicht-modelliert 20000752/p4/abs6/satz3: Höhe von Entgelt und Kostenersatz sowie Rechtsweg, nicht modelliert
-* @nicht-modelliert 20000752/p5/abs4: Höhe von Entgelt und Kostenersatz sowie Rechtsweg, nicht modelliert
-* @nicht-modelliert 20000752/p5/abs2/satz2: Bedingungen und Befristung ohne Maß
-* @nicht-modelliert 20000752/p6/abs1/satz3: Bedingungen ohne Maß
-* @nicht-modelliert 20000752/p6/abs4: wer die Kosten trägt, ohne Bedingung
-* @nicht-modelliert 20000752/p7/abs5: Rechtsfolge ohne eigene Voraussetzung
+* @nicht-modelliert 20000752/p4@LVB40041422/abs3/satz2: Zuständigkeit und Parteistellung, Verfahrensablauf
+* @nicht-modelliert 20000752/p4@LVB40041422/abs4: Zuständigkeit und Parteistellung, Verfahrensablauf
+* @nicht-modelliert 20000752/p4@LVB40041422/abs5: Zuständigkeit und Parteistellung, Verfahrensablauf
+* @nicht-modelliert 20000752/p7@LVB40041423/abs1: Zuständigkeit und Parteistellung, Verfahrensablauf
+* @nicht-modelliert 20000752/p4@LVB40041422/abs6/satz2: Höhe von Entgelt und Kostenersatz sowie Rechtsweg, nicht modelliert
+* @nicht-modelliert 20000752/p4@LVB40041422/abs6/satz3: Höhe von Entgelt und Kostenersatz sowie Rechtsweg, nicht modelliert
+* @nicht-modelliert 20000752/p5@LVB40009669/abs4: Höhe von Entgelt und Kostenersatz sowie Rechtsweg, nicht modelliert
+* @nicht-modelliert 20000752/p5@LVB40009669/abs2/satz2: Bedingungen und Befristung ohne Maß
+* @nicht-modelliert 20000752/p6@LVB40009670/abs1/satz3: Bedingungen ohne Maß
+* @nicht-modelliert 20000752/p6@LVB40009670/abs4: wer die Kosten trägt, ohne Bedingung
+* @nicht-modelliert 20000752/p7@LVB40041423/abs5: Rechtsfolge ohne eigene Voraussetzung
 * @nicht-modelliert 20000752/p39/abs1: Erhaltungsmaßstab (Wertung)
 * @nicht-modelliert 20000752/p39/abs2: Verordnungsermächtigung
 * @nicht-modelliert 20000752/p64/abs4: betrifft nur vor 2013 eingeleitete UVP- und Naturschutzverfahren
@@ -101,7 +101,7 @@ inductive Benuetzung where
 
 /-- **§ 4 Abs 1**: Ist die Benützung Gemeingebrauch (ohne Bewilligung)? Nur auf den unmittelbar dem Verkehr dienenden Flächen
     (`verkehrsflaeche`), nur innerhalb der Grenzen der Straßenart, des Straßenpolizei- und Kraftfahrrechts (`inGrenzen`).
-    @key 20000752/p4/abs1 -/
+    @key 20000752/p4@LVB40041422/abs1 -/
 def gemeingebrauch (tag : Datum) (b : Benuetzung) (verkehrsflaeche inGrenzen : Bool) : Option Bool :=
   seit ab2021 tag (b != .andere && verkehrsflaeche && inGrenzen)
 
@@ -109,20 +109,20 @@ def gemeingebrauch (tag : Datum) (b : Benuetzung) (verkehrsflaeche inGrenzen : B
     (Zustand der Straße: Schäden oder Gefahren, `zustand`) oder lit b (öffentliches Interesse nach § 3, `interesse`). Straßenpolizei,
     Kraftfahrrecht und § 33 Abs 2 (Wanderwege) bleiben daneben bestehen und sind hier nicht gefragt. „nur zulässig, soweit“: `ja`
     heißt nur, dass Abs 2 die Beschränkung nicht ausschließt.
-    @key 20000752/p4/abs2 -/
+    @key 20000752/p4@LVB40041422/abs2 -/
 def beschraenkungNichtAusgeschlossen (tag : Datum) (durchStrassenerhalter : Bool) (zustand interesse : Wertung) : Option Wertung :=
   seit ab2021 tag (if durchStrassenerhalter then Wertung.oder zustand interesse else .nein)
 
 /-- **§ 4 Abs 3 Satz 1**: Die Behörde hat vorzuschreiben, die Beschränkung rückgängig zu machen, wenn weder die Voraussetzungen nach Abs 2
     (`nachAbs2`) noch nach § 33 Abs 2 (`nachWanderweg`) vorliegen.
-    @key 20000752/p4/abs3/satz1 -/
+    @key 20000752/p4@LVB40041422/abs3/satz1 -/
 def rueckgaengigAnzuordnen (tag : Datum) (nachAbs2 nachWanderweg : Wertung) : Option Wertung :=
   seit ab2021 tag (Wertung.und (Wertung.nicht nachAbs2) (Wertung.nicht nachWanderweg))
 
 /-- **§ 4 Abs 6 und 7**: Muss ein Unternehmen auf Verlangen zu den Mehrkosten beitragen? `mehrkosten`: die Straße muss wegen der Art oder
     Häufigkeit der Benützung durch das Unternehmen, seine Kunden oder Lieferanten kostspieliger geplant, gebaut oder erhalten werden.
-    @key 20000752/p4/abs6/satz1
-    @key 20000752/p4/abs7 -/
+    @key 20000752/p4@LVB40041422/abs6/satz1
+    @key 20000752/p4@LVB40041422/abs7 -/
 def mehrkostenBeitrag (tag : Datum) (mehrkosten verlangt bundesheerEinsatz : Bool) : Option Bool :=
   seit ab2021 tag (mehrkosten && verlangt && !bundesheerEinsatz)
 
@@ -144,8 +144,8 @@ inductive Sonder where
     oder nach § 28 BStG 1971 für eine übernommene Bundesstraße (§ 64 Abs 2 Satz 1). Beide nur, wenn sie noch
     gelten: nicht widerrufen, eine Befristung nicht abgelaufen (§ 5 Abs 2); ein Recht aus der Zeit vor 1969 nur, soweit es heute neu
     begründet werden könnte (§ 63 Abs 6).
-    @key 20000752/p5/abs1
-    @key 20000752/p5/abs5
+    @key 20000752/p5@LVB40009669/abs1
+    @key 20000752/p5@LVB40009669/abs5
     @key 20000752/p64/abs1
     @key 20000752/p64/abs2/satz1
     @key 20000752/p64/abs2/satz2 -/
@@ -157,12 +157,12 @@ def sondergebrauch (tag : Datum) (uebersGemeingebrauch koerperschaft zustimmung 
 /-- **§ 5 Abs 2 Satz 1**: Darf der Straßenerhalter zustimmen? Nicht, wenn Schäden, sonstige Beeinträchtigungen des Gemeingebrauchs oder
     die Behinderung künftiger Bauvorhaben zu erwarten sind. `ja` heißt nur, dass dieser Satz nicht entgegensteht; einen Anspruch auf die
     Zustimmung gibt er nicht.
-    @key 20000752/p5/abs2/satz1 -/
+    @key 20000752/p5@LVB40009669/abs2/satz1 -/
 def sondergebrauchZustimmungNichtAusgeschlossen (tag : Datum) (schaeden beeintraechtigung behinderung : Wertung) : Option Wertung :=
   seit ab2013 tag (Wertung.nicht (Wertung.oder schaeden (Wertung.oder beeintraechtigung behinderung)))
 
 /-- **§ 5 Abs 3**: Darf der Straßenerhalter ohne Entschädigung die Abänderung der Einrichtung verlangen?
-    @key 20000752/p5/abs3 -/
+    @key 20000752/p5@LVB40009669/abs3 -/
 def abaenderungVerlangbar (tag : Datum) (umgestaltungNoetig verkehrNoetig : Wertung) : Option Wertung :=
   seit ab2013 tag (Wertung.oder umgestaltungNoetig verkehrNoetig)
 
@@ -180,8 +180,8 @@ inductive Vorhaben where
     genau dieses Vorhaben; `altZustimmung`: eine alte Zustimmung für die bestehende Zufahrt (§ 64 Abs 1, oder nach § 26 BStG 1971 für den
     Anschluss, § 64 Abs 2 Satz 2), die nur für die unveränderte Zufahrt trägt.
     Eine unwesentlich geänderte Benützung verlangt keine neuerliche Zustimmung.
-    @key 20000752/p6/abs1/satz1
-    @key 20000752/p6/abs2
+    @key 20000752/p6@LVB40009670/abs1/satz1
+    @key 20000752/p6@LVB40009670/abs2
     @key 20000752/p64/abs2/satz3 -/
 def zufahrt (tag : Datum) (v : Vorhaben) (zustimmung altZustimmung : Bool) : Option Sonder :=
   seit ab2013 tag (match v with
@@ -190,14 +190,14 @@ def zufahrt (tag : Datum) (v : Vorhaben) (zustimmung altZustimmung : Bool) : Opt
     | _ => if zustimmung then .zustimmungVorhanden else .zustimmungFehlt)
 
 /-- **§ 6 Abs 1 Satz 2**: Darf zugestimmt werden? Nicht, wenn Interessen des Straßenbaus oder des Verkehrs beeinträchtigt werden.
-    @key 20000752/p6/abs1/satz2 -/
+    @key 20000752/p6@LVB40009670/abs1/satz2 -/
 def zufahrtZustimmungNichtAusgeschlossen (tag : Datum) (strassenbau verkehr : Wertung) : Option Wertung :=
   seit ab2013 tag (Wertung.nicht (Wertung.oder strassenbau verkehr))
 
 /-- **§ 7 Abs 4**: Muss der Straßenerhalter die ihm zumutbaren Vorkehrungen gegen eine Gefahr aus dem Straßenzustand treffen? Nicht für
     Straßen, die nach ihrer Art nur für Fußgänger oder Tiere benützbar sind (`nurFussOderTier`). `false` sagt nichts über eine
     Verantwortung nach anderen Vorschriften (etwa § 1319a ABGB).
-    @key 20000752/p7/abs4 -/
+    @key 20000752/p7@LVB40041423/abs4 -/
 def gefahrenpflicht (tag : Datum) (gefahr nurFussOderTier : Bool) : Option Bool :=
   seit ab2021 tag (gefahr && !nurFussOderTier)
 

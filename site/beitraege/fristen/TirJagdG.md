@@ -1,0 +1,4 @@
+## Behörde und Steuer
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Tirol, Jagdgenossenschaft: als Mitglied die Aufhebung eines rechtswidrigen Beschlusses oder einer rechtswidrigen Wahl bei der Bezirksverwaltungsbehörde beantragen | 2 Wochen | Tag des Beschlusses oder der Wahl | nicht sicher, früher handeln | Ihr Antrag ist verspätet | [§ 14 TJG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40039530/LTI40039530.html) · [Modell](AustrianLawLean/TirJagdG/Versteigerung.lean) |
+| Tirol, Genossenschaftsjagd: als Mitglied gegen die Abrechnung und Ihren Anteil beim Obmann schriftlich Einspruch erheben | 2 Wochen | Beginn der Auflage im Gemeindeamt | nicht sicher, früher handeln | Ihr Einspruch ist verspätet | [§ 26 TJG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40047301/LTI40047301.html) · [Modell](AustrianLawLean/TirJagdG/Versteigerung.lean) |
