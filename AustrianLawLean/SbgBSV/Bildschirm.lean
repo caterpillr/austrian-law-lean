@@ -38,7 +38,7 @@ Annahmen und Lesarten:
 
 Rechtsprechung: RIS-Abfrage am 2. Jänner 2027 nach ‚Bildschirmarbeit‘ (VwGH, Rechtssätze): 0 Treffer.
 
-Fassung: Gesetzesnummer `20000082`: § 1 (`LSB40001344`), § 41 (`LSB40001384`).
+Zitierte Nachbarnorm: § 1 (`LSB40001344`), § 41 (`LSB40001384`).
 
 ## Geltungsbeginn
 

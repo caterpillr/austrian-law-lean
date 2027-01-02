@@ -22,7 +22,7 @@ vor dem 1. Juni 2014 mit `none`: die Verordnung ist dann nicht anwendbar.
 
 Fassung: Gesetzesnummer `20001032`: § 1 (`LNO40010948`), § 3 (`LNO40010950`), § 8 (`LNO40010955`).
 
-Fassung: Gesetzesnummer `20001033`: § 2 (`LNO40010958`).
+Zitierte Nachbarnorm: § 2 (`LNO40010958`).
 
 ## Geltungsbeginn
 

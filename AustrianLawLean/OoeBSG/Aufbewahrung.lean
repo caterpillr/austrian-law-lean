@@ -32,7 +32,7 @@ Annahmen und Lesarten:
 Rechtsprechung: Zum Gesetzestitel gab es nach dem Index keinen Rechtssatz; die RIS-Abfragen sind im Kopf von
 `Praeventionszeit.lean` genannt.
 
-Fassung: Gesetzesnummer `20000898`: § 1 (`LOO40017607`).
+Zitierte Nachbarnorm: § 1 (`LOO40017607`).
 
 ## Geltungsbeginn
 

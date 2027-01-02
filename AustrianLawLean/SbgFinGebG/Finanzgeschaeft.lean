@@ -16,7 +16,7 @@ die Funktionen sagen nur, ob eine Vorschrift entgegensteht.
 
 Fassung: Gesetzesnummer `20000859`: § 3 (`LSB40015067`), § 8 (`LSB40024068`).
 
-Fassung: Gesetzesnummer `20000876`: § 10 (`LSB40018838`).
+Zitierte Nachbarnorm: § 10 (`LSB40018838`).
 
 ## Geltungsbeginn
 
