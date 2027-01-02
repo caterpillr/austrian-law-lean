@@ -419,6 +419,176 @@
       "kurz": "VBG",
       "gesetzesnummer": "10008115",
       "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40212494",
+      "hash": "sha256:3de8b1ef08b1436c7015df0111b7e2d4266f9077d05bc3be46508315929a9d40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Aufloesung.lean",
+        "AustrianLawLean/VBG/Ausbildungskosten.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR12094513",
+      "hash": "sha256:ea0ad8026cfc5c701e5eb3a6e8541a43fe6deb9aab599d75f9cc43df5a395321",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Aufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "33a",
+      "dokumentnummer": "NOR40125761",
+      "hash": "sha256:cabfbb6ec3cb282d55a209909497bc793cc83499fe9da3094fc2836d0fe7b561",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Aufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40249706",
+      "hash": "sha256:bb9ffe5385045a921d07fb358c663802aa8cc1abbb2a7e4ecd98617a61595f0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Aufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40274522",
+      "hash": "sha256:95176f6758c6e70ae027daa3d2b6b3abe4f64384d149c63779329efe49d238be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Aufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "30a",
+      "dokumentnummer": "NOR40265665",
+      "hash": "sha256:dbc15bb2dab3ce13a06e69423a8efe909b0496691ad118014e35d889089d7351",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Ausbildungskosten.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40274521",
+      "hash": "sha256:9b68b5814519540987829b238fb5a1f31743fcc4617d7b54d0b858f03d3cfe84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Abfertigung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40274561",
+      "hash": "sha256:db8a3a3fafeaecf37d8f945e360ebbd624cf89f4b2ad7c57bdff500b814802a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Abfertigung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "36a",
+      "dokumentnummer": "NOR40265666",
+      "hash": "sha256:5e691fff6a40d730c07341b801af06f89947712e849b9b1396b7ddca2abb1db6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Verwaltungspraktikum.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "36b",
+      "dokumentnummer": "NOR40249708",
+      "hash": "sha256:4894f3a2fe97b0e56b4be3d5dc0d01666e4f35795c639ebd640dc97fb2369c7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Verwaltungspraktikum.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "36c",
+      "dokumentnummer": "NOR40047681",
+      "hash": "sha256:392653f2e2b8f67c5c69b467645f55984b971ddcc6c97d8fdef1c031a2a6b3bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Verwaltungspraktikum.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "36d",
+      "dokumentnummer": "NOR40047682",
+      "hash": "sha256:a9c2ee2e924e83bf2ab50f1911b3a3b5b2fd830df64583403a415672f14a40c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Verwaltungspraktikum.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "36e",
+      "dokumentnummer": "NOR40134030",
+      "hash": "sha256:58510b9acb769526c2699a0733ace71b9a4a0cbdd0ba4a7ae1f8365c8d87d367",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Verwaltungspraktikum.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
       "nummer": "23",
       "dokumentnummer": "NOR12116653",
       "hash": "sha256:4a0f45ee3a3cf374b91aed0f756b385b9a91d1fa0fc58efc0f73f7dd5abf636f",

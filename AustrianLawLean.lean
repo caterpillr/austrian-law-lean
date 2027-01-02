@@ -666,6 +666,7 @@ import AustrianLawLean.Alltagsfristen.UrhG
 import AustrianLawLean.Alltagsfristen.UVG
 import AustrianLawLean.Alltagsfristen.VBG2
 import AustrianLawLean.Alltagsfristen.VBG3
+import AustrianLawLean.Alltagsfristen.VBG4
 import AustrianLawLean.Alltagsfristen.VbgHSchG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
 import AustrianLawLean.Alltagsfristen.VbgSpielG
@@ -4035,6 +4036,7 @@ import AustrianLawLean.Fragen.VertragsbediensteteBeendigung
 import AustrianLawLean.Fragen.VertragsbediensteteBezuege
 import AustrianLawLean.Fragen.VertragsbediensteteBundAbwesenheit
 import AustrianLawLean.Fragen.VertragsbediensteteBundDienstvertrag
+import AustrianLawLean.Fragen.VertragsbediensteteBundEnde
 import AustrianLawLean.Fragen.VertragsbediensteteBundEntgelt
 import AustrianLawLean.Fragen.VertragsbediensteteOoeZeit
 import AustrianLawLean.Fragen.Verwaltungsabgaben
@@ -5883,6 +5885,7 @@ import AustrianLawLean.Meldepflichten.TirTZG
 import AustrianLawLean.Meldepflichten.TKZVO
 import AustrianLawLean.Meldepflichten.Uebersicht
 import AustrianLawLean.Meldepflichten.VBG2
+import AustrianLawLean.Meldepflichten.VBG4
 import AustrianLawLean.Meldepflichten.VbgPflegeheimG
 import AustrianLawLean.Meldepflichten.VbgSFG
 import AustrianLawLean.Meldepflichten.VlbgPflSchG
@@ -8670,7 +8673,10 @@ import AustrianLawLean.VAbstG.Volksabstimmung
 import AustrianLawLean.VAG.Grossrisiken
 import AustrianLawLean.VAG.Mindestkapital
 import AustrianLawLean.VBefrG.Volksbefragung
+import AustrianLawLean.VBG.Abfertigung
+import AustrianLawLean.VBG.Aufloesung
 import AustrianLawLean.VBG.Aufnahme
+import AustrianLawLean.VBG.Ausbildungskosten
 import AustrianLawLean.VBG.Beendigung
 import AustrianLawLean.VBG.Besoldungsdienstalter
 import AustrianLawLean.VBG.Bezuege
@@ -8686,6 +8692,7 @@ import AustrianLawLean.VBG.Geltung
 import AustrianLawLean.VBG.Karenz
 import AustrianLawLean.VBG.Nebengebuehren
 import AustrianLawLean.VBG.Urlaub
+import AustrianLawLean.VBG.Verwaltungspraktikum
 import AustrianLawLean.VBG.Verwendung
 import AustrianLawLean.VbgAbgG.Strafen
 import AustrianLawLean.VbgADG.Entschaedigung
