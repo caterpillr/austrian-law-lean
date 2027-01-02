@@ -2428,6 +2428,7 @@ FRAGEN_GRUPPE = {
     "NotfallplaeneLaender": 5,  # AustrianLawLean/Fragen/NotfallplaeneLaender.lean
     "PersonalvertretungLand": 2,  # AustrianLawLean/Fragen/PersonalvertretungLand.lean (Steiermark, § 22 LPVG 1999)
     "KtnDienstrechtUrlaub": 2,  # AustrianLawLean/Fragen/KtnDienstrechtUrlaub.lean
+    "KtnDienstrechtEnde": 2,  # AustrianLawLean/Fragen/KtnDienstrechtEnde.lean
     "PflichtschulenOoeStmk": 3,  # AustrianLawLean/Fragen/PflichtschulenOoeStmk.lean
     "Register": 6,  # AustrianLawLean/Fragen/Register.lean (Strafregister, Strafrecht)
     # Fragen.lean (Abschnitte)

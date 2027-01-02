@@ -3564,6 +3564,7 @@ import AustrianLawLean.Fragen.KrntGTG
 import AustrianLawLean.Fragen.KrntHeizG
 import AustrianLawLean.Fragen.KrntHeizVOGrenzwerte
 import AustrianLawLean.Fragen.Krypto
+import AustrianLawLean.Fragen.KtnDienstrechtEnde
 import AustrianLawLean.Fragen.KtnDienstrechtUrlaub
 import AustrianLawLean.Fragen.KtnGemeindehaushalt
 import AustrianLawLean.Fragen.KtnGemeindeorgane
@@ -5524,8 +5525,12 @@ import AustrianLawLean.KtnCPG.Betrieb
 import AustrianLawLean.KtnCPG.Bewilligung
 import AustrianLawLean.KtnCPG.Strafen
 import AustrianLawLean.KtnCPG.Verfahren
+import AustrianLawLean.KtnDRG.Abfertigung
+import AustrianLawLean.KtnDRG.Beendigung
 import AustrianLawLean.KtnDRG.Erholungsurlaub
 import AustrianLawLean.KtnDRG.Freistellungen
+import AustrianLawLean.KtnDRG.Jubilaeum
+import AustrianLawLean.KtnDRG.Ruhestand
 import AustrianLawLean.KtnFischG.Bewirtschaftung
 import AustrianLawLean.KtnFischG.Eignung
 import AustrianLawLean.KtnFischG.Fischkarte
