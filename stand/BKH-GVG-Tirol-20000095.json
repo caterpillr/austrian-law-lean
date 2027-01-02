@@ -1,0 +1,144 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000095",
+  "indizes": [
+    "9440 Krankenanstalt, Spital"
+  ],
+  "normen": [
+    {
+      "kurz": "BKH-GVG Tirol",
+      "land": "Tirol",
+      "gesetzesnummer": "20000095",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40050139",
+      "hash": "sha256:6dabeb724b8006408a9fe25ade4a256d29a4eda69478542892f58962292c9ef0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirBKHGVG/Organe.lean"
+      ],
+      "notiz": "Fassung ab 2023-12-29; frühere Fassungen nicht gelesen"
+    },
+    {
+      "kurz": "BKH-GVG Tirol",
+      "land": "Tirol",
+      "gesetzesnummer": "20000095",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40050140",
+      "hash": "sha256:f9974ff6faba500252c7dba2f35581482d3a950ffb0e47c555c690b8e7fc658a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirBKHGVG/Organe.lean"
+      ],
+      "notiz": "Fassung ab 2023-12-29; frühere Fassungen nicht gelesen"
+    },
+    {
+      "kurz": "BKH-GVG Tirol",
+      "land": "Tirol",
+      "gesetzesnummer": "20000095",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40050141",
+      "hash": "sha256:92d5c6fd79a210ab814ee794f831fbe05604bdd53d75f6312d19c6ad6377ebc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirBKHGVG/Organe.lean"
+      ],
+      "notiz": "Fassung ab 2023-12-29; frühere Fassungen nicht gelesen"
+    },
+    {
+      "kurz": "BKH-GVG Tirol",
+      "land": "Tirol",
+      "gesetzesnummer": "20000095",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40050142",
+      "hash": "sha256:720787b6b29047596ec5b7047df17aedb38fbcdd06a857a50fef8b88989fcf83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirBKHGVG/Organe.lean"
+      ],
+      "notiz": "Fassung ab 2023-12-29; frühere Fassungen nicht gelesen"
+    },
+    {
+      "kurz": "BKH-GVG Tirol",
+      "land": "Tirol",
+      "gesetzesnummer": "20000095",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40050143",
+      "hash": "sha256:ecdcd0885e882c97893df8d37e61478d40958906b149d90aad2e012c03aa1141",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirBKHGVG/Organe.lean"
+      ],
+      "notiz": "Fassung ab 2023-12-29; frühere Fassungen nicht gelesen"
+    },
+    {
+      "kurz": "BKH-GVG Tirol",
+      "land": "Tirol",
+      "gesetzesnummer": "20000095",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40050146",
+      "hash": "sha256:eebcfac282943c493681d752bd4a2a7e44d2674e7a2a59f45005147feaad1922",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirBKHGVG/Organe.lean"
+      ],
+      "notiz": "Fassung ab 2023-12-29; frühere Fassungen nicht gelesen"
+    },
+    {
+      "kurz": "BKH-GVG Tirol",
+      "land": "Tirol",
+      "gesetzesnummer": "20000095",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "LTI40050147",
+      "hash": "sha256:99d5733f3e6bbb50705d3fc00ea5c412be83f107d830ae8b3ade189472b13fa2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirBKHGVG/Organe.lean"
+      ],
+      "notiz": "Fassung ab 2023-12-29; frühere Fassungen nicht gelesen"
+    },
+    {
+      "kurz": "BKH-GVG Tirol",
+      "land": "Tirol",
+      "gesetzesnummer": "20000095",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40043467",
+      "hash": "sha256:c3d0ab170eb43b25b03c7ccf147001a1f59a51c1e16275f8d22d8d8d43efa055",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirBKHGVG/Beitraege.lean"
+      ],
+      "notiz": "Fassung ab 2019-12-11; frühere Fassungen nicht gelesen"
+    },
+    {
+      "kurz": "BKH-GVG Tirol",
+      "land": "Tirol",
+      "gesetzesnummer": "20000095",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LTI40050150",
+      "hash": "sha256:990895cd8b6b975916a83196a365cbd251d007c210a666b99b9c5c8a968d2cba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirBKHGVG/Beitraege.lean"
+      ],
+      "notiz": "Fassung ab 2023-12-29; frühere Fassungen nicht gelesen"
+    }
+  ]
+}

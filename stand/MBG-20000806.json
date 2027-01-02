@@ -111,6 +111,24 @@
       "gesetzesnummer": "20000806",
       "land": "Salzburg",
       "art": "§",
+      "nummer": "176",
+      "dokumentnummer": "LSB40013944",
+      "hash": "sha256:3ab5e296ef047aa446938225c507b7466f99b9f20ada4bb1d483bf089611f39b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Abfertigung.lean"
+      ],
+      "historisch": [
+        "LSB40013970",
+        "LSB40017912"
+      ]
+    },
+    {
+      "kurz": "MBG",
+      "gesetzesnummer": "20000806",
+      "land": "Salzburg",
+      "art": "§",
       "nummer": "221",
       "dokumentnummer": "LSB40026314",
       "hash": "sha256:95d3f361e95b716518ca47008d4dcf69fae710a0c5360c15417ad5ea80cbe3dd",
@@ -118,6 +136,105 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/SbgMBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "MBG",
+      "gesetzesnummer": "20000806",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "177a",
+      "dokumentnummer": "LSB40028303",
+      "hash": "sha256:1fd73d4d126d406a131cdc704323e8551186a50b58c86c99704ae445b4c6b65c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Zuwendungen.lean"
+      ],
+      "historisch": [
+        "LSB40026538"
+      ]
+    },
+    {
+      "kurz": "MBG",
+      "gesetzesnummer": "20000806",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "191",
+      "dokumentnummer": "LSB40026544",
+      "hash": "sha256:274c91cdcfe00727fff8984903c4286b0b76fdf30c9a1c370824314dcb346264",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Zuwendungen.lean"
+      ],
+      "historisch": [
+        "LSB40013959"
+      ]
+    },
+    {
+      "kurz": "MBG",
+      "gesetzesnummer": "20000806",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "192",
+      "dokumentnummer": "LSB40028307",
+      "hash": "sha256:a7b9f703cd0976c56c567ea809e0b1958536ca27e13228c406820b2fc1886d84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Zuwendungen.lean"
+      ],
+      "historisch": [
+        "LSB40013960",
+        "LSB40018579",
+        "LSB40026545"
+      ]
+    },
+    {
+      "kurz": "MBG",
+      "gesetzesnummer": "20000806",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "200",
+      "dokumentnummer": "LSB40013968",
+      "hash": "sha256:631b01fc6d5029c0dd428f7136a85e020c669ea2cb62aeff38a90f4e0d688fbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Abfertigung.lean"
+      ]
+    },
+    {
+      "kurz": "MBG",
+      "gesetzesnummer": "20000806",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "201",
+      "dokumentnummer": "LSB40013969",
+      "hash": "sha256:4ba03532bd39228cfbe0fa6bffe173831f44510bbf464e25ed04f902223ca37c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Abfertigung.lean"
+      ]
+    },
+    {
+      "kurz": "MBG",
+      "gesetzesnummer": "20000806",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "202",
+      "dokumentnummer": "LSB40030055",
+      "hash": "sha256:b9f7582c39092e59fbea036c9a077199856435f6647b594cf9c8d474cc56d188",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Abfertigung.lean"
+      ],
+      "historisch": [
+        "LSB40013970",
+        "LSB40017912"
       ]
     }
   ],

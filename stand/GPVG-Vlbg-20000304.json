@@ -1,0 +1,79 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000304",
+  "indizes": [
+    "11 Dienst- und Personalvertretungsrecht der Gemeindebediensteten"
+  ],
+  "normen": [
+    {
+      "kurz": "GPVG Vlbg",
+      "gesetzesnummer": "20000304",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LVB40004157",
+      "hash": "sha256:f79fd5f8148963b755f31303e751d29a9e3ae0a459cdb5b2744b9a4ddf5755ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgPV/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "GPVG Vlbg",
+      "gesetzesnummer": "20000304",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LVB40004161",
+      "hash": "sha256:d2e898b720b3086ff0a8857e99bd9393b98fd7c9d77fdc1fe6cc9cebfdf0bace",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgGPVG/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "GPVG Vlbg",
+      "gesetzesnummer": "20000304",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LVB40042227",
+      "hash": "sha256:a7af0bf37e745b20b538298622d4e30ddd8025f9a862d8e0bdfaddd065e30cda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgPV/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "GPVG Vlbg",
+      "gesetzesnummer": "20000304",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LVB40004170",
+      "hash": "sha256:eb1c7ad34d8382ab597f94020e03be9ed415e7ac1d97637f9d2d6396c0def211",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgPV/Gemeinsam.lean"
+      ]
+    },
+    {
+      "kurz": "GPVG Vlbg",
+      "gesetzesnummer": "20000304",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LVB40004172",
+      "hash": "sha256:104c22164e1bd5dc547c436e8c92b66cfd1ff03d20c2ba16baed9d4b2439c995",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/VlbgGPVG/Wahl.lean"
+      ]
+    }
+  ]
+}

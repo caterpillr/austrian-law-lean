@@ -591,7 +591,7 @@ THEMA_GESETZ = {
     2: "StmkBSG KtnOG SbgLehrerPVWO NOeSBG SbgSBG TirBSFG BgldLBetrG KGrvG NOeGrvG OOeGrvG SbgGrvG StmkGrvG TirGrvG HSchG SBBG AMPFG AMSG SUG UeberbrG KliBG WHKZG GebBremseG APG APSG APflG ARG ARGV ASVG ASchG AUeG AVRAG AZG AlVG AngG ArbVG AuslBG BAG BBG BEinstG BMSVG BPGG BSVG "
        "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchVG SchUGBKV SchZG SchOG StudFG SchBG UG FHG HG HSG UrlG SHGG WMG LWAG SOHAG NOeKGG OoeKBBG FreiwG DLSG "
        "WrKGG WrJSchG OoeLVBG NOeLVBG SbgMBG BaeckAG KAAZG BZG BgldJSchG KOVG KGEG OFG HOG WFBG BDG GehG VBG PG1965 FeiertagsruheG DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG BRPG HbG HeimarbG BSchEG FSVG JournG KSVFG NSchG TRDG KtnHG TirHPG WrWWPG Heimrecht "
-       "UFGAE Jugendschutz KJSG NOeJG OoeJSchG SJG StJG TJG VbgKJG KKBBG TKBG VbgKBBG GemVBG SbgGVBG StmkGVBG TirGVBG BgldSHG KtnSHG NOeSHAG OoeSHG SbgSHG TMSG",
+       "UFGAE Jugendschutz KJSG NOeJG OoeJSchG SJG StJG TJG VbgKJG KKBBG TKBG VbgKBBG GemVBG SbgGVBG StmkGVBG TirGVBG BgldSHG KtnSHG NOeSHAG OoeSHG SbgSHG TMSG KrntKWG2020 NOeWeinbauG",
     3: "BgldHKG EnergiearmutsG KWKG LPachtG StartWG TGVG MRG RichtWG WEG BTVG WGG WrBaumSchG WWFSG BgldFLG KtnFLG OoeFLG SbgSERG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG BauRG "
        "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung BgldRPG EAVG EWG EAG LiegTeilG WKlG KlGG NOeCPG KtnCPG SbgCampG TirCampG VbgCampG BgldCampG SbgGVG StmkGVG VGVG WrAGEG SbgGSG TirGrStBG KtnGrStBG "
        "Bauordnung WrAufzG KtnAG TirAufzHG OoeAufzG NOeAufzO BglGVG KGVG NoeGVG OoeGVG BgldWFG KtnWBFG OoeWBFG SbgWFG StmkWFG TirWFG VbgWBFG KtnStrG OoeStrG StmkStrG TirStrG NOeStrG VbgStrG SbgStrG BgldStrG StudHG",
@@ -2048,8 +2048,13 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "AerzteAusbildung": 1,  # AustrianLawLean/Fragen/AerzteAusbildung.lean (Turnus, Facharztausbildung, Anerkennung; §§ 1 bis 15 ÄrzteG)
+    "SprengmittelFristen": 2,  # AustrianLawLean/Fragen/SprengmittelFristen.lean
+    "SlbgBauprodG": 6,  # AustrianLawLean/Fragen/SlbgBauprodG.lean (Bauprodukte Salzburg: Strafen, Zulassung)
+    "FoerdertransparenzLaender": 2,  # AustrianLawLean/Fragen/FoerdertransparenzLaender.lean (Tirol, Steiermark: Fristen der Transparenzgesetze)
     "BeamtenLaufbahn": 2,  # AustrianLawLean/Fragen/BeamtenLaufbahn.lean (§§ 10, 11, 16, 20, 21 BDG)
     "BeamtenErnennung": 2,  # AustrianLawLean/Fragen/BeamtenErnennung.lean (Anlage 1 BDG)
+    "BeamtenOptionen": 2,  # AustrianLawLean/Fragen/BeamtenOptionen.lean (§§ 232 bis 286 BDG)
     "UrheberrechtDurchsetzung": 7,  # AustrianLawLean/Fragen/UrheberrechtDurchsetzung.lean
     "UrheberrechtVertraege": 7,  # AustrianLawLean/Fragen/UrheberrechtVertraege.lean
     "UrheberrechtGeltung": 7,  # AustrianLawLean/Fragen/UrheberrechtGeltung.lean
@@ -2086,6 +2091,7 @@ FRAGEN_GRUPPE = {
     "AntidiskriminierungOeSbgStmk": 2,  # AustrianLawLean/Fragen/AntidiskriminierungOeSbgStmk.lean
     "VolksrechteLaender2": 7,  # AustrianLawLean/Fragen/VolksrechteLaender2.lean (Burgenland, Salzburg)
     "MagistratsBedienstete": 2,  # AustrianLawLean/Fragen/MagistratsBedienstete.lean (Salzburg MBG)
+    "SbgMBGAbfertigung": 2,  # AustrianLawLean/Fragen/SbgMBGAbfertigung.lean (Salzburg MBG)
     "Kammerdisziplin": 2,  # AustrianLawLean/Fragen/Kammerdisziplin.lean (TÄKG, ApoKG)
     "SachverstaendigenTarife": 7,  # AustrianLawLean/Fragen/SachverstaendigenTarife.lean (§§ 43–51 GebAG)
     "Auslieferung": 6,  # AustrianLawLean/Fragen/Auslieferung.lean (INVÜG)
@@ -2148,6 +2154,7 @@ FRAGEN_GRUPPE = {
     "AntiDopingVerfahren": 1,  # AustrianLawLean/Fragen/AntiDopingVerfahren.lean (ADBG 2021: Verfahren, Ausnahmegenehmigung, Pflichten)
     "SbgBezuegeKollegialorgane": 3,  # AustrianLawLean/Fragen/SbgBezuegeKollegialorgane.lean (Salzburg: Sitzungsgeld, Beitrag § 23a Bezügegesetz 1992)
     "FoerdertransparenzFristen": 5,  # AustrianLawLean/Fragen/FoerdertransparenzFristen.lean (Förderungen: Meldefristen und Löschung in NÖ und Wien)
+    "FoerdertransparenzRest": 5,  # AustrianLawLean/Fragen/FoerdertransparenzRest.lean (Förderungen: Landesrecht Burgenland und Tirol)
     "Grundversorgung2": 7,  # AustrianLawLean/Fragen/Grundversorgung2.lean (Grundversorgung in Wien, der Steiermark und Salzburg)
     "StatistikRegisterBund": 7,  # AustrianLawLean/Fragen/StatistikRegisterBund.lean (Schadloshaltung, Straferkenntnis, Löschfristen)
     "Objektivierung": 2,  # AustrianLawLean/Fragen/Objektivierung.lean (K-OG Kärnten: Aufnahme in den Landesdienst)
@@ -2156,6 +2163,8 @@ FRAGEN_GRUPPE = {
     "HeizungBurgenland": 3,  # AustrianLawLean/Fragen/HeizungBurgenland.lean (Heizungen: Überprüfung, Mängel, Strafen)
     "EnergiearmutKwk": 3,  # AustrianLawLean/Fragen/EnergiearmutKwk.lean (Energiearmuts-Definitions-Gesetz, KWK-Gesetz)
     "WaldWeide": 3,  # AustrianLawLean/Fragen/WaldWeide.lean (Vorarlberg und Tirol: Ablösung von Wald- und Weiderechten)
+    "WaldWeideBgldKrnt": 3,  # AustrianLawLean/Fragen/WaldWeideBgldKrnt.lean (Burgenland: Waldteilung, Windschutzanlagen, Strafen)
+    "WaldWeideNoeKrnt": 3,  # AustrianLawLean/Fragen/WaldWeideNoeKrnt.lean (NÖ WWSG, K-LFG: Teilung, Ablösung, Elementarholz, Strafe)
     "EinforstungElementarholz": 3,  # AustrianLawLean/Fragen/EinforstungElementarholz.lean (Steiermark, Tirol: Holzbezug nach Schäden, Verfahren)
     "ServitutenTirVlbg": 3,  # AustrianLawLean/Fragen/ServitutenTirVlbg.lean (Tirol und Vorarlberg: Holzbezug, UVP, Fristen)
     "DPMG": 5,  # AustrianLawLean/Fragen/DPMG.lean (Digitale Plattformen-Meldepflichtgesetz)
@@ -2173,6 +2182,7 @@ FRAGEN_GRUPPE = {
     "BauprodukteLaender": 6,  # AustrianLawLean/Fragen/BauprodukteLaender.lean (Bauprodukte-Strafen Burgenland, Niederösterreich)
     "BauprodukteZulassung": 6,  # AustrianLawLean/Fragen/BauprodukteZulassung.lean
     "BgldGemeindebezuege": 6,  # AustrianLawLean/Fragen/BgldGemeindebezuege.lean (Bezüge der Gemeindeorgane im Burgenland)
+    "BezuegeBuergermeisterLaender": 6,  # AustrianLawLean/Fragen/BezuegeBuergermeisterLaender.lean (Bürgermeisterbezüge NÖ, OÖ)
     "OeffisBahn1Rest": 6,  # AustrianLawLean/Fragen/OeffisBahn1Rest.lean (Unfalluntersuchung Schiene, Eisenbahnbuchanlegung)
     "StrassentunnelPflichten": 6,  # AustrianLawLean/Fragen/StrassentunnelPflichten.lean (Videodaten im Straßentunnel)
     "WohnbeihilfeKaernten": 3,  # AustrianLawLean/Fragen/WohnbeihilfeKaernten.lean (K-WBHG, Oö. Wohnbeihilfen-VO)
@@ -2369,6 +2379,7 @@ FRAGEN_GRUPPE = {
     "OoeLandesbedienstete": 2,  # AustrianLawLean/Fragen/OoeLandesbedienstete.lean (Landesrecht: Vertragsbedienstete Oberösterreich)
     "OoeLandesbedienstete2": 2,  # AustrianLawLean/Fragen/OoeLandesbedienstete2.lean (Landesrecht: Vertragsbedienstete Oberösterreich, Teil 2)
     "Vertragsbedienstete": 2,  # AustrianLawLean/Fragen/Vertragsbedienstete.lean (Landesrecht: Landes-Vertragsbedienstete)
+    "VertragsbediensteteBundDienstvertrag": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBundDienstvertrag.lean (VBG §§ 4 bis 7, Bund)
     "SbgLandesbedienstete": 2,  # AustrianLawLean/Fragen/SbgLandesbedienstete.lean (Landesrecht: Vertragsbedienstete Salzburg)
     "SbgLandesdienstAuszeiten": 2,  # AustrianLawLean/Fragen/SbgLandesdienstAuszeiten.lean (Landesrecht: Auszeiten im Salzburger Landesdienst)
     "SeilbahnBetrieb": 6,  # AustrianLawLean/Fragen/SeilbahnBetrieb.lean
@@ -2459,6 +2470,7 @@ FRAGEN_GRUPPE = {
     "OoeGemeindeMandat": 7,  # AustrianLawLean/Fragen/OoeGemeindeMandat.lean (Landesrecht: Gemeindeorgane)
     "GemeindeOrganeOberoesterreich": 7,  # AustrianLawLean/Fragen/GemeindeOrganeOberoesterreich.lean (Landesrecht: Gemeindeorgane)
     "GemeindeSitzung": 7, "Gemeindehaushalt": 7, "GemeindeHaushaltSbgTir": 7, "TirGemeindeVerband": 7,  # AustrianLawLean/Fragen/GemeindeSitzung.lean (Landesrecht: Gemeindeorgane)
+    "GemeindeverbaendeTirol": 7,  # AustrianLawLean/Fragen/GemeindeverbaendeTirol.lean (Tirol: Organe, Beschlüsse, Wahlen, Beiträge des BKH-GVG)
     "GemeindeHaushaltsfuehrung": 7, "GemeindeAufsicht": 7,  # AustrianLawLean/Fragen/GemeindeAufsicht.lean (Landesrecht: Gemeindeaufsicht)
     "GemeindeVolksrechte": 7,  # AustrianLawLean/Fragen/GemeindeVolksrechte.lean (Landesrecht: Gemeindeorgane)
     "Verschollenheitsfristen": 1,  # AustrianLawLean/Fragen/Verschollenheitsfristen.lean
@@ -2506,6 +2518,7 @@ FRAGEN_GRUPPE = {
     "HeizungSalzburg": 3,  # AustrianLawLean/Fragen/HeizungSalzburg.lean (Salzburger HeizV 2010: Überprüfungen, Meldungen, Brennstoffe)
     "HeizungSalzburgGrenzwerte": 3,  # AustrianLawLean/Fragen/HeizungSalzburgGrenzwerte.lean (Salzburger HeizV 2010: Abgaswerte)
     "SozialhilfeOoe": 2,  # AustrianLawLean/Fragen/SozialhilfeOoe.lean
+    "Kontenregisterverordnung": 7,  # AustrianLawLean/Fragen/Kontenregisterverordnung.lean
     "KontenregisterKonteneinschau": 10**6,  # AustrianLawLean/Fragen/KontenregisterKonteneinschau.lean (Einordnung offen: ans Ende)
     "SozialhilfeNiederoesterreich": 2,  # AustrianLawLean/Fragen/SozialhilfeNiederoesterreich.lean
     "JugendschutzUebersicht": 2,  # AustrianLawLean/Fragen/JugendschutzUebersicht.lean
@@ -2517,7 +2530,7 @@ FRAGEN_GRUPPE = {
     "Gesellschafterausschluss": 5,  # AustrianLawLean/Fragen/Gesellschafterausschluss.lean
     "Abgabenhaftung": 5,  # AustrianLawLean/Fragen/Abgabenhaftung.lean (BAO §§ 6 bis 41a: Haftung, Wohnsitz, Gemeinnützigkeit)
     "SteuerschuldUndRatenzahlung": 5,  # AustrianLawLean/Fragen/SteuerschuldUndRatenzahlung.lean (BAO §§ 205a bis 253)
-    "Umgruendung": 5, "Spaltung": 5, "Patientenrechte": 1, "Fremdenpolizei": 7, "Dienstnehmerhaftung": 2, "Unterbringung": 1, "Arzneimittel": 1, "Grundrechte": 7, "Immobiliengesellschaft": 5, "Privatstiftung": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3, "Betriebsrat": 2, "EuropaeischerBetriebsrat": 2, "Betriebsratsschutz": 2, "Kuendigungsverfahren": 2, "Betriebsratswahl": 2, "Betriebsvereinbarung": 2, "Sterbeverfuegung": 1, "Gemeindewahl": 7,
+    "Umgruendung": 5, "Spaltung": 5, "Patientenrechte": 1, "Fremdenpolizei": 7, "Dienstnehmerhaftung": 2, "Unterbringung": 1, "Arzneimittel": 1, "ArzneimittelZulassung": 1, "Grundrechte": 7, "Immobiliengesellschaft": 5, "Privatstiftung": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3, "Betriebsrat": 2, "EuropaeischerBetriebsrat": 2, "Betriebsratsschutz": 2, "Kuendigungsverfahren": 2, "Betriebsratswahl": 2, "Betriebsvereinbarung": 2, "Sterbeverfuegung": 1, "Gemeindewahl": 7,
     "KleingartenAufkuendigung": 3,  # AustrianLawLean/Fragen/KleingartenAufkuendigung.lean
     "Firmenkrise": 5,  # AustrianLawLean/Fragen/Firmenkrise.lean
     "VersicherungFeuer": 4,  # AustrianLawLean/Fragen/VersicherungFeuer.lean
@@ -2674,6 +2687,11 @@ FRAGEN_GRUPPE = {
     "BerufsanerkennungVoraussetzungenKrntOoe": 7,  # AustrianLawLean/Fragen/BerufsanerkennungVoraussetzungenKrntOoe.lean (Berufsanerkennung Kärnten und Oberösterreich: Voraussetzungen)
     "Rechtshilfe": 6,  # AustrianLawLean/Fragen/Rechtshilfe.lean (ARHG)
     "StmkHKanl": 9,  # AustrianLawLean/Fragen/StmkHKanl.lean (Heizungs- und Klimaanlagen Steiermark)
+    "NOeGBezG": 4,  # AustrianLawLean/Fragen/NOeGBezG.lean
+    "PflanzenschutzSalzburgKaernten": 7,  # AustrianLawLean/Fragen/PflanzenschutzSalzburgKaernten.lean
+    "KulturFoerderung": 5,  # AustrianLawLean/Fragen/KulturFoerderung.lean (Kulturförderung Tirol, Vorarlberg, Oberösterreich: Immunität, Kunst am Bau, Beiräte)
+    "GeodatenLaender": 2,  # AustrianLawLean/Fragen/GeodatenLaender.lean
+    "PersonalvertretungVorarlberg": 2,  # AustrianLawLean/Fragen/PersonalvertretungVorarlberg.lean (LPVG und GPVG Vorarlberg: Wahlen)
 }
 
 

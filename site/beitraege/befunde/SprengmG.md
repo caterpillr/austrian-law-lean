@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Österreich: geerbte Sprengmittel.** Wer sie in seiner Obhut hat, muss sie sofort der Behörde anzeigen, sonst droht eine Strafe; Erben haben danach vier Wochen ab dem Eigentumserwerb, um einen Schein zu beantragen oder die Mittel einer berechtigten Person zu überlassen, sonst stellt die Behörde sie sicher. Auch bis zehn Kilogramm dürfen Sprengmittel nur mit Bewilligung besessen und nur in einem geeigneten Raum in einem versperrten Behältnis aufbewahrt werden (§ 23 Sprengmittellagerverordnung), ein Lager muss unter zehn Tonnen bleiben.

@@ -1006,6 +1006,7 @@ inductive Beginn
   | behebungsfristBeginn
   | benuetzungsbewilligung
   | erwerbWohnung
+  | eigentumserwerb
   | foerderansuchen
   | kenntnisTatsachen
   | todBeamten

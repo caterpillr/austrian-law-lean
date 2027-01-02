@@ -1,0 +1,121 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000530",
+  "indizes": [
+    "7300 Industrieförderung, Mittelstandsförderung, Regionalförderung, Wirtschaftsförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "FTG Tir",
+      "gesetzesnummer": "20000530",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40052611",
+      "hash": "sha256:3effb98730087926d91e85a5b7bbeadc7d5b9aae51b7bc341e47444933554a9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "FTG Tir",
+      "gesetzesnummer": "20000530",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40047720",
+      "hash": "sha256:a6d2c1fc00e7b2e1003bb2a55d365ec7b505486b1c78732778fc6720d233b2ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "FTG Tir",
+      "gesetzesnummer": "20000530",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40053004",
+      "hash": "sha256:3d9c2de50a748517b9b20f9cfebe6432b5ef419dc066f3155b16a2b34619ca15",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "FTG Tir",
+      "gesetzesnummer": "20000530",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40053010",
+      "hash": "sha256:9f0515dab39ffc2f90c281ae53bfb01a221933b81e929bf5fc5bf6ad6c74d020",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "FTG Tir",
+      "gesetzesnummer": "20000530",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40053011",
+      "hash": "sha256:b4b360668cfadc63a1d910519329eef0fa2e9a17c32624a8b81cb1952306ada6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "FTG Tir",
+      "gesetzesnummer": "20000530",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LTI40053012",
+      "hash": "sha256:c41be1c3060c6fcca8a3cf7e5da4f13476c8958e3436afc9a4e1b29a503b752b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "FTG Tir",
+      "gesetzesnummer": "20000530",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LTI40053014",
+      "hash": "sha256:f61a2c8d867609067b71e5ae76d92c3072cadc624096d306af9c8a8dfa6796a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "FTG Tir",
+      "gesetzesnummer": "20000530",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LTI40053002",
+      "hash": "sha256:2cf8c8d23d2793f758f00cf0c956cd718aec6ec3892a95ce5d68a20e8e58b351",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/TirFTG/Fristen.lean"
+      ]
+    }
+  ]
+}

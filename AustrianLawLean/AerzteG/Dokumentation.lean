@@ -59,10 +59,8 @@ Tag danach. (2) Ob eine Eintragung „wesentlich“ oder ein Umstand „erheblic
 
 ## Nicht modelliert
 
-* Der Inhalt der Aufzeichnung im Einzelnen (Abs 1 Satz 1, Satz 2: Aufzeichnung der den Verdacht nach § 54 Abs 4 begründenden Wahrnehmungen,
-  Abs 1a: Diagnosenklassifikation), die Preisinformation
-  für Patienten aus EU-Staaten (Abs 1b), die Verarbeitung und Übermittlung der Daten (Abs 2), die Übernahme
-  durch Nachfolger und Rechtsnachfolger (Abs 4 und 5), die Höhe des Kostenersatzes für weitere Kopien.
+* Der Inhalt der Aufzeichnung im Einzelnen und die Höhe des Kostenersatzes für weitere Kopien. Verdacht, Preisinformation,
+  Übermittlung und Nachfolge (Abs 1 Satz 2, 1b, 2, 4, 5): `AerzteG.Aufzeichnungen`.
 * Die Beweislast nach den allgemeinen Regeln (§§ 1298, 1299 ABGB) und der Behandlungsvertrag im Übrigen; die
   Dokumentationspflicht in Krankenanstalten (siehe `KAKuG.Krankengeschichte`).
 
@@ -85,7 +83,8 @@ inductive Entgelt where
   | kostenersatz
   deriving DecidableEq, Repr
 
-/-- § 51 Abs 1 Satz 3: „eine erste Kopie der Dokumentation“ ist unentgeltlich, weitere Abschriften gegen
+/-- @key 10011138/p51/abs1/satz3
+    § 51 Abs 1 Satz 3: „eine erste Kopie der Dokumentation“ ist unentgeltlich, weitere Abschriften gegen
     Kostenersatz. `nummer` ist die Nummer der verlangten Kopie (1 für die erste). -/
 def kopieEntgelt (nummer : Nat) : Entgelt :=
   if nummer ≤ 1 then .unentgeltlich else .kostenersatz
@@ -113,7 +112,8 @@ def aufbewahrungMindestJahre : Nat := 10
 /-- Das Ende der Aufbewahrungsfrist: der Tag zehn Jahre nach dem Beginn (Lesart, siehe Annahmen). -/
 def fristende (beginn : Datum) : Datum := Datum.plusJahre beginn aufbewahrungMindestJahre
 
-/-- § 51 Abs 3: Vernichtung ist erst nach Ablauf der Mindestfrist zulässig, das heißt ab dem Tag nach dem
+/-- @key 10011138/p51/abs3
+    § 51 Abs 3: Vernichtung ist erst nach Ablauf der Mindestfrist zulässig, das heißt ab dem Tag nach dem
     Fristende. -/
 def vernichtungZulaessig (beginn heute : Datum) : Bool :=
   Datum.lt (fristende beginn) heute
@@ -172,7 +172,8 @@ example : beweislast false true true = .allgemeineRegeln ∧ beweislast true fal
 
 /-! ## Zeitpunkt der Aufzeichnung (OGH RS0108525) -/
 
-/-- OGH RS0108525: wesentliche Ergebnisse und Maßnahmen müssen „spätestens am Ende des einzelnen
+/-- @key 10011138/p51/abs1/satz1
+    OGH RS0108525: wesentliche Ergebnisse und Maßnahmen müssen „spätestens am Ende des einzelnen
     Behandlungsabschnittes“ aufgezeichnet werden: Die Aufzeichnung ist rechtzeitig, wenn sie nicht nach dem Ende
     des Behandlungsabschnitts erfolgt. -/
 def rechtzeitigAufgezeichnet (aufgezeichnet endeBehandlungsabschnitt : Datum) : Bool :=
