@@ -39,6 +39,9 @@ Das spricht für die zweite Lesart (`true`), weil eine Gegenstimme im Nenner ste
 Ausschüsse passt, sagt der Text des K-UAG nicht; das Modell entscheidet es nicht. Welche Lesart gilt, ist deshalb `offen`
 (die Geschäftsordnung stützt die zweite).
 
+**Anwesenheit bei Abs 2 (offen):** § 8 Abs 2 nennt nur die Mehrheit der abgegebenen Stimmen. Ob das Anwesenheitsquorum des
+Abs 1 auch für die Zwei-Drittel-Fälle gilt, sagt der Text nicht; die Funktion `zweiDrittelMehrheit` prüft es nicht (`offen`).
+
 **Leere Abstimmung (§ 8 Abs 2):** Zwei Drittel von null Stimmen sind nicht als Beschluss gemeint; das Modell verlangt mindestens
 eine abgegebene Stimme.
 
@@ -61,7 +64,7 @@ Abfrage im RIS nach dem Titel des Gesetzes (Vwgh, Lvwg, Vfgh): keine Entscheidun
 
 ## Nicht modelliert
 
-* § 8 Abs 3 bis 5 und § 9 Abs 1 und 3 (Öffentlichkeit, Rechtsbeistand, Regierungsmitglieder bei nichtöffentlichen Sitzungen):
+* § 9 Abs 1 und 3 (Öffentlichkeit, Rechtsbeistand, Regierungsmitglieder bei nichtöffentlichen Sitzungen):
   nicht modelliert, weil sie keine Schwelle nennen.
 * § 40 Abs 1 Satz 1 vorletzter Halbsatz: „jedenfalls aber fünf Monate vor Ablauf der Gesetzgebungsperiode“ und das Ende bei
   Auflösung des Landtages (Art 14 K-LVG). Diese Fristen hängen an Wahltermin und Landtagsperiode und brauchen das Datum der
@@ -69,6 +72,8 @@ Abfrage im RIS nach dem Titel des Gesetzes (Vwgh, Lvwg, Vfgh): keine Entscheidun
 * § 40 Abs 1 (Feststellung des Obmanns nach § 11 Abs 3): ein früheres Ende ist nicht modelliert.
 * § 32 (Einwendungen gegen die Niederschrift, eine Woche ab Übermittlung) und § 46 Abs 2, § 47 Abs 2 (Fristen zum
   Landesverwaltungsgericht): Fristenlauf nicht modelliert; die Zählweise (Kalender oder Werktage, Ende an Feiertagen) ist nicht geprüft.
+* § 40 Abs 2: Die Verlängerung setzt voraus, dass die Beweisaufnahme nicht vorher gesetzlich endet (Auflösung, Ende der
+  Periode). Das ist eine Annahme, keine Eingabe: `verlaengerungZulaessig` prüft es nicht.
 * § 44 hat keine Untergrenze in Abs 2 (bis zu 1 000 Euro): das Modell zeigt nur die Obergrenze.
 * Die Ladung selbst (§ 15 bis § 17) und die Sachverständigen-Gebühren (§ 43): nicht modelliert.
 * § 34 und § 34a (Vorlage von Akten durch Behörden, Anstalten und Unternehmungen, Frist von zwei Wochen, Beteiligung ab
@@ -86,10 +91,11 @@ namespace AustrianLawLean.KtnUAG.Beweisaufnahme
 
 /-- Beschluss des Ausschusses (§ 8 Abs 1): Mindestens die Hälfte der `n` Mitglieder ist anwesend (`n ≤ 2 · anwesend`), und
     mehr als die Hälfte der abgegebenen Stimmen ist Ja (`abgegeben < 2 · ja`). Abgegeben sind Ja und Nein; mit
-    `enthaltungZaehlt` auch die `enthaltung` (Lesart, siehe Kopf). -/
+    `enthaltungZaehlt` zählen zusätzlich die `enthaltung` (Lesart, siehe Kopf). Anwesend kann nicht mehr als `n` sein;
+    sonst gibt die Funktion `false`. -/
 def beschlussGueltig (n anwesend ja nein enthaltung : Nat) (enthaltungZaehlt : Bool) : Bool :=
   let abgegeben := if enthaltungZaehlt then ja + nein + enthaltung else ja + nein
-  decide (n ≤ 2 * anwesend) && decide (0 < abgegeben) && decide (abgegeben < 2 * ja)
+  decide (anwesend ≤ n) && decide (n ≤ 2 * anwesend) && decide (0 < abgegeben) && decide (abgegeben < 2 * ja)
 
 /-- Zwei Drittel der abgegebenen Stimmen (§ 8 Abs 2 für die Vertraulicherklärung nach § 9 Abs 2 und die Bestellung nach
     § 36 Abs 1): `ja` von `abgegeben` Stimmen, mit mindestens einer Stimme und `2 · abgegeben ≤ 3 · ja`. -/
