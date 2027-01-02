@@ -220,10 +220,11 @@ def verjaehrung (g : Geltendmachung) : Verjaehrungsstand :=
       | .nein => ohneUnterbrechung g.entstanden g.tag
       | w =>
         let bis := klagefristBis s g.ablehnung
-        let gewahrt : Bool := match g.klage with
-          | some k => Datum.le k bis
-          | none => Datum.le g.tag bis
-        if gewahrt then (if w = .ja then .nichtVerjaehrt else .offen) else ohneUnterbrechung g.entstanden g.tag
+        -- Endet die Klagefrist an einem freien Tag, bleibt bis zum nächsten Werktag offen.
+        match ohneUnterbrechung g.entstanden g.tag, w.und (Fristende.rechtzeitigMitOderOhneVerschiebung bis (g.klage.getD g.tag)) with
+        | .nichtVerjaehrt, _ | _, .ja => .nichtVerjaehrt
+        | _, .offen => .offen
+        | stand, .nein => stand
 
 /-- Muster: Leistung am 10. 2. 2027, Prüfung am 1. 3. 2029, nichts geltend gemacht. -/
 def geltendmachungMuster : Geltendmachung :=
@@ -241,6 +242,10 @@ example : verjaehrung geltendmachungMuster = .nichtVerjaehrt ∧
     verjaehrung { geltendmachungMuster with tag := ⟨2031, 1, 1⟩, schriftlich := some ⟨2030, 2, 8⟩, ablehnung := some ⟨2030, 4, 1⟩, klage := some ⟨2030, 7, 1⟩ } = .nichtVerjaehrt ∧
     verjaehrung { geltendmachungMuster with tag := ⟨2031, 1, 1⟩, schriftlich := some ⟨2030, 2, 8⟩, klage := some ⟨2031, 5, 8⟩ } = .nichtVerjaehrt ∧
     verjaehrung { geltendmachungMuster with tag := ⟨2031, 6, 1⟩, schriftlich := some ⟨2030, 2, 8⟩, klage := some ⟨2031, 5, 9⟩ } = .verjaehrt ∧
+    -- Ablehnung am 1. 3. 2030: Die drei Monate enden am Samstag, dem 1. 6. 2030.
+    verjaehrung { geltendmachungMuster with tag := ⟨2031, 6, 1⟩, schriftlich := some ⟨2030, 2, 8⟩, ablehnung := some ⟨2030, 3, 1⟩, klage := some ⟨2030, 6, 1⟩ } = .nichtVerjaehrt ∧
+    verjaehrung { geltendmachungMuster with tag := ⟨2031, 6, 1⟩, schriftlich := some ⟨2030, 2, 8⟩, ablehnung := some ⟨2030, 3, 1⟩, klage := some ⟨2030, 6, 3⟩ } = .offen ∧
+    verjaehrung { geltendmachungMuster with tag := ⟨2031, 6, 1⟩, schriftlich := some ⟨2030, 2, 8⟩, ablehnung := some ⟨2030, 3, 1⟩, klage := some ⟨2030, 6, 4⟩ } = .verjaehrt ∧
     verjaehrung { geltendmachungMuster with tag := ⟨2030, 3, 1⟩, schriftlich := some ⟨2030, 2, 11⟩ } = .offen ∧
     verjaehrung { geltendmachungMuster with tag := ⟨2030, 3, 1⟩, schriftlich := some ⟨2030, 2, 12⟩ } = .verjaehrt := by decide +kernel
 

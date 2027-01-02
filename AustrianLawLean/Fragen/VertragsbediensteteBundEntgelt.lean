@@ -27,7 +27,7 @@ theorem frage_vbgbund_vierte_sonderzahlung :
   decide
 
 open AustrianLawLean.VBG.Bezuege in
-/-- **Frage:** Mein Kind kam im März 2027 zur Welt, ich bin Vertragsbedienstete beim Bund in Österreich und habe das erst am 21. April
+/-- **Frage:** Mein Kind kam am 20. März 2027 zur Welt, ich bin Vertragsbedienstete beim Bund in Österreich und habe das erst am 21. April
 gemeldet. Ab wann bekomme ich den Kinderzuschuss?
 **Antwort:** Erst ab 1. Mai 2027. Mit einer Meldung bis 20. April hätten Sie ihn ab März bekommen. -/
 theorem frage_vbgbund_kinderzuschuss :
@@ -48,7 +48,9 @@ theorem frage_vbgbund_uebergenuss :
 open AustrianLawLean.VBG.Einstufung in
 /-- **Frage:** Ich fange beim Bund in Österreich in der Entlohnungsgruppe v1 ohne Hochschulabschluss an. Wie viele Monate werden mir als
 Vorbildungsausgleich abgezogen, wenn ich nie studiert habe?
-**Antwort:** 84 Monate, also sieben Jahre. Mit einem abgeschlossenen Studium ist es weniger. -/
+**Antwort:** 84 Monate, also sieben Jahre: fünf allgemein und zwei, weil in v1 jeder Hochschulabschluss fehlt. Abgezogen wird vom
+Besoldungsdienstalter, das die Entlohnungsstufe bestimmt; unter die Stufe 1 geht es nicht. Schließen Sie später ein passendes Studium ab,
+wird neu bemessen. -/
 theorem frage_vbgbund_vorbildungsausgleich : vorbildungsausgleich .v1 .keiner [] = 84 := by
   decide
 

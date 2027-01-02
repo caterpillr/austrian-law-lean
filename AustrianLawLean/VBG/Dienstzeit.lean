@@ -178,6 +178,8 @@ def mindestVorlauf (rahmenJahre : Nat) : Nat := if rahmenJahre ≤ 3 then 12 els
 def sabbatical (s : Sabbatical) : Antragsfolge :=
   if s.freistellungMonate < 6 || 12 < s.freistellungMonate || s.rahmenJahre < 2 || 5 < s.rahmenJahre then .ausgeschlossen
   else if s.bundesdienstMonate < 60 || s.monateVorAntritt < mindestVorlauf s.rahmenJahre then .ausgeschlossen
+  -- Die Freistellung liegt innerhalb der Rahmenzeit (Abs 1).
+  else if 12 * s.rahmenJahre < s.monateVorAntritt + s.freistellungMonate then .ausgeschlossen
   else if s.vertretungErforderlich && !s.vertretungGesichert then .ausgeschlossen
   else match s.gruendeEntgegen with
     | .ja => .ausgeschlossen
@@ -204,6 +206,7 @@ example : sabbatical sabbaticalMuster = .moeglich ∧ sabbatical { sabbaticalMus
     sabbatical { sabbaticalMuster with rahmenJahre := 6, monateVorAntritt := 24 } = .ausgeschlossen ∧
     sabbatical { sabbaticalMuster with rahmenJahre := 4, monateVorAntritt := 23 } = .ausgeschlossen ∧
     sabbatical { sabbaticalMuster with monateVorAntritt := 11 } = .ausgeschlossen ∧
+    sabbatical { sabbaticalMuster with monateVorAntritt := 24 } = .moeglich ∧ sabbatical { sabbaticalMuster with monateVorAntritt := 25 } = .ausgeschlossen ∧
     sabbatical { sabbaticalMuster with bundesdienstMonate := 60 } = .moeglich ∧ sabbatical { sabbaticalMuster with bundesdienstMonate := 59 } = .ausgeschlossen ∧
     sabbatical { sabbaticalMuster with vertretungErforderlich := true } = .ausgeschlossen ∧
     sabbatical { sabbaticalMuster with vertretungErforderlich := true, vertretungGesichert := true } = .moeglich ∧

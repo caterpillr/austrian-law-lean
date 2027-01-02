@@ -108,6 +108,11 @@ def hoechsteEntlohnungsstufe (g : Entlohnungsgruppe) : Nat := (monatsentgeltTabe
 def monatsentgelt (g : Entlohnungsgruppe) (stufe : Nat) : Option Nat :=
   if stufe = 0 then none else (monatsentgeltTabelle g)[stufe - 1]?
 
+/-- Befund: Die Spaltensummen stimmen mit einer getrennten Auslesung der Tabelle des § 71 Abs 1 im RIS überein. -/
+theorem vbg_schema_v_spaltensummen :
+    (monatsentgeltTabelle .v1).sum = 9233410 ∧ (monatsentgeltTabelle .v2).sum = 7581650 ∧ (monatsentgeltTabelle .v3).sum = 6343440 ∧
+    (monatsentgeltTabelle .v4).sum = 5818920 ∧ (monatsentgeltTabelle .v5).sum = 5272860 := by decide
+
 /-- Befund: Je höher die Entlohnungsstufe, desto höher das Monatsentgelt, in jeder Entlohnungsgruppe. -/
 theorem monatsentgeltTabelle_steigend (g : Entlohnungsgruppe) :
     ((monatsentgeltTabelle g).zip (monatsentgeltTabelle g).tail).all (fun p => decide (p.1 < p.2)) = true := by
