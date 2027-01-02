@@ -36,7 +36,7 @@ Die Verleihung hängt an der Rettungstat (`tat`, Tag der Errettung), nicht an de
   oder Bedingung.
 * § 3 Abs 2 und 3 (Rettungstat für einen unbestimmten Personenkreis; mehrere Handlungen als eine Tat): Auslegungsfragen, nicht gerechnet. Der Eingang wird als
   Tatsache gemeldet.
-* § 5 Abs 1 (Verleihung durch die Landesregierung) und Abs 3 (Urkunde des Landeshauptmanns): Zuständigkeit und Verfahren; Abs 1 trägt den Tatbestand der Wertung `grosseGefahr` nicht.
+* § 5 Abs 1 (Verleihung durch die Landesregierung) und Abs 3 (Urkunde des Landeshauptmanns): Zuständigkeit und Verfahren.
 * § 7 (Eigentum an der Medaille): keine Rechtsfolge mit Zahl.
 * § 8 (Geldbelohnung nach Ermessen, Ausmaß durch die Landesregierung): Ermessen ohne Betrag im Gesetz.
 
@@ -52,7 +52,7 @@ Im RIS nach „Ehrenzeichen Rettung“ und „Ehrenzeichen“ bei OGH, VwGH, VfG
 
 -/
 
--- Modultabelle: NÖ. Rettungsmedaille §§ 1, 3, 4, 9 (Rettungstat nach 1953, Betracht nie ja, Ermessen bei Verurteilung) | `verleihungMoeglich`, `rettung_vor_1953_nein`
+-- Modultabelle: NÖ. Rettungsmedaille §§ 1, 3, 4, 9 (Rettungstat nach 1953, Betracht nie ja, Ermessen bei Verurteilung) | `verleiht`, `rettung_vor_1953_nein`
 
 namespace AustrianLawLean.NOeRettungsmedaille.Verleihung
 
@@ -70,7 +70,7 @@ def nachStichtag1953 (tat : Datum) : Bool := Datum.lt ⟨1953, 1, 1⟩ tat
 
     @key 20000019/p1@LNO40000162/abs1
     @key 20000019/p3@LNO40000161/abs1
-    @key 20000019/p5@LNO40000164/abs1
+    @nicht-modelliert 20000019/p5@LNO40000164/abs1: Zuständigkeit der Landesregierung; im Modell nur der Grund für `offen` (Entscheidung der Landesregierung)
     @nicht-modelliert 20000019/p1@LNO40000162/abs2: Name des Ehrenzeichens, keine Rechtsfolge
     @nicht-modelliert 20000019/p2@LNO40000160: Rangfolge, Band und Gestaltung der Medaille, keine Rechtsfolge mit Zahl
     @nicht-modelliert 20000019/p3@LNO40000161/abs2: Rettungstat für einen unbestimmten Personenkreis, Auslegung
@@ -80,7 +80,7 @@ def nachStichtag1953 (tat : Datum) : Bool := Datum.lt ⟨1953, 1, 1⟩ tat
     @nicht-modelliert 20000019/p7@LNO40000166: Eigentum an der Medaille, keine Rechtsfolge mit Zahl
     @nicht-modelliert 20000019/p8@LNO40000167/abs1: Geldbelohnung nach Ermessen, kein Betrag im Gesetz
     @nicht-modelliert 20000019/p8@LNO40000167/abs2: Ausmaß durch die Landesregierung, kein Betrag im Gesetz -/
-def verleihungMoeglich (tat : Datum) (imLand erfolgreich : Bool) (grosseGefahr : Wertung) : Wertung :=
+def verleiht (tat : Datum) (imLand erfolgreich : Bool) (grosseGefahr : Wertung) : Wertung :=
   if !nachStichtag1953 tat then .nein
   else if !imLand || !erfolgreich then .nein
   else if grosseGefahr = .nein then .nein
@@ -90,7 +90,7 @@ def verleihungMoeglich (tat : Datum) (imLand erfolgreich : Bool) (grosseGefahr :
     Ausschluss möglich, er ist Ermessen („können“). Ohne Verurteilung fehlt der Ausschlussgrund, `nein`. Eine Verurteilung ergibt `offen`, nie `ja`.
 
     @key 20000019/p4@LNO40000163 -/
-def ausschlussMoeglich (verurteilt : Bool) : Wertung :=
+def ausgeschlossen (verurteilt : Bool) : Wertung :=
   if verurteilt then .offen else .nein
 
 /-- § 5 Abs 2: die Spange mit der Zahl der Verleihungen. Lesart (siehe Annahmen): Ab der zweiten Verleihung die Anzahl, sonst keine Spange.
@@ -103,28 +103,29 @@ def spange (anzahl : Nat) : Option Nat :=
 
 /-- Die Verleihung ist nie ein sicheres „ja“: § 3 Abs 1 sagt „kommen in Betracht“. -/
 theorem verleihung_nie_ja (tat : Datum) (imLand erfolgreich : Bool) (g : Wertung) :
-    verleihungMoeglich tat imLand erfolgreich g ≠ .ja := by
-  unfold verleihungMoeglich
+    verleiht tat imLand erfolgreich g ≠ .ja := by
+  unfold verleiht
   split <;> (try split) <;> (try split) <;> (try split) <;> simp
 
 /-- Vor dem 1. Jänner 1953 gibt es keine Verleihung, auch nicht am 1. Jänner 1953 selbst (§ 9). -/
 theorem rettung_vor_1953_nein (tat : Datum) (h : nachStichtag1953 tat = false) (imLand erfolgreich : Bool) (g : Wertung) :
-    verleihungMoeglich tat imLand erfolgreich g = .nein := by
-  unfold verleihungMoeglich
+    verleiht tat imLand erfolgreich g = .nein := by
+  unfold verleiht
   simp [h]
 
 /-- Eine Verurteilung macht die Entscheidung nicht `nein`, sie lässt sie offen (§ 4: „können“). -/
-theorem verurteilung_nur_offen : ausschlussMoeglich true = .offen ∧ ausschlussMoeglich false = .nein := by
-  unfold ausschlussMoeglich
+theorem verurteilung_nur_offen : ausgeschlossen true = .offen ∧ ausgeschlossen false = .nein := by
+  unfold ausgeschlossen
   simp
 
-example : verleihungMoeglich ⟨1952, 12, 31⟩ true true .offen = .nein := by decide
-example : verleihungMoeglich ⟨1953, 1, 1⟩ true true .offen = .nein := by decide
-example : verleihungMoeglich ⟨1953, 1, 2⟩ true true .offen = .offen := by decide
-example : verleihungMoeglich ⟨2026, 5, 5⟩ false true .offen = .nein := by decide
-example : verleihungMoeglich ⟨2026, 5, 5⟩ true true .nein = .nein := by decide
-example : verleihungMoeglich ⟨2026, 5, 5⟩ true true .ja = .offen := by decide
+example : verleiht ⟨1952, 12, 31⟩ true true .offen = .nein := by decide
+example : verleiht ⟨1953, 1, 1⟩ true true .offen = .nein := by decide
+example : verleiht ⟨1953, 1, 2⟩ true true .offen = .offen := by decide
+example : verleiht ⟨2026, 5, 5⟩ false true .offen = .nein := by decide
+example : verleiht ⟨2026, 5, 5⟩ true true .nein = .nein := by decide
+example : verleiht ⟨2026, 5, 5⟩ true true .ja = .offen := by decide
 example : spange 1 = none := by decide
+example : spange 2 = some 2 := by decide
 example : spange 3 = some 3 := by decide
 
 end AustrianLawLean.NOeRettungsmedaille.Verleihung

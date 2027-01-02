@@ -38,13 +38,13 @@ theorem frage_eh2_stmk_schutzstreifen :
 
 /-- **Frage:** Ich säe in der Steiermark im festgelegten Schutzstreifen sortenfremdes Saatgut aus. Was droht mir?
     **Antwort:** Eine Verwaltungsübertretung mit einer Geldstrafe bis zu 3 500 Euro, im Wiederholungsfall bis zu 7 000 Euro (§ 8 Abs 1, Fassung ab 27. Jänner 2026).
-    Ob der Schutzstreifen festgelegt ist, gehört zum Tatbestand. Die Bezirksverwaltungsbehörde kann außerdem mit Bescheid die Aussaat untersagen oder die Entfernung auftragen; Beschwerden dagegen haben keine aufschiebende Wirkung (§ 4). Wer einen Schaden an den Feldbeständen verursacht, haftet dafür im Zivilrechtsweg (§ 8 Abs 2). -/
+    Ob der Schutzstreifen festgelegt ist, gehört zum Tatbestand. Kommt kein Übereinkommen nach § 3 zustande, hat die Bezirksverwaltungsbehörde außerdem mit Bescheid die Aussaat zu untersagen oder die Entfernung aufzutragen; Beschwerden dagegen haben keine aufschiebende Wirkung (§ 4). Der Ersatz des verursachten Schadens an den Feldbeständen eines anerkannten Saatgutanbaugebietes ist im Zivilrechtsweg geltend zu machen (§ 8 Abs 2). -/
 theorem frage_eh2_stmk_strafe :
     StmkHybridsaatgutG.Vermehrung.strafobergrenzeCent ⟨2027, 3, 1⟩ .anbau false = some 350000 ∧ StmkHybridsaatgutG.Vermehrung.strafobergrenzeCent ⟨2027, 3, 1⟩ .anbau true = some 700000 := by
   decide
 
 /-- **Frage:** Gilt in der Steiermark dieselbe Strafe für einen Anbau im Juni 2025?
-    **Antwort:** Nach der früheren Fassung bis 26. Jänner 2026 war das Anbauen mit einer Geldstrafe bis zu 220 Euro bedroht, ohne eigenen Wiederholungsrahmen, und eine Entfernungspflicht gab es nicht. -/
+    **Antwort:** Nach der früheren Fassung bis 26. Jänner 2026 war das Anbauen sortenfremden Saatguts im Schutzstreifen eines anerkannten Anbaugebietes mit einer Geldstrafe bis zu 220 Euro bedroht, im Fall der Uneinbringlichkeit mit Arrest bis zu 2 Wochen, ohne eigenen Wiederholungsrahmen, und eine Entfernungspflicht gab es nicht. -/
 theorem frage_eh2_stmk_alt :
     StmkHybridsaatgutG.Vermehrung.strafobergrenzeCent ⟨2025, 6, 1⟩ .anbau false = some 22000 ∧ StmkHybridsaatgutG.Vermehrung.strafobergrenzeCent ⟨2025, 6, 1⟩ .anbau true = some 22000 ∧
     StmkHybridsaatgutG.Vermehrung.strafobergrenzeCent ⟨2025, 6, 1⟩ .nichtEntfernt false = none := by
@@ -74,20 +74,20 @@ theorem frage_eh2_wien_rotes_wappen :
 /-- **Frage:** Kann ich die Rettungsmedaille des Landes Niederösterreich für eine Rettung am 1. Jänner 1953 bekommen?
     **Antwort:** Nein. Das Ehrenzeichen wird nur für Rettungstaten verliehen, die nach dem 1. Jänner 1953 vollbracht wurden (§ 9). -/
 theorem frage_eh2_noe_1953 :
-    verleihungMoeglich ⟨1953, 1, 1⟩ true true .offen = .nein ∧ verleihungMoeglich ⟨1953, 1, 2⟩ true true .offen = .offen := by
+    verleiht ⟨1953, 1, 1⟩ true true .offen = .nein ∧ verleiht ⟨1953, 1, 2⟩ true true .offen = .offen := by
   decide
 
 /-- **Frage:** Kann ich die Rettungsmedaille für eine Rettung in Wien bekommen?
     **Antwort:** Nein. Betracht kommen nur Personen, die im Bundesland Niederösterreich eine Rettung aus Lebensgefahr durchgeführt haben (§ 3 Abs 1). -/
 theorem frage_eh2_noe_wien :
-    verleihungMoeglich ⟨2026, 5, 5⟩ false true .offen = .nein := by
+    verleiht ⟨2026, 5, 5⟩ false true .offen = .nein := by
   decide
 
 /-- **Frage:** Schließt eine Verurteilung wegen Betrugs die Verleihung der Rettungsmedaille in Niederösterreich aus?
     **Antwort:** Offen. Die Landesregierung kann Personen mit einer solchen Verurteilung ausnehmen (§ 4), muss es aber nicht. Wie schwer die Tat war, wie lange sie
     zurückliegt und der Leumund zählen dabei. Ohne Verurteilung gibt es diesen Grund nicht. -/
 theorem frage_eh2_noe_verurteilung :
-    ausschlussMoeglich true = .offen ∧ ausschlussMoeglich false = .nein := by
+    ausgeschlossen true = .offen ∧ ausgeschlossen false = .nein := by
   decide
 
 end AustrianLawLean.Fragen.Ehrungen2

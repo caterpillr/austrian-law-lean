@@ -135,10 +135,10 @@ theorem schlussteil_nicht_gericht (v : Verwendung) (organ : Bool) (e : Wertung) 
   simp [verwaltungsuebertretung]
 
 /-- Ist die Eignung offen, bleibt der Verstoß bei der Flagge und beim Wappen in der Form des roten Schildes offen, er wird nicht `nein`. -/
-theorem eignung_offen_bleibt :
-    verwaltungsuebertretung .flagge false .offen false = .offen ∧
-    verwaltungsuebertretung .wappenForm1 true .offen false = .offen := by
-  simp [verwaltungsuebertretung, verstoss]
+theorem eignung_offen_bleibt (organ : Bool) :
+    verwaltungsuebertretung .flagge organ .offen false = .offen ∧
+    verwaltungsuebertretung .wappenForm1 organ .offen false = .offen := by
+  cases organ <;> simp [verwaltungsuebertretung, verstoss]
 
 example : verstoss .wappenForm1 true .ja = .ja := by decide
 example : verstoss .wappenForm1 true .nein = .nein := by decide

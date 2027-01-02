@@ -62,7 +62,7 @@ Im RIS nach „Hybridsaatgut“ und „Saatgutvermehrung“ bei OGH, VwGH, VfGH 
 * **Mais und Roggen haben verschiedene Fristen (`meldung_mais_roggen_verschieden`)**: Mais bis 1. Februar, Roggen bis 1. Juli.
 * **Genau das Mindestausmaß wird nicht gemeldet (`meldepflichtig_grenze`)**: 4 ha Mais sind nach dem Wortlaut „überschreiten“ nicht meldepflichtig.
 * **Roggen hat den größten Schutzstreifen (`roggen_schutzstreifen_groesster`)**: 500 m, alle anderen Kulturarten weniger.
-* **Vor dem 27. Jänner 2026 keine Entfernungspflicht (`alt_keine_entfernungspflicht`)**: die frühere Fassung kennt sie nicht; das Modell sagt `none`.
+* **Vor dem 27. Jänner 2026 keine Strafe für das Nichtentfernen (`alt_keine_strafe_nichtEntfernen`)**: die frühere Fassung nennt keine Entfernungspflicht; die Strafe dafür ist `none`.
 
 ## Übersicht
 
@@ -240,8 +240,8 @@ theorem roggen_schutzstreifen_groesster : ∀ k : Kulturart, mindestbreite k ≤
   intro k
   cases k <;> decide
 
-/-- Vor dem 27. Jänner 2026 gibt es keine Entfernungspflicht (frühere Fassung ohne § 2 Satz „Entfernung bis“): `none`. -/
-theorem alt_keine_entfernungspflicht (d : Datum) (h : fassungNeu d = false) (w : Bool) :
+/-- Vor dem 27. Jänner 2026 gibt es keine Strafe für das Nichtentfernen (frühere Fassung ohne „Entfernung bis“): `none`. -/
+theorem alt_keine_strafe_nichtEntfernen (d : Datum) (h : fassungNeu d = false) (w : Bool) :
     strafobergrenzeCent d .nichtEntfernt w = none := by
   unfold strafobergrenzeCent
   simp only [h, Bool.false_eq_true, ite_false]
@@ -257,5 +257,12 @@ example : strafobergrenzeCent ⟨2027, 3, 1⟩ .anbau false = some 350000 := by 
 example : strafobergrenzeCent ⟨2025, 6, 1⟩ .anbau false = some 22000 := by decide
 example : strafobergrenzeCent ⟨2025, 6, 1⟩ .anbau true = some 22000 := by decide
 example : strafobergrenzeCent ⟨2001, 6, 1⟩ .anbau false = none := by decide
+
+/-- Beispiele zu § 2 Abs 1, „Entfernung bis“. -/
+example : entfernungsfrist 2027 .mais = ⟨2027, 6, 1⟩ ∧ entfernungsfrist 2027 .winterkoernerraps = ⟨2027, 3, 15⟩ ∧
+    entfernungsfrist 2027 .roggen = ⟨2027, 4, 1⟩ := by decide
+example : entfernungRechtzeitig .keine 2027 (Fristende.argKalender .offen) .mais ⟨2027, 6, 1⟩ = .ja := by decide
+example : entfernungRechtzeitig .keine 2027 (Fristende.argKalender .offen) .mais ⟨2027, 6, 2⟩ = .nein := by decide
+example : entfernungRechtzeitig .keine 2025 (Fristende.argKalender .offen) .mais ⟨2027, 6, 1⟩ = .offen := by decide
 
 end AustrianLawLean.StmkHybridsaatgutG.Vermehrung
