@@ -4066,6 +4066,7 @@ import AustrianLawLean.Fragen.VertragsbediensteteBundDienstvertrag
 import AustrianLawLean.Fragen.VertragsbediensteteBundEnde
 import AustrianLawLean.Fragen.VertragsbediensteteBundEntgelt
 import AustrianLawLean.Fragen.VertragsbediensteteOoeZeit
+import AustrianLawLean.Fragen.VertragsbediensteteUniversitaet
 import AustrianLawLean.Fragen.VertragslehrpersonenBund
 import AustrianLawLean.Fragen.Verwaltungsabgaben
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
@@ -8703,6 +8704,7 @@ import AustrianLawLean.VAG.Grossrisiken
 import AustrianLawLean.VAG.Mindestkapital
 import AustrianLawLean.VBefrG.Volksbefragung
 import AustrianLawLean.VBG.Abfertigung
+import AustrianLawLean.VBG.AssistentenEntgelt
 import AustrianLawLean.VBG.Aufloesung
 import AustrianLawLean.VBG.Aufnahme
 import AustrianLawLean.VBG.Ausbildungskosten
@@ -8725,6 +8727,10 @@ import AustrianLawLean.VBG.LehrpersonenPflichten
 import AustrianLawLean.VBG.Nebengebuehren
 import AustrianLawLean.VBG.PaedagogischerDienst
 import AustrianLawLean.VBG.Schulleitung
+import AustrianLawLean.VBG.StaffScientists
+import AustrianLawLean.VBG.Universitaetsassistenten
+import AustrianLawLean.VBG.Universitaetslehrer
+import AustrianLawLean.VBG.Universitaetsprofessoren
 import AustrianLawLean.VBG.Urlaub
 import AustrianLawLean.VBG.Verwaltungspraktikum
 import AustrianLawLean.VBG.Verwendung
