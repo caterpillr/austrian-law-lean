@@ -385,10 +385,14 @@ import AustrianLawLean.AerzteG.LaienUebertragung
 import AustrianLawLean.AerzteG.Lehrpraxen
 import AustrianLawLean.AerzteG.Notarzt
 import AustrianLawLean.AerzteG.Ordinationspflichten
+import AustrianLawLean.AerzteG.Schlussbestimmungen
 import AustrianLawLean.AerzteG.Solidarfonds
 import AustrianLawLean.AerzteG.Sonderberechtigungen
 import AustrianLawLean.AerzteG.SonstigeBestimmungen
 import AustrianLawLean.AerzteG.Strafbestimmungen
+import AustrianLawLean.AerzteG.UebergangAusbildung
+import AustrianLawLean.AerzteG.UebergangBerechtigungen
+import AustrianLawLean.AerzteG.UebergangVerwaltung
 import AustrianLawLean.AerzteG.Verjaehrungshemmung
 import AustrianLawLean.AerzteG.Verschwiegenheit
 import AustrianLawLean.AerzteG.WohlfahrtsfondsBeitraege
@@ -2965,6 +2969,7 @@ import AustrianLawLean.Fragen.AerzteBehandlung
 import AustrianLawLean.Fragen.AerzteDisziplinar
 import AustrianLawLean.Fragen.AerzteKammerStrafen
 import AustrianLawLean.Fragen.AerzteKammerUndFonds
+import AustrianLawLean.Fragen.AerzteUebergang
 import AustrianLawLean.Fragen.Aktivitaetsfreibetrag
 import AustrianLawLean.Fragen.Alkoholkontrolle
 import AustrianLawLean.Fragen.Alleinerziehende
