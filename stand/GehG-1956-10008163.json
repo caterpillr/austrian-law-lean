@@ -1598,6 +1598,357 @@
       "dateien": [
         "AustrianLawLean/GehG/Leiterzulage.lean"
       ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40274379",
+      "hash": "sha256:f60795ee05bd9e18d83d34d80c2004b74a552a5b409702b54f01a1f458d5c165",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerDienstzulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "59d",
+      "dokumentnummer": "NOR40072608",
+      "hash": "sha256:2a06c0fffc7eefe84683fd94baad268bd09ae2b085d0836a62d22611922f04e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerDienstzulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "59e",
+      "dokumentnummer": "NOR40206497",
+      "hash": "sha256:7d11807e60dbf0bde2c9fa5492c5ec7f5b7b25afd8a784d0db4c4995774c0472",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerDienstzulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40274384",
+      "hash": "sha256:f9e85b711dae3fc99ca1c41e01f887282b6f46a0060dabf26c2513649b176734",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerDienstzulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "59a",
+      "dokumentnummer": "NOR40274380",
+      "hash": "sha256:97ebb8bd578b6ade884f3da124fb935cb8e57f8b301a06d52633a19c51498a6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerSchulzulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "59b",
+      "dokumentnummer": "NOR40274381",
+      "hash": "sha256:b88e0695b990f9abecc1d872a388f4c63fc5e59a3a34579e37eafaa312729a53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerSchulzulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "59c",
+      "dokumentnummer": "NOR40277172",
+      "hash": "sha256:fe857fe351c0ba3e61fcfd92bd6f1f71d847cf60303650511cb4d034984da266",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerSchulzulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "60a",
+      "dokumentnummer": "NOR40274385",
+      "hash": "sha256:f9aa4c262c2fe75a2db5705dfb754a56402f380730b0c97abcb1b49fc0460486",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerErziehung.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40212339",
+      "hash": "sha256:1df616c717fd2b7cb36c1ecc4cce597f180fc8b8bdab8128672be40948ad661f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerErziehung.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "64a",
+      "dokumentnummer": "NOR40060372",
+      "hash": "sha256:9ba057753cec78ef58dcda5461cd5fc5dfe37bbf01aefd95e4947ce36dc15a33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerErziehung.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "64b",
+      "dokumentnummer": "NOR40139636",
+      "hash": "sha256:e11420d7bda16664b27ee81577811cbef398eb784a60a35aee5ced6163665420",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerErziehung.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "60b",
+      "dokumentnummer": "NOR40145403",
+      "hash": "sha256:07d1ec58b4b940e8e0d0c12453538d9f55c339ada70461c42bdf1973a8a84783",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerMehrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40274387",
+      "hash": "sha256:6f6183cf7ab09edfe76410278fceac8374eae24a8bf9eca2d81aa9617c7a5399",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerMehrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "61a",
+      "dokumentnummer": "NOR40274388",
+      "hash": "sha256:c21f8651c87dbeb07e75f5b15383f0796c8a6d4451dfe82d8cfad62ff789ec8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerMehrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "61b",
+      "dokumentnummer": "NOR40274389",
+      "hash": "sha256:f4e29abd981bc60dc29909d921b16c78d9e1f4d652a2a655b2e799cc5a1a71ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerMehrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "61c",
+      "dokumentnummer": "NOR40274390",
+      "hash": "sha256:2b912c474525f79f6490d573ea8ec588b8c97c0b6c2b1e725184a86396478d61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerMehrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "61d",
+      "dokumentnummer": "NOR40274391",
+      "hash": "sha256:273be50ab3c67452cab1e88075ad47c1950c09741e42fb87027e0597fb90cab0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerMehrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "61e",
+      "dokumentnummer": "NOR40274392",
+      "hash": "sha256:e670188f67b8dba29c66490b9b5381503d5df43025b3d269a7b80e112f14e135",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerMehrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40274393",
+      "hash": "sha256:1dca9756c4a5ebfd12c27a8382598147d7a911fcb2fe26feef24b300823b3944",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerVerguetungen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40274394",
+      "hash": "sha256:1c03eb65e19ceef3341459d7b6389c5c2671f76e5df8060e1f7c01a4ac13ea2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerVerguetungen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "63a",
+      "dokumentnummer": "NOR40172406",
+      "hash": "sha256:52c5ae2a91dd32d844530daf474f05f099be518cb472e48087ccbdf64dac4d6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerVerguetungen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "63b",
+      "dokumentnummer": "NOR40274395",
+      "hash": "sha256:6aa8b7b44778166033bd632a7dbf016d173d79bd32c152b5ac5c41e3e5189c89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerVerguetungen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "63c",
+      "dokumentnummer": "NOR40168449",
+      "hash": "sha256:58ed8993e78c3659400fe16f74548f027415298d25c72310829da108eca47fe1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerVerguetungen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "63d",
+      "dokumentnummer": "NOR40274396",
+      "hash": "sha256:6b79814514768e549c878ad4f4e755716f49e0b453af986d60ea927ee7ef6910",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerVerguetungen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "63e",
+      "dokumentnummer": "NOR40274397",
+      "hash": "sha256:1c5d4fe4cd15d87416b1f9ad4c0bd957d12ada9e61efc3f92e35f840a5b70848",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerVerguetungen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40274398",
+      "hash": "sha256:1b430e79d3b4dfe08107f03ee001b53638a73839853bbc57af18cbb3473a865f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerVerguetungen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40274399",
+      "hash": "sha256:4105c4f3ba7a0beae470c469a462922d2a554d5a7a68995391dbf00d1647879e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrerVerguetungen.lean"
+      ]
     }
   ],
   "judikatur": [

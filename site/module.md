@@ -730,6 +730,7 @@
 | [`Altersgrenzen/BSVG2.lean`](AustrianLawLean/Altersgrenzen/BSVG2.lean) | Übersichtsseite Altersgrenzen: halbe Beiträge für mitarbeitende Kinder unter 18 (§ 24 Abs 3 BSVG) | `bsvg2_kinder_halbe_beitraege` |
 | [`Altersgrenzen/BSVG8.lean`](AustrianLawLean/Altersgrenzen/BSVG8.lean) | Übersichtsseite Altersgrenzen: Waisenrente der Unfallversicherung der Bauern nach 18 nur auf Antrag (§ 149r BSVG) | `bsvg8_waisenrente_antrag` |
 | [`Altersgrenzen/EStG.lean`](AustrianLawLean/Altersgrenzen/EStG.lean) | Übersichtsseite Altersgrenzen: Einkommensteuer (§ 37 Abs 5 Z 3, § 105a) | `estg_betriebsaufgabe_alter_zeile`, `estg_aktivitaetsfreibetrag_alter_zeile` |
+| [`Altersgrenzen/GEHG5.lean`](AustrianLawLean/Altersgrenzen/GEHG5.lean) | Übersichtsseite Altersgrenzen: Verbrauch des Zeitkontos ab 50 (§ 61 Abs 16 Z 1 GehG) | `gehg_zeitkonto_alter_zeile` |
 | [`Altersgrenzen/GSVG1.lean`](AustrianLawLean/Altersgrenzen/GSVG1.lean) | Übersichtsseite Altersgrenzen: Kleinunternehmer-Ausnahme ab 57 (§ 4 Abs 1 Z 7 GSVG) | `gsvg_kleinunternehmer_ab_57` |
 | [`Altersgrenzen/GSVG3.lean`](AustrianLawLean/Altersgrenzen/GSVG3.lean) | Übersichtsseite Altersgrenzen: Mitversicherung in der Ausbildung bei Selbständigen bis 27 (§ 83 Abs 4 GSVG) | `gsvg_mitversicherung_ausbildung_27` |
 | [`Altersgrenzen/KrntSpAG.lean`](AustrianLawLean/Altersgrenzen/KrntSpAG.lean) | Übersichtsseite Altersgrenzen: Automatensalon in Kärnten ab 18 (§ 14 K-SGAG) | `krnt_automatensalon_ab_18` |
@@ -3140,6 +3141,11 @@
 | [`GehG/HochschulGehalt.lean`](AustrianLawLean/GehG/HochschulGehalt.lean) | §§ 54a bis 54e GehG 1956 | `gehg_ph_lehrverguetung_schwellen`, `gehg_ph_gehalt_wie_lehrperson` |
 | [`GehG/Kollegiengeld.lean`](AustrianLawLean/GehG/Kollegiengeld.lean) | §§ 51, 51a, 52 GehG 1956, VwGH 2005/12/0002, 99/12/0255, 2004/12/0037 | `gehg_kg_zu_und_abschlag`, `gehg_kg_kunst_staffel` |
 | [`GehG/Kuerzungen.lean`](AustrianLawLean/GehG/Kuerzungen.lean) | §§ 12c bis 12g, 12j, 13c GehG 1956, VwGH Ra 2022/12/0024 | `gehg_entfall_gruende`, `gehg_entfall_monat`, `gehg_angehoerigenleistung_deckel`, `gehg_mandat_kuerzung`, `gehg_teilbeschaeftigung`, `gehg_vertretung_ruht`, `gehg_sabbatical`, `gehg_kuerzung_ab_tag_183`, `gehg_krankenbezug` |
+| [`GehG/LehrerDienstzulagen.lean`](AustrianLawLean/GehG/LehrerDienstzulagen.lean) | §§ 59, 59d, 59e, 60 GehG 1956 | `gehg_zulagenstufe_sonderpaedagogik`, `gehg_dienstzulage60_gedeckelt` |
+| [`GehG/LehrerErziehung.lean`](AustrianLawLean/GehG/LehrerErziehung.lean) | §§ 60a, 64, 64a, 64b GehG 1956 | `gehg_erzieherzulage_unter_drei_achtel`, `gehg_erzieherzulage_zulagenstufe` |
+| [`GehG/LehrerMehrdienst.lean`](AustrianLawLean/GehG/LehrerMehrdienst.lean) | §§ 60b bis 61e GehG 1956 | `gehg_zeitkonto_erklaerungsfrist`, `gehg_vertretung_erste_stunde_frei`, `gehg_mehrdienst_ohne_unterricht_offen` |
+| [`GehG/LehrerSchulzulagen.lean`](AustrianLawLean/GehG/LehrerSchulzulagen.lean) | §§ 59a, 59b, 59c GehG 1956 | `gehg_mehrstufenzulage_nicht_wegen_foerderbedarf`, `gehg_bereichsleitung_kleiner_cluster` |
+| [`GehG/LehrerVerguetungen.lean`](AustrianLawLean/GehG/LehrerVerguetungen.lean) | §§ 62 bis 63e, 65, 66 GehG 1956 | `gehg_sqm_fixgehalt_deckt_mehrleistungen`, `gehg_referenzbetrag_2026_abgeltungen` |
 | [`GehG/LehrpersonenGehalt.lean`](AustrianLawLean/GehG/LehrpersonenGehalt.lean) | §§ 55, 55a, 56, 58 GehG 1956 | `gehg_daz_lehrperson_erhoeht`, `gehg_gehalt_lehrperson_stufen` |
 | [`GehG/Leiterzulage.lean`](AustrianLawLean/GehG/Leiterzulage.lean) | §§ 57, 58 Abs 1, 2 GehG 1956, VwGH Ra 2017/12/0032, 2009/12/0157 | `gehg_leiter_stufe_nach_bda`, `gehg_leiter_abschmelzung`, `gehg_leiter_funktionszeit` |
 | [`GehG/Mehrdienste.lean`](AustrianLawLean/GehG/Mehrdienste.lean) | §§ 16 bis 17b GehG 1956, VwGH Ra 2016/12/0024 | `gehg_sonntag_neunte_stunde`, `gehg_bereitschaft_verdraengt_ueberstunden` |
