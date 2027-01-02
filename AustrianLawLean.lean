@@ -765,6 +765,7 @@ import AustrianLawLean.Altersgrenzen.VBG1
 import AustrianLawLean.Altersgrenzen.VBG9
 import AustrianLawLean.Altersgrenzen.VbgSpielG
 import AustrianLawLean.Altersgrenzen.VbgVolksabstG
+import AustrianLawLean.Altersgrenzen.WrPetitionenG
 import AustrianLawLean.Altersgrenzen.WrSBBG
 import AustrianLawLean.Altersgrenzen.WrUnterweisung
 import AustrianLawLean.AlVG.Altersteilzeit82
@@ -1613,6 +1614,7 @@ import AustrianLawLean.Betraege.IngG
 import AustrianLawLean.Betraege.KKAO
 import AustrianLawLean.Betraege.KoGeV
 import AustrianLawLean.Betraege.KOVG
+import AustrianLawLean.Betraege.KrntLSchG
 import AustrianLawLean.Betraege.KtnChG
 import AustrianLawLean.Betraege.KtnWBHG
 import AustrianLawLean.Betraege.KTZG
@@ -1623,6 +1625,7 @@ import AustrianLawLean.Betraege.NoeGemeindeAbgabentarif
 import AustrianLawLean.Betraege.NOeKAG
 import AustrianLawLean.Betraege.NoeVergNG
 import AustrianLawLean.Betraege.OoeKAG
+import AustrianLawLean.Betraege.OoeLFSchG
 import AustrianLawLean.Betraege.OoeTourismus
 import AustrianLawLean.Betraege.OoeWBVO
 import AustrianLawLean.Betraege.PatientenEntschaedigung
@@ -1651,6 +1654,7 @@ import AustrianLawLean.Betraege.VbgBauprodG
 import AustrianLawLean.Betraege.VlbgSpitalG
 import AustrianLawLean.Betraege.WHLKG
 import AustrianLawLean.Betraege.WrBauprodG
+import AustrianLawLean.Betraege.WrFeuerpolG
 import AustrianLawLean.Betraege.WrKAG
 import AustrianLawLean.BewHG.Anordnung
 import AustrianLawLean.BewHG.Bewaehrungshelfer
@@ -6034,6 +6038,7 @@ import AustrianLawLean.Meldepflichten.MusThG
 import AustrianLawLean.Meldepflichten.NOeBZG
 import AustrianLawLean.Meldepflichten.OoeBQAG
 import AustrianLawLean.Meldepflichten.OoeBZG
+import AustrianLawLean.Meldepflichten.OoeLFSchG
 import AustrianLawLean.Meldepflichten.OoeLuftEG
 import AustrianLawLean.Meldepflichten.OoeSammlG
 import AustrianLawLean.Meldepflichten.OoeSFG

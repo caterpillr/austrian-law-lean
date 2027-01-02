@@ -1,0 +1,2 @@
+## Familie
+| Land- und forstwirtschaftliche Berufsschule in Kärnten: Geldstrafe höchstens, wenn die Verantwortlichen (Eltern oder andere Erziehungsberechtigte, daneben minderjährige Lehrlinge selbst) nicht für Schulbesuch und Schulordnung sorgen | bis 1 000 € | unverändert | [§ 110 K-LSchG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40010852/LKT40010852.html) · [Modell](AustrianLawLean/KrntLSchG/Berufsschulpflicht.lean) |
