@@ -10,6 +10,8 @@ Quelle: Gesetz über Untersuchungsausschüsse des Kärntner Landtages (Gesetzesn
 Wortlaut (wörtlich):
 * **§ 8 Abs 1:** „Zu einem Beschluss des Untersuchungsausschusses ist, soweit in Abs. 2 nicht anderes bestimmt ist, die Anwesenheit von mindestens der Hälfte der Mitglieder und mehr als die Hälfte der abgegebenen Stimmen erforderlich.“
 * **§ 8 Abs 2:** „Abweichend von Abs. 1 ist zu einem Beschluss über“ die Vertraulicherklärung einer nichtöffentlichen Sitzung (§ 9 Abs. 2) und die Bestellung eines Sachverständigen (§ 36 Abs. 1); „eine Mehrheit von zwei Dritteln der abgegebenen Stimmen erforderlich“ (der Schlussteil gilt für beide Punkte).
+* **§ 10:** „Soweit dieses Gesetz nichts anderes bestimmt, ist das Gesetz über die Geschäftsordnung des Kärntner Landtages (K-LTGO), LGBl. Nr. 87/1996, in der jeweils geltenden Fassung, auf die Tätigkeit der Untersuchungsausschüsse anzuwenden.“ (`LKT40010512`)
+* **§ 65 Abs 2 K-LTGO** (`LKT12004117`, wie im Modul `KLTGO.Beschluss`): „Stimmenthaltung gilt als Gegenstimme.“
 * **§ 36 Abs 1 (Auszug):** „… kann der Untersuchungsausschuss diesen mit einer Mehrheit von zwei Dritteln der abgegebenen Stimmen bestellen.“
 * **§ 40 Abs 1:** „Die Beweisaufnahme endet, sofern dies nicht früher mit Feststellung des Obmanns gemäß § 11 Abs. 3 geschieht, spätestens zwölf Monate nach dem Tag der Einsetzung des Untersuchungsausschusses, …“
 * **§ 40 Abs 2:** „Sofern die Beweisaufnahme nicht vorher gesetzlich endet, darf sie vor Ablauf der zwölfmonatigen Frist gemäß Abs. 1 erster Satz durch Beschluss des Untersuchungsausschusses einmalig um höchstens sechs Monate verlängert werden.“
@@ -26,10 +28,16 @@ Verfahren nach dem 8. März 2024 begonnen hat. Ob ein Ausschuss davor begonnen h
 
 ## Lesarten
 
-**Abgegebene Stimmen (§ 8 Abs 1):** Der Text sagt nicht, ob eine Stimmenthaltung eine abgegebene Stimme ist. Das Modell bildet
+**Abgegebene Stimmen (§ 8 Abs 1):** § 8 Abs 1 sagt nicht, ob eine Stimmenthaltung eine abgegebene Stimme ist. Das Modell bildet
 beides: `enthaltungZaehlt = false` zählt nur Ja und Nein, `true` zählt die Enthaltungen in den Nenner der Mehrheit, nicht als Ja.
 Beispiel unten: zehn Anwesende, vier Ja, drei Nein, drei Enthaltungen. Bei der ersten Lesart genügen die Ja-Stimmen (4 von 7),
-bei der zweiten nicht (4 von 10 ist nicht mehr als die Hälfte). Welche Lesart gilt, ist `offen`.
+bei der zweiten nicht (4 von 10 ist nicht mehr als die Hälfte).
+
+**Geschäftsordnung des Landtages:** Nach § 10 gilt das Gesetz über die Geschäftsordnung des Kärntner Landtages (K-LTGO)
+subsidiär, „Soweit dieses Gesetz nichts anderes bestimmt“. § 65 Abs 2 K-LTGO sagt: „Stimmenthaltung gilt als Gegenstimme.“
+Das spricht für die zweite Lesart (`true`), weil eine Gegenstimme im Nenner steht und nicht als Ja zählt (im Modell ist die Enthaltung wie eine Nein-Stimme zu zählen, die Schwelle bleibt gleich). Ob § 65 Abs 2 auf
+Ausschüsse passt, sagt der Text des K-UAG nicht; das Modell entscheidet es nicht. Welche Lesart gilt, ist deshalb `offen`
+(die Geschäftsordnung stützt die zweite).
 
 **Leere Abstimmung (§ 8 Abs 2):** Zwei Drittel von null Stimmen sind nicht als Beschluss gemeint; das Modell verlangt mindestens
 eine abgegebene Stimme.
@@ -44,7 +52,8 @@ Abfrage im RIS nach dem Titel des Gesetzes (Vwgh, Lvwg, Vfgh): keine Entscheidun
 * **Zwei Drittel sind mehr als die Hälfte (`zweiDrittel_impl_mehrheit`):** Jede Vertraulicherklärung und jede Bestellung
   mit zwei Dritteln der abgegebenen Stimmen erreicht auch die einfache Mehrheit, nicht umgekehrt (zwei von drei gegen eins).
 * **Enthaltung als Lesart (`enthaltung_entscheidet`):** Bei der Beschlussmehrheit entscheidet die Lesart der Enthaltung
-  über das Ergebnis; das Beispiel zeigt einen Fall, in dem beide Lesarten verschieden ausgehen.
+  über das Ergebnis; das Beispiel zeigt einen Fall, in dem beide Lesarten verschieden ausgehen. Die Geschäftsordnung
+  (§ 10 mit § 65 Abs 2 K-LTGO) stützt die zweite Lesart, der Ausschuss-Text tut es nicht ausdrücklich.
 * **Beugestrafe erstmals und wiederholt (`wiederholt_unter_2000_nein`):** Nach einer Wiederholung gilt die höhere
   Untergrenze von 2 000 Euro. 1 500 Euro sind erstmals zulässig, im Wiederholungsfall nicht.
 * **Zwölf Monate und eine Verlängerung (`zweite_verlaengerung_nein`):** Die Beweisaufnahme endet nach höchstens 18 Monaten,
