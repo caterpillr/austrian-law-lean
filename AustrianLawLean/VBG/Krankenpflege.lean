@@ -4,17 +4,19 @@ import AustrianLawLean.VBG.Bezuege
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
-# Vertragsbedienstete des Krankenpflegedienstes, Entlohnungsschema K (§§ 59 bis 63 VBG)
+# Vertragsbedienstete des Krankenpflegedienstes, Entlohnungsschema K (§§ 59 bis 63, 96c VBG)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Vertragsbedienstetengesetz 1948 (VBG, Gesetzesnummer `10008115`):
-§ 59 (`NOR40274552`), § 60 (`NOR40034687`), § 60a (`NOR40185729`), § 61 (`NOR40274553`), § 62 (`NOR12109160`), § 63 (`NOR40103771`).
+§ 59 (`NOR40274552`), § 60 (`NOR40034687`), § 60a (`NOR40185729`), § 61 (`NOR40274553`), § 62 (`NOR12109160`), § 63 (`NOR40103771`), § 96c (`NOR40265695`).
 
 Ergänzend gelesen: Gehaltsgesetz 1956 § 111 (`NOR40274418`) und § 112 (`NOR40274419`), nur für die dort genannten Beträge und Stufengrenzen.
 
-Personenkreis: Vertragsbedienstete des Bundes im Krankenpflegedienst. Beamtinnen und Beamte (§§ 231a bis 231c BDG, `BDG.PostKrankenpflege`), Landes- und Gemeindebedienstete
+Personenkreis: Vertragsbedienstete des Bundes im Krankenpflegedienst, die am 31. Dezember 2024 den Entlohnungsgruppen k 3 oder k 4 angehört haben
+(§ 96c: nur auf sie ist Abschnitt V noch anzuwenden). Beamtinnen und Beamte (§§ 231a bis 231c BDG, `BDG.PostKrankenpflege`), Landes- und Gemeindebedienstete
 fallen nicht darunter. Wer dem Schema gk angehört, steht in `VBG.GesundheitsPflege`.
 
 Zitate:
+* **§ 96c VBG:** „Abschnitt V ist nur auf jene Vertragsbediensteten anwendbar, die am 31. Dezember 2024 den Entlohnungsgruppen k3 und k4 des Entlohnungsschemas des Krankenpflegedienstes (k) angehören.“
 * **§ 59 Abs 1 VBG:** „Dem Entlohnungsschema der Vertragsbediensteten des Krankenpflegedienstes (Entlohnungsschema K) kann nur angehören, wer“ die Voraussetzungen der genannten
   Berufsgesetze erfüllt, „die betreffende Tätigkeit tatsächlich ausübt und“ „nicht nach § 61 Abs. 15 WG 2001 zur Ausübung einer Unteroffiziersfunktion herangezogen ist.“
 * **§ 59 Abs 3 Schlussteil VBG:** „In diesen Fällen gilt das Erfordernis des Abs. 1 Z 1 nur dann als erfüllt, wenn der Vertragsbedienstete die vom MTD-Gesetz verlangte
@@ -48,6 +50,9 @@ Tag des Beginns zählt nicht mit) verschiebt den letzten Tag um einen Tag.
 
 ## Annahmen
 
+* § 96c: Wer am 31. Dezember 2024 nicht in k 3 oder k 4 war, kann dem Schema K nicht angehören (`schemaKMoeglich` gibt nein), auch wer damals in k 1, k 2,
+  k 5 oder k 6 war. Die Beträge des § 61 und die übrigen Regeln dieses Moduls sind für sie nicht mehr anzuwenden; die Funktionen ohne diese Eingabe setzen voraus,
+  dass die Person dem Personenkreis angehört.
 * Die Pflegedienst-Chargenzulage wird kaufmännisch auf ganze Cent gerundet (§ 18 Abs 3).
 * Die Höhe der Vergütung nach § 63 Abs 1 folgt der Tabelle des § 112 Abs 1 GehG; an die Stelle der Gehaltsstufen treten die Entlohnungsstufen. „2. Jahr 7. Monat“ ist der 19. Monat in der Stufe.
 * Die Gehaltsanpassung 2027 ist nicht kundgemacht; die Beträge sind die der geltenden Fassung.
@@ -63,7 +68,7 @@ Mutation: 349 gültige Mutanten, 348 getötet. Überlebend ist nur die Vertausch
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 59, 60a, 61, 62, 63 VBG (Krankenpflegedienst, Entlohnungsschema K) | `vbg_k_nie_ja_allein`, `vbg_k_spaltensummen`, `vbg_chargenzulage_hoeher_als_beamte`, `vbg_verguetung_ruht_nach_einem_monat`
+-- Modultabelle: §§ 59, 60a, 61, 62, 63, 96c VBG (Krankenpflegedienst, Entlohnungsschema K) | `vbg_k_nur_k3_k4_vom_stichtag`, `vbg_k_nie_ja_allein`, `vbg_k_spaltensummen`, `vbg_chargenzulage_hoeher_als_beamte`, `vbg_verguetung_ruht_nach_einem_monat`
 
 namespace AustrianLawLean.VBG.Krankenpflege
 
@@ -72,25 +77,52 @@ open Grundlagen.Datum
 open Grundlagen.Wertung (Wertung)
 open BDG.PostKrankenpflege
 
-/-! ## Anwendungsbereich (§ 59) -/
+/-! ## Anwendungsbereich (§§ 59, 96c) -/
 
-/-- § 59 Abs 1: Kann die Person dem Schema K angehören? Fehlt eine der drei Voraussetzungen, nein; sind sie erfüllt, folgt daraus allein noch nichts
+/-- Die Entlohnungsgruppen k 1 bis k 6 (§ 60). -/
+inductive KGruppeVb where
+  | k1
+  | k2
+  | k3
+  | k4
+  | k5
+  | k6
+  deriving DecidableEq, Repr
+
+/-- § 96c: Ist Abschnitt V (Schema K) auf die Person anzuwenden? Nur, wenn sie am 31. Dezember 2024 den Entlohnungsgruppen k 3 oder k 4 angehört hat;
+    `am31122024` ist ihre Gruppe an diesem Tag (`none`: nicht im Schema K).
+    @key p96c/t1 -/
+def abschnittVGilt (am31122024 : Option KGruppeVb) : Bool := am31122024 == some .k3 || am31122024 == some .k4
+
+/-- § 59 Abs 1 mit § 96c: Kann die Person dem Schema K angehören? Ist Abschnitt V auf sie nicht anzuwenden (§ 96c) oder fehlt eine der drei
+    Voraussetzungen, nein; sind sie erfüllt, folgt daraus allein noch nichts
     (`offen`). Der Beamtenparagraph (`BDG.PostKrankenpflege.kannAngehoeren`) nennt zusätzlich Militärpersonen; § 59 nennt sie nicht, daher wird die
     Eingabe `militaerTaetigkeit` übergangen.
     @key p59/abs1/satz1 @key p59/abs1/z1/satz1 @key p59/abs1/z1/lita @key p59/abs1/z1/litb @key p59/abs1/z1/litc @key p59/abs1/z1/litd
     @key p59/abs1/z1/s1 @key p59/abs1/z2 @key p59/abs1/z3 -/
-def schemaKMoeglich (p : Pflegeperson) : Wertung :=
-  if kannAngehoeren { p with militaerTaetigkeit := false } then .offen else .nein
+def schemaKMoeglich (p : Pflegeperson) (am31122024 : Option KGruppeVb) : Wertung :=
+  if abschnittVGilt am31122024 && kannAngehoeren { p with militaerTaetigkeit := false } then .offen else .nein
 
 /-- Befund: Das Ergebnis ist nie ein Ja; die Voraussetzungen sind notwendig, nicht hinreichend. -/
-theorem vbg_k_nie_ja_allein (p : Pflegeperson) : schemaKMoeglich p ≠ .ja := by
+theorem vbg_k_nie_ja_allein (p : Pflegeperson) (g : Option KGruppeVb) : schemaKMoeglich p g ≠ .ja := by
   unfold schemaKMoeglich
   split <;> decide
 
-example : schemaKMoeglich pflegeMuster = .offen ∧ schemaKMoeglich { pflegeMuster with uebtAus := false } = .nein ∧
-    schemaKMoeglich { pflegeMuster with berufsvoraussetzungen := false } = .nein ∧
-    schemaKMoeglich { pflegeMuster with unteroffiziersFunktion := true } = .nein ∧
-    schemaKMoeglich { pflegeMuster with militaerTaetigkeit := true } = .offen := by decide
+example : schemaKMoeglich pflegeMuster (some .k3) = .offen ∧ schemaKMoeglich pflegeMuster (some .k4) = .offen ∧
+    schemaKMoeglich pflegeMuster (some .k2) = .nein ∧ schemaKMoeglich pflegeMuster (some .k5) = .nein ∧ schemaKMoeglich pflegeMuster none = .nein ∧
+    schemaKMoeglich { pflegeMuster with uebtAus := false } (some .k3) = .nein ∧
+    schemaKMoeglich { pflegeMuster with berufsvoraussetzungen := false } (some .k3) = .nein ∧
+    schemaKMoeglich { pflegeMuster with unteroffiziersFunktion := true } (some .k3) = .nein ∧
+    schemaKMoeglich { pflegeMuster with militaerTaetigkeit := true } (some .k3) = .offen := by decide
+
+/-- Befund: Wer am 31. Dezember 2024 nicht in k 3 oder k 4 war, kann dem Schema K nicht mehr angehören. -/
+theorem vbg_k_nur_k3_k4_vom_stichtag (p : Pflegeperson) (g : Option KGruppeVb) (h : g ≠ some .k3) (h' : g ≠ some .k4) :
+    schemaKMoeglich p g = .nein := by
+  have : abschnittVGilt g = false := by
+    cases g with
+    | none => rfl
+    | some x => cases x <;> first | rfl | exact absurd rfl h | exact absurd rfl h'
+  simp [schemaKMoeglich, this]
 
 /-- § 59 Abs 2: Medizinisch-technische Tätigkeiten außerhalb von Krankenanstalt, Justizanstalt, Stellungskommission oder Feldambulanz brauchen zur
     Zuordnung das Einvernehmen mit der Bundeskanzlerin oder dem Bundeskanzler. Der Wortlaut entspricht § 231a Abs 2 BDG.
@@ -119,16 +151,6 @@ def abschnittEinsGilt (abschnittBestimmtAnderes beziehtSichAusdruecklichAufIoder
 example : abschnittEinsGilt false false = true ∧ abschnittEinsGilt true false = false ∧ abschnittEinsGilt false true = false := by decide
 
 /-! ## Entlohnungsgruppen und Verwendungsbezeichnungen (§§ 60, 60a) -/
-
-/-- Die Entlohnungsgruppen k 1 bis k 6 (§ 60). -/
-inductive KGruppeVb where
-  | k1
-  | k2
-  | k3
-  | k4
-  | k5
-  | k6
-  deriving DecidableEq, Repr
 
 /-- Die Gruppe der Amtstitel des § 231c Abs 1 BDG, an deren Stelle die Entlohnungsgruppen treten (§ 60a Abs 1). -/
 def entsprechendeBdgGruppe : KGruppeVb → KGruppe

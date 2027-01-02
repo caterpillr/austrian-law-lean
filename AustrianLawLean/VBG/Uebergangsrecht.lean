@@ -93,7 +93,6 @@ Der Rest des § 100 ordnet das Inkrafttreten und Außerkrafttreten der Novellen 
 @nicht-modelliert 10008115/p100/abs100/z3: Inkrafttreten (Dienstrechts-Novelle 2022)
 @nicht-modelliert 10008115/p100/abs100/z4: Inkrafttreten (Dienstrechts-Novelle 2022)
 @nicht-modelliert 10008115/p100/abs100/z5: Inkrafttreten (Dienstrechts-Novelle 2022)
-@nicht-modelliert 10008115/p100/abs100/z1: Neueinstufung nach § 94b (Übergangsabschnitt, gesondertes Paket)
 @nicht-modelliert 10008115/p100/abs108: Inkrafttreten (§ 29p Abs 5)
 @nicht-modelliert 10008115/p100/abs101: Auswahlverfahren für Anstellungen ab dem Schuljahr 2023/24, überholt
 @nicht-modelliert 10008115/p100/abs102: Induktionsphase, die vor 2022/23 begonnen wurde, abgeschlossen

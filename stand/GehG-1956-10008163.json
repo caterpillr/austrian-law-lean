@@ -396,6 +396,33 @@
       "dateien": [
         "AustrianLawLean/VBG/Unteroffiziere.lean"
       ]
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40133938",
+      "hash": "sha256:f87508bad06f22408fad96d24e12c404d9c165113dad20e20eb2e45742a02b84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Abfertigung.lean"
+      ],
+      "notiz": "nur Abs 3 zitiert (§ 84a VBG)"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "101a",
+      "dokumentnummer": "NOR40274415",
+      "hash": "sha256:07a86f94a1b9e20bf012c3b856e4669eae2d75366f82c31dc3ef4db4109227f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Unteroffiziere.lean"
+      ]
     }
   ],
   "judikatur": [

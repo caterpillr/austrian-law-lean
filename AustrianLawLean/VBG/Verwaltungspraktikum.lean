@@ -5,10 +5,10 @@ import AustrianLawLean.Grundlagen.Wertung
 # Verwaltungspraktikum beim Bund: Dauer, Ausbildungsbeitrag, Freistellung, Beendigung (§§ 36a bis 36e VBG)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Vertragsbedienstetengesetz 1948 (VBG, Gesetzesnummer `10008115`),
-§ 36a (`NOR40265666`), § 36b (`NOR40249708`), § 36c (`NOR40047681`), § 36d (`NOR40047682`), § 36e (`NOR40134030`).
+§ 36a (`NOR40265666`), § 36b (`NOR40249708`), § 36c (`NOR40047681`), § 36d (`NOR40047682`), § 36e (`NOR40134030`), § 84b (`NOR40249749`).
 Personenkreis: Verwaltungspraktikantinnen und -praktikanten des Bundes (kein Dienstverhältnis). Nicht Vertragsbedienstete, nicht Praktika bei
 Ländern und Gemeinden. Für Praktika, die vor dem 1. Jänner 2023 begonnen haben, gelten nach § 84b VBG § 36a Abs 1 und 2 und § 36b Abs 1 in der
-Fassung bis 31. Dezember 2022 weiter (nicht modelliert).
+Fassung bis 31. Dezember 2022 weiter (nicht modelliert; solche Praktika sind nach der heutigen Höchstdauer von zwölf Monaten längst beendet).
 
 Zitate:
 * **§ 36a Abs 1 Schlussteil VBG:** „Durch das Eingehen dieses Ausbildungsverhältnisses wird kein Dienstverhältnis begründet.“
@@ -57,8 +57,9 @@ dasselbe. Jeder Satz hat einen brechenden Mutanten; `gruppe` hat keinen gültige
 ## Nicht modelliert
 
 Die Kinderzuschüsse und Vergütungen in der Bemessungsbasis (Eingabe), die Reisegebühren, die Kranken-, Unfall-, Pensions- und
-Arbeitslosenversicherung nach ASVG und AlVG, § 84b (Altpraktika), das Mutterschutzgesetz selbst.
+Arbeitslosenversicherung nach ASVG und AlVG, das Mutterschutzgesetz selbst.
 
+@nicht-modelliert p84b/t1: Für vor dem 1. Jänner 2023 begonnene Praktika gelten die alten §§ 36a Abs 1 und 2 und 36b Abs 1 weiter (Bemessung nach dem Monatsentgelt des § 71 Abs 1 statt der Ausbildungsphase); ein solches Praktikum ist nach zwölf Monaten (Kurzpraktikum drei) beendet, die alte Höchstdauer und offene Ansprüche sind nicht geprüft.
 @nicht-modelliert p36a/abs1/satz1, p36a/abs1/z1: Zweck des Praktikums ohne eigene Rechtsfolge; die Art ist Eingabe.
 @nicht-modelliert p36a/abs2/satz1, p36a/abs2/satz2: Inhalte der Ausbildung und Zuweisung zur Grundausbildung ohne eigene Rechtsfolge für Anspruch und Dauer.
 @nicht-modelliert p36a/abs3/satz2, p36a/abs3/satz3: Die Maßgaben (Ausbildungsbeitrag statt Monatsentgelt, Wochenstunden) treffen die §§ 5c, 18, 20 und 21, die hier nicht neu gerechnet werden.
