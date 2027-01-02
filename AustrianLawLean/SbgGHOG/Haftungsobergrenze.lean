@@ -116,6 +116,7 @@ sind die Positionen nicht vorgeschrieben (`nein`), mit ihr gelten sie (`ja`).
 @key 20001147/p8@LSB40020608/abs3/z3
 @nicht-modelliert 20001147/p8@LSB40020608/abs2: Außerkrafttreten des § 5f LHG 2017, keine Rechenregel
 @nicht-modelliert 20001147/p8@LSB40020608/abs3/z2: Instrumente der Risikovorsorge nach § 5f LHG 2017, nicht modelliert
+@nicht-modelliert 20001147/p8@LSB40020608/abs3/satz1: Einleitung; die Übergangsregeln stehen in Z 1 bis 3
 -/
 def positionenPflicht (rechnungsjahr : Nat) (vrvAngewendet : Bool) : Option Wertung :=
   if rechnungsjahr < 2018 then none else some (if vrvAngewendet then ja else nein)

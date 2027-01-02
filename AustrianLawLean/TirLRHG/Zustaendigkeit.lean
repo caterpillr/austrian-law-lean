@@ -33,6 +33,7 @@ Lesarten (im Wortlaut nicht entschieden):
 Die Tags sind Zuordnungen für die Prüfung der Stellen; jede Zeile nennt den Grund.
 
 @nicht-modelliert p1/abs1/lita: Prüfung der Gebarung des Landes; Grundzuständigkeit ohne Rechenregel.
+@nicht-modelliert p1/abs1/satz1: Einleitung; die Aufgaben stehen in lit a bis k.
 @nicht-modelliert p1/abs1/litb: Stiftungen, Fonds und Anstalten des Landes; die Zugehörigkeit ist Tatsache (Eingabe), keine Rechenregel.
 @nicht-modelliert p1/abs1/litd: Stiftungen, Fonds und Anstalten von Kleingemeinden; die Schwelle ist die von lit c (`gemeindeKlein`), die Zuordnung ist Eingabe.
 @nicht-modelliert p1/abs1/litf: Ausfallshaftung und treuhändige Verwaltung; Tatsachen, keine Rechenregel.

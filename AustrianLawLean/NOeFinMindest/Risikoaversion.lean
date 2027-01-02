@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Quelle: RIS, Verordnung „Mindestanforderungen an eine risikoaverse Ausrichtung der Finanzgebarung“, Gesetzesnummer 20001032,
+Quelle: RIS, Verordnung Mindestanforderungen an eine risikoaverse Ausrichtung der Finanzgebarung, Gesetzesnummer 20001032,
 Fassung, die am 2. Jänner 2027 gilt (abgerufen am 1. Jänner 2027). Dokumentnummern (`LNO…`) der zitierten Paragraphen: § 1
 `LNO40010948`, § 3 `LNO40010950`, § 8 `LNO40010955`. Die Verordnung beruht nach ihrer Präambel auf § 3 Abs 9 des Gesetzes über
 die risikoaverse Finanzgebarung (NÖ GRFG, LGBl. 3001-0), verordnet am 20. Mai 2014.

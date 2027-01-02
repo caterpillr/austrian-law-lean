@@ -92,6 +92,32 @@ Rechtssatz gefunden. Das Modell folgt deshalb dem Wortlaut.
 * @nicht-modelliert 20000515/p117/abs5: Hemmung in den Ferien; die Fristen zur Entscheidung stehen nur als Dauer da
 * @nicht-modelliert 20000515/p117a/abs3: Durchführung der kommissionellen Prüfung
 * @nicht-modelliert 20000515/p117a/abs4: Bescheid über das Prüfungsergebnis
+* @nicht-modelliert 20000515/p5/abs3/lita: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit g gerechnet
+* @nicht-modelliert 20000515/p5/abs3/litb: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit g gerechnet
+* @nicht-modelliert 20000515/p5/abs3/litc: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit g gerechnet
+* @nicht-modelliert 20000515/p5/abs3/litd: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit g gerechnet
+* @nicht-modelliert 20000515/p5/abs3/lite: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit g gerechnet
+* @nicht-modelliert 20000515/p5/abs3/litf: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit g gerechnet
+* @nicht-modelliert 20000515/p5/abs3/lith: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit g gerechnet
+* @nicht-modelliert 20000515/p5/abs3/liti: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit g gerechnet
+* @nicht-modelliert 20000515/p5/abs3/litj: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit g gerechnet
+* @nicht-modelliert 20000515/p5/abs3/litk: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit g gerechnet
+* @nicht-modelliert 20000515/p5/abs3/litl: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit g gerechnet
+* @nicht-modelliert 20000515/p88/abs1/satz2: Die Berechtigung zum Aufsteigen bleibt trotz Wiederholungsprüfung erhalten; die Prüfung ist keine Eingabe von `aufsteigen`
+* @nicht-modelliert 20000515/p90/abs2/satz3: Ausstellung des Jahreszeugnisses über die wiederholte Schulstufe
+* @nicht-modelliert 20000515/p102/abs5/satz2: Wiederaufnahme nach einer Abmeldung, Bewilligung der Schulbehörde
+* @nicht-modelliert 20000515/p102/abs5/satz3: Information der Verantwortlichen an Berufsschulen
+* @nicht-modelliert 20000515/p106/abs1/satz1: Einleitung; die Maßnahmen stehen in lit a und b
+* @nicht-modelliert 20000515/p106/abs2/satz2: Anhörung vor dem Beschluss, Verfahren
+* @nicht-modelliert 20000515/p106/abs4/satz4: Auskunft über den Lehrstoff während der Suspendierung
+* @nicht-modelliert 20000515/p106/abs4/satz5: Feststellungsprüfung nach einer Suspendierung
+* @nicht-modelliert 20000515/p115/abs1/satz3: Weiterleitung des Widerspruchs
+* @nicht-modelliert 20000515/p117/abs2/satz2: Übergang der Zuständigkeit auf die Schulbehörde bei Säumnis, Verfahren
+* @nicht-modelliert 20000515/p117/abs2/satz3: Übergang der Zuständigkeit auf die Schulbehörde bei Säumnis, Verfahren
+* @nicht-modelliert 20000515/p117/abs2/satz4: Übergang der Zuständigkeit auf die Schulbehörde bei Säumnis, Verfahren
+* @nicht-modelliert 20000515/p117/abs3/satz2: Besuch des Unterrichts bis zur Entscheidung über den Widerspruch
+* @nicht-modelliert 20000515/p117/abs4/satz2: Besuch des Unterrichts bis zur Entscheidung des Landesverwaltungsgerichtes
+* @nicht-modelliert 20000515/p117a/abs1/satz2: Vorlage der Beschwerde, keine Beschwerdevorentscheidung
 * § 91 Abs 1 bis 6 außer der Abmeldung nach § 102 Abs 5; § 106 Abs 1 lit a (Versetzung in eine Parallelklasse).
 * §§ 114 und 116 (Parteien, Zustellung); §§ 57 bis 63 (Aufnahme, Übertritt); §§ 79, 80, 82, 83 und 84 (Unterricht, Verhalten,
   Zeugnisse).

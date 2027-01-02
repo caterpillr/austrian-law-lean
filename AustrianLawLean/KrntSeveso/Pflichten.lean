@@ -81,7 +81,7 @@ Suche zählt nicht als Beleg dafür, dass es keine Entscheidung gibt.
 @nicht-modelliert p5/abs1: Inhalt und Nachweis des Sicherheitskonzepts: nur seine Frist ist modelliert (`frist`).
 @nicht-modelliert p5/abs3: Umsetzung durch ein Managementsystem, Ersatz für die untere Klasse: keine Frist.
 @nicht-modelliert p6/abs1: Inhalt des Sicherheitsberichts nach Verordnung: keine Frist.
-@nicht-modelliert p7/abs2: Änderung des Betriebs: die Überprüfung hat keine Zahl, nur „vor Durchführung“.
+@nicht-modelliert 20000274/p7@LKT40016923/abs2: Änderung des Betriebs: die Überprüfung hat keine Zahl, nur „vor Durchführung“.
 @nicht-modelliert p10/abs1: Auskunft auf Verlangen der Behörde: keine Frist.
 @nicht-modelliert p10/abs2: elektronische Zugänglichkeit der Informationen nach Anhang V: „ständig“, keine Frist.
 @nicht-modelliert p10/abs3/z2: Zugänglichkeit des Sicherheitsberichts auf Anfrage: keine Frist.
@@ -90,10 +90,10 @@ Suche zählt nicht als Beleg dafür, dass es keine Entscheidung gibt.
 @nicht-modelliert p12/abs2: Inhalt des Inspektionssystems: keine Zahl.
 @nicht-modelliert p12/abs3: Inhalt des Inspektionsplans (Aufzählung): keine Frist.
 @nicht-modelliert p16/abs1: Tatbestände der Verwaltungsübertretung: keine Frist; die Strafhöhe in Abs 2 ist modelliert.
-@nicht-modelliert p7/abs1/satz2: Aufforderung und Anlass der Überprüfung des Sicherheitsberichts; gerechnet ist nur der Abstand von fünf Jahren.
-@nicht-modelliert p7/abs1/z1: Überprüfung nach einem schweren Unfall: zusätzlich zum Abstand, ohne Frist in Zahlen; nicht gerechnet.
-@nicht-modelliert p7/abs1/z2: Überprüfung auf eigene Initiative oder Aufforderung bei neuen Erkenntnissen: Anlass ohne Zahl.
-@nicht-modelliert p7/abs1/s1: Folge der Anlässe (überprüfen, aktualisieren, der Behörde unverzüglich übermitteln): keine Zahl.
+@nicht-modelliert 20000274/p7@LKT40016923/abs1/satz2: Aufforderung und Anlass der Überprüfung des Sicherheitsberichts; gerechnet ist nur der Abstand von fünf Jahren.
+@nicht-modelliert 20000274/p7@LKT40016923/abs1/z1: Überprüfung nach einem schweren Unfall: zusätzlich zum Abstand, ohne Frist in Zahlen; nicht gerechnet.
+@nicht-modelliert 20000274/p7@LKT40016923/abs1/z2: Überprüfung auf eigene Initiative oder Aufforderung bei neuen Erkenntnissen: Anlass ohne Zahl.
+@nicht-modelliert 20000274/p7@LKT40016923/abs1/s1: Folge der Anlässe (überprüfen, aktualisieren, der Behörde unverzüglich übermitteln): keine Zahl.
 @nicht-modelliert p10/abs3/satz1: Einleitung: Pflicht des Betreibers der oberen Klasse; gerechnet ist die Wiederholung alle fünf Jahre (Z 1).
 @nicht-modelliert p10/abs4/satz1: Inhalt der Informationen an die Öffentlichkeit.
 @nicht-modelliert p10/abs4/satz2: Reichweite der Informationspflicht (Gebäude und Gebiete).
@@ -215,7 +215,7 @@ def inspektionsabstand (anderesFestgelegt : Wertung) (k : Klasse) (letzte naechs
 
 /-- § 7 Abs 1 Satz 1: das Sicherheitskonzept oder der Sicherheitsbericht ist mindestens alle fünf Jahre zu überprüfen.
 
-@key p7/abs1/satz1 -/
+@key 20000274/p7@LKT40016923/abs1/satz1 -/
 def ueberpruefungAlleFuenfJahre (letzte naechste : Datum) : Wertung := hoechstabstand 60 letzte naechste
 
 /-- § 8 Abs 1: der interne Notfallplan ist spätestens alle drei Jahre zu überprüfen, zu erproben und erforderlichenfalls zu

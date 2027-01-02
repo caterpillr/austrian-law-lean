@@ -71,7 +71,7 @@ Rechtssatz gefunden. Das Modell folgt deshalb dem Wortlaut.
 * @nicht-modelliert 20001169/p57/abs3: Termine der Wiederholungsprüfung an Berufsschulen
 * @nicht-modelliert 20001169/p57/abs5: Ablegung nach einem Schulwechsel und Vermerk im Zeugnis
 * @nicht-modelliert 20001169/p57/abs7: Stoff der Wiederholungsprüfung und Verordnung dazu
-* @nicht-modelliert 20001169/p57/abs8: sinngemäße Geltung für Privatschulen
+* @nicht-modelliert 20001169/p57/abs8: Prüfer, Beisitzer und Aufzeichnungen
 * @nicht-modelliert 20001169/p58/abs3: gleichgehaltene Prüfung über einen gleichwertigen Unterricht
 * @nicht-modelliert 20001169/p60/abs1: längster zulässiger Besuch der Berufsschule (Ende des Unterrichtsjahres, in dem die Lehre endet)
 * @nicht-modelliert 20001169/p61/abs1: Ende des Schulbesuches durch erfolgreichen Abschluss
@@ -96,6 +96,39 @@ Rechtssatz gefunden. Das Modell folgt deshalb dem Wortlaut.
 * @nicht-modelliert 20001169/p99/abs5: Hemmung in den Ferien; die Fristen zur Entscheidung stehen nur als Dauer da
 * @nicht-modelliert 20001169/p100/abs3: Durchführung der kommissionellen Prüfung
 * @nicht-modelliert 20001169/p100/abs4: Bescheid über das Prüfungsergebnis
+* @nicht-modelliert 20001169/p94/abs2/satz1: Einleitung der Liste; die Einschränkung durch die Erziehungsberechtigten ist Eingabe `eingeschraenkt`
+* @nicht-modelliert 20001169/p94/abs2/lita: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit f gerechnet
+* @nicht-modelliert 20001169/p94/abs2/litb: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit f gerechnet
+* @nicht-modelliert 20001169/p94/abs2/litc: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit f gerechnet
+* @nicht-modelliert 20001169/p94/abs2/litd: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit f gerechnet
+* @nicht-modelliert 20001169/p94/abs2/lite: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit f gerechnet
+* @nicht-modelliert 20001169/p94/abs2/litg: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit f gerechnet
+* @nicht-modelliert 20001169/p94/abs2/lith: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit f gerechnet
+* @nicht-modelliert 20001169/p94/abs2/liti: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit f gerechnet
+* @nicht-modelliert 20001169/p94/abs2/litj: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit f gerechnet
+* @nicht-modelliert 20001169/p94/abs2/litk: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit f gerechnet
+* @nicht-modelliert 20001169/p94/abs2/litl: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit f gerechnet
+* @nicht-modelliert 20001169/p94/abs2/litm: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit f gerechnet
+* @nicht-modelliert 20001169/p94/abs2/litn: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit f gerechnet
+* @nicht-modelliert 20001169/p94/abs2/lito: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit f gerechnet
+* @nicht-modelliert 20001169/p94/abs2/litp: andere Angelegenheit, in der Minderjährige selbst handeln dürfen; hier nur der Antrag nach lit f gerechnet
+* @nicht-modelliert 20001169/p54/abs4/satz2: Nachholen als Ferialpraxis und späterer Prüfungstermin
+* @nicht-modelliert 20001169/p54/abs4/satz3: keine Beurteilung bei schuldhaftem Versäumnis
+* @nicht-modelliert 20001169/p57/abs4/satz1: Die Berechtigung zum Aufsteigen bleibt trotz Wiederholungsprüfung erhalten; die Prüfung ist keine Eingabe von `aufsteigen`
+* @nicht-modelliert 20001169/p59/abs2/satz3: Ausstellung des Jahreszeugnisses über die wiederholte Schulstufe
+* @nicht-modelliert 20001169/p61/abs2/satz1: Einleitung; die Fälle stehen in lit a bis e
+* @nicht-modelliert 20001169/p72/abs6/satz2: Wiederaufnahme nach einer Abmeldung, Bewilligung der Schulbehörde
+* @nicht-modelliert 20001169/p72/abs6/satz3: Information der Erziehungs- und Lehrberechtigten
+* @nicht-modelliert 20001169/p76/abs3/satz3: Information über den Lehrstoff während der Suspendierung
+* @nicht-modelliert 20001169/p76/abs3/satz4: Feststellungsprüfung nach einer Suspendierung
+* @nicht-modelliert 20001169/p97/abs1/satz1: zuständiges Organ für den Widerspruch
+* @nicht-modelliert 20001169/p97/abs1/satz3: Weiterleitung des Widerspruchs
+* @nicht-modelliert 20001169/p99/abs2/satz2: Übergang der Zuständigkeit auf die Schulbehörde bei Säumnis, Verfahren
+* @nicht-modelliert 20001169/p99/abs2/satz3: Übergang der Zuständigkeit auf die Schulbehörde bei Säumnis, Verfahren
+* @nicht-modelliert 20001169/p99/abs2/satz4: Übergang der Zuständigkeit auf die Schulbehörde bei Säumnis, Verfahren
+* @nicht-modelliert 20001169/p99/abs3/satz2: Besuch des Unterrichts bis zur Entscheidung über den Widerspruch
+* @nicht-modelliert 20001169/p99/abs4/satz2: Besuch des Unterrichts bis zur Entscheidung des Landesverwaltungsgerichtes
+* @nicht-modelliert 20001169/p100/abs1/satz2: Vorlage der Beschwerde, keine Beschwerdevorentscheidung
 * §§ 35 bis 40 (Aufnahme, Eignungsprüfungen), §§ 51 bis 53, 55 und 56 (Unterricht, Verhalten, Zeugnisse), §§ 96 und 98.
 * Landwirtschaftliche Eignungs- und Einstufungsprüfungsverordnung (`20001380`): betrifft die Aufnahme, nicht modelliert.
 * Landwirtschaftliche Schulveranstaltungsverordnung 2025 (`20001554`): Ihr § 7 Abs 5 regelt den Ausschluss von einer

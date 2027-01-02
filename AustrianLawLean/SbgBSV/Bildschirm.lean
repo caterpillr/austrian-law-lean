@@ -100,7 +100,11 @@ def pausenMinutenAm (stichtag : Datum) (tagesMinuten : Nat) (regelmaessig : Wert
 Fällig bei solchen Beschwerden oder wenn `heute` nicht vor dem Tag liegt, der drei Jahre nach `letzte` kommt (Monatsende klemmt, siehe
 `Datum.plusJahre`).
 
-@key p12/abs1/z1/satz2 -/
+@key p12/abs1/z1/satz2
+@nicht-modelliert p12/abs1/satz1: Einleitung der beiden Absätze 1 (Anbieten der Untersuchung, Information der Bediensteten)
+@nicht-modelliert p12/abs1/z1/satz1: wer untersucht
+@nicht-modelliert p12/abs1/z2: fachärztliche Untersuchung; Inhalt der Information
+@nicht-modelliert p12/abs1/z3: Inhalt der Information -/
 def untersuchungFaelligAm (letzte heute : Datum) (sehbeschwerden : Bool) : Bool :=
   sehbeschwerden || Datum.le (letzte.plusJahre 3) heute
 

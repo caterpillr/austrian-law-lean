@@ -225,6 +225,7 @@ Zusatzrente nach Abs. 3 schließt den Anspruch auf Zusatzrente nach Abs. 2 aus.�
 * @key p10/abs1/z1
 * @key p10/abs2
 * @nicht-modelliert p10/abs1/z2: Schwerversehrtheit durch Schädigungen nach § 7 Abs 2 Z 1 bis 5.
+* @nicht-modelliert p10/abs1/satz1: Einleitung; die Fälle stehen in Z 1 und Z 2.
 * @nicht-modelliert p10/abs3: Zusatzrente bei Vorschäden.
 * @key p10/abs4
 -/

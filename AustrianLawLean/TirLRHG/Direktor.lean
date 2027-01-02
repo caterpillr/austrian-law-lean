@@ -30,6 +30,8 @@ Lesarten:
 ## Nicht modelliert
 
 @nicht-modelliert p9/abs1: Ausschreibung der Funktion; Verfahren ohne Frist und ohne Altersregel.
+@nicht-modelliert p9/abs2/satz1: Einleitung; die Voraussetzungen stehen in lit a bis e.
+@nicht-modelliert p9/abs7/satz1: Einleitung; die Gründe stehen in lit a bis d.
 @nicht-modelliert p9/abs2/lita: fachliche Vorbildung und Erfahrung; Tatsachen der Person (Eingabe), keine Rechenregel.
 @nicht-modelliert p9/abs2/litb: Wählbarkeit zum Tiroler Landtag; Tatsache (Eingabe).
 @nicht-modelliert p9/abs2/litc: keine Zugehörigkeit zu einem allgemeinen Vertretungskörper; Tatsache (Eingabe).

@@ -2705,6 +2705,8 @@ FRAGEN_GRUPPE = {
     "Haftungsobergrenzen": 2,  # AustrianLawLean/Fragen/Haftungsobergrenzen.lean (Gemeinde-Haftungsobergrenzen Burgenland und Salzburg)
     "Ehrungen2": 2,  # AustrianLawLean/Fragen/Ehrungen2.lean (Hybridsaatgut Steiermark, Rettungsmedaille NÖ, Wiener Symbole)
     "Bedienstetenschutz": 6,  # AustrianLawLean/Fragen/Bedienstetenschutz.lean (Präventionszeit, Aufbewahrung, Bildschirmarbeit: OÖ und Salzburg)
+    "RisikoaverseFinanzgebarung": 7,  # AustrianLawLean/Fragen/RisikoaverseFinanzgebarung.lean (Salzburg, NÖ, Burgenland)
+    "UnfallfuersorgeWien": 2,  # AustrianLawLean/Fragen/UnfallfuersorgeWien.lean (Versehrtenrente der Wiener Beamten)
 }
 
 

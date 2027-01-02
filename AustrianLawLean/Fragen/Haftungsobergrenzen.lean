@@ -19,7 +19,8 @@ und das besondere Interesse der Gemeinde bejaht ist?
     sein und einen ziffernmäßig bestimmten Betrag haben; fehlt die Befristung, ist sie unzulässig. -/
 theorem frage_befristung_bgld :
     AustrianLawLean.BgldGHOG.voraussetzungenErfuellt
-      { befristet := false, betragZiffernmaessig := true, besonderesInteresse := ja } = nein := by
+      { befristet := false, betragZiffernmaessig := true, besonderesInteresse := ja,
+        verzinsungTilgungNachgewiesen := offen } = nein := by
   decide
 
 /-- **Frage:** Verlangt das Gemeinde-Haftungsobergrenzengesetz 2018 (Salzburg) für eine neue Haftung eine Befristung?

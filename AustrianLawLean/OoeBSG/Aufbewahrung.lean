@@ -82,6 +82,13 @@ def unfallAufbewahrungAm (stichtag beginn : Datum) : Option Datum :=
 /-- § 32 Abs 4, Schlussteil (gilt für alle Punkte davor): „mindestens 40 Jahre“ nach dem Ausscheiden.
 
 @key p32/abs4/s1
+@nicht-modelliert p32/abs4/satz1: Einleitung; Pflicht zu Aufzeichnungen je Person
+@nicht-modelliert p32/abs4/z1: Inhalt der Aufzeichnung, keine Rechnung
+@nicht-modelliert p32/abs4/z2: Inhalt der Aufzeichnung, keine Rechnung
+@nicht-modelliert p32/abs4/z3: Inhalt der Aufzeichnung, keine Rechnung
+@nicht-modelliert p32/abs4/z4: Inhalt der Aufzeichnung, keine Rechnung
+@nicht-modelliert p32/abs4/z5: Inhalt der Aufzeichnung, keine Rechnung
+@nicht-modelliert p32/abs4/z6: Inhalt der Aufzeichnung, keine Rechnung
 
 @nicht-modelliert p32/abs1, p32/abs2, p32/abs3, p32/abs5: Zugang, Zeit für Untersuchungen, Bereiche und Einsicht; keine Zahl und kein Datum außer der Frist in Abs 4 (Schlussteil) -/
 def personalUnterlagenMindestensBis (ausscheiden : Datum) : Datum :=

@@ -101,11 +101,12 @@ Wertung und nicht gerechnet. Die Verringerung zählt nur bis zum Erreichen der O
 def neuvergabeZulaessig (verringerungCent neuCent : Nat) (durchUmklassifizierungOderPassiv : Bool) : Bool :=
   durchUmklassifizierungOderPassiv || decide (5 * neuCent ≤ verringerungCent)
 
-/-- § 4 Abs 1 Z 1 und 2: Eingaben einer neuen Haftung. Die Wertungen haben die Voreinstellung `offen`, die Tatsachen sind
-Pflichtfelder. -/
+/-- § 4 Abs 1 Z 1 und 2: Eingaben einer neuen Haftung. Nicht festgestellte Wertungen sind mit `offen` anzugeben. -/
 structure NeueHaftung where
-  besonderesInteresse : Wertung := offen
-  verzinsungTilgungNachgewiesen : Wertung := offen
+  /-- Z 1: besonderes Interesse der Gemeinde. -/
+  besonderesInteresse : Wertung
+  /-- Z 1: ordnungsgemäße Verzinsung und Tilgung nachgewiesen. -/
+  verzinsungTilgungNachgewiesen : Wertung
   befristet : Bool
   betragZiffernmaessig : Bool
 
@@ -179,7 +180,7 @@ theorem voraussetzungen_ja_beispiel :
 theorem voraussetzungen_offen_beispiel :
     voraussetzungenErfuellt
       { befristet := true, betragZiffernmaessig := true,
-        verzinsungTilgungNachgewiesen := ja } = offen := by decide
+        besonderesInteresse := offen, verzinsungTilgungNachgewiesen := ja } = offen := by decide
 
 /-- Eine frühere Inanspruchnahme macht die Wahrscheinlichkeit zu `ja`. -/
 theorem wahrscheinlich_nach_frueherer_inanspruchnahme (s : Wertung) :

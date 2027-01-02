@@ -125,7 +125,15 @@ def sfkMinutenProKopf : Potential → Nat
 
 @key p40/abs8
 
-@nicht-modelliert p40/abs6, p40/abs7: Mindestens 75 % für die Arbeitsmedizin und die Kopfzahl nach Teilzeit (wie Abs 2 und 3); nicht gerechnet, die Ungleichung ist dieselbe wie bei `sfkMindestFestgestellt` -/
+@nicht-modelliert p40/abs6, p40/abs7: Mindestens 75 % für die Arbeitsmedizin und die Kopfzahl nach Teilzeit (wie Abs 2 und 3); nicht gerechnet, die Ungleichung ist dieselbe wie bei `sfkMindestFestgestellt`
+@nicht-modelliert p40/abs9/satz1: Einleitung der Liste für die Arbeitsmedizin; gerechnet ist nur die Grenze in Z 6
+@nicht-modelliert p40/abs9/z1: anrechenbare Tätigkeit der Arbeitsmedizin, als Liste nicht abgebildet
+@nicht-modelliert p40/abs9/z2: anrechenbare Tätigkeit der Arbeitsmedizin, als Liste nicht abgebildet
+@nicht-modelliert p40/abs9/z3: anrechenbare Tätigkeit der Arbeitsmedizin, als Liste nicht abgebildet
+@nicht-modelliert p40/abs9/z4: anrechenbare Tätigkeit der Arbeitsmedizin, als Liste nicht abgebildet
+@nicht-modelliert p40/abs9/z5: anrechenbare Tätigkeit der Arbeitsmedizin, als Liste nicht abgebildet
+@nicht-modelliert p40/abs9/z7: anrechenbare Tätigkeit der Arbeitsmedizin, als Liste nicht abgebildet
+@nicht-modelliert p40/abs9/z8: anrechenbare Tätigkeit der Arbeitsmedizin, als Liste nicht abgebildet -/
 def amMinutenProKopf : Potential → Nat
   | .hoch => 60
   | .mittel => 36
