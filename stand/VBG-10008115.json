@@ -1266,6 +1266,352 @@
       "kurz": "VBG",
       "gesetzesnummer": "10008115",
       "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40249725",
+      "hash": "sha256:93c4bb94ae3d43c3141266c020bface7c1b1001ecd43da7970577f474202dcc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/LehrpersonenKuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48a",
+      "dokumentnummer": "NOR40274537",
+      "hash": "sha256:92fe2ce2f3eb78af056f09dec93f314209a790cc52a905d55b68289310843d30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/LehrpersonenKuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48b",
+      "dokumentnummer": "NOR40160579",
+      "hash": "sha256:13a5329fe6c6201022c815e5b441046a13df1a3da0e397c96e031fc805d8a99e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/LehrpersonenKuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48c",
+      "dokumentnummer": "NOR40160622",
+      "hash": "sha256:2377c9f0e258e95eaf521a663b7a85cb79a2e7629c422090d73cf822cbc9d1eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/LehrpersonenKuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48d",
+      "dokumentnummer": "NOR40230390",
+      "hash": "sha256:96706475bb743734effec7b8176e4786fd837dc265aae2d2c98c595f5f7334e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/LehrpersonenKuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48e",
+      "dokumentnummer": "NOR40230392",
+      "hash": "sha256:8ca4925810ba29f23171925e308cc2e3eac51334dc36249a7a3c90086abdff0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48f",
+      "dokumentnummer": "NOR40139727",
+      "hash": "sha256:a2b23b37d1be56aaafa2a4789f3f692325ce2c0b37361fbef1bcc9e534a9317f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48g",
+      "dokumentnummer": "NOR40249726",
+      "hash": "sha256:d1f3e09d552a41aa221a1fdfd4b09889f1011b53a87ad3f4a7ebb695e4e09419",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48h",
+      "dokumentnummer": "NOR40249727",
+      "hash": "sha256:a3f8f3fe037ee6e5602ddccf08d61e8cbcf37908737bed8ca58a4957ef575351",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48i",
+      "dokumentnummer": "NOR40265681",
+      "hash": "sha256:7ee0e16ecaa09cf2432b77f68d40a6bcce62bd99d7335cad018a730ae878ca77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48j",
+      "dokumentnummer": "NOR40139731",
+      "hash": "sha256:b2acee4e980d9cc418b70f001c503a84672acd6ec22c4e420ddb9c5133b14c7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48k",
+      "dokumentnummer": "NOR40139732",
+      "hash": "sha256:d4e3b14ee8f67ecb0b5a710c11bb3c4772281f7ff5ee212e211b39c757befac2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48l",
+      "dokumentnummer": "NOR40139733",
+      "hash": "sha256:a7c6fc7114cc7b38014772fc31794083fc868789e1e0f661f48cbc5975338232",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48m",
+      "dokumentnummer": "NOR40230394",
+      "hash": "sha256:8c893a38ffb98945b01593c0f598b18e445e59f00e3c5200aba8811021a7c871",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48n",
+      "dokumentnummer": "NOR40270967",
+      "hash": "sha256:c646133bedcfc37484bda26804f246e4c2f3c8ce3d7f539eef4c38118594ad41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Hochschullehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48o",
+      "dokumentnummer": "NOR40274538",
+      "hash": "sha256:10bdac785bb62851339e1a1a8807dd91198a117daeef5568d248293fb52b86a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/HochschulEntgelt.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48p",
+      "dokumentnummer": "NOR40274539",
+      "hash": "sha256:7592b7f6d1adb859f13149ccfa3a4c087d964d48d05386261bbfd68a7cdfa4ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/HochschulEntgelt.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48q",
+      "dokumentnummer": "NOR40139738",
+      "hash": "sha256:00eed39de503f7edd26b9b8b3e7f2c2ce94220face9464ce4d67da6aa7ce6b5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/HochschulEntgelt.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48r",
+      "dokumentnummer": "NOR40274540",
+      "hash": "sha256:155cc073240f82c154903fa0da83c6abcb72756d20db927337ced331ec940630",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Schulqualitaetsmanagement.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48s",
+      "dokumentnummer": "NOR40274541",
+      "hash": "sha256:bba4c64495e34de6489e0f22cd3484c73c84c20db5a24ae443cb45a25b3dbdde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Schulqualitaetsmanagement.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48t",
+      "dokumentnummer": "NOR40220557",
+      "hash": "sha256:6c4373e2134498e4eb380caa1f59f2086c92c4174a445cea45ccb11bc107952a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Schulqualitaetsmanagement.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48u",
+      "dokumentnummer": "NOR40212544",
+      "hash": "sha256:4c42a11bb02afa020234fc769453cecae64a1866d47f5bb2b661f0e9fe521418",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Schulqualitaetsmanagement.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48v",
+      "dokumentnummer": "NOR40274542",
+      "hash": "sha256:26f3e63a8992389c66a81490204daaa0fca66efcc6d651b8de27b7cfb91beabb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/SqmEntgelt.lean",
+        "AustrianLawLean/VBG/Uebergangsrecht.lean"
+      ],
+      "historisch": [
+        "NOR40249733"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48w",
+      "dokumentnummer": "NOR40274543",
+      "hash": "sha256:58ad87fe701721db5fb6cc28f5da69a9a53ea8f45ef3d9a945ec8b3627480f4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/SqmEntgelt.lean",
+        "AustrianLawLean/VBG/Uebergangsrecht.lean"
+      ],
+      "historisch": [
+        "NOR40249735"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48x",
+      "dokumentnummer": "NOR40212549",
+      "hash": "sha256:c221e8cd42a18c3258ae67db489713cbdfa25a47488b242de98a23041616bb16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/SqmEntgelt.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "48y",
+      "dokumentnummer": "NOR40212550",
+      "hash": "sha256:b1a43e15af66a79d8f225b74381ef10a6b4ced6bf574dd0a460e75b480adcd38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/SqmEntgelt.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
       "nummer": "49a",
       "dokumentnummer": "NOR40212512",
       "hash": "sha256:fd7f272ae52f59889ce77712f656a9bde3784cf1d3337eb490ac2bfa29c3a28e",
@@ -1844,7 +2190,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-02",
       "dateien": [
-        "AustrianLawLean/VBG/LehrpersonenEntgelt.lean"
+        "AustrianLawLean/VBG/LehrpersonenEntgelt.lean",
+        "AustrianLawLean/VBG/Uebergangsrecht.lean"
+      ],
+      "historisch": [
+        "NOR12110537"
       ]
     },
     {
@@ -2065,7 +2415,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-02",
       "dateien": [
-        "AustrianLawLean/VBG/Krankenpflege.lean"
+        "AustrianLawLean/VBG/Krankenpflege.lean",
+        "AustrianLawLean/VBG/Unteroffiziere.lean"
       ]
     },
     {
@@ -2313,6 +2664,539 @@
       "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/VBG/VerwaltungBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40270968",
+      "hash": "sha256:00d0e01214c2cd03eee0f52ba63860f1c26b72f8f32317d25caac46203f411e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/GeheimhaltungBefristung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40034713",
+      "hash": "sha256:20b1a7e3a801fed4b47f1c4272d9e10c88a2d715ec5b00c43148a560aab2a3df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/GeheimhaltungBefristung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR12116854",
+      "hash": "sha256:a2adca5d0309dc76356714baf149551b09706fe848e528293a9af332211451c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/GeheimhaltungBefristung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40019881",
+      "hash": "sha256:1cd71d1f13763ff6074a9528fd9c17d944767081f8de2c897c252505f43214cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/GeheimhaltungBefristung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40031297",
+      "hash": "sha256:a461f0661dd9b51676187ddb9da0edb137dca1fc91c217ead388b9aa7c30fc30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Unteroffiziere.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40160474",
+      "hash": "sha256:e6ad7a60eef5f03f58e39812e40a71cf81b2e4dd08e35c58959e82f1da7d79a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Unteroffiziere.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR40274563",
+      "hash": "sha256:fee02626741d428215b94a7e95091da769da3554052a3ec8b5c45d0dd76e93da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Unteroffiziere.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR12116864",
+      "hash": "sha256:361e7fc2abff966bb65d2bae71e10aacfe3791c2d049de50efbd024e1b5d9df9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Ueberleitung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR40249750",
+      "hash": "sha256:187c8a54bb505579c5cccb9a4402f2d0648ae619d1a6ce902989c46f6e6f96b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Ueberleitung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "89a",
+      "dokumentnummer": "NOR40230514",
+      "hash": "sha256:5f4d7d61f684bb47be4b5a427cbf8e1e562b90d5606c53d2d9bd0bc18e76416a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Ueberleitung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40274572",
+      "hash": "sha256:a30f629bab07930639fa7861acd20df533054455038034b18cd02fcb0dbc8eec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR12116851",
+      "hash": "sha256:46e227e6609bd4fef170cfc862d142d3d57a368eb121f2dbff5bf0aa52ba6980",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR12116863",
+      "hash": "sha256:8f329713724d377a07454de7e3177eae4686f196ed9cc8a3226535b80ff098af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR12116846",
+      "hash": "sha256:59dc2036b68b6531e382ff9a7339b6d2bbfce3dd845f8f6031c5e18a86acb544",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR40277177",
+      "hash": "sha256:3d04c174d118ef3169c6392c8375a5f66cb0fbce37363d865ac1dec3b7559dba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40160581",
+      "hash": "sha256:590abeea6c48202eab673e412ad7fcbcaf708c25cfc46fbdb7f5f033e884c7cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Vertragsassistenten.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40134033",
+      "hash": "sha256:8250edf27647a6673674918c96ca2c695df5fdbdaebb71f8311ee17f23ee18cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Vertragsassistenten.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40145428",
+      "hash": "sha256:dc2fd9bc19b18afd312efe07002ca3d0fa555cddfb959f5068979be1c4b50b21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Vertragsassistenten.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "52a",
+      "dokumentnummer": "NOR40145429",
+      "hash": "sha256:c576078303bcf0cf9ff30335fb04b681d99eed1a172f2a561933aff2861fa510",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Vertragsassistenten.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "52b",
+      "dokumentnummer": "NOR40047727",
+      "hash": "sha256:2d971daf96666fb8287c229c6600a73464e65a80ebb066a03c9117777a7bf3ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Vertragsassistenten.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40060285",
+      "hash": "sha256:d2544b208a33b78fc5b3c12aa10d30e56a7c0951d2a167dc7b31a8d3e7eca888",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Vertragsassistenten.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40172483",
+      "hash": "sha256:f77c6da8033929af2e9b183a2e124f81c69ee8e0903a1099e413188255cc1825",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/VertragsassistentenEntgelt.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "54a",
+      "dokumentnummer": "NOR40274547",
+      "hash": "sha256:162119f15d52a4e9529fb9bf3f05ca0258abd62ac477fd11e245d81b5cd198ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/VertragsassistentenEntgelt.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "54b",
+      "dokumentnummer": "NOR12112004",
+      "hash": "sha256:1f53b44a93b85475a7f8eaf19b630ae11de4d89dc2773ad1ae0bb11b8b703c8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/VertragsassistentenEntgelt.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "54c",
+      "dokumentnummer": "NOR40047731",
+      "hash": "sha256:8c0b1e08f8341ab64704088dbd2dada1aa9d7e4b44b1ef63452f5221e268be5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/VertragsassistentenEntgelt.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "54e",
+      "dokumentnummer": "NOR40274548",
+      "hash": "sha256:acca88ab7603dd45070621be6919998b45489f78407b12abae365f0deb90aa07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/VertragsassistentenEntgelt.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "54f",
+      "dokumentnummer": "NOR40033178",
+      "hash": "sha256:4535d90475c55b5b437d8f1af5e7342419b889743cce1e4994f7a7d043ad62a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/VertragsassistentenEntgelt.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40103766",
+      "hash": "sha256:cd2d7d29e55d522045d8de4a56000cd27ddfb63bd0bb991643be27a2db569196",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Vertragsdozenten.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "55a",
+      "dokumentnummer": "NOR40047738",
+      "hash": "sha256:c1b503ef55aae7c8ede70c5b5c76be1462057a4af79e50d2f1975416f219a65b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Vertragsdozenten.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40274549",
+      "hash": "sha256:c6c7dfc2c4e577b458f3d8179daed87af6af5933158437d15d9feb48333ae6c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Vertragsdozenten.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "56a",
+      "dokumentnummer": "NOR40172485",
+      "hash": "sha256:aa23fb08ec7c3e0f793ee3843d69eae9f6b73a055f9d5d7f0492720cfaab0a7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Vertragsdozenten.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "56b",
+      "dokumentnummer": "NOR40172486",
+      "hash": "sha256:f8440e6c5fe484cb75a3af6a5766a434a46e1dc9d6f9fddd67686de2b1a2ff6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Vertragsdozenten.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "56c",
+      "dokumentnummer": "NOR40047740",
+      "hash": "sha256:f1a0709301df258956dffb2c873965fcc58eff8c397ccc77c7e22b9c348beaed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Vertragsdozenten.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "56e",
+      "dokumentnummer": "NOR40274550",
+      "hash": "sha256:a8223ea37c66c83827826fcd2fce7ffe6791f8530323d878ca772a08f1bee36f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Vertragsdozenten.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40103769",
+      "hash": "sha256:48a4e8e193f41a6996f0c0363bbb65662d144da20af35099897eb0538527f2ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Vertragsprofessoren.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "57a",
+      "dokumentnummer": "NOR40047747",
+      "hash": "sha256:7136304724a6784d19d891654470026b7020031e13c4b97cf24f6fd10a6de560",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Vertragsprofessoren.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40047748",
+      "hash": "sha256:d3bb0d5b8b3e7c868a0fb6c066ccc409436c5d43f23805f91049113184b96e34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Vertragsprofessoren.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "58a",
+      "dokumentnummer": "NOR40047749",
+      "hash": "sha256:55c0b0e2594d53dac172593bf7821d6002770c6c5f851cad37a55b48116e17b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Vertragsprofessoren.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "58c",
+      "dokumentnummer": "NOR40047750",
+      "hash": "sha256:5149bb63819900b9dff0a0c154b95d00623e6fef340f0866ef794982e8e0fd2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Vertragsprofessoren.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "58d",
+      "dokumentnummer": "NOR40274551",
+      "hash": "sha256:4bac783f792625dfd1422b1b1c0fa68484d87b9564022ad196d0f1d18f1e811b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Schulevaluation.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "58e",
+      "dokumentnummer": "NOR40220578",
+      "hash": "sha256:cbbbb7b7161e21ee08d46a5fc73479ebcaabe5d151676cf604dba2565bfa15a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Schulevaluation.lean"
       ]
     }
   ],

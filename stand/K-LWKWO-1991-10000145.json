@@ -1,0 +1,320 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000145",
+  "indizes": [
+    "71 Landwirtschaftskammer"
+  ],
+  "normen": [
+    {
+      "kurz": "K-LWKWO 1991",
+      "gesetzesnummer": "10000145",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40002022",
+      "hash": "sha256:653d969177fa7c68d02f47149a2e6181d0c0b5dcdbfdf21286c7e098758043f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLWKWO/Fristen.lean",
+        "AustrianLawLean/KtnLWKWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LWKWO 1991",
+      "gesetzesnummer": "10000145",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40002023",
+      "hash": "sha256:e252d8a7ef756395a1f48a6d7852c1f65dc7aa410893a21fcadab1d416ef1fac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLWKWO/Fristen.lean",
+        "AustrianLawLean/KtnLWKWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LWKWO 1991",
+      "gesetzesnummer": "10000145",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LKT40002031",
+      "hash": "sha256:ac5139244144cec7d81c2ae317b3b33682c51022773d888f2dd3b6a2f7a98b56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLWKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-LWKWO 1991",
+      "gesetzesnummer": "10000145",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40002034",
+      "hash": "sha256:00a8d4ca5e6be6a5a743c2bfd182f95d23997adbaff02be0e43e24020ed37abc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLWKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-LWKWO 1991",
+      "gesetzesnummer": "10000145",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40012694",
+      "hash": "sha256:5b6c8e7bd8d2960afc287dd065b400237d32d43eaf50c234681a441edebb90ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLWKWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LWKWO 1991",
+      "gesetzesnummer": "10000145",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LKT40010761",
+      "hash": "sha256:dc05d9aa2ca1093703fca0f6ec33bd4e22cad86b9b006739be1b7fa5d286c988",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLWKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-LWKWO 1991",
+      "gesetzesnummer": "10000145",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LKT40010762",
+      "hash": "sha256:f2a3551a67378aef6da254a5573539535c85e2431e2f9e1c7796ee17129b8964",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLWKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-LWKWO 1991",
+      "gesetzesnummer": "10000145",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LKT40020449",
+      "hash": "sha256:9602fcbcd90b6bee568759e9fb056e17a6e363e0c4d173824ba51f91bc6b60a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLWKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-LWKWO 1991",
+      "gesetzesnummer": "10000145",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LKT40010763",
+      "hash": "sha256:d2d1cf60e936b7f6d4e09cb5844fbfc648cdf1a1d3311d04f7a6b1700c36a822",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLWKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-LWKWO 1991",
+      "gesetzesnummer": "10000145",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LKT40010764",
+      "hash": "sha256:65e69c0b9a0ddde9cba1461420633509203c9799a99e1e60ae81cc906d376056",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLWKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-LWKWO 1991",
+      "gesetzesnummer": "10000145",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LKT40002051",
+      "hash": "sha256:a1a5297661598277fc5e3efa5601c691afd7e84b6cad777ba7bf5aa29f8d749d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLWKWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LWKWO 1991",
+      "gesetzesnummer": "10000145",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LKT40010766",
+      "hash": "sha256:fabe601dfb397e156511853a7c6036c1066b2370b57dbc8260af31b840c7920c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLWKWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LWKWO 1991",
+      "gesetzesnummer": "10000145",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LKT40012696",
+      "hash": "sha256:ead814f9f395a2ee877e443e945be0d769f672345a629b2f5cf7388136088ec3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLWKWO/Fristen.lean",
+        "AustrianLawLean/KtnLWKWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LWKWO 1991",
+      "gesetzesnummer": "10000145",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LKT40002057",
+      "hash": "sha256:8187eaec00489f9618cece0f7a15a93820898b4ad52095b217c382fa2ee6fb64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLWKWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LWKWO 1991",
+      "gesetzesnummer": "10000145",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LKT40010768",
+      "hash": "sha256:1189a3df290ad1dea5a0623e3b309bcd6d5c884d5bcad990870d30712b8bd6b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLWKWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LWKWO 1991",
+      "gesetzesnummer": "10000145",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LKT40010769",
+      "hash": "sha256:75272efb06f2529df0130397ee411eb312b0e5db3fc5f8c673b461630b45d085",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLWKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-LWKWO 1991",
+      "gesetzesnummer": "10000145",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LKT40010770",
+      "hash": "sha256:6ec38b7aa5d15eec90eaaaf2b5bc7c9995ccbea43edee4337ac61e6653c3e3f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLWKWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LWKWO 1991",
+      "gesetzesnummer": "10000145",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "57a",
+      "dokumentnummer": "LKT40010775",
+      "hash": "sha256:4105cbc1dca4f55f2cf769f2e94e4e3b57ca3e9266bc37773e9b5201e96a683f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLWKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-LWKWO 1991",
+      "gesetzesnummer": "10000145",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LKT40012697",
+      "hash": "sha256:79b24c323bf7e513ba3f4053d66e052f99db5ee0be9b8913bd6298c3f1a294c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLWKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-LWKWO 1991",
+      "gesetzesnummer": "10000145",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LKT40002095",
+      "hash": "sha256:2bfab5c1275f6ec71009420bd8884a98612be444e94655cdd9690930ccd34bf5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLWKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-LWKWO 1991",
+      "gesetzesnummer": "10000145",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LKT40002091",
+      "hash": "sha256:aebe7ab01d8c516ae92eedbeb1048c862a0789f147d727f31dc445f7f9529b69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLWKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-LWKWO 1991",
+      "gesetzesnummer": "10000145",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40002032",
+      "hash": "sha256:da9a1cd41c72c9f48b5973a2b00033ec27cedb55b3353818bfd4d63273f70f9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLWKWO/Fristen.lean"
+      ]
+    }
+  ]
+}

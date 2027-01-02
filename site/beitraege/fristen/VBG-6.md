@@ -1,0 +1,2 @@
+## Arbeit
+| Vertragslehrpersonen des Bundes, die das vorgeschriebene Studium noch brauchen: es abschließen (Mutterschutz, Karenz und Präsenz- oder Zivildienst verlängern) | 8 Jahre | erstmalige Anstellung (bei manchen Studien Ende der Ausbildungsphase oder Dienstbeginn) | rückt nicht | Der Dienstgeber darf kündigen, wenn die Gründe bei der Lehrperson liegen | [§ 48 VBG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40249725/NOR40249725.html) · [Modell](AustrianLawLean/VBG/LehrpersonenKuendigung.lean) |

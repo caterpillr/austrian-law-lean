@@ -1,0 +1,80 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001475",
+  "indizes": [
+    "21 Abgabenwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "S.FlUGebVO 2024",
+      "gesetzesnummer": "20001475",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40028069",
+      "hash": "sha256:68921e969e15f3d8020595a42e8984fb3d04ae3cb468b7e4e3f6a7dcaa32e692",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SlbgFleischUGV/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "S.FlUGebVO 2024",
+      "gesetzesnummer": "20001475",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40028070",
+      "hash": "sha256:57c139fa15d71d7d562593efdb64adf7400f12dd10b5e2c89db12bbea809b58a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SlbgFleischUGV/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "S.FlUGebVO 2024",
+      "gesetzesnummer": "20001475",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40028071",
+      "hash": "sha256:b1accda9df076390da20879912b2b016e8987bf29cd15a1f62c1df74ea523925",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SlbgFleischUGV/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "S.FlUGebVO 2024",
+      "gesetzesnummer": "20001475",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40028072",
+      "hash": "sha256:01839281cddac754176904d5098c519733e35f83233b9a5dd690efd7745b599e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SlbgFleischUGV/Gebuehren.lean"
+      ],
+      "notiz": "nur Bezug, keine Rechtsfolge modelliert"
+    },
+    {
+      "kurz": "S.FlUGebVO 2024",
+      "gesetzesnummer": "20001475",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40028073",
+      "hash": "sha256:7a3a48a0078816a1021bb064fe2e48a9c4248d26f07591e876c5ee70c8ac95ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SlbgFleischUGV/Gebuehren.lean"
+      ]
+    }
+  ]
+}
