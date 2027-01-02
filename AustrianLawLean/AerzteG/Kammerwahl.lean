@@ -43,6 +43,7 @@ RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze):
 
 Organisation der Wahlbehörden, Auflegung, Kundmachungen und Aufgabenkataloge.
 
+* `@nicht-modelliert 10011138/p74/abs1/satz2: Festlegung der Zahl und Verteilung durch die Vollversammlung; die Zahl prüft kammerraeteZahlZulaessig`
 * `@nicht-modelliert 10011138/p74/abs2/satz3: Ende der Funktionsperiode mit der Konstituierung, ohne Rechtsfolge für den Wähler`
 * `@nicht-modelliert 10011138/p75/abs1: Pflicht zur Anordnung der Wahl, Organhandeln`
 * `@nicht-modelliert 10011138/p75a/abs1/satz1: Bestellung der Wahlkommission`
@@ -56,6 +57,7 @@ Organisation der Wahlbehörden, Auflegung, Kundmachungen und Aufgabenkataloge.
 * `@nicht-modelliert 10011138/p75a/abs5/z1-16: einzelne Aufgaben, „insbesondere“`
 * `@nicht-modelliert 10011138/p75a/abs6/satz1: getrennte Durchführung in Wien, Organisation`
 * `@nicht-modelliert 10011138/p75a/abs6/z1-2: Gegenstände der Trennung`
+* `@nicht-modelliert 10011138/p75a/abs6/s1/satz1: Zulassung der getrennten Durchführung in Wien`
 * `@nicht-modelliert 10011138/p75a/abs6/s1/satz2: Teilwahlkommissionen`
 * `@nicht-modelliert 10011138/p75a/abs6/s2: Zusammensetzung`
 * `@nicht-modelliert 10011138/p75a/abs7/satz1: Ernennung durch die Landesregierung`
@@ -63,6 +65,7 @@ Organisation der Wahlbehörden, Auflegung, Kundmachungen und Aufgabenkataloge.
 * `@nicht-modelliert 10011138/p75a/abs7/s1: Vorsitz der Teilwahlkommissionen`
 * `@nicht-modelliert 10011138/p75a/abs8/satz1: Ernennung durch den Kammervorstand`
 * `@nicht-modelliert 10011138/p75a/abs8/z1: weitere Mitglieder`
+* `@nicht-modelliert 10011138/p75a/abs8/z2/satz1-2: Ersatzmitglieder und Bestellvoraussetzung (Zugehörigkeit zum Wahlkörper)`
 * `@nicht-modelliert 10011138/p75a/abs9: Kundmachung der Namen`
 * `@nicht-modelliert 10011138/p75a/abs10: Aufgaben der Teilwahlkommissionen`
 * `@nicht-modelliert 10011138/p75b/abs1: gesonderte Wahl je Kammer, Organisation`
@@ -167,7 +170,7 @@ def dhondtMitLos (zahlen : List Nat) (mandate : Nat) : Option (List Nat) :=
     i != j && v.getD i 0 > 0 && z i > 0 && z j * v.getD i 0 == z i * (v.getD j 0 + 1)
   if los then none else some v
 
-/-- @key 10011138/p75b/abs3/satz1, 10011138/p75b/abs3/z2, 10011138/p75b/abs3/s1/satz2, 10011138/p75b/abs4/satz1, 10011138/p75b/abs4/z1/satz1, 10011138/p75b/abs4/z1/satz2, 10011138/p75b/abs4/z2, 10011138/p75b/abs4/z3, 10011138/p75b/abs4/s1
+/-- @key 10011138/p75b/abs3/satz1, 10011138/p75b/abs3/z2, 10011138/p75b/abs3/s1/satz1, 10011138/p75b/abs3/s1/satz2, 10011138/p75b/abs4/satz1, 10011138/p75b/abs4/z1/satz1, 10011138/p75b/abs4/z1/satz2, 10011138/p75b/abs4/z2, 10011138/p75b/abs4/z3, 10011138/p75b/abs4/s1
     § 75b Abs 3 und 4: Mandate je Wahlkörper nach der Mandatszahl, mindestens drei je Wahlkörper; sind Sektionen Wahlkörper, ist je Kurie mit den Kurienmandaten zu rechnen (Aufruf je Kurie). Ein Los oder ein verfehltes Minimum liefert nichts. -/
 def mandatsverteilung (wahlberechtigte : List Nat) (mandate : Nat) : Option (List Nat) :=
   match dhondtMitLos wahlberechtigte mandate with
