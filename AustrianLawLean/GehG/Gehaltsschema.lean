@@ -1,9 +1,10 @@
 import AustrianLawLean.GehG.Bezuege
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Bundesbeamte, Allgemeiner Verwaltungsdienst: Gehaltsstufen, Vorrückung, Vordienstzeiten, Gehaltsansätze (§§ 3 Abs 4, 8, 10, 12, 28, 29 GehG 1956)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Gehaltsgesetz 1956 (GehG 1956, Gesetzesnummer 10008163)
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Gehaltsgesetz 1956 (GehG 1956, Gesetzesnummer `10008163`)
 § 3 (`NOR40172388`), § 8 (`NOR40206466`), § 10 (`NOR40172392`), § 12 (`NOR40265630`), § 28 (`NOR40274359`, Fassungsbeginn 1. Juli 2026),
 § 29 (`NOR40274360`, Fassungsbeginn 1. Juli 2026). Für § 28 und § 29 gibt es im RIS keine Fassung mit Wirkung ab 1. Jänner 2027 oder später
 (Abfragen mit den Fassungsdaten 2. 1. 2027, 1. 7. 2027 und 1. 1. 2028 liefern dieselbe Dokumentnummer und denselben Text): **Ein Gehaltsabschluss
@@ -86,12 +87,15 @@ Die Dienstalterszulage nimmt das Modell als gesamten Betrag der Zulage (nicht zu
 
 ## Nicht modelliert
 
+@nicht-modelliert p3/abs1: die Gebührlichkeit von Monatsbezügen ist der Rahmen der Rechnung, ohne eigene Rechnung
+@nicht-modelliert p3/abs2: die Zusammensetzung aus Gehalt und Zulagen ist nur für Gehalt und Dienstalterszulage gerechnet, die übrigen Zulagen fehlen
+@nicht-modelliert p3/abs4/satz2: die Anmerkung mit den kundgemachten Beträgen der Vorjahre ist kein Normsatz
 * Alle anderen Abschnitte des GehG: die Gehaltsansätze der übrigen Verwendungsgruppen und Dienstzweige (Exekutivdienst, Lehrer, Richter, Militär, Krankenpflege, Hochschullehrer; § 28 betrifft nur
   den Allgemeinen Verwaltungsdienst), Dienstzulagen, Funktionszulagen und Verwaltungsdienstzulage (§§ 30, 31, 34), Nebengebühren, Jubiläumszuwendung, Zulagen im Einzelnen.
-* Die Hemmung nach Abs 1 Z 1, 2, 4 und 6, die Anrechnung des Hemmungszeitraums nach Abs 3, Karenzurlaub nach Abs 4 Z 2, die Vorbildungsausgleiche (VBG § 15 gibt sie für Vertragsbedienstete, das GehG hat sie
-  im Beamtenbereich nach §§ 12 ff. und § 113), die Anrechnung nach § 12 Abs 2 Z 1 bis 4 im Einzelnen, Abs 4 (Ausschlüsse), Abs 5 (Belehrung), Abs 7 (Anrechnung wie im vorigen Dienstverhältnis).
-* § 8 Abs 3 (Deckelung der Einstufung bei Aufschub über 65), die Überleitung für Beamte vor 2015 (§ 169c), die Gehaltsstufen ohne Betrag (§ 8 Abs 1 Satz 2) für Gruppen mit leeren Feldern: In der
-  Tabelle des § 28 Abs 1 hat nur A 1 ab Stufe 17 keinen Betrag (`--`); die Stufe über der höchsten Stufe der Gruppe gibt es nicht, an ihre Stelle tritt die Dienstalterszulage (§ 29).
+* Hemmung nach § 10 Abs 1 Z 1, 2, 4 bis 6, Anrechnung des Hemmungszeitraums (Abs 3), Karenzurlaub vor und nach dem Wiederantritt samt Verfügung nach
+  § 75a BDG (Abs 4), Ausschlüsse, Belehrung und Vorbildungsausgleich (§§ 12, 12a), Deckelung bei Aufschub über 65 und Stufen ohne Betrag (§ 8) rechnet
+  `GehG.Einstufung`, die Überstellung `GehG.Ueberstellung`.
+* Die Anrechnung nach § 12 Abs 2 Z 1 bis 4 im Einzelnen, Abs 7 (Anrechnung wie im vorigen Dienstverhältnis) und die Überleitung für Beamte vor 2015 (§ 169c).
 * Die Anpassung der Gehälter nach 2026 (Gehaltsabschlüsse): im RIS nicht kundgemacht, daher nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
@@ -122,7 +126,8 @@ inductive Verwendungsgruppe where
   deriving DecidableEq, Repr
 
 /-- § 28 Abs 1 und 3 GehG: Das Gehalt in Cent je Gehaltsstufe 1, 2, … (Stufen ohne Betrag fehlen am Ende der Liste). Beträge aus dem RIS-Text vom 9. 12. 2026
-    (Fassung seit 1. Juli 2026). -/
+    (Fassung seit 1. Juli 2026).
+    @key p28/abs1 @key p28/abs3 -/
 def gehaltstabelle : Verwendungsgruppe → List Nat
   | .a1 => [340560, 352760, 371120, 397330, 423700, 450210, 476600, 503110, 529770, 556460, 582960, 609490, 636160, 662680, 692070, 719590]
   | .a1Bachelor => [310190, 319800, 329950, 344300, 367800, 397630, 413400, 437740, 461990, 486510, 511580, 535960, 558160, 580540, 602610, 627990, 654070]
@@ -155,7 +160,8 @@ theorem erste_stufe_nach_gruppe :
 example : gehalt .a1 0 = none ∧ gehalt .a1 17 = none ∧ gehalt .a2 8 = some 335270 ∧ gehalt .a1 16 = some 719590 ∧ gehalt .a1Bachelor 17 = some 654070 := by
   decide
 
-/-- § 3 Abs 4 GehG: Der besoldungsrechtliche Referenzbetrag in Cent aus dem vollen Gehalt von A 2 in der Gehaltsstufe 8: 105,06 %, kaufmännisch gerundet. -/
+/-- § 3 Abs 4 GehG: Der besoldungsrechtliche Referenzbetrag in Cent aus dem vollen Gehalt von A 2 in der Gehaltsstufe 8: 105,06 %, kaufmännisch gerundet.
+    @key p3/abs4/satz1 -/
 def referenzbetrag (a2Stufe8 : Nat) : Nat := rundeKaufm (a2Stufe8 * 10506) 10000
 
 /-- Befund: Die kundgemachten 3 522,35 Euro ab 1. Juli 2026 ergeben sich aus dem Gehalt A 2 Stufe 8 der Tabelle (3 352,70 Euro). Der Wert bis 30. Juni 2026 (3 409,83 Euro) war niedriger. -/
@@ -176,10 +182,12 @@ def bdaBeginn (antritt : Datum) (vordienst ausgleich hemmung : Nat) : Datum :=
   if vordienst ≤ ausgleich + hemmung then plusMonate antritt (ausgleich + hemmung - vordienst)
   else minusMonate antritt (vordienst - (ausgleich + hemmung))
 
-/-- § 8 Abs 2 GehG: Der `k`-te Vorrückungstermin (k ≥ 1): der Erste des Monats nach dem Tag, an dem `2 k` Jahre des Besoldungsdienstalters vollendet sind (Vortag des Jahrestages). -/
+/-- § 8 Abs 2 GehG: Der `k`-te Vorrückungstermin (k ≥ 1): der Erste des Monats nach dem Tag, an dem `2 k` Jahre des Besoldungsdienstalters vollendet sind (Vortag des Jahrestages).
+    @key p8/abs2/satz1 -/
 def vorrueckungstermin (beginn : Datum) (k : Nat) : Datum := folgemonatserster (vortag (plusMonate beginn (24 * k)))
 
-/-- § 8 Abs 1 und 2 GehG: Die Gehaltsstufe am `tag` bei Beginn des Besoldungsdienstalters am `beginn`: Stufe 1 plus die Zahl der erreichten Vorrückungstermine, höchstens die `hoechst`e Stufe der Gruppe. -/
+/-- § 8 Abs 1 und 2 GehG: Die Gehaltsstufe am `tag` bei Beginn des Besoldungsdienstalters am `beginn`: Stufe 1 plus die Zahl der erreichten Vorrückungstermine, höchstens die `hoechst`e Stufe der Gruppe.
+    @key p8/abs1/satz3 @key p8/abs2/satz3 -/
 def stufeAm (beginn tag : Datum) (hoechst : Nat) : Nat :=
   1 + ((List.range (hoechst - 1)).filter (fun i => le (vorrueckungstermin beginn (i + 1)) tag)).length
 
@@ -240,7 +248,8 @@ inductive Hemmungsgrund where
   deriving DecidableEq, Repr
 
 /-- § 10 GehG: Die Monate, um die das Besoldungsdienstalter wegen eines Zeitraums von `dauer` Monaten nicht wächst. Bei Karenzurlaub zur Kinderbetreuung wirkt die Hälfte für die
-    Vorrückung (**Lesart**: bei ungerader Zahl wird die Hemmung aufgerundet, die Hälfte abgerundet). -/
+    Vorrückung (**Lesart**: bei ungerader Zahl wird die Hemmung aufgerundet, die Hälfte abgerundet). Das ist der Stand **nach** dem Wiederantritt und ohne
+    Verfügung nach § 75a BDG; vor dem Wiederantritt und mit einer Verfügung rechnet `GehG.Einstufung.karenzHemmung`. -/
 def hemmungsMonate (grund : Hemmungsgrund) (dauer : Nat) : Nat :=
   match grund with
   | .karenzMschgVkg => 0
@@ -280,7 +289,8 @@ theorem hemmung_verschiebt_vorrueckung :
 /-! ## Vordienstzeiten (§ 12) -/
 
 /-- § 12 Abs 2 Z 1a lit c GehG: Eine Berufstätigkeit ist wegen der übereinstimmenden Aufgaben gleichwertig, wenn die Aufgaben zu mindestens 75 % übereinstimmen
-    (`prozentUebereinstimmung`, nach VwGH Ra 2025/12/0064 maßgeblich) und eine Ausbildung auf gleicher fachlicher Ebene erforderlich ist. -/
+    (`prozentUebereinstimmung`, nach VwGH Ra 2025/12/0064 maßgeblich) und eine Ausbildung auf gleicher fachlicher Ebene erforderlich ist.
+    @key p12/abs2/z1a/litc/satz1 @key p12/abs2/z1a/litc/litaa @key p12/abs2/z1a/litc/litbb -/
 def gleichwertigNachLitC (prozentUebereinstimmung : Nat) (ausbildungGleicheEbene : Bool) : Bool :=
   decide (75 ≤ prozentUebereinstimmung) && ausbildungGleicheEbene
 
@@ -288,7 +298,8 @@ def gleichwertigNachLitC (prozentUebereinstimmung : Nat) (ausbildungGleicheEbene
 example : gleichwertigNachLitC 75 true = true ∧ gleichwertigNachLitC 74 true = false ∧ gleichwertigNachLitC 100 false = false := by decide
 
 /-- § 12 Abs 2 und 3 GehG: Die anrechenbaren Vordienstzeiten in Monaten: die voll anrechenbaren Zeiten nach Abs 2 (`vollMonate`) und die nützliche Berufstätigkeit nach Abs 3
-    (`nuetzlichMonate`) höchstens bis zu insgesamt zehn Jahren (120 Monate). -/
+    (`nuetzlichMonate`) höchstens bis zu insgesamt zehn Jahren (120 Monate).
+    @key p12/abs3/satz1 -/
 def anrechenbareVordienstMonate (vollMonate nuetzlichMonate : Nat) : Nat := vollMonate + min nuetzlichMonate 120
 
 /-- Befund: Die nützliche Berufstätigkeit trägt nie mehr als zehn Jahre bei; die voll anrechenbaren Zeiten tragen immer voll bei. -/
@@ -297,29 +308,37 @@ theorem anrechenbar_nuetzlich_hoechstens_zehn_jahre (v n : Nat) :
   unfold anrechenbareVordienstMonate
   omega
 
-/-- § 12 Abs 1 GehG: Das Besoldungsdienstalter in Monaten: wirksame Zeit im Dienstverhältnis plus anrechenbare Vordienstzeiten, soweit sie den Vorbildungsausgleich übersteigen (nie negativ). -/
+/-- § 12 Abs 1 GehG: Das Besoldungsdienstalter in Monaten: wirksame Zeit im Dienstverhältnis plus anrechenbare Vordienstzeiten, soweit sie den Vorbildungsausgleich übersteigen (nie negativ).
+    @key p12/abs1 -/
 def besoldungsdienstalterMonate (wirksameDienstzeit vordienst ausgleich : Nat) : Nat := wirksameDienstzeit + vordienst - ausgleich
 
 /-- Beispiele: 18 Monate Dienst und 60 Monate Vordienst bei 24 Monaten Ausgleich: 54 Monate; nützliche Berufstätigkeit von 15 Jahren zählt nur mit 120 Monaten; fehlen Vordienstzeiten und überwiegt der Ausgleich: 0. -/
 example : besoldungsdienstalterMonate 18 60 24 = 54 ∧ anrechenbareVordienstMonate 24 180 = 144 ∧ besoldungsdienstalterMonate 6 0 24 = 0 := by decide
 
-/-- § 12 Abs 6 GehG Satz 1: Die Vordienstzeit ist rechtzeitig mitgeteilt, wenn die Mitteilung binnen drei Monaten nach der Belehrung erfolgt (Fristende nach `plusMonate`). -/
-def mitteilungRechtzeitig (belehrung mitteilung : Datum) : Bool := le mitteilung (plusMonate belehrung 3)
+/-- § 12 Abs 6 GehG Satz 1: Die Vordienstzeit ist rechtzeitig mitgeteilt, wenn die Mitteilung binnen drei Monaten nach der Belehrung erfolgt. Fällt der
+    letzte Tag auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, endet die Frist am nächsten Werktag (§ 33 Abs 2 AVG, **Lesart**: über
+    § 1 DVG gilt das AVG auch im Dienstrechtsverfahren).
+    @key p12/abs6/satz1 -/
+def mitteilungRechtzeitig (belehrung mitteilung : Datum) : Bool :=
+  le mitteilung (Grundlagen.Fristende.fristendeAvg33 (plusMonate belehrung 3))
 
-/-- § 12 Abs 6 GehG Satz 2: Der Nachweis ist rechtzeitig, wenn er spätestens bis zum Ablauf eines Jahres nach dem Tag der Belehrung erbracht wird. -/
-def nachweisRechtzeitig (belehrung nachweis : Datum) : Bool := le nachweis (plusMonate belehrung 12)
+/-- § 12 Abs 6 GehG Satz 2 und 3: Der Nachweis ist rechtzeitig, wenn er spätestens bis zum Ablauf eines Jahres nach dem Tag der Belehrung erbracht wird
+    (Verschiebung des letzten Tages wie bei der Mitteilung).
+    @key p12/abs6/satz2 @key p12/abs6/satz3 -/
+def nachweisRechtzeitig (belehrung nachweis : Datum) : Bool := le nachweis (Grundlagen.Fristende.fristendeAvg33 (plusMonate belehrung 12))
 
 /-- Beispiele (beide Ausgänge): Belehrung am 1. 9. 2026: Mitteilung am 1. 12. 2026 noch rechtzeitig, am 2. 12. 2026 nicht; Nachweis am 1. 9. 2027 rechtzeitig, am 2. 9. 2027 nicht.
-    Belehrung am 30. 11. 2026: Fristende der Mitteilung 28. 2. 2027 (Klemmregel). -/
+    Belehrung am 30. 11. 2026: der 28. 2. 2027 (Klemmregel) ist ein Sonntag, das Fristende ist der 1. 3. 2027. -/
 theorem mitteilung_nachweis_beispiele :
     mitteilungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 12, 1⟩ = true ∧ mitteilungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 12, 2⟩ = false ∧
     nachweisRechtzeitig ⟨2026, 9, 1⟩ ⟨2027, 9, 1⟩ = true ∧ nachweisRechtzeitig ⟨2026, 9, 1⟩ ⟨2027, 9, 2⟩ = false ∧
-    mitteilungRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = true ∧ mitteilungRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = false := by
-  decide
+    mitteilungRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = true ∧ mitteilungRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 2⟩ = false := by
+  decide +kernel
 
 /-! ## Dienstalterszulage (§ 29) und Monatsbezug -/
 
-/-- § 29 Abs 2 GehG: Die kleine Dienstalterszulage in Cent je Verwendungsgruppe. -/
+/-- § 29 Abs 2 GehG: Die kleine Dienstalterszulage in Cent je Verwendungsgruppe.
+    @key p29/abs2 -/
 def kleineDaz : Verwendungsgruppe → Nat
   | .a1 => 14030 | .a1Bachelor => 13160 | .a2 => 35250 | .a3 => 14030 | .a4 => 5210 | .a5 => 5210 | .a6 => 4200 | .a7 => 3170
 
@@ -328,7 +347,8 @@ def grosseDaz : Verwendungsgruppe → Nat
   | .a1 => 55910 | .a1Bachelor => 52720 | .a2 => 46810 | .a3 => 22540 | .a4 => 8070 | .a5 => 8530 | .a6 => 6800 | .a7 => 4890
 
 /-- § 29 Abs 1 und 3 GehG: Die Dienstalterszulage am `tag`: Die höchste Gehaltsstufe wird mit dem `hoechst`-ten Vorrückungstermin erreicht (`k = hoechst - 1`), die kleine Zulage gebührt nach zwei weiteren Jahren (Termin
-    `hoechst`), die große nach vier (Termin `hoechst + 1`). Die Zulage ist der ganze Betrag laut Tabelle, nicht ein Zuwachs. -/
+    `hoechst`), die große nach vier (Termin `hoechst + 1`). Die Zulage ist der ganze Betrag laut Tabelle, nicht ein Zuwachs.
+    @key p29/abs1/satz1 @key p29/abs1/satz2 @key p29/abs3 -/
 def dienstalterszulage (g : Verwendungsgruppe) (beginn tag : Datum) : Nat :=
   if le (vorrueckungstermin beginn (hoechsteStufe g + 1)) tag then grosseDaz g
   else if le (vorrueckungstermin beginn (hoechsteStufe g)) tag then kleineDaz g
