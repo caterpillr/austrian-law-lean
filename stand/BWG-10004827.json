@@ -11,7 +11,8 @@
       "nummer": "1",
       "dokumentnummer": "NOR40263584",
       "dateien": [
-        "AustrianLawLean/BWG/Bankgeschaefte.lean"
+        "AustrianLawLean/BWG/Bankgeschaefte.lean",
+        "AustrianLawLean/BWG/Kreditinstitut.lean"
       ],
       "notiz": "Katalog der Bankgeschäfte; ab 1.1.2028 Z 21 (Vorsorgekassengeschäft) aufgehoben (NOR40280866)",
       "bekannt": [
@@ -28,7 +29,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/BWG/Bankgeschaefte.lean"
+        "AustrianLawLean/BWG/Bankgeschaefte.lean",
+        "AustrianLawLean/BWG/Konzession.lean"
       ],
       "notiz": "Konzession, Antragspflicht ab 30 Milliarden Euro (Abs 1a)"
     },
@@ -119,6 +121,110 @@
         "AustrianLawLean/BMSVG/KassenInsolvenz34.lean"
       ],
       "notiz": "Abs 1 (kein Sanierungsverfahren)"
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40278033",
+      "hash": "sha256:ab66fc0ffb45dea37f91887d7961acae8d472592f07b49204178eaebd0480cc1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40281284",
+      "hash": "sha256:f77e46f417645595ab08685e9017e86c2dd002d5ca0c9a44ac4d56ac5128ad9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Begriffe.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40281344",
+      "hash": "sha256:b1a04b6b5a8eb5c28eabdeb117c36bc106a4513f2f7537b8f4155c82cef203c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40078749",
+      "hash": "sha256:dc80085f2cb7f303a1e7409b7d458eba8b809cf7aae84a4b619159bfc9388085",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "NOR40234561",
+      "hash": "sha256:cfa1991bd2f4b5518ad9d1c538b2883f9324af27b3b3db59939ea1d5a7d175bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "NOR40249815",
+      "hash": "sha256:b093b8cddcebc662fa913a8d9149dceb021749c43793ed17b2149ad21138e2d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Kreditinstitut.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40281346",
+      "hash": "sha256:658ba1e385c532b3107dff0b6467fd56cc7c2d46d85a489d644ff48224829c48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Niederlassung.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40281343",
+      "hash": "sha256:3947ad20d552684f2c33263470dcaa913b04c2600cb219233d5818ace9a2e2fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Voraussetzungen.lean"
+      ]
     }
   ],
   "judikatur": [
