@@ -5574,7 +5574,7 @@
 | [`SbgGVBG/Entgeltfortzahlung.lean`](AustrianLawLean/SbgGVBG/Entgeltfortzahlung.lean) | § 113 Abs 1, 2, 3, 5, 7, 9 Gem-VBG (Salzburg) | `sbg_fortzahlung_grenzen`, `sbg_ende_nie_vor_365`, `sbg_kette_bricht` |
 | [`SbgGVBG/Fahrtkosten.lean`](AustrianLawLean/SbgGVBG/Fahrtkosten.lean) | § 103 Gem-VBG (Salzburg): Jobticket, Fahrtkostenzuschuss, Wirksamwerden, Ruhen | `jobticket_schliesst_zuschuss_aus`, `sprung_ruhen` |
 | [`SbgGVBG/Freistellung.lean`](AustrianLawLean/SbgGVBG/Freistellung.lean) | §§ 49, 50, 51, 52a, 55, 55a, 55b, 56 Gem-VBG (Salzburg) | `sbg_vorrueckung_voll`, `sbg_begleitung_bis_vierzehn` |
-| [`SbgGVBG/Kinderdienst.lean`](AustrianLawLean/SbgGVBG/Kinderdienst.lean) | § 73 Gem-VBG (Salzburg): Leiterzulage nach der Verordnung, Gruppenführungs- und Sonderzulage | `verordnung_ueber_gesetz`, `sonderzulage_hoechstens_zehn_prozent` |
+| [`SbgGVBG/Kinderdienst.lean`](AustrianLawLean/SbgGVBG/Kinderdienst.lean) | § 73 Gem-VBG (Salzburg): Leiterzulage nach der Verordnung, Gruppenführungs- und Sonderzulage | `verordnung_ueber_gesetz`, `sonderzulage_bei_voller_verwendung` |
 | [`SbgGVBG/Mandat.lean`](AustrianLawLean/SbgGVBG/Mandat.lean) | §§ 57, 58, 60 Gem-VBG (Salzburg): freie Zeit für politische Funktionen | `zweite_luecke` |
 | [`SbgGVBG/Mehrdienst.lean`](AustrianLawLean/SbgGVBG/Mehrdienst.lean) | §§ 30, 32, 34, 36, 37 Gem-VBG (Salzburg) | `erstreckung_nie_kuerzer` |
 | [`SbgGVBG/Nebengebuehren.lean`](AustrianLawLean/SbgGVBG/Nebengebuehren.lean) | §§ 92, 94, 104 Gem-VBG (Salzburg): Überstunden, Sonntagsdienst, Jubiläum | `nachtmehrstunde_reform`, `termin_nach_jubilaeum` |
