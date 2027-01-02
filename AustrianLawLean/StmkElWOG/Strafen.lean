@@ -41,8 +41,8 @@ Vor dem 1. Jänner 2014 gibt `strafe` `offen` aus.
 
 ## Befunde
 
-* **Die Großnetz-Rahmen sind Mindeststrafen** (10 000 und 50 000 Euro): auch eine geringe Übertretung eines Großnetzes kostet dort
-  mindestens diesen Betrag (`rahmenGrossA`, `rahmenGrossB`).
+* **Die Großnetz-Rahmen beginnen bei einem Mindestbetrag** (10 000 und 50 000 Euro): auch bei einer geringen Übertretung eines
+  Großnetzes liegt die Strafe dort darüber (`rahmenGrossA`, `rahmenGrossB`). Milderungen nach dem VStG sind nicht geprüft.
 * **Ein kleines Unternehmen trifft nur der Satz bis 20 000 Euro.** Das Modell gibt dann ohne Mindeststrafe aus (`0`), nicht `offen`,
   weil der Satz die Obergrenze klar nennt.
 * **Die Zweiteilung der Großnetz-Liste folgt dem Wortlaut**, nicht einer Sachlogik: § 37 Abs 2 und § 59 Abs 5 stehen im unteren Rahmen,
@@ -69,7 +69,7 @@ open AustrianLawLean.Elektrizitaet
 def fassungAb : Datum := ⟨2014, 1, 1⟩
 
 /-- Tatgruppen: `normal` (Abs 1, bis 20 000 Euro), `grossA` (Abs 2 erster Teil: §§ 37 Abs 2, 33b Abs 2, 59 Abs 5), `grossB` (Abs 2 zweiter
-    Teil: §§ 22 Abs 3 bis 44 Abs 18 wie im Wortlaut genannt). -/
+    Teil: die Liste der §§ 22 Abs 3 bis 44 Abs 18 im Wortlaut, siehe Kopf). -/
 inductive Tat where
   | normal
   | grossA

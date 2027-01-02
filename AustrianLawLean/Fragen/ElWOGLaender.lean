@@ -10,7 +10,7 @@ import AustrianLawLean.StmkElWOG.Strafen
 
 Beispielfragen an die Module `KrntElWOG` (K-ElWOG 2011, §§ 6, 9, 15, 71), `OoeElWOG` (Oö. ElWOG 2006, §§ 6, 16, 63) und `StmkElWOG`
 (StmkElWOG 2005, §§ 5, 17, 64). Fassungen: siehe die Köpfe der Module. Die Antworten gelten für den Stand 2. Jänner 2027 und setzen
-voraus, dass keine weitere Ausnahme vorliegt, die der Text in § 6 Abs 2 (Kärnten), § 6 Abs 2 Z 3 bis 6 (Oberösterreich) oder § 5
+voraus, dass keine weitere Ausnahme vorliegt, die der Text in § 6 Abs 2 lit a bis f (Kärnten), § 6 Abs 2 Z 3 bis 6 (Oberösterreich) oder § 5
 Abs 2 Z 1 bis 4 (Steiermark) nennt.
 
 Keine Rechtsauskunft. Siehe README.
@@ -21,17 +21,20 @@ namespace AustrianLawLean.Fragen.ElWOGLaender
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- **Frage:** Sie wollen in Kärnten eine Stromerzeugungsanlage mit 800 kW errichten, die keinem Notstrom dient. Brauchen Sie eine
-    Genehmigung nach dem Elektrizitätsrecht des Landes?
+    Genehmigung nach dem Elektrizitätsrecht des Landes, und wird es ein vereinfachtes Verfahren?
     **Antwort:** Ja. Die Anlage hat mehr als 500 kW, also ist sie nach § 6 Abs 1 genehmigungspflichtig, es sei denn, eine Ausnahme nach
     § 6 Abs 2 trifft zu. Weil sie höchstens 1000 kW hat, gilt das vereinfachte Verfahren (§ 9 Abs 1 lit b K-ElWOG 2011). -/
 theorem frage_krnt_800kw_genehmigung :
     AustrianLawLean.KrntElWOG.genehmigungspflicht ⟨2026, 1, 2⟩ 800 nein = ja := by decide
 
+theorem frage_krnt_800kw_vereinfacht :
+    AustrianLawLean.KrntElWOG.vereinfachtesVerfahren ⟨2026, 1, 2⟩ 800 nein nein = ja := by decide
+
 /-- **Frage:** Ihre Genehmigung in Kärnten ist am 10. Jänner 2024 rechtskräftig geworden, und Sie haben mit dem Bau noch nicht begonnen.
     Erlischt die Genehmigung am 12. Jänner 2027?
-    **Antwort:** Ja. Die Frist von drei Jahren (§ 15 Abs 1 lit a K-ElWOG 2011) endet am Sonntag 10. Jänner 2027 und wird nach § 33 Abs 2 AVG auf
-    Montag 11. Jänner 2027 verschoben. Am 11. Jänner ist es offen, ob die Verschiebung für das Land gilt; am 12. Jänner ist die Genehmigung
-    erloschen, außer die Behörde hat die Frist verlängert. -/
+    **Antwort:** Ja, am 12. Jänner 2027 ist sie erloschen, außer die Behörde hat die Frist verlängert (§ 15 Abs 1 lit a und Abs 2
+    K-ElWOG 2011). Die Frist von drei Jahren endet am Sonntag 10. Jänner 2027. Ob sie dann am Montag 11. Jänner endet (§ 33 Abs 2 AVG), sagt
+    das Landesgesetz nicht; gilt das, ist am 11. Jänner noch nichts erloschen, sonst schon. -/
 theorem frage_krnt_baubeginn_erloeschen :
     AustrianLawLean.KrntElWOG.erloeschenLitA ⟨2024, 1, 10⟩ ⟨2027, 1, 12⟩ nein nein = ja := by decide
 
@@ -50,11 +53,10 @@ theorem frage_ooe_pv_parkdeck :
 
 /-- **Frage:** Ein Verteilernetzbetreiber in Oberösterreich mit 60 000 angeschlossenen Kunden betreibt ein Netz ohne Konzession. Welche Strafe
     droht ihm?
-    **Antwort:** Das ist offen. § 63 Abs 1 Z 4 Oö. ElWOG 2006 bestraft dieses Verhalten nur, wenn an das Netz mindestens 100 000 Kunden
-    angeschlossen sind (50 000 bis 100 000 Euro). Für das kleinere Netz nennt der Text keinen Rahmen; ob ein anderer Absatz greift, ist
-    nicht geprüft. -/
+    **Antwort:** Bis zu 20.000 Euro. § 63 Abs 3 Z 5 Oö. ElWOG 2006 nennt den Betrieb ohne Konzession ohne Kundenschwelle; die Schwelle von
+    100 000 Kunden gilt in Abs 1 Z 4 für 50 000 bis 100 000 Euro und hier nicht. -/
 theorem frage_ooe_netz_ohne_konzession_klein :
-    AustrianLawLean.OoeElWOG.Strafen.strafe ⟨2026, 1, 2⟩ 60000 .verteilerGross ja = .offen := by decide
+    AustrianLawLean.OoeElWOG.Strafen.strafe ⟨2026, 1, 2⟩ 60000 .verteilerGrossUeberlappung ja = .geldstrafe ⟨0, AustrianLawLean.Elektrizitaet.euro 20000⟩ := by decide
 
 /-- **Frage:** Sie wollen in der Steiermark eine Photovoltaikanlage mit 800 kWp errichten. Brauchen Sie eine Genehmigung?
     **Antwort:** Nein. Photovoltaikanlagen mit weniger als 1 000 kWp sind nach § 5 Abs 2 Z 5 StmkElWOG 2005 ausgenommen. Ab 1 000 kWp
@@ -67,6 +69,6 @@ theorem frage_stmk_pv_800kwp :
     Z 2 StmkElWOG 2005 erlischt die Genehmigung, wenn der Betrieb der gesamten Anlage mehr als fünf Jahre unterbrochen ist. Fragen Sie vorher
     nach einer Verlängerung nach § 17 Abs 2. -/
 theorem frage_stmk_stillstand_erloeschen :
-    AustrianLawLean.StmkElWOG.erloeschenZ2 ⟨2020, 5, 20⟩ ⟨2025, 7, 1⟩ nein nein = ja := by decide
+    AustrianLawLean.StmkElWOG.erloeschenZ2 ⟨2020, 5, 20⟩ ⟨2025, 7, 1⟩ nein nein nein = ja := by decide
 
 end AustrianLawLean.Fragen.ElWOGLaender

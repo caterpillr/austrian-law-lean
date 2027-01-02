@@ -11,8 +11,7 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, Landesrecht Kärnten, Kärntner Elektrizitätswirtschafts- und -organisationsgesetz 2011 (K-ElWOG 2011),
 Gesetzesnummer 20000239, Gesamtfassung am 2. Jänner 2027. Dokumentnummern: § 6 `LKT40019724` (in Kraft seit 15. August 2024),
 § 9 `LKT40019726` (seit 15. August 2024), § 15 `LKT40006978` (seit 1. März 2012; eine frühere Fassung führt das RIS nicht).
-Der Tag 15. August 2024 steht in der Inkrafttretensbestimmung des Änderungsgesetzes, die im Text nach § 75 steht („Dieses Landesgesetz
-tritt am 15. August 2024 in Kraft.“). Für Tage davor ist die Fassung nicht gelesen; die Funktionen geben dort `offen`.
+Der Tag 15. August 2024 steht in der Inkrafttretensbestimmung des Änderungsgesetzes, die im Text nach § 75 steht (‚Inkrafttreten 15. August 2024‘, keine wörtliche Norm; der Wortlaut dort ist nicht in der Zitatprüfung). Für Tage davor ist die Fassung nicht gelesen; die Funktionen geben dort `offen`.
 
 Zitate (Wortlaut der Gesamtfassung):
 * **§ 6 Abs 1:** „Die Errichtung und der Betrieb einer Erzeugungsanlage mit einer elektrischen Engpassleistung von mehr als 500 kW
@@ -36,9 +35,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 **Lesarten und Annahmen:**
 * Die Leistung in § 6 und § 9 ist die Engpassleistung in ganzen kW. Der Text sagt nicht, ob eine Anlage mit 500,4 kW
   „mehr als 500 kW“ hat; das Modell nimmt ganze kW.
-* § 6 Abs 2 (Ausnahmen, Z 1 bis 4: abfall-, gewerberechtliche und ähnliche Anlagen, Notstrom) ist nicht modelliert; die Antwort
-  darauf ist die Eingabe `ausnahme`. Ein Ausschluss nach einem anderen Gesetz (Abs 1 „unbeschadet …“) ist ebenfalls Eingabe.
-* § 9 setzt voraus, dass die Anlage nach § 6 genehmigungspflichtig ist („nicht schon gemäß § 6 ausgenommen“). Das Modell verknüpft
+* § 6 Abs 2 (Ausnahmen lit a bis f: u. a. abfall-, gewerberechtliche Anlagen (lit a), mobile Notstromanlagen (lit b),
+  Photovoltaik auf bestehenden baulichen Anlagen (lit c), Wasserkraft ohne unzumutbare Belästigung (lit f)) ist nicht modelliert;
+  die Antwort darauf ist die Eingabe `ausnahme`. Andere Bewilligungen bleiben nach Abs 1 daneben erforderlich und sind hier nicht geprüft.
+* § 9 setzt voraus, dass die Anlage nach § 6 genehmigungspflichtig ist („nicht schon gemäß § 6 von der Bewilligungspflicht ausgenommen“). Das Modell verknüpft
   beides mit `und`.
 * Die Fristen des § 15 Abs 1 zählen ab der Rechtskraft, die Frist der lit c ab dem Vorliegen der Voraussetzungen für die
   Inbetriebnahme; die Zählweise steht in `Elektrizitaet.Erloeschen`.
@@ -55,14 +55,15 @@ davor ist nicht gelesen. Die Fristen des § 15 gelten seit dem 1. März 2012 (K-
 * **Das vereinfachte Verfahren ist breiter als die Schwelle von 500 kW:** Anlagen mit bis zu 1000 kW bekommen es, ohne dass
   die Notstromfrage geklärt wäre (`vereinfacht`). Das ist im Wortlaut so angelegt („oder“).
 * **Erlöschen ist nach dem Fristende `ja`, nicht vorher.** Vor dem rechnerischen Ende ist die Genehmigung nie erloschen, auch nicht
-  bei noch nicht begonnenem Bau (`erloschen` ist dort `nein`).
+  bei noch nicht begonnenem Bau (`erloschen` ist dort `nein`). Wer am verschobenen Werktag beginnt, ist rechtzeitig (`erledigt`).
 
 ## Nicht modelliert
 
-* § 6 Abs 2 Z 1 bis 4 (Ausnahmen nach abfall-, gewerbe-, berg- und ähnlichen Vorschriften): Eingabe, nicht geprüft.
+* § 6 Abs 2 lit a bis f (Ausnahmen, darunter die Photovoltaik auf bestehenden baulichen Anlagen nach lit c): Eingabe, nicht geprüft.
+  Die Ausnahme lit c ist für die Praxis der wichtigste Fall und braucht eine eigene Eingabe, bevor das Ergebnis verlässlich ist.
 * § 6 Abs 3 (Wesentlichkeit der Änderung), § 7 (Antrag), §§ 8, 10, 11 (Verfahren und Voraussetzungen: Nachbarn, Gefährdung),
   § 9a bis 9c (Anlaufstelle und Beschleunigung für erneuerbare Energie, Fristen von 30 und 45 Tagen; Fassung seit 21. Februar 2026).
-* § 15 Abs 3 (Feststellung des Erlöschens, Beseitigung), § 15 Abs 2 (Erstreckung: nur als Eingabe `verlaengert`).
+* § 15 Abs 3 (Feststellung des Erlöschens, Beseitigung), § 15 Abs 2 (Erstreckung: nur als Eingaben `verlaengertA` bis `verlaengertE`, je Frist).
 * Die Kärntner Photovoltaikanlagen-Verordnung 2024 (K-PhV 2024, Gesetzesnummer 20000941) steht mit eigenen Bestimmungen neben dem
   Gesetz und ist nicht gelesen.
 -/
@@ -125,14 +126,16 @@ def erloeschenLitD (angezeigt : Wertung) : Wertung := angezeigt
 def erloeschenLitE (unterbrochenSeit stichtag : Datum) (erledigt verlaengert : Wertung) : Wertung :=
   if Datum.le fassungAb15 stichtag then erloschenNachFrist unterbrochenSeit 5 stichtag erledigt verlaengert else offen
 
-/-- § 15 Abs 1 insgesamt: erloschen, wenn eine der Regeln lit a bis lit e erfüllt ist. -/
+/-- § 15 Abs 1 insgesamt: erloschen, wenn eine der Regeln lit a bis lit e erfüllt ist. Jede Frist hat ihre eigene Erstreckung
+    (§ 15 Abs 2 gilt für lit a, b, c und e getrennt: `verlaengertA` bis `verlaengertE`). -/
 def erloschen (rechtskraft vorliegend unterbrochenSeit stichtag : Datum)
-    (begonnen voraussetzungen aufgenommen unterbrechungErledigt angezeigt verlaengert : Wertung) : Wertung :=
+    (begonnen voraussetzungen aufgenommen unterbrechungErledigt angezeigt : Wertung)
+    (verlaengertA verlaengertB verlaengertC verlaengertE : Wertung) : Wertung :=
   if Datum.le fassungAb15 stichtag then
-    oder (oder (oder (oder (erloeschenLitA rechtskraft stichtag begonnen verlaengert)
-                            (erloeschenLitB rechtskraft stichtag voraussetzungen verlaengert))
-                       (erloeschenLitC vorliegend stichtag aufgenommen verlaengert))
-                  (erloeschenLitE unterbrochenSeit stichtag unterbrechungErledigt verlaengert))
+    oder (oder (oder (oder (erloeschenLitA rechtskraft stichtag begonnen verlaengertA)
+                            (erloeschenLitB rechtskraft stichtag voraussetzungen verlaengertB))
+                       (erloeschenLitC vorliegend stichtag aufgenommen verlaengertC))
+                  (erloeschenLitE unterbrochenSeit stichtag unterbrechungErledigt verlaengertE))
           (erloeschenLitD angezeigt)
   else offen
 
@@ -171,14 +174,17 @@ example : erloeschenLitC ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ nein nein = ja := by 
 
 /-- Ganzes Erlöschen: ist alles erledigt, erlischt nichts; bleibt nur die Unterbrechung (lit e) offen, erlischt die Genehmigung. -/
 example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2025, 5, 21⟩
-    ja ja ja ja nein nein = nein := by decide
+    ja ja ja ja nein nein nein nein nein = nein := by decide
 example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2025, 5, 21⟩
-    ja ja ja nein nein nein = ja := by decide
+    ja ja ja nein nein nein nein nein nein = ja := by decide
 /-- Die Anzeige der Stilllegung (lit d) allein genügt. -/
 example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 21⟩
-    ja ja ja ja ja nein = ja := by decide
+    ja ja ja ja ja nein nein nein nein = ja := by decide
+/-- Eine bewilligte Erstreckung nur für den Baubeginn (lit a) ändert lit e nicht: lit e erlischt. -/
+example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2025, 5, 21⟩
+    nein ja ja ja nein nein ja nein nein = ja := by decide
 /-- Vor dem 1. März 2012 gilt der Text nicht: `offen`. -/
 example : erloschen ⟨2010, 5, 20⟩ ⟨2010, 5, 20⟩ ⟨2010, 5, 20⟩ ⟨2011, 12, 31⟩
-    nein nein nein nein nein nein = offen := by decide
+    nein nein nein nein nein nein nein nein nein = offen := by decide
 
 end AustrianLawLean.KrntElWOG
