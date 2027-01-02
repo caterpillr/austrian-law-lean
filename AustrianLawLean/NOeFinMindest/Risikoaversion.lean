@@ -10,7 +10,7 @@ Fassung, die am 2. Jänner 2027 gilt (abgerufen am 1. Jänner 2027). Dokumentnum
 `LNO40010948`, § 3 `LNO40010950`, § 8 `LNO40010955`. Die Verordnung beruht nach ihrer Präambel auf § 3 Abs 9 des Gesetzes über
 die risikoaverse Finanzgebarung (NÖ GRFG, LGBl. 3001-0), verordnet am 20. Mai 2014.
 
-Das NÖ GRFG (Gesetzesnummer 20001033) gilt; sein § 3 Abs 9 verlangt diese Verordnung. Nach § 2 Abs 1 GRFG sind Rechtsträger „das Land
+Das NÖ GRFG (Gesetzesnummer 20001033) gilt; sein § 3 Abs 9 verlangt diese Verordnung. Nach § 2 Abs 1 GRFG (`LNO40010958`) sind Rechtsträger „das Land
 Niederösterreich und sonstige Rechtsträger, die dem Sektor Länder zugerechnet werden“, soweit das Land ihre Organisation regelt. Für
 Gemeinden gilt die Verordnung danach nicht (für sie §§ 69a bis 69e NÖ Gemeindeordnung 1973, nicht modelliert). Alle Ergebnisse setzen
 voraus, dass ein solcher Rechtsträger handelt und keine „geringe Finanzgebarung“ im Sinn des § 7 hat; solche Rechtsträger haben nur die

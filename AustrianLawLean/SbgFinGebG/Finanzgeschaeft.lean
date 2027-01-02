@@ -30,7 +30,7 @@ Die Funktionen mit Datum bekommen das Datum der Maßnahme als Zahl JJJJMMTT (`st
 * **Maßnahmen vor dem 1. Juli 2013.** Der Text regelt sie nicht ausdrücklich. Das Ergebnis ist `offen`, nicht `nein`.
 * **Übergangsregel des § 8 Abs 5.** Bis zum Inkrafttreten der Verordnung nach § 3 Abs 4 dürfen Geschäfte „auch ohne Zulässigkeitserklärung“
   abgeschlossen werden, längstens bis 31. Dezember 2013. Für solche Maßnahmen entfällt die Verordnungsvoraussetzung (Z 3 des § 3 Abs 3)
-  (Funktion `zulassungVerordnung`). Die Verordnung (Salzburger Finanzgeschäfte-Verordnung, 20000876) „tritt mit 21. Dezember 2013 in Kraft“;
+  (Funktion `zulassungVerordnung`). Die Verordnung (Salzburger Finanzgeschäfte-Verordnung, 20000876, § 10 `LSB40018838`) „tritt mit 21. Dezember 2013 in Kraft“;
   für Maßnahmen bis zum 20. Dezember 2013 ist deshalb keine Zulässigkeitserklärung nötig. § 8 Abs 5 nennt „risikoaverse Finanzgeschäfte“;
   die Risikoaversion prüft `abs3` als Z 4.
 * **§ 3 Abs 3 als Voraussetzungen.** „nur abschließen, wenn“ nennt notwendige Bedingungen. Alle vier Voraussetzungen erfüllt: `ja`

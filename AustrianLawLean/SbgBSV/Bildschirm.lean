@@ -19,7 +19,7 @@ Annahmen und Lesarten:
 * **Verordnung zu einem Landesgesetz**: § 12 nennt die Bundesverordnung BS-V und verweist auf „§ 44 BSG“. Nach der
   Eingangsformel der Verordnung ist „BSG“ das Bediensteten-Schutzgesetz des Landes Salzburg, LGBl. Nr. 103/2000 (RIS-Gesetzesnummer
   20000082). Gelesen sind daraus § 1
-  (Anwendungsbereich) und § 41 (Bildschirmarbeit). § 41 Abs 3 nennt „Bediensteten, die bei einem wesentlichen Teil ihrer normalen Arbeit ein
+  (Anwendungsbereich, `LSB40001344`) und § 41 (Bildschirmarbeit, `LSB40001384`). § 41 Abs 3 nennt „Bediensteten, die bei einem wesentlichen Teil ihrer normalen Arbeit ein
   Bildschirmgerät benutzen“ und für die Augenuntersuchung: „vor Aufnahme der Tätigkeit sowie anschließend in regelmäßigen Abständen und weiters bei
   Auftreten von Sehbeschwerden, die auf die Bildschirmarbeit zurückgeführt werden können“ (§ 41 Abs 3 Z 2).
 * **Geltungsbereich**: § 1 Abs 2 BSG nimmt „Bedienstete in Betrieben“ und bestimmte Landeslehrer aus. Alle Ergebnisse setzen voraus, dass das
@@ -30,7 +30,7 @@ Annahmen und Lesarten:
 * **Pause oder Wechsel (Z 2)**: Die Pause wird nur gerechnet, wenn die Schwelle der Z 1 überschritten ist; darunter sagt das Modell `none` (nicht
   „keine Pause“, denn § 41 Abs 3 Z 1 BSG kann trotzdem Unterbrechungen verlangen). Nach dem Text ist die Bildschirmarbeit so einzuteilen, dass sie durch andere dienstliche
   Tätigkeiten unterbrochen wird. Eine Pause von zehn Minuten folgt auf jede volle Stunde nur, „wenn aus dienstlichen Gründen
-  keine Möglichkeit für einen solchen [Wechsel] besteht“. Das ist die Eingabe `wechselMoeglich`: ist ein Wechsel möglich,
+  keine Möglichkeit für einen solchen“ Wechsel besteht. Das ist die Eingabe `wechselMoeglich`: ist ein Wechsel möglich,
   entfällt die Pause (0 Minuten). ‚Volle Stunde‘ ist als volle Stunde der Bildschirmarbeit gelesen (Lesart).
   ‚Letzte Dienststunde des Tages‘ ist die Stunde, die am Tagesende liegt; ist sie eine Bildschirmstunde, entfällt ihre Pause.
 * **Untersuchungsabstand (Z 2 Abs 1 Z 1)**: gerechnet wird ein Abstand von drei Jahren ab der letzten Untersuchung. Der Text sagt

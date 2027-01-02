@@ -16,7 +16,7 @@ Zitate (Wortlaut der Fassung):
   dem Dienstverhältnis für mindestens 40 Jahre aufzubewahren.“
 
 Annahmen und Lesarten:
-* **Geltungsbereich (§ 1 Abs 1)**: Das Gesetz ist nicht anzuwenden auf bestimmte Lehrpersonen und auf „Bedienstete, die in Betrieben tätig sind“.
+* **Geltungsbereich (§ 1 Abs 1, `LOO40017607`)**: Das Gesetz ist nicht anzuwenden auf bestimmte Lehrpersonen und auf „Bedienstete, die in Betrieben tätig sind“.
   Alle Ergebnisse setzen voraus, dass es gilt.
 * **Beginn der fünf Jahre (§ 14)**: Der Text sagt nicht, ab wann die Frist läuft. Der Beginn ist deshalb eine Eingabe
   (`beginn` in `unfallAufbewahrungMindestensBis`); die Lesart, ab dem Unfalltag zu rechnen, steht nur im Beispiel. Ein anderer

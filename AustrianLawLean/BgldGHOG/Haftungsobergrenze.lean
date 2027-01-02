@@ -111,7 +111,7 @@ structure NeueHaftung where
 
 /-- Die Voraussetzungen des § 4 Abs 1 (nicht die Obergrenze des § 2 und nicht die Genehmigung nach der Gemeindeordnung): Nötig
 sind Befristung und ziffernmäßig bestimmter Betrag; dann entscheiden die beiden Wertungen. Fehlt eine Tatsache, ist das Ergebnis
-`nein`. `ja` heißt nur „§ 4 Abs 1 steht nicht entgegen“.
+`nein`. `ja` heißt nur ‚§ 4 Abs 1 steht nicht entgegen‘.
 @key p4/abs1
 -/
 def voraussetzungenErfuellt (h : NeueHaftung) : Wertung :=

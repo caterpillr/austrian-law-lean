@@ -39,7 +39,7 @@ Annahmen und Lesarten:
 * **Beschränkung auf die Gemeinden**: § 40 Abs 1 gilt nur für Gemeinden und Gemeindeverbände. Der Ergebnistyp `Geltung` gibt für
   das Land `nichtGeregelt`: dieses Gesetz setzt dort keine Stundenzahl. Nach § 39 Abs 1 hat jeder Dienstgeber die notwendige
   Zeit zu geben, ohne Zahl.
-* **Geltungsbereich (§ 1 Abs 1)**: Das Gesetz ist nicht anzuwenden auf bestimmte Lehrpersonen und auf „Bedienstete, die in Betrieben tätig sind“.
+* **Geltungsbereich (§ 1 Abs 1, `LOO40017607`)**: Das Gesetz ist nicht anzuwenden auf bestimmte Lehrpersonen und auf „Bedienstete, die in Betrieben tätig sind“.
   Alle Ergebnisse setzen voraus, dass es gilt; Bedienstete in Betrieben zählen nicht in die Kopfzahl.
 * **Anrechnung (§ 40 Abs 5)**: `ist` in `sfkMindestFestgestellt` ist die anrechenbare Zeit. Nur die Tätigkeiten des Katalogs zählen. Die Weiterbildung (Z 6) zählt nur bei eigenen
   Sicherheitsfachkräften; `sfkAnrechenbar` nimmt dafür die Eigenschaft `eigene` als Eingabe.
