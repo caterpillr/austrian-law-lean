@@ -2261,6 +2261,8 @@ FRAGEN_GRUPPE = {
     "GemeindedienstSbgBezug": 2, "SchischuleAusbildung": 2, "OoeSozialhilfeTraeger": 2,  # Landesrecht: Gem-VBG Salzburg, Tiroler Schischulgesetz, Oö. SHG
     "Verbraucherpreise": 4,  # AustrianLawLean/Fragen/Verbraucherpreise.lean (BPBG 2023, WZG)
     "VolksrechteVbg": 3,  # AustrianLawLean/Fragen/VolksrechteVbg.lean (Vorarlberger Landes-Volksabstimmungsgesetz)
+    "VolksbefragungKaernten": 7,  # AustrianLawLean/Fragen/VolksbefragungKaernten.lean (K-VbefrG, Bauschbetrag-Verordnung)
+    "PetitionenWien": 7,  # AustrianLawLean/Fragen/PetitionenWien.lean (Wiener Petitionsgesetz)
     "LandesbedienstetenKarenz": 2,  # AustrianLawLean/Fragen/LandesbedienstetenKarenz.lean (NÖ MSchLG, Oö. VKG)
     "GlueckspielLaender": 6,  # AustrianLawLean/Fragen/GlueckspielLaender.lean (K-SGAG, S.WuG)
     "HoefeNotwege": 1,  # AustrianLawLean/Fragen/HoefeNotwege.lean (Nachbarrecht, Notweg)

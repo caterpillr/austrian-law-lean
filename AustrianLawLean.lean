@@ -3781,6 +3781,7 @@ import AustrianLawLean.Fragen.PersonalvertretungGemeindeBetrieb
 import AustrianLawLean.Fragen.PersonalvertretungLand
 import AustrianLawLean.Fragen.PersonalvertretungVorarlberg
 import AustrianLawLean.Fragen.Personenstand
+import AustrianLawLean.Fragen.PetitionenWien
 import AustrianLawLean.Fragen.Pflanzenschutz
 import AustrianLawLean.Fragen.PflanzenschutzBescheinigung
 import AustrianLawLean.Fragen.PflanzenschutzLaender
@@ -4139,6 +4140,7 @@ import AustrianLawLean.Fragen.VlbgSchulerhaltung
 import AustrianLawLean.Fragen.VolksabstimmungVorarlbergStimmrecht
 import AustrianLawLean.Fragen.Volksanwaltschaft
 import AustrianLawLean.Fragen.VolksanwaltschaftAllaussagen
+import AustrianLawLean.Fragen.VolksbefragungKaernten
 import AustrianLawLean.Fragen.Volksbegehren
 import AustrianLawLean.Fragen.Volksrechte
 import AustrianLawLean.Fragen.VolksrechteLaender
@@ -5698,6 +5700,9 @@ import AustrianLawLean.KtnVbegG.Ergebnis
 import AustrianLawLean.KtnVbegG.Volksbegehren
 import AustrianLawLean.KtnVergRSG.Gebuehren
 import AustrianLawLean.KtnVergRSG.Nachpruefung
+import AustrianLawLean.KtnVolksbefragung.Anordnung
+import AustrianLawLean.KtnVolksbefragung.Antrag
+import AustrianLawLean.KtnVolksbefragung.Kosten
 import AustrianLawLean.KtnWBFG.Baubeginn
 import AustrianLawLean.KtnWBFG.Eigenmittelersatz
 import AustrianLawLean.KtnWBFG.Ersterwerb
@@ -9551,6 +9556,7 @@ import AustrianLawLean.WrLDHG.Kommissionen
 import AustrianLawLean.WrLSRG.Landessanitaetsrat
 import AustrianLawLean.WrNSchG.Campieren
 import AustrianLawLean.WrParkG.Parkometer
+import AustrianLawLean.WrPetitionen.Voraussetzungen
 import AustrianLawLean.WrPPAG.Anwaltschaft
 import AustrianLawLean.WrProstG.Betrieb
 import AustrianLawLean.WrProstG.Querschnitt
