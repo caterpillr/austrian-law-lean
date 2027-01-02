@@ -671,6 +671,7 @@ import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.Alltagsfristen.UG
 import AustrianLawLean.Alltagsfristen.UrhG
 import AustrianLawLean.Alltagsfristen.UVG
+import AustrianLawLean.Alltagsfristen.VBG10
 import AustrianLawLean.Alltagsfristen.VBG2
 import AustrianLawLean.Alltagsfristen.VBG3
 import AustrianLawLean.Alltagsfristen.VBG4
@@ -4076,6 +4077,7 @@ import AustrianLawLean.Fragen.VertragsbediensteteBundAbwesenheit
 import AustrianLawLean.Fragen.VertragsbediensteteBundDienstvertrag
 import AustrianLawLean.Fragen.VertragsbediensteteBundEnde
 import AustrianLawLean.Fragen.VertragsbediensteteBundEntgelt
+import AustrianLawLean.Fragen.VertragsbediensteteBundUebergang
 import AustrianLawLean.Fragen.VertragsbediensteteOoeZeit
 import AustrianLawLean.Fragen.VertragsbediensteteUniversitaet
 import AustrianLawLean.Fragen.VertragshochschullehrpersonenBund
@@ -8731,6 +8733,7 @@ import AustrianLawLean.VBG.Einstufung
 import AustrianLawLean.VBG.Entgeltschemata
 import AustrianLawLean.VBG.Entlohnung
 import AustrianLawLean.VBG.Freistellung
+import AustrianLawLean.VBG.GeheimhaltungBefristung
 import AustrianLawLean.VBG.Geltung
 import AustrianLawLean.VBG.HochschulEntgelt
 import AustrianLawLean.VBG.Hochschullehrpersonen
@@ -8741,13 +8744,17 @@ import AustrianLawLean.VBG.LehrpersonenKuendigung
 import AustrianLawLean.VBG.LehrpersonenPflichten
 import AustrianLawLean.VBG.Nebengebuehren
 import AustrianLawLean.VBG.PaedagogischerDienst
+import AustrianLawLean.VBG.Schlussbestimmungen
 import AustrianLawLean.VBG.Schulleitung
 import AustrianLawLean.VBG.Schulqualitaetsmanagement
 import AustrianLawLean.VBG.SqmEntgelt
 import AustrianLawLean.VBG.StaffScientists
+import AustrianLawLean.VBG.Uebergangsrecht
+import AustrianLawLean.VBG.Ueberleitung
 import AustrianLawLean.VBG.Universitaetsassistenten
 import AustrianLawLean.VBG.Universitaetslehrer
 import AustrianLawLean.VBG.Universitaetsprofessoren
+import AustrianLawLean.VBG.Unteroffiziere
 import AustrianLawLean.VBG.Urlaub
 import AustrianLawLean.VBG.Verwaltungspraktikum
 import AustrianLawLean.VBG.Verwendung

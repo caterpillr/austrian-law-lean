@@ -1,0 +1,2 @@
+## Arbeit
+| Vertragsbedienstete des Bundes: den Wechsel in die Schemata v oder h widerrufen (nur wenn Sie auf demselben Arbeitsplatz anders eingereiht werden oder weniger oder keine Funktionszulage bekommen als vorher mitgeteilt) | 3 Monate | Bekanntgabe der tatsächlich maßgebenden Umstände | nächster Werktag, der 24.12. zählt | Der Wechsel bleibt wirksam | [§ 89 VBG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40249750/NOR40249750.html) · [Modell](AustrianLawLean/VBG/Ueberleitung.lean) |

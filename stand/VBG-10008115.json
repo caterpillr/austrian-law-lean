@@ -1558,7 +1558,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-02",
       "dateien": [
-        "AustrianLawLean/VBG/SqmEntgelt.lean"
+        "AustrianLawLean/VBG/SqmEntgelt.lean",
+        "AustrianLawLean/VBG/Uebergangsrecht.lean"
+      ],
+      "historisch": [
+        "NOR40249733"
       ]
     },
     {
@@ -1571,7 +1575,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-02",
       "dateien": [
-        "AustrianLawLean/VBG/SqmEntgelt.lean"
+        "AustrianLawLean/VBG/SqmEntgelt.lean",
+        "AustrianLawLean/VBG/Uebergangsrecht.lean"
+      ],
+      "historisch": [
+        "NOR40249735"
       ]
     },
     {
@@ -2182,7 +2190,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-02",
       "dateien": [
-        "AustrianLawLean/VBG/LehrpersonenEntgelt.lean"
+        "AustrianLawLean/VBG/LehrpersonenEntgelt.lean",
+        "AustrianLawLean/VBG/Uebergangsrecht.lean"
+      ],
+      "historisch": [
+        "NOR12110537"
       ]
     },
     {
@@ -2326,6 +2338,214 @@
       "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/VBG/LehrpersonenEntgelt.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40270968",
+      "hash": "sha256:00d0e01214c2cd03eee0f52ba63860f1c26b72f8f32317d25caac46203f411e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/GeheimhaltungBefristung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40034713",
+      "hash": "sha256:20b1a7e3a801fed4b47f1c4272d9e10c88a2d715ec5b00c43148a560aab2a3df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/GeheimhaltungBefristung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR12116854",
+      "hash": "sha256:a2adca5d0309dc76356714baf149551b09706fe848e528293a9af332211451c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/GeheimhaltungBefristung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40019881",
+      "hash": "sha256:1cd71d1f13763ff6074a9528fd9c17d944767081f8de2c897c252505f43214cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/GeheimhaltungBefristung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40031297",
+      "hash": "sha256:a461f0661dd9b51676187ddb9da0edb137dca1fc91c217ead388b9aa7c30fc30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Unteroffiziere.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40160474",
+      "hash": "sha256:e6ad7a60eef5f03f58e39812e40a71cf81b2e4dd08e35c58959e82f1da7d79a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Unteroffiziere.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR40274563",
+      "hash": "sha256:fee02626741d428215b94a7e95091da769da3554052a3ec8b5c45d0dd76e93da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Unteroffiziere.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR12116864",
+      "hash": "sha256:361e7fc2abff966bb65d2bae71e10aacfe3791c2d049de50efbd024e1b5d9df9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Ueberleitung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR40249750",
+      "hash": "sha256:187c8a54bb505579c5cccb9a4402f2d0648ae619d1a6ce902989c46f6e6f96b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Ueberleitung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "89a",
+      "dokumentnummer": "NOR40230514",
+      "hash": "sha256:5f4d7d61f684bb47be4b5a427cbf8e1e562b90d5606c53d2d9bd0bc18e76416a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Ueberleitung.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40274572",
+      "hash": "sha256:a30f629bab07930639fa7861acd20df533054455038034b18cd02fcb0dbc8eec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR12116851",
+      "hash": "sha256:46e227e6609bd4fef170cfc862d142d3d57a368eb121f2dbff5bf0aa52ba6980",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR12116863",
+      "hash": "sha256:8f329713724d377a07454de7e3177eae4686f196ed9cc8a3226535b80ff098af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR12116846",
+      "hash": "sha256:59dc2036b68b6531e382ff9a7339b6d2bbfce3dd845f8f6031c5e18a86acb544",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Schlussbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR40277177",
+      "hash": "sha256:3d04c174d118ef3169c6392c8375a5f66cb0fbce37363d865ac1dec3b7559dba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40103771",
+      "hash": "sha256:0f4e8d8b6dff7c6e04c5c10aa75e3229951ddfcdec731af9261837f4dc5d0de0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Unteroffiziere.lean"
       ]
     }
   ],
