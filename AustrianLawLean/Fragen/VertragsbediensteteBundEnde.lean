@@ -25,8 +25,8 @@ theorem frage_vbgbund_eigenkuendigung :
   decide +kernel
 
 open AustrianLawLean.VBG.Aufloesung in
-/-- **Frage:** Der Bund in Österreich hat mir während der Kündigungsfrist gekündigt und ich möchte mich um eine neue Stelle kümmern. Steht mir
-freie Zeit zu?
+/-- **Frage:** Der Bund in Österreich hat mir gekündigt, und ich möchte mich während der Kündigungsfrist um eine neue Stelle kümmern.
+Steht mir dafür freie Zeit zu?
 **Antwort:** Ja, auf Ihr Ansuchen mindestens ein Fünftel Ihrer Wochendienstzeit, bei 40 Stunden also mindestens 8 Stunden je Woche. Das gilt
 nicht, wenn Sie Anspruch auf eine gesetzliche Pension haben und die Bescheinigung über die vorläufige Krankenversicherung schon ausgestellt ist. -/
 theorem frage_vbgbund_sonderurlaub :

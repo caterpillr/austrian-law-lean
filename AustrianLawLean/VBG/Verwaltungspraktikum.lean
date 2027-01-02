@@ -271,6 +271,8 @@ example : ersatzStunden 40 6 20 false false = 80 ∧ ersatzStunden 40 6 20 true 
 
 /-- § 36b Abs 8: Die Ersatzleistung in Cent: der Anteil der Bemessungsbasis, der den abzugeltenden Stunden im Verhältnis zur Freistellung für zwölf Monate
     entspricht. `bemessungsbasis` sind die in Abs 8 genannten Bezüge für den Zeitraum der Zwölfmonatsfreistellung.
+    Beim unberechtigten Austritt (Abs 8a) tritt in Basis und Verhältnis das Vierfache des Wochenstundenausmaßes an deren Stelle; das kürzt sich, der Betrag
+    bleibt bei gleichem Stundensatz derselbe.
     @key p36b/abs8/satz1 @key p36b/abs8/satz2 @key p36b/abs8/z1 @key p36b/abs8/z3 @key p36b/abs8/z4 @key p36b/abs8/s1 -/
 def ersatzleistung (bemessungsbasis wochenstunden stunden : Nat) : Nat := bemessungsbasis * stunden / gesamtanspruch wochenstunden 12
 

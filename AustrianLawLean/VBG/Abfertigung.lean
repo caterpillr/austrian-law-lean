@@ -53,6 +53,9 @@ Zeiten zu Gebietskörperschaften innerhalb der Europäischen Union ebenso zu. **
 ## Annahmen
 
 * § 84 Abs 3b: „gekündigt wird“ in Z 2 und die Altersgrenze der Z 1 beziehen sich auf die Kündigung durch die Bediensteten (**Lesart**; bei der Kündigung durch den Dienstgeber besteht der Anspruch ohnehin, außer bei Abs 2 Z 2).
+* § 84 Abs 3f: „durch die Vertragsbedienstete oder den Vertragsbediensteten gelöst“ erfasst hier auch die einvernehmliche Lösung auf deren Wunsch (**Lesart**; die Klammer nimmt nur den Austritt ohne wichtigen Grund aus).
+* „nach seiner Eheschließung“ und „nach der Geburt“ zählen ab dem Folgetag (**Lesart**): Die Kündigung am Tag des Ereignisses selbst wahrt den Anspruch im Modell nicht.
+* § 84 Abs 4b: Das Monatsentgelt nach der durchschnittlichen Arbeitszeit der letzten fünf Jahre (ohne Karenzen) ist Eingabe; das Modell rechnet den Durchschnitt nicht.
 * Die sechs Monate des Abs 3 und 7 zählen bis zum Tag mit derselben Zahl sechs Monate später; „zwei Monate vor Ablauf“ zählt vom letzten Tag der Karenz.
 
 ## Mutation
@@ -67,7 +70,6 @@ die Rechenwerte nach dem BMSVG (`BMSVG.Abfertigung`), die Zinsen und die Fällig
 @nicht-modelliert p84/abs1/z2, p84/abs1/z2a, p84/abs1/z2b, p84/abs1/z2c, p84/abs1/z3, p84/abs1/z4: Vertragslehrpersonen, Hochschul- und Universitätslehrer und die Schulgruppen haben eigene Ausnahmen (§§ 49k, 49r, 54f, 58c, 91l), die nicht modelliert sind; ob für sie alt gilt, bleibt offen.
 @nicht-modelliert p84/abs3c/satz1, p84/abs3c/z1, p84/abs3c/z2, p84/abs3c/s1, p84/abs3d, p84/abs3e/satz1, p84/abs3e/satz2, p84/abs3e/z1, p84/abs3e/z2, p84/abs3e/s1: Die Gleitpension (§ 253c ASVG) ist aufgehoben; die Bestimmungen betreffen nur Altfälle, die das Modell nicht rechnet.
 @nicht-modelliert p84/abs3a/satz3, p84/abs3a/satz4: Haben beide Ehepartner oder Elternteile im öffentlichen Dienst einen Anspruch aus demselben Anlass, geht der früher entstandene, bei Gleichzeitigkeit der des älteren Ehegatten oder der Mutter vor; das Modell fragt nur, ob der Anlass schon genutzt wurde, und kann bei gleichzeitigen Ansprüchen zwei bejahen.
-@nicht-modelliert p84/abs4b: Die Durchschnittsarbeitszeit der letzten fünf Jahre ist Eingabe zur Höhe des Monatsentgelts; die Berechnung des Durchschnitts ist nicht modelliert, der Betrag nach Abs 3 Z 4 kann daher abweichen.
 @nicht-modelliert p84/abs8: § 3a-Zeiten werden wie eine Abfertigung nach Abs 5 Z 3 behandelt; das Modell fragt die Zeit nicht ab und rechnet sie nicht aus.
 
 Keine Rechtsauskunft. Siehe README.
@@ -271,25 +273,30 @@ example : vielfaches 59 = some 2 ∧ vielfaches 60 = some 3 ∧ vielfaches 119 =
     vielfaches 180 = some 6 ∧ vielfaches 239 = some 6 ∧ vielfaches 240 = some 9 ∧ vielfaches 299 = some 9 ∧ vielfaches 300 = some 12 ∧
     betrag 300000 120 = some 1200000 ∧ betrag 300000 12 = none := by decide
 
-/-- § 84 Abs 4a und 4c: Welches Monatsentgelt maßgebend ist. Bei Kündigung durch den Dienstgeber, unverschuldeter Entlassung, begründetem Austritt
-    oder einvernehmlicher Lösung während einer Teilzeit nach MSchG, VKG, § 20 mit § 50e BDG oder § 20c zählt das frühere Ausmaß; bei einer
-    Teilpension nach § 4a APG immer das Ausmaß davor.
-    @key p84/abs4a @key p84/abs4c/satz1 @key p84/abs4c/satz2 -/
-def massgebendesEntgelt (e : Ende) (inTeilzeit teilpension : Bool) (aktuell vorTeilzeit vorTeilpension : Nat) : Nat :=
+/-- § 84 Abs 4a bis 4c: Welches Monatsentgelt maßgebend ist. Bei Kündigung durch den Dienstgeber, unverschuldeter Entlassung, begründetem Austritt
+    oder einvernehmlicher Lösung während einer Teilzeit nach MSchG, VKG, § 20 mit § 50e BDG oder § 20c zählt das frühere Ausmaß
+    (`vorTeilzeit`); bei eigener Kündigung nach Abs 3 Z 4 der Durchschnitt der letzten fünf Jahre (`durchschnittFuenfJahre`); bei einer Teilpension
+    nach § 4a APG immer das Ausmaß davor (`vorTeilpension`; schließt sie unmittelbar an eine solche Teilzeit an, das Ausmaß vor der Teilzeit).
+    @key p84/abs4a @key p84/abs4b @key p84/abs4c/satz1 @key p84/abs4c/satz2 -/
+def massgebendesEntgelt (e : Ende) (inTeilzeit nachAbs3Z4 teilpension : Bool)
+    (aktuell vorTeilzeit durchschnittFuenfJahre vorTeilpension : Nat) : Nat :=
   if teilpension then vorTeilpension
+  else if e = .kuendigungBedienstete && nachAbs3Z4 then durchschnittFuenfJahre
   else if inTeilzeit then
     match e with
     | .kuendigungDienstgeber _ | .entlassung false | .austritt true | .einvernehmlich _ => vorTeilzeit
     | _ => aktuell
   else aktuell
 
-example : massgebendesEntgelt (.kuendigungDienstgeber false) true false 200000 300000 320000 = 300000 ∧
-    massgebendesEntgelt (.entlassung false) true false 200000 300000 320000 = 300000 ∧
-    massgebendesEntgelt (.austritt true) true false 200000 300000 320000 = 300000 ∧
-    massgebendesEntgelt (.einvernehmlich true) true false 200000 300000 320000 = 300000 ∧
-    massgebendesEntgelt .kuendigungBedienstete true false 200000 300000 320000 = 200000 ∧
-    massgebendesEntgelt (.kuendigungDienstgeber false) false false 200000 300000 320000 = 200000 ∧
-    massgebendesEntgelt .kuendigungBedienstete true true 200000 300000 320000 = 320000 := by decide
+example : massgebendesEntgelt (.kuendigungDienstgeber false) true false false 200000 300000 250000 320000 = 300000 ∧
+    massgebendesEntgelt (.entlassung false) true false false 200000 300000 250000 320000 = 300000 ∧
+    massgebendesEntgelt (.austritt true) true false false 200000 300000 250000 320000 = 300000 ∧
+    massgebendesEntgelt (.einvernehmlich true) true false false 200000 300000 250000 320000 = 300000 ∧
+    massgebendesEntgelt .kuendigungBedienstete true false false 200000 300000 250000 320000 = 200000 ∧
+    massgebendesEntgelt (.kuendigungDienstgeber false) false false false 200000 300000 250000 320000 = 200000 ∧
+    massgebendesEntgelt .kuendigungBedienstete true true false 200000 300000 250000 320000 = 250000 ∧
+    massgebendesEntgelt (.kuendigungDienstgeber false) true true false 200000 300000 250000 320000 = 300000 ∧
+    massgebendesEntgelt .kuendigungBedienstete true true true 200000 300000 250000 320000 = 320000 := by decide
 
 /-- § 84 Abs 5: Die zurechenbaren Monate eines früheren Dienstverhältnisses zu einer Gebietskörperschaft (auch innerhalb der EU, RS0134908).
     Ausgeschlossen, soweit für den Ruhegenuss angerechnet (Z 1), bei andauerndem Verhältnis oder erloschenem Anspruch (Z 2, außer nach dem
