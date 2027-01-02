@@ -675,6 +675,7 @@ import AustrianLawLean.Alltagsfristen.VBG2
 import AustrianLawLean.Alltagsfristen.VBG3
 import AustrianLawLean.Alltagsfristen.VBG4
 import AustrianLawLean.Alltagsfristen.VBG5
+import AustrianLawLean.Alltagsfristen.VBG6
 import AustrianLawLean.Alltagsfristen.VbgHSchG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
 import AustrianLawLean.Alltagsfristen.VbgSpielG
@@ -4077,6 +4078,7 @@ import AustrianLawLean.Fragen.VertragsbediensteteBundEnde
 import AustrianLawLean.Fragen.VertragsbediensteteBundEntgelt
 import AustrianLawLean.Fragen.VertragsbediensteteOoeZeit
 import AustrianLawLean.Fragen.VertragsbediensteteUniversitaet
+import AustrianLawLean.Fragen.VertragshochschullehrpersonenBund
 import AustrianLawLean.Fragen.VertragslehrpersonenBund
 import AustrianLawLean.Fragen.Verwaltungsabgaben
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
@@ -8730,13 +8732,18 @@ import AustrianLawLean.VBG.Entgeltschemata
 import AustrianLawLean.VBG.Entlohnung
 import AustrianLawLean.VBG.Freistellung
 import AustrianLawLean.VBG.Geltung
+import AustrianLawLean.VBG.HochschulEntgelt
+import AustrianLawLean.VBG.Hochschullehrpersonen
 import AustrianLawLean.VBG.Induktion
 import AustrianLawLean.VBG.Karenz
 import AustrianLawLean.VBG.LehrpersonenEntgelt
+import AustrianLawLean.VBG.LehrpersonenKuendigung
 import AustrianLawLean.VBG.LehrpersonenPflichten
 import AustrianLawLean.VBG.Nebengebuehren
 import AustrianLawLean.VBG.PaedagogischerDienst
 import AustrianLawLean.VBG.Schulleitung
+import AustrianLawLean.VBG.Schulqualitaetsmanagement
+import AustrianLawLean.VBG.SqmEntgelt
 import AustrianLawLean.VBG.StaffScientists
 import AustrianLawLean.VBG.Universitaetsassistenten
 import AustrianLawLean.VBG.Universitaetslehrer
