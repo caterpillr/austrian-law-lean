@@ -3144,7 +3144,7 @@
 | [`GehG/LehrerDienstzulagen.lean`](AustrianLawLean/GehG/LehrerDienstzulagen.lean) | §§ 59, 59d, 59e, 60 GehG 1956 | `gehg_zulagenstufe_sonderpaedagogik`, `gehg_dienstzulage60_gedeckelt` |
 | [`GehG/LehrerErziehung.lean`](AustrianLawLean/GehG/LehrerErziehung.lean) | §§ 60a, 64, 64a, 64b GehG 1956 | `gehg_erzieherzulage_unter_drei_achtel`, `gehg_erzieherzulage_zulagenstufe` |
 | [`GehG/LehrerMehrdienst.lean`](AustrianLawLean/GehG/LehrerMehrdienst.lean) | §§ 60b bis 61e GehG 1956 | `gehg_zeitkonto_erklaerungsfrist`, `gehg_vertretung_erste_stunde_frei`, `gehg_mehrdienst_ohne_unterricht_offen` |
-| [`GehG/LehrerSchulzulagen.lean`](AustrianLawLean/GehG/LehrerSchulzulagen.lean) | §§ 59a, 59b, 59c GehG 1956 | `gehg_mehrstufenzulage_ohne_foerderbedarf`, `gehg_bereichsleitung_kleiner_cluster` |
+| [`GehG/LehrerSchulzulagen.lean`](AustrianLawLean/GehG/LehrerSchulzulagen.lean) | §§ 59a, 59b, 59c GehG 1956 | `gehg_mehrstufenzulage_nicht_wegen_foerderbedarf`, `gehg_bereichsleitung_kleiner_cluster` |
 | [`GehG/LehrerVerguetungen.lean`](AustrianLawLean/GehG/LehrerVerguetungen.lean) | §§ 62 bis 63e, 65, 66 GehG 1956 | `gehg_sqm_fixgehalt_deckt_mehrleistungen`, `gehg_referenzbetrag_2026_abgeltungen` |
 | [`GehG/LehrpersonenGehalt.lean`](AustrianLawLean/GehG/LehrpersonenGehalt.lean) | §§ 55, 55a, 56, 58 GehG 1956 | `gehg_daz_lehrperson_erhoeht`, `gehg_gehalt_lehrperson_stufen` |
 | [`GehG/Leiterzulage.lean`](AustrianLawLean/GehG/Leiterzulage.lean) | §§ 57, 58 Abs 1, 2 GehG 1956, VwGH Ra 2017/12/0032, 2009/12/0157 | `gehg_leiter_stufe_nach_bda`, `gehg_leiter_abschmelzung`, `gehg_leiter_funktionszeit` |

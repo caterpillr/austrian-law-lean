@@ -39,13 +39,13 @@ ohne Unterrichtserteilung offen (`mehrdienstGrund`).
 
 **Wortlautfragen:**
 * § 61b Abs 1 Z 1 lit a und Z 2 lit a nennen ‚L 1 und L PA‘; § 55 führt keine Gruppe L PA, sondern L PH. Für L PH gibt die Funktion keinen
-  Betrag aus; ob die Kundmachung ebenso lautet, ist nicht nachgeprüft.
+  Betrag aus. Die Kundmachung BGBl. I Nr. 138/2017 lautet ebenso.
 
 ## Befunde
 
 * Die Erklärung zum Zeitkonto ist bis 30. September abzugeben; fällt der Tag auf ein Wochenende, verschiebt sich die Frist auf den nächsten Werktag
   (`gehg_zeitkonto_erklaerungsfrist`).
-* Bei Vertretungen zahlt das Gesetz die erste Stunde einer Woche nie (`gehg_vertretung_erste_stunde_frei`).
+* Eine einzelne Vertretungsstunde in der Woche wird nicht vergütet (`gehg_vertretung_erste_stunde_frei`).
 
 ## Annahmen
 
@@ -229,23 +229,35 @@ def freistundenImJahr (teil voll : Nat) : Option (Nat × Nat) := if voll = 0 || 
 example : freistundenImJahr 1 1 = some (10, 10) ∧ freistundenImJahr 1 2 = some (5, 5) ∧ freistundenImJahr 3 4 = some (7, 8) ∧
     freistundenImJahr 2 1 = none := by decide
 
+/-- Die Stunden des § 61 Abs 8a. -/
+inductive ErzieherStunde where
+  /-- Z 1 und 3: Beschäftigungsstunde. -/
+  | beschaeftigung
+  /-- Z 2 und 4: Nachtdienststunde. -/
+  | nachtdienst
+  /-- Z 2: Tätigkeit nach § 10 Abs 6 BLVG. -/
+  | taetigkeit10Abs6
+  deriving DecidableEq, Repr
+
 /-- § 61 Abs 8a: Vertretung in Erziehung oder Aufsicht: Prozentsatz (in Zehnteln) des Satzes nach Abs 8: Beschäftigungsstunde werktags 50 %, Nacht
     25 %, an Sonn- oder Feiertagen 75 %, Nacht an Sonn- oder Feiertagen 37,5 %; an Anstalten nach § 10 Abs 5 BLVG Nachtstunden das 1,5fache.
+    Tätigkeiten nach § 10 Abs 6 BLVG: 25 %, ohne Unterschied nach dem Tag und ohne Erhöhung.
     @key p61/abs8a -/
-def erzieherVertretung (satz : Nat) (nachtdienstOderTaetigkeit10Abs6 sonnFeiertag anstalt10Abs5 : Bool) : Nat × Nat :=
-  let promille : Nat :=
-    match nachtdienstOderTaetigkeit10Abs6, sonnFeiertag with
-    | false, false => 500
-    | true, false => 250
-    | false, true => 750
-    | true, true => 375
-  let p := if nachtdienstOderTaetigkeit10Abs6 && anstalt10Abs5 then promille * 3 / 2 else promille
-  abUndAuf (satz * p) 1000
+def erzieherVertretung (satz : Nat) (t : ErzieherStunde) (sonnFeiertag anstalt10Abs5 : Bool) : Nat × Nat :=
+  let zehntelPromille : Nat :=
+    match t, sonnFeiertag with
+    | .beschaeftigung, false => 5000
+    | .beschaeftigung, true => 7500
+    | .nachtdienst, false => if anstalt10Abs5 then 3750 else 2500
+    | .nachtdienst, true => if anstalt10Abs5 then 5625 else 3750
+    | .taetigkeit10Abs6, _ => 2500
+  abUndAuf (satz * zehntelPromille) 10000
 
-example : erzieherVertretung 5080 false false false = (2540, 2540) ∧ erzieherVertretung 5080 true false false = (1270, 1270) ∧
-    erzieherVertretung 5080 false true false = (3810, 3810) ∧ erzieherVertretung 5080 true true false = (1905, 1905) ∧
-    erzieherVertretung 5080 true false true = (1905, 1905) ∧ erzieherVertretung 5080 false false true = (2540, 2540) ∧
-    erzieherVertretung 4330 true true true = (2433, 2434) := by decide
+example : erzieherVertretung 5080 .beschaeftigung false false = (2540, 2540) ∧ erzieherVertretung 5080 .nachtdienst false false = (1270, 1270) ∧
+    erzieherVertretung 5080 .beschaeftigung true false = (3810, 3810) ∧ erzieherVertretung 5080 .nachtdienst true false = (1905, 1905) ∧
+    erzieherVertretung 5080 .nachtdienst false true = (1905, 1905) ∧ erzieherVertretung 5080 .beschaeftigung false true = (2540, 2540) ∧
+    erzieherVertretung 4330 .nachtdienst true true = (2435, 2436) ∧ erzieherVertretung 5080 .taetigkeit10Abs6 true true = (1270, 1270) ∧
+    erzieherVertretung 5080 .taetigkeit10Abs6 false false = (1270, 1270) := by decide
 
 /-- § 61 Abs 8b: Mehr als drei Vertretungsstunden an einem Tag als Blockunterricht eines Unterrichtsberechtigten werden wie Mehrdienstleistungen
     (Abs 1 bis 4) vergütet.
@@ -289,8 +301,7 @@ example : teilgutschrift 200 100 = some (200, 200) ∧ teilgutschrift 101 50 = s
 /-- § 61 Abs 14: Letzter Tag der Erklärung für das Unterrichtsjahr ab September `jahr`: 30. September, nach § 33 Abs 2 AVG verschoben. -/
 def erklaerungsfrist (jahr : Nat) : Datum := Grundlagen.Fristende.fristendeAvg33 ⟨jahr, 9, 30⟩
 
-/-- § 61 Abs 13 und 14: Rechtzeitige, unwiderrufliche Erklärung für ein Unterrichtsjahr; ‚offen‘ ist nichts: sie ist bis zum Fristende
-    rechtzeitig.
+/-- § 61 Abs 13 und 14: Rechtzeitige, unwiderrufliche Erklärung für ein Unterrichtsjahr, abgegeben bis zum Fristende.
     @key p61/abs14 -/
 def erklaerungRechtzeitig (jahr : Nat) (abgegeben : Datum) : Bool := le abgegeben (erklaerungsfrist jahr)
 
@@ -322,16 +333,19 @@ example : antragZulaessig ⟨1977, 9, 1⟩ ⟨2027, 9, 1⟩ ⟨2027, 3, 1⟩ 202
     antragZulaessig ⟨1977, 9, 1⟩ ⟨2027, 9, 1⟩ ⟨2027, 3, 2⟩ 2027 = false ∧ antragsfrist 2026 = ⟨2026, 3, 2⟩ ∧
     antragsfrist 2027 = ⟨2027, 3, 1⟩ ∧ antragsfrist 2028 = ⟨2028, 3, 1⟩ := by decide +kernel
 
-/-- § 61 Abs 16 Z 2, 3 Satz 1 und Abs 16a: Ist der Antrag zu bewilligen? Nur wenn die Nachbesetzung möglich ist, wo sie nötig ist, und entweder
+/-- § 61 Abs 16 Z 2, 3 Satz 1 und Abs 16a: Ist der Antrag zu bewilligen? Nur wenn er zulässig ist (`zulaessig`: Alter und Antragsfrist nach
+    `antragZulaessig`, Ausmaß nach `abzubuchenJahr` oder `abzubuchenTeilJahr`), wenn die Nachbesetzung möglich ist, wo sie nötig ist, und entweder
     keine wichtigen dienstlichen Interessen entgegenstehen oder der Verbrauch sonst nicht mehr möglich wäre. Fehlt die Nachbesetzung, steht ein
     Absehen davon im Ermessen (offen).
     @key p61/abs16a @key p61/abs16/z2 @key p61/abs16/z3/satz1 -/
-def bewilligung (nachbesetzungNoetig nachbesetzungGesichert dienstlicheInteressenEntgegen sonstNichtMehrMoeglich : Bool) : Wertung :=
-  if nachbesetzungNoetig && !nachbesetzungGesichert then .offen
+def bewilligung (zulaessig nachbesetzungNoetig nachbesetzungGesichert dienstlicheInteressenEntgegen sonstNichtMehrMoeglich : Bool) : Wertung :=
+  if !zulaessig then .nein
+  else if nachbesetzungNoetig && !nachbesetzungGesichert then .offen
   else .ofBool (!dienstlicheInteressenEntgegen || sonstNichtMehrMoeglich)
 
-example : bewilligung true true false false = .ja ∧ bewilligung false false true true = .ja ∧ bewilligung false false true false = .nein ∧
-    bewilligung true false false true = .offen := by decide
+example : bewilligung true true true false false = .ja ∧ bewilligung true false false true true = .ja ∧
+    bewilligung true false false true false = .nein ∧ bewilligung true true false false true = .offen ∧
+    bewilligung false true true false false = .nein := by decide
 
 /-- § 61 Abs 16 Z 4 und 5: Wochen-Werteinheiten (Hundertstel), die für eine Freistellung von `prozent` der Lehrverpflichtung für ein ganzes Schuljahr
     abzubuchen sind: 720 bei 100 %, sonst anteilig; zulässig von 50 bis 100 %.
@@ -442,8 +456,8 @@ example : kustodiatBS true true = some 15320 ∧ kustodiatBS true false = some 7
     uebertragbar 5 5 = false := by decide
 
 /-- § 61e Abs 1: Land- und forstwirtschaftliche Berufsschulen (auftragsgemäß): Klassenvorstand 206,60 € (mehr als drei Klassen doppelt), Sammlung
-    76,50 €, Lehrwerkstätte 151,70 €; Sammlung und Werkstätte müssen organisationsmäßig vorgesehen sein, tatsächlich bestehen und dürfen nicht von
-    anderen besorgt werden (`voraussetzungen`).
+    76,50 €, Lehrwerkstätte 151,70 €; Sammlung und Werkstätte müssen organisationsmäßig vorgesehen sein und tatsächlich bestehen, Sammlungen (nicht
+    die Werkstätte) dürfen zudem nicht von anderen Bediensteten besorgt werden (`voraussetzungen`: die für die Tätigkeit geltenden).
     @key p61e/abs1/satz1 @key p61e/abs1/z1 @key p61e/abs1/z2 @key p61e/abs1/z3 -/
 inductive LfTaetigkeit where
   | klassenvorstand (klassen : Nat)
@@ -466,7 +480,8 @@ example : lfBerufsschule true false (.klassenvorstand 3) = some 20660 ∧ lfBeru
 /-- § 61e Abs 2 Z 1 bis 4: Land- und forstwirtschaftliche Fachschulen: Klassenvorstand (L 1 261,60 €, sonst 234,00 €, mehr als drei Klassen
     doppelt); Büchereien und Lehrmittel nach Z 2 (206,60 € / 179,30 €); Bewegung und Sport, Schreib- und Büromaschinen, Lehrmittel für den
     allgemeinbildenden Unterricht nach Z 3 (171,80 € / 151,70 €); Lehrwerkstätte nach Z 4 (171,80 € / 151,70 € für L 2, L 3). Die Sammlungen müssen
-    organisationsmäßig vorgesehen sein, tatsächlich bestehen und nicht von anderen besorgt werden (`voraussetzungen`).
+    organisationsmäßig vorgesehen sein, tatsächlich bestehen und nicht von anderen besorgt werden, die Werkstätte nur die ersten beiden
+    (`voraussetzungen`).
     @key p61e/abs2/satz1 @key p61e/abs2/z1 @key p61e/abs2/z2 @key p61e/abs2/z3 @key p61e/abs2/z4 -/
 inductive LfFach where
   | klassenvorstand (klassen : Nat) | sammlungZ2 | sammlungZ3 | werkstaetteZ4
@@ -478,12 +493,13 @@ def lfFachschule (auftragsgemaess : Bool) (g : LGruppe) (t : LfFach) (voraussetz
   | .klassenvorstand k => some ((if l1 then 26160 else 23400) * if 3 < k then 2 else 1)
   | .sammlungZ2 => if voraussetzungen then some (if l1 then 20660 else 17930) else none
   | .sammlungZ3 => if voraussetzungen then some (if l1 then 17180 else 15170) else none
-  | .werkstaetteZ4 => if voraussetzungen then some (if l1 then 17180 else 15170) else none
+  | .werkstaetteZ4 => if voraussetzungen && g ≠ .lph then some (if l1 then 17180 else 15170) else none
 
 example : lfFachschule true .l1 (.klassenvorstand 3) false = some 26160 ∧ lfFachschule true .l2a1 (.klassenvorstand 4) false = some 46800 ∧
     lfFachschule true .l1 .sammlungZ2 true = some 20660 ∧ lfFachschule true .l3 .sammlungZ2 true = some 17930 ∧
     lfFachschule true .l1 .sammlungZ3 true = some 17180 ∧ lfFachschule true .l2a2 .sammlungZ3 true = some 15170 ∧
     lfFachschule true .l1 .werkstaetteZ4 true = some 17180 ∧ lfFachschule true .l3 .werkstaetteZ4 true = some 15170 ∧
+    lfFachschule true .lph .werkstaetteZ4 true = none ∧
     lfFachschule true .l1 .sammlungZ2 false = none ∧ lfFachschule true .l1 .sammlungZ3 false = none ∧ lfFachschule true .l1 .werkstaetteZ4 false = none ∧ lfFachschule false .l1 (.klassenvorstand 1) true = none := by decide
 
 /-- § 61e Abs 6: Höchstens drei der in Abs 1 Z 1 bis 3 und Abs 2 Z 1 bis 4 genannten Sammlungen je Lehrperson.

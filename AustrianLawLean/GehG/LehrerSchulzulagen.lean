@@ -28,8 +28,9 @@ Keine gefunden.
 
 ## Befunde
 
-* Die Klassenlehrerzulage für mehrere Schulstufen hängt nicht davon ab, ob ein Kind mit sonderpädagogischem Förderbedarf in der Klasse ist
-  (`gehg_mehrstufenzulage_ohne_foerderbedarf`).
+* Die Klassenlehrerzulage für mehrere Schulstufen gebührt nicht, wenn der Anlass allein der Unterricht von Kindern mit sonderpädagogischem
+  Förderbedarf ist
+  (`gehg_mehrstufenzulage_nicht_wegen_foerderbedarf`).
 
 ## Annahmen
 
@@ -47,13 +48,13 @@ Keine gefunden.
 ## Mutation
 
 `tools/mutiere.py` (2. Jänner 2027): 466 Mutanten, 416 gültig, 410 getötet, 6 überlebt. Die Überlebenden sind durch zusätzliche Beispiele
-getötet (Nachprüfung der betroffenen Definitionen ohne Überlebende). Ohne brechenden Mutanten bleibt `gehg_mehrstufenzulage_ohne_foerderbedarf`: der Satz sagt,
-dass der Förderbedarf das Ergebnis nicht ändert (Unabhängigkeit); ein Mutant der Beträge trifft beide Seiten gleich.
+getötet (Nachprüfung der betroffenen Definitionen ohne Überlebende). Die Endkontrolle hat danach
+`klassenlehrerMehrstufen` geändert; der Lauf wurde nicht wiederholt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 59a, 59b, 59c GehG 1956 | `gehg_mehrstufenzulage_ohne_foerderbedarf`, `gehg_bereichsleitung_kleiner_cluster`
+-- Modultabelle: §§ 59a, 59b, 59c GehG 1956 | `gehg_mehrstufenzulage_nicht_wegen_foerderbedarf`, `gehg_bereichsleitung_kleiner_cluster`
 
 namespace AustrianLawLean.GehG.LehrerSchulzulagen
 
@@ -65,16 +66,18 @@ open AustrianLawLean.GehG.LehrerDienstzulagen (unterschied anteilig)
 /-! ## § 59a Dienstzulagen an Volksschulen, Sonderschulen, Praxisschulen -/
 
 /-- § 59a Abs 1: Klassenlehrer an Volks- oder Sonderschulklassen mit mehreren Schulstufen: 125,50 €; an ungeteilten einklassigen Schulen und
-    geteilten Klassen zweiklassiger Schulen 190,50 €. Nicht schon wegen Kindern mit sonderpädagogischem Förderbedarf (`_foerderbedarf`).
+    geteilten Klassen zweiklassiger Schulen 190,50 €. Nicht, wenn die mehreren Schulstufen nur aus Anlass von Kindern mit
+    sonderpädagogischem Förderbedarf bestehen (`nurWegenFoerderbedarf`); solche Kinder in einer ohnehin mehrstufigen Klasse schaden nicht.
     @key p59a/abs1 -/
-def klassenlehrerMehrstufen (mehrereSchulstufen einklassigOderZweiklassigGeteilt _foerderbedarf : Bool) : Option Nat :=
-  if !mehrereSchulstufen then none else some (if einklassigOderZweiklassigGeteilt then 19050 else 12550)
+def klassenlehrerMehrstufen (mehrereSchulstufen einklassigOderZweiklassigGeteilt nurWegenFoerderbedarf : Bool) : Option Nat :=
+  if !mehrereSchulstufen || nurWegenFoerderbedarf then none else some (if einklassigOderZweiklassigGeteilt then 19050 else 12550)
 
-theorem gehg_mehrstufenzulage_ohne_foerderbedarf (m e : Bool) : klassenlehrerMehrstufen m e true = klassenlehrerMehrstufen m e false := by
-  cases m <;> cases e <;> rfl
+theorem gehg_mehrstufenzulage_nicht_wegen_foerderbedarf (m e : Bool) :
+    klassenlehrerMehrstufen m e true = none ∧ klassenlehrerMehrstufen true false false = some 12550 := by
+  cases m <;> cases e <;> decide
 
-example : klassenlehrerMehrstufen true false false = some 12550 ∧ klassenlehrerMehrstufen true true true = some 19050 ∧
-    klassenlehrerMehrstufen false true true = none := by decide
+example : klassenlehrerMehrstufen true false false = some 12550 ∧ klassenlehrerMehrstufen true true false = some 19050 ∧
+    klassenlehrerMehrstufen false true false = none := by decide
 
 /-- § 59a Abs 2 und 2a: Zweisprachige Klassen mit Befähigung in beiden Sprachen und tatsächlichem Unterricht in beiden: 125,50 €; sonst
     Lehrpersonen nach § 16a Z 3 Minderheiten-Schulgesetz für Kärnten mit Zusatzausbildung in Slowenisch: 27,30 €.
@@ -148,12 +151,13 @@ example : zielgruppe .z1 .l2a1 = some .l2a2 ∧ zielgruppe .z1 .l2a2 = some .l1 
 
 /-- § 59a Abs 4, 5 und 5a: Höhe in Cent: Unterschied zum Gehalt (samt Dienstalterszulage), das bei Ernennung in die Zielgruppe gebührte
     (`gehaltZiel`, bei § 64a nach Abs 5a Z 1), bei Abs 4 Z 3 mindestens 151,70 €, bei halbem Umfang halb. Keine Zulage, wenn die Gruppe nicht
-    genannt ist, die Betrauung nicht ganzjährig ist (dann § 60 Abs 6) oder dasselbe Studierende schon eine andere Lehrperson vergütet bekommt.
+    genannt ist, die verlangte Dauer fehlt (`dauerErfuellt`: ganzjährig; bei Z 3 lit c an Berufsschulen auch lehrgangsmäßig; Z 3 lit b verlangt keine; sonst
+    § 60 Abs 6) oder für dieselben Studierenden in derselben Klasse schon eine andere Lehrperson die Zulage erhält.
     `none` auch, wenn das Vergleichsgehalt nicht höher ist und der Mindestbetrag nicht greift.
     @key p59a/abs4 @key p59a/abs5 @key p59a/abs5a -/
-def praxisZulage (f : Praxisfall) (g : LGruppe) (ganzjaehrig andereVerguetetStudierenden : Bool) (gehaltEigen gehaltZiel : Nat)
+def praxisZulage (f : Praxisfall) (g : LGruppe) (dauerErfuellt andereVerguetetStudierenden : Bool) (gehaltEigen gehaltZiel : Nat)
     (halberUmfang : Bool) : Option (Nat × Nat) :=
-  if !(gruppenAbs4 f).contains g || !ganzjaehrig || andereVerguetetStudierenden then none
+  if !(gruppenAbs4 f).contains g || !dauerErfuellt || andereVerguetetStudierenden then none
   else
     let voll : Option Nat :=
       if f = .z3 then some (max 15170 (gehaltZiel - gehaltEigen)) else unterschied gehaltEigen gehaltZiel

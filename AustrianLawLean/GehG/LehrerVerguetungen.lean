@@ -40,6 +40,10 @@ Keine gefunden.
 ## Annahmen
 
 * Anteile und Promillesätze sind ab- und aufgerundet ausgegeben.
+* § 63b Abs 8: Die Erhöhung je Kandidatin oder Kandidat zählt einmal je Klasse. Nach einer anderen Lesart erhöht sie den Betrag jeder
+  Monatswochenstunde, weil Abs 4 die Abgeltung „für jede Monatswochenstunde“ nennt; der Text entscheidet das nicht.
+* § 65 Abs 5: Übersteigen die Zeiten fünf Jahre und stammt nur ein Teil aus der Schulleitung in L 1, werden diese zuerst angerechnet (günstigste
+  Lesart); die Reihenfolge nennt der Text nicht.
 * § 65 Abs 4 und 5: Die angerechneten Zeiten zählen für die Fixgehaltsstufe 2 und verlängern die Verweildauer dort um dieselbe Zeit; gerechnet in
   Monaten. Die Wirksamkeitstermine nach § 8 Abs 3 und die Hemmung nach § 10 sind Sache der aufrufenden Stelle (`GehG.Einstufung`).
 
@@ -185,18 +189,19 @@ def hoechstGruppen (kandidaten : Nat) : Nat := (kandidaten + 19) / 20
 example : arbeitsgruppe 352235 4 = (35223, 35224) ∧ hoechstGruppen 20 = 1 ∧ hoechstGruppen 21 = 2 ∧ hoechstGruppen 0 = 0 := by decide
 
 /-- § 63b Abs 4 bis 8: Vorbereitung auf die mündliche Prüfung nach der Klausur an Schulen für Berufstätige: je Monatswochenstunde (Hundertstel)
-    301,90 € (L PH, L 1) oder 263,00 € (andere), unter einer Stunde anteilig, dazu je Kandidatin 39,20 € oder 34,60 €. Eine gemeinsam
+    301,90 € (L PH, L 1) oder 263,00 € (andere), unter einer Stunde anteilig, dazu je Kandidatin 39,20 € oder 34,60 €, unter
+    einer Stunde ebenso anteilig (Abs 8 letzter Satz). Eine gemeinsam
     unterrichtete Gruppe aus mehreren Klassen zählt als eine Klasse; mehrere Termine: nur einmal.
     @key p63b/abs4 @key p63b/abs8 -/
 def muendlichVorbereitung (g : LGruppe) (monatswochenstundenHundertstel kandidaten : Nat) : Nat × Nat :=
   let hoch := g = .l1 || g = .lph
   let satz := if hoch then 30190 else 26300
   let zuschlag := if hoch then 3920 else 3460
-  let (u, o) := abUndAuf (satz * monatswochenstundenHundertstel) 100
-  (u + zuschlag * kandidaten, o + zuschlag * kandidaten)
+  abUndAuf (satz * monatswochenstundenHundertstel + zuschlag * kandidaten * min monatswochenstundenHundertstel 100) 100
 
-example : muendlichVorbereitung .l1 100 0 = (30190, 30190) ∧ muendlichVorbereitung .lph 50 3 = (26855, 26855) ∧
-    muendlichVorbereitung .l2a1 100 2 = (33220, 33220) ∧ muendlichVorbereitung .l3 25 0 = (6575, 6575) := by decide
+example : muendlichVorbereitung .l1 100 0 = (30190, 30190) ∧ muendlichVorbereitung .lph 50 3 = (20975, 20975) ∧
+    muendlichVorbereitung .l2a1 100 2 = (33220, 33220) ∧ muendlichVorbereitung .l3 25 0 = (6575, 6575) ∧
+    muendlichVorbereitung .l1 200 2 = (68220, 68220) ∧ muendlichVorbereitung .l1 0 5 = (0, 0) := by decide
 
 /-- § 63b Abs 5: War der Gegenstand in der maßgebenden Klasse nicht stundenplanmäßig, zählen die Monatswochenstunden des letzten Unterrichts.
     @key p63b/abs5 -/

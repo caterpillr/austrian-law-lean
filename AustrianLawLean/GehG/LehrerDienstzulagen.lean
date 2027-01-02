@@ -84,7 +84,7 @@ def unterschied (eigen vergleich : Nat) : Option Nat := if eigen < vergleich the
 example : unterschied 300000 310000 = some 10000 ∧ unterschied 300000 300000 = none ∧ unterschied 300000 290000 = none := by decide
 
 /-- § 58 Abs 7 (hier angeordnet): Zulage im Verhältnis `teil / voll`, ab- und aufgerundet; `none`: `voll` ist 0 oder kleiner als `teil`. Anzuwenden
-    auf die Zulagen des § 59 Abs 7 bis 12 und § 60 Abs 2 und 3.
+    auf die Zulagen des § 59 Abs 4a, 5 (sinngemäß) und 7 bis 12 und des § 60 Abs 2 und 3; § 59 Abs 6 ordnet sie nicht an.
     @key p59/abs7/s1/satz3 @key p59/abs8/s1/satz3 @key p59/abs9/s1/satz3 @key p59/abs10/s1/satz2 @key p59/abs11/s1/satz3
     @key p59/abs12/s1/satz3 @key p60/abs2/s1 @key p60/abs3/s1/satz3 -/
 def anteilig (zulage teil voll : Nat) : Option (Nat × Nat) := anteiligeZulage zulage teil voll
@@ -301,17 +301,19 @@ inductive Fall60 where
   deriving DecidableEq, Repr
 
 /-- § 60 Abs 1: Gebührt die Zulage nach Abs 1 dem Grunde nach? Z 1: L 2a 1 ohne die Voraussetzungen für L 2a 2, auf L-2a-2-Arbeitsplatz; Z 2, 3:
-    L 2b 1 ohne die alten Voraussetzungen für L 2b 2 beziehungsweise L 2b 3, auf dem Arbeitsplatz dieser Gruppe.
+    L 2b 1 ohne die alten Voraussetzungen für L 2b 2 beziehungsweise L 2b 3, auf dem Arbeitsplatz dieser Gruppe. Nicht für L 2b 1 mit dem
+    Ernennungserfordernis ausschließlich nach Z 26.2 lit b oder Z 26.8 (`nurAbs4`): Für sie gilt Abs 1 nicht (Abs 4 letzter Halbsatz).
     @key p60/abs1 -/
-def grund60 (g : LGruppe) (fall : Fall60) (erfuelltZielerfordernisse aufZielArbeitsplatz : Bool) : Bool :=
-  !erfuelltZielerfordernisse && aufZielArbeitsplatz && match fall with
+def grund60 (g : LGruppe) (fall : Fall60) (erfuelltZielerfordernisse aufZielArbeitsplatz nurAbs4 : Bool) : Bool :=
+  !(nurAbs4 && g = .l2b1) && !erfuelltZielerfordernisse && aufZielArbeitsplatz && match fall with
     | .z1 => g = .l2a1
     | .z2 => g = .l2b1
     | .z3 => g = .l2b1
 
-example : grund60 .l2a1 .z1 false true = true ∧ grund60 .l2b1 .z2 false true = true ∧ grund60 .l2b1 .z3 false true = true ∧
-    grund60 .l2b1 .z1 false true = false ∧ grund60 .l2a1 .z2 false true = false ∧ grund60 .l2a1 .z3 false true = false ∧
-    grund60 .l2a1 .z1 true true = false ∧ grund60 .l2a1 .z1 false false = false := by decide
+example : grund60 .l2a1 .z1 false true false = true ∧ grund60 .l2b1 .z2 false true false = true ∧ grund60 .l2b1 .z3 false true false = true ∧
+    grund60 .l2b1 .z1 false true false = false ∧ grund60 .l2a1 .z2 false true false = false ∧ grund60 .l2a1 .z3 false true false = false ∧
+    grund60 .l2a1 .z1 true true false = false ∧ grund60 .l2a1 .z1 false false false = false ∧ grund60 .l2b1 .z2 false true true = false ∧
+    grund60 .l2b1 .z3 false true true = false ∧ grund60 .l2a1 .z1 false true true = true := by decide
 
 /-- § 60 Abs 1a: Höhe nach dem Besoldungsdienstalter in Monaten: Z 1 114,20 €, ab 17 Jahren 6 Monaten 131,60 €; Z 2 ebenso ab 18 Jahren 6 Monaten;
     Z 3 208,00 €.
@@ -328,15 +330,16 @@ example : betrag60 .z1 209 = 11420 ∧ betrag60 .z1 210 = 13160 ∧ betrag60 .z2
 /-- § 60 Abs 2: Obergrenze: der Unterschied zum Vergleichsgehalt (Z 1: L 2a 2 in gleicher Gehaltsstufe; Z 2, 3: L 2a 1 bei Überstellung). `none`,
     wenn das Vergleichsgehalt nicht höher ist (Text schweigt). Aliquot nach § 58 Abs 7.
     @key p60/abs2 -/
-def zulage60 (g : LGruppe) (fall : Fall60) (erfuelltZielerfordernisse aufZielArbeitsplatz : Bool) (bdaMonate gehaltEigen gehaltVergleich : Nat) :
-    Option Nat :=
-  if !grund60 g fall erfuelltZielerfordernisse aufZielArbeitsplatz then none
+def zulage60 (g : LGruppe) (fall : Fall60) (erfuelltZielerfordernisse aufZielArbeitsplatz nurAbs4 : Bool)
+    (bdaMonate gehaltEigen gehaltVergleich : Nat) : Option Nat :=
+  if !grund60 g fall erfuelltZielerfordernisse aufZielArbeitsplatz nurAbs4 then none
   else (unterschied gehaltEigen gehaltVergleich).map (fun d => min d (betrag60 fall bdaMonate))
 
 theorem gehg_dienstzulage60_gedeckelt :
-    zulage60 .l2a1 .z1 false true 0 300000 305000 = some 5000 ∧ zulage60 .l2a1 .z1 false true 0 300000 400000 = some 11420 ∧
-    zulage60 .l2a1 .z1 false true 300 300000 400000 = some 13160 ∧ zulage60 .l2b1 .z3 false true 0 260000 400000 = some 20800 ∧
-    zulage60 .l2a1 .z1 false true 0 300000 300000 = none ∧ zulage60 .l2a1 .z1 true true 0 300000 400000 = none := by decide
+    zulage60 .l2a1 .z1 false true false 0 300000 305000 = some 5000 ∧ zulage60 .l2a1 .z1 false true false 0 300000 400000 = some 11420 ∧
+    zulage60 .l2a1 .z1 false true false 300 300000 400000 = some 13160 ∧ zulage60 .l2b1 .z3 false true false 0 260000 400000 = some 20800 ∧
+    zulage60 .l2a1 .z1 false true false 0 300000 300000 = none ∧
+    zulage60 .l2a1 .z1 true true false 0 300000 400000 = none ∧ zulage60 .l2b1 .z3 false true true 0 260000 400000 = none := by decide
 
 /-- § 60 Abs 3: L 3 ohne die Befähigungen nach § 58 Abs 5 Z 3 oder 4 in einer solchen Verwendung (Z 1), Religionslehrpersonen L 3 an Mittel-,
     Sonder- oder Polytechnischen Schulen (Z 2): 75,10 €, an Polytechnischen Schulen um 63,70 € mehr.
