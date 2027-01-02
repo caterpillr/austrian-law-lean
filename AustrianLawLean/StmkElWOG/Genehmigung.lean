@@ -45,7 +45,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Vor dem 15. Juli 2023 gibt `genehmigungspflicht` `offen` aus, vor dem 30. Juni 2022 ebenso `erloschen17`. In der Fassung davor
 (21. März 2018 bis 29. Juni 2022, im RIS gelesen) lauteten die heutigen Z 1 und Z 2 gleich (damals Z 1 und Z 3). War die Frist schon vor dem
-21. März 2018 um, steht ein Erlöschen nicht fest (`offen`), weil die Fassung von 2005 nicht gelesen ist.
+21. März 2018 um, stehen Erlöschen und Fortbestand nicht fest (`offen`), weil die Fassung von 2005 nicht gelesen ist.
+Wurde die Genehmigung vor dem 30. Juni 2022 rechtskräftig, antwortet `erloschen17` nie `nein`: Sie kann nach der früheren Z 2 erloschen sein.
 
 ## Befunde
 
@@ -61,7 +62,7 @@ Vor dem 15. Juli 2023 gibt `genehmigungspflicht` `offen` aus, vor dem 30. Juni 2
 * §§ 6 bis 16 (Antrag, Parteien, Genehmigungsvoraussetzungen, Auflassung); § 11 Abs 8 (Anzeige der Fertigstellung): nur als Eingabe
   `angezeigt` im Erlöschen.
 * Die frühere Z 2 des § 17 Abs 1 (bis 29. Juni 2022): Erlöschen, wenn der Betrieb nicht innerhalb eines Jahres nach Rechtskraft der
-  Betriebsgenehmigung aufgenommen wurde. Eine ältere Genehmigung kann schon danach erloschen sein.
+  Betriebsgenehmigung aufgenommen wurde. Eine ältere Genehmigung kann schon danach erloschen sein (`erloschen17`: `offen` statt `nein`).
 * § 17 Abs 1 Z 3 (Verzicht) als Eingabe; § 17 Abs 4 (Vorkehrungen bei Betriebsunterbrechung, Anzeigepflicht nach einem Monat) und Abs 5.
 * § 19a (Enteignung) und § 20 bis 20a (Netzzugang, Regelzonen): nicht berührt.
 * Die Verordnung über die Einbeziehung weiterer Stadtteile in das Schutzgebiet nach dem Grazer Altstadterhaltungsgesetz 2008
@@ -116,22 +117,24 @@ def genehmigungspflicht (stichtag : Datum) (kw : Nat) (photovoltaik : Bool) (ern
     vor Fristablauf gestellter Verlängerungsantrag ist noch nicht entschieden (hemmt die Frist, Abs 2). -/
 def erloeschenZ1 (rechtskraft stichtag : Datum) (angezeigt anhaengig entschieden : Wertung) : Wertung :=
   if Datum.le fassungAb17 stichtag then
-    jaErstAb vorfassungAb17 (rechtskraft.plusJahre 5) (erloschenNachFrist rechtskraft 5 stichtag (oder angezeigt anhaengig) entschieden)
+    nurAb vorfassungAb17 (rechtskraft.plusJahre 5) (erloschenNachFrist rechtskraft 5 stichtag (oder angezeigt anhaengig) entschieden)
   else offen
 
 /-- § 17 Abs 1 Z 2: der Betrieb der gesamten Anlage ist durch mehr als fünf Jahre unterbrochen (`seit`: Beginn der Unterbrechung;
     `wiederBetrieb`: bis zum Fristende wieder in Betrieb). -/
 def erloeschenZ2 (seit stichtag : Datum) (wiederBetrieb anhaengig entschieden : Wertung) : Wertung :=
   if Datum.le fassungAb17 stichtag then
-    jaErstAb vorfassungAb17 (seit.plusJahre 5) (erloschenNachFrist seit 5 stichtag (oder wiederBetrieb anhaengig) entschieden)
+    nurAb vorfassungAb17 (seit.plusJahre 5) (erloschenNachFrist seit 5 stichtag (oder wiederBetrieb anhaengig) entschieden)
   else offen
 
-/-- § 17 Abs 1 insgesamt: erloschen nach Z 1 oder Z 2, oder mit Verzichtserklärung (Z 3, `verzicht`). -/
+/-- § 17 Abs 1 insgesamt: erloschen nach Z 1 oder Z 2, oder mit Verzichtserklärung (Z 3, `verzicht`).
+    Ist die Genehmigung vor dem 30. Juni 2022 rechtskräftig geworden, tritt `offen` an die Stelle von `nein`: Die frühere Z 2
+    (Betriebsaufnahme binnen eines Jahres nach der Betriebsgenehmigung) ist nicht gebaut. -/
 def erloschen17 (rechtskraft seit stichtag : Datum) (angezeigt wiederBetrieb verzicht anhaengig1 entschieden1 anhaengig2 entschieden2 : Wertung) : Wertung :=
   if Datum.le fassungAb17 stichtag then
     oder (oder (erloeschenZ1 rechtskraft stichtag angezeigt anhaengig1 entschieden1)
                (erloeschenZ2 seit stichtag wiederBetrieb anhaengig2 entschieden2))
-         verzicht
+         (oder verzicht (if Datum.lt rechtskraft fassungAb17 then offen else nein))
   else offen
 
 /-! ## Beispiele -/
@@ -163,7 +166,9 @@ example : erloeschenZ1 ⟨2013, 3, 20⟩ ⟨2026, 1, 2⟩ nein nein nein = offen
 example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 11⟩ nein ja nein = nein := by decide
 
 /-- Ganzes Erlöschen: die Verzichtserklärung (Z 3) genügt allein; die Unterbrechung nach Z 2 ohne Wiederaufnahme auch. -/
-example : erloschen17 ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩ ja ja nein nein nein nein nein = nein := by decide
+example : erloschen17 ⟨2022, 6, 30⟩ ⟨2022, 6, 30⟩ ⟨2026, 1, 1⟩ ja ja nein nein nein nein nein = nein := by decide
+/-- Rechtskraft vor dem 30. Juni 2022: Das Erlöschen nach der früheren Z 2 ist nicht geprüft, daher `offen`. -/
+example : erloschen17 ⟨2022, 6, 29⟩ ⟨2022, 6, 29⟩ ⟨2026, 1, 1⟩ ja ja nein nein nein nein nein = offen := by decide
 example : erloschen17 ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩ ja nein nein nein nein nein nein = ja := by decide
 example : erloschen17 ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩ ja ja ja nein nein nein nein = ja := by decide
 
@@ -182,8 +187,8 @@ theorem stmk_genehmigung_pv (kw : Nat) : genehmigungspflichtLeistung kw true nei
 theorem stmk_erloeschen_fristen (seit stichtag : Datum) (anhaengig entschieden : Wertung)
     (h : Datum.le stichtag (seit.plusJahre 5) = true) :
     erloeschenZ2 seit stichtag nein anhaengig entschieden ≠ ja := by
-  unfold erloeschenZ2 jaErstAb
+  unfold erloeschenZ2 nurAb
   rw [erloschen_nicht_vor_fristende _ _ _ _ _ h]
-  split <;> simp
+  split <;> (try split) <;> simp
 
 end AustrianLawLean.StmkElWOG

@@ -53,7 +53,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Vor dem 22. November 2024 gibt `bewilligungspflicht` `offen` aus, vor dem 23. Juni 2018 ebenso `erloschen` (§ 16). In der Fassung davor
 (30. August 2008 bis 22. Juni 2018, im RIS gelesen) kam es nach Z 1 auf die Fertigstellung selbst an, nicht auf ihre Anzeige; Z 2 und Z 3
-lauteten gleich. War die Frist der Z 1 schon vor dem 23. Juni 2018 um, steht ein Erlöschen deshalb nicht fest (`offen`), ebenso bei Z 2
+lauteten gleich. War die Frist der Z 1 schon vor dem 23. Juni 2018 um, stehen Erlöschen und Fortbestand deshalb nicht fest (`offen`), ebenso bei Z 2
 und Z 3, wenn sie vor dem 30. August 2008 um war.
 
 ## Befunde
@@ -136,20 +136,20 @@ def bewilligungspflicht (stichtag : Datum) (art : Art) (kw : Nat) (erneuerbar au
     einen solchen Antrag ist entschieden (bewilligt oder abgewiesen). -/
 def erloeschenZ1 (rechtskraft stichtag : Datum) (fertigAngezeigt anhaengig entschieden : Wertung) : Wertung :=
   if Datum.le fassungAb16 stichtag then
-    jaErstAb fassungAb16 (rechtskraft.plusJahre 5) (erloschenNachFrist rechtskraft 5 stichtag (oder fertigAngezeigt anhaengig) entschieden)
+    nurAb fassungAb16 (rechtskraft.plusJahre 5) (erloschenNachFrist rechtskraft 5 stichtag (oder fertigAngezeigt anhaengig) entschieden)
   else offen
 
 /-- § 16 Abs 1 Z 2: der regelmäßige Betrieb wird nicht innerhalb eines Jahres nach der Fertigstellung aufgenommen. -/
 def erloeschenZ2 (fertig stichtag : Datum) (aufgenommen anhaengig entschieden : Wertung) : Wertung :=
   if Datum.le fassungAb16 stichtag then
-    jaErstAb vorfassungAb16 (fertig.plusJahre 1) (erloschenNachFrist fertig 1 stichtag (oder aufgenommen anhaengig) entschieden)
+    nurAb vorfassungAb16 (fertig.plusJahre 1) (erloschenNachFrist fertig 1 stichtag (oder aufgenommen anhaengig) entschieden)
   else offen
 
 /-- § 16 Abs 1 Z 3: der Betrieb der gesamten Anlage ist durch mehr als fünf Jahre unterbrochen (Beginn der Unterbrechung `seit`,
     `wiederBetrieb`: bis zum Fristende wieder in Betrieb). -/
 def erloeschenZ3 (seit stichtag : Datum) (wiederBetrieb anhaengig entschieden : Wertung) : Wertung :=
   if Datum.le fassungAb16 stichtag then
-    jaErstAb vorfassungAb16 (seit.plusJahre 5) (erloschenNachFrist seit 5 stichtag (oder wiederBetrieb anhaengig) entschieden)
+    nurAb vorfassungAb16 (seit.plusJahre 5) (erloschenNachFrist seit 5 stichtag (oder wiederBetrieb anhaengig) entschieden)
   else offen
 
 /-- § 16 Abs 1 insgesamt: erloschen, wenn Z 1 bis Z 3 gelten oder Z 4 (`frist12`: Frist des § 12 Abs 5 abgelaufen) oder Z 5
@@ -220,8 +220,8 @@ theorem ooe_bewilligung_frei (art : Art) (kw : Nat) (h : kw ≤ schwelleKW art) 
 theorem ooe_erloeschen_frist (rechtskraft stichtag : Datum) (anhaengig entschieden : Wertung)
     (h : Datum.le stichtag (rechtskraft.plusJahre 5) = true) :
     erloeschenZ1 rechtskraft stichtag nein anhaengig entschieden ≠ ja := by
-  unfold erloeschenZ1 jaErstAb
+  unfold erloeschenZ1 nurAb
   rw [erloschen_nicht_vor_fristende _ _ _ _ _ h]
-  split <;> simp
+  split <;> (try split) <;> simp
 
 end AustrianLawLean.OoeElWOG

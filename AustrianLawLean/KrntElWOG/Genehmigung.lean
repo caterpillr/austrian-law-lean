@@ -51,7 +51,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Vor dem 15. August 2024 geben `genehmigungspflicht`, `vereinfacht` und `vereinfachtesVerfahren` `offen` aus; die Fassung
 davor ist nicht gelesen. Die Fristen des § 15 gelten seit dem 1. März 2012 (K-ElWOG 2011); für Tage davor geben die Funktionen `offen` aus. Liegt
-schon der Beginn der Frist (etwa die Rechtskraft) vor dem 1. März 2012, steht ein Erlöschen nicht fest (`offen`): Das Gesetz von 2006 ist
+schon der Beginn der Frist (etwa die Rechtskraft) vor dem 1. März 2012, stehen Erlöschen und Fortbestand nicht fest (`offen`): Das Gesetz von 2006 ist
 nicht gelesen, und § 74 enthält für ältere Genehmigungen keine eigene Regel.
 
 ## Befunde
@@ -141,20 +141,20 @@ def fassungAb15 : Datum := ⟨2012, 3, 1⟩
 /-- § 15 Abs 1 lit a: Beginn der Errichtung binnen drei Jahren ab Rechtskraft (`begonnen` = bis zum Fristende begonnen). -/
 def erloeschenLitA (rechtskraft stichtag : Datum) (begonnen verlaengert : Wertung) : Wertung :=
   if Datum.le fassungAb15 stichtag then
-    jaErstAb fassungAb15 rechtskraft (erloschenNachFrist rechtskraft 3 stichtag begonnen verlaengert)
+    nurAb fassungAb15 rechtskraft (erloschenNachFrist rechtskraft 3 stichtag begonnen verlaengert)
   else offen
 
 /-- § 15 Abs 1 lit b: Voraussetzungen für den Betrieb binnen fünf Jahren ab Rechtskraft. -/
 def erloeschenLitB (rechtskraft stichtag : Datum) (voraussetzungen verlaengert : Wertung) : Wertung :=
   if Datum.le fassungAb15 stichtag then
-    jaErstAb fassungAb15 rechtskraft (erloschenNachFrist rechtskraft 5 stichtag voraussetzungen verlaengert)
+    nurAb fassungAb15 rechtskraft (erloschenNachFrist rechtskraft 5 stichtag voraussetzungen verlaengert)
   else offen
 
 /-- § 15 Abs 1 lit c: Betriebsaufnahme binnen eines Jahres ab dem Vorliegen der Voraussetzungen für die Inbetriebnahme
     (`vorliegend` ist dieses Datum). -/
 def erloeschenLitC (vorliegend stichtag : Datum) (aufgenommen verlaengert : Wertung) : Wertung :=
   if Datum.le fassungAb15 stichtag then
-    jaErstAb fassungAb15 vorliegend (erloschenNachFrist vorliegend 1 stichtag aufgenommen verlaengert)
+    nurAb fassungAb15 vorliegend (erloschenNachFrist vorliegend 1 stichtag aufgenommen verlaengert)
   else offen
 
 /-- § 15 Abs 1 lit d: Anzeige der Stilllegung durch den Inhaber (`ja`: erloschen). -/
@@ -164,7 +164,7 @@ def erloeschenLitD (angezeigt : Wertung) : Wertung := angezeigt
     der Betrieb ist bis zum Fristende wieder aufgenommen oder die Unterbrechung ist sachlich gerechtfertigt. -/
 def erloeschenLitE (unterbrochenSeit stichtag : Datum) (erledigt verlaengert : Wertung) : Wertung :=
   if Datum.le fassungAb15 stichtag then
-    jaErstAb fassungAb15 unterbrochenSeit (erloschenNachFrist unterbrochenSeit 5 stichtag erledigt verlaengert)
+    nurAb fassungAb15 unterbrochenSeit (erloschenNachFrist unterbrochenSeit 5 stichtag erledigt verlaengert)
   else offen
 
 /-- § 15 Abs 1 insgesamt: erloschen, wenn eine der Regeln lit a bis lit e erfüllt ist. Jede Frist hat ihre eigene Erstreckung
@@ -238,6 +238,7 @@ example : erloschen ⟨2010, 5, 20⟩ ⟨2010, 5, 20⟩ ⟨2010, 5, 20⟩ ⟨201
 
 /-- Rechtskraft vor dem 1. März 2012: ein Erlöschen steht nicht fest. -/
 example : erloeschenLitA ⟨2012, 2, 29⟩ ⟨2016, 1, 4⟩ nein nein = offen ∧
+    erloeschenLitA ⟨2012, 2, 29⟩ ⟨2016, 1, 4⟩ ja nein = offen ∧
     erloeschenLitA ⟨2012, 3, 1⟩ ⟨2016, 1, 4⟩ nein nein = ja := by decide +kernel
 
 /-- Ohne Ausnahme ist eine Anlage genau dann nach der Leistung genehmigungspflichtig, wenn sie mehr als 500 kW hat. -/
@@ -254,8 +255,8 @@ theorem krnt_vereinfacht_schwelle (kw : Nat) : vereinfachtLeistung kw nein = ja 
 theorem krnt_erloeschen_litb (rechtskraft stichtag : Datum) (verlaengert : Wertung)
     (h : Datum.le stichtag (rechtskraft.plusJahre 5) = true) :
     erloeschenLitB rechtskraft stichtag nein verlaengert ≠ ja := by
-  unfold erloeschenLitB jaErstAb
+  unfold erloeschenLitB nurAb
   rw [erloschen_nicht_vor_fristende _ _ _ _ _ h]
-  split <;> simp
+  split <;> (try split) <;> simp
 
 end AustrianLawLean.KrntElWOG

@@ -36,7 +36,7 @@ theorem frage_agr_stmk_drittel_neun : drittelAntrag 9 2 = some .offen ∧ dritte
 
 /-- **Frage:** Die Teilung unserer steirischen Agrargemeinschaft würde die pflegliche Bewirtschaftung der Teile gefährden. Darf sie trotzdem stattfinden?
     **Antwort:** Nein. Eine Teilung ist nur zulässig, wenn die pflegliche Behandlung und die zweckmäßige Bewirtschaftung nicht gefährdet werden (§ 11 Abs 3 Stmk. AgrGG 1985). Liegt weder eine Gefährdung vor noch ein Nachteil für die Volkswirtschaft oder die Landeskultur, ist die Teilung nach der Rechtsprechung zu bewilligen.
-    Wollen nur einzelne Mitglieder ausscheiden, begründet ein rein privates Interesse allein die Teilung nicht. -/
+    Das gilt auch, wenn nur einzelne Mitglieder ausscheiden wollen: Ihr privates Interesse ersetzt diese Voraussetzungen nicht. -/
 theorem frage_agr_stmk_teilung_gefaehrdet : teilungZulaessig .ja .offen = .nein ∧ teilungZulaessig .nein .nein = .ja := by
   decide
 

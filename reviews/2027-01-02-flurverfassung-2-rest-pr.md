@@ -60,4 +60,5 @@ Kein Build, keine Gates; Fassungsdaten und Dokumentnummern; TFLG 1996, StZLG 198
 - `umlageRechtzeitigAm`: Ein Tag vor der Rechtskraft ergibt `offen` statt `ja`.
 - Frage zur Gegenleistung: Bewertet wird das Recht auf die jährliche Abgabe, nicht ein Ertrag aus dem Anteilsrecht. Die Tiroler Fragen nennen
   jetzt das Gemeindegut, für das allein die Verordnung gilt.
+- LVwG 53.27-390/2025 und VwGH 97/07/0075 passen zusammen: Das private Interesse ersetzt die Bedingungen des § 11 Abs 3 nicht (Frage und Lesart so gefasst).
 - Modultabelle für die fünf Module ergänzt, ECLI der Rechtsprechung nachgetragen.

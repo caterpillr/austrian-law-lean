@@ -27,12 +27,13 @@ Genehmigung nach dem Fristende.
   (§ 16 Abs 2) und Steiermark (§ 17 Abs 2) sagen „hat … zu verlängern“ bei einem Antrag vor Fristablauf.
 * **Frühjahr 2020.** Ob die Zeit vom 22. März bis 30. April 2020 auch hier nicht zählt (§ 2 Abs 1 COVID-19-VwBG nennt die Zeit für einen
   verfahrenseinleitenden Antrag, etwa auf Verlängerung), ist nicht entschieden. Berührt die Frist diesen Zeitraum, ist das Erlöschen bis
-  zum entsprechend späteren Ende `offen`, danach `ja`.
+  zum entsprechend späteren Ende `offen`, danach `ja`. Eine Handlung oder ein Antrag zwischen dem rechnerischen und diesem späteren Ende ist
+  als `offen` einzugeben.
 
 ## Geltungsbeginn
 
 Der Baustein hat keinen eigenen Zeitbezug; die Fassungen der Gesetze stehen in den Modulen der Länder. Wo eine ältere Fassung nicht
-gelesen oder anders ist, macht `jaErstAb` aus `ja` ein `offen`.
+gelesen oder anders ist, gibt `nurAb` `offen` aus.
 
 ## Befunde
 
@@ -55,8 +56,8 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.GrundverkehrFrist (beruehrt2020 spaetestesEnde verlaengertAntrag)
 
 /-- Erlöschen nach einer Frist in vollen Jahren ab `beginn`. `erledigt` heißt: die Handlung ist bis zum rechnerischen Ende
-    erledigt (ja, nein, offen). Wurde erst zwischen dem rechnerischen und dem verschobenen Ende gehandelt oder der Antrag
-    gestellt, ist `offen` einzugeben, denn ob die Verschiebung gilt, ist offen. Ein anhängiger, rechtzeitig gestellter
+    erledigt (ja, nein, offen). Wurde erst zwischen dem rechnerischen und dem spätesten möglichen Ende (verschoben auf den Werktag,
+    verlängert um das Frühjahr 2020) gehandelt oder der Antrag gestellt, ist `offen` einzugeben, denn ob das spätere Ende gilt, ist offen. Ein anhängiger, rechtzeitig gestellter
     Verlängerungsantrag zählt als erledigt, weil er die Frist hemmt. `verlaengert` heißt: das Fristende ist durch eine
     Entscheidung verschoben (bewilligte Verlängerung oder Abweisung nach Hemmung; ja, nein, offen). Ergebnis `ja` heißt: die Genehmigung ist nach dieser Regel erloschen. -/
 def erloschenNachFrist (beginn : Datum) (jahre : Nat) (stichtag : Datum) (erledigt verlaengert : Wertung) : Wertung :=
@@ -74,7 +75,7 @@ def erloschenNachFrist (beginn : Datum) (jahre : Nat) (stichtag : Datum) (erledi
      | nein =>
        (match verlaengert with
         | nein =>
-          if beruehrt2020 beginn rechnerisch
+          if beruehrt2020 beginn ende
               && Datum.le stichtag (spaetestesEnde (verlaengertAntrag beginn rechnerisch)) then offen else ja
         | _ => offen))
 
@@ -106,6 +107,9 @@ example : erloschenNachFrist ⟨2020, 5, 20⟩ 5 ⟨2025, 5, 21⟩ ja nein = nei
 example : erloschenNachFrist ⟨2015, 4, 14⟩ 5 ⟨2020, 5, 4⟩ nein nein = offen ∧
     erloschenNachFrist ⟨2015, 4, 14⟩ 5 ⟨2021, 5, 4⟩ nein nein = ja := by decide +kernel
 
+/-- Rechnerisches Ende am Samstag, 21. März 2020, verschoben auf Montag, 23. März, in den ausgenommenen Zeitraum: am 24. März `offen`. -/
+example : erloschenNachFrist ⟨2015, 3, 21⟩ 5 ⟨2020, 3, 24⟩ nein nein = offen := by decide +kernel
+
 /-- Bis zum rechnerischen Ende erlischt nach der Fristregel nichts, gleich was bis dahin geschehen ist. -/
 theorem erloschen_nicht_vor_fristende (beginn : Datum) (jahre : Nat) (stichtag : Datum) (erledigt verlaengert : Wertung)
     (h : Datum.le stichtag (beginn.plusJahre jahre) = true) :
@@ -114,11 +118,11 @@ theorem erloschen_nicht_vor_fristende (beginn : Datum) (jahre : Nat) (stichtag :
   simp [h]
 
 /-- Schranke für ältere Fassungen: Liegt der maßgebliche Tag (`tag`) vor dem Beginn der gelesenen Fassung (`ab`), steht ein Erlöschen
-    nicht fest, weil damals eine andere Regel gelten konnte. Aus `ja` wird dann `offen`. -/
-def jaErstAb (ab tag : Datum) (x : Wertung) : Wertung :=
-  if x = ja && Datum.lt tag ab then offen else x
+    nicht fest und auch nicht das Gegenteil, weil damals eine andere Regel gelten konnte: `offen`. -/
+def nurAb (ab tag : Datum) (x : Wertung) : Wertung :=
+  if Datum.lt tag ab then offen else x
 
-example : jaErstAb ⟨2018, 6, 23⟩ ⟨2018, 6, 22⟩ ja = offen ∧ jaErstAb ⟨2018, 6, 23⟩ ⟨2018, 6, 23⟩ ja = ja ∧
-    jaErstAb ⟨2018, 6, 23⟩ ⟨2018, 6, 22⟩ nein = nein := by decide
+example : nurAb ⟨2018, 6, 23⟩ ⟨2018, 6, 22⟩ ja = offen ∧ nurAb ⟨2018, 6, 23⟩ ⟨2018, 6, 23⟩ ja = ja ∧
+    nurAb ⟨2018, 6, 23⟩ ⟨2018, 6, 22⟩ nein = offen := by decide
 
 end AustrianLawLean.Elektrizitaet.Erloeschen

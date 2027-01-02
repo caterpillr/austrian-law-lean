@@ -45,6 +45,13 @@ Schwellen (500/501, 1000/1001 kW; Oö 400, 1000, 1000, 400, 5; Stmk PV 999/1000)
 
 - Ältere Genehmigungen: Ein `ja` beim Erlöschen setzte voraus, dass die heutige Regel schon damals galt. Die vorigen Fassungen von § 17
   StmkElWOG 2005 (21. März 2018 bis 29. Juni 2022) und § 16 Oö. ElWOG 2006 (30. August 2008 bis 22. Juni 2018) sind jetzt gelesen; wo eine ältere
-  Fassung anders oder nicht gelesen ist, ist das Ergebnis `offen` (`jaErstAb`). In Kärnten gilt das, wenn die Frist vor dem 1. März 2012 begonnen hat.
+  Fassung anders oder nicht gelesen ist, ist das Ergebnis `offen` (`nurAb`). In Kärnten gilt das, wenn die Frist vor dem 1. März 2012 begonnen hat.
 - Die frühere Z 2 des § 17 Abs 1 StmkElWOG (Betriebsaufnahme binnen eines Jahres) steht unter „Nicht modelliert“.
 - Frühjahr 2020: Der Kopf nannte das Ergebnis nicht gesichert, die Funktion gab `ja`. Jetzt `offen` bis zum spätesten möglichen Ende.
+
+Ein weiterer Agent hat diese Änderungen durchgesehen; daraus folgten:
+
+- Auch ein Ende am Samstag, 21. März 2020, das auf den 23. März rückt, ist erfasst; Handlungen bis zum spätesten möglichen Ende sind als `offen` einzugeben.
+- Für alte Fristen ist auch das Gegenteil (`nein`) nicht mehr festgestellt, sondern `offen`.
+- `erloschen17` antwortet für Genehmigungen von vor dem 30. Juni 2022 nicht mehr `nein` (frühere Z 2 nicht gebaut).
+- Der Befund zur Photovoltaik nennt jetzt auch den Beginn des Zeitraums.

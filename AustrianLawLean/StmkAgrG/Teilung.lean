@@ -36,7 +36,7 @@ deshalb `offen`.
   Ein Teilungshindernis ist `nein`. Der Wortlaut („nur zulässig, wenn“) nennt nur notwendige Bedingungen; nach dem Rechtssatz ist die Teilung
   zu bewilligen, wenn keines der Hindernisse hervorkommt. Das Modell folgt ihm: Stehen beide Hindernisse als nicht gegeben fest, `ja`.
   Für die Singularteilung (Ausscheidung einzelner Mitglieder) begründet ein rein privates Interesse keine Zulässigkeit (LVwG Steiermark
-  53.27-390/2025, 2025-10-22).
+  53.27-390/2025, 2025-10-22): Es ersetzt die Bedingungen des § 11 Abs 3 nicht; eine weitere Bedingung nennt der Rechtssatz nicht.
 * **Körperschaft (§ 2 Abs 3).** Die Pflicht gilt ab fünf Mitgliedern. Darunter sagt der Text nichts, daher `offen`. VwGH 2004/06/0119
   (2005-11-29) hält Agrargemeinschaften nach diesem Gesetz für Körperschaften des öffentlichen Rechts, auch ohne ausdrückliche Bestimmung;
   das Modell nimmt das nicht in die Pflicht auf.
