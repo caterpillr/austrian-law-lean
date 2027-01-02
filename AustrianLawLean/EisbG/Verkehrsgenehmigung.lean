@@ -17,7 +17,8 @@ Wer eine Verkehrsgenehmigung braucht, rechnet `EisbG/Genehmigung.lean` (§ 15).
 
 ## Rechtsprechung
 
-RS-PLATZ
+Abgefragt am 2. Jänner 2027 mit `ris.py judikatur "EisenbahnG 1957 §…" --gericht Vwgh` und `--gericht Vfgh` sowie `ris.py judikatur "EisbG §…" --gericht Justiz` (der OGH führt das Gesetz als „EisbG“; unter „EisenbahnG 1957“ gibt es dort keine Treffer). Gelesen sind die Rechtssätze, nicht die Entscheidungstexte.
+Treffer VwGH/VfGH/OGH: § 15 1/0/0, §§ 15a bis 15k 0/0/0. Der Treffer zu § 15 ist ein Rechtssatz zur Gliederung der §§ 14 und 15 nach der Novelle 2004 (getrennte Genehmigungsgegenstände) und ändert keine Funktion.
 
 ## Spannungen
 
@@ -27,12 +28,13 @@ RS-PLATZ
 
 **Wortlaut:** § 15i Abs 1 lässt bei jeder fehlenden Voraussetzung, also auch bei eröffnetem Konkurs (§ 15c Z 2), die Wahl zwischen Aussetzen und Entziehen. § 15i Abs 3 verlangt in den dort genannten Konkurslagen die Entziehung.
 
-**Rechtsprechung:** dazu keine gelesene Entscheidung.
+**Rechtsprechung:** zu § 15i unter den oben genannten Abfragen kein Rechtssatz.
 
 **Modell:** Abs 3 geht als Sonderregel vor; sonst bleibt es bei der Wahl nach Abs 1 (`konkursfolge`).
 
 ## Annahmen
 
+* Zeitlich: Gerechnet wird die geltende Fassung. § 9b, § 12 Abs 1a, § 14c, § 15c, § 15j Abs 2, § 17 und § 17c gelten in der Fassung BGBl I 115/2024 erst ab dem Tag nach dessen Kundmachung (§ 245 Abs 14); für Sachverhalte davor ist das Modell nicht anwendbar.
 * Die Fünfjahreszeiträume des § 15h Abs 1 werden fortlaufend ab der Verkehrseröffnung gezählt.
 * „Sechs Monate lang eingestellt“ ist erfüllt, wenn seit dem ersten Tag der Einstellung mehr als sechs Monate vergangen sind (also erst am Tag nach dem Monatstag).
 * Die Frist des § 15f ist eine Höchstfrist der Behörde; fällt ihr Ende auf einen freien Tag, ist die Rechtzeitigkeit dazwischen `offen`. Was bei Säumnis gilt, sagt § 15f nicht.
@@ -48,7 +50,7 @@ RS-PLATZ
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 15a bis 15k EisbG: Unterlagen, Zuverlässigkeit, Voraussetzungen, Fristen, Überprüfung, Entzug, Insolvenz, Erlöschen | `bedenken_grenze_ein_jahr`, `konkurs_ohne_grund_waehlbar`, `aussetzung_erhaelt_genehmigung`
+-- Modultabelle: §§ 15a bis 15k EisbG: Unterlagen, Zuverlässigkeit, Voraussetzungen, Fristen, Überprüfung, Entzug, Insolvenz, Erlöschen | `eisbg_bedenken_grenze_ein_jahr`, `eisbg_konkurs_ohne_grund_waehlbar`, `eisbg_aussetzung_erhaelt_genehmigung`
 
 namespace AustrianLawLean.EisbG.Verkehrsgenehmigung
 
@@ -192,7 +194,7 @@ def bedenken (juristisch : Bool) (eintraege : List (Personenrolle × Belastung))
   if eintraege.any (belastet juristisch) then .ja else sonstigeBedenken
 
 /-- **Grenze ein Jahr:** Genau zwölf Monate sind nicht „mehr als einjährig“; ein Tag mehr genügt. Getilgte oder nicht vorsätzliche Taten zählen nicht. -/
-theorem bedenken_grenze_ein_jahr :
+theorem eisbg_bedenken_grenze_ein_jahr :
     bedenken false [(.antragsteller, .urteil true true 12 0 false false)] .nein = .nein ∧
     bedenken false [(.antragsteller, .urteil true true 12 1 false false)] .nein = .ja ∧
     bedenken false [(.antragsteller, .urteil true true 13 0 false false)] .nein = .ja ∧
@@ -376,7 +378,7 @@ example :
     massnahme .offen true false true = .befristungMoeglich ∧ massnahme .nein true false true = .befristungMoeglich ∧
     massnahme .offen true true true = .offen ∧ massnahme .offen true false false = .offen ∧ massnahme .offen false false true = .offen ∧
     massnahme .nein false false false = .keinePflicht ∧ massnahme .nein true true true = .keinePflicht ∧
-    befristungZulaessig 6 = true ∧ befristungZulaessig 7 = false ∧ befristungZulaessig 0 = false := by decide
+    befristungZulaessig 6 = true ∧ befristungZulaessig 1 = true ∧ befristungZulaessig 7 = false ∧ befristungZulaessig 0 = false := by decide
 
 /-- Art des Dienstes, für die die Genehmigung gilt. -/
 inductive Dienstart where
@@ -423,7 +425,7 @@ def konkursfolge (konkursEroeffnet : Bool) (gruende : List Insolvenzgrund) : Mas
   else if gruende.isEmpty then massnahme .ja false false false else .entziehen
 
 /-- **Konkurs:** Mit einem Grund aus Abs 3 ist zwingend zu entziehen, ohne Grund bleibt die Wahl zwischen Aussetzen und Entziehen. -/
-theorem konkurs_ohne_grund_waehlbar :
+theorem eisbg_konkurs_ohne_grund_waehlbar :
     konkursfolge true [] = .aussetzenOderEntziehen ∧ konkursfolge true [.schliessungAngeordnet] = .entziehen ∧
     konkursfolge true [.sanierungsplanAbgelehnt] = .entziehen ∧ konkursfolge false [.bestaetigungVersagt] = .offen := by decide
 
@@ -455,7 +457,7 @@ inductive Ereignis where
 def erloschen (ereignisse : List Ereignis) : Bool := ereignisse.any (fun e => e == .entziehung || e == .tod)
 
 /-- **Aussetzung ist kein Erlöschen.** -/
-theorem aussetzung_erhaelt_genehmigung :
+theorem eisbg_aussetzung_erhaelt_genehmigung :
     erloschen [.aussetzung] = false ∧ erloschen [.befristung, .aussetzung] = false ∧ erloschen [.entziehung] = true ∧ erloschen [.tod] = true := by decide
 
 end AustrianLawLean.EisbG.Verkehrsgenehmigung

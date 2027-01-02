@@ -15,7 +15,12 @@ Ob eine erhebliche Beeinträchtigung vorliegt, ist nach § 11 lit e vom Minister
 
 ## Rechtsprechung
 
-RS-PLATZ
+Abgefragt am 2. Jänner 2027 mit `ris.py judikatur "EisenbahnG 1957 §…" --gericht Vwgh` und `--gericht Vfgh` sowie `ris.py judikatur "EisbG §…" --gericht Justiz` (der OGH führt das Gesetz als „EisbG“; unter „EisenbahnG 1957“ gibt es dort keine Treffer). Gelesen sind die Rechtssätze, nicht die Entscheidungstexte.
+Treffer VwGH/VfGH/OGH: § 18 27/2/1, § 18a 0/0/0, § 18b 4/0/0, § 18c 3/0/0, § 18d 0/0/0.
+
+* **VwGH Ra 2022/03/0044** (ECLI:AT:VWGH:2022:RA2022030044.L05): Das Duldungsrecht nach § 18c gilt »für Eingriffsmaßnahmen von geringerer Intensität«; bei erheblicher Beeinträchtigung braucht es eine Enteignung (L07). So rechnet `duldung`.
+* Die Rechtssätze zu § 18 Abs 2 (Schutz vor Konkurrenz) und zum OGH 8 Ob 515/79 betreffen eine frühere Fassung; dieser Schutz steht nicht mehr im geltenden § 18.
+* Die Rechtssätze zu § 18b (Baugenehmigung und Enteignung) sind Verfahrensrecht außerhalb dieser Funktionen.
 
 ## Annahmen
 
@@ -29,7 +34,7 @@ RS-PLATZ
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 18 bis 18d EisbG: Betriebsrechte, Konkurrenzschutz, Duldungsrecht, Schienenersatzverkehr | `duldung_nur_ohne_erhebliche_beeintraechtigung`, `ersatzverkehr_nur_bei_stoerung`
+-- Modultabelle: §§ 18 bis 18d EisbG: Betriebsrechte, Konkurrenzschutz, Duldungsrecht, Schienenersatzverkehr | `eisbg_duldung_nur_ohne_erhebliche_beeintraechtigung`, `eisbg_ersatzverkehr_nur_bei_stoerung`
 
 namespace AustrianLawLean.EisbG.Unternehmensrechte
 
@@ -82,7 +87,9 @@ example :
     rechtDeckt .bauUndBetrieb .verschub = true ∧ rechtDeckt .bauUndBetrieb .verkehrsmanagement = true ∧ rechtDeckt .bauUndBetrieb .oeffentlicherVerkehr = false ∧
     rechtDeckt .oeffentlicheVerkehrsdienste .oeffentlicherVerkehr = true ∧ rechtDeckt .oeffentlicheVerkehrsdienste .werksverkehr = true ∧
     rechtDeckt .nichtOeffentlicheVerkehrsdienste .nichtOeffentlicherGueterverkehr = true ∧ rechtDeckt .nichtOeffentlicheVerkehrsdienste .oeffentlicherVerkehr = false ∧
-    rechtDeckt .nichtOeffentlicheVerkehrsdienste .verschub = false ∧ rechtDeckt .nichtOeffentlicheVerkehrsdienste .beschraenktOeffentlicherVerkehr = true := by decide
+    rechtDeckt .nichtOeffentlicheVerkehrsdienste .verschub = false ∧ rechtDeckt .nichtOeffentlicheVerkehrsdienste .beschraenktOeffentlicherVerkehr = true ∧
+    rechtDeckt .bauUndBetrieb .bauenBetreibenInstandhalten = true ∧ rechtDeckt .oeffentlicheVerkehrsdienste .nichtOeffentlicherGueterverkehr = true ∧
+    rechtDeckt .oeffentlicheVerkehrsdienste .beschraenktOeffentlicherVerkehr = true ∧ rechtDeckt .nichtOeffentlicheVerkehrsdienste .werksverkehr = true := by decide
 
 /-! ## Konkurrenzschutz (§ 18a) -/
 
@@ -115,7 +122,7 @@ def duldung (gesetzAnwendbar : Bool) (erforderlich : Wertung) (erheblicheBeeintr
   | _, _ => .offen
 
 /-- **Duldung ohne Entschädigung** nur, wenn die Einrichtung erforderlich ist und die Nutzung nicht erheblich beeinträchtigt wird. -/
-theorem duldung_nur_ohne_erhebliche_beeintraechtigung :
+theorem eisbg_duldung_nur_ohne_erhebliche_beeintraechtigung :
     duldung true .ja .nein = .dulden ∧ duldung true .ja .ja = .nichtNach18c ∧ duldung true .nein .nein = .nichtNach18c ∧ duldung true .offen .ja = .nichtNach18c ∧
     duldung true .ja .offen = .offen ∧ duldung true .offen .nein = .offen ∧ duldung true .offen .offen = .offen ∧ duldung false .ja .nein = .nichtNach18c := by decide
 
@@ -135,7 +142,7 @@ def ersatzverkehrErlaubt (oeffentlicheBahn berechtigt : Bool) (a : Anlass) : Wer
   if oeffentlicheBahn && berechtigt && a != .anderes then .ja else .offen
 
 /-- **Ersatzbusse** erlaubt § 18d nur bei öffentlichen Bahnen, bei vorübergehender Störung oder Sicherheitseinstellung. -/
-theorem ersatzverkehr_nur_bei_stoerung :
+theorem eisbg_ersatzverkehr_nur_bei_stoerung :
     ersatzverkehrErlaubt true true .voruebergehendeStoerung = .ja ∧ ersatzverkehrErlaubt true true .einstellungAusSicherheitsgruenden = .ja ∧
     ersatzverkehrErlaubt true true .anderes = .offen ∧ ersatzverkehrErlaubt false true .voruebergehendeStoerung = .offen ∧
     ersatzverkehrErlaubt true false .voruebergehendeStoerung = .offen := by decide

@@ -13,10 +13,18 @@ Fassung: RIS, Eisenbahngesetz 1957 (Gesetzesnummer `10011302`), geltende Fassung
 
 ## Rechtsprechung
 
-RS-PLATZ
+Abgefragt am 2. Jänner 2027 mit `ris.py judikatur "EisenbahnG 1957 §…" --gericht Vwgh` und `--gericht Vfgh` sowie `ris.py judikatur "EisbG §…" --gericht Justiz` (der OGH führt das Gesetz als „EisbG“; unter „EisenbahnG 1957“ gibt es dort keine Treffer). Gelesen sind die Rechtssätze, nicht die Entscheidungstexte.
+Treffer VwGH/VfGH/OGH: § 12 37/2/0, § 13 1/0/0, § 13b 0/0/0.
+
+* **VfGH B 532/84** (VfSlg 10912/1986) und **VwGH Ko 2018/03/0001** (ECLI:AT:VWGH:2018:KO2018030001.K20.1): Die Übertragung an den Landeshauptmann ist eine Verfahrensanordnung für den Einzelfall. Im Modell ist das die Eingabe `ermaechtigt`.
+* **VwGH Ko 2018/03/0001** (ECLI:AT:VWGH:2018:KO2018030001.K21): Die Zuständigkeit für alle Angelegenheiten der Hauptbahnen liegt beim Bundesminister.
+* **VwGH 2010/03/0097** (ECLI:AT:VWGH:2010:2010030097.X02) legt § 12 Abs 3 Z 4 lit a zu Anträgen nach § 21a Abs 3 weit aus; diese Angelegenheit ist im Modell nicht eigens geführt.
+* **VwGH 2008/03/0046** (ECLI:AT:VWGH:2011:2008030046.X03) betrifft die Rechtslage vor BGBl I 125/2006 (Bezirksverwaltungsbehörde für Anschlussbahnen).
+* Die übrigen Rechtssätze betreffen den Rechtszug (BVwG) und ältere Fassungen.
 
 ## Annahmen
 
+* Zeitlich: Gerechnet wird die geltende Fassung. § 9b, § 12 Abs 1a, § 14c, § 15c, § 15j Abs 2, § 17 und § 17c gelten in der Fassung BGBl I 115/2024 erst ab dem Tag nach dessen Kundmachung (§ 245 Abs 14); für Sachverhalte davor ist das Modell nicht anwendbar.
 * Eine Zuständigkeit der Schienen-Control Kommission, der Schieneninfrastruktur-Dienstleistungsgesellschaft oder einer Bezirksverwaltungsbehörde aus anderen Bestimmungen gibt der Aufrufer als Sonderzuständigkeit ein; sie geht vor.
 * § 12 Abs 2 Z 6 bis 10 sind als ein Merkmal zusammengefasst: die Anlage, das Fahrzeug oder das Unternehmen dient auch (oder betreibt auch) eine Hauptbahn.
 * Die Ermächtigung nach Abs 3 ist als getroffene Entscheidung eingegeben; ob die Zweckmäßigkeit vorlag, wird nicht geprüft.
@@ -35,7 +43,7 @@ RS-PLATZ
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 12, 13 Abs 3 EisbG: sachliche und örtliche Zuständigkeit, Staatskommissär | `strassenbahn_landeshauptmann`, `hauptbahn_ministerium`, `oertlich_wohnsitz`
+-- Modultabelle: §§ 12, 13 Abs 3 EisbG: sachliche und örtliche Zuständigkeit, Staatskommissär | `eisbg_strassenbahn_landeshauptmann`, `eisbg_hauptbahn_ministerium`, `eisbg_oertlich_wohnsitz`
 
 namespace AustrianLawLean.EisbG.Zustaendigkeit
 
@@ -145,14 +153,14 @@ def sachlich (ausgenommenNach8Abs2 : Bool) (sonder : Option Behoerde) (bahn : Ba
     else .landeshauptmann
 
 /-- **Straßenbahn:** Konzession, Verlängerung und Entziehung liegen beim Landeshauptmann. -/
-theorem strassenbahn_landeshauptmann (b : Bool) :
+theorem eisbg_strassenbahn_landeshauptmann (b : Bool) :
     sachlich false none .strassenbahn .konzession false b = .landeshauptmann ∧
     sachlich false none .strassenbahn .verlaengerung false b = .landeshauptmann ∧
     sachlich false none .strassenbahn .entziehung false b = .landeshauptmann := by
   cases b <;> decide
 
 /-- **Hauptbahn:** Alles, was nicht besonders geregelt ist, liegt beim Ministerium, außer es ermächtigt den Landeshauptmann. -/
-theorem hauptbahn_ministerium (a : Angelegenheit) (h : Bool) :
+theorem eisbg_hauptbahn_ministerium (a : Angelegenheit) (h : Bool) :
     sachlich false none .hauptbahn a h false = .ministerium ∧ sachlich false none .hauptbahn a h true = .landeshauptmann := by
   simp [sachlich]
 
@@ -184,6 +192,15 @@ example :
     sachlich false (some .schieneninfrastrukturGesellschaft) .anschlussbahn .sonstige false false = .schieneninfrastrukturGesellschaft ∧
     sachlich true (some .schienenControlKommission) .materialbahn .konzession true true = .gesetzNichtAnwendbar ∧
     sachlich true none .materialbahn .sonstige false false = .gesetzNichtAnwendbar := by decide
+
+/-- Welche Angelegenheiten bei Nebenbahnen beim Ministerium liegen, Punkt für Punkt: vernetzt acht, nicht vernetzt sechs. -/
+example :
+    [Angelegenheit.konzession, .erwerb, .verlaengerung, .entziehung, .paragraph21aAbs3, .paragraph25, .einstellung, .erklaerungEinstellung].all (fun a => ministeriumBeiNebenbahn .vernetzteNebenbahn a) = true ∧
+    [Angelegenheit.konzession, .erwerb, .verlaengerung, .entziehung, .einstellung, .erklaerungEinstellung].all (fun a => ministeriumBeiNebenbahn .nichtVernetzteNebenbahn a) = true ∧
+    [Angelegenheit.paragraph21aAbs3, .paragraph25, .anlagenGenehmigung, .fahrzeugGenehmigung, .sonstige].all (fun a => !ministeriumBeiNebenbahn .nichtVernetzteNebenbahn a) = true ∧
+    [Angelegenheit.anlagenGenehmigung, .fahrzeugGenehmigung, .sicherungstechnikGenehmigung, .paragraph21Abs6und8, .inEidNahme, .konzession, .sonstige].all (fun a => !ministeriumBeiNebenbahn .vernetzteNebenbahn a || a == .konzession) = true ∧
+    [Angelegenheit.anlagenGenehmigung, .fahrzeugGenehmigung, .sicherungstechnikGenehmigung, .paragraph21Abs6und8, .inEidNahme].all (fun a => ministeriumWennAuchHauptbahn a) = true ∧
+    ministeriumWennAuchHauptbahn .konzession = false := by decide
 
 /-! ## Örtliche Zuständigkeit (§ 12 Abs 1a) -/
 
@@ -227,7 +244,7 @@ def oertlich (anlass : OertlicherAnlass) (wohnsitz : Option Bundesland) : Oertli
   | _, _ => .nichtGeregelt
 
 /-- **Örtlich:** Für eine Straßenbahn über die Landesgrenze entscheidet der Landeshauptmann am Sitz des Antragstellers. -/
-theorem oertlich_wohnsitz :
+theorem eisbg_oertlich_wohnsitz :
     oertlich (.strassenbahnBundeslandUeberschreitend .konzession) (some .wien) = .landeshauptmannVon .wien ∧
     oertlich (.strassenbahnBundeslandUeberschreitend .konzession) none = .nichtGeregelt ∧
     oertlich (.strassenbahnBundeslandUeberschreitend .entziehung) (some .wien) = .nichtGeregelt ∧

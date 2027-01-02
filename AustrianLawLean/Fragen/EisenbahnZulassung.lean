@@ -3,6 +3,7 @@ import AustrianLawLean.EisbG.Zustaendigkeit
 import AustrianLawLean.EisbG.Konzession
 import AustrianLawLean.EisbG.Verkehrsgenehmigung
 import AustrianLawLean.EisbG.Unternehmensrechte
+import AustrianLawLean.EisbG.NichtOeffentlich
 
 /-!
 # Fragen: Eisenbahn: Zulassung, Nachbarn und Fahrgäste
@@ -17,9 +18,9 @@ open AustrianLawLean.EisbG
 
 /-! ## Welche Bahn ist das? -/
 
-/-- **Frage:** Sie wollen auf Ihrem Grund eine kleine Parkbahn für Besucher bauen, die weder Güter befördert noch an eine andere Bahn angeschlossen ist. Steht fest, welche Genehmigung nach dem Eisenbahngesetz Sie brauchen? **Antwort:** Offen. Das Gesetz nennt als nicht-öffentliche Bahnen nur Anschluss- und Materialbahnen, Ihre Personenbahn passt in keine von beiden. Bahnen ohne besonderen Unterbau (Feldbahnen) sind ganz ausgenommen (§ 8 Abs 2). Fragen Sie vor dem Bau beim Landeshauptmann an. -/
+/-- **Frage:** Sie wollen auf Ihrem Grund eine kleine Bahn bauen, auf der Besucher mitfahren. Sie ist an keine andere Bahn angeschlossen und für keinen Güterverkehr bestimmt. Können Sie sie als nicht-öffentliche Bahn nach § 17 genehmigen lassen? **Antwort:** Nein. § 17 erfasst nur Anschluss- und Materialbahnen (VwGH Ro 2021/03/0031 zur „Museumsbahn“). Ob Ihre Bahn eine öffentliche ist, für die eine Konzession nötig wäre, oder gar nicht unter das Eisenbahngesetz fällt, ist eine andere Frage. Bahnen ohne besondere Herstellung des Unterbaues (Feldbahnen) sind ganz ausgenommen (§ 8 Abs 2). Fragen Sie vor dem Bau beim Landeshauptmann an. -/
 theorem frage_parkbahn :
-    Bahnarten.einordnen none ⟨.nichtOeffentlich, false, false, .nein, ⟨.nein, .nein, .nein, .nein, .nein⟩, .nein, .nein⟩ = .offen ∧
+    NichtOeffentlich.genehmigungsfaehigNachParagraph17 .nein .nein = .nein ∧
     Bahnarten.gesetzAnwendbar .materialbahn false false true = false := by decide
 
 /-! ## Wer ist zuständig? -/
@@ -38,10 +39,10 @@ theorem frage_verlaengerung :
 
 /-! ## Eigentümer neben der Bahn -/
 
-/-- **Frage:** Die Bahn will an Ihrer Hausmauer eine Halterung für die Oberleitung anbringen, die für den Betrieb nötig ist und Ihr Wohnen kaum stört. Müssen Sie das ohne Entschädigung hinnehmen? **Antwort:** Ja, wenn die bestimmungsgemäße Benützung des Gebäudes nicht erheblich beeinträchtigt wird (§ 18c EisbG). Bei erheblicher Beeinträchtigung trägt § 18c den Anspruch nicht; dann kommt eine Enteignung mit Entschädigung in Betracht (§ 18b). Ob die Beeinträchtigung erheblich ist, entscheidet in einem Verfahren, das davon abhängt, das Ministerium (§ 11 lit e). -/
+/-- **Frage:** Die Bahn will an Ihrer Hausmauer eine Halterung für die Oberleitung anbringen, die für den Betrieb nötig ist und Ihr Wohnen kaum stört. Müssen Sie das ohne Entschädigung hinnehmen? **Antwort:** Ja, wenn die bestimmungsgemäße Benützung des Gebäudes nicht erheblich beeinträchtigt wird (§ 18c EisbG). Bei erheblicher Beeinträchtigung trägt § 18c den Anspruch nicht; dann kommt eine Enteignung mit Entschädigung in Betracht (§ 18b). Hängt das Verfahren eines Gerichts oder einer anderen Behörde davon ab, ob die Beeinträchtigung erheblich ist, holt es zuerst die Entscheidung des Ministeriums ein (§ 11 lit e). -/
 theorem frage_halterung :
     Unternehmensrechte.duldung true .ja .nein = .dulden ∧ Unternehmensrechte.duldung true .ja .ja = .nichtNach18c ∧
-    Bahnarten.ministerEntscheidungEinholen .erheblicheBeeintraechtigung true = true := by decide
+    Bahnarten.ministerEntscheidungEinholen .erheblicheBeeintraechtigung true false = true := by decide
 
 /-! ## Zugausfall -/
 

@@ -13,7 +13,8 @@ Für welche Dienste eine Verkehrskonzession genügt (§ 16), rechnet `EisbG/Gene
 
 ## Rechtsprechung
 
-RS-PLATZ
+Abgefragt am 2. Jänner 2027 mit `ris.py judikatur "EisenbahnG 1957 §…" --gericht Vwgh` und `--gericht Vfgh` sowie `ris.py judikatur "EisbG §…" --gericht Justiz` (der OGH führt das Gesetz als „EisbG“; unter „EisenbahnG 1957“ gibt es dort keine Treffer). Gelesen sind die Rechtssätze, nicht die Entscheidungstexte.
+Treffer VwGH/VfGH/OGH: § 16 10/0/0, § 16b 0/0/0. Alle Rechtssätze zu § 16 betreffen den früheren § 16 (Vorarbeiten; Fassungen bis BGBl I 125/2006), nicht die heutige Verkehrskonzession, und sind nicht abgebildet.
 
 ## Annahmen
 
@@ -22,7 +23,7 @@ RS-PLATZ
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 16a bis 16f EisbG: Verkehrskonzession mit Verweisen auf §§ 15b, 15h, 15i, 15j | `konkurs_bei_verkehrskonzession_waehlbar`, `verweise_nur_teilweise`
+-- Modultabelle: §§ 16a bis 16f EisbG: Verkehrskonzession mit Verweisen auf §§ 15b, 15h, 15i, 15j | `eisbg_konkurs_bei_verkehrskonzession_waehlbar`, `eisbg_verweise_nur_teilweise`
 
 namespace AustrianLawLean.EisbG.Verkehrskonzession
 
@@ -85,7 +86,7 @@ def giltAuchHier : Verweisstelle → Bool
   | .p15j n => n == 3 || n == 4 || n == 5
 
 /-- **Nur die genannten Absätze:** § 15h Abs 2 und 3, § 15i Abs 2 und 3 und § 15j Abs 1 und 2 gelten nicht. -/
-theorem verweise_nur_teilweise :
+theorem eisbg_verweise_nur_teilweise :
     giltAuchHier (.p15h 1) = true ∧ giltAuchHier (.p15h 4) = true ∧ giltAuchHier (.p15h 2) = false ∧ giltAuchHier (.p15h 3) = false ∧
     giltAuchHier (.p15i 1) = true ∧ giltAuchHier (.p15i 2) = false ∧ giltAuchHier (.p15i 3) = false ∧
     giltAuchHier (.p15j 3) = true ∧ giltAuchHier (.p15j 4) = true ∧ giltAuchHier (.p15j 5) = true ∧ giltAuchHier (.p15j 1) = false ∧ giltAuchHier (.p15j 2) = false := by decide
@@ -95,7 +96,7 @@ def konkursfolge (konkursEroeffnet : Bool) : Massnahme :=
   if !konkursEroeffnet then .offen else massnahme .ja false false false
 
 /-- **Konkurs:** Bei der Verkehrskonzession bleibt immer die Wahl, auch wenn die Insolvenzgründe des § 15i Abs 3 vorliegen. -/
-theorem konkurs_bei_verkehrskonzession_waehlbar :
+theorem eisbg_konkurs_bei_verkehrskonzession_waehlbar :
     konkursfolge true = .aussetzenOderEntziehen ∧ konkursfolge false = .offen ∧
     Verkehrsgenehmigung.konkursfolge true [.schliessungAngeordnet] = .entziehen := by decide
 

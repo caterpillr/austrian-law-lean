@@ -15,10 +15,20 @@ Wer eine Konzession braucht und wer nicht, rechnet `EisbG/Genehmigung.lean` (§ 
 
 ## Rechtsprechung
 
-RS-PLATZ
+Abgefragt am 2. Jänner 2027 mit `ris.py judikatur "EisenbahnG 1957 §…" --gericht Vwgh` und `--gericht Vfgh` sowie `ris.py judikatur "EisbG §…" --gericht Justiz` (der OGH führt das Gesetz als „EisbG“; unter „EisenbahnG 1957“ gibt es dort keine Treffer). Gelesen sind die Rechtssätze, nicht die Entscheidungstexte.
+Treffer VwGH/VfGH/OGH: § 14 20/1/2, § 14a 1/0/0, § 14d 3/0/0, §§ 14b, 14c, 14e, 14f 0/0/0.
+
+* **VwGH Ra 2023/03/0207** (ECLI:AT:VWGH:2024:RA2023030207.L01): Die Rechtsprechung zum früheren § 17 Abs 6, wonach bei erfüllten Voraussetzungen ein Rechtsanspruch auf Verlängerung besteht, ist auf § 14d übertragbar (»Diese Rechtsprechung lässt sich auf die Regelung des § 14d EisenbahnG 1957 in der geltenden Fassung, welche sich von der früheren Rechtslage lediglich durch reduzierte Versagungsgründe unterscheidet, übertragen.«). Das ist `stattgeben`.
+* **VwGH 89/03/0069** (ECLI:AT:VWGH:1989:1989030069.X02): Für den Verlängerungsantrag gibt es keinen frühesten Zeitpunkt (zum früheren § 17 Abs 6). So rechnet `antragRechtzeitig`.
+* **VwGH Ro 2023/03/0036** (ECLI:AT:VWGH:2024:RO2023030036.J03): „öffentliche Verkehrsinteressen“ ist weit zu verstehen; die Wertung ist Eingabe.
+* **VwGH 2012/03/0148** (ECLI:AT:VWGH:2012:2012030148.X05): Die ÖBB-Infrastruktur AG braucht für Bau und Betrieb von Haupt- und Nebenbahnen nach § 51 BundesbahnG 1992 keine Konzession. Das Modell bildet diese Ausnahme außerhalb des Eisenbahngesetzes nicht ab; § 51 in der geltenden Fassung ist hier nicht nachgelesen.
+* **VwGH 2008/03/0004** (ECLI:AT:VWGH:2011:2008030004.X01): Anrainer haben im Konzessionsverfahren keine Parteistellung; ebenso der OGH (8 Ob 515/79) für Grundeigentümer.
+* Die Rechtssätze zum früheren Konkurrenzschutz (früher § 18 Abs 2) und zu Seilbahnen betreffen eine andere Fassung.
 
 ## Annahmen
 
+* Zeitlich: Gerechnet wird die geltende Fassung. § 9b, § 12 Abs 1a, § 14c, § 15c, § 15j Abs 2, § 17 und § 17c gelten in der Fassung BGBl I 115/2024 erst ab dem Tag nach dessen Kundmachung (§ 245 Abs 14); für Sachverhalte davor ist das Modell nicht anwendbar.
+* Vor der Novelle BGBl I 38/2004 verliehene Konzessionen für Straßenbahnen und nicht vernetzte Nebenbahnen berechtigen weiterhin zu Verkehrsdiensten (§ 239); eine neue Berechtigung verlangt das Modell dafür nicht.
 * „Wiederholte Ermahnung“ heißt mindestens zwei Ermahnungen.
 * Die Fristen „sechs Monate vor“ und „drei Monate vor Ablauf“ werden vom Ablaufdatum zurückgerechnet; fällt der Tag auf einen freien Tag, ist die Rechtzeitigkeit zwischen dem vorangehenden Werktag und dem späteren Ende `offen` (wie `SbgKBBG/Bewilligung.lean`).
 * Die 30 Tage zur Stellungnahme laufen ab dem Tag, an dem die Gelegenheit gegeben wird; § 33 AVG wird angewendet.
@@ -31,7 +41,7 @@ RS-PLATZ
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 14a bis 14f EisbG: Antragsunterlagen, Gemeinnützigkeit, Stellungnahme, Erwerb, Verlängerungsfiktion, Entzug, Erlöschen | `verlaengerung_fiktion_nur_ohne_entscheidung`, `entziehung_braucht_alle_voraussetzungen`
+-- Modultabelle: §§ 14a bis 14f EisbG: Antragsunterlagen, Gemeinnützigkeit, Stellungnahme, Erwerb, Verlängerungsfiktion, Entzug, Erlöschen | `eisbg_verlaengerung_fiktion_nur_ohne_entscheidung`, `eisbg_entziehung_braucht_alle_voraussetzungen`
 
 namespace AustrianLawLean.EisbG.Konzession
 
@@ -85,7 +95,7 @@ def gemeinnuetzig (interessenStehenEntgegen interesseUeberwiegt : Wertung) : Wer
 def verleihungNachInteressen (g : Wertung) : Wertung := if g = .nein then .nein else .offen
 
 /-- **Gemeinnützigkeit:** Stehen Interessen entgegen und überwiegt das Bahninteresse nicht, ist die Verleihung ausgeschlossen. -/
-theorem ohne_gemeinnuetzigkeit_keine_konzession :
+theorem eisbg_ohne_gemeinnuetzigkeit_keine_konzession :
     verleihungNachInteressen (gemeinnuetzig .ja .nein) = .nein ∧ verleihungNachInteressen (gemeinnuetzig .ja .ja) = .offen ∧
     gemeinnuetzig .nein .nein = .ja ∧ gemeinnuetzig .ja .offen = .offen ∧ gemeinnuetzig .offen .nein = .offen ∧
     verleihungNachInteressen (gemeinnuetzig .offen .nein) = .offen := by decide
@@ -199,7 +209,7 @@ def verlaengerungsstand (ablauf antrag : Datum) (entschieden : Option Datum) (he
 def stattgeben (oeffentlicheVerkehrsinteressenEntgegen : Wertung) : Wertung := oeffentlicheVerkehrsinteressenEntgegen.nicht
 
 /-- **Verlängerungsfiktion:** Sie setzt einen rechtzeitigen Antrag voraus, und es darf nicht bis drei Monate vor Ablauf entschieden worden sein. -/
-theorem verlaengerung_fiktion_nur_ohne_entscheidung :
+theorem eisbg_verlaengerung_fiktion_nur_ohne_entscheidung :
     verlaengerungsstand ⟨2028, 12, 29⟩ ⟨2028, 6, 29⟩ none ⟨2028, 9, 29⟩ = .laeuft ∧
     verlaengerungsstand ⟨2028, 12, 29⟩ ⟨2028, 6, 29⟩ none ⟨2028, 10, 2⟩ = .fingiertBis ⟨2029, 12, 29⟩ ∧
     verlaengerungsstand ⟨2028, 12, 29⟩ ⟨2028, 6, 29⟩ (some ⟨2028, 9, 29⟩) ⟨2028, 11, 1⟩ = .entschieden ∧
@@ -208,6 +218,9 @@ theorem verlaengerung_fiktion_nur_ohne_entscheidung :
     verlaengerungsstand ⟨2028, 12, 29⟩ ⟨2028, 6, 29⟩ none ⟨2028, 6, 28⟩ = .offen ∧
     verlaengerungsstand ⟨2028, 12, 29⟩ ⟨2028, 6, 29⟩ (some ⟨2028, 12, 1⟩) ⟨2028, 11, 1⟩ = .offen ∧
     verlaengerungsstand ⟨2028, 12, 29⟩ ⟨2028, 6, 29⟩ (some ⟨2028, 6, 28⟩) ⟨2028, 11, 1⟩ = .offen ∧
+    verlaengerungsstand ⟨2028, 12, 29⟩ ⟨2028, 6, 29⟩ none ⟨2028, 6, 29⟩ = .laeuft ∧
+    verlaengerungsstand ⟨2028, 12, 29⟩ ⟨2028, 6, 29⟩ (some ⟨2028, 9, 29⟩) ⟨2028, 9, 29⟩ = .entschieden ∧
+    verlaengerungsstand ⟨2028, 12, 29⟩ ⟨2028, 6, 29⟩ (some ⟨2028, 6, 29⟩) ⟨2028, 11, 1⟩ = .entschieden ∧
     stattgeben .nein = .ja ∧ stattgeben .ja = .nein ∧ stattgeben .offen = .offen := by decide +kernel
 
 /-! ## Entzug und Erlöschen (§§ 14e, 14f) -/
@@ -221,7 +234,7 @@ def entziehungZulaessig (ermahnungen : Nat) (keineOrdnungsgemaesseFuehrung siche
 def entzogen (zulaessig : Wertung) (behoerdeEntzieht : Bool) : Wertung := und zulaessig (.ofBool behoerdeEntzieht)
 
 /-- **Entzug:** Eine Ermahnung genügt nicht, und ohne Bescheid bleibt die Konzession bestehen. -/
-theorem entziehung_braucht_alle_voraussetzungen :
+theorem eisbg_entziehung_braucht_alle_voraussetzungen :
     entziehungZulaessig 2 .ja .ja = .ja ∧ entziehungZulaessig 1 .ja .ja = .nein ∧ entziehungZulaessig 2 .nein .ja = .nein ∧
     entziehungZulaessig 2 .ja .nein = .nein ∧ entziehungZulaessig 2 .offen .ja = .offen ∧
     entzogen (entziehungZulaessig 3 .ja .ja) false = .nein ∧ entzogen (entziehungZulaessig 3 .ja .ja) true = .ja ∧

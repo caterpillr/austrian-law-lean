@@ -15,10 +15,18 @@ Dass die Genehmigung nötig ist (§ 17), rechnet `EisbG/Genehmigung.lean`. Sie h
 
 ## Rechtsprechung
 
-RS-PLATZ
+Abgefragt am 2. Jänner 2027 mit `ris.py judikatur "EisenbahnG 1957 §…" --gericht Vwgh` und `--gericht Vfgh` sowie `ris.py judikatur "EisbG §…" --gericht Justiz` (der OGH führt das Gesetz als „EisbG“; unter „EisenbahnG 1957“ gibt es dort keine Treffer). Gelesen sind die Rechtssätze, nicht die Entscheidungstexte.
+Treffer VwGH/VfGH/OGH: § 17 42/3/0, § 17a 6/0/0, § 17b 8/0/0, § 17c 0/0/0. Viele Rechtssätze zu § 17 betreffen den früheren § 17 (Konzession).
+
+* **VwGH Ro 2021/03/0031** (ECLI:AT:VWGH:2022:RO2021030031.J02): »Eine "Museumsbahn", die nicht als Anschlussbahn oder Materialbahn zu qualifizieren ist, wäre nach § 17 EisenbahnG 1957 also nicht genehmigungsfähig.« Ebenso Ra 2024/03/0012. Das ist `genehmigungsfaehigNachParagraph17`.
+* **VwGH Ra 2024/03/0012** (ECLI:AT:VWGH:2025:RA2024030012.L03): Bau, Betrieb und Verkehrsdienste auf nicht-öffentlichen Bahnen sind trennbare Genehmigungsgegenstände.
+* **VwGH Ra 2022/03/0249** (ECLI:AT:VWGH:2023:RA2022030249.L04): Für die Zulassung eines (erweiterten) Werksverkehrs sind die Voraussetzungen und Unterlagen des § 17a Abs 1 und 2 nicht anzuwenden; maßgeblich ist § 17b Abs 1 und 2. `fehlendeBeilagen` betrifft nur die Genehmigung nach § 17.
+* **VwGH Ra 2025/03/0034** (ECLI:AT:VWGH:2026:RA2025030034.L02): Mit der Genehmigung nach § 17 wird man Eisenbahnunternehmen.
 
 ## Annahmen
 
+* Zeitlich: Gerechnet wird die geltende Fassung. § 9b, § 12 Abs 1a, § 14c, § 15c, § 15j Abs 2, § 17 und § 17c gelten in der Fassung BGBl I 115/2024 erst ab dem Tag nach dessen Kundmachung (§ 245 Abs 14); für Sachverhalte davor ist das Modell nicht anwendbar.
+* Vor der Novelle BGBl I 125/2006 erteilte Genehmigungen zum Bau und Betrieb berechtigen weiterhin zu Verkehrsdiensten (§ 240 Abs 1).
 * § 17b Abs 4: „Noch bis ein Jahr vor Antragstellung“ heißt, dass die Bahn höchstens ein Jahr vor dem Antrag aufgehört hat, öffentlich zu sein.
 
 ## Nicht modelliert
@@ -31,7 +39,7 @@ RS-PLATZ
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 17a bis 17c EisbG: Unterlagen, Gemeinnützigkeit, Werksverkehr und beschränkt-öffentlicher Verkehr, Meldung der Anschlussbahnen | `werksverkehr_gaeste_ausgenommen`, `pruefung_entfaellt_nur_ein_jahr`
+-- Modultabelle: §§ 17a bis 17c EisbG: Unterlagen, Gemeinnützigkeit, Werksverkehr und beschränkt-öffentlicher Verkehr, Meldung der Anschlussbahnen | `eisbg_werksverkehr_gaeste_ausgenommen`, `eisbg_pruefung_entfaellt_nur_ein_jahr`
 
 namespace AustrianLawLean.EisbG.NichtOeffentlich
 
@@ -45,6 +53,16 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
     * @key 10011302/p17/t1/satz1 -/
 def genehmigungNoetig (art : Genehmigung.Bahnart) (beschraenktOeffentlich bestandteilBetrieb feldbahn : Bool) : Bool :=
   Bahnarten.gesetzAnwendbar art beschraenktOeffentlich bestandteilBetrieb feldbahn && !Genehmigung.oeffentlich art
+
+/-- VwGH Ro 2021/03/0031, Ra 2024/03/0012: § 17 erfasst nur Anschluss- und Materialbahnen. Eine Personenbahn (etwa eine Museumsbahn), die weder das eine noch das andere ist, ist danach nicht genehmigungsfähig. `ja` gibt es nie, weil die übrigen Voraussetzungen (§§ 17a, 17b) fehlen.
+    * @key 10011302/p17/t1/satz1 -/
+def genehmigungsfaehigNachParagraph17 (anschlussbahn materialbahn : Wertung) : Wertung :=
+  if oder anschlussbahn materialbahn = .nein then .nein else .offen
+
+/-- **Keine Museumsbahn nach § 17:** Nur Anschluss- und Materialbahnen kommen in Betracht. -/
+theorem eisbg_museumsbahn_nicht_nach_17 :
+    genehmigungsfaehigNachParagraph17 .nein .nein = .nein ∧ genehmigungsfaehigNachParagraph17 .ja .nein = .offen ∧
+    genehmigungsfaehigNachParagraph17 .nein .ja = .offen ∧ genehmigungsfaehigNachParagraph17 .offen .nein = .offen := by decide
 
 /-- § 17 Satz 1 zweiter Halbsatz: Dem Genehmigungsbescheid kommt dingliche Wirkung zu; er bindet auch den Rechtsnachfolger in der Bahn. -/
 def genehmigungGehtUeber (bahnUebertragen genehmigungVorhanden : Bool) : Bool := bahnUebertragen && genehmigungVorhanden
@@ -84,7 +102,7 @@ inductive Bescheidpunkt where
     * @key 10011302/p17a/abs3 -/
 def zuEntscheiden (antrag : Bool) : List Bescheidpunkt := if antrag then [.obZugelassen, .bedingungen, .dauer, .erleichterungen] else []
 
-example : zuEntscheiden false = [] ∧ (zuEntscheiden true).length = 4 := by decide
+example : zuEntscheiden false = [] ∧ zuEntscheiden true = [.obZugelassen, .bedingungen, .dauer, .erleichterungen] := by decide
 
 /-! ## Werksverkehr und beschränkt-öffentlicher Verkehr (§ 17b) -/
 
@@ -128,7 +146,7 @@ def gedeckt (z : Zulassung) (f : Fahrgast) (entgelt : Bool) : Bool :=
   | .beschraenktOeffentlich, _ => true
 
 /-- **Gäste eines Gasthauses** fallen auch nicht unter den erweiterten Werksverkehr, Besucher des Unternehmens schon; Werksverkehr ist immer unentgeltlich. -/
-theorem werksverkehr_gaeste_ausgenommen :
+theorem eisbg_werksverkehr_gaeste_ausgenommen :
     gedeckt .erweiterterWerksverkehr (.besucher false) false = true ∧ gedeckt .erweiterterWerksverkehr (.besucher true) false = false ∧
     gedeckt .werksverkehr (.besucher false) false = false ∧ gedeckt .werksverkehr .arbeitskraftFuerBahnOderUnternehmen false = true ∧
     gedeckt .werksverkehr .arbeitskraftFuerBahnOderUnternehmen true = false ∧ gedeckt .erweiterterWerksverkehr .arbeitskraftFuerBahnOderUnternehmen false = true ∧
@@ -148,7 +166,7 @@ def ermittlungEntfaellt (endeOeffentlich : Option Datum) (antrag : Datum) : Bool
   | some e => Datum.le e antrag && Datum.le antrag (e.plusJahre 1)
 
 /-- **Ein Jahr:** Die Ermittlung entfällt am Jahrestag noch, am Tag danach nicht mehr. -/
-theorem pruefung_entfaellt_nur_ein_jahr :
+theorem eisbg_pruefung_entfaellt_nur_ein_jahr :
     ermittlungEntfaellt (some ⟨2026, 5, 31⟩) ⟨2027, 5, 31⟩ = true ∧ ermittlungEntfaellt (some ⟨2026, 5, 31⟩) ⟨2027, 6, 1⟩ = false ∧
     ermittlungEntfaellt (some ⟨2026, 5, 31⟩) ⟨2026, 5, 31⟩ = true ∧ ermittlungEntfaellt (some ⟨2026, 5, 31⟩) ⟨2026, 5, 30⟩ = false ∧
     ermittlungEntfaellt none ⟨2027, 1, 2⟩ = false := by decide +kernel

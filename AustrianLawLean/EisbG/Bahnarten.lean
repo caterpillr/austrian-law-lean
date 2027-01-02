@@ -15,23 +15,22 @@ Für die Berechtigungen (§§ 14 bis 17) bleibt die Einteilung in `EisbG/Genehmi
 
 ## Rechtsprechung
 
-RS-PLATZ
+Abgefragt am 2. Jänner 2027 mit `ris.py judikatur "EisenbahnG 1957 §…" --gericht Vwgh` und `--gericht Vfgh` sowie `ris.py judikatur "EisbG §…" --gericht Justiz` (der OGH führt das Gesetz als „EisbG“; unter „EisenbahnG 1957“ gibt es dort keine Treffer). Gelesen sind die Rechtssätze, nicht die Entscheidungstexte.
+Treffer VwGH/VfGH/OGH: § 1 20/0/1, § 1a 3/1/0, § 1b 4/0/0, § 2 0/2/0, § 3 2/0/0, § 4 11/0/0, § 5 10/0/0, § 7 9/0/0, § 8 2/0/2, § 9 0/0/1, § 9b 4/0/0, § 10 69/4/0, § 10a 4/0/0, § 11 26/0/2, übrige 0.
 
-## Spannungen
-
-**Nebenbahn oder Hauptbahn ohne Erklärung**
-
-**Art:** Wortlaut
-
-**Wortlaut:** § 4 Abs 1 nennt Hauptbahnen Bahnen „von größerer Verkehrsbedeutung“ und sagt, dazu „zählen“ die erklärten Strecken. Ob eine Bahn größerer Bedeutung ohne Erklärung eine Hauptbahn ist, sagt der Wortlaut nicht.
-
-**Rechtsprechung:** dazu keine gelesene Entscheidung.
-
-**Modell:** ohne Erklärung und bei größerer oder unbekannter Bedeutung `offen`; ohne größere Bedeutung Nebenbahn (`einordnen`).
+* **VwGH Ra 2015/03/0067** (ECLI:AT:VWGH:2016:RA2015030067.L02): »Für die korrekte Einordnung einer Eisenbahn kommt es grundsätzlich nicht auf die Bezeichnung der Eisenbahnlinie in einer Konzessionsurkunde an.« Deshalb ist `bescheid` in `einordnen` nur eine wirkliche Erklärung, Verordnung oder Feststellung.
+* **VwGH 2012/03/0156** (ECLI:AT:VWGH:2014:2012030156.X09): Bei Bahnen, die teilweise im Straßenraum liegen, kommt es darauf an, ob die Gegebenheiten »weitaus überwiegend denen einer Straßenbahn oder denen einer Nebenbahn oder Hauptbahn entsprechen«; die ganze Bahn fällt in eine Kategorie (X10). Deshalb das Merkmal `gesamtbildStrassenbahn`.
+* **VwGH Ra 2022/03/0209** (ECLI:AT:VWGH:2023:RA2022030209.L03): § 11 bezieht sich nur auf Fälle, in denen die Entscheidung »eines Gerichtes oder einer anderen Verwaltungsbehörde (nicht der Eisenbahnbehörde selbst)« von der Frage abhängt. Deshalb die Eingabe `eisenbahnbehoerde`.
+* **OGH 2 Ob 19/97a** (RS0111196): Kommt es im Haftungsprozess nicht darauf an, ob die Einrichtung eine Eisenbahn ist, ist § 11 nicht anzuwenden. Das ist `haengtAbVon`.
+* **VwGH Ra 2018/16/0008** (ECLI:AT:VWGH:2018:RA2018160008.L01): Ob eine Anlage der Bahn unmittelbar oder mittelbar dient, ist keine Vorfrage des § 11.
+* **VwGH Ro 2023/03/0001** (ECLI:AT:VWGH:2023:RO2023030001.J02) und **Ra 2023/03/0133**: Die Traktion ist auch sichergestellt, wenn ein anderes Unternehmen sie als Traktionär erbringt (`Verkehrsleistung.diensteMitTraktion`).
+* Zu § 10 (Eisenbahnanlagen, 69 Rechtssätze): Entscheidend ist die Zweckbestimmung, ein bloß wirtschaftlicher Zusammenhang oder der Bau der Bahn genügt nicht (VwGH Ro 2014/03/0008, 2011/03/0079). Das Modell führt diese Wertung als Eingabe `dientBetriebOderVerkehr`.
+* Ältere Rechtssätze zu Seil- und Materialseilbahnen und zum Baurecht der Länder betreffen Rechtslagen oder Fragen außerhalb dieser Paragraphen und sind nicht abgebildet.
 
 ## Annahmen
 
-* „Dazu zählen“ in § 4 Abs 1 wird nicht als abschließend gelesen.
+* Zeitlich: Gerechnet wird die geltende Fassung. § 9b, § 12 Abs 1a, § 14c, § 15c, § 15j Abs 2, § 17 und § 17c gelten in der Fassung BGBl I 115/2024 erst ab dem Tag nach dessen Kundmachung (§ 245 Abs 14); für Sachverhalte davor ist das Modell nicht anwendbar.
+* „Dazu zählen“ in § 4 Abs 1 wird nicht als abschließend gelesen: Auch ohne Erklärung ist eine Bahn größerer Verkehrsbedeutung Hauptbahn (VwGH 2012/03/0156, ECLI:AT:VWGH:2014:2012030156.X07: »wobei Eisenbahnen mit größerer Verkehrsbedeutung als Hauptbahnen gelten«).
 * § 5 Abs 1 Z 1: straßenabhängig sind nur Bahnen, die beide Merkmale (lit a und b) haben.
 * § 1e: Für Sitze außerhalb der genannten Staaten ist das Ergebnis `offen`, weil der Satz nur sagt, welche Staaten es sein „können“.
 * § 1d Abs 2 gilt nur für ein getrenntes Infrastruktur- und Verkehrsunternehmen, nicht für ein integriertes.
@@ -55,7 +54,7 @@ RS-PLATZ
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 bis 11 EisbG: Bahnarten, Eisenbahnunternehmen, vertikale Integration, Verkehrsarten, Geltungsbereich, Vorfrage | `einordnung_entscheidung_geht_vor`, `trolleybus_haftung`, `materialbahn_ausnahme`
+-- Modultabelle: §§ 1 bis 11 EisbG: Bahnarten, Eisenbahnunternehmen, vertikale Integration, Verkehrsarten, Geltungsbereich, Vorfrage | `eisbg_einordnung_entscheidung_geht_vor`, `eisbg_trolleybus_haftung`, `eisbg_materialbahn_ausnahme`
 
 namespace AustrianLawLean.EisbG.Bahnarten
 
@@ -83,7 +82,7 @@ def verkehrsart (allgemeinerVerkehr befoerderungspflicht eigeneZwecke : Wertung)
   | .offen, _ => .offen
 
 /-- Beide Merkmale müssen vorliegen: Nur die Bestimmung für den allgemeinen Verkehr ohne Beförderungspflicht macht eine Bahn nicht öffentlich. -/
-theorem oeffentlich_braucht_pflicht :
+theorem eisbg_oeffentlich_braucht_pflicht :
     verkehrsart .ja .nein .ja = .nichtOeffentlich ∧ verkehrsart .ja .ja .nein = .oeffentlich ∧
     verkehrsart .ja .ja .ja = .offen ∧ verkehrsart .nein .ja .nein = .offen ∧ verkehrsart .ja .offen .nein = .offen ∧
     verkehrsart .nein .nein .ja = .nichtOeffentlich := by decide
@@ -134,12 +133,14 @@ structure Merkmale where
   /-- § 4 Abs 1: Verkehrsbedeutung („größere“). -/
   groessereBedeutung : Wertung
   strasse : Strassenmerkmale
+  /-- VwGH 2012/03/0156, Ra 2015/03/0067: Entspricht die Bahn im Gesamtbild (bauliche und betriebliche Einrichtung, Art des Verkehrs, auch die Vernetzung) weitaus überwiegend einer Straßenbahn? -/
+  gesamtbildStrassenbahn : Wertung
   /-- § 7: vermittelt den Verkehr von Unternehmen mit Haupt-, Neben- oder Straßenbahnen und ist so verbunden, dass Schienenfahrzeuge übergehen können. -/
   anschlussMitUebergang : Wertung
   /-- § 8 Abs 1: für den nicht-öffentlichen Güterverkehr bestimmt. -/
   gueterverkehr : Wertung
 
-/-- §§ 1, 4, 5 Abs 1 und 2, 7, 8 Abs 1: Welche Art ist die Schienenbahn? `bescheid` ist eine bereits getroffene Entscheidung (Verordnung, Erklärung oder Bescheid, etwa nach § 11); liegt sie vor, zählt sie.
+/-- §§ 1, 4, 5 Abs 1 und 2, 7, 8 Abs 1: Welche Art ist die Schienenbahn? `bescheid` ist eine bereits getroffene Entscheidung (Verordnung, Erklärung oder Feststellung, etwa nach § 11); liegt sie vor, zählt sie. Die bloße Bezeichnung in einer Konzessionsurkunde ist keine solche Entscheidung (VwGH Ra 2015/03/0067). Die Einordnung gilt für die ganze Bahn, nicht für Teilstrecken.
     * @key 10011302/p1/t1/satz1
     * @key 10011302/p1/z1/satz1
     * @key 10011302/p1/z1/lita
@@ -164,11 +165,18 @@ def einordnen (bescheid : Option Einordnung) (m : Merkmale) : Einordnung :=
       if m.hochleistungsstrecke || m.zurHauptbahnErklaert then .hauptbahn
       else
         match istStrassenbahn m.strasse with
-        | .ja => .strassenbahn
+        | .ja => match m.gesamtbildStrassenbahn with
+          | .ja => .strassenbahn
+          | .nein => match m.groessereBedeutung with
+            | .ja => .hauptbahn
+            | .nein => .nebenbahn
+            | .offen => .offen
+          | .offen => .offen
         | .offen => .offen
         | .nein => match m.groessereBedeutung with
+          | .ja => .hauptbahn
           | .nein => .nebenbahn
-          | _ => .offen
+          | .offen => .offen
     | .nichtOeffentlich =>
       match m.anschlussMitUebergang, m.gueterverkehr with
       | .ja, _ => .anschlussbahn
@@ -177,16 +185,16 @@ def einordnen (bescheid : Option Einordnung) (m : Merkmale) : Einordnung :=
     | .offen => .offen
 
 /-- **Eine getroffene Entscheidung geht vor:** Bescheid oder Erklärung ersetzen die eigene Bewertung. -/
-theorem einordnung_entscheidung_geht_vor (e : Einordnung) (m : Merkmale) : einordnen (some e) m = e := by simp [einordnen]
+theorem eisbg_einordnung_entscheidung_geht_vor (e : Einordnung) (m : Merkmale) : einordnen (some e) m = e := by simp [einordnen]
 
 /-- Beispiele: Eine erklärte Hochleistungsstrecke ist Hauptbahn, eine Ortsbahn im Straßenraum Straßenbahn, eine kleine öffentliche Überlandbahn Nebenbahn, der Anschluss eines Werks Anschlussbahn, eine Güterbahn ohne Anschluss Materialbahn. -/
 example :
     let s : Strassenmerkmale := ⟨.nein, .nein, .nein, .nein, .nein⟩
-    let m : Merkmale := ⟨.oeffentlich, false, false, .nein, s, .nein, .nein⟩
+    let m : Merkmale := ⟨.oeffentlich, false, false, .nein, s, .ja, .nein, .nein⟩
     einordnen none m = .nebenbahn ∧
     einordnen none { m with hochleistungsstrecke := true } = .hauptbahn ∧
     einordnen none { m with zurHauptbahnErklaert := true } = .hauptbahn ∧
-    einordnen none { m with groessereBedeutung := .ja } = .offen ∧
+    einordnen none { m with groessereBedeutung := .ja } = .hauptbahn ∧
     einordnen none { m with groessereBedeutung := .offen } = .offen ∧
     einordnen none { m with strasse := { s with innerOrts := .ja, anlagenImStrassenraum := .ja, fahrzeugeImStrassenraum := .ja } } = .strassenbahn ∧
     einordnen none { m with strasse := { s with innerOrts := .ja, anlagenImStrassenraum := .ja } } = .nebenbahn ∧
@@ -196,6 +204,10 @@ example :
     einordnen none { m with strasse := { s with nachbarorteWieOrtsbahn := .ja } } = .strassenbahn ∧
     einordnen none { m with strasse := { s with innerOrts := .offen, eigenerBahnkoerper := .ja } } = .offen ∧
     einordnen none { m with art := .offen } = .offen ∧
+    einordnen none { m with gesamtbildStrassenbahn := .nein, strasse := { s with innerOrts := .ja, eigenerBahnkoerper := .ja } } = .nebenbahn ∧
+    einordnen none { m with gesamtbildStrassenbahn := .nein, groessereBedeutung := .ja, strasse := { s with innerOrts := .ja, eigenerBahnkoerper := .ja } } = .hauptbahn ∧
+    einordnen none { m with gesamtbildStrassenbahn := .nein, groessereBedeutung := .offen, strasse := { s with innerOrts := .ja, eigenerBahnkoerper := .ja } } = .offen ∧
+    einordnen none { m with gesamtbildStrassenbahn := .offen, strasse := { s with innerOrts := .ja, eigenerBahnkoerper := .ja } } = .offen ∧
     einordnen none { m with art := .nichtOeffentlich, anschlussMitUebergang := .ja } = .anschlussbahn ∧
     einordnen none { m with art := .nichtOeffentlich, gueterverkehr := .ja } = .materialbahn ∧
     einordnen none { m with art := .nichtOeffentlich, anschlussMitUebergang := .offen, gueterverkehr := .ja } = .offen ∧
@@ -210,7 +222,7 @@ def oberleitungsbusAlsStrassenbahn (haftungBetriebsschaden : Bool) : Wertung :=
   if haftungBetriebsschaden then .nein else .ja
 
 /-- **Trolleybus:** Straßenbahn im Sinne des Gesetzes, aber nicht für die Haftung für Betriebsschäden. -/
-theorem trolleybus_haftung : oberleitungsbusAlsStrassenbahn true = .nein ∧ oberleitungsbusAlsStrassenbahn false = .ja := by decide
+theorem eisbg_trolleybus_haftung : oberleitungsbusAlsStrassenbahn true = .nein ∧ oberleitungsbusAlsStrassenbahn false = .ja := by decide
 
 /-! ## Geltungsbereich (§ 8 Abs 2) -/
 
@@ -220,7 +232,7 @@ def gesetzAnwendbar (art : Bahnart) (beschraenktOeffentlicherVerkehr bestandteil
   !(feldbahn || (art == .materialbahn && !beschraenktOeffentlicherVerkehr && bestandteilEinesBetriebs))
 
 /-- **Ausgenommene Bahnen:** Die Werksbahn eines Bergwerks fällt heraus, nicht aber mit beschränkt-öffentlichem Verkehr und nicht als Anschlussbahn; Feldbahnen immer. -/
-theorem materialbahn_ausnahme :
+theorem eisbg_materialbahn_ausnahme :
     gesetzAnwendbar .materialbahn false true false = false ∧ gesetzAnwendbar .materialbahn true true false = true ∧
     gesetzAnwendbar .materialbahn false false false = true ∧ gesetzAnwendbar .anschlussbahn false true false = true ∧
     gesetzAnwendbar .anschlussbahn false false true = false := by decide
@@ -297,7 +309,7 @@ def vertikalIntegriert (integriertesUnternehmen : Bool) (k : Kontrolle) (ausnahm
   else ofBool (integriertesUnternehmen || k.gemeinsamerDritter || k.verkehrKontrolliertInfrastruktur || k.infrastrukturKontrolliertVerkehr)
 
 /-- **Staatsbetriebe:** Kontrolliert nur der Staat unmittelbar zwei völlig unabhängige Unternehmen, sind sie nicht vertikal integriert. -/
-theorem staatliche_trennung_nicht_integriert :
+theorem eisbg_staatliche_trennung_nicht_integriert :
     vertikalIntegriert false ⟨true, false, false⟩ true = .nein ∧ vertikalIntegriert false ⟨true, false, false⟩ false = .ja ∧
     vertikalIntegriert true ⟨false, false, false⟩ false = .ja ∧ vertikalIntegriert false ⟨false, true, false⟩ false = .ja ∧
     vertikalIntegriert false ⟨false, false, true⟩ false = .ja ∧ vertikalIntegriert false ⟨false, false, false⟩ false = .nein ∧
@@ -316,7 +328,7 @@ inductive Staatsart where
     * @key 10011302/p1e/t1/satz1
     * @key 10011302/p1e/t1/satz2 -/
 def internationaleGruppierung (sitze : List (Nat × Staatsart)) (zweckGrenzueberschreitend : Bool) : Wertung :=
-  if sitze.length < 2 || (sitze.map Prod.fst).eraseDups.length < 2 || !zweckGrenzueberschreitend then .nein
+  if (sitze.map Prod.fst).eraseDups.length < 2 || !zweckGrenzueberschreitend then .nein
   else if sitze.any (fun s => s.2 == .drittstaat) then .offen else .ja
 
 example :
@@ -440,7 +452,7 @@ def akteur (r : Rolle) (kannSicherheitBeeinflussen : Wertung) : Wertung :=
   | _ => .ja
 
 /-- **Akteur:** Auch wer nur verlädt oder absendet, ist Akteur; eine unbenannte Person nur, wenn sie die Sicherheit beeinflussen kann. -/
-theorem verlader_ist_akteur :
+theorem eisbg_verlader_ist_akteur :
     akteur .verlader .nein = .ja ∧ akteur .eisenbahnunternehmen .nein = .ja ∧ akteur .andere .ja = .ja ∧ akteur .andere .nein = .nein ∧ akteur .andere .offen = .offen := by decide
 
 /-- § 10b Abs 2 Z 7: Wer ist Empfänger? Bei Beförderung mit Vertrag, wer die Güter danach erhalten soll; ohne Vertrag, wer sie bei Ankunft übernimmt.
@@ -469,7 +481,7 @@ inductive Vorfrage where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 11: Muss vorher die Entscheidung der Bundesministerin (des Bundesministers) eingeholt werden? Nur, wenn die Entscheidung von der Klärung abhängt. Für andere Vorfragen ordnet § 11 nichts an.
+/-- § 11: Muss vorher die Entscheidung der Bundesministerin (des Bundesministers) eingeholt werden? Nur, wenn die Entscheidung von der Klärung abhängt, und nur für Gerichte und andere Verwaltungsbehörden: Die Eisenbahnbehörde selbst (und das Verwaltungsgericht in der Eisenbahnsache) entscheidet die Frage selbst (`eisenbahnbehoerde`; VwGH Ra 2022/03/0209). Für andere Vorfragen ordnet § 11 nichts an.
     * @key 10011302/p11/t1/satz1
     * @key 10011302/p11/lita
     * @key 10011302/p11/litb
@@ -477,12 +489,13 @@ inductive Vorfrage where
     * @key 10011302/p11/litd
     * @key 10011302/p11/lite
     * @key 10011302/p11/s1 -/
-def ministerEntscheidungEinholen (f : Vorfrage) (haengtAbVon : Bool) : Bool :=
-  haengtAbVon && f != .andere
+def ministerEntscheidungEinholen (f : Vorfrage) (haengtAbVon eisenbahnbehoerde : Bool) : Bool :=
+  haengtAbVon && !eisenbahnbehoerde && f != .andere
 
-/-- **Vorfrage:** Ob eine Anlage zur Bahn gehört, entscheidet zuerst das Ministerium. -/
-theorem vorfrage_minister :
-    ministerEntscheidungEinholen .istEisenbahnanlage true = true ∧ ministerEntscheidungEinholen .istEisenbahnanlage false = false ∧
-    ministerEntscheidungEinholen .andere true = false ∧ ministerEntscheidungEinholen .welcheBahnart true = true := by decide
+/-- **Vorfrage:** Ob eine Anlage zur Bahn gehört, entscheidet für andere Behörden zuerst das Ministerium, die Eisenbahnbehörde selbst. -/
+theorem eisbg_vorfrage_minister :
+    ministerEntscheidungEinholen .istEisenbahnanlage true false = true ∧ ministerEntscheidungEinholen .istEisenbahnanlage false false = false ∧
+    ministerEntscheidungEinholen .istEisenbahnanlage true true = false ∧
+    ministerEntscheidungEinholen .andere true false = false ∧ ministerEntscheidungEinholen .welcheBahnart true false = true := by decide
 
 end AustrianLawLean.EisbG.Bahnarten
