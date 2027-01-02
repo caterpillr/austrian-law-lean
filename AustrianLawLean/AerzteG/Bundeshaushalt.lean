@@ -59,6 +59,9 @@ Kammerangehörigen, Satz 3 verlangt Bedacht auf Leistungsfähigkeit und Art der 
 
 ## Nicht modelliert
 
+* `@nicht-modelliert 10011138/p133/abs1/satz2: Strafgelder fließen der Österreichischen Ärztekammer zu`
+* `@nicht-modelliert 10011138/p133/abs3: Einbringung nach dem VVG`
+* `@nicht-modelliert 10011138/p134/abs2/satz1: Verwaltungsausschuss; gerechnet wird nur die Wahl`
 * `@nicht-modelliert 10011138/p130/abs1/satz2: Dienstaufsicht`
 * `@nicht-modelliert 10011138/p130/abs1/satz3: Organisationsverantwortung`
 * `@nicht-modelliert 10011138/p130/abs2/satz1: Aufgaben des Kammeramts`
@@ -96,7 +99,7 @@ def leitungZulaessig (direktoren rechtskundige : Nat) : Wertung :=
   else .offen
 
 /-- @key 10011138/p130/abs3a/satz1, 10011138/p130/abs3a/satz2, 10011138/p130/abs3a/satz3, 10011138/p130/abs3a/z1,
-    10011138/p130/abs3a/z2, 10011138/p130/abs3a/z3, 10011138/p130/abs3a/z4
+    @key 10011138/p130/abs3a/z2, 10011138/p130/abs3a/z3, 10011138/p130/abs3a/z4
     § 130 Abs 3a: Pensionssicherungsbeitrag aus direkter Leistungszusage der Dienstordnung der Österreichischen Ärztekammer,
     5, 10, 20, 25 Prozent über 100, 150, 200 und 300 Prozent der monatlichen Höchstbeitragsgrundlage, auch für
     Sonderzahlungen; wortgleich zu § 87 Abs 4 (Beträge in Cent). -/
@@ -105,7 +108,7 @@ def pensionssicherungsbeitragBund (direkteZusage : Bool) (leistung asvgTeil hbg 
 
 /-! ## Haushalt (§ 131) -/
 
-/-- @key 10011138/p131/abs1/satz1, 10011138/p131/abs1/z1, 10011138/p131/abs1/z2
+/-- @key 10011138/p131/abs1/satz1, 10011138/p131/abs1/z1, 10011138/p131/abs1/z2, 10011138/p131/abs1/s1
     § 131 Abs 1: Voranschlag bis 1. Dezember für das nächste, Rechnungsabschluss bis 30. Juni für das abgelaufene Jahr (in den
     Landeskammern bis 15. Dezember, § 90). `jahr`: das Jahr, in dem vorzulegen ist. -/
 def vorlageRechtzeitigBund (voranschlag : Bool) (jahr : Nat) (vorgelegt : Datum) : Bool :=
@@ -117,7 +120,7 @@ def kurienhaushaltOhneBeschlussEinbezogen (vonBundeskurieBeschlossen : Bool) : W
   if vonBundeskurieBeschlossen then .ja else .offen
 
 /-- @key 10011138/p131/abs3/satz1, 10011138/p131/abs3/satz2, 10011138/p131/abs3/z1, 10011138/p131/abs3/z2,
-    10011138/p131/abs3/s1/satz1
+    @key 10011138/p131/abs3/s1/satz1
     § 131 Abs 3: Ohne Voranschlag je Monat höchstens ein Zwölftel, nach dem Entwurf in den ersten vier Monaten, danach nach
     dem letzten Voranschlag (wie § 90 Abs 3). -/
 def provisoriumBund (entwurfVorgelegt : Bool) (entwurf letzter monat : Nat) : Option Nat :=
@@ -160,7 +163,7 @@ def verzugszinsBundZulaessig (ordnungSiehtZinsen : Bool) (satz : Nat) : Bool :=
 
 /-! ## Ordnungsstrafen (§ 133) -/
 
-/-- @key 10011138/p133/abs1/satz1, 10011138/p133/abs1/satz2, 10011138/p133/abs2, 10011138/p133/abs3
+/-- @key 10011138/p133/abs1/satz1, 10011138/p133/abs2
     § 133: Der Vorstand darf gegen Kammerangehörige der Landeskammern wegen Vernachlässigung ihrer Pflichten gegenüber der
     Österreichischen Ärztekammer Ordnungsstrafen bis 1 450 Euro (Cent: 145 000) verhängen; vorher Gehör, außer bei Störung der
     Ordnung. -/
@@ -181,8 +184,8 @@ def gemeinsamerFondsMoeglich (kammern : Nat) (gleichlautendeBeschluesse : Bool) 
 def grossschaden (faelle : Nat) (dieselbeUrsache lebenslang : Bool) (barwertSumme grundleistung : Nat) : Bool :=
   2 ≤ faelle && dieselbeUrsache && lebenslang && 666 * grundleistung < barwertSumme
 
-/-- @key 10011138/p134/abs2/satz1, 10011138/p134/abs2/satz3, 10011138/p134/abs2/satz4, 10011138/p134/abs2/satz5,
-    10011138/p134/abs2/satz6, 10011138/p134/abs2/satz7
+/-- @key 10011138/p134/abs2/satz3, 10011138/p134/abs2/satz4, 10011138/p134/abs2/satz5,
+    @key 10011138/p134/abs2/satz6, 10011138/p134/abs2/satz7
     § 134 Abs 2: Ein Verwaltungsausschuss der beteiligten Kammern verwaltet; Obmann und Stellvertreter mit absoluter Mehrheit,
     sonst engere Wahl, bei Gleichstand Los (`Kammerorgane.engereWahl`). Im ersten Wahlgang gewählt? -/
 def ausschussObmannGewaehlt (gueltig ja : Nat) : Bool := ja ≤ gueltig && gueltig < 2 * ja
@@ -253,5 +256,9 @@ example : ausschussObmannGewaehlt 5 3 = true ∧ ausschussObmannGewaehlt 6 3 = f
     geschaeftsfuehrungUebertragbar true = .ja ∧ geschaeftsfuehrungUebertragbar false = .offen ∧
     genehmigungsbehoerde true = .bundesminister ∧ genehmigungsbehoerde false = .landesregierung := by decide
 example : disziplinarArzt true false false = true := by decide
+
+-- Grenzfälle.
+example : umlageAnteil 5 1 1 = some 5 ∧ ordnungsstrafeZulaessig 1 .ja true false = .ja ∧
+    grossschaden 2 true true 1000 2 = false ∧ ausschussObmannGewaehlt 1 1 = true := by decide
 
 end AustrianLawLean.AerzteG.Bundeshaushalt

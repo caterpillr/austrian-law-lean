@@ -43,11 +43,12 @@ Verfügung steht; § 8 Abs 1 UbG (`UbG/Aufnahme`) kennt daneben vom Landeshauptm
 ## Nicht modelliert
 
 * `@nicht-modelliert 10011138/p197/abs3/satz2: Auszahlung kostenfrei`
-* `@nicht-modelliert 10011138/p198/s1: Frist zur Erlassung der Ausführungsgesetze zu § 196`
-* `@nicht-modelliert 10011138/p201/satz1: Geschlechtsneutralität der Bezeichnungen`
-* `@nicht-modelliert 10011138/p201/satz2: Verwendung der geschlechtsspezifischen Form`
-* `@nicht-modelliert 10011138/p202/s1: Anpassung von Verweisen auf das ÄrzteG 1984`
-* `@nicht-modelliert 10011138/p203/s1: dynamische Verweise auf andere Bundesgesetze und EU-Rechtsakte`
+* `@nicht-modelliert 10011138/p197/abs3/satz3: Anmerkung des RIS`
+* `@nicht-modelliert 10011138/p198/t1: Frist zur Erlassung der Ausführungsgesetze zu § 196`
+* `@nicht-modelliert 10011138/p201/t1/satz1: Geschlechtsneutralität der Bezeichnungen`
+* `@nicht-modelliert 10011138/p201/t1/satz2: Verwendung der geschlechtsspezifischen Form`
+* `@nicht-modelliert 10011138/p202/t1: Anpassung von Verweisen auf das ÄrzteG 1984`
+* `@nicht-modelliert 10011138/p203/t1: dynamische Verweise auf andere Bundesgesetze und EU-Rechtsakte`
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -61,7 +62,7 @@ namespace AustrianLawLean.AerzteG.SonstigeBestimmungen
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- @key 10011138/p196/s1
+/-- @key 10011138/p196/t1
     § 196 (Grundsatzbestimmung): Die Länder müssen den Trägern die Vorsorge für Ausbildungsstellen auferlegen; unmittelbar aus
     § 196 ist der Träger nicht verpflichtet. Ergebnis: Ist er verpflichtet? -/
 def traegerVerpflichtet (ueberLandesfondsAbgerechnet ausfuehrungsgesetzSiehtVor : Bool) : Wertung :=
@@ -97,15 +98,16 @@ def abgeltung (a : Gemeindearzt) (herangezogen : Bool) (kfzVerguetung : Nat) : O
   | .gemeindeSprengelKreisDistrikt => if herangezogen then some (pauschale + kfzVerguetung) else none
 
 /-- @key 10011138/p197/abs3/satz1
-    § 197 Abs 3: Geltendmachung binnen sechs Monaten bei der Bezirksverwaltungsbehörde des Untersuchungsorts. Wahrt die
-    Geltendmachung die Frist auch dann, wenn sie schon mit der Untersuchung beginnt, ja; später offen. -/
+    § 197 Abs 3: Gemeindeärzte machen den Anspruch binnen sechs Monaten bei der Bezirksverwaltungsbehörde des
+    Untersuchungsorts geltend. Der Satz nennt weder den Fristbeginn noch die Folge der Versäumung: Wir rechnen ab der
+    Untersuchung; innerhalb dieser Zeit `ja`, sonst `offen`. -/
 def anspruchRechtzeitig (untersuchung geltendMachung : Datum) : Wertung :=
   if Datum.lt geltendMachung untersuchung then .offen
   else if Datum.le geltendMachung (untersuchung.plusMonate 6) then .ja else .offen
 
 /-! ## Gebühren (§ 200) -/
 
-/-- @key 10011138/p200/s1
+/-- @key 10011138/p200/t1
     § 200: Der Schriftwechsel der Ärztekammern, der Österreichischen Ärztekammer und ihrer Organe mit Behörden und Ämtern ist
     von Stempel- und Rechtsgebühren befreit; für anderen Schriftwechsel sagt die Stelle nichts. -/
 def gebuehrenfrei (vonKammerOderOrgan mitBehoerde : Bool) : Wertung := if vonKammerOderOrgan && mitBehoerde then .ja else .offen

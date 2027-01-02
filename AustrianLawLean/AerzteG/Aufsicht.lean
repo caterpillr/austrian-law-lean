@@ -25,9 +25,9 @@ Zitate:
 ## Rechtsprechung
 
 RIS am 2. Jänner 2027 (Rechtssätze), Justiz: kein Treffer zu §§ 195 bis 195h. Nur Rechtssätze bzw Leitsätze gelesen:
-* **VwGH Ro 2016/11/0010** (2016-09-08, `ECLI:AT:VWGH:2016:RO2016110010.J06`): Zur Frage, ob das Veto des Präsidenten der
-  Ärztekammer ein Beschluss ist, den die Landesregierung nach § 195 Abs 4 aufheben kann; nach der Rechtsprechung (siehe
-  `Kammerorgane`) kann ein rechtswidriges Veto aufgehoben werden.
+* **VwGH Ro 2016/11/0010** (2016-09-08, `ECLI:AT:VWGH:2016:RO2016110010.J08` und `.J09`): Auch das Veto des Präsidenten einer
+  Landesärztekammer (§ 83 Abs 3) ist ein Beschluss, den die Aufsichtsbehörde bei Rechtswidrigkeit nach § 195 Abs 4 aufheben
+  kann. (`beschlussAufzuheben`)
 * **VfGH G187/06** (2007-10-10): Die damalige Genehmigungsfiktion des § 195 ist ein Aufsichtsmittel; ältere Fassung.
 * **VfGH B560/99** (1999-10-13) und **V84/99** (2000-03-04): Inkrafttreten und Kundmachung der Satzung des
   Wohlfahrtsfonds; ältere Fassung (Genehmigung statt Freigabe).
@@ -81,11 +81,12 @@ nur Rechtssprache und Gestaltung, nicht welche Verordnungen zu erlassen sind.
 * `@nicht-modelliert 10011138/p195d/abs5: Vorlagepflicht`
 * `@nicht-modelliert 10011138/p195d/abs9: Verlautbarung der Aufhebung`
 * `@nicht-modelliert 10011138/p195e/abs1/satz2: Unterrichtungsrecht und Verlangen der Beseitigung`
-* `@nicht-modelliert 10011138/p195e/abs3/s1/satz1: Neubestellung`
+* `@nicht-modelliert 10011138/p195e/abs3/s1/satz2: Neubestellung nach Auflösung oder Abberufung`
 * `@nicht-modelliert 10011138/p195e/abs4/satz1: Jahresbericht`
 * `@nicht-modelliert 10011138/p195e/abs4/z1-3: Inhalt des Jahresberichts`
-* `@nicht-modelliert 10011138/p195e/abs4/s1/satz1: Gestaltungskriterien`
-* `@nicht-modelliert 10011138/p195e/abs4/s1/satz2: erstmals für 2017`
+* `@nicht-modelliert 10011138/p195e/abs4/s1/satz2: Gestaltungskriterien`
+* `@nicht-modelliert 10011138/p195e/abs4/s1/satz1: Vorlage des Jahresberichts`
+* `@nicht-modelliert 10011138/p195e/abs4/s1/satz3: erstmals für 2017`
 * `@nicht-modelliert 10011138/p195g/abs1: Grundsätze der Rechtssetzungstechnik`
 * `@nicht-modelliert 10011138/p195g/abs2/satz1: Begutachtungsverfahren und Vorlage an den Bundesminister`
 * `@nicht-modelliert 10011138/p195g/abs2/z1-3: Inhalt des Begutachtungsverfahrens`
@@ -236,8 +237,8 @@ structure Lage where
   deriving DecidableEq, Repr
 
 /-- @key 10011138/p195b/abs1/satz1, 10011138/p195b/abs1/z1, 10011138/p195b/abs1/z2, 10011138/p195b/abs1/z3,
-    10011138/p195b/abs1/s1, 10011138/p195h/abs1/satz1, 10011138/p195h/abs1/z1, 10011138/p195h/abs1/z2,
-    10011138/p195h/abs1/z3, 10011138/p195h/abs1/s1
+    @key 10011138/p195b/abs1/s1, 10011138/p195h/abs1/satz1, 10011138/p195h/abs1/z1, 10011138/p195h/abs1/z2,
+    @key 10011138/p195h/abs1/z3, 10011138/p195h/abs1/s1
     §§ 195b und 195h Abs 1: Die Behörde muss die Organe entheben, wenn die Kammer nicht selbst handelt, Vorsatz oder grobe
     Fahrlässigkeit vorliegt und kein milderes Mittel reicht. -/
 def amtsenthebung (l : Lage) : Wertung :=
@@ -256,7 +257,8 @@ def regierungskommissaer (l : Lage) : Wertung :=
     brauchen die Genehmigung des Ministers; sie ist zu erteilen, wenn die Bestellung dem Gesetz nicht widerspricht. -/
 def genehmigungZuErteilen (widersprichtDemGesetz : Wertung) : Wertung := widersprichtDemGesetz.nicht
 
-/-- @key 10011138/p195e/abs1/satz1, 10011138/p195e/abs3/satz1, 10011138/p195e/abs3/z1, 10011138/p195e/abs3/z2
+/-- @key 10011138/p195e/abs1/satz1, 10011138/p195e/abs3/satz1, 10011138/p195e/abs3/z1, 10011138/p195e/abs3/z2,
+    @key 10011138/p195e/abs3/s1/satz1
     § 195e Abs 3: Auflösung oder Abberufung nur, wenn Rechtswidrigkeiten nicht in angemessener Zeit beseitigt sind und es
     anders nicht geht. -/
 def aufloesungZulaessig (nichtBeseitigtInAngemessenerZeit andersNichtGewaehrleistet : Wertung) : Wertung :=

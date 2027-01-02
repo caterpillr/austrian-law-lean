@@ -47,12 +47,55 @@ gilt seit 1. November 2021 nicht mehr (BGBl I Nr. 190/2021); § 174 TKG 2021 ist
 * `@nicht-modelliert 10011138/p117a/abs1/z2: Aufgabenumschreibung`
 * `@nicht-modelliert 10011138/p117a/abs1/z3: Aufgabenumschreibung (Standesansehen); Rechtsfolgen im Disziplinarrecht`
 * `@nicht-modelliert 10011138/p117b/abs1/satz1: Aufgabenkatalog, nur soweit ein Wirkungsbereich folgt (wirkungsbereich)`
-* `@nicht-modelliert 10011138/p117b/abs1/z21/lit-a: Qualitätssicherung der Fortbildung, organisatorisch`
-* `@nicht-modelliert 10011138/p117b/abs1/z21/lit-b: Approbation von Veranstaltungen, organisatorisch`
-* `@nicht-modelliert 10011138/p117b/abs1/z21/lit-d: Weiterbildungen, organisatorisch`
-* `@nicht-modelliert 10011138/p117b/abs1/z21/lit-e: Berichterstattung alle zwei Jahre, organisatorisch`
+* `@nicht-modelliert 10011138/p117b/abs1/z21/lita: Qualitätssicherung der Fortbildung, organisatorisch`
+* `@nicht-modelliert 10011138/p117b/abs1/z21/litb: Approbation von Veranstaltungen, organisatorisch`
+* `@nicht-modelliert 10011138/p117b/abs1/z21/litd: Weiterbildungen, organisatorisch`
+* `@nicht-modelliert 10011138/p117b/abs1/z21/lite: Berichterstattung alle zwei Jahre, organisatorisch`
 * `@nicht-modelliert 10011138/p117b/abs1/z21/s1: Akademie der Ärzte als Hilfe, organisatorisch`
+* `@nicht-modelliert 10011138/p117b/abs1/z21/satz1: Einleitung der Aufgaben zur ärztlichen Fortbildung, organisatorisch`
+* `@nicht-modelliert 10011138/p117b/abs1/z3: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs1/z4: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs1/z5: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs1/z6: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs1/z8: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs1/z9: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs1/z10: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs1/z11: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs1/z12: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs1/z14: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs1/z15: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs1/z16: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs1/z21/litc: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs1/z22: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs1/z22a: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs1/z24: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs2/satz1: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs2/z5: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs2/z6: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs2/z9/satz1: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs2/z9/litc: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs2/z9/litd: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs2/z9/lite: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs2/z9/litf: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs2/z11: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117b/abs2/z12: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117c/abs1/satz1: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117c/abs1/z2: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117c/abs1/z3: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117c/abs1/z5: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117c/abs1/z7: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117c/abs1/z9: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117c/abs2/satz1: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117c/abs2/z2: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117c/abs2/z3: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117c/abs2/z4: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117c/abs2/z5: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117c/abs2/z6: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117c/abs2/z10: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
+* `@nicht-modelliert 10011138/p117c/abs2/z13: Katalogposten ohne eigenen Fall in Aufgabe (wirkungsbereich führt nur ausgewählte Aufgaben)`
 * `@nicht-modelliert 10011138/p117b/abs2/z10: Honorarempfehlung, unverbindlich`
+* `@nicht-modelliert 10011138/p117d/abs1/z1: Ermächtigung zur Verarbeitung; gerechnet wird nur die Übermittlung (uebermittlungErlaubt)`
+* `@nicht-modelliert 10011138/p117d/abs4/satz1: Ermächtigung zu elektronischer Post an Kammerangehörige; gerechnet wird nur die Massensendung ohne Einwilligung`
 * `@nicht-modelliert 10011138/p117e/abs1: Übermittlung von Entwürfen zur Begutachtung, ohne Rechtsfolge bei Unterlassung`
 * `@nicht-modelliert 10011138/p117e/abs2/satz1: Unterrichtung über EU-Vorhaben`
 * `@nicht-modelliert 10011138/p117e/abs2/satz2: Gelegenheit zur Stellungnahme`
@@ -60,16 +103,16 @@ gilt seit 1. November 2021 nicht mehr (BGBl I Nr. 190/2021); § 174 TKG 2021 ist
 * `@nicht-modelliert 10011138/p117f/abs1/satz2: Amtshilfe der Österreichischen Ärztekammer`
 * `@nicht-modelliert 10011138/p117f/abs4: Auskünfte in der Verwaltungszusammenarbeit der Richtlinie 2005/36/EG`
 * `@nicht-modelliert 10011138/p119/t1: Mitglieder sind die Landesärztekammern, nicht die Ärzte`
-* `@nicht-modelliert 10011138/p120/s1: Organekatalog („insbesondere“); die Organe rechnet Bundesorgane`
-* `@nicht-modelliert 10011138/p120/z1-8: Organekatalog`
+* `@nicht-modelliert 10011138/p120/t1/satz1: Organekatalog („insbesondere“); die Organe rechnet Bundesorgane`
+* `@nicht-modelliert 10011138/p120/z1-9: Organekatalog`
 * `@nicht-modelliert 10011138/p129/abs1/satz1: Errichtung der Bundessektionen (kann)`
-* `@nicht-modelliert 10011138/p129/abs1/satz2: Bundesfachgruppen (kann)`
 * `@nicht-modelliert 10011138/p129/abs1/z3/satz2: Bundesfachgruppen`
 * `@nicht-modelliert 10011138/p129/abs2/satz1: Mitglieder der Bundessektionen`
 * `@nicht-modelliert 10011138/p129/abs2/satz2: Mitgliedschaft der Fachgruppenobmänner`
 * `@nicht-modelliert 10011138/p129/abs2/satz3: Entsendung je Sonderfach`
 * `@nicht-modelliert 10011138/p129/abs4/satz1: Satzungsvorbehalt`
 * `@nicht-modelliert 10011138/p129/abs4/satz2: Inhalt der Satzung`
+* `@nicht-modelliert 10011138/p129/abs4/z1-5: Inhalt der Satzung`
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -111,7 +154,7 @@ inductive Aufgabe where
   | begutachtung
   /-- Disziplinarverfolgung und Disziplinarregister (§ 117b Abs 1 Z 23). -/
   | disziplinar
-  /-- Satzung, Geschäftsordnung, Umlagenordnung, Voranschlag (§ 117b Abs 2). -/
+  /-- Satzung, Geschäftsordnung, Umlagenordnung, Voranschlag, Rechnungsabschluss (§ 117b Abs 2 Z 1 bis 3, 13, 14). -/
   | satzung
   /-- Verordnung über den Solidarfonds (§ 117b Abs 2 Z 4). -/
   | solidarfondsVerordnung
@@ -135,20 +178,9 @@ inductive Aufgabe where
   | spezialisierungsVerordnung
   deriving DecidableEq, Repr
 
-/-- @key 10011138/p117a/abs2, 10011138/p117b/abs1/z1, 10011138/p117b/abs1/z2, 10011138/p117b/abs1/z3, 10011138/p117b/abs1/z4,
-    10011138/p117b/abs1/z5, 10011138/p117b/abs1/z6, 10011138/p117b/abs1/z7, 10011138/p117b/abs1/z8, 10011138/p117b/abs1/z9,
-    10011138/p117b/abs1/z10, 10011138/p117b/abs1/z11, 10011138/p117b/abs1/z12, 10011138/p117b/abs1/z13,
-    10011138/p117b/abs1/z14, 10011138/p117b/abs1/z15, 10011138/p117b/abs1/z16, 10011138/p117b/abs1/z21/lit-c,
-    10011138/p117b/abs1/z22, 10011138/p117b/abs1/z22a, 10011138/p117b/abs1/z23, 10011138/p117b/abs1/z24,
-    10011138/p117b/abs2/z1, 10011138/p117b/abs2/z2, 10011138/p117b/abs2/z3, 10011138/p117b/abs2/z4, 10011138/p117b/abs2/z5,
-    10011138/p117b/abs2/z6, 10011138/p117b/abs2/z7, 10011138/p117b/abs2/z9/lit-a, 10011138/p117b/abs2/z9/lit-b,
-    10011138/p117b/abs2/z9/lit-c, 10011138/p117b/abs2/z9/lit-d, 10011138/p117b/abs2/z9/lit-e, 10011138/p117b/abs2/z9/lit-f,
-    10011138/p117b/abs2/z11, 10011138/p117b/abs2/z12, 10011138/p117b/abs2/z13, 10011138/p117b/abs2/z14,
-    10011138/p117b/abs2/satz1, 10011138/p117c/abs1/satz1, 10011138/p117c/abs1/z2, 10011138/p117c/abs1/z3,
-    10011138/p117c/abs1/z5, 10011138/p117c/abs1/z6, 10011138/p117c/abs1/z7, 10011138/p117c/abs1/z8, 10011138/p117c/abs1/z9,
-    10011138/p117c/abs2/satz1, 10011138/p117c/abs2/z1, 10011138/p117c/abs2/z2, 10011138/p117c/abs2/z3,
-    10011138/p117c/abs2/z4, 10011138/p117c/abs2/z5, 10011138/p117c/abs2/z6, 10011138/p117c/abs2/z7,
-    10011138/p117c/abs2/z10, 10011138/p117c/abs2/z11, 10011138/p117c/abs2/z12, 10011138/p117c/abs2/z13
+/-- @key 10011138/p117a/abs2, 10011138/p117b/abs1/z1, 10011138/p117b/abs1/z2, 10011138/p117b/abs1/z7, 10011138/p117b/abs1/z13, 10011138/p117b/abs1/z23
+    @key 10011138/p117b/abs2/z1, 10011138/p117b/abs2/z2, 10011138/p117b/abs2/z3, 10011138/p117b/abs2/z13, 10011138/p117b/abs2/z14, 10011138/p117b/abs2/z4, 10011138/p117b/abs2/z7, 10011138/p117b/abs2/z9/lita, 10011138/p117b/abs2/z9/litb
+    @key 10011138/p117c/abs1/z6, 10011138/p117c/abs1/z8, 10011138/p117c/abs2/z1, 10011138/p117c/abs2/z7, 10011138/p117c/abs2/z11, 10011138/p117c/abs2/z12
     § 117a Abs 2: Der Wirkungsbereich folgt aus der Zuweisung in § 117b (eigen) oder § 117c (übertragen). Er entscheidet über
     Weisungen, Verordnungsweg und Amtsenthebung (`Aufsicht`). -/
 def wirkungsbereich : Aufgabe → Bereich
@@ -176,8 +208,8 @@ inductive Empfaenger where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- @key 10011138/p117d/abs1/satz1, 10011138/p117d/abs1/z1, 10011138/p117d/abs1/z2, 10011138/p117d/abs1/s1,
-    10011138/p117d/abs2/satz1, 10011138/p117d/abs2/z1, 10011138/p117d/abs2/z2
+/-- @key 10011138/p117d/abs1/satz1, 10011138/p117d/abs1/z2, 10011138/p117d/abs1/s1,
+    @key 10011138/p117d/abs2/satz1, 10011138/p117d/abs2/z1, 10011138/p117d/abs2/z2
     § 117d Abs 1 und 2: Darf die Österreichische Ärztekammer übermitteln? `zweckPasst`: die Daten sind für den genannten Zweck
     notwendig (Z 1) oder in der Ärzteliste enthalten (Z 2). Für andere Empfänger sagt die Stelle nichts. -/
 def uebermittlungErlaubt (an : Empfaenger) (zweckPasst : Wertung) : Wertung :=
@@ -192,7 +224,7 @@ def weitergabeVerboten (an : Empfaenger) : Wertung :=
   | .einbehalteStelle | .selbstaendigenVersicherung => .ja
   | _ => .offen
 
-/-- @key 10011138/p117d/abs4/satz1, 10011138/p117d/abs4/satz2
+/-- @key 10011138/p117d/abs4/satz2
     § 117d Abs 4: Massensendungen an Kammerangehörige, die gesetzlichen Aufgaben dienen, brauchen keine Einwilligung. Sonst
     richtet sich die Zulässigkeit nach anderem Recht. -/
 def massensendungOhneEinwilligung (anKammerangehoerige dientGesetzlichenAufgaben : Bool) : Wertung :=
@@ -230,7 +262,8 @@ inductive Melder where
 
 /-- @key 10011138/p117f/abs2/satz1, 10011138/p117f/abs2/satz2, 10011138/p117f/abs3/satz1
     § 117f Abs 2 und 3: Wer verständigt die Österreichische Ärztekammer? `none`: keine Pflicht nach § 117f (Verwaltungsstrafe
-    ohne Zusammenhang mit der Berufsausübung). -/
+    ohne Zusammenhang mit der Berufsausübung). Den Anschluss der Entscheidung (Abs 2) und die
+    Ausfertigung des rechtskräftigen Straferkenntnisses (Abs 3) rechnet die Funktion nicht. -/
 def melder : Ereignis → Option Melder
   | .ermittlungsverfahren => some .staatsanwaltschaft
   | .untersuchungshaft | .hauptverfahrenEnde => some .strafgericht
@@ -252,7 +285,7 @@ def datenAnPraesidenten (pruefungNach27oder59 ersuchenDesPraesidenten benoetigt 
 /-! ## Bundessektionen (§ 129) -/
 
 /-- @key 10011138/p129/abs1/z1, 10011138/p129/abs1/z2, 10011138/p129/abs1/z3/satz1, 10011138/p129/abs3/satz1,
-    10011138/p129/abs3/z1, 10011138/p129/abs3/z2
+    @key 10011138/p129/abs3/z1, 10011138/p129/abs3/z2
     § 129 Abs 3: Obleute der Bundessektionen wählt die Vollversammlung aus den Vorstandsmitgliedern; Obfrau und Stellvertreter
     der Bundessektion Fachärzte dürfen nicht derselben Bundeskurie angehören. -/
 def obleuteFachaerzteZulaessig (obleuteVorstandsmitglieder : Bool) (obfrau stellvertreter : Kurie) : Bool :=

@@ -51,7 +51,7 @@ theorem frage_aerzteg_dokumentation_strafe :
 
 /-- **Frage:** In Österreich: Eine Ärztin wirbt marktschreierisch für Botox-Behandlungen. Kann sie dafür eine Verwaltungsstrafe bekommen?
     **Antwort:** Ja. Unsachliche, unwahre oder das Standesansehen beeinträchtigende Werbung ist verboten (§ 53 Abs 1) und mit bis zu 2 180 Euro bedroht (§ 199 Abs 3).
-    Wegen derselben Tat darf nach dem VfGH nicht zusätzlich eine Disziplinarstrafe verhängt werden (VfGH B1778/07, B446/09).
+    Wurde sie dafür verwaltungsbehördlich bestraft, darf nach dem VfGH wegen desselben Verhaltens nicht zusätzlich eine Disziplinarstrafe verhängt werden (VfGH B1778/07, B446/09).
     Zuständig ist die Bezirksverwaltungsbehörde; Sie können sich auch an die Ärztekammer wenden. -/
 theorem frage_aerzteg_werbung_strafe :
     Strafbestimmungen.abs3 ⟨2027, 1, 2⟩ .p53Abs1 .vollendet .ja .nein = .bisEuro 2180 := by
@@ -71,7 +71,7 @@ theorem frage_aerzteg_anzeigepflicht_strafe :
 /-- **Frage:** In Österreich: Ein niedergelassener Arzt hat Sie schuldhaft und rechtswidrig geschädigt, und auch die Versicherung zahlt nicht. Bekommen Sie Geld aus dem Solidarfonds?
     **Antwort:** Offen. Vom Zweck des Fonds ist Ihr Fall erfasst, wenn Sie in angemessener Zeit keine andere angemessene Entschädigung zu erwarten haben (§ 118 Abs 1), ob und wie viel gezahlt wird, regeln aber Satzung oder Verordnung (§ 118 Abs 3).
     Fehler angestellter Spitalsärzte erfasst der Fonds nicht.
-    Den Haftpflichtversicherer des Arztes können Sie direkt in Anspruch nehmen (§ 52d Abs 7), Anträge an den Fonds richten Sie an die Österreichische Ärztekammer. -/
+    Den Haftpflichtversicherer des Arztes können Sie direkt in Anspruch nehmen (§ 52d Abs 6), Anträge an den Fonds richten Sie an die Österreichische Ärztekammer. -/
 theorem frage_aerzteg_solidarfonds :
     Solidarfonds.zweckErfasst Solidarfonds.muster = .ja ∧ Solidarfonds.leistung Solidarfonds.muster .offen = .offen ∧
     Solidarfonds.zweckErfasst { Solidarfonds.muster with freiberuflich := false } = .nein := by
@@ -86,7 +86,7 @@ theorem frage_aerzteg_beschluss_aufheben :
     Aufsicht.giltNochTrotzAufhebung ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = true := by
   decide
 
-/-- **Frage:** In Österreich: Sie sind Gemeindeärztin und wurden am 11. Jänner 2027 für eine Bescheinigung nach § 8 UbG herangezogen. Bekommen Sie dafür 87 Euro?
+/-- **Frage:** In Österreich: Sie sind Gemeindeärztin und wurden am 11. Jänner 2027 für eine Bescheinigung nach § 8 UbG herangezogen und haben an diesem Tag untersucht. Bekommen Sie dafür 87 Euro?
     **Antwort:** Ja. Die Pauschale gebührt Ihnen samt allfälliger Kilometervergütung (§ 197 Abs 2).
     Machen Sie sie binnen sechs Monaten mündlich oder schriftlich bei der Bezirksverwaltungsbehörde geltend, in deren Bereich Sie untersucht haben (§ 197 Abs 3).
     Bis zum 11. Juli 2027 sind Sie sicher rechtzeitig, auch wenn das Gesetz den Fristbeginn nicht nennt. -/

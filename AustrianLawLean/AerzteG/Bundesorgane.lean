@@ -75,14 +75,14 @@ Abs 5, die Anweisung konnte laut RIS nicht eingearbeitet werden. Gemeint ist off
 * `@nicht-modelliert 10011138/p121/abs4: Vorsitz`
 * `@nicht-modelliert 10011138/p121/abs8/satz4: Vertretung des verhinderten Kurienobmanns nach § 85 Abs 1`
 * `@nicht-modelliert 10011138/p121/abs10: Besorgung durch das Präsidium in dringenden Fällen (kann)`
-* `@nicht-modelliert 10011138/p122/satz1: Aufgabenkatalog der Vollversammlung`
+* `@nicht-modelliert 10011138/p122/t1/satz1: Aufgabenkatalog der Vollversammlung`
 * `@nicht-modelliert 10011138/p122/z1-7: Aufgabenkatalog`
 * `@nicht-modelliert 10011138/p123/abs1/satz1: Zusammensetzung des Vorstands`
 * `@nicht-modelliert 10011138/p123/abs1/satz2: Stellvertreter (kann)`
 * `@nicht-modelliert 10011138/p123/abs2/satz1: Einberufung und Leitung`
 * `@nicht-modelliert 10011138/p123/abs2/satz3: eine Stimme je Mitglied; in vorstandBeschluss vorausgesetzt`
 * `@nicht-modelliert 10011138/p123/abs3/satz1: Generalzuständigkeit des Vorstands`
-* `@nicht-modelliert 10011138/p123/abs3/s1/satz1: Aufgaben „dazu gehören auch“`
+* `@nicht-modelliert 10011138/p123/abs3/satz2: Aufgaben „dazu gehören auch“`
 * `@nicht-modelliert 10011138/p123/abs3/z1-2: Aufgaben`
 * `@nicht-modelliert 10011138/p123/abs5/satz2: Verweis auf § 81 Abs 8 und § 79 Abs 7`
 * `@nicht-modelliert 10011138/p124/abs1: beratende Ausschüsse (kann)`
@@ -97,6 +97,11 @@ Abs 5, die Anweisung konnte laut RIS nicht eingearbeitet werden. Gemeint ist off
 * `@nicht-modelliert 10011138/p125/abs1/satz2: Wahrung der Einheit`
 * `@nicht-modelliert 10011138/p125/abs1/satz3: Durchführung der Beschlüsse`
 * `@nicht-modelliert 10011138/p125/abs3: Bundeskurienobleute sind Vizepräsidenten`
+* `@nicht-modelliert 10011138/p125/abs4/satz6: Anmerkung des RIS`
+* `@nicht-modelliert 10011138/p128/abs4/satz6: Anmerkung des RIS zur Novelle BGBl I 17/2023`
+* `@nicht-modelliert 10011138/p125/abs4/satz1: Leitung und Fertigung der Geschäfte`
+* `@nicht-modelliert 10011138/p125/abs11/satz4: Weiterführung der Geschäfte durch den ältesten Präsidenten`
+* `@nicht-modelliert 10011138/p127/abs3/satz1: Weiterführung der Geschäfte durch den Stellvertreter`
 * `@nicht-modelliert 10011138/p125/abs7/satz1: Zweifel über die Zuständigkeit entscheidet der Präsident`
 * `@nicht-modelliert 10011138/p125/abs7/satz2: Vorlage zur koordinierenden Empfehlung (kann)`
 * `@nicht-modelliert 10011138/p125/abs10: Gelöbnis`
@@ -149,7 +154,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-! ## Vollversammlung (§ 121) -/
 
 /-- @key 10011138/p121/abs7/satz1, 10011138/p121/abs7/satz2, 10011138/p121/abs7/z1, 10011138/p121/abs7/z2,
-    10011138/p121/abs7/z3, 10011138/p121/abs7/z4, 10011138/p121/abs7/s1/satz1
+    @key 10011138/p121/abs7/z3, 10011138/p121/abs7/z4
     § 121 Abs 7: Stimmgewicht einer Ärztekammer in der Vollversammlung: mindestens vier, ab 600 Kammerangehörigen sechs, je
     weitere 500 zwei mehr. -/
 def stimmgewichtVollversammlung (kammerangehoerige : Nat) : Nat :=
@@ -227,7 +232,7 @@ def vertreter (gewaehlterDa andereKurieDa gleicheKurieDa : Bool) : Vertreter :=
   else if gleicheKurieDa then .vizeGleicheKurie
   else .aeltesterKammerpraesident
 
-/-- @key 10011138/p125/abs4/satz1, 10011138/p125/abs4/satz2
+/-- @key 10011138/p125/abs4/satz2
     § 125 Abs 4: Der Präsident entscheidet mit Bescheid in den Verfahren nach § 117c Abs 1 Z 6 (Ärzteliste und
     Berufsberechtigung) und § 4 Abs 3 Z 3 ÄsthOpG. Über andere Verfahren sagt der Satz nichts. -/
 def praesidentEntscheidetMitBescheid (verfahrenNach117cZ6 verfahrenAestOpG : Bool) : Wertung :=
@@ -255,8 +260,7 @@ def gegenzeichnungAblehnbarBund (kompetenzUeberschritten rechtswidrigZustande ve
 def vetoBundWirksam (wesentlich : Wertung) (arbeitsOderDienstrecht : Bool) (vorlage veto : Datum) : Wertung :=
   Kammerorgane.vetoWirksam wesentlich arbeitsOderDienstrecht vorlage veto
 
-/-- @key 10011138/p125/abs11/satz2, 10011138/p125/abs11/satz3, 10011138/p125/abs11/satz4, 10011138/p127/abs3/satz1,
-    10011138/p127/abs3/satz2, 10011138/p127/abs3/satz3
+/-- @key 10011138/p125/abs11/satz2, 10011138/p125/abs11/satz3, 10011138/p127/abs3/satz2, 10011138/p127/abs3/satz3
     § 125 Abs 11 und § 127 Abs 3: Nach Vertrauensentzug führt der Stellvertreter weiter; er beruft binnen vier Wochen ein, die
     Tagung muss binnen zwei Monaten ab Entzug abgehalten werden (in den Landeskammern zwei Wochen, § 83, § 85). -/
 def neuwahlBundRechtzeitig (entzug einberufung tagung : Datum) : Wertung :=
@@ -271,7 +275,7 @@ def praesidentStimmtInBundeskurie (istPraesident : Bool) : Wertung := if istPrae
 /-! ## Bundeskurien (§§ 126, 127) -/
 
 /-- @key 10011138/p126/abs1/satz3, 10011138/p126/abs1/satz8, 10011138/p126/abs1/satz9, 10011138/p126/abs1/satz10,
-    10011138/p126/abs1/satz11
+    @key 10011138/p126/abs1/satz11
     § 126 Abs 1: Obleute und zwei Stellvertreter mit absoluter Mehrheit in getrennten Wahlgängen; sonst engere Wahl, bei
     Gleichstand Los. Im ersten Wahlgang gewählt? -/
 def bundeskurienObmannGewaehlt (gueltig ja : Nat) : Bool := ja ≤ gueltig && gueltig < 2 * ja
@@ -303,7 +307,7 @@ def bundeskurieBeschluss (vertrauensentzug : Bool) (ja nein : Nat) : Bool :=
 def bundeskurieSchriftlich (dringend alle : Bool) (mitglieder antworten ja nein : Nat) : Bool :=
   schriftlichBeschlossen dringend alle mitglieder antworten ja nein
 
-/-- @key 10011138/p126/abs5/satz1, 10011138/p126/abs5/satz2, 10011138/p126/abs5/z1, 10011138/p126/abs5/z2, 10011138/p126/abs5/s1/satz1
+/-- @key 10011138/p126/abs5/satz1, 10011138/p126/abs5/satz2, 10011138/p126/abs5/z1, 10011138/p126/abs5/z2
     § 126 Abs 5: Stimmgewicht je Landeskurie: mindestens zwei, ab 300 Kurienangehörigen drei, je weitere 300 eine mehr. -/
 def stimmgewichtBundeskurie (kurienangehoerige : Nat) : Nat :=
   if kurienangehoerige < 300 then 2 else 3 + (kurienangehoerige - 300) / 300
@@ -330,19 +334,32 @@ inductive Angelegenheit where
   | begutachtungNiedergelassene
   /-- Eine Bundeskurienumlage. -/
   | kurienumlage (kurie : Kurie)
+  /-- Berichte und Vorschläge der Kurie an die gemeinsamen Organe (§ 126 Abs 3 Z 2, Abs 4 Z 9). -/
+  | berichteAnOrgane (kurie : Kurie)
+  /-- Referenten für Kurienaufgaben (§ 126 Abs 3 Z 5, Abs 4 Z 13). -/
+  | referentenbestellung (kurie : Kurie)
+  /-- Nach § 123 Abs 4 an die Kurie übertragene Angelegenheit (§ 126 Abs 3 Z 6, Abs 4 Z 14). -/
+  | uebertrageneAngelegenheit (kurie : Kurie)
+  /-- Honorierung vorübergehender ärztlicher Leistungen in Krankenanstalten (§ 126 Abs 4 Z 4). -/
+  | voruebergehendeLeistungen
+  /-- Ausbildungen und Schulungen des ärztlichen Hilfspersonals (§ 126 Abs 4 Z 6). -/
+  | hilfspersonalSchulung
+  /-- Distrikts-, Gemeinde-, Kreis- und Sprengelärzte (§ 126 Abs 4 Z 10). -/
+  | gemeindeaerzte
   deriving DecidableEq, Repr
 
 /-- @key 10011138/p126/abs3/satz1, 10011138/p126/abs3/z1, 10011138/p126/abs3/z2, 10011138/p126/abs3/z3,
-    10011138/p126/abs3/z4, 10011138/p126/abs3/z5, 10011138/p126/abs3/z6, 10011138/p126/abs4/satz1, 10011138/p126/abs4/z1,
-    10011138/p126/abs4/z2, 10011138/p126/abs4/z3, 10011138/p126/abs4/z4, 10011138/p126/abs4/z5, 10011138/p126/abs4/z6,
-    10011138/p126/abs4/z7, 10011138/p126/abs4/z8, 10011138/p126/abs4/z9, 10011138/p126/abs4/z10, 10011138/p126/abs4/z11,
-    10011138/p126/abs4/z12, 10011138/p126/abs4/z13, 10011138/p126/abs4/z14
+    @key 10011138/p126/abs3/z4, 10011138/p126/abs3/z5, 10011138/p126/abs3/z6, 10011138/p126/abs4/satz1, 10011138/p126/abs4/z1,
+    @key 10011138/p126/abs4/z2, 10011138/p126/abs4/z3, 10011138/p126/abs4/z4, 10011138/p126/abs4/z5, 10011138/p126/abs4/z6,
+    @key 10011138/p126/abs4/z7, 10011138/p126/abs4/z8, 10011138/p126/abs4/z9, 10011138/p126/abs4/z10, 10011138/p126/abs4/z11,
+    @key 10011138/p126/abs4/z12, 10011138/p126/abs4/z13, 10011138/p126/abs4/z14
     § 126 Abs 3 und 4: Welche Bundeskurie ist ausschließlich zuständig? -/
 def kurieFuer : Angelegenheit → Kurie
   | .gehaelter | .begutachtungAngestellte => .angestellte
   | .kollektivvertragArbeitgeber | .gesamtvertraege | .honorarempfehlung | .bereitschaftsdienst | .wahlaerzte
   | .hausapotheken | .begutachtungNiedergelassene => .niedergelassene
-  | .kurienumlage k => k
+  | .voruebergehendeLeistungen | .hilfspersonalSchulung | .gemeindeaerzte => .niedergelassene
+  | .kurienumlage k | .berichteAnOrgane k | .referentenbestellung k | .uebertrageneAngelegenheit k => k
 
 /-- @key 10011138/p127/abs1/satz2
     § 127 Abs 1: Der Obmann beruft mindestens viermal im Jahr ein. -/
@@ -450,6 +467,11 @@ example : kurieFuer .gehaelter = .angestellte ∧ kurieFuer .begutachtungAngeste
     kurieFuer .bereitschaftsdienst = .niedergelassene ∧ kurieFuer .wahlaerzte = .niedergelassene ∧
     kurieFuer .hausapotheken = .niedergelassene ∧ kurieFuer .honorarempfehlung = .niedergelassene ∧
     kurieFuer .begutachtungNiedergelassene = .niedergelassene ∧ kurieFuer (.kurienumlage .angestellte) = .angestellte := by decide
+
+example : kurieFuer .voruebergehendeLeistungen = .niedergelassene ∧ kurieFuer .hilfspersonalSchulung = .niedergelassene ∧
+    kurieFuer .gemeindeaerzte = .niedergelassene ∧ kurieFuer (.berichteAnOrgane .angestellte) = .angestellte ∧
+    kurieFuer (.referentenbestellung .niedergelassene) = .niedergelassene ∧
+    kurieFuer (.uebertrageneAngelegenheit .angestellte) = .angestellte := by decide
 example : bundeskurieEinberufenErfuellt 4 = true ∧ bundeskurieEinberufenErfuellt 3 = false ∧
     geschaeftsstueckFertig true false false true = true ∧ geschaeftsstueckFertig true true false true = false ∧
     geschaeftsstueckFertig true true true true = true ∧ geschaeftsstueckFertig false false true true = false ∧
@@ -463,5 +485,16 @@ example : kommissionZusammensetzungZulaessig 11 2 9 = true ∧ kommissionZusamme
     ausbildungskommissionBeschluss 7 5 2 = true ∧ ausbildungskommissionBeschluss 6 6 0 = false ∧
     ausbildungskommissionBeschluss 11 4 3 = false ∧ ausbildungskommissionBeschluss 12 8 0 = false ∧
     ausbildungskommissionBeschluss 7 0 0 = false := by decide
+
+-- Grenzfälle: alle anwesend, eine einzige Ja-Stimme, genau zwei Drittel.
+example : vollversammlungBeschluss 3 3 1 0 = true ∧ vorstandBeschluss 3 3 1 0 = true ∧ vorstandBeschluss 3 3 2 1 = true ∧
+    praesidentGewaehlt true 1 1 = true ∧ bundeskurienObmannGewaehlt 1 1 = true ∧ bundeskurieBeschluss true 1 0 = true ∧
+    praesidiumSchriftlich true 4 4 = true := by decide
+example : praesidiumBeschluss 3 1 1 true = true ∧ praesidiumBeschluss 3 1 2 true = false := by decide
+example : ausbildungskommissionBeschluss 11 1 0 = true ∧ ausbildungskommissionBeschluss 11 2 1 = true := by decide
+
+-- Tagung am Tag des Einlangens, Einberufung und Tagung am Tag des Vertrauensentzugs.
+example : tagungVerlangtRechtzeitig 2 true true ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja ∧
+    neuwahlBundRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja := by decide +kernel
 
 end AustrianLawLean.AerzteG.Bundesorgane

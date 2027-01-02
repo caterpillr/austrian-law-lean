@@ -2047,6 +2047,513 @@
       "dateien": [
         "AustrianLawLean/AerzteG/WohlfahrtsfondsBeitraege.lean"
       ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "195",
+      "dokumentnummer": "NOR40190757",
+      "hash": "sha256:d875fc5a3de2015cb0b719547410fe32f5de622454b293c4719573c65b05424f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "195a",
+      "dokumentnummer": "NOR40114472",
+      "hash": "sha256:f13a199bab5f5c7f35a745591c24dead57a9530491d6623bd4a275ebda16092e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "195b",
+      "dokumentnummer": "NOR40114473",
+      "hash": "sha256:ab711ad73abd038184e2ddd30aac9a2e9e43f7e3e96ace0f0260ac377b6ab46d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "195c",
+      "dokumentnummer": "NOR40190758",
+      "hash": "sha256:239aad593f8d81de7e22592e29d9a916a2b5e5673cbe3c099decd10e40eef631",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "195d",
+      "dokumentnummer": "NOR40114475",
+      "hash": "sha256:20640836bc172a53b4f45115d077b63cddfa9ffbaa237a34463b37034c76c812",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "195e",
+      "dokumentnummer": "NOR40258983",
+      "hash": "sha256:80aee8a804addbc62b75eb4f6fc8559d9adf266b6c8d16b696de99a3bc2b3cb9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "195f",
+      "dokumentnummer": "NOR40235497",
+      "hash": "sha256:60e14bd352db6fe01fb2c802ae31f10fbad1ca38af3460a595422db146c6dc4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "195g",
+      "dokumentnummer": "NOR40114478",
+      "hash": "sha256:ff39a482dbf2e818ce168781694aa787fca1598f4da70a4ecb3fd1513f7dfc7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "195h",
+      "dokumentnummer": "NOR40114479",
+      "hash": "sha256:9b3723fb04e44ec76422413394e37c9aa351adac3cf20382ad7f11067250d38d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "NOR40271133",
+      "hash": "sha256:ceb7f18ef4ffc6b4dafe48cd6c02bd8eb4906beeae0b487d35b9891ed52bbde5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundeshaushalt.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "131",
+      "dokumentnummer": "NOR40022952",
+      "hash": "sha256:f103ffd652c8071473d4c970e689060dab17b4abcbf41c19baed4133912455f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundeshaushalt.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "132",
+      "dokumentnummer": "NOR40150156",
+      "hash": "sha256:c06f319ce61cb41bf9d6f486d583791897c070bc47072e1aa185ca945dd3b23e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundeshaushalt.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "133",
+      "dokumentnummer": "NOR40022953",
+      "hash": "sha256:54449b0a4c8d6da22392ad70d98db0c38fced1dbd2936e199f848d392516eb67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundeshaushalt.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "134",
+      "dokumentnummer": "NOR40150157",
+      "hash": "sha256:4e2328df0056e4b6e20b7ddc951f2f7cf6ec8bbe7a4222ea3b74a48552118905",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundeshaushalt.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "NOR40258980",
+      "hash": "sha256:51326958f0c46dad3b1b81f9c7b8cdd7dcbe1417b9305aa670b072d745706169",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundeshaushalt.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "NOR12142755",
+      "hash": "sha256:cb8e356633ed550aef61b240fa6db54e33a2f85c766f79e009eee1f304f0d408",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundeskammer.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "117a",
+      "dokumentnummer": "NOR40114467",
+      "hash": "sha256:e59259af242b516e84f99549ef4605cb425a78472da8dd56943f838b5ca5914d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundeskammer.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "117b",
+      "dokumentnummer": "NOR40260707",
+      "hash": "sha256:37731e2c981642b6b5a47515a6ac9b8c0746c48af7f65dd9d37cf3e95191c84e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundeskammer.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "117c",
+      "dokumentnummer": "NOR40260708",
+      "hash": "sha256:626740cd8d8f0ffedb41d67468d9ed600fc58b495242d89f08a40abbfb58427b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundeskammer.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "117d",
+      "dokumentnummer": "NOR40215274",
+      "hash": "sha256:0429041675ab63c570d24fe61505d1fcc2999143d22d1f8f2e469502f71c430a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundeskammer.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "117e",
+      "dokumentnummer": "NOR40114471",
+      "hash": "sha256:7788dd89bc0d6824397e88b572afdad9600f075e822a6ef885493bc077bcc00c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundeskammer.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "117f",
+      "dokumentnummer": "NOR40258979",
+      "hash": "sha256:827d02bd6a788f2ca561978ada3e12ffb76ca3b2d454ad01607354a2d2bafc25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundeskammer.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR12142757",
+      "hash": "sha256:96272178089ab28ac30fbdd537fb488689c31f3e2ed2fa104922261a4caf5b42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundeskammer.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR40260709",
+      "hash": "sha256:8fceba4f84e47248be11a4c5ddb1decd83f02563cfd7e89e05066f04ef1ae016",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundeskammer.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "129",
+      "dokumentnummer": "NOR40260712",
+      "hash": "sha256:8c42a44e092a882293efe1fb374d699126df5afd1040e9d9799b28be9b212997",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundeskammer.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR40072029",
+      "hash": "sha256:75517414361a1cdce5f4847d156139b715d1e41cbfaa17f81547ce3404486256",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundesorgane.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR40170094",
+      "hash": "sha256:ccb13a9e325424c7a1ad9ed2a3835139cf6cb5e7f579b0aa820697e8384543d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundesorgane.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR40114457",
+      "hash": "sha256:df1909fb9f9a8d6777caef2dd86450540380730da1235d0dca96a47e1d6b37fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundesorgane.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "124",
+      "dokumentnummer": "NOR40120384",
+      "hash": "sha256:aa404b665eaca0ad22b4566d24fd92449a757043e1ff2a1bf46548c63469289a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundesorgane.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR40280373",
+      "hash": "sha256:7a2a3de9e09733494e354138f3d5e3abec0f788a6f35b5c5c4d92f8a5219d169",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundesorgane.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "126",
+      "dokumentnummer": "NOR40260710",
+      "hash": "sha256:febf097725181311c920409d0ad7319ee3c2daa70ffbd5227794a38fd4a500be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundesorgane.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "127",
+      "dokumentnummer": "NOR40072046",
+      "hash": "sha256:1f7012a4707368d341cbda694a5816ece0519797bc40be59bd554ce70eb9e0ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundesorgane.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "NOR40279717",
+      "hash": "sha256:d2e7821478ae647a4455409f257f279692b4000ef780d692aac36ef7c06227a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundesorgane.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "128a",
+      "dokumentnummer": "NOR40260711",
+      "hash": "sha256:d9fa8fd17989e911d8747736374f9dcc7ed85646274b9a121a09de45b055d0c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Bundesorgane.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "NOR40114453",
+      "hash": "sha256:674c285b6a9ac439282d0fb8a39a9846b498eaf673a6062c4dd06d2872814fdf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Solidarfonds.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "118a",
+      "dokumentnummer": "NOR40258976",
+      "hash": "sha256:aba8991a60ed5232199bba4581c5cb2eef41ae4db6c763057fb39f2e2e04ec6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Solidarfonds.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "197",
+      "dokumentnummer": "NOR40150174",
+      "hash": "sha256:33d45a257d2272b77cb209e9773425d53844f05aa983f1ec2350fdef20d292d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/SonstigeBestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "198",
+      "dokumentnummer": "NOR12142836",
+      "hash": "sha256:27c64b35b2bbd1ca287f2b74a810d357b1c5ffd35933ae613f850da2895b3634",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/SonstigeBestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "200",
+      "dokumentnummer": "NOR12142838",
+      "hash": "sha256:1787e59b009b7db6ec3744e9436f5aecb60b3ac6b815fe234ecae24b618e3623",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AerzteG/SonstigeBestimmungen.lean"
+      ]
     }
   ],
   "judikatur": [
