@@ -23,7 +23,7 @@ Zitate:
 ## Rechtsprechung
 
 Abgefragt am 2. Jänner 2027 (`ris.py judikatur`, Rechtssätze) unter ‚ÄrzteG 1998 §N‘ und ‚ÄrzteG §N‘. Justiz: kein Treffer zu
-§§ 136 bis 194. VwGH: § 136 86 Treffer (die 20 neuesten gelesen), § 137 15; VfGH: § 136 15, § 137 2 (alle gelesen).
+§§ 136 bis 194. VwGH: § 136 86 Treffer, § 137 15; VfGH: § 136 15, § 137 2 (alle gelesen).
 * **VwGH Ra 2025/09/0076** (2026-02-23): Ein Verwaltungsstraftatbestand schließt die disziplinäre Verfolgung nicht aus
   (§ 136 Abs 5; `sperrtStraftatbestand`, dort zur schon verhängten Strafe).
 * **VwGH Ra 2024/09/0079** (2025-04-24), **Ra 2025/09/0017** (2025-06-16): Das Disziplinarverfahren betrifft ein ‚civil right‘
@@ -35,6 +35,17 @@ Abgefragt am 2. Jänner 2027 (`ris.py judikatur`, Rechtssätze) unter ‚ÄrzteG
 * **VfGH B446/09** (2009-12-17, `ECLI:AT:VFGH:2009:B446.2009`, im Volltext): Wer für dieselbe Werbung schon nach § 53 mit
   § 199 verwaltungsstrafrechtlich bestraft ist, darf nicht auch wegen Verletzung des Standesansehens disziplinär bestraft
   werden (Art 4 7. ZPEMRK). Im Parallelfall B1778/07 blieb die Verwaltungsstrafe bestehen.
+* **VwGH Ra 2023/09/0036** (2024-09-05): Disziplinarverfahren der freien Berufe sind keine strafrechtliche Anklage; der
+  „disziplinäre Überhang“ rechtfertigt eine weitere Strafe ohne Verstoß gegen Art 4 7. ZPEMRK (siehe Spannungen).
+* **VwGH Ro 2014/09/0064** (2015-07-15): § 136 Abs 2 ist kein eigener Tatbestand, sondern umschreibt Fälle des Abs 1; bei
+  Tagessätzen kommt es auf die Höhe des Betrags nicht an.
+* **VwGH Ra 2020/09/0009** (2022-02-28), **Ra 2020/09/0034** (2022-06-14), **Ra 2021/09/0014** (2022-06-22): Abs 8 verlangt geringe Schuld und
+  unbedeutende Folgen zugleich; es zählen alle Auswirkungen der Tat, nicht nur die konkret eingetretenen Folgen. Vorbeugung ist kein
+  Kriterium. Eine Verletzung der Fortbildungspflicht ist nicht unbedeutend (`geringfuegig`).
+* **VwGH Ra 2021/09/0269**, **Ra 2022/09/0122**, **Ra 2022/09/0149** (2023), **Ra 2015/09/0045** (2015): Meinungsfreiheit und Werbung
+  (Art 10 EMRK); Abwägung im Einzelfall, daher Teil der Eingabe `ansehenBeeintraechtigt`.
+* Die übrigen VwGH-Rechtssätze betreffen Einzelfälle der Berufspflichten (§§ 49, 53, 55), das Erlöschen der Berechtigung (§ 59) oder die
+  Bindung an Strafurteile und ändern keine Rechenregel.
 * **VfGH G237/2022 ua** (2023-03-06, im Volltext zum Begriff): Die Bundesregierung beschreibt das Disziplinarrecht als auf den
   ‚disziplinären Überhang‘ gerichtet; in B1682/07 (`ECLI:AT:VFGH:2009:B1682.2007`) gibt der VfGH die Rechtsprechung wieder, dass
   der Überhang nach gerichtlicher Verurteilung eine eigene Strafe rechtfertigen kann (VfSlg 17.763/2006). (`sperrtStraftatbestand`)
@@ -53,12 +64,26 @@ Abgefragt am 2. Jänner 2027 (`ris.py judikatur`, Rechtssätze) unter ‚ÄrzteG
 
 ## Spannungen
 
+### Schon bestraft: VfGH 2009 gegen VwGH 2024
+
+**Art:** Rechtsprechung. **Wortlaut:** § 136 Abs 5 schließt die disziplinäre Verfolgung neben einem Straftatbestand nicht aus. Der VfGH
+hielt 2009 (B446/09) die zusätzliche Disziplinarstrafe wegen derselben Werbung für verboten; der VwGH verneint 2024 (Ra 2023/09/0036) einen
+Verstoß gegen das Doppelbestrafungsverbot für Disziplinarverfahren der freien Berufe allgemein.
+**Modell:** `sperrtStraftatbestand`: Mit disziplinärem Überhang keine Sperre, ohne ihn offen.
+
 ### Mehrere Freiheitsstrafen ohne Geldstrafe
 
 **Art:** Wortlaut. **Wortlaut:** Der Schlussteil von § 136 Abs 2 rechnet zusammen, wenn „Freiheitsstrafen und Geldstrafen
 (nebeneinander)“ oder „ausschließlich … Geldstrafen“ verhängt werden. Für mehrere Urteile, die nur Freiheitsstrafen aussprechen,
 sagt er nichts.
 **Modell:** `strafschwelle` ist dann offen, wenn erst die Summe sechs Monate übersteigt.
+
+### Hohe Geldstrafe neben kurzer Freiheitsstrafe
+
+**Art:** Wortlaut. **Wortlaut:** Nach § 136 Abs 2 Z 2 genügt eine Geldstrafe über der Schwelle; stehen Freiheits- und Geldstrafen
+nebeneinander, ist nach dem Schlussteil aber „die Summe der Freiheitsstrafen und der für den Fall der Uneinbringlichkeit der
+Geldstrafen verhängten Freiheitsstrafen maßgeblich“. Dann stünde besser da, wer zusätzlich eine Freiheitsstrafe bekommt.
+**Modell:** `strafschwelle` ist offen, wenn die Geldstrafen allein die Schwelle erreichen, die Summe aber nicht.
 
 ## Annahmen
 
@@ -68,7 +93,10 @@ sagt er nichts.
   selbst prüft das Modell nicht.
 * Die Verjährungsfristen laufen ab dem Ereignis; ihr letzter Tag wird mit und ohne Verschiebung vom freien Tag gerechnet
   (§ 167d verweist für die Berechnung von Fristen auf die StPO).
-* Hemmungszeiten und die strafrechtliche Verjährungsfrist sind Eingaben.
+* Hemmungszeiten (bei noch laufender Hemmung bis zum gefragten Tag) und die strafrechtliche Verjährungsfrist sind Eingaben.
+  Strafbare Handlungen ohne strafrechtliche Verjährung (§ 57 Abs 1 StGB) bildet die Eingabe in Jahren nicht ab.
+* Eine Strafdauer in Tagen wird mit Monaten nach dem kürzesten und dem längsten möglichen Kalenderzeitraum verglichen; nur
+  dazwischen ist das Ergebnis offen.
 
 ## Nicht modelliert
 
@@ -115,11 +143,32 @@ def summeMonate (f : List Freiheitsstrafe) : Nat := (f.map (·.monate)).foldl (�
 def summeTage (f : List Freiheitsstrafe) (g : List Geldstrafe) : Nat :=
   (f.map (·.tage)).foldl (· + ·) 0 + (g.map (·.ersatzTage)).foldl (· + ·) 0
 
-/-- Übersteigt eine Strafdauer sechs Monate? Sechs Monate und ein Tag ja, genau sechs Monate nein. Bei weniger als sechs
-    Monaten und 28 oder mehr Tagen ist die Umrechnung offen. -/
+/-- Wie viele Tage so viele aufeinanderfolgende Monate mindestens haben (bis sechs Monate). -/
+def mindestTage : Nat → Nat
+  | 0 => 0
+  | 1 => 28
+  | 2 => 59
+  | 3 => 89
+  | 4 => 120
+  | 5 => 150
+  | _ => 181
+
+/-- Wie viele Tage so viele aufeinanderfolgende Monate höchstens haben (bis sechs Monate). -/
+def hoechstTage : Nat → Nat
+  | 0 => 0
+  | 1 => 31
+  | 2 => 62
+  | 3 => 92
+  | 4 => 123
+  | 5 => 153
+  | _ => 184
+
+/-- Übersteigt eine Strafdauer sechs Monate? Sechs Monate und ein Tag ja, genau sechs Monate nein. Bei weniger Monaten kommt es
+    darauf an, ob die Tage die auf sechs fehlenden Monate übersteigen: nach jeder Zählung ja, nach keiner nein, sonst offen. -/
 def mehrAlsSechsMonate (monate tage : Nat) : Wertung :=
-  if 6 < monate ∨ (monate = 6 ∧ 0 < tage) then .ja
-  else if tage < 28 then .nein else .offen
+  if 6 < monate then .ja
+  else if tage ≤ mindestTage (6 - monate) then .nein
+  else if hoechstTage (6 - monate) < tage then .ja else .offen
 
 /-- @key 10011138/p136/abs2/s1/satz2
     § 136 Abs 2 Schlussteil Satz 2: Nur Geldstrafen werden zusammengezählt: zumindest 360 Tagessätze oder mehr als
@@ -131,15 +180,17 @@ def geldstrafenSchwelle (g : List Geldstrafe) : Wertung :=
 
 /-- @key 10011138/p136/abs2/z2, 10011138/p136/abs2/s1/satz1
     § 136 Abs 2 Z 2 und Schlussteil Satz 1: Ist die Strafschwelle erreicht? Bei Freiheits- und Geldstrafen nebeneinander zählt
-    die Summe der Freiheits- und Ersatzfreiheitsstrafen; bei nur Freiheitsstrafen reicht eine über sechs Monaten, bei mehreren
-    kürzeren ist offen, ob die Summe zählt. -/
+    die Summe der Freiheits- und Ersatzfreiheitsstrafen (offen, wenn nur die Geldstrafen für sich die Schwelle erreichen); bei nur
+    Freiheitsstrafen reicht eine über sechs Monaten, bei mehreren kürzeren ist offen, ob die Summe zählt. -/
 def strafschwelle (freiheit : List Freiheitsstrafe) (geld : List Geldstrafe) : Wertung :=
   match freiheit, geld with
   | [], g => geldstrafenSchwelle g
   | f, [] =>
     if f.any (fun s => decide (mehrAlsSechsMonate s.monate s.tage = .ja)) then .ja
     else if mehrAlsSechsMonate (summeMonate f) (summeTage f []) = .nein then .nein else .offen
-  | f, g => mehrAlsSechsMonate (summeMonate f) (summeTage f g)
+  | f, g =>
+    let summe := mehrAlsSechsMonate (summeMonate f) (summeTage f g)
+    if summe = .nein ∧ geldstrafenSchwelle g = .ja then .offen else summe
 
 /-! ## Wer und wofür (§ 136 Abs 1 bis 4) -/
 
@@ -238,10 +289,10 @@ def jedenfallsVergehen (trotzUntersagung : Bool) (urteil : Option Verurteilung) 
 
 /-- @key 10011138/p136/abs5
     § 136 Abs 5: Dass die Tat auch gerichtlich oder verwaltungsstrafrechtlich strafbar ist, schließt die Verfolgung nicht aus.
-    Ist der Arzt dafür schon bestraft, sperrt das Doppelbestrafungsverbot nach der Rechtsprechung, wenn kein disziplinärer
-    Überhang besteht (siehe Rechtsprechung). -/
+    Ist der Arzt dafür schon bestraft und besteht kein disziplinärer Überhang, ist offen, ob das Doppelbestrafungsverbot sperrt
+    (siehe Spannungen). -/
 def sperrtStraftatbestand (schonBestraft : Bool) (ueberhang : Wertung) : Wertung :=
-  if schonBestraft then ueberhang.nicht else .nein
+  if schonBestraft ∧ ueberhang ≠ .ja then .offen else .nein
 
 /-- Folge eines Verfahrens bei einem anderen Träger der Disziplinargewalt (§ 136 Abs 6). -/
 inductive Anderswo where
@@ -294,7 +345,7 @@ structure Fall where
   andereAnhaengig : Bool
   /-- Abs 8: Die Schuld ist gering. -/
   schuldGering : Wertung
-  /-- Abs 8: Keine oder nur unbedeutende Folgen. -/
+  /-- Abs 8: Keine oder nur unbedeutende Folgen, gemessen an allen Auswirkungen der Tat (VwGH Ra 2020/09/0034). -/
   folgenUnbedeutend : Wertung
   deriving DecidableEq, Repr
 
@@ -304,13 +355,13 @@ inductive Ergebnis where
   | giltNicht
   /-- Kein Disziplinarvergehen. -/
   | keinVergehen
-  /-- Verfolgung ausgeschlossen (Abs 6, Doppelbestrafungsverbot). -/
+  /-- Verfolgung ausgeschlossen (Abs 6). -/
   | ausgeschlossen
   /-- Wegen geringer Schuld und unbedeutender Folgen nicht zu verfolgen (Abs 8). -/
   | nichtZuVerfolgen
   /-- Das Verfahren ist zu unterbrechen (Abs 6 Satz 2). -/
   | unterbrechen
-  /-- Ein verfolgbares Disziplinarvergehen. -/
+  /-- Ein Disziplinarvergehen, das nach § 136 zu verfolgen ist; die Verjährung (§ 137) prüft erst `verfolgbar`. -/
   | vergehen
   /-- Nach den Angaben offen. -/
   | offen
@@ -323,14 +374,13 @@ def tatbestand (f : Fall) : Wertung :=
 
 /-- @key 10011138/p136/abs1/satz1, 10011138/p136/abs1/z1, 10011138/p136/abs1/z2, 10011138/p136/abs7
     § 136: Die Hauptfunktion. Reihenfolge: Person und Ort (Abs 3), dienstliche Tätigkeit (Abs 4), Tatbestand (Abs 1, 2, 7),
-    Sperren (Abs 5 und 6), Geringfügigkeit (Abs 8), Unterbrechung (Abs 6 Satz 2). Ein Ergebnis steht nur fest, wenn alle
-    vorgelagerten Prüfungen feststehen. -/
+    Sperren (Abs 5 und 6), Geringfügigkeit (Abs 8), Unterbrechung (Abs 6 Satz 2). `vergehen` steht nur fest, wenn alle
+    Prüfungen feststehen; eine Sperre oder Unterbrechung greift auch, solange der Tatbestand offen ist. -/
 def pruefe (f : Fall) : Ergebnis :=
   let ausgenommen := dienstlichAusgenommen f.dienst f.dienstlich
   if !unterliegt f.person || !oertlichErfasst f.person f.imInland || ausgenommen = .ja then .giltNicht
   else if tatbestand f = .nein then .keinVergehen
-  else if andererTraeger f.disziplinarBestraft f.andereAnhaengig = .ausgeschlossen ||
-      sperrtStraftatbestand f.anderweitigBestraft f.ueberhang = .ja then .ausgeschlossen
+  else if andererTraeger f.disziplinarBestraft f.andereAnhaengig = .ausgeschlossen then .ausgeschlossen
   else if geringfuegig f.schuldGering f.folgenUnbedeutend = .ja then .nichtZuVerfolgen
   else if andererTraeger f.disziplinarBestraft f.andereAnhaengig = .unterbrechen then .unterbrechen
   else if ausgenommen = .nein ∧ tatbestand f = .ja ∧ sperrtStraftatbestand f.anderweitigBestraft f.ueberhang = .nein ∧
@@ -432,6 +482,14 @@ def verjaehrt (z : Zeiten) : Wertung :=
       z.einleitung z.heute
     z1.oder z2
 
+/-- §§ 136 und 137 zusammen: Darf jetzt verfolgt werden? Nur ein Vergehen, das nicht verjährt ist; solange zu unterbrechen ist
+    oder etwas offen bleibt, steht das nicht fest. -/
+def verfolgbar (f : Fall) (z : Zeiten) : Wertung :=
+  match pruefe f with
+  | .vergehen => (verjaehrt z).nicht
+  | .offen | .unterbrechen => if verjaehrt z = .ja then .nein else .offen
+  | .giltNicht | .keinVergehen | .ausgeschlossen | .nichtZuVerfolgen => .nein
+
 /-! ## Sätze und Beispiele -/
 
 /-- Die Schwellen sind genau: 360 Tagessätze genügen, 359 nicht; 36 340 Euro genügen nicht, ein Cent mehr schon; sechs Monate
@@ -485,7 +543,7 @@ example : pruefe { muster with berufspflichtVerletzt := .nein, urteil := some �
     pruefe { muster with berufspflichtVerletzt := .nein, urteil := some ⟨true, false, [⟨7, 0⟩], []⟩ } = .offen ∧
     pruefe { muster with berufspflichtVerletzt := .nein, urteil := some ⟨true, false, [⟨1, 0⟩], []⟩ } = .keinVergehen := by
   decide
-example : pruefe { muster with anderweitigBestraft := true, ueberhang := .nein } = .ausgeschlossen ∧
+example : pruefe { muster with anderweitigBestraft := true, ueberhang := .nein } = .offen ∧
     pruefe { muster with anderweitigBestraft := true, ueberhang := .ja } = .vergehen ∧
     pruefe { muster with anderweitigBestraft := true } = .offen := by decide
 example : pruefe { muster with disziplinarBestraft := true } = .ausgeschlossen ∧
@@ -499,7 +557,18 @@ example : strafschwelle [⟨4, 0⟩, ⟨4, 0⟩] [] = .offen ∧ strafschwelle [
     strafschwelle [⟨7, 0⟩, ⟨1, 0⟩] [] = .ja := by decide
 example : strafschwelle [] [⟨200, 0, 100⟩, ⟨160, 0, 80⟩] = .ja ∧ strafschwelle [] [⟨100, 100000, 1⟩] = .offen ∧
     strafschwelle [] [⟨0, 2000000, 0⟩, ⟨0, 1700000, 0⟩] = .ja := by decide
-example : mehrAlsSechsMonate 5 27 = .nein ∧ mehrAlsSechsMonate 5 28 = .offen ∧ mehrAlsSechsMonate 7 0 = .ja := by decide
+example : mehrAlsSechsMonate 5 28 = .nein ∧ mehrAlsSechsMonate 5 29 = .offen ∧ mehrAlsSechsMonate 5 31 = .offen ∧
+    mehrAlsSechsMonate 5 32 = .ja ∧ mehrAlsSechsMonate 7 0 = .ja ∧ mehrAlsSechsMonate 6 0 = .nein ∧
+    mehrAlsSechsMonate 6 1 = .ja := by decide
+example : mehrAlsSechsMonate 0 181 = .nein ∧ mehrAlsSechsMonate 0 182 = .offen ∧ mehrAlsSechsMonate 0 184 = .offen ∧
+    mehrAlsSechsMonate 0 185 = .ja ∧ mehrAlsSechsMonate 1 150 = .nein ∧ mehrAlsSechsMonate 1 154 = .ja ∧
+    mehrAlsSechsMonate 1 153 = .offen ∧ mehrAlsSechsMonate 1 151 = .offen := by decide
+example : mehrAlsSechsMonate 2 120 = .nein ∧ mehrAlsSechsMonate 2 121 = .offen ∧ mehrAlsSechsMonate 2 123 = .offen ∧
+    mehrAlsSechsMonate 2 124 = .ja ∧ mehrAlsSechsMonate 3 89 = .nein ∧ mehrAlsSechsMonate 3 90 = .offen ∧
+    mehrAlsSechsMonate 3 92 = .offen ∧ mehrAlsSechsMonate 3 93 = .ja ∧ mehrAlsSechsMonate 4 59 = .nein ∧
+    mehrAlsSechsMonate 4 60 = .offen ∧ mehrAlsSechsMonate 4 62 = .offen ∧ mehrAlsSechsMonate 4 63 = .ja := by decide
+example : strafschwelle [⟨1, 0⟩] [⟨360, 0, 180⟩] = .ja ∧ strafschwelle [⟨1, 0⟩] [⟨100, 0, 50⟩] = .nein ∧
+    strafschwelle [⟨1, 0⟩] [⟨0, 4000000, 30⟩] = .offen ∧ strafschwelle [⟨0, 60⟩] [] = .nein := by decide
 example : unterliegt .ordentlich = true ∧ unterliegt .keine = false := by decide
 example : zaehltAlsVerfolgungshandlung .disziplinaranwalt = false ∧ zaehltAlsVerfolgungshandlung .kommission = true ∧
     zaehltAlsVerfolgungshandlung .untersuchungsfuehrer = true := by decide
@@ -519,6 +588,19 @@ example : verjaehrt ⟨none, ⟨2026, 3, 1⟩, none, none, 0, 0, none, none, ⟨
     verjaehrt ⟨none, ⟨2026, 3, 2⟩, none, none, 0, 0, none, some (⟨2032, 1, 1⟩, ⟨2037, 1, 1⟩), ⟨2033, 3, 3⟩⟩ = .ja := by
   decide +kernel
 example : verjaehrt ⟨none, ⟨2027, 3, 1⟩, none, none, 0, 0, none, none, ⟨2027, 2, 28⟩⟩ = .offen := by decide +kernel
+
+/-- Ein nicht verjährter Fall: Kenntnis und Ende des Verhaltens 2027, gefragt im selben Jahr. -/
+def frisch : Zeiten :=
+  ⟨some ⟨2027, 3, 1⟩, ⟨2027, 2, 1⟩, none, none, 0, 0, none, none, ⟨2027, 6, 1⟩⟩
+
+example : verfolgbar muster frisch = .ja ∧ verfolgbar muster { frisch with heute := ⟨2033, 6, 1⟩ } = .nein ∧
+    verfolgbar { muster with schuld := .offen } frisch = .offen ∧
+    verfolgbar { muster with schuld := .offen } { frisch with heute := ⟨2033, 6, 1⟩ } = .nein ∧
+    verfolgbar { muster with andereAnhaengig := true } frisch = .offen ∧
+    verfolgbar { muster with person := .keine } frisch = .nein ∧
+    verfolgbar { muster with berufspflichtVerletzt := .nein } frisch = .nein ∧
+    verfolgbar { muster with disziplinarBestraft := true } frisch = .nein ∧
+    verfolgbar { muster with schuldGering := .ja, folgenUnbedeutend := .ja } frisch = .nein := by decide +kernel
 
 example : summeTage [⟨3, 10⟩] [⟨100, 0, 5⟩] = 15 ∧ geldstrafenSchwelle [⟨1, 0, 0⟩, ⟨0, 1, 0⟩] = .offen := by decide
 example : unterliegt .ordentlich = true ∧ unterliegt .ausserordentlich = true ∧ unterliegt .paragraf35 = true ∧

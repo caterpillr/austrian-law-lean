@@ -234,9 +234,14 @@ def pauschaleFestzusetzen : Urteil → Bool
   | .freispruch => false
   | .schuld => true
 
-/-- @key 10011138/p163/abs1/satz3, 10011138/p163/abs4/satz1, 10011138/p163/abs4/satz2
-    § 163 Abs 1 Satz 3 und Abs 4: Kosten zu Handlungen ohne Schuldspruch werden, soweit tunlich, ausgeschieden; Erhebungskosten
-    nach § 153 Abs 3 zu solchen Handlungen trägt endgültig die Österreichische Ärztekammer. -/
+/-- @key 10011138/p163/abs1/satz3
+    § 163 Abs 1 Satz 3: Betraf das Verfahren mehrere Handlungen, sind die Kosten zu jenen ohne Schuldspruch auszuscheiden, soweit es
+    tunlich ist. Zu den Handlungen mit Schuldspruch ist nichts auszuscheiden. -/
+def kostenAuszuscheiden (handlungSchuldig : Bool) (tunlich : Wertung) : Wertung := if handlungSchuldig then .nein else tunlich
+
+/-- @key 10011138/p163/abs4/satz1, 10011138/p163/abs4/satz2
+    § 163 Abs 4: Erhebungskosten nach § 153 Abs 3 zu Handlungen mit Schuldspruch fließen in den Pauschalbetrag ein; zu den anderen
+    trägt sie endgültig die Österreichische Ärztekammer, ohne den Vorbehalt „soweit es tunlich ist“. -/
 def traegerErhebungskosten (handlungSchuldig : Bool) : Traeger := if handlungSchuldig then .beschuldigter else .bundeskammer
 
 /-- @key 10011138/p163/abs3
@@ -258,6 +263,10 @@ def imDisziplinarverfahrenGeltendZuMachen (zivilrechtlicherAnspruch : Bool) : We
 
 /-- Art der Zustellung. -/
 inductive Zustellweg where
+  /-- An den Beschuldigten zu eigenen Handen und an den Verteidiger. -/
+  | zuEigenenHaendenUndVerteidiger
+  /-- An den Beschuldigten und an den Verteidiger. -/
+  | anBeschuldigtenUndVerteidiger
   /-- An den Beschuldigten selbst, zu eigenen Handen. -/
   | zuEigenenHaenden
   /-- An den Beschuldigten. -/
@@ -279,12 +288,12 @@ inductive Schriftstueck where
   deriving DecidableEq, Repr
 
 /-- @key 10011138/p166/t1/satz1, 10011138/p166/t1/satz2, 10011138/p166/t1/satz3
-    § 166: Zustellung nach §§ 81 bis 83 StPO; Einleitungsbeschluss und Erkenntnis zu eigenen Handen. Mit Verteidiger wird, außer
-    bei Ladungen und beim Einleitungsbeschluss, nur an ihn zugestellt. -/
+    § 166: Zustellung nach §§ 81 bis 83 StPO; Einleitungsbeschluss und Erkenntnis zu eigenen Handen. Mit Verteidiger wird nur an
+    ihn zugestellt, außer bei Ladungen und beim Einleitungsbeschluss: die gehen an beide (§ 154 Abs 2, § 155 Abs 1). -/
 def zustellweg (s : Schriftstueck) (verteidigerBestellt : Bool) : Zustellweg :=
   match s with
-  | .einleitungsbeschluss => .zuEigenenHaenden
-  | .ladung => .anBeschuldigten
+  | .einleitungsbeschluss => if verteidigerBestellt then .zuEigenenHaendenUndVerteidiger else .zuEigenenHaenden
+  | .ladung => if verteidigerBestellt then .anBeschuldigtenUndVerteidiger else .anBeschuldigten
   | .erkenntnis => if verteidigerBestellt then .anVerteidiger else .zuEigenenHaenden
   | .sonstiges => if verteidigerBestellt then .anVerteidiger else .anBeschuldigten
 
@@ -353,11 +362,13 @@ def einbringungNachVvg (geldstrafeOderKosten : Bool) : Wertung := if geldstrafeO
 def zahlungsfristEnde (k : Fristkalender) (aufforderung : Datum) : AustrianLawLean.AVG.Fristen.Tag :=
   fristende k aufforderung.toTag 14
 
-/-- Darf zwangsweise eingetrieben werden? -/
-def zwangsweiseEintreibbar (k : Fristkalender) (aufforderung : Option Datum) (bezahlt : Bool) (heute : Datum) : Bool :=
+/-- Darf zwangsweise eingetrieben werden? Nicht ohne Aufforderung, nicht vor Ablauf der 14 Tage und nicht, solange ein nach Abs 3
+    gewährter Aufschub läuft (`aufschubBis`, letzter Tag). -/
+def zwangsweiseEintreibbar (k : Fristkalender) (aufforderung : Option Datum) (bezahlt : Bool) (aufschubBis : Option Datum)
+    (heute : Datum) : Bool :=
   match aufforderung with
   | none => false
-  | some a => !bezahlt && decide (zahlungsfristEnde k a < heute.toTag)
+  | some a => !bezahlt && decide (zahlungsfristEnde k a < heute.toTag) && aufschubBis.all (fun b => Datum.lt b heute)
 
 /-- @key 10011138/p167c/abs3/satz1
     § 167c Abs 3 Satz 1: Aufschub auf Antrag durch Bescheid der Disziplinarkommission, wenn die sofortige Zahlung unbillig hart träfe. -/
@@ -455,8 +466,9 @@ example : traegerErhebungskosten true = .beschuldigter ∧ traegerErhebungskoste
     verteidigerkosten .schuld = .beschuldigter := by decide
 example : niederschriftOrdentlich true true true = true ∧ niederschriftOrdentlich false true true = false ∧
     niederschriftOrdentlich true false true = false ∧ niederschriftOrdentlich true true false = false := by decide
-example : zustellweg .einleitungsbeschluss true = .zuEigenenHaenden ∧ zustellweg .erkenntnis false = .zuEigenenHaenden ∧
-    zustellweg .erkenntnis true = .anVerteidiger ∧ zustellweg .ladung true = .anBeschuldigten ∧
+example : zustellweg .einleitungsbeschluss false = .zuEigenenHaenden ∧ zustellweg .ladung false = .anBeschuldigten := by decide
+example : zustellweg .einleitungsbeschluss true = .zuEigenenHaendenUndVerteidiger ∧ zustellweg .erkenntnis false = .zuEigenenHaenden ∧
+    zustellweg .erkenntnis true = .anVerteidiger ∧ zustellweg .ladung true = .anBeschuldigtenUndVerteidiger ∧
     zustellweg .sonstiges true = .anVerteidiger ∧ zustellweg .sonstiges false = .anBeschuldigten := by decide
 example : vertreterFuerAbwesende true false false false = true ∧ vertreterFuerAbwesende false true false false = true ∧
     vertreterFuerAbwesende false false false false = false ∧ vertreterFuerAbwesende true false true false = false ∧
@@ -476,12 +488,16 @@ example : andererVerteidigerAuftragbar false = .ja ∧ andererVerteidigerAuftrag
 example : ordnungsstrafeVollziehbar false false = true ∧ ordnungsstrafeVollziehbar true false = false ∧
     ordnungsstrafeVollziehbar true true = true ∧ ordnungsgeldFliesstBund true = .ja ∧ ordnungsgeldFliesstBund false = .offen ∧
     einbringungNachVvg true = .ja ∧ einbringungNachVvg false = .offen := by decide
-example : zwangsweiseEintreibbar (argKalender .offen) none false ⟨2027, 6, 1⟩ = false ∧
-    zwangsweiseEintreibbar (argKalender .offen) (some ⟨2027, 3, 1⟩) false ⟨2027, 3, 15⟩ = false ∧
-    zwangsweiseEintreibbar (argKalender .offen) (some ⟨2027, 3, 1⟩) false ⟨2027, 3, 16⟩ = true ∧
-    zwangsweiseEintreibbar (argKalender .offen) (some ⟨2027, 3, 1⟩) true ⟨2027, 3, 16⟩ = false ∧
-    zwangsweiseEintreibbar (argKalender .offen) (some ⟨2027, 3, 6⟩) false ⟨2027, 3, 22⟩ = false ∧
-    zwangsweiseEintreibbar (argKalender .offen) (some ⟨2027, 3, 6⟩) false ⟨2027, 3, 23⟩ = true := by decide +kernel
+example : zwangsweiseEintreibbar (argKalender .offen) none false none ⟨2027, 6, 1⟩ = false ∧
+    zwangsweiseEintreibbar (argKalender .offen) (some ⟨2027, 3, 1⟩) false none ⟨2027, 3, 15⟩ = false ∧
+    zwangsweiseEintreibbar (argKalender .offen) (some ⟨2027, 3, 1⟩) false none ⟨2027, 3, 16⟩ = true ∧
+    zwangsweiseEintreibbar (argKalender .offen) (some ⟨2027, 3, 1⟩) true none ⟨2027, 3, 16⟩ = false ∧
+    zwangsweiseEintreibbar (argKalender .offen) (some ⟨2027, 3, 6⟩) false none ⟨2027, 3, 22⟩ = false ∧
+    zwangsweiseEintreibbar (argKalender .offen) (some ⟨2027, 3, 6⟩) false none ⟨2027, 3, 23⟩ = true ∧
+    zwangsweiseEintreibbar (argKalender .offen) (some ⟨2027, 3, 1⟩) false (some ⟨2027, 9, 1⟩) ⟨2027, 9, 1⟩ = false ∧
+    zwangsweiseEintreibbar (argKalender .offen) (some ⟨2027, 3, 1⟩) false (some ⟨2027, 9, 1⟩) ⟨2027, 9, 2⟩ = true := by decide +kernel
+example : kostenAuszuscheiden true .ja = .nein ∧ kostenAuszuscheiden false .ja = .ja ∧ kostenAuszuscheiden false .offen = .offen := by
+  decide
 example : aufschubZuGewaehren true .ja = .ja ∧ aufschubZuGewaehren false .ja = .nein ∧ aufschubZuGewaehren true .offen = .offen := by
   decide
 example : strafmilderungZuPruefen true true .ja .ja = .ja ∧ strafmilderungZuPruefen false true .ja .ja = .nein ∧

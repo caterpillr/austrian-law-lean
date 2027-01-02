@@ -42,8 +42,18 @@ ist.
 **Modell:** `hoechstdauerMonate` fragt nach einer früheren befristeten Untersagung jeder Art und ist bei einer früheren nur
 wegen § 136 Abs 2 offen.
 
+### Verweis auf einen aufgehobenen Absatz
+
+**Art:** Wortlaut. **Wortlaut:** § 139 Abs 5 Satz 2 verweist für die Verweigerung der neuen Eintragung auf „§ 27 Abs. 8“; § 27
+Abs 7 und 8 sind durch BGBl. I Nr. 9/2016 aufgehoben.
+**Modell:** `wiedereintragung` stützt die Verweigerung auf § 139 Abs 5 Satz 2 selbst. Die Vertrauenswürdigkeit ist außerdem ein
+allgemeines Erfordernis (§ 4 Abs 2 Z 2); fehlt es, wird das mit Bescheid festgestellt (§ 27 Abs 10).
+
 ## Annahmen
 
+* Angerechnet wird nach § 138 Abs 5 die Zeit der einstweiligen Maßnahme. Ob auch eine vorläufige Untersagung nach § 62 zählt, sagt
+  der Satz („vorläufig untersagt war“) nicht ausdrücklich; die Tage sind Eingabe.
+* Die drei Jahre des § 139 Abs 5 sind „insgesamt“ zu zählen, also auch mit Unterbrechungen; ihre Dauer ist Eingabe.
 * Die Bewährungsfrist und ihre Verlängerung werden in Monaten gerechnet.
 * Die Zeit ohne Berufsausübung zählt nicht zur Probezeit; ihre Dauer ist Eingabe.
 
@@ -132,7 +142,7 @@ def hoechstdauerMonate (vergehenAbs2 : Bool) (fruehereUntersagung : Wertung) : O
 def strafeZulaessig (s : Strafe) (vergehenAbs2 : Bool) (fruehereUntersagung : Wertung) : Wertung :=
   match s with
   | .verweis | .streichung => .ja
-  | .geldstrafe c => Wertung.ofBool (c ≤ 3634000)
+  | .geldstrafe c => Wertung.ofBool (0 < c && c ≤ 3634000)
   | .untersagung m =>
     match hoechstdauerMonate vergehenAbs2 fruehereUntersagung with
     | some h => Wertung.ofBool (0 < m && m ≤ h)
@@ -210,9 +220,9 @@ def streichungGeboten (trotzUntersagung : Bool) (geringereGenuegt : Wertung) : W
 inductive Eintragung where
   /-- Noch nicht. -/
   | nochNicht
-  /-- Nach Ablauf der drei Jahre möglich; sie kann wegen mangelnder Vertrauenswürdigkeit verweigert werden (§ 27 Abs 8). -/
+  /-- Nach Ablauf der drei Jahre möglich; sie kann wegen mangelnder Vertrauenswürdigkeit verweigert werden. -/
   | moeglichAberVerweigerbar
-  /-- Möglich. -/
+  /-- § 139 Abs 5 steht nicht mehr entgegen; die allgemeinen Erfordernisse der Eintragung (§§ 4, 27) bleiben. -/
   | moeglich
   deriving DecidableEq, Repr
 
@@ -262,6 +272,7 @@ example : massnahmeWirkt false false false false false = true ∧ massnahmeWirkt
     massnahmeWirkt false false false false true = false := by decide
 example : verbleibendeUntersagungsTage 90 30 = 60 ∧ verbleibendeUntersagungsTage 30 90 = 0 := by decide
 example : strafeZulaessig (.geldstrafe 3634000) false .nein = .ja ∧ strafeZulaessig (.geldstrafe 3634001) true .ja = .nein ∧
+    strafeZulaessig (.geldstrafe 0) false .nein = .nein ∧ strafeZulaessig (.geldstrafe 1) false .nein = .ja ∧
     strafeZulaessig .verweis false .offen = .ja ∧ strafeZulaessig .streichung false .offen = .ja := by decide
 example : strafeZulaessig (.untersagung 0) false .ja = .nein ∧ strafeZulaessig (.untersagung 0) false .offen = .nein ∧
     strafeZulaessig (.untersagung 3) false .offen = .ja ∧ strafeZulaessig (.untersagung 6) false .offen = .offen ∧

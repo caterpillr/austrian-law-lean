@@ -32,6 +32,12 @@ keiner.
 nicht mehr zum geltenden Gesetz.
 **Modell:** Der Verweis wird nicht angewandt.
 
+### Tilgung einer bedingt nachgesehenen Geldstrafe
+
+**Art:** Lücke. **Wortlaut:** Nach § 190 Z 2 läuft die Frist bei der Geldstrafe „ab der vollständigen Zahlung oder der Feststellung der
+Uneinbringlichkeit“. Wird die Geldstrafe bedingt nachgesehen und nie gezahlt (§ 139 Abs 3 und 9), nennt das Gesetz keinen Beginn.
+**Modell:** Ohne `beginn` rechnet `gemeinsamesEnde` kein Ende; ob dann etwa der Ablauf der Probezeit zählt, entscheidet das Modell nicht.
+
 ## Annahmen
 
 * Die Tilgung tritt mit dem Tag nach dem Ende der Frist ein; ein freier Tag verschiebt das Ende nicht, weil niemand handeln
@@ -99,8 +105,8 @@ structure Aufschub where
   /-- Tag der schriftlichen Erklärung an die Österreichische Ärztekammer (Beschwerde oder Revision samt Antrag auf
       aufschiebende Wirkung). -/
   erklaerung : Option Datum
-  /-- Die rechtzeitige Erhebung ist durch eine Gleichschrift nachgewiesen. -/
-  erhebungNachgewiesen : Bool
+  /-- Die rechtzeitige Erhebung ist durch eine Gleichschrift nachgewiesen; `offen`, solange das noch geschehen kann. -/
+  erhebungNachgewiesen : Wertung
   /-- Die aufschiebende Wirkung wurde nicht zuerkannt oder die Verfahren sind beendet. -/
   ohneAufschiebendeWirkungOderBeendet : Bool
   deriving DecidableEq, Repr
@@ -108,15 +114,16 @@ structure Aufschub where
 /-- @key 10011138/p188/t1
     § 188: Das Streichungserkenntnis darf bei rechtzeitiger Erklärung (drei Tage ab Verkündung) und Nachweis erst vollzogen
     werden, wenn VfGH oder VwGH die aufschiebende Wirkung nicht zuerkannt hat oder das Verfahren beendet ist. `ja`, wenn
-    vollzogen werden darf, soweit § 188 es betrifft; am Wochenende nach dem dritten Tag `offen`. -/
+    vollzogen werden darf; `offen`, wenn die Erklärung erst nach dem dritten Tag an einem verschobenen Fristende kam oder der Nachweis noch
+    aussteht. Für andere Strafen, ohne Rechtskraft oder ohne Kammermitgliedschaft sagt § 188 nichts (`offen`). -/
 def darfVollzogenWerden (a : Aufschub) : Wertung :=
-  if !(a.streichung && a.kammermitglied) then .ja
+  if !(a.streichung && a.kammermitglied) then .offen
   else if a.ohneAufschiebendeWirkungOderBeendet then .ja
   else match a.erklaerung with
     | none => .ja
     | some e =>
-      if !a.erhebungNachgewiesen || Datum.lt e a.verkuendung then .ja
-      else (rechtzeitigMitOderOhneVerschiebung (a.verkuendung.plusTage 3) e).nicht
+      if Datum.lt e a.verkuendung then .ja
+      else ((rechtzeitigMitOderOhneVerschiebung (a.verkuendung.plusTage 3) e).und a.erhebungNachgewiesen).nicht
 
 /-! ## Tilgung (§§ 189 bis 191) -/
 
@@ -184,11 +191,13 @@ inductive Mitteiler where
 
 /-- @key 10011138/p194/t1/satz1, 10011138/p194/t1/satz2
     § 194: Mitteilungen über Verlauf, Ergebnis, Akten, Verhandlung und Entscheidung sind verboten, solange das Verfahren nicht
-    öffentlich ist; ausgenommen die Veröffentlichung nach § 139 Abs 10. Der betroffene Arzt darf über den Ausgang berichten,
-    soweit er keine Verschwiegenheit verletzt. `ja` heißt: erlaubt. Ob das Verbot Dritte trifft, sagt der Text nicht. -/
-def mitteilungErlaubt (wer : Mitteiler) (verfahrenOeffentlich veroeffentlichungNach139Abs10 nurAusgang : Bool)
+    öffentlich ist; ausgenommen die Veröffentlichung nach § 139 Abs 10. Auch die Rechtssätze, die § 185 zu veröffentlichen aufträgt, sind
+    nicht verboten (`gesetzlicheVeroeffentlichung`). Der betroffene Arzt darf über den Ausgang berichten, soweit er keine
+    Verschwiegenheit verletzt. `ja` heißt: § 194 verbietet es nicht. Ob das Verbot Dritte trifft, sagt der Text nicht. -/
+def mitteilungErlaubt (wer : Mitteiler) (verfahrenOeffentlich gesetzlicheVeroeffentlichung nurAusgang : Bool)
     (verschwiegenheitVerletzt : Wertung) : Wertung :=
-  if verfahrenOeffentlich || veroeffentlichungNach139Abs10 then .offen
+  if gesetzlicheVeroeffentlichung then .ja
+  else if verfahrenOeffentlich then .offen
   else match wer with
     | .betroffenerArzt => if nurAusgang then verschwiegenheitVerletzt.nicht else .nein
     | .verfahrensbeteiligter => .nein
@@ -211,21 +220,23 @@ theorem aerzteg_mehrere_strafen_verlaengern :
 
 /-- Eine rechtzeitige Erklärung mit Nachweis schiebt den Vollzug der Streichung auf. -/
 theorem aerzteg_streichung_vollzug_aufgeschoben :
-    darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 4⟩, true, false⟩ = .nein ∧
-    darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 5⟩, true, false⟩ = .ja ∧
-    darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 4⟩, false, false⟩ = .ja := by decide +kernel
+    darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 4⟩, .ja, false⟩ = .nein ∧
+    darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 5⟩, .ja, false⟩ = .ja ∧
+    darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 4⟩, .offen, false⟩ = .offen ∧
+    darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 4⟩, .nein, false⟩ = .ja := by decide +kernel
 
 example : rechtssatzZuVeroeffentlichen true = .ja ∧ rechtssatzZuVeroeffentlichen false = .offen := by decide
 example : meldungen true .verweis = [.register, .praesidentLandeskammer] ∧
     meldungen true (.geldstrafe 1) = [.register, .praesidentLandeskammer] ∧
     meldungen true .streichung = [.register, .praesidentLandeskammer, .bezirksverwaltungsbehoerde, .landesregierung] ∧
     meldungen true (.untersagung 1) = meldungen true .streichung ∧ meldungen false .streichung = [] := by decide
-example : darfVollzogenWerden ⟨false, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 2⟩, true, false⟩ = .ja ∧
-    darfVollzogenWerden ⟨true, false, ⟨2027, 3, 1⟩, some ⟨2027, 3, 2⟩, true, false⟩ = .ja ∧
-    darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 2⟩, true, true⟩ = .ja ∧
-    darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, none, true, false⟩ = .ja ∧
-    darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 2, 28⟩, true, false⟩ = .ja ∧
-    darfVollzogenWerden ⟨true, true, ⟨2027, 3, 4⟩, some ⟨2027, 3, 8⟩, true, false⟩ = .offen := by decide +kernel
+example : darfVollzogenWerden ⟨false, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 2⟩, .ja, false⟩ = .offen ∧
+    darfVollzogenWerden ⟨true, false, ⟨2027, 3, 1⟩, some ⟨2027, 3, 2⟩, .ja, false⟩ = .offen ∧
+    darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 2⟩, .ja, true⟩ = .ja ∧
+    darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, none, .ja, false⟩ = .ja ∧
+    darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 2, 28⟩, .ja, false⟩ = .ja ∧
+    darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 5⟩, .offen, false⟩ = .ja ∧
+    darfVollzogenWerden ⟨true, true, ⟨2027, 3, 4⟩, some ⟨2027, 3, 8⟩, .ja, false⟩ = .offen := by decide +kernel
 example : einzelEnde ⟨.geldstrafe 5, none⟩ = none ∧ einzelEnde ⟨.verweis, some ⟨2028, 2, 29⟩⟩ = some ⟨2029, 2, 28⟩ := by
   decide +kernel
 example : darfBeruecksichtigtWerden true = .nein ∧ darfBeruecksichtigtWerden false = .offen ∧
@@ -237,9 +248,9 @@ example : mitteilungErlaubt .betroffenerArzt false false true .nein = .ja ∧
     mitteilungErlaubt .verfahrensbeteiligter false false true .nein = .nein ∧
     mitteilungErlaubt .dritter false false true .nein = .offen ∧
     mitteilungErlaubt .verfahrensbeteiligter true false true .nein = .offen ∧
-    mitteilungErlaubt .verfahrensbeteiligter false true true .nein = .offen := by decide
+    mitteilungErlaubt .verfahrensbeteiligter false true true .nein = .ja := by decide
 
-example : darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 1⟩, true, false⟩ = .nein ∧
+example : darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 1⟩, .ja, false⟩ = .nein ∧
     getilgt [⟨.untersagung 3, some ⟨2027, 3, 1⟩⟩] ⟨2037, 3, 2⟩ = true ∧
     getilgt [⟨.streichung, some ⟨2027, 3, 1⟩⟩] ⟨2042, 3, 1⟩ = false ∧ getilgt [⟨.streichung, some ⟨2027, 3, 1⟩⟩] ⟨2042, 3, 2⟩ = true := by
   decide +kernel

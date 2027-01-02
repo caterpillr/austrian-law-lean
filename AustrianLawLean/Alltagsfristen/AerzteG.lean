@@ -64,9 +64,9 @@ theorem aerzte_uebertragung_zwei_wochen :
 theorem aerzte_streichung_drei_tage :
     dauer .streichungAufschub = .tage 3 ∧
     AustrianLawLean.AerzteG.Disziplinarvollzug.darfVollzogenWerden
-      ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 4⟩, true, false⟩ = .nein ∧
+      ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 4⟩, .ja, false⟩ = .nein ∧
     AustrianLawLean.AerzteG.Disziplinarvollzug.darfVollzogenWerden
-      ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 5⟩, true, false⟩ = .ja := by
+      ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 5⟩, .ja, false⟩ = .ja := by
   decide +kernel
 
 end AustrianLawLean.Alltagsfristen.AerzteG

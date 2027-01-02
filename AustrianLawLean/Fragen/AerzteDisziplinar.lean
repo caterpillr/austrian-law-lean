@@ -36,7 +36,8 @@ theorem frage_aerzteg_anzeige_kammer :
 /-- **Frage:** In Österreich: Sie haben eine Ärztin angezeigt. Bekommen Sie das Disziplinarerkenntnis zugeschickt?
     **Antwort:** Offen. Das Gesetz nennt als Empfänger die Ärztin, den Disziplinaranwalt und die Ärztekammern, Sie nennt es nicht (§ 162).
     Die Verhandlung ist nicht öffentlich (§ 158), veröffentlicht werden nur Rechtssätze und auf Anordnung das ganze Erkenntnis (§§ 139 Abs 10, 185).
-    Fragen Sie bei der Ärztekammer nach dem Stand. -/
+    Mitteilungen an die Öffentlichkeit über das Verfahren sind untersagt (§ 194).
+    Fragen Sie trotzdem bei der Ärztekammer nach dem Stand. Auch die Patientenanwaltschaft kann helfen. -/
 theorem frage_aerzteg_anzeiger_ausgang :
     Disziplinarverhandlung.bekommtAusfertigung .anzeiger = .offen ∧
     Disziplinarverhandlung.bekommtAusfertigung .beschuldigter = .ja ∧
@@ -45,7 +46,8 @@ theorem frage_aerzteg_anzeiger_ausgang :
 
 /-- **Frage:** In Österreich: Die Disziplinarkommission stellt das Verfahren ein, das Sie angestoßen haben. Können Sie dagegen Beschwerde erheben?
     **Antwort:** Nein. Beschwerde gegen Zurücklegung und Einstellung kann der Disziplinaranwalt erheben (§§ 151 Abs 3, 154 Abs 3).
-    Der VfGH hat eine Beschwerde der Anzeigerin mangels Parteistellung zurückgewiesen (E427/2016).
+    Der VfGH sah im Verfahren über eine Zurücklegung keine Parteistellung der Frau, die Beschwerde führte (E427/2016).
+    Sie können ihm schreiben, warum er Beschwerde erheben soll; verlangen können Sie es nicht.
     Andere Wege bleiben davon unberührt, etwa eine Anzeige bei der Polizei bei Verdacht auf eine Straftat oder eine Klage auf Schadenersatz. -/
 theorem frage_aerzteg_einstellung_anfechten :
     Disziplinarermittlung.beschwerdeGegenEinstellung .anzeiger = .nein ∧
@@ -84,9 +86,10 @@ theorem frage_aerzteg_sechs_jahre :
 
 /-- **Frage:** In Österreich: Ein Arzt wurde aus der Ärzteliste gestrichen. Darf er nach drei Jahren wieder ordinieren?
     **Antwort:** Offen. Eine neue Eintragung ist erst möglich, wenn er den Beruf insgesamt drei Jahre nicht ausgeübt hat (§ 139 Abs 5).
-    Auch danach kann die Österreichische Ärztekammer sie wegen mangelnder Vertrauenswürdigkeit verweigern (§ 27 Abs 8).
+    Auch danach kann die Österreichische Ärztekammer sie wegen mangelnder Vertrauenswürdigkeit verweigern.
     Ohne Eintragung darf er nicht ordinieren.
-    Der Antrag geht an die Österreichische Ärztekammer. -/
+    Er muss sich bei der Österreichischen Ärztekammer neu anmelden und die Nachweise vorlegen (§ 27 Abs 2).
+    Ob jemand eingetragen ist, zeigt die öffentliche Ärzteliste im Internet (§ 27 Abs 1). -/
 theorem frage_aerzteg_wieder_arbeiten :
     Disziplinarstrafen.wiedereintragung 35 .ja = .nochNicht ∧
     Disziplinarstrafen.wiedereintragung 36 .offen = .moeglichAberVerweigerbar := by

@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.StPO.VorbereitungHauptverhandlung
 
 /-!
 # Ärztegesetz 1998: Anzeige, Erhebungen, Einleitung, Verhandlungsvorbereitung (§§ 150 bis 157)
@@ -20,8 +21,9 @@ Zitate:
 
 Abgefragt am 2. Jänner 2027 unter ‚ÄrzteG 1998 §N‘ bei VwGH und VfGH (§ 150: 6 VwGH-Treffer, § 151: 6 und 1, § 153: 7 VwGH-Treffer,
 § 154: 9 VwGH-Treffer; §§ 152, 155 bis 157: keine); Justiz keiner. Rechtssätze gelesen.
-* **VfGH E427/2016** (2016-06-10, `ECLI:AT:VFGH:2016:E427.2016`): Wer angezeigt hat, hatte im Verfahren über den
-  Rücklegungsbeschluss keine Parteistellung; die Beschwerde wurde mangels Legitimation zurückgewiesen
+* **VfGH E427/2016** (2016-06-10, `ECLI:AT:VFGH:2016:E427.2016`): Die Beschwerdeführerin, die ein Verfahren gegen
+  einen Arzt wollte, hatte im Verfahren über den Rücklegungsbeschluss keine Parteistellung und ist dadurch nicht in ihrer Rechtssphäre
+  betroffen; Zurückweisung mangels Legitimation (Leit- und Rechtssatz)
   (`beschwerdeGegenEinstellung`).
 * **VwGH Ra 2023/09/0001** (2023), **Ro 2015/09/0002** (2015), **Ra 2020/09/0012** (2020): Der Disziplinaranwalt setzt keine
   Verfolgungshandlungen; behördliche Befugnisse haben Untersuchungsführer und Kommission.
@@ -33,8 +35,9 @@ Abgefragt am 2. Jänner 2027 unter ‚ÄrzteG 1998 §N‘ bei VwGH und VfGH (§ 
 
 ## Annahmen
 
-* Die 14 Tage des § 155 Abs 1 zählen von der Zustellung der Ladung bis zum Verhandlungstag; bei genau 14 Tagen ist die
-  Verhandlung zulässig.
+* Die 14 Tage des § 155 Abs 1 zählen ab der Zustellung der Ladung und werden nach der StPO gerechnet (§ 167d Abs 1, Bausteine aus
+  `StPO.VorbereitungHauptverhandlung`). Ob schon am letzten Tag der Frist verhandelt werden darf oder erst danach, sagt der Satz nicht;
+  dort ist das Ergebnis offen.
 * Wann die Rechtsmittelfrist gegen das Erkenntnis endet, steht nicht im Gesetz (§§ 157, 167d); der letzte Tag ist Eingabe.
 
 ## Nicht modelliert
@@ -60,6 +63,8 @@ set_option autoImplicit false
 namespace AustrianLawLean.AerzteG.Disziplinarermittlung
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.StPO.VorbereitungHauptverhandlung (mindestfristEnde mindestfristGewahrt)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Anzeige und Disziplinaranwalt (§ 150) -/
@@ -218,13 +223,16 @@ def ladungUndFragerecht : Beteiligter → Wertung
 /-- @key 10011138/p153/abs4/satz1, 10011138/p153/abs4/satz2, 10011138/p153/abs4/satz3, 10011138/p155/abs3/satz1, 10011138/p155/abs3/satz2
     § 153 Abs 4 und § 155 Abs 3: Beschuldigter, Verteidiger und Anwalt haben Akteneinsicht, ausgenommen Beratungsprotokolle und
     Berichtsentwürfe; bis zum Einleitungsbeschluss kann der Untersuchungsführer einzelne Stücke dem Beschuldigten vorenthalten,
-    wenn die Untersuchung sonst gefährdet wäre. -/
-def akteneinsicht (wer : Beteiligter) (beratungsprotokollOderEntwurf gefaehrdetUntersuchung einleitungGefasst : Bool) : Wertung :=
+    wenn die Untersuchung sonst gefährdet wäre. Die Gefahr allein nimmt die Einsicht nicht, er muss das Stück auch ausgeschlossen
+    haben. -/
+def akteneinsicht (wer : Beteiligter)
+    (beratungsprotokollOderEntwurf vomUntersuchungsfuehrerAusgeschlossen gefaehrdetUntersuchung einleitungGefasst : Bool) : Wertung :=
   match wer with
   | .anzeiger => .offen
   | .anwalt => Wertung.ofBool (!beratungsprotokollOderEntwurf)
   | .beschuldigter =>
-    Wertung.ofBool (!beratungsprotokollOderEntwurf && (einleitungGefasst || !gefaehrdetUntersuchung))
+    Wertung.ofBool (!beratungsprotokollOderEntwurf &&
+      (einleitungGefasst || !(vomUntersuchungsfuehrerAusgeschlossen && gefaehrdetUntersuchung)))
 
 /-! ## Ladung, Verteidiger, Abwesenheit, Einspruch (§§ 155 bis 157) -/
 
@@ -235,9 +243,12 @@ def ladungVollstaendig (ortTagStunde geladen anwaltVerstaendigt namenMitgeteilt 
   ortTagStunde && geladen && anwaltVerstaendigt && namenMitgeteilt
 
 /-- @key 10011138/p155/abs1/satz4
-    § 155 Abs 1 Satz 4: 14 Tage Zeit zur Vorbereitung der Verteidigung ab Zustellung der Ladung. -/
-def vorbereitungszeitGewahrt (zustellungLadung verhandlung : Datum) : Bool :=
-  Datum.le (zustellungLadung.plusTage 14) verhandlung
+    § 155 Abs 1 Satz 4: 14 Tage Zeit zur Vorbereitung der Verteidigung ab Zustellung der Ladung. Gehen die beiden Zählweisen
+    (Verhandlung erst nach dem Fristende oder schon am letzten Tag) auseinander, ist das Ergebnis offen. -/
+def vorbereitungszeitGewahrt (k : Fristkalender) (zustellungLadung verhandlung : Datum) : Wertung :=
+  let ende := mindestfristEnde k zustellungLadung.toTag 14
+  let streng := mindestfristGewahrt .verhandlungNachFristende ende verhandlung.toTag
+  if streng = mindestfristGewahrt .verhandlungAmFristendeZulaessig ende verhandlung.toTag then streng else .offen
 
 /-- Wer verteidigt. -/
 inductive Verteidiger where
@@ -279,9 +290,11 @@ inductive Einspruch where
     nachgewiesen wird, dann ist neu zu verhandeln. -/
 def einspruch (abwesenheitserkenntnis : Bool) (innerhalbRechtsmittelfrist hindernisNachgewiesen : Wertung) : Einspruch :=
   if !abwesenheitserkenntnis || innerhalbRechtsmittelfrist = .nein then .unzulaessig
-  else if hindernisNachgewiesen = .nein then .abweisen
-  else if innerhalbRechtsmittelfrist = .ja ∧ hindernisNachgewiesen = .ja then .neueVerhandlung
-  else .offen
+  else if innerhalbRechtsmittelfrist = .offen then .offen
+  else match hindernisNachgewiesen with
+    | .ja => .neueVerhandlung
+    | .nein => .abweisen
+    | .offen => .offen
 
 /-- @key 10011138/p157/abs2/satz3
     § 157 Abs 2 Satz 3: Bleibt der Beschuldigte auch bei der neuen Verhandlung aus, ist das angefochtene Erkenntnis ihm
@@ -295,9 +308,12 @@ def erkenntnisRechtskraeftig (neueVerhandlungAngeordnet erneutAusgeblieben : Boo
 theorem aerzteg_anzeiger_kann_nicht_anfechten :
     beschwerdeGegenEinstellung .anzeiger = .nein ∧ beschwerdeGegenEinstellung .anwalt = .ja := by decide
 
-/-- 14 Tage zur Vorbereitung: am 14. Tag nach der Zustellung darf verhandelt werden, am 13. nicht. -/
+/-- 14 Tage zur Vorbereitung, Ladung zugestellt am 1. März 2027: am 14. März darf nicht verhandelt werden, am 15. ist es offen, ab dem
+    16. darf verhandelt werden. -/
 theorem aerzteg_vierzehn_tage_vorbereitung :
-    vorbereitungszeitGewahrt ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = true ∧ vorbereitungszeitGewahrt ⟨2027, 3, 1⟩ ⟨2027, 3, 14⟩ = false := by
+    vorbereitungszeitGewahrt (argKalender .offen) ⟨2027, 3, 1⟩ ⟨2027, 3, 14⟩ = .nein ∧
+    vorbereitungszeitGewahrt (argKalender .offen) ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .offen ∧
+    vorbereitungszeitGewahrt (argKalender .offen) ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .ja := by
   decide +kernel
 
 /-- Ein Einspruch hat nur bei nachgewiesenem unabweislichem Hindernis Erfolg. -/
@@ -331,10 +347,11 @@ example : untersuchungsfuehrerTauglich true .nein .nein = .ja ∧ untersuchungsf
     untersuchungsfuehrerTauglich false .nein .nein = .nein := by decide
 example : erscheinenspflicht true = .ja ∧ erscheinenspflicht false = .offen ∧
     vorlaeufigerKostentraeger true = .ja ∧ vorlaeufigerKostentraeger false = .offen := by decide
-example : akteneinsicht .anwalt false true false = .ja ∧ akteneinsicht .anwalt true false true = .nein ∧
-    akteneinsicht .beschuldigter false false false = .ja ∧ akteneinsicht .beschuldigter false true false = .nein ∧
-    akteneinsicht .beschuldigter false true true = .ja ∧ akteneinsicht .beschuldigter true false true = .nein ∧
-    akteneinsicht .anzeiger false false true = .offen := by decide
+example : akteneinsicht .anwalt false true true false = .ja ∧ akteneinsicht .anwalt true false false true = .nein ∧
+    akteneinsicht .beschuldigter false false false false = .ja ∧ akteneinsicht .beschuldigter false true true false = .nein ∧
+    akteneinsicht .beschuldigter false false true false = .ja ∧ akteneinsicht .beschuldigter false true false false = .ja ∧
+    akteneinsicht .beschuldigter false true true true = .ja ∧ akteneinsicht .beschuldigter true false false true = .nein ∧
+    akteneinsicht .anzeiger false false false true = .offen := by decide
 example : ladungVollstaendig true true true true = true ∧ ladungVollstaendig false true true true = false ∧
     ladungVollstaendig true false true true = false ∧ ladungVollstaendig true true false true = false ∧
     ladungVollstaendig true true true false = false := by decide
@@ -343,7 +360,7 @@ example : verteidigerZulaessig .rechtsanwalt = true ∧ verteidigerZulaessig .be
 example : abwesenheitsverfahrenZulaessig true true .nein = .ja ∧ abwesenheitsverfahrenZulaessig true true .ja = .nein ∧
     abwesenheitsverfahrenZulaessig true true .offen = .offen ∧ abwesenheitsverfahrenZulaessig false true .nein = .nein ∧
     abwesenheitsverfahrenZulaessig true false .nein = .nein := by decide
-example : einspruch true .offen .ja = .offen ∧ einspruch true .offen .nein = .abweisen ∧ einspruch true .ja .offen = .offen := by
+example : einspruch true .offen .ja = .offen ∧ einspruch true .offen .nein = .offen ∧ einspruch true .ja .offen = .offen := by
   decide
 example : erkenntnisRechtskraeftig true true = .ja ∧ erkenntnisRechtskraeftig true false = .offen ∧
     erkenntnisRechtskraeftig false true = .offen := by decide

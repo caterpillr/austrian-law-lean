@@ -43,8 +43,18 @@ Ro 2015/09/0002 (siehe `Disziplinarvergehen`) und G237/2022 (unten). Rechtssätz
 **Art:** Wortlaut. **Wortlaut:** § 142 nennt eine Freiheitsstrafe ohne Dauer, § 136 Abs 2 Z 2 verlangt mehr als sechs Monate.
 **Modell:** `bestellbar` schließt nach dem Wortlaut jede Freiheitsstrafe wegen vorsätzlicher Taten aus.
 
+### Weiter im Amt trotz eigenen Verfahrens
+
+**Art:** Wortlaut. **Wortlaut:** § 146 Abs 2 Satz 2 erlaubt die weitere Amtsausübung, „sofern keine Suspendierung nach § 146 Abs. 1
+des Richterdienstgesetzes verfügt oder in einem gegen den Betroffenen anhängigen Disziplinarverfahren kein Einleitungsbeschluss
+gefasst worden ist“. Dem „oder“ nach genügte es, dass eines der beiden Hindernisse fehlt; dem Sinn nach dürfen beide nicht vorliegen.
+**Modell:** `weiteramtierenZulaessig`: ohne beide Hindernisse ja, mit beiden nein, mit genau einem offen.
+
 ## Annahmen
 
+* Hat ein Arzt einen Berufssitz in einem und einen Dienstort in einem anderen Sprengel, gilt § 145 Abs 2 (Lesart: „Berufssitze oder
+  Dienstorte in verschiedenen Disziplinarsprengeln“ erfasst auch das Zusammentreffen). Nach Abs 1 Z 1 allein wäre der Berufssitz
+  maßgeblich, weil Z 2 nur gilt, wenn jemand nur mit Dienstort eingetragen ist.
 * Die zwei Wochen des § 147 Abs 2 und 3 werden nach § 84 StPO gerechnet (§ 167d Abs 1, Lesart ‚sinngemäß‘): Fällt das Ende auf
   ein Wochenende oder einen Feiertag des Kalenders, gilt der nächste Werktag (`StPO.Fristberechnung84.wochenfristEnde`).
 
@@ -247,16 +257,23 @@ structure EigenesVerfahren where
 
 /-- @key 10011138/p146/abs2/satz1
     § 146 Abs 2 Satz 1: Gegen wen ein Verfahren nach der StPO wegen Vorsatztaten, die mit Freiheitsstrafe oder mindestens 360
-    Tagessätzen oder mehr als 36 340 Euro bedroht sind, oder ein Disziplinarverfahren eingeleitet ist, darf das Amt nicht
-    ausüben. Anders als § 142 stellt er auf die Drohung ab, nicht auf die verhängte Strafe. -/
+    Tagessätzen oder mehr als 36 340 Euro bedroht sind, oder ein Disziplinarverfahren eingeleitet ist, darf das Amt bis zum Ende
+    des Verfahrens nicht ausüben (Ausnahme in Satz 2, siehe `darfAmtAusueben`). Anders als § 142 stellt er auf die Drohung ab, nicht auf die verhängte Strafe. -/
 def amtRuht (v : EigenesVerfahren) : Bool :=
   v.disziplinarverfahren || v.vorsatzMitFreiheitsstrafeBedroht || 360 ≤ v.bedrohtTagessaetze || 3634000 < v.bedrohtCent
 
 /-- @key 10011138/p146/abs2/satz2
-    § 146 Abs 2 Satz 2: Der Disziplinarrat kann beschließen, dass der Betroffene weiter amtiert, außer bei Suspendierung nach
-    § 146 Abs 1 RStDG oder wenn im eigenen Disziplinarverfahren kein Einleitungsbeschluss gefasst worden ist (Wortlaut). -/
-def weiteramtierenZulaessig (beschlossen richterSuspendiert ohneEinleitungsbeschluss : Bool) : Bool :=
-  beschlossen && !richterSuspendiert && !ohneEinleitungsbeschluss
+    § 146 Abs 2 Satz 2: Der Disziplinarrat kann beschließen, dass der Betroffene weiter amtiert, sofern keine Suspendierung nach
+    § 146 Abs 1 RStDG verfügt und im eigenen Disziplinarverfahren kein Einleitungsbeschluss gefasst ist. Liegt genau eines der
+    beiden Hindernisse vor, ist das Ergebnis wegen des „oder“ offen (siehe Spannungen). -/
+def weiteramtierenZulaessig (beschlossen richterSuspendiert einleitungsbeschlussGefasst : Bool) : Wertung :=
+  if !beschlossen || (richterSuspendiert && einleitungsbeschlussGefasst) then .nein
+  else if richterSuspendiert || einleitungsbeschlussGefasst then .offen else .ja
+
+/-- § 146 Abs 2 als Ganzes: Wer kein solches Verfahren hat, ist durch Abs 2 nicht gehindert; sonst kommt es auf den Beschluss des
+    Disziplinarrats an. -/
+def darfAmtAusueben (v : EigenesVerfahren) (beschlossen richterSuspendiert einleitungsbeschlussGefasst : Bool) : Wertung :=
+  if amtRuht v then weiteramtierenZulaessig beschlossen richterSuspendiert einleitungsbeschlussGefasst else .ja
 
 /-- @key 10011138/p146/abs3
     § 146 Abs 3: Beschuldigter und Anwalt dürfen Mitglieder wegen Befangenheit ablehnen, wenn sie Gründe angeben, die die volle
@@ -408,8 +425,12 @@ example : ausgeschlossen [] = false ∧ ausgeschlossen [.selbstBetroffen] = true
 example : amtRuht ⟨false, 359, 3634000, false⟩ = false ∧ amtRuht ⟨false, 360, 0, false⟩ = true ∧
     amtRuht ⟨false, 0, 3634001, false⟩ = true ∧ amtRuht ⟨true, 0, 0, false⟩ = true ∧ amtRuht ⟨false, 0, 0, true⟩ = true := by
   decide
-example : weiteramtierenZulaessig true false false = true ∧ weiteramtierenZulaessig false false false = false ∧
-    weiteramtierenZulaessig true true false = false ∧ weiteramtierenZulaessig true false true = false := by decide
+example : weiteramtierenZulaessig true false false = .ja ∧ weiteramtierenZulaessig false false false = .nein ∧
+    weiteramtierenZulaessig true true false = .offen ∧ weiteramtierenZulaessig true false true = .offen ∧
+    weiteramtierenZulaessig true true true = .nein := by decide
+example : darfAmtAusueben ⟨false, 0, 0, false⟩ false false false = .ja ∧ darfAmtAusueben ⟨true, 0, 0, false⟩ false false false = .nein ∧
+    darfAmtAusueben ⟨false, 0, 0, true⟩ true false false = .ja ∧ darfAmtAusueben ⟨false, 0, 0, true⟩ true false true = .offen := by
+  decide
 example : ablehnungZulaessig true .ja = .ja ∧ ablehnungZulaessig false .ja = .nein ∧ ablehnungZulaessig true .offen = .offen := by
   decide
 example : meldepflichtBeiBefangenheit true true = .ja ∧ meldepflichtBeiBefangenheit false true = .offen ∧
