@@ -48,7 +48,7 @@ Die Tags sind Zuordnungen für die Prüfung der Stellen; jede Zeile nennt den Gr
 @nicht-modelliert p3/abs6: Vorrang der Prüfungen vor anderen Aufgaben; die Aufgabe nach § 1 Abs 1 lit i ist nur mit einem Auftrag des Landtages wahrzunehmen (Bedingung, Eingabe); keine Rechenregel.
 
 Nicht modelliert im Text (ohne Tag, da die Paragraphen nicht beansprucht sind): § 2 (Ziele der Prüfung); § 1 lit e für Unternehmen weiterer Stufen
-(nur die erste Stufe ist gerechnet); § 4 bis § 6a; § 8 bis § 12.
+(nur die erste Stufe ist gerechnet); § 4 bis § 6a; § 8 (auch die Bekanntgabe nach Abs 1 bis 1. Juli jeden Jahres); § 10 bis § 12. § 9 steht in `TirLRHG.Direktor`.
 -/
 
 namespace AustrianLawLean.TirLRHG
@@ -111,9 +111,13 @@ def unternehmenPruefbar (beteiligte : List (Beteiligter × Nat)) (gesamtkapital 
 def gemeindePruefbarAm (stichtag : Datum) (einwohner : Nat) : Wertung :=
   mitFassung stichtag (gemeindeKlein einwohner)
 
-/-- § 1 Abs 1 lit e, mit der Fassung und der Prüfung der Eingabe: `offen`, wenn die Anteile das Kapital übersteigen. -/
+/-- § 1 Abs 1 lit e, mit der Fassung und der Prüfung der Eingabe: `offen`, wenn die Anteile das Kapital übersteigen, und `offen`,
+wenn weder Land noch Gemeinde unter 10.000 Einwohnern unmittelbar beteiligt ist, prüfbare Rechtsträger aber mindestens die Hälfte
+halten: Die Zuständigkeit erstreckt sich „auch auf die Unternehmen jeder weiteren Stufe“, und diese Stufen sind nicht gerechnet. -/
 def unternehmenPruefbarAm (stichtag : Datum) (beteiligte : List (Beteiligter × Nat)) (gesamtkapital : Nat) (betrieben : Bool) : Wertung :=
-  if eingabeMoeglich beteiligte gesamtkapital then mitFassung stichtag (unternehmenPruefbar beteiligte gesamtkapital betrieben) else .offen
+  if !eingabeMoeglich beteiligte gesamtkapital then .offen
+  else if !betrieben && !landOderKleinBeteiligt beteiligte && decide (gesamtkapital ≤ 2 * anteilPruefbar beteiligte) then .offen
+  else mitFassung stichtag (unternehmenPruefbar beteiligte gesamtkapital betrieben)
 
 /-- Wer eine Sonderprüfung aus dem Bereich des Landes verlangen kann (§ 3 Abs 3 lit a bis e). -/
 inductive Verlangen where
@@ -146,9 +150,16 @@ def verlangenWirksam (gesamt : Nat) : Verlangen → Bool
 def sonderpruefungAuftrag (gesamt : Nat) (schriftlich gegenstandUmfang : Bool) (v : Verlangen) : Bool :=
   schriftlich && gegenstandUmfang && verlangenWirksam gesamt v
 
-/-- Ein Ergebnis mit der Fassung (§ 3 Abs 3 und 4). -/
+/-- Ob die Zahlen eines Verlangens möglich sind: nicht mehr verlangende als vorhandene Abgeordnete, und ein Landtag mit Mitgliedern. -/
+def verlangenZahlenMoeglich (gesamt : Nat) : Verlangen → Bool
+  | .drittel n => decide (0 < gesamt) && decide (n ≤ gesamt)
+  | .viertel n _ => decide (0 < gesamt) && decide (n ≤ gesamt)
+  | _ => true
+
+/-- Ein Ergebnis mit der Fassung (§ 3 Abs 3 und 4); `offen` bei unmöglichen Zahlen. -/
 def sonderpruefungAm (stichtag : Datum) (gesamt : Nat) (schriftlich gegenstandUmfang : Bool) (v : Verlangen) : Wertung :=
-  mitFassung stichtag (sonderpruefungAuftrag gesamt schriftlich gegenstandUmfang v)
+  if verlangenZahlenMoeglich gesamt v then mitFassung stichtag (sonderpruefungAuftrag gesamt schriftlich gegenstandUmfang v)
+  else .offen
 
 /-- § 3 Abs 2: Übersicht der geplanten Initiativprüfungen für das nächste Kalenderjahr bis zum 15. November. Ein Eingang bis dahin ist `ja`;
 danach `offen`, weil die Verschiebung des Fristendes nicht entschieden ist.
@@ -177,9 +188,16 @@ theorem tirLRH_anteile_addieren :
     unternehmenPruefbar [(.land, 30), (.andererRechtstraeger false, 20)] 100 false = false := by
   decide
 
-/-- Ohne Land oder Gemeinde unter 10.000 Einwohnern gibt es keine Prüfung nach lit e, auch bei 60 v. H. anderer prüfbarer Rechtsträger. -/
+/-- Ohne unmittelbare Beteiligung von Land oder Gemeinde unter 10.000 Einwohnern ist die erste Stufe nicht erfüllt, auch bei
+60 v. H. anderer prüfbarer Rechtsträger; über weitere Stufen sagt das nichts (`tirLRH_weitere_stufe_offen`). -/
 theorem tirLRH_ohne_land_nicht_pruefbar :
     unternehmenPruefbar [(.andererRechtstraeger true, 60)] 100 false = false := by
+  decide
+
+/-- Ein vom Land betriebenes Unternehmen ist auch ohne Kapitalanteil prüfbar (zweite Alternative). -/
+theorem tirLRH_weitere_stufe_offen :
+    unternehmenPruefbarAm ⟨2024, 1, 1⟩ [(.andererRechtstraeger true, 100)] 100 false = .offen ∧
+    sonderpruefungAm ⟨2025, 1, 1⟩ 36 true true (.drittel 37) = .offen := by
   decide
 
 /-- Ein vom Land betriebenes Unternehmen ist auch ohne Kapitalanteil prüfbar (zweite Alternative). -/

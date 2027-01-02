@@ -25,7 +25,8 @@ Lesarten:
   Teil zulässig, für den kein Rechtsmittel (mehr) besteht.
 * Ob ein Mißstand in der Verwaltung des Landes liegt (einschließlich der Tätigkeit als Träger von Privatrechten), ist Eingabe. Gemeinden nennt der Text nicht.
 * Acht Wochen (§ 3 Abs 1): Lesart, dass die Frist am Tag nach dem Zugang der Empfehlung beginnt, also 56 Tage nach dem Zugang rechnerisch endet.
-  Ob das Ende verschoben wird, sagt der Text nicht: bis sieben Tage danach `offen`, später `nein` (Annahme des Verschiebungsfensters, wie in TirLRHG/Berichte).
+  Ob das Ende verschoben wird, sagt der Text nicht: bis sieben Tage danach `offen`, später `nein` (Annahme des Verschiebungsfensters, wie in TirLRHG/Berichte). Liegt das rechnerische Ende zwischen dem
+  22. März 2020 und dem 30. Juni 2021, bleibt eine spätere Antwort `offen` (COVID-Regeln nicht gelesen).
 
 ## Nicht modelliert
 

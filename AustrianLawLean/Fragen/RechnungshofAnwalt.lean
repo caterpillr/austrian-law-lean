@@ -34,7 +34,7 @@ open AustrianLawLean.TirLRHG.Berichte in
 /-- **Frage:** Ist in Tirol der Bericht über die Prüfung einer Gemeinde mit 9.000 Einwohnern aus dem Jahr 2025 rechtzeitig, wenn er am 31. Dezember 2025
     dem Gemeinderat und der Landesregierung vorliegt?
     **Antwort:** Ja, der Bericht ist spätestens bis 31. Dezember des Jahres der Prüfung dem Gemeinderat und der Landesregierung vorzulegen
-    (§ 7 Abs 4 Landesrechnungshofgesetz). Ein Eingang am 1. Jänner 2026 wäre eine Frage der Verschiebung des Fristendes, die das Modell offen lässt. -/
+    (§ 7 Abs 4 Landesrechnungshofgesetz). -/
 theorem frage_tirLRH_bericht_jahresende : gemeindeBerichtRechtzeitig 2025 ⟨2025, 12, 31⟩ = .ja := by
   decide
 

@@ -75,15 +75,24 @@ def ausAltersGrund (geburt stichtag : Datum) : Wertung :=
 /-- Beginn der gelesenen Fassung von § 9 Abs 2 lit d (unverändert gegenüber 2013 bis heute). -/
 def fassungAbLitD : Datum := ⟨2013, 5, 24⟩
 
-/-- § 9 Abs 2 lit d: „ist oder in den letzten fünf Jahren war“ (Regierungsmitglied). `ende` ist das Ende der letzten Mitgliedschaft,
-`none`, wenn die Person derzeit Mitglied ist. Ergebnis `ja`: kein Hindernis nach lit d (im Sinne von „nicht wählbar“ nach diesem Grund
-gibt es dann kein Hindernis); `nein`: Hindernis; `offen` genau fünf Jahre nach dem Ende und vor dem 24. Mai 2013.
+/-- Mitgliedschaft in einer Regierung, soweit § 9 Abs 2 lit d nach ihr fragt. -/
+inductive Mitgliedschaft where
+  /-- Die Person war nie Mitglied. -/
+  | nie
+  /-- Die Person ist derzeit Mitglied. -/
+  | derzeit
+  /-- Die letzte Mitgliedschaft endete an diesem Tag. -/
+  | beendet (ende : Datum)
+
+/-- § 9 Abs 2 lit d: „ist oder in den letzten fünf Jahren war“ (Regierungsmitglied). `ja`: Nach lit d besteht kein Hindernis;
+`nein`: Hindernis; `offen` genau fünf Jahre nach dem Ende und vor dem 24. Mai 2013.
 @key p9/abs2/litd -/
-def vorigeMitgliedschaftFrist (ende : Option Datum) (wahl : Datum) : Wertung :=
+def vorigeMitgliedschaftFrist (m : Mitgliedschaft) (wahl : Datum) : Wertung :=
   if Datum.le fassungAbLitD wahl then
-    match ende with
-    | none => .nein
-    | some e =>
+    match m with
+    | .nie => .ja
+    | .derzeit => .nein
+    | .beendet e =>
       if Datum.lt wahl (Datum.plusJahre e 5) then .nein
       else if wahl = Datum.plusJahre e 5 then .offen
       else .ja
@@ -118,15 +127,15 @@ theorem tirLRH_direktor_vor_fassung :
   decide
 
 theorem tirLRH_mitgliedschaft_grenze :
-    vorigeMitgliedschaftFrist (some ⟨2020, 1, 1⟩) ⟨2024, 12, 31⟩ = .nein ∧
-    vorigeMitgliedschaftFrist (some ⟨2020, 1, 1⟩) ⟨2025, 1, 1⟩ = .offen ∧
-    vorigeMitgliedschaftFrist (some ⟨2020, 1, 1⟩) ⟨2025, 1, 2⟩ = .ja := by
+    vorigeMitgliedschaftFrist (.beendet ⟨2020, 1, 1⟩) ⟨2024, 12, 31⟩ = .nein ∧
+    vorigeMitgliedschaftFrist (.beendet ⟨2020, 1, 1⟩) ⟨2025, 1, 1⟩ = .offen ∧
+    vorigeMitgliedschaftFrist (.beendet ⟨2020, 1, 1⟩) ⟨2025, 1, 2⟩ = .ja := by
   decide
 
 theorem tirLRH_mitgliedschaft_derzeit :
-    vorigeMitgliedschaftFrist none ⟨2025, 1, 2⟩ = .nein := rfl
+    vorigeMitgliedschaftFrist .derzeit ⟨2025, 1, 2⟩ = .nein ∧ vorigeMitgliedschaftFrist .nie ⟨2025, 1, 2⟩ = .ja := ⟨rfl, rfl⟩
 
 theorem tirLRH_mitgliedschaft_vor_2013 :
-    vorigeMitgliedschaftFrist none ⟨2010, 1, 1⟩ = .offen := rfl
+    vorigeMitgliedschaftFrist .derzeit ⟨2010, 1, 1⟩ = .offen := rfl
 
 end AustrianLawLean.TirLRHG.Direktor
