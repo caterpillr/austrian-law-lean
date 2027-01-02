@@ -22,6 +22,11 @@ Wortlaut (wörtlich):
 Die Funktionen gelten für die Fassung vom 8. März 2024 (§ 1, § 13) und vom 30. Juni 2017 (§ 16). Eine Einsetzung oder Ladung
 nach einer früheren Fassung ist nicht modelliert.
 
+**Übergang:** Nach Anl. 1, Artikel IV Abs 3 (Novelle LGBl Nr 18/2024) wird ein Untersuchungsausschuss, der beim Inkrafttreten
+schon beantragt oder eingesetzt war, nach der bis dahin geltenden Rechtslage geführt. Die Funktionen sind für Verlangen nach dem
+8. März 2024 gedacht. Ob ein Verlangen davor gestellt war, ist keine Eingabe dieses Moduls: Das ist `offen`, bis ein Eingabewert
+dafür besteht.
+
 ## Lesarten
 
 **Ein Viertel ohne Rundung:** Der Text sagt nichts zu Bruchteilen. Das Modell nimmt „mindestens ein Viertel“ als
@@ -59,6 +64,7 @@ auslegt. Die Funktionen sind der Gesetzeswortlaut.
 * § 1 Abs 5 (Angelegenheit der Landesverwaltung, Verlangen nicht rechtens gestellt): Rechtsfrage, kein Eingabewert.
 * § 13 Abs 2 (Inhalt der ergänzenden Beweisanforderung, Frist) und Abs 3 Satz 2 bis 4 (Gutachten, Fristen): nicht modelliert.
 * § 15 (Ladung durch Beschluss): kein Viertelverlangen, nicht modelliert.
+* Übergang nach Anl. 1 Art IV Abs 3 (siehe Geltungsbeginn): kein Eingabewert für den Stand vor dem Inkrafttreten.
 * Ob die Ladung bei § 16 Abs 2 auch für ein zweites Verlangen zu demselben Gegenstand zählt: der Text zählt „Verlangen gemäß Abs. 1“;
   das Modell zählt jede Ladung aufgrund eines Verlangens mit.
 

@@ -18,8 +18,11 @@ Wortlaut (wörtlich):
 
 ## Geltungsbeginn
 
-Die Funktionen gelten für die geltende Fassung. Frühere Fassungen dieser Vorschriften sind nicht verglichen; ob ein
-Ausschuss nach einer früheren Fassung zu beurteilen ist, entscheidet das Modell nicht.
+Die Funktionen gelten für die geltende Fassung. Frühere Fassungen dieser Vorschriften sind nicht verglichen.
+
+**Übergang:** Nach Anl. 1, Artikel IV Abs 3 (Novelle LGBl Nr 18/2024) wird ein Ausschuss, der beim Inkrafttreten schon beantragt
+oder eingesetzt war, nach der bis dahin geltenden Rechtslage geführt. Die Funktionen sind für Ausschüsse gedacht, deren
+Verfahren nach dem 8. März 2024 begonnen hat. Ob ein Ausschuss davor begonnen hat, ist keine Eingabe dieses Moduls (`offen`).
 
 ## Lesarten
 
@@ -59,6 +62,11 @@ Abfrage im RIS nach dem Titel des Gesetzes (Vwgh, Lvwg, Vfgh): keine Entscheidun
   Landesverwaltungsgericht): Fristenlauf nicht modelliert; die Zählweise (Kalender oder Werktage, Ende an Feiertagen) ist nicht geprüft.
 * § 44 hat keine Untergrenze in Abs 2 (bis zu 1 000 Euro): das Modell zeigt nur die Obergrenze.
 * Die Ladung selbst (§ 15 bis § 17) und die Sachverständigen-Gebühren (§ 43): nicht modelliert.
+* § 34 und § 34a (Vorlage von Akten durch Behörden, Anstalten und Unternehmungen, Frist von zwei Wochen, Beteiligung ab
+  50 v.H.): nicht modelliert. Zu § 34a ist eine Entscheidung gefunden, die das Gebiet berührt, aber nicht § 34a selbst
+  auslegt: VfGH UA5/2015 (ECLI:AT:VFGH:2015:UA5.2015, 1. Juli 2015) über die Akten einer Landesholding ohne hoheitliche
+  Befugnisse und den Organbegriff des Art 53 Abs 3 B-VG. Sie bleibt für eine spätere Fassung von § 34a zu lesen.
+* Übergang nach Anl. 1 Art IV Abs 3 (siehe Geltungsbeginn): kein Eingabewert für den Stand vor dem Inkrafttreten.
 
 Keine Rechtsauskunft. Siehe README.
 -/
