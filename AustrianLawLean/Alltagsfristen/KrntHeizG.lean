@@ -7,6 +7,11 @@ import AustrianLawLean.KrntHeizG.Sanierung
 Die zwei Zeilen der Fristen-Seite. Die acht Wochen gelten, wenn eine Wartung oder Reparatur den Mangel beheben kann; sonst verlängert
 sich die Frist (§ 21 Abs 2 und 3). Fällt das rechnerische Ende auf einen freien Tag, ist die Verschiebung offen.
 
+## Geltungsbeginn
+
+§ 21 K-HeizVO gilt in der gelesenen Fassung seit 1. Dezember 2019. Für einen früher festgestellten Mangel antworten die Fachfunktionen
+(`KrntHeizG.Sanierung.rechtzeitig`, `KrntHeizG.Sanierung.nachpruefungEnde`) `none` (`ktn_heizung_vor_2019`).
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: Übersichtsseite Fristen: Kärnten, Heizung sanieren und neu überprüfen lassen (§ 21 K-HeizVO) | `ktn_heizung_acht_wochen`, `ktn_heizung_nachpruefung`
@@ -49,5 +54,15 @@ theorem ktn_heizung_nachpruefung :
     (nachpruefungEnde false ⟨2027, 2, 5⟩).map (fun e => (e.frueh, e.spaet)) =
       some ((⟨2027, 3, 5⟩ : AustrianLawLean.Grundlagen.Datum).toTag, (⟨2027, 3, 5⟩ : AustrianLawLean.Grundlagen.Datum).toTag) := by
   decide +kernel
+
+/-- Die Zeile ist am Tag `stichtag` anwendbar: Fassung ab 1. Dezember 2019. -/
+def giltAm (stichtag : AustrianLawLean.Grundlagen.Datum) : Bool :=
+  !AustrianLawLean.Grundlagen.Datum.lt stichtag ⟨2019, 12, 1⟩
+
+open AustrianLawLean.KrntHeizG.Sanierung in
+/-- Mangel am 30. November 2019: Das Modell sagt dazu nichts. -/
+theorem ktn_heizung_vor_2019 :
+    giltAm ⟨2019, 11, 30⟩ = false ∧ giltAm ⟨2019, 12, 1⟩ = true ∧
+    rechtzeitig { musterFall with festgestellt := ⟨2019, 11, 30⟩ } ⟨2019, 12, 5⟩ = none := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.KrntHeizG
