@@ -1,0 +1,158 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001187",
+  "indizes": [
+    "6550 Fischerei"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk-FischAufsV",
+      "gesetzesnummer": "20001187",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40017537",
+      "hash": "sha256:782d7a92fa4283b1a2cfbad59d5e003556ec5fa1a2935641ab9c29220339783a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkFischKursV/Kurs.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk-FischAufsV",
+      "gesetzesnummer": "20001187",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40034314",
+      "hash": "sha256:1d045753d73a31b1966fc71f849413c625692242246a62f8df2bc6379d8ab018",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkFischKursV/Kurs.lean"
+      ],
+      "historisch": [
+        "LST40017538"
+      ]
+    },
+    {
+      "kurz": "Stmk-FischAufsV",
+      "gesetzesnummer": "20001187",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40017539",
+      "hash": "sha256:3c22b497a9e650f8aeacaa18ea24251eaf7097d667ea7a242324daa82148c758",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkFischKursV/Kurs.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk-FischAufsV",
+      "gesetzesnummer": "20001187",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40017540",
+      "hash": "sha256:4eb75fa7ebfd035971a8b32f34bd2cf008567d7bcd7c4b3c035e137d9876c463",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkFischKursV/Kurs.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk-FischAufsV",
+      "gesetzesnummer": "20001187",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40034315",
+      "hash": "sha256:eff4a14f6d6051f572fb9ad02f2f466dacc74e14c15b56126da090b9c80106da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkFischKursV/Kurs.lean"
+      ],
+      "historisch": [
+        "LST40017541"
+      ]
+    },
+    {
+      "kurz": "Stmk-FischAufsV",
+      "gesetzesnummer": "20001187",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40017542",
+      "hash": "sha256:b84a0d1c4deeede6fab7a50cade5cfae16e55aa475a5be417eca3ac3f8a140ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkFischKursV/Kurs.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk-FischAufsV",
+      "gesetzesnummer": "20001187",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40017543",
+      "hash": "sha256:417c68e5977c366d3549cf1bbc02ecf43ba9faaebc514849815f86110c5d9118",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkFischKursV/Kurs.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk-FischAufsV",
+      "gesetzesnummer": "20001187",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40034316",
+      "hash": "sha256:66d88a3042097036843e84a82cc26909c1c1ef313566891ce8fd8f250a2e67fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkFischKursV/Kurs.lean"
+      ],
+      "historisch": [
+        "LST40017544"
+      ]
+    },
+    {
+      "kurz": "Stmk-FischAufsV",
+      "gesetzesnummer": "20001187",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40017545",
+      "hash": "sha256:d9300ca2ea6cd0819c851d1a0529f4de884a3edac57ee92d791ecb89ae216070",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkFischKursV/Kurs.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk-FischAufsV",
+      "gesetzesnummer": "20001187",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "LST40034317",
+      "hash": "sha256:f59416cd2e97ef26745ed8438d14f6d36a515bca6f3e35ba557c673f086cb54b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkFischKursV/Kurs.lean"
+      ]
+    }
+  ]
+}

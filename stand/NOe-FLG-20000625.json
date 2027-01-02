@@ -1,0 +1,51 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000625",
+  "indizes": [
+    "66 Bodenreform"
+  ],
+  "normen": [
+    {
+      "kurz": "NOe-FLG",
+      "gesetzesnummer": "20000625",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LNO40018009",
+      "hash": "sha256:74a0254d842835cae2af64946986827618699e37186933d8284bae84ef7aac6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/NOeFLG/Bewertung.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-FLG",
+      "gesetzesnummer": "20000625",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40005038",
+      "hash": "sha256:14dd3b21df3488f72b567b5840a52d5efb5049919292ff74d6024c3e7bbbab44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/NOeFLG/Bewertung.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-FLG",
+      "gesetzesnummer": "20000625",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LNO40005045",
+      "hash": "sha256:1ab7af60542c6b45ca0192c3e4e3a2068918312b9f428f2fd78c8c821e267712",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/NOeFLG/Abfindung.lean"
+      ]
+    }
+  ]
+}

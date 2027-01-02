@@ -1,0 +1,233 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001497",
+  "indizes": [
+    "5 Land- und Forstwirtschaft"
+  ],
+  "normen": [
+    {
+      "kurz": "LWK-WO Salzburg 2024",
+      "gesetzesnummer": "20001497",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40028561",
+      "hash": "sha256:a9ed7b18497048a66f85c45fdf840761ce857d4644951da796e9e9c61091c9fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWKWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "LWK-WO Salzburg 2024",
+      "gesetzesnummer": "20001497",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40028562",
+      "hash": "sha256:d3b7d298b8e6ea80c641be9f6c90db2211fab090f590abfab2308790030b2d63",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWKWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "LWK-WO Salzburg 2024",
+      "gesetzesnummer": "20001497",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LSB40028573",
+      "hash": "sha256:cb0909eb84ab253ef05bbcbbe6a27d2f072789b437db49f86b30c10f9dcf2609",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWKWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "LWK-WO Salzburg 2024",
+      "gesetzesnummer": "20001497",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LSB40028575",
+      "hash": "sha256:8c4c7aaf81b784349407953a2fabcee08180ace85023f52edba701995fb75412",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "LWK-WO Salzburg 2024",
+      "gesetzesnummer": "20001497",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LSB40028576",
+      "hash": "sha256:38e12da8ce5a7088331538cab8bbd89c06d26becf299b89403840c905d736381",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "LWK-WO Salzburg 2024",
+      "gesetzesnummer": "20001497",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LSB40028578",
+      "hash": "sha256:5ce1a74db760dc97a47aaf20ea1b962013a6f8dc7d4a0b77b790f2ce08fda0ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "LWK-WO Salzburg 2024",
+      "gesetzesnummer": "20001497",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LSB40028579",
+      "hash": "sha256:5c626c33983c6ec57fabe788d6966fca2dd6b58618f98a74d567266d9a6f7ffd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWKWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "LWK-WO Salzburg 2024",
+      "gesetzesnummer": "20001497",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LSB40028580",
+      "hash": "sha256:35b716d32939dd4ed87a6c67e5ac1c3df7eee7c677f1b0fd6492543a1adacd8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWKWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "LWK-WO Salzburg 2024",
+      "gesetzesnummer": "20001497",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LSB40028584",
+      "hash": "sha256:8e9e362b1992abf1d427365615530b8458a8af2995219fd6b17f848bc01cad1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "LWK-WO Salzburg 2024",
+      "gesetzesnummer": "20001497",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LSB40028585",
+      "hash": "sha256:4778962a3fc62d873e7d043019e3f4bfbdfd9093e3ca253c1164f70560a55f54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "LWK-WO Salzburg 2024",
+      "gesetzesnummer": "20001497",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LSB40028609",
+      "hash": "sha256:1d85dca8196c2aa8e314b7bfbbe397ed7c1e54967f4dc2eabbd5215f6b55bcc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWKWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "LWK-WO Salzburg 2024",
+      "gesetzesnummer": "20001497",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LSB40028611",
+      "hash": "sha256:70cb37e5bea8ef7347659b2b8874c82dda35b0013aa0a6d18b4509c22108b894",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "LWK-WO Salzburg 2024",
+      "gesetzesnummer": "20001497",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LSB40028612",
+      "hash": "sha256:5f192191c55c92e689c3d535a5689ec1e15a36f1883b9762ef7226d52d06315d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "LWK-WO Salzburg 2024",
+      "gesetzesnummer": "20001497",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LSB40028614",
+      "hash": "sha256:e8fcb54080d1570e75811f02bed0415ccc92ea085a67598cd08c345801d40110",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "LWK-WO Salzburg 2024",
+      "gesetzesnummer": "20001497",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LSB40028615",
+      "hash": "sha256:11370ea6acf33f4c94b8fadb30d2162bdb7231de5530b901dcbc28ebb2d68621",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "LWK-WO Salzburg 2024",
+      "gesetzesnummer": "20001497",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LSB40028627",
+      "hash": "sha256:07c4356640f7b0e1b480781523b6034963ce33f34224277d8c0bbfcca5936702",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLWKWO/Wahlrecht.lean"
+      ]
+    }
+  ]
+}

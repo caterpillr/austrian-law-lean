@@ -86,8 +86,8 @@ inductive Vorhaben where
     1. 1. 2013 ein UVP- oder Naturschutzverfahren eingeleitet (§ 64 Abs 4, nur für § 12 Abs 4, also Landesstraßen).
     @key 20000752/p12/abs4
     @key 20000752/p12/abs5
-    @key 20000752/p20/abs4
-    @key 20000752/p20/abs5
+    @key 20000752/p20@LVB40042549/abs4
+    @key 20000752/p20@LVB40042549/abs5
     @key 20000752/p64/abs4 -/
 def korridorNoetig (stichtag : Datum) (e : Ebene) (v : Vorhaben) (altverfahren : Bool) : Option Wertung :=
   seit (match e with | .land => ab2013 | .gemeinde => ab2022) stichtag (if e == .land && altverfahren then .nein else match v with
@@ -97,7 +97,7 @@ def korridorNoetig (stichtag : Datum) (e : Ebene) (v : Vorhaben) (altverfahren :
 
 /-- **§ 20 Abs 7**: Darf die Gemeindevertretung die Straße als Gemeindestraße erklären? Landesstraßen nicht; für andere sagt dieser Satz
     nichts (`false` heißt: dieser Satz steht nicht entgegen; `none` heißt nur: vor dem 1. 7. 2022).
-    @key 20000752/p20/abs7 -/
+    @key 20000752/p20@LVB40042549/abs7 -/
 def landesstrasseSperrt (stichtag : Datum) (istLandesstrasse : Bool) : Option Bool :=
   seit ab2022 stichtag istLandesstrasse
 
@@ -109,16 +109,16 @@ def landesstrasseSperrt (stichtag : Datum) (istLandesstrasse : Bool) : Option Bo
     einen Korridor festgelegt ist und die Erklärung ihm nicht widerspricht oder keiner nötig ist (`korridorNoetig`). Ein
     Rechtsanspruch besteht nie. `nein` heißt: keine Pflicht.
     @key 20000752/p12/abs2
-    @key 20000752/p20/abs2
+    @key 20000752/p20@LVB40042549/abs2
     @nicht-modelliert 20000752/p12/abs1: Begriff: durch Verordnung erklärte Straßen.
-    @nicht-modelliert 20000752/p20/abs1: Begriff: durch Verordnung erklärte Straßen.
+    @nicht-modelliert 20000752/p20@LVB40042549/abs1: Begriff: durch Verordnung erklärte Straßen.
     @nicht-modelliert 20000752/p12/abs3: Befugnis, weitere gemeindeverbindende Straßen zu erklären.
-    @nicht-modelliert 20000752/p20/abs3: Befugnis, weitere wichtige Straßen zu erklären.
+    @nicht-modelliert 20000752/p20@LVB40042549/abs3: Befugnis, weitere wichtige Straßen zu erklären.
     @nicht-modelliert 20000752/p12/abs7: Form der Verordnung (Name, Nummer, planliche Straßenachse).
-    @nicht-modelliert 20000752/p20/abs8: Form der Verordnung (planliche Straßenachse).
+    @nicht-modelliert 20000752/p20@LVB40042549/abs8: Form der Verordnung (planliche Straßenachse).
     @nicht-modelliert 20000752/p12/abs10: Anhörung der Gemeinden vor der Verordnung.
     @nicht-modelliert 20000752/p12/abs8: Auflassung durch Verordnung, soweit die Voraussetzungen weggefallen sind; bloße Wertung ohne Rechnung.
-    @nicht-modelliert 20000752/p20/abs9: Auflassung durch Verordnung, wenn die Voraussetzungen weggefallen sind; bloße Wertung ohne Rechnung. -/
+    @nicht-modelliert 20000752/p20@LVB40042549/abs9: Auflassung durch Verordnung, wenn die Voraussetzungen weggefallen sind; bloße Wertung ohne Rechnung. -/
 def erklaerungPflicht (stichtag : Datum) (e : Ebene) (notwendigerVerkehr anderweitigVorgesorgt mittel korridor : Wertung) :
     Option Wertung :=
   seit (match e with | .land => ab2013 | .gemeinde => ab2022) stichtag
@@ -145,7 +145,7 @@ inductive Erhalter where
 
 /-- **§ 12 Abs 9 und § 20 Abs 10**: Wer erhält die Straße?
     @key 20000752/p12/abs9
-    @key 20000752/p20/abs10 -/
+    @key 20000752/p20@LVB40042549/abs10 -/
 def erhalter : Ebene → Erhalter
   | .land => .land
   | .gemeinde => .gemeinde
@@ -159,14 +159,14 @@ def erhalter : Ebene → Erhalter
     @nicht-modelliert 20000752/p8/abs2/satz2: Beachtung der Grundsätze nach § 3.
     @nicht-modelliert 20000752/p8/abs2/satz3: Bedachtnahme auf Planungen anderer.
     @nicht-modelliert 20000752/p8/abs3: Der Korridor ist Planungsgrundlage für die Verordnung nach § 12 (siehe `korridorNoetig`).
-    @nicht-modelliert 20000752/p10/abs1: Bestandteile der Umweltprüfung.
-    @nicht-modelliert 20000752/p10/abs2: Verweis auf § 10b Raumplanungsgesetz (nicht gelesen).
-    @nicht-modelliert 20000752/p10/abs4: Verweis auf § 10d Raumplanungsgesetz (nicht gelesen).
-    @nicht-modelliert 20000752/p10/abs5: Stellungnahmen jeder natürlichen oder juristischen Person und deren Berücksichtigung.
-    @nicht-modelliert 20000752/p10/abs6: Verträglichkeitsprüfung für Europaschutzgebiete und Seveso-Schutzabstand als Fachwertungen.
-    @nicht-modelliert 20000752/p10/abs7: Inhalt der zusammenfassenden Erklärung.
-    @nicht-modelliert 20000752/p10/abs8: Verständigungen vom Beschluss.
-    @nicht-modelliert 20000752/p10/abs9: Überwachung durch die Landesregierung.
+    @nicht-modelliert 20000752/p10@LVB40042543/abs1: Bestandteile der Umweltprüfung.
+    @nicht-modelliert 20000752/p10@LVB40042543/abs2: Verweis auf § 10b Raumplanungsgesetz (nicht gelesen).
+    @nicht-modelliert 20000752/p10@LVB40042543/abs4: Verweis auf § 10d Raumplanungsgesetz (nicht gelesen).
+    @nicht-modelliert 20000752/p10@LVB40042543/abs5: Stellungnahmen jeder natürlichen oder juristischen Person und deren Berücksichtigung.
+    @nicht-modelliert 20000752/p10@LVB40042543/abs6: Verträglichkeitsprüfung für Europaschutzgebiete und Seveso-Schutzabstand als Fachwertungen.
+    @nicht-modelliert 20000752/p10@LVB40042543/abs7: Inhalt der zusammenfassenden Erklärung.
+    @nicht-modelliert 20000752/p10@LVB40042543/abs8: Verständigungen vom Beschluss.
+    @nicht-modelliert 20000752/p10@LVB40042543/abs9: Überwachung durch die Landesregierung.
     @nicht-modelliert 20000752/p16/t1: Fassungsvermerk.
     @nicht-modelliert 20000752/p16/abs1: Soll-Vorschrift zur Erstellung und zum Inhalt des Konzepts.
     @nicht-modelliert 20000752/p16/abs2/satz2: Der Korridor ist Planungsgrundlage für die Verordnung nach § 20; die Folge steht in § 20 Abs 4 (siehe `korridorNoetig`).
@@ -191,9 +191,9 @@ inductive Veroeffentlichung where
   deriving DecidableEq, Repr
 
 /-- Mindestdauer in Tagen: vier Wochen, beim Rechtserwerb zwei.
-    @key 20000752/p10/abs3/satz1
+    @key 20000752/p10@LVB40042543/abs3/satz1
     @key 20000752/p16/abs4/satz2
-    @key 20000752/p20/abs6
+    @key 20000752/p20@LVB40042549/abs6
     @key 20000752/p56/abs1/satz1 -/
 def mindestdauer : Veroeffentlichung → Nat
   | .rechtserwerb => 14
@@ -207,7 +207,7 @@ def langGenug (beginn : Datum) (v : Veroeffentlichung) (tage : Nat) : Option Boo
     muss die Veröffentlichung auf die Möglichkeit zur Stellungnahme bzw. zu Änderungsvorschlägen hinweisen (`hinweisEnthalten`);
     die Veröffentlichung eines Rechtserwerbs (§ 20 Abs 6) kennt keinen Hinweis. `true` sagt nur, dass diese beiden Erfordernisse
     erfüllt sind.
-    @key 20000752/p10/abs3/satz3
+    @key 20000752/p10@LVB40042543/abs3/satz3
     @key 20000752/p16/abs4/satz3
     @key 20000752/p56/abs1/satz2 -/
 def dauerUndHinweisErfuellt (beginn : Datum) (v : Veroeffentlichung) (tage : Nat) (hinweisEnthalten : Bool) : Option Bool :=
@@ -223,7 +223,7 @@ inductive Stelle where
 
 /-- **§ 10 Abs 3 Satz 2**: Ist die Stelle von der Veröffentlichung zu verständigen? Das Amt der Landesregierung immer; die anderen
     genannten, deren Interessen durch den Korridor wesentlich berührt werden (Wertung).
-    @key 20000752/p10/abs3/satz2 -/
+    @key 20000752/p10@LVB40042543/abs3/satz2 -/
 def zuVerstaendigen (stichtag : Datum) (s : Stelle) (wesentlichBeruehrt : Wertung) : Option Wertung :=
   seit ab2022 stichtag (if s == .amtDerLandesregierung then .ja else wesentlichBeruehrt)
 
