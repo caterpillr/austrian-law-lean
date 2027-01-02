@@ -75,6 +75,20 @@
       "dateien": [
         "AustrianLawLean/TirolKrankenfuersorge/Landesbeamte.lean"
       ]
+    },
+    {
+      "kurz": "BeamteKFO",
+      "gesetzesnummer": "20001063",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "LTI40055154",
+      "hash": "sha256:0fa767fcfba2b78f717816e5cc4e85ef332b3400c79e7011437ac259773410c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirolKrankenfuersorge/Landesbeamte.lean"
+      ]
     }
   ]
 }
