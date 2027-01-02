@@ -608,6 +608,7 @@ import AustrianLawLean.Alltagsfristen.SbgHebV
 import AustrianLawLean.Alltagsfristen.SbgJagdrAbgG
 import AustrianLawLean.Alltagsfristen.SbgLTWO
 import AustrianLawLean.Alltagsfristen.SbgLVBG
+import AustrianLawLean.Alltagsfristen.SbgLWSchG
 import AustrianLawLean.Alltagsfristen.SbgMBG
 import AustrianLawLean.Alltagsfristen.SbgObjG
 import AustrianLawLean.Alltagsfristen.SbgPSGPruefV
@@ -645,6 +646,7 @@ import AustrianLawLean.Alltagsfristen.TirGemKUFG
 import AustrianLawLean.Alltagsfristen.TirGrStBG
 import AustrianLawLean.Alltagsfristen.TirKKMG
 import AustrianLawLean.Alltagsfristen.TirLDHG
+import AustrianLawLean.Alltagsfristen.TirLWSchG
 import AustrianLawLean.Alltagsfristen.TirolRGV
 import AustrianLawLean.Alltagsfristen.TirStrG
 import AustrianLawLean.Alltagsfristen.TirVergNG
