@@ -20,9 +20,8 @@ ist, und ein solcher Fall wird hier nicht entschieden.
 
 * `none` heißt: Der Text sagt für diesen Rang nichts mehr, weil die Stufenfolge unter 0 sinken würde („je weitere … um je
   20 Punkte weniger“ nennt keine Untergrenze). Ein `some 0` gibt der Text selbst an (etwa „keinen Punkt“).
-* Lesart (§ 7 Abs 1 und 2): Die Stellungnahmen, die nicht gültig sind (ohne Begründung, ohne Reihung, mit Gleichstand),
-  bekommen keine Punkte; ob sie beim Rang der anderen mitzählen, sagt der Text nicht. Hier zählt der Rang nur unter den
-  gültigen, die Eingabe `rang` ist also der Rang unter den gültigen. Das ist eine Lesart.
+* Lesart (§ 7 Abs 1 und 2): Eine Stellungnahme ohne Begründung, ohne Reihung oder mit Gleichstand bekommt keine Punkte. Die Eingabe
+  `rang` ist der Platz, den eine gültige Stellungnahme in der Reihung hat; ob ungültige Stellungnahmen mitzählen, sagt der Text nicht.
 
 ## Geltungsbeginn
 
@@ -38,7 +37,9 @@ ist, und ein solcher Fall wird hier nicht entschieden.
 
 ## Nicht modelliert
 
-* § 1 bis § 8 sind vollständig erfasst; die Sätze über Zuständigkeiten (Schulbehörde, Begutachtung) sind Eingaben.
+* § 4 Abs 1 (Bildungsaktivitäten: mindestens zwei Tage zu acht Stunden, je Aktivität ein Punkt, Obergrenzen 50, 50 und 100): nicht gerechnet; die Punkte je Aktivität und die Gruppensummen sind Eingaben.
+* § 6 Abs 1 Schluss (endgültige Reihung nach der Summe, 400 / 300 / 200 und weiter) und § 6 Abs 2 (Feststellung „nicht geeignet“): nicht modelliert. Eine als ungeeignet festgestellte Person kann daher im Modell vorne stehen.
+* Zuständigkeiten (Schulbehörde, Begutachtung) sind Eingaben.
 * Die Begutachtung durch ein externes Unternehmen (§ 6 Abs 1, § 1 Abs 3 des Gesetzes) wird nur als Rang eingegeben.
 * Zur Ausschreibung und zum Inkrafttreten (§ 8): ohne Rechtsfolge für die Punkte.
 -/
@@ -61,15 +62,15 @@ def leistungPunkte : Nachweis → Nat
 
 /-- Stufenfolge: `erste` Punkte für den ersten Rang, danach je Rang `schritt` Punkte weniger (§ 2 für den
     Vorrückungsstichtag, § 5 für die Schulinspektion, § 7 Abs 2 und 3 für die Stellungnahmen).
-    Der Rang ist 1-basiert; `none`, wo die Punkte unter 0 sinken würden, weil der Text dafür nichts sagt. -/
+    Der Rang ist 1-basiert. „Keine Punkteabzüge“ heißt: Die Punkte sinken nie unter 0 (Abzug bis 0, Nat-Subtraktion). -/
 def abstufung (erste schritt : Nat) : Nat → Option Nat
   | 0 => none
-  | k + 1 => if schritt * k ≤ erste then some (erste - schritt * k) else none
+  | k + 1 => some (erste - schritt * k)
 
-/-- § 2: „Die Bewerberin/Der Bewerber mit dem frühesten Vorrückungsstichtag erhält 50 Punkte“; die nächste 40 Punkte, jede weitere je 10 Punkte weniger als die Vorgereihte oder der Vorgereihte (‚Stufenfolge‘). -/
+/-- § 2: „Die Bewerberin/Der Bewerber mit dem frühesten Vorrückungsstichtag erhält 50 Punkte“; die nächste 40 Punkte, jede weitere 10 weniger als die Vorgereihte oder der Vorgereihte; keine Punkteabzüge, also nie unter 0 (‚Stufenfolge‘). -/
 def vorrueckungPunkte (rang : Nat) : Option Nat := abstufung 50 10 rang
 
-/-- § 3 Abs 2: 50 für den ersten, 30 für den zweiten, 10 für den dritten Rang; jede weitere 0 Punkte. -/
+/-- § 3 Abs 2: 50 für den ersten, 30 für den zweiten, 10 für den dritten Rang; jede weitere 0 Punkte. Rang 0 ist kein Rang (dort 0, ohne Bedeutung). -/
 def verwendungRangPunkte : Nat → Nat
   | 1 => 50
   | 2 => 30
@@ -94,7 +95,8 @@ def berufsbiografieRangPunkte : Nat → Option Nat
 def inspektionRangPunkte (rang : Nat) : Option Nat := abstufung 100 20 rang
 
 /-- § 6 Abs 1: je Auswahlkriterium (5 Stück zu je 80) 80 für den Erstgereihten, 60 für den Zweiten, 40 für den Dritten, jede
-    weitere um je 10 weniger. Die fünf Ergebnisse werden summiert. -/
+    weitere um je 10 weniger. Die fünf Ergebnisse werden summiert. Nicht modelliert: die anschließende endgültige Reihung nach der
+    Summe (400, 300, 200 und weiter um je 20 weniger; „Diese Punkte sind zu summieren“). Die Stufen hier dienen nur der Reihung je Kriterium. -/
 def persoenlichkeitRangPunkte : Nat → Option Nat
   | 0 => none
   | 1 => some 80
@@ -109,7 +111,7 @@ inductive Stellungnahme where
   | ohneGrundOderReihung
   deriving DecidableEq, Repr
 
-/-- Gilt die Stellungnahme für die Punkte (§ 7 Abs 1)? -/
+/-- Gilt die Stellungnahme für die Punkte (§ 7 Abs 1)? Eine ungültige Stellungnahme ist als Ganzes ohne Punkte. -/
 def stellungnahmeBewertbar : Stellungnahme → Bool
   | .gereiht => true
   | .ohneGrundOderReihung => false
@@ -152,8 +154,8 @@ theorem rang1_leistung : leistungPunkte .ausgezeichnetVorgelegt = maxPunkte .lei
 theorem verwendung_rangfolge_monat :
     verwendungWert 0 0 1 > verwendungWert 1 0 0 ∧ verwendungWert 1 0 0 > verwendungWert 0 1 0 := by decide
 
-/-- Die Stufenfolge ist bis zum 6. Rang der Vorrückung fallend und endet bei 0; ab dem 7. Rang sagt der Text nichts mehr. -/
-theorem vorrueckung_endet_bei_null : vorrueckungPunkte 6 = some 0 ∧ vorrueckungPunkte 7 = none := by decide
+/-- Die Stufenfolge der Vorrückung fällt bis 0 (6. Rang) und bleibt dort (keine Punkteabzüge unter 0). -/
+theorem vorrueckung_endet_bei_null : vorrueckungPunkte 6 = some 0 ∧ vorrueckungPunkte 7 = some 0 := by decide
 
 /-! ### Beispiele -/
 
@@ -168,8 +170,8 @@ example : berufsbiografieRangPunkte 3 = some 100 ∧ berufsbiografieRangPunkte 4
 example : stellungnahmePunkte 100 20 .gereiht 3 = some 60 ∧
     stellungnahmePunkte 100 20 .ohneGrundOderReihung 3 = some 0 := by decide
 
-/-- Beispiel: Rang 7 bei der Persönlichkeit ergibt 0 Punkte, Rang 8 sagt der Text nichts mehr. -/
-example : persoenlichkeitRangPunkte 7 = some 0 ∧ persoenlichkeitRangPunkte 8 = none := by decide
+/-- Beispiel: Rang 7 bei der Persönlichkeit ergibt 0 Punkte, Rang 8 bleibt bei 0 (keine Punkteabzüge unter 0). -/
+example : persoenlichkeitRangPunkte 7 = some 0 ∧ persoenlichkeitRangPunkte 8 = some 0 := by decide
 
 /-- Beispiel: Die Verwendungszeit kann nicht mehr Punkte bringen als ihr Rang zulässt: Rang 4 erhält 0. -/
 example : verwendungRangPunkte 4 = 0 := by decide

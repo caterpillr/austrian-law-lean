@@ -14,7 +14,7 @@ Quellen: `.ris-cache/LST40028147.txt` (§ 1), `.ris-cache/LST40003025.txt` (§ 4
 
 * § 1 Abs 1 (Tabelle, 1000 Punkte) und § 1 Abs 6 (Gleichstand) stammen aus der Fassung LGBl. Nr. 83/2021, in Kraft seit 17. 8. 2021.
   Für Bestellungsverfahren, die früher begonnen haben, ist die Rechnung nach der Fassung von 2013 offen (nicht gelesen).
-* § 2 bis § 4 in der Fassung von 2013 (Begriffe, Begutachtung, Stellungnahmen); § 4a und § 4b ab 1. 9. 2025 bzw. 17. 8. 2021.
+* § 2 bis § 4 in der Fassung von 2013 (Begriffe, Begutachtung, Stellungnahmen); § 4a ab 17. 8. 2021 (LGBl. Nr. 83/2021), § 4b mit LGBl. Nr. 68/2025.
 
 ## Inhalt
 

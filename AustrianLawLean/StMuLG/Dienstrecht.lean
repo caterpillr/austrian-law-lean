@@ -16,7 +16,7 @@ aus dem abgerufenen Gesetzestext der Fassung (`fleet/state/topics/lehrer-diensth
 * § 1 Geltungsbereich: Es gilt nur für Personen, die bis zum 31. Juli 2014 in ein Dienstverhältnis als Musiklehrerin oder Musiklehrer
   zu einer Gemeinde aufgenommen wurden und **keine** Erklärung nach § 14 Abs 1 des Steiermärkischen Musiklehrergesetzes 2014
   (LGBl. Nr. 93/2014) abgegeben haben. Das Gesetz 2014 selbst ist nicht gelesen; die Erklärung ist eine Tatsache und wird als Eingabe übernommen.
-* § 8 Abs 3, 4 und 7 (Lehrverpflichtung, Tagesmaß, Leiterstunden): in der Fassung vom 14. 10. 2020. Ob sie vor dem 14. 10. 2020 anders lauteten, ist nicht gelesen.
+* § 8 Abs 3 und 7 (Lehrverpflichtung, Leiterstunden): in der Fassung vom 14. 10. 2020. § 8 Abs 4 (sieben Stunden am Tag): seit 14. 9. 2020 (`LST40026897`). Frühere Fassungen sind nicht gelesen.
 
 ## Inhalt
 
@@ -40,7 +40,7 @@ aus dem abgerufenen Gesetzestext der Fassung (`fleet/state/topics/lehrer-diensth
 * § 8 Abs 2, 5, 6, 8, 9, 10: Nebenbeschäftigung (Genehmigung), Unterricht in fremden Fächern, Ersatzunterricht, Stundenverteilung,
   Vertretung, Herabsetzung des Beschäftigungsausmaßes (Abs 10, mit einer Zeitspanne von Schuljahren, die der Text nennt und hier
   nicht abgeglichen ist). Nicht gefasst.
-* § 8a (gemeinsame Leitung): Zahlen (höchstens drei Schulen, 30 VBÄ) als Eingaben, nicht geprüft.
+* § 8a (gemeinsame Leitung): Zahlen (höchstens drei Schulen, 30 VBÄ) als Eingaben, nicht geprüft; § 8a Abs 3 (bis zu fünf Wochenstunden für die gemeinsame Leitung) nicht modelliert.
 * § 9 (Amtstitel), § 10 (Übergangsbestimmungen, bis auf Abs 3), § 11 (eigener Wirkungsbereich), § 11a (Bezeichnungen),
   § 12 (Inkrafttreten): ohne Rechnung, mit Ausnahme von § 10 Abs 3, das in `Besoldung.lean` steht.
 -/
@@ -79,14 +79,17 @@ theorem vollbeschaeftigt_minuten : vollbeschaeftigtWochenstunden * unterrichtsst
 /-- § 8 Abs 4: Die Unterrichtstätigkeit darf pro Tag sieben Unterrichtsstunden nicht überschreiten. -/
 def tagesHoechstStunden : Nat := 7
 
-/-- Ist das Tagesmaß eingehalten (§ 8 Abs 4)? Gemessen in ganzen Unterrichtsstunden pro Tag. -/
+/-- Ist das Tagesmaß eingehalten (§ 8 Abs 4)? Gemessen in ganzen Unterrichtsstunden pro Tag. Die Fassung mit sieben Stunden gilt
+    seit 14. 9. 2020 (`LST40026897`); für einen früheren Tag ist die frühere Fassung nicht gelesen. -/
 def tagesmassEingehalten (stunden : Nat) : Bool := stunden ≤ tagesHoechstStunden
 
 /-- Beispiel: Sieben Stunden am Tag sind noch zulässig, acht nicht. -/
 example : tagesmassEingehalten 7 = true ∧ tagesmassEingehalten 8 = false := by decide
 
 /-- § 8 Abs 7: Die Lehrverpflichtung eines Leiters: 18 Wochenstunden bis 150 Gesamtwochenstunden der Musikschule (ohne
-    seinen eigenen Unterricht), 12 ab 151. Grenze: die Gesamtzahl wird in ganzen Wochenstunden gezählt (Annahme). -/
+    seinen eigenen Unterricht), 12 ab 151. Grenze: die Gesamtzahl wird in ganzen Wochenstunden gezählt (Annahme).
+    Nicht modelliert: § 8a Abs 3 („Abweichend von § 8 Abs. 7 kann das Ausmaß … einer gemeinsamen Leiterin/eines gemeinsamen
+    Leiters auf insgesamt bis zu fünf Wochenstunden reduziert werden.“); die Funktion gilt nicht für die gemeinsame Leitung. -/
 def leiterLehrverpflichtung (gesamtWochenstunden : Nat) : Nat :=
   if gesamtWochenstunden ≤ 150 then 18 else 12
 
@@ -128,13 +131,17 @@ inductive Befristungsergebnis where
 /-- § 4 Abs 3: Wird ein Dienstverhältnis als Vertragslehrer erstmals begründet, ist es mindestens auf drei Monate und
     höchstens auf ein Jahr zu befristen. War der Bewerber bereits als Vertragslehrer in einem unbefristeten Dienstverhältnis
     zu einem anderen Dienstgeber tätig, kann davon abgesehen werden.
-    Lesart: Ein Jahr sind zwölf Monate; Monate sind ganze Monate. -/
+    Lesart: Ein Jahr sind zwölf Monate; Monate sind ganze Monate. Die Ausnahme betrifft nur „von dieser Befristung“: Sie
+    erlaubt eine unbefristete Begründung (`ermessen`), keine Dauer außerhalb des Rahmens; für eine Dauer außerhalb des
+    Rahmens trotz Ausnahme sagt der Text nichts (`nichtGeregelt`). -/
 def befristungPruefen (erstmals vorherUnbefristetAnderswo : Bool) (v : Vertrag) : Befristungsergebnis :=
   if !erstmals then .nichtGeregelt
-  else if vorherUnbefristetAnderswo then .ermessen
   else match v with
-    | .befristet m => if 3 ≤ m ∧ m ≤ 12 then .rahmenEingehalten else .rahmenVerletzt
-    | .unbefristet => .rahmenVerletzt
+    | .befristet m =>
+        if 3 ≤ m ∧ m ≤ 12 then .rahmenEingehalten
+        else if vorherUnbefristetAnderswo then .nichtGeregelt
+        else .rahmenVerletzt
+    | .unbefristet => if vorherUnbefristetAnderswo then .ermessen else .rahmenVerletzt
 
 /-- Beispiele an den Grenzen: drei Monate und zwölf Monate sind zulässig, zwei und dreizehn nicht. -/
 example : befristungPruefen true false (.befristet 3) = .rahmenEingehalten := by decide
