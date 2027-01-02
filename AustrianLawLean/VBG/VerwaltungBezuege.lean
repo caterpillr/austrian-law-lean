@@ -53,6 +53,7 @@ Zu §§ 73, 74, 76 und 78 kein Treffer. VwGH und VfGH nicht abgefragt.
 ## Annahmen
 
 * Anteile (30,89 %, 13,65 %, 69,11 %, 86,35 %) werden kaufmännisch auf ganze Cent gerundet (§ 18 Abs 3).
+* Dauern in Monaten (§ 73 Abs 5 und 7, § 74 Abs 6) zählen angefangene Monate: sechs Monate und ein Tag sind 7, zwölf Monate und ein Tag 13.
 * § 74 Abs 2: „für die ersten fünf Jahre“ sind die anrechenbaren Monate unter 60; ab dem 61. Monat der höhere Betrag.
 * § 76 Abs 3: Wurde im Jahr keine Prämie zuerkannt, prüft die Grenze nichts.
 * Die Gehaltsanpassung 2027 ist nicht kundgemacht; die Beträge sind die der geltenden Fassung.
@@ -103,6 +104,7 @@ Zu §§ 73, 74, 76 und 78 kein Treffer. VwGH und VfGH nicht abgefragt.
 @nicht-modelliert 10008115/p78a/abs9/satz3: Erlöschen der Kollektivverträge bei Vereinsauflösung
 @nicht-modelliert 10008115/p78a/abs10: Einbeziehung überlassener Arbeitskräfte in Kollektivverträgen ist möglich („können“)
 
+* § 78 mit § 40a Abs 5 GehG: Anfall, Ruhen und Teilzeit der Vergütung für besondere Gefährdung richten sich nach § 82 Abs 2 und 4 bis 8 GehG (nicht gelesen); gerechnet ist nur der volle Monatsbetrag.
 * § 75 Abs 11 Satz 2: die Bemessung nach § 36a GehG ist nicht gerechnet, nur die Obergrenze des Satzes 3.
 * Die „entsprechende Verwendung“ im Sinne des § 78 (§§ 40a bis 40c GehG) ist Eingabe; welche Verwendung entspricht, ist offen.
 
@@ -254,7 +256,7 @@ def zulageBeiHoehererFunktion (eigene hoehere : Nat) : Nat := if hoehere < eigen
 example : zulageBeiHoehererFunktion 5350 11990 = 11990 ∧ zulageBeiHoehererFunktion 32960 11990 = 32960 := by decide
 
 /-- § 73 Abs 7: Bei vorübergehender Betrauung mit einem Arbeitsplatz einer höheren Bewertungsgruppe des Schemas v für mehr als sechs Monate die Zulage dieser Gruppe, sonst die bisherige (`none`: keine).
-    Die Entlohnungsstufe für die Regelstufe ist nach §§ 15 und 77 zu ermitteln (Eingabe `regel`).
+    `dauerMonate` zählt angefangene Monate (sechs Monate und ein Tag: 7). Die Entlohnungsstufe für die Regelstufe ist nach §§ 15 und 77 zu ermitteln (Eingabe `regel`).
     @key p73/abs7/satz1 @key p73/abs7/satz2 -/
 def zulageBeiVoruebergehender (bisher : Option Nat) (hoeher : Bewertung) (regel : Bool) (dauerMonate : Nat) : Option Nat :=
   if 6 < dauerMonate then funktionszulage hoeher true regel else bisher
@@ -311,6 +313,7 @@ def ergaenzungszulage15aMoeglich (warInV15bisV17 andereEntlohnungsgruppe : Bool)
 example : ergaenzungszulage15aMoeglich true true = .nein ∧ ergaenzungszulage15aMoeglich false true = .offen := by decide
 
 /-- § 74 Abs 6: Vorübergehende Betrauung mit einem Arbeitsplatz der Bewertungsgruppe v1/5 bis v1/7 für mehr als sechs Monate, ohne nach § 68 Abs 1 betraut zu sein: das fixe Monatsentgelt des Platzes; `none`: Abs 6 greift nicht.
+    `dauerMonate` zählt angefangene Monate (sechs Monate und ein Tag: 7).
     @key p74/abs6 -/
 def fixBeiVoruebergehender (g : Fixgruppe) (monate dauerMonate : Nat) (betrautNach68Abs1 : Bool) : Option Nat :=
   if decide (6 < dauerMonate) && !betrautNach68Abs1 then fixesEntgelt g monate false else none
@@ -343,7 +346,8 @@ def ezMuster : EzFall :=
   { niedrigereBewertungsgruppe := true, abberufungNach68Abs1a := false, anderesSchemaOderEntlohnungsgruppe := false, neuerPlatzHoehereEntlohnungsgruppe := false,
     befristeteFunktionAbgelaufen := false, abberufungVonBesonderemPlatz := false, verwendungszeitenMonate := 0, frueheFunktionWeiterAusgeuebt := false }
 
-/-- § 75 Abs 1 und 8: Gebührt eine Ergänzungszulage? `neu` und `bisher` sind die Monatsentgelte in Cent. Nur bei niedrigerer Bewertungsgruppe oder Abberufung nach § 68 Abs 1a und niedrigerem Entgelt; nicht in den Fällen des Abs 8.
+/-- § 75 Abs 1 und 8: Gebührt eine Ergänzungszulage? `neu` und `bisher` sind die Monatsentgelte in Cent;
+    hat die alte Zulage oder das alte fixe Entgelt Mehrleistungen abgegolten, ist `bisher` nach Abs 5 und 6 mit der verminderten Grundlage anzusetzen (Lesart, siehe Spannungen). Nur bei niedrigerer Bewertungsgruppe oder Abberufung nach § 68 Abs 1a und niedrigerem Entgelt; nicht in den Fällen des Abs 8.
     @key p75/abs1 @key p75/abs8/satz1 @key p75/abs8/z1 @key p75/abs8/z2 @key p75/abs8/z3 @key p75/abs8/z4/satz1 @key p75/abs8/z4/lita @key p75/abs8/z4/litb @key p75/abs8/z4/litc @key p75/abs8/z4/s1 @key p75/abs8/z5 -/
 def ergaenzungszulageGebuehrt (f : EzFall) (neu bisher : Nat) : Bool :=
   (f.niedrigereBewertungsgruppe || f.abberufungNach68Abs1a) && decide (neu < bisher) &&

@@ -163,7 +163,8 @@ def einstufungAendertSich (fallDesParagraf68OderAbs9 nichtMehrEntlohnungsgruppe 
 example : einstufungAendertSich false true false = .ja ∧ einstufungAendertSich false false true = .ja ∧ einstufungAendertSich false false false = .offen ∧
     einstufungAendertSich true true true = .offen := by decide
 
-/-- § 69 Abs 2, 3 und 5: Braucht die Einstufungsänderung das Einverständnis der oder des Vertragsbediensteten? `.ja`: ja. Eine niedrigere Entlohnungsgruppe braucht es immer. Eine
+/-- § 69 Abs 2, 3 und 5: Braucht die Einstufungsänderung das Einverständnis der oder des Vertragsbediensteten? `.ja`: ja. Eine niedrigere Entlohnungsgruppe braucht es immer.
+    Die Fälle des § 68 und des Abs 9 (befristete Funktionen, Kabinett) haben eigene Regeln (`unterschreitungZulaessig`) und gehören nicht hierher. Eine
     niedrigere Bewertungsgruppe derselben Entlohnungsgruppe braucht es nicht im Dienstbereich mit Versetzungen und nicht, wenn das 50. Lebensjahr vollendet und zehn Jahre in diesem Dienstverhältnis
     zugebracht sind; sonst ja. Wird nicht unterschritten, sagt das Gesetz nichts (`offen`), außer im Versetzungsbereich, wo die neue Einstufung ohne Einverständnis gilt.
     @key p69/abs2/satz1 @key p69/abs2/satz2 @key p69/abs3/satz1 @key p69/abs5/satz1 @key p69/abs5/satz2 -/

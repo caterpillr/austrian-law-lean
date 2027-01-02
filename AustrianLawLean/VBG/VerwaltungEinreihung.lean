@@ -45,7 +45,7 @@ Für §§ 64, 67 und 67a kein Treffer. VwGH und VfGH nicht abgefragt.
 @nicht-modelliert 10008115/p67/abs3: Der Dienstgeber muss zuweisen und rechtzeitig vermitteln; die Folge eines Versäumnisses nennt der Absatz nicht, die Kündigung wegen fehlender Grundausbildung regelt § 32 Abs 2 Z 4
 @nicht-modelliert 10008115/p67a/abs3: Verwendungsbezeichnungen an österreichischen Vertretungsbehörden nach Verordnung (§ 140 Abs 4 BDG, nicht gelesen); für sie gibt das Modell keine Bezeichnung
 * Die Grundausbildungsverordnungen der Ressorts und die Ernennungserfordernisse der Anlage 1 BDG (auch für h) sind Eingaben.
-* Die weibliche Form der Verwendungsbezeichnungen (§ 67a Abs 2 Satz 2) ändert nur den Wortlaut, nicht die Bezeichnung.
+@nicht-modelliert 10008115/p67a/abs2/satz2: Die weibliche Form ändert nur den Wortlaut; das Modell führt je Bezeichnung einen Namen
 
 Mutation: Überlebend ist nur `0 <` zu `1 <` in `amtstitel` (gleichwertig: keine Gruppe hat genau eine Bewertungsgruppe).
 
@@ -307,7 +307,7 @@ def hofratTitel (zentralstelle parlamentsdirektion : Bool) : String := BDG.Verwa
 
 /-- § 67a Abs 2 Satz 1 und Abs 3: Gilt eine andere Verwendungsbezeichnung als die der Tabelle? Bei einer Verwendung mit Bezeichnung nach § 140 Abs 3 BDG oder an einer Vertretungsbehörde
     oder im höheren auswärtigen Dienst; dann gibt das Modell keine Bezeichnung.
-    @key p67a/abs2/satz1 @key p67a/abs2/satz2 -/
+    @key p67a/abs2/satz1 -/
 def tabelleVerdraengt (bezeichnungNach140Abs3 vertretungsbehoerdeOderHoehererAuswaertigerDienst : Bool) : Bool :=
   bezeichnungNach140Abs3 || vertretungsbehoerdeOderHoehererAuswaertigerDienst
 
