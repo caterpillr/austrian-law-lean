@@ -35,10 +35,6 @@ Keine gefunden.
 * **§ 53 Abs 3:** Die Vorschrift steht im Abschnitt über die Laienwerbung; Muster an Ärzte regelt § 58.
 * **Ergebnis:** `keinGeprueftesVerbot` heißt nicht zulässig. Weiter gelten §§ 50a Abs 1, 51, 52 Abs 2 bis 4 und das Wettbewerbsrecht.
 
-## Nicht modelliert
-
-* @nicht-modelliert p53/abs2: Erlaubt den Hinweis auf die Zulassung oder Registrierung unter Bedingungen; sein Fehlen der Bedingungen ist als Merkmal `zulassungshinweisIrrefuehrend` gerechnet. Siehe dort.
-
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -141,6 +137,7 @@ def alleMerkmale : List Merkmal :=
     * @key p53/abs1/z11
     * @key p53/abs1/z12
     * @key p53/abs1/z13
+    * @key p53/abs2
     * @key p53/abs3/satz1
     * @key p53/abs3/satz2 -/
 def verboten (p : Publikum) : Merkmal → Bool

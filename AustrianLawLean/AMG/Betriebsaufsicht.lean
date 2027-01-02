@@ -150,13 +150,14 @@ def gefahrReaktion (drohend unmittelbar : Wertung) : Gefahrreaktion :=
     | .nein => .keine
     | .offen => .offen
 
-/-- Ist die ohne Verfahren getroffene Maßnahme am Tag `heute` noch wirksam? `bescheid`: Tag des schriftlichen Bescheids. Der letzte Tag der zwei Wochen ist `massnahme + 14`. -/
+/-- Ist die ohne Verfahren getroffene Maßnahme am Tag `heute` noch wirksam? `bescheid`: Tag des schriftlichen Bescheids. Der letzte Tag der zwei Wochen ist `massnahme + 14`.
+    Ein Bescheid nach `heute` zählt noch nicht; ein verspäteter Bescheid hält die Sofortmaßnahme nicht, kann aber selbst eine Maßnahme nach Abs 1 verfügen. -/
 def massnahmeWirksam (massnahme heute : Datum) (bescheid : Option Datum) : Wertung :=
   if Datum.lt heute massnahme then .offen
   else
     let ende := Datum.ofTag (massnahme.toTag + 14)
     match bescheid with
-    | some b => if Datum.lt b massnahme then .offen else rechtzeitigAvgOderArt5 ende b
+    | some b => if Datum.lt b massnahme then .offen else rechtzeitigAvgOderArt5 ende (if Datum.lt heute b then heute else b)
     | none => rechtzeitigAvgOderArt5 ende heute
 
 /-- § 69a Abs 1 und § 70 Abs 1: Darf jemand als sachkundige Person, Herstellungs- oder Kontrolllaborleiter betraut werden? Nur mit Berufsvorbildung und praktischer Ausbildung; ob sie den Verordnungen
@@ -229,7 +230,7 @@ def altvermittlerRechtzeitig (registriertAm : Datum) : Wertung := rechtzeitigAvg
 theorem amg_massnahme_ohne_bescheid_faellt :
     massnahmeWirksam ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ none = .ja ∧ massnahmeWirksam ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ none = .nein ∧
     massnahmeWirksam ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ none = .offen ∧ massnahmeWirksam ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 3, 15⟩) = .ja ∧
-    massnahmeWirksam ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 3, 16⟩) = .nein := by
+    massnahmeWirksam ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 3, 16⟩) = .nein ∧ massnahmeWirksam ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ (some ⟨2027, 3, 20⟩) = .ja := by
   decide +kernel
 
 /-- Prüfintervalle und Ankündigung. -/

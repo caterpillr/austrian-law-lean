@@ -16,7 +16,7 @@ Fassung: RIS, Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`), geltende Fass
 
 ## Rechtsprechung
 
-Abgefragt am 2. Jänner 2027 mit `ris.py judikatur` (Justiz und VwGH, nur Rechtssätze, Volltexte nicht gelesen) zu § 52: nur VwGH Ra 2021/09/0270 (ECLI:AT:VWGH:2022:RA2021090270.L01), Vorlage an den EuGH zur Preiswerbung; zu den Pflichtangaben kein Treffer.
+Abgefragt am 2. Jänner 2027 mit `ris.py judikatur` (Justiz und VwGH, nur Rechtssätze, Volltexte nicht gelesen) zu § 52: nur VwGH Ra 2021/09/0270 (ECLI:AT:VWGH:2022:RA2021090270.L01), Vorlage an den EuGH zur Preiswerbung (Ausgang siehe `AMG.Werbung`); zu den Pflichtangaben kein Treffer.
 
 ## Spannungen
 

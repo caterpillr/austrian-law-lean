@@ -29,14 +29,15 @@ Keine gefunden.
 
 * **Behördenfristen:** Fällt das Ende auf einen freien Tag, wird offen gelassen, ob es rückt (§ 33 Abs 2 AVG).
 * **Antrag 60 Tage vor Beginn:** Rückwärtsfrist; offen zwischen dem rechnerischen Tag und dem letzten Arbeitstag davor.
-* **Genehmigung durch Schweigen:** nur bei vollständigen Unterlagen (`unterlagenVollstaendig`).
+* **Genehmigung durch Schweigen:** nur bei vollständigen Unterlagen (`unterlagenVollstaendig`). Eine Ankündigung nach den 60 Tagen hindert sie nicht mehr.
+* **Auflagen (§ 64 Abs 3):** Sie sollen die Beschaffenheit gewährleisten. Ob sie auch eine nicht eingehaltene Betriebsordnung ausgleichen, sagt der Text nicht (`offen`).
 * **Eingang vor dem 13. März 2013:** § 94i Abs 4 zählt Bewilligungen vor dem Inkrafttreten der Novelle (Kundmachung 12. März 2013).
 
 ## Nicht modelliert
 
 * @nicht-modelliert p94i/abs1: Übergang für Arzneibuchmonographien, 2016 abgelaufen.
 * @nicht-modelliert p94i/abs2: Inkrafttreten des § 17 Abs 5a durch Verordnung.
-* @nicht-modelliert p94i/abs3: Inkrafttreten der §§ 59 Abs 10 Z 1 und 59a Abs 1 bis 4; ob die Verordnung ergangen ist, ist nicht nachgesehen.
+* @nicht-modelliert p94i/abs3: Inkrafttreten der §§ 59 Abs 10 Z 1 und 59a Abs 1 bis 4; nach § 13 Abs 2 Fernabsatz-Verordnung (BGBl. II Nr. 105/2015) seit 25. Juni 2015.
 * @nicht-modelliert p63/abs2/satz1: Welche Unterlagen der Antrag enthalten muss; Beilagen.
 * @nicht-modelliert p63/abs2/z1-4: einzelne Beilagen.
 * @nicht-modelliert p63/abs2/s1: Schluss der Aufzählung.
@@ -83,7 +84,7 @@ inductive Wirkstoffstand where
   | giltAlsBewilligt
   /-- Das Bundesamt hat die Überprüfung angekündigt: erst nach Bewilligung. -/
   | erstNachBewilligung
-  /-- Die Voraussetzungen fehlen: Das Bundesamt stellt das mit Bescheid fest. -/
+  /-- Das Bundesamt hat mit Bescheid festgestellt, dass die Voraussetzungen fehlen. -/
   | bescheidNichtErfuellt
   /-- Die 60 Tage laufen noch. -/
   | abwarten
@@ -92,22 +93,23 @@ inductive Wirkstoffstand where
   deriving DecidableEq, Repr
 
 /-- § 63a Abs 2: Stand am Tag `heute`. `eingang`: vollständig oder unvollständig eingegangene Unterlagen; `ankuendigung`: Tag, an dem eine Betriebsüberprüfung angekündigt wurde;
-    `sonstAeusserung`: Das Bundesamt hat sich innerhalb der 60 Tage anders geäußert. Die 60 Tage enden am `eingang + 60`; das Ende zählt dazu.
+    `bescheidVoraussetzungenFehlen`: Der negative Bescheid ist erlassen; `sonstAeusserung`: Das Bundesamt hat sich innerhalb der 60 Tage anders geäußert. Die 60 Tage enden am `eingang + 60`; das Ende zählt dazu.
     * @key p63a/abs2/satz1
     * @key p63a/abs2/satz2
     * @key p63a/abs2/satz3
     * @key p63a/abs2/satz4 -/
-def wirkstoffStand (eingang heute : Datum) (unterlagenVollstaendig : Bool) (ankuendigung : Option Datum) (sonstAeusserung bewilligungErteilt voraussetzungenFehlen : Bool) : Wirkstoffstand :=
+def wirkstoffStand (eingang heute : Datum) (unterlagenVollstaendig : Bool) (ankuendigung : Option Datum) (sonstAeusserung bewilligungErteilt bescheidVoraussetzungenFehlen : Bool) : Wirkstoffstand :=
   if bewilligungErteilt then .bewilligt
-  else if voraussetzungenFehlen then .bescheidNichtErfuellt
+  else if bescheidVoraussetzungenFehlen then .bescheidNichtErfuellt
   else if Datum.lt heute eingang then .offen
-  else match ankuendigung with
-    | some a =>
-        if !Datum.lt (Datum.ofTag (eingang.toTag + 60)) a then .erstNachBewilligung
-        else .offen
-    | none =>
+  else
+    let ende := Datum.ofTag (eingang.toTag + 60)
+    match ankuendigung.elim .nein (rechtzeitigMitOderOhneVerschiebung ende) with
+    | .ja => .erstNachBewilligung
+    | .offen => .offen
+    | .nein =>
         if sonstAeusserung then .offen
-        else match rechtzeitigMitOderOhneVerschiebung (Datum.ofTag (eingang.toTag + 60)) heute with
+        else match rechtzeitigMitOderOhneVerschiebung ende heute with
           | .ja => .abwarten
           | .nein => if unterlagenVollstaendig then .giltAlsBewilligt else .offen
           | .offen => .offen
@@ -138,7 +140,7 @@ def erteilung (betriebsordnung beschaffenheit auflagenReichen teilweiseErfuellt 
   | .ja => .erteilen
   | .offen => if probebetriebNoetig then .probebetriebMoeglich else .offen
   | .nein =>
-      if auflagenReichen = .ja then .mitAuflagen else if teilweiseErfuellt = .ja then .eingeschraenkt
+      if auflagenReichen = .ja && betriebsordnung = .ja then .mitAuflagen else if teilweiseErfuellt = .ja then .eingeschraenkt
       else if auflagenReichen = .nein && teilweiseErfuellt = .nein then .keinAnspruch else .offen
 
 /-- Die Änderung. -/
@@ -213,9 +215,9 @@ def informationDerStaaten : Entzug → Bool
   | .zuruecknehmen | .widerrufen | .ruhenOderWiderruf => true
   | .aufheben | .zusatzauflagen | .bleibt => false
 
-/-- § 94i Abs 4: Gilt ein vor der Novelle nach § 63 Abs 1 bewilligter Wirkstoffbetrieb als nach § 63a Abs 2 bewilligt? `bewilligtAm`: Tag der alten Bewilligung.
+/-- § 94i Abs 4: Gilt ein vor der Novelle nach § 63 Abs 1 bewilligter Betrieb, der (auch) Wirkstoffe herstellt, kontrolliert oder in Verkehr bringt (`wirkstoffe`), als nach § 63a Abs 2 bewilligt? `bewilligtAm`: Tag der alten Bewilligung.
     * @key p94i/abs4 -/
-def altbewilligungGilt (bewilligtAm : Datum) (nurWirkstoffe : Bool) : Bool := nurWirkstoffe && Datum.lt bewilligtAm ⟨2013, 3, 13⟩
+def altbewilligungGilt (bewilligtAm : Datum) (wirkstoffe : Bool) : Bool := wirkstoffe && Datum.lt bewilligtAm ⟨2013, 3, 13⟩
 
 /-- Wirkstoffbetriebe: Antrag 60 Tage vorher; kündigt das Bundesamt innerhalb von 60 Tagen die Überprüfung an, erst nach Bewilligung; schweigt es über die 60 Tage hinaus bei vollständigen
     Unterlagen, gilt der Antrag als bewilligt. Der 60. Tag gehört noch zur Frist. -/
@@ -226,7 +228,8 @@ theorem amg_wirkstoffbetrieb_schweigen :
     wirkstoffStand ⟨2027, 1, 12⟩ ⟨2027, 3, 16⟩ true none false false false = .giltAlsBewilligt ∧ wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 16⟩ true none false false false = .giltAlsBewilligt ∧
     wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 16⟩ false none false false false = .offen ∧ wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 16⟩ true none true false false = .offen ∧
     wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 16⟩ true (some ⟨2027, 3, 12⟩) false false false = .erstNachBewilligung ∧
-    wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 16⟩ true (some ⟨2027, 3, 13⟩) false false false = .offen ∧
+    wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 16⟩ true (some ⟨2027, 3, 13⟩) false false false = .giltAlsBewilligt ∧
+    wirkstoffStand ⟨2027, 1, 12⟩ ⟨2027, 3, 16⟩ true (some ⟨2027, 3, 15⟩) false false false = .offen ∧
     wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 16⟩ true (some ⟨2027, 2, 1⟩) false true false = .bewilligt ∧
     wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 16⟩ true (some ⟨2027, 2, 1⟩) false false true = .bescheidNichtErfuellt := by
   decide +kernel
@@ -254,7 +257,7 @@ theorem amg_widerruf_oder_ruhen :
 /-- Erteilung, Probebetrieb und Änderungen. -/
 theorem amg_erteilung_und_aenderung :
     erteilung .ja .ja .nein .nein false = .erteilen ∧ erteilung .ja .nein .ja .nein true = .mitAuflagen ∧ erteilung .nein .ja .nein .ja false = .eingeschraenkt ∧
-    erteilung .nein .nein .nein .nein true = .keinAnspruch ∧ erteilung .nein .ja .offen .nein false = .offen ∧ erteilung .offen .ja .ja .ja false = .offen ∧
+    erteilung .nein .nein .nein .nein true = .keinAnspruch ∧ erteilung .nein .ja .offen .nein false = .offen ∧ erteilung .nein .ja .ja .nein false = .offen ∧ erteilung .offen .ja .ja .ja false = .offen ∧
     erteilung .offen .ja .ja .ja true = .probebetriebMoeglich ∧
     bewilligungStehtNichtEntgegen .ja false = .nein ∧ bewilligungStehtNichtEntgegen .ja true = .ja ∧ bewilligungStehtNichtEntgegen .nein false = .ja ∧
     bewilligungStehtNichtEntgegen .offen false = .offen ∧

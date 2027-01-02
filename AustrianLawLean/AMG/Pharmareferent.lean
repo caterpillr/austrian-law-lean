@@ -101,10 +101,7 @@ def anerkennung (staatsangehoerigEwrSchweiz befaehigungsnachweis : Bool) (wesent
     * @key p72/abs7 -/
 def entscheidungRechtzeitig (vorlage am : Datum) : Wertung :=
   if Datum.lt am vorlage then .offen
-  else
-    let monat := vorlage.monat + 4
-    let ende : Datum := if monat ≤ 12 then ⟨vorlage.jahr, monat, vorlage.tag⟩ else ⟨vorlage.jahr + 1, monat - 12, vorlage.tag⟩
-    rechtzeitigMitOderOhneVerschiebung ende am
+  else rechtzeitigMitOderOhneVerschiebung (vorlage.plusMonate 4) am
 
 /-- Ein Fehlverhalten beim Besuch. -/
 inductive Verstoss where
@@ -150,7 +147,8 @@ theorem amg_pharmareferent_keine_bestellungen :
 /-- Randtage der vier Monate: Vorlagetag, und eine Vorlage im September endet im Jänner. -/
 theorem amg_pharmareferent_randtage :
     entscheidungRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 11⟩ = .ja ∧ entscheidungRechtzeitig ⟨2027, 9, 13⟩ ⟨2028, 1, 13⟩ = .ja ∧
-    entscheidungRechtzeitig ⟨2027, 9, 13⟩ ⟨2028, 1, 14⟩ = .nein := by
+    entscheidungRechtzeitig ⟨2027, 9, 13⟩ ⟨2028, 1, 14⟩ = .nein ∧ entscheidungRechtzeitig ⟨2027, 10, 31⟩ ⟨2028, 2, 29⟩ = .ja ∧
+    entscheidungRechtzeitig ⟨2027, 10, 31⟩ ⟨2028, 3, 1⟩ = .nein := by
   decide +kernel
 
 end AustrianLawLean.AMG.Pharmareferent

@@ -50,7 +50,7 @@ theorem frage_aerztemuster_gegen_geld : weitergabeZulaessig 500 = false ∧ weit
 
 open AMG.Fachwerbung in
 /-- **Frage:** Eine Pharmafirma lädt mich als Ärztin in Österreich zu einer Veranstaltung zur Verkaufsförderung ein und will auch die Bewirtung meiner Begleitung zahlen. Darf sie das? **Antwort:** Nein, Bewirtung darf bei solchen Veranstaltungen nicht auf Personen ausgedehnt werden, die
-    nicht zur Verschreibung oder Abgabe berechtigt sind (§ 55a Abs 2 AMG). Bitten Sie die Firma, die Begleitung nicht einzuladen. -/
+    nicht zur Verschreibung oder Abgabe berechtigt sind (§ 55a Abs 2 AMG). Auch Sie dürfen das nicht annehmen (Abs 4). Zahlen Sie die Bewirtung der Begleitung selbst. -/
 theorem frage_begleitung_bewirtung : zuwendung true .andere (.repraesentation .ja) = .verboten := by decide
 
 open AMG.Werbeinhalt in

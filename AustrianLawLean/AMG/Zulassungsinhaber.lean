@@ -27,6 +27,7 @@ Keine gefunden.
 ## Annahmen
 
 * **Sieben Tage:** Fällt das Ende auf einen freien Tag, ist offen, ob es rückt.
+* **Datenarchiv:** Nach Angabe der EMA (nicht im RIS) ist es seit 13. Juni 2016 verpflichtend; heutige Berichte gehen also dorthin.
 * **Jahrestage des Rhythmus:** Der zweite und der vierte Jahrestag des ersten Inverkehrbringens gehören noch zum früheren Rhythmus.
 
 ## Nicht modelliert
@@ -36,6 +37,8 @@ Keine gefunden.
 * @nicht-modelliert p75k/abs1/satz2: Einleitung des Inhalts des Berichts.
 * @nicht-modelliert p75k/abs1/z1-3: Inhalt des Berichts.
 * @nicht-modelliert p75k/abs1/s1: Anforderungen an die Bewertung.
+* @nicht-modelliert p75m/abs1/satz2: Welche Studien und Anwendungen zu berücksichtigen sind.
+* @nicht-modelliert p75m/abs1/satz3: Berücksichtigung veröffentlichter Bewertungen und Empfehlungen.
 * @nicht-modelliert p75k/abs5: Anwendung des Abs 4 auf nur in Österreich zugelassene; dieselbe Funktion.
 
 Keine Rechtsauskunft. Siehe README.
@@ -133,8 +136,7 @@ def psurPflicht (a : Psurart) (auflage angeordnet : Bool) : Bool :=
     * @key p75k/abs3/satz1
     * @key p75k/abs3/satz2 -/
 def psurTerminLautBescheid (rechtskraft : Datum) (rhythmusMonate : Nat) : Datum :=
-  let m := rechtskraft.monat - 1 + rhythmusMonate
-  ⟨rechtskraft.jahr + m / 12, m % 12 + 1, rechtskraft.tag⟩
+  rechtskraft.plusMonate rhythmusMonate
 
 /-- § 75k Abs 4 Z 1 und 2: Höchstabstand der Berichte in Monaten für Zulassungen ohne bescheidmäßig festgesetzten Rhythmus. `ersteAbgabe`: Tag des ersten Inverkehrbringens (`none`: noch nicht);
     `stichtag`: Tag, für den gefragt ist. Vor dem Inverkehrbringen sechs, in den ersten zwei Jahren sechs, in den folgenden zwei zwölf, danach 36.
@@ -161,7 +163,7 @@ def psurUnverzueglich (aufforderung : Bool) : Wertung := if aufforderung then .j
     * @key p75k/abs7/s1/satz3
     * @key p75k/abs7/s1/satz4 -/
 def psurAenderungBis (veroeffentlicht : Datum) : Datum :=
-  if veroeffentlicht.monat ≤ 6 then ⟨veroeffentlicht.jahr, veroeffentlicht.monat + 6, veroeffentlicht.tag⟩ else ⟨veroeffentlicht.jahr + 1, veroeffentlicht.monat - 6, veroeffentlicht.tag⟩
+  veroeffentlicht.plusMonate 6
 
 /-- § 75k Abs 7: Aus welchen Gründen kann er bei der Agentur-Gremien eine Änderung beantragen? -/
 inductive Antragsgrund where
@@ -217,8 +219,6 @@ inductive Mitteilung where
 
 /-- § 75m: Welche Mitteilungen sind fällig?
     * @key p75m/abs1/satz1
-    * @key p75m/abs1/satz2
-    * @key p75m/abs1/satz3
     * @key p75m/abs1/satz4
     * @key p75m/abs2
     * @key p75m/abs3 -/
@@ -232,9 +232,10 @@ theorem amg_psur_rhythmus :
     psurAbstandMonate (some ⟨2025, 3, 1⟩) ⟨2027, 3, 2⟩ = 12 ∧ psurAbstandMonate (some ⟨2025, 3, 1⟩) ⟨2029, 3, 1⟩ = 12 ∧ psurAbstandMonate (some ⟨2025, 3, 1⟩) ⟨2029, 3, 2⟩ = 36 ∧
     psurPflicht .andere false false = true ∧ psurPflicht .generikumOderTraditionell false false = false ∧ psurPflicht .generikumOderTraditionell true false = true ∧
     psurPflicht .generikumOderTraditionell false true = true ∧ psurTerminLautBescheid ⟨2027, 1, 15⟩ 12 = ⟨2028, 1, 15⟩ ∧ psurTerminLautBescheid ⟨2027, 7, 15⟩ 6 = ⟨2028, 1, 15⟩ ∧
-    psurTerminLautBescheid ⟨2027, 1, 15⟩ 11 = ⟨2027, 12, 15⟩ ∧ psurAenderungBis ⟨2027, 6, 30⟩ = ⟨2027, 12, 30⟩ ∧ psurAenderungBis ⟨2027, 7, 1⟩ = ⟨2028, 1, 1⟩ ∧
-    psurEmpfaenger (some ⟨2016, 6, 13⟩) ⟨2017, 6, 12⟩ = .bundesamt ∧ psurEmpfaenger (some ⟨2016, 6, 13⟩) ⟨2017, 6, 13⟩ = .offen ∧
-    psurEmpfaenger (some ⟨2016, 6, 13⟩) ⟨2017, 6, 14⟩ = .datenarchiv ∧ psurEmpfaenger none ⟨2027, 1, 1⟩ = .offen := by
+    psurTerminLautBescheid ⟨2027, 1, 15⟩ 11 = ⟨2027, 12, 15⟩ ∧ psurAenderungBis ⟨2027, 6, 30⟩ = ⟨2027, 12, 30⟩ ∧ psurAenderungBis ⟨2027, 7, 1⟩ = ⟨2028, 1, 1⟩ ∧ psurAenderungBis ⟨2027, 8, 31⟩ = ⟨2028, 2, 29⟩ ∧
+    psurTerminLautBescheid ⟨2027, 8, 31⟩ 6 = ⟨2028, 2, 29⟩ ∧
+    psurEmpfaenger (some ⟨2015, 6, 13⟩) ⟨2016, 6, 12⟩ = .bundesamt ∧ psurEmpfaenger (some ⟨2015, 6, 13⟩) ⟨2016, 6, 13⟩ = .offen ∧
+    psurEmpfaenger (some ⟨2015, 6, 13⟩) ⟨2016, 6, 14⟩ = .datenarchiv ∧ psurEmpfaenger none ⟨2027, 1, 1⟩ = .offen := by
   decide
 
 /-- Stammdokumentation: sieben Tage ab Aufforderung, der siebte zählt noch. Bekanntmachungen ohne Meldung sind verboten. -/

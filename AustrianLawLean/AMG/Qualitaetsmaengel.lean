@@ -33,7 +33,8 @@ Abgefragt am 2. Jänner 2027 mit `ris.py judikatur` (Justiz und VwGH, nur Rechts
 
 * **Dem Schlussteil des § 75q Abs 1** („wenn dadurch …“) werden beide Ziffern unterstellt.
 * **„genannten Frist“ (Abs 6):** die Fristen der Abs 3 und 4.
-* **15 Tage:** Bei freiem Ende ist offen, ob es rückt.
+* **Unverzüglich und 15 Tage (Abs 3):** Die Pflicht lautet auf „unverzüglich“, die 15 Tage sind die äußerste Grenze. Sicher rechtzeitig ist nur die Meldung am selben Tag; danach ist bis zum
+  15. Tag `offen`, ob sie noch unverzüglich war. Bei freiem Ende ist offen, ob es rückt; bei unmittelbarer Gefahr (Abs 4) rückt nichts.
 * **Aufbewahrung:** Fünf Jahre ab der Mitteilung; der Tag des Fristendes gehört noch dazu.
 
 ## Nicht modelliert
@@ -68,7 +69,7 @@ def qualitaetsmangel (mangelNachP4 packungZusammensetzungBeschaffenheit : Bool) 
 inductive Informierter where
   /-- Ärzte, Zahnärzte, Tierärzte, Dentisten, Hebammen, Apotheker, befugte Gewerbetreibende und Drogisten, nicht unter § 75j. -/
   | gesundheitsberuf
-  /-- Zulassungsinhaber. -/
+  /-- Zulassungsinhaber, auch Inhaber der Registrierung einer traditionellen pflanzlichen Arzneispezialität (§ 75 Abs 2). -/
   | zulassungsinhaber
   /-- Registrierungsinhaber apothekeneigener oder homöopathischer Arzneispezialitäten (Abs 5). -/
   | registrierungsinhaber
@@ -104,13 +105,14 @@ def mangelpflicht (wer : Informierter) (bekanntImInland beruflichErfahren : Bool
     | .parallelimporteur => .meldenUndInhaberInformieren
     | .andere => .offen
 
-/-- War die Meldung rechtzeitig? `bekannt`: Tag des Bekanntwerdens; `unmittelbareGefahr`: unmittelbare Gefährdung von Leben oder ernstliche und erhebliche Gesundheitsgefährdung (Abs 4), dann nur
-    der Tag des Bekanntwerdens sicher rechtzeitig, später `offen` (unverzüglich ist eine Wertung).
+/-- War die Meldung rechtzeitig? `bekannt`: Tag des Bekanntwerdens; `unmittelbareGefahr`: unmittelbare Gefährdung von Leben oder ernstliche und erhebliche Gesundheitsgefährdung (Abs 4). Sicher
+    rechtzeitig ist nur der Tag des Bekanntwerdens, später ist es `offen` (unverzüglich ist eine Wertung), nach 15 Tagen verspätet.
     * @key p75q/abs4 -/
 def meldungRechtzeitig (bekannt am : Datum) (unmittelbareGefahr : Bool) : Wertung :=
   if Datum.lt am bekannt then .offen
   else if unmittelbareGefahr then (if am = bekannt then .ja else if Datum.lt (Datum.ofTag (bekannt.toTag + 15)) am then .nein else .offen)
-  else rechtzeitigAvgOderArt5 (Datum.ofTag (bekannt.toTag + 15)) am
+  else if am = bekannt then .ja
+  else if rechtzeitigAvgOderArt5 (Datum.ofTag (bekannt.toTag + 15)) am = .nein then .nein else .offen
 
 /-- § 75q Abs 3 Satz 2: Muss der Originalwortlaut noch aufbewahrt werden (fünf Jahre)?
     * @key p75q/abs3/satz2 -/
@@ -179,9 +181,10 @@ theorem amg_qualitaetsmangel_begriff :
     faelschungSinngemaess 1 = false ∧ faelschungSinngemaess 5 = false ∧ faelschungSinngemaess 8 = false := by
   decide
 
-/-- Fristen bei Qualitätsmängeln: 15 Tage, bei unmittelbarer Gefahr unverzüglich; Aufbewahrung fünf Jahre. -/
+/-- Fristen bei Qualitätsmängeln: unverzüglich, spätestens 15 Tage; Aufbewahrung fünf Jahre. -/
 theorem amg_qualitaetsmangel_fristen :
-    meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ false = .ja ∧ meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 17⟩ false = .nein ∧
+    meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ false = .ja ∧ meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ false = .offen ∧
+    meldungRechtzeitig ⟨2027, 3, 6⟩ ⟨2027, 3, 22⟩ false = .offen ∧ meldungRechtzeitig ⟨2027, 3, 6⟩ ⟨2027, 3, 22⟩ true = .nein ∧ meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 17⟩ false = .nein ∧
     meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ false = .offen ∧ meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ true = .ja ∧
     meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ true = .offen ∧ meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ true = .offen ∧
     meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 17⟩ true = .nein ∧ aufbewahrungLaeuft ⟨2027, 3, 1⟩ ⟨2032, 2, 28⟩ = true ∧ aufbewahrungLaeuft ⟨2027, 3, 1⟩ ⟨2032, 3, 1⟩ = true ∧

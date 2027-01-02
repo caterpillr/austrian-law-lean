@@ -24,7 +24,7 @@ Abgefragt am 2. Jänner 2027 mit `ris.py judikatur` (Justiz und VwGH, nur Rechts
 
 * RS0124950 (OGH, ECLI:AT:OGH0002:2009:RS0124950): »§ 50a Abs 1 AMG erlaubt Werbung für Arzneimittel allein in den dort taxativ aufgezählten Fällen«; eine Einfuhrbewilligung nach dem AWEG genügt nicht.
 * RS0111379 (OGH, ECLI:AT:OGH0002:1998:RS0111379): »Das Verbot der Öffentlichkeitswerbung für rezeptpflichtige Arzneimittel soll verhindern, daß die Entscheidung für oder gegen ein Arzneimittel aus anderen als aus medizinischen Überlegungen getroffen wird.«
-* VwGH Ra 2021/09/0270 (ECLI:AT:VWGH:2022:RA2021090270.L01): Vorlage an den EuGH zu einem Verbot der Preiswerbung; der Ausgang ist nicht nachgesehen.
+* VwGH Ra 2021/09/0270 (ECLI:AT:VWGH:2022:RA2021090270.L01): Vorlage an den EuGH zum Verbot der Preiswerbung in der Berufsordnung der Apotheker; der VwGH entschied danach am 22. März 2023 (ECLI:AT:VWGH:2023:RA2021090270.L12) mit Hinweis auf EuGH C-530/20, Euroaptieka. Das Modell beantwortet die Preiswerbung nicht.
 
 Der Begriff „Laienwerbung“ ist in § 50 Abs 1 Z 1 geregelt und im Modell ein Parameter der Zielgruppe (`AMG.WerbungBegriff`).
 
@@ -101,7 +101,7 @@ inductive Werbeergebnis where
   | unzulaessigNamensgleichAnLaien
   /-- § 51 Abs 1 Z 3: registrierte homöopathische Arzneispezialität, Laienwerbung unzulässig. -/
   | unzulaessigHomoeopathischAnLaien
-  /-- Fachwerbung: § 50a Abs 1 ist erfüllt; die Regeln für Fachwerbung (§§ 54, 55) sind nicht modelliert. -/
+  /-- Fachwerbung: § 50a Abs 1 ist erfüllt; die Regeln für Fachwerbung (§§ 54, 55) prüft `AMG.Fachwerbung`. -/
   | fachwerbungNichtGeprueft
   deriving DecidableEq, Repr
 

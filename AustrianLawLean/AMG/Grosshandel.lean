@@ -20,16 +20,18 @@ Abgefragt am 2. Jänner 2027 mit `ris.py judikatur` (Justiz und VwGH, nur Rechts
 
 ## Spannungen
 
-### Z 1a und Z 5 lit d trotz Außerkrafttretens
+Keine gefunden.
 
-* **Art:** Wortlaut.
-* **Wortlaut:** § 95 Abs 22 (BGBl. I Nr. 186/2023) lässt § 57 Abs 1 Z 1a und Z 5 lit d mit 1. Jänner 2024 außer Kraft treten; die geltende Fassung (`NOR40259212`) enthält beide.
-* **Rechtsprechung:** keine gefunden.
-* **Modell:** Rechnet die geltende Fassung; ob eine spätere Novelle die Stellen wieder einfügte, ist nicht nachgelesen.
+## Zeitliche Geltung
+
+§ 95 Abs 22 (BGBl. I Nr. 186/2023, mit dem auch das Tierarzneimittelgesetz erlassen wurde) ließ § 57 Abs 1 Z 1a und Z 5 lit d mit 1. Jänner 2024 außer Kraft treten. § 95 Abs 24 (BGBl. I
+Nr. 193/2023) nahm das zurück: § 57 Abs 1 Z 1, Z 1a und Z 5 lit d in der Fassung jenes Bundesgesetzes „treten nicht in Kraft“. Beide Stellen gelten daher weiter (`NOR40259212`).
 
 ## Annahmen
 
 * **Krisenverordnung:** Die §§ 94d und 94e lassen für Krisen Abweichungen durch Verordnung oder Gesetz zu; ist eine möglich (`krisenAusnahme`), wird aus `verboten` `offen`.
+* **Drogisten und andere Befugte (Z 2):** Sie sind „gemäß § 59 Abs. 3“ nur für freigegebene Arzneimittel abgabebefugt. Ob der Großhandel ihnen auch andere liefern darf, sagt Z 2 nicht; das
+  Ergebnis ist dann `offen`.
 * **Bandagisten und andere (Abs 4):** „die diese Gewerbetreibenden für die Ausübung ihrer Tätigkeit benötigen“ und nicht apothekenpflichtig im Kleinverkauf sind Eingaben der Ware und des Abnehmers.
 
 ## Nicht modelliert
@@ -126,7 +128,7 @@ inductive Ware where
 inductive Belieferung where
   | erlaubt
   | verboten
-  /-- Nicht entschieden: anderes Gesetz (§ 57b) oder mögliche Krisenausnahme. -/
+  /-- Nicht entschieden: anderes Gesetz (§ 57b), mögliche Krisenausnahme oder Drogist ohne Freigabe des Mittels. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -189,7 +191,9 @@ def belieferung (a : Abnehmer) (w : Ware) (strahlenschutzBewilligung krisenAusna
   match w with
   | .gewebeNachGSG => .offen
   | .radioaktiv => if strahlenschutzBewilligung then .erlaubt else if krisenAusnahme then .offen else .verboten
-  | w => if nachAbs1 a w || nachAbs2bis7 a w then .erlaubt else if krisenAusnahme then .offen else .verboten
+  | w =>
+    if a = .drogistBefugt && w != .gewoehnlich false then .offen
+    else if nachAbs1 a w || nachAbs2bis7 a w then .erlaubt else if krisenAusnahme then .offen else .verboten
 
 /-- § 57 Abs 8: Dürfen Rettungs- und Krankenbeförderungsdienste einer Gebietskörperschaft aus einer Anstaltsapotheke beziehen? Nur die zur Aufgabe nötigen Arzneimittel aus Anstaltsapotheken von
     Krankenanstalten, deren Träger diese Gebietskörperschaft ist; sonst gibt Abs 8 nichts her (`offen`).
@@ -220,6 +224,7 @@ def versorgungspflicht (a : Anbieter) (inVerkehr vertreibt : Bool) : Wertung :=
 theorem amg_grosshandel_nicht_an_verbraucher :
     belieferung .verbraucher (.gewoehnlich false) false false = .verboten ∧ belieferung .verbraucher (.gewoehnlich false) false true = .offen ∧
     belieferung .apotheke (.gewoehnlich true) false false = .erlaubt ∧ belieferung .drogistBefugt (.gewoehnlich false) false false = .erlaubt ∧
+    belieferung .drogistBefugt (.gewoehnlich true) false false = .offen ∧ belieferung .drogistBefugt .suchtmittel false false = .offen ∧
     belieferung .tierarzt (.gewoehnlich true) false false = .erlaubt ∧ belieferung .grosshaendler .suchtmittel false false = .erlaubt ∧
     belieferung .bundesheer .pruefarzneimittel false false = .erlaubt ∧ belieferung .pruefer .pruefarzneimittel false false = .erlaubt ∧
     belieferung .apotheke .gewebeNachGSG false false = .offen := by

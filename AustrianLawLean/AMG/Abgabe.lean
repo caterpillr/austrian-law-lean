@@ -88,7 +88,7 @@ inductive Abgeber where
   | kontaktlinsenGewerbe (linsenfluessigkeit : Bool)
   /-- Gewerbetreibender zur Abgabe komprimierter technischer Gase im Kleinverkauf; `medizinischesGas`: Das Arzneimittel ist ein medizinisches Gas (§ 59 Abs 7). -/
   | gasGewerbe (medizinischesGas : Bool)
-  /-- Jeder andere (etwa eine Drogerie, ein Supermarkt, eine Privatperson); keine Apotheke und keine ärztliche Hausapotheke. -/
+  /-- Jeder andere (etwa ein Supermarkt ohne Drogistengewerbe, eine Privatperson); keine Apotheke und keine ärztliche Hausapotheke. -/
   | andere
   deriving DecidableEq, Repr
 

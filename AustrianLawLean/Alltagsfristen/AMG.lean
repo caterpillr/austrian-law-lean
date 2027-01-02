@@ -53,10 +53,10 @@ theorem amg_einstellung_vier_monate :
     AustrianLawLean.AMG.Bestand.einstellungMeldungRechtzeitig AustrianLawLean.AVG.Fristen.kalender2026 ⟨2027, 2, 26⟩ ⟨2027, 6, 30⟩ .nein false = .ja ∧
     AustrianLawLean.AMG.Bestand.einstellungMeldungRechtzeitig AustrianLawLean.AVG.Fristen.kalender2026 ⟨2027, 3, 5⟩ ⟨2027, 6, 30⟩ .nein false = .nein := by decide +kernel
 
-/-- Bekanntwerden am 1. März 2027: eine Meldung am 16. März ist rechtzeitig, eine am 17. März nicht mehr. -/
+/-- Bekanntwerden am 1. März 2027: Der 16. März ist der letzte Tag, aber nur rechtzeitig, wenn die Meldung noch unverzüglich war (`offen`); am 17. März ist sie verspätet. -/
 theorem amg_qualitaetsmangel_fuenfzehn_tage :
     dauer .arzneimittelQualitaetsmangel = .tage 15 ∧
-    AustrianLawLean.AMG.Qualitaetsmaengel.meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ false = .ja ∧
+    AustrianLawLean.AMG.Qualitaetsmaengel.meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ false = .offen ∧
     AustrianLawLean.AMG.Qualitaetsmaengel.meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 17⟩ false = .nein := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.AMG

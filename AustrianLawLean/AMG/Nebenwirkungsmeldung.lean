@@ -44,6 +44,8 @@ Abgefragt am 2. Jänner 2027 mit `ris.py judikatur` (Justiz und VwGH, nur Rechts
 ## Annahmen
 
 * **Vor Abs 10:** Ob die Maßgabe die 90-Tage-Pflicht nicht schwerwiegender Nebenwirkungen auf die drei Arzneimittelgruppen beschränkt oder nur ergänzt, ist offen.
+* **Bekanntgabe der Agentur:** Der Verwaltungsrat der EMA bestätigte die Funktionen von Eudravigilanz am 22. Mai 2017 (Angabe der EMA, nicht im RIS). Danach gilt § 75j Abs 3 seit November 2017
+  (`regime (some ⟨2017, 5, 22⟩)`).
 * **Tag des Inkrafttretens:** Der Tag sechs Monate nach der Bekanntgabe ist `offen`.
 * **Fristen:** 15 und 90 Tage ab Kenntnis; bei freiem Ende offen zwischen § 33 Abs 2 AVG und Art 5 EuFrÜb.
 * **Verordnung nach § 75a:** Welche Kategorien und Formen sie vorschreibt, ist nicht nachgesehen; die Meldepflicht des § 75g besteht „nach Maßgabe“ dieser Verordnung.
@@ -57,7 +59,9 @@ Abgefragt am 2. Jänner 2027 mit `ris.py judikatur` (Justiz und VwGH, nur Rechts
 * @nicht-modelliert p94h/abs6: Übergangsregel außerhalb der Nebenwirkungs- und Berichtspflichten (Kennzeichnung, Information, Verlängerung).
 * @nicht-modelliert p94h/abs3: aufgehoben.
 * @nicht-modelliert p94h/abs12: Abgeschlossene Berichtspflicht der Behörde an die Kommission.
-* @nicht-modelliert p75j/abs1/satz1: Erfassungspflicht ohne Frist; Teil der Aufzählung in `haltePflichten`.
+* @nicht-modelliert p94h/abs7: Altes Recht für Tierarzneispezialitäten; `meldeordnung` kennt sie nicht.
+* @nicht-modelliert p94h/abs9/satz3: Die Information an den Parallelimporteur erfolgt anonymisiert.
+* @nicht-modelliert p75j/abs1/satz1: Erfassungspflicht ohne Frist.
 * @nicht-modelliert p75j/abs1/satz2: Erfassung von Übertragungen in Drittländern.
 * @nicht-modelliert p75j/abs5/satz1: Verfahrenspflicht.
 * @nicht-modelliert p75j/abs5/satz2: Nachverfolgung und Aktualisierung.
@@ -91,7 +95,7 @@ inductive Person where
   | drogist
   /-- Patientin, Patient, Angehörige oder sonst eine Person außerhalb der Aufzählung. -/
   | patientOderAndere
-  /-- Zulassungsinhaber oder Registrierungsinhaber (§ 75j). -/
+  /-- Zulassungsinhaber oder Inhaber der Registrierung einer traditionellen pflanzlichen Arzneispezialität (§ 75j mit § 75 Abs 2). -/
   | zulassungsinhaber
   deriving DecidableEq, Repr
 
@@ -114,7 +118,7 @@ inductive Ereignis where
 inductive Meldestellung where
   /-- Unverzüglich an das Bundesamt melden. -/
   | unverzueglich
-  /-- Auf Verlangen bzw. ohne Frist mitzuteilen (Abs 2). -/
+  /-- Mitzuteilen (Abs 2); das Gesetz nennt dafür keine Frist. -/
   | mitzuteilen
   /-- Darf melden, Internetportal oder Post. -/
   | freiwillig
@@ -125,6 +129,7 @@ inductive Meldestellung where
   deriving DecidableEq, Repr
 
 /-- §§ 75g und 75h: Was muss oder darf die Person? `imInland`: Ereignis im Inland; `beruflich`: auf Grund der beruflichen Tätigkeit bekannt geworden.
+    Wer im konkreten Fall nicht melden muss, darf eine vermutete Nebenwirkung melden (§ 75h), auch ein Arzt, der privat davon erfährt.
     * @key p75g/abs1/satz1
     * @key p75g/abs1/z1
     * @key p75g/abs1/z2
@@ -135,13 +140,13 @@ inductive Meldestellung where
 def meldepflicht (wer : Person) (e : Ereignis) (imInland beruflich : Bool) : Meldestellung :=
   match wer with
   | .zulassungsinhaber => .nachP75j
-  | .patientOderAndere => .freiwillig
+  | .patientOderAndere => if e = .nebenwirkung then .freiwillig else .offen
   | _ =>
       if e = .sonstigeBeobachtung then .mitzuteilen
-      else if imInland && beruflich then .unverzueglich else .offen
+      else if imInland && beruflich then .unverzueglich else if e = .nebenwirkung then .freiwillig else .offen
 
 /-- Wann § 75j Abs 3 in Kraft ist (§ 94h Abs 10): sechs Monate nach der Bekanntgabe `b` der Agentur. -/
-def sechsMonateNach (b : Datum) : Datum := if b.monat ≤ 6 then ⟨b.jahr, b.monat + 6, b.tag⟩ else ⟨b.jahr + 1, b.monat - 6, b.tag⟩
+def sechsMonateNach (b : Datum) : Datum := b.plusMonate 6
 
 /-- Welche Fassung gilt am Tag `heute`? -/
 inductive Regime where
@@ -233,7 +238,6 @@ inductive Meldeordnung where
   deriving DecidableEq, Repr
 
 /-- § 94h Abs 8 und 9: Welches Recht gilt für diese Art des Inhabers?
-    * @key p94h/abs7
     * @key p94h/abs8
     * @key p94h/abs9/satz1 -/
 def meldeordnung : Inhaberart → Meldeordnung
@@ -242,11 +246,12 @@ def meldeordnung : Inhaberart → Meldeordnung
   | .parallelimport => .altesRechtAbs1Und2
   | .registrierungHomoeopathisch => .offen
 
-/-- § 94h Abs 9 Satz 2 und 3: Wann informiert das Bundesamt den Parallelimporteur über eine Meldung nach § 75g? Spätestens 15 Tage nach Bekanntwerden, anonymisiert.
-    * @key p94h/abs9/satz2
-    * @key p94h/abs9/satz3 -/
+/-- § 94h Abs 9 Satz 2 und 3: Wann informiert das Bundesamt den Parallelimporteur über eine Meldung nach § 75g? „unverzüglich, spätestens aber 15 Tage nach
+    Bekanntwerden“: am selben Tag sicher, danach bis zum 15. Tag `offen` (ob es noch unverzüglich war), dann verspätet.
+    * @key p94h/abs9/satz2 -/
 def parallelimporteurInfoRechtzeitig (bekannt am : Datum) : Wertung :=
-  if Datum.lt am bekannt then .offen else rechtzeitigAvgOderArt5 (Datum.ofTag (bekannt.toTag + 15)) am
+  if Datum.lt am bekannt then .offen else if am = bekannt then .ja
+  else if rechtzeitigAvgOderArt5 (Datum.ofTag (bekannt.toTag + 15)) am = .nein then .nein else .offen
 
 /-- Patientinnen und Patienten dürfen melden, Gesundheitsberufe müssen unverzüglich, wenn das Ereignis im Inland aus ihrer Berufstätigkeit bekannt wird. -/
 theorem amg_patient_darf_melden :
@@ -254,8 +259,9 @@ theorem amg_patient_darf_melden :
     meldepflicht .zahnarzt .ausbleibendeWirkung true true = .unverzueglich ∧ meldepflicht .tierarzt .nebenwirkung true true = .unverzueglich ∧
     meldepflicht .dentist .nebenwirkung true true = .unverzueglich ∧ meldepflicht .hebamme .nebenwirkung true true = .unverzueglich ∧
     meldepflicht .apotheker .nebenwirkung true true = .unverzueglich ∧ meldepflicht .gewerbetreibender .nebenwirkung true true = .unverzueglich ∧
-    meldepflicht .drogist .nebenwirkung true true = .unverzueglich ∧ meldepflicht .arzt .nebenwirkung false true = .offen ∧
-    meldepflicht .arzt .nebenwirkung true false = .offen ∧ meldepflicht .arzt .sonstigeBeobachtung false false = .mitzuteilen ∧
+    meldepflicht .drogist .nebenwirkung true true = .unverzueglich ∧ meldepflicht .arzt .nebenwirkung false true = .freiwillig ∧ meldepflicht .arzt .ausbleibendeWirkung false true = .offen ∧
+    meldepflicht .patientOderAndere .ausbleibendeWirkung true false = .offen ∧
+    meldepflicht .arzt .nebenwirkung true false = .freiwillig ∧ meldepflicht .arzt .sonstigeBeobachtung false false = .mitzuteilen ∧
     meldepflicht .zulassungsinhaber .nebenwirkung true true = .nachP75j ∧ gesundheitsberuf .patientOderAndere = false ∧ gesundheitsberuf .apotheker = true ∧
     annahmeVerweigern true = .nein ∧ annahmeVerweigern false = .offen ∧ informationsstelleGenuegt true true = true ∧ informationsstelleGenuegt false true = false ∧
     informationsstelleGenuegt true false = false := by
@@ -285,13 +291,13 @@ theorem amg_fristen_nebenwirkung :
 theorem amg_altes_recht :
     meldeordnung .zulassung = .geltend ∧ meldeordnung .registrierungPflanzlich = .geltend ∧ meldeordnung .registrierungApothekeneigen = .altesRechtVoll ∧
     meldeordnung .parallelimport = .altesRechtAbs1Und2 ∧ meldeordnung .registrierungHomoeopathisch = .offen ∧
-    parallelimporteurInfoRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .ja ∧ parallelimporteurInfoRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 17⟩ = .nein ∧
+    parallelimporteurInfoRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .offen ∧ parallelimporteurInfoRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 17⟩ = .nein ∧
     parallelimporteurInfoRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .offen := by
   decide +kernel
 
 /-- Randtage: sechs Monate über den Jahreswechsel, Meldung am Tag der Kenntnis, Literaturliste ohne Fund. -/
 theorem amg_meldefristen_randtage :
-    sechsMonateNach ⟨2027, 6, 15⟩ = ⟨2027, 12, 15⟩ ∧ sechsMonateNach ⟨2027, 7, 15⟩ = ⟨2028, 1, 15⟩ ∧
+    sechsMonateNach ⟨2027, 6, 15⟩ = ⟨2027, 12, 15⟩ ∧ sechsMonateNach ⟨2027, 7, 15⟩ = ⟨2028, 1, 15⟩ ∧ sechsMonateNach ⟨2027, 8, 31⟩ = ⟨2028, 2, 29⟩ ∧
     fristZulassungsinhaber .uebergang ⟨false, true⟩ true false .oesterreich = .tage 15 .bundesamt ∧
     uebermittlungRechtzeitig (.tage 15 .bundesamt) ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja ∧ parallelimporteurInfoRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja := by
   decide +kernel
