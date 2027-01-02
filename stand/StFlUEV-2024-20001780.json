@@ -1,0 +1,122 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001780",
+  "indizes": [
+    "6405 Fleischuntersuchung"
+  ],
+  "normen": [
+    {
+      "kurz": "StFlUEV 2024",
+      "gesetzesnummer": "20001780",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40031672",
+      "hash": "sha256:bb8b3fc7fafa18a9e4cf1c7c454458e41d27604815c05ce916fd6c4c89f07b41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkFleischUEV/Entschaedigung.lean"
+      ],
+      "notiz": "nur Anwendungsbereich, keine Rechtsfolge"
+    },
+    {
+      "kurz": "StFlUEV 2024",
+      "gesetzesnummer": "20001780",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40035516",
+      "hash": "sha256:f4977a0d86b5ebd8718d8fb177bcd7a44d851b4232539bad8abde6858a817c77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "historisch": [
+        "LST40031673",
+        "LST40033516"
+      ],
+      "dateien": [
+        "AustrianLawLean/StmkFleischUEV/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "StFlUEV 2024",
+      "gesetzesnummer": "20001780",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40031674",
+      "hash": "sha256:e50305e24f4cbc805bd4396e3f514afeb40b7ac54a07839dc257bc3ea05ca045",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkFleischUEV/Entschaedigung.lean"
+      ],
+      "notiz": "Inkrafttreten, keine Rechtsfolge für die Beträge"
+    },
+    {
+      "kurz": "StFlUEV 2024",
+      "gesetzesnummer": "20001780",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "LST40035517",
+      "hash": "sha256:64b627921c376d772504c038cd3d080abe05e35e666ccff06e6c1b8eef3e6ca4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "historisch": [
+        "LST40033519"
+      ],
+      "dateien": [
+        "AustrianLawLean/StmkFleischUEV/Entschaedigung.lean"
+      ],
+      "notiz": "Inkrafttreten der Novellen, nur als Bezug"
+    },
+    {
+      "kurz": "StFlUEV 2024",
+      "gesetzesnummer": "20001780",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40031675",
+      "hash": "sha256:ac1c02b8b207331920e76c75b784327f063d204c4802509225d5307b80ad9b6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkFleischUEV/Entschaedigung.lean"
+      ],
+      "notiz": "Außerkrafttreten, keine Rechtsfolge für die Beträge"
+    },
+    {
+      "kurz": "StFlUEV 2024",
+      "gesetzesnummer": "20001780",
+      "land": "Steiermark",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LST40035518",
+      "historisch": [
+        "LST40033517",
+        "LST40031678"
+      ],
+      "dateien": [
+        "AustrianLawLean/StmkFleischUEV/Entschaedigung.lean"
+      ],
+      "notiz": "Aufwandersatz nach Anlage 1, nicht modelliert (PDF)"
+    },
+    {
+      "kurz": "StFlUEV 2024",
+      "gesetzesnummer": "20001780",
+      "land": "Steiermark",
+      "art": "Anl.",
+      "nummer": "2",
+      "dokumentnummer": "LST40035519",
+      "historisch": [
+        "LST40033518",
+        "LST40031679"
+      ],
+      "dateien": [
+        "AustrianLawLean/StmkFleischUEV/Entschaedigung.lean"
+      ],
+      "notiz": "Trichinen-Entschädigung nach Anlage 2, nicht modelliert (PDF)"
+    }
+  ]
+}
