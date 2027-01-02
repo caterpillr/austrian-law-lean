@@ -39,7 +39,9 @@ Annahmen und Lesarten:
 * **Beschränkung auf die Gemeinden**: § 40 Abs 1 gilt nur für Gemeinden und Gemeindeverbände. Der Ergebnistyp `Geltung` gibt für
   das Land `nichtGeregelt`: dieses Gesetz setzt dort keine Stundenzahl. Nach § 39 Abs 1 hat jeder Dienstgeber die notwendige
   Zeit zu geben, ohne Zahl.
-* **Anrechnung (§ 40 Abs 5)**: Nur die Tätigkeiten des Katalogs zählen. Die Weiterbildung (Z 6) zählt nur bei eigenen
+* **Geltungsbereich (§ 1 Abs 1)**: Das Gesetz ist nicht anzuwenden auf bestimmte Lehrpersonen und auf „Bedienstete, die in Betrieben tätig sind“.
+  Alle Ergebnisse setzen voraus, dass es gilt; Bedienstete in Betrieben zählen nicht in die Kopfzahl.
+* **Anrechnung (§ 40 Abs 5)**: `ist` in `sfkMindestFestgestellt` ist die anrechenbare Zeit. Nur die Tätigkeiten des Katalogs zählen. Die Weiterbildung (Z 6) zählt nur bei eigenen
   Sicherheitsfachkräften; `sfkAnrechenbar` nimmt dafür die Eigenschaft `eigene` als Eingabe.
 
 Rechtsprechung: RIS-Abfragen am 2. Jänner 2027 nach ‚Präventionszeit Sicherheitsfachkraft‘ (LVwG) und nach ‚Bildschirmarbeit‘
@@ -141,7 +143,8 @@ def sfkZeitAm (stichtag : Datum) (kopfzahl : Nat) (p : Potential) : Option Nat :
 def amZeit (kopfzahl : Nat) (p : Potential) : Nat := kopfzahl * amMinutenProKopf p
 
 /-- § 40 Abs 2: die Sicherheitsfachkräfte sind mindestens im Ausmaß von 75 % der Präventionszeit `soll` zu beschäftigen;
-`ist` sind die tatsächlich beschäftigten Minuten. Ohne Rundung: `3 * soll ≤ 4 * ist`.
+`ist` sind die nach Abs 5 anrechenbaren Minuten (nur Tätigkeiten des Katalogs, Weiterbildung höchstens 15 %), nicht alle
+Minuten der Beschäftigung. Ohne Rundung: `3 * soll ≤ 4 * ist`.
 
 @key p40/abs2 -/
 def sfkMindestFestgestellt (ist soll : Nat) : Bool := 3 * soll ≤ 4 * ist

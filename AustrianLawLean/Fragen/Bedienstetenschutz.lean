@@ -20,14 +20,14 @@ open AustrianLawLean.Grundlagen (Datum)
 Sicherheitsfachkräfte im Jahr mindestens 18 Stunden einsetzen (§ 40 Abs 2 und 4 Oö. Bediensteten-Schutzgesetz 2017)?
     **Antwort:** Ja, wenn alle 30 Bediensteten voll beschäftigt sind: 30 mal 48 Minuten ergibt 1 440 Minuten, und 75 Prozent davon
     sind 1 080 Minuten, also 18 Stunden. 1 079 Minuten genügen nicht. Die Kopfzahl muss Teilzeit schon anteilig enthalten; das Modell
-    rechnet sie nicht um. -/
+    rechnet sie nicht um. Zeit und Gefährdungsstufe gelten je Dienststelle; die Antwort setzt eine Dienststelle mit einer Stufe voraus. -/
 theorem frage_gemeinde_mindestens_18_stunden :
     sfkZeit 30 .mittel = 1440 ∧ sfkMindestFestgestellt 1080 (sfkZeit 30 .mittel) = true ∧
       sfkMindestFestgestellt 1079 (sfkZeit 30 .mittel) = false := by
   decide
 
 /-- **Frage:** Gilt die Zeitregel für Sicherheitsfachkräfte auch für das Land Oberösterreich selbst (§ 40 Oö. Bediensteten-Schutzgesetz 2017)?
-    **Antwort:** Nein. § 40 gilt nur für Gemeinden und Gemeindeverbände (Abs 1). Für das Land setzt das Gesetz keine Stundenzahl;
+    **Antwort:** Nein. § 40 gilt nur für Gemeinden und Gemeindeverbände (Abs 1). Für das Land setzt das Gesetz keine Stundenzahl (das Gesetz gilt nicht für Lehrpersonen bestimmter Schulen und Bedienstete in Betrieben);
     § 39 Abs 1 verlangt nur „die … notwendige“ Zeit. -/
 theorem frage_land_nein :
     geltung .land = .nichtGeregelt := rfl
@@ -42,11 +42,11 @@ theorem frage_untersuchungsunterlagen_40_jahre :
 
 /-- **Frage:** Muss ich als Bediensteter in Salzburg nach jeder vollen Stunde Bildschirmarbeit eine Pause machen (§ 12 Z 2
 Salzburger Bedienstetenschutzverordnung 2021)?
-    **Antwort:** Nein, nicht immer. Nur wenn aus dienstlichen Gründen kein Wechsel zu einer anderen Tätigkeit möglich ist, folgen
-    zehn Minuten Pause auf jede volle Stunde, nicht nach der letzten Dienststunde des Tages. Bei drei vollen Stunden ohne Wechsel,
-    deren letzte am Tagesende liegt, sind es zwanzig Minuten. -/
+    **Antwort:** Nein, nicht immer. Wenn Sie regelmäßig mehr als drei Stunden am Tag am Bildschirm arbeiten und aus dienstlichen Gründen
+    kein Wechsel zu einer anderen Tätigkeit möglich ist, folgen zehn Minuten Pause auf jede volle Stunde, nicht nach der letzten
+    Dienststunde des Tages. Das gilt nicht für Bedienstete in Betrieben und bestimmte Landeslehrer. -/
 theorem frage_bildschirm_pause :
-    pausenMinuten 3 true false = 20 ∧ pausenMinuten 3 false true = 0 := by
+    pausenMinuten 240 .ja 3 true false = some 20 ∧ pausenMinuten 240 .ja 3 false true = some 0 := by
   decide
 
 end AustrianLawLean.Fragen.Bedienstetenschutz
