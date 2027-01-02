@@ -222,6 +222,48 @@
         "AustrianLawLean/VBG/Nebengebuehren.lean"
       ],
       "notiz": "Leistungsprämie (über § 22b VBG)"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "40c",
+      "dokumentnummer": "NOR40274366",
+      "hash": "sha256:94b3ebbd80d5b95b7e4ffbca69de0cb2392e5464c759dd47d5303ba5be02c28a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/StaffScientists.lean"
+      ],
+      "notiz": "Vergütung für ärztliche Mitwirkung im Klinischen Bereich (nur die zwei Beträge)"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40274367",
+      "hash": "sha256:fde82ff0522437939836a4c17043b5a3346cca7bd843d9b0646d221aed9e2f42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Universitaetsprofessoren.lean"
+      ],
+      "notiz": "Gehalt der Universitätsprofessoren (Eingabe beim Rahmen des § 49j VBG)"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40274318",
+      "hash": "sha256:907d67c3dc13f9adeaae36dba1f3b3c9eafa80e803c71214fb731758c2044cff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/HochschulEntgelt.lean"
+      ],
+      "notiz": "nur § 15 Abs 5 (Ruhen pauschalierter Nebengebühren)"
     }
   ],
   "judikatur": [
