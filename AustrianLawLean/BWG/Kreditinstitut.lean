@@ -424,7 +424,8 @@ def erlaubtNachAbs3 (u : List Bankgeschaeft) (g : Zusatzgeschaeft) : Wertung :=
   if u.contains .vorsorgekassengeschaeft || u.contains .investmentgeschaeft || u.all (· == .wechselstube) then .offen else nachAbs3Gewoehnlich u g
 
 /-- § 1 Abs 3 Satz 6: Ohne diese Konzessionen braucht ein Kreditinstitut für Zahlungsdienste und E-Geld eine eigene Konzession
-    der FMA nach den Voraussetzungen des BWG. `nein` heißt hier: nicht ohne Konzession.
+    der FMA nach den Voraussetzungen des BWG; ebenso die Vermittlung eines fremden Bankgeschäfts (Abs 1 Z 18 mit § 4). Für andere
+    Tätigkeiten sagt der Satz nichts: Sind sie nicht schon nach Abs 3 erlaubt, ist das Ergebnis `offen`.
     * @key p1/abs3/satz1
     * @key p1/abs3/satz2
     * @key p1/abs3/satz3
@@ -434,13 +435,20 @@ def erlaubtNachAbs3 (u : List Bankgeschaeft) (g : Zusatzgeschaeft) : Wertung :=
     * @key p1/abs3/satz7
     * @key p1/abs3/satz8 -/
 def brauchtZusatzkonzession (u : List Bankgeschaeft) (g : Zusatzgeschaeft) : Wertung :=
-  (erlaubtNachAbs3 u g).nicht
+  let braucht := (erlaubtNachAbs3 u g).nicht
+  match g with
+  | .zahlungsdienste | .kartenzahlung | .egeld | .vermittlungBankgeschaeft _ => braucht
+  | .wechselstube | .finanztaetigkeit | .finanztransfer | .zadigNebentaetigkeit | .hilfstaetigkeit _ | .edelmetallhandel _ | .safes
+  | .wertpapierdienstleistung | .datenbereitstellung _ | .kryptowerte _ => if braucht == .ja then .offen else braucht
 
 /-- **Zahlungsdienste, E-Geld, Vermittlung:** Reine Einlagenbanken brauchen für Überweisungen eine eigene Konzession; mit
     Girokonzession nicht. Die Vermittlungsberechtigung folgt nur dem eigenen Bankgeschäft (Z 1, 3, 7, 8). -/
 theorem bwg_nebentaetigkeiten :
     brauchtZusatzkonzession [.einlagengeschaeft] .zahlungsdienste = .ja ∧
     brauchtZusatzkonzession [.girogeschaeft] .zahlungsdienste = .nein ∧
+    brauchtZusatzkonzession [.depotgeschaeft] .kartenzahlung = .ja ∧ brauchtZusatzkonzession [.depotgeschaeft] .egeld = .ja ∧
+    brauchtZusatzkonzession [.depotgeschaeft] (.vermittlungBankgeschaeft .kreditgeschaeft) = .ja ∧
+    brauchtZusatzkonzession [.depotgeschaeft] (.edelmetallhandel false) = .offen ∧ brauchtZusatzkonzession [.depotgeschaeft] .safes = .nein ∧
     erlaubtNachAbs3 [.kreditgeschaeft] (.vermittlungBankgeschaeft .kreditgeschaeft) = .ja ∧
     erlaubtNachAbs3 [.kreditgeschaeft] (.vermittlungBankgeschaeft .einlagengeschaeft) = .nein ∧
     erlaubtNachAbs3 [.depotgeschaeft] (.vermittlungBankgeschaeft .depotgeschaeft) = .nein ∧

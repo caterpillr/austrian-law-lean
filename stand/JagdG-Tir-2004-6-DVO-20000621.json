@@ -1,0 +1,37 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000621",
+  "indizes": [
+    "6500 Jagd, Wild"
+  ],
+  "normen": [
+    {
+      "kurz": "JagdG Tir 2004 6. DVO",
+      "gesetzesnummer": "20000621",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40038046",
+      "hash": "sha256:4289aa04739e5174a85f25bfb57119673d766743b35f51804b015713917c8b09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Fuetterung.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004 6. DVO",
+      "gesetzesnummer": "20000621",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40038047",
+      "hash": "sha256:2aeb9c99c206b49aaec45f8c064c672344bdefaa632327a78e92436ac8182aab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Fuetterung.lean"
+      ]
+    }
+  ]
+}

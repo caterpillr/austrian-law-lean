@@ -127,6 +127,20 @@
         "AustrianLawLean/Schutzgebiete/Formen.lean"
       ],
       "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. NSchG 2001",
+      "gesetzesnummer": "20000147",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LOO40002292",
+      "hash": "sha256:c29e4f38b98d70f189de8fd2f5915374ff209727406e90af38738240dba3cdba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoNaturwacheV/Eignung.lean"
+      ],
+      "land": "Oberösterreich"
     }
   ],
   "judikatur": [

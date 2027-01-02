@@ -1,0 +1,178 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000183",
+  "indizes": [
+    "43 Arbeitsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "K-LAKWO",
+      "gesetzesnummer": "20000183",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40004545",
+      "hash": "sha256:56469ea6210c7fb3ec426b8490d0b95aba016077cf8da883599f082eaf74f154",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLAKWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LAKWO",
+      "gesetzesnummer": "20000183",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40004546",
+      "hash": "sha256:75b11e2936f98c68e9d48c9324c70111a5f20baa5362dc4514893679e4ac0665",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLAKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-LAKWO",
+      "gesetzesnummer": "20000183",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40004547",
+      "hash": "sha256:b1d4267f57ef90dc39deca2f68f9ef6c46e4f8671e50da0e7b22f17bf8bed823",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLAKWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LAKWO",
+      "gesetzesnummer": "20000183",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40004548",
+      "hash": "sha256:5e4a67c41340454f9b5a2471860540a1e74c4d7c8c603b4d081ee61e32e647f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLAKWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LAKWO",
+      "gesetzesnummer": "20000183",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LKT40004554",
+      "hash": "sha256:e4d74deb2a3e72d0e8c5270b9aed361c57fc335bc14e31ff506b5b9ec8a8bcb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLAKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-LAKWO",
+      "gesetzesnummer": "20000183",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40009395",
+      "hash": "sha256:ca306218fcd60e7210cedade40058ea75ce3fe9842ea00be24ca78871554173c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLAKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-LAKWO",
+      "gesetzesnummer": "20000183",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40004558",
+      "hash": "sha256:e5ab7080d0b971872ed2c8720651bb9af05372bb9e8ccd793ec7a008aeba119c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLAKWO/Fristen.lean",
+        "AustrianLawLean/KtnLAKWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LAKWO",
+      "gesetzesnummer": "20000183",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40004560",
+      "hash": "sha256:c07695f889779c677690bd9068193e9d3a59078d39a008ea18aac700e62fa2d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLAKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-LAKWO",
+      "gesetzesnummer": "20000183",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LKT40004563",
+      "hash": "sha256:d82a4cfa1c27b720b56916590d4d10c5bd925871965932733ab8c87c51418034",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLAKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-LAKWO",
+      "gesetzesnummer": "20000183",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LKT40004564",
+      "hash": "sha256:5a86178e0fc5382c74fd6fd417bf378c9f34ee0f52116a332cbe09292190a9a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLAKWO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-LAKWO",
+      "gesetzesnummer": "20000183",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LKT40004573",
+      "hash": "sha256:afe144a17a02d00a5b4268d153867d21b834c4aa76fe04cf9216ea286e084282",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLAKWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LAKWO",
+      "gesetzesnummer": "20000183",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LKT40004576",
+      "hash": "sha256:62621dfd9e33c20184950f303028c2454a1815e5f0e55c4a484e05ec53b78d06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnLAKWO/Fristen.lean"
+      ]
+    }
+  ]
+}

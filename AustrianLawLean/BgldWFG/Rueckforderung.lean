@@ -72,7 +72,7 @@ Die genannten Sätze folgen unmittelbar aus den Definitionen (ausgewiesen).
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20001187/p6/abs5/satz2: Der Anspruch kann nicht von Dritten in Exekution gezogen werden.
+* @nicht-modelliert 20001187/p6@LBG40020308/abs5/satz2: Der Anspruch kann nicht von Dritten in Exekution gezogen werden.
 * @nicht-modelliert 20001187/p24/abs1/satz1: Weitergeltung der alten Vorschriften für die Darlehenskonditionen.
 * @nicht-modelliert 20001187/p24/abs1/satz3: Übergang für bestimmte Bauvorhaben mit Zusicherung nach § 11 Abs 4; nicht Teil dieses Pakets.
 * Darlehen nach den Bestimmungen des Burgenländischen Wohnbauförderungsfonds (§ 17 Abs 5) haben kein eigenes `Recht`.
@@ -80,7 +80,7 @@ Die genannten Sätze folgen unmittelbar aus den Definitionen (ausgewiesen).
 * @nicht-modelliert 20001187/p17/abs2-4: Konditionen, Aussetzung der Annuität und Änderung der Tilgungspläne; nicht Teil dieses Pakets.
 * @nicht-modelliert 20001187/p24/abs2-3: Übergang für Wohnbeihilfen und Weitergeltung der Höchstverzinsungsverordnung; nicht Teil dieses Pakets.
 * @nicht-modelliert 20001187/p24/abs6: Umsetzungshinweis auf Richtlinien der Union, ohne eigene Rechtsfolge.
-* @nicht-modelliert 20001187/p6/abs7: Verweis auf Richtlinien, Darlehensvertrag und Zusicherung.
+* @nicht-modelliert 20001187/p6@LBG40020308/abs7: Verweis auf Richtlinien, Darlehensvertrag und Zusicherung.
 * @nicht-modelliert 20001187/p19/abs6: Verordnungsermächtigung.
 * @nicht-modelliert 20001187/p17/abs1: Darlehensbedingungen stehen in den Tilgungsplänen, Konditionen in den Richtlinien (Abs 2 bis 4: Aussetzung,
   Stundung, Änderungsklausel).
@@ -194,7 +194,7 @@ def tatbestand (k : AustrianLawLean.Grundlagen.Fristende.Fristkalender) (heute :
 
 /-- § 6 Abs 2: Ist zu kündigen? `mahnungUndFristAbgelaufen`: schriftlich gemahnt, angemessene Frist gewährt und erfolglos verstrichen. `none` vor
     dem 1. September 2018 oder wenn das Recht dieses Gesetzes nicht anwendbar ist (`anwendbar`).
-    @key p6/abs2 -/
+    @key 20001187/p6@LBG40020308/abs2 -/
 def kuendigung (k : AustrianLawLean.Grundlagen.Fristende.Fristkalender) (recht : Recht) (stichtag : Datum)
     (vollZugezaehlt mahnungUndFristAbgelaufen : Bool) (g : Grund) : Option Folge :=
   if Datum.lt stichtag fassung || !anwendbar recht vollZugezaehlt then none
@@ -212,14 +212,14 @@ def nutzflaecheIstGrund (recht : Recht) (stichtag : Datum) (vollZugezaehlt : Boo
 
 /-- § 6 Abs 1: Vor der Zuzählung ist die Zusicherung zu widerrufen, wenn die Bedingungen nicht erfüllt sind. Für ältere Zusicherungen nennt § 24
     Abs 4 den Widerruf nicht: dort `none`.
-    @key p6/abs1 -/
+    @key 20001187/p6@LBG40020308/abs1 -/
 def widerrufPflicht (recht : Recht) (stichtag : Datum) (vorZuzaehlung bedingungenErfuellt : Bool) : Option Bool :=
   if Datum.lt stichtag fassung || recht != .bgldWfg2018 then none else some (vorZuzaehlung && !bedingungenErfuellt)
 
 /-- § 6 Abs 3: Sofortige Fälligstellung ohne Kündigung ist eine Befugnis. `interessenGefaehrdet` zählt nur für die Insolvenzfälle (Lesart).
     Die Fälligstellung nach Abs 4 (Erschleichen) ist eine eigene Pflicht (`sofortFaelligWegenErschleichens`), ein `nein` hier schließt sie
     nicht aus.
-    @key p6/abs3 -/
+    @key 20001187/p6@LBG40020308/abs3 -/
 def faelligstellungNachAbs3Moeglich (recht : Recht) (stichtag : Datum)
     (vollZugezaehlt zwangsmassnahmeBewilligt insolvenzOderZahlungseinstellung : Bool) (interessenGefaehrdet : Wertung) : Option Wertung :=
   if Datum.lt stichtag fassung || !anwendbar recht vollZugezaehlt then none
@@ -227,20 +227,20 @@ def faelligstellungNachAbs3Moeglich (recht : Recht) (stichtag : Datum)
     (Wertung.und (Wertung.ofBool insolvenzOderZahlungseinstellung) (Wertung.nicht interessenGefaehrdet)))
 
 /-- § 6 Abs 4: Bei unrichtigen Angaben oder Erschleichen ist sofort fällig zu stellen und zurückzufordern.
-    @key p6/abs4 -/
+    @key 20001187/p6@LBG40020308/abs4 -/
 def sofortFaelligWegenErschleichens (recht : Recht) (stichtag : Datum) (vollZugezaehlt erschlichen : Bool) : Option Bool :=
   if Datum.lt stichtag fassung || !anwendbar recht vollZugezaehlt then none else some erschlichen
 
 /-- § 6 Abs 5: Eine Verfügung unter Lebenden über den Anspruch aus der Zusicherung oder auf Wohnbeihilfe ist nicht möglich. `vonTodesWegen`
     regelt der Text nicht (`none`).
-    @key p6/abs5/satz1 -/
+    @key 20001187/p6@LBG40020308/abs5/satz1 -/
 def verfuegungMoeglich (stichtag : Datum) (unterLebenden : Bool) : Option Bool :=
   if Datum.lt stichtag fassung then none else if unterLebenden then some false else none
 
 /-- § 17 Abs 5 Satz 1 und § 6 Abs 6: Vorzeitige Tilgung ist jederzeit möglich, nur nicht innerhalb der Kündigungsfrist. Für das Gesetz 1954
     nennt § 24 Abs 4 die Tilgung nicht, § 17 Abs 5 Satz 2 aber den Nachlass dabei: Außerhalb der Kündigungsfrist ist die Tilgung daher
     möglich (**Lesart**), innerhalb gibt das Modell keine Antwort, weil § 6 Abs 6 für diese Darlehen nicht angeordnet ist.
-    @key p6/abs6
+    @key 20001187/p6@LBG40020308/abs6
     @key p17/abs5 -/
 def vorzeitigeTilgungMoeglich (recht : Recht) (stichtag : Datum) (vollZugezaehlt inKuendigungsfrist : Bool) : Option Bool :=
   if Datum.lt stichtag fassung then none

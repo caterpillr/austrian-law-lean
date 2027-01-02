@@ -7,7 +7,7 @@ import AustrianLawLean.GehG.Gehaltsschema
 # Funktionszulage, fixes Monatsentgelt, Ergänzungszulage, Prämien, Exekutivdienstzulage und Pensionskasse (§§ 73 bis 76, 78, 78a VBG)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Vertragsbedienstetengesetz 1948 (VBG, Gesetzesnummer `10008115`):
-§ 73 (`NOR40274557`), § 74 (`NOR40274558`), § 75 (`NOR40212527`), § 76 (`NOR12116841`), § 78 (`NOR40034711`), § 78a (`NOR40274559`).
+§ 73 (`NOR40274557`), § 74 (`NOR40274558`), § 75 (`NOR40212527`), § 76 (`NOR12116841`), § 78 (`NOR40034711`), § 78a (`NOR40274559`), § 84c (`NOR40274562`).
 
 Ergänzend gelesen: Gehaltsgesetz 1956 § 31 (`NOR40274362`), § 40a (`NOR40274364`), § 40b (`NOR40274365`) und § 40c (`NOR40274366`), nur für die verwendeten Beträge.
 
@@ -15,6 +15,7 @@ Personenkreis: Vertragsbedienstete des Bundes der Schemata v und h (§§ 73 bis 
 Gemeindebedienstete fallen nicht darunter, soweit § 78a sie nicht nennt. § 72 gibt es seit 1. Jänner 2023 nicht mehr, § 77 steht in `VBG.Entlohnung`.
 
 Zitate:
+* **§ 84c Abs 1 Z 2 VBG:** „die Funktionszulage der Regelstufe spätestens mit jenem Tag, der auf den Tag folgt, mit dem die Ausbildungsphase nach § 66 in der bis zum Ablauf des 31. Dezember 2022 geltenden Fassung abgelaufen wäre.“
 * **§ 73 Abs 2a Z 3 VBG:** „in den Entlohnungsgruppen v4 und h2 ab dem auf die Vollendung eines Besoldungsdienstalters von einem Jahr folgenden Monatsersten.“
 * **§ 73 Abs 3 VBG:** „Durch die für die Bewertungsgruppen v1/4 und v2/6 vorgesehene Funktionszulage gelten alle Mehrleistungen des Vertragsbediensteten in zeitlicher und mengenmäßiger Hinsicht als abgegolten.“
 * **§ 74 Abs 4 Satz 2 VBG:** „13,65% des fixen Monatsentgelts gelten als Abgeltung für zeitliche Mehrleistungen.“
@@ -160,19 +161,49 @@ def gruppe : Bewertung → Gruppe
   | .v4_1 | .v4_2 | .v4_3 => .v .v4
   | .h2_1 | .h2_2 | .h2_3 => .h .h2
 
-/-- § 73 Abs 2a: Gebührt die Regelstufe? In v1 ab Entlohnungsstufe 3; in v2, v3 und h1 ab Stufe 2; in v4 und h2 ab dem Monatsersten, der auf die Vollendung eines Besoldungsdienstalters von einem Jahr folgt.
+/-- Die Angaben zum Übergang nach § 84c Abs 1. `anspruch31122022`: zum Ablauf des 31. Dezember 2022 Anspruch auf eine Funktionszulage nach § 73 alter
+    Fassung, oder er hätte bestanden, wäre die Bewertungsgruppe eine mit Funktionszulage gewesen (Z 1). `ausbildungsphaseAblauf`: nur für wen sich die Person
+    zum Ablauf des 31. Dezember 2022 in der Ausbildungsphase befand: der Tag, mit dem diese nach § 66 alter Fassung abgelaufen wäre, sonst `none` (Z 2). -/
+structure Uebergang84c where
+  anspruch31122022 : Bool
+  ausbildungsphaseAblauf : Option Datum
+
+def keinUebergang : Uebergang84c := ⟨false, none⟩
+
+/-- § 84c Abs 1: Gebührt abweichend von § 73 Abs 2a schon auf Grund des Übergangs die Regelstufe? Z 1 ab 1. Jänner 2023; Z 2 ab dem Tag, der auf den
+    Ablauf der Ausbildungsphase folgt (dieser erste Tag zählt schon). Vor dem 1. Jänner 2023 ist nichts geregelt (`false`).
+    @key 10008115/p84c/abs1/satz1 @key 10008115/p84c/abs1/z1 @key 10008115/p84c/abs1/z2 -/
+def regelstufeNach84c (u : Uebergang84c) (tag : Datum) : Bool :=
+  le ⟨2023, 1, 1⟩ tag && (u.anspruch31122022 || match u.ausbildungsphaseAblauf with | some a => lt a tag | none => false)
+
+/-- § 73 Abs 2a mit § 84c Abs 1: Gebührt die Regelstufe? In v1 ab Entlohnungsstufe 3; in v2, v3 und h1 ab Stufe 2; in v4 und h2 ab dem Monatsersten, der auf die
+    Vollendung eines Besoldungsdienstalters von einem Jahr folgt; nach dem Übergang des § 84c Abs 1 schon vorher.
     @key p73/abs2a/satz1 @key p73/abs2a/satz2 @key p73/abs2a/z1 @key p73/abs2a/z2 @key p73/abs2a/z3 -/
-def regelstufe (b : Bewertung) (entlohnungsstufe : Nat) (bdaBeginn tag : Datum) : Bool :=
+def regelstufe (b : Bewertung) (entlohnungsstufe : Nat) (bdaBeginn tag : Datum) (u : Uebergang84c) : Bool :=
+  regelstufeNach84c u tag ||
   match gruppe b with
   | .v .v1 => decide (3 ≤ entlohnungsstufe)
   | .v .v2 | .v .v3 | .h .h1 => decide (2 ≤ entlohnungsstufe)
   | .v .v4 | .h .h2 => le (wirksamNachVollendung bdaBeginn 12) tag
   | .v .v5 | .h .h3 | .h .h4 | .h .h5 => false
 
-example : regelstufe .v1_1 2 ⟨2020, 1, 1⟩ ⟨2027, 1, 1⟩ = false ∧ regelstufe .v1_1 3 ⟨2020, 1, 1⟩ ⟨2027, 1, 1⟩ = true ∧
-    regelstufe .v2_3 1 ⟨2020, 1, 1⟩ ⟨2027, 1, 1⟩ = false ∧ regelstufe .v2_3 2 ⟨2020, 1, 1⟩ ⟨2027, 1, 1⟩ = true ∧
-    regelstufe .h1_2 2 ⟨2020, 1, 1⟩ ⟨2027, 1, 1⟩ = true ∧ regelstufe .v4_2 1 ⟨2026, 3, 17⟩ ⟨2027, 3, 31⟩ = false ∧
-    regelstufe .v4_2 1 ⟨2026, 3, 17⟩ ⟨2027, 4, 1⟩ = true ∧ regelstufe .h2_1 1 ⟨2026, 3, 17⟩ ⟨2027, 4, 1⟩ = true := by decide
+example : regelstufe .v1_1 2 ⟨2020, 1, 1⟩ ⟨2027, 1, 1⟩ keinUebergang = false ∧ regelstufe .v1_1 3 ⟨2020, 1, 1⟩ ⟨2027, 1, 1⟩ keinUebergang = true ∧
+    regelstufe .v2_3 1 ⟨2020, 1, 1⟩ ⟨2027, 1, 1⟩ keinUebergang = false ∧ regelstufe .v2_3 2 ⟨2020, 1, 1⟩ ⟨2027, 1, 1⟩ keinUebergang = true ∧
+    regelstufe .h1_2 2 ⟨2020, 1, 1⟩ ⟨2027, 1, 1⟩ keinUebergang = true ∧ regelstufe .v4_2 1 ⟨2026, 3, 17⟩ ⟨2027, 3, 31⟩ keinUebergang = false ∧
+    regelstufe .v4_2 1 ⟨2026, 3, 17⟩ ⟨2027, 4, 1⟩ keinUebergang = true ∧ regelstufe .h2_1 1 ⟨2026, 3, 17⟩ ⟨2027, 4, 1⟩ keinUebergang = true := by decide
+
+/-- Beispiel: In v1 Stufe 1 gibt der Übergang die Regelstufe: mit Anspruch am 31. Dezember 2022 ab 1. Jänner 2023, in der Ausbildungsphase erst am Tag nach
+    deren Ablauf. -/
+example : regelstufe .v1_1 1 ⟨2022, 1, 1⟩ ⟨2022, 12, 31⟩ ⟨true, none⟩ = false ∧ regelstufe .v1_1 1 ⟨2022, 1, 1⟩ ⟨2023, 1, 1⟩ ⟨true, none⟩ = true ∧
+    regelstufe .v1_1 1 ⟨2022, 1, 1⟩ ⟨2024, 6, 30⟩ ⟨false, some ⟨2024, 6, 30⟩⟩ = false ∧
+    regelstufe .v1_1 1 ⟨2022, 1, 1⟩ ⟨2024, 7, 1⟩ ⟨false, some ⟨2024, 6, 30⟩⟩ = true ∧
+    regelstufeNach84c ⟨false, some ⟨2022, 1, 1⟩⟩ ⟨2022, 12, 31⟩ = false := by decide
+
+/-- Befund: Wer zum 31. Dezember 2022 Anspruch auf eine Funktionszulage hatte (oder fiktiv gehabt hätte), hat ab 1. Jänner 2023 in jeder Bewertungsgruppe
+    und Entlohnungsstufe die Regelstufe. -/
+theorem vbg_funktionszulage_regelstufe_altanspruch (b : Bewertung) (stufe : Nat) (bda : Datum) (a : Option Datum) (tag : Datum)
+    (h : le ⟨2023, 1, 1⟩ tag = true) : regelstufe b stufe bda tag ⟨true, a⟩ = true := by
+  simp [regelstufe, regelstufeNach84c, h]
 
 /-- § 73 Abs 1 und 5: Liegt eine Betrauung vor, die die Zulage auslöst? Normal die dauernde Betrauung; in Dienstbereichen mit Versetzungen die Übertragung einer Funktion für einen Zeitraum, der nach der
     Bestätigung der Personalstelle ein Jahr übersteigen soll. Eine dauernde Betrauung ist nie möglich, wenn schon eine andere Person dauernd betraut ist (Abs 1 Satz 3), auch nicht an Stelle der Übertragung
