@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht konsolidiert, Gesetzesnummer `20000274`, Stand 2. Jänner 2027. § 7 `LTI40041655` gilt ab 1. Jänner 2019.
-Die Vorfassung (24. Mai 2013 bis 31. Dezember 2018, `LTI40035103`) ist nicht gelesen.
+Die Vorfassung ist nicht gelesen.
 
 ## Geltungsbeginn
 
@@ -31,19 +31,19 @@ Zählweise und Lesarten:
 
 ## Nicht modelliert
 
-@nicht-modelliert p7/abs1/satz1: Übersendung des vorläufigen Ergebnisses; ihr Tag ist Eingabe für die Fristen, selbst ohne Frist.
-@nicht-modelliert p7/abs1/satz3: Einbeziehung einer rechtzeitigen Äußerung in den Bericht; kein Datum.
-@nicht-modelliert p7/abs1/satz4: Beilage der Äußerung zum Bericht; kein Datum.
-@nicht-modelliert p7/abs2/satz1: Übermittlung und Veröffentlichung des Berichts; kein Datum.
-@nicht-modelliert p7/abs2/satz3: Darlegung der Gründe im Maßnahmenbericht; Inhalt, kein Datum.
-@nicht-modelliert p7/abs3/satz1: Übersendung an den Bürgermeister; ihr Tag ist Eingabe.
-@nicht-modelliert p7/abs3/satz3: Einbeziehung der Stellungnahme; kein Datum.
-@nicht-modelliert p7/abs3/satz4: Beilage der Stellungnahme; kein Datum.
-@nicht-modelliert p7/abs4/satz2: Veröffentlichung nach der Vorlage an den Gemeinderat; kein Datum.
-@nicht-modelliert p7/abs5/satz2: Darstellung der Prüfergebnisse ist nicht Inhalt des Tätigkeitsberichts; kein Datum.
-@nicht-modelliert p7/abs5/satz3: Übermittlung des Tätigkeitsberichts an die Landesregierung; kein Datum.
-@nicht-modelliert p7/abs6/satz1: „angemessenen, zwei Monate nicht übersteigenden Frist“; „angemessen“ ist eine Wertung, das Modell rechnet sie nicht.
-@nicht-modelliert p7/abs6/satz2: Inhalt der Stellungnahme zum Rechnungsabschluss; kein Datum.
+@nicht-modelliert p7@LTI40041655/abs1/satz1: Übersendung des vorläufigen Ergebnisses; ihr Tag ist Eingabe für die Fristen, selbst ohne Frist.
+@nicht-modelliert p7@LTI40041655/abs1/satz3: Einbeziehung einer rechtzeitigen Äußerung in den Bericht; kein Datum.
+@nicht-modelliert p7@LTI40041655/abs1/satz4: Beilage der Äußerung zum Bericht; kein Datum.
+@nicht-modelliert p7@LTI40041655/abs2/satz1: Übermittlung und Veröffentlichung des Berichts; kein Datum.
+@nicht-modelliert p7@LTI40041655/abs2/satz3: Darlegung der Gründe im Maßnahmenbericht; Inhalt, kein Datum.
+@nicht-modelliert p7@LTI40041655/abs3/satz1: Übersendung an den Bürgermeister; ihr Tag ist Eingabe.
+@nicht-modelliert p7@LTI40041655/abs3/satz3: Einbeziehung der Stellungnahme; kein Datum.
+@nicht-modelliert p7@LTI40041655/abs3/satz4: Beilage der Stellungnahme; kein Datum.
+@nicht-modelliert p7@LTI40041655/abs4/satz2: Veröffentlichung nach der Vorlage an den Gemeinderat; kein Datum.
+@nicht-modelliert p7@LTI40041655/abs5/satz2: Darstellung der Prüfergebnisse ist nicht Inhalt des Tätigkeitsberichts; kein Datum.
+@nicht-modelliert p7@LTI40041655/abs5/satz3: Übermittlung des Tätigkeitsberichts an die Landesregierung; kein Datum.
+@nicht-modelliert p7@LTI40041655/abs6/satz1: „angemessenen, zwei Monate nicht übersteigenden Frist“; „angemessen“ ist eine Wertung, das Modell rechnet sie nicht.
+@nicht-modelliert p7@LTI40041655/abs6/satz2: Inhalt der Stellungnahme zum Rechnungsabschluss; kein Datum.
 
 Die Tags oben stehen, weil die Paragraphen beansprucht sind; die gerechneten Sätze stehen bei den Funktionen unten.
 -/
@@ -57,7 +57,7 @@ open AustrianLawLean.Grundlagen.Wertung
 def fassungAb : Datum := ⟨2019, 1, 1⟩
 
 /-- Ein Vorgang gehört zur gelesenen Fassung, wenn er am 1. Jänner 2019 oder später liegt. -/
-def inFassung (d : Datum) : Bool := Datum.le fassungAb d
+def inFassung (stichtag : Datum) : Bool := Datum.le fassungAb stichtag
 
 /-- Fristen, die in die Zeit der COVID-19-Hemmung fallen (2020 bis Mitte 2021, nicht gelesen): kein `nein`. -/
 def covidFenster (ende : Datum) : Bool :=
@@ -71,12 +71,12 @@ def rechtzeitigBis (ende eingang : Datum) : Wertung :=
   else .nein
 
 /-- § 7 Abs 1 Satz 2: Äußerung der Landesregierung zum vorläufigen Ergebnis innerhalb von zwei Monaten ab Übersendung.
-@key p7/abs1/satz2 -/
+@key p7@LTI40041655/abs1/satz2 -/
 def aeusserungRechtzeitig (uebersendung eingang : Datum) : Wertung :=
   if inFassung uebersendung then rechtzeitigBis (Datum.plusMonate uebersendung 2) eingang else .offen
 
 /-- § 7 Abs 3 Satz 2: Stellungnahme des Bürgermeisters einer Gemeinde unter 10.000 Einwohnern und Mitteilung der Maßnahmen innerhalb von drei Monaten ab Übersendung.
-@key p7/abs3/satz2 -/
+@key p7@LTI40041655/abs3/satz2 -/
 def buergermeisterRechtzeitig (uebersendung eingang : Datum) : Wertung :=
   if inFassung uebersendung then rechtzeitigBis (Datum.plusMonate uebersendung 3) eingang else .offen
 
@@ -88,12 +88,12 @@ inductive Massnahmenfrist where
   | offen
 
 /-- § 7 Abs 2 Satz 2: zwölf Monate nach der Behandlung im Landtag, wenn der Bericht ausdrücklich Empfehlungen an die Landesregierung enthält.
-@key p7/abs2/satz2 -/
+@key p7@LTI40041655/abs2/satz2 -/
 def massnahmenFrist (behandlung : Datum) (ausdruecklicheEmpfehlungen : Bool) : Massnahmenfrist :=
   if inFassung behandlung && ausdruecklicheEmpfehlungen then .frist (Datum.plusMonate behandlung 12) else .offen
 
 /-- § 7 Abs 4 Satz 1: Bericht über eine Prüfung einer Gemeinde unter 10.000 Einwohnern bis spätestens 31. Dezember des Jahres der Prüfung.
-@key p7/abs4/satz1 -/
+@key p7@LTI40041655/abs4/satz1 -/
 def gemeindeBerichtFrist (pruefJahr : Nat) : Datum := ⟨pruefJahr, 12, 31⟩
 
 /-- § 7 Abs 4 Satz 1, Eingang rechtzeitig (Frist fest, keine Verschiebung entschieden: danach `offen`). -/
@@ -101,7 +101,7 @@ def gemeindeBerichtRechtzeitig (pruefJahr : Nat) (eingang : Datum) : Wertung :=
   if inFassung ⟨pruefJahr, 1, 1⟩ then rechtzeitigBis (gemeindeBerichtFrist pruefJahr) eingang else .offen
 
 /-- § 7 Abs 5 Satz 1: Tätigkeitsbericht an den Landtag bis spätestens 15. April des Folgejahres über das vorangegangene Kalenderjahr.
-@key p7/abs5/satz1 -/
+@key p7@LTI40041655/abs5/satz1 -/
 def taetigkeitsberichtFrist (kalenderjahr : Nat) : Datum := ⟨kalenderjahr + 1, 4, 15⟩
 
 /-- § 7 Abs 5 Satz 1, Eingang rechtzeitig. -/

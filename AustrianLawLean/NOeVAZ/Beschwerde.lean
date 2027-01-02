@@ -57,8 +57,8 @@ def beschwerdeZulaessig (landesverwaltung betroffen rechtsmittelZurVerfuegung : 
   if !landesverwaltung || !betroffen || rechtsmittelZurVerfuegung then .nein else .ja
 
 /-- § 2 Abs 1 Satz 1 mit dem Beginn der Fassung: `offen` vor dem 1. Jänner 1981. -/
-def beschwerdeZulaessigAm (d : Datum) (landesverwaltung betroffen rechtsmittelZurVerfuegung : Bool) : Wertung :=
-  if Datum.le fassungAb d then beschwerdeZulaessig landesverwaltung betroffen rechtsmittelZurVerfuegung else .offen
+def beschwerdeZulaessigAm (stichtag : Datum) (landesverwaltung betroffen rechtsmittelZurVerfuegung : Bool) : Wertung :=
+  if Datum.le fassungAb stichtag then beschwerdeZulaessig landesverwaltung betroffen rechtsmittelZurVerfuegung else .offen
 
 /-- § 3 Abs 1: Ende der achtwöchigen Antwortfrist (Lesart: 56 Tage ab dem Tag nach dem Zugang der Empfehlung).
 @key p3/abs1/satz2 -/
