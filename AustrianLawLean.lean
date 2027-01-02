@@ -3996,6 +3996,7 @@ import AustrianLawLean.Fragen.TirGVBGBesoldung
 import AustrianLawLean.Fragen.TirGVBGDienst
 import AustrianLawLean.Fragen.TirGVBGEntlohnungssystem
 import AustrianLawLean.Fragen.TirGVBGTeilzeit
+import AustrianLawLean.Fragen.TirJagdLeitungFuetterung
 import AustrianLawLean.Fragen.TirLehrerDienst
 import AustrianLawLean.Fragen.TirMindestsicherungVerfahren
 import AustrianLawLean.Fragen.TirolRGV
@@ -8114,15 +8115,18 @@ import AustrianLawLean.TirHPG.Hilfeleistung
 import AustrianLawLean.TirHPG.Kostenersatz
 import AustrianLawLean.TirIWG.Verfahren
 import AustrianLawLean.TirJagdG.Abschuss
+import AustrianLawLean.TirJagdG.Fuetterung
 import AustrianLawLean.TirJagdG.Grund
 import AustrianLawLean.TirJagdG.Jagdgebiet
 import AustrianLawLean.TirJagdG.Jagdkarte
 import AustrianLawLean.TirJagdG.Jagdschutz
+import AustrianLawLean.TirJagdG.Leitung
 import AustrianLawLean.TirJagdG.Pacht
 import AustrianLawLean.TirJagdG.Pachtbindung
 import AustrianLawLean.TirJagdG.Strafen
 import AustrianLawLean.TirJagdG.Verbote
 import AustrianLawLean.TirJagdG.Verhuetung
+import AustrianLawLean.TirJagdG.Versteigerung
 import AustrianLawLean.TirJagdG.Wildschaden
 import AustrianLawLean.TirKAG.Betrieb
 import AustrianLawLean.TirKAG.Gebuehren

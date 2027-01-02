@@ -174,6 +174,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/TirJagdG/Fuetterung.lean",
         "AustrianLawLean/TirJagdG/Jagdgebiet.lean"
       ]
     },
@@ -553,6 +554,224 @@
       "dateien": [
         "AustrianLawLean/TirJagdG/Pachtbindung.lean"
       ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "LTI40047296",
+      "hash": "sha256:0f6e735693f7dae32407c54f10b9307ab229dca2ecd1b0e75b296aab673620bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Leitung.lean"
+      ],
+      "historisch": [
+        "LTI40043384"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40047298",
+      "hash": "sha256:a99ca4f301322d5ebda37bc9791f80e5194a0b36ea9f839d36c74ac4e14cb4eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Leitung.lean"
+      ],
+      "historisch": [
+        "LTI40042041"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "LTI40039529",
+      "hash": "sha256:454771e4df4c18a5cca7e3b12a47657ed1789bcf7cb1f05a2da03515fc4799d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Leitung.lean"
+      ],
+      "historisch": [
+        "LTI40037540"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LTI40037583",
+      "hash": "sha256:36b187e5a30c807d63fbfe7e8004c2f9d73c2dfa86243d93aeb97adc816baca3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Leitung.lean"
+      ],
+      "historisch": [
+        "LTI40028270"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LTI40051042",
+      "hash": "sha256:bcb7397ef210cac3c869ef474ef021b72ed2e28bd471f9dcfd99727d25356fb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Fuetterung.lean"
+      ],
+      "historisch": [
+        "LTI40043387"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "46a",
+      "dokumentnummer": "LTI40050104",
+      "hash": "sha256:fa5913f4d3ce0712498578af36cf48579c107a115c11f62a10c2f6dc5a555aa3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Fuetterung.lean"
+      ],
+      "historisch": [
+        "LTI40047315"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LTI40039530",
+      "hash": "sha256:7f82d245e007d7f2759b90e2fe0ac89ad8f7a193fa9bbd04007ae09ef50e0665",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Versteigerung.lean"
+      ],
+      "historisch": [
+        "LTI40037545"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LTI40047299",
+      "hash": "sha256:edfa6d134d7281d6c64223f7e1c8ee1e482f8d8cfde6bb3d55d8e3dfb7cff3f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Versteigerung.lean"
+      ],
+      "historisch": [
+        "LTI40045009"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LTI40044008",
+      "hash": "sha256:e09c7c367b1483327b45e6e3ad609592fae64d35e9ba78ca159984bddd36d546",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Versteigerung.lean"
+      ],
+      "historisch": [
+        "LTI40037626"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LTI40028243",
+      "hash": "sha256:395fd51aaf459c4248e41a99d71e76cab91ad63a21461cd9d0ed1e73cd9848c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Versteigerung.lean"
+      ],
+      "historisch": [
+        "LTI40046238"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LTI40028244",
+      "hash": "sha256:2e95bb40c640c99b48e5561cfa00ecf8517a7a25058e5a929d5aa691562078bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Versteigerung.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LTI40037553",
+      "hash": "sha256:b815d50d731e1923314f48d528f3842c52a3bf4bd365890b4acdd7166c31aca1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Versteigerung.lean"
+      ],
+      "historisch": [
+        "LTI40028245"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LTI40047301",
+      "hash": "sha256:b062f129b012ddd3ec06126ac68359828627e7291ae8c9c0b0023412a4725272",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Versteigerung.lean"
+      ],
+      "historisch": [
+        "LTI40037554"
+      ]
     }
   ],
   "judikatur": [
@@ -618,6 +837,30 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/TirJagdG/Verhuetung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Tir 2004 §11a",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Leitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Tir 2004 §46",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Fuetterung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Tir 2004 §46a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Fuetterung.lean"
       ]
     }
   ]
