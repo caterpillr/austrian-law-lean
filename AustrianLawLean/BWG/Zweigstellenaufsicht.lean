@@ -63,7 +63,7 @@ sind. Die vier Monate nach § 19a Abs 3 Z 2 laufen ab dem Tag, an dem die Beding
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 15 bis 19f BWG: Stufen der Aufsicht über ausländische Institute, Notmaßnahmen, Zustellungen, Klassen der Drittlandzweigstellen | `bwg_aufsicht_stufen`, `bwg_klasse`
+-- Modultabelle: §§ 15 bis 19f BWG: Stufen der Aufsicht über ausländische Institute, Notmaßnahmen, Zustellungen, Klassen der Drittlandzweigstellen | `bwg_aufsicht_stufen`, `bwg_klasse`, `bwg_massnahme_tage`
 
 namespace AustrianLawLean.BWG.Zweigstellenaufsicht
 
@@ -290,5 +290,12 @@ theorem bwg_klasse :
     befreiungVonSpitzenmeldung true true = true ∧ befreiungVonSpitzenmeldung false true = false ∧
     befreiungVonSpitzenmeldung true false = false := by
   decide +kernel
+
+/-- **Wirkdauer genau:** Am Tag der Wirksamkeit wirkt die Maßnahme, am Tag der Sanierung oder Beendigung nicht mehr. -/
+theorem bwg_massnahme_tage :
+    massnahmeWirkt ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ none none = true ∧
+    massnahmeWirkt ⟨2027, 3, 1⟩ ⟨2027, 5, 1⟩ (some ⟨2027, 5, 1⟩) none = false ∧
+    massnahmeWirkt ⟨2027, 3, 1⟩ ⟨2027, 5, 1⟩ none (some ⟨2027, 5, 1⟩) = false := by
+  decide
 
 end AustrianLawLean.BWG.Zweigstellenaufsicht

@@ -48,7 +48,7 @@ nur zusammen, ist das `offen`. Anteile in Hundertstel Prozent.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 11, 13, 13a, 14 BWG: Voraussetzungen des Finanzinstitute-Passes für Tochter und Enkel, Vorschriften, Anzeigen | `bwg_finanzinstitut_tochter`, `bwg_finanzinstitut_vorschriften`
+-- Modultabelle: §§ 11, 13, 13a, 14 BWG: Voraussetzungen des Finanzinstitute-Passes für Tochter und Enkel, Vorschriften, Anzeigen | `bwg_finanzinstitut_tochter`, `bwg_finanzinstitut_vorschriften`, `bwg_finanzinstitut_tabelle`, `bwg_finanzinstitut_grenzen`
 
 namespace AustrianLawLean.BWG.Finanzinstitute
 
@@ -351,5 +351,30 @@ theorem bwg_finanzinstitut_vorschriften :
     uebermittlungZweigstelle .ja ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ = (.nein, .nein) ∧
     uebermittlungDienstleistung ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .ja ∧ uebermittlungDienstleistung ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = .nein := by
   decide +kernel
+
+/-- **Geltungstabelle:** Je Tätigkeitsgruppe die Vorschriften in der Zweigstelle (§ 11 Abs 5, § 13 Abs 4) und im
+    Dienstleistungsverkehr (§ 11 Abs 6, § 13 Abs 5), in der Reihenfolge §§ 34 bis 39a, § 39 Abs 3, § 41, Prüfung und Meldung,
+    § 75, CRR, § 69. -/
+theorem bwg_finanzinstitut_tabelle :
+    let r : List Regel := [.paragraphen34bis39a39e94, .paragraph39Abs3, .paragraph41, .pruefungUndMeldung, .paragraph75, .crr,
+      .paragraph69]
+    r.map (giltZweigstelle .bankgeschaeftNummern) = [.ja, .ja, .ja, .ja, .ja, .offen, .ja] ∧
+    r.map (giltZweigstelle .finanzinstitutOhneZ1) = [.offen, .ja, .ja, .offen, .offen, .offen, .ja] ∧
+    r.map (giltZweigstelle .finanzinstitutZ1) = [.offen, .ja, .ja, .offen, .ja, .offen, .ja] ∧
+    r.map (fun x => giltDienstleistung false .bankgeschaeftNummern x false) = [.ja, .ja, .offen, .offen, .offen, .ja, .ja] ∧
+    r.map (fun x => giltDienstleistung false .finanzinstitutOhneZ1 x false) = [.offen, .ja, .offen, .offen, .offen, .ja, .ja] ∧
+    r.map (fun x => giltDienstleistung false .finanzinstitutZ1 x false) = [.offen, .ja, .offen, .offen, .offen, .ja, .ja] ∧
+    r.map (fun x => giltDienstleistung false .bankgeschaeftNummern x true) = [.ja, .ja, .offen, .offen, .offen, .offen, .ja] ∧
+    r.map (fun x => giltDienstleistung false .finanzinstitutOhneZ1 x true) = [.offen, .ja, .offen, .offen, .offen, .offen, .ja] ∧
+    r.map (fun x => giltDienstleistung false .finanzinstitutZ1 x true) = [.offen, .ja, .offen, .offen, .offen, .offen, .ja] := by
+  decide
+
+/-- **Grenzen der Tochter:** 90 vH zusammen mit mehreren Müttern ist offen, die Nummer 17 trägt noch, ohne glaubhafte
+    Geschäftsführung darf die Tochter nicht. -/
+theorem bwg_finanzinstitut_grenzen :
+    let l : Tochterlage := ⟨true, true, true, 8999, 9000, .ja, true, true⟩
+    neunzigProzent l = .offen ∧ taetigkeitErfasst .herein 17 = true ∧
+    tochterDarf .herein 2 true { l with anteilHoechste := 9000, umsichtigGlaubhaft := .nein } = .nein := by
+  decide
 
 end AustrianLawLean.BWG.Finanzinstitute
