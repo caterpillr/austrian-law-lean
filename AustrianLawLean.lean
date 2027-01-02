@@ -657,6 +657,7 @@ import AustrianLawLean.Alltagsfristen.UG
 import AustrianLawLean.Alltagsfristen.UrhG
 import AustrianLawLean.Alltagsfristen.UVG
 import AustrianLawLean.Alltagsfristen.VBG2
+import AustrianLawLean.Alltagsfristen.VBG5
 import AustrianLawLean.Alltagsfristen.VbgHSchG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
 import AustrianLawLean.Alltagsfristen.VbgSpielG
@@ -4017,6 +4018,7 @@ import AustrianLawLean.Fragen.VertragsbediensteteBezuege
 import AustrianLawLean.Fragen.VertragsbediensteteBundDienstvertrag
 import AustrianLawLean.Fragen.VertragsbediensteteBundEntgelt
 import AustrianLawLean.Fragen.VertragsbediensteteOoeZeit
+import AustrianLawLean.Fragen.VertragslehrpersonenBund
 import AustrianLawLean.Fragen.Verwaltungsabgaben
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
 import AustrianLawLean.Fragen.VerwaltungspraxisWertpapiere
@@ -8643,7 +8645,12 @@ import AustrianLawLean.VBG.Einstufung
 import AustrianLawLean.VBG.Entgeltschemata
 import AustrianLawLean.VBG.Entlohnung
 import AustrianLawLean.VBG.Geltung
+import AustrianLawLean.VBG.Induktion
+import AustrianLawLean.VBG.LehrpersonenEntgelt
+import AustrianLawLean.VBG.LehrpersonenPflichten
 import AustrianLawLean.VBG.Nebengebuehren
+import AustrianLawLean.VBG.PaedagogischerDienst
+import AustrianLawLean.VBG.Schulleitung
 import AustrianLawLean.VBG.Verwendung
 import AustrianLawLean.VbgAbgG.Strafen
 import AustrianLawLean.VbgADG.Entschaedigung
