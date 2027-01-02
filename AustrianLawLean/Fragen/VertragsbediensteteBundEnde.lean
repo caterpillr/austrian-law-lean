@@ -52,7 +52,7 @@ open AustrianLawLean.VBG.Abfertigung in
 **Antwort:** In der Regel nein. Anders ist es zum Beispiel, wenn Sie wegen einer gesetzlichen Pension kündigen oder innerhalb von sechs
 Monaten nach der Geburt Ihres Kindes. -/
 theorem frage_vbgbund_abfertigung_selbst :
-    system ⟨1998, 4, 1⟩ false = .abfertigungAlt ∧ anspruch .kuendigungBedienstete selbstkuendigungMuster = false ∧
+    system ⟨1998, 4, 1⟩ false false = .abfertigungAlt ∧ anspruch .kuendigungBedienstete selbstkuendigungMuster = false ∧
     anspruch .kuendigungBedienstete { selbstkuendigungMuster with wegenPension := true } = true ∧
     anlassWahrt (.kind ⟨2027, 1, 10⟩ true false true) ⟨2027, 5, 1⟩ false false = true := by
   decide
