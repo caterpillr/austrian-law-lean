@@ -30,8 +30,8 @@ open AMG.Abgabe in
     **Antwort:** Nein, im Fernabsatz dürfen nur zugelassene oder registrierte Arzneimittel abgegeben werden, die nicht rezeptpflichtig sind (§ 59 Abs 9 AMG); die Anzeige nach § 59a ändert daran nichts. In der Apotheke über den Ladentisch darf das
     rezeptpflichtige Arzneimittel (mit Rezept) abgegeben werden. -/
 theorem frage_versand_rezeptpflichtig :
-    pruefeAbgabe .oeffentlicheApotheke ⟨true, true, false⟩ .fernabsatzInland true = .fernabsatzVerboten ∧
-    pruefeAbgabe .oeffentlicheApotheke ⟨true, true, false⟩ .persoenlich false = .zulaessig := by
+    pruefeAbgabe .oeffentlicheApotheke ⟨true, true, false, false⟩ .fernabsatzInland true = .fernabsatzVerboten ∧
+    pruefeAbgabe .oeffentlicheApotheke ⟨true, true, false, false⟩ .persoenlich false = .zulaessig := by
   decide
 
 /-! ## Werbung und Strafe -/
@@ -42,8 +42,8 @@ open AMG.Strafen in
     Arzneimittel nicht geworben werden (§ 51 Abs 1 Z 1 AMG), außer im Rahmen einer von einer Gebietskörperschaft durchgeführten oder unterstützten Impfkampagne (§ 51 Abs 2). Unzulässige Werbung ist eine Verwaltungsübertretung (§ 84 Abs 1 Z 19 AMG) mit einer Geldstrafe bis zu 25 000 Euro,
     im Wiederholungsfall bis zu 50 000 Euro, ohne Verfall der Arzneimittel nach Abs 3 (im Modell); Werbung an Fachkreise ist davon getrennt zu beurteilen. -/
 theorem frage_werbung_rezeptpflichtig :
-    pruefeWerbung ⟨.zugelassen, true, false⟩ .laien false = .unzulaessigRezeptpflichtigAnLaien ∧
-    pruefeWerbung ⟨.zugelassen, true, false⟩ .laien true = .zulaessig ∧
+    pruefeWerbung ⟨.zugelassen, true, false⟩ .laien false false = .unzulaessigRezeptpflichtigAnLaien ∧
+    pruefeWerbung ⟨.zugelassen, true, false⟩ .laien true false = .zulaessig ∧
     strafbarkeit .werbungUnzulaessig false false = .verwaltungsstrafe 2500000 false ∧
     strafbarkeit .werbungUnzulaessig false true = .verwaltungsstrafe 5000000 false := by
   decide
