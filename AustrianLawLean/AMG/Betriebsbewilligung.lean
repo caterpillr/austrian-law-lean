@@ -1,3 +1,4 @@
+import AustrianLawLean.AMG.Betriebe
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
@@ -53,9 +54,9 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung argKalender Fristfunktion)
 open Grundlagen.Wertung.Wertung
 
-/-- § 63 Abs 1: Darf ein Betrieb mit dem Herstellen, Inverkehrbringen oder Kontrollieren beginnen? `bewilligt`: Bewilligung des Bundesamts liegt vor.
+/-- § 63 Abs 1: Steht die Bewilligungspflicht dem Beginn nicht entgegen? `betrieb` kommt aus `AMG.Betriebe.betrieb`; `bewilligt`: Bewilligung des Bundesamts liegt vor.
     * @key p63/abs1 -/
-def darfBeginnen (bewilligt : Bool) : Wertung := ofBool bewilligt
+def bewilligungStehtNichtEntgegen (betrieb : Wertung) (bewilligt : Bool) : Wertung := oder (nicht betrieb) (ofBool bewilligt)
 
 /-- Rechnerisches Ende der 90-Tage-Frist des Bundesamts (§ 63 Abs 3 und 4): `hemmungTage`: Tage vom Verlangen bis zum Eingang der Angaben. -/
 def entscheidungsEndeRechnerisch (einlangen : Datum) (hemmungTage : Nat) : Datum := Datum.ofTag (einlangen.toTag + 90 + hemmungTage)
@@ -79,6 +80,8 @@ inductive Wirkstoffstand where
   | giltAlsBewilligt
   /-- Das Bundesamt hat die Überprüfung angekündigt: erst nach Bewilligung. -/
   | erstNachBewilligung
+  /-- Die Voraussetzungen fehlen: Das Bundesamt stellt das mit Bescheid fest. -/
+  | bescheidNichtErfuellt
   /-- Die 60 Tage laufen noch. -/
   | abwarten
   /-- Nicht entschieden. -/
@@ -89,9 +92,11 @@ inductive Wirkstoffstand where
     `sonstAeusserung`: Das Bundesamt hat sich innerhalb der 60 Tage anders geäußert. Die 60 Tage enden am `eingang + 60`; das Ende zählt dazu.
     * @key p63a/abs2/satz1
     * @key p63a/abs2/satz2
-    * @key p63a/abs2/satz3 -/
-def wirkstoffStand (eingang heute : Datum) (unterlagenVollstaendig : Bool) (ankuendigung : Option Datum) (sonstAeusserung bewilligungErteilt : Bool) : Wirkstoffstand :=
+    * @key p63a/abs2/satz3
+    * @key p63a/abs2/satz4 -/
+def wirkstoffStand (eingang heute : Datum) (unterlagenVollstaendig : Bool) (ankuendigung : Option Datum) (sonstAeusserung bewilligungErteilt voraussetzungenFehlen : Bool) : Wirkstoffstand :=
   if bewilligungErteilt then .bewilligt
+  else if voraussetzungenFehlen then .bescheidNichtErfuellt
   else if Datum.lt heute eingang then .offen
   else match ankuendigung with
     | some a =>
@@ -104,14 +109,6 @@ def wirkstoffStand (eingang heute : Datum) (unterlagenVollstaendig : Bool) (anku
           | .nein => if unterlagenVollstaendig then .giltAlsBewilligt else .offen
           | .offen => .offen
 
-/-- § 63a Abs 2 Satz 4: Muss das Bundesamt mit Bescheid feststellen, dass die Voraussetzungen fehlen?
-    * @key p63a/abs2/satz4 -/
-def bescheidBeiFehlendenVoraussetzungen (voraussetzungenErfuellt : Bool) : Bool := !voraussetzungenErfuellt
-
-/-- § 63a Abs 3: Braucht die Änderung eine Bewilligung? Nur wenn sie sich auf Qualität oder Unbedenklichkeit der Wirkstoffe auswirken kann.
-    * @key p63a/abs3 -/
-def wirkstoffAenderungBewilligung (kannAuswirken : Wertung) : Wertung := kannAuswirken
-
 /-- Ergebnis nach § 64. -/
 inductive Erteilung where
   /-- Bewilligung ist zu erteilen. -/
@@ -122,29 +119,39 @@ inductive Erteilung where
   | eingeschraenkt
   /-- Kein Anspruch auf die Bewilligung. -/
   | keinAnspruch
+  /-- Offen; das Bundesamt kann einen Probebetrieb anordnen (Abs 2). -/
+  | probebetriebMoeglich
   | offen
   deriving DecidableEq, Repr
 
-/-- § 64 Abs 1, 3 und 4: `betriebsordnung` und `beschaffenheit` sind die zwei Voraussetzungen; `auflagenReichen`: Auflagen gewährleisten die Beschaffenheit; `teilweiseErfuellt`: Die
-    Voraussetzungen liegen in eingeschränktem Ausmaß vor.
+/-- § 64 Abs 1 bis 4: `betriebsordnung` und `beschaffenheit` sind die zwei Voraussetzungen; `auflagenReichen`: Auflagen gewährleisten die Beschaffenheit; `teilweiseErfuellt`: Die
+    Voraussetzungen liegen in eingeschränktem Ausmaß vor; `probebetriebNoetig`: Zur Beurteilung erforderlich.
     * @key p64/abs1
+    * @key p64/abs2
     * @key p64/abs3
     * @key p64/abs4 -/
-def erteilung (betriebsordnung beschaffenheit auflagenReichen teilweiseErfuellt : Wertung) : Erteilung :=
+def erteilung (betriebsordnung beschaffenheit auflagenReichen teilweiseErfuellt : Wertung) (probebetriebNoetig : Bool) : Erteilung :=
   match und betriebsordnung beschaffenheit with
   | .ja => .erteilen
-  | .offen => .offen
+  | .offen => if probebetriebNoetig then .probebetriebMoeglich else .offen
   | .nein =>
       if auflagenReichen = .ja then .mitAuflagen else if teilweiseErfuellt = .ja then .eingeschraenkt
       else if auflagenReichen = .nein && teilweiseErfuellt = .nein then .keinAnspruch else .offen
 
-/-- § 64 Abs 2: Darf das Bundesamt einen Probebetrieb anordnen? Nur wenn zur Beurteilung erforderlich (`erforderlich`).
-    * @key p64/abs2 -/
-def probebetriebZulaessig (erforderlich : Wertung) : Wertung := erforderlich
+/-- Die Änderung. -/
+inductive Aenderung where
+  /-- Beim Arzneimittel- oder Wirkstoffbetrieb nach § 65 Abs 1: `wesentlich` und `kannAuswirken` (Beschaffenheit, Produktions- oder Vertriebsprogramm). -/
+  | betrieb (wesentlich kannAuswirken : Wertung)
+  /-- Beim reinen Wirkstoffbetrieb nach § 63a Abs 3: `kannAuswirken` (Qualität oder Unbedenklichkeit). -/
+  | wirkstoffbetrieb (kannAuswirken : Wertung)
+  deriving DecidableEq, Repr
 
-/-- § 65 Abs 1 Satz 1: Braucht eine Änderung eine Bewilligung? Nur wesentliche mit möglicher Auswirkung auf Beschaffenheit, Produktions- oder Vertriebsprogramm.
+/-- § 65 Abs 1 Satz 1 und § 63a Abs 3: Braucht die Änderung eine Bewilligung?
+    * @key p63a/abs3
     * @key p65/abs1/satz1 -/
-def aenderungBewilligung (wesentlich kannAuswirken : Wertung) : Wertung := und wesentlich kannAuswirken
+def aenderungBewilligung : Aenderung → Wertung
+  | .betrieb w k => und w k
+  | .wirkstoffbetrieb k => k
 
 /-- § 65 Abs 1 Satz 2 und 3, Abs 2: War die Entscheidung am Tag `am` rechtzeitig? `verlaengertAuf`: In Ausnahmefällen verlängerte Frist (höchstens 90 Tage); mehr als 90 oder weniger als 30
     ergibt `offen`.
@@ -168,10 +175,6 @@ inductive MitteilungsZeit where
     * @key p65/abs3/satz2 -/
 def sachkundigePersonMitteilung (unvorhergesehen : Bool) : MitteilungsZeit := if unvorhergesehen then .unverzueglich else .imVoraus
 
-/-- § 66: Sind andere oder zusätzliche Auflagen vorzuschreiben? Wenn die Beschaffenheit trotz Einhaltung der Auflagen nicht ausreichend gewährleistet ist.
-    * @key p66/t1 -/
-def zusatzauflagen (trotzAuflagenUnzureichend : Wertung) : Wertung := trotzAuflagenUnzureichend
-
 /-- Was mit der Bewilligung geschieht. -/
 inductive Entzug where
   /-- Zurückzunehmen (Voraussetzungen fehlten von Anfang an). -/
@@ -182,41 +185,47 @@ inductive Entzug where
   | ruhenOderWiderruf
   /-- Aufzuheben wegen Verzichts. -/
   | aufheben
+  /-- Andere oder zusätzliche Auflagen sind vorzuschreiben (§ 66). -/
+  | zusatzauflagen
   | bleibt
   deriving DecidableEq, Repr
 
-/-- § 66a und § 66b: `fehltenVonAnfang`: nachträglich bekannt; `nichtMehrGegeben`; `behebbar`: Grund kann möglicherweise in angemessener Zeit beseitigt werden; `verzicht`.
+/-- §§ 66, 66a und 66b: `fehltenVonAnfang`: nachträglich bekannt; `nichtMehrGegeben`; `behebbar`: Grund kann möglicherweise in angemessener Zeit beseitigt werden; `verzicht`;
+    `auflagenUnzureichend`: trotz Einhaltung der Auflagen nicht ausreichend gewährleistet.
+    * @key p66/t1
     * @key p66a/t1/satz1
     * @key p66a/t1/satz2
     * @key p66a/t1/satz3
     * @key p66b/t1 -/
-def entzug (fehltenVonAnfang nichtMehrGegeben behebbar verzicht : Bool) : Entzug :=
+def entzug (fehltenVonAnfang nichtMehrGegeben behebbar verzicht auflagenUnzureichend : Bool) : Entzug :=
   if verzicht then .aufheben
   else if fehltenVonAnfang then .zuruecknehmen
   else if nichtMehrGegeben then (if behebbar then .ruhenOderWiderruf else .widerrufen)
+  else if auflagenUnzureichend then .zusatzauflagen
   else .bleibt
 
 /-- § 66a letzter Satz: Das Bundesamt informiert die EWR-Staaten, die Schweiz und die Kommission bei Rücknahme, Widerruf und Ruhen.
     * @key p66a/t1/satz4 -/
 def informationDerStaaten : Entzug → Bool
   | .zuruecknehmen | .widerrufen | .ruhenOderWiderruf => true
-  | .aufheben | .bleibt => false
+  | .aufheben | .zusatzauflagen | .bleibt => false
 
 /-- § 94i Abs 4: Gilt ein vor der Novelle nach § 63 Abs 1 bewilligter Wirkstoffbetrieb als nach § 63a Abs 2 bewilligt? `bewilligtAm`: Tag der alten Bewilligung.
-    * @key p94i/abs4 -/
+    Kein Stellenschlüssel: § 94i gehört zu Paket 4. -/
 def altbewilligungGilt (bewilligtAm : Datum) (nurWirkstoffe : Bool) : Bool := nurWirkstoffe && Datum.lt bewilligtAm ⟨2013, 3, 13⟩
 
 /-- Wirkstoffbetriebe: Antrag 60 Tage vorher; kündigt das Bundesamt innerhalb von 60 Tagen die Überprüfung an, erst nach Bewilligung; schweigt es über die 60 Tage hinaus bei vollständigen
     Unterlagen, gilt der Antrag als bewilligt. Der 60. Tag gehört noch zur Frist. -/
 theorem amg_wirkstoffbetrieb_schweigen :
-    wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 1, 10⟩ true none false false = .offen ∧ wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 12⟩ true none false false = .abwarten ∧
-    wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 13⟩ true none false false = .giltAlsBewilligt ∧
-    wirkstoffStand ⟨2027, 1, 12⟩ ⟨2027, 3, 13⟩ true none false false = .abwarten ∧ wirkstoffStand ⟨2027, 1, 12⟩ ⟨2027, 3, 15⟩ true none false false = .offen ∧
-    wirkstoffStand ⟨2027, 1, 12⟩ ⟨2027, 3, 16⟩ true none false false = .giltAlsBewilligt ∧ wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 16⟩ true none false false = .giltAlsBewilligt ∧
-    wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 16⟩ false none false false = .offen ∧ wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 16⟩ true none true false = .offen ∧
-    wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 16⟩ true (some ⟨2027, 3, 12⟩) false false = .erstNachBewilligung ∧
-    wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 16⟩ true (some ⟨2027, 3, 13⟩) false false = .offen ∧
-    wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 16⟩ true (some ⟨2027, 2, 1⟩) false true = .bewilligt := by
+    wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 1, 10⟩ true none false false false = .offen ∧ wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 12⟩ true none false false false = .abwarten ∧
+    wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 13⟩ true none false false false = .giltAlsBewilligt ∧
+    wirkstoffStand ⟨2027, 1, 12⟩ ⟨2027, 3, 13⟩ true none false false false = .abwarten ∧ wirkstoffStand ⟨2027, 1, 12⟩ ⟨2027, 3, 15⟩ true none false false false = .offen ∧
+    wirkstoffStand ⟨2027, 1, 12⟩ ⟨2027, 3, 16⟩ true none false false false = .giltAlsBewilligt ∧ wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 16⟩ true none false false false = .giltAlsBewilligt ∧
+    wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 16⟩ false none false false false = .offen ∧ wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 16⟩ true none true false false = .offen ∧
+    wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 16⟩ true (some ⟨2027, 3, 12⟩) false false false = .erstNachBewilligung ∧
+    wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 16⟩ true (some ⟨2027, 3, 13⟩) false false false = .offen ∧
+    wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 16⟩ true (some ⟨2027, 2, 1⟩) false true false = .bewilligt ∧
+    wirkstoffStand ⟨2027, 1, 11⟩ ⟨2027, 3, 16⟩ true (some ⟨2027, 2, 1⟩) false false true = .bescheidNichtErfuellt := by
   decide +kernel
 
 /-- Fristen des Bundesamts und des Antragstellers am Grenztag. -/
@@ -232,21 +241,24 @@ theorem amg_bewilligungsfristen :
 
 /-- Widerruf, Ruhen und Verzicht: Ist der Grund beseitigbar, bleibt offen, ob widerrufen oder ruhend gestellt wird. -/
 theorem amg_widerruf_oder_ruhen :
-    entzug false true true false = .ruhenOderWiderruf ∧ entzug false true false false = .widerrufen ∧ entzug true true true false = .zuruecknehmen ∧
-    entzug true false false false = .zuruecknehmen ∧ entzug false false false false = .bleibt ∧ entzug false true false true = .aufheben ∧
+    entzug false true true false false = .ruhenOderWiderruf ∧ entzug false true false false true = .widerrufen ∧ entzug true true true false false = .zuruecknehmen ∧
+    entzug true false false false false = .zuruecknehmen ∧ entzug false false false false false = .bleibt ∧ entzug false true false true false = .aufheben ∧
+    entzug false false false false true = .zusatzauflagen ∧
     informationDerStaaten .widerrufen = true ∧ informationDerStaaten .zuruecknehmen = true ∧ informationDerStaaten .ruhenOderWiderruf = true ∧
-    informationDerStaaten .bleibt = false ∧ informationDerStaaten .aufheben = false := by
+    informationDerStaaten .bleibt = false ∧ informationDerStaaten .aufheben = false ∧ informationDerStaaten .zusatzauflagen = false := by
   decide
 
-/-- Erteilung, Auflagen und Änderungen. -/
+/-- Erteilung, Probebetrieb und Änderungen. -/
 theorem amg_erteilung_und_aenderung :
-    erteilung .ja .ja .nein .nein = .erteilen ∧ erteilung .ja .nein .ja .nein = .mitAuflagen ∧ erteilung .nein .ja .nein .ja = .eingeschraenkt ∧
-    erteilung .nein .nein .nein .nein = .keinAnspruch ∧ erteilung .nein .ja .offen .nein = .offen ∧ erteilung .offen .ja .ja .ja = .offen ∧
-    darfBeginnen false = .nein ∧ darfBeginnen true = .ja ∧ aenderungBewilligung .ja .ja = .ja ∧ aenderungBewilligung .ja .nein = .nein ∧
-    sachkundigePersonMitteilung true = .unverzueglich ∧ sachkundigePersonMitteilung false = .imVoraus ∧ zusatzauflagen .ja = .ja ∧
-    probebetriebZulaessig .nein = .nein ∧ wirkstoffAenderungBewilligung .ja = .ja ∧ bescheidBeiFehlendenVoraussetzungen false = true ∧
-    bescheidBeiFehlendenVoraussetzungen true = false ∧ altbewilligungGilt ⟨2013, 3, 12⟩ true = true ∧ altbewilligungGilt ⟨2013, 3, 13⟩ true = false ∧
-    altbewilligungGilt ⟨2010, 1, 1⟩ false = false := by
+    erteilung .ja .ja .nein .nein false = .erteilen ∧ erteilung .ja .nein .ja .nein true = .mitAuflagen ∧ erteilung .nein .ja .nein .ja false = .eingeschraenkt ∧
+    erteilung .nein .nein .nein .nein true = .keinAnspruch ∧ erteilung .nein .ja .offen .nein false = .offen ∧ erteilung .offen .ja .ja .ja false = .offen ∧
+    erteilung .offen .ja .ja .ja true = .probebetriebMoeglich ∧
+    bewilligungStehtNichtEntgegen .ja false = .nein ∧ bewilligungStehtNichtEntgegen .ja true = .ja ∧ bewilligungStehtNichtEntgegen .nein false = .ja ∧
+    bewilligungStehtNichtEntgegen .offen false = .offen ∧
+    aenderungBewilligung (.betrieb .ja .ja) = .ja ∧ aenderungBewilligung (.betrieb .ja .nein) = .nein ∧ aenderungBewilligung (.wirkstoffbetrieb .ja) = .ja ∧
+    aenderungBewilligung (.wirkstoffbetrieb .nein) = .nein ∧
+    sachkundigePersonMitteilung true = .unverzueglich ∧ sachkundigePersonMitteilung false = .imVoraus ∧
+    altbewilligungGilt ⟨2013, 3, 12⟩ true = true ∧ altbewilligungGilt ⟨2013, 3, 13⟩ true = false ∧ altbewilligungGilt ⟨2010, 1, 1⟩ false = false := by
   decide +kernel
 
 end AustrianLawLean.AMG.Betriebsbewilligung

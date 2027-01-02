@@ -76,13 +76,26 @@ def darfTaetigSein (q : Qualifikation) : Bool := q.studium || q.sachkundig || q.
 def pruefungZulassungVoraussetzung (universitaetsreife ausserordentlichesStudium gehobenerPflegedienst : Bool) : Bool :=
   universitaetsreife || ausserordentlichesStudium || gehobenerPflegedienst
 
-/-- § 72 Abs 5: Ist die Zulassung zu erteilen? EWR- oder Schweizer Staatsangehörige mit Befähigungsnachweis nach der Richtlinie 2005/36/EG, der zur Ausübung berechtigt.
-    * @key p72/abs5 -/
-def zulassungAnspruch (staatsangehoerigEwrSchweiz befaehigungsnachweis : Bool) : Wertung := if staatsangehoerigEwrSchweiz && befaehigungsnachweis then .ja else .offen
+/-- Ergebnis der Anerkennung. -/
+inductive Anerkennung where
+  /-- Zulassung ist zu erteilen. -/
+  | zulassen
+  /-- Zulassung, an eine Eignungsprüfung geknüpft. -/
+  | zulassenNachEignungspruefung
+  | offen
+  deriving DecidableEq, Repr
 
-/-- § 72 Abs 6: Ist die Zulassung an eine Eignungsprüfung zu knüpfen? Bei wesentlichen Unterschieden der nachgewiesenen Kenntnisse.
+/-- § 72 Abs 5 und 6: EWR- oder Schweizer Staatsangehörige mit Befähigungsnachweis nach der Richtlinie 2005/36/EG, der zur Ausübung berechtigt, sind zuzulassen; bei wesentlich abweichenden
+    Kenntnissen mit Eignungsprüfung.
+    * @key p72/abs5
     * @key p72/abs6 -/
-def eignungspruefungNoetig (wesentlicheUnterschiede : Wertung) : Wertung := wesentlicheUnterschiede
+def anerkennung (staatsangehoerigEwrSchweiz befaehigungsnachweis : Bool) (wesentlicheUnterschiede : Wertung) : Anerkennung :=
+  if staatsangehoerigEwrSchweiz && befaehigungsnachweis then
+    match wesentlicheUnterschiede with
+    | .ja => .zulassenNachEignungspruefung
+    | .nein => .zulassen
+    | .offen => .offen
+  else .offen
 
 /-- § 72 Abs 7: War die Entscheidung rechtzeitig (vier Monate ab Vorlage)?
     * @key p72/abs7 -/
@@ -120,8 +133,8 @@ theorem amg_pharmareferent_wege :
     darfTaetigSein ⟨false, false, false, true⟩ = true ∧ darfTaetigSein ⟨false, false, false, false⟩ = false ∧
     pruefungZulassungVoraussetzung true false false = true ∧ pruefungZulassungVoraussetzung false true false = true ∧
     pruefungZulassungVoraussetzung false false true = true ∧ pruefungZulassungVoraussetzung false false false = false ∧
-    zulassungAnspruch true true = .ja ∧ zulassungAnspruch false true = .offen ∧ zulassungAnspruch true false = .offen ∧
-    eignungspruefungNoetig .nein = .nein ∧ eignungspruefungNoetig .ja = .ja ∧
+    anerkennung true true .nein = .zulassen ∧ anerkennung true true .ja = .zulassenNachEignungspruefung ∧ anerkennung true true .offen = .offen ∧
+    anerkennung false true .nein = .offen ∧ anerkennung true false .nein = .offen ∧
     entscheidungRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 5, 11⟩ = .ja ∧ entscheidungRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 5, 12⟩ = .nein ∧
     entscheidungRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 1, 10⟩ = .offen ∧ entscheidungRechtzeitig ⟨2027, 10, 11⟩ ⟨2028, 2, 11⟩ = .ja ∧
     entscheidungRechtzeitig ⟨2027, 10, 11⟩ ⟨2028, 2, 12⟩ = .nein ∧ entscheidungRechtzeitig ⟨2027, 8, 11⟩ ⟨2027, 12, 13⟩ = .offen := by

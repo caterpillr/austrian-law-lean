@@ -91,9 +91,9 @@ def verbote (m : Muster) : List Grund :=
   (if !m.unentgeltlich then [.entgeltlich] else []) ++ (if !m.hinweis then [.ohneHinweis] else []) ++ (if !m.kleinstePackung then [.packungZuGross] else []) ++
   (if m.psychotropOderSucht then [.psychotropOderSucht] else [])
 
-/-- § 58 Abs 1 Satz 2: Darf der Empfänger das Muster weitergeben? Nur unentgeltlich.
+/-- § 58 Abs 1 Satz 2: Darf der Empfänger das Muster weitergeben? Nur ohne jedes Entgelt (`entgeltCent`).
     * @key p58/abs1/satz2 -/
-def weitergabeZulaessig (unentgeltlich : Bool) : Bool := unentgeltlich
+def weitergabeZulaessig (entgeltCent : Nat) : Bool := entgeltCent == 0
 
 /-- Der Jahrestag nach der erstmaligen Abgabe. -/
 def erstesJahrBis (erstmalig : Datum) : Datum := ⟨erstmalig.jahr + 1, erstmalig.monat, erstmalig.tag⟩
@@ -144,7 +144,7 @@ theorem amg_aerztemuster_bedingungen :
     verbote { muster with empfaenger := .andere } = [.falscherEmpfaenger] ∧
     verbote ⟨false, false, .arzt, false, false, false, false, true⟩ =
       [.keinZulassungsinhaber, .nichtZugelassenOderRegistriert, .ohneSchriftlicheAnforderung, .entgeltlich, .ohneHinweis, .packungZuGross, .psychotropOderSucht] ∧
-    weitergabeZulaessig true = true ∧ weitergabeZulaessig false = false ∧ nachweisVollstaendig true true true true = true ∧
+    weitergabeZulaessig 0 = true ∧ weitergabeZulaessig 1 = false ∧ nachweisVollstaendig true true true true = true ∧
     nachweisVollstaendig false true true true = false ∧ nachweisVollstaendig true false true true = false ∧ nachweisVollstaendig true true false true = false ∧
     nachweisVollstaendig true true true false = false := by
   decide

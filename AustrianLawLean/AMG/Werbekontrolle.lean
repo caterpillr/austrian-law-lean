@@ -24,6 +24,10 @@ Keine gefunden.
 
 Keine.
 
+## Nicht modelliert
+
+* @nicht-modelliert p56a/abs2: Die Pflicht des Bundesamts zu Maßnahmen folgt allein aus der Feststellung oder Kenntnis eines Verstoßes; keine weitere Bedingung zu rechnen.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -88,16 +92,12 @@ def kontrolleZulaessig (h : Kontrollhandlung) (erforderlich : Wertung) (betriebs
   | .unterlagenAnfordern => erforderlich
   | .betretenEinsehenKopieren => if betriebszeit || gefahrImVerzug then erforderlich else .nein
 
-/-- § 56a Abs 2: Muss das Bundesamt einschreiten? Nur wenn es einen Verstoß feststellt oder davon Kenntnis hat.
-    * @key p56a/abs2 -/
-def massnahmenPflicht (verstossBekannt : Bool) : Bool := verstossBekannt
-
-/-- Pflichten treffen nur den Inhaber; vor Ort wird außerhalb der Betriebszeiten nur bei Gefahr im Verzug kontrolliert; bei bekanntem Verstoß muss das Bundesamt handeln. -/
+/-- Pflichten treffen nur den Inhaber; vor Ort wird außerhalb der Betriebszeiten nur bei Gefahr im Verzug kontrolliert. -/
 theorem amg_infobeauftragter_und_kontrolle :
     Pflicht.informationsbeauftragten ∈ pflichten .zulassungOderRegistrierung ∧ pflichten .anderer = [] ∧
     kontrolleZulaessig .betretenEinsehenKopieren .ja true false = .ja ∧ kontrolleZulaessig .betretenEinsehenKopieren .ja false false = .nein ∧
     kontrolleZulaessig .betretenEinsehenKopieren .ja false true = .ja ∧ kontrolleZulaessig .unterlagenAnfordern .ja false false = .ja ∧
-    kontrolleZulaessig .unterlagenAnfordern .offen true true = .offen ∧ massnahmenPflicht true = true ∧ massnahmenPflicht false = false := by
+    kontrolleZulaessig .unterlagenAnfordern .offen true true = .offen := by
   decide
 
 end AustrianLawLean.AMG.Werbekontrolle

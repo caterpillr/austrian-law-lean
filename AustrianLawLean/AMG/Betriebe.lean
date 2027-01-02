@@ -111,19 +111,26 @@ inductive Ziel where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 62 Abs 2a: Braucht die Apotheke für die Abgabe eine Bewilligung nach § 63 Abs 1? `ueberUeblich`: Die Abgabe geht über den üblichen Apothekenbetrieb hinaus.
-    * @key p62/abs2a/satz1
-    * @key p62/abs2a/satz2 -/
-def lieferBewilligung (l : Liefernde) (z : Ziel) (ueberUeblich : Wertung) : Wertung :=
-  match l, z with
-  | .oeffentliche, .andereOeffentliche | .oeffentliche, .andereAnstaltsapotheke | .oeffentliche, .fremdeKrankenanstalt | .oeffentliche, .eigeneKrankenanstalt => ueberUeblich
-  | .anstalt, .andereAnstaltsapotheke | .anstalt, .fremdeKrankenanstalt => if ueberUeblich = .ja then .ja else .offen
-  | .anstalt, .eigeneKrankenanstalt => .nein
-  | _, _ => .offen
+/-- Wofür die Bewilligung gefragt ist. -/
+inductive Vorgang where
+  /-- Lieferung an ein Ziel; `ueberUeblich`: über den üblichen Apothekenbetrieb hinaus. -/
+  | lieferung (ziel : Ziel) (ueberUeblich : Wertung)
+  /-- Neuverblisterung; `mehrPersonen`: für mehr als die im üblichen Betrieb versorgten Personen. -/
+  | neuverblisterung (mehrPersonen : Wertung)
+  deriving DecidableEq, Repr
 
-/-- § 62 Abs 2b: Braucht die Apotheke für die Neuverblisterung eine Betriebsbewilligung? Nur wenn an mehr als die im üblichen Betrieb versorgten Personen abgegeben wird (`mehrPersonen`).
+/-- § 62 Abs 2a und 2b: Braucht die Apotheke eine Bewilligung nach § 63 Abs 1?
+    * @key p62/abs2a/satz1
+    * @key p62/abs2a/satz2
     * @key p62/abs2b -/
-def neuverblisterungBewilligung (mehrPersonen : Wertung) : Wertung := mehrPersonen
+def apothekenBewilligung (l : Liefernde) : Vorgang → Wertung
+  | .neuverblisterung mehr => mehr
+  | .lieferung z ueber =>
+      match l, z with
+      | .oeffentliche, .andereOeffentliche | .oeffentliche, .andereAnstaltsapotheke | .oeffentliche, .fremdeKrankenanstalt | .oeffentliche, .eigeneKrankenanstalt => ueber
+      | .anstalt, .andereAnstaltsapotheke | .anstalt, .fremdeKrankenanstalt => if ueber = .ja then .ja else .offen
+      | .anstalt, .eigeneKrankenanstalt => .nein
+      | _, _ => .offen
 
 /-- Apotheken im üblichen Betrieb, Hausapotheken, §-59-Gewerbe und Heeressanitätseinrichtungen sind keine Betriebe; jede sonstige Herstellung ist einer. -/
 theorem amg_apotheken_sind_keine_betriebe :
@@ -136,12 +143,12 @@ theorem amg_apotheken_sind_keine_betriebe :
 
 /-- Liefert eine Apotheke über den üblichen Betrieb hinaus an Apotheken oder Krankenanstalten, braucht sie die Bewilligung; die Anstaltsapotheke braucht sie für ihre eigene Anstalt nie. -/
 theorem amg_apotheke_ueber_betrieb_braucht_bewilligung :
-    lieferBewilligung .oeffentliche .andereOeffentliche .ja = .ja ∧ lieferBewilligung .oeffentliche .fremdeKrankenanstalt .nein = .nein ∧
-    lieferBewilligung .oeffentliche .andereAnstaltsapotheke .offen = .offen ∧ lieferBewilligung .oeffentliche .eigeneKrankenanstalt .ja = .ja ∧
-    lieferBewilligung .anstalt .andereAnstaltsapotheke .ja = .ja ∧ lieferBewilligung .anstalt .fremdeKrankenanstalt .nein = .offen ∧
-    lieferBewilligung .anstalt .eigeneKrankenanstalt .ja = .nein ∧ lieferBewilligung .anstalt .andereOeffentliche .ja = .offen ∧
-    lieferBewilligung .oeffentliche .sonstige .ja = .offen ∧ neuverblisterungBewilligung .ja = .ja ∧ neuverblisterungBewilligung .nein = .nein ∧
-    neuverblisterungBewilligung .offen = .offen := by
+    apothekenBewilligung .oeffentliche (.lieferung .andereOeffentliche .ja) = .ja ∧ apothekenBewilligung .oeffentliche (.lieferung .fremdeKrankenanstalt .nein) = .nein ∧
+    apothekenBewilligung .oeffentliche (.lieferung .andereAnstaltsapotheke .offen) = .offen ∧ apothekenBewilligung .oeffentliche (.lieferung .eigeneKrankenanstalt .ja) = .ja ∧
+    apothekenBewilligung .anstalt (.lieferung .andereAnstaltsapotheke .ja) = .ja ∧ apothekenBewilligung .anstalt (.lieferung .fremdeKrankenanstalt .nein) = .offen ∧
+    apothekenBewilligung .anstalt (.lieferung .eigeneKrankenanstalt .ja) = .nein ∧ apothekenBewilligung .anstalt (.lieferung .andereOeffentliche .ja) = .offen ∧
+    apothekenBewilligung .oeffentliche (.lieferung .sonstige .ja) = .offen ∧ apothekenBewilligung .oeffentliche (.neuverblisterung .ja) = .ja ∧ apothekenBewilligung .anstalt (.neuverblisterung .nein) = .nein ∧
+    apothekenBewilligung .anstalt (.neuverblisterung .offen) = .offen := by
   decide
 
 end AustrianLawLean.AMG.Betriebe

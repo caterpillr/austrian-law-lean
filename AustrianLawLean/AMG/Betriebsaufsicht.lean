@@ -33,6 +33,8 @@ Keine gefunden.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p71a/abs1/satz3: Register des Bundesamts.
+* @nicht-modelliert p71a/abs1/satz4: Veröffentlichung des Registers.
 * @nicht-modelliert p67/abs1/satz2: Verordnungsermächtigung für die Landeshauptleute.
 * @nicht-modelliert p67/abs1a: Inspektions- und Probenplan zwischen Bundesamt und Minister (Genehmigungsfiktion unter Behörden); keine Rechtsfolge für Betriebe.
 * @nicht-modelliert p67/abs1b: Inspektion der Anstaltsapotheken bei Prüfpräparaten; Zuständigkeit.
@@ -86,18 +88,38 @@ def ankuendigungPflicht (gefahrImVerzug wirksamkeitGefaehrdet : Wertung) : Wertu
 def amtshandlungZulaessig (aufnahmen beweissicherungNoetig betriebszeit gefahrImVerzug : Bool) : Bool :=
   (betriebszeit || gefahrImVerzug) && (!aufnahmen || beweissicherungNoetig)
 
-/-- § 68 Abs 3: Gebührt Entschädigung für amtlich gezogene Proben?
+/-- § 68 Abs 3: Gebührt Entschädigung für eine nach Abs 1 genommene Probe? Für andere Proben sagt die Stelle nichts.
     * @key p68/abs3 -/
-def probenEntschaedigung : Bool := false
+def probenEntschaedigung (nachAbs1Genommen : Bool) : Wertung := if nachAbs1Genommen then .nein else .offen
 
-/-- § 68 Abs 5: Was folgt aus einer Überprüfung? `entspricht`: Der Betrieb entspricht Abschnitt, Verordnungen und Bewilligung. Innerhalb von 90 Tagen Zertifikat oder Bescheid.
+/-- Stand des Zertifikats. -/
+inductive Zertifikat where
+  /-- Zertifikat auszustellen. -/
+  | ausstellen
+  /-- Mit Bescheid festzustellen, dass die Voraussetzungen fehlen. -/
+  | negativerBescheid
+  /-- Zurückzunehmen (Voraussetzungen fehlten). -/
+  | zuruecknehmen
+  /-- Zu widerrufen (nicht mehr gegeben). -/
+  | widerrufen
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 68 Abs 5: Was folgt aus einer Überprüfung? `entspricht`: Der Betrieb entspricht Abschnitt, Verordnungen und Bewilligung; `fehltenVonAnfang` und `nichtMehrGegeben` betreffen ein schon
+    ausgestelltes Zertifikat.
     * @key p68/abs5/satz1
-    * @key p68/abs5/satz2
-    * @key p68/abs5/satz3 -/
-def zertifikat (entspricht : Wertung) : Wertung := entspricht
+    * @key p68/abs5/satz3
+    * @key p68/abs5/satz4
+    * @key p68/abs5/satz5 -/
+def zertifikat (entspricht : Wertung) (fehltenVonAnfang nichtMehrGegeben : Bool) : Zertifikat :=
+  if fehltenVonAnfang then .zuruecknehmen else if nichtMehrGegeben then .widerrufen
+  else match entspricht with
+    | .ja => .ausstellen
+    | .nein => .negativerBescheid
+    | .offen => .offen
 
 /-- § 68 Abs 5: War Zertifikat oder Bescheid rechtzeitig (90 Tage nach Abschluss)?
-    * @key p68/abs5/satz1 -/
+    * @key p68/abs5/satz2 -/
 def zertifikatFristGewahrt (abschluss am : Datum) : Wertung :=
   if Datum.lt am abschluss then .offen else rechtzeitigMitOderOhneVerschiebung (Datum.ofTag (abschluss.toTag + 90)) am
 
@@ -106,23 +128,28 @@ def zertifikatFristGewahrt (abschluss am : Datum) : Wertung :=
     * @key p68/abs5/satz5 -/
 def zertifikatEntziehen (fehltenVonAnfang nichtMehrGegeben : Bool) : Bool := fehltenVonAnfang || nichtMehrGegeben
 
-/-- Welche Maßnahme. -/
-inductive Massnahme where
-  /-- Schließung, Stilllegung oder sonstige Verhinderung (Z 1). -/
-  | schliessungOderStilllegung
-  /-- Auflagen (Z 2). -/
-  | auflagen
+/-- Wie bei Gefahr vorzugehen ist. -/
+inductive Gefahrreaktion where
+  /-- Keine drohende Gefahr: § 69 greift nicht. -/
+  | keine
+  /-- Maßnahmen nach Abs 1 (Schließung, Stilllegung oder Auflagen) nach dem Ausmaß der Gefährdung. -/
+  | massnahmen
+  /-- Auch ohne vorausgegangenes Verfahren an Ort und Stelle (Abs 2). -/
+  | sofort
+  | offen
   deriving DecidableEq, Repr
 
-/-- § 69 Abs 1: Bei drohender Gefahr ist entsprechend dem Ausmaß eine der Maßnahmen zu verfügen; welche, entscheidet das Ausmaß. Ohne drohende Gefahr greift § 69 nicht.
+/-- § 69 Abs 1 und 2: Was darf oder muss das Bundesamt? `drohend`: drohende Gefahr für die Gesundheit; `unmittelbar`: unmittelbar drohende Gefahr.
     * @key p69/abs1/satz1
     * @key p69/abs1/z1
-    * @key p69/abs1/z2 -/
-def massnahmeMoeglich (drohendeGefahr : Wertung) (_ : Massnahme) : Wertung := drohendeGefahr
-
-/-- § 69 Abs 2: Darf ohne vorausgegangenes Verfahren an Ort und Stelle gehandelt werden? Bei unmittelbar drohender Gefahr.
+    * @key p69/abs1/z2
     * @key p69/abs2 -/
-def sofortOhneVerfahren (unmittelbarDrohend : Wertung) : Wertung := unmittelbarDrohend
+def gefahrReaktion (drohend unmittelbar : Wertung) : Gefahrreaktion :=
+  if unmittelbar = .ja then .sofort
+  else match drohend with
+    | .ja => .massnahmen
+    | .nein => .keine
+    | .offen => .offen
 
 /-- Ist die ohne Verfahren getroffene Maßnahme am Tag `heute` noch wirksam? `bescheid`: Tag des schriftlichen Bescheids. Der letzte Tag der zwei Wochen ist `massnahme + 14`. -/
 def massnahmeWirksam (massnahme heute : Datum) (bescheid : Option Datum) : Wertung :=
@@ -150,38 +177,56 @@ def betrauung (berufsvorbildung praktischeAusbildung : Bool) : Wertung := if ber
     * @key p71/abs1/z3 -/
 def krankheitsmeldung (krankheitBeeintraechtigt ansteckungAusgesetzt verdacht : Bool) : Bool := krankheitBeeintraechtigt || ansteckungAusgesetzt || verdacht
 
-/-- § 71 Abs 1 Schlussteil: Darf die Person wieder arbeiten? Erst wenn die Leitung sich durch ein ärztliches Zeugnis überzeugt hat.
+/-- § 71 Abs 1 Schlussteil: Darf die Person arbeiten? Ohne Meldegrund ja; mit Meldegrund erst wieder, wenn sich die Leitung durch ein ärztliches Zeugnis überzeugt hat.
     * @key p71/abs1/s1 -/
-def wiederaufnahme (zeugnisUeberzeugt : Bool) : Bool := zeugnisUeberzeugt
+def darfArbeiten (meldegrund zeugnisUeberzeugt : Bool) : Bool := !meldegrund || zeugnisUeberzeugt
 
-/-- § 71 Abs 2: Ist die ärztliche Untersuchung erfüllt? Vor Aufnahme und danach einmal jährlich; `untersuchtVorBeginn`, `jaehrlich`.
-    * @key p71/abs2 -/
-def untersuchungErfuellt (untersuchtVorBeginn jaehrlichUntersucht : Bool) : Bool := untersuchtVorBeginn && jaehrlichUntersucht
-
-/-- § 71 Abs 3: Nachweisliche Belehrung zu Beginn des Dienstverhältnisses.
+/-- § 71 Abs 2 und 3: Sind die Pflichten der Leitung erfüllt? Ärztliche Untersuchung vor Aufnahme und einmal jährlich, nachweisliche Belehrung zu Beginn.
+    * @key p71/abs2
     * @key p71/abs3 -/
-def belehrungErfuellt (zuBeginnNachweislich : Bool) : Bool := zuBeginnNachweislich
+def leitungspflichtenErfuellt (untersuchtVorBeginn jaehrlichUntersucht belehrtNachweislich : Bool) : Bool := untersuchtVorBeginn && jaehrlichUntersucht && belehrtNachweislich
 
-/-- § 71a Abs 1: Muss sich der Vermittler beim Bundesamt melden? Mit Sitz in Österreich.
+/-- Anlass einer Meldung des Vermittlers. -/
+inductive Meldeanlass where
+  /-- Die Tätigkeit selbst. -/
+  | taetigkeit
+  /-- Änderung der gemeldeten Daten. -/
+  | aenderung
+  deriving DecidableEq, Repr
+
+/-- Was zu melden ist. -/
+inductive Vermittlermeldung where
+  | keine
+  /-- Name, Firmenname und Anschrift melden (Satz 1 nennt keine Frist). -/
+  | melden
+  /-- Unverzüglich melden. -/
+  | unverzueglich
+  deriving DecidableEq, Repr
+
+/-- § 71a Abs 1: Was muss der Vermittler dem Bundesamt melden? Mit Sitz in Österreich.
     * @key p71a/abs1/satz1
-    * @key p71a/abs1/satz3
-    * @key p71a/abs1/satz4 -/
-def vermittlerMeldung (sitzInOesterreich : Bool) : Bool := sitzInOesterreich
-
-/-- § 71a Abs 1 Satz 2: Muss eine Änderung der Daten unverzüglich gemeldet werden?
     * @key p71a/abs1/satz2 -/
-def vermittlerAenderung (sitzInOesterreich datenGeaendert : Bool) : Bool := sitzInOesterreich && datenGeaendert
+def vermittlerMeldung (sitzInOesterreich : Bool) : Meldeanlass → Vermittlermeldung
+  | .taetigkeit => if sitzInOesterreich then .melden else .keine
+  | .aenderung => if sitzInOesterreich then .unverzueglich else .keine
 
-/-- § 71a Abs 2: Ist die Registrierung zu versagen oder zu löschen? Wenn die Voraussetzungen fehlen oder nachträglich weggefallen sind.
+/-- Ergebnis der Registrierung. -/
+inductive Registrierung where
+  /-- Mit Bescheid zu versagen oder zu löschen. -/
+  | versagenOderLoeschen
+  | registriert
+  /-- Registriert, mit Bestätigung auf Antrag. -/
+  | registriertMitBestaetigung
+  deriving DecidableEq, Repr
+
+/-- § 71a Abs 2: Registrierung und Bestätigung.
+    * @key p71a/abs2/satz1
     * @key p71a/abs2/satz2 -/
-def vermittlerRegistrierungAblehnen (voraussetzungenErfuellt : Bool) : Bool := !voraussetzungenErfuellt
-
-/-- § 71a Abs 2 Satz 1: Eine Bestätigung über die Registrierung gibt es auf Antrag.
-    * @key p71a/abs2/satz1 -/
-def bestaetigungAufAntrag (registriert antrag : Bool) : Bool := registriert && antrag
+def vermittlerRegistrierung (voraussetzungenErfuellt bestaetigungBeantragt : Bool) : Registrierung :=
+  if !voraussetzungenErfuellt then .versagenOderLoeschen else if bestaetigungBeantragt then .registriertMitBestaetigung else .registriert
 
 /-- § 94i Abs 5: War die Registrierung eines schon vorher tätigen Vermittlers rechtzeitig (zwei Monate nach Kundmachung am 12. März 2013)? Der 12. Mai 2013 ist ein Sonntag.
-    * @key p94i/abs5 -/
+    Kein Stellenschlüssel: § 94i gehört zu Paket 4. -/
 def altvermittlerRechtzeitig (registriertAm : Datum) : Wertung := rechtzeitigAvgOderArt5 ⟨2013, 5, 12⟩ registriertAm
 
 /-- Eine Maßnahme ohne Verfahren gilt ohne schriftlichen Bescheid binnen zwei Wochen als aufgehoben: Am 14. Tag wirkt sie noch, danach nicht; ein rechtzeitiger Bescheid hält sie. -/
@@ -199,26 +244,27 @@ theorem amg_pruefintervalle :
     ankuendigungPflicht .offen .nein = .offen := by
   decide
 
-/-- Rechte der Prüfer, Zertifikat und Fristen. -/
+/-- Rechte der Prüfer, Zertifikat und Gefahr. -/
 theorem amg_amtshandlungen :
     amtshandlungZulaessig false false true false = true ∧ amtshandlungZulaessig false false false false = false ∧ amtshandlungZulaessig false false false true = true ∧
-    amtshandlungZulaessig true false true false = false ∧ amtshandlungZulaessig true true true false = true ∧ probenEntschaedigung = false ∧
-    zertifikat .ja = .ja ∧ zertifikat .nein = .nein ∧ zertifikatFristGewahrt ⟨2027, 3, 1⟩ ⟨2027, 5, 28⟩ = .ja ∧ zertifikatFristGewahrt ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ = .nein ∧
-    zertifikatFristGewahrt ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .offen ∧ zertifikatEntziehen false true = true ∧ zertifikatEntziehen true false = true ∧
-    zertifikatEntziehen false false = false ∧ massnahmeMoeglich .nein .auflagen = .nein ∧ massnahmeMoeglich .ja .schliessungOderStilllegung = .ja ∧
-    sofortOhneVerfahren .nein = .nein ∧ sofortOhneVerfahren .ja = .ja := by
+    amtshandlungZulaessig true false true false = false ∧ amtshandlungZulaessig true true true false = true ∧ probenEntschaedigung true = .nein ∧ probenEntschaedigung false = .offen ∧
+    zertifikat .ja false false = .ausstellen ∧ zertifikat .nein false false = .negativerBescheid ∧ zertifikat .offen false false = .offen ∧
+    zertifikat .ja true false = .zuruecknehmen ∧ zertifikat .ja false true = .widerrufen ∧ zertifikat .nein true true = .zuruecknehmen ∧
+    zertifikatFristGewahrt ⟨2027, 3, 1⟩ ⟨2027, 5, 28⟩ = .ja ∧ zertifikatFristGewahrt ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ = .nein ∧ zertifikatFristGewahrt ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .offen ∧
+    gefahrReaktion .nein .nein = .keine ∧ gefahrReaktion .ja .nein = .massnahmen ∧ gefahrReaktion .ja .ja = .sofort ∧ gefahrReaktion .offen .nein = .offen ∧
+    gefahrReaktion .ja .offen = .massnahmen := by
   decide +kernel
 
 /-- Personal und Vermittler. -/
 theorem amg_personal_und_vermittler :
     betrauung true true = .offen ∧ betrauung false true = .nein ∧ betrauung true false = .nein ∧ krankheitsmeldung false false false = false ∧
     krankheitsmeldung true false false = true ∧ krankheitsmeldung false true false = true ∧ krankheitsmeldung false false true = true ∧
-    wiederaufnahme false = false ∧ wiederaufnahme true = true ∧ untersuchungErfuellt true true = true ∧ untersuchungErfuellt false true = false ∧
-    untersuchungErfuellt true false = false ∧ belehrungErfuellt false = false ∧ belehrungErfuellt true = true ∧ vermittlerMeldung false = false ∧
-    vermittlerMeldung true = true ∧ vermittlerAenderung true true = true ∧ vermittlerAenderung false true = false ∧ vermittlerAenderung true false = false ∧
-    vermittlerRegistrierungAblehnen true = false ∧ vermittlerRegistrierungAblehnen false = true ∧ bestaetigungAufAntrag true true = true ∧
-    bestaetigungAufAntrag false true = false ∧ bestaetigungAufAntrag true false = false ∧ altvermittlerRechtzeitig ⟨2013, 5, 10⟩ = .ja ∧
-    altvermittlerRechtzeitig ⟨2013, 5, 12⟩ = .ja ∧ altvermittlerRechtzeitig ⟨2013, 5, 13⟩ = .ja ∧ altvermittlerRechtzeitig ⟨2013, 5, 14⟩ = .nein := by
+    darfArbeiten false false = true ∧ darfArbeiten true false = false ∧ darfArbeiten true true = true ∧ leitungspflichtenErfuellt true true true = true ∧
+    leitungspflichtenErfuellt false true true = false ∧ leitungspflichtenErfuellt true false true = false ∧ leitungspflichtenErfuellt true true false = false ∧
+    vermittlerMeldung false .taetigkeit = .keine ∧ vermittlerMeldung true .taetigkeit = .melden ∧ vermittlerMeldung true .aenderung = .unverzueglich ∧
+    vermittlerMeldung false .aenderung = .keine ∧ vermittlerRegistrierung false true = .versagenOderLoeschen ∧ vermittlerRegistrierung true false = .registriert ∧
+    vermittlerRegistrierung true true = .registriertMitBestaetigung ∧ altvermittlerRechtzeitig ⟨2013, 5, 10⟩ = .ja ∧ altvermittlerRechtzeitig ⟨2013, 5, 13⟩ = .ja ∧
+    altvermittlerRechtzeitig ⟨2013, 5, 14⟩ = .nein := by
   decide +kernel
 
 end AustrianLawLean.AMG.Betriebsaufsicht
