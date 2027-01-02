@@ -44,6 +44,8 @@ Lesarten (1. Jänner und 1. Juni) ist das Ergebnis offen; der Tag ist Eingabe (`
   Sonntag) wird nicht auf den nächsten Werktag verschoben: Es ist keine Frist für eine Eingabe bei einer Behörde.
 * § 235 Abs 3 Satz 2 nennt Ausbildungen „gemäß § 8 Abs. 5 in Verbindung mit § 10 Abs. 12 und 11 Abs. 9“ der alten Fassung;
   worum es sich handelt, wird nicht ausgelegt, sie sind eine eigene Art der Eingabe.
+* § 235 Abs 4 Satz 3 und 4: Die Meldung von Umstrukturierung und Standortverlegung steht bei den Übergangsregeln zur Novelle
+  2014; ob sie auch für neu anerkannte Einrichtungen gilt, sagt die Stelle nicht ausdrücklich. Entschieden wird das nicht.
 * § 261 Abs 3: Eine Anerkennung nach dem Recht ab 1. Juni 2026 selbst ist nicht Gegenstand.
 
 ## Nicht modelliert
@@ -114,8 +116,8 @@ inductive Recht where
   deriving DecidableEq, Repr
 
 /-- @key 10011138/p235/abs3/satz1, 10011138/p235/abs3/satz2, 10011138/p235/abs5
-    § 235 Abs 3 und 5 mit §§ 256 und 260: Welches Recht gilt für die begonnene Ausbildung? Die Bedingungen „begonnen und in die
-    Ärzteliste eingetragen“ gelten zusammen. -/
+    § 235 Abs 3 und 5 mit §§ 256 und 260: Welches Recht gilt für die begonnene Ausbildung? Beginn und Eintragung in die Ärzteliste müssen
+    zusammen vorliegen. -/
 def anwendbaresRecht (a : Beginn) : Recht :=
   if Datum.le a.beginn ⟨2015, 5, 31⟩ then
     (if a.eingetragen then .fassung46aus2014 else .offen)
@@ -135,13 +137,17 @@ def beginnNachNovelle2014Zulaessig (beginn : Datum) : Bool := Datum.le ⟨2015, 
 /-- @key 10011138/p235/abs3/satz3, 10011138/p235/abs3/satz1
     § 235 Abs 3 und § 260: Darf die begonnene Ausbildung so noch abgeschlossen werden? `ao2006`: sie läuft nach der
     Ausbildungsordnung 2006; `weg` und `abschluss` wie in `Facharztausbildung.darfAbschliessen` (bei einem Übertritt der Tag
-    des Übertritts). Ohne passende Übergangsregel offen. -/
+    des Übertritts; vor dem 1. Juni 2026 ist noch keiner möglich, dann offen). Die Grenze des 30. Juni 2030 gilt nach dem
+    Wortlaut für „sämtliche“ Ausbildungen nach der Ausbildungsordnung 2006. Ohne passende Übergangsregel offen. -/
 def darfNachAltemRechtAbschliessen (a : Beginn) (ao2006 : Bool) (weg : Facharztausbildung.Weg260) (abschluss : Datum) :
     Wertung :=
-  match anwendbaresRecht a with
-  | .fassung46aus2014 => .ofBool (!(ao2006 && Datum.lt ⟨2030, 6, 30⟩ abschluss))
-  | .paragraph260 => .ofBool (Facharztausbildung.darfAbschliessen a.beginn a.eingetragen weg abschluss)
-  | .neueAllgemeinmedizin | .ohneSonderregel | .offen => .offen
+  if ao2006 && Datum.lt ⟨2030, 6, 30⟩ abschluss then .nein
+  else match anwendbaresRecht a with
+    | .fassung46aus2014 => .ja
+    | .paragraph260 =>
+      if weg == .uebertritt && Datum.lt abschluss ⟨2026, 6, 1⟩ then .offen
+      else .ofBool (Facharztausbildung.darfAbschliessen a.beginn a.eingetragen weg abschluss)
+    | .neueAllgemeinmedizin | .ohneSonderregel | .offen => .offen
 
 /-! ## Approbierte Ärzte, Lehrpraxis, Gesamtdauer (§ 235 Abs 2 und 7) -/
 
@@ -269,15 +275,16 @@ def altesRechtFuerEinrichtung (angelegenheitNachPar13a : Bool) : Bool := !angele
 
 /-- @key 10011138/p261/abs3
     § 261 Abs 3: Ist der Antrag auf Anerkennung nach §§ 9, 12, 12a oder 13 in der neuen Fassung rechtzeitig (bis 31. Mai 2027,
-    ein Montag)? -/
-def antragNeueAnerkennungRechtzeitig (antrag : Datum) : Bool := Datum.le antrag ⟨2027, 5, 31⟩
+    ein Montag)? Diese Fassung gilt seit 1. Juni 2026 (§ 263 Abs 3); ein früherer Antrag ergibt offen. -/
+def antragNeueAnerkennungRechtzeitig (antrag : Datum) : Wertung :=
+  if Datum.lt antrag ⟨2026, 6, 1⟩ then .offen else .ofBool (Datum.le antrag ⟨2027, 5, 31⟩)
 
 /-- @key 10011138/p261/abs3
     § 261 Abs 3: Gilt die alte Einrichtung als anerkannt für Allgemeinmedizin und Familienmedizin? Bis 31. Mai 2029, sofern der
     Antrag bis 31. Mai 2027 gestellt wurde. `.offen` heißt: § 261 Abs 3 trägt nicht (eine neue Anerkennung selbst kann). -/
 def alsNeueEinrichtungAnerkannt (anerkanntAllgemeinmedizin : Bool) (antrag : Option Datum) (tag : Datum) : Wertung :=
   if anerkanntAllgemeinmedizin && Datum.lt ⟨2026, 5, 31⟩ tag && Datum.le tag ⟨2029, 5, 31⟩ &&
-      (match antrag with | some a => antragNeueAnerkennungRechtzeitig a | none => false) then .ja
+      (match antrag with | some a => antragNeueAnerkennungRechtzeitig a == .ja | none => false) then .ja
   else .offen
 
 /-! ## Sätze -/
@@ -311,7 +318,8 @@ theorem aerzteg_ao2006_bis_juni_2030 :
     darfNachAltemRechtAbschliessen (muster .allgemeinmedizin ⟨2025, 1, 1⟩) false .bisherigesRecht ⟨2032, 5, 31⟩ = .ja ∧
     darfNachAltemRechtAbschliessen (muster .allgemeinmedizin ⟨2025, 1, 1⟩) false .bisherigesRecht ⟨2032, 6, 1⟩ = .nein ∧
     darfNachAltemRechtAbschliessen (muster .allgemeinmedizin ⟨2025, 1, 1⟩) false .uebertritt ⟨2026, 6, 1⟩ = .ja ∧
-    darfNachAltemRechtAbschliessen (muster .allgemeinmedizin ⟨2025, 1, 1⟩) false .uebertritt ⟨2026, 5, 31⟩ = .nein ∧
+    darfNachAltemRechtAbschliessen (muster .allgemeinmedizin ⟨2025, 1, 1⟩) false .uebertritt ⟨2026, 5, 31⟩ = .offen ∧
+    darfNachAltemRechtAbschliessen (muster .facharzt ⟨2020, 1, 1⟩) true .bisherigesRecht ⟨2030, 7, 1⟩ = .nein ∧
     darfNachAltemRechtAbschliessen (muster .facharzt ⟨2020, 1, 1⟩) false .bisherigesRecht ⟨2027, 1, 1⟩ = .offen ∧
     darfNachAltemRechtAbschliessen (muster .allgemeinmedizin ⟨2027, 1, 1⟩) false .uebertritt ⟨2027, 1, 1⟩ = .offen := by
   decide
@@ -322,7 +330,7 @@ theorem aerzteg_lehrpraxis_neun_zwoelf_monate :
     lehrpraxisMonate ⟨2026, 12, 31⟩ = some 9 ∧ lehrpraxisMonate ⟨2027, 1, 1⟩ = none ∧
     lehrpraxisMonate ⟨2027, 5, 31⟩ = none ∧ lehrpraxisMonate ⟨2027, 6, 1⟩ = some 12 ∧
     gesamtMonate ⟨2022, 5, 31⟩ = none ∧ gesamtMonate ⟨2022, 6, 1⟩ = some 45 ∧
-    gesamtMonate ⟨2026, 12, 31⟩ = some 45 ∧ gesamtMonate ⟨2027, 1, 1⟩ = none ∧ gesamtMonate ⟨2027, 6, 1⟩ = some 48 ∧
+    gesamtMonate ⟨2026, 12, 31⟩ = some 45 ∧ gesamtMonate ⟨2027, 1, 1⟩ = none ∧ gesamtMonate ⟨2027, 5, 31⟩ = none ∧ gesamtMonate ⟨2027, 6, 1⟩ = some 48 ∧
     erstversorgungsAnteilMoeglich ⟨2022, 5, 31⟩ = .offen ∧ erstversorgungsAnteilMoeglich ⟨2022, 6, 1⟩ = .ja := by
   decide
 
@@ -335,6 +343,9 @@ theorem aerzteg_alte_einrichtung_bis_2029 :
     alsNeueEinrichtungAnerkannt true (some ⟨2026, 6, 1⟩) ⟨2026, 5, 31⟩ = .offen ∧
     alsNeueEinrichtungAnerkannt true none ⟨2028, 1, 1⟩ = .offen ∧
     alsNeueEinrichtungAnerkannt false (some ⟨2027, 5, 31⟩) ⟨2028, 1, 1⟩ = .offen ∧
+    antragNeueAnerkennungRechtzeitig ⟨2026, 5, 31⟩ = .offen ∧ antragNeueAnerkennungRechtzeitig ⟨2027, 5, 31⟩ = .ja ∧
+    antragNeueAnerkennungRechtzeitig ⟨2027, 6, 1⟩ = .nein ∧
+    alsNeueEinrichtungAnerkannt true (some ⟨2026, 5, 31⟩) ⟨2028, 1, 1⟩ = .offen ∧
     weiterFuerAllgemeinmedizin true ⟨2026, 6, 1⟩ = .ja ∧ weiterFuerAllgemeinmedizin true ⟨2026, 5, 31⟩ = .offen ∧
     weiterFuerAllgemeinmedizin false ⟨2030, 1, 1⟩ = .offen ∧ altesRechtFuerEinrichtung false = true ∧
     altesRechtFuerEinrichtung true = false := by

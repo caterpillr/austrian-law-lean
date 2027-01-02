@@ -286,10 +286,10 @@ def paragraph250Traegt (l : Lage250) (tag : Datum) : Bool :=
      | none => false)
 
 /-- @key 10011138/p250/t1/satz1
-    § 250: Darf die Person so tätig sein? Nur in Zusammenarbeit mit im Inland selbständig Berechtigten; sonst trägt § 250
-    nicht. -/
-def ausuebungNach250 (l : Lage250) (tag : Datum) (inZusammenarbeit : Bool) : Wertung :=
-  if paragraph250Traegt l tag && inZusammenarbeit then .ja else .offen
+    § 250: Darf die Person so tätig sein? Nur wer in die Ärzteliste eingetragen ist und in Zusammenarbeit mit im Inland
+    selbständig Berechtigten arbeitet; sonst trägt § 250 nicht. -/
+def ausuebungNach250 (l : Lage250) (tag : Datum) (eingetragen inZusammenarbeit : Bool) : Wertung :=
+  if paragraph250Traegt l tag && eingetragen && inZusammenarbeit then .ja else .offen
 
 /-! ## Hausapotheke melden (§ 254b Abs 1) -/
 
@@ -301,7 +301,8 @@ def hausapothekeZuMelden (selbststaendigBerechtigt bewilligungAm1Juli2026 : Bool
 
 /-- @key 10011138/p254b/abs1
     § 254b Abs 1: „bis spätestens 30. Juni 2027“ (ein Mittwoch). -/
-def hausapothekenMeldungRechtzeitig (meldung : Datum) : Bool := Datum.le meldung ⟨2027, 6, 30⟩
+def hausapothekenMeldungRechtzeitig (meldung : Datum) : Wertung :=
+  if Datum.lt meldung ⟨2026, 7, 1⟩ then .offen else .ofBool (Datum.le meldung ⟨2027, 6, 30⟩)
 
 /-! ## Sätze -/
 
@@ -340,8 +341,10 @@ theorem aerzteg_krisenberechtigung_bis_august_2028 :
     paragraph250Traegt { muster250 with berechtigt36b := false } ⟨2027, 1, 1⟩ = false ∧
     paragraph250Traegt { muster250 with erfuellt4Abs3 := true } ⟨2027, 1, 1⟩ = false ∧
     paragraph250Traegt { muster250 with uebtImInlandAus := false } ⟨2027, 1, 1⟩ = false ∧
-    ausuebungNach250 muster250 ⟨2027, 1, 1⟩ true = .ja ∧ ausuebungNach250 muster250 ⟨2027, 1, 1⟩ false = .offen ∧
-    ausuebungNach250 muster250 ⟨2028, 8, 2⟩ true = .offen := by
+    ausuebungNach250 muster250 ⟨2027, 1, 1⟩ true true = .ja ∧
+    ausuebungNach250 muster250 ⟨2027, 1, 1⟩ false true = .offen ∧
+    ausuebungNach250 muster250 ⟨2027, 1, 1⟩ true false = .offen ∧
+    ausuebungNach250 muster250 ⟨2028, 8, 2⟩ true true = .offen := by
   decide
 
 /-- Alter Notarztlehrgang: Beginn bis 30. Juni 2022, Abschluss und Fortbildung. -/
@@ -372,8 +375,9 @@ example :
     fondsPositionBleibt true .versorgung = .ja ∧ fondsPositionBleibt true .unterstuetzung = .ja ∧
     fondsPositionBleibt true .andere = .offen ∧ fondsPositionBleibt false .versorgung = .offen ∧
     hausapothekeZuMelden true true = true ∧ hausapothekeZuMelden false true = false ∧
-    hausapothekeZuMelden true false = false ∧ hausapothekenMeldungRechtzeitig ⟨2027, 6, 30⟩ = true ∧
-    hausapothekenMeldungRechtzeitig ⟨2027, 7, 1⟩ = false := by
+    hausapothekeZuMelden true false = false ∧ hausapothekenMeldungRechtzeitig ⟨2026, 6, 30⟩ = .offen ∧
+    hausapothekenMeldungRechtzeitig ⟨2026, 7, 1⟩ = .ja ∧ hausapothekenMeldungRechtzeitig ⟨2027, 6, 30⟩ = .ja ∧
+    hausapothekenMeldungRechtzeitig ⟨2027, 7, 1⟩ = .nein := by
   decide
 
 end AustrianLawLean.AerzteG.UebergangBerechtigungen

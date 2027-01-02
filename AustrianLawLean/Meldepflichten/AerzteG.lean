@@ -59,8 +59,8 @@ theorem aerzteg_zeile_standort :
 /-- Hausapotheke am 1. Juli 2026: Am 30. Juni 2027 ist die Meldung rechtzeitig, am 1. Juli nicht mehr. -/
 theorem aerzteg_zeile_hausapotheke :
     AustrianLawLean.AerzteG.UebergangBerechtigungen.hausapothekeZuMelden true true = true ∧
-    AustrianLawLean.AerzteG.UebergangBerechtigungen.hausapothekenMeldungRechtzeitig ⟨2027, 6, 30⟩ = true ∧
-    AustrianLawLean.AerzteG.UebergangBerechtigungen.hausapothekenMeldungRechtzeitig ⟨2027, 7, 1⟩ = false := by
+    AustrianLawLean.AerzteG.UebergangBerechtigungen.hausapothekenMeldungRechtzeitig ⟨2027, 6, 30⟩ = .ja ∧
+    AustrianLawLean.AerzteG.UebergangBerechtigungen.hausapothekenMeldungRechtzeitig ⟨2027, 7, 1⟩ = .nein := by
   decide
 
 end AustrianLawLean.Meldepflichten.AerzteG

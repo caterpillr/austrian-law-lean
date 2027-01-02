@@ -159,6 +159,7 @@ example :
     haftpflichtNachweisRechtzeitig true ⟨2010, 8, 19⟩ ⟨2011, 8, 19⟩ = .ja ∧
     haftpflichtNachweisRechtzeitig true ⟨2010, 8, 19⟩ ⟨2011, 8, 22⟩ = .nein ∧
     haftpflichtNachweisRechtzeitig true ⟨2010, 8, 20⟩ ⟨2011, 8, 22⟩ = .offen ∧
+    haftpflichtNachweisRechtzeitig true ⟨2010, 8, 19⟩ ⟨2010, 8, 19⟩ = .ja ∧
     haftpflichtNachweisRechtzeitig true ⟨2010, 8, 19⟩ ⟨2010, 8, 18⟩ = .offen ∧
     haftpflichtNachweisRechtzeitig false ⟨2010, 8, 19⟩ ⟨2010, 9, 1⟩ = .offen ∧
     wkgPar2Anwendbar true = .nein ∧ wkgPar2Anwendbar false = .offen := by
