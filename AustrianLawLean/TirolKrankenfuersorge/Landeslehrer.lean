@@ -134,7 +134,10 @@ def dienstunfall (kosten tarif : Nat) (anderesFestgestellt : Wertung) : Ergebnis
   | nein => hoechstens 100 kosten tarif
   | _ => .offen
 
-/-- § 3 Abs 2: Kostenersatz für ein Heilmittel (Kassenpreis minus Rezeptgebühr nach dem Wortlaut). -/
+/-- § 3 Abs 2: Kostenersatz für ein Heilmittel (Kassenpreis minus Rezeptgebühr nach dem Wortlaut).
+
+* @key p3/abs2
+-/
 def heilmittelErsatz (kassenpreis rezeptgebuehr : Nat) : Ergebnis :=
   heilmittel kassenpreis rezeptgebuehr
 
