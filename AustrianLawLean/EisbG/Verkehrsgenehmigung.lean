@@ -36,6 +36,8 @@ Treffer VwGH/VfGH/OGH: § 15 1/0/0, §§ 15a bis 15k 0/0/0. Der Treffer zu § 15
 
 * Zeitlich: Gerechnet wird die geltende Fassung. § 9b, § 12 Abs 1a, § 14c, § 15c, § 15j Abs 2, § 17 und § 17c gelten in der Fassung BGBl I 115/2024 erst ab dem Tag nach dessen Kundmachung (§ 245 Abs 14); für Sachverhalte davor ist das Modell nicht anwendbar.
 * Die Fünfjahreszeiträume des § 15h Abs 1 werden fortlaufend ab der Verkehrseröffnung gezählt.
+* § 15c Z 2 nennt keine zeitliche Grenze: Auch ein lange zurückliegendes oder schon aufgehobenes Konkursverfahren zählt nach dem Wortlaut. Ein Sanierungsverfahren ist kein Konkursverfahren; was daraus für die Zuverlässigkeit folgt, ist Eingabe `sonstigeBedenken`.
+* Ein Nachweis nach § 15h Abs 1, der schon in einem früheren Fünfjahreszeitraum vorgelegt wurde, zählt nicht sicher für den nächsten (`offen`).
 * Die sechsmonatige Einstellung ist erfüllt, wenn seit dem ersten Tag der Einstellung mehr als sechs Monate vergangen sind (also erst am Tag nach dem Monatstag).
 * Die Frist des § 15f ist eine Höchstfrist der Behörde; fällt ihr Ende auf einen freien Tag, ist die Rechtzeitigkeit dazwischen `offen`. Was bei Säumnis gilt, sagt § 15f nicht.
 * Richtlinie 2012/34/EU ist nicht nachgelesen; Verweise darauf werden nicht ausgelegt.
@@ -274,10 +276,10 @@ example :
 /-- § 15h Abs 1 Satz 1: Ende des `n`-ten Fünfjahreszeitraums ab Verkehrseröffnung. -/
 def nachweisEnde (eroeffnung : Datum) (n : Nat) : Datum := eroeffnung.plusJahre (5 * n)
 
-/-- § 15h Abs 1 Satz 1: Ist der Nachweis am Tag `am` rechtzeitig für den `n`-ten Zeitraum (`n ≥ 1`)? Er muss vor Ablauf der Frist vorliegen. Vor der Verkehrseröffnung oder bei `n = 0` `offen`.
+/-- § 15h Abs 1 Satz 1: Ist der Nachweis am Tag `am` rechtzeitig für den `n`-ten Zeitraum (`n ≥ 1`)? Er muss vor Ablauf der Frist vorliegen. Vor der Verkehrseröffnung, bei `n = 0` oder wenn der Nachweis noch in den vorigen Zeitraum fällt, `offen`.
     * @key 10011302/p15h/abs1/satz1 -/
 def nachweisRechtzeitig (eroeffnung : Datum) (n : Nat) (am : Datum) : Wertung :=
-  if n == 0 || Datum.lt am eroeffnung then .offen else rechtzeitigMitOderOhneVerschiebung (nachweisEnde eroeffnung n) am
+  if n == 0 || Datum.lt am eroeffnung || (2 ≤ n && Datum.le am (nachweisEnde eroeffnung (n - 1))) then .offen else rechtzeitigMitOderOhneVerschiebung (nachweisEnde eroeffnung n) am
 
 /-- § 15h Abs 1 Satz 2: Wer die Voraussetzungen nicht mehr erfüllt, muss das unverzüglich mitteilen. Ergebnis: Ist diese Pflicht erfüllt (oder trifft sie nicht)?
     * @key 10011302/p15h/abs1/satz2 -/
@@ -316,25 +318,26 @@ def fristZuErstrecken (dienstErbracht antrag : Bool) (besonderheitRechtfertigt :
 inductive Pruefschritt where
   /-- Abs 4: amtswegige Überprüfung (Pflicht). -/
   | amtswegigPruefen
-  /-- Abs 3 Satz 2: nach der Anzeige darf sie den Nachweis der Voraussetzungen verlangen. -/
+  /-- Abs 3 Satz 2: Nach sechs Monaten ohne Dienste darf sie den Nachweis der Voraussetzungen verlangen. -/
   | nachweisVerlangenErlaubt
   | nichtsNach15h
   | offen
   deriving DecidableEq, Repr
 
-/-- § 15h Abs 3 Satz 2 und Abs 4: Bei ernsthaften Zweifeln muss die Behörde von Amts wegen prüfen; nach der Anzeige eines Stillstands darf sie den Nachweis verlangen.
+/-- § 15h Abs 3 Satz 2 und Abs 4: Bei ernsthaften Zweifeln muss die Behörde von Amts wegen prüfen; nach sechs Monaten ohne Dienste (`anzeigeStillstand`, `anzeigeKeinBetrieb`) darf sie den Nachweis verlangen. „In diesem Fall“ meint den Stillstand, nicht erst die Anzeige; wer sie unterlässt, entgeht dem nicht.
     * @key 10011302/p15h/abs3/satz2
     * @key 10011302/p15h/abs4 -/
-def pruefschritt (ernsthafteZweifel : Wertung) (stillstandAngezeigt : Bool) : Pruefschritt :=
+def pruefschritt (ernsthafteZweifel : Wertung) (sechsMonateOhneDienste : Bool) : Pruefschritt :=
   match ernsthafteZweifel with
   | .ja => .amtswegigPruefen
-  | z => if stillstandAngezeigt then .nachweisVerlangenErlaubt else if z == .nein then .nichtsNach15h else .offen
+  | z => if sechsMonateOhneDienste then .nachweisVerlangenErlaubt else if z == .nein then .nichtsNach15h else .offen
 
 example :
     nachweisRechtzeitig ⟨2027, 3, 1⟩ 1 ⟨2032, 3, 1⟩ = .ja ∧ nachweisRechtzeitig ⟨2027, 3, 1⟩ 1 ⟨2032, 3, 2⟩ = .nein ∧
     nachweisRechtzeitig ⟨2027, 3, 1⟩ 2 ⟨2037, 3, 1⟩ = .ja ∧ nachweisRechtzeitig ⟨2027, 3, 1⟩ 2 ⟨2037, 3, 2⟩ = .offen ∧ nachweisRechtzeitig ⟨2027, 3, 1⟩ 2 ⟨2037, 3, 3⟩ = .nein ∧
     nachweisRechtzeitig ⟨2027, 3, 1⟩ 1 ⟨2027, 3, 1⟩ = .ja ∧ nachweisRechtzeitig ⟨2027, 3, 1⟩ 1 ⟨2027, 2, 28⟩ = .offen ∧
-    nachweisRechtzeitig ⟨2027, 3, 1⟩ 0 ⟨2028, 3, 1⟩ = .offen ∧
+    nachweisRechtzeitig ⟨2027, 3, 1⟩ 0 ⟨2028, 3, 1⟩ = .offen ∧ nachweisRechtzeitig ⟨2027, 3, 1⟩ 2 ⟨2028, 3, 1⟩ = .offen ∧
+    nachweisRechtzeitig ⟨2027, 3, 1⟩ 2 ⟨2032, 3, 1⟩ = .offen ∧ nachweisRechtzeitig ⟨2027, 3, 1⟩ 2 ⟨2032, 3, 2⟩ = .ja ∧
     mitteilungspflichtErfuellt true false = false ∧ mitteilungspflichtErfuellt true true = true ∧ mitteilungspflichtErfuellt false false = true ∧
     aenderungszulaessigkeit false false = .ohneBescheidNachAbs2 ∧ aenderungszulaessigkeit true true = .mitBescheidFrei ∧ aenderungszulaessigkeit true false = .verboten := by decide +kernel
 
@@ -433,10 +436,17 @@ theorem eisbg_konkurs_ohne_grund_waehlbar :
 
 /-- § 15j Abs 3: Muss der Versicherer einem österreichischen Verkehrsunternehmen den Umstand unaufgefordert und umgehend melden? Wenn er eine Beendigung oder Einschränkung des Schutzes oder eine Abweichung von der Bestätigung bedeutet **oder bedeuten kann**.
     * @key 10011302/p15j/abs3/satz1
-    * @key 10011302/p15j/abs3/z1
-    * @key 10011302/p15j/abs3/z2 -/
+    * @key 10011302/p15j/abs3/z1 -/
 def versichererMeldepflicht (unternehmenSitzInOesterreich bedeutet kannBedeuten : Bool) : Wertung :=
   if unternehmenSitzInOesterreich then .ofBool (bedeutet || kannBedeuten) else .offen
+
+/-- § 15j Abs 3 Z 2: Muss der Versicherer der Behörde Auskunft geben? Auf ihr Verlangen, und nur über Umstände, die den Versicherungsschutz im Sinn der Z 1 berühren oder berühren können.
+    * @key 10011302/p15j/abs3/z2 -/
+def versichererAuskunft (unternehmenSitzInOesterreich bedeutet kannBedeuten behoerdeVerlangt : Bool) : Wertung :=
+  und (versichererMeldepflicht unternehmenSitzInOesterreich bedeutet kannBedeuten) (.ofBool behoerdeVerlangt)
+
+example : versichererAuskunft true false true true = .ja ∧ versichererAuskunft true true false true = .ja ∧ versichererAuskunft true true true false = .nein ∧
+    versichererAuskunft true false false true = .nein ∧ versichererAuskunft false true true true = .offen := by decide
 
 example : versichererMeldepflicht true false true = .ja ∧ versichererMeldepflicht true true false = .ja ∧ versichererMeldepflicht true false false = .nein ∧
     versichererMeldepflicht false true true = .offen := by decide
@@ -444,6 +454,7 @@ example : versichererMeldepflicht true false true = .ja ∧ versichererMeldepfli
 /-- Ereignisse, die die Genehmigung berühren (§§ 15i, 15k). -/
 inductive Ereignis where
   | aussetzung
+  /-- Nachträgliche Befristung (§ 15i Abs 1), solange die Frist läuft. Was nach ihrem Ablauf gilt, sagt § 15k nicht. -/
   | befristung
   | entziehung
   /-- Tod oder sonstiges Erlöschen der Rechtspersönlichkeit. -/

@@ -6,7 +6,7 @@ import AustrianLawLean.EisbG.Genehmigung
 
 Fassung: RIS, Eisenbahngesetz 1957 (Gesetzesnummer `10011302`), geltende Fassung am 2. Jänner 2027. § 18 (`NOR40241081`), § 18a (`NOR40078935`), § 18b (`NOR40078936`), § 18c (`NOR40078937`), § 18d (`NOR40176426`).
 
-* **Bauen und betreiben:** Das berechtigte Unternehmen darf und muss allein die Bahn bauen, betreiben und erhalten, im Rahmen seiner Genehmigungen (§ 18).
+* **Bauen und betreiben:** Das berechtigte Unternehmen darf die Bahn im Rahmen seiner Genehmigungen bauen, betreiben und erhalten und ist dafür ausschließlich zuständig. Wer nur Verkehrsdienste erbringt, darf die dafür nötigen Anlagen und Betriebsmittel bauen und betreiben, nicht die Bahn selbst (§ 18).
 * **Konkurrenzschutz:** Während der Konzession darf niemandem eine Bahn gestattet werden, die ihm unzumutbar Konkurrenz machen würde (§ 18a).
 * **Duldung:** Eigentümer neben der Bahn müssen Oberleitungen, Halterungen, Signale und ähnliche Einrichtungen ohne Entschädigung dulden, solange die Nutzung nicht erheblich beeinträchtigt wird (§ 18c).
 * **Ersatzverkehr:** Bei vorübergehenden Störungen oder Einstellung aus Sicherheitsgründen darf das Verkehrsunternehmen Busse einsetzen (§ 18d).
@@ -29,7 +29,7 @@ Treffer VwGH/VfGH/OGH: § 18 27/2/1, § 18a 0/0/0, § 18b 4/0/0, § 18c 3/0/0, �
 ## Nicht modelliert
 
 * @nicht-modelliert 10011302/p18/abs4: Recht, Hilfseinrichtungen selbst zu errichten und alle Arbeiten selbst vorzunehmen, eine Erlaubnis ohne Bedingungen.
-* @nicht-modelliert 10011302/p18b: Enteignungsrecht nach Maßgabe des Eisenbahn-Enteignungsentschädigungsgesetzes, das hier nicht modelliert ist.
+* @nicht-modelliert 10011302/p18b: Enteignungsrecht nach Maßgabe des Eisenbahn-Enteignungsentschädigungsgesetzes; die Entschädigung regelt jenes Gesetz.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -55,7 +55,12 @@ inductive Unternehmensrecht where
 
 /-- Eine Tätigkeit, für die § 18 ein Recht gibt oder nicht. -/
 inductive Taetigkeit where
+  /-- Die Bahn selbst samt Infrastruktur bauen, betreiben, instandhalten, erneuern, umrüsten (Abs 1). -/
   | bauenBetreibenInstandhalten
+  /-- Anlagen, Betriebsmittel und Zugehör für die eigenen Verkehrsdienste bauen und betreiben (Abs 2 und 3). -/
+  | anlagenFuerEigeneVerkehrsdienste
+  /-- Schienenfahrzeuge zum jeweiligen Zweck des Rechts betreiben (Abs 1 bis 3). -/
+  | schienenfahrzeugeBetreiben
   | verkehrsmanagement
   | verschub
   | oeffentlicherVerkehr
@@ -72,6 +77,9 @@ inductive Taetigkeit where
 def rechtDeckt (r : Unternehmensrecht) (t : Taetigkeit) : Bool :=
   match r, t with
   | .bauUndBetrieb, .bauenBetreibenInstandhalten => true
+  | _, .schienenfahrzeugeBetreiben => true
+  | .oeffentlicheVerkehrsdienste, .anlagenFuerEigeneVerkehrsdienste => true
+  | .nichtOeffentlicheVerkehrsdienste, .anlagenFuerEigeneVerkehrsdienste => true
   | .bauUndBetrieb, .verkehrsmanagement => true
   | .bauUndBetrieb, .verschub => true
   | .oeffentlicheVerkehrsdienste, .oeffentlicherVerkehr => true
@@ -84,6 +92,10 @@ def rechtDeckt (r : Unternehmensrecht) (t : Taetigkeit) : Bool :=
   | _, _ => false
 
 example :
+    rechtDeckt .bauUndBetrieb .schienenfahrzeugeBetreiben = true ∧ rechtDeckt .oeffentlicheVerkehrsdienste .schienenfahrzeugeBetreiben = true ∧
+    rechtDeckt .nichtOeffentlicheVerkehrsdienste .schienenfahrzeugeBetreiben = true ∧ rechtDeckt .oeffentlicheVerkehrsdienste .anlagenFuerEigeneVerkehrsdienste = true ∧
+    rechtDeckt .nichtOeffentlicheVerkehrsdienste .anlagenFuerEigeneVerkehrsdienste = true ∧ rechtDeckt .bauUndBetrieb .anlagenFuerEigeneVerkehrsdienste = false ∧
+    rechtDeckt .oeffentlicheVerkehrsdienste .bauenBetreibenInstandhalten = false ∧
     rechtDeckt .bauUndBetrieb .verschub = true ∧ rechtDeckt .bauUndBetrieb .verkehrsmanagement = true ∧ rechtDeckt .bauUndBetrieb .oeffentlicherVerkehr = false ∧
     rechtDeckt .oeffentlicheVerkehrsdienste .oeffentlicherVerkehr = true ∧ rechtDeckt .oeffentlicheVerkehrsdienste .werksverkehr = true ∧
     rechtDeckt .nichtOeffentlicheVerkehrsdienste .nichtOeffentlicherGueterverkehr = true ∧ rechtDeckt .nichtOeffentlicheVerkehrsdienste .oeffentlicherVerkehr = false ∧

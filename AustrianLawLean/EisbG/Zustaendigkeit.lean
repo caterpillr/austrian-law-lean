@@ -26,7 +26,7 @@ Treffer VwGH/VfGH/OGH: § 12 37/2/0, § 13 1/0/0, § 13b 0/0/0.
 
 * Zeitlich: Gerechnet wird die geltende Fassung. § 9b, § 12 Abs 1a, § 14c, § 15c, § 15j Abs 2, § 17 und § 17c gelten in der Fassung BGBl I 115/2024 erst ab dem Tag nach dessen Kundmachung (§ 245 Abs 14); für Sachverhalte davor ist das Modell nicht anwendbar.
 * Eine Zuständigkeit der Schienen-Control Kommission, der Schieneninfrastruktur-Dienstleistungsgesellschaft oder einer Bezirksverwaltungsbehörde aus anderen Bestimmungen gibt der Aufrufer als Sonderzuständigkeit ein; sie geht vor.
-* § 12 Abs 2 Z 6 bis 10 sind als ein Merkmal zusammengefasst: die Anlage, das Fahrzeug oder das Unternehmen dient auch (oder betreibt auch) eine Hauptbahn.
+* § 12 Abs 2 Z 6 bis 10 sind als ein Merkmal zusammengefasst (`merkmalZ6bis10`): Die Anlage, das Fahrzeug oder die Einrichtung dient auch einer Hauptbahn, oder das Unternehmen betreibt auch eine Hauptbahn. Bei der In-Eid-Nahme (Z 10) muss das Unternehmen neben der Hauptbahn eine Neben- oder Straßenbahn betreiben; nicht-öffentliche Bahnen nennt Z 10 im Unterschied zu Z 9 nicht.
 * Die Ermächtigung nach Abs 3 ist als getroffene Entscheidung eingegeben; ob die Zweckmäßigkeit vorlag, wird nicht geprüft.
 
 ## Nicht modelliert
@@ -90,9 +90,9 @@ inductive Angelegenheit where
   | sicherungstechnikGenehmigung
   /-- § 21 Abs 6 und 8. -/
   | paragraph21Abs6und8
-  /-- In-Eid-Nahme von Eisenbahnaufsichtsorganen. -/
+  /-- In-Eid-Nahme von Eisenbahnaufsichtsorganen (Z 10: Unternehmen mit Hauptbahnen und dazu Neben- oder Straßenbahnen). -/
   | inEidNahme
-  /-- Angelegenheiten der Eisenbahnverkehrsunternehmen. -/
+  /-- Angelegenheiten der Eisenbahnverkehrsunternehmen im Sinn des § 1b (Dienste auf Hauptbahnen oder vernetzten Nebenbahnen; wer nur eine Straßenbahn betreibt, ist keines). -/
   | verkehrsunternehmen
   /-- Schulungseinrichtungen und sachverständige Prüfer. -/
   | schulungOderPruefer
@@ -118,7 +118,7 @@ def ministeriumImmer (a : Angelegenheit) : Bool :=
 def ministeriumWennAuchHauptbahn (a : Angelegenheit) : Bool :=
   a == .anlagenGenehmigung || a == .fahrzeugGenehmigung || a == .sicherungstechnikGenehmigung || a == .paragraph21Abs6und8 || a == .inEidNahme
 
-/-- § 12 Abs 1 und 2: Sachlich zuständige Behörde. `ausgenommenNach8Abs2`: Das Gesetz gilt für die Bahn nicht (`EisbG/Bahnarten.lean`). `sonder` ist eine aus anderen Bestimmungen folgende Zuständigkeit, `auchHauptbahn` das Merkmal der Z 6 bis 10, `ermaechtigt` die Ermächtigung nach Abs 3.
+/-- § 12 Abs 1 und 2: Sachlich zuständige Behörde. `ausgenommenNach8Abs2`: Das Gesetz gilt für die Bahn nicht (`EisbG/Bahnarten.lean`). `sonder` ist eine aus anderen Bestimmungen folgende Zuständigkeit, `merkmalZ6bis10` das Merkmal der Z 6 bis 10, `ermaechtigt` die Ermächtigung nach Abs 3.
     * @key 10011302/p12/abs1
     * @key 10011302/p12/abs2/satz1
     * @key 10011302/p12/abs2/z1
@@ -143,12 +143,12 @@ def ministeriumWennAuchHauptbahn (a : Angelegenheit) : Bool :=
     * @key 10011302/p12/abs3/z1
     * @key 10011302/p12/abs3/z2
     * @key 10011302/p12/abs3/z3 -/
-def sachlich (ausgenommenNach8Abs2 : Bool) (sonder : Option Behoerde) (bahn : Bahnart) (a : Angelegenheit) (auchHauptbahn ermaechtigt : Bool) : Behoerde :=
+def sachlich (ausgenommenNach8Abs2 : Bool) (sonder : Option Behoerde) (bahn : Bahnart) (a : Angelegenheit) (merkmalZ6bis10 ermaechtigt : Bool) : Behoerde :=
   if ausgenommenNach8Abs2 then .gesetzNichtAnwendbar else
   match sonder with
   | some b => b
   | none =>
-    if bahn == .hauptbahn || ministeriumImmer a || ministeriumBeiNebenbahn bahn a || (auchHauptbahn && ministeriumWennAuchHauptbahn a) then
+    if bahn == .hauptbahn || ministeriumImmer a || ministeriumBeiNebenbahn bahn a || (merkmalZ6bis10 && ministeriumWennAuchHauptbahn a) then
       (if ermaechtigt then .landeshauptmann else .ministerium)
     else .landeshauptmann
 

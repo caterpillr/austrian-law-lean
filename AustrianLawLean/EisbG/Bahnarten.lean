@@ -19,7 +19,7 @@ Abgefragt am 2. Jänner 2027 mit `ris.py judikatur "EisenbahnG 1957 §…" --ger
 Treffer VwGH/VfGH/OGH: § 1 20/0/1, § 1a 3/1/0, § 1b 4/0/0, § 2 0/2/0, § 3 2/0/0, § 4 11/0/0, § 5 10/0/0, § 7 9/0/0, § 8 2/0/2, § 9 0/0/1, § 9b 4/0/0, § 10 69/4/0, § 10a 4/0/0, § 11 26/0/2, übrige 0.
 
 * **VwGH Ra 2015/03/0067** (ECLI:AT:VWGH:2016:RA2015030067.L02): »Für die korrekte Einordnung einer Eisenbahn kommt es grundsätzlich nicht auf die Bezeichnung der Eisenbahnlinie in einer Konzessionsurkunde an.« Deshalb ist `bescheid` in `einordnen` nur eine wirkliche Erklärung, Verordnung oder Feststellung.
-* **VwGH 2012/03/0156** (ECLI:AT:VWGH:2014:2012030156.X09): Bei Bahnen, die teilweise im Straßenraum liegen, kommt es darauf an, ob die Gegebenheiten »weitaus überwiegend denen einer Straßenbahn oder denen einer Nebenbahn oder Hauptbahn entsprechen«; die ganze Bahn fällt in eine Kategorie (X10). Deshalb das Merkmal `gesamtbildStrassenbahn`.
+* **VwGH 2012/03/0156** (ECLI:AT:VWGH:2014:2012030156.X09): Bei Bahnen, die teilweise im Straßenraum liegen, kommt es darauf an, ob die Gegebenheiten »weitaus überwiegend denen einer Straßenbahn oder denen einer Nebenbahn oder Hauptbahn entsprechen«; die ganze Bahn fällt in eine Kategorie (X10). Deshalb das Merkmal `gesamtbildStrassenbahn`; es gilt nur für Bahnen im Straßenraum, nicht für Ortsbahnen auf eigenem Bahnkörper.
 * **VwGH Ra 2022/03/0209** (ECLI:AT:VWGH:2023:RA2022030209.L03): § 11 bezieht sich nur auf Fälle, in denen die Entscheidung »eines Gerichtes oder einer anderen Verwaltungsbehörde (nicht der Eisenbahnbehörde selbst)« von der Frage abhängt. Deshalb die Eingabe `eisenbahnbehoerde`.
 * **OGH 2 Ob 19/97a** (RS0111196): Kommt es im Haftungsprozess nicht darauf an, ob die Einrichtung eine Eisenbahn ist, ist § 11 nicht anzuwenden. Das ist `haengtAbVon`.
 * **VwGH Ra 2018/16/0008** (ECLI:AT:VWGH:2018:RA2018160008.L01): Ob eine Anlage der Bahn unmittelbar oder mittelbar dient, ist keine Vorfrage des § 11.
@@ -97,12 +97,14 @@ structure Strassenmerkmale where
   anlagenImStrassenraum : Wertung
   /-- § 5 Abs 1 Z 1 lit b: Schienenfahrzeuge benützen zumindest teilweise den Straßenraum und passen sich dem Straßenverkehr an. -/
   fahrzeugeImStrassenraum : Wertung
+  /-- Nur für Bahnen im Straßenraum (Z 1): Entspricht die Bahn im Gesamtbild (bauliche und betriebliche Einrichtung, Art des Verkehrs) weitaus überwiegend einer Straßenbahn und nicht einer Neben- oder Hauptbahn (VwGH 2012/03/0156, X09)? -/
+  gesamtbildStrassenbahn : Wertung
   /-- § 5 Abs 1 Z 2: ausschließlich eigener Bahnkörper (Hoch-, Untergrund-, Schwebebahn oder Ähnliches). -/
   eigenerBahnkoerper : Wertung
   /-- § 5 Abs 2: verbindet mehrere benachbarte Orte und entspricht im Wesentlichen einer Ortsstraßenbahn. -/
   nachbarorteWieOrtsbahn : Wertung
 
-/-- § 5 Abs 1 und 2: Ist die öffentliche Schienenbahn eine Straßenbahn?
+/-- § 5 Abs 1 und 2: Ist die öffentliche Schienenbahn eine Straßenbahn? Das Gesamtbild zählt nur bei Bahnen im Straßenraum (Z 1); eine Ortsbahn auf eigenem Bahnkörper (Z 2, etwa eine U-Bahn) ist es ohne diese Prüfung, und Abs 2 enthält mit `nachbarorteWieOrtsbahn` einen eigenen Vergleich.
     * @key 10011302/p5/abs1/satz1
     * @key 10011302/p5/abs1/z1/satz1
     * @key 10011302/p5/abs1/z1/lita
@@ -110,7 +112,7 @@ structure Strassenmerkmale where
     * @key 10011302/p5/abs1/z2
     * @key 10011302/p5/abs2 -/
 def istStrassenbahn (m : Strassenmerkmale) : Wertung :=
-  oder (und m.innerOrts (oder (und m.anlagenImStrassenraum m.fahrzeugeImStrassenraum) m.eigenerBahnkoerper)) m.nachbarorteWieOrtsbahn
+  oder (und m.innerOrts (oder (und m.anlagenImStrassenraum (und m.fahrzeugeImStrassenraum m.gesamtbildStrassenbahn)) m.eigenerBahnkoerper)) m.nachbarorteWieOrtsbahn
 
 /-- Art einer Schienenbahn nach dem Gesetz. -/
 inductive Einordnung where
@@ -133,8 +135,6 @@ structure Merkmale where
   /-- § 4 Abs 1: Verkehrsbedeutung („größere“). -/
   groessereBedeutung : Wertung
   strasse : Strassenmerkmale
-  /-- VwGH 2012/03/0156, Ra 2015/03/0067: Entspricht die Bahn im Gesamtbild (bauliche und betriebliche Einrichtung, Art des Verkehrs, auch die Vernetzung) weitaus überwiegend einer Straßenbahn? -/
-  gesamtbildStrassenbahn : Wertung
   /-- § 7: vermittelt den Verkehr von Unternehmen mit Haupt-, Neben- oder Straßenbahnen und ist so verbunden, dass Schienenfahrzeuge übergehen können. -/
   anschlussMitUebergang : Wertung
   /-- § 8 Abs 1: für den nicht-öffentlichen Güterverkehr bestimmt. -/
@@ -165,13 +165,7 @@ def einordnen (bescheid : Option Einordnung) (m : Merkmale) : Einordnung :=
       if m.hochleistungsstrecke || m.zurHauptbahnErklaert then .hauptbahn
       else
         match istStrassenbahn m.strasse with
-        | .ja => match m.gesamtbildStrassenbahn with
-          | .ja => .strassenbahn
-          | .nein => match m.groessereBedeutung with
-            | .ja => .hauptbahn
-            | .nein => .nebenbahn
-            | .offen => .offen
-          | .offen => .offen
+        | .ja => .strassenbahn
         | .offen => .offen
         | .nein => match m.groessereBedeutung with
           | .ja => .hauptbahn
@@ -189,25 +183,27 @@ theorem eisbg_einordnung_entscheidung_geht_vor (e : Einordnung) (m : Merkmale) :
 
 /-- Beispiele: Eine erklärte Hochleistungsstrecke ist Hauptbahn, eine Ortsbahn im Straßenraum Straßenbahn, eine kleine öffentliche Überlandbahn Nebenbahn, der Anschluss eines Werks Anschlussbahn, eine Güterbahn ohne Anschluss Materialbahn. -/
 example :
-    let s : Strassenmerkmale := ⟨.nein, .nein, .nein, .nein, .nein⟩
-    let m : Merkmale := ⟨.oeffentlich, false, false, .nein, s, .ja, .nein, .nein⟩
+    let s : Strassenmerkmale := ⟨.nein, .nein, .nein, .nein, .nein, .nein⟩
+    let strab : Strassenmerkmale := { s with innerOrts := .ja, anlagenImStrassenraum := .ja, fahrzeugeImStrassenraum := .ja, gesamtbildStrassenbahn := .ja }
+    let ubahn : Strassenmerkmale := { s with innerOrts := .ja, eigenerBahnkoerper := .ja }
+    let m : Merkmale := ⟨.oeffentlich, false, false, .nein, s, .nein, .nein⟩
     einordnen none m = .nebenbahn ∧
     einordnen none { m with hochleistungsstrecke := true } = .hauptbahn ∧
     einordnen none { m with zurHauptbahnErklaert := true } = .hauptbahn ∧
     einordnen none { m with groessereBedeutung := .ja } = .hauptbahn ∧
     einordnen none { m with groessereBedeutung := .offen } = .offen ∧
-    einordnen none { m with strasse := { s with innerOrts := .ja, anlagenImStrassenraum := .ja, fahrzeugeImStrassenraum := .ja } } = .strassenbahn ∧
-    einordnen none { m with strasse := { s with innerOrts := .ja, anlagenImStrassenraum := .ja } } = .nebenbahn ∧
-    einordnen none { m with strasse := { s with innerOrts := .ja, fahrzeugeImStrassenraum := .ja } } = .nebenbahn ∧
-    einordnen none { m with strasse := { s with innerOrts := .ja, eigenerBahnkoerper := .ja } } = .strassenbahn ∧
-    einordnen none { m with strasse := { s with anlagenImStrassenraum := .ja, fahrzeugeImStrassenraum := .ja } } = .nebenbahn ∧
+    einordnen none { m with strasse := strab } = .strassenbahn ∧
+    einordnen none { m with groessereBedeutung := .ja, strasse := strab } = .strassenbahn ∧
+    einordnen none { m with strasse := { strab with fahrzeugeImStrassenraum := .nein } } = .nebenbahn ∧
+    einordnen none { m with strasse := { strab with anlagenImStrassenraum := .nein } } = .nebenbahn ∧
+    einordnen none { m with strasse := { strab with innerOrts := .nein } } = .nebenbahn ∧
+    einordnen none { m with strasse := { strab with gesamtbildStrassenbahn := .nein } } = .nebenbahn ∧
+    einordnen none { m with groessereBedeutung := .ja, strasse := { strab with gesamtbildStrassenbahn := .nein } } = .hauptbahn ∧
+    einordnen none { m with strasse := { strab with gesamtbildStrassenbahn := .offen } } = .offen ∧
+    einordnen none { m with strasse := ubahn } = .strassenbahn ∧
+    einordnen none { m with strasse := { ubahn with innerOrts := .offen } } = .offen ∧
     einordnen none { m with strasse := { s with nachbarorteWieOrtsbahn := .ja } } = .strassenbahn ∧
-    einordnen none { m with strasse := { s with innerOrts := .offen, eigenerBahnkoerper := .ja } } = .offen ∧
     einordnen none { m with art := .offen } = .offen ∧
-    einordnen none { m with gesamtbildStrassenbahn := .nein, strasse := { s with innerOrts := .ja, eigenerBahnkoerper := .ja } } = .nebenbahn ∧
-    einordnen none { m with gesamtbildStrassenbahn := .nein, groessereBedeutung := .ja, strasse := { s with innerOrts := .ja, eigenerBahnkoerper := .ja } } = .hauptbahn ∧
-    einordnen none { m with gesamtbildStrassenbahn := .nein, groessereBedeutung := .offen, strasse := { s with innerOrts := .ja, eigenerBahnkoerper := .ja } } = .offen ∧
-    einordnen none { m with gesamtbildStrassenbahn := .offen, strasse := { s with innerOrts := .ja, eigenerBahnkoerper := .ja } } = .offen ∧
     einordnen none { m with art := .nichtOeffentlich, anschlussMitUebergang := .ja } = .anschlussbahn ∧
     einordnen none { m with art := .nichtOeffentlich, gueterverkehr := .ja } = .materialbahn ∧
     einordnen none { m with art := .nichtOeffentlich, anschlussMitUebergang := .offen, gueterverkehr := .ja } = .offen ∧
@@ -279,14 +275,15 @@ example :
     verkehrsunternehmen .hauptbahn .diensteOhneTraktion true = false ∧ verkehrsunternehmen .hauptbahn .diensteMitTraktion false = false ∧
     verkehrsunternehmen .strassenbahn .diensteMitTraktion true = false := by decide
 
-/-- § 1c Satz 1: integriert ist, wer zugleich Infrastruktur- und Verkehrsunternehmen ist.
+/-- § 1c Satz 1: integriert ist, wer zugleich Infrastruktur- und Verkehrsunternehmen ist. Das müssen nicht dieselben Strecken sein: `infrastruktur` ist die Bahn, über die es verfügt, `verkehr` die, auf der es fährt.
     * @key 10011302/p1c/t1/satz1 -/
-def integriert (bahn : Bahnart) (verfuegungsberechtigt : Bool) (l : Verkehrsleistung) (genehmigtOderKonzessioniert : Bool) : Bool :=
-  infrastrukturunternehmen bahn verfuegungsberechtigt && verkehrsunternehmen bahn l genehmigtOderKonzessioniert
+def integriert (infrastruktur : Bahnart) (verfuegungsberechtigt : Bool) (verkehr : Bahnart) (l : Verkehrsleistung) (genehmigtOderKonzessioniert : Bool) : Bool :=
+  infrastrukturunternehmen infrastruktur verfuegungsberechtigt && verkehrsunternehmen verkehr l genehmigtOderKonzessioniert
 
 example :
-    integriert .hauptbahn true .diensteMitTraktion true = true ∧ integriert .hauptbahn false .diensteMitTraktion true = false ∧
-    integriert .hauptbahn true .diensteMitTraktion false = false := by decide
+    integriert .hauptbahn true .hauptbahn .diensteMitTraktion true = true ∧ integriert .vernetzteNebenbahn true .hauptbahn .diensteMitTraktion true = true ∧
+    integriert .hauptbahn false .hauptbahn .diensteMitTraktion true = false ∧ integriert .hauptbahn true .hauptbahn .diensteMitTraktion false = false ∧
+    integriert .strassenbahn true .hauptbahn .diensteMitTraktion true = false ∧ integriert .hauptbahn true .strassenbahn .diensteMitTraktion true = false := by decide
 
 /-- Kontrolle im Sinne der EG-Fusionskontrollverordnung (§ 1d Abs 1 Z 1 bis 3), jeweils nur, wenn das Verkehrsunternehmen Dienste auf dem Netz des Infrastrukturunternehmens erbringt. -/
 structure Kontrolle where

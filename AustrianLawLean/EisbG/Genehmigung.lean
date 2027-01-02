@@ -80,6 +80,8 @@ eisenbahnsicherungstechnische Einrichtungen“ und Eisenbahnanlagen sind im Mode
 Materialbahnen ohne beschränkt-öffentlichen Verkehr, die Bestandteil eines Bergwerks, eines gewerblichen oder eines land- oder forstwirtschaftlichen Betriebes sind, und für Feldbahnen
 gilt das Gesetz nach § 8 Abs 2 nicht, und dann ist auch keine Genehmigung nach § 17 erforderlich; das prüft das Modell nicht (kein Parameter), `erforderlich` liefert dort
 `.genehmigungNichtOeffentlich`. Dasselbe gilt für alle Aussagen der Module des Pakets zur Materialbahn.
+(6) Die ÖBB-Infrastruktur AG braucht für Bau und Betrieb von Haupt- und Nebenbahnen nach § 51 Bundesbahngesetz keine Konzession (VwGH 2012/03/0148), obwohl ihre Bahnen nach diesem
+Erkenntnis nicht mehr „bundeseigen“ im Sinn des § 14 Abs 2 sind. Diese Ausnahme steht außerhalb des Eisenbahngesetzes; `erforderlich` rechnet sie nicht.
 
 ## Nicht modelliert
 
@@ -181,7 +183,7 @@ def verkehrskonzessionGenuegt : Dienst → Bool
   | .gueterSonstige => false
 
 /-- §§ 14 bis 17 EisbG: Welche Berechtigung braucht die Tätigkeit auf der Bahn? `bundeseigen` ist die Eigentumsform nach § 14 Abs 2,
-    `inlaendisch` der Antragsteller im Sinne des § 15 (Wohnsitz oder Sitz in Österreich). Die Ausnahme des § 8 Abs 2 für bestimmte Materialbahnen ist nicht modelliert (Annahme 5). 
+    `inlaendisch` der Antragsteller im Sinne des § 15 (Wohnsitz oder Sitz in Österreich). Die Ausnahme des § 8 Abs 2 für bestimmte Materialbahnen ist nicht modelliert (Annahme 5).
     * @key 10011302/p14/abs1/satz1
     * @key 10011302/p14/abs1/z1
     * @key 10011302/p14/abs1/z2

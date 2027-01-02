@@ -21,7 +21,7 @@ Treffer VwGH/VfGH/OGH: § 14 20/1/2, § 14a 1/0/0, § 14d 3/0/0, §§ 14b, 14c, 
 * **VwGH Ra 2023/03/0207** (ECLI:AT:VWGH:2024:RA2023030207.L01): Die Rechtsprechung zum früheren § 17 Abs 6, wonach bei erfüllten Voraussetzungen ein Rechtsanspruch auf Verlängerung besteht, ist auf § 14d übertragbar (»Diese Rechtsprechung lässt sich auf die Regelung des § 14d EisenbahnG 1957 in der geltenden Fassung, welche sich von der früheren Rechtslage lediglich durch reduzierte Versagungsgründe unterscheidet, übertragen.«). Das ist `stattgeben`.
 * **VwGH 89/03/0069** (ECLI:AT:VWGH:1989:1989030069.X02): Für den Verlängerungsantrag gibt es keinen frühesten Zeitpunkt (zum früheren § 17 Abs 6). So rechnet `antragRechtzeitig`.
 * **VwGH Ro 2023/03/0036** (ECLI:AT:VWGH:2024:RO2023030036.J03): „öffentliche Verkehrsinteressen“ ist weit zu verstehen; die Wertung ist Eingabe.
-* **VwGH 2012/03/0148** (ECLI:AT:VWGH:2012:2012030148.X05): Die ÖBB-Infrastruktur AG braucht für Bau und Betrieb von Haupt- und Nebenbahnen nach § 51 BundesbahnG 1992 keine Konzession. Das Modell bildet diese Ausnahme außerhalb des Eisenbahngesetzes nicht ab; § 51 in der geltenden Fassung ist hier nicht nachgelesen.
+* **VwGH 2012/03/0148** (ECLI:AT:VWGH:2012:2012030148.X05): Die ÖBB-Infrastruktur AG braucht für Bau und Betrieb von Haupt- und Nebenbahnen nach § 51 BundesbahnG 1992 keine Konzession. Die Ausnahme für bundeseigene Bahnen (§ 14 Abs 2) greift nach diesem Rechtssatz seit der Ausgliederung der ÖBB nicht mehr. § 51 Bundesbahngesetz gilt am 2. Jänner 2027 unverändert; das Modell bildet diese Ausnahme außerhalb des Eisenbahngesetzes nicht ab.
 * **VwGH 2008/03/0004** (ECLI:AT:VWGH:2011:2008030004.X01): Anrainer haben im Konzessionsverfahren keine Parteistellung; ebenso der OGH (8 Ob 515/79) für Grundeigentümer.
 * Die Rechtssätze zum früheren Konkurrenzschutz (früher § 18 Abs 2) und zu Seilbahnen betreffen eine andere Fassung.
 
@@ -174,7 +174,7 @@ inductive Verlaengerung where
   | entschieden
   /-- Rechtzeitiger Antrag, die drei Monate vor Ablauf sind noch nicht erreicht. -/
   | laeuft
-  /-- Die Konzession gilt als um ein Jahr verlängert, bis `neuesEnde`. -/
+  /-- Die Konzession gilt als um ein Jahr verlängert, bis `neuesEnde`. Ob eine später ergehende Entscheidung über den Antrag daran etwas ändert, sagt § 14d nicht. -/
   | fingiertBis (neuesEnde : Datum)
   /-- Rechtzeitigkeit nicht sicher oder Angaben widersprüchlich. -/
   | offen
@@ -204,9 +204,10 @@ def verlaengerungsstand (ablauf antrag : Datum) (entschieden : Option Datum) (he
       | .nein => .fingiertBis (ablauf.plusJahre 1)
       | .offen => .offen
 
-/-- § 14d Satz 1: Dem rechtzeitigen Antrag ist stattzugeben, insoweit nicht öffentliche Verkehrsinteressen entgegenstehen.
+/-- § 14d Satz 1: Besteht ein Anspruch auf Verlängerung? Dem rechtzeitigen Antrag ist stattzugeben, insoweit nicht öffentliche Verkehrsinteressen entgegenstehen. Stehen sie nur einem Teil der beantragten Dauer entgegen, ist für jeden Teil getrennt zu fragen. Bei verspätetem Antrag gibt § 14d keinen Anspruch (`nein`).
     * @key 10011302/p14d/t1/satz1 -/
-def stattgeben (oeffentlicheVerkehrsinteressenEntgegen : Wertung) : Wertung := oeffentlicheVerkehrsinteressenEntgegen.nicht
+def stattgeben (rechtzeitig oeffentlicheVerkehrsinteressenEntgegen : Wertung) : Wertung :=
+  und rechtzeitig oeffentlicheVerkehrsinteressenEntgegen.nicht
 
 /-- **Verlängerungsfiktion:** Sie setzt einen rechtzeitigen Antrag voraus, und es darf nicht bis drei Monate vor Ablauf entschieden worden sein. -/
 theorem eisbg_verlaengerung_fiktion_nur_ohne_entscheidung :
@@ -221,7 +222,7 @@ theorem eisbg_verlaengerung_fiktion_nur_ohne_entscheidung :
     verlaengerungsstand ⟨2028, 12, 29⟩ ⟨2028, 6, 29⟩ none ⟨2028, 6, 29⟩ = .laeuft ∧
     verlaengerungsstand ⟨2028, 12, 29⟩ ⟨2028, 6, 29⟩ (some ⟨2028, 9, 29⟩) ⟨2028, 9, 29⟩ = .entschieden ∧
     verlaengerungsstand ⟨2028, 12, 29⟩ ⟨2028, 6, 29⟩ (some ⟨2028, 6, 29⟩) ⟨2028, 11, 1⟩ = .entschieden ∧
-    stattgeben .nein = .ja ∧ stattgeben .ja = .nein ∧ stattgeben .offen = .offen := by decide +kernel
+    stattgeben .ja .nein = .ja ∧ stattgeben .ja .ja = .nein ∧ stattgeben .ja .offen = .offen ∧ stattgeben .nein .nein = .nein ∧ stattgeben .offen .nein = .offen := by decide +kernel
 
 /-! ## Entzug und Erlöschen (§§ 14e, 14f) -/
 
@@ -246,7 +247,7 @@ inductive Erloeschensgrund where
   | zeitablauf
   /-- Z 2: Die in der Konzession festgesetzte Betriebseröffnungsfrist wurde nicht eingehalten. -/
   | betriebseroeffnungsfristVersaeumt
-  /-- Z 2: Die Behörde erklärt die dauernde Einstellung (§ 28 Abs 6). -/
+  /-- Z 2: Die Behörde erklärt die Konzession wegen dauernder Einstellung für erloschen (§ 28 Abs 6). Wird nur ein Streckenteil eingestellt, erlischt sie nur insoweit; hier ist die ganze Bahn gemeint. -/
   | erklaerungDauerndeEinstellung
   /-- Z 2: Entziehung der Konzession. -/
   | entziehung
