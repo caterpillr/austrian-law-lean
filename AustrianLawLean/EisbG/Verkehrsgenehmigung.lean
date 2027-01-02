@@ -91,8 +91,8 @@ inductive Unterlage where
   deriving DecidableEq, Repr
 
 /-- § 15a: Welche Unterlagen sind vorzulegen?
-    * @key 10011302/p15a/satz1
-    * @key 10011302/p15a/satz2
+    * @key 10011302/p15a/t1/satz1
+    * @key 10011302/p15a/t1/satz2
     * @key 10011302/p15a/z1
     * @key 10011302/p15a/z2
     * @key 10011302/p15a/z3
@@ -179,7 +179,7 @@ def belastet (juristisch : Bool) (p : Personenrolle × Belastung) : Bool :=
   (p.1 == .antragsteller || juristisch) && konkursOderStraferkenntnisBelastet p.2
 
 /-- § 15c: Bestehen Bedenken gegen die Zuverlässigkeit? Die Aufzählung ist nur ein Mindestkatalog („jedenfalls“); ohne Treffer entscheidet `sonstigeBedenken`.
-    * @key 10011302/p15c/satz1
+    * @key 10011302/p15c/t1/satz1
     * @key 10011302/p15c/z1
     * @key 10011302/p15c/z2
     * @key 10011302/p15c/z3/satz1
@@ -187,7 +187,7 @@ def belastet (juristisch : Bool) (p : Personenrolle × Belastung) : Bool :=
     * @key 10011302/p15c/z3/litb
     * @key 10011302/p15c/z3/litc
     * @key 10011302/p15c/z3/litd
-    * @key 10011302/p15c/schluss -/
+    * @key 10011302/p15c/s1 -/
 def bedenken (juristisch : Bool) (eintraege : List (Personenrolle × Belastung)) (sonstigeBedenken : Wertung) : Wertung :=
   if eintraege.any (belastet juristisch) then .ja else sonstigeBedenken
 
@@ -419,13 +419,13 @@ inductive Insolvenzgrund where
     * @key 10011302/p15i/abs3/z7
     * @key 10011302/p15i/abs3/z8 -/
 def konkursfolge (konkursEroeffnet : Bool) (gruende : List Insolvenzgrund) : Massnahme :=
-  if !konkursEroeffnet then .keinePflicht
+  if !konkursEroeffnet then .offen
   else if gruende.isEmpty then massnahme .ja false false false else .entziehen
 
 /-- **Konkurs:** Mit einem Grund aus Abs 3 ist zwingend zu entziehen, ohne Grund bleibt die Wahl zwischen Aussetzen und Entziehen. -/
 theorem konkurs_ohne_grund_waehlbar :
     konkursfolge true [] = .aussetzenOderEntziehen ∧ konkursfolge true [.schliessungAngeordnet] = .entziehen ∧
-    konkursfolge true [.sanierungsplanAbgelehnt] = .entziehen ∧ konkursfolge false [.bestaetigungVersagt] = .keinePflicht := by decide
+    konkursfolge true [.sanierungsplanAbgelehnt] = .entziehen ∧ konkursfolge false [.bestaetigungVersagt] = .offen := by decide
 
 /-! ## Versicherer und Erlöschen (§§ 15j, 15k) -/
 
@@ -433,9 +433,11 @@ theorem konkurs_ohne_grund_waehlbar :
     * @key 10011302/p15j/abs3/satz1
     * @key 10011302/p15j/abs3/z1
     * @key 10011302/p15j/abs3/z2 -/
-def versichererMeldepflicht (bedeutet kannBedeuten : Bool) : Bool := bedeutet || kannBedeuten
+def versichererMeldepflicht (unternehmenSitzInOesterreich bedeutet kannBedeuten : Bool) : Wertung :=
+  if unternehmenSitzInOesterreich then .ofBool (bedeutet || kannBedeuten) else .offen
 
-example : versichererMeldepflicht false true = true ∧ versichererMeldepflicht true false = true ∧ versichererMeldepflicht false false = false := by decide
+example : versichererMeldepflicht true false true = .ja ∧ versichererMeldepflicht true true false = .ja ∧ versichererMeldepflicht true false false = .nein ∧
+    versichererMeldepflicht false true true = .offen := by decide
 
 /-- Ereignisse, die die Genehmigung berühren (§§ 15i, 15k). -/
 inductive Ereignis where
@@ -447,7 +449,7 @@ inductive Ereignis where
   deriving DecidableEq, Repr
 
 /-- § 15k: Die Genehmigung erlischt durch Entziehung oder mit dem Tod bzw. Erlöschen der Rechtspersönlichkeit.
-    * @key 10011302/p15k/satz1
+    * @key 10011302/p15k/t1/satz1
     * @key 10011302/p15k/z1
     * @key 10011302/p15k/z2 -/
 def erloschen (ereignisse : List Ereignis) : Bool := ereignisse.any (fun e => e == .entziehung || e == .tod)

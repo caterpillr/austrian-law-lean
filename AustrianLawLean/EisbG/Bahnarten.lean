@@ -38,12 +38,12 @@ RS-PLATZ
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10011302/p1c/satz2: Zuordnung der Rechte und Pflichten eines integrierten Unternehmens zu seinen zwei Funktionen.
+* @nicht-modelliert 10011302/p1c/t1/satz2: Zuordnung der Rechte und Pflichten eines integrierten Unternehmens zu seinen zwei Funktionen.
 * @nicht-modelliert 10011302/p1c/z1: Rechte und Pflichten als Infrastrukturunternehmen gelten für diese Funktion.
 * @nicht-modelliert 10011302/p1c/z2: Rechte und Pflichten als Verkehrsunternehmen gelten für diese Funktion.
 * @nicht-modelliert 10011302/p1f: reine Begriffsbestimmung (Stadt- und Vorortverkehr); wann ein Dienst dazu gehört, ist Eingabe bei § 16.
 * @nicht-modelliert 10011302/p1g: reine Begriffsbestimmung (Regionalverkehr); Eingabe bei § 16.
-* @nicht-modelliert 10011302/p7/satz2: Anschlussbahnen werden nach der Art der Betriebsführung eingeteilt, ohne Rechtsfolge in diesen Paragrafen.
+* @nicht-modelliert 10011302/p7/t1/satz2: Anschlussbahnen werden nach der Art der Betriebsführung eingeteilt, ohne Rechtsfolge in diesen Paragrafen.
 * @nicht-modelliert 10011302/p7/z1: Art „Eigenbetrieb mit Triebfahrzeugen“, ohne eigene Folge.
 * @nicht-modelliert 10011302/p7/z2: Art „Eigenbetrieb mit Verschubeinrichtungen“, ohne eigene Folge.
 * @nicht-modelliert 10011302/p7/z3: Art „ohne Eigenbetrieb“, ohne eigene Folge.
@@ -140,7 +140,7 @@ structure Merkmale where
   gueterverkehr : Wertung
 
 /-- §§ 1, 4, 5 Abs 1 und 2, 7, 8 Abs 1: Welche Art ist die Schienenbahn? `bescheid` ist eine bereits getroffene Entscheidung (Verordnung, Erklärung oder Bescheid, etwa nach § 11); liegt sie vor, zählt sie.
-    * @key 10011302/p1/satz1
+    * @key 10011302/p1/t1/satz1
     * @key 10011302/p1/z1/satz1
     * @key 10011302/p1/z1/lita
     * @key 10011302/p1/z1/litb
@@ -153,7 +153,7 @@ structure Merkmale where
     * @key 10011302/p4/abs1/z1
     * @key 10011302/p4/abs1/z2
     * @key 10011302/p4/abs2
-    * @key 10011302/p7/satz1
+    * @key 10011302/p7/t1/satz1
     * @key 10011302/p8/abs1 -/
 def einordnen (bescheid : Option Einordnung) (m : Merkmale) : Einordnung :=
   match bescheid with
@@ -228,8 +228,8 @@ theorem materialbahn_ausnahme :
 /-! ## Vernetzung und Unternehmen (§§ 1a bis 1e) -/
 
 /-- § 1a Satz 2 und 3: Sind Haupt- oder Nebenbahnen vernetzt? Ein Übergang von Schienenfahrzeugen über die örtliche Verknüpfung hinaus ohne Spurwechsel und ohne technische Hilfsmittel (etwa Rollschemel), oder eine grenzüberschreitende Verknüpfung mit gleichartigen Bahnen im Nachbarstaat.
-    * @key 10011302/p1a/satz2
-    * @key 10011302/p1a/satz3 -/
+    * @key 10011302/p1a/t1/satz2
+    * @key 10011302/p1a/t1/satz3 -/
 def vernetzt (uebergang spurwechsel hilfsmittel grenzueberschreitendGleichartig : Bool) : Bool :=
   (uebergang && !spurwechsel && !hilfsmittel) || grenzueberschreitendGleichartig
 
@@ -238,7 +238,7 @@ example :
     vernetzt false false false false = false ∧ vernetzt false true true true = true := by decide
 
 /-- § 1a Satz 1: Eisenbahninfrastrukturunternehmen ist ein Eisenbahnunternehmen, das dem Bau und Betrieb von Haupt- und Nebenbahnen dient (ausgenommen nicht vernetzte Nebenbahnen) und darüber verfügungsberechtigt ist.
-    * @key 10011302/p1a/satz1 -/
+    * @key 10011302/p1a/t1/satz1 -/
 def infrastrukturunternehmen (bahn : Bahnart) (verfuegungsberechtigt : Bool) : Bool :=
   (bahn == .hauptbahn || bahn == .vernetzteNebenbahn) && verfuegungsberechtigt
 
@@ -268,7 +268,7 @@ example :
     verkehrsunternehmen .strassenbahn .diensteMitTraktion true = false := by decide
 
 /-- § 1c Satz 1: integriert ist, wer zugleich Infrastruktur- und Verkehrsunternehmen ist.
-    * @key 10011302/p1c/satz1 -/
+    * @key 10011302/p1c/t1/satz1 -/
 def integriert (bahn : Bahnart) (verfuegungsberechtigt : Bool) (l : Verkehrsleistung) (genehmigtOderKonzessioniert : Bool) : Bool :=
   infrastrukturunternehmen bahn verfuegungsberechtigt && verkehrsunternehmen bahn l genehmigtOderKonzessioniert
 
@@ -313,8 +313,8 @@ inductive Staatsart where
   deriving DecidableEq, Repr
 
 /-- § 1e: Internationale Gruppierung: mindestens zwei Verkehrsunternehmen mit Sitz in verschiedenen Staaten zum Zweck grenzüberschreitender Dienste. `sitze` nennt je Unternehmen eine Nummer des Sitzstaates und seine Art. `offen` bei einem Drittstaat.
-    * @key 10011302/p1e/satz1
-    * @key 10011302/p1e/satz2 -/
+    * @key 10011302/p1e/t1/satz1
+    * @key 10011302/p1e/t1/satz2 -/
 def internationaleGruppierung (sitze : List (Nat × Staatsart)) (zweckGrenzueberschreitend : Bool) : Wertung :=
   if sitze.length < 2 || (sitze.map Prod.fst).eraseDups.length < 2 || !zweckGrenzueberschreitend then .nein
   else if sitze.any (fun s => s.2 == .drittstaat) then .offen else .ja
@@ -388,8 +388,8 @@ inductive Anlagenart where
   deriving DecidableEq, Repr
 
 /-- § 10: Eisenbahnanlagen sind Bauten, ortsfeste sicherungstechnische Einrichtungen und Grundstücke, die ganz oder teilweise, unmittelbar oder mittelbar der Abwicklung oder Sicherung des Betriebes oder Verkehrs dienen. Ein räumlicher Zusammenhang mit der Infrastruktur ist nicht nötig. `bescheid` ist eine Entscheidung nach § 11.
-    * @key 10011302/p10/satz1
-    * @key 10011302/p10/satz2 -/
+    * @key 10011302/p10/t1/satz1
+    * @key 10011302/p10/t1/satz2 -/
 def eisenbahnanlage (a : Anlagenart) (dientBetriebOderVerkehr : Wertung) (bescheid : Option Bool) : Wertung :=
   match bescheid with
   | some b => ofBool b
@@ -470,13 +470,13 @@ inductive Vorfrage where
   deriving DecidableEq, Repr
 
 /-- § 11: Muss vorher die Entscheidung der Bundesministerin (des Bundesministers) eingeholt werden? Nur, wenn die Entscheidung von der Klärung abhängt. Für andere Vorfragen ordnet § 11 nichts an.
-    * @key 10011302/p11/satz1
+    * @key 10011302/p11/t1/satz1
     * @key 10011302/p11/lita
     * @key 10011302/p11/litb
     * @key 10011302/p11/litc
     * @key 10011302/p11/litd
     * @key 10011302/p11/lite
-    * @key 10011302/p11/schluss -/
+    * @key 10011302/p11/s1 -/
 def ministerEntscheidungEinholen (f : Vorfrage) (haengtAbVon : Bool) : Bool :=
   haengtAbVon && f != .andere
 

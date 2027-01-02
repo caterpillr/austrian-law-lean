@@ -104,9 +104,10 @@ inductive Duldung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 18c: Muss ein Eigentümer eine für den Betrieb erforderliche Einrichtung (Oberleitung, Halterung, Signal, Schaltkasten, Haltestellenzeichen und dergleichen) ohne Entschädigung dulden? `erforderlich`: Die Einrichtung ist für Betrieb oder Verkehr erforderlich.
+/-- § 18c: Muss ein Eigentümer eine für den Betrieb erforderliche Einrichtung (Oberleitung, Halterung, Signal, Schaltkasten, Haltestellenzeichen und dergleichen) ohne Entschädigung dulden? `gesetzAnwendbar`: Das Gesetz gilt für die Bahn (nicht ausgenommen nach § 8 Abs 2). `erforderlich`: Die Einrichtung ist für Betrieb oder Verkehr erforderlich.
     * @key 10011302/p18c -/
-def duldung (erforderlich : Wertung) (erheblicheBeeintraechtigung : Wertung) : Duldung :=
+def duldung (gesetzAnwendbar : Bool) (erforderlich : Wertung) (erheblicheBeeintraechtigung : Wertung) : Duldung :=
+  if !gesetzAnwendbar then .nichtNach18c else
   match erforderlich, erheblicheBeeintraechtigung with
   | .ja, .nein => .dulden
   | .nein, _ => .nichtNach18c
@@ -115,8 +116,8 @@ def duldung (erforderlich : Wertung) (erheblicheBeeintraechtigung : Wertung) : D
 
 /-- **Duldung ohne Entschädigung** nur, wenn die Einrichtung erforderlich ist und die Nutzung nicht erheblich beeinträchtigt wird. -/
 theorem duldung_nur_ohne_erhebliche_beeintraechtigung :
-    duldung .ja .nein = .dulden ∧ duldung .ja .ja = .nichtNach18c ∧ duldung .nein .nein = .nichtNach18c ∧ duldung .offen .ja = .nichtNach18c ∧
-    duldung .ja .offen = .offen ∧ duldung .offen .nein = .offen ∧ duldung .offen .offen = .offen := by decide
+    duldung true .ja .nein = .dulden ∧ duldung true .ja .ja = .nichtNach18c ∧ duldung true .nein .nein = .nichtNach18c ∧ duldung true .offen .ja = .nichtNach18c ∧
+    duldung true .ja .offen = .offen ∧ duldung true .offen .nein = .offen ∧ duldung true .offen .offen = .offen ∧ duldung false .ja .nein = .nichtNach18c := by decide
 
 /-! ## Schienenersatzverkehr (§ 18d) -/
 

@@ -52,6 +52,8 @@ inductive Behoerde where
   /-- Schieneninfrastruktur-Dienstleistungsgesellschaft mbH. -/
   | schieneninfrastrukturGesellschaft
   | bezirksverwaltungsbehoerde
+  /-- § 8 Abs 2: Das Gesetz gilt für diese Bahn nicht. -/
+  | gesetzNichtAnwendbar
   deriving DecidableEq, Repr
 
 /-- Die Art der Angelegenheit, soweit § 12 sie unterscheidet. -/
@@ -108,7 +110,7 @@ def ministeriumImmer (a : Angelegenheit) : Bool :=
 def ministeriumWennAuchHauptbahn (a : Angelegenheit) : Bool :=
   a == .anlagenGenehmigung || a == .fahrzeugGenehmigung || a == .sicherungstechnikGenehmigung || a == .paragraph21Abs6und8 || a == .inEidNahme
 
-/-- § 12 Abs 1 und 2: Sachlich zuständige Behörde. `sonder` ist eine aus anderen Bestimmungen folgende Zuständigkeit, `auchHauptbahn` das Merkmal der Z 6 bis 10, `ermaechtigt` die Ermächtigung nach Abs 3.
+/-- § 12 Abs 1 und 2: Sachlich zuständige Behörde. `ausgenommenNach8Abs2`: Das Gesetz gilt für die Bahn nicht (`EisbG/Bahnarten.lean`). `sonder` ist eine aus anderen Bestimmungen folgende Zuständigkeit, `auchHauptbahn` das Merkmal der Z 6 bis 10, `ermaechtigt` die Ermächtigung nach Abs 3.
     * @key 10011302/p12/abs1
     * @key 10011302/p12/abs2/satz1
     * @key 10011302/p12/abs2/z1
@@ -133,7 +135,8 @@ def ministeriumWennAuchHauptbahn (a : Angelegenheit) : Bool :=
     * @key 10011302/p12/abs3/z1
     * @key 10011302/p12/abs3/z2
     * @key 10011302/p12/abs3/z3 -/
-def sachlich (sonder : Option Behoerde) (bahn : Bahnart) (a : Angelegenheit) (auchHauptbahn ermaechtigt : Bool) : Behoerde :=
+def sachlich (ausgenommenNach8Abs2 : Bool) (sonder : Option Behoerde) (bahn : Bahnart) (a : Angelegenheit) (auchHauptbahn ermaechtigt : Bool) : Behoerde :=
+  if ausgenommenNach8Abs2 then .gesetzNichtAnwendbar else
   match sonder with
   | some b => b
   | none =>
@@ -143,42 +146,44 @@ def sachlich (sonder : Option Behoerde) (bahn : Bahnart) (a : Angelegenheit) (au
 
 /-- **Straßenbahn:** Konzession, Verlängerung und Entziehung liegen beim Landeshauptmann. -/
 theorem strassenbahn_landeshauptmann (b : Bool) :
-    sachlich none .strassenbahn .konzession false b = .landeshauptmann ∧
-    sachlich none .strassenbahn .verlaengerung false b = .landeshauptmann ∧
-    sachlich none .strassenbahn .entziehung false b = .landeshauptmann := by
+    sachlich false none .strassenbahn .konzession false b = .landeshauptmann ∧
+    sachlich false none .strassenbahn .verlaengerung false b = .landeshauptmann ∧
+    sachlich false none .strassenbahn .entziehung false b = .landeshauptmann := by
   cases b <;> decide
 
 /-- **Hauptbahn:** Alles, was nicht besonders geregelt ist, liegt beim Ministerium, außer es ermächtigt den Landeshauptmann. -/
 theorem hauptbahn_ministerium (a : Angelegenheit) (h : Bool) :
-    sachlich none .hauptbahn a h false = .ministerium ∧ sachlich none .hauptbahn a h true = .landeshauptmann := by
+    sachlich false none .hauptbahn a h false = .ministerium ∧ sachlich false none .hauptbahn a h true = .landeshauptmann := by
   simp [sachlich]
 
 /-- Beispiele zur Liste: Konzessionen für Nebenbahnen liegen beim Ministerium, vernetzt oder nicht; § 25 nur bei der vernetzten; für Nebenbahnen sonst der Landeshauptmann; Anlagen, die auch der Hauptbahn dienen, das Ministerium. -/
 example :
-    sachlich none .vernetzteNebenbahn .konzession false false = .ministerium ∧
-    sachlich none .nichtVernetzteNebenbahn .konzession false false = .ministerium ∧
-    sachlich none .vernetzteNebenbahn .paragraph25 false false = .ministerium ∧
-    sachlich none .nichtVernetzteNebenbahn .paragraph25 false false = .landeshauptmann ∧
-    sachlich none .vernetzteNebenbahn .paragraph21aAbs3 false false = .ministerium ∧
-    sachlich none .nichtVernetzteNebenbahn .paragraph21aAbs3 false false = .landeshauptmann ∧
-    sachlich none .nichtVernetzteNebenbahn .erwerb false false = .ministerium ∧
-    sachlich none .vernetzteNebenbahn .erklaerungEinstellung false false = .ministerium ∧
-    sachlich none .vernetzteNebenbahn .einstellung false false = .ministerium ∧
-    sachlich none .vernetzteNebenbahn .anlagenGenehmigung false false = .landeshauptmann ∧
-    sachlich none .vernetzteNebenbahn .anlagenGenehmigung true false = .ministerium ∧
-    sachlich none .anschlussbahn .fahrzeugGenehmigung true false = .ministerium ∧
-    sachlich none .materialbahn .sicherungstechnikGenehmigung false false = .landeshauptmann ∧
-    sachlich none .materialbahn .inEidNahme true false = .ministerium ∧
-    sachlich none .materialbahn .paragraph21Abs6und8 true false = .ministerium ∧
-    sachlich none .materialbahn .konzession true false = .landeshauptmann ∧
-    sachlich none .strassenbahn .verkehrsunternehmen false false = .ministerium ∧
-    sachlich none .strassenbahn .schulungOderPruefer false false = .ministerium ∧
-    sachlich none .strassenbahn .teil8bis11 false false = .ministerium ∧
-    sachlich none .strassenbahn .unionsrechtlicheSicherheitsaufgabe false false = .ministerium ∧
-    sachlich none .strassenbahn .sonstige true true = .landeshauptmann ∧
-    sachlich (some .schienenControlKommission) .hauptbahn .konzession false false = .schienenControlKommission ∧
-    sachlich (some .bezirksverwaltungsbehoerde) .strassenbahn .sonstige false false = .bezirksverwaltungsbehoerde ∧
-    sachlich (some .schieneninfrastrukturGesellschaft) .anschlussbahn .sonstige false false = .schieneninfrastrukturGesellschaft := by decide
+    sachlich false none .vernetzteNebenbahn .konzession false false = .ministerium ∧
+    sachlich false none .nichtVernetzteNebenbahn .konzession false false = .ministerium ∧
+    sachlich false none .vernetzteNebenbahn .paragraph25 false false = .ministerium ∧
+    sachlich false none .nichtVernetzteNebenbahn .paragraph25 false false = .landeshauptmann ∧
+    sachlich false none .vernetzteNebenbahn .paragraph21aAbs3 false false = .ministerium ∧
+    sachlich false none .nichtVernetzteNebenbahn .paragraph21aAbs3 false false = .landeshauptmann ∧
+    sachlich false none .nichtVernetzteNebenbahn .erwerb false false = .ministerium ∧
+    sachlich false none .vernetzteNebenbahn .erklaerungEinstellung false false = .ministerium ∧
+    sachlich false none .vernetzteNebenbahn .einstellung false false = .ministerium ∧
+    sachlich false none .vernetzteNebenbahn .anlagenGenehmigung false false = .landeshauptmann ∧
+    sachlich false none .vernetzteNebenbahn .anlagenGenehmigung true false = .ministerium ∧
+    sachlich false none .anschlussbahn .fahrzeugGenehmigung true false = .ministerium ∧
+    sachlich false none .materialbahn .sicherungstechnikGenehmigung false false = .landeshauptmann ∧
+    sachlich false none .materialbahn .inEidNahme true false = .ministerium ∧
+    sachlich false none .materialbahn .paragraph21Abs6und8 true false = .ministerium ∧
+    sachlich false none .materialbahn .konzession true false = .landeshauptmann ∧
+    sachlich false none .strassenbahn .verkehrsunternehmen false false = .ministerium ∧
+    sachlich false none .strassenbahn .schulungOderPruefer false false = .ministerium ∧
+    sachlich false none .strassenbahn .teil8bis11 false false = .ministerium ∧
+    sachlich false none .strassenbahn .unionsrechtlicheSicherheitsaufgabe false false = .ministerium ∧
+    sachlich false none .strassenbahn .sonstige true true = .landeshauptmann ∧
+    sachlich false (some .schienenControlKommission) .hauptbahn .konzession false false = .schienenControlKommission ∧
+    sachlich false (some .bezirksverwaltungsbehoerde) .strassenbahn .sonstige false false = .bezirksverwaltungsbehoerde ∧
+    sachlich false (some .schieneninfrastrukturGesellschaft) .anschlussbahn .sonstige false false = .schieneninfrastrukturGesellschaft ∧
+    sachlich true (some .schienenControlKommission) .materialbahn .konzession true true = .gesetzNichtAnwendbar ∧
+    sachlich true none .materialbahn .sonstige false false = .gesetzNichtAnwendbar := by decide
 
 /-! ## Örtliche Zuständigkeit (§ 12 Abs 1a) -/
 
@@ -248,7 +253,7 @@ inductive Sitzung where
     * @key 10011302/p13/abs3/satz1
     * @key 10011302/p13/abs3/z1
     * @key 10011302/p13/abs3/z2
-    * @key 10011302/p13/abs3/schluss/satz1 -/
+    * @key 10011302/p13/abs3/s1/satz1 -/
 def staatskommissaerEntsendbar : Sitzung → Bool
   | .unternehmen n => n
   | .beteiligte p g => 50 ≤ p && g
@@ -260,7 +265,7 @@ inductive Zahler where
   deriving DecidableEq, Repr
 
 /-- § 13 Abs 3 Schlussteil: Das Unternehmen oder die beteiligte Gesellschaft, zu deren Sitzungen der Staatskommissär entsandt wird, zahlt eine Vergütung, deren Höhe das Ministerium durch Bescheid festsetzt. Ohne zulässige Entsendung schuldet niemand.
-    * @key 10011302/p13/abs3/schluss/satz2 -/
+    * @key 10011302/p13/abs3/s1/satz2 -/
 def verguetungsschuldner (s : Sitzung) : Option Zahler :=
   if !staatskommissaerEntsendbar s then none
   else match s with

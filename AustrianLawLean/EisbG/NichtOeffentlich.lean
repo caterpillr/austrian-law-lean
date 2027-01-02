@@ -42,7 +42,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 /-! ## Genehmigung (§§ 17, 17a) -/
 
 /-- § 17 und § 8 Abs 2: Ist für diese nicht-öffentliche Bahn überhaupt die Genehmigung nötig? Für ausgenommene Bahnen gilt das Gesetz nicht.
-    * @key 10011302/p17/satz1 -/
+    * @key 10011302/p17/t1/satz1 -/
 def genehmigungNoetig (art : Genehmigung.Bahnart) (beschraenktOeffentlich bestandteilBetrieb feldbahn : Bool) : Bool :=
   Bahnarten.gesetzAnwendbar art beschraenktOeffentlich bestandteilBetrieb feldbahn && !Genehmigung.oeffentlich art
 

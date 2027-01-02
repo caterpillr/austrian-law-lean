@@ -114,13 +114,13 @@ example :
 /-! ## Dauer und Betriebseröffnung (§ 14b) -/
 
 /-- § 14b Satz 1 und 3: Mängel des Konzessionsbescheids: Die Konzession ist für eine bestimmte Zeit zu verleihen, und eine Betriebseröffnungsfrist ist festzusetzen.
-    * @key 10011302/p14b/satz1
-    * @key 10011302/p14b/satz3 -/
+    * @key 10011302/p14b/t1/satz1
+    * @key 10011302/p14b/t1/satz3 -/
 def inhaltsmaengel (befristet betriebseroeffnungsfristFestgesetzt : Bool) : Nat :=
   (if befristet then 0 else 1) + (if betriebseroeffnungsfristFestgesetzt then 0 else 1)
 
 /-- § 14b Satz 2: Die Konzessionszeit läuft ab dem Tag der Betriebseröffnung der ersten Teilstrecke. Vor der Eröffnung läuft sie nicht.
-    * @key 10011302/p14b/satz2 -/
+    * @key 10011302/p14b/t1/satz2 -/
 def zeitLaeuft (ersteTeilstreckeEroeffnet : Option Datum) (heute : Datum) : Bool :=
   match ersteTeilstreckeEroeffnet with
   | none => false
@@ -174,7 +174,7 @@ inductive Verlaengerung where
 def antragRechtzeitig (ablauf antrag : Datum) : Wertung := vorherRechtzeitig ablauf 6 antrag
 
 /-- § 14d: Wie steht das Verfahren am Tag `heute`? `entschieden` ist der Tag der Erlassung der Entscheidung, sofern ergangen.
-    * @key 10011302/p14d/satz2 -/
+    * @key 10011302/p14d/t1/satz2 -/
 def verlaengerungsstand (ablauf antrag : Datum) (entschieden : Option Datum) (heute : Datum) : Verlaengerung :=
   if Datum.lt heute antrag then .offen else
   match antragRechtzeitig ablauf antrag with
@@ -195,7 +195,7 @@ def verlaengerungsstand (ablauf antrag : Datum) (entschieden : Option Datum) (he
       | .offen => .offen
 
 /-- § 14d Satz 1: Dem rechtzeitigen Antrag ist stattzugeben, insoweit nicht öffentliche Verkehrsinteressen entgegenstehen.
-    * @key 10011302/p14d/satz1 -/
+    * @key 10011302/p14d/t1/satz1 -/
 def stattgeben (oeffentlicheVerkehrsinteressenEntgegen : Wertung) : Wertung := oeffentlicheVerkehrsinteressenEntgegen.nicht
 
 /-- **Verlängerungsfiktion:** Sie setzt einen rechtzeitigen Antrag voraus, und es darf nicht bis drei Monate vor Ablauf entschieden worden sein. -/
@@ -213,7 +213,7 @@ theorem verlaengerung_fiktion_nur_ohne_entscheidung :
 /-! ## Entzug und Erlöschen (§§ 14e, 14f) -/
 
 /-- § 14e: Darf die Behörde entziehen? Alle Voraussetzungen zugleich: wiederholte Ermahnung, das Verhalten lässt keine ordnungsgemäße Betriebsführung mehr zu, und dadurch ist die Verkehrssicherheit wesentlich beeinträchtigt.
-    * @key 10011302/p14e/satz1 -/
+    * @key 10011302/p14e/t1/satz1 -/
 def entziehungZulaessig (ermahnungen : Nat) (keineOrdnungsgemaesseFuehrung sicherheitWesentlichBeeintraechtigt : Wertung) : Wertung :=
   und (.ofBool (2 ≤ ermahnungen)) (und keineOrdnungsgemaesseFuehrung sicherheitWesentlichBeeintraechtigt)
 
@@ -242,7 +242,7 @@ inductive Erloeschensgrund where
   deriving DecidableEq, Repr
 
 /-- § 14f: Die Konzession erlischt, sobald ein Grund eingetreten ist. Die drei Fälle der Z 2 stehen nebeneinander.
-    * @key 10011302/p14f/satz1
+    * @key 10011302/p14f/t1/satz1
     * @key 10011302/p14f/z1
     * @key 10011302/p14f/z2
     * @key 10011302/p14f/z3 -/

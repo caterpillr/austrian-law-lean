@@ -38,8 +38,8 @@ inductive Beilage where
   deriving DecidableEq, Repr
 
 /-- § 16a: Was ist dem Antrag beizugeben?
-    * @key 10011302/p16a/satz1
-    * @key 10011302/p16a/satz2 -/
+    * @key 10011302/p16a/t1/satz1
+    * @key 10011302/p16a/t1/satz2 -/
 def beilagen (a : Antragsteller) : List Beilage := .oertlicherBereich :: (unterlagen a).map .nach15a
 
 example :
@@ -77,8 +77,8 @@ inductive Verweisstelle where
 
 /-- § 16d und § 16e: Welche Absätze gelten auch für die Verkehrskonzession?
     * @key 10011302/p16d
-    * @key 10011302/p16e/satz1
-    * @key 10011302/p16e/satz3 -/
+    * @key 10011302/p16e/t1/satz1
+    * @key 10011302/p16e/t1/satz3 -/
 def giltAuchHier : Verweisstelle → Bool
   | .p15h n => n == 1 || n == 4
   | .p15i n => n == 1
@@ -92,11 +92,11 @@ theorem verweise_nur_teilweise :
 
 /-- § 16e Satz 1 mit § 15i Abs 1: Mit Konkurseröffnung fehlt die Zuverlässigkeit (§ 15c Z 2), also aussetzen oder entziehen; die zwingende Entziehung des § 15i Abs 3 gilt nicht. -/
 def konkursfolge (konkursEroeffnet : Bool) : Massnahme :=
-  if !konkursEroeffnet then .keinePflicht else massnahme .ja false false false
+  if !konkursEroeffnet then .offen else massnahme .ja false false false
 
 /-- **Konkurs:** Bei der Verkehrskonzession bleibt immer die Wahl, auch wenn die Insolvenzgründe des § 15i Abs 3 vorliegen. -/
 theorem konkurs_bei_verkehrskonzession_waehlbar :
-    konkursfolge true = .aussetzenOderEntziehen ∧ konkursfolge false = .keinePflicht ∧
+    konkursfolge true = .aussetzenOderEntziehen ∧ konkursfolge false = .offen ∧
     Verkehrsgenehmigung.konkursfolge true [.schliessungAngeordnet] = .entziehen := by decide
 
 /-- Wofür die Konzession nach einem Antrag eingeschränkt wird. -/
@@ -106,7 +106,7 @@ structure Einschraenkung where
   deriving DecidableEq, Repr
 
 /-- § 16e Satz 2: Auf Antrag ist die Konzession auf bestimmte Arten von Leistungen oder auf einen bestimmten örtlichen Bereich einzuschränken.
-    * @key 10011302/p16e/satz2 -/
+    * @key 10011302/p16e/t1/satz2 -/
 def eingeschraenkt (bisher : Einschraenkung) (artenAntrag : Option (List Dienstart)) (bereichAntrag : Option (List Nat)) : Einschraenkung :=
   { arten := eingeschraenkteDienste bisher.arten artenAntrag,
     oertlicherBereich := match bereichAntrag with
@@ -127,7 +127,7 @@ inductive Erloeschensgrund where
   deriving DecidableEq, Repr
 
 /-- § 16f: Erlischt die Konzession? Jeder Grund genügt; die Aussetzung ist keiner.
-    * @key 10011302/p16f/satz1
+    * @key 10011302/p16f/t1/satz1
     * @key 10011302/p16f/z1
     * @key 10011302/p16f/z2
     * @key 10011302/p16f/z3 -/
