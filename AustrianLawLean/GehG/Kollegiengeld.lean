@@ -60,7 +60,10 @@ Abs 3, 5 und 7. Bei weniger als zwei Stunden nach Abs 3 und 5 ist offen, welche 
 @nicht-modelliert p52/abs1/satz3: § 49 Abs 2 bleibt unberührt; die Dienstzulage rechnet `GehG.Universitaetsgehalt`
 @nicht-modelliert p51/abs10a, p51a/abs10a: Übergang zu Lehraufträgen bis 31. Dezember 2003; die Auslaufregel ist in `lehrauftragAbgeltung` als Datum gerechnet, die alte Bemessung nicht
 
-Mutation: siehe Bericht.
+Mutation (`tools/mutiere.py`): 17 Überlebende im ersten Lauf, durch Beispiele getötet, soweit unterscheidbar. Gleichwertig bleiben:
+`stunden < 800` → `< 801` und `≤ 800` (beide Zweige geben bei 800 den Faktor 100000), `2400 ≤` → `2401 ≤` und `<` (bei 2400 gibt auch der
+Rechenzweig die Zeile 6), `- 1199`, `/ 199` und `+ 1200` in `staffel` (im erreichbaren Bereich derselbe Wert), `nichtPersoenlich` mit
+`anteiligeStunden` statt `gekuerzt` (gleiche Rechnung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -154,6 +157,10 @@ example : anrechenbareStunden 600 300 200 true = 1000 ∧ anrechenbareStunden 60
     lehrauftragAbgeltung .professor false ⟨2004, 1, 1⟩ true 2000 = .offen ∧ mitZuschlag 400000 500000 = 804790 ∧
     mitZuschlag 100000 200000 = 300000 := by decide
 
+example : kollegiengeld .professor true false 100000 1 = (125, 125) ∧ kollegiengeld .professor true true 100000 799 = (99875, 99875) ∧
+    gekuerzt 100 5 5 = some (100, 100) ∧ anteiligeStunden 300 2 2 = some (300, 300) ∧ anteiligeStunden 300 2 3 = some (200, 200) ∧
+    lehrauftragAbgeltung .dozent false ⟨2000, 1, 1⟩ true 1000 = .nein := by decide
+
 /-! ## Künstlerische Fächer (§ 51a) -/
 
 /-- § 51a Abs 2 Satz 1 Z 1 bis 7: Textbeträge in Cent für 12–13, 14–15, 16–17, 18–19, 20–21, 22–23 und ab 24 Semesterstunden. -/
@@ -165,6 +172,8 @@ def staffel (stunden : Nat) : Option Nat :=
   else if stunden < 1200 then none
   else if (stunden - 1200) % 200 ≤ 100 then some ((stunden - 1200) / 200)
   else none
+
+example : staffel 1199 = none ∧ staffel 1300 = some 0 ∧ staffel 1301 = none ∧ staffel 2399 = none := by decide
 
 /-- § 51a Abs 1 bis 3: Abgeltung für persönlich abgehaltene künstlerische Lehrveranstaltungen aus den geltenden Beträgen `betraege` (Reihenfolge der
     Z 1 bis 7). Unter zwölf Stunden 0; für Dozenten entfällt Z 7 (ab 24 Stunden `none`); zwischen den Stufen `none`.

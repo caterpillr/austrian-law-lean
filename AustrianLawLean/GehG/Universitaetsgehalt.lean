@@ -78,7 +78,8 @@ Dienstalterszulage), und § 50 Abs 1 nennt keine Wartezeit.
 @nicht-modelliert p53b/abs2/satz1: Einleitungssatz
 @nicht-modelliert p53b/abs2/z1: § 15 Abs 1 letzter Satz (Anspruch nur bei Anspruch auf Gehalt) steht in `GehG.Nebengebuehren.anspruchImZeitraum`
 
-Mutation: siehe Bericht.
+Mutation (`tools/mutiere.py`): 8 Überlebende im ersten Lauf, durch Beispiele getötet; gleichwertig bleibt `7200` → `7201` in
+`dienstzulageAssistent` (100·voll + 75·teil ist ein Vielfaches von 25).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -171,6 +172,8 @@ example : aoStufeNachErnennung 48 = (1, 0) ∧ aoStufeNachErnennung 72 = (2, 0) 
     oStufeNachErnennung 336 60 = (10, 24) ∧ oStufeNachErnennung 336 48 = (10, 24) ∧ oStufeNachErnennung 168 0 = (2, 0) ∧
     oStufeNachErnennung 144 24 = (2, 0) ∧ oStufeNachErnennung 100 0 = (1, 0) := by decide
 
+example : einstufungZulaessig true 1 = true ∧ aoStufeNachErnennung 480 = (15, 96) := by decide
+
 /-! ## Universitätsdozenten (§ 48a) -/
 
 /-- § 48a Abs 1: Gehalt des Universitätsdozenten (§ 154 lit b BDG) in Cent, Stufen 1 bis 17. @key p48a/abs1 -/
@@ -210,6 +213,8 @@ theorem gehg_uni_dienstzulage_frist :
     dienstzulageAssistent .assistent 0 96 false = .nein ∧ dienstzulageAssistent .assistent 0 97 false = .ja ∧
     dienstzulageAssistent .assistent 60 16 false = .nein ∧ dienstzulageAssistent .assistent 60 17 false = .ja ∧
     dienstzulageAssistent .assistent 72 0 true = .offen ∧ dienstzulageAssistent .dozent 100 0 false = .offen := by decide
+
+example : dienstzulageAssistent .assistent 71 2 false = .ja := by decide
 
 /-- § 49 Abs 2 Satz 4 und Abs 2a: Dienstzulage in Cent, ohne und mit Lehrbefugnis, Gehaltsstufen 1 bis 16. -/
 def zulageTabelle : List (Nat × Nat) :=
@@ -306,6 +311,8 @@ example : dienstzeit15 100 40 24 16 = 180 ∧ besondereDaz 179 48 = 0 ∧ besond
     kollegiengeldNachDaz 1000000 100000 106200 = 256600 ∧ kollegiengeldNachDaz 1000000 500000 106200 = 500000 ∧
     kollegiengeldNachDaz 1000000 100000 0 = 1000000 ∧ kollegiengeldNachDaz 400000 500000 106200 = 400000 := by decide
 
+example : kollegiengeldNachDaz 1000 0 1 = 993 := by decide
+
 /-! ## Vergütung für ärztliche Aufgaben (§ 53b) -/
 
 /-- § 53b Abs 1: Vergütung in Cent für die Mitwirkung nach § 155 Abs 5 BDG von Assistenten und Dozenten in ärztlicher oder zahnärztlicher
@@ -320,6 +327,8 @@ def verguetung (l : Lehrer) (aerztlich mitwirkung vollausschoepfend : Bool) : Op
     @key p53b/abs4/s1/satz2 -/
 def verguetungBeiTeilzeit (v : Nat) (massnahme : Bool) (teil voll : Nat) : Option (Nat × Nat) :=
   if !massnahme then some (v, v) else if voll = 0 || voll < teil then none else some (abUndAuf (v * teil) voll)
+
+example : verguetungBeiTeilzeit 55770 true 40 40 = some (55770, 55770) := by decide
 
 /-- § 53b Abs 2 Z 2: Ruhen bei Unterbleiben der Mitwirkung für mehr als einen Monat wie bei § 15 Abs 5; Freistellungen nach § 160 BDG mit Bezügen
     wie die dort genannten Zeiten (`ausgenommeneTage`). @key p53b/abs2/z2/satz1 @key p53b/abs2/z2/lita @key p53b/abs2/z2/litb -/

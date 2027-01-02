@@ -75,7 +75,7 @@ Dienstzulagenstufen; das Modell nimmt die Dienstzulagenstufe (**Lesart**, `haelf
 @nicht-modelliert p57/abs9a/z3: Ermittlung der Schülerzahl nach § 207n Abs 3 BDG; Folge: die Schülerzahlen sind Eingabe
 @nicht-modelliert p57/abs8: Die Abs 1 bis 7 gelten sinngemäß für zu Direktorinnen und Direktoren ernannte Institutsleiter und Konviktsleiter; `leiterZulage` wird für sie gleich gerufen, ohne eigene Rechtsfolge
 
-Mutation: siehe Bericht.
+Mutation (`tools/mutiere.py`): 14 Überlebende im ersten Lauf, alle durch Beispiele getötet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -126,6 +126,8 @@ example : (tabelle .lph).map (fun z => z.1 + z.2.1 + z.2.2) = [404510, 364090, 3
     (tabelle .l2a2).map (fun z => z.1 + z.2.1 + z.2.2) = [167260, 137100, 109630, 91570, 76280] ∧
     (tabelle .l2a1L2b1).map (fun z => z.1 + z.2.1 + z.2.2) = [131160, 109650, 91430, 76250, 54920] ∧
     (tabelle .l3).map (fun z => z.1 + z.2.1 + z.2.2) = [98820, 74110, 68790, 49550, 34510, 24710] := by decide
+
+example : betrag .l1 .iv 1 = some 78720 ∧ betrag .lph .iv 2 = some 94480 := by decide
 
 /-! ## Stufe nach dem Besoldungsdienstalter (§ 57 Abs 2a) -/
 
@@ -282,8 +284,12 @@ def clusterZulageBdg (bdaMonate erhoehung voPromille gruppen : Nat) : Option (Na
   | some b, some gr => some (mitErhoehung b (erhoehung + gr))
   | _, _ => none
 
+example : gruppenZahlLdg [7] [] = 2 := by decide
+
 /-- Tabelle des § 106 Abs 2 Z 10 LDG für die Gruppen I und IV (Stufen 1 bis 3). -/
 def ldgZ10 (gross : Bool) : Nat × Nat × Nat := if gross then (82640, 88260, 93740) else (56470, 60380, 64140)
+
+example : ldgZ10 true = (82640, 88260, 93740) ∧ ldgZ10 false = (56470, 60380, 64140) := by decide
 
 /-- § 57 Abs 9a Satz 1 und 2: Dienstzulage der Leitung eines Schulclusters nach § 26d LDG: Beträge der Z 10 mit Stufe nach Abs 2a, Gruppe I über
     200 Schülerinnen und Schüler, sonst IV; dazu die Erhöhungen der Abs 3 oder 4 (`erhoehung` in Promille) und der großen Anstalten (`voPromille`,
@@ -297,7 +303,8 @@ def clusterZulageLdg (schueler bdaMonate erhoehung voPromille gruppen : Nat) : O
 example : gruppenZahl [200, 21, 1] = 13 ∧ gruppenZahlLdg [13, 14] [20, 21] = 8 ∧ clusterZulageBdg 258 150 0 10 = some (146832, 146832) ∧
     clusterZulageBdg 0 0 150 41 = some (135228, 135228) ∧ clusterZulageLdg 201 0 0 0 10 = some (82640, 82640) ∧
     clusterZulageLdg 200 0 0 0 10 = some (56470, 56470) ∧ clusterZulageLdg 201 258 150 0 10 = some (107801, 107801) ∧
-    clusterZulageLdg 201 0 0 150 41 = some (99168, 99168) := by decide
+    clusterZulageLdg 201 0 0 150 41 = some (99168, 99168) ∧
+    clusterZulageLdg 200 0 0 150 41 = some (56470, 56470) := by decide
 
 /-! ## Auflassung, Ende der Funktion, Abschmelzung, mehrere Schulen (§ 57 Abs 10 bis 13) -/
 
@@ -368,6 +375,8 @@ example : erloschenAb ⟨2027, 3, 15⟩ false ⟨2028, 1, 31⟩ = ⟨2028, 4, 1�
 example : mehrereSchulen .l1 0 ⟨0, 0⟩ [8, 5] = some (112690, 112690) ∧ mehrereSchulen .l1 0 ⟨0, 0⟩ [4, 5] = some (101280, 101280) ∧
     mehrereSchulen .l1 0 ⟨0, 0⟩ [20, 11] = some (129593, 129594) ∧ mehrereSchulen .l1 0 ⟨0, 0⟩ [] = none := by decide
 
+example : mehrereSchulen .l1 0 ⟨0, 0⟩ [30, 15] = some (135228, 135228) ∧ mehrereSchulen .l2a2 0 ⟨0, 0⟩ [8, 5] = some (51560, 51560) := by decide
+
 /-! ## Stellvertretungen und Funktionen (§ 58 Abs 1 und 2) -/
 
 /-- § 58 Abs 1 Z 1 bis 13. -/
@@ -398,5 +407,7 @@ example : zulageAbs1 .fachvorstandHotelfachschule = true ∧ zulageAbs1 .andere 
     stellvertretungsZulage .abteilungsvorstandSport .l1 .i 0 150 61 false = some (86395, 86396) ∧
     stellvertretungsZulage .stellvertretungBerufsschule .l2a1 .ii 174 0 10 true = some (24460, 24460) ∧
     stellvertretungsZulage .andere .l1 .i 0 0 10 false = none := by decide
+
+example : stellvertretungsZulage .abteilungsvorstandSport .l1 .i 0 75 45 false = some (86395, 86396) := by decide
 
 end AustrianLawLean.GehG.Leiterzulage

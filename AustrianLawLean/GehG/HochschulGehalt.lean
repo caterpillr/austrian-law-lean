@@ -49,7 +49,8 @@ gezählt werden; das Modell führt die Stunden als Eingabe.
   Lehrpersonen.
 @nicht-modelliert p54e/abs3/satz2: Aufteilung der Mittel auf die Hochschulen nach Personalständen, ein Verwaltungsvorgang ohne Anspruch
 
-Mutation: siehe Bericht.
+Mutation (`tools/mutiere.py`): 2 Überlebende im ersten Lauf, durch Beispiele getötet. `gehg_ph_gehalt_wie_lehrperson` wird von keinem
+Mutanten gebrochen: die Zuordnung `gehaltsgruppe` lässt sich nur ungültig mutieren, und die Tabellenwerte prüft `GehG.LehrpersonenGehalt`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -177,6 +178,8 @@ def schwelle (g : PH) (l : Lage) : Option Nat :=
     else if abs5 then some 16000 else some 32000
   basis.map (fun b => b * (10000 - 833 * l.ruhestandsMonate) / 10000)
 
+example : schwelle .ph1 { lageMuster with teilzeitProzent := some 100 } = some 32000 := by decide
+
 /-- § 54d Abs 1, 2 und 7: Vergütung in Cent (ab-, aufgerundet): je 32 Stunden über der Schwelle 121,30 € in PH 1, sonst 60,50 €, anteilig
     für Reststunden; Stunden an der Praxisschule zählen nicht. `stunden`: betraute Lehrveranstaltungsstunden (Hundertstel), `praxis`: davon an der
     Praxisschule. `none`: Schwelle nicht bestimmbar oder `praxis` größer als `stunden`. @key p54d/abs1 @key p54d/abs2/satz1 @key p54d/abs2/z1
@@ -184,6 +187,8 @@ def schwelle (g : PH) (l : Lage) : Option Nat :=
 def lehrverguetung (g : PH) (l : Lage) (stunden praxis : Nat) : Option (Nat × Nat) :=
   if stunden < praxis then none
   else (schwelle g l).map (fun s => abUndAuf ((if g = .ph1 then 12130 else 6050) * (stunden - praxis - s)) 3200)
+
+example : lehrverguetung .ph2 lageMuster 3200 3200 = some (0, 0) := by decide
 
 /-- § 54d Abs 3: Ruhen wie bei § 15 Abs 5 GehG. @key p54d/abs3 -/
 def ruhen (beginn letzterTag : Grundlagen.Datum) (ausgenommeneTage : Nat) : Option (Grundlagen.Datum × Grundlagen.Datum) :=
