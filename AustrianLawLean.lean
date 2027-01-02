@@ -544,6 +544,7 @@ import AustrianLawLean.Alltagsfristen.ForstG
 import AustrianLawLean.Alltagsfristen.GBRG
 import AustrianLawLean.Alltagsfristen.GebAG
 import AustrianLawLean.Alltagsfristen.GEHG1
+import AustrianLawLean.Alltagsfristen.GEHG3
 import AustrianLawLean.Alltagsfristen.GenInsG
 import AustrianLawLean.Alltagsfristen.GenSpaltG
 import AustrianLawLean.Alltagsfristen.GentechnikVorsorge
@@ -3327,6 +3328,7 @@ import AustrianLawLean.Fragen.Gebuehrengruende
 import AustrianLawLean.Fragen.GehaltBeamteBezuege
 import AustrianLawLean.Fragen.GehaltBeamteLehreUndSchule
 import AustrianLawLean.Fragen.GehaltBeamteNebengebuehren
+import AustrianLawLean.Fragen.GehaltBeamteZulagen
 import AustrianLawLean.Fragen.Gelegenheitsverkehr
 import AustrianLawLean.Fragen.Gemeindeabgaben1
 import AustrianLawLean.Fragen.Gemeindeabgaben2
@@ -4394,12 +4396,16 @@ import AustrianLawLean.GebG.Eingaben
 import AustrianLawLean.GebG.Mietvertrag
 import AustrianLawLean.GebG.Reisedokumente
 import AustrianLawLean.GebG.Wettgebuehr
+import AustrianLawLean.GehG.Abfertigung
+import AustrianLawLean.GehG.Abgeltungen
 import AustrianLawLean.GehG.Ausland
 import AustrianLawLean.GehG.Ausscheiden
 import AustrianLawLean.GehG.Bezuege
 import AustrianLawLean.GehG.Einstufung
+import AustrianLawLean.GehG.Funktionszulage
 import AustrianLawLean.GehG.Gehaltsschema
 import AustrianLawLean.GehG.Grundsaetze
+import AustrianLawLean.GehG.Hilfeleistungen
 import AustrianLawLean.GehG.HochschulGehalt
 import AustrianLawLean.GehG.Kollegiengeld
 import AustrianLawLean.GehG.Kuerzungen
@@ -4410,6 +4416,7 @@ import AustrianLawLean.GehG.Nebengebuehren
 import AustrianLawLean.GehG.Pensionsbeitrag
 import AustrianLawLean.GehG.Ueberstellung
 import AustrianLawLean.GehG.Universitaetsgehalt
+import AustrianLawLean.GehG.Verwendungsaenderung
 import AustrianLawLean.GehG.Zulagen
 import AustrianLawLean.GelverkG.Ausuebung
 import AustrianLawLean.GelverkG.Berufszugang
