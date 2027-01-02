@@ -35,3 +35,18 @@ Pfade ohne `AustrianLawLean/`. Zählung: Klasse 2: 12, Klasse 3: 7, Klasse 4: 5.
 - Fragen: `frage_ktnvbefr_kundmachung` fragt „wie lange vorher“, Antwort beginnt mit „Ja“; `frage_aussen_abstand` nennt die Schutzzone, die bei 150 000 l nicht zählt.
 - `WrPetitionen`: Docstring und `@key art2` stehen am Typ statt an `zustaendigeStelle`; `quorumErreicht` spricht von `ja`/`nein`, ist aber `Bool`.
 - `StLLDAG/Gesetz.lean`, `Bewertung`: unmögliche Werte (über Höchstpunkten, `z1c > z1`) werden gereiht. `schulweg_ueber_120_nie_nein` gilt für alle `m`: Name anpassen.
+
+## Erledigung
+
+Vor dem Beitrag wurden die Definitionen noch einmal gegen den Normtext gelesen.
+
+| Fund | Erledigung |
+| --- | --- |
+| Klasse 2, 1 bis 12 | Behoben; die Einzelheiten stehen in den Berichten der sechs Pakete (Abschnitt „Erledigung“). |
+| Klasse 3, `Anlass` | Klammer gestrichen. |
+| Klasse 3, übrige | In den Paketen behoben (Allsätze, „ausgewiesen“, Modultabellen, eigenes Feld für brennbare Lagerungen). |
+| Klasse 4 | Zum Teil behoben: Beispiele für die Abstandsfelder, Fragen neu gefasst. Unmögliche Punktwerte fängt `Bewertung` nicht ab (im Doc-Kommentar genannt). |
+
+Beim Lesen kamen dazu: `WrOelG`, Ortsregel unter 300 l jetzt als Lesart mit Gegenlesart und § 1 Abs 3 genannt, die Frage zum Garten nennt
+1 000 l; die Übersichtszeile zur Kärntner Berufsschule nennt auch den Lehrherrn und eigenberechtigte Lehrlinge; Doc-Kommentare in `Antrag` und
+`Kosten` berichtigt; Fragen mit „Sie“ und ohne Hinweise auf das Modell.

@@ -30,8 +30,8 @@ theorem frage_krnt_18 : pflichtAm ⟨2027, 5, 11⟩ musterLehrling = some .beste
 
 /-- **Frage:** Sie machen in Kärnten eine Lehre in der Landwirtschaft und brauchen mit dem Bus 95 Minuten zur Berufsschule. Im
     Schülerheim ist kein Platz frei. Muss man Sie wegen des Schulweges befreien?
-    **Antwort:** Nein, nicht wegen des Weges. Das Gesetz nennt bis zu zwei Stunden als zumutbar, wenn es um die Zuweisung zu einer Schule
-    geht; auf die Befreiung übertragen wir das (§ 23 Abs 4 und § 25 Abs 2 K-LSchG). Andere Gründe, die in Ihrer Person liegen, können trotzdem zu einer Befreiung führen. -/
+    **Antwort:** Voraussichtlich nein, nicht wegen des Weges. Das Gesetz nennt bis zu zwei Stunden als zumutbar, wenn es um die Zuweisung zu
+    einer Schule geht (§ 23 Abs 4 K-LSchG). Bei der Befreiung (§ 25 Abs 2) steht keine Zahl; hier wird derselbe Maßstab angenommen. Andere Gründe, die in Ihrer Person liegen, können trotzdem zu einer Befreiung führen. -/
 theorem frage_krnt_schulweg :
     befreiung ⟨true, true, .nein, Wertung.nicht (schulwegZumutbar (some 95)), true, .nein⟩ = .nichtErfuellt := by decide
 

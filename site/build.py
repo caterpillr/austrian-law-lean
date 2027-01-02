@@ -2749,6 +2749,7 @@ FRAGEN_GRUPPE = {
     "WrOelG": 2,  # AustrianLawLean/Fragen/WrOelG.lean (Wiener Ölfeuerungsgesetz: Lagerung im Freien, § 10, Übergang § 24)
     "WienADG": 2,  # AustrianLawLean/Fragen/WienADG.lean (Wiener Antidiskriminierungsgesetz, Schadenersatz und Klage)
     "WrFeuerpolG": 5,  # AustrianLawLean/Fragen/WrFeuerpolG.lean (WFPolG 2015: Kehr- und Überprüfungsfristen, Befund, Strafe)
+    "StmkLehrerDiensthoheit": 2,  # AustrianLawLean/Fragen/StmkLehrerDiensthoheit.lean (Schulleitung, Musiklehrer)
     "LandwirtschaftsschulenKrntOoe": 2,  # AustrianLawLean/Fragen/LandwirtschaftsschulenKrntOoe.lean (Berufs- und Fachschulen)
 }
 

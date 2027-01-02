@@ -19,13 +19,13 @@ theorem frage_aussen_abstand :
     aussenErgebnis ⟨true, 150000, true, some 5, none, none, none, none, 25, true⟩ = .gesetzNichtAnwendbar := by
   decide
 
-/-- **Frage:** Ich möchte in Wien 100 Liter Heizöl in einem oberirdischen Behälter im Garten eines Wohnhauses lagern. Ist das erlaubt?
-    **Antwort:** Nein. Außerhalb von Gebäuden darf Öl in oberirdischen Lagerbehältern nur im Industriegebiet, auf Lagerplätzen und Ländeflächen gelagert werden (§ 10 Abs 1). Die Menge ändert daran nichts. -/
+/-- **Frage:** Sie möchten in Wien 1 000 Liter Heizöl in einem oberirdischen Behälter im Garten eines Wohnhauses lagern; der Garten liegt nicht im Industriegebiet. Ist das erlaubt?
+    **Antwort:** Nein. Außerhalb von Gebäuden darf Öl in oberirdischen Lagerbehältern nur im Industriegebiet, auf Lagerplätzen und Ländeflächen gelagert werden (§ 10 Abs 1). -/
 theorem frage_garten :
-    aussenErgebnis ⟨false, 100, false, none, none, none, none, none, 20, true⟩ = .unzulaessig := by
+    aussenErgebnis ⟨false, 1000, false, none, none, none, none, none, 20, true⟩ = .unzulaessig := by
   decide
 
-/-- **Frage:** Ich habe in Wien ein Haus aus dem Jahr 1985 mit einem oberirdischen Öllager, das seit damals rechtmäßig besteht. Muss ich es nach dem neuen Gesetz umbauen?
+/-- **Frage:** Sie haben in Wien ein Haus aus dem Jahr 1985 mit einem oberirdischen Öllager im Freien, das seit damals rechtmäßig besteht. Müssen Sie es nach dem Wiener Ölfeuerungsgesetz 2006 umbauen?
     **Antwort:** Das ist offen. Die Abstandsregel für neue Lager gilt für eine rechtmäßig bestehende Anlage nicht, solange weder Nennwärmeleistung noch Lagermenge vergrößert werden, aber einige Pflichten zu Betrieb, Mängeln, Befüllen, Brandschutz und Auflassung gelten auch für sie (§ 24 Abs 3 und 4). Bis fünf Jahre nach dem Inkrafttreten waren außerdem einwandige unterirdische Behälter und nicht einsehbare Leitungen nachzurüsten und Lagerbehälter ohne elektronische Überfüllsicherung damit auszustatten; ob das Zweite auch ein Lager wie Ihres trifft, sagt der Text nicht eindeutig (§ 24 Abs 5). -/
 theorem frage_altanlage :
     aussenMitUebergang true false ⟨false, 150000, true, some 5, none, none, none, none, 25, true⟩ = .altanlageNichtAnwendbar ∧

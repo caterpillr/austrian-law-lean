@@ -79,7 +79,7 @@ namespace AustrianLawLean.KtnVolksbefragung.Anordnung
 
 open AustrianLawLean.Grundlagen
 
-/-- Der Anlass des § 1 Abs 2 K-VbefrG (ohne den Anlass lit c, der nach § 5 Abs 5 durch die Landeswahlbehörde festgestellt wird). -/
+/-- Der Anlass des § 1 Abs 2 K-VbefrG. -/
 inductive Anlass where
   /-- § 1 Abs 2 lit a: der Landtag beschließt die Volksbefragung (mit Frage und Abstimmungsgebiet nach Abs 2a). -/
   | landtagsbeschluss

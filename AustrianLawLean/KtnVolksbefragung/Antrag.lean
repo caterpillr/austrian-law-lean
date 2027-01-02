@@ -171,7 +171,7 @@ example : bestaetigungFruehestens ⟨2027, 1, 2⟩ ⟨2026, 12, 30⟩ = some tru
 example : antragGenug 7499 = false := by decide
 example : antragGenug 7500 = true := by decide
 
-/-- Beispiel: ein Antrag mit zwei Fragen scheidet aus (§ 3 Abs 1 Satz 2). -/
+/-- Beispiel: ein Antrag mit einer Frage und 7 500 Erklärungen, dem nichts entgegensteht. Mit zwei Fragen scheidet er aus (§ 3 Abs 1 Satz 2). -/
 def beispielAntrag : Antrag :=
   { antragsdatum := ⟨2027, 5, 10⟩, antragstellerBerechtigt := .ja, fragen := 1, wirkungsbereichLand := .ja, individuell := .nein, gueltigeErklaerungen := 7500,
     antworten := 2, formulierung := .ja }

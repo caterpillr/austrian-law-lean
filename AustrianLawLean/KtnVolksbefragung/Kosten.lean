@@ -23,7 +23,7 @@ erwähnen den Bauschbetrag nicht. Die Abfrage ‚Volksbefragung UND Bauschbetrag
 ## Geltungsbeginn
 
 Die Verordnung gilt seit dem 16. Jänner 2025. Als Lesart richtet sich die Anwendung nach dem Tag der Abstimmung, nicht nach dem Tag der
-Zahlung (bis acht Wochen später). Für Volksbefragungen davor gibt `bauschbetragCent` `none` aus: Die frühere Verordnung ist hier
+Zahlung (bis acht Wochen später). Für Volksbefragungen davor gibt `bauschbetragFuer` `none` aus: Die frühere Verordnung ist hier
 nicht geprüft. § 18 Abs 2 und 3 gelten in der Fassung seit 1975.
 
 ## Befunde

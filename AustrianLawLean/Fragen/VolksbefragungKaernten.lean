@@ -13,8 +13,8 @@ namespace AustrianLawLean.Fragen.VolksbefragungKaernten
 
 open AustrianLawLean.KtnVolksbefragung
 
-/-- **Frage:** Ich sammle in Kärnten Unterschriften für eine Landesvolksbefragung. Zählt eine Bestätigung der Gemeinde vom 31. 12. 2025, wenn
-    ich den Antrag im Mai 2027 einreiche?
+/-- **Frage:** Sie sammeln in Kärnten Unterschriften für eine Landesvolksbefragung. Zählt eine Bestätigung der Gemeinde vom 31. 12. 2025, wenn
+    Sie den Antrag im Mai 2027 einreichen?
     **Antwort:** Nein. Eine Bestätigung ist nur gültig, wenn sie nicht vor dem 1. Jänner des Vorjahres der Antragstellung erteilt wurde
     (§ 3 Abs 2 K-VbefrG); für einen Antrag 2027 ist das der 1. Jänner 2026. Eine Bestätigung vom 1. 1. 2026 zählt. -/
 theorem frage_ktnvbefr_bestaetigung :
@@ -55,7 +55,7 @@ theorem frage_ktnvbefr_bauschbetrag :
 
 /-- **Frage:** Darf die Frage einer Landesvolksbefragung in Kärnten einen Zusatz wie „zum Schutz der Natur“ enthalten, der für die eine Seite spricht?
     **Antwort:** Nein. Die Frage darf keine wertende Beifügung haben (§ 2 Abs 2 K-VbefrG); der VfGH hat eine Verordnung aufgehoben, deren Frage
-    nur den Schutz der Natur und des Landschaftsbildes hervorhob (V218/2025, 9. 12. 2025). Das Modell gibt `nein`, wenn die Frage wertend ist. -/
+    nur den Schutz der Natur und des Landschaftsbildes hervorhob (V218/2025, 9. 12. 2025). -/
 theorem frage_ktnvbefr_wertung :
     Anordnung.verordnungPruefung { Anordnung.beispielVerordnung with formulierung := .nein } = .nein := by
   decide

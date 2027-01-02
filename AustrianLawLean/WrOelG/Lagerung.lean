@@ -25,7 +25,7 @@ Keine Rechtssätze zu den modellierten Stellen gefunden. Dieses Modul trifft kei
 
 ## Befunde
 
-* **Im Freien nur im Industriegebiet, auf Lagerplätzen und Ländeflächen.** Das gilt für jede Menge, auch unter 300 l (`aussenErgebnis`, erster Prüfschritt). Ob ein Ort dieser Art vorliegt, ist Eingabe `ortOk`.
+* **Im Freien nur im Industriegebiet, auf Lagerplätzen und Ländeflächen.** Das prüft `aussenErgebnis` zuerst (`ort_pflicht`). Für Mengen unter 300 l ist das eine Lesart (siehe unten). Ob ein Ort dieser Art vorliegt, ist Eingabe `ortOk`.
 * **Die Mengenklassen haben eigene Abstände.** 300 bis 100 000 l: 1, 5 und 12 m; über 100 000 bis 200 000 l: 5, 10 und 25 m. Bei 100 000 l endet die erste Klasse, bei 100 001 l beginnt die zweite. Unter 300 l sagt § 10 zur Menge nichts (`nichtGeregelt`).
 * **Brennbare Lagerungen zählen in beiden Klassen.** 12 m in Klasse a, 25 m in Klasse b. Eine Gebäudewand in nicht brandabschnittsbildender Ausführung braucht 25 m in Klasse b und fällt in Klasse a unter die sonstigen Wände (12 m).
 * **Nicht jedes Objekt hat einen Abstand in jeder Klasse.** Andere sonstige Wände haben in Klasse b keinen genannten Abstand; ist eine solche Wand in der Nähe, ist das Ergebnis `nichtGeregelt`, nicht „zulässig“.
@@ -38,6 +38,10 @@ Beispiele (beide Seiten der Grenze): 300 l und 299 l; 100 000 l und 100 001 l; N
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
+* § 10 Abs 1, Mengen unter 300 l: Der Einleitungssatz nennt den Ort ohne Menge, lit a beginnt bei 300 l. Das Modell wendet die Ortsregel auch
+  darunter an (Lesart). Gegenlesart: Der Satz erlaubt und verbietet nur zusammen mit lit a bis c, kleinere Mengen erfasst er nicht; dann wäre auch
+  der falsche Ort `nichtGeregelt`. § 1 Abs 3 nimmt Lagerungen bis zu 300 l innerhalb einer Wohn- oder Betriebseinheit samt Einlagerungsräumen aus,
+  soweit nichts ausdrücklich bestimmt ist; ob ein Platz im Freien dazu gehören kann, sagt der Text nicht.
 * § 10 Abs 1 lit b: Für andere Wände (keine Wand nach Z 1, keine Gebäudewand nach Z 3) nennt der Wortlaut in Klasse b keinen Abstand; das Modell lässt sie offen (`nichtGeregelt`).
 * § 10 Abs 1 lit a und b: Die Abstände gelten für jedes Objekt in der Nähe; ob Öffnungen in derselben Wand gesondert zählen, ist die Eingabe.
 
@@ -47,7 +51,7 @@ Beispiele (beide Seiten der Grenze): 300 l und 299 l; 100 000 l und 100 001 l; N
 * § 10 Abs 3 bis 5 (Aufstellung gegen Brand, Verkehr und Schnee; Kunststoffbehälter im Freien; Auffangwanne): Eingaben ohne Rechtsfolge im Modell.
 * § 11 bis § 21 (unterirdische Lager, Öllagerräume, Heizräume, Behälter, Leitungen, Brandschutz, Auflassung).
 * § 24 Abs 1 (anhängige Verfahren), Abs 2 (Umrüstung der Heizölart), Abs 4 Satz 2 (Unterlagen und Abnahmebefund bei jeder anderen Änderung), Abs 5 (Nachrüstung innerhalb von fünf Jahren nach dem Inkrafttreten: einwandige unterirdische Behälter und nicht einsehbare Rohrleitungen, dazu nach Satz 2 die elektronische Überfüllsicherung; ob Satz 2 nur die Anlagen des Satzes 1 meint, ist offen).
-* § 1 Abs 1 (ob Bundes- oder anderes Landesrecht vorgeht, ist Eingabe), § 1 Abs 2 (Bauordnung für Wien gilt subsidiär) und § 23 (Strafbestimmungen; § 33a VStG findet keine Anwendung).
+* § 1 Abs 1 (ob Bundes- oder anderes Landesrecht vorgeht, ist Eingabe), § 1 Abs 2 (Bauordnung für Wien gilt subsidiär), § 1 Abs 3 (bis zu 300 l innerhalb einer Wohn- oder Betriebseinheit gilt das Gesetz nur, soweit es das ausdrücklich bestimmt) und § 23 (Strafbestimmungen; § 33a VStG findet keine Anwendung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -165,6 +169,7 @@ structure Aussen where
 
 /-- @key 20000059/p10@LWI40001376/abs2
 § 10 Abs 1 und 2: Ort zuerst, dann die Mengenklasse mit allen Abständen zu den Objekten und zur Nachbargrenze.
+Die Ortsprüfung gilt auch unter 300 l (Lesart; Gegenlesart im Modulkopf: dort `nichtGeregelt`).
 Klasse c: die Schutzzone und die Nachbargrenze (Lesart: die Objekte in der Zone sind durch die Schutzzone erfasst). -/
 def aussenErgebnis (x : Aussen) : Ergebnis :=
   if x.andereRegelung then .gesetzNichtAnwendbar
@@ -246,6 +251,8 @@ example : aussenErgebnis (beispielAussen 100000 true (some 5) 11 true) = .unzula
 example : aussenErgebnis (beispielAussen 100000 true (some 5) 12 true) = .zulaessig := by decide
 example : aussenErgebnis (beispielAussen 100000 false (some 5) 25 true) = .unzulaessig := by decide
 example : aussenErgebnis (beispielAussen 299 true none 0 true) = .nichtGeregelt := by decide
+-- Unter 300 l am falschen Ort: nach der Lesart des Modells `unzulaessig`; nach der Gegenlesart wäre es `nichtGeregelt` wie in der Zeile davor.
+example : aussenErgebnis (beispielAussen 299 false none 0 true) = .unzulaessig := by decide
 example : aussenErgebnis (beispielAussen 250000 true none 25 true) = .zulaessig := by decide
 example : aussenErgebnis (beispielAussen 250000 true none 25 false) = .unzulaessig := by decide
 example : aussenErgebnis (beispielAussen 250000 true none 24 true) = .unzulaessig := by decide
