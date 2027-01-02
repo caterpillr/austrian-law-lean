@@ -2694,6 +2694,7 @@ FRAGEN_GRUPPE = {
     "OoGemUnfallVO": 2,  # AustrianLawLean/Fragen/OoGemUnfallVO.lean (OÖ Abfindung Gemeinde-Unfallfürsorge)
     "Stadtrechte": 1,  # AustrianLawLean/Fragen/Stadtrechte.lean (Villacher Stadtrecht K-VStR 1998, Sportbeirat-Statut Vorarlberg)
     "ElektrizitaetLaender": 2,  # AustrianLawLean/Fragen/ElektrizitaetLaender.lean (Strafen Salzburg und Vorarlberg)
+    "ElWOGLaender": 2,  # AustrianLawLean/Fragen/ElWOGLaender.lean (Genehmigung und Strafen in Kärnten, Oberösterreich, Steiermark)
     "StrassenInteressentschaft": 3,  # AustrianLawLean/Fragen/StrassenInteressentschaft.lean (Straßeninteressentschaft und Bewilligung in Tirol)
     "TheaterUndGutsdienst": 2,  # AustrianLawLean/Fragen/TheaterUndGutsdienst.lean (TAG §§ 8, 18, 21, 41; GutsAngG §§ 21 bis 34)
     "VertragsbediensteteOoeZeit": 2,  # AustrianLawLean/Fragen/VertragsbediensteteOoeZeit.lean (Landesrecht: Vertragsbedienstete Oberösterreich)

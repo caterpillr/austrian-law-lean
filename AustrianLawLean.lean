@@ -2213,6 +2213,7 @@ import AustrianLawLean.EKPG.Geltung
 import AustrianLawLean.EKPG.Untersuchungsprogramm
 import AustrianLawLean.ElAbgG.Abgabe
 import AustrianLawLean.ElAbgG.Jahresabrechnung
+import AustrianLawLean.Elektrizitaet.Erloeschen
 import AustrianLawLean.Elektrizitaet.Strafrahmen
 import AustrianLawLean.ElWG.Eigenerzeugung
 import AustrianLawLean.ElWG.Lieferung
@@ -3180,6 +3181,7 @@ import AustrianLawLean.Fragen.Eisenbahn
 import AustrianLawLean.Fragen.EisenbahnkreuzungAllgemein
 import AustrianLawLean.Fragen.ElektrizitaetLaender
 import AustrianLawLean.Fragen.ElternKindPass
+import AustrianLawLean.Fragen.ElWOGLaender
 import AustrianLawLean.Fragen.Energieabgaben
 import AustrianLawLean.Fragen.EnergiearmutKwk
 import AustrianLawLean.Fragen.Energieausweis
@@ -5394,6 +5396,8 @@ import AustrianLawLean.KrMatG.Bewilligung
 import AustrianLawLean.KrMatG.Strafen
 import AustrianLawLean.KrntAWSG.Wolf
 import AustrianLawLean.KrntBJPG.Zulassung
+import AustrianLawLean.KrntElWOG.Genehmigung
+import AustrianLawLean.KrntElWOG.Strafen
 import AustrianLawLean.KrntFleischUG.Gesetz
 import AustrianLawLean.KrntFleischUG.Tarif
 import AustrianLawLean.KrntGTG.Teilung
@@ -6435,6 +6439,8 @@ import AustrianLawLean.OoeBZG.Strafen
 import AustrianLawLean.OoeBZG.Wanderung
 import AustrianLawLean.OoeBZG.Zucht
 import AustrianLawLean.OoeEEffG.Oeffentliche
+import AustrianLawLean.OoeElWOG.Bewilligung
+import AustrianLawLean.OoeElWOG.Strafen
 import AustrianLawLean.OoeFGSVG.Gesetz
 import AustrianLawLean.OoeFischG.Legitimation
 import AustrianLawLean.OoeFischG.Schonzeit
@@ -7476,6 +7482,8 @@ import AustrianLawLean.StmkEinfG.Ablosung
 import AustrianLawLean.StmkEinfG.Bezuege
 import AustrianLawLean.StmkEinfG.Elementarholz
 import AustrianLawLean.StmkEinfG.Verfahren
+import AustrianLawLean.StmkElWOG.Genehmigung
+import AustrianLawLean.StmkElWOG.Strafen
 import AustrianLawLean.StmkFischG.Fangregeln
 import AustrianLawLean.StmkFischG.Fischerkarte
 import AustrianLawLean.StmkFleischUEV.Entschaedigung

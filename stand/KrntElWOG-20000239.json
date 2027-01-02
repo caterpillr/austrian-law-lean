@@ -1,0 +1,54 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000239",
+  "indizes": [
+    "87 Berg- und Energierecht"
+  ],
+  "normen": [
+    {
+      "kurz": "KrntElWOG",
+      "gesetzesnummer": "20000239",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40019724",
+      "dateien": [
+        "AustrianLawLean/KrntElWOG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "KrntElWOG",
+      "gesetzesnummer": "20000239",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40019726",
+      "dateien": [
+        "AustrianLawLean/KrntElWOG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "KrntElWOG",
+      "gesetzesnummer": "20000239",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40006978",
+      "dateien": [
+        "AustrianLawLean/KrntElWOG/Genehmigung.lean",
+        "AustrianLawLean/Elektrizitaet/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "KrntElWOG",
+      "gesetzesnummer": "20000239",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "LKT40019729",
+      "dateien": [
+        "AustrianLawLean/KrntElWOG/Strafen.lean"
+      ]
+    }
+  ]
+}

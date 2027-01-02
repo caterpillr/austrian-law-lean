@@ -1,0 +1,43 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000343",
+  "indizes": [
+    "7800 Elektrizität, Energie"
+  ],
+  "normen": [
+    {
+      "kurz": "StmkElWOG",
+      "gesetzesnummer": "20000343",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40031050",
+      "dateien": [
+        "AustrianLawLean/StmkElWOG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "StmkElWOG",
+      "gesetzesnummer": "20000343",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LST40029492",
+      "dateien": [
+        "AustrianLawLean/StmkElWOG/Genehmigung.lean",
+        "AustrianLawLean/Elektrizitaet/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "StmkElWOG",
+      "gesetzesnummer": "20000343",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LST40015493",
+      "dateien": [
+        "AustrianLawLean/StmkElWOG/Strafen.lean"
+      ]
+    }
+  ]
+}
