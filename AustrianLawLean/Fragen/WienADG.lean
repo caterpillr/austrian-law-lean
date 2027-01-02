@@ -21,36 +21,40 @@ nicht nach dem Amtshaftungsgesetz entschieden. Dürfen Sie klagen?
 von drei Monaten erzielt wurde und die Bestätigung beiliegt (§ 4a Abs 1 und 2). -/
 theorem frage_wadg_klage_schlichtung :
     klagevoraussetzungen
-      { nachAHG := false, schlichtungEingeleitet := true,
+      { nachAHG := false, schlichtungAbgeschlossen := true,
         einigungInnerhalbDreiMonate := false, bestaetigungVorhanden := true } = .zulaessig := by
   decide
 
-/-- **Frage:** In Wien hat Ihr Schlichtungsverfahren innerhalb von drei Monaten zu einer Einigung geführt. Können Sie
-danach noch klagen? **Antwort:** Nein. Eine Einigung innerhalb von drei Monaten ab Einleitung macht die Klage
+/-- **Frage:** In Wien hat Ihr Schlichtungsverfahren innerhalb von drei Monaten zu einer Einigung geführt. Ihr Anspruch wird
+nicht nach dem Amtshaftungsgesetz entschieden. Können Sie danach noch klagen? **Antwort:** Nein. Eine Einigung innerhalb von drei Monaten ab Einleitung macht die Klage
 unzulässig (§ 4a Abs 2 Satz 1). -/
 theorem frage_wadg_klage_einigung :
     klagevoraussetzungen
-      { nachAHG := false, schlichtungEingeleitet := true,
+      { nachAHG := false, schlichtungAbgeschlossen := true,
         einigungInnerhalbDreiMonate := true, bestaetigungVorhanden := false } = .unzulaessig := by
   decide
 
-/-- **Frage:** Eine Belästigung geschah in Wien am 1. Juni 2026. Wie lange haben Sie, sie gerichtlich geltend zu
-machen? **Antwort:** Das ist offen. Bis 15. Dezember 2026 betrug die Frist für eine Belästigung ein Jahr, ab
-16. Dezember 2026 drei Jahre. Das Gesetz sagt nicht, welche Frist für Fälle vor der Änderung gilt (§ 4a Abs 3). -/
+/-- **Frage:** Sie wurden in Wien am 1. Juni 2026 belästigt. Haben Sie für die Klage sicher drei Jahre Zeit?
+**Antwort:** Das ist offen. Bis 15. Dezember 2026 betrug die Frist ein Jahr, seit 16. Dezember 2026 sind es drei Jahre, und
+das Gesetz sagt nicht, was für frühere Vorfälle gilt. Ein Jahr steht Ihnen jedenfalls zu; gehen Sie davon aus, dass es mit
+dem Vorfall begonnen hat, und beantragen Sie vorher die Schlichtung (§ 4a). -/
 theorem frage_wadg_belaestigung_alt :
     verjaehrungJahre .belaestigung ⟨2026, 6, 1⟩ = none := by
   decide
 
-/-- **Frage:** Ein Vermieter in Wien hat Sie am 1. März 2027 wegen Ihrer Herkunft schlechter behandelt. Ihr Vermögensschaden
-beträgt 200 Euro, und das Gericht schätzt die angemessene Entschädigung auf 500 Euro. Wie viel können Sie insgesamt verlangen?
-**Antwort:** 1 200 Euro: der Schaden von 200 Euro und eine Entschädigung, die nicht unter 1 000 Euro liegt; die
-500 Euro werden also auf 1 000 Euro angehoben (§ 4 Abs 1). -/
+/-- **Frage:** Sie wurden am 1. März 2027 in Wien wegen Ihrer ethnischen Zugehörigkeit benachteiligt, in einem Bereich, für
+den das Wiener Antidiskriminierungsgesetz gilt. Ihr Vermögensschaden beträgt 200 Euro, und das Gericht hält 500 Euro
+Entschädigung für angemessen. Können Sie insgesamt 1 200 Euro verlangen?
+**Antwort:** Ja. Zum Schaden von 200 Euro kommt eine Entschädigung für die persönliche Beeinträchtigung, die mindestens
+1 000 Euro beträgt (§ 4 Abs 1). -/
 theorem frage_wadg_schadenersatz_mindestbetrag :
     anspruchGesamt 20000 50000 = 120000 := by
   decide
 
-/-- **Frage:** Eine Belästigung geschah in Wien am 20. Dezember 2026. Wie lange haben Sie Zeit für die Klage?
-**Antwort:** Drei Jahre (§ 4a Abs 3 in der Fassung ab 16. Dezember 2026). -/
+/-- **Frage:** Sie wurden in Wien am 20. Dezember 2026 belästigt. Gilt für Ihre Klage eine Verjährungsfrist von drei Jahren?
+**Antwort:** Ja. Wann sie beginnt, sagt das Gesetz nicht; rechnen Sie vorsichtshalber ab dem Vorfall. Vor der Klage
+brauchen Sie ein Schlichtungsverfahren, das die Frist hemmt, und nach Zustellung der Bestätigung bleiben Ihnen mindestens
+drei Monate (§ 4a). -/
 theorem frage_wadg_belaestigung_neu :
     verjaehrungJahre .belaestigung ⟨2026, 12, 20⟩ = some 3 := by
   decide

@@ -11,34 +11,37 @@ Quellen und Fassungen:
 * § 4a in der Fassung vom 2026-12-16 (LWI40018512) und in der Fassung bis 2026-12-15 (LWI40003252). Abs 1, 2, 4
   und 5 sind wortgleich. Abs 3 ändert sich: bis 2026-12-15 verjährte eine Belästigung in einem Jahr und jeder
   andere Anspruch in drei Jahren; ab 2026-12-16 verjährt jeder Anspruch in drei Jahren.
-* § 12 Abs 2 des Gesetzestextes (Stammfassung) setzt das In-Kraft-Treten auf den Tag nach der Kundmachung; der Stichtag
-  16.12.2026 ist das Datum, ab dem die RIS-Fassung LWI40018512 gilt. Übergangsbestimmungen: keine im Gesetzestext.
 
 ## Geltungsbeginn
 
-Änderungsgesetz LGBl. Nr. 58/2026, kundgemacht am 2026-12-15 (Fundstelle laut `gazette.py`). Das Datum 2026-12-16 ist der
-Tag, ab dem die RIS-Fassung gilt. Der Wortlaut des Änderungsgesetzes (sein eigenes In-Kraft-Treten und eine mögliche
-Übergangsbestimmung) ist hier nicht gelesen; das ist offen. Die Funktionen unten kennen daher einen Stichtag: vor dem 2026-12-16 antworten sie `none` (offen), wo die alte und die neue Frist verschieden sind.
+Änderungsgesetz LGBl. für Wien Nr. 58/2026, kundgemacht am 15. Dezember 2026, Z 3 (neuer § 4a Abs 3). Es enthält keine
+Bestimmung über sein Inkrafttreten und keine Übergangsbestimmung (gelesen am 2. Jänner 2027). Die RIS-Fassung LWI40018512
+gilt ab 16. Dezember 2026, dem Tag nach der Kundmachung; das ist der Stichtag unten. Vor diesem Tag antwortet
+`verjaehrungJahre` mit `none` (offen), wo die alte und die neue Frist verschieden sind.
 
 ## Nicht modelliert
 
-Beträge und Verfahren im Einzelnen: § 2 (Begriffe und Gründe), § 3 (Belästigung nach Abs 3 ist `belaestigung`; die sexuelle
+Beträge und Verfahren im Einzelnen: § 1 (Geltungsbereich; Eingabe des Falles), § 2 (Begriffe und Gründe), § 3 (Belästigung nach Abs 3 ist `belaestigung`; die sexuelle
 Belästigung nach § 3 Abs 4 ist keiner der beiden Arten zugeordnet: offen), § 4 Abs 1 Satz 3 (Anspruchsgegner), § 4 Abs 2 und 2a
 (Vertretung durch Organisationen, Teilnahme am Gerichtsverfahren), § 4 Abs 3 (Benachteiligungsverbot), § 4a Abs 4
 (Hemmung: nur die Grenzen der Hemmung, kein Fristende), § 5 (Beweislast), § 6 (Verwaltungsstrafen), § 7a (Ablauf des
-Schlichtungsverfahrens).
+Schlichtungsverfahrens), §§ 7, 7b und 8 bis 11 (Stelle zur Bekämpfung von Diskriminierungen, Berichte, Daten, Schlussbestimmungen).
 Der AHG-Vorbehalt (§ 4a Abs 1) betrifft nur die Schlichtungspflicht; ob Abs 2 für AHG-Fälle gilt, regelt das Gesetz nicht.
 
 Lesarten:
 * Beginn der Verjährung: die Eingabe `stichtag` ist der Tag der Entstehung des Anspruchs. Wann die Frist nach
   ABGB zu laufen beginnt, ist hier nicht geprüft.
-* Für Ansprüche, die vor dem 2026-12-16 entstanden sind, trifft das Gesetz keine Übergangsregel. Ob die neue Frist
-  auch für sie gilt, ist offen: `verjaehrungJahre` antwortet dort `none`, wo die alte und die neue Frist verschieden sind.
+* Für Belästigungen vor dem 2026-12-16 trifft das Gesetz keine Übergangsregel; `verjaehrungJahre` antwortet dort `none`.
+  Zwei Gruppen sind zu unterscheiden. War die alte Jahresfrist am 16.12.2026 noch offen, ist unklar, ob sie nun drei Jahre
+  dauert; das eine Jahr steht jedenfalls zu. War sie schon abgelaufen, spricht die allgemeine Regel des § 5 ABGB (keine
+  Rückwirkung) gegen ein Wiederaufleben; dazu ist weder eine Bestimmung des Gesetzes noch ein Rechtssatz herangezogen.
+  Das Modell antwortet auch dort `none`, weil es die Hemmung durch eine Schlichtung (§ 4a Abs 4), die das Ende
+  hinausschieben kann, nicht als Eingabe führt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 4 Abs 1 (Mindestbetrag), § 4a Abs 1 bis 3 und 5 (Schlichtung, Klage, Verjährung) Wiener ADG | `belaestigung_vor_aenderung_offen`, `klage_nach_einigung_unzulaessig`
+-- Modultabelle: § 4 Abs 1 (Mindestbetrag), § 4a Abs 1 bis 3 und 5 (Schlichtung, Klage, Verjährung) Wiener ADG | `belaestigung_vor_aenderung_offen`, `einigung_schliesst_klage_aus`
 
 set_option autoImplicit false
 
@@ -52,7 +55,7 @@ inductive Anspruchsart where
   | andere
   deriving DecidableEq, Repr
 
-/-- Der Tag, ab dem die RIS-Fassung LWI40018512 gilt (laut RIS-Liste; das In-Kraft-Treten des Änderungsgesetzes ist nicht gelesen). -/
+/-- Der Tag, ab dem die RIS-Fassung LWI40018512 gilt (der Tag nach der Kundmachung von LGBl. Nr. 58/2026, das selbst keinen Beginn nennt). -/
 def fassungNeu : Datum := ⟨2026, 12, 16⟩
 
 /-- Verjährungsfrist in Jahren nach § 4a Abs 3 in der Fassung ab 2026-12-16: drei Jahre für jeden Anspruch.
@@ -78,15 +81,21 @@ def verjaehrungJahre (art : Anspruchsart) (stichtag : Datum) : Option Nat :=
   else
     some (jahreNeu art)
 
-/-- Andere Ansprüche verjähren in drei Jahren, vor wie nach der Änderung. -/
+/-- Andere Ansprüche verjähren in der alten und in der neuen Fassung in drei Jahren. Ältere als die gelesenen Fassungen
+(vor 2013) sind nicht geprüft; dort trägt die Aussage nur das Modell. -/
 theorem andere_drei_jahre (entstanden : Datum) : verjaehrungJahre .andere entstanden = some 3 := by
   unfold verjaehrungJahre
   split <;> simp [jahreAlt, jahreNeu]
 
-/-- Eine Belästigung, entstanden vor dem 2026-12-16, hat keine sichere Frist: die alte (ein Jahr) und die neue
-(drei Jahre) Frist weichen ab, und das Gesetz sagt nicht, welche gilt. -/
-theorem belaestigung_vor_aenderung_offen :
-    verjaehrungJahre .belaestigung ⟨2026, 6, 1⟩ = none := by decide
+/-- Für jede Belästigung, entstanden vor dem 2026-12-16, gibt das Modell keine Frist an: die alte (ein Jahr) und die
+neue (drei Jahre) weichen ab, und das Gesetz sagt nicht, welche gilt. -/
+theorem belaestigung_vor_aenderung_offen (entstanden : Datum) (h : entstanden.lt fassungNeu = true) :
+    verjaehrungJahre .belaestigung entstanden = none := by
+  simp [verjaehrungJahre, h, jahreAlt, jahreNeu]
+
+/-- Beispiel: Belästigung am 1. Juni 2026. -/
+example : verjaehrungJahre .belaestigung ⟨2026, 6, 1⟩ = none :=
+  belaestigung_vor_aenderung_offen _ (by decide)
 
 /-- Eine Belästigung, entstanden am ersten Tag der neuen Fassung: drei Jahre. -/
 theorem belaestigung_ab_aenderung :
@@ -114,9 +123,9 @@ inductive Klage where
 structure Sachlage where
   /-- Der Anspruch ist nach dem Amtshaftungsgesetz zu entscheiden (§ 4a Abs 1 Halbsatz 1); dann entfällt nur die Schlichtungspflicht. -/
   nachAHG : Bool
-  /-- Ein Schlichtungsverfahren nach § 7a wurde vor der Klage durchgeführt (§ 4a Abs 1 Halbsatz 2). Lesart: eingeleitet und mit
-  der Bestätigung abgeschlossen; ein noch laufendes Verfahren ohne Bestätigung ergibt `offen` (dann fehlt noch die Bestätigung). -/
-  schlichtungEingeleitet : Bool
+  /-- Vor der Klage wurde ein Schlichtungsverfahren nach § 7a durchgeführt (§ 4a Abs 1), also auch beendet: durch Einigung
+  oder durch Zustellung der Bestätigung (§ 7a Abs 3). Ein noch laufendes Verfahren ist `false`. -/
+  schlichtungAbgeschlossen : Bool
   /-- Innerhalb von drei Monaten ab Einleitung wurde eine gütliche Einigung erzielt (§ 4a Abs 2 Satz 1). -/
   einigungInnerhalbDreiMonate : Bool
   /-- Die Bestätigung, dass keine Einigung zustande kam, liegt der Klage bei (§ 4a Abs 2 Satz 2). -/
@@ -124,52 +133,58 @@ structure Sachlage where
   deriving Repr
 
 /-- Klagevoraussetzungen nach § 4a Abs 1 und 2. Nach dem Amtshaftungsgesetz entfällt nur die Schlichtungspflicht
-(Abs 1); ob Abs 2 dann gilt, regelt das Gesetz nicht, daher `offen`. Ohne Schlichtungsverfahren ist die Klage
-unzulässig; eine Einigung innerhalb von drei Monaten macht sie unzulässig. Ohne beiliegende Bestätigung gibt das
+(Abs 1); ob Abs 2 dann gilt, regelt das Gesetz nicht, daher `offen`. Ohne abgeschlossenes Schlichtungsverfahren ist die
+Klage unzulässig; eine Einigung innerhalb von drei Monaten macht sie unzulässig. Ohne beiliegende Bestätigung gibt das
 Gesetz keine Folge an, daher `offen`.
 Die Verjährung nach Abs 3 ist hier nicht geprüft.
 @key 20000171/p4a/abs1
 @key 20000171/p4a/abs2 -/
 def klagevoraussetzungen (s : Sachlage) : Klage :=
   if s.nachAHG then .offen
-  else if !s.schlichtungEingeleitet then .unzulaessig
+  else if !s.schlichtungAbgeschlossen then .unzulaessig
   else if s.einigungInnerhalbDreiMonate then .unzulaessig
   else if s.bestaetigungVorhanden then .zulaessig
   else .offen
 
-/-- Ohne Schlichtungsverfahren (und ohne Amtshaftungsfall) ist die Klage unzulässig. -/
+/-- Ohne abgeschlossenes Schlichtungsverfahren (und ohne Amtshaftungsfall) ist die Klage unzulässig. -/
 theorem ohne_schlichtung_unzulaessig (s : Sachlage) (h1 : s.nachAHG = false)
-    (h2 : s.schlichtungEingeleitet = false) :
+    (h2 : s.schlichtungAbgeschlossen = false) :
     klagevoraussetzungen s = .unzulaessig := by
   simp [klagevoraussetzungen, h1, h2]
 
 /-- Eine Einigung innerhalb von drei Monaten schließt die Klage aus, auch mit beiliegender Bestätigung. -/
 theorem einigung_schliesst_klage_aus (s : Sachlage) (h1 : s.nachAHG = false)
-    (h2 : s.schlichtungEingeleitet = true) (h3 : s.einigungInnerhalbDreiMonate = true) :
+    (h2 : s.schlichtungAbgeschlossen = true) (h3 : s.einigungInnerhalbDreiMonate = true) :
     klagevoraussetzungen s = .unzulaessig := by
   simp [klagevoraussetzungen, h1, h2, h3]
 
-/-- Beispiel: Schlichtung eingeleitet, keine Einigung, Bestätigung liegt bei. -/
+/-- Beispiel: Das Verfahren läuft noch (keine Einigung, keine Bestätigung): die Klage ist unzulässig. -/
 example : klagevoraussetzungen
-    { nachAHG := false, schlichtungEingeleitet := true,
+    { nachAHG := false, schlichtungAbgeschlossen := false,
+      einigungInnerhalbDreiMonate := false, bestaetigungVorhanden := false } = .unzulaessig :=
+  ohne_schlichtung_unzulaessig _ rfl rfl
+
+/-- Beispiel: Schlichtung abgeschlossen, keine Einigung, Bestätigung liegt bei. -/
+example : klagevoraussetzungen
+    { nachAHG := false, schlichtungAbgeschlossen := true,
       einigungInnerhalbDreiMonate := false, bestaetigungVorhanden := true } = .zulaessig := by
   decide
 
 /-- Beispiel: Einigung innerhalb von drei Monaten. -/
 example : klagevoraussetzungen
-    { nachAHG := false, schlichtungEingeleitet := true,
+    { nachAHG := false, schlichtungAbgeschlossen := true,
       einigungInnerhalbDreiMonate := true, bestaetigungVorhanden := false } = .unzulaessig := by
   decide
 
 /-- Beispiel: Keine Bestätigung bei der Klage. Das Gesetz sagt nicht, was daraus folgt: `offen`. -/
 example : klagevoraussetzungen
-    { nachAHG := false, schlichtungEingeleitet := true,
+    { nachAHG := false, schlichtungAbgeschlossen := true,
       einigungInnerhalbDreiMonate := false, bestaetigungVorhanden := false } = .offen := by
   decide
 
 /-- Beispiel: Anspruch nach dem Amtshaftungsgesetz: die Schlichtungspflicht entfällt, Abs 2 ist nicht geregelt: `offen`. -/
 example : klagevoraussetzungen
-    { nachAHG := true, schlichtungEingeleitet := false,
+    { nachAHG := true, schlichtungAbgeschlossen := false,
       einigungInnerhalbDreiMonate := false, bestaetigungVorhanden := false } = .offen := by
   decide
 
@@ -216,7 +231,8 @@ es fehlt die Zählweise der gehemmten Zeit, daher kein Fristende aus Abs 4.
 @key 20000171/p4a/abs5 -/
 def mindestEndeNachBestaetigung (zustellung : Datum) : Datum := zustellung.plusMonate 3
 
-/-- Beispiel: Zustellung am 10. Jänner 2027, also frühestens am 10. April 2027. -/
+/-- Beispiel: Zustellung am 10. Jänner 2027, drei Monate danach ist der 10. April 2027. Das ist ein Samstag; eine
+Verschiebung auf den nächsten Werktag ist nicht gerechnet. -/
 example : mindestEndeNachBestaetigung ⟨2027, 1, 10⟩ = ⟨2027, 4, 10⟩ := by decide
 
 end AustrianLawLean.WienADG.Geltendmachung
