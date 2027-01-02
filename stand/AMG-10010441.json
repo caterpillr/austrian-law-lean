@@ -195,7 +195,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/AMG/Strafen.lean"
+        "AustrianLawLean/AMG/Strafen.lean",
+        "AustrianLawLean/AMG/Verwaltungsstraftaten.lean"
       ],
       "notiz": "Verwaltungsstrafe bis 7 500 Euro, Wiederholung 14 000 Euro (Auswahl der Tatbestände)"
     },
@@ -210,6 +211,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/AMG/Strafen.lean",
+        "AustrianLawLean/AMG/Verwaltungsstraftaten.lean",
         "AustrianLawLean/Faelle/Arzneimittel.lean"
       ],
       "notiz": "Verwaltungsstrafe bis 25 000 Euro, Wiederholung 50 000 Euro, Verfall (Auswahl der Tatbestände)"
@@ -1874,6 +1876,383 @@
       "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/AMG/Zulassungsinhaber.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40256847",
+      "hash": "sha256:5711d90d230ffcae5e37b2f85babe98c7fab5821db0ff0ec1a7cc7bccee65c35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Probennahme.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "76a",
+      "dokumentnummer": "NOR40107451",
+      "hash": "sha256:d6d293f1695ca26146e90b043379aac393d968b587d0eea220772318cfe25afb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Probennahme.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "76b",
+      "dokumentnummer": "NOR40256848",
+      "hash": "sha256:0518c08b1363f102eae0274b0ccb87b9c2f96b8d8b213f7700e889e57cb23013",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Beschlagnahme.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "76c",
+      "dokumentnummer": "NOR40107486",
+      "hash": "sha256:d7a5235fd347a39430d256e7739c84debda06766cf648635304afa4a14e66e97",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Beschlagnahme.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40148024",
+      "hash": "sha256:e72358c16486d7c3ecef955bb30cd96ccbde62e58ff285b85779e6fbf33d0680",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Gefahrenmassnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40256849",
+      "hash": "sha256:6f8ff218d295ae04fd3fd1a081f4b308c723ac4fc8f6d56f81fa6e9d2d7ba098",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Gefahrenmassnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "78a",
+      "dokumentnummer": "NOR40256850",
+      "hash": "sha256:bf93225f3af3dd3ed5a67caebb09683d133e0bd4776e6504bf3f418eac6b30dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Gefahrenmassnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "78b",
+      "dokumentnummer": "NOR40148035",
+      "hash": "sha256:5f75664b4bbcfd684bf4af087d88706f29d95a7a987717c24e989ca78279b50e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Gefahrenmassnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR12139716",
+      "hash": "sha256:021ad33f67fe63a300c23eb1482bd443b0902f062346f42a9d42863362c8f02e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Verwaltungsdaten.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40256851",
+      "hash": "sha256:153895c5dbc25453d1b2f25de49e69959bc5a5a45f23b935ef43739d92cbec02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Verwaltungsdaten.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR12133254",
+      "hash": "sha256:19dd7f538f43342b854eacec9ca3116153121ec0ac549698827da3cbc1638ae7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Verwaltungsdaten.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "81a",
+      "dokumentnummer": "NOR40256852",
+      "hash": "sha256:a22d00f41c6b94b3976fdd3e7e9000b33675727c3ce86d52bc064c0962e6f61e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Verwaltungsdaten.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "82a",
+      "dokumentnummer": "NOR40107459",
+      "hash": "sha256:dcdcc92442c5971e5dc87655a2cf2e1e914cc4b824e8b6d98196716516dc3c12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Verwaltungsdaten.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "82b",
+      "dokumentnummer": "NOR40256853",
+      "hash": "sha256:3d2397a1b58d4f8f7ff5c832c788a9c4d41d8d2ec59d6390b729031ef66118c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Faelschung.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "82c",
+      "dokumentnummer": "NOR40148037",
+      "hash": "sha256:e94246202f8c4712fecb30fc331748eb7feb7f5cb4a514dc4e5c9ef364648c7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Faelschung.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "82d",
+      "dokumentnummer": "NOR40203741",
+      "hash": "sha256:07a31808d6806398b12e852ca3ed1e42300fcbdee5bb9669684b14c755587831",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Faelschung.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "84a",
+      "dokumentnummer": "NOR40143558",
+      "hash": "sha256:44b970a420898f9aec8cfff290af0eb652443f122d39997f31da73c7cfb1b75d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Verwaltungsstraftaten.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40071288",
+      "hash": "sha256:ddcadd510dd123bc82a6f80d2b1b7affbaab0c9aceae9d515a29576b504d64dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Aufhebung.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "85a",
+      "dokumentnummer": "NOR40215330",
+      "hash": "sha256:892602c67726f55bd5331e9e82109470198d503c2bce720683859cbd81deab8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Aufhebung.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "85b",
+      "dokumentnummer": "NOR40148032",
+      "hash": "sha256:31b2e033ed7c6a87dab21dc78ba479a8b6b7cf5ab9ca25be6295e26ae23c8e0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Aufhebung.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "94d",
+      "dokumentnummer": "NOR40256859",
+      "hash": "sha256:3b0fc13895767a16c705d7e58b100c86ed246d23f14d6a02ef5a22b43badd835",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Krise.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "94e",
+      "dokumentnummer": "NOR40253478",
+      "hash": "sha256:a3f537c6009af5a9519ce2a465340d2f5f9672f533bec127a09f98a94c23797a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Krise.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40256856",
+      "hash": "sha256:0b8fc749f10a12ae2d007267f45a381bab98d98bb1f1a219f86bb31ac4242d2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR40100869",
+      "hash": "sha256:edec628fbf587a43d4b6bbe501072901fdb7441f8f5edd76b10d4c725debd403",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR40107467",
+      "hash": "sha256:a8985829a03a4ddf05fd84d89785fb9e8a81a9ec99f9f993e92cdd429966537f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR12133267",
+      "hash": "sha256:481ad23d2c2361aaee3313c22bb4fdcc5ecfe42ae526c342a5db70cd42658789",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "94c",
+      "dokumentnummer": "NOR40256858",
+      "hash": "sha256:b323d80e1cd10f5d0b28e77c0f94fbed60b0701422b6e315ef980ce4f36ca697",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "94f",
+      "dokumentnummer": "NOR40114387",
+      "hash": "sha256:3572e4306274d1d70c68995c99917cf892d736cd40fc999de4d1861c8bc9e9fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40271156",
+      "hash": "sha256:0554aa3311e938be693d3442d1b54aff8bea18aa3bbc0a98e4ba8ef3b8c783f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/AMG/Verwaltungsdaten.lean"
       ]
     }
   ],
