@@ -10,9 +10,11 @@ Fassung, die am 2. Jänner 2027 gilt (abgerufen am 1. Jänner 2027). Dokumentnum
 `LNO40010948`, § 3 `LNO40010950`, § 8 `LNO40010955`. Die Verordnung beruht nach ihrer Präambel auf § 3 Abs 9 des Gesetzes über
 die risikoaverse Finanzgebarung (NÖ GRFG, LGBl. 3001-0), verordnet am 20. Mai 2014.
 
-Offen ist, ob die Verordnung unter der heutigen Fassung des NÖ GRFG (Gesetzesnummer 20001033, Stand 12. November 2020) weiter gilt.
-Der RIS-Text führt sie als geltend; die Ermächtigung ist in der jetzigen Fassung des Gesetzes nicht nachgelesen. Jede Antwort dieses
-Moduls steht deshalb unter diesem Vorbehalt.
+Das NÖ GRFG (Gesetzesnummer 20001033) gilt; sein § 3 Abs 9 verlangt diese Verordnung. Nach § 2 Abs 1 GRFG sind Rechtsträger „das Land
+Niederösterreich und sonstige Rechtsträger, die dem Sektor Länder zugerechnet werden“, soweit das Land ihre Organisation regelt. Für
+Gemeinden gilt die Verordnung danach nicht (für sie §§ 69a bis 69e NÖ Gemeindeordnung 1973, nicht modelliert). Alle Ergebnisse setzen
+voraus, dass ein solcher Rechtsträger handelt und keine „geringe Finanzgebarung“ im Sinn des § 7 hat; solche Rechtsträger haben nur die
+Bestimmungen zum Liquiditäts-, operationalen und Rechtsrisiko zu beachten, also weder § 1 noch § 3.
 
 Modelliert sind § 1 Z 1, Z 2 und Z 6 (Kredite, kurzfristige Kassenveranlagung, Vertragspartner), § 3 Z 4 und Z 6 (Währung, derivative
 Geschäfte) und § 8 (Geltungsbeginn am 1. Juni 2014). Alles Tatsächliche ist Eingabe. Die Funktionen außer `geltungsbeginn` antworten
@@ -35,7 +37,11 @@ Nach § 8 tritt die Verordnung am 1. Juni 2014 in Kraft. Das Datum wird als Zahl
 * **Zweck der Kreditaufnahme (§ 1 Z 1).** Ob ein Kredit zu einer mittel- oder langfristigen Veranlagung dient, ist eine Tatsache
   (Eingabe). Das Verbot gilt nach dem Wortlaut für Kredite, nicht für andere Geschäfte.
 * **Fremdwährung (§ 3 Z 4).** Ein Kredit oder eine Anleihe in Fremdwährung ist nur zulässig, wenn der Währungstausch zeitgleich und
-  fristenkonform vereinbart wird. Ob das der Fall ist, ist eine Wertung (Eingabe); fehlt es sicher, ist das `nein`.
+  fristenkonform vereinbart wird. Ob das der Fall ist, ist eine Wertung (Eingabe).
+* **Alte Fremdwährungsfinanzierungen (§ 6 Abs 4 NÖ GRFG).** Für vor dem 1. Juni 2014 bestehende Fremdwährungsfinanzierungen „können“
+  Anschlussfinanzierungen (Rollierungen) vereinbart werden, wenn das sparsam, wirtschaftlich, zweckmäßig und im Risiko vertretbar ist. Ob
+  diese Ausnahme zusteht, ist die Wertung `altRollierung` (`nein`, wenn es keine solche Rollierung ist). `nein` kommt nur, wenn Tausch und
+  Ausnahme sicher fehlen.
 * **Derivate (§ 3 Z 6).** „nur mit einem entsprechenden Grundgeschäft“ nennt eine notwendige Bedingung. Ohne Grundgeschäft ist das `nein`,
   mit ihm steht die Vorgabe nicht entgegen.
 * **Vertragspartner (§ 1 Z 6).** „Zum Zeitpunkt des Abschlusses von Finanzgeschäften“ gilt die Bonitätsvorgabe für alle Finanzgeschäfte,
@@ -51,7 +57,7 @@ gefunden, der über den Wortlaut hinausgeht.
 * **Die Zwölf-Monats-Grenze hat eine Grenze von einem Tag (`NOeFinMindest.kassenRestlaufzeit`).** Bei zwölf vollen Monaten und einem weiteren
   Tag ist die Veranlagung `nein`, bei genau zwölf Monaten `ja`.
 * **Der Währungstausch entscheidet nur, wenn der Kredit nicht auf Euro lautet (`NOeFinMindest.fremdwaehrung`).** Ein Euro-Kredit braucht
-  keinen Tausch, ein Fremdwährungskredit ohne sicheren Tausch ist `nein`.
+  keinen Tausch, ein Fremdwährungskredit, bei dem Tausch und Ausnahme des § 6 Abs 4 GRFG sicher fehlen, ist `nein`.
 * **Der Geltungsbeginn ist ein Datum, kein Jahr (`NOeFinMindest.geltungsbeginn`).** Am 31. Mai 2014 gilt die Verordnung noch nicht.
 
 ## Nicht modelliert
@@ -67,7 +73,8 @@ gefunden, der über den Wortlaut hinausgeht.
 * § 5 (Reputationsrisiko: rechtzeitige Erfüllung, Prüfung des Vertragspartners, Rating): Wertungen.
 * § 6 (Rechtsrisiko: standardisierte Vertragsdokumentation, österreichisches Recht und Gerichtsstand, Beobachtung von Rechtsänderungen):
   „sollten“ und „grundsätzlich“ sind Sollvorschriften; die Schlussteile gelten für alle Unterpunkte von Z 1.
-* § 7 (Rechtsträger mit geringer Finanzgebarung): Anwendungsbereich nach § 2 GRFG; nicht gerechnet.
+* § 7 (Rechtsträger mit geringer Finanzgebarung): als Annahme im Kopf, nicht als Eingabe.
+* §§ 69a bis 69e NÖ Gemeindeordnung 1973 (Finanzgeschäfte der Gemeinden; nach § 69d Abs 2 sind Fremdwährungsfinanzierungen unzulässig).
 
 -/
 
@@ -104,12 +111,13 @@ def kreditZweck (stichtag : Nat) (zweckMittelLangfristig : Bool) : Option Wertun
   else some (if zweckMittelLangfristig then nein else ja)
 
 /-- § 3 Z 4 („nur zulässig, wenn diese auf Euro lauten, oder … zeitgleich … mittels eines Währungstauschvertrages“): Lautet der
-Kredit auf Euro, ist die Vorgabe erfüllt (`ja`). Sonst hängt es am Tausch (Wertung, Eingabe). Vor dem Geltungsbeginn `none`.
+Kredit auf Euro, ist die Vorgabe erfüllt (`ja`). Sonst hängt es am Tausch (Wertung) oder an der Ausnahme für Rollierungen alter
+Fremdwährungsfinanzierungen (§ 6 Abs 4 NÖ GRFG, `altRollierung`). Vor dem Geltungsbeginn `none`.
 @key p3/z4
 -/
-def fremdwaehrung (stichtag : Nat) (lautetEuro : Bool) (tauschFristenkonform : Wertung) : Option Wertung :=
+def fremdwaehrung (stichtag : Nat) (lautetEuro : Bool) (tauschFristenkonform altRollierung : Wertung) : Option Wertung :=
   if stichtag < 20140601 then none
-  else some (if lautetEuro then ja else tauschFristenkonform)
+  else some (if lautetEuro then ja else oder tauschFristenkonform altRollierung)
 
 /-- § 3 Z 6 („Derivative Finanzgeschäfte dürfen nur mit einem entsprechenden Grundgeschäft abgeschlossen werden“): ohne
 Grundgeschäft `nein`, mit ihm `ja` (die Vorgabe steht dann nicht entgegen). Vor dem Geltungsbeginn `none`.
@@ -117,7 +125,7 @@ Grundgeschäft `nein`, mit ihm `ja` (die Vorgabe steht dann nicht entgegen). Vor
 @nicht-modelliert p3/z1: Sollvorschrift „soll sicherstellen“ zur Veranlagungsstrategie im Zinsänderungsrisiko, keine Rechenregel
 @nicht-modelliert p3/z2: Zinstauschverträge und Umstieg zwischen variablen Zinsen, Gestaltungsvorgabe ohne Rechenregel
 @nicht-modelliert p3/z3: Zinsabsicherungsgeschäfte (etwa Cap), Gestaltungsvorgabe ohne Rechenregel
-@nicht-modelliert p3/z5: Zinsart der Zahlungsverpflichtung, Gestaltungsvorgabe; eine Tatsache, nicht gerechnet
+@nicht-modelliert p3/z5: Verbindliche Vorgabe zur Zinsart der Zahlungsverpflichtung (ausschließlich variabel oder fix); nicht gerechnet
 @nicht-modelliert p3/t1: Grundsatz „soll sicherstellen“ des Marktrisikos, Sollvorschrift ohne Rechenregel
 -/
 def derivatMitGrundgeschaeft (stichtag : Nat) (grundgeschaeft : Bool) : Option Wertung :=
@@ -125,7 +133,8 @@ def derivatMitGrundgeschaeft (stichtag : Nat) (grundgeschaeft : Bool) : Option W
   else some (if grundgeschaeft then ja else nein)
 
 /-- § 1 Z 6 („Zum Zeitpunkt des Abschlusses … muss der Vertragspartner eine gute Bonität … vorweisen können“) zusammen mit § 1 Z 1
-und § 3 Z 4: Alle drei Vorgaben müssen stehen. Ein sicher fehlender Punkt ergibt `nein`. Vor dem Geltungsbeginn `none`.
+und § 3 Z 4: Alle drei Vorgaben müssen stehen. Ein sicher fehlender Punkt ergibt `nein`. `ja` heißt nur, dass diese drei nicht
+entgegenstehen; § 3 Z 5 (Zinsart) wird nicht geprüft. Vor dem Geltungsbeginn `none`.
 @key p1/z6
 -/
 def kreditVorgaben (stichtag : Nat) (zweckOk fremdwaehrungOk partnerGut : Wertung) : Option Wertung :=
@@ -149,13 +158,13 @@ theorem nOeFinMindest_restlaufzeit_nein_ab_13 (m : Nat) (h : 13 ≤ m) (t : Bool
 
 /-- Vor dem Geltungsbeginn antwortet keine Funktion (`none`), auch nicht für eine zulässige Laufzeit. -/
 theorem nOeFinMindest_vor_geltung :
-    kassenRestlaufzeit 20140531 12 false = none ∧ fremdwaehrung 20140531 true nein = none ∧
+    kassenRestlaufzeit 20140531 12 false = none ∧ fremdwaehrung 20140531 true nein nein = none ∧
       derivatMitGrundgeschaeft 20140531 true = none := by decide
 
-/-- Beispiel Fremdwährung: ohne Euro und ohne Tausch `nein`; mit offenem Tausch `offen`; auf Euro immer `ja`. -/
+/-- Beispiel Fremdwährung: ohne Euro, Tausch und alte Rollierung `nein`; mit offenem Tausch `offen`; auf Euro immer `ja`. -/
 theorem nOeFinMindest_fremdwaehrung_beispiele :
-    fremdwaehrung 20240101 false nein = some nein ∧ fremdwaehrung 20240101 false offen = some offen ∧
-      fremdwaehrung 20240101 true nein = some ja := by decide
+    fremdwaehrung 20240101 false nein nein = some nein ∧ fremdwaehrung 20240101 false offen nein = some offen ∧
+      fremdwaehrung 20240101 true nein nein = some ja ∧ fremdwaehrung 20240101 false nein ja = some ja := by decide
 
 /-- Derivate: ohne Grundgeschäft ist die Vorgabe verletzt, mit ihm nicht. -/
 theorem nOeFinMindest_derivat_beispiele :

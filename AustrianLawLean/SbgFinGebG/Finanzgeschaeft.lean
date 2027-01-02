@@ -19,7 +19,8 @@ Fassung: Gesetzesnummer `20000859`: § 3 (`LSB40015067`), § 8 (`LSB40024068`).
 ## Geltungsbeginn
 
 Nach § 8 Abs 1 tritt das Gesetz am 1. Juli 2013 in Kraft und ist auf Maßnahmen anzuwenden, die nach diesem Zeitpunkt ergriffen werden.
-Jede Funktion bekommt deshalb das Datum der Maßnahme als Zahl JJJJMMTT (`stichtag`, 1. Juli 2013 = `20130701`). Für Maßnahmen bis zum
+Die Funktionen mit Datum bekommen das Datum der Maßnahme als Zahl JJJJMMTT (`stichtag`, 1. Juli 2013 = `20130701`); `abs6` und
+`verbotNachAbs2Festgestellt` kennen kein Datum. Für Maßnahmen bis zum
 1. Juli 2013 einschließlich antwortet sie `offen`: Der Text regelt diese Fälle nicht, sie bekommen also nicht die heutige Regel.
 
 ## Lesarten
@@ -29,11 +30,14 @@ Jede Funktion bekommt deshalb das Datum der Maßnahme als Zahl JJJJMMTT (`sticht
 * **Maßnahmen vor dem 1. Juli 2013.** Der Text regelt sie nicht ausdrücklich. Das Ergebnis ist `offen`, nicht `nein`.
 * **Übergangsregel des § 8 Abs 5.** Bis zum Inkrafttreten der Verordnung nach § 3 Abs 4 dürfen Geschäfte „auch ohne Zulässigkeitserklärung“
   abgeschlossen werden, längstens bis 31. Dezember 2013. Für solche Maßnahmen entfällt die Verordnungsvoraussetzung (Z 3 des § 3 Abs 3)
-  (Funktion `zulassungVerordnung`). Ob die Verordnung in Kraft ist, ist eine Tatsache (Eingabe).
+  (Funktion `zulassungVerordnung`). Die Verordnung (Salzburger Finanzgeschäfte-Verordnung, 20000876) „tritt mit 21. Dezember 2013 in Kraft“;
+  für Maßnahmen bis zum 20. Dezember 2013 ist deshalb keine Zulässigkeitserklärung nötig. § 8 Abs 5 nennt „risikoaverse Finanzgeschäfte“;
+  die Risikoaversion prüft `abs3` als Z 4.
 * **§ 3 Abs 3 als Voraussetzungen.** „nur abschließen, wenn“ nennt notwendige Bedingungen. Alle vier Voraussetzungen erfüllt: `ja`
   (nicht entgegenstehend), ein sicher fehlender Punkt: `nein`, sonst `offen`. Ein `ja` bedeutet nicht, dass das Geschäft zulässig ist.
-* **Übergang (§ 8 Abs 2).** Die Ausnahme gilt für Anschlussfinanzierungen (Rollierungen) und risikoreduzierende Absicherungen und nur
-  gegenüber § 3 Abs 1 bis 3. Solche Geschäfte werden nicht nach `abs2` und `abs3` beurteilt, sondern nach `uebergangAnschluss`.
+* **Übergang (§ 8 Abs 2).** Anschlussfinanzierungen (Rollierungen) und risikoreduzierende Absicherungen „können“ unter Z 1 bis 3 „entgegen
+  § 3 Abs 1 bis 3“ vereinbart werden. Das ist eine Ausnahme, kein Verbot: Steht sie nicht zu (`uebergangAnschluss` ist `nein`), bleibt es
+  bei § 3 (`abs2`, `abs3`).
   Die Fristen (31. Oktober 2013 für die Strategie, 31. Dezember 2016 für die Anpassung) sind Tatsachen; ein späterer Endtermin nach
   dem Schlussteil ist Teil der Strategie (Eingabe). Nach dem 31. Dezember 2016 ist das Ergebnis `offen`, weil ein späterer Endtermin
   nicht bekannt ist.
@@ -50,8 +54,8 @@ Rechtssatz gefunden, der über den Wortlaut hinausgeht.
 * **Das Verbot des § 3 Abs 2 ist einfach, die Zulassung nicht (`SbgFinGebG.abs2`).** Ein derivatives Geschäft ohne Grundgeschäft oder
   eine Kreditaufnahme zur mittel- oder langfristigen Veranlagung ist sicher unzulässig (`nein`). Fehlen beide, ist das Verbot nicht
   erfüllt, aber das Geschäft ist damit noch nicht zulässig; § 3 Abs 3 bleibt zu prüfen.
-* **Die Übergangsregel des § 8 Abs 5 ändert die Antwort für 2013 (`SbgFinGebG.abs3`).** Ohne Verordnung und bis 31. Dezember 2013
-  fehlt Z 3 nicht als Voraussetzung; danach ist sie notwendig.
+* **Die Übergangsregel des § 8 Abs 5 ändert die Antwort für 2013 (`SbgFinGebG.abs3`).** Vor dem Inkrafttreten der Verordnung
+  am 21. Dezember 2013 fehlt Z 3 nicht als Voraussetzung; danach ist sie notwendig.
 * **Der Übergang nimmt nur Abs 1 bis 3 weg (`SbgFinGebG.uebergangAnschluss`).** Ohne die Art des Geschäfts (Anschluss oder Absicherung)
   gibt es kein Ergebnis `ja`.
 * **Vor dem Stichtag 1. Juli 2013 fehlt eine Regel im Text (`SbgFinGebG.anwendbar`).** Die Funktionen antworten dort `offen`.
@@ -69,8 +73,9 @@ Rechtssatz gefunden, der über den Wortlaut hinausgeht.
 * § 8 Abs 3 (Verweis: § 8 Abs 2 gilt sinngemäß für § 3 Abs 6, mit der Landesregierung oder dem Gemeinderat, der Gemeindevertretung
   oder der Verbandsversammlung an der Stelle des Koordinationskomitees): nicht modelliert.
 * § 8 Abs 4 (entfallen durch LGBl Nr 71/2020): nicht mehr in Kraft.
-* Verordnungen unter diesem Gesetz: die Salzburger Finanzgeschäfte-Verordnung (20000876) setzt die Geschäftstypen nach § 3 Abs 4 fest
-  und ist in Z 3 die Eingabe; sie ist nicht gelesen.
+* Verordnungen unter diesem Gesetz: die Salzburger Finanzgeschäfte-Verordnung (20000876) setzt die Geschäftstypen nach § 3 Abs 4 fest.
+  Sie stellt weitere Voraussetzungen auf, etwa für derivative Geschäfte (§ 2: nur zur Absicherung eines Grundgeschäfts, Nominalbetrag und
+  Laufzeit nicht darüber hinaus). Alle diese Voraussetzungen stecken in der Eingabe `geschaeftstypVerordnet`; sie sind nicht gerechnet.
 
 -/
 
@@ -95,8 +100,8 @@ def verbotNachAbs2Festgestellt (derivativOhneGrundgeschaeft kreditFuerVeranlagun
   derivativOhneGrundgeschaeft || kreditFuerVeranlagung
 
 /-- § 3 Abs 2 in der Antwort, für eine Maßnahme vom Datum `stichtag`: Steht das Verbot fest, ist das Ergebnis `nein`. Sonst steht dieser
-Absatz nicht entgegen (`ja`); ob das Geschäft zulässig ist, entscheidet § 3 Abs 3 (`abs3`). Vor dem 1. Juli 2013 `offen`. Gilt nicht
-für Anschlussfinanzierungen und Absicherungen nach § 8 Abs 2 (dort `uebergangAnschluss`).
+Absatz nicht entgegen (`ja`); ob das Geschäft zulässig ist, entscheidet § 3 Abs 3 (`abs3`). Vor dem 1. Juli 2013 `offen`. Für
+Anschlussfinanzierungen und Absicherungen kann § 8 Abs 2 eine Ausnahme geben (`uebergangAnschluss`).
 @key p3/abs2
 -/
 def abs2 (stichtag : Nat) (derivativOhneGrundgeschaeft kreditFuerVeranlagung : Bool) : Wertung :=
@@ -104,33 +109,34 @@ def abs2 (stichtag : Nat) (derivativOhneGrundgeschaeft kreditFuerVeranlagung : B
     (if verbotNachAbs2Festgestellt derivativOhneGrundgeschaeft kreditFuerVeranlagung then nein else ja)
   else offen
 
-/-- § 8 Abs 5 (Übergang bis 31. Dezember 2013): Solange die Verordnung nach § 3 Abs 4 nicht in Kraft ist, dürfen Geschäfte bis längstens
-31. Dezember 2013 auch ohne Zulässigkeitserklärung abgeschlossen werden. Dann ist Z 3 des § 3 Abs 3 nicht Voraussetzung (`ja`);
-sonst gilt die Zulassung durch die Verordnung (`geschaeftstypVerordnet`, Eingabe).
+/-- § 8 Abs 5 (Übergang bis 31. Dezember 2013): „Bis zum Inkrafttreten der Verordnung“ dürfen Geschäfte auch ohne Zulässigkeitserklärung
+abgeschlossen werden. Die Verordnung trat am 21. Dezember 2013 in Kraft. Bis zum 20. Dezember 2013 ist Z 3 des § 3 Abs 3 daher nicht
+Voraussetzung (`ja`); ab dann gilt die Zulassung durch die Verordnung (`geschaeftstypVerordnet`, Eingabe). Vor dem 1. Juli 2013 `offen`.
 @key p8/abs5
 -/
-def zulassungVerordnung (stichtag : Nat) (verordnungInKraft : Bool) (geschaeftstypVerordnet : Wertung) : Wertung :=
-  if stichtag ≤ 20131231 ∧ verordnungInKraft = false then ja else geschaeftstypVerordnet
+def zulassungVerordnung (stichtag : Nat) (geschaeftstypVerordnet : Wertung) : Wertung :=
+  if anwendbar stichtag = ja then (if stichtag < 20131221 then ja else geschaeftstypVerordnet) else offen
 
 /-- § 3 Abs 3 („darf ein Finanzgeschäft nur abschließen, wenn“, Z 1 bis 4, alle notwendig), für eine Maßnahme vom Datum `stichtag`.
 Z 1 (öffentlicher Bedarf), Z 2 (bei Kredit: „anderweitige liquide Bedeckung fehlt“ oder bestmögliche Lösung, sonst nicht einschlägig),
 Z 3 (`zulassungVerordnung`) und Z 4 (risikoaverse Nebenbedingungen) sind Wertungen oder Tatsachen. Ergebnis: `nein`, sobald eine
-Voraussetzung sicher fehlt; `ja`, wenn alle erfüllt sind; sonst `offen`. Vor dem 1. Juli 2013 `offen`. Nicht für die Übergangsfälle des
-§ 8 Abs 2 (dort `uebergangAnschluss`).
+Voraussetzung sicher fehlt; `ja`, wenn alle erfüllt sind; sonst `offen`. Vor dem 1. Juli 2013 `offen`. Für Übergangsfälle kann
+§ 8 Abs 2 eine Ausnahme geben (`uebergangAnschluss`). `geschaeftstypVerordnet` heißt: Geschäftstyp zugelassen und die weiteren
+Voraussetzungen der Finanzgeschäfte-Verordnung erfüllt.
 @key p3/abs3
 @nicht-modelliert p3/abs1: Grundsatz der risikoaversen Finanzgebarung, Mindestmaß und Vorrang der Risikominimierung; „insbesondere“ nennt keine Zahl
-@nicht-modelliert p3/abs4: Verordnung der Landesregierung über Geschäftstypen und weitere Voraussetzungen (Salzburger Finanzgeschäfte-Verordnung, 20000876); die zulässigen Geschäftstypen sind Eingabe in Z 3, die Verordnung ist nicht gelesen
+@nicht-modelliert p3/abs4: Verordnung der Landesregierung über Geschäftstypen und weitere Voraussetzungen (Salzburger Finanzgeschäfte-Verordnung, 20000876); die zulässigen Geschäftstypen und die weiteren Voraussetzungen sind Eingabe in Z 3
 @nicht-modelliert p3/abs5: Verfassungsbestimmung, Zustimmung des Landtages zu den Verordnungen; keine Rechenregel
 -/
-def abs3 (stichtag : Nat) (verordnungInKraft kreditaufnahme : Bool)
+def abs3 (stichtag : Nat) (kreditaufnahme : Bool)
     (oeffentlicherBedarf liquideBedeckungOderBestmoeglich geschaeftstypVerordnet risikoavers : Wertung) : Wertung :=
   if anwendbar stichtag = ja then
     und (und oeffentlicherBedarf (if kreditaufnahme then liquideBedeckungOderBestmoeglich else ja))
-      (und (zulassungVerordnung stichtag verordnungInKraft geschaeftstypVerordnet) risikoavers)
+      (und (zulassungVerordnung stichtag geschaeftstypVerordnet) risikoavers)
   else offen
 
-/-- § 3 Abs 6 („nur abgeschlossen werden, wenn sie dem Abs 3 entsprechen“): Bei Unternehmen, an denen der Rechtsträger zu mehr als 50 %
-beteiligt ist, gilt für Finanzgeschäfte außerhalb der ordentlichen Geschäftsgebarung des Unternehmens das Ergebnis des Abs 3
+/-- § 3 Abs 6 („nur abgeschlossen werden, wenn sie dem Abs 3 entsprechen“): Bei Unternehmen, an denen Rechtsträger „allein oder mit
+anderen Rechtsträgern zu mehr als 50 %“ beteiligt sind (`beteiligungMehrAls50`, auch zusammen), gilt für Finanzgeschäfte außerhalb der ordentlichen Geschäftsgebarung des Unternehmens das Ergebnis des Abs 3
 (`abs3Ergebnis`, Eingabe). Sonst steht Abs 6 nicht entgegen (`ja`).
 @key p3/abs6
 -/
@@ -167,23 +173,23 @@ theorem sbgfingebg_abs2_nein_genau_dann (st : Nat) (h : 20130701 < st) (d k : Bo
   have ha : anwendbar st = ja := by unfold anwendbar; simp [h]
   cases d <;> cases k <;> simp [abs2, verbotNachAbs2Festgestellt, ha]
 
-/-- § 8 Abs 5: Im Jahr 2013, solange keine Verordnung in Kraft ist, fehlt Z 3 nicht; danach oder mit Verordnung gilt sie. -/
+/-- § 8 Abs 5: Bis zum 20. Dezember 2013 fehlt Z 3 nicht; ab dem 21. Dezember 2013 gilt die Verordnung. -/
 theorem sbgfingebg_zulassung_uebergang :
-    zulassungVerordnung 20131001 false nein = ja ∧ zulassungVerordnung 20140101 false nein = nein ∧
-      zulassungVerordnung 20131001 true nein = nein := by decide
+    zulassungVerordnung 20131001 nein = ja ∧ zulassungVerordnung 20131220 nein = ja ∧
+      zulassungVerordnung 20131221 nein = nein ∧ zulassungVerordnung 20130701 nein = offen := by decide
 
 /-- Beispiele für § 3 Abs 3: alle Voraussetzungen erfüllt; eine Kreditaufnahme mit offener Z 2; eine Z 1 sicher nicht erfüllt. -/
 theorem sbgfingebg_abs3_beispiele :
-    abs3 20240101 false false ja ja ja ja = ja ∧ abs3 20240101 false false ja ja ja nein = nein ∧
-      abs3 20240101 false true ja offen ja ja = offen := by decide
+    abs3 20240101 false ja ja ja ja = ja ∧ abs3 20240101 false ja ja ja nein = nein ∧
+      abs3 20240101 true ja offen ja ja = offen := by decide
 
 /-- Kreditaufnahme ohne fehlende Bedeckung und ohne bestmögliche Lösung (Z 2 sicher nicht erfüllt) verletzt § 3 Abs 3. -/
 theorem sbgfingebg_abs3_kredit_nein :
-    abs3 20240101 false true ja nein ja ja = nein := by decide
+    abs3 20240101 true ja nein ja ja = nein := by decide
 
-/-- Übergangsfall 2013 ohne Verordnung: Z 3 fehlt nicht, daher `ja`, obwohl die Verordnung sicher nicht erfüllt ist. -/
+/-- Übergangsfall vor dem Inkrafttreten der Verordnung: Z 3 fehlt nicht, daher `ja`, obwohl die Verordnung sicher nicht erfüllt ist. -/
 theorem sbgfingebg_abs3_uebergang_2013 :
-    abs3 20131001 false false ja ja nein ja = ja ∧ abs3 20140101 false false ja ja nein ja = nein := by decide
+    abs3 20131001 false ja ja nein ja = ja ∧ abs3 20140101 false ja ja nein ja = nein := by decide
 
 /-- § 3 Abs 6: Ein außerordentliches Geschäft eines Unternehmens, das der Rechtsträger zu mehr als 50 % hält, folgt dem Abs 3;
 ein ordentliches nicht. -/
@@ -191,7 +197,7 @@ theorem sbgfingebg_abs6_beispiele :
     abs6 true true nein = nein ∧ abs6 true false nein = ja ∧ abs6 false true nein = ja := by decide
 
 /-- Vor dem 1. Juli 2013 ist § 3 Abs 3 nicht geregelt (`offen`), auch bei sicher fehlender Voraussetzung. -/
-theorem sbgfingebg_abs3_vor_geltung : abs3 20130630 false false nein ja ja ja = offen := by decide
+theorem sbgfingebg_abs3_vor_geltung : abs3 20130630 false nein ja ja ja = offen := by decide
 
 /-- Vor dem 1. Juli 2013 ist die Anwendung nicht geregelt (`offen`), am Tag selbst auch. Erst danach gilt das Gesetz. -/
 theorem sbgfingebg_anwendbar_beispiele :

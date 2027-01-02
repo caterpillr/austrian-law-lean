@@ -7,7 +7,8 @@ Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Burgenländisches Haushaltsstabilitätsgesetz, Gesetzesnummer 20001559, Fassung, die am 2. Jänner 2027 gilt (abgerufen am
 1. Jänner 2027). Dokumentnummern (`LBG…`) der zitierten Paragraphen: § 4 `LBG40029104`, § 7 `LBG40029107`, § 9 `LBG40029109`. Für
-§ 3 und § 6 gibt es eine Fassung ab 1. Jänner 2028, die im RIS als eigene Bestimmung geführt und hier nicht gelesen ist; sie ist nicht modelliert.
+§ 3 und § 6 gibt es eine Fassung ab 1. Jänner 2028. Sie betrifft den Höchstbetrag der Gesamtausgaben und das
+Nivellierungskonto; gelesen, nicht modelliert.
 
 Modelliert sind § 4 Abs 1 (Saldo 1: Gleichgewicht ab 2026, Überschuss von mindestens 5 % ab 2027), § 4 Abs 2 (Saldo 3: ausgeglichen ab
 2028) und § 7 (Schuldenhöchstgrenze von 600 Millionen Euro und ihr Unterschreiten ab 31. Dezember 2028). Tatsächliche Zahlen (Salden,
@@ -27,8 +28,8 @@ Nach § 9 gilt das Gesetz ab 1. Jänner 2026. Jede Funktion antwortet für ein f
 * **Überschuss ab 2027 (§ 4 Abs 1 Satz 2).** Das Gesetz nennt keine Bezugsgröße für die „5%“. Die Funktion nimmt sie als Eingabe
   (in Cent, größer als null); die Antwort gilt nur für die gewählte Bezugsgröße. Ein Defizit ist auch ohne Bezugsgröße `nein`.
 * **Saldo 3 ab 2028 (§ 4 Abs 2).** Der Absatz gilt „unter Berücksichtigung der in § 3 angeführten Ausnahmen“. Ob die Ausnahme des § 3 Abs 2
-  (Betriebsabgang der Fondskrankenanstalten) auch den Saldo erfasst, ist nicht geklärt; die Ausnahmen der Fassung ab 2028 (§ 3 Abs 3 bis 5)
-  sind nicht gelesen. Ein Saldo null ist `ja`; jeder andere Wert ist `offen`.
+  (Betriebsabgang der Fondskrankenanstalten) auch den Saldo erfasst, ist nicht geklärt; die Regeln der Fassung ab 2028 (§ 3 Abs 3 bis 5:
+  Guthaben, Umschichtungen, Ausgleich von Überschreitungen) handeln vom Höchstbetrag, nicht vom Saldo. Ein Saldo null ist `ja`; jeder andere Wert ist `offen`.
 * **Schuldenhöchstgrenze (§ 7 Abs 1 und Abs 3).** Abs 1 sagt „nicht überschreiten“ (600 Millionen Euro selbst zulässig). Abs 3 sagt
   „dauerhaft zu unterschreiten“ (600 Millionen Euro genau nicht genug). Das ist ein Unterschied um einen Cent und wird hier getrennt
   modelliert. Als Stichtag für Abs 3 gilt der Stand am Jahresende 2028 (Lesart „spätestens ab dem 31. Dezember 2028“). Der 31. Dezember 2028
@@ -45,7 +46,7 @@ Suche nach dem Titel laut Abfrage vom 1. Jänner 2027 (Justiz, Vwgh, Vfgh, Lvwg)
 * **Bei 600 Millionen Euro genau ist die Grenze nach Abs 1 eingehalten, nach Abs 3 nicht (`BgldHStG.schuldenObergrenze`, `BgldHStG.schuldenEnde`).**
   Das ist die Grenze zwischen „nicht überschreiten“ und „unterschreiten“.
 * **Der Überschuss von 5 % ist nicht an einer Zahl festgemacht (`BgldHStG.saldo1`).** Ohne Bezugsgröße im Gesetz gibt es keine feste Antwort.
-* **Saldo 3 ab 2028 ist nur bei null sicher (`BgldHStG.saldo3`).** Jedes andere Ergebnis hängt an den Ausnahmen, die hier nicht vollständig gelesen sind.
+* **Saldo 3 ab 2028 ist nur bei null sicher (`BgldHStG.saldo3`).** Jedes andere Ergebnis hängt daran, wie weit die Ausnahmen des § 3 auf den Saldo wirken; das sagt der Text nicht.
 
 ## Nicht modelliert
 
@@ -53,9 +54,9 @@ Suche nach dem Titel laut Abfrage vom 1. Jänner 2027 (Justiz, Vwgh, Vfgh, Lvwg)
 * § 2 (Geltungsbereich: Finanzgebarung des Landes, Landesvorschlag, Haushaltsvollzug): Anwendungsbereich.
 * § 3 Abs 1 (Höchstbetrag der Gesamtausgaben nach VRV 2015): kein Betrag im Gesetz, nur ein Verfahren.
 * § 3 Abs 2 (Betriebsabgang der Fondskrankenanstalten ist vom Höchstbetrag ausgenommen): Ausnahme von einer Ausgabengrenze, die nicht gerechnet wird.
-* § 3 Abs 3 bis 5 (Fassung ab 2028): hier nicht gelesen, siehe Kopf.
+* § 3 Abs 3 bis 5 (Fassung ab 2028): Regeln zum Höchstbetrag und zum Nivellierungskonto, nicht modelliert.
 * § 5 (außerordentlicher Zahlungsbedarf bei Naturkatastrophen: Erhöhung des Höchstbetrags): Wertung, keine Zahl.
-* § 6 (Fassung ab 2028, im jetzigen Text ohne Wortlaut): nicht gelesen.
+* § 6 (Nivellierungskonto, Fassung ab 2028): nicht modelliert.
 * § 8 (Verweis auf VRV 2015 und auf landesrechtliche Regelungen in der jeweils geltenden Fassung): Verweise ohne eigene Rechtsfolge.
 
 -/
@@ -82,7 +83,7 @@ def saldo1 (jahr : Nat) (saldo1Cent : Int) (bezugCent : Nat) : Option Wertung :=
   else some (if (5 : Int) * (bezugCent : Int) ≤ 100 * saldo1Cent then ja else nein)
 
 /-- § 4 Abs 2 (Saldo 3 gemäß VRV 2015, ab 2028 ausgeglichen, „unter Berücksichtigung“ der Ausnahmen des § 3): Vor 2028 `none`.
-Ab 2028 ist ein Saldo null `ja`; jeder andere Wert `offen`, weil die Ausnahmen des § 3 in der Fassung ab 2028 nicht gelesen sind.
+Ab 2028 ist ein Saldo null `ja`; jeder andere Wert `offen`, weil der Text nicht sagt, wie weit die Ausnahmen des § 3 auf den Saldo wirken.
 @key p4/abs2
 -/
 def saldo3 (jahr : Nat) (saldo3Cent : Int) : Option Wertung :=
