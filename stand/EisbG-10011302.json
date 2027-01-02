@@ -356,10 +356,752 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/AktG/VerkehrsunternehmenBauvereinigungen259.lean"
+        "AustrianLawLean/AktG/VerkehrsunternehmenBauvereinigungen259.lean",
+        "AustrianLawLean/EisbG/Zustaendigkeit.lean"
       ],
       "historisch": [
         "NOR12146257"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40078883",
+      "hash": "sha256:3aab4f0e007dd99bfc121baa014a3c1e17b977b15c078f180cc0e45b4ea4ee1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Bahnarten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "NOR40078884",
+      "hash": "sha256:82275a8f61aedb21b9db3826f6d4d1fa8c1d8c6f3dcb581f79e8f8d1c652ffb0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Bahnarten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "1b",
+      "dokumentnummer": "NOR40176399",
+      "hash": "sha256:a1685c5b9a5398519209028fd55894e15ef3ffdfcc0e9031ae0d4316437b88bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Bahnarten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "1c",
+      "dokumentnummer": "NOR40051558",
+      "hash": "sha256:eff3bd0b61fa24f4c701c43a05cdad0f595c782f40b4720c2f8b37c95af93816",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Bahnarten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "1d",
+      "dokumentnummer": "NOR40216422",
+      "hash": "sha256:b1a5abbeb0cef746647f08148390f9c5c9090e3eb23b31ebea37c13a448ca525",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Bahnarten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "1e",
+      "dokumentnummer": "NOR40216395",
+      "hash": "sha256:127a6a464f45f64dacaec929a6fe8d195a9045f34a7dddbc1ec7fb7550d2d2a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Bahnarten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "1f",
+      "dokumentnummer": "NOR40216396",
+      "hash": "sha256:b139e15b2cee3ade62a7d94070571b0a237fd44655a14361ca2e9abe06e48246",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Bahnarten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "1g",
+      "dokumentnummer": "NOR40216397",
+      "hash": "sha256:74c7ba5ffd0e97fbaac44aae9d20ca61709aaab77b95984acf553548cd75a54a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Bahnarten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "1h",
+      "dokumentnummer": "NOR40216398",
+      "hash": "sha256:4014f7d6b19e0f76e55f733aedb0970bff5a035b88ad165f77616aab3a38b858",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Bahnarten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "1i",
+      "dokumentnummer": "NOR40216399",
+      "hash": "sha256:2a587abef8bc72588e23b81b862bbbe8b206550cb2dfd142e44afc01b08c8bda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Bahnarten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40176402",
+      "hash": "sha256:7b35eff37b3e77a784cc7cdaab714ef66af35673108644f34d668b6224173172",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Bahnarten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40051564",
+      "hash": "sha256:b09f45b074855e64bffa020afa14c6627a96caee8007212e6cf3e884f6cdce38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Bahnarten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40051565",
+      "hash": "sha256:d2f47b2aebbd6b365b158c4f3a4464b5da1be1781b858469a0d3338603ed603f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Bahnarten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40078889",
+      "hash": "sha256:7a00c0cffc80be56dda2e1b21236a1f0b69c21d03f0cadf637a304c86857cdd0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Bahnarten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40078890",
+      "hash": "sha256:8bf1cfdb770366b0bb646750e15065b45adddc23ae4e79e747fd20208e34485d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Bahnarten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40078891",
+      "hash": "sha256:ba4145515222144449dc25ff46c35acdc222e7fb6c3c72a273a7c2bf742e1241",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Bahnarten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40078892",
+      "hash": "sha256:1b2a91a183ba59d84ce1aa36d6a53db496ab0d445fb3466b3624cadacf0a7e87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Bahnarten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "NOR40078893",
+      "hash": "sha256:222d2c36a7f5d1f75b36b64e275a9ee467750d31e5072d53596246015bb13f85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Bahnarten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "9b",
+      "dokumentnummer": "NOR40263657",
+      "hash": "sha256:75b15ddf32d52cbb6d46d31d2c43f526f3c49f8bfe25402b8ef209017c389581",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Bahnarten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40176403",
+      "hash": "sha256:26809d9d0507a6145ab7b330af045323c94a79b23a40eb8c7f12a88650670a3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Bahnarten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "NOR40176404",
+      "hash": "sha256:dc97198d09c848dfa5f2722f48e8ef9db77cce8a960384820bde721813278155",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Bahnarten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "10b",
+      "dokumentnummer": "NOR40228447",
+      "hash": "sha256:ad99ae8eaacb50a2694c784a42671a9367720710032b8fbe0de21d2ebcea3d1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Bahnarten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40078897",
+      "hash": "sha256:00a071e2ecb96f57f103fa8bfdcd38acc266e25270c2d6bf56daa1ebc5cc3821",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Bahnarten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40263658",
+      "hash": "sha256:d1bb4a82c68443b936b45e3b1cc18e94b26856106f4e84cf3ba44e309f8dad7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40228433",
+      "hash": "sha256:238b6832f8783d4e4210857d05974fdad46efae15494a4ae506115317d1741b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "13b",
+      "dokumentnummer": "NOR40151269",
+      "hash": "sha256:5325b683f240b812d499e4c28c19d4e22bc151b4244eb22a2d6bb88883156114",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "NOR40176408",
+      "hash": "sha256:375f681b5d65443d9fd5b4c144abb5626fcec7492c353d0f63a69e7d505b90c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Konzession.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "14b",
+      "dokumentnummer": "NOR40078904",
+      "hash": "sha256:5bd3e85d54fd4108a480c56040999a5a8821c23c73d52b2482b8eaad863dc848",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Konzession.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "14c",
+      "dokumentnummer": "NOR40263659",
+      "hash": "sha256:3f77f48de83e41a07b5f9b3428c2eaf6b1044382647418fa7c70efa284b62158",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Konzession.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "14d",
+      "dokumentnummer": "NOR40078906",
+      "hash": "sha256:c237a3e41bd174c57327f4529c42c3ed2989e43da3c2e1f4bb2270dbb3161637",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Konzession.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "14e",
+      "dokumentnummer": "NOR40078907",
+      "hash": "sha256:4b002c65d04b6e0accb61de9ad25f83d82b48bc2051ed67535664780e17e2b1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Konzession.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "14f",
+      "dokumentnummer": "NOR40078908",
+      "hash": "sha256:751eccd418b158eeb9a679858f96cda857de43679e46aa9a2a58f081fc057010",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Konzession.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40228434",
+      "hash": "sha256:f38bb2bb3f78cac07f2e9bb3be62c6c27154259c5702813d782693cf569d245c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verkehrsgenehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "15b",
+      "dokumentnummer": "NOR40228435",
+      "hash": "sha256:d8834cd07a76991550030d440b32d0e2e62f082bc1a30149470a58dc7035d6c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verkehrsgenehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "15c",
+      "dokumentnummer": "NOR40263660",
+      "hash": "sha256:4016e7132e604869ff6d0dcd0dcfb5f7350134ea6aa79db9e460e21431e4d8af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verkehrsgenehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "15d",
+      "dokumentnummer": "NOR40078913",
+      "hash": "sha256:ecadb6ed746118f6a3150bb172c65e6ea7f73305e3e06f44d82384dca8f2f8cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verkehrsgenehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "15e",
+      "dokumentnummer": "NOR40176413",
+      "hash": "sha256:edf07fae1fa3b579981bb676062dea9a59e9ab9c8d8184e1fe80fe5c11493295",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verkehrsgenehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "15f",
+      "dokumentnummer": "NOR40228436",
+      "hash": "sha256:2ca05b4638b6d7b3737570b5ea80b9fb8d8925ccc3bb5dfb89291011ecccbefe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verkehrsgenehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "15g",
+      "dokumentnummer": "NOR40228437",
+      "hash": "sha256:f26f8f810610c1cf268fec7adf6548163ded0c680aa4efc7e3ab89745e8ab1ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verkehrsgenehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "15h",
+      "dokumentnummer": "NOR40241078",
+      "hash": "sha256:14c3af247b04b822d6252cda17d4de83b46dfd52839d6eae4ac6b1223e1f7b71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verkehrsgenehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "15i",
+      "dokumentnummer": "NOR40241079",
+      "hash": "sha256:100b78bff5bc2b5a367cb310a4c5dfaa4180a8f923121394cdca494d72f83d37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verkehrsgenehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "15j",
+      "dokumentnummer": "NOR40263661",
+      "hash": "sha256:c9f1f58bde866b8d917e014448fea131d6569ad5a2343bf74ddf4890dd1a8a77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verkehrsgenehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "15k",
+      "dokumentnummer": "NOR40176418",
+      "hash": "sha256:559ddba77c3c861690fe4d1e1018e7a98d3d52b348edd687cac32c76b8472f92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verkehrsgenehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "NOR40228442",
+      "hash": "sha256:119cdcf3d36dc3879c532c8fd2aac47f850daa0a65da2d521d17c7de6a0c8c11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verkehrskonzession.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "16b",
+      "dokumentnummer": "NOR40228443",
+      "hash": "sha256:fd658a50bdc0163a2763e1c1b7fd57c627f31df32653b485ddc94475ab49e975",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verkehrskonzession.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "16c",
+      "dokumentnummer": "NOR40078927",
+      "hash": "sha256:e9cf63d260e731deafa2dd68113e1b7b0c28cbb402dfa7f343ebc3cd0d5c378f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verkehrskonzession.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "16d",
+      "dokumentnummer": "NOR40176422",
+      "hash": "sha256:bc6abc3a3c56526123e51e3fe1edc65a705d5cc12a60907a6978ab53958b6828",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verkehrskonzession.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "16e",
+      "dokumentnummer": "NOR40228444",
+      "hash": "sha256:aad36c91a8fe7308b006d023745b8c51fc0a4d4d4809e7f858a1f180fc8e8f38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verkehrskonzession.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "16f",
+      "dokumentnummer": "NOR40176423",
+      "hash": "sha256:7c0a20be8b02ff0992f883c26b5f05b80ae26a25e08c2330eafd78e02037d930",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verkehrskonzession.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "17a",
+      "dokumentnummer": "NOR40078932",
+      "hash": "sha256:22c3d64f7e024dbd5d3dd7fdb5982c0fbc3b7dcfc6b4eb494b3f0948a1d3de56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/NichtOeffentlich.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "17b",
+      "dokumentnummer": "NOR40134551",
+      "hash": "sha256:cfadac224b1d73899c5e2077cb6b13597f5ea8fc7d5c00a21db08fb83a9f4ae8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/NichtOeffentlich.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "17c",
+      "dokumentnummer": "NOR40263668",
+      "hash": "sha256:d3e89eb82eff5235bcc2775b92961a0676f390577e1727cccdfec1a1a35201c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/NichtOeffentlich.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40241081",
+      "hash": "sha256:c58906fe18efe3acc04a18effdaae3f2e79e97dd5f533e52a7fdcca120cd9f2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Unternehmensrechte.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "NOR40078935",
+      "hash": "sha256:930c1f9b5498dd4a073f184c75f9d354dc45c5939faa68faf28f4f7abad1b48b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Unternehmensrechte.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "18b",
+      "dokumentnummer": "NOR40078936",
+      "hash": "sha256:43fbfbe5aeac71d53048541cd679a8ea298cd352c6e8faf235a16195dc4b1687",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Unternehmensrechte.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "18c",
+      "dokumentnummer": "NOR40078937",
+      "hash": "sha256:aaead1c92572c6c3f3e2ca607abb9c3b03539f3563afe1eb461c953dd8e40a23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Unternehmensrechte.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "18d",
+      "dokumentnummer": "NOR40176426",
+      "hash": "sha256:c9ee642beeb66080a59a7db14b20f8015755b56e34fa05ad9bc92e985652f4ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/EisbG/Unternehmensrechte.lean"
       ]
     }
   ],
