@@ -14,7 +14,11 @@ Zitate:
 
 ## Rechtsprechung
 
-RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze): zu §§ 74 bis 80c Justiz kein Treffer. Die Treffer des VwGH und VfGH zu §§ 72 und 77 sind im Bericht eingeordnet.
+RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze): zu §§ 74 bis 80c Justiz kein Treffer. VwGH: § 72 1 Treffer, § 77 12; VfGH: § 72 1, § 77 3 (nur Rechtssatz-Überschriften eingeordnet; keine Aussage zur heutigen Wahlfassung übernommen).
+
+* VfGH WIV1/2022 (2022-06-23): Nichtwahlberechtigte haben keine Anfechtungslegitimation gegen eine Kammerwahl (`anfechtungZulaessig`).
+* VfGH WI-8/99 (2000-06-29): Die Wahl in die Vollversammlung ist nach Art 141 B-VG anfechtbar.
+* VfGH WII1/2014 (2015-03-11): Die Streichung aus der Ärzteliste als Mandatsverlust ist weder im ÄrzteG noch in der Wahlordnung ausdrücklich geregelt.
 
 ## Spannungen
 

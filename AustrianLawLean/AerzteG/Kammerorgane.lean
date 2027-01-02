@@ -13,7 +13,7 @@ Zitate:
 
 ## Rechtsprechung
 
-RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze): zu §§ 81 bis 90 Justiz kein Treffer; zu § 89 beim VfGH ein Treffer (im Bericht eingeordnet).
+RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze): zu §§ 81 bis 90 Justiz kein Treffer; VfGH zu § 89 ein Treffer (nur Überschrift gelesen, keine Aussage übernommen); VwGH zu § 89 kein Treffer. Zu den übrigen §§ wurde beim VwGH und VfGH nicht gesondert abgefragt.
 
 ## Spannungen
 
@@ -33,6 +33,9 @@ RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze):
 
 Bestellungen, Vorschlagsrechte, Zusammensetzungen und Verwaltung.
 
+* `@nicht-modelliert 10011138/p86/abs4/satz6: Vorlage dringender Beschlüsse an den Vorstand, Organhandeln`
+* `@nicht-modelliert 10011138/p83/abs1/satz5: Mitzeichnung finanzieller Geschäftsstücke durch den Finanzreferenten`
+* `@nicht-modelliert 10011138/p81/abs8: Besorgung durch das Präsidium in dringenden Fällen, Kann-Bestimmung`
 * `@nicht-modelliert 10011138/p81/abs2/satz1: Teilnahme ohne Stimmrecht`
 * `@nicht-modelliert 10011138/p81/abs2/satz2-3: Vertretung, wenn der Vorsitzende Zahnarzt ist`
 * `@nicht-modelliert 10011138/p81/abs4: Ende mit der Konstituierung, ohne Rechtsfolge für den Arzt`
@@ -138,20 +141,12 @@ def vorstandZustaendig (anderemOrganZugewiesen zugewiesenAnKurie : Bool) : Bool 
 /-- Die Zuweisung an eine Kurienversammlung braucht zwei Drittel der gültigen Stimmen. -/
 def zuweisungAnKurieBeschlossen (ja nein : Nat) : Bool := 0 < ja && 2 * (ja + nein) ≤ 3 * ja
 
-/-- @key 10011138/p81/abs8
-    § 81 Abs 8: In dringenden Fällen kann das Präsidium die Geschäfte besorgen. -/
-def praesidiumKannBesorgen (dringend : Bool) : Wertung := if dringend then .ja else .offen
-
 /-! ## Präsident (§ 83) -/
 
 /-- @key 10011138/p83/abs2/satz2, 10011138/p83/abs2/z1, 10011138/p83/abs2/z2, 10011138/p83/abs2/z3
     § 83 Abs 2: Die Gegenzeichnung darf nur abgelehnt werden, wenn der Beschluss die Kompetenz überschreitet, rechtswidrig zustande kam oder binnen zwei Wochen nach Vorlage zur Unterschrift das Vetoverfahren eingeleitet wird. -/
 def gegenzeichnungAblehnbar (kompetenzUeberschritten rechtswidrigZustande vetoEingeleitetInZweiWochen : Bool) : Bool :=
   kompetenzUeberschritten || rechtswidrigZustande || vetoEingeleitetInZweiWochen
-
-/-- @key 10011138/p83/abs1/satz5
-    § 83 Abs 1: Finanzielle Geschäftsstücke sind vom Finanzreferenten mitzuzeichnen. -/
-def mitzeichnungErforderlich (finanzielleAngelegenheit : Bool) : Wertung := if finanzielleAngelegenheit then .ja else .offen
 
 /-- @key 10011138/p83/abs3/satz1, 10011138/p83/abs3/satz2, 10011138/p83/abs4/satz2
     § 83 Abs 3 und 4: Veto gegen Kurienbeschlüsse, die die Interessen der anderen Kurie wesentlich berühren, außer in arbeits- oder dienstrechtlichen Angelegenheiten, binnen zwei Wochen ab Vorlage. -/
@@ -256,10 +251,6 @@ def praesidiumBeschluss (stimmberechtigt anwesend ja nein : Nat) (praesidentStim
 def personalSchriftlich (alleAngeschrieben : Bool) (stimmberechtigt antworten : Nat) : Bool :=
   alleAngeschrieben && stimmberechtigt < 2 * antworten && antworten ≤ stimmberechtigt
 
-/-- @key 10011138/p86/abs4/satz6
-    § 86 Abs 4: Beschlüsse in dringenden Angelegenheiten sind dem Vorstand ohne Verzug vorzulegen. -/
-def dringlicheVorlagePflicht (dringlich : Bool) : Wertung := if dringlich then .ja else .offen
-
 /-! ## Kammeramt, Pensionssicherungsbeitrag (§ 87 Abs 4) -/
 
 /-- @key 10011138/p87/abs4/satz1, 10011138/p87/abs4/satz2, 10011138/p87/abs4/satz3, 10011138/p87/abs4/z1, 10011138/p87/abs4/z2, 10011138/p87/abs4/z3, 10011138/p87/abs4/z4
@@ -357,10 +348,8 @@ example : vierteljaehrlichErfuellt [true, true, true, true] = true ∧ viertelja
     vierteljaehrlichErfuellt [true] = false := by decide
 example : vorstandZustaendig false false = true ∧ vorstandZustaendig true false = false ∧ vorstandZustaendig false true = false ∧
     zuweisungAnKurieBeschlossen 6 3 = true ∧ zuweisungAnKurieBeschlossen 6 4 = false ∧ zuweisungAnKurieBeschlossen 0 0 = false := by decide
-example : praesidiumKannBesorgen true = .ja ∧ praesidiumKannBesorgen false = .offen := by decide
 example : gegenzeichnungAblehnbar true false false = true ∧ gegenzeichnungAblehnbar false true false = true ∧
-    gegenzeichnungAblehnbar false false true = true ∧ gegenzeichnungAblehnbar false false false = false ∧
-    mitzeichnungErforderlich true = .ja ∧ mitzeichnungErforderlich false = .offen := by decide
+    gegenzeichnungAblehnbar false false true = true ∧ gegenzeichnungAblehnbar false false false = false := by decide
 example : vetoWirksam .offen false ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ = .offen ∧ vetoWirksam .ja false ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .offen := by decide +kernel
 example : vorlageRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = .ja ∧ vorlageRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .nein ∧
     vorlageRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .offen := by decide +kernel
@@ -390,7 +379,7 @@ example : zusatzvizeStimmt true = false ∧ zusatzvizeStimmt false = true := by 
 example : praesidiumBeschluss 4 2 2 0 false = true ∧ praesidiumBeschluss 4 1 1 0 true = false ∧ praesidiumBeschluss 4 2 1 1 true = true ∧
     praesidiumBeschluss 4 2 1 1 false = false ∧ praesidiumBeschluss 4 5 3 0 true = false ∧ praesidiumBeschluss 4 2 0 0 true = false := by decide
 example : personalSchriftlich true 4 3 = true ∧ personalSchriftlich true 4 2 = false ∧ personalSchriftlich false 4 3 = false ∧
-    personalSchriftlich true 4 5 = false ∧ dringlicheVorlagePflicht true = .ja ∧ dringlicheVorlagePflicht false = .offen := by decide
+    personalSchriftlich true 4 5 = false := by decide
 -- Der 29. März 2027 ist Ostermontag.
 -- Höchstbeitragsgrundlage 1 000 Euro, Leistung 4 000 Euro: 5 % von 500, 10 % von 500, 20 % von 1 000, 25 % von 1 000 = 525 Euro.
 example : kammerpensionSicherungsbeitrag true 400000 100000 100000 = some 52500 ∧

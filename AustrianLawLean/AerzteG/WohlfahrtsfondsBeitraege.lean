@@ -15,7 +15,14 @@ Zitate:
 
 ## Rechtsprechung
 
-RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §109"` und weitere, Rechtssätze mit Text): Justiz zu §§ 109, 111, 112 und 115 kein Treffer. VfGH und VwGH, Trefferzahlen und Einordnung: im Bericht.
+RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §109"` und weitere, Rechtssätze mit Text): Treffer (Justiz/VwGH/VfGH): § 109 1/118/7, § 110a 0/1/0, § 111 0/27/0, § 112 1/50/2, § 115 0/0/0. Bei großen Trefferzahlen wurden nur die 20 jüngsten gelesen.
+
+* RS0127637 (OGH, 2Ob192/11s, 2012-01-19): »Das Verhältnis zwischen den Kammerangehörigen und der Landesärztekammer, der sie angehören, in Bezug auf den Wohlfahrtsfonds und die Pflicht zur Beitragsleistung ist öffentlich-rechtlicher Natur.«
+* VwGH Ra 2024/11/0022 (2025-03-25): Ermäßigung und Nachlass setzen die Mitgliedschaft voraus, dürfen vor der Festsetzung beantragt werden; Ersparnisse oder anderes Einkommen können entgegenstehen (`ermaessigung`).
+* VwGH Ra 2017/11/0061 (2017-07-31), 2013/11/0156, 2012/11/0214: Das Dienstverhältnis muss rechtlich (de iure) unkündbar sein; auch ein Anspruch nach dem ASVG genügt dann (`befreiungAbs1`).
+* VwGH Ra 2017/11/0048 (2018-06-15): Gleichwertigkeit nach § 112 Abs 2 im Sinn des § 5 GSVG, kein Vergleich der konkreten Beträge (`Versorgung`).
+* VwGH Ro 2014/11/0103 (2015-12-14, zu einer Satzung): Die Grenze des § 109 Abs 3 betrifft laufende Jahresbeiträge, nicht die Nachzahlung.
+* VwGH Ro 2014/11/0057 (2015-12-14): Befreiung nur zu Teilen ist zulässig.
 
 * **VfGH E3591/2025** (2026-09-29, `ECLI:AT:VFGH:2026:E3591.2025`): Ablehnung der Behandlung einer Beschwerde gegen Pensionssicherungsbeiträge nach § 109 Abs 8, keine Sachentscheidung; siehe
   `Praxisfaelle.PensionssicherungsbeitragAerzte`.
@@ -235,9 +242,9 @@ structure Restpflicht where
   deriving DecidableEq, Repr
 
 /-- @key 10011138/p112/abs1/satz1, 10011138/p112/abs1/satz2, 10011138/p112/abs1/satz3, 10011138/p112/abs1/satz4
-    § 112 Abs 1: Befreiung auf Antrag bei gleichwertigem Anspruch aus unkündbarem öffentlichem Dienst. Wer eine Tätigkeit nach § 45 Abs 2 (§ 23 Z 1 ZÄG) ausübt, zahlt jedenfalls zur Grundleistung; ob zu den übrigen Leistungen, sagt die Satzung (ebenso ohne Tätigkeit zu Todesfallbeihilfe und Unterstützung). `none`, wenn keine Befreiung. -/
-def befreiungAbs1 (antrag nachweisGleichwertig freiberuflichTaetig : Bool) (satzungBehaeltZusatz : Option Bool) : Option Restpflicht :=
-  if !(antrag && nachweisGleichwertig) then none
+    § 112 Abs 1: Befreiung auf Antrag bei gleichwertigem Anspruch aus einem rechtlich unkündbaren öffentlichen Dienstverhältnis (faktische Unkündbarkeit genügt nicht, VwGH 2012/11/0214; auch ein Anspruch nach dem ASVG daraus zählt, VwGH Ra 2017/11/0061). Wer eine Tätigkeit nach § 45 Abs 2 (§ 23 Z 1 ZÄG) ausübt, zahlt jedenfalls zur Grundleistung; ob zu den übrigen Leistungen, sagt die Satzung (ebenso ohne Tätigkeit zu Todesfallbeihilfe und Unterstützung). `none`, wenn keine Befreiung. -/
+def befreiungAbs1 (antrag deIureUnkuendbar nachweisGleichwertig freiberuflichTaetig : Bool) (satzungBehaeltZusatz : Option Bool) : Option Restpflicht :=
+  if !(antrag && deIureUnkuendbar && nachweisGleichwertig) then none
   else
     let z : Wertung := match satzungBehaeltZusatz with
       | some b => .ofBool b
@@ -333,9 +340,10 @@ theorem aerzteg_ueberweisung_70_und_90 :
 
 /-- Wer weiter freiberuflich tätig ist, kann sich von der Grundleistung nicht befreien. -/
 theorem aerzteg_grundleistung_bleibt_bei_taetigkeit :
-    (befreiungAbs1 true true true (some false)).map (·.grundleistung) = some .ja ∧
-    (befreiungAbs1 true true false (some false)).map (·.grundleistung) = some .nein ∧
-    befreiungAbs1 false true true (some false) = none ∧ befreiungAbs1 true false true (some false) = none := by decide
+    (befreiungAbs1 true true true true (some false)).map (·.grundleistung) = some .ja ∧
+    (befreiungAbs1 true true true false (some false)).map (·.grundleistung) = some .nein ∧
+    befreiungAbs1 false true true true (some false) = none ∧ befreiungAbs1 true false true true (some false) = none ∧
+    befreiungAbs1 true true false true (some false) = none := by decide
 
 example : hoechstbeitragZulaessig true true false false = true ∧ hoechstbeitragZulaessig false true false false = false ∧
     hoechstbeitragZulaessig true false false false = false ∧ hoechstbeitragZulaessig true true true false = false ∧
@@ -360,7 +368,7 @@ example : vvgEinbringbar true = .ja ∧ vvgEinbringbar false = .nein ∧ zinsenZ
     zinsenZulaessig false 1 = false ∧ abzug true true = true ∧ abzug false true = false := by decide
 example : ermaessigung (some true) true .ja = .offen ∧ ermaessigung (some true) true .nein = .nein ∧ ermaessigung (some true) false .ja = .nein ∧
     ermaessigung (some false) true .ja = .nein ∧ ermaessigung none true .ja = .offen ∧ ermaessigung none false .ja = .nein := by decide
-example : (befreiungAbs1 true true true (some true)).map (·.zusatz) = some .ja ∧ (befreiungAbs1 true true true none).map (·.zusatz) = some .offen := by decide
+example : (befreiungAbs1 true true true true (some true)).map (·.zusatz) = some .ja ∧ (befreiungAbs1 true true true true none).map (·.zusatz) = some .offen := by decide
 example : befreiungAbs2 true .andererFondsGleichwertig = true ∧ befreiungAbs2 true .ewrWerkAnnaehernd = true ∧ befreiungAbs2 true .keiner = false ∧
     befreiungAbs2 false .andererFondsGleichwertig = false := by decide
 example : rueckwirkungZulaessig ⟨2005, 1, 1⟩ = true ∧ rueckwirkungZulaessig ⟨2004, 12, 31⟩ = false := by decide

@@ -18,7 +18,12 @@ RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §94" --text`, Justiz
 * RS0119991 (OGH, 6Ob32/05g, 2005-05-19): »Das Schlichtungsverfahren nach § 94 ÄrzteG ist auch vor gerichtlicher Geltendmachung von Ansprüchen auf Unterlassung nach § 1330 ABGB durchzuführen, wenn diese ehrenrührige oder kreditschädigende Behauptungen über ein mit der ärztlichen Berufsausübung zusammenhängendes Verhalten betreffen.«
 * RS0131721 (OGH, 15Os117/17w, 2017-10-24): §&nbsp;94 ist anders als §&nbsp;8 Abs 1 VereinsG ein Verfolgungshindernis und hemmt die Frist (nur Rechtssatz).
 
-Zu §§ 91, 93 und 95 Justiz kein Treffer. Die Treffer des VfGH (§§ 91, 95) und VwGH sind im Bericht eingeordnet.
+Zu §§ 91, 93 und 95 Justiz kein Treffer. VwGH: § 91 62 Treffer, § 95 8, § 94 1 (Ro 2014/09/0052 zum ZahnärztekammerG), § 93 keiner; VfGH: § 91 6, § 95 10.
+
+* VfGH B1083/06 (2007-12-05): Der Säumniszuschlag hat erst seit 1. Jänner 2005 eine Grundlage (§ 91 Abs 4 idF BGBl I 179/2004).
+* VfGH B1876/02 (2003-06-25): keine Bedenken gegen die Verordnungsermächtigung des § 91.
+* VwGH Ra 2023/11/0048 und Ra 2026/11/0012: Maßgeblich ist das Einkommen nach der Umlagenordnung; ausländische Einkünfte je nach deren Wortlaut und Steuerrecht.
+* Die VfGH-Treffer zu § 95 betreffen Disziplinarsachen nach der alten Nummerierung (§ 95 ÄrzteG 1984), nicht die Ordnungsstrafen.
 
 ## Spannungen
 

@@ -15,7 +15,12 @@ Zitate:
 
 ## Rechtsprechung
 
-RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze): zu §§ 66 bis 73 nach Justiz kein Treffer. Die Treffer des VwGH und VfGH zu §§ 68, 71 und 72 sind im Bericht eingeordnet; sie betreffen die heutige Fassung nicht tragend.
+RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze): Justiz: zu § 71 RS0005988 (1 Ob 627/88, Todesfallbeihilfe nach § 70 ÄrzteG 1984, alte Fassung); sonst kein Treffer. VwGH: § 68 50 Treffer, § 71 3, § 72 1; VfGH: § 68 6, § 72 1 (Rechtssätze zu § 68 gelesen).
+
+* VwGH Ra 2023/11/0048 (2024-02-14): Anknüpfung an Berufssitz, Dienstort und Wohnsitz, nicht an den Ort der Tätigkeit (`Person.uebtImBereich`).
+* VwGH Ra 2020/11/0189 (2021-10-12): Wer ausschließlich amtsärztlich tätig ist, auch kurativ als Polizeiarzt, ist nicht ordentlicher Angehöriger (`Person.nurAmtsaerztlich`); der Wortlaut des § 41 Abs 4 Satz 2 spricht für eine Anwendung des Gesetzes auf diese kurative Tätigkeit.
+* VwGH Ra 2019/11/0009 (2021-04-27): Zugehörigkeit nach den jeweils im Zeitraum geltenden Vorschriften; das Modul rechnet die Fassung am 1. Jänner 2027.
+* Die übrigen Treffer betreffen Beiträge und Umlagen (siehe `Kammerumlage`, `WohlfahrtsfondsBeitraege`).
 
 ## Spannungen
 
@@ -88,7 +93,7 @@ structure Person where
   eingetragen34 : Bool
   /-- Nach § 35 Abs 3 in Verbindung mit Abs 8 in der Fassung BGBl. I Nr. 46/2014 eingetragen (§ 235 Abs 10). -/
   eingetragen35Alt : Bool
-  /-- Übt den Beruf im Bereich dieser Ärztekammer aus. -/
+  /-- Berufssitz, Dienstort oder (Wohnsitzarzt) Wohnsitz liegt im Bereich dieser Ärztekammer; auf den Ort der faktischen Tätigkeit kommt es nicht an (VwGH Ra 2023/11/0048). -/
   uebtImBereich : Bool
   /-- Bezieht eine Alters- oder ständige Invaliditätsversorgung aus dem Wohlfahrtsfonds. -/
   versorgungsbezug : Bool
@@ -96,6 +101,8 @@ structure Person where
   beitraegeAusTaetigkeit : Bool
   /-- Ist Amtsarzt. -/
   amtsarzt : Bool
+  /-- Übt ausschließlich amtsärztlich aus (auch kurativ als Polizeiarzt für die Behörde, VwGH Ra 2020/11/0189). -/
+  nurAmtsaerztlich : Bool
   /-- Hat den Hauptwohnsitz im Bereich dieser Ärztekammer. -/
   hauptwohnsitzImBereich : Bool
   deriving DecidableEq, Repr
@@ -103,12 +110,12 @@ structure Person where
 /-- Eine gewöhnliche niedergelassene Ärztin ohne Versorgungsbezug. -/
 def muster : Person :=
   { istArzt := true, eingetragen4 := true, eingetragen34 := false, eingetragen35Alt := false, uebtImBereich := true,
-    versorgungsbezug := false, beitraegeAusTaetigkeit := false, amtsarzt := false, hauptwohnsitzImBereich := true }
+    versorgungsbezug := false, beitraegeAusTaetigkeit := false, amtsarzt := false, nurAmtsaerztlich := false, hauptwohnsitzImBereich := true }
 
 /-- @key 10011138/p68/abs1/satz1, 10011138/p68/abs1/z1, 10011138/p68/abs1/z2, 10011138/p68/abs1/z3, 10011138/p68/abs1/s1, 10011138/p68/abs2
-    § 68 Abs 1 und 2 (samt § 235 Abs 10): ordentlicher Kammerangehöriger. Der Versorgungsbezug schließt nur nach Abs 1 aus; bei § 34 nennt das Gesetz ihn nicht. -/
+    § 68 Abs 1 und 2 (samt § 235 Abs 10): ordentlicher Kammerangehöriger. Wer ausschließlich amtsärztlich tätig ist, ist es nicht (§ 41 Abs 4; VwGH Ra 2020/11/0189). Der Versorgungsbezug schließt nur nach Abs 1 aus; bei § 34 nennt das Gesetz ihn nicht. -/
 def ordentlich (p : Person) : Bool :=
-  p.uebtImBereich && p.istArzt &&
+  p.uebtImBereich && p.istArzt && !p.nurAmtsaerztlich &&
     (p.eingetragen34 || p.eingetragen35Alt ||
       (p.eingetragen4 && (!p.versorgungsbezug || p.beitraegeAusTaetigkeit)))
 
@@ -468,5 +475,7 @@ example : zusaetzlicherVizeWaehlbar true .angestellte .niedergelassene = true �
     zusaetzlicherVizeWaehlbar true .angestellte .angestellte = false ∧ zusaetzlicherVizeWaehlbar false .angestellte .niedergelassene = false ∧
     vizepraesident true false false = true ∧ vizepraesident false true true = true ∧ vizepraesident false true false = false ∧
     vizepraesident false false true = false := by decide
+example : ordentlich { muster with amtsarzt := true, nurAmtsaerztlich := true } = false ∧ ordentlich { muster with amtsarzt := true } = true ∧
+    ausserordentlichEintragbar { muster with amtsarzt := true, nurAmtsaerztlich := true } = true := by decide
 
 end AustrianLawLean.AerzteG.Kammerzugehoerigkeit

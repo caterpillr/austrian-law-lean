@@ -17,10 +17,19 @@ Zitate:
 
 ## Rechtsprechung
 
-RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze mit Text), Justiz, VfGH und VwGH; die Trefferzahlen und die Einordnung stehen im Bericht.
+RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze mit Text). Treffer (Justiz/VwGH/VfGH): § 98 1/10/7, § 99 0/4/1, § 100 0/17/6, § 101 3/4/2, § 102 1/10/3, § 103 0/6/1, § 106 0/12/0.
+
+* VfGH V62/2014 (2014-12-02): Die Satzung darf die Invaliditätsversorgung nicht davon abhängig machen, dass alle Vorschreibungen gedeckt sind (`satzungsvoraussetzungenErfuellt`).
+* VwGH 2009/11/0233 (2011-05-24): Keine Berufsunfähigkeit, solange der Arzt ärztlich in anderer Weise tätig sein kann; Feststellung durch Sachverständige (`invaliditaetsversorgung`, Eingang `unfaehig`).
+* VfGH V67/2024 (2025-03-11): Kinderunterstützung und Waisenversorgung bis 27 dürfen nicht an den Bezug der Familienbeihilfe gebunden werden (`kinderAnspruch`).
+* VwGH Ra 2019/11/0021 (2019-03-13): Eine Lebensgemeinschaft begründet keine Witwenversorgung (`witwenversorgungAnspruch`).
+* VwGH Ro 2019/11/0008 (2020-07-15) und Ra 2017/11/0146: Die Unterhaltspflicht muss beim Tod bestehen und der Höhe nach bestimmbar sein (`frueherEheAnspruch`).
+* VwGH 2011/11/0185 (2013-11-21, zu einer Satzung): Der Anspruch der früheren Ehefrau hängt nicht von der Meldung einer Wiederverehelichung oder Zusatzbeiträgen ab; keine Verjährung vorgesehen.
+* VfGH G158/04 (2005-03-03): § 102 Abs 8 aufgehoben.
+* VfGH V211/2022 (2023-12-01): §§ 102 und 116 bestimmen die Satzungsermächtigung hinreichend.
 
 * RS0132866 (OGH, 4Ob163/19b, 2019; 10ObS149/20i, 2020): »Für die Frage, ob es sich bei einer Streitigkeit über eine Versorgungsleistung nach dem ÄrzteG um eine Verwaltungssache oder eine gerichtliche Rechtssache handelt, ist § 65 ASGG analog anzuwenden.«
-* RS0130502 (OGH, 3Ob100/15z, 2015, zu § 101 Abs 1 idF BGBl 2001/110): »Eine dem Kind gewährte Kinderunterstützung gemäß § 101 Abs 1 ÄrzteG idF BGBl 2001/110 ist Eigeneinkommen des Kindes.« (`kinderunterstuetzungEigeneinkommen`)
+* RS0130502 (OGH, 3Ob100/15z, 2015, zu § 101 Abs 1 idF BGBl 2001/110): »Eine dem Kind gewährte Kinderunterstützung gemäß § 101 Abs 1 ÄrzteG idF BGBl 2001/110 ist Eigeneinkommen des Kindes.« (Unterhaltsfolge, keine Anspruchsvoraussetzung)
 * RS0112964 (OGH, 1Ob76/99d und 2Ob220/04y): betrifft die Unterhaltsbemessung, nicht den Anspruch.
 
 ## Spannungen
@@ -29,6 +38,11 @@ RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze m
 
 **Art:** Wortlaut. **Wortlaut:** § 100 Abs 2 Satz 2 und Abs 3 Satz 1 sind wortgleich.
 **Modell:** `invaliditaetsversorgung` rechnet die Grenze von drei Monaten einmal; die Wiederholung ändert nichts.
+
+### Eingetragene Partner bei Zahl der Zahlungen und Abfindung
+
+**Art:** Wortlaut. **Wortlaut:** § 98 Abs 3 Satz 2 und Abs 5 Satz 4 nennen „Abs. 1 Z 1 bis 3, 4 lit. a und b“, nicht die Versorgung des hinterbliebenen eingetragenen Partners in lit. c.
+**Modell:** `zahlungenZulaessig` und `abfindungMoeglich` behandeln `Leistung.witwen` einschließlich der eingetragenen Partner gleich; für lit. c allein ist das eine Auslegung.
 
 ### Ausbildung und Waisen
 
@@ -61,6 +75,7 @@ RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze m
 * `@nicht-modelliert 10011138/p98/abs6: Höchstmaß beim Zusammentreffen, Satzungsermächtigung`
 * `@nicht-modelliert 10011138/p98/abs6a: zusätzliche einmalige Leistungen, Satzungsermächtigung`
 * `@nicht-modelliert 10011138/p98/abs7: Wertsicherung, Satzungsermächtigung`
+* `@nicht-modelliert 10011138/p100/abs1/satz3: Befugnis des Verwaltungsausschusses zur vertrauensärztlichen Untersuchung`
 * `@nicht-modelliert 10011138/p101/abs4: Höhe der Kinderunterstützung, Satzung`
 * `@nicht-modelliert 10011138/p102/abs5/satz6: Überschreitung der Höchstgrenze, Satzungsermächtigung`
 * `@nicht-modelliert 10011138/p102/abs5/satz7: Anteile und Kürzung, Satzung`
@@ -198,7 +213,7 @@ def altersversorgung (geburt stichtag : Datum) (anfallsalter : Option Nat) (eins
 /-! ## Invalidität (§ 100) -/
 
 /-- @key 10011138/p100/abs1/satz1, 10011138/p100/abs1/satz2, 10011138/p100/abs2/satz1, 10011138/p100/abs2/satz2, 10011138/p100/abs3/satz1
-    § 100: Unfähigkeit zum ärztlichen oder zahnärztlichen Beruf infolge körperlicher oder geistiger Gebrechen, dauernd oder vorübergehend. Vorübergehend liegt sie vor, wenn sie in absehbarer Zeit behebbar ist; unter drei Monaten nie. Ab welchem Zeitraum die vorübergehende Versorgung gebührt, kann die Satzung festlegen (`satzungMonate`, `none` unbekannt, `some 0` keine Wartezeit). -/
+    § 100: Unfähigkeit zum ärztlichen oder zahnärztlichen Beruf (jede ärztliche Tätigkeit, nicht nur die bisherige, VwGH 2009/11/0233) infolge körperlicher oder geistiger Gebrechen, dauernd oder vorübergehend. Vorübergehend liegt sie vor, wenn sie in absehbarer Zeit behebbar ist; unter drei Monaten nie. Ab welchem Zeitraum die vorübergehende Versorgung gebührt, kann die Satzung festlegen (`satzungMonate`, `none` unbekannt, `some 0` keine Wartezeit). -/
 def invaliditaetsversorgung (gebrechen : Bool) (unfaehig behebbarInAbsehbarerZeit : Wertung)
     (beginn : Datum) (voraussichtlichesEnde : Option Datum) (satzungMonate : Option Nat) : Wertung :=
   if !gebrechen then .nein
@@ -218,16 +233,13 @@ def invaliditaetsversorgung (gebrechen : Bool) (unfaehig behebbarInAbsehbarerZei
     -- Ist auch die vorübergehende Versorgung sicher, kommt es auf die Dauerhaftigkeit nicht an.
     unfaehig.und (if vor = .ja then .ja else dauernd.oder (behebbarInAbsehbarerZeit.und vor))
 
-/-- @key 10011138/p100/abs1/satz3
-    § 100 Abs 1: Der Verwaltungsausschuss darf eine vertrauensärztliche Untersuchung anordnen. -/
-def untersuchungAnordnen (durchVerwaltungsausschuss : Bool) : Wertung := if durchVerwaltungsausschuss then .ja else .offen
-
 /-- @key 10011138/p100/abs3/satz2
-    § 100 Abs 3: Die näheren Voraussetzungen regelt die Satzung; ein Satzungsverstoß schließt aus. -/
-def satzungsvoraussetzungenErfuellt (erfuellt : Option Bool) : Wertung :=
-  match erfuellt with
-  | some b => .ofBool b
-  | none => .offen
+    § 100 Abs 3: Die näheren Voraussetzungen regelt die Satzung. Zusätzliche Anspruchsvoraussetzungen wie die Bezahlung aller Vorschreibungen darf sie nicht vorsehen (VfGH V62/2014): Scheitert es nur daran, ist die Voraussetzung unbeachtlich. -/
+def satzungsvoraussetzungenErfuellt (erfuellt : Option Bool) (fehltNurBeitragsdeckung : Bool) : Wertung :=
+  if fehltNurBeitragsdeckung then .ja
+  else match erfuellt with
+    | some b => .ofBool b
+    | none => .offen
 
 /-! ## Kinder und Waisen (§§ 101, 103) -/
 
@@ -245,12 +257,12 @@ structure Kind where
   eigeneEinkuenfte : Nat
   /-- Betrag des § 5 FLAG in Cent. -/
   flagBetrag : Nat
-  /-- Verheiratet oder in eingetragener Partnerschaft (oder gewesen, wenn die Satzung das gleichsetzt: hier aktuell). -/
+  /-- Verehelicht oder in eingetragener Partnerschaft. -/
   verheiratetOderVerpartnert : Bool
   deriving DecidableEq, Repr
 
 /-- @key 10011138/p101/abs1, 10011138/p101/abs2/satz1, 10011138/p101/abs2/z1, 10011138/p101/abs2/z2, 10011138/p101/abs3/satz1, 10011138/p101/abs3/z1, 10011138/p101/abs3/z2, 10011138/p103/abs1
-    § 101 Abs 1 bis 3 (für Waisen über § 103 Abs 1): bis zur Volljährigkeit; darüber hinaus bis zum 27. Geburtstag in Ausbildung oder bei Erwerbsunfähigkeit; kein Anspruch bei Verehelichung oder, für Volljährige, eigenen Einkünften über der Grenze. -/
+    § 101 Abs 1 bis 3 (für Waisen über § 103 Abs 1): bis zur Volljährigkeit; darüber hinaus bis zum 27. Geburtstag in Ausbildung oder bei Erwerbsunfähigkeit; kein Anspruch bei Verehelichung oder, für Volljährige, eigenen Einkünften über der Grenze. Die Satzung darf nicht zusätzlich den Bezug der Familienbeihilfe verlangen (VfGH V67/2024). -/
 def kinderAnspruch (k : Kind) (stichtag : Datum) : Wertung :=
   if k.verheiratetOderVerpartnert then .nein
   else if !vollendetAmAnfang k.geburt stichtag 18 then .ja
@@ -262,9 +274,6 @@ def kinderAnspruch (k : Kind) (stichtag : Datum) : Wertung :=
 /-- § 101 Abs 1: Kinderunterstützung nur für Kinder eines Versorgungsbeziehers. -/
 def kinderunterstuetzung (elternteilBezieht : Bool) (k : Kind) (stichtag : Datum) : Wertung :=
   if elternteilBezieht then kinderAnspruch k stichtag else .nein
-
-/-- OGH RS0130502: Die Kinderunterstützung ist Eigeneinkommen des Kindes. -/
-def kinderunterstuetzungEigeneinkommen : Bool := true
 
 /-- @key 10011138/p103/abs2/satz1, 10011138/p103/abs2/z1, 10011138/p103/abs2/z2, 10011138/p103/abs2/s1
     § 103 Abs 2: mindestens 10 vH (Halbwaise) oder 20 vH (Vollwaise) der Versorgung des Verstorbenen; Beträge in Cent. -/
@@ -307,10 +316,10 @@ def ausschluss (e : Ehe) : Wertung :=
   else if e.todDurchUnfallOderBerufskrankheit || e.kindAusDerEhe || e.waisenkindImHaushalt then .nein
   else unterDreiJahren e.schliessung e.tod
 
-/-- @key 10011138/p102/abs1
-    § 102 Abs 1: Bei aufrechter Ehe oder Partnerschaft im Todeszeitpunkt, wenn kein Ausschluss greift. -/
-def witwenversorgungAnspruch (aufrechtBeimTod : Bool) (e : Ehe) : Wertung :=
-  if !aufrechtBeimTod then .nein else (ausschluss e).nicht
+/-- @key 10011138/p102/abs1, 10011138/p102/abs6
+    § 102 Abs 1 und 6: Bei aufrechter Ehe oder Partnerschaft im Todeszeitpunkt (eine Lebensgemeinschaft genügt nicht, VwGH Ra 2019/11/0021), wenn kein Ausschluss greift; neue Ehe oder Partnerschaft lässt den Anspruch erlöschen. -/
+def witwenversorgungAnspruch (aufrechtBeimTod neueBindung : Bool) (e : Ehe) : Wertung :=
+  if !aufrechtBeimTod || neueBindung then .nein else (ausschluss e).nicht
 
 /-- Auf welchem Titel der Unterhalt beruht (§ 102 Abs 3). -/
 inductive Unterhaltstitel where
@@ -325,9 +334,9 @@ inductive Unterhaltstitel where
   deriving DecidableEq, Repr
 
 /-- @key 10011138/p102/abs3/satz1, 10011138/p102/abs3/satz2
-    § 102 Abs 3: Dem früheren Ehegatten oder Partner auf Antrag, wenn er beim Tod Unterhalt aus einem der Titel bezog und kein Ausschluss greift; befristeter Unterhalt: längstens bis zum Fristende. -/
-def frueherEheAnspruch (antrag : Bool) (titel : Unterhaltstitel) (unterhaltBis : Option Datum) (e : Ehe) (stichtag : Datum) : Wertung :=
-  if !antrag || titel == .keiner then .nein
+    § 102 Abs 3: Dem früheren Ehegatten oder Partner auf Antrag, wenn beim Tod Unterhalt aus einem der Titel zu leisten war und kein Ausschluss greift; befristeter Unterhalt: längstens bis zum Fristende; neue Ehe oder Partnerschaft (Abs 6) beendet den Anspruch. Die Höhe muss aus dem Titel bestimmt oder ohne weiteres Verfahren bestimmbar sein (VwGH Ro 2019/11/0008). -/
+def frueherEheAnspruch (antrag neueBindung : Bool) (titel : Unterhaltstitel) (hoeheBestimmbar : Bool) (unterhaltBis : Option Datum) (e : Ehe) (stichtag : Datum) : Wertung :=
+  if !antrag || neueBindung || titel == .keiner || !hoeheBestimmbar then .nein
   else if (unterhaltBis.map (fun b => Datum.lt b stichtag)).getD false then .nein
   else (ausschluss e).nicht
 
@@ -366,10 +375,6 @@ def gekuerzteFruehere (anspruchVerstorbener witwenAnteil : Nat) (fruehere : List
 def hoechstgrenzeFruehere (satzungBestimmtAbs7 : Option Bool) (anspruchVerstorbener witwenBetrag : Nat) : Option Nat :=
   satzungBestimmtAbs7.map (fun b => if b then witwenBetrag else anspruchVerstorbener)
 
-/-- @key 10011138/p102/abs6
-    § 102 Abs 6: Wiederverehelichung oder neue Partnerschaft lässt den Anspruch erlöschen. -/
-def erlischtDurchNeueBindung (neueEheOderPartnerschaft : Bool) : Bool := neueEheOderPartnerschaft
-
 /-- @key 10011138/p102/abs7/satz1, 10011138/p102/abs7/satz2
     § 102 Abs 7: 60 vH; je nach Sicherstellung kann die Satzung bis 75 vH erhöhen. Ergebnis in Cent (abgerundet); `satz` `none`: unbekannt. -/
 def witwenversorgung (versorgung : Nat) (satz : Option Nat) : Option Nat :=
@@ -399,9 +404,10 @@ inductive Zahlungsempfaenger where
   deriving DecidableEq, Repr
 
 /-- @key 10011138/p104/abs3/satz1, 10011138/p104/abs3/z1, 10011138/p104/abs3/z2, 10011138/p104/abs3/z3, 10011138/p104/abs5
-    § 104 Abs 3 und 5: Namhaftmachung (schriftlich, eigenhändig, beim Fonds hinterlegt) geht vor; sonst Partner, Waisen, Erben. Fehlen alle und trägt ein anderer die Kosten, ersetzt ihm die Beihilfe sie auf Antrag. -/
-def bestattungsEmpfaenger (erklaerungHinterlegt partnerVorhanden waisenVorhanden erbenVorhanden andererTraegtKosten antrag : Bool) : Zahlungsempfaenger :=
-  if erklaerungHinterlegt then .namhaftGemacht
+    § 104 Abs 3 und 5: Sieht die Satzung die Leistung nicht vor, bekommt sie niemand. Namhaftmachung (schriftlich, eigenhändig, beim Fonds hinterlegt) geht vor; sonst Partner, Waisen, Erben. Fehlen alle und trägt ein anderer die Kosten, ersetzt ihm die Beihilfe sie auf Antrag. -/
+def bestattungsEmpfaenger (vorgesehen erklaerungHinterlegt partnerVorhanden waisenVorhanden erbenVorhanden andererTraegtKosten antrag : Bool) : Zahlungsempfaenger :=
+  if !vorgesehen then .niemand
+  else if erklaerungHinterlegt then .namhaftGemacht
   else if partnerVorhanden then .partner
   else if waisenVorhanden then .waisen
   else if erbenVorhanden then .erben
@@ -452,7 +458,7 @@ def eheNach65 : Ehe :=
 
 /-- Wer nach dem 65. Geburtstag heiratet und innerhalb von drei Jahren stirbt, hinterlässt ohne Ausnahme keine Witwenversorgung. -/
 theorem aerzteg_witwe_nach_65_unter_drei_jahren_ohne_ausnahme :
-    ausschluss eheNach65 = .ja ∧ witwenversorgungAnspruch true eheNach65 = .nein ∧
+    ausschluss eheNach65 = .ja ∧ witwenversorgungAnspruch true false eheNach65 = .nein ∧
     ausschluss { eheNach65 with kindAusDerEhe := true } = .nein ∧
     ausschluss { eheNach65 with todDurchUnfallOderBerufskrankheit := true } = .nein ∧
     ausschluss { eheNach65 with waisenkindImHaushalt := true } = .nein ∧
@@ -509,8 +515,8 @@ example : invaliditaetsversorgung false .ja .nein ⟨2027, 1, 1⟩ none (some 0)
     invaliditaetsversorgung true .ja .ja ⟨2027, 1, 1⟩ (some ⟨2027, 6, 30⟩) none = .offen ∧
     invaliditaetsversorgung true .ja .offen ⟨2027, 1, 1⟩ (some ⟨2027, 6, 30⟩) (some 0) = .ja ∧
     invaliditaetsversorgung true .ja .offen ⟨2027, 1, 1⟩ (some ⟨2027, 6, 30⟩) none = .offen := by decide +kernel
-example : untersuchungAnordnen true = .ja ∧ untersuchungAnordnen false = .offen ∧ satzungsvoraussetzungenErfuellt (some true) = .ja ∧
-    satzungsvoraussetzungenErfuellt (some false) = .nein ∧ satzungsvoraussetzungenErfuellt none = .offen := by decide
+example : satzungsvoraussetzungenErfuellt (some true) false = .ja ∧ satzungsvoraussetzungenErfuellt (some false) false = .nein ∧
+    satzungsvoraussetzungenErfuellt none false = .offen ∧ satzungsvoraussetzungenErfuellt (some false) true = .ja := by decide
 example : kinderAnspruch { kind with verheiratetOderVerpartnert := true } ⟨2010, 1, 1⟩ = .nein ∧
     kinderAnspruch { kind with eigeneEinkuenfte := 1000001 } ⟨2025, 1, 1⟩ = .nein ∧
     kinderAnspruch { kind with eigeneEinkuenfte := 1000000 } ⟨2025, 1, 1⟩ = .ja ∧
@@ -518,20 +524,22 @@ example : kinderAnspruch { kind with verheiratetOderVerpartnert := true } ⟨201
     kinderAnspruch { kind with inAusbildung := false, erwerbsunfaehig := .offen, durchgehendSeitVolljaehrigOderAusbildung := true } ⟨2027, 7, 1⟩ = .offen ∧
     kinderAnspruch { kind with inAusbildung := false, erwerbsunfaehig := .ja } ⟨2027, 7, 1⟩ = .nein := by decide +kernel
 example : kinderunterstuetzung true kind ⟨2025, 1, 1⟩ = .ja ∧ kinderunterstuetzung false kind ⟨2025, 1, 1⟩ = .nein ∧
-    waisenversorgung true kind ⟨2025, 1, 1⟩ = .ja ∧ waisenversorgung false kind ⟨2025, 1, 1⟩ = .nein ∧ kinderunterstuetzungEigeneinkommen = true := by decide +kernel
+    waisenversorgung true kind ⟨2025, 1, 1⟩ = .ja ∧ waisenversorgung false kind ⟨2025, 1, 1⟩ = .nein := by decide +kernel
 example : waisenMindestbetrag false 100000 = 10000 ∧ waisenMindestbetrag true 100000 = 20000 ∧ waisenMindestbetrag false 101 = 11 := by decide
 example : unterDreiJahren ⟨2025, 5, 1⟩ ⟨2028, 4, 29⟩ = .ja ∧ unterDreiJahren ⟨2025, 5, 1⟩ ⟨2028, 4, 30⟩ = .offen ∧
     unterDreiJahren ⟨2025, 5, 1⟩ ⟨2028, 5, 1⟩ = .nein := by decide +kernel
 example : ausschluss { eheNach65 with schliessung := ⟨2020, 3, 9⟩, tod := ⟨2021, 1, 1⟩ } = .nein ∧
     ausschluss { eheNach65 with schliessung := ⟨2020, 3, 10⟩, tod := ⟨2021, 1, 1⟩ } = .ja ∧
-    witwenversorgungAnspruch false eheNach65 = .nein ∧ witwenversorgungAnspruch true { eheNach65 with kindAusDerEhe := true } = .ja := by decide +kernel
+    witwenversorgungAnspruch false false eheNach65 = .nein ∧ witwenversorgungAnspruch true false { eheNach65 with kindAusDerEhe := true } = .ja ∧
+    witwenversorgungAnspruch true true { eheNach65 with kindAusDerEhe := true } = .nein := by decide +kernel
 def alteEhe : Ehe := { eheNach65 with schliessung := ⟨1990, 1, 1⟩ }
-example : frueherEheAnspruch true .urteil none alteEhe ⟨2027, 1, 1⟩ = .ja ∧ frueherEheAnspruch false .urteil none alteEhe ⟨2027, 1, 1⟩ = .nein ∧
-    frueherEheAnspruch true .vergleich none alteEhe ⟨2027, 1, 1⟩ = .ja ∧ frueherEheAnspruch true .vertragBeiAufloesung none alteEhe ⟨2027, 1, 1⟩ = .ja ∧
-    frueherEheAnspruch true .keiner none alteEhe ⟨2027, 1, 1⟩ = .nein ∧
-    frueherEheAnspruch true .urteil (some ⟨2027, 1, 1⟩) alteEhe ⟨2027, 1, 1⟩ = .ja ∧
-    frueherEheAnspruch true .urteil (some ⟨2026, 12, 31⟩) alteEhe ⟨2027, 1, 1⟩ = .nein ∧
-    frueherEheAnspruch true .urteil none eheNach65 ⟨2027, 1, 1⟩ = .nein := by decide +kernel
+example : frueherEheAnspruch true false .urteil true none alteEhe ⟨2027, 1, 1⟩ = .ja ∧ frueherEheAnspruch false false .urteil true none alteEhe ⟨2027, 1, 1⟩ = .nein ∧
+    frueherEheAnspruch true true .urteil true none alteEhe ⟨2027, 1, 1⟩ = .nein ∧ frueherEheAnspruch true false .urteil false none alteEhe ⟨2027, 1, 1⟩ = .nein ∧
+    frueherEheAnspruch true false .vergleich true none alteEhe ⟨2027, 1, 1⟩ = .ja ∧ frueherEheAnspruch true false .vertragBeiAufloesung true none alteEhe ⟨2027, 1, 1⟩ = .ja ∧
+    frueherEheAnspruch true false .keiner true none alteEhe ⟨2027, 1, 1⟩ = .nein ∧
+    frueherEheAnspruch true false .urteil true (some ⟨2027, 1, 1⟩) alteEhe ⟨2027, 1, 1⟩ = .ja ∧
+    frueherEheAnspruch true false .urteil true (some ⟨2026, 12, 31⟩) alteEhe ⟨2027, 1, 1⟩ = .nein ∧
+    frueherEheAnspruch true false .urteil true none eheNach65 ⟨2027, 1, 1⟩ = .nein := by decide +kernel
 def scheidung : Scheidung := ⟨true, true, true, false, false⟩
 example : deckelEntfaellt scheidung = true ∧ deckelEntfaellt { scheidung with ausspruch61 := false } = false ∧
     deckelEntfaellt { scheidung with mindestens15Jahre := false } = false ∧
@@ -543,12 +551,11 @@ example : frueherVersorgung 1000 400 false scheidung = 1000 ∧ frueherVersorgun
 example : gekuerzteFruehere 1000 600 [200, 200] = [200, 200] ∧ gekuerzteFruehere 1000 600 [600, 200] = [300, 100] ∧
     gekuerzteFruehere 1000 1200 [200] = [0] := by decide
 example : hoechstgrenzeFruehere (some true) 1000 600 = some 600 ∧ hoechstgrenzeFruehere (some false) 1000 600 = some 1000 ∧
-    hoechstgrenzeFruehere none 1000 600 = none ∧ erlischtDurchNeueBindung true = true ∧ erlischtDurchNeueBindung false = false ∧
-    witwenversorgung 100000 none = none := by decide
-example : bestattungsEmpfaenger true true true true true true = .namhaftGemacht ∧ bestattungsEmpfaenger false true true true false false = .partner ∧
-    bestattungsEmpfaenger false false true true false false = .waisen ∧ bestattungsEmpfaenger false false false true false false = .erben ∧
-    bestattungsEmpfaenger false false false false true true = .kostentraeger ∧ bestattungsEmpfaenger false false false false true false = .niemand ∧
-    bestattungsEmpfaenger false false false false false true = .niemand := by decide
+    hoechstgrenzeFruehere none 1000 600 = none ∧ witwenversorgung 100000 none = none := by decide
+example : bestattungsEmpfaenger true true true true true true true = .namhaftGemacht ∧ bestattungsEmpfaenger true false true true true false false = .partner ∧
+    bestattungsEmpfaenger true false false true true false false = .waisen ∧ bestattungsEmpfaenger true false false false true false false = .erben ∧
+    bestattungsEmpfaenger true false false false false true true = .kostentraeger ∧ bestattungsEmpfaenger true false false false false true false = .niemand ∧
+    bestattungsEmpfaenger true false false false false false true = .niemand ∧ bestattungsEmpfaenger false true true true true true true = .niemand := by decide
 example : kostenersatz 5000 3000 = 3000 ∧ kostenersatz 2000 3000 = 2000 ∧ zurUngeteiltenHand .waisen 2 = true ∧ zurUngeteiltenHand .erben 3 = true ∧
     zurUngeteiltenHand .waisen 1 = false ∧ zurUngeteiltenHand .partner 2 = false := by decide
 example : todesfallLeistung (some true) = .ja ∧ todesfallLeistung (some false) = .nein ∧ todesfallLeistung none = .offen := by decide
