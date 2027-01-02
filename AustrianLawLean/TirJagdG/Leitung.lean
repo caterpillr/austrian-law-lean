@@ -37,10 +37,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Das J
 
 ## Geltungsbeginn
 
-Jede Funktion mit Datum gibt `none` vor dem Beginn der modellierten Fassung. Die früheren Fassungen sind nur für § 11a und § 12
-verglichen: § 11a in der Fassung vom 1. Jänner 2020 (`LTI40043384`) verlangte zusätzlich die ‚geistige und körperliche Eignung‘
+Die Funktionen, die Ja oder Nein zu einer Person, Anzeige oder Erlaubnis sagen, geben `none` vor dem Beginn der modellierten
+Fassung; `verlaesslich` rechnet nur das Dreijahresfenster und prüft keinen Geltungsbeginn. Frühere Fassungen: § 11a in der Fassung vom 1. Jänner 2020 (`LTI40043384`) verlangte zusätzlich die ‚geistige und körperliche Eignung‘
 und ein ärztliches Gutachten zur Anzeige; § 12 in der Fassung vom 1. Jänner 2019 (`LTI40042041`) kannte weder die Beschränkung
-auf Wildarten oder Wildstücke noch die gemeinsame Jagderlaubnis. Für § 12a und § 47 sind die früheren Fassungen nicht gelesen.
+auf Wildarten oder Wildstücke noch die gemeinsame Jagderlaubnis. § 12a in der Fassung vom
+1. Oktober 2015 (`LTI40037540`) unterscheidet sich nur durch einen Schreibfehler; § 47 (`LTI40028270`) hatte bis 30. September
+2015 nur den heutigen Abs 1.
 
 ## Rechtsprechung
 
@@ -65,6 +67,7 @@ auf Wildarten oder Wildstücke noch die gemeinsame Jagderlaubnis. Für § 12a un
 
 ## Nicht modelliert
 
+* Die Unterfertigung der gemeinsamen Jagderlaubnis (§ 12 Abs 4 letzter Satz).
 * § 11a Abs 1 (Rechte und Pflichten des Jagdleiters), die Versagungsgründe als Bescheid, die Zustellung; ob eine Übertretung
   ‚schwerwiegend‘ ist und ob mehrere ‚wiederholt‘ sind (Eingabe), die Verhältnismäßigkeit nach Abs 6 Schlussteil als Wertung.
 * § 11a Abs 6 lit a: ‚trotz Aufforderung durch die Behörde unter Hinweis auf den Widerruf nicht verlängert‘ ist eine Eingabe.
@@ -227,7 +230,8 @@ structure Erlaubnis where
 
 /-- @key 10000088/p12/abs1
     @key 10000088/p12/abs2
-    @key 10000088/p12/abs4 Ist diese Erlaubnis zulässig? `none` vor dem 1. April 2022. -/
+    @key 10000088/p12/abs4 Ist diese Erlaubnis zulässig? Fehlt die Angabe zu den Hegeabschüssen, ist es `offen` (der Text
+    nennt keine Rechtsfolge). `none` vor dem 1. April 2022. -/
 def erlaubnisZulaessig (am : Datum) (e : Erlaubnis) : Option Wertung :=
   if Datum.lt am giltAb then none
   else some <|
@@ -235,8 +239,8 @@ def erlaubnisZulaessig (am : Datum) (e : Erlaubnis) : Option Wertung :=
       | .berechtigter => true
       | .jagdleiter b => b
       | .anderer => false
-    (ofBool (befugt && e.schriftlich && e.hegeabschussAngabe && e.karte)).und
-      (e.nurEigeneJagdbare.und e.zahlEingehalten)
+    (ofBool (befugt && e.schriftlich && e.karte)).und <|
+      (if e.hegeabschussAngabe then Wertung.ja else Wertung.offen).und (e.nurEigeneJagdbare.und e.zahlEingehalten)
 
 /-- Angaben, die ein Jagderlaubnisschein jedenfalls enthalten muss (§ 12 Abs 3). -/
 inductive Angabe where
@@ -263,14 +267,19 @@ def fehlendeAngaben (enthalten : List Angabe) : List Angabe :=
 def endeJagdjahr (d : Datum) : Datum :=
   if d.monat < 4 then ⟨d.jahr, 3, 31⟩ else ⟨d.jahr + 1, 3, 31⟩
 
-/-- @key 10000088/p12/abs3 Muss der Jagderlaubnisschein am Tag `heute` noch aufbewahrt werden? Bis zum Ablauf des
-    Jagdjahres, das auf das Jagdjahr der Erteilung folgt. `none` vor dem 1. April 2022. Vorlage- und Mitführpflicht sind
-    Pflichten, nicht gerechnet. -/
-def aufbewahren (erteilt heute : Datum) : Option Bool :=
-  if Datum.lt erteilt giltAb then none
+/-- @key 10000088/p12/abs3 Muss der Jagderlaubnisschein am Tag `heute` noch aufbewahrt werden? Bis zum Ablauf des der
+    Jagderlaubnis folgenden Jagdjahres. `gueltig`: ein Tag des Jagdjahres, für das die Erlaubnis gilt. Ob vom Jagdjahr der
+    Erteilung oder der Geltung zu zählen ist, sagt der Text nicht: dazwischen `offen`. `none` vor dem 1. April 2022 oder wenn
+    die Geltung vor dem Jagdjahr der Erteilung liegt. Vorlage- und Mitführpflicht sind Pflichten, nicht gerechnet. -/
+def aufbewahren (erteilt gueltig heute : Datum) : Option Wertung :=
+  if Datum.lt erteilt giltAb || Datum.lt (endeJagdjahr gueltig) (endeJagdjahr erteilt) then none
   else
-    let ende := endeJagdjahr erteilt
-    some (Datum.le heute ⟨ende.jahr + 1, 3, 31⟩)
+    let a := endeJagdjahr erteilt
+    let b := endeJagdjahr gueltig
+    some <|
+      if Datum.le heute ⟨a.jahr + 1, 3, 31⟩ then .ja
+      else if Datum.le heute ⟨b.jahr + 1, 3, 31⟩ then .offen
+      else .nein
 
 /-! ## Pirschführung (§ 12a) -/
 
@@ -410,12 +419,12 @@ theorem versagung_widerruf :
 /-- Musterfall für die Beispiele: eine zulässige Erlaubnis. -/
 def musterErlaubnis : Erlaubnis := ⟨.berechtigter, true, true, true, .ja, .ja⟩
 
-/-- **Nur an Inhaber der Tiroler Karte, schriftlich:** jeder Mangel macht die Erlaubnis unzulässig. -/
+/-- **Nur an Inhaber der Tiroler Karte, schriftlich:** ohne Karte, Schriftform oder Befugnis ist die Erlaubnis unzulässig. -/
 theorem tirjagdg_erlaubnis_beispiele :
     erlaubnisZulaessig ⟨2027, 1, 2⟩ musterErlaubnis = some .ja ∧
       erlaubnisZulaessig ⟨2027, 1, 2⟩ { musterErlaubnis with karte := false } = some .nein ∧
       erlaubnisZulaessig ⟨2027, 1, 2⟩ { musterErlaubnis with schriftlich := false } = some .nein ∧
-      erlaubnisZulaessig ⟨2027, 1, 2⟩ { musterErlaubnis with hegeabschussAngabe := false } = some .nein ∧
+      erlaubnisZulaessig ⟨2027, 1, 2⟩ { musterErlaubnis with hegeabschussAngabe := false } = some .offen ∧
       erlaubnisZulaessig ⟨2027, 1, 2⟩ { musterErlaubnis with erteiler := .jagdleiter true } = some .ja ∧
       erlaubnisZulaessig ⟨2027, 1, 2⟩ { musterErlaubnis with erteiler := .jagdleiter false } = some .nein ∧
       erlaubnisZulaessig ⟨2027, 1, 2⟩ { musterErlaubnis with erteiler := .anderer } = some .nein ∧
@@ -429,12 +438,16 @@ theorem schein_angaben :
       (fehlendeAngaben []).length = 5 := by
   decide
 
-/-- **Aufbewahren bis zum 31. März nach dem folgenden Jagdjahr:** Eine im Mai 2026 erteilte Erlaubnis bis 31. März 2028,
-    eine im Februar 2027 erteilte ebenfalls nur bis 31. März 2028. -/
+/-- **Aufbewahren bis zum 31. März nach dem folgenden Jagdjahr:** Eine im Mai 2026 für 2026/27 erteilte Erlaubnis bis
+    31. März 2028. Eine im März 2027 für 2027/28 erteilte sicher bis dahin, ein Jahr länger ist offen. -/
 theorem schein_aufbewahren :
-    aufbewahren ⟨2026, 5, 1⟩ ⟨2028, 3, 31⟩ = some true ∧ aufbewahren ⟨2026, 5, 1⟩ ⟨2028, 4, 1⟩ = some false ∧
-      aufbewahren ⟨2027, 2, 1⟩ ⟨2028, 3, 31⟩ = some true ∧ aufbewahren ⟨2027, 2, 1⟩ ⟨2028, 4, 1⟩ = some false ∧
-      aufbewahren ⟨2027, 4, 1⟩ ⟨2029, 3, 31⟩ = some true ∧ aufbewahren ⟨2022, 3, 31⟩ ⟨2022, 4, 1⟩ = none := by
+    aufbewahren ⟨2026, 5, 1⟩ ⟨2026, 5, 1⟩ ⟨2028, 3, 31⟩ = some .ja ∧
+      aufbewahren ⟨2026, 5, 1⟩ ⟨2026, 5, 1⟩ ⟨2028, 4, 1⟩ = some .nein ∧
+      aufbewahren ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ ⟨2028, 3, 31⟩ = some .ja ∧
+      aufbewahren ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ ⟨2028, 4, 1⟩ = some .offen ∧
+      aufbewahren ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ ⟨2029, 4, 1⟩ = some .nein ∧
+      aufbewahren ⟨2027, 5, 1⟩ ⟨2026, 5, 1⟩ ⟨2028, 4, 1⟩ = none ∧
+      aufbewahren ⟨2022, 3, 31⟩ ⟨2022, 4, 1⟩ ⟨2022, 4, 1⟩ = none := by
   decide +kernel
 
 /-- **Gast auf Schalenwild, Murmeltier oder Hühnervogel:** immer mit Pirschführer. -/

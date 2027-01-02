@@ -18,10 +18,10 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open TirJagdG.Leitung in
 /-- **Frage:** Sie wollen in Tirol Jagdleiter werden und wurden am 10. Mai 2025 rechtskräftig wegen einer schweren Übertretung
     der Jagdvorschriften bestraft. Geht das im Jänner 2027?
-    **Antwort:** Nein. Wer in den letzten drei Jahren so bestraft wurde, gilt nicht als verlässlich (§ 11a Abs. 3 Tiroler
-    Jagdgesetz). -/
+    **Antwort:** Das ist offen. Nach so einer Strafe gelten Sie drei Jahre lang als nicht verlässlich. Die Behörde darf Sie aber
+    nicht ablehnen, wenn das außer Verhältnis zu dem stünde, was vorgefallen ist (§ 11a Abs. 3 und 5 Tiroler Jagdgesetz). -/
 theorem frage_jagdleiter_strafe :
-    verlaesslich (some ⟨2025, 5, 10⟩) none .ja ⟨2027, 1, 2⟩ = .nein := by
+    verlaesslich (some ⟨2025, 5, 10⟩) none .ja ⟨2027, 1, 2⟩ = .nein ∧ versagungZulaessig .ja true .offen = .offen := by
   decide +kernel
 
 open TirJagdG.Leitung in

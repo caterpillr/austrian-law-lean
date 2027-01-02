@@ -40,7 +40,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Die Funktionen geben `none` vor dem 20. August 2024 (§ 46) bzw. dem 1. Jänner 2024 (§ 46a). Die frühere Fassung des § 46 vom
-1. Jänner 2020 (`LTI40043387`) kannte Kundmachung und Inkrafttreten der Verordnung anders; die des § 46a vom 1. April 2022
+1. Jänner 2020 (`LTI40043387`) regelte Kundmachung und Inkrafttreten der Verordnung nach Abs 4 selbst und hatte keine
+Abs 9 und 10; die des § 46a vom 1. April 2022
 (`LTI40047315`) ließ die Unterlagen ‚aushändigen‘ statt ‚übermitteln‘. Für Anlagen, die beim Inkrafttreten der Novelle LGBl. Nr.
 64/2015 bestanden, gilt § 69 Abs 5 (`altbestandAngezeigt`).
 
@@ -55,6 +56,8 @@ Die Funktionen geben `none` vor dem 20. August 2024 (§ 46) bzw. dem 1. Jänner 
   trifft den Jagdausübungsberechtigten und ist so lange aufrecht zu halten, als die Anlage betrieben wird.
 * VwGH Ra 2021/03/0146 vom 19. Dezember 2022 (`ECLI:AT:VWGH:2022:RA2021030146.L08`): Ob eine Einzäunung ‚rotwildsicher‘ ist,
   ist ohne nähere Vorschriften im Einzelfall zu ermitteln.
+  Für die Einzäunung der Rehwildfütterung nennt § 10 der Sechsten Durchführungsverordnung (`LTI40038046`) Höchstweiten der
+  Lattung (18 cm senkrecht, 27 cm waagrecht).
 
 ## Befunde
 
@@ -62,15 +65,19 @@ Die Funktionen geben `none` vor dem 20. August 2024 (§ 46) bzw. dem 1. Jänner 
 * **Rehwild darf früher gefüttert werden als Rotwild (`reh_ab_oktober`):** ab 1. Oktober, Rot- und Muffelwild erst ab 16. November,
   alle längstens bis 15. Mai.
 * **Für Rotwild in der Tuberkulose-Zone geht die Verordnung vor (`tbc_bekaempfung_verboten`).**
-* **Nach sechs Monaten muss die Behörde entschieden haben; ob die Erstreckung zusätzlich zu den zwei Monaten zählt, sagt der
-  Text nicht (`erstreckung_zwischen_sechs_und_acht_offen`).**
+* **Die Untersagungsfrist kann auf höchstens sechs Monate erstreckt werden; ob diese zusätzlich zu den zwei Monaten zählen,
+  sagt der Text nicht (`erstreckung_zwischen_sechs_und_acht_offen`).**
 * **Eine Untersagung nach Ablauf der Frist macht das Vorhaben nicht eindeutig unzulässig (`spaete_untersagung_offen`):** Abs 5
   lässt die Ausführung zu; ob ein verspäteter, aber nicht bekämpfter Bescheid bindet, ist offen.
 
 ## Nicht modelliert
 
-* Die Verordnungen nach § 46 Abs 4 und 5 (ihr Vorhandensein ist Eingabe), die Futtermittelverordnung nach § 46 Abs 7, die
-  Genehmigung für Muffelwild (Abs 9), die Wildbestanderhebung (Abs 10), die Kontrollaufträge (Abs 6).
+* Die Verordnungen nach § 46 Abs 4 und 5 (ihr Vorhandensein ist Eingabe), die Genehmigung für Muffelwild (Abs 9), die
+  Wildbestanderhebung (Abs 10), die Kontrollaufträge (Abs 6).
+* § 46 Abs 1 zweiter Satz (nur an Fütterungsanlagen und mit den Futtermitteln der Verordnung).
+* Die Sechste Durchführungsverordnung (Gesetzesnummer 20000621) außer § 11: Wildbestandserhebung, Futtermittel (§§ 5 bis 7,
+  die Verordnung nach § 46 Abs 7), Bauart, Einzäunungsmaße und Hygiene der Anlagen (§§ 8 bis 12).
+* § 6 Abs 2 der Rotwild-Tbc-Verordnung (keine Salzlecken auf Weidegebieten von Nutztieren).
 * § 46a Abs 3 (Auflagen), Abs 4 (Zustellung), Abs 11 (Zuwarten), Abs 12 (Grundeigentümer), Abs 13 (Verordnung über Bauart und
   Einreichunterlagen). Für die Verlegung und Auflassung von Rot- und Muffelwildfütterungen (Abs 2 letzter Satz) ist die
   Wertung Eingabe.
@@ -165,14 +172,15 @@ def tbcVerbot : Zone → Bool
     @key 10000088/p46/abs2
     @key 10000088/p46/abs4
     @key 10000088/p46/abs5 Was gilt für die Fütterung an diesem Tag? Zuerst die Verbote (Stein- und Gamswild, Tbc-Zone für
-    Rotwild, Verordnung nach Abs 5), dann eine Vorschreibung nach Abs 4 (auch außerhalb der Zeit), dann die Zeit und die
+    Rotwild, Verordnung nach Abs 5), bei einer Untersagung nach Abs 5 neben einer Vorschreibung nach Abs 4 `offen` (Lesart: der Text regelt den
+    Widerstreit nicht), dann eine Vorschreibung nach Abs 4 (auch außerhalb der Zeit), dann die Zeit und die
     Erforderlichkeit. `none` vor dem 20. August 2024. -/
 def fuetterung (l : Lage) : Option Futter :=
   if Datum.lt l.tag giltAb46 then none
   else some <|
     if l.wild = .steinwild ∨ l.wild = .gamswild then .verboten
     else if l.wild = .rotwild ∧ tbcVerbot l.zone = true then .verboten
-    else if l.untersagt then .verboten
+    else if l.untersagt then (if l.vorgeschrieben then .offen else .verboten)
     else if l.vorgeschrieben then .pflicht
     else if !inFuetterungszeit l.wild l.tag then .ausserhalbDerZeit
     else match l.erforderlich with
@@ -180,10 +188,16 @@ def fuetterung (l : Lage) : Option Futter :=
       | .nein => .keinePflicht
       | .offen => .offen
 
-/-- @key 10000088/p46/abs8 Ist die Salzvorlage verboten? Nur an Fütterungsanlagen während der Fütterungszeit der Wildart.
+/-- @key 10000088/p46/abs8 Ist die Salzvorlage verboten? An Fütterungsanlagen während der Fütterungszeit der Wildart. Ob
+    auch die durch Verordnung nach Abs 4 vorgeschriebene Zeit eine Fütterungszeit ist (`vorgeschrieben`), ist `offen`.
     `none` vor dem 20. August 2024. -/
-def salzVerboten (anFuetterungsanlage : Bool) (w : Wild) (d : Datum) : Option Bool :=
-  if Datum.lt d giltAb46 then none else some (anFuetterungsanlage && inFuetterungszeit w d)
+def salzVerboten (anFuetterungsanlage vorgeschrieben : Bool) (w : Wild) (d : Datum) : Option Wertung :=
+  if Datum.lt d giltAb46 then none
+  else some <|
+    if !anFuetterungsanlage then .nein
+    else if inFuetterungszeit w d then .ja
+    else if vorgeschrieben then .offen
+    else .nein
 
 /-- @key 10000088/p46/abs3 Hat die Behörde die Fütterung mit Bescheid vorzuschreiben, weil die Pflicht nach Abs 1 nicht in
     ausreichendem Maß erfüllt wird? -/
@@ -210,25 +224,30 @@ def fristZulaessig (monate : Nat) : Wertung :=
 structure Behoerde where
   /-- Sie hat ausdrücklich zugestimmt. -/
   zugestimmt : Bool
-  /-- Tag eines Untersagungsbescheids. -/
+  /-- Tag der rechtswirksamen Zustellung eines Untersagungsbescheids (§ 46a Abs 4). -/
   untersagtAm : Option Datum
+
+/-- Wie `darfAusfuehren`, für eine Frist von `monate` ohne Prüfung ihrer Zulässigkeit. -/
+def ausfuehrbar (vollstaendig heute : Datum) (monate : Nat) (b : Behoerde) : Wertung :=
+  let ende := vollstaendig.plusMonate monate
+  match b.untersagtAm with
+  | some t =>
+    match rechtzeitigMitOderOhneVerschiebung ende t with
+    | .ja => .nein
+    | _ => .offen
+  | none => if b.zugestimmt then .ja else (rechtzeitigMitOderOhneVerschiebung ende heute).nicht
 
 /-- @key 10000088/p46a/abs5
     @key 10000088/p46a/abs2/satz2 Darf das angezeigte Vorhaben am Tag `heute` ausgeführt werden? `vollstaendig`: Vorliegen
-    der vollständigen Anzeige; `monate`: die Frist (2, oder erstreckt bis 6). Eine Untersagung in der Frist schließt aus,
-    eine erst danach erlassene führt zu `offen`. `none` vor dem 1. Jänner 2024 und bei einer Frist außerhalb von zwei bis
-    sechs Monaten. -/
+    der vollständigen Anzeige; `monate`: die gesetzte Frist (2, oder erstreckt bis 6). Eine Untersagung in der Frist
+    schließt aus, eine erst danach zugestellte führt zu `offen`. Bei 7 oder 8 Monaten (`fristZulaessig` ist dort `offen`)
+    gilt die Antwort nur, wenn sie mit sechs Monaten dieselbe ist. `none` vor dem 1. Jänner 2024 und bei einer Frist unter
+    zwei oder über acht Monaten. -/
 def darfAusfuehren (vollstaendig heute : Datum) (monate : Nat) (b : Behoerde) : Option Wertung :=
-  if Datum.lt vollstaendig giltAb46a || monate < 2 || 6 < monate then none
+  if Datum.lt vollstaendig giltAb46a || monate < 2 || 8 < monate then none
   else
-    let ende := vollstaendig.plusMonate monate
-    let abgelaufen : Wertung := (rechtzeitigMitOderOhneVerschiebung ende heute).nicht
-    some <| match b.untersagtAm with
-      | some t =>
-        match rechtzeitigMitOderOhneVerschiebung ende t with
-        | .ja => .nein
-        | _ => .offen
-      | none => if b.zugestimmt then .ja else abgelaufen
+    let x := ausfuehrbar vollstaendig heute monate b
+    some <| if monate ≤ 6 || x == ausfuehrbar vollstaendig heute 6 b then x else .offen
 
 /-- Angaben zum Standort einer Fütterungsanlage. Entfernungen in Metern. -/
 structure Standort where
@@ -260,8 +279,23 @@ def entfernungRechtzeitig (ab entfernt : Datum) : Option Wertung :=
   if Datum.lt ab giltAb46a then none
   else some <| rechtzeitigAvgOderArt5 (ab.plusMonate 6) entfernt
 
-/-- @key 10000088/p46a/abs6 Braucht die Anlage Zähleinrichtungen? Nur für Rotwild. -/
-def zaehleinrichtungNoetig (w : Wild) : Bool := decide (w = .rotwild)
+/-- Wie ist der Wildbestand an der Anlage zu zählen? -/
+inductive Zaehlung where
+  /-- Zähleinrichtung in geschlossener Bauweise. -/
+  | einrichtung
+  /-- Wildkameras. -/
+  | wildkamera
+  /-- Keine Zählvorkehrung vorgesehen. -/
+  | nichtVerlangt
+  deriving DecidableEq, Repr
+
+/-- @key 10000088/p46a/abs6 Zählvorkehrung an der Anlage. Das Gesetz nennt Zähleinrichtungen für Rotwild; § 11 der Sechsten
+    Durchführungsverordnung verlangt sie auch für Muffelwild und sieht Wildkameras vor, wenn keine Einrichtung möglich oder
+    sinnvoll ist (`moeglich` falsch). -/
+def zaehlung (w : Wild) (moeglich : Bool) : Zaehlung :=
+  match w with
+  | .rotwild | .muffelwild => if moeglich then .einrichtung else .wildkamera
+  | _ => .nichtVerlangt
 
 /-- @key 10000088/p46a/abs7 Muss eine Rehwildfütterung eingezäunt sein? Wenn im Gebiet mehrere Schalenwildarten, auch als
     Wechselwild, vorkommen (`mehrereArten`) und keine Ausnahme bewilligt ist. Die Ausnahme setzt voraus, dass im näheren
@@ -342,7 +376,7 @@ theorem fuetterung_beispiele :
       fuetterung { musterLage with tag := ⟨2026, 9, 30⟩ } = some .ausserhalbDerZeit ∧
       fuetterung { musterLage with tag := ⟨2026, 9, 30⟩, vorgeschrieben := true } = some .pflicht ∧
       fuetterung { musterLage with untersagt := true } = some .verboten ∧
-      fuetterung { musterLage with untersagt := true, vorgeschrieben := true } = some .verboten ∧
+      fuetterung { musterLage with untersagt := true, vorgeschrieben := true } = some .offen ∧
       fuetterung { musterLage with tag := ⟨2024, 8, 19⟩ } = none := by
   decide
 
@@ -355,8 +389,11 @@ theorem tbc_bekaempfung_verboten :
       fuetterung { musterLage with zone := .bekaempfung false } = some .pflicht := by
   decide
 
-example : salzVerboten true .rehwild ⟨2026, 12, 1⟩ = some true ∧ salzVerboten false .rehwild ⟨2026, 12, 1⟩ = some false ∧
-    salzVerboten true .rehwild ⟨2026, 9, 1⟩ = some false ∧ salzVerboten true .rehwild ⟨2024, 8, 19⟩ = none := by decide
+example : salzVerboten true false .rehwild ⟨2026, 12, 1⟩ = some .ja ∧
+    salzVerboten false false .rehwild ⟨2026, 12, 1⟩ = some .nein ∧
+    salzVerboten true false .rehwild ⟨2026, 9, 1⟩ = some .nein ∧
+    salzVerboten true true .rehwild ⟨2026, 9, 1⟩ = some .offen ∧
+    salzVerboten true false .rehwild ⟨2024, 8, 19⟩ = none := by decide
 
 example : vorschreibungPflicht .ja .nein = .ja ∧ vorschreibungPflicht .ja .ja = .nein ∧
     vorschreibungPflicht .nein .nein = .nein := by decide
@@ -383,7 +420,10 @@ theorem ausfuehrung_grenze :
       darfAusfuehren ⟨2027, 1, 4⟩ ⟨2027, 1, 5⟩ 2 ⟨true, none⟩ = some .ja ∧
       darfAusfuehren ⟨2027, 1, 4⟩ ⟨2027, 7, 6⟩ 2 ⟨false, some ⟨2027, 3, 4⟩⟩ = some .nein ∧
       darfAusfuehren ⟨2023, 12, 31⟩ ⟨2027, 7, 6⟩ 2 musterStill = none ∧
-      darfAusfuehren ⟨2027, 1, 4⟩ ⟨2027, 7, 6⟩ 7 musterStill = none := by
+      darfAusfuehren ⟨2027, 1, 4⟩ ⟨2027, 7, 20⟩ 7 musterStill = some .offen ∧
+      darfAusfuehren ⟨2027, 1, 4⟩ ⟨2027, 3, 5⟩ 7 musterStill = some .nein ∧
+      darfAusfuehren ⟨2027, 1, 4⟩ ⟨2027, 9, 20⟩ 7 musterStill = some .ja ∧
+      darfAusfuehren ⟨2027, 1, 4⟩ ⟨2027, 9, 20⟩ 9 musterStill = none := by
   decide +kernel
 
 /-- **Eine verspätete Untersagung** lässt die Antwort offen. -/
@@ -415,7 +455,8 @@ theorem entfernung_grenze :
       entfernungRechtzeitig ⟨2023, 12, 31⟩ ⟨2024, 1, 1⟩ = none := by
   decide +kernel
 
-example : zaehleinrichtungNoetig .rotwild = true ∧ zaehleinrichtungNoetig .muffelwild = false := by decide
+example : zaehlung .rotwild true = .einrichtung ∧ zaehlung .muffelwild true = .einrichtung ∧
+    zaehlung .muffelwild false = .wildkamera ∧ zaehlung .rehwild true = .nichtVerlangt := by decide
 
 example : einzaeunungPflicht .rehwild true false = true ∧ einzaeunungPflicht .rehwild true true = false ∧
     einzaeunungPflicht .rehwild false false = false ∧ einzaeunungPflicht .rotwild true false = false := by decide
