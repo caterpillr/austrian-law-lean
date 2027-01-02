@@ -6,7 +6,7 @@ import AustrianLawLean.VBG.VertragsassistentenEntgelt
 # GehG 1956 §§ 54a bis 54e: Gehalt, Zulagen, Lehrvergütung und Leistungsprämien der Hochschullehrpersonen
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Gehaltsgesetz 1956 (GehG 1956, Gesetzesnummer `10008163`) § 54a (`NOR40206491`),
-§ 54b (`NOR40139618`), § 54c (`NOR40274373`), § 54d (`NOR40274374`), § 54e (`NOR40139621`). Ergänzend gelesen: § 59e (`NOR40206497`, Differenzzulagen).
+§ 54b (`NOR40139618`), § 54c (`NOR40274373`), § 54d (`NOR40274374`), § 54e (`NOR40139621`). Ergänzend gelesen: § 59e GehG (Differenzzulagen), Fassung 1. Jänner 2027.
 
 Zitate:
 * **§ 54a Abs 1 GehG:** „in der Verwendungsgruppe PH 1 die Bestimmungen über das Gehalt der Verwendungsgruppe L PH,“ „in der Verwendungsgruppe PH 2

@@ -276,7 +276,7 @@ def dazProfessor (monate : Nat) : Nat := if 48 ≤ monate then 106200 else 0
     @key p50/abs3/satz1 @key p50/abs3/satz2 @key p50/abs3/satz3 @key p50/abs3/satz4 -/
 def dazDozent (monate : Nat) : Nat := if 48 ≤ monate then 55770 else if 24 ≤ monate then 14030 else 0
 
-/-- § 50 Abs 1: Dienstalterszulage der Universitätsassistentin „im Ausmaß des in der Tabelle gemäß § 56 für L 1 angeführten Betrages“: die
+/-- § 50 Abs 1: Dienstalterszulage der Universitätsassistentin „im Ausmaß des in der Tabelle gemäß § 56 für die Verwendungsgruppe L 1 angeführten Betrages“: die
     Tabelle nennt zwei Beträge, welcher gemeint ist, sagt der Absatz nicht (siehe Spannungen); ohne Lesart kein Betrag. @key p50/abs1 -/
 def dazAssistent (_monate : Nat) : Option Nat := none
 

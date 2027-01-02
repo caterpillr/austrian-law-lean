@@ -8,8 +8,8 @@ import AustrianLawLean.VBG.VertragsassistentenEntgelt
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Gehaltsgesetz 1956 (GehG 1956, Gesetzesnummer `10008163`) § 57 (`NOR40274377`),
 § 58 (`NOR40274378`).
 
-Ergänzend gelesen (nur die genannten Teile gerechnet): Schulleiter-Zulagenverordnung 1966 (BGBl 1966/192) § 2 (`NOR40072025`), § 3
-(`NOR12103031`), § 4 (`NOR12117246`); LDG 1984 § 106 (`NOR40274463`, Abs 2 Z 10).
+Ergänzend gelesen, Fassung 1. Jänner 2027 (nur die genannten Teile gerechnet): Schulleiter-Zulagenverordnung 1966 (BGBl 1966/192) §§ 2 bis 4;
+LDG 1984 § 106 Abs 2 Z 10.
 
 Zitate:
 * **§ 57 Abs 1 GehG:** „Die Dienstzulagengruppe richtet sich nach Bedeutung und Umfang der Anstalt. Die Einreihung der Anstalten in die
@@ -180,7 +180,7 @@ theorem gehg_leiter_funktionszeit :
 /-- § 57 Abs 6: Erhöhung in Promille für Leiter der größten Anstalten der Gruppe I: nur wenn die Verordnung sie vorsieht (`voPromille`, 0 = nicht,
     höchstens 150); mit mehr als 40 Klassen 200 (41 bis 50), 225 (51 bis 60), 250 (über 60) statt 15 %; an Berufsschulen die Klassenzahlen um je
     20 höher. `none`: die Verordnung nennt mehr als 15 %. @key p57/abs6/satz1 @key p57/abs6/satz2 @key p57/abs6/z1 @key p57/abs6/z2
-    @key p57/abs6/z3 @key p57/abs6/s1/satz1 -/
+    @key p57/abs6/z3 @key p57/abs6/s1 -/
 def erhoehungGross (g : Gruppe) (voPromille klassen : Nat) (berufsschule : Bool) : Option Nat :=
   if g ≠ .i || voPromille = 0 then some 0
   else if 150 < voPromille then none
@@ -380,7 +380,7 @@ inductive Funktion
 def zulageAbs1 (f : Funktion) : Bool := f ≠ .andere
 
 /-- § 58 Abs 2 Satz 1: Zwei Drittel der Zulage, die der Person als Leiterin nach § 57 Abs 1 und 8 zustünde (Beträge nach Abs 2 und 2a, dazu eine
-    Erhöhung nach Abs 6 bis höchstens 15 %, ohne Abs 3 und 4). @key p58/abs2/satz1 @key p57/abs6/s1/satz2 -/
+    Erhöhung nach Abs 6 bis höchstens 15 %, ohne Abs 3 und 4). @key p58/abs2/satz1 @key p57/abs6/s1 -/
 def stellvertretungsZulage (f : Funktion) (v : LeiterVG) (g : Gruppe) (bdaMonate voPromille klassen : Nat) (berufsschule : Bool) :
     Option (Nat × Nat) :=
   if !zulageAbs1 f then none
