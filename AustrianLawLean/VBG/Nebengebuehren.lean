@@ -1,3 +1,4 @@
+import AustrianLawLean.GehG.Zulagen
 import AustrianLawLean.GehG.Bezuege
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.VBG.Entlohnung
@@ -83,9 +84,8 @@ inductive Pauschale where
     werden neu bemessen (`neuBemessen`, Betrag nach § 15 Abs 2 bis 5 GehG, Eingabe). Bei Wiedereingliederungsteilzeit nach Dienstunfall oder akuter
     psychischer Belastungsreaktion bleiben die sonstigen ungekürzt. @key p22/abs1/satz1 @key p22/abs1/satz4 -/
 def pauschaleBeiTeilzeit (art : Pauschale) (neuBemessen voll : Nat) (wietNachUnfall : Bool) : Nat :=
-  match art with
-  | .mehrleistung => 0
-  | .sonstige => if wietNachUnfall then voll else neuBemessen
+  GehG.Nebengebuehren.pauschaleInMassnahme true (match art with | .mehrleistung => .ueberstunden | .sonstige => .gefahr) false wietNachUnfall
+    neuBemessen voll
 
 example : pauschaleBeiTeilzeit .mehrleistung 500 1000 false = 0 ∧ pauschaleBeiTeilzeit .mehrleistung 500 1000 true = 0 ∧
     pauschaleBeiTeilzeit .sonstige 500 1000 false = 500 ∧ pauschaleBeiTeilzeit .sonstige 500 1000 true = 1000 := by decide
@@ -94,7 +94,7 @@ example : pauschaleBeiTeilzeit .mehrleistung 500 1000 false = 0 ∧ pauschaleBei
 
 /-- § 20c Abs 1 GehG, sinngemäß: Die Zuwendung in Prozent des Monatsentgelts nach Dienstjahren: 25 Jahre 200, 40 Jahre 400; dazwischen und darunter
     nichts aus diesem Anlass. -/
-def jubilaeumProzent (jahre : Nat) : Option Nat := if jahre = 25 then some 200 else if jahre = 40 then some 400 else none
+def jubilaeumProzent (jahre : Nat) : Option Nat := GehG.Zulagen.jubilaeumProzent jahre
 
 example : jubilaeumProzent 25 = some 200 ∧ jubilaeumProzent 40 = some 400 ∧ jubilaeumProzent 35 = none ∧ jubilaeumProzent 24 = none := by decide
 

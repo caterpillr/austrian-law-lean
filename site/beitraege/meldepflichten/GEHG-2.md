@@ -1,0 +1,2 @@
+## Arbeit und Krankheit
+| Sie sind Beamtin oder Beamter des Bundes im Ausland und etwas ändert sich, das für Ehegatten- oder Kinderzuschlag oder die Auslandszuschüsse zählt (etwa ein Kind kommt ins Inland zurück). | Dienstbehörde | Pflicht: binnen einem Monat (erfahren Sie nachweislich erst später davon: ab dann). | Beamtinnen und Beamte des Bundes im Ausland | [§ 21g GehG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274329/NOR40274329.html) · [Modell](AustrianLawLean/GehG/Ausland.lean) |
