@@ -161,6 +161,7 @@ def aussenErgebnis (x : Aussen) : Ergebnis :=
                    pruefeAbstand (some (nachbargrenzeM k)) (some x.dNachbar) ]
 
 /-- @key 20000059/p24@LWI40001390/abs3
+@key 20000059/p24@LWI40001390/abs4/satz1
 § 24 Abs 3 und 4: Eine rechtmäßig bestehende Anlage fällt nicht unter § 10, außer bei Vergrößerung.
 Sonst prüft `aussenErgebnis` nach § 10. -/
 def aussenMitUebergang (altRechtmaessig vergroessert : Bool) (x : Aussen) : Ergebnis :=
