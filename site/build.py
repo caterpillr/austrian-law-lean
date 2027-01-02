@@ -746,7 +746,8 @@ def spannung_seiten() -> list[dict]:
         while slug in vergeben:
             slug += "-2"
         vergeben.add(slug)
-        text = re.sub(r"^\*\*Art:\*\*[^\n]*\n?", "", e["text"], flags=re.M).strip()
+        # Nur das Feld „Art“ weg; steht der Wortlaut in derselben Zeile, bleibt er stehen.
+        text = re.sub(r"^\*\*Art:\*\*(?:(?!\*\*)[^\n])*\n?", "", e["text"], flags=re.M).strip()
         gruppe = modul_thema(e["datei"])
         ort = {"thema": gruppe, "gesetz": modul.split("/")[0], "paragraph": paragraphen.get(modul, (10**6, ""))}
         liste = spannung_liste_seite(ort)
