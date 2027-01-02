@@ -36,18 +36,18 @@ theorem frage_agr_stmk_drittel_neun : drittelAntrag 9 2 = some .offen ∧ dritte
 
 /-- **Frage:** Die Teilung unserer steirischen Agrargemeinschaft würde die pflegliche Bewirtschaftung der Teile gefährden. Darf sie trotzdem stattfinden?
     **Antwort:** Nein. Eine Teilung ist nur zulässig, wenn die pflegliche Behandlung und die zweckmäßige Bewirtschaftung nicht gefährdet werden (§ 11 Abs 3 Stmk. AgrGG 1985). Ohne Gefährdung und ohne abträgliche Aufhebung ist das offen, weil die Vorschrift nicht mehr sagt.
-    Ein rein privates Interesse reicht nicht (LVwG Steiermark 53.27-390/2025). -/
+    Wollen nur einzelne Mitglieder ausscheiden, begründet ein rein privates Interesse allein die Teilung nicht. -/
 theorem frage_agr_stmk_teilung_gefaehrdet : teilungZulaessig .ja .offen = .nein ∧ teilungZulaessig .nein .nein = .offen := by
   decide
 
-/-- **Frage:** Ich erhalte aus meinem Anteilsrecht an einer steirischen Agrargemeinschaft jährlich 150 Euro; dieser Betrag ist festgestellt. Was ist die Gegenleistung wert?
-    **Antwort:** Ja, das Zwanzigfache des Jahresbetrags: 3 000 Euro (§ 21 Stmk. AgrGG 1985). Ist der Jahresbetrag nicht festgestellt, rechnet das Modell nichts: Das ist offen.
+/-- **Frage:** Ich erhalte aus meinem Anteilsrecht an einer steirischen Agrargemeinschaft jährlich 150 Euro; dieser Betrag ist festgestellt. Ist die Gegenleistung dann 3 000 Euro wert?
+    **Antwort:** Ja, es ist das Zwanzigfache des Jahresbetrags (§ 21 Stmk. AgrGG 1985). Ist der Jahresbetrag nicht festgestellt, rechnet das Modell nichts: Das ist offen.
     Die Abgabe ist hier in Cent gerechnet. -/
 theorem frage_agr_stmk_gegenleistung : gegenleistungswert (some 15000) = some 300000 ∧ gegenleistungswert none = none := by
   decide
 
-/-- **Frage:** Ich habe die vorläufige Übernahme der Abfindungsgrundstücke einer steirischen Agrargemeinschaft am 15. März 2027 erhalten. Bis wann muss ich den Ausgleichungsantrag stellen?
-    **Antwort:** Ja, am 14. Mai 2027 ist der Antrag rechtzeitig. Das rechnerische Ende ist Samstag, der 15. Mai 2027. Ob und wie weit es sich auf den Montag, 17. Mai 2027 (Pfingstmontag), und danach verschiebt, ist bis zum 18. Mai 2027 offen. Am 25. Mai 2027 ist der Antrag verspätet (§ 25 Abs 1 Stmk. AgrGG 1985).
+/-- **Frage:** Ich habe die vorläufige Übernahme der Abfindungsgrundstücke einer steirischen Agrargemeinschaft am 15. März 2027 erhalten. Ist mein Ausgleichungsantrag am 14. Mai 2027 noch rechtzeitig?
+    **Antwort:** Ja. Das rechnerische Ende ist Samstag, der 15. Mai 2027. Ob und wie weit es sich auf den Montag, 17. Mai 2027 (Pfingstmontag), und danach verschiebt, ist bis zum 18. Mai 2027 offen. Am 25. Mai 2027 ist der Antrag verspätet (§ 25 Abs 1 Stmk. AgrGG 1985).
     Ein Antrag vor der Übernahme ist offen. -/
 theorem frage_agr_stmk_ausgleichung : ausgleichungsantrag (some ⟨2027, 3, 15⟩) ⟨2027, 1, 1⟩ ⟨2027, 5, 14⟩ = .ja ∧
     ausgleichungsantrag (some ⟨2027, 3, 15⟩) ⟨2027, 1, 1⟩ ⟨2027, 5, 18⟩ = .offen ∧

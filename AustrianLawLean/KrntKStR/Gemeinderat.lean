@@ -106,7 +106,7 @@ Keine.
 * @nicht-modelliert 10000279/p25/abs8/satz2: Nachwahl eines Ersatzmitgliedes in der nächsten Sitzung (Sitzung statt Frist).
 -/
 
--- Modultabelle: §§ 19 Abs 1, 20 Abs 2, 21 Abs 1, 23 Abs 1, 25 Abs 1 und 8 K-KStR | `kstr_aufloesung_ja_mehr_als_halbe`, `kstr_stadtsenat_acht_ohne_anspruch`
+-- Modultabelle: §§ 19 Abs 1, 20 Abs 2, 21 Abs 1, 23 Abs 1, 25 Abs 1 und 8 K-KStR | `kstr_aufloesung_ja_mehr_als_halbe`
 
 namespace AustrianLawLean.KrntKStR.Gemeinderat
 

@@ -93,15 +93,15 @@ def umfang (gemeindegut teilweise mehrereGemeinden : Bool) : Umfang :=
   else .vollstaendig
 
 /-- § 9 Abs 1 Satz 2 für die Jahresrechnung des Substanzverwalters: Die Sachkonten sind die des Portals und die Vorlage erfolgt ausschließlich
-    digital. Fehlt eines davon, `nein`; sonst entspricht die Vorlage dieser Vorschrift (`ja`).
+    digital über die Portalanwendung (`ueberPortal`). Fehlt eines davon, `nein`; sonst entspricht die Vorlage dieser Vorschrift (`ja`).
     @key p9/abs1/satz2
     -/
-def vorlageGemaess (sachkontenDesPortals digitalVorgelegt : Bool) : Wertung :=
-  if sachkontenDesPortals && digitalVorgelegt then .ja else .nein
+def vorlageGemaess (sachkontenDesPortals digitalVorgelegt ueberPortal : Bool) : Wertung :=
+  if sachkontenDesPortals && digitalVorgelegt && ueberPortal then .ja else .nein
 
 /-- `vorlageGemaess` mit dem Stichtag: vor dem 1. Jänner 2017 gilt der nicht gelesene ältere Wortlaut von § 9, also `offen`. -/
-def vorlageAm (tag : Datum) (sachkontenDesPortals digitalVorgelegt : Bool) : Wertung :=
-  if Datum.lt tag geltungsbeginnNeu then .offen else vorlageGemaess sachkontenDesPortals digitalVorgelegt
+def vorlageAm (tag : Datum) (sachkontenDesPortals digitalVorgelegt ueberPortal : Bool) : Wertung :=
+  if Datum.lt tag geltungsbeginnNeu then .offen else vorlageGemaess sachkontenDesPortals digitalVorgelegt ueberPortal
 
 /-- § 11: Die Veröffentlichung der Jahresrechnung ist nur dann Pflicht, wenn sie vollständig und rechnerisch richtig ist. Sonst sagt
     die Vorschrift nichts, also `offen` und nicht `nein`.
@@ -130,13 +130,13 @@ example : umfang true false true = .nachMassgabe36j ∧ umfang true true true = 
 example : umfang false false false = .nicht := by decide
 
 /-- Beispiel: Eine Papiervorlage ist nicht ordnungsgemäß, auch mit den Sachkonten des Portals. -/
-example : vorlageGemaess true false = .nein := by decide
+example : vorlageGemaess true false true = .nein := by decide
 
-/-- Beispiel: digital mit den Sachkonten des Portals ist ordnungsgemäß. -/
-example : vorlageGemaess true true = .ja := by decide
+/-- Beispiel: digital über die Portalanwendung mit deren Sachkonten ist ordnungsgemäß; per E-Mail nicht. -/
+example : vorlageGemaess true true true = .ja ∧ vorlageGemaess true true false = .nein := by decide
 
 /-- Beispiel: vor dem Stichtag 1. Jänner 2017 ist die Vorlage `offen`, ab dem Stichtag entscheidet die Vorschrift. -/
-example : vorlageAm ⟨2016, 12, 31⟩ true true = .offen ∧ vorlageAm ⟨2017, 1, 1⟩ true false = .nein := by decide
+example : vorlageAm ⟨2016, 12, 31⟩ true true true = .offen ∧ vorlageAm ⟨2017, 1, 1⟩ true false true = .nein := by decide
 
 /-- Beispiel: Veröffentlichung nur bei vollständiger und richtiger Jahresrechnung; sonst `offen`, nicht `nein`. -/
 example : veroeffentlichung true true = .ja ∧ veroeffentlichung true false = .offen := by decide

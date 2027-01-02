@@ -86,6 +86,9 @@ Keine.
 
 ## Nicht modelliert
 
+* Die Verordnungen zum Minderheitenschulwesen (10000138), zur Gemeindevolksbefragung (10000281) und zur Beteiligungsverwaltung
+  (20000944) sind nicht gelesen.
+
 * § 35 Abs 1 Satz 1 (Sitzungen nach Bedarf), § 35 Abs 3, 4 (Vorsitz, Folgen eines Verstoßes), Abs 5a, 5b (Reihung der Personalangelegenheiten,
   Vorberatung im Ausschuss).
 * § 35 Abs 5: die Ausnahmen des § 36 Abs 1 und des § 68 Abs 3 werden als Eingabe `anderesBestimmt` geführt; ihr Inhalt ist nicht gelesen.
@@ -169,14 +172,14 @@ def zweiteSitzungRechtzeitig (stichtag ersteSitzung zweiteSitzung : Datum) (selb
   seit beginn37 stichtag
     ((Wertung.ofBool (selbeTagesordnung && hinweis)).und (binnenTagen ersteSitzung zweiteSitzung 14))
 
-/-- Verlangen auf Einberufung nach § 35 Abs 1: „wenigstens elf Mitglieder des Gemeinderates“. Der Vorschlag der Tagesordnung ist hier
-nicht geprüft (Eingabe, siehe Dateikopf). Mehr Verlangende als Mitglieder sind unmöglich: `offen`.
+/-- Verlangen auf Einberufung nach § 35 Abs 1: „wenigstens elf Mitglieder des Gemeinderates“. Dass sie dabei eine Tagesordnung vorschlagen,
+prüft die Funktion nicht und ist auch keine Eingabe (Annahme). Mehr Verlangende als Mitglieder sind unmöglich: `offen`.
     @key 10000279/p35/abs1 -/
 def einberufungVerlangt (stichtag : Datum) (verlangende : Nat) : Option Wertung :=
   seit beginn35 stichtag (pruefeZahl verlangende mitglieder (decide (11 ≤ verlangende)))
 
 /-- Vorlauf der Einberufung nach § 35 Abs 2 in Stunden zwischen Zustellung und Sitzungsbeginn: mindestens 168 Stunden (eine Woche)
-genügen immer, weniger als 24 nie; dazwischen nur in dringenden Fällen (`dringend`, Wertung).
+genügen immer (Lesart: eine Woche sind 168 Stunden), weniger als 24 nie; dazwischen nur in dringenden Fällen (`dringend`, Wertung).
     @key 10000279/p35/abs2/satz1 -/
 def vorlauf (dringend : Wertung) (stunden : Nat) : Wertung :=
   if stunden < 24 then .nein else if 168 ≤ stunden then .ja else dringend
@@ -220,7 +223,7 @@ def stadtsenatBeschlussfaehigW (eingerechnet vorsitzDa : Bool) (anwesend groesse
     pruefeZahl anwesend groesse (vorsitzDa && decide (5 ≤ anwesend - 1))
 
 /-- Ausgang einer Abstimmung des Stadtsenates nach § 64 Abs 3, 4 und § 38 Abs 1: ohne Beschlussfähigkeit unwirksam; ohne Anwesende
-(unmögliche Eingabe, `anwesend = 0`) offen; mehr als die Hälfte der stimmberechtigten Anwesenden stimmt zu: angenommen; bei Stimmengleichheit
+(unmögliche Eingabe, `anwesend = 0`) oder mit mehr als sieben Stimmberechtigten (§ 25 Abs 1 lässt höchstens sieben zu) offen; mehr als die Hälfte der stimmberechtigten Anwesenden stimmt zu: angenommen; bei Stimmengleichheit
 entscheidet die Stimme des Bürgermeisters, wenn er stimmberechtigt ist (`eingerechnet`, § 64 Abs 4), sonst gilt der Antrag als abgelehnt (§ 64 Abs 3).
     @key 10000279/p64/abs3
     @key 10000279/p64/abs4 -/
@@ -229,7 +232,7 @@ def stadtsenatBeschluss (beschlussfaehig : Wertung) (eingerechnet bgmJa : Bool) 
   | .nein => .unwirksam
   | .offen => .offen
   | .ja =>
-    if anwesend = 0 then .offen
+    if anwesend = 0 ∨ 7 < anwesend then .offen
     else if anwesend < ja then .offen
     else if anwesend < 2 * ja then .angenommen
     else if 2 * ja < anwesend then .abgelehnt
@@ -238,7 +241,8 @@ def stadtsenatBeschluss (beschlussfaehig : Wertung) (eingerechnet bgmJa : Bool) 
 
 /-- Umlaufbeschluss des Stadtsenates nach § 64 Abs 6: nur in dringenden Fällen (`dringend`, sonst `nein`), allen Mitgliedern zur Kenntnis
 gebracht (`allenZurKenntnis`), und mit der Stimme des Bürgermeisters und mindestens vier weiteren Stimmen (eingerechnet: `bgmJa` und
-mindestens fünf Stimmen insgesamt) oder mit mindestens fünf Stimmen (nicht eingerechnet). `ja` zählt alle Zustimmenden.
+mindestens fünf Stimmen insgesamt) oder mit mindestens fünf Stimmen (nicht eingerechnet). `ja` zählt die Stimmen der
+    stimmberechtigten Zustimmenden; ein Bürgermeister ohne Stimmrecht zählt nicht mit.
     @key 10000279/p64/abs6 -/
 def umlaufGueltigW (dringend allenZurKenntnis eingerechnet bgmJa : Bool) (ja : Nat) : Wertung :=
   (Wertung.ofBool dringend).und ((Wertung.ofBool allenZurKenntnis).und
@@ -253,19 +257,26 @@ theorem kstr_zweite_schon_bei_23 : beschlussfaehigZweiteW true 23 = .ja ∧ besc
   decide +kernel
 
 /-- Bei Stimmengleichheit entscheidet im Stadtsenat mit Stimmrecht des Bürgermeisters seine Stimme, ohne Stimmrecht gilt der Antrag als
-abgelehnt (§ 64 Abs 3 und 4). Beispiel: vier zu vier mit dem Bürgermeister dafür (angenommen) und dagegen (abgelehnt). -/
+abgelehnt (§ 64 Abs 3 und 4). Beispiel: drei zu drei mit dem Bürgermeister dafür (angenommen) und dagegen (abgelehnt). `anwesend` zählt hier nur die
+stimmberechtigten Anwesenden; in `stadtsenatBeschlussfaehigW` zählt der Bürgermeister als Vorsitzender auch ohne Stimmrecht mit. -/
 theorem stadtsenat_gleichstand_bgm :
-    stadtsenatBeschluss .ja true true 4 8 = .angenommen ∧ stadtsenatBeschluss .ja true false 4 8 = .abgelehnt ∧
-      stadtsenatBeschluss .ja false true 4 8 = .abgelehnt := by
+    stadtsenatBeschluss .ja true true 3 6 = .angenommen ∧ stadtsenatBeschluss .ja true false 3 6 = .abgelehnt ∧
+      stadtsenatBeschluss .ja false true 3 6 = .abgelehnt := by
   decide +kernel
 
-/-- Der Umlaufbeschluss braucht fünf Stimmen, mit oder ohne Stimme des Bürgermeisters: vier Stimmen genügen nie (wenn der Bürgermeister
-stimmberechtigt ist, sind es seine Stimme und vier weitere, also fünf). Beispiele: fünf Stimmen ohne Bürgermeister, ein Umlauf mit vier
-Stimmen ist abgelehnt. -/
+/-- Ist der Bürgermeister stimmberechtigt, braucht der Umlaufbeschluss seine Stimme und vier weitere; sonst fünf Stimmen.
+Beispiele dazu. -/
 theorem umlauf_fuenf_stimmen :
     umlaufGueltigW true true true true 5 = .ja ∧ umlaufGueltigW true true true false 5 = .nein ∧
       umlaufGueltigW true true false false 5 = .ja ∧ umlaufGueltigW true true false false 4 = .nein := by
   decide +kernel
+
+/-- Mit vier oder weniger Stimmen ist ein Umlaufbeschluss nie gültig. -/
+theorem umlauf_vier_stimmen_nie (dringend allen eingerechnet bgmJa : Bool) (ja : Nat) (h : ja ≤ 4) :
+    umlaufGueltigW dringend allen eingerechnet bgmJa ja = .nein := by
+  have h5 : ¬ 5 ≤ ja := by omega
+  unfold umlaufGueltigW
+  cases dringend <;> cases allen <;> cases eingerechnet <;> cases bgmJa <;> simp [h5, Wertung.ofBool, Wertung.und]
 
 /-- Beispiel: Bei sieben Mitgliedern (Bürgermeister stimmberechtigt) braucht es den Bürgermeister und mehr als drei der sechs sonstigen,
 also vier weitere (insgesamt fünf). Mit dem Bürgermeister und drei weiteren ist der Stadtsenat nicht beschlussfähig. -/

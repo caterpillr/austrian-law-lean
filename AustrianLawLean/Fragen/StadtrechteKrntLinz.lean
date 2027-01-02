@@ -26,7 +26,7 @@ theorem frage_klagenfurt_beschlussfaehig_erste_sitzung :
 /-- **Frage:** Kann der Stadtsenat in Klagenfurt (Kärnten) einen Antrag annehmen, wenn die Stimmen gleich stehen und der stimmberechtigte Bürgermeister dafür stimmt?
     **Antwort:** Ja. Bei Stimmengleichheit entscheidet die Stimme des Vorsitzenden (§ 64 Abs 4 K-KStR 1998). Ohne Stimmrecht des Bürgermeisters wäre der Antrag abgelehnt (§ 64 Abs 3). -/
 theorem frage_klagenfurt_stadtsenat_gleichstand :
-    AustrianLawLean.KrntKStR.Sitzung.stadtsenatBeschluss .ja true true 4 8 = .angenommen := by
+    AustrianLawLean.KrntKStR.Sitzung.stadtsenatBeschluss .ja true true 3 6 = .angenommen := by
   decide +kernel
 
 /-- **Frage:** Reicht es in Klagenfurt (Kärnten), wenn die Nachwahl eines Stadtrates, der am 4. Jänner 2027 ausgeschieden ist, am 19. Jänner 2027 stattfindet?
@@ -41,7 +41,7 @@ theorem frage_linz_aufloesung_28_von_40 :
     AustrianLawLean.OoeLinzStatut.Gemeinderat.aufloesungW false 28 40 = .nein := by
   decide +kernel
 
-/-- **Frage:** Besteht der Linzer Stadtsenat (Oberösterreich) aus acht stimmberechtigten Mitgliedern, wenn der direkt gewählte Bürgermeister dem Stadtsenat nur beratend angehört?
+/-- **Frage:** Besteht der Linzer Stadtsenat (Oberösterreich) aus acht stimmberechtigten Mitgliedern, wenn der direkt gewählte Bürgermeister nur beratendes Mitglied ist, weil seine Fraktion keinen Anspruch auf einen Sitz hat?
     **Antwort:** Ja. Dann sind es drei Vizebürgermeister und fünf Stadträte, also acht Stimmen; der Bürgermeister hat kein Stimmrecht (§ 28 Abs 1 Statut Linz 1992). -/
 theorem frage_linz_stadtsenat_beratender_buergermeister :
     stadtsenatStimmberechtigt true = 8 := by

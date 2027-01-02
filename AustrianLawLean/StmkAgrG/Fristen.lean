@@ -106,8 +106,8 @@ def ausgleichungsantrag (uebernahme : Option Datum) (rechtskraft antrag : Datum)
     @key p62/abs3
     -/
 def umlageRechtzeitigAm (rechtskraft tag : Datum) (erklaert : Bool) : Wertung :=
-  if erklaert then .nein
-  else if Datum.lt rechtskraft geltungsbeginn62 then .offen
+  if Datum.lt rechtskraft geltungsbeginn62 then .offen
+  else if erklaert then .nein
   else fristRechtzeitig rechtskraft (Datum.plusMonate rechtskraft 6) tag
 
 /-! ## Sätze -/
@@ -133,7 +133,8 @@ example : umlageRechtzeitigAm ⟨2027, 1, 10⟩ ⟨2027, 6, 1⟩ false = .ja ∧
   decide
 
 /-- Beispiel: Vor dem 1. Jänner 2014 gibt die Umlagefrist `offen`. -/
-example : umlageRechtzeitigAm ⟨2013, 6, 1⟩ ⟨2013, 6, 2⟩ false = .offen := by decide
+example : umlageRechtzeitigAm ⟨2013, 6, 1⟩ ⟨2013, 6, 2⟩ false = .offen ∧
+    umlageRechtzeitigAm ⟨2013, 6, 1⟩ ⟨2013, 6, 2⟩ true = .offen := by decide
 
 /-- Vor dem Beginn der Frist ist der Ausgleichungsantrag nie `nein`: der Text verlangt nur, dass er spätestens in den zwei Monaten kommt. -/
 theorem stmk_ausgleichung_vor_beginn_offen (u : Option Datum) (r a : Datum) (h : Datum.lt a (u.getD r) = true) :

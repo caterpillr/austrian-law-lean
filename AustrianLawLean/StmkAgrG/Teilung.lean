@@ -40,9 +40,8 @@ deshalb `offen`.
 * **Körperschaft (§ 2 Abs 3).** Die Pflicht gilt ab fünf Mitgliedern. Darunter sagt der Text nichts, daher `offen`. VwGH 2004/06/0119
   (2005-11-29) hält Agrargemeinschaften nach diesem Gesetz für Körperschaften des öffentlichen Rechts, auch ohne ausdrückliche Bestimmung;
   das Modell nimmt das nicht in die Pflicht auf.
-* **Keine Zahl der Eigentümer als `nein` (§ 2 Abs 2).** VwGH 98/07/0074 (2001-07-27) sagt, dass die Dreizahl nicht die einzige Bedingung ist:
-  Auch drei walzende Anteilsberechtigte können genügen. Darum wird keine Zahl der Eigentümer als `nein` gewertet; die Vorschrift ist nicht
-  gebaut.
+* **§ 2 Abs 2 ist nicht gebaut.** VwGH 98/07/0074 (2001-07-27) lässt statt dreier Eigentümer auch drei walzende Anteilsberechtigte
+  zählen; die Dreizahl selbst bleibt danach Bedingung. Das Modell rechnet sie nicht.
 
 ## Befunde
 
@@ -59,7 +58,7 @@ deshalb `offen`.
   geprüft wird (Auslegung).
 * VwGH 97/07/0075 (2001-04-26), RS: die Bedingungen des § 11 Abs 3 sind kumulative Negativbedingungen.
 * LVwG Steiermark 53.27-390/2025 (2025-10-22), RS: ein rein privates Interesse begründet keine Zulässigkeit.
-* VwGH 98/07/0074 (2001-07-27), RS zu § 2 Abs 2 (die Dreizahl ist nicht die einzige Bedingung).
+* VwGH 98/07/0074 (2001-07-27), RS zu § 2 Abs 2 (auch drei walzende Anteilsberechtigte zählen).
 * VwGH 2004/06/0119 (2005-11-29), RS zur Körperschaft des öffentlichen Rechts.
 
 ## Nicht modelliert
@@ -134,17 +133,17 @@ example : drittelAntrag 3 1 = some .ja ∧ drittelAntrag 3 0 = some .offen := by
 /-- Beispiel: Mehr Zustimmende als Parteien oder keine Partei sind unmögliche Eingaben. -/
 example : drittelAntrag 2 3 = none ∧ drittelAntrag 0 0 = none := by decide
 
-/-- Ein Teilungshindernis macht die Teilung `nein`, egal was das andere Merkmal ergibt. -/
-theorem stmk_teilung_hindernis_nein (a : Wertung) : teilungZulaessig .ja a = .nein := by
+/-- Jedes der beiden Teilungshindernisse allein macht die Teilung `nein`, egal was das andere Merkmal ergibt. -/
+theorem stmk_teilung_hindernis_nein (g a : Wertung) (h : g = .ja ∨ a = .ja) : teilungZulaessig g a = .nein := by
   unfold teilungZulaessig
-  cases a <;> simp [Wertung.oder]
+  cases g <;> cases a <;> simp_all [Wertung.oder]
 
 /-- Ohne Hindernis ist die Teilung nie `ja`: die Bedingung ist notwendig, nicht hinreichend. -/
 theorem stmk_teilung_nie_ja (g a : Wertung) : teilungZulaessig g a ≠ .ja := by
   unfold teilungZulaessig
   split <;> simp
 
-/-- Beispiel: Gefährdung und Abträglichkeit nicht gegeben, aber offen, bleibt die Teilung `offen`. -/
+/-- Beispiel: Ist eines der Hindernisse offen oder keines gegeben, bleibt die Teilung `offen`. -/
 example : teilungZulaessig .nein .offen = .offen ∧ teilungZulaessig .nein .nein = .offen := by decide
 
 end AustrianLawLean.StmkAgrG.Teilung

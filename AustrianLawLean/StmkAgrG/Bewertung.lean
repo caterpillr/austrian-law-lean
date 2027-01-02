@@ -25,7 +25,8 @@ dem Einleitungsbescheid vorausgegangenen letzten zehn Jahren zugrunde zu legen s
   legt der Text die tatsächlichen Verhältnisse der letzten zehn Jahre zugrunde oder ermittelt „auf anderer angemessener Grundlage“ (§ 21 Satz 2).
   Diese Ermittlung ist nicht gebaut. Das Modell nimmt den festgestellten Jahresbetrag als Eingabe und gibt `none`, solange er nicht festgestellt ist.
 * **Verminderungen.** „Rechtlich nicht begründete Verminderungen oder gänzliche Entziehungen … sind nicht zu berücksichtigen.“ Ob eine
-  Verminderung rechtlich begründet ist, ist eine Tatsache und hier Eingabe; der Jahresbetrag ist der nach dem Rechtstitel.
+  Verminderung rechtlich begründet ist, prüft das Modell nicht: Der eingegebene Jahresbetrag ist der, der sich ohne solche
+  Verminderungen ergibt.
 
 ## Befunde
 
@@ -37,10 +38,9 @@ Zu § 21 ergab die Abfrage im RIS keinen Rechtssatz (Vwgh 0 Treffer, Lvwg 0 Tref
 
 ## Nicht modelliert
 
-* Regel für fehlende Nachweise oder nicht jährliche Leistungen (Ermittlung auf anderer angemessener Grundlage, zweiter Satz des Paragraphen):
-  der Text nennt keine Methode, daher nicht gebaut.
-* Verminderungen, die rechtlich nicht begründet sind, bleiben außer Betracht (dritter Satz): die Beurteilung ist eine Tatsache und Eingabe,
-  keine Regel.
+* @nicht-modelliert 20000882/p21/t1/satz2: Ermittlung auf anderer angemessener Grundlage bei fehlendem Nachweis oder nicht jährlicher
+  Leistung; der Text nennt keine Methode.
+* @nicht-modelliert 20000882/p21/t1/satz3: Rechtlich nicht begründete Verminderungen bleiben außer Betracht; Beurteilung im Einzelfall.
 -/
 
 namespace AustrianLawLean.StmkAgrG.Bewertung
@@ -52,14 +52,14 @@ def geltungsbeginn : Datum := ⟨1986, 1, 23⟩
 
 /-- § 21 Satz 1: das Zwanzigfache des festgestellten Jahresbetrags in Cent; ist der Betrag nicht festgestellt, `none`.
     Der Jahresbetrag ist der reine Wert der auf das Jahr entfallenden Abgabe oder Verbindlichkeit.
-    @key p21/t1
+    @key p21/t1/satz1
     -/
-def gegenleistungswert (rechtstitelJahresbetrag : Option Nat) : Option Nat :=
-  rechtstitelJahresbetrag.map (fun j => 20 * j)
+def gegenleistungswert (festgestellterJahresbetrag : Option Nat) : Option Nat :=
+  festgestellterJahresbetrag.map (fun j => 20 * j)
 
 /-- `gegenleistungswert` mit dem Stichtag: vor dem Inkrafttreten des Gesetzes (23. Jänner 1986) gibt es die Regel nicht, also `none`. -/
-def gegenleistungswertAm (tag : Datum) (rechtstitelJahresbetrag : Option Nat) : Option Nat :=
-  if Datum.lt tag geltungsbeginn then none else gegenleistungswert rechtstitelJahresbetrag
+def gegenleistungswertAm (tag : Datum) (festgestellterJahresbetrag : Option Nat) : Option Nat :=
+  if Datum.lt tag geltungsbeginn then none else gegenleistungswert festgestellterJahresbetrag
 
 /-! ## Sätze -/
 
@@ -73,7 +73,7 @@ example : gegenleistungswert (some 15000) = some 300000 := by decide
 /-- Ohne festgestellten Jahresbetrag rechnet das Modell nichts. -/
 example : gegenleistungswert none = none := by decide
 
-/-- Der Wert wächst mit dem Jahresbetrag: aus einem höheren Betrag des Rechtstitels folgt nie ein niedrigerer Wert. -/
+/-- Der Wert wächst mit dem Jahresbetrag: aus einem höheren Jahresbetrag folgt nie ein niedrigerer Wert. -/
 theorem stmk_gegenleistung_monoton (a b : Nat) (h : a ≤ b) :
     ∃ x y, gegenleistungswert (some a) = some x ∧ gegenleistungswert (some b) = some y ∧ x ≤ y :=
   ⟨20 * a, 20 * b, rfl, rfl, Nat.mul_le_mul_left 20 h⟩

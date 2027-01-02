@@ -211,7 +211,7 @@ example : erloeschenLitA ⟨2024, 1, 10⟩ ⟨2027, 1, 12⟩ ja nein = nein := b
 example : erloeschenLitC ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ nein nein = nein := by decide
 example : erloeschenLitC ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ nein nein = ja := by decide
 
-/-- Ganzes Erlöschen: ist alles erledigt, erlischt nichts; bleibt nur die Unterbrechung (lit e) offen, erlischt die Genehmigung. -/
+/-- Ganzes Erlöschen: ist alles erledigt, erlischt nichts; ist nur die Unterbrechung (lit e) nicht erledigt, erlischt die Genehmigung. -/
 example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2025, 5, 21⟩
     ja ja ja ja nein nein nein nein nein = nein := by decide
 example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2025, 5, 21⟩

@@ -36,7 +36,7 @@ Zitate (wörtlich, Auszüge):
 
 Modelliert ist je Paragraph die heute geltende Fassung, mit ihrem Tag: § 8 seit 1. Februar 1992 (unverändert), § 15 ab 1. Jänner 2019,
 § 18 ab 1. April 2012, § 28 ab 1. März 2005. Die früheren Fassungen (etwa § 15 bis 31. Dezember 2018, Wortlaut nicht gelesen) sind nicht
-geprüft: Für einen Stichtag vor dem Tag der modellierten Fassung antworten alle Funktionen mit `none`.
+geprüft: Für einen Stichtag vor dem Tag der modellierten Fassung antworten die Funktionen mit Stichtag mit `none` (`aufloesungW`, `beschlussfaehigW`, `vorlaufLinz` und `stadtsenatStimmberechtigt` prüfen kein Datum).
 
 Übergangsrecht: Art. 6 der Novelle LGBl. Nr. 1/2012 setzt § 18 am 1. April 2012 in Kraft (gelesen). Art. 4 Abs 3 der Novelle
 LGBl. Nr. 1/2005 bestimmt, dass Änderungen, die die Fraktionsgröße sowie die Bildung und Zusammensetzung von Ausschüssen betreffen,
@@ -67,8 +67,9 @@ Keine.
 * In der Fassung seit 1. April 2012 ist der Gemeinderat in Linz bei 31 von 61 Mitgliedern beschlussfähig; eine Auflösung vor Ablauf
   der Funktionsperiode braucht in der ersten Sitzung mindestens 41 Anwesende und zwei Drittel von ihnen, in der zweiten Sitzung nach
   § 18 Abs 4 schon 31 Anwesende (`aufloesung_erste_braucht_41`; das Beispiel zur zweiten Sitzung steht im Modul).
-* Der Stadtsenat hat acht stimmberechtigte Mitglieder, gleich ob der direkt gewählte Bürgermeister dem Stadtsenat angehört oder nur
-  beratend: ist er beratend, steigt die Zahl der Stadträte von vier auf fünf (`stadtsenat_acht_stimmen`).
+* Ist der direkt gewählte Bürgermeister nur deshalb beratend, weil seine Fraktion keinen Anspruch hat (§ 28 Abs 1), steigt die Zahl der
+  Stadträte von vier auf fünf; es bleiben acht Stimmen (`stadtsenat_acht_stimmen`). Für den nachgewählten Bürgermeister nach
+  § 27 Abs 4 gilt das nicht.
 * Die Einberufung braucht mindestens fünf Tage Vorlauf; ein Vorlauf von 24 Stunden genügt nur in besonders dringenden Fällen
   (`vorlauf_linz_fuenf_tage`).
 
@@ -84,6 +85,10 @@ Keine.
   bleibt (Lesart: Abs 4 ändert nur die Anwesenheit).
 
 ## Nicht modelliert
+
+* § 27 Abs 4: Ein nachgewählter Bürgermeister kann beratendes Mitglied sein, obwohl seine Fraktion Anspruch auf Vertretung hat; dann
+  kommt kein Stadtrat dazu, und die Zahl der Stimmen ist kleiner als acht. Nicht gebaut.
+* Die Verordnung für Verkaufsstellen bestimmter Art (20000351) ist nicht gelesen.
 
 * § 8 Abs 2 und 3 (Titel, Wahl nach der Kommunalwahlordnung), § 9 bis § 14 (Fraktionen, Konstituierung, Gelöbnis, Funktionsperiode, Rechte,
   Pflichten, Erlöschen des Mandats); § 11 Abs 2 (jederzeitige Auflösung) wird nur als Bezug in § 18 Abs 3 Z 1 geführt.
@@ -113,7 +118,7 @@ Keine.
 * @nicht-modelliert 10000341/p28/abs5: Reihenfolge der Vertretung des Bürgermeisters (Bestimmung durch den Bürgermeister, Verfahren).
 -/
 
--- Modultabelle: §§ 8 Abs 1, 15 Abs 1 und 3, 18 Abs 1 bis 4 und 28 Abs 1 Linz-Statut | `aufloesung_erste_braucht_41`, `stadtsenat_acht_stimmen`, `vorlauf_linz_fuenf_tage`
+-- Modultabelle: §§ 8 Abs 1, 15 Abs 1 und 3, 18 Abs 1 bis 4 und 28 Abs 1 Linz-Statut | `aufloesung_erste_braucht_41`, `vorlauf_linz_fuenf_tage`
 
 namespace AustrianLawLean.OoeLinzStatut.Gemeinderat
 
@@ -160,7 +165,8 @@ def stadtsenatStimmberechtigt (bgmBeratend : Bool) : Nat :=
 def stadtsenatStimmen (stichtag : Datum) (bgmBeratend : Bool) : Option Nat :=
   seit beginn28 stichtag (stadtsenatStimmberechtigt bgmBeratend)
 
-/-- Stadtsenat: acht stimmberechtigte Mitglieder, ob der Bürgermeister stimmt oder nur beratend ist. -/
+/-- Ausgewiesen (entfaltet nur die Definition): acht stimmberechtigte Mitglieder, ob der Bürgermeister stimmt oder nach § 28 Abs 1 nur
+beratend ist, weil seine Fraktion keinen Anspruch hat. -/
 theorem stadtsenat_acht_stimmen : stadtsenatStimmberechtigt false = 8 ∧ stadtsenatStimmberechtigt true = 8 := by
   decide +kernel
 
@@ -185,13 +191,14 @@ theorem vorlauf_linz_fuenf_tage : vorlaufLinz .nein 120 = .ja ∧ vorlaufLinz .n
 
 /-- Verlangen auf Sitzung nach § 15 Abs 3: mindestens 15 Mitglieder oder die Landesregierung, schriftlich mit Grund (`formgerecht`);
 die Sitzung muss innerhalb von zwei Wochen nach Einlangen stattfinden können (Lesart: der Sitzungstag liegt innerhalb der 14 Tage).
-Ohne Form antwortet die Funktion `offen`, ebenso bei mehr Verlangenden als Mitglieder.
+Ohne Form antwortet die Funktion `offen`, ebenso bei mehr Verlangenden als Mitglieder und ohne Verlangen von 15 Mitgliedern oder der
+Landesregierung: Dann entsteht keine Pflicht aus § 15 Abs 3, und über die Rechtzeitigkeit ist nichts zu sagen.
     @key 10000341/p15/abs3 -/
 def sitzungAufVerlangen (stichtag einlangen sitzung : Datum) (verlangende : Nat) (landesregierung formgerecht : Bool) :
     Option Wertung :=
   seit beginn15 stichtag
     (if formgerecht && verlangende ≤ mitglieder then
-       (Wertung.ofBool (decide (15 ≤ verlangende) || landesregierung)).und (binnenTagen einlangen sitzung 14)
+       (if decide (15 ≤ verlangende) || landesregierung then binnenTagen einlangen sitzung 14 else .offen)
      else .offen)
 
 /-- Beschlussfähigkeit nach § 18 Abs 1: mindestens 31 Mitglieder einschließlich des Vorsitzenden. `andersBestimmt` nennt den Vorbehalt

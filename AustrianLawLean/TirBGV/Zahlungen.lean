@@ -40,7 +40,8 @@ Die Verordnung gilt in dieser Gesamtfassung seit 15. Juli 2014 (RIS). Die Funkti
 
 * Eine Zahlungsanordnung ohne zweite Bestätigung ist nicht formgerecht (`formGemaess`), auch wenn die Klausel und die erste Unterschrift da sind.
 * Eine Barauszahlung ohne vollständigen Nachweis ist `nein`; das Modell sagt dort nie `ja` (`tir_barauszahlung_nie_ja`).
-* Die Lastschrifterlaubnis ist nur dann `nein`, wenn eine der drei Bedingungen des § 8 Abs 2 `nein` ist; alle erfüllt heißt nur `offen`.
+* Die Lastschrifterlaubnis ist nur dann `nein`, wenn eine der Bedingungen des § 8 Abs 2 `nein` ist (lit c zählt beim
+  Dauerauftrag nicht); alle erfüllt heißt nur `offen`.
 
 ## Rechtsprechung
 
@@ -49,6 +50,10 @@ Abfragen im RIS ergaben keinen Rechtssatz: Vwgh nach dem Titel der Verordnung, L
 Abfragen reichen.
 
 ## Nicht modelliert
+
+* Auf dem Stempel ist Nichtzutreffendes zu streichen (§ 7 Abs 1), und die Bestätigung steht auf der zugrunde liegenden
+  Verrechnungsunterlage (§ 6 Abs 2): beides ist keine eigene Eingabe; `klausel` und `zweitePersonBestaetigt` setzen es voraus.
+* Die Verordnung ‚Gebarungsprüfung, Kostenersatz für die Durchführung‘ (Gesetzesnummer 20000574) ist nicht gelesen.
 
 * @nicht-modelliert 20000564/p6/abs1: Zuständigkeit für die Prüfung von Grund und Höhe; die Zuständigkeit ist die Eingabe, nicht gebaut.
 * @nicht-modelliert 20000564/p8/abs1: Bargeldloser Zahlungsverkehr „nach Möglichkeit“, ohne Rechtsfolge.
@@ -62,9 +67,6 @@ namespace AustrianLawLean.TirBGV.Zahlungen
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-
-/-- Erster Tag der Verordnung in dieser Gesamtfassung (15. Juli 2014, RIS). -/
-def geltungsbeginn : Datum := ⟨2014, 7, 15⟩
 
 /-- Erster Tag der Fassung von § 7 und § 9 (1. Jänner 2017). -/
 def geltungsbeginnNeu : Datum := ⟨2017, 1, 1⟩
@@ -174,7 +176,7 @@ def musterVollstaendig : Anordnung :=
   { klausel := true, befugterUnterschrieben := true, zweitePersonBestaetigt := true, namenszugUndDatum := true,
     bestaetigungVorAnordnung := true, sammel := false, gleichartig := false }
 
-/-- Eine Zahlungsanordnung mit zweiter Bestätigung allein reicht nicht: Fehlt die zweite Bestätigung, ist die Form `nein`. -/
+/-- Eine Zahlungsanordnung mit nur einer Unterschrift reicht nicht: Fehlt die zweite Bestätigung, ist die Form `nein`. -/
 example : formGemaess musterNurEineUnterschrift = .nein := by decide
 
 /-- Ist alles da, ist die Form gewahrt. -/
@@ -210,7 +212,7 @@ theorem tir_barauszahlung_nie_ja (n : Nachweis) : barauszahlungNichtAusgeschloss
   unfold barauszahlungNichtAusgeschlossen
   split <;> simp
 
-/-- Die Form ist nur `ja`, wenn jede geforderte Angabe vorliegt (§ 6 Abs 2, § 7 Abs 1 und 2). -/
+/-- Die Form ist nur `ja`, wenn jede der genannten Angaben (ohne die Bedingung für Sammelanweisungen) vorliegt (§ 6 Abs 2, § 7 Abs 1 und 2). -/
 theorem tir_formGemaess_ja_nur_mit_allen (a : Anordnung) (h : formGemaess a = .ja) :
     a.klausel = true ∧ a.befugterUnterschrieben = true ∧ a.zweitePersonBestaetigt = true ∧
       a.namenszugUndDatum = true ∧ a.bestaetigungVorAnordnung = true := by
