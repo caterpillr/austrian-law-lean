@@ -1,0 +1,71 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000274",
+  "indizes": [
+    "0012 LKontrollamt, LRechnungshof"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. LRHG",
+      "gesetzesnummer": "20000274",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40049091",
+      "hash": "sha256:bfd6cd56c3339d8fa8530f8bcfa3d35fb1317aee6320f609cfb9ff5e9fef7ff6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "historisch": [
+        "LTI40035097"
+      ],
+      "dateien": [
+        "AustrianLawLean/TirLRHG/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. LRHG",
+      "gesetzesnummer": "20000274",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40035099",
+      "hash": "sha256:dc2c8e497e1446b194424315f636a94c323a7f090dceaaf5d869c5df6d451b5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirLRHG/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. LRHG",
+      "gesetzesnummer": "20000274",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40041655",
+      "hash": "sha256:9cd041dcfddef28593d996415fa6caa5165c0e05e3a60c7358bcb555955e8454",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirLRHG/Berichte.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. LRHG",
+      "gesetzesnummer": "20000274",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40049092",
+      "hash": "sha256:630b8280eb267ba1cb62a9a146d68a955fe2750b45f88ee5c29f57e2e564fb9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "historisch": [
+        "LTI40035105"
+      ],
+      "dateien": [
+        "AustrianLawLean/TirLRHG/Direktor.lean"
+      ]
+    }
+  ]
+}

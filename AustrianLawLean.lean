@@ -3690,6 +3690,7 @@ import AustrianLawLean.Fragen.RadUndFuss
 import AustrianLawLean.Fragen.Raumordnung
 import AustrianLawLean.Fragen.RaumplanungBurgenland
 import AustrianLawLean.Fragen.RechenzentrenBgld
+import AustrianLawLean.Fragen.RechnungshofAnwalt
 import AustrianLawLean.Fragen.RechnungshofPruefung
 import AustrianLawLean.Fragen.Rechtsanwaltspruefung
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
@@ -6179,6 +6180,7 @@ import AustrianLawLean.NOeVAG.Anzeige
 import AustrianLawLean.NOeVAG.Betrieb
 import AustrianLawLean.NOeVAG.Geltung
 import AustrianLawLean.NOeVAG.Verfahren
+import AustrianLawLean.NOeVAZ.Beschwerde
 import AustrianLawLean.NoeVergNG.Fristen
 import AustrianLawLean.NoeVergNG.Gebuehren
 import AustrianLawLean.NoeVergNG.Rechtsfolgen
@@ -8010,6 +8012,9 @@ import AustrianLawLean.TirLFG.Kosten
 import AustrianLawLean.TirLFG.Mitglieder
 import AustrianLawLean.TirLPG.Draussen
 import AustrianLawLean.TirLPG.Hundehaltung
+import AustrianLawLean.TirLRHG.Berichte
+import AustrianLawLean.TirLRHG.Direktor
+import AustrianLawLean.TirLRHG.Zustaendigkeit
 import AustrianLawLean.TirLTWO.Wahlrecht
 import AustrianLawLean.TirLVwG.Ruhestand
 import AustrianLawLean.TirLWSchG.Berufsschulpflicht

@@ -1,0 +1,54 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000020",
+  "indizes": [
+    "00 Landesverfassung, Landtag und Landesregierung"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ VAZ",
+      "gesetzesnummer": "20000020",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40000133",
+      "hash": "sha256:059209072d018d35e8650ae1ec0697cda178a4142fbf8d992dcad8c848b74892",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/NOeVAZ/Beschwerde.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VAZ",
+      "gesetzesnummer": "20000020",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40078481",
+      "hash": "sha256:c18b0344bc3f16fe9004bff40402668818b716f6b138fd4a32143a5636f2df96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "historisch": [
+        "LNO40000134"
+      ],
+      "dateien": [
+        "AustrianLawLean/NOeVAZ/Beschwerde.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VAZ",
+      "gesetzesnummer": "20000020",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40000135",
+      "hash": "sha256:4f3505cd0d3c228f0cf1cc57c3c89dd6e0535aa1cb7555a0f41a1770ccfc9feb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/NOeVAZ/Beschwerde.lean"
+      ]
+    }
+  ]
+}
