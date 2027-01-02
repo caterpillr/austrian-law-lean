@@ -215,8 +215,8 @@ def grundrente (anspruch : Wertung) (bgl m : Nat) : Ergebnis :=
   | .ja => grundrenteErgebnis bgl m
 
 /-- § 10 Abs 1 Z 1 und Abs 2: Zusatzrente von 20 v.H. der Grundrente, wenn die Grundrente mindestens 50 v.H. der Vollrente ist.
-Die Grundrente wird nach der Stufe bemessen (§ 8 Abs 3), also gilt die Schwelle für die Stufe 50 (Grade 45 bis 54). Stufen unter 50 sind
-`offen`: Abs 1 Z 2 und Abs 3 (Vorschäden) sind nicht modelliert. Die Zusatzrente ist 20 v.H. der Grundrente,
+Die Grundrente wird nach der Stufe bemessen (§ 8 Abs 3), also gilt die Schwelle für die Stufe 50 (Grade 45 bis 54). Ohne
+Vorschäden gibt es unter der Stufe 50 keine Zusatzrente: Auch Abs 1 Z 2 verlangt eine gesamte Minderung von mindestens 50 v.H. Die Zusatzrente ist 20 v.H. der Grundrente,
 also `stufe m · bgl / 750`; geht das nicht glatt auf, `nicht_gerundet`.
 
 `vorschaeden` ist `nein`, wenn es keine früheren Schädigungen im Sinn des § 7 Abs 2 gibt. Nur dann steht fest, dass Abs 2 gilt: „Der Anspruch auf
@@ -235,7 +235,7 @@ def zusatzrente (grundAnspruch vorschaeden : Wertung) (bgl m : Nat) : Ergebnis :
   | .ja =>
     if 100 < m then .unmoeglich
     else if vorschaeden ≠ .nein then .offen
-    else if stufe m < 50 then .offen
+    else if stufe m < 50 then .kein_anspruch
     else if (stufe m * bgl) % 750 = 0 then .betrag (stufe m * bgl / 750)
     else .nicht_gerundet
 
@@ -306,11 +306,11 @@ example : zusatzrente ja nein 300000 50 = .betrag 20000 := by decide
 /-- Beispiel: Grad 100 bei 3 000 Euro: Zusatzrente 40 000 Cent, also 400 Euro. -/
 example : zusatzrente ja nein 300000 100 = .betrag 40000 := by decide
 
-/-- Beispiel: Grad 30 v.H.: die Zusatzrente bleibt offen (§ 10 Abs 1 Z 2 nicht modelliert). -/
-example : zusatzrente ja nein 300000 30 = .offen := by decide
+/-- Beispiel: Grad 30 v.H.: ohne Vorschäden keine Zusatzrente; mit Vorschäden offen (§ 10 Abs 1 Z 2 nicht modelliert). -/
+example : zusatzrente ja nein 300000 30 = .kein_anspruch ∧ zusatzrente ja ja 300000 30 = .offen := by decide
 
-/-- Beispiel: Grad 44 v.H. (Stufe 40): offen, also nicht Schwerversehrter. -/
-example : zusatzrente ja nein 300000 44 = .offen := by decide
+/-- Beispiel: Grad 44 v.H. (Stufe 40) ohne Vorschäden: nicht Schwerversehrter, keine Zusatzrente. -/
+example : zusatzrente ja nein 300000 44 = .kein_anspruch := by decide
 
 /-- Beispiel: Grad 45 v.H. ist Stufe 50; die Grundrente ist dann 50 v.H. der Vollrente, die Zusatzrente 200 Euro. -/
 example : zusatzrente ja nein 300000 45 = .betrag 20000 := by decide

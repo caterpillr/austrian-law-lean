@@ -80,3 +80,4 @@ seit 2. November 2026 verlautbarten LGBl (Stand 1. Jänner 2027). Keine Funde de
 | 10: „Jede Funktion“ | Berichtigt. |
 | 11: Burgenland ab 2028 | § 3 und § 6 gelesen; Kopf berichtigt. |
 | 12: Burgenland 20001150 | Bleibt ausgelassen; im Beitrag wird nicht behauptet, seine Währungsregel sei durch die NÖ-Regel abgedeckt. |
+| Übergang nach 2016 | `uebergangAnschluss` gibt auch nach dem 31. Dezember 2016 `nein`, wenn die Art, Z 1 oder Z 2 sicher fehlt (Nachtrag der Schlussdurchsicht). |

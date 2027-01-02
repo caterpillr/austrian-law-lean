@@ -66,3 +66,4 @@ Vergleich der Vorfassungen von Tirol § 1 lit c bis e und NÖ § 2 Abs 1 bis 3. 
 | 5 COVID-Fenster | Im Kopf ergänzt. |
 | 6 Veralteter Kopf | Berichtigt; Bekanntgabe nach § 8 Abs 1 genannt. |
 | Prüfblatt | Nicht vorhandene Satznamen und die Zeile zu § 8 berichtigt. |
+| Docstring `tirLRH_weitere_stufe_offen` | Berichtigt; er beschrieb einen anderen Satz (Nachtrag der Schlussdurchsicht). |

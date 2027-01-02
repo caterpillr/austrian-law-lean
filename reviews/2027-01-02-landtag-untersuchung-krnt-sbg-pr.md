@@ -81,3 +81,4 @@ VfGH wiederholt, 0 Rechtssätze (Entscheidungstexte nicht durchsucht).
 | 2.4 Partei ohne Viertel | Antwort ist „Ja“, Satz umbenannt. Im Modulkopf bleibt die Lesart benannt. |
 | 2.5 Selbstständiger Wirkungsbereich | Als Annahme in Docstring und „Nicht modelliert“. |
 | 4 Beispiel zu zwei Dritteln, „Nicht modelliert“, Klubverlangen, § 9 | Berichtigt. |
+| § 16 Abs 3 K-UAG | Als eigene Grundlage für Ladungen genannt; das Ergebnis ist gleich (Nachtrag der Schlussdurchsicht). |

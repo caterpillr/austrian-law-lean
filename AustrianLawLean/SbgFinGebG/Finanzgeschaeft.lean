@@ -41,8 +41,8 @@ Die Funktionen mit Datum bekommen das Datum der Maßnahme als Zahl JJJJMMTT (`st
   § 3 Abs 1 bis 3“ vereinbart werden. Das ist eine Ausnahme, kein Verbot: Steht sie nicht zu (`uebergangAnschluss` ist `nein`), bleibt es
   bei § 3 (`abs2`, `abs3`).
   Die Fristen (31. Oktober 2013 für die Strategie, 31. Dezember 2016 für die Anpassung) sind Tatsachen; ein späterer Endtermin nach
-  dem Schlussteil ist Teil der Strategie (Eingabe). Nach dem 31. Dezember 2016 ist das Ergebnis `offen`, weil ein späterer Endtermin
-  nicht bekannt ist.
+  dem Schlussteil ist Teil der Strategie (Eingabe). Nach dem 31. Dezember 2016 bleibt Z 3 `offen`, weil ein späterer Endtermin
+  nicht bekannt ist; fehlt die Art, Z 1 oder Z 2 sicher, ist das Ergebnis auch dann `nein`.
 * **Der 31. Dezember 2016 war ein Samstag.** Ob der Endtermin dann auf Montag, 2. Jänner 2017, rückt, sagt der Text nicht. Das Modell
   verschiebt nichts; das ist offen.
 
@@ -148,15 +148,15 @@ def abs6 (beteiligungMehrAls50 ausserordentlich : Bool) (abs3Ergebnis : Wertung)
 /-- § 8 Abs 2 (Ausnahme „entgegen § 3 Abs 1 bis 3“ für Anschlussfinanzierungen und risikoreduzierende Absicherungen, für eine Maßnahme
 vom Datum `stichtag`): Voraussetzung Art (Anschlussfinanzierung oder Absicherung eines bestehenden Geschäfts, Wertung), Z 1 (direkter
 Zusammenhang mit einem vor dem 1. Jänner 2013 abgeschlossenen Geschäft, Wertung), Z 2 (Strategie bis 31. Oktober 2013 übermittelt,
-Tatsache), Z 3 (Anpassung bis zum Endtermin, Wertung). Alle sind notwendig (`und`). Vor dem 1. Juli 2013 `offen`, nach dem 31. Dezember
-2016 `offen` (späterer Endtermin nach dem Schlussteil unbekannt).
+Tatsache), Z 3 (Anpassung bis zum Endtermin, Wertung). Alle sind notwendig (`und`). Vor dem 1. Juli 2013 `offen`; nach dem 31. Dezember
+2016 ist Z 3 `offen` (späterer Endtermin nach dem Schlussteil unbekannt), ein sicher fehlender anderer Punkt ergibt weiter `nein`.
 @key p8/abs2
 @nicht-modelliert p8/abs3: Sinngemäße Geltung von Abs 2 für § 3 Abs 6 mit Landesregierung oder Gemeinderat an der Stelle des Koordinationskomitees; nicht modelliert
 @nicht-modelliert p8/abs4: Entfallen durch LGBl Nr 71/2020, nicht mehr in Kraft
 -/
 def uebergangAnschluss (stichtag : Nat) (art z1 : Wertung) (z2 : Bool) (z3 : Wertung) : Wertung :=
-  if stichtag > 20161231 then offen
-  else if anwendbar stichtag = ja then und art (und z1 (und (ofBool z2) z3))
+  if anwendbar stichtag = ja then
+    und art (und z1 (und (ofBool z2) (if 20161231 < stichtag then offen else z3)))
   else offen
 
 /-! ## Beispiele und Sätze -/
@@ -212,9 +212,10 @@ theorem sbgfingebg_anwendbar_nicht_vor_stichtag (e : Nat) (h : e ≤ 20130701) :
   simp [anwendbar, hn]
 
 /-- Übergang: Nur wenn Art, Zusammenhang und Zulassung stehen, ist die Anschlussfinanzierung zugelassen. Fehlt die Strategie-Frist,
-ist es `nein`; nach dem 31. Dezember 2016 `offen`. -/
+ist es `nein`, auch nach dem 31. Dezember 2016; sind die übrigen Punkte erfüllt, bleibt es dann `offen`. -/
 theorem sbgfingebg_uebergang_beispiele :
     uebergangAnschluss 20140101 ja ja true ja = ja ∧ uebergangAnschluss 20140101 ja ja false ja = nein ∧
-      uebergangAnschluss 20140101 offen ja true offen = offen ∧ uebergangAnschluss 20240101 ja ja true ja = offen := by decide
+      uebergangAnschluss 20140101 offen ja true offen = offen ∧ uebergangAnschluss 20240101 ja ja true ja = offen ∧
+      uebergangAnschluss 20240101 ja ja false ja = nein := by decide
 
 end AustrianLawLean.SbgFinGebG

@@ -194,7 +194,8 @@ theorem tirLRH_ohne_land_nicht_pruefbar :
     unternehmenPruefbar [(.andererRechtstraeger true, 60)] 100 false = false := by
   decide
 
-/-- Ein vom Land betriebenes Unternehmen ist auch ohne Kapitalanteil prüfbar (zweite Alternative). -/
+/-- Halten nur andere prüfbare Rechtsträger mindestens die Hälfte, bleibt das Ergebnis `offen`, weil weitere Stufen nicht gerechnet
+sind. Ebenso `offen` ist eine unmögliche Eingabe: 37 Verlangende bei 36 Abgeordneten. -/
 theorem tirLRH_weitere_stufe_offen :
     unternehmenPruefbarAm ⟨2024, 1, 1⟩ [(.andererRechtstraeger true, 100)] 100 false = .offen ∧
     sonderpruefungAm ⟨2025, 1, 1⟩ 36 true true (.drittel 37) = .offen := by

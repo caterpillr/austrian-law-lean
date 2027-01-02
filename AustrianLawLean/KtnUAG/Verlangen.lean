@@ -15,6 +15,7 @@ Wortlaut (wörtlich):
 * **§ 13 Abs 1:** „Ein Viertel der Ausschussmitglieder kann in einer Sitzung des Ausschusses ergänzende Beweisanforderungen schriftlich verlangen. Das Verlangen wird wirksam, wenn die Mehrheit der Mitglieder in dieser Sitzung nicht den sachlichen Zusammenhang mit dem Untersuchungsgegenstand mit Beschluss bestreitet.“
 * **§ 13 Abs 3 (Auszug):** „Wenn der Präsident des Landtages unter Bedachtnahme auf die Beratungen der Präsidialkonferenz gegenüber dem Untersuchungsausschuss begründete Bedenken gegen die Zulässigkeit des Beschlusses gemäß Abs. 1 letzter Satz äußert, wird mit dem Tag des Einlangens dieser Äußerung beim Obmann des Ausschusses das Verlangen auf ergänzende Beweisanforderung wirksam.“
 * **§ 16 Abs 1:** „Ein Viertel der Mitglieder des Untersuchungsausschusses kann in einer Sitzung die Ladung von Auskunftspersonen schriftlich verlangen.“ Der letzte Satz lautet wie § 13 Abs 1 (Wirksamkeit bei fehlendem Bestreiten).
+* **§ 16 Abs 3:** Dieselbe Regel wie § 13 Abs 3 für Ladungen; dort „wird mit dem Tag des Einlangens dieser Äußerung beim Obmann des Ausschusses das Verlangen auf Ladung wirksam.“
 * **§ 16 Abs 2:** „Eine Auskunftsperson kann aufgrund eines Verlangens gemäß Abs. 1 höchstens zweimal geladen und gemäß dem 5. Abschnitt dieses Gesetzes befragt werden.“
 
 ## Geltungsbeginn
@@ -55,7 +56,7 @@ auslegt. Die Funktionen sind der Gesetzeswortlaut.
 * **Dritte Ladung ausgeschlossen (`ladung_dritte_nicht`):** Das Viertel kann eine Auskunftsperson zweimal laden lassen, nicht
   öfter (§ 16 Abs 2). Das gilt für Ladungen aufgrund eines Verlangens; eine Ladung durch Beschluss (§ 15) steht nicht darunter.
 * **Bestreiten ohne Bedenken (`bestreitung_ohne_bedenken`):** Bestreitet die Mehrheit den Zusammenhang, wird das Verlangen erst
-  durch die Bedenken des Präsidenten wirksam (§ 13 Abs 3).
+  durch die Bedenken des Präsidenten wirksam (§ 13 Abs 3, für Ladungen § 16 Abs 3).
 
 ## Nicht modelliert
 
@@ -90,7 +91,7 @@ def klubverlangenWirksam (klubMitglieder unterschriften : Nat) (schonGestellt : 
 def einsetzungsverlangenMoeglich (beweisaufnahmeLaeuft viertel klub : Bool) : Bool :=
   !beweisaufnahmeLaeuft && (viertel || klub)
 
-/-- Wirksamkeit eines ergänzenden Verlangens (§ 13 Abs 1, § 16 Abs 1, § 13 Abs 3): Ein Viertel der `n` Mitglieder verlangt,
+/-- Wirksamkeit eines ergänzenden Verlangens (§ 13 Abs 1 und 3, § 16 Abs 1 und 3): Ein Viertel der `n` Mitglieder verlangt,
     und die Mehrheit bestreitet nicht (`2 · bestreitungJa ≤ n`) oder der Präsident äußert begründete Bedenken. -/
 def verlangenWirksam (n k bestreitungJa : Nat) (praesidentBedenken : Bool) : Bool :=
   viertelErreicht n k && (decide (2 * bestreitungJa ≤ n) || praesidentBedenken)

@@ -55,7 +55,7 @@ Abfrage im RIS nach dem Titel des Gesetzes (Vwgh, Lvwg, Vfgh): keine Entscheidun
   Beschluss (§ 10 mit § 38 Abs 3 und § 65 Abs 2 K-LTGO).
 * **Beugestrafe erstmals und wiederholt (`wiederholt_unter_2000_nein`):** Nach einer Wiederholung gilt die höhere
   Untergrenze von 2 000 Euro. 1 500 Euro sind erstmals zulässig, im Wiederholungsfall nicht.
-* **Zwölf Monate und eine Verlängerung (`zweite_verlaengerung_nein`):** Die Beweisaufnahme endet nach zwölf Monaten
+* **Zwölf Monate und eine Verlängerung (`zweite_verlaengerung_nein`):** Die Beweisaufnahme endet spätestens nach zwölf Monaten
   zuzüglich der einen Verlängerung um höchstens sechs Monate.
 
 ## Nicht modelliert

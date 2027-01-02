@@ -62,3 +62,4 @@ dauern“ in beide Fragen. Bei Frage 1 und 5 kann auch § 15 (vorläufige Verseh
 | 3.2: § 16 Abs 1 Satz 2 | Beide Betragsfragen nennen die voraussichtliche Dauer über ein Jahr. |
 | 4: Satz zu 99/12/0321 | Satzbau berichtigt. |
 | 4: Verordnungen | Nach dem Titel eingeordnet; die Texte sind nicht gelesen. |
+| Zusatzrente unter Stufe 50 | Ohne Vorschäden jetzt „kein Anspruch“ statt `offen` (Nachtrag der Schlussdurchsicht). |
