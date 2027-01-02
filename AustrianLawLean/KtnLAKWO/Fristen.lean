@@ -43,7 +43,7 @@ andere Fristen, nicht gerechnet), § 13 (Abschluss des Wählerverzeichnisses), �
 bis 3 (Reihung nach der letzten Wahl), § 19 Abs 2 bis 4 (Wahlkarte), § 23 und § 24 (Öffnung der Kuverts), § 26 Abs 2 (Ablauf der
 Wahl), § 27 (außergewöhnliche Ereignisse), § 28 Abs 6 (Anschlag eine Woche), § 32 (Kosten). Die Einlauffrist selbst ist nicht
 gerechnet: die Wahlausschreibung legt sie fest, das Modell nimmt das Ende als Eingabe.
-Der Frühjahr-2020-Vorbehalt (`KtnLAKWO.Wahlrecht.rechenbar`) hat keine eigene Wirkung, weil die Rechnung erst ab 1. September 2025 beginnt.
+Der Frühjahr-2020-Vorbehalt (COVID-19-VwBG, 1. COVID-19-JuBG; `KtnLAKWO.Wahlrecht.rechenbar`) hat keine eigene Wirkung, weil die Rechnung erst ab 1. September 2025 beginnt.
 
 ## Rechtsprechung
 
@@ -52,7 +52,7 @@ Im RIS kein Rechtssatz zur Landarbeiterkammerwahlordnung (Titelsuche ohne Treffe
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 11, 12, 15, 17, 18, 19, 28 KtnLAKWO (Fristen nach Stichtag und Ende der Einlauffrist)
+-- Modultabelle: §§ 3, 11, 12, 15, 17, 18, 19, 28 KtnLAKWO (Fristen nach Stichtag und Ende der Einlauffrist) | `ktn_lak_fristen_auflage`, `ktn_lak_fristen_wahlvorschlag`
 
 namespace AustrianLawLean.KtnLAKWO.Fristen
 
@@ -104,13 +104,13 @@ def mandatsverteilungRechtzeitig (ende verteilung : Datum) : Option Bool :=
 Ende der Frist am 30. April 2027 (Eingabe aus der Wahlausschreibung). -/
 
 -- Stichtag am 1. März 2027: Auflage am 1. April ja; am 2. April nein (31. Tag).
-example : auflageRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = some true := by decide +kernel
+theorem ktn_lak_fristen_auflage : auflageRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = some true := by decide +kernel
 example : auflageRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = some false := by decide +kernel
 -- Anker vor der Fassung (vor 1. September 2025): `none`, nicht `true`.
 example : auflageRechtzeitig ⟨2024, 3, 1⟩ ⟨2024, 4, 1⟩ = none := by decide +kernel
 
 -- Wahlvorschlag: 38. Tag vor dem 30. April 2027 ist der 23. März; 13:00 Uhr ja, 14:00 Uhr nein, der 24. März nein.
-example : wahlvorschlagRechtzeitig ⟨2027, 4, 30⟩ ⟨2027, 3, 23⟩ true = some true := by decide +kernel
+theorem ktn_lak_fristen_wahlvorschlag : wahlvorschlagRechtzeitig ⟨2027, 4, 30⟩ ⟨2027, 3, 23⟩ true = some true := by decide +kernel
 example : wahlvorschlagRechtzeitig ⟨2027, 4, 30⟩ ⟨2027, 3, 23⟩ false = some false := by decide +kernel
 example : wahlvorschlagRechtzeitig ⟨2027, 4, 30⟩ ⟨2027, 3, 22⟩ false = some true := by decide +kernel
 example : wahlvorschlagRechtzeitig ⟨2027, 4, 30⟩ ⟨2027, 3, 24⟩ true = some false := by decide +kernel
