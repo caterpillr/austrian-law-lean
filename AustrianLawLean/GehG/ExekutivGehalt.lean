@@ -319,13 +319,15 @@ structure Verwendung where
 
 def musterVerwendung : Verwendung := ⟨true, .e2a, .e1, true, false, false, 1, 0, 0, false, 0, 0⟩
 
-/-- § 75 Abs 1 bis 5: Die Verwendungszulage in Cent je Monat. `some 0`: kein Anspruch; `none`: anderer Dienst oder kein Betrag angeführt.
+/-- § 75 Abs 1 bis 5: Die Verwendungszulage in Cent je Monat. `some 0`: kein Anspruch; `none`: anderer Dienst, kein Betrag angeführt oder
+    offen. Offen ist ein Arbeitsplatz der Funktionsgruppe 12, der nicht „gemäß Abs. 1“ (dauernd, nächsthöhere Verwendungsgruppe) ausgeübt wird: Abs 5 nennt diesen Fall nicht.
     @key p75/abs1/satz1 @key p75/abs1/satz2 @key p75/abs1a @key p75/abs2/satz1 @key p75/abs2/satz2 @key p75/abs3 @key p75/abs4/satz1 @key p75/abs4/z1/satz1
     @key p75/abs4/z1/lita @key p75/abs4/z1/litb @key p75/abs4/z2 @key p75/abs5 -/
 def verwendungszulage (v : Verwendung) : Option Nat :=
   if !v.exekutivdienst then none
   else if !(v.dauernd || GehG.Funktionszulage.nachAbs7 v.abs4 false (decide (rang v.ernannt < rang v.arbeitsplatz))) || rang v.arbeitsplatz ≤ rang v.ernannt then some 0
-  else if v.arbeitsplatzFg12 && v.arbeitsplatz == .e1 && v.ernannt == .e2a then some (rundeKaufm (v.fixgehaltArbeitsplatz - v.bisherigeBezuege) 2)
+  else if v.arbeitsplatzFg12 && v.arbeitsplatz == .e1 then
+    if v.ernannt == .e2a && v.dauernd then some (rundeKaufm (v.fixgehaltArbeitsplatz - v.bisherigeBezuege) 2) else none
   else (stufenbetraege v.uebergeleitetVorZielstufe v.ernannt v.arbeitsplatz v.stufe).map
     (fun b => b - rundeKaufm (v.funktionszulage - v.funktionszulageHoeher) 2)
 
@@ -336,7 +338,9 @@ example : verwendungszulage musterVerwendung = some 14910 ∧ verwendungszulage 
     verwendungszulage { musterVerwendung with dauernd := false } = some 0 ∧ verwendungszulage { musterVerwendung with dauernd := false, abs4 := true } = some 14910 ∧
     verwendungszulage { musterVerwendung with arbeitsplatz := .e2a } = some 0 ∧ verwendungszulage { musterVerwendung with ernannt := .e1 } = some 0 ∧
     verwendungszulage { musterVerwendung with arbeitsplatzFg12 := true, bisherigeBezuege := 500000, fixgehaltArbeitsplatz := 1206250 } = some 353125 ∧
-    verwendungszulage { musterVerwendung with ernannt := .e2b, arbeitsplatzFg12 := true, bisherigeBezuege := 500000, fixgehaltArbeitsplatz := 1206250 } = some 20680 ∧
+    verwendungszulage { musterVerwendung with ernannt := .e2b, arbeitsplatzFg12 := true, bisherigeBezuege := 500000, fixgehaltArbeitsplatz := 1206250 } = none ∧
+    verwendungszulage { musterVerwendung with dauernd := false, abs4 := true, arbeitsplatzFg12 := true, bisherigeBezuege := 500000, fixgehaltArbeitsplatz := 1206250 } = none ∧
+    verwendungszulage { musterVerwendung with ernannt := .e2b } = some 20680 ∧
     verwendungszulage { musterVerwendung with exekutivdienst := false } = none ∧ verwendungszulage { musterVerwendung with stufe := 20 } = none := by decide +kernel
 
 /-- § 75 Abs 6: Eine Verwendungszulage nach Abs 5 gilt alle Mehrleistungen ab; 30,89 % als Abgeltung zeitlicher Mehrleistungen.

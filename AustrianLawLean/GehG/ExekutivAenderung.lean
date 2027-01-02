@@ -45,7 +45,7 @@ Abgefragt am 2. Jänner 2027 (VwGH, Rechtssätze unter „GehG §76“: 4 Treffe
 
 ## Mutationsprüfung
 
-117 Mutanten, 103 gültig, 101 getötet. Die zwei überlebenden sind gleichwertig: das zweite Argument von `erlischt` wirkt ohne Abberufung nach § 141a nicht,
+117 Mutanten, 103 gültig, 101 getötet. Die zwei überlebenden sind gleichwertig: das zweite Argument der aufgerufenen Funktion `erlischt` wirkt ohne Abberufung nach § 141a nicht,
 und `zeitanteil77a` ist ein Minimum (Argumente vertauschbar).
 
 Keine Rechtsauskunft. Siehe README.
@@ -138,14 +138,17 @@ theorem gehg_exek_wahrung_e1_e2a :
 
 /-! ## Ergänzungszulage (§ 77) -/
 
-/-- § 77 Abs 2 und 3: Erlischt der Anspruch vor den drei Jahren? Bei Einstufung in dieselbe oder höhere Funktionsgruppe, oder wenn eine Aufforderung zur Bewerbung nicht
+/-- § 77 Abs 2 und 3: Ist der Anspruch erloschen? Spätestens drei Jahre nach der Abberufung (`monateSeitAbberufung`; die Prozentsätze des Abs 1 zählen ab der
+    Zuweisung), vorher bei Einstufung in dieselbe oder höhere Funktionsgruppe, oder wenn eine Aufforderung zur Bewerbung nicht
     befolgt wird (dieselbe Verwendungs- und Funktionsgruppe, Erfordernisse erfüllt, Bewerbung bei anderem Dienstort zumutbar).
-    @key p77/abs2/satz2 @key p77/abs2/z1 @key p77/abs2/z2 @key p77/abs3/satz1 @key p77/abs3/z1 @key p77/abs3/z2 @key p77/abs3/z3 -/
-def erlischt (eingestuftGleichOderHoeher aufforderungNichtBefolgt gleicheGruppe erfuelltBedingungen zumutbarOderSelbesOrt : Bool) : Bool :=
-  GehG.Verwendungsaenderung.erlischt false false eingestuftGleichOderHoeher aufforderungNichtBefolgt gleicheGruppe erfuelltBedingungen zumutbarOderSelbesOrt
+    @key p77/abs2/satz1 @key p77/abs2/satz2 @key p77/abs2/z1 @key p77/abs2/z2 @key p77/abs3/satz1 @key p77/abs3/z1 @key p77/abs3/z2 @key p77/abs3/z3 -/
+def erlischt (monateSeitAbberufung : Nat)
+    (eingestuftGleichOderHoeher aufforderungNichtBefolgt gleicheGruppe erfuelltBedingungen zumutbarOderSelbesOrt : Bool) : Bool :=
+  GehG.Verwendungsaenderung.erlischt monateSeitAbberufung false false eingestuftGleichOderHoeher aufforderungNichtBefolgt gleicheGruppe erfuelltBedingungen zumutbarOderSelbesOrt
 
-example : erlischt true false false false false = true ∧ erlischt false true true true true = true ∧ erlischt false true false true true = false ∧
-    erlischt false true true false true = false ∧ erlischt false true true true false = false ∧ erlischt false false true true true = false := by decide
+example : erlischt 0 true false false false false = true ∧ erlischt 0 false true true true true = true ∧ erlischt 0 false true false true true = false ∧
+    erlischt 0 false true true false true = false ∧ erlischt 0 false true true true false = false ∧ erlischt 0 false false true true true = false ∧
+    erlischt 35 false false false false false = false ∧ erlischt 36 false false false false false = true := by decide
 
 /-- § 77 Abs 4 und 9: Die Bemessungsbasis der bisherigen Zulage: waren alle Mehrleistungen abgegolten und ist das neu nicht so, 69,11 % der Funktionszulage oder 86,35 % des
     Fixgehalts.
@@ -176,7 +179,8 @@ example : ergaenzungszulage77 true .nein false false false false 0 100000 20000 
 def grundlageFuerNebengebuehren (nachAbs4 : Bool) : Wertung := GehG.Verwendungsaenderung.grundlageFuerNebengebuehren nachAbs4
 
 /-- § 77 Abs 7: In den Fällen des § 76 Abs 10 ist die Ergänzungszulage der Prozentsatz des Unterschieds zwischen dem bisherigen höheren Fixgehalt und dem jeweiligen
-    Monatsbezug ohne Teuerungszulage.
+    Monatsbezug ohne Teuerungszulage. Nur die Höhe: Ob sie gebührt (nicht zu vertretende Gründe nach Abs 1, kein Erlöschen nach Abs 2, kein Ausschluss nach Abs 6),
+    beantwortet `ergaenzungszulage77` mit dem Fixgehalt als `basisBisher` und dem Monatsbezug als `neu`.
     @key p77/abs7 -/
 def ergaenzungszulage77Abs7 (monate bisherigesFixgehalt monatsbezugOhneTeuerung : Nat) : Nat :=
   rundeKaufm ((bisherigesFixgehalt - monatsbezugOhneTeuerung) * GehG.Verwendungsaenderung.prozent monate) 100
