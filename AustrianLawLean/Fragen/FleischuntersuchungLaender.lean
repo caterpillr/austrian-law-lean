@@ -20,16 +20,16 @@ theorem frage_slbg_ferkel_mindest :
     SlbgFleischUGV.Gebuehren.gebuehrArbeitsgang ⟨2026, 6, 1⟩ .werktag 600 [(.schweinBis25, 1)] false = .betrag 4111 := by
   decide
 
-/-- **Frage:** Sie lassen in Salzburg am Samstag um 22:30 Uhr zwanzig Rinder untersuchen. Wird die Gebühr verdoppelt?
+/-- **Frage:** Sie lassen in Salzburg am Samstag um 22:30 Uhr zwanzig Rinder (über sechs Monate) untersuchen. Wird die Gebühr verdoppelt?
     **Antwort:** Ja. Samstage zählen zu den Werktagen, und für Werktage zwischen 22:00 und 5:30 Uhr kommen 100 % dazu: statt 241,60
     Euro sind es 483,20 Euro (§ 2 Abs 1 der Salzburger Verordnung). -/
 theorem frage_slbg_samstag_nacht :
-    SlbgFleischUGV.Gebuehren.gebuehrArbeitsgang ⟨2026, 6, 1⟩ .samstag 1350 [(.rindEinhuferUeber6, 20)] false = .betrag 48320 := by
+    SlbgFleischUGV.Gebuehren.gebuehrArbeitsgang ⟨2026, 6, 6⟩ .samstag 1350 [(.rindEinhuferUeber6, 20)] false = .betrag 48320 := by
   decide
 
 /-- **Frage:** Ein Salzburger Betrieb lässt zwanzig Schafe über sechs Monate untersuchen. Zahlt er weniger als den Regelsatz?
-    **Antwort:** Ja, aber nur dann, wenn alle vier Voraussetzungen vorliegen: Antrag, Zustimmung des Untersuchungsorgans, mehr als 300 Tiere
-    im Jahr und elektronische Daten (Anm 1 zu Tarifpost 1.5). Dann sind es 64,80 Euro, sonst 75,60 Euro (Tarifpost 1.5, je 3,24 beziehungsweise 3,78 Euro). -/
+    **Antwort:** Ja, aber nur dann, wenn alle vier Voraussetzungen vorliegen: Antrag, Zustimmung des Untersuchungsorgans, eine
+    Schlachtkapazität des Betriebs von mehr als 300 Tieren im Jahr und elektronische Daten (Anm 1 zu Tarifpost 1.5). Dann sind es 64,80 Euro, sonst 75,60 Euro (Tarifpost 1.5, je 3,24 beziehungsweise 3,78 Euro). -/
 theorem frage_slbg_schafe_ermaessigung :
     SlbgFleischUGV.Gebuehren.grundGebuehr .schafZiegeUeber6 20 true = 6480 ∧
     SlbgFleischUGV.Gebuehren.grundGebuehr .schafZiegeUeber6 20 false = 7560 := by
@@ -49,8 +49,8 @@ theorem frage_stmk_zwei_einheiten :
     ausdrücklich. Der Zuschlag von 50 % ist nur für Untersuchungen auf ausdrückliches Verlangen des Unternehmers vorgesehen
     (§ 2 Abs 2 Z 1). Verlangt er es, sind es 68,85 Euro statt 45,90 Euro. -/
 theorem frage_stmk_samstag_verlangt :
-    StmkFleischUEV.Entschaedigung.pauschaleGesamt ⟨2026, 3, 2⟩ .kleinbetrieb .samstag 540 false false 1 = .offen ∧
-    StmkFleischUEV.Entschaedigung.pauschaleGesamt ⟨2026, 3, 2⟩ .kleinbetrieb .samstag 540 true false 1 = .betrag 6885 := by
+    StmkFleischUEV.Entschaedigung.pauschaleGesamt ⟨2026, 3, 7⟩ .kleinbetrieb .samstag 540 false false 1 = .offen ∧
+    StmkFleischUEV.Entschaedigung.pauschaleGesamt ⟨2026, 3, 7⟩ .kleinbetrieb .samstag 540 true false 1 = .betrag 6885 := by
   decide
 
 end AustrianLawLean.Fragen.FleischuntersuchungLaender

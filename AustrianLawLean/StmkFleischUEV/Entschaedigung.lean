@@ -247,7 +247,7 @@ def zeitGesamt (stichtag : Datum) (b : Betriebsart) (tag : Tagesart) (minuten : 
 
 /-- Beispiel: 30 Minuten im Großbetrieb an einem Werktag um 9 Uhr: 45,95 Euro. Dieselbe Zeit an einem Samstag um 22:30 Uhr mit Verlangen: kein Satz. -/
 example : zeitGesamt ⟨2026, 3, 2⟩ .grossbetrieb .werktag 540 false 30 = .betrag 4595 ∧
-    zeitGesamt ⟨2026, 3, 2⟩ .grossbetrieb .samstag 1350 true 30 = .offen := by
+    zeitGesamt ⟨2026, 3, 7⟩ .grossbetrieb .samstag 1350 true 30 = .offen := by
   decide
 
 /-- Vor 2026 sind die Beträge nicht im Modell, 2027 gilt die Änderung LGBl Nr 118/2026, die nicht gelesen ist. -/
@@ -268,8 +268,8 @@ example : pauschaleGesamt ⟨2026, 3, 2⟩ .kleinbetrieb .werktag 600 false fals
   decide
 
 /-- Beispiel: Samstag um 9 Uhr mit Verlangen: 45,90 Euro plus 50 % = 68,85 Euro. Ohne Verlangen: `offen`. -/
-example : pauschaleGesamt ⟨2026, 3, 2⟩ .kleinbetrieb .samstag 540 true false 1 = .betrag 6885 ∧
-    pauschaleGesamt ⟨2026, 3, 2⟩ .kleinbetrieb .samstag 540 false false 1 = .offen := by
+example : pauschaleGesamt ⟨2026, 3, 7⟩ .kleinbetrieb .samstag 540 true false 1 = .betrag 6885 ∧
+    pauschaleGesamt ⟨2026, 3, 7⟩ .kleinbetrieb .samstag 540 false false 1 = .offen := by
   decide
 
 example : zuschlagProzent .kleinbetrieb .werktag 600 false = some 0 :=

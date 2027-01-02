@@ -42,3 +42,12 @@ Keine stillen `Bool`-Defaults, keine `Wertung`-Voreinstellungen, keine unbenutzt
 | 13 | Behoben: Beispiele für die genannten Funktionen ergänzt; `beschwerdeRechtzeitig` und der Gleichstand in `mandateAm` haben Beispiele. |
 | 14, 15, 16 | Nicht geändert. |
 | 17, 18, 19 | Behoben, bis auf das fehlende weitere Beispiel zum Rückstandssatz. |
+
+## Schlusskontrolle des Bündels
+
+Jede neue Definition, jeder Satz und jede Frage wurde nach den Korrekturen noch einmal neben den Gesetzestext gelegt. Geändert:
+
+* `KrntHeizG/Entgelt`, `dimensionierungZuPruefen`: Hat sich nur die Anlage oder nur der Wärmebedarf geändert, ist die Antwort `offen` statt „ja“ (§ 19 Abs 4 verbindet die beiden Fälle mit „oder“).
+* Frage zu Heizöl leicht: 30 kW genannt, weil neu errichtete Anlagen über 400 kW es verwenden dürfen.
+* `SlbgFleischUGV`: Die Ermäßigung setzt eine Schlachtkapazität von mehr als 300 Tieren im Jahr voraus, nicht so viele Schlachtungen. Samstagsbeispiele liegen jetzt auf einem Samstag (ebenso Steiermark).
+* `TirolKrankenfuersorge/Landesbeamte`: Härtefälle bis 95 v.H. des Tarifes, nicht 90 (§ 8 Abs 6 Satz 3). Die Fragen nennen ihre Voraussetzungen; in den Kurbeispielen zählt eine Kur des letzten Jahres auch in den fünf Jahren.

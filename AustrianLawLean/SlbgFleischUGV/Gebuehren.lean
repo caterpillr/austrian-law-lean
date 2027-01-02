@@ -16,7 +16,7 @@ Valorisierung vor, die Beträge sind die der Fassung vom 2. Jänner 2027; eine s
 
 **Lesarten (Annahmen):**
 1. Die Ermäßigung nach Anm 1 zu den Tarifposten 1.5 und 1.6 gilt nur, wenn alle Voraussetzungen der Anmerkung vorliegen (Antrag,
-   Zustimmung des Untersuchungsorgans, mehr als 300 Tiere im Jahr, elektronische Daten). Fehlt eine, gilt der Regelsatz. Die
+   Zustimmung des Untersuchungsorgans, Betrieb mit einer Schlachtkapazität von mehr als 300 Tieren im Jahr, elektronische Daten). Fehlt eine, gilt der Regelsatz. Die
    Voraussetzungen sind Eingaben (Pflichtfeld, kein Standardwert).
 2. Die Gebühr je Tier oder Partie (Tarifposten 1) wird je Einheit der Eingabe `anzahl` gerechnet; die Trichinenuntersuchung
    (TP 2) ist nicht gerechnet.
@@ -140,7 +140,7 @@ def ermaessigt : Tierart → Option Nat
   | _ => none
 
 /-- Die Gebühr für `anzahl` Tiere oder Partien einer Art in Cent. `voraussetzungen`: alle vier Voraussetzungen der Anm 1
-(Antrag, Zustimmung, mehr als 300 Tiere im Jahr, elektronische Daten). Fehlt eine, gilt der Regelsatz (Lesart 1). -/
+(Antrag, Zustimmung, Schlachtkapazität von mehr als 300 Tieren im Jahr, elektronische Daten). Fehlt eine, gilt der Regelsatz (Lesart 1). -/
 def grundGebuehr (t : Tierart) (anzahl : Nat) (voraussetzungen : Bool) : Nat :=
   match voraussetzungen, ermaessigt t with
   | true, some r => r * anzahl
@@ -230,15 +230,15 @@ theorem mindest_greift :
   decide
 
 /-- Beispiel: 20 Rinder über 6 Monate an einem Samstag um 9 Uhr: 20 · 12,08 Euro = 241,60 Euro, plus 50 % = 362,40 Euro. -/
-example : gebuehrArbeitsgang ⟨2026, 6, 1⟩ .samstag 540 [(.rindEinhuferUeber6, 20)] false = .betrag 36240 := by
+example : gebuehrArbeitsgang ⟨2026, 6, 6⟩ .samstag 540 [(.rindEinhuferUeber6, 20)] false = .betrag 36240 := by
   decide
 
 /-- Beispiel: 20 Rinder an einem Samstag um 22:30 Uhr: 241,60 Euro plus 100 %. -/
-example : gebuehrArbeitsgang ⟨2026, 6, 1⟩ .samstag 1350 [(.rindEinhuferUeber6, 20)] false = .betrag 48320 := by
+example : gebuehrArbeitsgang ⟨2026, 6, 6⟩ .samstag 1350 [(.rindEinhuferUeber6, 20)] false = .betrag 48320 := by
   decide
 
 /-- Ein einzelnes Ferkel am Sonntag: 41,11 oder 82,22 Euro je nach Reihenfolge, daher `offen`; ohne Posten ebenfalls `offen`. -/
-example : gebuehrArbeitsgang ⟨2026, 6, 1⟩ .sonnUndFeiertag 600 [(.schweinBis25, 1)] false = .offen ∧
+example : gebuehrArbeitsgang ⟨2026, 6, 7⟩ .sonnUndFeiertag 600 [(.schweinBis25, 1)] false = .offen ∧
     gebuehrArbeitsgang ⟨2026, 6, 1⟩ .werktag 600 [] false = .offen := by
   decide
 

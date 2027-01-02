@@ -28,12 +28,12 @@ theorem frage_pellet_co :
       verlustUndCoEingehalten (festWerte true false) ⟨15, 1900⟩ = true ∧ (festWerte true true).co = 1800 := by
   decide
 
-/-- **Frage:** Dürfen Sie in Kärnten in Ihrem Ölkessel, der schon seit Jahren läuft, neu geliefertes Heizöl leicht verbrennen?
+/-- **Frage:** Dürfen Sie in Kärnten in Ihrem Ölkessel mit 30 kW, der schon seit Jahren läuft, neu geliefertes Heizöl leicht verbrennen?
     **Antwort:** Nein. In bestehenden Anlagen über 70 kW Nennwärmeleistung war Heizöl leicht nur bis 1. Jänner 2018 erlaubt; seither
     nur in neu errichteten Anlagen über 400 kW (§ 12 Abs 1 K-HeizVO). Für vor dem 1. April 2015 geliefertes Öl gilt § 12 nicht
     (§ 23 Abs 4). -/
 theorem frage_krntheizvogrenzwerte_heizoel_leicht :
-    zulaessig ⟨2027, 1, 2⟩ false { musterLieferung with stoff := .heizoelLeicht, schwefel := 1000, nennwaerme := 500 }
+    zulaessig ⟨2027, 1, 2⟩ false { musterLieferung with stoff := .heizoelLeicht, schwefel := 1000, nennwaerme := 30 }
       = some false := by
   decide +kernel
 

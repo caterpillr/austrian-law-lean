@@ -38,8 +38,8 @@ Text wurde nicht gelesen. Die am 2. Jänner 2027 abgerufene konsolidierte Fassun
 
 * **Gaskessel über 100 kW (§ 19 Abs 3):** Z 2 („alle 4 Jahre“ für Gasheizkessel) geht Z 3 („alle 2 Jahre“ für alle Heizkessel) als
   besondere Regel vor.
-* **Dimensionierung (§ 19 Abs 4):** Der Text verbindet die beiden Fälle, in denen die Prüfung entfällt, mit „oder“; das Modell liest
-  ihn nach dem Zweck so, dass sie nur entfällt, wenn weder die Anlage noch der Wärmebedarf geändert ist.
+* **Dimensionierung (§ 19 Abs 4):** Der Text verbindet die beiden Fälle, in denen die Prüfung entfällt, mit „oder“. Hat sich
+  nur eines geändert, die Anlage oder der Wärmebedarf, entfällt sie nach dem Wortlaut, nach dem Zweck aber nicht: `offen`.
 * **Höchstentgelt:** Ein Entgelt ist zulässig, wenn es den Betrag nicht übersteigt. Ob Umsatzsteuer enthalten ist, sagt § 22 nicht.
 * **Vier Wochen (§ 6a Abs 2):** 28 Tage ab der Außerbetriebnahme; fällt der rechnerische letzte Tag auf einen freien Tag, ist
   dazwischen `offen` (§ 6a sagt nichts zur Verschiebung).
@@ -96,11 +96,14 @@ def inspektionJahre (bundesrecht gebaeudeheizung : Bool) (nennwaerme : Nat) (gas
     else if gas then some 4 else some 2)
 
 /-- § 19 Abs 4: Muss die Dimensionierung der Heizkessel wieder geprüft werden? `aenderungAnlage`: Änderungen an der Heizungsanlage;
-`aenderungBedarf`: Änderungen beim Wärmebedarf des Gebäudes. Vor der ersten Inspektion ist sie zu prüfen.
+`aenderungBedarf`: Änderungen beim Wärmebedarf des Gebäudes. Bei der ersten Inspektion ist sie zu prüfen (Abs 2);
+hat sich seither nur eines von beiden geändert, ist die Antwort `offen` (Lesarten).
 Die Funktion gilt innerhalb des Abschnitts (nicht bei Betriebsvorschriften des Bundes, § 5a).
 @key 20000402/p19/abs4 -/
-def dimensionierungZuPruefen (erste aenderungAnlage aenderungBedarf : Bool) : Bool :=
-  erste || aenderungAnlage || aenderungBedarf
+def dimensionierungZuPruefen (erste aenderungAnlage aenderungBedarf : Bool) : Wertung :=
+  if erste || (aenderungAnlage && aenderungBedarf) then .ja
+  else if aenderungAnlage || aenderungBedarf then .offen
+  else .nein
 
 /-- Höchstbeträge des § 22 in Cent: Überprüfung nach § 15, Inspektion, Inspektion ohne Wiederholung der Dimensionierung. -/
 structure Tarif where
@@ -157,8 +160,9 @@ theorem inspektion_intervalle :
       inspektionJahre false true 100 true = some (some 6) ∧ inspektionJahre false true 101 true = some (some 4) ∧
       inspektionJahre false true 101 false = some (some 2) ∧ inspektionJahre true true 101 false = none ∧
       hoechstUeberpruefung true ⟨2027, 1, 2⟩ = none ∧
-      dimensionierungZuPruefen false false false = false ∧ dimensionierungZuPruefen true false false = true ∧
-      dimensionierungZuPruefen false true false = true ∧ dimensionierungZuPruefen false false true = true := by
+      dimensionierungZuPruefen false false false = .nein ∧ dimensionierungZuPruefen true false false = .ja ∧
+      dimensionierungZuPruefen false true false = .offen ∧ dimensionierungZuPruefen false false true = .offen ∧
+      dimensionierungZuPruefen false true true = .ja := by
   decide +kernel
 
 /-- Höchstentgelte an den Fassungsgrenzen: 45 / 75 / 45 Euro, 51 / 84 / 51 Euro, 61 / 100 / 61 Euro. -/

@@ -238,7 +238,7 @@ example : gebrauchsdauerMonate .rollstuhl 14 = 60 := by decide
 example : kuraufenthalt 21 offen ja ja 0 0 = ja := by decide
 example : kuraufenthalt 21 offen ja nein 0 0 = offen := by decide
 /-- Beispiel: ein Aufenthalt in den zwölf Monaten vor dem Antritt schließt einen zweiten aus. -/
-example : kuraufenthalt 21 offen ja ja 1 0 = nein := by decide
+example : kuraufenthalt 21 offen ja ja 1 1 = nein := by decide
 /-- Beispiel: zwei in fünf Jahren schließen einen dritten aus. -/
 example : kuraufenthalt 21 offen ja ja 0 2 = nein := by decide
 /-- Beispiel: zehn Tage: nur mit besonders berücksichtigungswürdigen Gründen; ohne Befund bleibt es offen. -/
@@ -265,6 +265,6 @@ example : anteil 80 1001 = .nichtGanzCent := anteil_krumm 80 1001 (by decide)
 example : hoechstens 80 1000 900 = hoechstens 80 900 1000 := hoechstens_vertauschbar 80 1000 900
 example : 500 ≤ 1200 := heilmittel_nie_ueber_kassenpreis 1200 700 500 (by decide)
 example : 20000 < 25000 := fahrtkosten_verlangt_entfernung 25000 .ja (by decide)
-example : kuraufenthalt 21 .ja .ja .ja 1 0 = .nein := kur_ein_jahr_sperrt 21 .ja .ja .ja 1 0 (by decide)
+example : kuraufenthalt 21 .ja .ja .ja 1 1 = .nein := kur_ein_jahr_sperrt 21 .ja .ja .ja 1 1 (by decide)
 
 end AustrianLawLean.TirolKrankenfuersorge.Gemeinsam

@@ -11,7 +11,7 @@ Fassung: RIS, Landesrecht Tirol, Landesbeamten-Krankenfürsorgeordnung (Gesetzes
 der Kranken- und Unfallfürsorge der Landesbeamten auf Grund des Beamten- und Lehrer-Kranken- und Unfallfürsorgegesetzes 1998 (BLKUFG 1998).
 Das Bundesgesetz ist nicht gelesen.
 
-Zitate (Wortlaut unverändert; die Prüfung gegen den RIS-Text liegt bei):
+Zitate (Wortlaut unverändert):
 * § 3 Abs 1 Satz 1: „Er beträgt, sofern für die einzelnen Arten von Leistungen in der Anlage eine Höchstgrenze festgelegt und in dieser Verordnung nichts anderes bestimmt ist, 95 v. H. der nachgewiesenen Kosten, höchstens jedoch 95 v. H. des Tarifbetrages.“
 * § 3 Abs 3: „Die Verwaltungskommission erstattet monatlich einen Anteil von 4 Euro pro bezahlter Rezeptgebühr an den Anspruchsberechtigten zurück.“
 * § 3 Abs 7: „Die Höhe des Kostenersatzes für ärztliche Hilfe, soweit diese nicht tagesklinisch oder stationär erbracht wird und für Zahnhilfe, Zahnersatz und Kieferregulierungen, beträgt 100 v. H. der nachgewiesenen Kosten, höchstens jedoch 100 v. H. des Tarifbetrages.“
@@ -54,13 +54,13 @@ Abfrage unter dem Gesetzestitel (VwGH, LVwG, VfGH): kein Rechtssatz gefunden (St
 * @nicht-modelliert p3a/abs2: Kieferregulierung und Sehbehelfe für Kinder bis 18 Jahre aus Angehörigen-Sicht; nicht gerechnet.
 * @nicht-modelliert p8/abs3: Heilbehelfe ohne Mindestgebrauchsdauer; Abnutzung ist Eingabe.
 * @nicht-modelliert p8/abs4: Leihweise überlassene Heilbehelfe; Ausnahme nicht gerechnet.
-* @nicht-modelliert p8/abs5: Miete von Heilbehelfen zu 100 v.H. (ohne Sehbehelfe); eigene Zeile später.
+* @nicht-modelliert p8/abs5: Miete von Heilbehelfen zu 100 v.H. (ohne Sehbehelfe); nicht gerechnet.
 * @nicht-modelliert p8/abs8: Rückgabe wiederverwendbarer Heilbehelfe; Pflicht ohne Rechenwert.
 * @nicht-modelliert p8/abs9: Höchsttarif (100 v.H. des Gehalts eines Landesbeamten der Dienstklasse V, Stufe 2); das Gehalt ist nicht gelesen.
 * @nicht-modelliert p9/abs1: Wahl zwischen Brille und Kontaktlinsen (Satz 1) und Sehbehelf-Arten nach Abs 2 lit a; Eingabe, nicht gerechnet.
 * @nicht-modelliert p9/abs3: Lichtschutz bei den Erkrankungen der Liste lit a bis k; der Tatbestand ist Eingabe.
 * @nicht-modelliert p14/abs3: Höhe des Ersatzes für Sonderleistungen; Entgelte sind Eingaben.
-* Nicht gerechnet: § 8 Abs 6 Satz 2 (Instandsetzung; Gesamtgrenze 50 v.H. des Tarifes über mehrere Reparaturen, „einmalig“) und Satz 3 (medizinisch oder sozial begründete Fälle bis 90 v.H. des Tarifes); § 8 Abs 1 Vorbehalt „§ 43 Abs 3 BLKUFG 1998“ und Sehstärkebedingung der Zeile 14 (Sehbehelfe, 0,5 Dioptrien).
+* Nicht gerechnet: § 8 Abs 6 Satz 2 (Instandsetzung; Gesamtgrenze 50 v.H. des Tarifes über mehrere Reparaturen, „einmalig“) und Satz 3 (medizinisch oder sozial begründete Fälle bis 95 v.H. des Tarifes); § 8 Abs 1 Vorbehalt „§ 43 Abs 3 BLKUFG 1998“ und Sehstärkebedingung der Zeile 14 (Sehbehelfe, 0,5 Dioptrien).
 * Nicht gerechnet: das Absehen von der Rezeptgebühr (§ 3 Abs 2 letzter Satz); § 4 (Leistungen in anderen Ländern und im Ausland, 100 v.H. in mehreren Fällen); § 5 (außerordentliche Unterstützung); § 11 (Anstaltspflege, 100 v.H. der Gebührenklasse); § 14 Abs 5 Satz 2 (ärztlich verordnete Kuranwendungen).
 * Voraussetzungen, die die Funktionen dieses Moduls nicht prüfen (der Aufrufer muss sie ausschließen): Leistung durch Arzt oder Berechtigte (§ 2 Abs 1); kein Ersatz bei Behandlung durch sich selbst oder Angehörige (§ 6 Abs 2); Heilmittel außerhalb des Erstattungskodex nur mit Bewilligung und kein Ersatz für Gratisimpfungen (§ 7 Abs 3 und 5).
 * Die Tiroler Aufwertungszahl-Verordnungen (20000729, 20000812) ergehen nach dem Tiroler Teilhabegesetz und betreffen die Rezeptgebühr nicht.
@@ -274,7 +274,7 @@ example : sehbehelfErster 20000 = .betrag 20000 := by decide
 theorem zweiter_sehbehelf_beispiel : zweiterSehbehelf 30000 10000 ja ja = .betrag 5000 := by decide
 
 /-- Beispiel: eine Kur im letzten Jahr schließt eine zweite aus. -/
-theorem beamte_kur_zweiter_im_jahr_nein : kur 21 offen ja ja 1 0 = nein := by decide
+theorem beamte_kur_zweiter_im_jahr_nein : kur 21 offen ja ja 1 1 = nein := by decide
 example : kur 21 offen ja ja 0 0 = ja := by decide
 
 /-- Beispiel: 90 Kilometer notwendige Fahrt: Fahrtkosten werden ersetzt; 20 Kilometer nicht. -/

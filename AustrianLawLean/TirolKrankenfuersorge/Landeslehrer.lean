@@ -11,7 +11,7 @@ Fassung: RIS, Landesrecht Tirol, Landeslehrer-Krankenfürsorgeordnung (Gesetzesn
 der Kranken- und Unfallfürsorge der Landeslehrer auf Grund des Beamten- und Lehrer-Kranken- und Unfallfürsorgegesetzes 1998 (BLKUFG 1998).
 Das Bundesgesetz ist nicht gelesen.
 
-Zitate (Wortlaut unverändert; die Prüfung gegen den RIS-Text liegt bei):
+Zitate (Wortlaut unverändert):
 * § 3 Abs 1 Satz 1: „Er beträgt, sofern für die einzelnen Arten von Leistungen in der Anlage eine Höchstgrenze festgelegt und in dieser Verordnung nichts anderes bestimmt ist, 90 v. H. der nachgewiesenen Kosten, höchstens jedoch 90 v. H. des Tarifbetrages.“
 * § 3 Abs 2 Satz 2: „Für jedes auf einem Rezept verordnete und auf Rechnung der Kranken- und Unfallfürsorge bezogene Heilmittel ist, soweit im Folgenden nichts anderes bestimmt wird, eine Rezeptgebühr in der Höhe von 7,55 Euro zu zahlen.“
 * § 3 Abs 3: „Die Verwaltungskommission erstattet monatlich einen Anteil von 2 Euro pro bezahlter Rezeptgebühr an den Anspruchsberechtigten zurück.“
@@ -56,7 +56,7 @@ Abfrage unter dem Gesetzestitel (VwGH, LVwG, VfGH): kein Rechtssatz gefunden (St
 * @nicht-modelliert p3a/abs2: Kieferregulierung und Sehbehelfe für Kinder bis 18 Jahre aus Angehörigen-Sicht; nicht gerechnet.
 * @nicht-modelliert p8/abs3: Heilbehelfe ohne Mindestgebrauchsdauer; Abnutzung ist Eingabe.
 * @nicht-modelliert p8/abs4: Leihweise überlassene Heilbehelfe; kein Ersatz für Anschaffung oder Miete (Ausnahme akut notwendige), Ausnahme nicht gerechnet.
-* @nicht-modelliert p8/abs5: Miete von Heilbehelfen zu 100 v.H. (ohne Sehbehelfe); eigene Zeile später.
+* @nicht-modelliert p8/abs5: Miete von Heilbehelfen zu 100 v.H. (ohne Sehbehelfe); nicht gerechnet.
 * @nicht-modelliert p8/abs8: Rückgabe wiederverwendbarer Heilbehelfe; Pflicht ohne Rechenwert.
 * @nicht-modelliert p8/abs9: Höchsttarif (100 v.H. des Gehalts eines Landesbeamten der Dienstklasse V, Stufe 2); das Gehalt ist nicht gelesen.
 * @nicht-modelliert p9/abs1: Wahl zwischen Brille und Kontaktlinsen (Satz 1) und Sehbehelf-Arten nach Abs 2 lit a; Eingabe, nicht gerechnet.
@@ -72,8 +72,7 @@ Abfrage unter dem Gesetzestitel (VwGH, LVwG, VfGH): kein Rechtssatz gefunden (St
 
 ## Vorschriften mit Bezug zu anderen Normen
 
-Die Tarife der Anlagen, die Höchstgrenzen und die Rezeptgebühr-Anpassung stehen nicht in dieser Datei. Der Text ist die Verordnung; die
-Die Aufwertungszahl nach § 108a ASVG und das BLKUFG 1998 sind nicht in diesem Modul gerechnet.
+Die Tarife der Anlagen, die Höchstgrenzen und die Rezeptgebühr-Anpassung stehen nicht in dieser Datei. Die Aufwertungszahl nach § 108a ASVG und das BLKUFG 1998 sind nicht in diesem Modul gerechnet.
 
 -/
 
@@ -290,7 +289,7 @@ example : gebrauchsdauer .kontaktlinse 15 = 12 := by decide
 example : sehbehelfErster 20000 = .betrag 18000 := by decide
 
 /-- Beispiel: Kur in drei Wochen mit Nachweis; eine Kur im letzten Jahr schließt eine zweite aus. -/
-theorem lehrer_kur_zweiter_im_jahr_nein : kur 21 offen ja ja 1 0 = nein := by decide
+theorem lehrer_kur_zweiter_im_jahr_nein : kur 21 offen ja ja 1 1 = nein := by decide
 example : kur 21 offen ja ja 0 0 = ja := by decide
 
 /-- Beispiel: 90 000 Meter (90 Kilometer) sind notwendig und nächstgelegen: Fahrtkosten werden ersetzt. -/
