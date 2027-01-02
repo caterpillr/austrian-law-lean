@@ -108,6 +108,9 @@ def amtNachLesart (l : Vollendung.Lesart) (geburt stichtag : Datum) : Wertung.We
     `offen`: vor dem Inkrafttreten (1. Juli 2014), im Übergang 2023 oder wenn die zwei Lesarten der Vollendung verschieden ausgehen. Die übrigen
     Gründe des § 10 Abs 1 stehen nicht hier.
     @key 20000560/p10/abs1/litc
+    @nicht-modelliert 20000560/p10/abs1/lita: Verzicht, wirksam mit dem Einlangen in der Landtagsdirektion; das Amt kann dadurch früher enden.
+    @nicht-modelliert 20000560/p10/abs1/litb: Abberufung durch den Landtag nach Art 59 Abs 6 TLO; das Amt kann dadurch früher enden.
+    @nicht-modelliert 20000560/p10/abs1/litd: Tod; das Amt endet dadurch früher.
     @nicht-modelliert 20000560/p10/abs2: Neuausschreibung und Betrauung bis zur Wahl: keine Frist im Text. -/
 def amtNachAltersgrenze (geburt stichtag : Datum) : Wertung.Wertung :=
   if Datum.lt stichtag ⟨2014, 7, 1⟩ then .offen
