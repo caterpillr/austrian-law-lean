@@ -53,7 +53,11 @@ und die Kosten (§ 71, Indexierung durch Verordnung nach § 71 Abs 3: nicht gele
 
 ## Rechtsprechung
 
-Eine Titelsuche im RIS (Justiz, Vwgh, Vfgh, Lvwg) ergab keinen Treffer zu dieser Wahlordnung. Nach der Norm „K-LWKWO 1991“ abgefragt (2. Jänner 2027): Vwgh 0, Vfgh 0, Lvwg 8 (Entscheidungen vom Oktober 2016 über die Nichtaufnahme in das Wählerverzeichnis, § 17 und §§ 18 bis 28 genannt). Die Gründe dieser acht sind nicht gelesen; sie können die Auslegung von § 17 berühren.
+Eine Titelsuche im RIS (Justiz, Vwgh, Vfgh, Lvwg) ergab keinen Treffer zu dieser Wahlordnung. Nach der Norm „K-LWKWO 1991“ abgefragt (2. Jänner 2027): Vwgh 0, Vfgh 0, Lvwg 8 (Entscheidungen vom Oktober 2016 über die Nichtaufnahme in das Wählerverzeichnis, § 17 und §§ 18 bis 28 genannt). Sie ergingen zur damaligen Fassung. Zu § 17 Abs 1 lit e: Die Hofgemeinschaft ist eng zu verstehen (gemeinsamer Haushalt,
+gemeinsamer Wohnsitz oder Auszugshaus im Hofverbund, nach den im Erkenntnis angeführten Erläuterungen; KLVwG-2089/9/2016,
+KLVwG-2095/8/2016). Wer bei der Eigenversorgung eines nicht auf Gewinn ausgerichteten Betriebs hilft, arbeitet nicht berufsmäßig mit,
+und Grundbesitz der kammerzugehörigen Person allein gibt Angehörigen kein Wahlrecht (KLVwG-2090/7/2016, KLVwG-2100/8/2016). Ob jemand
+unter lit b oder d bis g fällt, ist im Modell eine Eingabe; diese Merkmale sind dort nicht zerlegt.
 
 ## Frühjahr 2020
 

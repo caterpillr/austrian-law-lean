@@ -38,3 +38,10 @@ Keine sicheren.
 | Klasse 2, 3 und 4 | Behoben: Flächeneingabe und Kopf beschreiben die heutigen Parameter. |
 | Klasse 2, 5 | Behoben: Antwort der Pächterfrage. |
 | Klasse 3 | Behoben: Wahlleiter, § 2 Abs 3, Einspruchsberechtigte ergänzt. |
+
+## Nachtrag nach der Durchsicht
+
+Beim Lesen der acht Entscheidungen des LVwG Kärnten zeigte KLVwG-2091/4/2016: Ein Berichtigungsantrag, der am letzten Tag nach dem Ende
+der kundgemachten Einsichtszeit einlangt, ist verspätet. `berichtigungRechtzeitig` antwortete für den ganzen letzten Tag mit `ja`.
+Geändert: Am letzten Tag entscheidet die neue Eingabe `inEinsichtszeit`; Frage, Grenzfälle und die Abschnitte Rechtsprechung sind
+angepasst. Diese Änderung hat kein zweiter Reviewer gesehen.

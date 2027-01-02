@@ -49,7 +49,11 @@ Stimmabgabe, Wahlzeit und Stimmenzählung (§§ 42 bis 65 außer § 57a), Befrag
 
 ## Rechtsprechung
 
-Zu den hier gerechneten Fristen und zur Mandatsverteilung: Titelsuche ohne Treffer; nach „K-LWKWO 1991“ Vwgh 0, Vfgh 0, Lvwg 8 (Nichtaufnahme im Wählerverzeichnis, Oktober 2016, §§ 17 bis 28 genannt). Die Gründe sind nicht gelesen: die Fristen der §§ 25, 27, 28 sind daher gegen diese Entscheidungen offen.
+Titelsuche ohne Treffer; nach ‚K-LWKWO 1991‘ Vwgh 0, Vfgh 0, Lvwg 8 (Nichtaufnahme in das Wählerverzeichnis, Oktober 2016, zur
+damaligen Fassung). Zu den Fristen: LVwG Kärnten 4. Oktober 2016, KLVwG-2091/4/2016 (ECLI:AT:LVWGKA:2016:KLVwG.2091.4.2016): Ein
+Berichtigungsantrag, der nach dem Ende der kundgemachten Einsichtszeit einlangt, ist verspätet, auch wenn der Kalendertag noch läuft
+(§ 25 Abs 2); siehe `berichtigungRechtzeitig`. Die übrigen sieben betreffen nach ihren Schlusserwägungen das Wahlrecht
+(`Wahlrecht.lean`); ihre Texte sind nicht ganz gelesen.
 
 ## Frühjahr 2020
 
@@ -95,12 +99,16 @@ def auflageRechtzeitig (stichtag auflage : Datum) : Option Bool :=
 /-- Ende des Einsichtszeitraums bei einer Auflage am Tag `auflage`: durch zehn Tage, der erste Tag zählt mit (`Auflage + 9`, Lesart). -/
 def einsichtsfristEnde (auflage : Datum) : Datum := Datum.plusTage auflage 9
 
-/-- § 25 Abs 2: Berichtigungsanträge müssen noch innerhalb der Einsichtsfrist einlangen. Vor dem Beginn der Auflage ist `offen`
-(die Einsicht hat noch nicht begonnen; Lesart). `none` vor der Fassung von 2016. -/
-def berichtigungRechtzeitig (auflage eingang : Datum) : Option Wertung :=
+/-- § 25 Abs 2: Berichtigungsanträge müssen noch innerhalb der Einsichtsfrist einlangen. Am letzten Tag (`Auflage + 9`) kommt es
+darauf an, ob der Antrag noch in der kundgemachten Einsichtszeit eingelangt ist (`inEinsichtszeit`, nur an diesem Tag gelesen): das
+LVwG Kärnten hat einen nach deren Ende eingelangten Antrag als verspätet behandelt (KLVwG-2091/4/2016). Dass ein Einlangen außerhalb
+der Einsichtszeit an einem früheren Tag nicht schadet, ist eine Lesart. Vor dem Beginn der Auflage ist `offen` (die Einsicht hat noch
+nicht begonnen; Lesart). `none` vor der Fassung von 2016. -/
+def berichtigungRechtzeitig (auflage eingang : Datum) (inEinsichtszeit : Wertung) : Option Wertung :=
   if !geltend fassung2016 auflage then none
   else some (if decide (eingang.toTag < auflage.toTag) then .offen
-    else if decide (eingang.toTag ≤ auflage.toTag + 9) then .ja else .nein)
+    else if decide (eingang.toTag < auflage.toTag + 9) then .ja
+    else if decide (eingang.toTag = auflage.toTag + 9) then inEinsichtszeit else .nein)
 
 /-- § 26 Abs 1 Satz 2: Einwendungen binnen vier Tagen nach Zustellung der Verständigung (Zustellungstag nicht mitgezählt, Lesart).
 Vor der Verständigung ist `offen`. `none` vor der Fassung von 2025. -/
@@ -160,9 +168,12 @@ theorem ktn_auflage_grenze :
 theorem ktn_einsichtsfrist_ende_beispiel : einsichtsfristEnde ⟨2027, 2, 11⟩ = ⟨2027, 2, 20⟩ := by decide +kernel
 
 theorem ktn_berichtigung_grenze :
-    berichtigungRechtzeitig ⟨2027, 2, 11⟩ ⟨2027, 2, 20⟩ = some .ja
-    ∧ berichtigungRechtzeitig ⟨2027, 2, 11⟩ ⟨2027, 2, 21⟩ = some .nein
-    ∧ berichtigungRechtzeitig ⟨2027, 2, 11⟩ ⟨2027, 2, 10⟩ = some .offen := by decide
+    berichtigungRechtzeitig ⟨2027, 2, 11⟩ ⟨2027, 2, 20⟩ .ja = some .ja
+    ∧ berichtigungRechtzeitig ⟨2027, 2, 11⟩ ⟨2027, 2, 20⟩ .nein = some .nein
+    ∧ berichtigungRechtzeitig ⟨2027, 2, 11⟩ ⟨2027, 2, 20⟩ .offen = some .offen
+    ∧ berichtigungRechtzeitig ⟨2027, 2, 11⟩ ⟨2027, 2, 19⟩ .nein = some .ja
+    ∧ berichtigungRechtzeitig ⟨2027, 2, 11⟩ ⟨2027, 2, 21⟩ .ja = some .nein
+    ∧ berichtigungRechtzeitig ⟨2027, 2, 11⟩ ⟨2027, 2, 10⟩ .ja = some .offen := by decide
 
 theorem ktn_entscheidung_frist_beispiel :
     entscheidungsfristBis ⟨2027, 2, 11⟩ = some ⟨2027, 2, 26⟩ := by decide +kernel
