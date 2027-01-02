@@ -43,9 +43,10 @@ Nicht abgefragt.
 ## Nicht modelliert
 
 * § 14 Abs 2 bis 4: Prüfumfang, Veranlassung durch Betreiber und Übermittlung der Berichte.
-* § 15 Abs 2 bis 4 und § 16 Abs 2 bis 4: Messverfahren, Grenzwerte und Prüfberichte.
+* § 15 Abs 2 bis 4 und § 16 Abs 2 bis 4: Messverfahren, Einhaltung der Grenzwerte und Prüfberichte. Die Grenzwerte selbst stehen im
+  Modul `KrntHeizG.Grenzwerte`, die Sanierungsfristen in `KrntHeizG.Sanierung`.
 * § 14 Abs 1 Satz 2: kontinuierliche Überwachung über 10 MW (§ 17).
-* §§ 17 bis 20 und 23 Abs 2 und 3 (Übergang für vor 2015 errichtete Anlagen).
+* §§ 17, 18, 20 und 23 Abs 2 und 3 (Übergang für vor 2015 errichtete Anlagen); § 19 steht in `KrntHeizG.Entgelt`.
 * Ob eine Anlage unter die Ausnahme der §§ 14 Abs 1 Z 1 bis 5 fällt, ist Tatsache und Eingabe.
 
 @nicht-modelliert 20000402/p14/abs2: Prüfumfang bei erstmaliger und wiederkehrender Überprüfung; keine Rechtsfolge mit Zahl außer der Kontrolle alle zwei Jahre bei höchstens 250 Stunden.

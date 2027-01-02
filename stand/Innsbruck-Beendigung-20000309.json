@@ -1,0 +1,51 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000309",
+  "indizes": [
+    "2400 Gemeindebedienstete"
+  ],
+  "normen": [
+    {
+      "kurz": "Innsbruck-Beendigung",
+      "gesetzesnummer": "20000309",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40014599",
+      "hash": "sha256:96416016cec9182f2aef00415252a1644bf8f187c685f8973a16a86054b54ad7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirolKrankenfuersorge/Innsbruck.lean"
+      ]
+    },
+    {
+      "kurz": "Innsbruck-Beendigung",
+      "gesetzesnummer": "20000309",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40014603",
+      "hash": "sha256:6c839d528d532195d59f2a8a5a5bef9bc9ab7e8721a7d90f30ee7b9e98495b0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirolKrankenfuersorge/Innsbruck.lean"
+      ]
+    },
+    {
+      "kurz": "Innsbruck-Beendigung",
+      "gesetzesnummer": "20000309",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40014605",
+      "hash": "sha256:1cc9f96ccc23808b48a388ee0520f1881a2880ff5aa388fb671eaf1ce8f15f49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/TirolKrankenfuersorge/Innsbruck.lean"
+      ]
+    }
+  ]
+}
