@@ -672,6 +672,7 @@ import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.Alltagsfristen.UG
 import AustrianLawLean.Alltagsfristen.UrhG
 import AustrianLawLean.Alltagsfristen.UVG
+import AustrianLawLean.Alltagsfristen.VBG11
 import AustrianLawLean.Alltagsfristen.VBG2
 import AustrianLawLean.Alltagsfristen.VBG3
 import AustrianLawLean.Alltagsfristen.VBG4
@@ -4085,6 +4086,7 @@ import AustrianLawLean.Fragen.VertragsbediensteteBundEntgelt
 import AustrianLawLean.Fragen.VertragsbediensteteOoeZeit
 import AustrianLawLean.Fragen.VertragsbediensteteUniversitaet
 import AustrianLawLean.Fragen.VertragshochschullehrpersonenBund
+import AustrianLawLean.Fragen.VertragslehrpersonenAltBund
 import AustrianLawLean.Fragen.VertragslehrpersonenBund
 import AustrianLawLean.Fragen.Verwaltungsabgaben
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
@@ -8756,6 +8758,10 @@ import AustrianLawLean.VBG.HochschulEntgelt
 import AustrianLawLean.VBG.Hochschullehrpersonen
 import AustrianLawLean.VBG.Induktion
 import AustrianLawLean.VBG.Karenz
+import AustrianLawLean.VBG.LehramtAltDienst
+import AustrianLawLean.VBG.LehramtAltEinreihung
+import AustrianLawLean.VBG.LehramtAltEntgelt
+import AustrianLawLean.VBG.LehramtAltSchemaZwei
 import AustrianLawLean.VBG.LehrpersonenEntgelt
 import AustrianLawLean.VBG.LehrpersonenKuendigung
 import AustrianLawLean.VBG.LehrpersonenPflichten
@@ -8770,6 +8776,7 @@ import AustrianLawLean.VBG.Universitaetsassistenten
 import AustrianLawLean.VBG.Universitaetslehrer
 import AustrianLawLean.VBG.Universitaetsprofessoren
 import AustrianLawLean.VBG.Urlaub
+import AustrianLawLean.VBG.Vergleichsstichtag
 import AustrianLawLean.VBG.Vertragsassistenten
 import AustrianLawLean.VBG.VertragsassistentenEntgelt
 import AustrianLawLean.VBG.Vertragsdozenten
