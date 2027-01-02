@@ -126,7 +126,9 @@ theorem bwg_geschaeftsleiter :
     istGeschaeftsleiter .kreditgenossenschaft ⟨true, true, true, false, false⟩ = false ∧
     istGeschaeftsleiter .kreditgenossenschaft ⟨true, false, false, true, false⟩ = true ∧
     istGeschaeftsleiter .zweigstelleAuslaendisch ⟨true, false, false, false, true⟩ = true ∧
-    istGeschaeftsleiter .zweigstelleEwr ⟨true, false, false, false, false⟩ = false := by
+    istGeschaeftsleiter .zweigstelleEwr ⟨true, false, false, false, false⟩ = false ∧
+    istGeschaeftsleiter .zweigstelleAuslaendisch ⟨true, false, false, false, false⟩ = false ∧
+    istGeschaeftsleiter .zweigstelleAuslaendisch ⟨false, false, false, false, true⟩ = false := by
   decide
 
 /-- § 2 Z 5 und Z 8: Ein Staat ist Mitgliedstaat, wenn er dem Europäischen Wirtschaftsraum angehört, sonst Drittland.

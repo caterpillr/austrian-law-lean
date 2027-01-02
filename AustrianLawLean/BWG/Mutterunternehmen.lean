@@ -233,6 +233,19 @@ theorem bwg_holding_konzession :
     massnahmenAnzuwenden .nein = .ja ∧ massnahmenAnzuwenden .ja = .nein := by
   decide
 
+/-- **Jedes Merkmal zählt:** Fehlt eines der Konzessionsmerkmale, wird nicht erteilt; für die Ausnahme aus dem
+    Konsolidierungskreis braucht es alle; eine konzessionierte Holding gilt als Mutterunternehmen. -/
+theorem bwg_holding_je_merkmal :
+    giltAlsMutterunternehmen .holdingKonzessioniert false false = true ∧ konzessionsbeduerftig .andereAusland false true true = false ∧
+    konzessionZuErteilen ⟨true, 2, .ja, .nein, .ja, .ja⟩ = .nein ∧ konzessionZuErteilen ⟨true, 2, .ja, .ja, .nein, .ja⟩ = .nein ∧
+    konzessionZuErteilen ⟨true, 2, .ja, .ja, .ja, .nein⟩ = .nein ∧ konzessionZuErteilen ⟨false, 2, .ja, .ja, .ja, .ja⟩ = .nein ∧
+    ausnahmeAusKonsolidierungskreisMoeglich true true true true true = true ∧
+    ausnahmeAusKonsolidierungskreisMoeglich false true true true true = false ∧
+    ausnahmeAusKonsolidierungskreisMoeglich true false true true true = false ∧
+    ausnahmeAusKonsolidierungskreisMoeglich true true false true true = false ∧
+    ausnahmeAusKonsolidierungskreisMoeglich true true true false true = false := by
+  decide
+
 /-! ## Entscheidungsfristen (§ 7b Abs 13) -/
 
 /-- § 7b Abs 13 Satz 1: War der abweisende Bescheid rechtzeitig zugestellt? `fristbeginn`: Eingang des Antrags, oder bei

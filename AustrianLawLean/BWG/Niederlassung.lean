@@ -161,6 +161,17 @@ def gilt : Weg → Vorschriften → Bool
 def standesregelnVersicherungsvermittlung (weg : Weg) (vermitteltVersicherungen : Bool) : Bool :=
   weg == .zweigstelle && vermitteltVersicherungen
 
+/-- **Jede Gruppe:** Im Dienstleistungsverkehr gelten genau die in Abs 8 genannten Gruppen, in der Zweigstelle alle. -/
+theorem bwg_vorschriften_liste :
+    ([Vorschriften.paragraphen31bis39a, .paragraph39e, .paragraphen66bis68, .paragraph93, .paragraph94, .paragraph95, .zadig,
+      .paragraph69Gesetze].all (gilt .dienstleistung)) = true ∧
+    ([Vorschriften.paragraph23h, .paragraph41, .paragraph44, .paragraphen60bis63, .paragraph65, .paragraphen74bis75,
+      .wagUndMifir].any (gilt .dienstleistung)) = false ∧
+    ([Vorschriften.paragraph23h, .paragraphen31bis39a, .paragraph39e, .paragraph41, .paragraph44, .paragraphen60bis63,
+      .paragraph65, .paragraphen66bis68, .paragraphen74bis75, .paragraph93, .paragraph94, .paragraph95, .wagUndMifir, .zadig,
+      .paragraph69Gesetze].all (gilt .zweigstelle)) = true := by
+  decide
+
 /-- **Zweigstelle und Dienstleistung:** Für die Zweigstelle gelten alle Gruppen; ohne Zweigstelle weder Prüfungs- noch
     Meldevorschriften noch das WAG, wohl aber der Verbraucherschutz. -/
 theorem bwg_vorschriften_je_weg :

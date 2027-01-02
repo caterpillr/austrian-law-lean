@@ -289,6 +289,16 @@ theorem bwg_zweigstelle_unterlagen :
     zweigstelleVollstaendig { musterUnterlagen with anfangskapital := false } ⟨true, true, true, true, true⟩ true = true := by
   decide
 
+/-- **Ausnahmen und Eigentümer:** Jede Vollausnahme des § 3 befreit von der Konzessionspflicht; bei qualifiziert Beteiligten
+    gehören auch deren Angaben zu den Unterlagen der Zweigstelle, sonst nicht. -/
+theorem bwg_ausnahmen_befreien :
+    konzessionErforderlich true .ganzAusserUebertrageneAufgaben .keiner = .ausgenommen ∧
+    konzessionErforderlich true .insoweitEigentuemlich .keiner = .ausgenommen ∧
+    konzessionErforderlich true .insoweitMitGegenausnahmen .keiner = .ausgenommen ∧
+    zweigstelleVollstaendig { musterUnterlagen with qualifizierteEigentuemer := false } ⟨true, true, true, true, true⟩ true = false ∧
+    zweigstelleVollstaendig { musterUnterlagen with qualifizierteEigentuemer := false } ⟨true, true, true, true, true⟩ false = true := by
+  decide
+
 /-! ## Anhörungen, Information, Warnung -/
 
 /-- § 4 Abs 5: Muss die FMA vorher die Behörde des Herkunftmitgliedstaats informieren? Wenn einer der Z 1 bis 3 erfüllt ist.

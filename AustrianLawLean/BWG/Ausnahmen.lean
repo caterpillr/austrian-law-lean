@@ -219,6 +219,16 @@ theorem bwg_teilausnahmen_mit_umfang :
     abs1 (.benanntesKreditinstitut true) = .teilweise .bankartigeNebendienstleistung := by
   decide
 
+/-- **Jede Ziffer in beide Richtungen:** Mit der Bedingung greift die Ausnahme mit ihrem Umfang, ohne sie nicht. -/
+theorem bwg_abs1_je_ziffer :
+    abs1 (.ccp true) = .ganz ∧ abs1 (.ccp false) = .keine ∧ abs1 (.gebietskoerperschaft true) = .ganz ∧
+    abs1 (.gebietskoerperschaft false) = .keine ∧ abs1 (.boersesensal true) = .ganz ∧ abs1 (.boersesensal false) = .keine ∧
+    abs1 (.oekb true) = .teilweise .oekbAusfuhr ∧ abs1 (.oekb false) = .keine ∧
+    abs1 (.forschungsfoerderung true) = .teilweise .foerderdarlehen ∧ abs1 (.forschungsfoerderung false) = .keine ∧
+    abs1 (.benanntesKreditinstitut true) = .teilweise .bankartigeNebendienstleistung ∧
+    abs1 (.benanntesKreditinstitut false) = .keine := by
+  decide
+
 /-! ## Abs 2 und 2a: Liquiditätsregeln -/
 
 /-- Was § 3 Abs 2 je Ziffer verlangt; „ohne Spareinlagenkonzession“ steht im Feld `keineSpareinlagenkonzession`. -/
@@ -270,6 +280,15 @@ theorem bwg_bestandsinstitut :
     abs2 true (.sektoremittent true false) = .keine ∧ abs2 false (.nurKreditkarten true) = .teilweise .liquiditaet ∧
     abs2 false (.geldmarktUndAuftrag true) = .keine ∧ abs2 true (.garantieUndBeteiligung true) = .teilweise .liquiditaet ∧
     abs2 true (.zwischenbankRefinanziert true) = .teilweise .liquiditaet := by
+  decide
+
+/-- **Jede Liquiditätsziffer:** Ohne Spareinlagenkonzession und mit allen Merkmalen greift die Ausnahme; fehlt eines, nicht. -/
+theorem bwg_abs2_je_ziffer :
+    abs2 true (.geldmarktUndAuftrag true) = .teilweise .liquiditaet ∧ abs2 true (.geldmarktUndAuftrag false) = .keine ∧
+    abs2 true (.garantieUndBeteiligung false) = .keine ∧ abs2 false (.garantieUndBeteiligung true) = .keine ∧
+    abs2 true (.sektoremittent true true) = .teilweise .liquiditaet ∧ abs2 false (.sektoremittent true true) = .keine ∧
+    abs2 true (.sektoremittent false true) = .keine ∧ abs2 true (.nurKreditkarten false) = .keine ∧
+    abs2 false (.zwischenbankRefinanziert true) = .keine ∧ abs2 true (.zwischenbankRefinanziert false) = .keine := by
   decide
 
 /-- § 3 Abs 2a: Factoring-Institute. * @key p3/abs2a -/
@@ -328,6 +347,20 @@ theorem bwg_versicherer_gegenausnahmen :
     abs3 true (.drittlandBoersemitglied true false) = .keine ∧
     abs3 true (.drittlandBoersemitglied true true) = .insoweitEigentuemlich ∧ abs3 true .pensionskasse = .insoweitEigentuemlich ∧
     abs3 true .sozialversicherung = .insoweitEigentuemlich ∧ abs3 true .pfandleihe = .insoweitEigentuemlich := by
+  decide
+
+/-- **Eigentümliche Geschäfte:** Bei jeder Ziffer greift die Ausnahme nur für diese; AIFM und Drittland-Börsemitglied brauchen
+    beide Merkmale. -/
+theorem bwg_abs3_je_ziffer :
+    abs3 false .versicherung = .keine ∧ abs3 true .versicherung = .insoweitMitGegenausnahmen ∧
+    abs3 false .pensionskasse = .keine ∧ abs3 true .pensionskasse = .insoweitEigentuemlich ∧
+    abs3 false .bauvereinigung = .keine ∧ abs3 true .bauvereinigung = .insoweitEigentuemlich ∧
+    abs3 false .sozialversicherung = .keine ∧ abs3 true .sozialversicherung = .insoweitEigentuemlich ∧
+    abs3 false .pfandleihe = .keine ∧ abs3 true .pfandleihe = .insoweitEigentuemlich ∧
+    abs3 true (.aifm true) = .insoweitEigentuemlich ∧ abs3 false (.aifm true) = .keine ∧
+    abs3 true (.aifm false) = .keine ∧ abs3 true (.drittlandBoersemitglied true true) = .insoweitEigentuemlich ∧
+    abs3 true (.drittlandBoersemitglied false true) = .keine ∧ abs3 true (.drittlandBoersemitglied true false) = .keine ∧
+    abs3 false (.drittlandBoersemitglied true true) = .keine := by
   decide
 
 /-! ## Abs 4 bis 7 und 10 -/

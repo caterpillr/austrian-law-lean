@@ -222,6 +222,16 @@ theorem bwg_zuruecklegung :
     erlischt .zuruecklegung false true = false ∧ erlischt .zeitablauf false false = true := by
   decide
 
+/-- **Jeder Erlöschensgrund:** Zeitablauf, auflösende Bedingung, Verschmelzung und Sitzverlegung wirken ohne Weiteres;
+    Aufnahme am letzten Tag ist rechtzeitig; die WAG-Überleitung braucht Beschränkung und Schwellen zusammen. -/
+theorem bwg_erloeschen_je_grund :
+    erlischt .aufloesendeBedingung false false = true ∧ erlischt .verschmelzungSpaltungEinbringung false false = true ∧
+    erlischt .sitzverlegungSeSce false false = true ∧
+    nichtAufgenommen ⟨2027, 1, 15⟩ (some ⟨2028, 1, 15⟩) ⟨2029, 1, 1⟩ = false ∧
+    inWagKonzessionUeberzufuehren { musterLage with fuenfJahreUnterSchwellen := true } true = false ∧
+    inWagKonzessionUeberzufuehren { musterLage with nurHandelOderLoroemission := true } true = false := by
+  decide
+
 /-! ## Auflösungsbeschluss (§ 7a) -/
 
 /-- § 7a Abs 1: Letzter Tag, an dem die FMA schriftlich zu informieren ist. * @key p7a/abs1/satz1 -/

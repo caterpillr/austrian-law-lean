@@ -218,6 +218,19 @@ theorem bwg_mandate_grenze :
     mandateEingehalten true false false [{ gl with verbund := some 3 }, { ar with verbund := some 3 }, ar, ar] = .offen := by
   decide
 
+/-- **Gemischte Verbünde:** Zwei Leitungen in einem Verbund zählen einmal; die offene Zone reicht genau bis zu einer Leitung
+    und zwei Aufsichtsräten zusammen mit dem gemischten Verbund; mit Genehmigung drei Aufsichtsräte, nicht vier. -/
+theorem bwg_mandate_verbuende :
+    let gl : Mandat := { musterMandat with funktion := .geschaeftsfuehrend }
+    let ar : Mandat := musterMandat
+    let gv : Mandat := { gl with verbund := some 1 }
+    let av : Mandat := { ar with verbund := some 1 }
+    mandateEingehalten true false false [gv, gv] = .ja ∧ mandateEingehalten true false false [gl, gv, gv] = .nein ∧
+    mandateEingehalten true false false [gl, gv, av] = .offen ∧ mandateEingehalten true false false [gv, av, ar, ar] = .offen ∧
+    mandateEingehalten true false false [gl, gv, av, ar] = .offen ∧ mandateEingehalten true false false [gl, gl, gv, av] = .nein ∧
+    mandateEingehalten true false false [gl, gv, av, ar, ar] = .nein ∧ mandateEingehalten true true false [gl, ar, ar, ar, ar] = .nein := by
+  decide
+
 /-! ## Erhebliche Bedeutung (Abs 4) -/
 
 /-- § 5 Abs 4: von erheblicher Bedeutung. `summenDerLetztenDrei` sind die Bilanzsummen in Euro (Vorsorgekassen ohne
@@ -395,7 +408,11 @@ theorem bwg_konzession_erteilen :
     konzessionZuErteilen { musterAntrag with rechtsform := .andere } = .nein ∧
     konzessionZuErteilen { musterAntrag with kapitalFreiImInland := false } = .nein ∧
     konzessionZuErteilen { musterAntrag with vorsorgekasse := true, anfangskapitalEuro := 1500000 } = .ja ∧
-    konzessionZuErteilen { musterAntrag with nichtDurchWagGesperrt := false } = .nein := by
+    konzessionZuErteilen { musterAntrag with nichtDurchWagGesperrt := false } = .nein ∧
+    konzessionZuErteilen { musterAntrag with geschaeftsleiter :=
+      [{ musterGeschaeftsleiter with tatsachenZweifel := true }, musterGeschaeftsleiter] } = .nein ∧
+    konzessionZuErteilen { musterAntrag with geschaeftsleiter :=
+      [{ musterGeschaeftsleiter with genugZeit := .nein }, musterGeschaeftsleiter] } = .nein := by
   decide
 
 /-! ## Laufende Prüfung und Folgen (Abs 1a, 1b) -/

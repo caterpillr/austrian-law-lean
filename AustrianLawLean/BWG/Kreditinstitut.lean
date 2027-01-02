@@ -34,6 +34,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 OGH RS0121134 (6Ob110/06d) zur Gewerblichkeit: »Für die Frage, ob ein Bankgeschäft gewerbsmäßig betrieben wird, ist auf den Gewerbebegriff des Umsatzsteuerrechts abzustellen.« Gewerbsmäßig ist danach eine Tätigkeit, die nachhaltig auf Einnahmen gerichtet ist; gelegentliche gleichartige Geschäfte ohne inneren Zusammenhang sind nicht nachhaltig, eine einmalige Tätigkeit aber dann, wenn sie auf Wiederholung ausgelegt ist (`gewerblich`). Die Entscheidung ist zum BWG ergangen.
 
+VwGH 2013/17/0242 (ECLI:AT:VWGH:2013:2013170242.X10) zur Gewerblichkeit: »reicht eine bloß mittelbare Einnahmenerzielung zur
+Erfüllung des Gewerblichkeitsbegriffes nach § 1 Abs. 1 BWG aus« (`einnahmenerzielung` meint auch sie). Freundschaftliche
+Verbundenheit mit den Organen schließt die Gewerblichkeit von Darlehensaufnahmen nicht aus (ECLI:AT:VWGH:2013:2013170242.X09).
+Einmalige oder gelegentliche Kredite innerhalb einer Unternehmensgruppe ohne Geschäfte mit Dritten sind dagegen regelmäßig nicht
+gewerblich (VwGH 2008/17/0226, ECLI:AT:VWGH:2012:2008170226.X02); der Abschluss nur eines Geschäftes schließt die
+Gewerblichkeit nicht aus. Beim Handel für das Privatvermögen (Z 7) kommt es bei Gesellschaften, deren Rechtsform ein
+Privatvermögen nicht zulässt, auf die Abgrenzung zum Erwerb von Beteiligungen an (VwGH 2007/17/0208,
+ECLI:AT:VWGH:2010:2007170208.X05); `privatvermoegen` ist Eingabe.
+
 VwGH Ro 2017/02/0025 (ECLI:AT:VWGH:2018:RO2017020025.J05) zum Finanzinstitut: Die „Haupttätigkeit“ kann auch auf die einzelne
 Tätigkeit bezogen geprüft werden (wesentliches Merkmal oder bloße Vorbereitung und Nebenleistung), nicht nur mengenmäßig auf das
 Unternehmen. Deshalb ist die Haupttätigkeit hier eine Wertung.
@@ -45,7 +54,7 @@ Ro 2022/13/0032 (ECLI:AT:VWGH:2024:RO2022130032.J05) bestätigt das. VwGH Ro 201
 gelegentlich entgegengenommen werden. `einlagenUmstaende` bildet nur diese Merkmale ab.
 
 Abgefragt: Justiz „BWG §1“ (15 Treffer, erste 10 gelesen: die übrigen betreffen Wertpapier- und Girorecht und tragen hier
-nichts), VwGH „BWG §1“ (118 Treffer, erste 20 Rechtssätze gelesen), VfGH „BWG §1“ (0 Treffer). VwGH-Treffer zu anderen Fassungen
+nichts), VwGH „BWG §1“ (118 Treffer, die 100 neuesten gelesen), VfGH „BWG §1“ (0 Treffer). VwGH-Treffer zu anderen Fassungen
 (alte Z 19, Vorsorgekassen und Wettbewerbsrecht, Genussrechte, Umsatzsteuer) sind nicht übernommen. VwGH Ra 2021/02/0068 zu § 3
 siehe `Ausnahmen`.
 
@@ -426,7 +435,24 @@ theorem bwg_nebentaetigkeiten :
     erlaubtNachAbs3 [] (.hilfstaetigkeit .offen) = .offen ∧ erlaubtNachAbs3 [] (.kryptowerte false) = .nein ∧
     erlaubtNachAbs3 [.zahlungsmittel] .kartenzahlung = .ja ∧ erlaubtNachAbs3 [.zahlungsmittel] .egeld = .ja ∧
     erlaubtNachAbs3 [.vorsorgekassengeschaeft] .safes = .offen ∧ erlaubtNachAbs3 [.investmentgeschaeft] .safes = .offen ∧
-    erlaubtNachAbs3 [] .safes = .ja := by
+    erlaubtNachAbs3 [] .safes = .ja ∧
+    erlaubtNachAbs3 [] .wechselstube = .ja ∧ erlaubtNachAbs3 [] .finanztaetigkeit = .ja ∧
+    erlaubtNachAbs3 [] .finanztransfer = .ja ∧ erlaubtNachAbs3 [] .zadigNebentaetigkeit = .ja ∧
+    erlaubtNachAbs3 [] .wertpapierdienstleistung = .ja ∧
+    erlaubtNachAbs3 [.einlagengeschaeft] (.vermittlungBankgeschaeft .einlagengeschaeft) = .ja ∧
+    erlaubtNachAbs3 [.handel] (.vermittlungBankgeschaeft .handel) = .ja ∧
+    erlaubtNachAbs3 [.garantiegeschaeft] (.vermittlungBankgeschaeft .garantiegeschaeft) = .ja ∧
+    erlaubtNachAbs3 [] (.vermittlungBankgeschaeft .handel) = .nein := by
+  decide
+
+/-- **Keine Ausnahme:** Bei den Ziffern ohne eigene Ausnahme bleibt jeder gewerbliche Vorgang ein Bankgeschäft, und jeder
+    Vorgang gehört zu seiner Ziffer. -/
+theorem bwg_ziffern_ohne_ausnahme :
+    ([Vorgang.einlagen, .giro, .kredit, .diskont, .depot, .zahlungsmittel, .pfandbriefausgabe, .andereEmission, .bausparen,
+      .investmentfonds, .immobilienfonds, .anteilsfinanzierung, .geldmaklerei, .vorsorgekasse].all (fun v => !ausgenommen v)) = true ∧
+    ([Vorgang.einlagen, .giro, .kredit, .diskont, .depot, .zahlungsmittel, .loroemission true, .pfandbriefausgabe].map ziffer)
+      = [.einlagengeschaeft, .girogeschaeft, .kreditgeschaeft, .diskontgeschaeft, .depotgeschaeft, .zahlungsmittel,
+        .loroemission, .wertpapieremission] := by
   decide
 
 /-! ## Spieleinwand und Bürgschaftsform -/
