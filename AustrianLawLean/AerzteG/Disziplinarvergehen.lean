@@ -543,6 +543,8 @@ example : pruefe { muster with berufspflichtVerletzt := .nein, urteil := some �
     pruefe { muster with berufspflichtVerletzt := .nein, urteil := some ⟨true, false, [⟨7, 0⟩], []⟩ } = .offen ∧
     pruefe { muster with berufspflichtVerletzt := .nein, urteil := some ⟨true, false, [⟨1, 0⟩], []⟩ } = .keinVergehen := by
   decide
+example : sperrtStraftatbestand true .nein = .offen ∧ sperrtStraftatbestand true .offen = .offen ∧
+    sperrtStraftatbestand true .ja = .nein ∧ sperrtStraftatbestand false .nein = .nein := by decide
 example : pruefe { muster with anderweitigBestraft := true, ueberhang := .nein } = .offen ∧
     pruefe { muster with anderweitigBestraft := true, ueberhang := .ja } = .vergehen ∧
     pruefe { muster with anderweitigBestraft := true } = .offen := by decide
