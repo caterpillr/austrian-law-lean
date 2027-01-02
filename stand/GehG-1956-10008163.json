@@ -264,6 +264,84 @@
         "AustrianLawLean/VBG/HochschulEntgelt.lean"
       ],
       "notiz": "nur § 15 Abs 5 (Ruhen pauschalierter Nebengebühren)"
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "40b",
+      "dokumentnummer": "NOR40274365",
+      "hash": "sha256:453c21cbf2ecb3adeb8d9119791669957da591a95c4f32ef6515d0c5e37fb0b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Unteroffiziere.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR40274413",
+      "hash": "sha256:49a77141b6504ee6d8c144fdc20b7ef357aa0aa0acfe110735f02a51c1223fad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Unteroffiziere.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "NOR40274414",
+      "hash": "sha256:9c4ac41162afef227905066564caeff931451d9704a55f06172774e88fb0b50e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Unteroffiziere.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR40274428",
+      "hash": "sha256:7dd8478fa6202a5c03f084fe47156017c7a4a74d035f76f7ad2db7ca55b5e041",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Unteroffiziere.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "124",
+      "dokumentnummer": "NOR40274429",
+      "hash": "sha256:b32569bcae6afa25223b3cc2d8ecea78c1070ba2eb75a858016f125b63430a9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Unteroffiziere.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "131",
+      "dokumentnummer": "NOR40274431",
+      "hash": "sha256:2fe597e24dc3d611c9a01191980d65d526b4faec15ba480d634f4e1f019ee804",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VBG/Unteroffiziere.lean"
+      ]
     }
   ],
   "judikatur": [
