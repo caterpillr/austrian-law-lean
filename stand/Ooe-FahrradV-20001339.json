@@ -12,6 +12,9 @@
       "art": "§",
       "nummer": "1",
       "dokumentnummer": "LOO40026736",
+      "hash": "sha256:251d20ae681444c1bca80e8eeb4862700ba91214ea59f618451374926f58cc81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "historisch": [
         "LOO40025783"
       ],
@@ -27,6 +30,9 @@
       "art": "§",
       "nummer": "2",
       "dokumentnummer": "LOO40026737",
+      "hash": "sha256:7495e3a35759122930f7b8afa5c4d333d62a12f74ba64381041403559c28c45c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "historisch": [
         "LOO40025784"
       ],
@@ -42,6 +48,9 @@
       "art": "§",
       "nummer": "3",
       "dokumentnummer": "LOO40026738",
+      "hash": "sha256:805e8f1e24f142ae654ed1252d7cbc69418beef5e1a0b0d1e0fc997fe7dee2f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "historisch": [
         "LOO40025785"
       ],
@@ -58,6 +67,9 @@
       "art": "§",
       "nummer": "4",
       "dokumentnummer": "LOO40026739",
+      "hash": "sha256:28b0315e6cd4a23f71ae0f5bb06bb4669b28c714d51a82d3bf18fb8bdcb6447b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "historisch": [
         "LOO40025786"
       ],
@@ -73,6 +85,9 @@
       "art": "§",
       "nummer": "5",
       "dokumentnummer": "LOO40026740",
+      "hash": "sha256:c48bfb7be774af1eaba5fc1ce93699febedce396aaca13bd04b64242c872c1db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "historisch": [
         "LOO40025787"
       ],
@@ -88,6 +103,9 @@
       "art": "§",
       "nummer": "6",
       "dokumentnummer": "LOO40025788",
+      "hash": "sha256:8b3bec59c859392f540b00a9fa707c144e7246f421378f5919799cc531c047e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "notiz": "Inkrafttreten, nur als Nicht modelliert genannt",
       "dateien": [
         "AustrianLawLean/OoeFahrradV/Zurverfuegung.lean"
