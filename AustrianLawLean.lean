@@ -572,6 +572,7 @@ import AustrianLawLean.Alltagsfristen.KHVG
 import AustrianLawLean.Alltagsfristen.KKBBG
 import AustrianLawLean.Alltagsfristen.KrntFleischUG
 import AustrianLawLean.Alltagsfristen.KrntGTG
+import AustrianLawLean.Alltagsfristen.KrntHeizG
 import AustrianLawLean.Alltagsfristen.KrntHSchG
 import AustrianLawLean.Alltagsfristen.KrntKFSchG
 import AustrianLawLean.Alltagsfristen.KrntKJHKV
@@ -681,6 +682,7 @@ import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.Alltagsfristen.UG
 import AustrianLawLean.Alltagsfristen.UrhG
 import AustrianLawLean.Alltagsfristen.UVG
+import AustrianLawLean.Alltagsfristen.VBG10
 import AustrianLawLean.Alltagsfristen.VBG2
 import AustrianLawLean.Alltagsfristen.VBG3
 import AustrianLawLean.Alltagsfristen.VBG4
@@ -3172,6 +3174,7 @@ import AustrianLawLean.Fragen.DraussenUebersicht
 import AustrianLawLean.Fragen.Drohnen
 import AustrianLawLean.Fragen.Eherecht
 import AustrianLawLean.Fragen.Ehrungen2
+import AustrianLawLean.Fragen.EhrungenRest2
 import AustrianLawLean.Fragen.EhrungenStmk
 import AustrianLawLean.Fragen.EhrungenSymbole
 import AustrianLawLean.Fragen.EigentumErwerbFreizuegigkeit
@@ -3253,6 +3256,7 @@ import AustrianLawLean.Fragen.FischereiTirol
 import AustrianLawLean.Fragen.FischereiVertiefung
 import AustrianLawLean.Fragen.FischereiVorarlberg
 import AustrianLawLean.Fragen.Fleischuntersuchung
+import AustrianLawLean.Fragen.FleischuntersuchungLaender
 import AustrianLawLean.Fragen.Flugabgabe
 import AustrianLawLean.Fragen.FlurbereinigungPlan
 import AustrianLawLean.Fragen.FlurFristenKtn
@@ -3561,6 +3565,7 @@ import AustrianLawLean.Fragen.KriegsopferHinterbliebene
 import AustrianLawLean.Fragen.KriegsopferVerfahren
 import AustrianLawLean.Fragen.KrntGTG
 import AustrianLawLean.Fragen.KrntHeizG
+import AustrianLawLean.Fragen.KrntHeizVOGrenzwerte
 import AustrianLawLean.Fragen.Krypto
 import AustrianLawLean.Fragen.KtnDienstrechtUrlaub
 import AustrianLawLean.Fragen.KtnGemeindehaushalt
@@ -4010,6 +4015,7 @@ import AustrianLawLean.Fragen.TirGVBGEntlohnungssystem
 import AustrianLawLean.Fragen.TirGVBGTeilzeit
 import AustrianLawLean.Fragen.TirLehrerDienst
 import AustrianLawLean.Fragen.TirMindestsicherungVerfahren
+import AustrianLawLean.Fragen.TirolKrankenfuersorge
 import AustrianLawLean.Fragen.TirolRGV
 import AustrianLawLean.Fragen.TirWFGAlt
 import AustrianLawLean.Fragen.TirWFGMiete
@@ -4085,9 +4091,11 @@ import AustrianLawLean.Fragen.Vertragsbedienstete
 import AustrianLawLean.Fragen.VertragsbediensteteBeendigung
 import AustrianLawLean.Fragen.VertragsbediensteteBezuege
 import AustrianLawLean.Fragen.VertragsbediensteteBundAbwesenheit
+import AustrianLawLean.Fragen.VertragsbediensteteBundAltUniversitaet
 import AustrianLawLean.Fragen.VertragsbediensteteBundDienstvertrag
 import AustrianLawLean.Fragen.VertragsbediensteteBundEnde
 import AustrianLawLean.Fragen.VertragsbediensteteBundEntgelt
+import AustrianLawLean.Fragen.VertragsbediensteteBundUebergang
 import AustrianLawLean.Fragen.VertragsbediensteteOoeZeit
 import AustrianLawLean.Fragen.VertragsbediensteteUniversitaet
 import AustrianLawLean.Fragen.VertragshochschullehrpersonenBund
@@ -4126,6 +4134,7 @@ import AustrianLawLean.Fragen.WaffenStrafenUndReform
 import AustrianLawLean.Fragen.WaffenWeitergeben
 import AustrianLawLean.Fragen.WahlenLandGemeinde
 import AustrianLawLean.Fragen.Wahlkammern
+import AustrianLawLean.Fragen.WahlkammernKaernten
 import AustrianLawLean.Fragen.WahlkammernRest
 import AustrianLawLean.Fragen.WaldBegriff
 import AustrianLawLean.Fragen.WaldFlaechen
@@ -5394,6 +5403,10 @@ import AustrianLawLean.KrntFleischUG.Gesetz
 import AustrianLawLean.KrntFleischUG.Tarif
 import AustrianLawLean.KrntGTG.Teilung
 import AustrianLawLean.KrntHeizG.Begriffe
+import AustrianLawLean.KrntHeizG.Brennstoffe
+import AustrianLawLean.KrntHeizG.Entgelt
+import AustrianLawLean.KrntHeizG.Grenzwerte
+import AustrianLawLean.KrntHeizG.Sanierung
 import AustrianLawLean.KrntHeizG.Ueberpruefung
 import AustrianLawLean.KrntHeizG.Verordnung
 import AustrianLawLean.KrntHSchG.Hinweisgeber
@@ -5566,6 +5579,8 @@ import AustrianLawLean.KtnLSiG.Draussen
 import AustrianLawLean.KtnLSiG.Hundehaltung
 import AustrianLawLean.KtnLVwG.Bezuege
 import AustrianLawLean.KtnLVwG.Ruhestand
+import AustrianLawLean.KtnLWKWO.Fristen
+import AustrianLawLean.KtnLWKWO.Wahlrecht
 import AustrianLawLean.KtnLWO.Wahlrecht
 import AustrianLawLean.KtnMSchG.Finanzierung
 import AustrianLawLean.KtnMSchG.Schulgeld
@@ -7006,6 +7021,7 @@ import AustrianLawLean.SbgVAVbG.Volksbegehren
 import AustrianLawLean.SbgVergKG.Gebuehren
 import AustrianLawLean.SbgVergKG.Nachpruefung
 import AustrianLawLean.SbgWacheorganeG.Wacheorgane
+import AustrianLawLean.SbgWappen.Landeswappen
 import AustrianLawLean.SbgWFG.Eigentum
 import AustrianLawLean.SbgWFG.Einkommen
 import AustrianLawLean.SbgWFG.Einstellung
@@ -7128,6 +7144,7 @@ import AustrianLawLean.SlbgBauprodG.Zulassung
 import AustrianLawLean.SlbgBautenGrStBG.Befreiung
 import AustrianLawLean.SlbgBJG.Zulassung
 import AustrianLawLean.SlbgFiakerG.Unternehmen
+import AustrianLawLean.SlbgFleischUGV.Gebuehren
 import AustrianLawLean.SlbgTZG.Besamung
 import AustrianLawLean.SlbgTZG.Strafen
 import AustrianLawLean.SlbgTZG.Verfahren
@@ -7466,6 +7483,7 @@ import AustrianLawLean.StmkEinfG.Elementarholz
 import AustrianLawLean.StmkEinfG.Verfahren
 import AustrianLawLean.StmkFischG.Fangregeln
 import AustrianLawLean.StmkFischG.Fischerkarte
+import AustrianLawLean.StmkFleischUEV.Entschaedigung
 import AustrianLawLean.StmkFleischUGG.Gesetz
 import AustrianLawLean.StmkFleischUGV.Gebuehren
 import AustrianLawLean.StmkFTG.Fristen
@@ -8174,6 +8192,10 @@ import AustrianLawLean.TirNSchG.Baeume
 import AustrianLawLean.TirOBG.Bewilligung
 import AustrianLawLean.TirOBG.Strafen
 import AustrianLawLean.TirOBG.Verfahren
+import AustrianLawLean.TirolKrankenfuersorge.Gemeinsam
+import AustrianLawLean.TirolKrankenfuersorge.Innsbruck
+import AustrianLawLean.TirolKrankenfuersorge.Landesbeamte
+import AustrianLawLean.TirolKrankenfuersorge.Landeslehrer
 import AustrianLawLean.TirolRGV.Reisegebuehr
 import AustrianLawLean.TirolStrassenNum.Bezeichnung
 import AustrianLawLean.TirolStrassenNum.Nummerierung
@@ -8743,6 +8765,7 @@ import AustrianLawLean.VBG.Einstufung
 import AustrianLawLean.VBG.Entgeltschemata
 import AustrianLawLean.VBG.Entlohnung
 import AustrianLawLean.VBG.Freistellung
+import AustrianLawLean.VBG.GeheimhaltungBefristung
 import AustrianLawLean.VBG.Geltung
 import AustrianLawLean.VBG.HochschulEntgelt
 import AustrianLawLean.VBG.Hochschullehrpersonen
@@ -8753,14 +8776,23 @@ import AustrianLawLean.VBG.LehrpersonenKuendigung
 import AustrianLawLean.VBG.LehrpersonenPflichten
 import AustrianLawLean.VBG.Nebengebuehren
 import AustrianLawLean.VBG.PaedagogischerDienst
+import AustrianLawLean.VBG.Schlussbestimmungen
+import AustrianLawLean.VBG.Schulevaluation
 import AustrianLawLean.VBG.Schulleitung
 import AustrianLawLean.VBG.Schulqualitaetsmanagement
 import AustrianLawLean.VBG.SqmEntgelt
 import AustrianLawLean.VBG.StaffScientists
+import AustrianLawLean.VBG.Uebergangsrecht
+import AustrianLawLean.VBG.Ueberleitung
 import AustrianLawLean.VBG.Universitaetsassistenten
 import AustrianLawLean.VBG.Universitaetslehrer
 import AustrianLawLean.VBG.Universitaetsprofessoren
+import AustrianLawLean.VBG.Unteroffiziere
 import AustrianLawLean.VBG.Urlaub
+import AustrianLawLean.VBG.Vertragsassistenten
+import AustrianLawLean.VBG.VertragsassistentenEntgelt
+import AustrianLawLean.VBG.Vertragsdozenten
+import AustrianLawLean.VBG.Vertragsprofessoren
 import AustrianLawLean.VBG.Verwaltungspraktikum
 import AustrianLawLean.VBG.Verwendung
 import AustrianLawLean.VbgAbgG.Strafen

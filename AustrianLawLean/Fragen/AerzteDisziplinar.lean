@@ -97,7 +97,7 @@ theorem frage_aerzteg_wieder_arbeiten :
 
 /-! ## Für Ärztinnen und Ärzte -/
 
-/-- **Frage:** In Österreich: Der Disziplinarrat hat Sie schuldig erkannt und Ihnen das Erkenntnis zugestellt. Haben Sie für die Beschwerde vier Wochen?
+/-- **Frage:** In Österreich: Sie sind Ärztin oder Arzt, der Disziplinarrat hat Sie schuldig erkannt und Ihnen das Erkenntnis zugestellt. Haben Sie für die Beschwerde vier Wochen?
     **Antwort:** Ja. Die Beschwerde an das Verwaltungsgericht des Landes ist binnen vier Wochen ab Zustellung einzubringen (§ 7 Abs 4 VwGVG).
     Bringen Sie sie beim Disziplinarrat ein (§ 12 VwGVG).
     War die Verhandlung ohne Sie, gibt es daneben den Einspruch an die Disziplinarkommission bei einem unabweislichen Hindernis (§ 157).

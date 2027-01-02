@@ -2049,6 +2049,8 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "TirolKrankenfuersorge": 2,  # AustrianLawLean/Fragen/TirolKrankenfuersorge.lean
+    "FleischuntersuchungLaender": 3,  # AustrianLawLean/Fragen/FleischuntersuchungLaender.lean
     "AerzteAusbildung": 1,  # AustrianLawLean/Fragen/AerzteAusbildung.lean (Turnus, Facharztausbildung, Anerkennung; §§ 1 bis 15 ÄrzteG)
     "AerzteDisziplinar": 1,  # AustrianLawLean/Fragen/AerzteDisziplinar.lean (Anzeige, Strafen, Verjährung; §§ 136 bis 194 ÄrzteG)
     "AerzteKammerUndFonds": 1,  # AustrianLawLean/Fragen/AerzteKammerUndFonds.lean (Mitgliedschaft, Wohlfahrtsfonds, Schlichtung; §§ 66 bis 116a ÄrzteG)
@@ -2386,10 +2388,12 @@ FRAGEN_GRUPPE = {
     "Vertragsbedienstete": 2,  # AustrianLawLean/Fragen/Vertragsbedienstete.lean (Landesrecht: Landes-Vertragsbedienstete)
     "VertragsbediensteteBundEntgelt": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBundEntgelt.lean (VBG §§ 10 bis 22b, Bund)
     "VertragsbediensteteBundDienstvertrag": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBundDienstvertrag.lean (VBG §§ 4 bis 7, Bund)
+    "VertragsbediensteteBundAltUniversitaet": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBundAltUniversitaet.lean (VBG §§ 50 bis 58e, Bund)
     "VertragslehrpersonenBund": 2,  # AustrianLawLean/Fragen/VertragslehrpersonenBund.lean (VBG §§ 37 bis 47d, Bund)
     "VertragsbediensteteBundEnde": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBundEnde.lean (VBG §§ 30 bis 36e, Bund)
     "VertragsbediensteteUniversitaet": 2,  # AustrianLawLean/Fragen/VertragsbediensteteUniversitaet.lean (VBG §§ 49a bis 49v, Bund)
     "VertragsbediensteteBundAbwesenheit": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBundAbwesenheit.lean (VBG §§ 23 bis 29p, Bund)
+    "VertragsbediensteteBundUebergang": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBundUebergang.lean (VBG §§ 79 bis 100, Bund)
     "VertragshochschullehrpersonenBund": 2,  # AustrianLawLean/Fragen/VertragshochschullehrpersonenBund.lean (VBG §§ 48 bis 48y, Bund)
     "SbgLandesbedienstete": 2,  # AustrianLawLean/Fragen/SbgLandesbedienstete.lean (Landesrecht: Vertragsbedienstete Salzburg)
     "SbgLandesdienstAuszeiten": 2,  # AustrianLawLean/Fragen/SbgLandesdienstAuszeiten.lean (Landesrecht: Auszeiten im Salzburger Landesdienst)
@@ -2685,6 +2689,9 @@ FRAGEN_GRUPPE = {
     "ZulagenBund": 3,  # AustrianLawLean/Fragen/ZulagenBund.lean (Einsatzzulage im Bundesheer, Prüfungstaxen des Bundes)
     "IPPCAnlagen": 6,  # AustrianLawLean/Fragen/IPPCAnlagen.lean (Bgld. IAG, Ktn. IPPC-AnlG)
     "Fleischuntersuchung": 2,  # AustrianLawLean/Fragen/Fleischuntersuchung.lean (Kärnten, Steiermark)
+    "EhrungenRest2": 7,  # AustrianLawLean/Fragen/EhrungenRest2.lean (Salzburger Landeswappen: Führung, Erlöschen, Sitzverlegung)
+    "WahlkammernKaernten": 7,  # AustrianLawLean/Fragen/WahlkammernKaernten.lean (K-LWKWO 1991, Kärnten)
+    "KrntHeizVOGrenzwerte": 3,  # AustrianLawLean/Fragen/KrntHeizVOGrenzwerte.lean (K-HeizVO: Grenzwerte, Brennstoffe, Sanierung, Entgelt)
     "OoGemUnfallVO": 2,  # AustrianLawLean/Fragen/OoGemUnfallVO.lean (OÖ Abfindung Gemeinde-Unfallfürsorge)
     "Stadtrechte": 1,  # AustrianLawLean/Fragen/Stadtrechte.lean (Villacher Stadtrecht K-VStR 1998, Sportbeirat-Statut Vorarlberg)
     "ElektrizitaetLaender": 2,  # AustrianLawLean/Fragen/ElektrizitaetLaender.lean (Strafen Salzburg und Vorarlberg)
