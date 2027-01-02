@@ -483,6 +483,7 @@ example : sektion .angestellte beide = some .turnus ∧ sektion .angestellte { b
     sektion .angestellte { beide with selbstaendig := false } = some .turnus ∧
     sektion .angestellte { beide with selbstaendig := false, turnus := false } = none := by decide
 example : sektion .niedergelassene { beide with letzteEintragung := .fachaerzte } = some .fachaerzte ∧
+    sektion .niedergelassene { beide with letzteEintragung := .fachaerzte, eigeneWahl := some .allgemein } = some .allgemein ∧
     sektion .niedergelassene { beide with letzteEintragung := .turnus } = none ∧
     sektion .niedergelassene { beide with allgemeinmedizin := false, approbiert := true } = none ∧
     sektion .niedergelassene { beide with allgemeinmedizin := false, approbiert := true, eigeneWahl := some .allgemein } = none ∧

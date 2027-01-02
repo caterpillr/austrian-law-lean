@@ -15,13 +15,16 @@ Zitate:
 
 ## Rechtsprechung
 
-RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §109"` und weitere, Rechtssätze mit Text): Treffer (Justiz/VwGH/VfGH): § 109 1/118/7, § 110a 0/1/0, § 111 0/27/0, § 112 1/50/2, § 115 0/0/0. Bei großen Trefferzahlen wurden nur die 20 jüngsten gelesen.
+RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §109"` und weitere, Rechtssätze mit Text): Treffer (Justiz/VwGH/VfGH): § 108 –/5/0 (alle zum ÄrzteG 1984, anderer Inhalt), § 108a –/3/2, § 109 1/118/7, § 110 –/1/0, § 110a 0/1/0, § 111 0/27/0, § 112 1/50/2, § 113 –/17/0, § 114 –/0/0, § 115 0/0/0, § 116 –/0/2, § 116a –/0/0 (–: Justiz ohne Treffer). Bei großen Trefferzahlen wurden nur die 20 jüngsten gelesen.
 
 * RS0127637 (OGH, 2Ob192/11s, 2012-01-19): »Das Verhältnis zwischen den Kammerangehörigen und der Landesärztekammer, der sie angehören, in Bezug auf den Wohlfahrtsfonds und die Pflicht zur Beitragsleistung ist öffentlich-rechtlicher Natur.«
 * VwGH Ra 2024/11/0022 (2025-03-25): Ermäßigung und Nachlass setzen die Mitgliedschaft voraus, dürfen vor der Festsetzung beantragt werden; Ersparnisse oder anderes Einkommen können entgegenstehen (`ermaessigung`).
 * VwGH Ra 2017/11/0061 (2017-07-31), 2013/11/0156, 2012/11/0214: Das Dienstverhältnis muss rechtlich (de iure) unkündbar sein; auch ein Anspruch nach dem ASVG genügt dann (`befreiungAbs1`).
 * VwGH Ra 2017/11/0048 (2018-06-15): Gleichwertigkeit nach § 112 Abs 2 im Sinn des § 5 GSVG, kein Vergleich der konkreten Beträge (`Versorgung`).
 * VwGH Ro 2014/11/0103 (2015-12-14, zu einer Satzung): Die Grenze des § 109 Abs 3 betrifft laufende Jahresbeiträge, nicht die Nachzahlung.
+* VwGH 2012/11/0082 (2015-04-27): Beiträge schreibt der Verwaltungsausschuss mit Bescheid vor; Dritte dürfen ihn unterstützen, aber nicht an seiner Stelle beschließen oder genehmigen. Ohne Genehmigung liegt kein Bescheid vor (§ 113 Abs 1).
+* VwGH 2009/11/0167 (2012-04-24): Der Beschwerdeausschuss entscheidet nur über Beschwerden, nicht in erster Instanz (damalige Fassung des § 113 Abs 4; der heutige Text kennt keinen Beschwerdeausschuss mehr).
+* VwGH 2010/11/0152 (2013-04-26, Satzung Steiermark): Rückstände werden von Leistungen nicht von selbst abgezogen; es braucht eine Aufrechnungserklärung, die die Gegenforderung bezeichnet (`abzug`).
 * VwGH Ro 2014/11/0057 (2015-12-14): Befreiung nur zu Teilen ist zulässig.
 
 * **VfGH E3591/2025** (2026-09-29, `ECLI:AT:VFGH:2026:E3591.2025`): Ablehnung der Behandlung einer Beschwerde gegen Pensionssicherungsbeiträge nach § 109 Abs 8, keine Sachentscheidung; siehe

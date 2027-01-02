@@ -92,7 +92,7 @@ theorem frage_aerzteg_fonds_pension :
 /-- **Frage:** In Österreich: Wegen einer längeren Krankheit ist Ihr Einkommen eingebrochen. Muss die Kammer Ihre Fondsbeiträge ermäßigen?
     **Antwort:** Offen. Die Satzung kann auf Antrag eine Ermäßigung oder in Härtefällen den Nachlass vorsehen, und es kommt auf Ihre wirtschaftliche Lage an (§ 111).
     Vorhandene Ersparnisse oder anderes Einkommen können dagegen sprechen.
-    Daneben gibt es Krankenunterstützung nach der Satzung, höchstens für 52 Wochen (§ 106).
+    Daneben gibt es Krankenunterstützung nach der Satzung, höchstens für 52 Wochen (§ 106); viele Satzungen setzen dafür eine Antragsfrist, nach der der Anspruch verfällt.
     Stellen Sie beide Anträge beim Wohlfahrtsfonds, den auf Ermäßigung auch schon vor der Festsetzung der Beiträge, und belegen Sie Einkommen und Ausgaben. -/
 theorem frage_aerzteg_beitrag_nachlass :
     WohlfahrtsfondsBeitraege.ermaessigung (some true) true .ja = .offen := by

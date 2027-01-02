@@ -17,7 +17,7 @@ Zitate:
 
 ## Rechtsprechung
 
-RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze mit Text). Treffer (Justiz/VwGH/VfGH): § 98 1/10/7, § 99 0/4/1, § 100 0/17/6, § 101 3/4/2, § 102 1/10/3, § 103 0/6/1, § 106 0/12/0.
+RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze mit Text). Treffer (Justiz/VwGH/VfGH): § 96 –/2/3, § 97 –/3/3, § 104 –/10/5, § 105 –/3/0, § 107 –/2/0 (je VwGH/VfGH, Justiz ohne Treffer), § 98 1/10/7, § 99 0/4/1, § 100 0/17/6, § 101 3/4/2, § 102 1/10/3, § 103 0/6/1, § 106 0/12/0.
 
 * VfGH V62/2014 (2014-12-02): Die Satzung darf die Invaliditätsversorgung nicht davon abhängig machen, dass alle Vorschreibungen gedeckt sind (`satzungsvoraussetzungenErfuellt`).
 * VwGH 2009/11/0233 (2011-05-24): Keine Berufsunfähigkeit, solange der Arzt ärztlich in anderer Weise tätig sein kann; Feststellung durch Sachverständige (`invaliditaetsversorgung`, Eingang `unfaehig`).
@@ -25,6 +25,11 @@ RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze m
 * VwGH Ra 2019/11/0021 (2019-03-13): Eine Lebensgemeinschaft begründet keine Witwenversorgung (`witwenversorgungAnspruch`).
 * VwGH Ro 2019/11/0008 (2020-07-15) und Ra 2017/11/0146: Die Unterhaltspflicht muss beim Tod bestehen und der Höhe nach bestimmbar sein (`frueherEheAnspruch`).
 * VwGH 2011/11/0185 (2013-11-21, zu einer Satzung): Der Anspruch der früheren Ehefrau hängt nicht von der Meldung einer Wiederverehelichung oder Zusatzbeiträgen ab; keine Verjährung vorgesehen.
+* VwGH 2003/11/0063 (2007-09-27, Satzung Tirol) und Ra 2017/11/0015 (2017-04-27, Satzung Niederösterreich): Die Satzung darf für den Antrag auf Krankenunterstützung eine Verfallsfrist setzen (in Tirol sechs Monate); wer sie versäumt, verliert den Anspruch. Im Modell Teil von `satzungErfuellt` (`krankenunterstuetzung`).
+* VwGH Ro 2015/11/0017 (2016-05-25, Satzung Niederösterreich): Krankenunterstützung wird zeitraumbezogen, nach Tagen beurteilt.
+* VwGH 2001/11/0369 (2002-05-28): Angehörige haben keinen eigenen Anspruch auf Ersatz von Krankenhauskosten; er steht dem Mitglied zu (`kostenbeitragHoechstens`).
+* VwGH 2003/11/0295 (2005-03-17, Satzung Wien): Auch Wahlkinder sind Waisen (`waisenversorgung`).
+* VwGH Ro 2014/11/0091 (2014-12-16): Ob es Bestattungsbeihilfe und Hinterbliebenenunterstützung gibt, entscheidet seit 1. Jänner 2006 die Satzung (`todesfallLeistung`).
 * VfGH G158/04 (2005-03-03): § 102 Abs 8 aufgehoben.
 * VfGH V211/2022 (2023-12-01): §§ 102 und 116 bestimmen die Satzungsermächtigung hinreichend.
 
