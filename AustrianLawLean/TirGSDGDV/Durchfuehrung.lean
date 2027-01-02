@@ -43,14 +43,17 @@ Suche nach dem Titel der Verordnung (Vwgh, Lvwg, Vfgh): keine Entscheidung gefun
 * **Kein Feiertags- oder Werktagsschutz:** Die Verordnung verschiebt keine Frist. Ob ein Feiertag das Ende verschiebt, sagt sie nicht.
 * **Sargtiefe und Grabtiefe als Messwert:** Die Funktionen nehmen Zentimeter als Eingabe; Messung und Einhaltung kontrolliert das Modell nicht.
 * **Wiederbelegung vor Ablauf (Lesart):** Der Satz „kann … nur erfolgen, wenn“ nennt eine notwendige Bedingung. Ist sie erfüllt, bleibt die Antwort offen:
-  Friedhofsordnung, Bewilligung und Einzelfall sind nicht geregelt. Ist sie nicht erfüllt, verlangt der Text vorher die Exhumierung und das Tieferlegen.
+  Das Gesetz selbst verlangt bei Erdgräbern mindestens zehn Jahre Ruhefrist, nennt keine Ausnahme für tief eingestellte Särge (§ 33 Abs 5
+  GSDG, Gesetzesnummer 20000193, Modul `TirGSDG.Bestattung`) und bestraft den Verstoß (§ 50 Abs 1 lit g GSDG). Ob die Ausnahme der
+  Verordnung daneben besteht, entscheidet das Modell nicht; auch Friedhofsordnung und Einzelfall bleiben offen. Ist sie nicht erfüllt, verlangt der Text vorher die Exhumierung und das Tieferlegen.
 
 ## Befunde
 
 * **Der Grabtiefe gilt der Mindestwert von 1,80 m (`grabtiefeGenuegt`):** Bei 1,79 m ist die Grabtiefe nicht ausreichend, bei 1,80 m genügt sie.
   Der Abstand zwischen Grabstellen muss mindestens 0,30 m betragen (`abstandGenuegt`).
 * **Wiederbelegung vor Ablauf braucht einen tiefen Sarg, sonst Exhumierung (`wiederbelegung`):** Drei Fälle stehen nebeneinander: die Ruhefrist ist
-  abgelaufen; vor Ablauf ist der frühere Sarg auf 2,20 m eingestellt (dann nicht ausgeschlossen); sonst ist vorher zu exhumieren und tiefer zu legen.
+  abgelaufen; vor Ablauf ist der frühere Sarg auf 2,20 m eingestellt (dann nach der Verordnung nicht ausgeschlossen, das Gesetz nennt
+  diese Ausnahme nicht); sonst ist vorher zu exhumieren und tiefer zu legen.
 * **Gruftfrist hängt vom Sarg ab (`gruftFristAbgelaufen`):** Metallsarg 50 Jahre, Holzsarg 25 Jahre.
 * **Urne nur verschlossen und in Erdgrab mit 50 cm oder in Urnenstätte (`aschenBeisetzungNachParagraph3`):** Das Verschließen ist Pflicht, der Ort hat
   zwei Möglichkeiten. Weitere Voraussetzungen des Gesetzes (Gesetzesnummer 20000193) sind nicht geprüft.
@@ -100,7 +103,8 @@ inductive Wiederbelegung where
   deriving DecidableEq, Repr
 
 /-- Wiederbelegung eines Grabes am Tag `heute` (§ 2 Abs 1). Die Ruhefrist läuft zehn Jahre ab der Beisetzung (`plusJahre`). Vor ihrem Ende
-    ist eine Wiederbelegung nur möglich, wenn der frühere Sarg mindestens in 2,20 m eingestellt war; sonst ist vorher zu exhumieren.
+    ist eine Wiederbelegung nach der Verordnung nur möglich, wenn der frühere Sarg mindestens in 2,20 m eingestellt war; sonst ist vorher
+    zu exhumieren. § 33 Abs 5 GSDG nennt diese Ausnahme nicht (siehe Annahmen).
     @key 10000014/p2/abs1 -/
 def wiederbelegung (beisetzung heute : Datum) (sargTiefeCm : Nat) : Wiederbelegung :=
   if (beisetzung.plusJahre 10).lt heute then .ruhefristAbgelaufen

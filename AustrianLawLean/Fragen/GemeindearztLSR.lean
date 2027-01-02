@@ -69,7 +69,7 @@ open AustrianLawLean.TirGSDGDV.Durchfuehrung in
 /-- **Frage:** Darf in Tirol ein Grab acht Jahre nach der Beisetzung wieder belegt werden?
     **Antwort:** Nein, nicht ohne Weiteres. Vor Ablauf der zehnjährigen Ruhefrist ist eine neue Belegung nur möglich, wenn der frühere Sarg mindestens
     in 2,20 m Tiefe eingestellt war (§ 2 Abs 1). Sonst muss vorher exhumiert und tiefer gelegt werden. Ist der Sarg so tief, bleibt die Frage
-    offen: Friedhofsordnung und Bewilligung sind nicht geregelt. Die Durchführungsverordnung von 1953 stützt sich auf eine frühere Fassung des Gesetzes. -/
+    offen: Das Gesetz verlangt bei Erdgräbern mindestens zehn Jahre Ruhefrist und nennt diese Ausnahme nicht (§ 33 Abs 5 Gemeindesanitätsdienstgesetz). Die Durchführungsverordnung von 1953 stützt sich auf eine frühere Fassung des Gesetzes. -/
 theorem frage_tirol_wiederbelegung :
     wiederbelegung ⟨2010, 3, 15⟩ ⟨2018, 3, 15⟩ 100 = .nurMitExhumierung ∧
     wiederbelegung ⟨2010, 3, 15⟩ ⟨2018, 3, 15⟩ 220 = .sargTiefNichtAusgeschlossen := by decide

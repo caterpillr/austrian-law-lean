@@ -42,3 +42,9 @@ fehlender Fall, 4 kleinere Unschärfe. Befunde der Klasse 1: keine.
 | 12 bis 14 | Antworten umformuliert. |
 | 15 | Kopf eingeschränkt. |
 | 16, 17 | Unter ‚Nicht modelliert‘ ergänzt; ‚Sargtiefe‘. |
+
+## Nachtrag der Schlussprüfung
+
+| Klasse | Fund | Was getan wurde |
+|---|---|---|
+| 2 | `wiederbelegung`, `frage_tirol_wiederbelegung`: § 33 Abs 5 GSDG (Gesetzesnummer 20000193) verlangt bei Erdgräbern mindestens zehn Jahre Ruhefrist ohne Ausnahme für tiefe Särge, der Verstoß ist strafbar (§ 50 Abs 1 lit g). Modul und Antwort nannten das nicht. | In Annahmen, Befund, Kommentar und Antwort genannt; das Ergebnis bleibt offen. |
