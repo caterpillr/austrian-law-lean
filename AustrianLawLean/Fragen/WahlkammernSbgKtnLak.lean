@@ -26,7 +26,7 @@ theorem sbg_frage_wahlalter_16 :
     Genügt das?
     **Antwort:** Nein. Ein Landeswahlvorschlag braucht wenigstens 50 Unterschriften von Wahlberechtigten (§ 20 Abs 2). -/
 theorem sbg_frage_unterschriften_49 :
-    AustrianLawLean.SbgLWKWO.Wahlrecht.unterschriftenAusreichend true 49 = false := by
+    AustrianLawLean.SbgLWKWO.Wahlrecht.unterschriftenAusreichend true 49 false = false := by
   decide
 
 /-- **Frage (Salzburg):** Der Wahltag ist Sonntag, der 28. März 2027. Sie reichen den Wahlvorschlag am 27. Februar 2027 ein.
@@ -37,20 +37,20 @@ theorem sbg_frage_wahlvorschlag_27_februar :
     AustrianLawLean.SbgLWKWO.Wahlrecht.wahlvorschlagRechtzeitig ⟨2027, 3, 28⟩ ⟨2027, 2, 27⟩ true = some false := by
   decide +kernel
 
-/-- **Frage (Kärnten):** Sie sind Landarbeiter in Kärnten, werden am Wahltag 16 Jahre alt und gehören zur Kammer. Dürfen Sie
-    bei der Landarbeiterkammerwahl wählen?
+/-- **Frage (Kärnten):** Sie sind Landarbeiter in Kärnten, werden am Wahltag 16 Jahre alt, gehören zur Kammer und sind nicht vom
+    Wahlrecht zum Landtag ausgeschlossen. Dürfen Sie bei der Landarbeiterkammerwahl wählen?
     **Antwort:** Ja. Die Staatsangehörigkeit spielt keine Rolle; es zählt das Alter am Wahltag (§ 4 Abs 1 lit c Kärntner
     Landarbeiterkammerwahlordnung). -/
 theorem ktn_frage_wahlalter_16 :
     AustrianLawLean.KtnLAKWO.Wahlrecht.wahlberechtigt ⟨2011, 3, 28⟩ ⟨2027, 3, 28⟩ true false = some true := by
   decide +kernel
 
-/-- **Frage (Kärnten):** Ihr Wahlvorschlag hat die Unterschrift eines Mitglieds der Vollversammlung und 19 weitere von
-    Wahlberechtigten. Reicht das?
+/-- **Frage (Kärnten):** Ihr Wahlvorschlag hat 19 Unterschriften von Wahlberechtigten und keine von Mitgliedern der
+    Vollversammlung. Reicht das?
     **Antwort:** Nein. Ein Wahlvorschlag braucht entweder die Unterstützung von mindestens zwei Mitgliedern der Vollversammlung oder
-    die von mindestens 20 Wahlberechtigten (§ 15 Abs 1). Ein Mitglied und 19 Wahlberechtigte erreichen keine der beiden Formen. -/
-theorem ktn_frage_unterstuetzung_1_und_19 :
-    AustrianLawLean.KtnLAKWO.Wahlrecht.unterstuetzungAusreichend 1 19 = false := by
+    die von mindestens 20 Wahlberechtigten (§ 15 Abs 1). 19 Wahlberechtigte erreichen keine der beiden Formen. -/
+theorem ktn_frage_unterstuetzung_19 :
+    AustrianLawLean.KtnLAKWO.Wahlrecht.unterstuetzungAusreichend 0 19 = false := by
   decide
 
 end AustrianLawLean.Fragen.WahlkammernSbgKtnLak

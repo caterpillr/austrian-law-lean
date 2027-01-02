@@ -38,7 +38,7 @@ Anlage (LGBl Nr 47/2025) nicht auf Änderungen an den gerechneten Stellen geprü
 ## Was nicht modelliert ist
 
 § 1 (Grundsätze), § 6 bis § 10 (Wahlbehörden), § 12 Abs 1, 3, 4 und §§ 12a bis 12c (Berichtigungsverfahren, außer der Einsichtsfrist
-in `Fristen.lean`), § 13 (Abschluss des Wählerverzeichnisses), § 14, § 16 (Bezeichnungen der Gruppen), § 17 Abs 2, 3 und 5
+in `Fristen.lean`), § 13 (Abschluss des Wählerverzeichnisses), § 4 Abs 2 (Kammerumlage bei Zweifeln an der Zugehörigkeit: eine Vermutung, die das Modell nicht rechnet; `kammerzugehoerig` ist die Feststellung), § 14, § 16 (Bezeichnungen der Gruppen), § 17 Abs 2, 3 und 5
 (Doppelunterstützung, Rückzug einzelner Unterstützungen, Namensgleichheit), § 18 Abs 2 bis 5 (Reihung der Gruppen), § 19 Abs 2 bis 4
 (Wahlkarte, Inhalt), § 20 bis § 27 (Stimmzettel, Stimmabgabe, Prüfung, Abschluss der Wahl, außergewöhnliche Ereignisse), § 30
 (Ersatzmitglieder), § 32 (Kosten), § 33 (Datenschutz). Die Zählung der Stimmen ist nicht gerechnet: das Modell nimmt die Summen
@@ -52,7 +52,7 @@ Im RIS kein Rechtssatz zur Landarbeiterkammerwahlordnung (Titelsuche ohne Treffe
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 4, 5, 15, 28 KtnLAKWO (Wahlrecht, Wählbarkeit, Unterstützung, Mandate) | `ktn_lak_wahlrecht_grenze`, `ktn_lak_unterstuetzung_grenze`, `ktn_lak_mandate_beispiel`
+-- Modultabelle: §§ 2, 4, 5, 15, 28 KtnLAKWO (Wahlrecht, Wählbarkeit, Unterstützung, Mandate)
 
 namespace AustrianLawLean.KtnLAKWO.Wahlrecht
 
@@ -62,7 +62,7 @@ open AustrianLawLean.Grundlagen
 def fassungAb : Datum := ⟨2025, 9, 1⟩
 
 /-- Anker vom 1. Februar bis 30. Juni 2020 rechnet das Modell nicht: COVID-19-VwBG und 1. COVID-19-JuBG haben Fristen
-gehemmt, und das Modell rechnet die Hemmung nicht. -/
+gehemmt, und das Modell rechnet die Hemmung nicht. Ohne Wirkung, solange die Fassung ab 2025 gerechnet wird. -/
 def rechenbar (t : Datum) : Bool := !(Datum.le ⟨2020, 2, 1⟩ t && Datum.le t ⟨2020, 6, 30⟩)
 
 /-- Gilt die hier gerechnete Fassung am Tag `t`, und rechnet das Modell den Tag? -/
@@ -73,7 +73,9 @@ def vollendet (geburt ziel : Datum) (n : Nat) : Bool := Datum.le (geburt.plusJah
 
 /-- § 4 Abs 1: wahlberechtigt ist, wer am Stichtag Kammerzugehöriger ist (lit a), am Stichtag nicht vom Wahlrecht zum Landtag ausgeschlossen
 ist (lit b), und spätestens am Tag der Wahl das 16. Lebensjahr vollendet hat (lit c). Die Zugehörigkeit und der Landtagsausschluss sind
-Eingaben am Stichtag. Das Wahlrecht hängt nicht an der Staatsangehörigkeit („ohne Unterschied der Staatsangehörigkeit“). -/
+Eingaben am Stichtag. Das Wahlrecht hängt nicht an der Staatsangehörigkeit („ohne Unterschied der Staatsangehörigkeit“). `kammerzugehoerig` ist die
+Feststellung nach lit a, nicht eine Zweifelslage: bei Zweifeln gilt Abs 2 (Kammerumlage), das Modell rechnet Abs 2 nicht, und ein
+`false` ist deshalb nur dann ein sicheres „nein“, wenn keine Zweifel bestehen. -/
 def wahlberechtigt (geburt wahltag : Datum) (kammerzugehoerig landtagAusgeschlossen : Bool) : Option Bool :=
   if geltend wahltag then some (vollendet geburt wahltag 16 && kammerzugehoerig && !landtagAusgeschlossen) else none
 
@@ -82,7 +84,9 @@ def waehlbar (geburt wahltag : Datum) (wahlberechtigtAmStichtag : Bool) : Option
   if geltend wahltag then some (vollendet geburt wahltag 18 && wahlberechtigtAmStichtag) else none
 
 /-- § 15 Abs 1 Satz 2: ein Wahlvorschlag braucht die Unterstützung von mindestens zwei Mitgliedern der Vollversammlung ODER von
-mindestens 20 Wahlberechtigten (eine Entweder-oder-Regel im Wortlaut). -/
+mindestens 20 Wahlberechtigten (eine Entweder-oder-Regel im Wortlaut). Lesart: `wahlberechtigte` zählt alle unterzeichnenden
+Wahlberechtigten, auch die Mitglieder, sofern sie wahlberechtigt sind; ein Mitglied, das selbst unterzeichnet, zählt dann doppelt.
+Die Frage, ob die Mitglieder in der Zahl der 20 mitzählen, ist offen (Dateikopf). -/
 def unterstuetzungAusreichend (mitglieder wahlberechtigte : Nat) : Bool :=
   decide (2 ≤ mitglieder) || decide (20 ≤ wahlberechtigte)
 
