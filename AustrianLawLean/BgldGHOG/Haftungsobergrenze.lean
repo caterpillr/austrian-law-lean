@@ -28,12 +28,12 @@ Die Bemessung ist die Einnahme des Jahres t-2, also eine Eingabe.
   zulässig genau dann, wenn 4 · S ≤ 3 · B. Damit entsteht kein Ergebnis `offen` aus der Rundung.
 * **Bemessungsgrundlage (§ 2 Abs 2).** Einnahmen an öffentlichen Abgaben nach den Abschnitten 92 und 93 der Anlage 2 VRV 2015 ohne
   Landesumlage, in Cent. Das Modell prüft die Abschnitte nicht; die Bemessung ist eine Eingabe.
-* **Summe ohne Umklassifizierung.** Nach § 5 Abs 2 Satz 1 gelten Umklassifizierungen nach ESVG 2010, die veränderte Zurechnungen von
-  Haftungen bewirken, und sonstige Passivüberschreitungen nicht als Überschreitung. `einhaltung` vergleicht die Summe, die der Aufrufer
-  übergibt; er übergibt ohne diese Effekte, sonst entscheidet die Einhaltung gegen den Wortlaut des § 5 Abs 2.
+* **Umklassifizierung.** Nach § 5 Abs 2 Satz 1 gelten Umklassifizierungen nach ESVG 2010, die veränderte Zurechnungen von
+  Haftungen bewirken, und sonstige Passivüberschreitungen nicht als Überschreitung. Ob eine Überschreitung allein darauf beruht, ist
+  eine Eingabe; eine nur teilweise darauf beruhende Überschreitung ist nicht aufgeteilt.
 * **Zurückführen mit 20 % (§ 5 Abs 1 Satz 2).** Gelesen als: Von den Verringerungen, die bis zum Erreichen der Obergrenze anfallen, darf
   höchstens ein Fünftel neu vergeben werden. Nach § 5 Abs 2 Satz 3 gilt dies nicht, wenn die Überschreitung aus einer Umklassifizierung
-  folgt; dann entscheidet der Aufrufer (Eingabe).
+  oder sonstigen Passivüberschreitung folgt (Eingabe).
 
 ## Rechtsprechung
 
@@ -46,9 +46,9 @@ der über den Wortlaut hinausgeht.
   sonstige Passivüberschreitung nimmt die Pflicht zur Rückführung weg (§ 5 Abs 2 Satz 1); die Überschreitung bleibt aber eine Tatsache.
 * **Die Einhaltung ist exakt, auch wenn 75 % kein ganzer Cent sind (`BgldGHOG.bgldghog_einhaltung_sieben_acht`).** Bei einer Bemessung von 10 Cent
   ist eine Summe von 7 Cent zulässig, 8 Cent nicht.
-* **Die Zulässigkeit einer neuen Haftung braucht alle Voraussetzungen (`BgldGHOG.zulaessig_nein_ohne_befristung`).** Fehlt die Befristung
-  oder der bestimmte Betrag, ist das Ergebnis „nein“, auch wenn das besondere Interesse feststeht. `zulaessig` prüft nur § 4 Abs 1, nicht
-  die Obergrenze des § 2.
+* **Die Zulässigkeit einer neuen Haftung braucht alle Voraussetzungen (`BgldGHOG.voraussetzungen_nein_ohne_befristung`).** Fehlt die Befristung
+  oder der bestimmte Betrag, ist das Ergebnis „nein“, auch wenn das besondere Interesse feststeht. `voraussetzungenErfuellt` prüft
+  nur § 4 Abs 1, nicht die Obergrenze des § 2 und nicht die Gemeindeordnung.
 
 ## Nicht modelliert
 
@@ -56,14 +56,13 @@ der über den Wortlaut hinausgeht.
 * § 2 Abs 1: die Summe aller Gemeinden und ihrer Ausgliederungen ist eine Eingabe.
 * § 3 Abs 1 bis 6 (Ausweis, Positionen 1 bis 3, Nominalbetrag, Solidarhaftung anteilig, wirtschaftliche Betrachtung nach der Richtlinie
   2011/85/EU): Ausweis und Anteile sind Tatsachen.
-* § 4 Abs 1 Z 1 (Nachweis der Verzinsung und Tilgung) und die Pflicht der Ausgliederungen nach § 4 Abs 1 Z 2 Satz 2: als Wertungen
-  Eingaben, nicht geprüft.
-* § 4 Abs 2 Satz 1 und 2 (Rückstellung in angemessenem Verhältnis, Einzelbeurteilung): Wertung, nicht geprüft.
-* § 4 Abs 2 Satz 3 (Planung im Voranschlag und im mittelfristigen Finanzplan nach § 66a Bgld. GemO 2003 oder den Stadtrechten): Verweis.
+* § 4 Abs 2 Satz 1 und 4 (Rückstellungen, Einzelbeurteilung): Wertung, nicht geprüft.
+* § 4 Abs 2 Satz 2 (Planung im Voranschlag und im mittelfristigen Finanzplan nach § 66a Bgld. GemO 2003 oder den Stadtrechten): Verweis.
 * § 5 Abs 2 Satz 2 („binnen angemessener Frist“): Wertung.
 * § 6 (Verweisungen auf BWG und VRV 2015 in den Fassungen von 2018): nicht nachvollzogen.
-* Neben diesem Gesetz stehen das Eisenstädter Stadtrecht 2003 (LBG 20000222) und die Verordnung über die Bildung von Hegeringen (LBG 20000734).
-  Beide sind nicht gelesen; die Funktionen gelten für den Wortlaut dieses Gesetzes.
+* Neben diesem Gesetz steht die Gemeindeordnung: § 73 Bgld. GemO 2003 (Ausschluss von Haftungen, `BgldGO.Haushaltsfuehrung`) und die
+  Genehmigung der Landesregierung nach § 87; beide sind hier nicht geprüft. Das Eisenstädter Stadtrecht 2003 ist nicht gelesen.
+  Die Vorgängerverordnung LGBl. Nr. 58/2012 ist nicht modelliert.
 
 -/
 
@@ -78,24 +77,28 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 @key p2/abs2
 @key p7
 -/
-def einhaltung (rechnungsjahr summeCent bemessungCent : Nat) : Option Wertung :=
+def einhaltung (rechnungsjahr summeCent bemessungCent : Nat) (durchUmklassifizierungOderPassiv : Bool) : Option Wertung :=
   if rechnungsjahr < 2019 then none
-  else some (if 4 * summeCent ≤ 3 * bemessungCent then ja else nein)
+  else some (if 4 * summeCent ≤ 3 * bemessungCent || durchUmklassifizierungOderPassiv then ja else nein)
 
-/-- § 5 Abs 1 Satz 1 und Abs 2 Satz 1: Eine Überschreitung ist zurückzuführen, außer sie beruht auf einer Umklassifizierung oder auf
-einer sonstigen Passivüberschreitung (Tatsache, Eingabe).
-@key p5/abs1
-@key p5/abs2
+/-- § 5 Abs 1 Satz 1 und Abs 2 Satz 1 (ab Rechnungsjahr 2019, vorher `none`): Eine Überschreitung (4 · Summe > 3 · Bemessung) ist
+zurückzuführen, außer sie beruht auf einer Umklassifizierung oder auf einer sonstigen Passivüberschreitung (Tatsache, Eingabe).
+@key p5/abs1/satz1
+@key p5/abs2/satz1
+@nicht-modelliert p5/abs2/satz2: Anstreben der Reduktion binnen angemessener Frist nach den wirtschaftspolitischen Möglichkeiten, Wertung
 -/
-def reduktionspflichtig (summeCent hogCent : Nat) (durchUmklassifizierungOderPassiv : Bool) : Bool :=
-  decide (hogCent < summeCent) && !durchUmklassifizierungOderPassiv
+def reduktionspflichtig (rechnungsjahr summeCent bemessungCent : Nat) (durchUmklassifizierungOderPassiv : Bool) : Option Bool :=
+  if rechnungsjahr < 2019 then none
+  else some (decide (3 * bemessungCent < 4 * summeCent) && !durchUmklassifizierungOderPassiv)
 
-/-- § 5 Abs 1 Satz 2 (Lesart, siehe Kopf): Neu vergeben werden höchstens 20 % der Verringerung, ganzzahlig 5 · neu ≤ Verringerung.
-Die Verringerung zählt nur bis zum Erreichen der Obergrenze; das ist Eingabe.
-@key p5/abs1
+/-- § 5 Abs 1 Satz 2 und Abs 2 Satz 3 (Lesart, siehe Kopf): Neu vergeben werden höchstens 20 % der Verringerung, ganzzahlig
+5 · neu ≤ Verringerung. Beruht die Überschreitung auf einer Umklassifizierung oder sonstigen Passivüberschreitung, ist diese
+Grenze nicht anzuwenden. Die Verringerung zählt nur bis zum Erreichen der Obergrenze (Eingabe).
+@key p5/abs1/satz2
+@key p5/abs2/satz3
 -/
-def neuvergabeZulaessig (verringerungCent neuCent : Nat) : Bool :=
-  decide (5 * neuCent ≤ verringerungCent)
+def neuvergabeZulaessig (verringerungCent neuCent : Nat) (durchUmklassifizierungOderPassiv : Bool) : Bool :=
+  durchUmklassifizierungOderPassiv || decide (5 * neuCent ≤ verringerungCent)
 
 /-- § 4 Abs 1 Z 1 und 2: Eingaben einer neuen Haftung. Die Wertungen haben die Voreinstellung `offen`, die Tatsachen sind
 Pflichtfelder. -/
@@ -105,11 +108,12 @@ structure NeueHaftung where
   befristet : Bool
   betragZiffernmaessig : Bool
 
-/-- § 4 Abs 1 (nur die Voraussetzungen dieses Absatzes, nicht die Obergrenze des § 2): Zulässig nur, wenn die Haftung befristet ist und
-einen ziffernmäßig bestimmten Betrag hat; dann entscheiden die beiden Wertungen. Fehlt eine Tatsache, ist das Ergebnis `nein`.
+/-- Die Voraussetzungen des § 4 Abs 1 (nicht die Obergrenze des § 2 und nicht die Genehmigung nach der Gemeindeordnung): Nötig
+sind Befristung und ziffernmäßig bestimmter Betrag; dann entscheiden die beiden Wertungen. Fehlt eine Tatsache, ist das Ergebnis
+`nein`. `ja` heißt nur „§ 4 Abs 1 steht nicht entgegen“.
 @key p4/abs1
 -/
-def zulaessig (h : NeueHaftung) : Wertung :=
+def voraussetzungenErfuellt (h : NeueHaftung) : Wertung :=
   if h.befristet && h.betragZiffernmaessig then und h.besonderesInteresse h.verzinsungTilgungNachgewiesen else nein
 
 /-- § 4 Abs 2 Satz 3 („insbesondere dann überwiegend wahrscheinlich, wenn eine Haftung für den jeweiligen Rechtsträger bereits einmal in
@@ -123,21 +127,21 @@ def wahrscheinlichInAnspruch (einmalInAnspruchGenommen : Bool) (sonst : Wertung)
 
 /-- Grenzfall: Bei Summe gleich Obergrenze ist die Einhaltung gegeben, einen Cent darüber nicht. -/
 theorem bgldghog_einhaltung_grenze :
-    einhaltung 2019 750000000 1000000000 = some ja ∧ einhaltung 2019 750000001 1000000000 = some nein := by decide
+    einhaltung 2019 750000000 1000000000 false = some ja ∧ einhaltung 2019 750000001 1000000000 false = some nein := by decide
 
 /-- Beispiel ohne ganzen Cent: Bei 10 Cent Bemessung sind 7 Cent zulässig (7,5 Cent Obergrenze), 8 Cent nicht. -/
 theorem bgldghog_einhaltung_sieben_acht :
-    einhaltung 2019 7 10 = some ja ∧ einhaltung 2019 8 10 = some nein := by decide
+    einhaltung 2019 7 10 false = some ja ∧ einhaltung 2019 8 10 false = some nein := by decide
 
 /-- Vor dem Geltungsbeginn nicht geregelt. -/
-theorem einhaltung_vor_2019 : einhaltung 2018 0 1000000000 = none := by decide
+theorem einhaltung_vor_2019 : einhaltung 2018 0 1000000000 false = none := by decide
 
 /-- Allgemein: Ab 2019 ist die Einhaltung genau dann `nein`, wenn 4 · Summe größer als 3 · Bemessung ist. -/
 theorem bgldghog_einhaltung_nein_iff (t summe b : Nat) (hj : 2019 ≤ t) :
-    einhaltung t summe b = some nein ↔ 3 * b < 4 * summe := by
+    einhaltung t summe b false = some nein ↔ 3 * b < 4 * summe := by
   have ht : ¬ t < 2019 := by omega
   unfold einhaltung
-  simp only [ht, ↓reduceIte]
+  simp only [ht, ↓reduceIte, Bool.or_false, decide_eq_true_eq]
   by_cases hs : 4 * summe ≤ 3 * b
   · have h' : ¬ 3 * b < 4 * summe := by omega
     simp [hs, h']
@@ -145,30 +149,36 @@ theorem bgldghog_einhaltung_nein_iff (t summe b : Nat) (hj : 2019 ≤ t) :
     simp [hs, h']
 
 /-- Beispiel Reduktion: Überschreitung durch Umklassifizierung oder Passivüberschreitung ist keine Pflicht, sonst schon. -/
-theorem bgldghog_reduktion_umklassifizierung : reduktionspflichtig 100 50 true = false := by decide
-theorem bgldghog_reduktion_pflicht : reduktionspflichtig 100 50 false = true := by decide
+theorem bgldghog_reduktion_umklassifizierung : reduktionspflichtig 2019 100 100 true = some false := by decide
+theorem bgldghog_reduktion_pflicht : reduktionspflichtig 2019 100 100 false = some true := by decide
+
+/-- Eine Überschreitung nur durch Umklassifizierung oder Passivüberschreitung verletzt die Obergrenze nicht (§ 5 Abs 2). -/
+theorem bgldghog_passiv_kein_verstoss : einhaltung 2019 8 10 true = some ja := by decide
 
 /-- Grenzfall 20 %: Bei 100 Cent Verringerung darf 20 neu vergeben werden, 21 nicht. -/
-theorem bgldghog_neuvergabe_grenze : neuvergabeZulaessig 100 20 = true ∧ neuvergabeZulaessig 100 21 = false := by decide
+theorem bgldghog_neuvergabe_grenze : neuvergabeZulaessig 100 20 false = true ∧ neuvergabeZulaessig 100 21 false = false ∧
+    neuvergabeZulaessig 100 21 true = true := by decide
 
 /-- Allgemein: Die Neuvergabe ist zulässig genau dann, wenn sie höchstens ein Fünftel der Verringerung ist. -/
-theorem bgldghog_neuvergabe_iff (v n : Nat) : neuvergabeZulaessig v n = true ↔ 5 * n ≤ v := by
+theorem bgldghog_neuvergabe_iff (v n : Nat) : neuvergabeZulaessig v n false = true ↔ 5 * n ≤ v := by
   unfold neuvergabeZulaessig
   simp
 
 /-- Ohne Befristung ist die neue Haftung nicht zulässig, auch wenn das besondere Interesse feststeht. -/
-theorem zulaessig_nein_ohne_befristung (h : NeueHaftung) (hb : h.befristet = false) : zulaessig h = nein := by
-  simp [zulaessig, hb]
+theorem voraussetzungen_nein_ohne_befristung (h : NeueHaftung) (hb : h.befristet = false) : voraussetzungenErfuellt h = nein := by
+  simp [voraussetzungenErfuellt, hb]
 
 /-- Beispiel: befristet, bestimmter Betrag und beide Wertungen bejaht ergibt `ja`. -/
-theorem zulaessig_ja_beispiel :
-    zulaessig { befristet := true, betragZiffernmaessig := true, besonderesInteresse := ja
-                verzinsungTilgungNachgewiesen := ja } = ja := by decide
+theorem voraussetzungen_ja_beispiel :
+    voraussetzungenErfuellt
+      { befristet := true, betragZiffernmaessig := true,
+        besonderesInteresse := ja, verzinsungTilgungNachgewiesen := ja } = ja := by decide
 
 /-- Nicht-Leerheit: Ein offenes besonderes Interesse bleibt offen. -/
-theorem zulaessig_offen_beispiel :
-    zulaessig { befristet := true, betragZiffernmaessig := true
-                verzinsungTilgungNachgewiesen := ja } = offen := by decide
+theorem voraussetzungen_offen_beispiel :
+    voraussetzungenErfuellt
+      { befristet := true, betragZiffernmaessig := true,
+        verzinsungTilgungNachgewiesen := ja } = offen := by decide
 
 /-- Eine frühere Inanspruchnahme macht die Wahrscheinlichkeit zu `ja`. -/
 theorem wahrscheinlich_nach_frueherer_inanspruchnahme (s : Wertung) :
