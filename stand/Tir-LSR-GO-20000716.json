@@ -12,6 +12,9 @@
       "art": "§",
       "nummer": "1",
       "dokumentnummer": "LTI40040912",
+      "hash": "sha256:a5fd928f0409d7dbc47b617ba991575bf001cf198fc864838d60bf6b3138ea7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/TirLSRGO/Geschaeftsordnung.lean"
       ]
@@ -23,6 +26,9 @@
       "art": "§",
       "nummer": "2",
       "dokumentnummer": "LTI40040913",
+      "hash": "sha256:7757a4f750c1f10f4cc44b5b7d0ef55b9463a39c705e6f21e7715bcab392f09a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/TirLSRGO/Geschaeftsordnung.lean"
       ]
@@ -34,6 +40,9 @@
       "art": "§",
       "nummer": "3",
       "dokumentnummer": "LTI40040914",
+      "hash": "sha256:c92c4d042571d7537baf8f8367879105f9206ee8abaf0adb4dc237c306652281",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/TirLSRGO/Geschaeftsordnung.lean"
       ]
@@ -45,6 +54,9 @@
       "art": "§",
       "nummer": "4",
       "dokumentnummer": "LTI40051742",
+      "hash": "sha256:b52399d4a88199c039daf542174975a5280da9ee231104384a240600fbaf7603",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/TirLSRGO/Geschaeftsordnung.lean"
       ]
@@ -56,6 +68,9 @@
       "art": "§",
       "nummer": "5",
       "dokumentnummer": "LTI40040916",
+      "hash": "sha256:f9061b47a3380ce67b563a2b7745fb7b338686c00f0093614b69721083c20073",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/TirLSRGO/Geschaeftsordnung.lean"
       ]
@@ -67,6 +82,9 @@
       "art": "§",
       "nummer": "6",
       "dokumentnummer": "LTI40040917",
+      "hash": "sha256:a599fb6bdc99a40ba99fe6ac98ea22e9c2366b42f9b1563d35ffcf9e332aac95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/TirLSRGO/Geschaeftsordnung.lean"
       ]
@@ -78,6 +96,9 @@
       "art": "§",
       "nummer": "7",
       "dokumentnummer": "LTI40040918",
+      "hash": "sha256:db9ab20e747dd4571b1ff30a197bb71a9069082156cda6633d774219def6d003",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/TirLSRGO/Geschaeftsordnung.lean"
       ]
@@ -89,6 +110,9 @@
       "art": "§",
       "nummer": "8",
       "dokumentnummer": "LTI40040919",
+      "hash": "sha256:6d08192d4e0d32a148f79895967228d020ba5030a6b8e47c150683f5086bdbb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/TirLSRGO/Geschaeftsordnung.lean"
       ]
@@ -100,6 +124,9 @@
       "art": "§",
       "nummer": "9",
       "dokumentnummer": "LTI40040920",
+      "hash": "sha256:307ed2228e6c8479b324063874f5171879bdbf4ca8bdd2b015910935944d4215",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/TirLSRGO/Geschaeftsordnung.lean"
       ]

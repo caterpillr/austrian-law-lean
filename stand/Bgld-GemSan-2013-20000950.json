@@ -12,6 +12,9 @@
       "art": "§",
       "nummer": "1",
       "dokumentnummer": "LBG40014750",
+      "hash": "sha256:cf036ebd4fb9064ecc6f90fb2a7d8cf39fec09a603031ce8b56f7759253ce3d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/BgldGSG/Gesetz.lean"
       ]
@@ -23,6 +26,9 @@
       "art": "§",
       "nummer": "2",
       "dokumentnummer": "LBG40028494",
+      "hash": "sha256:6eeeadffa75ff5cf4cfd54ae1d1982d9264fd84fcb92f3c2ca0e067f2bbaff18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/BgldGSG/Gesetz.lean"
       ]
@@ -34,6 +40,9 @@
       "art": "§",
       "nummer": "3",
       "dokumentnummer": "LBG40014752",
+      "hash": "sha256:a2f5854b3888746457a9dcc6f68f0b82b632b124ebdce6e5c444847773dc2897",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/BgldGSG/Gesetz.lean"
       ]
@@ -45,6 +54,9 @@
       "art": "§",
       "nummer": "4",
       "dokumentnummer": "LBG40014753",
+      "hash": "sha256:edbf1dc9a78fc3cd42311125335539d0dc870df10c8b3e16a6d5a40959e17757",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/BgldGSG/Gesetz.lean"
       ]
@@ -56,6 +68,9 @@
       "art": "§",
       "nummer": "5",
       "dokumentnummer": "LBG40014754",
+      "hash": "sha256:b59dfbf608aa86e9b268e5d926c467938a43986a17a9a2d75b978977927cebb2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/BgldGSG/Gesetz.lean"
       ]
@@ -67,6 +82,9 @@
       "art": "§",
       "nummer": "6",
       "dokumentnummer": "LBG40028495",
+      "hash": "sha256:cbb8edfdaf965087560ee9f704aaf7af2c22985febbbed9f787c25d31d7ed462",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/BgldGSG/Gesetz.lean"
       ]

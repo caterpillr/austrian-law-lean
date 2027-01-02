@@ -12,9 +12,12 @@
       "art": "§",
       "nummer": "3",
       "dokumentnummer": "LTI40053534",
+      "hash": "sha256:0bb8020137006c99fc188fb3a13b779fb068e75cc24d577fae82f7471de95f9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "historisch": [
-        "LTI40052507",
-        "LTI40040596"
+        "LTI40040596",
+        "LTI40052507"
       ],
       "dateien": [
         "AustrianLawLean/TirLVAG/Landesvolksanwalt.lean"
@@ -27,6 +30,9 @@
       "art": "§",
       "nummer": "10",
       "dokumentnummer": "LTI40049094",
+      "hash": "sha256:097bb3ab6c708a8a24e993b2ad43cfb744d458c1df4eb10a71c18a2890d201c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "historisch": [
         "LTI40036250"
       ],

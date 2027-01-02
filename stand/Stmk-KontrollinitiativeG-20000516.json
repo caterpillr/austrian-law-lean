@@ -12,6 +12,9 @@
       "art": "§",
       "nummer": "1",
       "dokumentnummer": "LST40008226",
+      "hash": "sha256:e1034ffbb22ddb58feec7f5ab3beb5aec9b4a16d59a95e8b52ec7a16a03e7b25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "historisch": [
         "LST40021584"
       ],
@@ -26,6 +29,9 @@
       "art": "§",
       "nummer": "2",
       "dokumentnummer": "LST40008227",
+      "hash": "sha256:119ec193ece65d9277cd42782ca1c67d4b1e9f6ca799bf65ea753c6f6d8ab30a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/StmkKontrollG/Kontrollinitiative.lean"
       ]
@@ -37,6 +43,9 @@
       "art": "§",
       "nummer": "3",
       "dokumentnummer": "LST40008228",
+      "hash": "sha256:2ae77169f88eb1b441b1382ca16681299c630926d4c9461d3bbe6f6adfb6264a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "notiz": "ergänzend gelesen (Wahlberechtigung)",
       "dateien": [
         "AustrianLawLean/StmkKontrollG/Kontrollinitiative.lean"
@@ -49,6 +58,9 @@
       "art": "§",
       "nummer": "4",
       "dokumentnummer": "LST40021352",
+      "hash": "sha256:0d4215f76084dd5673cce804c8eea0dd569e6d65e668f6cab7cbb9f4c598dce7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "notiz": "ergänzend gelesen (Antragslisten, Abs 2 und 3)",
       "dateien": [
         "AustrianLawLean/StmkKontrollG/Kontrollinitiative.lean"
@@ -61,6 +73,9 @@
       "art": "§",
       "nummer": "5",
       "dokumentnummer": "LST40008230",
+      "hash": "sha256:da0bfdec00c41ce37ecd0b0867b917b40dd5f23b0cca0240c3c49b7be1f6cc0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/StmkKontrollG/Kontrollinitiative.lean"
       ]

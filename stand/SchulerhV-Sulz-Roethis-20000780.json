@@ -12,6 +12,9 @@
       "art": "§",
       "nummer": "2",
       "dokumentnummer": "LVB40010175",
+      "hash": "sha256:6bb2e259a3f27ed40b67251a5da385a7492d672e70a06c7f33de034a9f88fee4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/VlbgGemeindeverbaende/Schulerhalterverband.lean"
       ]
@@ -23,6 +26,9 @@
       "art": "§",
       "nummer": "3",
       "dokumentnummer": "LVB40010184",
+      "hash": "sha256:b624db98b41f3608fe2248322d1bbfebd1bfa3fbaeac1ff60ea2b5a26047c11c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/VlbgGemeindeverbaende/Schulerhalterverband.lean"
       ]
@@ -34,6 +40,9 @@
       "art": "§",
       "nummer": "4",
       "dokumentnummer": "LVB40010176",
+      "hash": "sha256:629b403b8328a0b1acd51ea0f92046585ee595bf82965602c57556cddaa6fce4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/VlbgGemeindeverbaende/Schulerhalterverband.lean"
       ]
@@ -45,6 +54,9 @@
       "art": "§",
       "nummer": "6",
       "dokumentnummer": "LVB40010185",
+      "hash": "sha256:0e11f807c95c000d8d936355945d1995527f6fcf8dadaa2bb53c25ec22b0ec47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/VlbgGemeindeverbaende/Schulerhalterverband.lean"
       ]
@@ -56,6 +68,9 @@
       "art": "§",
       "nummer": "7",
       "dokumentnummer": "LVB40010186",
+      "hash": "sha256:c4de995dbdef9a35260e341f07547ecdf5d9cf0f369c42bf62f64ad45ec4154e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/VlbgGemeindeverbaende/Schulerhalterverband.lean"
       ]
@@ -67,6 +82,9 @@
       "art": "§",
       "nummer": "8",
       "dokumentnummer": "LVB40010187",
+      "hash": "sha256:6ea5f99b287a8c23f25b2937a40132663f1d904324132ed5eca9f5bc11918ec2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/VlbgGemeindeverbaende/Schulerhalterverband.lean"
       ]
@@ -78,6 +96,9 @@
       "art": "§",
       "nummer": "9",
       "dokumentnummer": "LVB40010178",
+      "hash": "sha256:33254532a48f2fc76cc125b9779f5b7b5ca43b86343b8db413cab830f816cc22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/VlbgGemeindeverbaende/Schulerhalterverband.lean"
       ]
@@ -89,6 +110,9 @@
       "art": "§",
       "nummer": "1",
       "dokumentnummer": "LVB40010174",
+      "hash": "sha256:d8779366c82a4561856c86a990626313533180e0fc159445f3898bfb2cdfa62b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/VlbgGemeindeverbaende/Schulerhalterverband.lean"
       ]
@@ -100,6 +124,9 @@
       "art": "§",
       "nummer": "5",
       "dokumentnummer": "LVB40010177",
+      "hash": "sha256:70c6a1139b3c8f3c5ae65defa84643fca5ef7c381023849b7ac3b3ef58a857e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/VlbgGemeindeverbaende/Schulerhalterverband.lean"
       ]
@@ -111,6 +138,9 @@
       "art": "§",
       "nummer": "10",
       "dokumentnummer": "LVB40010179",
+      "hash": "sha256:d84543a3ba6bece689aaa80258e417eb5457c26ea316018a325995127480d145",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/VlbgGemeindeverbaende/Schulerhalterverband.lean"
       ]
@@ -122,6 +152,9 @@
       "art": "§",
       "nummer": "11",
       "dokumentnummer": "LVB40010180",
+      "hash": "sha256:3275e9a328c8a55e621007f78ce0731181fd385e106fb2a6d7500edfb30f2856",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/VlbgGemeindeverbaende/Schulerhalterverband.lean"
       ]
@@ -133,6 +166,9 @@
       "art": "§",
       "nummer": "12",
       "dokumentnummer": "LVB40010181",
+      "hash": "sha256:ffff979c6b8c08c530b13df97300e0635c5ae66ceed0bf5f120b794af4cb9d7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/VlbgGemeindeverbaende/Schulerhalterverband.lean"
       ]
@@ -144,6 +180,9 @@
       "art": "§",
       "nummer": "13",
       "dokumentnummer": "LVB40010182",
+      "hash": "sha256:0adb11bc2a7d1b3a9bbbce6a41999e9c78daa86982ba95fbe3d35424252ae1f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/VlbgGemeindeverbaende/Schulerhalterverband.lean"
       ]

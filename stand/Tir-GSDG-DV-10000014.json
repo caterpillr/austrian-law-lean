@@ -12,6 +12,9 @@
       "art": "§",
       "nummer": "1",
       "dokumentnummer": "LTI40014000",
+      "hash": "sha256:03f32b23f24098ce4207cb9edd243905cd497ef9cb719f74e99d08d9f161b0ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/TirGSDGDV/Durchfuehrung.lean"
       ]
@@ -23,6 +26,9 @@
       "art": "§",
       "nummer": "2",
       "dokumentnummer": "LTI40014001",
+      "hash": "sha256:11ce111b0b3139c6fbff26fb29b71b01dde084444125faca200d533e64ccc3d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/TirGSDGDV/Durchfuehrung.lean"
       ]
@@ -34,6 +40,9 @@
       "art": "§",
       "nummer": "3",
       "dokumentnummer": "LTI40014002",
+      "hash": "sha256:70cd126ee9a3061443d6b612483d4e08a9ca8964ac15170224a52dff1c5db106",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/TirGSDGDV/Durchfuehrung.lean"
       ]
@@ -45,6 +54,9 @@
       "art": "§",
       "nummer": "4",
       "dokumentnummer": "LTI40014003",
+      "hash": "sha256:30c214abc6525ad38674325c30f9ed865eb75cdffde54bf86563fc460b8e54b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/TirGSDGDV/Durchfuehrung.lean"
       ]
@@ -56,6 +68,9 @@
       "art": "§",
       "nummer": "5",
       "dokumentnummer": "LTI40014004",
+      "hash": "sha256:fd9e0011d18e2ec23b6f78561008d8e18d29fe4e0a64cfc600a49eb7932f7456",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/TirGSDGDV/Durchfuehrung.lean"
       ]
@@ -67,6 +82,9 @@
       "art": "§",
       "nummer": "6",
       "dokumentnummer": "LTI40014005",
+      "hash": "sha256:c0d97085a7f155068b237b40eb3f39bf02566ed831d1a0d170400106c0e1c473",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/TirGSDGDV/Durchfuehrung.lean"
       ]
@@ -78,6 +96,9 @@
       "art": "§",
       "nummer": "7",
       "dokumentnummer": "LTI40014006",
+      "hash": "sha256:5c8276ff008645681a59618d23ca9f5f039e50248fded2a74e4289ad215e35b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/TirGSDGDV/Durchfuehrung.lean"
       ]

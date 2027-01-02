@@ -11,8 +11,14 @@
       "art": "§",
       "nummer": "20",
       "dokumentnummer": "LVB40042046",
+      "hash": "sha256:313d855c83a98567367e82ecae20c63f921bdb4bbd3e1f96d09940190820d4fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/VlbgSchulerhaltungsG/Beitraege.lean"
+      ],
+      "historisch": [
+        "LVB40036088"
       ],
       "land": "Vorarlberg"
     },
@@ -22,6 +28,9 @@
       "art": "§",
       "nummer": "21",
       "dokumentnummer": "LVB40036089",
+      "hash": "sha256:4d9b38e3071a7443ac10707c4f08775418dd20f5b8a85e95660e891c480f0f20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/VlbgSchulerhaltungsG/Beitraege.lean"
       ],
@@ -33,8 +42,14 @@
       "art": "§",
       "nummer": "22",
       "dokumentnummer": "LVB40036090",
+      "hash": "sha256:9a19d8f34be0e97ae35d678734d1d09e9bfe94ad613824965853ed3b175a5aaf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-01",
       "dateien": [
         "AustrianLawLean/VlbgSchulerhaltungsG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LVB40002973"
       ],
       "land": "Vorarlberg"
     }

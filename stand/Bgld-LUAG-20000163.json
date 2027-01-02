@@ -12,6 +12,9 @@
       "art": "§",
       "nummer": "3",
       "dokumentnummer": "LBG40025308",
+      "hash": "sha256:b7046bc4edb1e1b1f1e19bad9422d56947b1cdbdb4ca89d056d25ba60e3b20bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "notiz": "ergänzend gelesen (Parteistellung; nicht modelliert)",
       "dateien": [
         "AustrianLawLean/BgldLUAG/Umweltanwaltschaft.lean"
@@ -24,6 +27,9 @@
       "art": "§",
       "nummer": "8",
       "dokumentnummer": "LBG40025309",
+      "hash": "sha256:78ec970a79159bcdffb78ffca63f8341a40515c81447b94744c6e4c5905e2ca4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "historisch": [
         "LBG40002849"
       ],
@@ -38,6 +44,9 @@
       "art": "§",
       "nummer": "9",
       "dokumentnummer": "LBG40025310",
+      "hash": "sha256:02871c5f17cdf3f8833fb4c9aa16d38a31a50df6fd1cff42e62e847dfd19fa92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "historisch": [
         "LBG40002850"
       ],
@@ -52,6 +61,9 @@
       "art": "§",
       "nummer": "11",
       "dokumentnummer": "LBG40026236",
+      "hash": "sha256:90e118470f7ec23d44556f64548ab4b1945474d83ab30c14e0448d6cd6eae34f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
       "historisch": [
         "LBG40025311"
       ],
