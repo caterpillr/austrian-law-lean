@@ -656,6 +656,7 @@ import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.Alltagsfristen.UG
 import AustrianLawLean.Alltagsfristen.UrhG
 import AustrianLawLean.Alltagsfristen.UVG
+import AustrianLawLean.Alltagsfristen.VBG3
 import AustrianLawLean.Alltagsfristen.VbgHSchG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
 import AustrianLawLean.Alltagsfristen.VbgSpielG
@@ -4004,6 +4005,7 @@ import AustrianLawLean.Fragen.VersicherungUnfall
 import AustrianLawLean.Fragen.Vertragsbedienstete
 import AustrianLawLean.Fragen.VertragsbediensteteBeendigung
 import AustrianLawLean.Fragen.VertragsbediensteteBezuege
+import AustrianLawLean.Fragen.VertragsbediensteteBundAbwesenheit
 import AustrianLawLean.Fragen.VertragsbediensteteBundDienstvertrag
 import AustrianLawLean.Fragen.VertragsbediensteteOoeZeit
 import AustrianLawLean.Fragen.Verwaltungsabgaben
@@ -8608,10 +8610,15 @@ import AustrianLawLean.VAG.Mindestkapital
 import AustrianLawLean.VBefrG.Volksbefragung
 import AustrianLawLean.VBG.Aufnahme
 import AustrianLawLean.VBG.Beendigung
+import AustrianLawLean.VBG.Besoldungsdienstalter
 import AustrianLawLean.VBG.Dienstpflichten
+import AustrianLawLean.VBG.Dienstverhinderung
 import AustrianLawLean.VBG.Dienstvertrag
 import AustrianLawLean.VBG.Entlohnung
+import AustrianLawLean.VBG.Freistellung
 import AustrianLawLean.VBG.Geltung
+import AustrianLawLean.VBG.Karenz
+import AustrianLawLean.VBG.Urlaub
 import AustrianLawLean.VBG.Verwendung
 import AustrianLawLean.VbgAbgG.Strafen
 import AustrianLawLean.VbgADG.Entschaedigung
