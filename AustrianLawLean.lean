@@ -2213,12 +2213,19 @@ import AustrianLawLean.EisbBFG.Entschaedigung
 import AustrianLawLean.EisbBFG.Geltung
 import AustrianLawLean.EisbBFG.Schlichtung
 import AustrianLawLean.EisbBFG.ZeitkarteAllaussagen
+import AustrianLawLean.EisbG.Bahnarten
 import AustrianLawLean.EisbG.Betrieb
 import AustrianLawLean.EisbG.Genehmigung
+import AustrianLawLean.EisbG.Konzession
 import AustrianLawLean.EisbG.Kreuzung
+import AustrianLawLean.EisbG.NichtOeffentlich
 import AustrianLawLean.EisbG.Strafen
+import AustrianLawLean.EisbG.Unternehmensrechte
 import AustrianLawLean.EisbG.Verhalten
 import AustrianLawLean.EisbG.VerhaltenAllaussagen
+import AustrianLawLean.EisbG.Verkehrsgenehmigung
+import AustrianLawLean.EisbG.Verkehrskonzession
+import AustrianLawLean.EisbG.Zustaendigkeit
 import AustrianLawLean.EisbuchG.Verfahren
 import AustrianLawLean.EKBFG.Beitrag
 import AustrianLawLean.EKBSG.Beitrag
@@ -3201,6 +3208,7 @@ import AustrianLawLean.Fragen.Einfuhrabgaben
 import AustrianLawLean.Fragen.EingetragenePartnerschaft
 import AustrianLawLean.Fragen.Eisenbahn
 import AustrianLawLean.Fragen.EisenbahnkreuzungAllgemein
+import AustrianLawLean.Fragen.EisenbahnZulassung
 import AustrianLawLean.Fragen.ElektrizitaetLaender
 import AustrianLawLean.Fragen.ElternKindPass
 import AustrianLawLean.Fragen.ElWOGLaender
