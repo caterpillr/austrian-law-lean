@@ -62,7 +62,9 @@ inductive Uebergang where
   | doppelt
   deriving DecidableEq, Repr
 
-/-- § 10 Abs 3 (Übergang, Leiter im Dienst am 1. 9. 1991): ab 151 Gesamtwochenstunden:
+/-- § 10 Abs 3 (Übergang, Leiter im Dienst am 1. 9. 1991; „unbeschadet ihrer bisherigen Leiterzulage“): ab 151 Gesamtwochenstunden:
+    Dass die Person bei Inkrafttreten im Dienst stand, ist hier eine Annahme und keine Eingabe; die Funktion gilt nur für solche Leiter.
+    Unter 151 Stunden sagt der Text nicht ausdrücklich, dass § 7 Abs 2 gilt: `nichtEinschlaegig` ist eine Lesart.
     151 bis 250 10,4 % (104), 251 bis 350 15,6 % (156), 351 bis 450 20,8 % (208), ab 450 25,9 % (259).
     Die Pauschale ersetzt die Leiterdienstzulage nach § 7 Abs 2 („Anstelle einer Leiterdienstzulage …“). -/
 def uebergangsPauschale (gesamtWochenstunden : Nat) : Uebergang :=
@@ -75,13 +77,13 @@ def uebergangsPauschale (gesamtWochenstunden : Nat) : Uebergang :=
 
 /-! ### Sätze -/
 
-/-- Die Leiterdienstzulage steigt mit der Musikschule: Je größer die Gesamtwochenstundenzahl, desto höher der Satz. -/
-theorem leiterdienstzulage_monoton (a b : Nat) (h : a ≤ b) :
+/-- Die Leiterdienstzulage sinkt nie, wenn die Gesamtwochenstundenzahl steigt (Stufen: 208, 415, 623). -/
+theorem leiterdienstzulage_sinkt_nie (a b : Nat) (h : a ≤ b) :
     leiterdienstzulagePromille a ≤ leiterdienstzulagePromille b := by
   unfold leiterdienstzulagePromille
   split <;> (repeat' split) <;> omega
 
-/-- Die Pauschale des Übergangs steigt mit den Stunden, außer bei der Stelle 450 (dort passen zwei Stufen). Beispiel an den Grenzen. -/
+/-- Beispiel an den Grenzen der Pauschale; bei 450 passen zwei Stufen. -/
 example : uebergangsPauschale 151 = .promille 104 ∧ uebergangsPauschale 250 = .promille 104 ∧
     uebergangsPauschale 251 = .promille 156 ∧ uebergangsPauschale 350 = .promille 156 ∧
     uebergangsPauschale 351 = .promille 208 ∧ uebergangsPauschale 449 = .promille 208 := by decide
