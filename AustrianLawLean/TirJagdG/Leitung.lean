@@ -44,8 +44,13 @@ auf Wildarten oder Wildstücke noch die gemeinsame Jagderlaubnis. Für § 12a un
 
 ## Rechtsprechung
 
-Nicht abgefragt: Die Abfrage `judikatur "JagdG Tir 2004"` hat beim Verwaltungsgerichtshof 175 und beim Landesverwaltungsgericht
-297 Treffer (Stand 1. Jänner 2027); zu den §§ 11a, 12, 12a und 47 sind sie nicht durchgesehen.
+* LVwG Tirol, RS LVwG-2015/23/2581-2 vom 6. November 2015 (`ECLI:AT:LVWGTI:2015:LVwG.2015.23.2581.2`): Die unbeschränkte
+  Bestellung eines Jagdleiters für natürliche Personen als Pächter gibt es erst seit 1. Oktober 2015 und nur unter den
+  Voraussetzungen des § 11a; ohne Bestellung ist ein Bescheid an den Jagdleiter an den falschen Adressaten gerichtet.
+* LVwG Tirol, RS LVwG-2017/34/2377-24 vom 30. November 2017 (`ECLI:AT:LVWGTI:2017:LVwG.2017.34.2377.24`): Wird ein
+  Jagdgebiet in Teilen verpachtet, hat ein ‚Jagdleiter‘ eines Teils nicht die Rechte für das ganze Gebiet.
+* Abgefragt am 2. Jänner 2027: Verwaltungsgerichtshof zu `JagdG Tir 2004` §§ 11a, 12, 12a und 47 ohne Rechtssatz;
+  Landesverwaltungsgericht zu § 11a acht Treffer, zu § 12 einer (Strafsache nach § 12 Abs 3), zu §§ 12a und 47 keiner.
 
 ## Befunde
 

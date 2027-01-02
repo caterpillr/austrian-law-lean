@@ -53,7 +53,11 @@ Für Fristen, die das Frühjahr 2020 berühren (§ 14), rechnet `GrundverkehrFri
 
 ## Rechtsprechung
 
-Nicht abgefragt: Zu den §§ 14, 15 und 22 bis 26 sind die Treffer der Abfrage `judikatur "JagdG Tir 2004"` nicht durchgesehen.
+* Zu den §§ 14, 15 und 22 bis 26 in der Fassung `JagdG Tir 2004` haben Verwaltungsgerichtshof und Landesverwaltungsgericht
+  keinen Rechtssatz (abgefragt am 2. Jänner 2027).
+* Zur früheren Rechtslage (`JagdG Tir 1983` § 15): VwGH 90/19/0455 vom 28. Jänner 1991 (`ECLI:AT:VWGH:1991:1990190455.X01`):
+  Werden auch nicht stimmberechtigte Mitglieder nicht eingeladen, fehlt die Beschlussfähigkeit (nach dem damaligen
+  Musterstatut; `beschlussfaehig` verlangt nach dem heutigen Wortlaut die Einladung aller Mitglieder).
 
 ## Befunde
 
