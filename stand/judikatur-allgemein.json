@@ -3593,6 +3593,15 @@
         "AustrianLawLean/SbgLVBG/Leistungsfeststellung.lean",
         "AustrianLawLean/SbgLVBG/Zulagen.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Vlbg SchulerhaltungsG §20",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/VlbgSchulerhaltungsG/Beitraege.lean"
+      ],
+      "land": "Vorarlberg"
     }
   ]
 }
