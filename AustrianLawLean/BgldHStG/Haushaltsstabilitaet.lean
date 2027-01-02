@@ -7,7 +7,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Burgenländisches Haushaltsstabilitätsgesetz, Gesetzesnummer 20001559, Fassung, die am 2. Jänner 2027 gilt (abgerufen am
 1. Jänner 2027). Dokumentnummern (`LBG…`) der zitierten Paragraphen: § 4 `LBG40029104`, § 7 `LBG40029107`, § 9 `LBG40029109`. Für
-§ 3 und § 6 gibt es eine Fassung ab 1. Jänner 2028 (`LBG40029111`, `LBG40029112`), die hier nicht gelesen ist; sie ist nicht modelliert.
+§ 3 und § 6 gibt es eine Fassung ab 1. Jänner 2028, die im RIS als eigene Bestimmung geführt und hier nicht gelesen ist; sie ist nicht modelliert.
 
 Modelliert sind § 4 Abs 1 (Saldo 1: Gleichgewicht ab 2026, Überschuss von mindestens 5 % ab 2027), § 4 Abs 2 (Saldo 3: ausgeglichen ab
 2028) und § 7 (Schuldenhöchstgrenze von 600 Millionen Euro und ihr Unterschreiten ab 31. Dezember 2028). Tatsächliche Zahlen (Salden,
