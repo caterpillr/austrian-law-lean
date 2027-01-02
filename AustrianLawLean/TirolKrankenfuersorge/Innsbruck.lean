@@ -23,12 +23,12 @@ Das Gesetz gilt seit 1. Oktober 2004 (§ 7 Abs 1). Die Funktionen unten kennen d
 
 ## Rechtsprechung
 
-Abfrage unter dem Gesetzestitel: kein Rechtssatz und kein Entscheidungstext (Stand 2. Jänner 2027).
+Abfrage unter dem Gesetzestitel (VwGH, LVwG, VfGH): kein Rechtssatz gefunden (Stand 2. Jänner 2027); Entscheidungstexte nicht abgefragt.
 
 ## Befunde
 
 * Am Tag des In-Kraft-Tretens selbst gilt das alte Gesetz nicht mehr: ein Ereignis am 1. Oktober 2004 ist nicht „vor dem In-Kraft-Treten“ eingetreten (Modell:
-  `nein`). Beiträge für einen Zeitraum, der am 1. Oktober 2004 endet, sind dagegen `offen`, weil „bis zum In-Kraft-Treten“ den Tag selbst nicht eindeutig einschließt.
+  `nein`). Beiträge für einen Zeitraum, der über den Tag hinausreicht (Beginn vor dem 1. Oktober 2004, Ende danach), sind `offen` (der Anteil bis zum Tag ist nicht gerechnet); ein Zeitraum, der am 1. Oktober 2004 endet, ist ebenfalls `offen`, weil „bis zum In-Kraft-Treten“ den Tag selbst nicht eindeutig einschließt.
 * Die Zuständigkeit des Stadtsenats für Berufungen (§ 5 Abs 1) und der Ausschluss eines weiteren ordentlichen Rechtsmittels (§ 5 Abs 2) sind als Gegenpaar modelliert.
 
 ## Annahmen
@@ -44,7 +44,7 @@ Abfrage unter dem Gesetzestitel: kein Rechtssatz und kein Entscheidungstext (Sta
 * § 6 (Aufgaben des eigenen Wirkungsbereiches der Stadtgemeinde) ist nur genannt.
 -/
 
--- Modultabelle: §§ 1, 5, 7 Innsbruck-Gesetz über die Beendigung (Tirol, 20000309): Übergang nach Ereignis und Zeitraum, Rechtsmittel | `gkufg_grenze`, `beitrag_grenze`, `gkufg_ja_iff_vor_inkrafttreten`
+-- Modultabelle: §§ 1, 5, 7 Innsbruck-Gesetz über die Beendigung (Tirol, 20000309): Übergang nach Ereignis und Zeitraum, Rechtsmittel | `gkufg_grenze`, `innsbruck_beitrag_grenze`, `gkufg_ja_iff_vor_inkrafttreten`
 
 namespace AustrianLawLean.TirolKrankenfuersorge.Innsbruck
 
@@ -66,15 +66,16 @@ def inkrafttreten : Datum := ⟨2004, 10, 1⟩
 def gkufgAnwendbar (ereignis : Datum) : Wertung :=
   ofBool (Datum.lt ereignis inkrafttreten)
 
-/-- § 1 Abs 2: die Beiträge und Zuwendungen nach dem GKUFG 1998 sind nur für die Zeiträume bis zum Inkrafttreten zu leisten. Ein Zeitraum, der vor dem Tag
-endet, ist `ja`; der Tag des Inkrafttretens selbst ist `offen` (der Wortlaut „bis zum“ lässt das offen); danach `nein`.
+/-- § 1 Abs 2: die Beiträge und Zuwendungen nach dem GKUFG 1998 sind nur für die Zeiträume bis zum Inkrafttreten zu leisten. Eingabe sind Beginn
+und Ende des Zeitraums. Endet er vor dem Inkrafttreten, ist das `ja`; beginnt er am oder nach dem Inkrafttreten, `nein`; sonst (über den Tag hinaus
+oder am Tag des Inkrafttretens endend) `offen`, weil der Anteil nicht gerechnet ist.
 
 * @key p1/abs2
 -/
-def beitragsZeitraum (zeitraumEnde : Datum) : Wertung :=
-  if Datum.lt zeitraumEnde inkrafttreten then ja
-  else if zeitraumEnde = inkrafttreten then offen
-  else nein
+def beitragsZeitraum (beginn ende : Datum) : Wertung :=
+  if Datum.lt ende inkrafttreten then ja
+  else if Datum.le inkrafttreten beginn then nein
+  else offen
 
 /-- Die Behörde, die entscheidet: der Stadtmagistrat oder der Stadtsenat der Stadtgemeinde Innsbruck. -/
 inductive Behoerde where
@@ -99,10 +100,10 @@ theorem gkufg_grenze :
     gkufgAnwendbar ⟨2004, 9, 30⟩ = ja ∧ gkufgAnwendbar ⟨2004, 10, 1⟩ = nein := by
   decide
 
-/-- Beiträge: bis 30. September 2004 zu leisten, am 1. Oktober 2004 offen, danach nicht mehr. -/
+/-- Beiträge: ein Zeitraum bis 30. September 2004 ist zu leisten; einer, der am 1. Oktober 2004 beginnt, nicht; einer über den Tag hinaus ist offen. -/
 theorem innsbruck_beitrag_grenze :
-    beitragsZeitraum ⟨2004, 9, 30⟩ = ja ∧ beitragsZeitraum ⟨2004, 10, 1⟩ = offen ∧
-      beitragsZeitraum ⟨2004, 10, 2⟩ = nein := by
+    beitragsZeitraum ⟨2004, 9, 1⟩ ⟨2004, 9, 30⟩ = ja ∧ beitragsZeitraum ⟨2004, 10, 1⟩ ⟨2004, 10, 2⟩ = nein ∧
+      beitragsZeitraum ⟨2004, 9, 1⟩ ⟨2004, 10, 1⟩ = offen ∧ beitragsZeitraum ⟨2004, 1, 1⟩ ⟨2004, 12, 31⟩ = offen := by
   decide
 
 /-- Die Anwendbarkeit des alten Gesetzes ist genau dann `ja`, wenn das Ereignis vor dem Inkrafttreten liegt. -/
