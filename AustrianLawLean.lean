@@ -1630,6 +1630,7 @@ import AustrianLawLean.BgldGBezG.Bezuege
 import AustrianLawLean.BgldGBezG.Nebenansprueche
 import AustrianLawLean.BgldGBezG.Pension
 import AustrianLawLean.BgldGemVerbG.Organe
+import AustrianLawLean.BgldGHOG.Haftungsobergrenze
 import AustrianLawLean.BgldGlBG.Entschaedigung
 import AustrianLawLean.BgldGlBG.Foerderung
 import AustrianLawLean.BgldGlBG.Organe
@@ -3317,6 +3318,7 @@ import AustrianLawLean.Fragen.GrundversorgungLand
 import AustrianLawLean.Fragen.Haftentschaedigung
 import AustrianLawLean.Fragen.HaftungBesondereGesetze
 import AustrianLawLean.Fragen.HaftungBesondereGesetzeRest
+import AustrianLawLean.Fragen.Haftungsobergrenzen
 import AustrianLawLean.Fragen.HaltenParkenAllgemein
 import AustrianLawLean.Fragen.Hausbesorger
 import AustrianLawLean.Fragen.Hebammengremium
@@ -6724,6 +6726,7 @@ import AustrianLawLean.SbgFLG.Agrargemeinschaft
 import AustrianLawLean.SbgFluechtUnterkG.Gesetz
 import AustrianLawLean.SbgFwG.Kosten
 import AustrianLawLean.SbgFwG.Mitglieder
+import AustrianLawLean.SbgGHOG.Haftungsobergrenze
 import AustrianLawLean.SbgGlBG.Entschaedigung
 import AustrianLawLean.SbgGlBG.Fristen
 import AustrianLawLean.SbgGO.Aufsicht
