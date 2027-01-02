@@ -13,7 +13,14 @@ Zitate:
 * **§ 14 Abs 6 erster Satz:** „Die Überprüfungstermine für ein Kalenderjahr sind von der Rauchfangkehrerin bzw. vom Rauchfangkehrer mindestens vier Wochen vor dem ersten Termin im Haus anzuschlagen.“
 * **§ 16 Abs 1:** „Ohne diese Bestätigung gilt die Feuerungsanlage weiterhin als benützt.“
 * **§ 16 Abs 2 Satz 3:** „Die Wiederinbetriebnahme einer nicht benützten Abgasanlage ohne einen entsprechenden positiven Befund ist untersagt.“
+* **Kehrverordnung § 2 Abs 1:** „Feuerungsanlagen sind unbeschadet der Bestimmungen des § 3 Abs. 2, 3 und 5 regelmäßig viermal jährlich“ zu überprüfen.
+* **Kehrverordnung § 3 Abs 5:** „sind einmal jährlich einer Überprüfung (Hauptüberprüfung) zu unterziehen.“
+* **Kehrverordnung § 3 Abs 1:** „Bei Wohnhäusern mit nicht mehr als zwei Wohnungen sind abweichend von der Frist gemäß § 14 Abs. 5 WFPolG 2015 Terminvereinbarungen“ zulässig.
+* **Kehrverordnung § 17 Abs 1:** „Die Hauptkehrung ist nochmals spätestens eine Woche vor dem Termin durch Anschlag gesondert bekanntzugeben.“
 * **§ 23 Abs 3:** „Verwaltungsübertretungen nach den Abs. 1 und 2 werden mit Geldstrafen bis zu 21 000 Euro bestraft; für den Fall der Uneinbringlichkeit der Geldstrafe ist eine Ersatzfreiheitsstrafe bis zu sechs Wochen festzusetzen.“
+
+Wiener Kehrverordnung 2016 (Gesetzesnummer 20000513): § 2 (`LWI40011169`), § 3 (`LWI40011170`), § 17 (`LWI40011184`); dieselben
+Dokumente am 19. Dezember 2017 und am 2. Jänner 2027.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -27,8 +34,9 @@ steht `none`, nicht der Betrag von damals. § 16 ist seit 5. Juni 2016 unveränd
 ## Anwendung
 
 Die Funktionen rechnen nur den Wortlaut der §§ 14, 16 und 23 nach. Ob ein Haus, eine Anlage oder ein Befund den Pflichten genügt, sagen
-sie nur, wenn die Tatsachen als Eingabe vorliegen. § 13a Abs 3 verknüpft die Datenerfassung mit der Hauptkehrung nach § 14 Abs 1 und der Kehrverordnung 2016
-(LGBl. für Wien Nr. 29/2016); was diese Verordnung zu den Terminen sagt, ist nicht gelesen und nicht modelliert.
+sie nur, wenn die Tatsachen als Eingabe vorliegen. Die 13 Wochen zwischen den
+Terminen gelten nur für Anlagen, die viermal im Jahr zu überprüfen sind (Kehrverordnung § 2 Abs 1). Welche Regel für eine Anlage
+gilt, ist Eingabe (`Terminregel`).
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -41,19 +49,23 @@ LVwG Wien vom 2. Juni 2025, ECLI:AT:LVWGWI:2025:VGW.101.042.10516.2024, mit dem 
 daher weder einen feuerpolizeilichen Übelstand noch einen luftverunreinigenden Übelstand, i.S.d. § 19 Wr. FeuerpolizeiG, dar.«
 Das ist ein Satz zu § 19, den dieses Modul nicht modelliert, und er ist kein höchstgerichtlicher Rechtssatz. § 23 steht in
 Erkenntnissen, die Straferkenntnisse überprüfen (etwa ECLI:AT:LVWGWI:2022:VGW.011.017.15211.2021, § 23 Abs 1); keine Aussage über den Rahmen.
-Zu § 13 Abs 1 (Bestellung der Rauchfangkehrerin) steht im Erkenntnis ECLI:AT:LVWGWI:2025:VGW.011.075.7567.2025 etwas; § 13 ist nicht modelliert.
+Zu § 13 Abs 1 (Bestellung der Rauchfangkehrerin) steht im Erkenntnis ECLI:AT:LVWGWI:2025:VGW.011.075.7567.2025 etwas; § 13 ist nicht modelliert. Sein Volltext gibt auch § 14 Abs 1 und § 3 Abs 5 der
+Kehrverordnung (einmal jährlich bei glatten Formsteinen oder -rohren) wieder; zu den 13 Wochen entscheidet er nichts.
 
 ## Befunde
 
 * **Die 13 Wochen sind 91 Tage (`kehr_befund_grenze`):** Ein Befund vom 4. Jänner 2027 ist für eine Überprüfung am 5. April 2027 (91 Tage)
-  noch gültig, am 6. April 2027 (92 Tage) nicht mehr. Lesart: „Wochen“ als Wochen zu sieben Tagen; der Wortlaut sagt das nicht
+  dem Alter nach ausreichend, am 6. April 2027 (92 Tage) nicht mehr. Gemeint ist nur der Befund über die Verbrennungsluftzufuhr
+  (§ 14 Abs 2 Z 2), nicht der Befund nach § 16 Abs 2. Lesart: „Wochen“ als Wochen zu sieben Tagen; der Wortlaut sagt das nicht
   ausdrücklich.
-* **Die Folgefrist läuft vom vorgesehenen Termin, nicht vom tatsächlichen (`naechster_termin_vorgesehen`):** § 14 Abs 5 Satz 2
-  sagt, dass eine Überprüfung in der Kalenderwoche des Termins bis zur Folgewoche den nächsten Termin nicht verschiebt
-  (Lesart: die Folgefrist rechnet vom Termin, nicht vom Tag der Überprüfung). Die Kalenderwochen selbst sind nicht modelliert.
+* **Die 13 Wochen gelten nicht für jede Anlage:** Nach der Kehrverordnung sind manche Abgasanlagen nur einmal oder zweimal im Jahr
+  zu überprüfen (§ 3 Abs 2, 3 und 5), und in Häusern mit höchstens zwei Wohnungen sind andere Termine vereinbar (§ 3 Abs 1). Dort
+  rechnet das Modell keinen Folgetermin (`keine_dreizehn_wochen_bei_abweichung`).
+* **Lesart zum Folgetermin:** § 14 Abs 5 Satz 2 sagt, dass eine Überprüfung in der Kalenderwoche des Termins bis zur Folgewoche den
+  nächsten Termin nicht verschiebt. Die Funktion nimmt deshalb nur den vorgesehenen Termin. Die Kalenderwochen sind nicht modelliert.
 * **Die Ankündigung muss vier Wochen vorher liegen (`ankuendigung_grenze`):** 28 Tage vor dem ersten Termin genügt, 27 Tage nicht.
 * **Eine unbenützte Anlage gilt ohne vollständige Bestätigung als benützt (`nur_alle_vier_benuetzt_nicht`):** Fehlt Unterschrift der
-  Betreiberin, Unterschrift der Rauchfangkehrerin oder das Datum, gilt die Anlage weiter als benützt.
+  Betreiberin, Unterschrift der Rauchfangkehrerin, die Schriftform oder das Datum, gilt die Anlage weiter als benützt.
 * **Ein positiver Befund hebt das Verbot auf, sonst nicht (`positiver_befund_hebt_verbot`):** Das gilt für die Wiederinbetriebnahme
   und für die in § 16 Abs 2 Satz 4 genannten Änderungen (neue Einmündung, Brennstoffwechsel, Heizleistung, Austausch). Der Befund
   kann nach § 16 Abs 3 durch einen Bescheid der Behörde ersetzt sein; die Funktion nimmt ihn als `befundPositiv` auf.
@@ -65,7 +77,7 @@ Zu § 13 Abs 1 (Bestellung der Rauchfangkehrerin) steht im Erkenntnis ECLI:AT:LV
 ## Nicht modelliert
 
 * § 14 Abs 1 Satz 1 bis 3: Verweis auf die Überprüfpflichten nach dem WHeizKG 2015 (nicht gelesen); vier Überprüfungen im Jahr und
-  mindestens eine Kehrung jährlich (Umfang nach der Verordnung des § 20 Z 1): nicht als Funktion gerechnet. § 14 Abs 3 (Veranlassung
+  mindestens eine Kehrung jährlich (Kehrverordnung § 2 Abs 1): nicht als Funktion gerechnet. § 14 Abs 3 (Veranlassung
   durch Haus- und Betreiberseite): Zuständigkeit ohne Rechnung.
 * § 14 Abs 2 Z 1 (keine bauliche Änderung seit der letzten Prüfung, Dokumentation): Tatfrage, kein Zahlenwert.
 * § 14 Abs 2 Z 2 (Befund positiv, schlüssig, Stand der Technik, befugte Person, vorgelegt): Eingaben, siehe Befunde.
@@ -74,10 +86,11 @@ Zu § 13 Abs 1 (Bestellung der Rauchfangkehrerin) steht im Erkenntnis ECLI:AT:LV
   ist als Lesart im Befunde-Abschnitt.
 * § 14 Abs 6 zweiter Satz (Betreiberpflicht, die Termine zu ermöglichen) und Abs 7 (Verständigung der übrigen Häuser „in geeigneter
   Weise“): Die Vierwochenfrist des Abs 7 ist dieselbe Funktion wie in Abs 6; wer verständigt wird, ist nicht modelliert.
-* Kehrverordnung 2016 (LGBl. für Wien Nr. 29/2016, 20000513): nicht gelesen; was sie zur Hauptkehrung bestimmt, steht nicht im Modell.
-* Wiener Feuerpolizeiverordnung 2016 (Gesetzesnummer 20000509, Verordnung auf Grund dieses Gesetzes): nicht gelesen; sie kann Ausnahmen und Fristen
-  für Brandschutzpflichten (§ 11 und § 6) enthalten. Die Funktionen dieses Moduls stützen sich nur auf §§ 14, 16 und 23; ob die Verordnung
-  die Ergebnisse ändert, ist offen.
+* Kehrverordnung 2016: Aus ihr sind nur die Ausnahmen von den vier Terminen (`Terminregel`) berücksichtigt. Nicht modelliert sind
+  die Termine der abweichenden Anlagen, die Bescheide nach § 7, die zweite Bekanntgabe der Hauptkehrung (§ 17 Abs 1), die
+  Verständigung in Häusern mit höchstens zwei Wohneinheiten (§ 17 Abs 2) und die Bestätigung im Kontrollbuch (§ 8 Abs 1).
+* Wiener Feuerpolizeiverordnung 2016 (Gesetzesnummer 20000509): Lagerung, Feuerstätten, Verbrennungsluft und Verbrennen im
+  Freien; nicht modelliert. Sie ändert keine Frist und keine Strafhöhe der Funktionen dieses Moduls.
 * § 13 (Bestellung der Rauchfangkehrerin, Anzeige), § 13a und § 19a (Datenerfassung; ‚bis zum Ende des dritten Folgemonats‘ für
   das Register): Fristen für die Datenerfassung stehen hier nicht als Funktion; offen für eine spätere Fassung.
 * § 15 (Bezeichnung von Abgasanlagen): Pflicht ohne Zahl.
@@ -88,11 +101,11 @@ Zu § 13 Abs 1 (Bestellung der Rauchfangkehrerin) steht im Erkenntnis ECLI:AT:LV
 * § 17 (Übelstände in Wohngebäuden), § 18 (Heizverbot und Sperre), § 19 bis § 22 (Beseitigung, Verantwortung, Zwangsbefugnisse):
   Pflichten und Verfahren ohne eigene Zahl, außer dem Dreitagesfrist des § 22.
 * § 23 Abs 1, 2, 4 und 5 (welche Pflicht strafbar ist; § 33a VStG): Straftatbestand ohne Betragsrechnung. § 23 Abs 5 begrenzt § 33a VStG
-  und nennt § 14 Abs 6 erster Fall, den Abs 1 nicht unter Strafe stellt (möglicher Textfehler, nicht entschieden).
+ .
 * § 24 (Zuständigkeit), § 20 (Verordnungsermächtigung): keine Rechtsfolge, die hier zu rechnen wäre.
 
 -/
--- Modultabelle: §§ 14, 16 und 23 Wiener Feuerpolizeigesetz 2015 | `kehr_befund_grenze`, `naechster_termin_vorgesehen`, `ankuendigung_grenze`, `positiver_befund_hebt_verbot`, `kehr_geldstrafe_hoechstens`
+-- Modultabelle: §§ 14, 16 und 23 Wiener Feuerpolizeigesetz 2015 | `kehr_befund_grenze`, `keine_dreizehn_wochen_bei_abweichung`, `ankuendigung_grenze`, `positiver_befund_hebt_verbot`, `kehr_geldstrafe_hoechstens`
 
 namespace AustrianLawLean.WrFeuerpolG.Kehrpflicht
 
@@ -107,10 +120,23 @@ def geltungsbeginn23 : Datum := ⟨2024, 3, 1⟩
 /-- Dreizehn Wochen zu je sieben Tagen (§ 14 Abs 2 Z 2 und Abs 5). -/
 def dreizehnWochenTage : Nat := 91
 
+/-- Ob für eine Anlage die vier Termine im Jahr gelten (Kehrverordnung § 2 Abs 1). `abweichend`: eine Ausnahme nach § 3 Abs 2, 3
+oder 5 (schliefbarer oder besteigbarer Rauchfang, Formsteine oder Rohre mit glatter Innenfläche), eine Terminvereinbarung in einem
+Wohnhaus mit höchstens zwei Wohnungen (§ 3 Abs 1), ein Bescheid (§ 7, § 14 Abs 4 WFPolG 2015) oder eine nicht benützte Anlage
+(§ 16 Abs 4). -/
+inductive Terminregel where
+  | vierteljaehrlich
+  | abweichend
+  deriving DecidableEq, Repr
+
 /-- § 14 Abs 5 Satz 1: Der nächste vorgesehene Termin liegt 13 Wochen nach dem vorgesehenen. Die Frist läuft vom vorgesehenen
-Termin, nicht vom tatsächlichen (Satz 2: eine frühere Überprüfung hat „ohne Wirkung für den Zeitpunkt der nächsten Überprüfung“). -/
-def naechsterTerminVorgesehen (vorgesehen : Datum) : Option Datum :=
-  if Datum.lt vorgesehen geltungsbeginn14 then none else some (plusTage vorgesehen dreizehnWochenTage)
+Termin, nicht vom tatsächlichen (Satz 2: eine Überprüfung im Zeitfenster hat „ohne Wirkung für den Zeitpunkt der nächsten
+Überprüfung“). `none` bei abweichender Regel und vor dem Geltungsbeginn. -/
+def naechsterTerminVorgesehen (regel : Terminregel) (vorgesehen : Datum) : Option Datum :=
+  match regel with
+  | .abweichend => none
+  | .vierteljaehrlich =>
+    if Datum.lt vorgesehen geltungsbeginn14 then none else some (plusTage vorgesehen dreizehnWochenTage)
 
 /-- § 14 Abs 2 Z 2: Der Befund ist zum Zeitpunkt der Überprüfung nicht älter als 13 Wochen. Ergebnis in Tagen gemessen; `none`,
 wenn der Befund nach der Überprüfung ausgestellt ist. Vor dem 19. Dezember 2017 nicht geprüft: die Funktion gibt dann `none`. -/
@@ -119,21 +145,24 @@ def befundAktuell (befund pruefung : Datum) : Option Bool :=
   else if toTag pruefung < toTag befund then none
   else some (decide (toTag pruefung - toTag befund ≤ dreizehnWochenTage))
 
-/-- Vor dem Beginn der geltenden Fassung des § 14 (19. Dezember 2017) gibt die Funktion `none`, auch wenn Befund und Überprüfung
-passen würden. -/
-theorem befund_vor_geltungsbeginn :
-    befundAktuell ⟨2017, 12, 16⟩ ⟨2017, 12, 16⟩ = none := by
-  decide
+/-- Für jede Überprüfung vor dem Beginn der geltenden Fassung des § 14 (19. Dezember 2017) gibt die Funktion `none`. -/
+theorem befund_vor_geltungsbeginn (befund pruefung : Datum) (h : Datum.lt pruefung geltungsbeginn14 = true) :
+    befundAktuell befund pruefung = none := by
+  simp [befundAktuell, h]
+
+example : befundAktuell ⟨2017, 12, 16⟩ ⟨2017, 12, 16⟩ = none :=
+  befund_vor_geltungsbeginn _ _ (by decide)
 
 /-- § 14 Abs 6 erster Satz und Abs 7: Die Termine für ein Jahr müssen mindestens vier Wochen (28 Tage) vor dem ersten Termin angekündigt
-sein. Gerechnet vorwärts: Ankündigung plus 28 Tage liegt nicht nach dem ersten Termin. `none`, wenn die Ankündigung nach dem ersten Termin liegt. -/
+sein. Gerechnet vorwärts: Ankündigung plus 28 Tage liegt nicht nach dem ersten Termin; eine Ankündigung nach dem ersten Termin ist
+daher verspätet (`some false`). -/
 def ankuendigungRechtzeitig (ankuendigung erster : Datum) : Option Bool :=
   if Datum.lt erster geltungsbeginn14 then none
-  else if toTag erster < toTag ankuendigung then none
   else some (Datum.le (plusTage ankuendigung 28) erster)
 
 /-- § 16 Abs 1: Die Stilllegung wird von der Rauchfangkehrerin bzw. dem Rauchfangkehrer und von der Betreiberin bzw. dem Betreiber
-schriftlich unter Beisetzung des Datums bestätigt. Fehlt eines davon, gilt die Anlage weiter als benützt. Ergebnis `true`: benützt. -/
+schriftlich unter Beisetzung des Datums bestätigt (nach Kehrverordnung § 8 Abs 1 im Kontrollbuch). Fehlt eines davon, gilt die
+Anlage weiter als benützt. Vorausgesetzt ist, dass die Anlage tatsächlich nicht benützt wird. Ergebnis `true`: gilt als benützt. -/
 def giltAlsBenuetzt (rauchfang betreiber schriftlich datiert : Bool) : Bool :=
   !(rauchfang && betreiber && schriftlich && datiert)
 
@@ -174,9 +203,19 @@ theorem befund_zu_alt (befund pruefung : Datum) (hfrist : Datum.lt pruefung gelt
   simp [hn, dreizehnWochenTage]
   constructor <;> intro h <;> omega
 
-/-- Der nächste Termin liegt 91 Tage nach dem vorgesehenen: vom 4. Jänner 2027 auf den 5. April 2027. -/
+example : befundAktuell ⟨2027, 1, 4⟩ ⟨2027, 4, 6⟩ = some false :=
+  (befund_zu_alt _ _ (by decide) (by decide)).2 (by decide)
+
+/-- Bei abweichender Terminregel rechnet das Modell keinen Folgetermin, für keinen Tag. -/
+theorem keine_dreizehn_wochen_bei_abweichung (vorgesehen : Datum) :
+    naechsterTerminVorgesehen .abweichend vorgesehen = none := rfl
+
+example : naechsterTerminVorgesehen .abweichend ⟨2027, 1, 4⟩ = none :=
+  keine_dreizehn_wochen_bei_abweichung _
+
+/-- Im Regelfall vom 4. Jänner 2027 auf den 5. April 2027 (91 Tage). -/
 theorem naechster_termin_vorgesehen :
-    naechsterTerminVorgesehen ⟨2027, 1, 4⟩ = some ⟨2027, 4, 5⟩ := by
+    naechsterTerminVorgesehen .vierteljaehrlich ⟨2027, 1, 4⟩ = some ⟨2027, 4, 5⟩ := by
   decide +kernel
 
 /-- Die Ankündigung am 1. März 2027 reicht für den ersten Termin am 29. März 2027 (28 Tage), nicht für den 28. März (27 Tage). -/
@@ -185,17 +224,23 @@ theorem ankuendigung_grenze :
       ankuendigungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 28⟩ = some false := by
   decide
 
-/-- Fehlt eines der vier Elemente der Bestätigung, gilt die Anlage als benützt; nur alle vier zusammen stellen sie still. -/
-theorem nur_alle_vier_benuetzt_nicht :
-    giltAlsBenuetzt true true true true = false ∧ giltAlsBenuetzt true true true false = true ∧
-      giltAlsBenuetzt true false true true = true := by
-  decide
+/-- Die Anlage gilt genau dann als nicht benützt, wenn alle vier Elemente der Bestätigung vorliegen. -/
+theorem nur_alle_vier_benuetzt_nicht (r b s d : Bool) :
+    giltAlsBenuetzt r b s d = false ↔ r = true ∧ b = true ∧ s = true ∧ d = true := by
+  revert r b s d; decide
 
-/-- Ein positiver Befund hebt das Verbot auf; ohne ihn ist die Wiederinbetriebnahme und jede der genannten Änderungen untersagt. -/
-theorem positiver_befund_hebt_verbot :
-    untersagt true true false = false ∧ untersagt false true false = true ∧ untersagt false false true = true ∧
-      untersagt false false false = false := by
-  decide
+example : giltAlsBenuetzt true true false true = true := by
+  have h := nur_alle_vier_benuetzt_nicht true true false true
+  revert h; decide
+
+/-- Mit positivem Befund ist weder die Wiederinbetriebnahme noch eine Änderung nach diesem Satz untersagt; ohne ihn ist untersagt,
+was eines von beiden ist. -/
+theorem positiver_befund_hebt_verbot (w a : Bool) :
+    untersagt true w a = false ∧ untersagt false w a = (w || a) := by
+  revert w a; decide
+
+example : untersagt false false true = true :=
+  (positiver_befund_hebt_verbot false true).2
 
 /-- Der Höchstbetrag ist 21 000 Euro, nur für Fassungen seit dem 1. März 2024; davor ist der Betrag nicht geprüft. -/
 theorem kehr_geldstrafe_hoechstens :
