@@ -2652,6 +2652,7 @@ FRAGEN_GRUPPE = {
     "AmtshilfeDienstrecht": 6, "Beamtendienstzeit": 2,  # AustrianLawLean/Fragen/AmtshilfeDienstrecht.lean (DVG 1984, EU-VollstrAHG)
     "Flurverfassung": 2,  # AustrianLawLean/Fragen/Flurverfassung.lean (Landesrecht: Flurverfassung, Zusammenlegung und Agrargemeinschaften)
     "FlurverfassungAbfindung": 2,  # AustrianLawLean/Fragen/FlurverfassungAbfindung.lean (Landesrecht: Abfindung in der Zusammenlegung)
+    "AgrargemeinschaftStmkTir": 2,  # AustrianLawLean/Fragen/AgrargemeinschaftStmkTir.lean (Steiermark AgrGG 1985, Tirol Buchführungs-VO Gemeindegut)
     "FlurverfassungSalzburg": 2,  # AustrianLawLean/Fragen/FlurverfassungSalzburg.lean (Landesrecht: Agrargemeinschaften in Salzburg)
     "FlurverfassungWirkungen": 2,  # AustrianLawLean/Fragen/FlurverfassungWirkungen.lean (Landesrecht: Flurverfassung, Wirkungen und Gemeinschaften)
     "CampingplatzBetrieb": 3,  # AustrianLawLean/Fragen/CampingplatzBetrieb.lean (wie die übrigen Campingplatzgesetze)

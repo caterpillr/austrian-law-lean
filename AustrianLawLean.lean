@@ -2959,6 +2959,7 @@ import AustrianLawLean.Fragen.AerzteAusbildung
 import AustrianLawLean.Fragen.AerzteBehandlung
 import AustrianLawLean.Fragen.AerzteKammerStrafen
 import AustrianLawLean.Fragen.AerzteKammerUndFonds
+import AustrianLawLean.Fragen.AgrargemeinschaftStmkTir
 import AustrianLawLean.Fragen.Aktivitaetsfreibetrag
 import AustrianLawLean.Fragen.Alkoholkontrolle
 import AustrianLawLean.Fragen.Alleinerziehende
@@ -7432,6 +7433,9 @@ import AustrianLawLean.StLSG.Strafrahmen
 import AustrianLawLean.StLSG.Tatbestaende
 import AustrianLawLean.StLSG.Tierhaltung
 import AustrianLawLean.StLSG.Zelten
+import AustrianLawLean.StmkAgrG.Bewertung
+import AustrianLawLean.StmkAgrG.Fristen
+import AustrianLawLean.StmkAgrG.Teilung
 import AustrianLawLean.StmkAWG.Anschluss
 import AustrianLawLean.StmkAWG.Gebuehr
 import AustrianLawLean.StmkAWG.Strafen
@@ -8032,6 +8036,8 @@ import AustrianLawLean.TirAWG.Strafen
 import AustrianLawLean.TirAWG.Tarif
 import AustrianLawLean.TirBergwachtG.Befugnisse
 import AustrianLawLean.TirBergwachtG.Bestellung
+import AustrianLawLean.TirBGV.Jahresrechnung
+import AustrianLawLean.TirBGV.Zahlungen
 import AustrianLawLean.TirBKHGVG.Beitraege
 import AustrianLawLean.TirBKHGVG.Organe
 import AustrianLawLean.TirBLV.Bauzeiten
