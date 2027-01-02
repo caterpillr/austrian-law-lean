@@ -31,7 +31,7 @@ Keine Rechtsauskunft. Siehe README.
 ## Geltungsbeginn
 
 Modelliert ist die Fassung ab 19. März 2026 (LGBl. Nr. 27/2026). Die Vorfassung vom 24. Dezember 2024 bis 18. März 2026
-(Dokumentnummern `LOO40025782`, `LOO40025785`, `LOO40025786`, `LOO40025788`) unterscheidet sich in folgenden Punkten, die Ergebnisse
+(Dokumentnummern `LOO40025785` für § 3 und `LOO40025786` für § 4; § 6 ist unverändert `LOO40025788`) unterscheidet sich in folgenden Punkten, die Ergebnisse
 ändern: die Dauer nach § 3 Abs 1 Z 3 betrug vier Jahre (heute zwei) und zählte die Überlassung nicht an (heute ja); § 3 Abs 1 Z 2 verlangte
 ein unbefristetes Dienstverhältnis (heute „Entfallen“); § 3 Abs 3 sah nach Ablauf einer Zurverfügungstellung eine Wartezeit von zwei Jahren
 vor (heute nicht mehr); die Betragsgrenzen waren 750 und 7.000 Euro und erhöhten sich ab 1. Jänner 2025 (heute 776 und 8.000 Euro).
@@ -226,6 +226,8 @@ inductive Zulassung where
 @key 20001339/p3/abs3
 @nicht-modelliert 20001339/p2/z1: Begriff Fahrrad, als Tatsache eingegeben (`fahrradImSinn`)
 @nicht-modelliert 20001339/p2/z3: Anschaffungs- und Leasingkosten, als Betrag eingegeben
+@nicht-modelliert 20001339/p2/t1: Einleitung der Begriffsbestimmungen, ohne eigene Rechtsfolge
+@nicht-modelliert 20001339/p2/s1: Schlussteil zu den Ziffern 1 bis 4, ohne eigene Rechtsfolge
 @nicht-modelliert 20001339/p3/abs2/satz3: vorzeitiger Widerruf, Entscheidung im Einzelfall ohne Rechnung
 @nicht-modelliert 20001339/p3/abs5: Abzug vom Nettomonatsbezug bei Wegfall der steuerlichen Begünstigung, „sofern nichts anderes vereinbart wird“
 @nicht-modelliert 20001339/p5: Ausstattung, Schloss, Nutzung, Haftung, Instandhaltung und Versicherung sind Pflichten ohne Rechnung -/
