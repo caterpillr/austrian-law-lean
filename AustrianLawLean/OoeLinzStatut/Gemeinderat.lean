@@ -53,7 +53,7 @@ der Novelle 121/2026 zu diesen Paragraphen und zu § 15 Abs 5 und § 28 Abs 6 im
 
 ## Rechtsprechung
 
-Titel-Abfrage „Statut für die Landeshauptstadt Linz“ (Vwgh, Lvwg ohne Treffer; Vfgh vier Treffer, davon einer zu § 64 des Statuts 1992
+Titel-Abfrage nach dem Titel des Statuts (Vwgh, Lvwg ohne Treffer; Vfgh vier Treffer, davon einer zu § 64 des Statuts 1992
 (KI-23/97, Kompetenzkonflikt) und drei zu älteren Fassungen (1980); Justiz ein Treffer, OGH 8 ObA 47/20z, RS0133362, zu § 32 Abs 7 und § 34
 Abs 2; die Wortsuche „Stadtsenat Linz“ (Vwgh) einen Treffer, VwGH 2003/12/0170 zu Art 5 Z 1 und der Geschäftseinteilung). Keine dieser
 Entscheidungen betrifft die hier modellierten Stellen. Zu § 8, § 15, § 18 und § 28 keine Entscheidung gefunden (Stand 2. Jänner 2027).
@@ -105,6 +105,11 @@ Keine.
 * @nicht-modelliert 10000341/p15/abs4: Vertreter der Landesregierung bei Sitzungen auf deren Verlangen (Personenfrage).
 * @nicht-modelliert 10000341/p18/abs5: Dringlichkeitsanträge (Begründung, 24-Stunden-Frist ohne Tage des fehlenden Dienstbetriebs).
 * @nicht-modelliert 10000341/p18/abs3/z2: Anträge auf gleichzeitige Gemeinderatswahl (§ 11 Abs 3), Wertung ohne Zahl.
+* @nicht-modelliert 10000341/p18/abs3/z3: Bestellung von Verwaltungsausschüssen (§ 40 Abs 1): Gegenstand mit Zweidrittelmehrheit, keine eigene Zahl.
+* @nicht-modelliert 10000341/p18/abs3/z4: Geschäftsordnungen (§ 42): Gegenstand mit Zweidrittelmehrheit, keine eigene Zahl.
+* @nicht-modelliert 10000341/p18/abs3/z5: Anträge auf Änderung des Statutes: Gegenstand mit Zweidrittelmehrheit, keine eigene Zahl.
+* @nicht-modelliert 10000341/p18/abs3/s1/satz1: Anmerkung des RIS zu den Novellen.
+* @nicht-modelliert 10000341/p18/abs3/s1/satz2: Anmerkung des RIS zu den Novellen.
 * @nicht-modelliert 10000341/p18/abs3/z6: Veräußerung unbeweglicher Sachen über 600.000 Euro in der Gesamtfassung; seit 1. Jänner 2027 über 900.000 Euro (LGBl 121/2026, Punkt 14). Betragsgrenze, nicht gerechnet.
 * @nicht-modelliert 10000341/p18/abs3/z7: Darlehen, Finanzgeschäfte und Haftungen über 1,500.000 Euro in der Gesamtfassung; seit 1. Jänner 2027 über 2.250.000 Euro (LGBl 121/2026, Punkt 14). Betragsgrenze, nicht gerechnet.
 * Absage einer einberufenen Sitzung nach § 15 Abs 5 (neu seit 1. Jänner 2027, LGBl 121/2026, Punkt 12): die Funktionen zur Einberufung rechnen die Frist bis zur Sitzung; ob eine Absage die Frist oder den Beschluss beeinflusst, ist nicht gerechnet.

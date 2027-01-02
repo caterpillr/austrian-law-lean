@@ -96,7 +96,7 @@ open AustrianLawLean.Elektrizitaet.Erloeschen
 def fassungAb : Datum := ⟨2024, 8, 15⟩
 
 /-- § 6 Abs 1: Genehmigungspflicht bei mehr als 500 kW. `ausnahme` ist die Antwort auf § 6 Abs 2 und anderes Recht. Bis 500 kW
-    steht die Genehmigungspflicht fest nicht. -/
+    steht fest, dass keine Genehmigungspflicht besteht. -/
 def genehmigungspflichtLeistung (kw : Nat) (ausnahme : Wertung) : Wertung :=
   if kw ≤ 500 then nein else nicht ausnahme
 
@@ -168,15 +168,16 @@ def erloeschenLitE (unterbrochenSeit stichtag : Datum) (erledigt verlaengert : W
   else offen
 
 /-- § 15 Abs 1 insgesamt: erloschen, wenn eine der Regeln lit a bis lit e erfüllt ist. Jede Frist hat ihre eigene Erstreckung
-    (§ 15 Abs 2 gilt für lit a, b, c und e getrennt: `verlaengertA` bis `verlaengertE`). -/
-def erloschen (rechtskraft vorliegend unterbrochenSeit stichtag : Datum)
+    (§ 15 Abs 2 gilt für lit a, b, c und e getrennt: `verlaengertA` bis `verlaengertE`).
+    `vorliegend` und `unterbrochenSeit` sind `none`, wenn die Voraussetzungen nie vorlagen oder der Betrieb nie unterbrochen war. -/
+def erloschen (rechtskraft : Datum) (vorliegend unterbrochenSeit : Option Datum) (stichtag : Datum)
     (begonnen voraussetzungen aufgenommen unterbrechungErledigt angezeigt : Wertung)
     (verlaengertA verlaengertB verlaengertC verlaengertE : Wertung) : Wertung :=
   if Datum.le fassungAb15 stichtag then
     oder (oder (oder (oder (erloeschenLitA rechtskraft stichtag begonnen verlaengertA)
                             (erloeschenLitB rechtskraft stichtag voraussetzungen verlaengertB))
-                       (erloeschenLitC vorliegend stichtag aufgenommen verlaengertC))
-                  (erloeschenLitE unterbrochenSeit stichtag unterbrechungErledigt verlaengertE))
+                       (seitEreignis vorliegend (fun d => erloeschenLitC d stichtag aufgenommen verlaengertC)))
+                  (seitEreignis unterbrochenSeit (fun d => erloeschenLitE d stichtag unterbrechungErledigt verlaengertE)))
           (erloeschenLitD angezeigt)
   else offen
 
@@ -222,18 +223,23 @@ example : erloeschenLitC ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ nein nein = nein := b
 example : erloeschenLitC ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ nein nein = ja := by decide
 
 /-- Ganzes Erlöschen: ist alles erledigt, erlischt nichts; ist nur die Unterbrechung (lit e) nicht erledigt, erlischt die Genehmigung. -/
-example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2025, 5, 21⟩
+example : erloschen ⟨2020, 5, 20⟩ (some ⟨2020, 5, 20⟩) (some ⟨2020, 5, 20⟩) ⟨2025, 5, 21⟩
     ja ja ja ja nein nein nein nein nein = nein := by decide
-example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2025, 5, 21⟩
+example : erloschen ⟨2020, 5, 20⟩ (some ⟨2020, 5, 20⟩) (some ⟨2020, 5, 20⟩) ⟨2025, 5, 21⟩
     ja ja ja nein nein nein nein nein nein = ja := by decide
 /-- Die Anzeige der Stilllegung (lit d) allein genügt. -/
-example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 21⟩
+example : erloschen ⟨2020, 5, 20⟩ (some ⟨2020, 5, 20⟩) (some ⟨2020, 5, 20⟩) ⟨2020, 5, 21⟩
     ja ja ja ja ja nein nein nein nein = ja := by decide
 /-- Eine bewilligte Erstreckung nur für den Baubeginn (lit a) ändert lit e nicht: lit e erlischt. -/
-example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2025, 5, 21⟩
+example : erloschen ⟨2020, 5, 20⟩ (some ⟨2020, 5, 20⟩) (some ⟨2020, 5, 20⟩) ⟨2025, 5, 21⟩
     nein ja ja ja nein nein ja nein nein = ja := by decide
+/-- Nie fertig geworden und nie unterbrochen: Nach fünf Jahren erlischt die Genehmigung nach lit b, lit c und e sind nicht berührt. -/
+example : erloschen ⟨2020, 5, 20⟩ none none ⟨2025, 5, 21⟩
+    ja nein nein nein nein nein nein nein nein = ja := by decide
+example : erloschen ⟨2020, 5, 20⟩ none none ⟨2025, 5, 21⟩
+    ja ja nein nein nein nein nein nein nein = nein := by decide
 /-- Vor dem 1. März 2012 gilt der Text nicht: `offen`. -/
-example : erloschen ⟨2010, 5, 20⟩ ⟨2010, 5, 20⟩ ⟨2010, 5, 20⟩ ⟨2011, 12, 31⟩
+example : erloschen ⟨2010, 5, 20⟩ (some ⟨2010, 5, 20⟩) (some ⟨2010, 5, 20⟩) ⟨2011, 12, 31⟩
     nein nein nein nein nein nein nein nein nein = offen := by decide
 
 /-- Rechtskraft vor dem 1. März 2012: ein Erlöschen steht nicht fest. -/

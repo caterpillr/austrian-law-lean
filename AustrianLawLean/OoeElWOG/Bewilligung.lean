@@ -121,11 +121,11 @@ def befreitNachGroesse (art : Art) (kw : Nat) : Bool := decide (kw ≤ schwelleK
 def eabgAb : Datum := ⟨2027, 1, 1⟩
 
 /-- § 6 Abs 1 und 2: Bewilligungspflicht für die Errichtung, wesentliche Änderung oder den Betrieb. `erneuerbar`: Anlage aus erneuerbarer
-    Energie (ab 1. Jänner 2027 `offen`, wenn nicht `nein`); `aufStruktur`: Photovoltaik auf künstlichen Strukturen (Z 1a zweiter
+    Energie (ab 1. Jänner 2027 `offen`, wenn nicht `nein`; Wasserkraft und Photovoltaik zählen immer als erneuerbar); `aufStruktur`: Photovoltaik auf künstlichen Strukturen (Z 1a zweiter
     Halbsatz); `ausnahme`: Z 3 bis 6, nicht geprüft. Vor dem 22. November 2024 `offen`. -/
 def bewilligungspflicht (stichtag : Datum) (art : Art) (kw : Nat) (erneuerbar aufStruktur ausnahme : Wertung) : Wertung :=
   if Datum.le fassungAb6 stichtag then
-    (if Datum.le eabgAb stichtag && !(erneuerbar = nein) then offen
+    (if Datum.le eabgAb stichtag && (art = .wasserkraft || art = .photovoltaik || !(erneuerbar = nein)) then offen
      else if befreitNachGroesse art kw then nein
      else if art = .photovoltaik then und (nicht aufStruktur) (nicht ausnahme)
      else nicht ausnahme)
@@ -153,14 +153,15 @@ def erloeschenZ3 (seit stichtag : Datum) (wiederBetrieb anhaengig entschieden : 
   else offen
 
 /-- § 16 Abs 1 insgesamt: erloschen, wenn Z 1 bis Z 3 gelten oder Z 4 (`frist12`: Frist des § 12 Abs 5 abgelaufen) oder Z 5
-    (`einstellung`: dauerhafte Einstellung angezeigt). -/
-def erloschen (rechtskraft fertig seit stichtag : Datum)
+    (`einstellung`: dauerhafte Einstellung angezeigt). `fertig` und `seit` sind `none`, wenn die Anlage nicht
+    fertig geworden oder der Betrieb nie unterbrochen war. -/
+def erloschen (rechtskraft : Datum) (fertig seit : Option Datum) (stichtag : Datum)
     (fertigAngezeigt aufgenommen wiederBetrieb frist12 einstellung : Wertung)
     (anhaengig1 entschieden1 anhaengig2 entschieden2 anhaengig3 entschieden3 : Wertung) : Wertung :=
   if Datum.le fassungAb16 stichtag then
     oder (oder (oder (oder (erloeschenZ1 rechtskraft stichtag fertigAngezeigt anhaengig1 entschieden1)
-                           (erloeschenZ2 fertig stichtag aufgenommen anhaengig2 entschieden2))
-                      (erloeschenZ3 seit stichtag wiederBetrieb anhaengig3 entschieden3))
+                           (seitEreignis fertig (fun d => erloeschenZ2 d stichtag aufgenommen anhaengig2 entschieden2)))
+                      (seitEreignis seit (fun d => erloeschenZ3 d stichtag wiederBetrieb anhaengig3 entschieden3)))
                  frist12)
           einstellung
   else offen
@@ -168,7 +169,7 @@ def erloschen (rechtskraft fertig seit stichtag : Datum)
 /-! ## Beispiele -/
 
 /-- Ein anhängiger Antrag zu Z 1 hemmt die Unterbrechungsfrist der Z 3 nicht. -/
-example : erloschen ⟨2019, 1, 10⟩ ⟨2019, 1, 10⟩ ⟨2019, 1, 10⟩ ⟨2026, 1, 1⟩
+example : erloschen ⟨2019, 1, 10⟩ (some ⟨2019, 1, 10⟩) (some ⟨2019, 1, 10⟩) ⟨2026, 1, 1⟩
     ja ja nein nein nein ja nein nein nein nein nein = ja := by decide
 
 /-- Wasserkraft: 400 kW befreit, 401 kW bewilligungspflichtig (Ausnahme offen: offen, sonst ja). -/
@@ -184,6 +185,10 @@ example : bewilligungspflicht ⟨2025, 1, 1⟩ .sonstige 6 nein nein nein = ja :
 example : bewilligungspflicht ⟨2025, 1, 1⟩ .photovoltaik 1000 nein nein nein = nein := by decide
 example : bewilligungspflicht ⟨2025, 1, 1⟩ .photovoltaik 1001 nein nein nein = ja := by decide
 example : bewilligungspflicht ⟨2025, 1, 1⟩ .photovoltaik 1001 nein ja nein = nein := by decide
+
+/-- Ab 2027 sind Wasserkraft und Photovoltaik immer `offen`, auch wenn `erneuerbar` falsch mit `nein` angegeben ist. -/
+example : bewilligungspflicht ⟨2027, 1, 1⟩ .photovoltaik 1001 nein nein nein = offen := by decide
+example : bewilligungspflicht ⟨2027, 1, 1⟩ .reserve 401 nein nein nein = ja := by decide
 
 /-- Vor dem 22. November 2024 gibt es kein Ergebnis. -/
 example : bewilligungspflicht ⟨2024, 11, 21⟩ .sonstige 6 nein nein nein = offen := by decide
@@ -204,9 +209,9 @@ example : erloeschenZ1 ⟨2013, 6, 21⟩ ⟨2026, 1, 2⟩ nein nein nein = offen
     erloeschenZ1 ⟨2013, 6, 24⟩ ⟨2026, 1, 2⟩ nein nein nein = ja := by decide +kernel
 
 /-- Ganzes Erlöschen: die Einstellung (Z 5) genügt allein. -/
-example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩
+example : erloschen ⟨2020, 5, 20⟩ (some ⟨2020, 5, 20⟩) (some ⟨2020, 5, 20⟩) ⟨2026, 1, 1⟩
     ja ja ja nein nein nein nein nein nein nein nein = nein := by decide
-example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩
+example : erloschen ⟨2020, 5, 20⟩ (some ⟨2020, 5, 20⟩) (some ⟨2020, 5, 20⟩) ⟨2026, 1, 1⟩
     ja ja ja nein ja nein nein nein nein nein nein = ja := by decide
 
 /-- Bis zur Größengrenze der jeweiligen Art ist keine Bewilligung nötig, auch wenn die Ausnahmen offen sind. -/

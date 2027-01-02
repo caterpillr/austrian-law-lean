@@ -33,6 +33,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Aufrufer anhand des Wortlauts (`grossA`, `grossB`).
 * Für ein Unternehmen unter 100 000 Kunden bleibt es bei Abs 2 erster Satz: bis 20 000 Euro (`Tat.normal`). Das ist der Text, nicht
   eine Auslegung.
+* § 33b Abs 2 hat keine Tatgruppe: Abs 2 nennt Übertretungen „nach Abs. 1“ gemäß § 33b Abs 2, die Liste des Abs 1 nennt § 33b aber nicht.
+  Ob ein Verstoß gegen § 33b strafbar ist, ist damit offen und hier nicht beantwortet.
 * § 64 Abs 9 (Geldstrafen fließen dem Fonds zu) und Abs 3 (Betriebsleiter) sind nicht Gegenstand.
 
 ## Geltungsbeginn
@@ -45,6 +47,7 @@ Vor dem 1. Jänner 2014 gibt `strafe` `offen` aus.
   Großnetzes liegt die Strafe dort darüber (`rahmenGrossA`, `rahmenGrossB`). Milderungen nach dem VStG sind nicht geprüft.
 * **Ein kleines Unternehmen trifft nur der Satz bis 20 000 Euro.** Das Modell gibt dann ohne Mindeststrafe aus (`0`), nicht `offen`,
   weil der Satz die Obergrenze klar nennt.
+* **§ 33b steht nur im Strafrahmen, nicht im Tatbestand:** Abs 2 droht für § 33b Abs 2 eine Strafe an, Abs 1 zählt § 33b nicht auf.
 * **Die Zweiteilung der Großnetz-Liste folgt dem Wortlaut**, nicht einer Sachlogik: § 37 Abs 2 und § 59 Abs 5 stehen im unteren Rahmen,
   § 36a und § 36b im oberen.
 
@@ -68,7 +71,7 @@ open AustrianLawLean.Elektrizitaet
 /-- Beginn der Fassung von § 64 (1. Jänner 2014). -/
 def fassungAb : Datum := ⟨2014, 1, 1⟩
 
-/-- Tatgruppen: `normal` (Abs 1, bis 20 000 Euro), `grossA` (Abs 2 erster Teil: §§ 37 Abs 2, 33b Abs 2, 59 Abs 5), `grossB` (Abs 2 zweiter
+/-- Tatgruppen: `normal` (Abs 1, bis 20 000 Euro), `grossA` (Abs 2 erster Teil: §§ 37 Abs 2 und 59 Abs 5; § 33b Abs 2 siehe Kopf), `grossB` (Abs 2 zweiter
     Teil: die Liste der §§ 22 Abs 3 bis 44 Abs 18 im Wortlaut, siehe Kopf). -/
 inductive Tat where
   | normal

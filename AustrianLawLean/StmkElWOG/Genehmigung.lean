@@ -106,10 +106,10 @@ def genehmigungspflichtLeistung (kw : Nat) (photovoltaik : Bool) (ausnahme : Wer
 def eabgAb : Datum := ⟨2027, 1, 1⟩
 
 /-- `genehmigungspflichtLeistung` für das Datum `stichtag`; vor dem 15. Juli 2023 `offen`; ab 1. Jänner 2027 bei erneuerbaren Anlagen
-    (`erneuerbar` nicht `nein`) `offen`. -/
+    (`erneuerbar` nicht `nein` oder `photovoltaik`) `offen`. -/
 def genehmigungspflicht (stichtag : Datum) (kw : Nat) (photovoltaik : Bool) (erneuerbar ausnahme : Wertung) : Wertung :=
   if Datum.le fassungAb5 stichtag then
-    (if Datum.le eabgAb stichtag && !(erneuerbar = nein) then offen
+    (if Datum.le eabgAb stichtag && (photovoltaik || !(erneuerbar = nein)) then offen
      else genehmigungspflichtLeistung kw photovoltaik ausnahme)
   else offen
 
@@ -127,13 +127,14 @@ def erloeschenZ2 (seit stichtag : Datum) (wiederBetrieb anhaengig entschieden : 
     nurAb vorfassungAb17 (seit.plusJahre 5) (erloschenNachFrist seit 5 stichtag (oder wiederBetrieb anhaengig) entschieden)
   else offen
 
-/-- § 17 Abs 1 insgesamt: erloschen nach Z 1 oder Z 2, oder mit Verzichtserklärung (Z 3, `verzicht`).
+/-- § 17 Abs 1 insgesamt: erloschen nach Z 1 oder Z 2, oder mit Verzichtserklärung (Z 3, `verzicht`). `seit` ist `none`, wenn der Betrieb nie unterbrochen war.
     Ist die Genehmigung vor dem 30. Juni 2022 rechtskräftig geworden, tritt `offen` an die Stelle von `nein`: Die frühere Z 2
     (Betriebsaufnahme binnen eines Jahres nach der Betriebsgenehmigung) ist nicht gebaut. -/
-def erloschen17 (rechtskraft seit stichtag : Datum) (angezeigt wiederBetrieb verzicht anhaengig1 entschieden1 anhaengig2 entschieden2 : Wertung) : Wertung :=
+def erloschen17 (rechtskraft : Datum) (seit : Option Datum) (stichtag : Datum)
+    (angezeigt wiederBetrieb verzicht anhaengig1 entschieden1 anhaengig2 entschieden2 : Wertung) : Wertung :=
   if Datum.le fassungAb17 stichtag then
     oder (oder (erloeschenZ1 rechtskraft stichtag angezeigt anhaengig1 entschieden1)
-               (erloeschenZ2 seit stichtag wiederBetrieb anhaengig2 entschieden2))
+               (seitEreignis seit (fun d => erloeschenZ2 d stichtag wiederBetrieb anhaengig2 entschieden2)))
          (oder verzicht (if Datum.lt rechtskraft fassungAb17 then offen else nein))
   else offen
 
@@ -154,6 +155,9 @@ example : genehmigungspflichtLeistung 800 false ja = nein := by decide
 example : genehmigungspflicht ⟨2023, 7, 14⟩ 10000 false nein nein = offen := by decide
 example : genehmigungspflicht ⟨2023, 7, 15⟩ 10000 false nein nein = ja := by decide
 
+/-- Ab 2027 ist eine Photovoltaikanlage immer `offen`. -/
+example : genehmigungspflicht ⟨2027, 1, 1⟩ 10000 true nein nein = offen := by decide
+
 /-- Erlöschen Z 1: Rechtskraft am Mittwoch 10. Jänner 2024; das Fünfjahresende ist Mittwoch 10. Jänner 2029. -/
 example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 10⟩ nein nein nein = nein := by decide
 example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 11⟩ nein nein nein = ja := by decide
@@ -166,11 +170,11 @@ example : erloeschenZ1 ⟨2013, 3, 20⟩ ⟨2026, 1, 2⟩ nein nein nein = offen
 example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 11⟩ nein ja nein = nein := by decide
 
 /-- Ganzes Erlöschen: die Verzichtserklärung (Z 3) genügt allein; die Unterbrechung nach Z 2 ohne Wiederaufnahme auch. -/
-example : erloschen17 ⟨2022, 6, 30⟩ ⟨2022, 6, 30⟩ ⟨2026, 1, 1⟩ ja ja nein nein nein nein nein = nein := by decide
+example : erloschen17 ⟨2022, 6, 30⟩ none ⟨2026, 1, 1⟩ ja ja nein nein nein nein nein = nein := by decide
 /-- Rechtskraft vor dem 30. Juni 2022: Das Erlöschen nach der früheren Z 2 ist nicht geprüft, daher `offen`. -/
-example : erloschen17 ⟨2022, 6, 29⟩ ⟨2022, 6, 29⟩ ⟨2026, 1, 1⟩ ja ja nein nein nein nein nein = offen := by decide
-example : erloschen17 ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩ ja nein nein nein nein nein nein = ja := by decide
-example : erloschen17 ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩ ja ja ja nein nein nein nein = ja := by decide
+example : erloschen17 ⟨2022, 6, 29⟩ none ⟨2026, 1, 1⟩ ja ja nein nein nein nein nein = offen := by decide
+example : erloschen17 ⟨2020, 5, 20⟩ (some ⟨2020, 5, 20⟩) ⟨2026, 1, 1⟩ ja nein nein nein nein nein nein = ja := by decide
+example : erloschen17 ⟨2020, 5, 20⟩ (some ⟨2020, 5, 20⟩) ⟨2026, 1, 1⟩ ja ja ja nein nein nein nein = ja := by decide
 
 /-- Eine Photovoltaikanlage ohne andere Ausnahme ist genau ab 1 000 kWp genehmigungspflichtig. -/
 theorem stmk_genehmigung_pv (kw : Nat) : genehmigungspflichtLeistung kw true nein = ja ↔ 1000 ≤ kw := by

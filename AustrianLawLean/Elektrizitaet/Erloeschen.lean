@@ -125,4 +125,11 @@ def nurAb (ab tag : Datum) (x : Wertung) : Wertung :=
 example : nurAb ⟨2018, 6, 23⟩ ⟨2018, 6, 22⟩ ja = offen ∧ nurAb ⟨2018, 6, 23⟩ ⟨2018, 6, 23⟩ ja = ja ∧
     nurAb ⟨2018, 6, 23⟩ ⟨2018, 6, 22⟩ nein = offen := by decide
 
+/-- Eine Fristregel, die an ein Ereignis anknüpft: Ist das Ereignis nicht eingetreten (`none`), hat die Frist nicht begonnen und die
+    Genehmigung ist nach dieser Regel nicht erloschen. -/
+def seitEreignis (ereignis : Option Datum) (regel : Datum → Wertung) : Wertung :=
+  match ereignis with
+  | none => nein
+  | some d => regel d
+
 end AustrianLawLean.Elektrizitaet.Erloeschen
