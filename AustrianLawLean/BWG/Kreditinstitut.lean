@@ -271,7 +271,7 @@ def einlagenUmstaende : Geldannahme → Bool
   | .alsEinlage r p a g => r && p && a && g
 
 /-- **Einlagen:** Ohne Entscheidungsspielraum keine Verwaltung; nicht rückzahlbare oder nur gelegentliche Annahmen sind keine
-    Einlage; Nachrangigkeit allein nimmt die Rückzahlbarkeit nicht, sie ist hier kein Merkmal. -/
+    Einlage. -/
 theorem bwg_einlagen_merkmale :
     einlagenUmstaende (.zurVerwaltung false) = false ∧ einlagenUmstaende (.zurVerwaltung true) = true ∧
     einlagenUmstaende (.alsEinlage true true true true) = true ∧ einlagenUmstaende (.alsEinlage false true true true) = false ∧
