@@ -31,7 +31,7 @@ theorem frage_beschlagnahme_ohne_bescheid : beschlagnahmeAufrecht .verwaltungsue
 open AMG.Verwaltungsdaten in
 /-- **Frage:** Kann ich vom Bundesamt für Sicherheit im Gesundheitswesen in Österreich die Löschung meiner Daten aus dem Arzneimittelverfahren verlangen? **Antwort:** Nein, das Löschungsrecht nach Art. 17 DSGVO ist für die Verarbeitung nach § 80 AMG ausgeschlossen, ebenso der
     Widerspruch nach Art. 21. Das Auskunftsrecht nach Art. 15 schließt diese Bestimmung nicht aus. Eine Auskunft beantragen Sie beim Bundesamt. -/
-theorem frage_daten_loeschen : dsgvoRechtAusgeschlossen 17 = true ∧ dsgvoRechtAusgeschlossen 21 = true ∧ dsgvoRechtAusgeschlossen 15 = false := by decide
+theorem frage_arzneimitteldaten_loeschen : dsgvoRechtAusgeschlossen 17 = true ∧ dsgvoRechtAusgeschlossen 21 = true ∧ dsgvoRechtAusgeschlossen 15 = false := by decide
 
 open AMG.Faelschung in
 /-- **Frage:** Ich habe mir in Österreich von jemandem gefälschte Tabletten für mich selbst besorgen lassen. Werde ich wegen Arzneimittelfälschung bestraft? **Antwort:** Nein, nach § 82b AMG nicht, wenn die gefälschten Arzneimittel bei Ihnen oder einem Angehörigen angewendet werden
