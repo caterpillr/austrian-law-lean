@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # EWR-Kreditinstitute in Österreich: Zweigstelle und Dienstleistung (§ 9 BWG)
@@ -42,7 +43,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.BWG.Niederlassung
 
-open Grundlagen
+open Grundlagen Grundlagen.Wertung
 
 /-- Der Weg, auf dem das Institut tätig wird. -/
 inductive Weg where
@@ -58,12 +59,15 @@ def passberechtigt (crrKreditinstitutImEwrZugelassen sitzImZulassungsstaat taeti
   crrKreditinstitutImEwrZugelassen && sitzImZulassungsstaat && taetigkeitInAnhangI && zulassungDeckt
 
 /-- § 9 Abs 2, 4: Darf die Zweigstelle am Tag `heute` eröffnet werden und den Betrieb aufnehmen? `uebermittelt`: Tag, an dem die
-    FMA alle Angaben erhielt; `mitgeteilt`: Tag der Mitteilung nach Abs 3. * @key p9/abs2/satz1
+    FMA alle Angaben erhielt; `mitgeteilt`: Tag der Mitteilung nach Abs 3. Eine Mitteilung vor der Übermittlung ergibt `offen`.
+    * @key p9/abs2/satz1
     * @key p9/abs4 -/
-def zweigstelleAufnahmeZulaessig (uebermittelt mitgeteilt : Option Datum) (heute : Datum) : Bool :=
+def zweigstelleAufnahmeZulaessig (uebermittelt mitgeteilt : Option Datum) (heute : Datum) : Wertung :=
   match uebermittelt with
-  | none => false
-  | some u => mitgeteilt.any (fun m => Datum.le m heute) || Datum.lt (u.plusMonate 2) heute
+  | none => .nein
+  | some u =>
+    if mitgeteilt.any (fun m => Datum.lt m u) then .offen
+    else Wertung.ofBool (mitgeteilt.any (fun m => Datum.le m heute) || Datum.lt (u.plusMonate 2) heute)
 
 /-- § 9 Abs 2 Satz 2: Mehrere Zweigstellen eines Instituts gelten als eine. * @key p9/abs2/satz2 -/
 def zweigstellenAnzahlRechtlich (errichtete : Nat) : Nat := min errichtete 1
@@ -81,11 +85,13 @@ def dienstleistungZulaessig (passberechtigt mitteilungDerHeimataufsichtBeiFma : 
     nicht). -/
 theorem bwg_zweigstelle_ab :
     let u : Datum := ⟨2027, 1, 15⟩
-    zweigstelleAufnahmeZulaessig (some u) none ⟨2027, 3, 15⟩ = false ∧
-    zweigstelleAufnahmeZulaessig (some u) none ⟨2027, 3, 16⟩ = true ∧
-    zweigstelleAufnahmeZulaessig (some u) (some ⟨2027, 2, 1⟩) ⟨2027, 2, 1⟩ = true ∧
-    zweigstelleAufnahmeZulaessig (some u) (some ⟨2027, 2, 1⟩) ⟨2027, 1, 31⟩ = false ∧
-    zweigstelleAufnahmeZulaessig none (some ⟨2027, 2, 1⟩) ⟨2027, 6, 1⟩ = false ∧
+    zweigstelleAufnahmeZulaessig (some u) none ⟨2027, 3, 15⟩ = .nein ∧
+    zweigstelleAufnahmeZulaessig (some u) none ⟨2027, 3, 16⟩ = .ja ∧
+    zweigstelleAufnahmeZulaessig (some u) (some ⟨2027, 2, 1⟩) ⟨2027, 2, 1⟩ = .ja ∧
+    zweigstelleAufnahmeZulaessig (some u) (some ⟨2027, 2, 1⟩) ⟨2027, 1, 31⟩ = .nein ∧
+    zweigstelleAufnahmeZulaessig (some u) (some ⟨2027, 1, 14⟩) ⟨2027, 6, 1⟩ = .offen ∧
+    zweigstelleAufnahmeZulaessig (some u) (some u) u = .ja ∧
+    zweigstelleAufnahmeZulaessig none (some ⟨2027, 2, 1⟩) ⟨2027, 6, 1⟩ = .nein ∧
     zweigstellenAnzahlRechtlich 4 = 1 ∧ zweigstellenAnzahlRechtlich 0 = 0 ∧
     aenderungRechtzeitigAngezeigt ⟨2027, 5, 1⟩ ⟨2027, 6, 1⟩ = true ∧
     aenderungRechtzeitigAngezeigt ⟨2027, 5, 2⟩ ⟨2027, 6, 1⟩ = false := by

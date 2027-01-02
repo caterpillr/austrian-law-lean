@@ -22,6 +22,19 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Zeitliche Geltung:** § 6 in dieser Fassung seit 30. Oktober 2026 (BGBl. I Nr. 93/2026: Abs 2 Z 3, 6, 7).
 
+## Spannungen
+
+### Aufhebungsbeschluss statt Auflösungsbeschluss
+
+**Art:** Wortlaut
+
+**Wortlaut:** § 7a Abs 1 lässt die FMA „innerhalb einer Frist von drei Jahren ab Eintragung des Aufhebungsbeschlusses im
+Firmenbuch“ klagen; der Absatz handelt sonst vom Auflösungsbeschluss. Die Kundmachung wurde nicht geprüft.
+
+**Rechtsprechung:** Keine gefunden.
+
+**Modell:** Liest den Auflösungsbeschluss (`fmaKlageMoeglich`).
+
 ## Rechtsprechung
 
 OGH RS0133441 (6Ob119/20y) zu § 6 Abs 4: »Auf gesellschaftsrechtlicher Ebene sieht § 6 Abs 4 BWG eine bedingte Rechtsfolge vor:
@@ -60,25 +73,35 @@ open Grundlagen Grundlagen.Wertung
 
 /-! ## Rücknahme nach Ermessen (§ 6 Abs 1) -/
 
-/-- § 6 Abs 1 Z 1: Darf die FMA zurücknehmen, weil nicht begonnen wurde? `aufgenommen` ist der Tag der Aufnahme, falls es einen
-    gab; `heute` der Tag der Entscheidung. * @key p6/abs1/satz1
+/-- § 6 Abs 1 Z 1: Liegt der Rücknahmegrund vor, dass nicht begonnen wurde? `aufgenommen` ist der Tag der Aufnahme, falls es
+    einen gab; `heute` der Tag der Entscheidung. Liegt die Aufnahme oder der Tag vor der Erteilung, ist es `offen`.
+    * @key p6/abs1/satz1
     * @key p6/abs1/z1 -/
-def nichtAufgenommen (erteilt : Datum) (aufgenommen : Option Datum) (heute : Datum) : Bool :=
-  let ende := erteilt.plusMonate 12
-  match aufgenommen with
-  | some t => Datum.lt ende t
-  | none => Datum.lt ende heute
+def nichtAufgenommen (erteilt : Datum) (aufgenommen : Option Datum) (heute : Datum) : Wertung :=
+  if Datum.lt heute erteilt || aufgenommen.any (fun t => Datum.lt t erteilt) then .offen
+  else
+    let ende := erteilt.plusMonate 12
+    match aufgenommen with
+    | some t => Wertung.ofBool (Datum.lt ende t)
+    | none => Wertung.ofBool (Datum.lt ende heute)
 
 /-- § 6 Abs 1 Z 2: Wurde der Geschäftsbetrieb mehr als sechs Monate lang nicht ausgeübt? `seit` ist der erste Tag ohne Betrieb,
-    `heute` der Tag der Entscheidung. * @key p6/abs1/z2 -/
-def langeRuhend (seit heute : Datum) : Bool := Datum.lt (seit.plusMonate 6) heute
+    `heute` der Tag der Entscheidung; ein Tag vor `seit` ergibt `offen`. * @key p6/abs1/z2 -/
+def langeRuhend (seit heute : Datum) : Wertung :=
+  if Datum.lt heute seit then .offen else Wertung.ofBool (Datum.lt (seit.plusMonate 6) heute)
 
-/-- **Zwölf und sechs Monate:** Am letzten Tag der Frist ist noch keine Rücknahme möglich, danach schon. -/
+/-- **Zwölf und sechs Monate:** Am letzten Tag der Frist ist noch keine Rücknahme möglich, danach schon; ein Ereignis vor
+    dem Beginn lässt die Frage offen. -/
 theorem bwg_ruecknahme_ermessen :
-    nichtAufgenommen ⟨2027, 1, 15⟩ none ⟨2028, 1, 15⟩ = false ∧ nichtAufgenommen ⟨2027, 1, 15⟩ none ⟨2028, 1, 16⟩ = true ∧
-    nichtAufgenommen ⟨2027, 1, 15⟩ (some ⟨2027, 6, 1⟩) ⟨2029, 1, 1⟩ = false ∧
-    nichtAufgenommen ⟨2027, 1, 15⟩ (some ⟨2028, 2, 1⟩) ⟨2029, 1, 1⟩ = true ∧
-    langeRuhend ⟨2027, 1, 31⟩ ⟨2027, 7, 31⟩ = false ∧ langeRuhend ⟨2027, 1, 31⟩ ⟨2027, 8, 1⟩ = true := by
+    nichtAufgenommen ⟨2027, 1, 15⟩ none ⟨2028, 1, 15⟩ = .nein ∧ nichtAufgenommen ⟨2027, 1, 15⟩ none ⟨2028, 1, 16⟩ = .ja ∧
+    nichtAufgenommen ⟨2027, 1, 15⟩ (some ⟨2027, 6, 1⟩) ⟨2029, 1, 1⟩ = .nein ∧
+    nichtAufgenommen ⟨2027, 1, 15⟩ (some ⟨2028, 2, 1⟩) ⟨2029, 1, 1⟩ = .ja ∧
+    nichtAufgenommen ⟨2027, 1, 15⟩ none ⟨2027, 1, 14⟩ = .offen ∧
+    nichtAufgenommen ⟨2027, 1, 15⟩ (some ⟨2027, 1, 14⟩) ⟨2028, 1, 16⟩ = .offen ∧
+    langeRuhend ⟨2027, 1, 31⟩ ⟨2027, 7, 31⟩ = .nein ∧ langeRuhend ⟨2027, 1, 31⟩ ⟨2027, 8, 1⟩ = .ja ∧
+    langeRuhend ⟨2027, 1, 31⟩ ⟨2027, 1, 30⟩ = .offen ∧ langeRuhend ⟨2027, 1, 31⟩ ⟨2027, 1, 31⟩ = .nein ∧
+    nichtAufgenommen ⟨2027, 1, 15⟩ none ⟨2027, 1, 15⟩ = .nein ∧
+    nichtAufgenommen ⟨2027, 1, 15⟩ (some ⟨2027, 1, 15⟩) ⟨2028, 1, 16⟩ = .nein := by
   decide
 
 /-! ## Rücknahme als Pflicht (§ 6 Abs 2, 3) -/
@@ -159,26 +182,33 @@ theorem bwg_ruecknahme_pflicht :
 
 /-! ## Wirkung wie ein Auflösungsbeschluss (§ 6 Abs 4, 5; § 7 Abs 2) -/
 
-/-- § 6 Abs 4: Wirkt der Bescheid wie ein Auflösungsbeschluss? `gegenstandAufgegeben` und `firmaGeaendert` sind die Tage, falls
-    geschehen; beides muss binnen drei Monaten nach Rechtskraft erfolgen. Die Wirkung tritt nicht ein, solange die Frist läuft.
-    * @key p6/abs4/satz1 -/
-def wirktWieAufloesung (rechtskraft : Datum) (gegenstandAufgegeben firmaGeaendert : Option Datum) (heute : Datum) : Bool :=
-  let ende := rechtskraft.plusMonate 3
-  let fristgerecht := fun (t : Option Datum) => t.any (fun x => Datum.le x ende)
-  Datum.lt ende heute && !(fristgerecht gegenstandAufgegeben && fristgerecht firmaGeaendert)
+/-- § 6 Abs 4: Wirkt der Bescheid wie ein Auflösungsbeschluss? `gegenstandAufgegeben` und `firmaGeaendert` sind die Tage,
+    falls geschehen; beides muss binnen drei Monaten nach Rechtskraft erfolgen. Die Wirkung tritt nicht ein, solange die Frist
+    läuft. Ein Schritt vor der Rechtskraft oder ein Tag davor ergibt `offen`. * @key p6/abs4/satz1 -/
+def wirktWieAufloesung (rechtskraft : Datum) (gegenstandAufgegeben firmaGeaendert : Option Datum) (heute : Datum) : Wertung :=
+  let vorher := fun (t : Option Datum) => t.any (fun x => Datum.lt x rechtskraft)
+  if Datum.lt heute rechtskraft || vorher gegenstandAufgegeben || vorher firmaGeaendert then .offen
+  else
+    let ende := rechtskraft.plusMonate 3
+    let fristgerecht := fun (t : Option Datum) => t.any (fun x => Datum.le x ende)
+    Wertung.ofBool (Datum.lt ende heute && !(fristgerecht gegenstandAufgegeben && fristgerecht firmaGeaendert))
 
 /-- § 6 Abs 5: Abwickler bestellt das Gericht auf Antrag der FMA, wenn die berufenen Personen keine Gewähr bieten; die FMA
     muss ihn dann stellen. * @key p6/abs5 -/
 def abwicklerAntrag (berufeneBietenGewaehr : Bool) : Bool := !berufeneBietenGewaehr
 
-/-- **Auflösung:** Nur wer nicht binnen drei Monaten beides tut, dessen Gesellschaft gilt als aufgelöst. -/
+/-- **Auflösung:** Nur wer nicht binnen drei Monaten beides tut, dessen Gesellschaft gilt als aufgelöst; Schritte vor der
+    Rechtskraft lassen die Frage offen. -/
 theorem bwg_wirkung_wie_aufloesung :
     let r : Datum := ⟨2027, 1, 31⟩
-    wirktWieAufloesung r none none ⟨2027, 4, 30⟩ = false ∧ wirktWieAufloesung r none none ⟨2027, 5, 1⟩ = true ∧
-    wirktWieAufloesung r (some ⟨2027, 3, 1⟩) none ⟨2027, 5, 1⟩ = true ∧
-    wirktWieAufloesung r (some ⟨2027, 3, 1⟩) (some ⟨2027, 4, 30⟩) ⟨2027, 5, 1⟩ = false ∧
-    wirktWieAufloesung r (some ⟨2027, 3, 1⟩) (some ⟨2027, 5, 1⟩) ⟨2027, 6, 1⟩ = true ∧ abwicklerAntrag false = true ∧
-    abwicklerAntrag true = false := by
+    wirktWieAufloesung r none none ⟨2027, 4, 30⟩ = .nein ∧ wirktWieAufloesung r none none ⟨2027, 5, 1⟩ = .ja ∧
+    wirktWieAufloesung r (some ⟨2027, 3, 1⟩) none ⟨2027, 5, 1⟩ = .ja ∧
+    wirktWieAufloesung r (some ⟨2027, 3, 1⟩) (some ⟨2027, 4, 30⟩) ⟨2027, 5, 1⟩ = .nein ∧
+    wirktWieAufloesung r (some ⟨2027, 3, 1⟩) (some ⟨2027, 5, 1⟩) ⟨2027, 6, 1⟩ = .ja ∧
+    wirktWieAufloesung r (some ⟨2027, 1, 30⟩) (some ⟨2027, 3, 1⟩) ⟨2027, 5, 1⟩ = .offen ∧
+    wirktWieAufloesung r (some ⟨2027, 3, 1⟩) (some ⟨2027, 1, 30⟩) ⟨2027, 5, 1⟩ = .offen ∧
+    wirktWieAufloesung r none none ⟨2027, 1, 30⟩ = .offen ∧ wirktWieAufloesung r none none r = .nein ∧
+    wirktWieAufloesung r (some r) (some r) ⟨2027, 5, 1⟩ = .nein ∧ abwicklerAntrag false = true ∧ abwicklerAntrag true = false := by
   decide
 
 /-! ## Erlöschen und Zurücklegung (§ 7) -/
@@ -229,7 +259,7 @@ theorem bwg_zuruecklegung :
 theorem bwg_erloeschen_je_grund :
     erlischt .aufloesendeBedingung false false = true ∧ erlischt .verschmelzungSpaltungEinbringung false false = true ∧
     erlischt .sitzverlegungSeSce false false = true ∧
-    nichtAufgenommen ⟨2027, 1, 15⟩ (some ⟨2028, 1, 15⟩) ⟨2029, 1, 1⟩ = false ∧
+    nichtAufgenommen ⟨2027, 1, 15⟩ (some ⟨2028, 1, 15⟩) ⟨2029, 1, 1⟩ = .nein ∧
     inWagKonzessionUeberzufuehren { musterLage with fuenfJahreUnterSchwellen := true } true = false ∧
     inWagKonzessionUeberzufuehren { musterLage with nurHandelOderLoroemission := true } true = false := by
   decide
@@ -249,9 +279,11 @@ def beschlussNichtig (versammlung : Datum) (informiertAm : Option Datum)
   let informiert := informiertAm.any (fun t => Datum.le t (spaetesterInformationstag versammlung))
   (!informiert || (stellungnahmeZugestellt && !verlesen)) && !fmaZustimmtNachtraeglich
 
-/-- § 7a Abs 1: Bis wann kann die FMA auf Nichtigkeit klagen? Drei Jahre ab Eintragung im Firmenbuch.
+/-- § 7a Abs 1: Bis wann kann die FMA auf Nichtigkeit klagen? Drei Jahre ab Eintragung im Firmenbuch; ein Klagetag vor der
+    Eintragung ergibt `offen`. Die COVID-Fristenunterbrechung 2020 ist nicht berücksichtigt.
     * @key p7a/abs1/satz5 -/
-def fmaKlageMoeglich (eintragung klagetag : Datum) : Bool := Datum.le klagetag (eintragung.plusJahre 3)
+def fmaKlageMoeglich (eintragung klagetag : Datum) : Wertung :=
+  if Datum.lt klagetag eintragung then .offen else Wertung.ofBool (Datum.le klagetag (eintragung.plusJahre 3))
 
 set_option maxRecDepth 10000 in
 /-- **Drei Wochen:** Am 21. Tag vorher ist rechtzeitig, einen Tag später nicht; auch das Verlesen zählt, und die Zustimmung
@@ -261,8 +293,10 @@ theorem bwg_aufloesungsbeschluss :
     spaetesterInformationstag v = ⟨2027, 6, 1⟩ ∧ beschlussNichtig v (some ⟨2027, 6, 1⟩) false false false = false ∧
     beschlussNichtig v (some ⟨2027, 6, 2⟩) false false false = true ∧ beschlussNichtig v none false false false = true ∧
     beschlussNichtig v (some ⟨2027, 5, 1⟩) true false false = true ∧ beschlussNichtig v (some ⟨2027, 5, 1⟩) true true false = false ∧
-    beschlussNichtig v none false false true = false ∧ fmaKlageMoeglich ⟨2027, 7, 1⟩ ⟨2030, 7, 1⟩ = true ∧
-    fmaKlageMoeglich ⟨2027, 7, 1⟩ ⟨2030, 7, 2⟩ = false := by
+    beschlussNichtig v none false false true = false ∧ fmaKlageMoeglich ⟨2027, 7, 1⟩ ⟨2030, 7, 1⟩ = .ja ∧
+    fmaKlageMoeglich ⟨2027, 7, 1⟩ ⟨2027, 6, 30⟩ = .offen ∧
+    fmaKlageMoeglich ⟨2027, 7, 1⟩ ⟨2027, 7, 1⟩ = .ja ∧
+    fmaKlageMoeglich ⟨2027, 7, 1⟩ ⟨2030, 7, 2⟩ = .nein := by
   decide
 
 /-! ## Gläubiger (§ 7a Abs 3 bis 6) -/

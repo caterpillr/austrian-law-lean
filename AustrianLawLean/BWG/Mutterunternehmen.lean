@@ -249,20 +249,23 @@ theorem bwg_holding_je_merkmal :
 /-! ## Entscheidungsfristen (§ 7b Abs 13) -/
 
 /-- § 7b Abs 13 Satz 1: War der abweisende Bescheid rechtzeitig zugestellt? `fristbeginn`: Eingang des Antrags, oder bei
-    unvollständigem Antrag Erhalt der vollständigen Angaben. * @key p7b/abs13 -/
+    unvollständigem Antrag Erhalt der vollständigen Angaben. Eine Zustellung davor ergibt `offen`. * @key p7b/abs13 -/
 def abweisungRechtzeitig (fristbeginn zugestellt : Datum) : Wertung :=
-  Fristende.rechtzeitigMitOderOhneVerschiebung (fristbeginn.plusMonate 4) zugestellt
+  if Datum.lt zugestellt fristbeginn then .offen else Fristende.rechtzeitigMitOderOhneVerschiebung (fristbeginn.plusMonate 4) zugestellt
 
 /-- § 7b Abs 13 Satz 3: War die Entscheidung (Erteilung oder Abweisung) rechtzeitig zugestellt? Sechs Monate ab Eingang des
     Antrags, ohne Rücksicht auf die Vollständigkeit. * @key p7b/abs13 -/
 def entscheidungRechtzeitig (antragEingang zugestellt : Datum) : Wertung :=
-  Fristende.rechtzeitigMitOderOhneVerschiebung (antragEingang.plusMonate 6) zugestellt
+  if Datum.lt zugestellt antragEingang then .offen else Fristende.rechtzeitigMitOderOhneVerschiebung (antragEingang.plusMonate 6) zugestellt
 
 /-- **Vier und sechs Monate:** Die sechs Monate zählen ab Eingang des Antrags; am Werktag nach Fristende zu spät. -/
 theorem bwg_holding_frist :
     abweisungRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 6, 1⟩ = .ja ∧ abweisungRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 6, 2⟩ = .nein ∧
     entscheidungRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 7, 30⟩ = .ja ∧
-    entscheidungRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 8, 3⟩ = .nein := by
+    entscheidungRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 8, 3⟩ = .nein ∧
+    abweisungRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 1, 31⟩ = .offen ∧
+    entscheidungRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 1, 31⟩ = .offen ∧
+    abweisungRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 2, 1⟩ = .ja ∧ entscheidungRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 2, 1⟩ = .ja := by
   decide
 
 /-! ## Schlüsselfunktionen (§ 7b Abs 14) -/

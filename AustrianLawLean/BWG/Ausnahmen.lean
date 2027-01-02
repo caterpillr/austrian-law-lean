@@ -1,4 +1,5 @@
 import AustrianLawLean.BWG.Bankgeschaefte
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Wer vom BWG ausgenommen ist, und wie weit (§ 3 BWG)
@@ -52,6 +53,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: § 3 BWG: Ausnahmen mit ihrem Umfang, Eigenmittel und Grenzen | `bwg_teilausnahmen_mit_umfang`, `bwg_versicherer_gegenausnahmen`, `bwg_foerdergesellschaft`
 
 namespace AustrianLawLean.BWG.Ausnahmen
+
+open Grundlagen Grundlagen.Wertung
 
 open Bankgeschaefte
 
@@ -386,9 +389,10 @@ structure Verbriefung where
   originatorKreditinstitut : Bool
   deriving DecidableEq, Repr
 
-/-- Ist es ein Bankgeschäft? `false`: die Ausnahme des Abs 5 greift. Ohne die Ausschließlichkeit gilt die allgemeine Regel.
+/-- Ist es kein Bankgeschäft? `ja`: die Ausnahme des Abs 5 greift; ohne die Ausschließlichkeit gilt die allgemeine Regel (`offen`).
     * @key p3/abs5 -/
-def verbriefungKeinBankgeschaeft (v : Verbriefung) : Bool := v.nurDieseGeschaefte
+def verbriefungKeinBankgeschaeft (v : Verbriefung) : Wertung :=
+  if v.nurDieseGeschaefte then .ja else .offen
 
 /-- Muss sie § 38 wie der Originator einhalten? -/
 def verbriefungBankgeheimnis (v : Verbriefung) : Bool := v.nurDieseGeschaefte && v.originatorKreditinstitut
@@ -420,7 +424,7 @@ theorem bwg_weitere_ausnahmen :
     eigenmittelUntergrenzeEingehalten 100 100 = true ∧ eigenmittelUntergrenzeEingehalten 99 100 = false ∧
     anfangskapitalEuro true = 1500000 ∧ anfangskapitalEuro false = 5000000 ∧
     abs4a true = .teilweise .immobilienfonds ∧ abs4a false = .keine ∧
-    verbriefungKeinBankgeschaeft ⟨false, true⟩ = false ∧ verbriefungBankgeheimnis ⟨true, false⟩ = false ∧
+    verbriefungKeinBankgeschaeft ⟨false, true⟩ = .offen ∧ verbriefungKeinBankgeschaeft ⟨true, false⟩ = .ja ∧ verbriefungBankgeheimnis ⟨true, false⟩ = false ∧
     verbriefungBankgeheimnis ⟨true, true⟩ = true ∧ abs6 true = .teilweise .ohneCrrGleichstellungUndPuffer ∧
     abs6 false = .keine ∧ abs7 true = .teilweise .vorsorgekasse ∧ abs7 false = .keine ∧
     bilanzsummeOhneVeranlagung 100 60 = 40 ∧ abs10 true true = .teilweise .notarielleTreuhand ∧ abs10 false true = .keine ∧
