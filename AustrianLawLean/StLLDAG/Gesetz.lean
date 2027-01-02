@@ -4,16 +4,15 @@
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Gesetzesnummer `20000194`, geltende Fassung am 2. Jänner 2027. § 1 in der Fassung `LST40028147` (seit 17. 8. 2021,
-Anm. LGBl. Nr. 83/2021); die Fassung vom 22. 8. 2013 bis 16. 8. 2021 ist noch nicht gelesen und wird nicht
-abgeglichen. Die Funktionen unten rechnen deshalb nur nach der geltenden Fassung des § 1 (Tabelle und Gleichstand). Welche
-Fassung für eine Bewerbung gilt, ist nicht modelliert: Die Annahme steht offen.
+LGBl. Nr. 83/2021). Die frühere Fassung `LST40003022` (22. 8. 2013 bis 16. 8. 2021) ist in der Tabelle des Abs 1 und in Abs 6
+wortgleich; die Funktionen unten gelten deshalb seit dem 22. 8. 2013.
 
-Quellen: `.ris-cache/LST40028147.txt` (§ 1), `.ris-cache/LST40003025.txt` (§ 4, Gesetz 2013, unverändert seit 2013).
+Quellen: `.ris-cache/LST40028147.txt` (§ 1), `.ris-cache/LST40003022.txt` (§ 1, frühere Fassung), `.ris-cache/LST40003025.txt` (§ 4).
 
 ## Geltungsbeginn
 
-* § 1 Abs 1 (Tabelle, 1000 Punkte) und § 1 Abs 6 (Gleichstand) stammen aus der Fassung LGBl. Nr. 83/2021, in Kraft seit 17. 8. 2021.
-  Für Bestellungsverfahren, die früher begonnen haben, ist die Rechnung nach der Fassung von 2013 offen (nicht gelesen).
+* § 1: das Gesetz gilt seit 22. 8. 2013 (§ 5). Die Novelle LGBl. Nr. 83/2021 hat nach § 6 die Abschnittsbezeichnungen und den
+  2. Abschnitt eingefügt; § 1 Abs 1 (Tabelle) und Abs 6 (Gleichstand) sind gleich geblieben.
 * § 2 bis § 4 in der Fassung von 2013 (Begriffe, Begutachtung, Stellungnahmen); § 4a ab 17. 8. 2021 (LGBl. Nr. 83/2021), § 4b mit LGBl. Nr. 68/2025.
 
 ## Inhalt
@@ -37,7 +36,7 @@ Quellen: `.ris-cache/LST40028147.txt` (§ 1), `.ris-cache/LST40003025.txt` (§ 4
 * § 4 Abs 2: Befangenheit von Mitgliedern, die selbst Bewerber sind; keine Rechnung.
 * § 4a (Vertretung der Schulleitung, höchstens zwei Monate): keine Punktrechnung.
 * § 4b (personenbezogene Bezeichnungen), § 5 (Inkrafttreten am 22. August 2013), § 6 (Inkrafttreten der Fassung 2021 am 17. August 2021):
-  ohne Rechtsfolge für die Reihung. Der Stichtag 17. 8. 2021 für § 1 steht in `vorrangStichtag`.
+  ohne Rechtsfolge für die Reihung.
 
 ## Die Tabelle des § 1 Abs 1
 
@@ -105,8 +104,6 @@ def Bewertung.gesamt (b : Bewertung) : Nat := b.z1 + b.z2 + b.z3
 inductive Vorrang where
   | erster
   | zweiter
-  /-- Die Fassung vor dem 17. 8. 2021 ist nicht gelesen. -/
-  | nichtGelesen
   /-- Der Text entscheidet nicht weiter (Gleichstand auch in Z 2 und in Z 1 lit c). -/
   | nichtGeregelt
   deriving DecidableEq, Repr
@@ -123,18 +120,19 @@ def vorrang (a b : Bewertung) : Vorrang :=
   else if b.z1c > a.z1c then .zweiter
   else .nichtGeregelt
 
-/-- Der Vergleich nach § 1 Abs 6 in der Fassung ab 17. 8. 2021. Ob dafür die Ausschreibung nach dem 16. 8. 2021 maßgeblich ist,
-    sagt der Text nicht (Annahme, offen); die Eingabe `nachStichtag` trägt das. Ohne sie gibt es `nichtGelesen`, nie eine Rangfolge. -/
-def vorrangStichtag (nachStichtag : Bool) (a b : Bewertung) : Vorrang :=
-  if nachStichtag then vorrang a b else .nichtGelesen
-
-/-- Beispiel: Vor dem Stichtag gibt es keine Rangfolge aus dieser Fassung. -/
-example : vorrangStichtag false ⟨300, 20, 100, 50⟩ ⟨290, 50, 200, 50⟩ = .nichtGelesen := by decide
-
 /-- Eine Bewertung mit höchstmöglichen Punkten in allen Gruppen ergibt 1 000 (Z 1: 450, Z 1 lit c: 50, Z 2: 400, Z 3: 150). -/
 def hoechstBewertung : Bewertung := ⟨450, 50, 400, 150⟩
 
 theorem hoechstBewertung_gesamt : hoechstBewertung.gesamt = 1000 := by decide
+
+/-- Hält jede der drei Gruppen ihre Höchstpunkte ein (Z 1: 450, Z 2: 400, Z 3: 150), dann sind es höchstens 1 000 Punkte.
+    `Bewertung` selbst prüft die Schranken nicht: Werte darüber sind unmögliche Eingaben. -/
+theorem gesamt_hoechstens_1000 (b : Bewertung) (h1 : b.z1 ≤ 450) (h2 : b.z2 ≤ 400) (h3 : b.z3 ≤ 150) :
+    b.gesamt ≤ 1000 := by
+  unfold Bewertung.gesamt; omega
+
+/-- Beispiel: eine Bewertung innerhalb der Schranken. -/
+example : (⟨300, 20, 200, 50⟩ : Bewertung).gesamt ≤ 1000 := gesamt_hoechstens_1000 _ (by decide) (by decide) (by decide)
 
 /-- Beispiel: Die höhere Gesamtzahl entscheidet, auch wenn der andere mehr in Z 2 hat (550 gegen 540; Z 2: 100 gegen 200). -/
 example : vorrang ⟨400, 20, 100, 50⟩ ⟨290, 50, 200, 50⟩ = .erster := by decide

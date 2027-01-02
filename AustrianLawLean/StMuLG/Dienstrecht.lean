@@ -4,19 +4,21 @@
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Gesetzesnummer `20000210`, geltende Fassung am 2. Jänner 2027. Die Paragraphen stammen aus den Fassungen
-§ 1 `LST40026892` (seit 14. 10. 2020), § 4 `LST40026895` (seit 1. 11. 2017), § 8 `LST40026900` (seit 14. 10. 2020; davor
-eine Fassung vom 14. 9. bis 13. 10. 2020 und eine vom 1. 9. 1991 bis 13. 9. 2020). Die älteren Fassungen von § 8 sind nicht
-gelesen: Was sie anders sagen, ist nicht geprüft. Gerechnet wird nach der geltenden Fassung.
+§ 1 `LST40026892` (seit 14. 10. 2020), § 4 `LST40026895` (seit 1. 11. 2017), § 8 `LST40026900` (seit 14. 10. 2020). Die
+Fassung des § 8 vom 1. 9. 1991 bis 13. 9. 2020 (`LST40003180`) ist gelesen: Abs 3 und 7 lauten gleich, Abs 4 nannte sechs
+statt sieben Unterrichtsstunden pro Tag.
 
-Zitate aus dem Zwischenspeicher `.ris-cache/LST40026895.txt` (§ 4), `.ris-cache/LST40026900.txt` (§ 8), die übrigen Paragraphen
-aus dem abgerufenen Gesetzestext der Fassung (`fleet/state/topics/lehrer-diensthoheit-2/Stmk-20000210.txt`).
+Zitate aus `.ris-cache/LST40026895.txt` (§ 4), `.ris-cache/LST40026900.txt` (§ 8), `.ris-cache/LST40003180.txt` (§ 8, früher).
 
 ## Geltungsbeginn
 
 * § 1 Geltungsbereich: Es gilt nur für Personen, die bis zum 31. Juli 2014 in ein Dienstverhältnis als Musiklehrerin oder Musiklehrer
   zu einer Gemeinde aufgenommen wurden und **keine** Erklärung nach § 14 Abs 1 des Steiermärkischen Musiklehrergesetzes 2014
   (LGBl. Nr. 93/2014) abgegeben haben. Das Gesetz 2014 selbst ist nicht gelesen; die Erklärung ist eine Tatsache und wird als Eingabe übernommen.
-* § 8 Abs 3 und 7 (Lehrverpflichtung, Leiterstunden): in der Fassung vom 14. 10. 2020. § 8 Abs 4 (sieben Stunden am Tag): seit 14. 9. 2020. Frühere Fassungen sind nicht gelesen.
+* Das Gesetz gilt seit 1. 9. 1991 (§ 12 Abs 1).
+* § 8 Abs 4 (Tageshöchstmaß): sechs Stunden bis 13. 9. 2020, sieben seit 14. 9. 2020 (§ 12 Abs 4 Z 2).
+* § 4 Abs 3: Die Inkrafttretensbestimmungen des § 12 nennen keine Änderung dieses Absatzes (§ 4 Abs 4 trat mit 1. 11. 2017 außer
+  Kraft); frühere Fassungen des § 4 sind nicht gelesen.
 
 ## Inhalt
 
@@ -31,7 +33,7 @@ aus dem abgerufenen Gesetzestext der Fassung (`fleet/state/topics/lehrer-diensth
 * § 2 Abs 1 bis 3 (Verweis auf das Landeslehrer-Dienstrechtsgesetz 1984 und das Landesvertragslehrpersonengesetz 1966,
   sinngemäß): übernimmt die Regeln der Zielnormen; nicht gelesen, daher nur zitiert.
 * § 2 Abs 2 (Diensthoheit, Pension, Disziplinarrecht nach dem Gemeindebedienstetengesetz 1957): eigenes Gesetz, nicht gelesen.
-* § 3 (Begriffe: Musikschule, Lehrbefähigung): Voraussetzung für § 5 und § 6; als Eingabe `lehrbefaehigung`.
+* § 3 (Begriffe: Musikschule, Lehrbefähigung): Voraussetzung für § 5 und § 6; nicht modelliert.
 * § 4 Abs 1 und 2 (Ausschreibung, Probespiel und Lehrauftritt): Verfahrensregeln ohne Rechnung.
 * § 4 Abs 4: entfallen.
 * § 5 (fachliche Anstellungserfordernisse) und § 6 (Einreihung nach L1, L2a2, l3/IL usw.): Einordnung in Besoldungsgruppen
@@ -40,9 +42,11 @@ aus dem abgerufenen Gesetzestext der Fassung (`fleet/state/topics/lehrer-diensth
 * § 8 Abs 2, 5, 6, 8, 9, 10: Nebenbeschäftigung (Genehmigung), Unterricht in fremden Fächern, Ersatzunterricht, Stundenverteilung,
   Vertretung, Herabsetzung des Beschäftigungsausmaßes (Abs 10, mit einer Zeitspanne von Schuljahren, die der Text nennt und hier
   nicht abgeglichen ist). Nicht gefasst.
-* § 8a (gemeinsame Leitung): Zahlen (höchstens drei Schulen, 30 VBÄ) als Eingaben, nicht geprüft; § 8a Abs 3 (bis zu fünf Wochenstunden für die gemeinsame Leitung) nicht modelliert.
+* § 8a (gemeinsame Leitung: höchstens drei Schulen, 30 VBÄ, Administrativkraft; Abs 3: bis zu fünf Wochenstunden): nicht modelliert.
 * § 9 (Amtstitel), § 10 (Übergangsbestimmungen, bis auf Abs 3), § 11 (eigener Wirkungsbereich), § 11a (Bezeichnungen),
   § 12 (Inkrafttreten): ohne Rechnung, mit Ausnahme von § 10 Abs 3, das in `Besoldung.lean` steht.
+  § 10 Abs 1 (weitere Anstellungserfordernisse für Leiter bei erstem Eintritt vor dem 1. 9. 1991) kann noch heute Personen betreffen
+  und ist nicht modelliert.
 -/
 
 namespace StMuLG
@@ -79,12 +83,14 @@ theorem vollbeschaeftigt_minuten : vollbeschaeftigtWochenstunden * unterrichtsst
 /-- § 8 Abs 4: Die Unterrichtstätigkeit darf pro Tag sieben Unterrichtsstunden nicht überschreiten. -/
 def tagesHoechstStunden : Nat := 7
 
-/-- Ist das Tagesmaß eingehalten (§ 8 Abs 4)? Gemessen in ganzen Unterrichtsstunden pro Tag. Die Fassung mit sieben Stunden gilt
-    seit 14. 9. 2020; für einen früheren Tag ist die frühere Fassung nicht gelesen. -/
-def tagesmassEingehalten (stunden : Nat) : Bool := stunden ≤ tagesHoechstStunden
+/-- Ist das Tagesmaß eingehalten (§ 8 Abs 4)? Gemessen in ganzen Unterrichtsstunden pro Tag. `seit14September2020` sagt, ob der
+    Unterrichtstag am oder nach dem 14. 9. 2020 liegt (sieben Stunden); davor waren es sechs (`LST40003180`). -/
+def tagesmassEingehalten (seit14September2020 : Bool) (stunden : Nat) : Bool :=
+  stunden ≤ if seit14September2020 then tagesHoechstStunden else 6
 
-/-- Beispiel: Sieben Stunden am Tag sind noch zulässig, acht nicht. -/
-example : tagesmassEingehalten 7 = true ∧ tagesmassEingehalten 8 = false := by decide
+/-- Beispiel: Seit 14. 9. 2020 sind sieben Stunden am Tag zulässig, acht nicht; davor sechs, sieben nicht. -/
+example : tagesmassEingehalten true 7 = true ∧ tagesmassEingehalten true 8 = false ∧
+    tagesmassEingehalten false 6 = true ∧ tagesmassEingehalten false 7 = false := by decide
 
 /-- § 8 Abs 7: Die Lehrverpflichtung eines Leiters: 18 Wochenstunden bis 150 Gesamtwochenstunden der Musikschule (ohne
     seinen eigenen Unterricht), 12 ab 151. Grenze: die Gesamtzahl wird in ganzen Wochenstunden gezählt (Annahme).
@@ -124,18 +130,17 @@ inductive Befristungsergebnis where
   | ermessen
   /-- § 4 Abs 3 betrifft den Fall nicht (keine erstmalige Begründung). -/
   | nichtGeregelt
-  /-- Die Begründung liegt vor dem 1. 11. 2017; die frühere Fassung von § 4 ist nicht gelesen. -/
-  | nichtGelesen
   deriving DecidableEq, Repr
 
 /-- § 4 Abs 3: Wird ein Dienstverhältnis als Vertragslehrer erstmals begründet, ist es mindestens auf drei Monate und
     höchstens auf ein Jahr zu befristen. War der Bewerber bereits als Vertragslehrer in einem unbefristeten Dienstverhältnis
-    zu einem anderen Dienstgeber tätig, kann davon abgesehen werden.
+    zu einem anderen Dienstgeber tätig, kann davon abgesehen werden. Fällt die Person nicht unter das Gesetz (§ 1, `Person`),
+    sagt es dazu nichts (`nichtGeregelt`).
     Lesart: Ein Jahr sind zwölf Monate; Monate sind ganze Monate. Die Ausnahme betrifft nur „von dieser Befristung“: Sie
     erlaubt eine unbefristete Begründung (`ermessen`), keine Dauer außerhalb des Rahmens; für eine Dauer außerhalb des
     Rahmens trotz Ausnahme sagt der Text nichts (`nichtGeregelt`). -/
-def befristungPruefen (erstmals vorherUnbefristetAnderswo : Bool) (v : Vertrag) : Befristungsergebnis :=
-  if !erstmals then .nichtGeregelt
+def befristungPruefen (p : Person) (erstmals vorherUnbefristetAnderswo : Bool) (v : Vertrag) : Befristungsergebnis :=
+  if !geltungsbereichFestgestellt p || !erstmals then .nichtGeregelt
   else match v with
     | .befristet m =>
         if 3 ≤ m ∧ m ≤ 12 then .rahmenEingehalten
@@ -143,33 +148,22 @@ def befristungPruefen (erstmals vorherUnbefristetAnderswo : Bool) (v : Vertrag) 
         else .rahmenVerletzt
     | .unbefristet => if vorherUnbefristetAnderswo then .ermessen else .rahmenVerletzt
 
+/-- Eine Person, für die das Gesetz nach § 1 gilt (Muster für die Beispiele). -/
+def musterPerson : Person := ⟨true, true, false⟩
+
 /-- Beispiele an den Grenzen: drei Monate und zwölf Monate sind zulässig, zwei und dreizehn nicht. -/
-example : befristungPruefen true false (.befristet 3) = .rahmenEingehalten := by decide
-example : befristungPruefen true false (.befristet 12) = .rahmenEingehalten := by decide
-example : befristungPruefen true false (.befristet 2) = .rahmenVerletzt := by decide
-example : befristungPruefen true false (.befristet 13) = .rahmenVerletzt := by decide
+example : befristungPruefen musterPerson true false (.befristet 3) = .rahmenEingehalten := by decide
+example : befristungPruefen musterPerson true false (.befristet 12) = .rahmenEingehalten := by decide
+example : befristungPruefen musterPerson true false (.befristet 2) = .rahmenVerletzt := by decide
+example : befristungPruefen musterPerson true false (.befristet 13) = .rahmenVerletzt := by decide
 
 /-- Beispiel: Ohne erstmalige Begründung sagt § 4 Abs 3 nichts, also `nichtGeregelt` und nicht „erlaubt“. -/
-example : befristungPruefen false false .unbefristet = .nichtGeregelt := by decide
+example : befristungPruefen musterPerson false false .unbefristet = .nichtGeregelt := by decide
 
 /-- Beispiel: Die Ausnahme macht die Dauer nicht zum Maßstab; der Text legt keine Dauer fest. -/
-example : befristungPruefen true true .unbefristet = .ermessen := by decide
+example : befristungPruefen musterPerson true true .unbefristet = .ermessen := by decide
 
-/-- § 4 Abs 3 in der Fassung ab 1. 11. 2017 (`LST40026895`). Für eine Begründung davor (Eingabe `nachStichtag2017` false)
-    ist die frühere Fassung nicht gelesen: `nichtGelesen`. -/
-def befristungPruefenStichtag (nachStichtag2017 : Bool) (erstmals vorherUnbefristetAnderswo : Bool) (v : Vertrag) :
-    Befristungsergebnis :=
-  if nachStichtag2017 then befristungPruefen erstmals vorherUnbefristetAnderswo v else .nichtGelesen
-
-/-- § 8 Abs 7 in der Fassung ab 14. 10. 2020 (`LST40026900`). Für einen Stand davor (`nachStichtag2020` false) gibt es
-    `none`: die Fassungen vom 14. 9. 2020 bis 13. 10. 2020 und bis 13. 9. 2020 sind nicht gelesen. -/
-def leiterLehrverpflichtungStichtag (nachStichtag2020 : Bool) (gesamtWochenstunden : Nat) : Option Nat :=
-  if nachStichtag2020 then some (leiterLehrverpflichtung gesamtWochenstunden) else none
-
-/-- Beispiel: Eine Begründung nach dem Stichtag gibt die geltende Befristung aus; davor `nichtGelesen`. -/
-example : befristungPruefenStichtag false true false (.befristet 6) = .nichtGelesen ∧
-    befristungPruefenStichtag true true false (.befristet 6) = .rahmenEingehalten := by decide
-
-example : leiterLehrverpflichtungStichtag true 151 = some 12 ∧ leiterLehrverpflichtungStichtag false 151 = none := by decide
+/-- Beispiel: Eine 2018 erstmals aufgenommene Person fällt nicht unter das Gesetz. -/
+example : befristungPruefen ⟨true, false, false⟩ true false (.befristet 6) = .nichtGeregelt := by decide
 
 end StMuLG

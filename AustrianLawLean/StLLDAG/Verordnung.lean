@@ -10,7 +10,7 @@ Fassung: RIS, Gesetzesnummer `20000558`, geltende Fassung am 2. Jänner 2027, in
 § 5 `LST40009258`, § 6 `LST40009259`, § 7 `LST40009260`, § 8 `LST40009261`. Grundlage: § 1 Abs 5 des StLLDAG (Gesetz 20000194), dessen Tabelle in
 `StLLDAG/Gesetz.lean` steht.
 
-Quelle: der abgerufene Gesetzestext (`fleet/state/topics/lehrer-diensthoheit-2/Stmk-20000558.txt`, alle Paragraphen). Im RIS-Zwischenspeicher liegt nur § 4 (`.ris-cache/LST40009257.txt`); die Wortlaute der übrigen Paragraphen sind gegen den Abruf gelesen, aber nicht per `zitate.py` geprüft, bis die Dokumente geholt sind (RIS-WANT.md).
+Quellen: die oben genannten Dokumente (§ 4 auch in `.ris-cache/LST40009257.txt`).
 
 ## Was die Verordnung rechnet
 
@@ -18,15 +18,16 @@ Jede Funktion gibt die Punkte für einen **Rang** zurück. Rang 1 ist die oder d
 (wer vor wem gereiht wird) ist eine Eingabe: Die Verordnung sagt nicht, wie ein Gleichstand im Rang aufzulösen
 ist, und ein solcher Fall wird hier nicht entschieden.
 
-* `none` heißt: Der Text sagt für diesen Rang nichts mehr, weil die Stufenfolge unter 0 sinken würde („je weitere … um je
-  20 Punkte weniger“ nennt keine Untergrenze). Ein `some 0` gibt der Text selbst an (etwa „keinen Punkt“).
+* `none` heißt nur: Rang 0 ist kein Rang (oder der Tag liegt vor dem Inkrafttreten, `punkteNachStichtag`).
+* Lesart: Die Stufenfolgen enden bei 0 Punkten. Der Text sagt „keine Punkteabzüge“ bei §§ 2, 6 und 7; bei §§ 4 und 5 ist die
+  Untergrenze 0 eine Lesart ohne ausdrücklichen Satz.
 * Lesart (§ 7 Abs 1 und 2): Eine Stellungnahme ohne Begründung, ohne Reihung oder mit Gleichstand bekommt keine Punkte. Die Eingabe
   `rang` ist der Platz, den eine gültige Stellungnahme in der Reihung hat; ob ungültige Stellungnahmen mitzählen, sagt der Text nicht.
 
 ## Geltungsbeginn
 
-* Die Verordnung gilt seit 1. 9. 2013 (§ 8). Für Bewertungen vor diesem Tag gibt es keine Regel in diesem Text; die Funktionen
-  kennen kein Datum, und die Frage, welche Fassung des Gesetzes (§ 1, Fassung ab 17. 8. 2021) gilt, ist in `StLLDAG/Gesetz.lean` (`vorrangStichtag`) geführt.
+* Die Verordnung gilt seit 1. 9. 2013 (§ 8). Für Bewertungen vor diesem Tag gibt es keine Regel in diesem Text
+  (`punkteNachStichtag`). Die Tabelle des Gesetzes (§ 1) ist seit 22. 8. 2013 gleich.
 
 ## Verwendungszeiten (§ 3)
 
@@ -37,8 +38,10 @@ ist, und ein solcher Fall wird hier nicht entschieden.
 
 ## Nicht modelliert
 
+* § 3 Abs 1 Z 3 nennt nur die Schulleitung an der ausgeschriebenen Schulart; zur Schulleitung an einer anderen Schulart sagt der
+  Text nichts, dafür gibt es keinen Faktor.
 * § 4 Abs 1 (Bildungsaktivitäten: mindestens zwei Tage zu acht Stunden, je Aktivität ein Punkt, Obergrenzen 50, 50 und 100): nicht gerechnet; die Punkte je Aktivität und die Gruppensummen sind Eingaben.
-* § 6 Abs 1 Schluss (endgültige Reihung nach der Summe, 400 / 300 / 200 und weiter) und § 6 Abs 2 (Feststellung „nicht geeignet“): nicht modelliert. Eine als ungeeignet festgestellte Person kann daher im Modell vorne stehen.
+* § 6 Abs 2 (Feststellung „nicht geeignet“): nicht modelliert. Eine als ungeeignet festgestellte Person kann daher im Modell vorne stehen.
 * Zuständigkeiten (Schulbehörde, Begutachtung) sind Eingaben.
 * Die Begutachtung durch ein externes Unternehmen (§ 6 Abs 1, § 1 Abs 3 des Gesetzes) wird nur als Rang eingegeben.
 * Zur Ausschreibung und zum Inkrafttreten (§ 8): ohne Rechtsfolge für die Punkte.
@@ -70,7 +73,7 @@ def abstufung (erste schritt : Nat) : Nat → Option Nat
 /-- § 2: „Die Bewerberin/Der Bewerber mit dem frühesten Vorrückungsstichtag erhält 50 Punkte“; die nächste 40 Punkte, jede weitere 10 weniger als die Vorgereihte oder der Vorgereihte; keine Punkteabzüge, also nie unter 0 (‚Stufenfolge‘). -/
 def vorrueckungPunkte (rang : Nat) : Option Nat := abstufung 50 10 rang
 
-/-- § 3 Abs 2: 50 für den ersten, 30 für den zweiten, 10 für den dritten Rang; jede weitere 0 Punkte. Rang 0 ist kein Rang (dort 0, ohne Bedeutung). -/
+/-- § 3 Abs 2: 50 für den ersten, 30 für den zweiten, 10 für den dritten Rang; jede weitere 0 Punkte. Rang 0 ist kein Rang (dort gibt die Funktion 0, ohne Bedeutung; die anderen Rangfunktionen geben `none`). -/
 def verwendungRangPunkte : Nat → Nat
   | 1 => 50
   | 2 => 30
@@ -95,14 +98,27 @@ def berufsbiografieRangPunkte : Nat → Option Nat
 def inspektionRangPunkte (rang : Nat) : Option Nat := abstufung 100 20 rang
 
 /-- § 6 Abs 1: je Auswahlkriterium (5 Stück zu je 80) 80 für den Erstgereihten, 60 für den Zweiten, 40 für den Dritten, jede
-    weitere um je 10 weniger. Die fünf Ergebnisse werden summiert. Nicht modelliert: die anschließende endgültige Reihung nach der
-    Summe (400, 300, 200 und weiter um je 20 weniger; „Diese Punkte sind zu summieren“). Die Stufen hier dienen nur der Reihung je Kriterium. -/
+    weitere um je 10 weniger. Die fünf Ergebnisse werden summiert („Diese Punkte sind zu summieren“); nach der Summe wird
+    endgültig gereiht (`persoenlichkeitEndPunkte`). Diese Stufen dienen nur der Reihung je Kriterium. -/
 def persoenlichkeitRangPunkte : Nat → Option Nat
   | 0 => none
   | 1 => some 80
   | 2 => some 60
   | 3 => some 40
   | k + 4 => abstufung 40 10 (k + 2)
+
+/-- § 6 Abs 1 Schluss: die Punkte der Z 2 nach der endgültigen Reihung über die Summe: 400, 300, 200, jede weitere um je 20
+    weniger, nie unter 0. Das ist der Wert für `Bewertung.z2`, nicht die Summe der fünf Kriteriumspunkte. -/
+def persoenlichkeitEndPunkte : Nat → Option Nat
+  | 0 => none
+  | 1 => some 400
+  | 2 => some 300
+  | 3 => some 200
+  | k + 4 => abstufung 200 20 (k + 2)
+
+/-- Beispiel: Rang 1, 3 und 4 der endgültigen Reihung. -/
+example : persoenlichkeitEndPunkte 1 = some 400 ∧ persoenlichkeitEndPunkte 3 = some 200 ∧
+    persoenlichkeitEndPunkte 4 = some 180 := by decide
 
 /-- Eine Stellungnahme nach § 7 Abs 1: begründet, spricht sich für eine Person aus und reiht bei mehreren;
     ohne Begründung, ohne Reihung oder mit Gleichstand ergibt sie keine Punkte; „Eine ex-aequo-Reihung ist unzulässig.“ -/
@@ -149,13 +165,24 @@ theorem rang1_verwendung : verwendungRangPunkte 1 = maxPunkte .verwendungszeiten
 
 theorem rang1_leistung : leistungPunkte .ausgezeichnetVorgelegt = maxPunkte .leistungsfeststellung := by decide
 
-/-- Eine Schulleitung an der ausgeschriebenen Schulart zählt mehr als dieselben Monate als Lehrerin oder Lehrer
-    an der ausgeschriebenen Schulart, und diese mehr als an einer anderen Schulart (§ 1 Abs 2 des Gesetzes). -/
-theorem verwendung_rangfolge_monat :
-    verwendungWert 0 0 1 > verwendungWert 1 0 0 ∧ verwendungWert 1 0 0 > verwendungWert 0 1 0 := by decide
+/-- Eine Schulleitung an der ausgeschriebenen Schulart zählt mehr als gleich viele Monate als Lehrerin oder Lehrer
+    an der ausgeschriebenen Schulart, und diese mehr als an einer anderen Schulart (§ 3 Abs 1). -/
+theorem verwendung_rangfolge_monat (m : Nat) (h : 0 < m) :
+    verwendungWert 0 0 m > verwendungWert m 0 0 ∧ verwendungWert m 0 0 > verwendungWert 0 m 0 := by
+  unfold verwendungWert; omega
 
-/-- Die Stufenfolge der Vorrückung fällt bis 0 (6. Rang) und bleibt dort (keine Punkteabzüge unter 0). -/
-theorem vorrueckung_endet_bei_null : vorrueckungPunkte 6 = some 0 ∧ vorrueckungPunkte 7 = some 0 := by decide
+/-- Beispiel: für zwölf Monate. -/
+example : verwendungWert 0 0 12 > verwendungWert 12 0 0 ∧ verwendungWert 12 0 0 > verwendungWert 0 12 0 :=
+  verwendung_rangfolge_monat 12 (by decide)
+
+/-- Die Punkte für den Vorrückungsstichtag sind ab dem 6. Rang 0 und bleiben dort (keine Punkteabzüge). -/
+theorem vorrueckung_endet_bei_null (r : Nat) (h : 6 ≤ r) : vorrueckungPunkte r = some 0 := by
+  obtain ⟨k, rfl⟩ : ∃ k, r = k + 6 := ⟨r - 6, by omega⟩
+  show some (50 - 10 * (k + 5)) = some 0
+  congr 1; omega
+
+/-- Beispiel: Rang 10. -/
+example : vorrueckungPunkte 10 = some 0 := vorrueckung_endet_bei_null 10 (by decide)
 
 /-! ### Beispiele -/
 
