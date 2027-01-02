@@ -40,7 +40,8 @@ Suche nach dem Titel des Gesetzes (Vwgh, Lvwg, Vfgh): kein Rechtssatz und keine 
 * **Entgelt (§ 3 Abs 5) nicht als Rechnung:** Die Höhe setzt die Landesregierung durch Verordnung fest; das Modell kennt die Verordnung nicht und rechnet kein Entgelt.
 * **Pflichtinhalte ohne Rechtsfolge:** § 3 Abs 4 sagt „hat … jedenfalls zu enthalten“, nennt aber keine Rechtsfolge. Das Modell sagt nur, ob der
   Vertrag die Pflichtinhalte hat (`vertragVollstaendig`).
-* **Übergang (§ 6 Abs 1):** Ob am Tag des Inkrafttretens ein Distriktsarzt im Aktivstand gewirkt hat, ist eine Eingabe.
+* **Übergang (§ 6 Abs 1):** Ob am Tag der Frage ein Distriktsarzt nach dem Gesetz von 1976 bestellt und im Aktivstand tätig ist, ist eine
+  Eingabe. Der Text nennt keinen Stichtag; er sagt „bestellt und im Aktivstand tätig ist“.
 
 ## Befunde
 
@@ -50,12 +51,12 @@ Suche nach dem Titel des Gesetzes (Vwgh, Lvwg, Vfgh): kein Rechtssatz und keine 
   und der Satz ‚höchstens so viel wie die Aktivbezüge‘ gilt, sobald die Einwohnerzahl die Bezugsgröße nicht übersteigt.
 * **Die Volkszählung gilt erst im Jahr nach der Veröffentlichung (`volkszaehlungAnwendbar`):** Am 31. Dezember des Veröffentlichungsjahres noch
   nicht, am 1. Jänner des folgenden Jahres schon.
-* **Übergang nur ohne Distriktsarzt im Aktivstand (`paragraphen1bis4GeltenFuerGemeinde`):** Ist ein Distriktsarzt im Aktivstand tätig, gelten die
-  §§ 1 bis 4 für diese Gemeinde nicht.
+* **Übergang nur ohne Distriktsarzt im Aktivstand (`paragraphen1bis4GeltenFuerGemeinde`):** Solange ein Distriktsarzt bestellt und im Aktivstand
+  tätig ist, gelten die §§ 1 bis 4 für diese Gemeinde nicht. Für die Stadt Graz gelten sie nie (§ 1).
 
 ## Nicht modelliert
 
-* **§ 1 (Geltungsbereich, außer Graz):** nicht modelliert; das Modell hat keine Eingabe für die Gemeinde. **§ 6 Abs 4 Satz 3 (Gemeinde ohne Distriktsarzt im ganzen Gebiet):** angemessene Berücksichtigung bei der Einwohnerzahl, keine Zahl.
+* **§ 6 Abs 4 Satz 3 (Gemeinde ohne Distriktsarzt im ganzen Gebiet):** angemessene Berücksichtigung bei der Einwohnerzahl, keine Zahl.
 * **§ 2 (Gemeindesanitätsdienst), § 4 (eigener Wirkungsbereich):** Ziel und Zuordnung ohne Rechnung.
 * **§ 3 Abs 1 und 2 (Gemeindearzt, Gutachten, öffentlicher Sanitätsdienst):** Pflicht ohne Frist oder Zahl.
 * **§ 3 Abs 5 (Entgelt durch Verordnung, Anhörung):** siehe Annahmen. Die Gemeindearzt-Entgeltverordnung (Steiermark, Gesetzesnummer 20000058) setzt die Höhe fest; sie ist nicht modelliert.
@@ -88,10 +89,12 @@ def geltungsbeginn : Datum := { jahr := 2003, monat := 8, tag := 7 }
 def fassung2025Gilt (datum : Datum) : Option Bool :=
   if datum.lt { jahr := 2025, monat := 9, tag := 1 } then none else some true
 
-/-- Übergang nach § 6 Abs 1: §§ 1 bis 4 gelten für eine Gemeinde nur, wenn kein Distriktsarzt im Aktivstand tätig war. Der Zeitpunkt steht im Wortlaut nicht; Lesart: der Tag des Inkrafttretens, wie bei der Parallelregel des Burgenlandes (Annahme, offen).
+/-- Geltung der §§ 1 bis 4 für eine Gemeinde: nicht für die Stadt Graz (§ 1) und nach § 6 Abs 1 nicht, solange ein Distriktsarzt
+    bestellt und im Aktivstand tätig ist (`distriktsarztImDienst`, beurteilt am Tag der Frage).
+    @key 20000059/p1
     @key 20000059/p6/abs1 -/
-def paragraphen1bis4GeltenFuerGemeinde (distriktsarztImAktivstand : Bool) : Bool :=
-  !distriktsarztImAktivstand
+def paragraphen1bis4GeltenFuerGemeinde (stadtGraz distriktsarztImDienst : Bool) : Bool :=
+  !stadtGraz && !distriktsarztImDienst
 
 /-- Pflichtinhalte des Vertrags mit dem Gemeindearzt (§ 3 Abs 4 lit a bis d): Aufgaben, Hinweis auf Befangenheit und Geheimhaltung,
     Gründe für die Auflösung, Regelung für den Vertreter. Alle vier müssen drin sein (Eingaben). Ohne genannte Rechtsfolge, siehe Annahmen.
@@ -103,15 +106,22 @@ def vertragVollstaendig (aufgaben hinweis aufloesung vertreter : Bool) : Bool :=
 
 /-- Kostenersatz der Gemeinde an das Land nach § 6 Abs 4: 80 Prozent der Aktivbezüge (in Cent), multipliziert mit dem Anteil der
     Einwohnerzahl `einwohner` an der Bezugsgröße `bezug` (Lesart, siehe Annahmen). Ergebnis als Bruch (Zähler, Nenner), ohne Rundung.
+    `none` bei unmöglichen Eingaben (Bezugsgröße 0 oder kleiner als die Einwohnerzahl).
     @key 20000059/p6/abs4 -/
-def kostenersatz (aktivbezugeCent einwohner bezug : Nat) : Nat × Nat :=
-  (80 * aktivbezugeCent * einwohner, 100 * bezug)
+def kostenersatz (aktivbezugeCent einwohner bezug : Nat) : Option (Nat × Nat) :=
+  if bezug = 0 ∨ bezug < einwohner then none else some (80 * aktivbezugeCent * einwohner, 100 * bezug)
 
 /-- Ein Kostenersatz übersteigt die Aktivbezüge nie, solange die Einwohnerzahl die Bezugsgröße nicht übersteigt (Zähler ≤ Aktivbezüge mal
     Nenner). @key 20000059/p6/abs4 -/
-theorem kostenersatz_nicht_mehr_als_aktivbezuege (a e n : Nat) (h : e ≤ n) :
-    (kostenersatz a e n).1 ≤ a * (kostenersatz a e n).2 := by
-  unfold kostenersatz
+theorem kostenersatz_nicht_mehr_als_aktivbezuege (a e n : Nat) (p : Nat × Nat) (hp : kostenersatz a e n = some p) :
+    p.1 ≤ a * p.2 := by
+  unfold kostenersatz at hp
+  split at hp
+  · cases hp
+  rename_i hn
+  have h : e ≤ n := by omega
+  cases hp
+  show 80 * a * e ≤ a * (100 * n)
   calc 80 * a * e ≤ 80 * a * n := Nat.mul_le_mul_left _ h
     _ = a * (80 * n) := by rw [Nat.mul_assoc, Nat.mul_left_comm]
     _ ≤ a * (100 * n) := Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ (by decide))
@@ -135,14 +145,17 @@ example : geltungsbeginn = { jahr := 2003, monat := 8, tag := 7 } := by decide
 example : fassung2025Gilt { jahr := 2025, monat := 8, tag := 31 } = none := by decide
 example : fassung2025Gilt { jahr := 2025, monat := 9, tag := 1 } = some true := by decide
 
-example : paragraphen1bis4GeltenFuerGemeinde false = true := by decide
-example : paragraphen1bis4GeltenFuerGemeinde true = false := by decide
+example : paragraphen1bis4GeltenFuerGemeinde false false = true := by decide
+example : paragraphen1bis4GeltenFuerGemeinde false true = false := by decide
+example : paragraphen1bis4GeltenFuerGemeinde true false = false := by decide
 
 example : vertragVollstaendig true true true true = true := by decide
 example : vertragVollstaendig true true true false = false := by decide
 
-example : kostenersatz 1000000 600 1000 = (48000000000, 100000) := by decide
-example : kostenersatz 1000000 600 1000 = (48000000000, 100000) ∧ (kostenersatz 1000000 600 1000).1 ≤ 1000000 * (kostenersatz 1000000 600 1000).2 := by decide
+example : kostenersatz 1000000 600 1000 = some (48000000000, 100000) := by decide
+example : (48000000000 : Nat) ≤ 1000000 * 100000 :=
+  kostenersatz_nicht_mehr_als_aktivbezuege 1000000 600 1000 (48000000000, 100000) (by decide)
+example : kostenersatz 1000000 1001 1000 = none ∧ kostenersatz 1000000 0 0 = none := by decide
 
 example : volkszaehlungAnwendbar 2021 { jahr := 2021, monat := 12, tag := 31 } = false := by decide
 example : volkszaehlungAnwendbar 2021 { jahr := 2022, monat := 1, tag := 1 } = true := by decide

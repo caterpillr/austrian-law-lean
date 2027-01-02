@@ -26,8 +26,8 @@ theorem frage_lkom_stmk_zwanzig : erreichtZweiProzent 1000 20 = true := by
   decide
 
 /-- **Frage:** Sie haben sich in der Steiermark selbst zweimal in die Liste eingetragen. Zählt das doppelt?
-    **Antwort:** Nein. Eine Person zählt einmal (§ 4 Abs 2). Bei 1 000 Wahlberechtigten brauchen Sie 20 verschiedene Unterstützer; 19 reichen nicht. -/
-theorem frage_lkom_stmk_doppelt : erreichtZweiProzent 1000 19 = false ∧ erreichtZweiProzent 1000 20 = true := by
+    **Antwort:** Nein. Mehrfacheintragungen gelten als eine Eintragung (§ 4 Abs 2 des Steiermärkischen Kontrollinitiativegesetzes). -/
+theorem frage_lkom_stmk_doppelt : unterstuetzerZahl [1, 2, 1] = unterstuetzerZahl [1, 2] := by
   decide
 
 /-- **Frage:** Die Landesregierung in der Steiermark hat Ihren Antrag am 2. März 2026 erhalten. Muss sie bis Ende März entscheiden?

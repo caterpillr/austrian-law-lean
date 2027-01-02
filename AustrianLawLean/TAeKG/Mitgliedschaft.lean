@@ -91,14 +91,17 @@ structure Person where
   durchAmtVerhindert : Bool
   /-- War vor dem Eintritt dieser Umstände Pflichtmitglied (Abs 2: „bleiben“). -/
   warPflichtmitglied : Bool
+  /-- Berufseinstellung oder Ende des Gesellschaftsverhältnisses erklärt und der letzte Tag der Mitgliedschaft abgelaufen
+      (Abs 2 Z 1). -/
+  endeErklaert : Bool
 
 /-- § 9 Abs 2 letzter Satz: Umstände, unter denen die Pflichtmitgliedschaft trotz fehlender Ausübung bleibt. -/
 def Person.bleibt (p : Person) : Bool := p.befristetEntzogen || p.arbeitssuchend || p.durchAmtVerhindert
 
 /-- § 9 Abs 1 bis 3: ordentliches Mitglied. Der Ausschluss nach Abs 3 gilt nicht für eine weitere tierärztliche Tätigkeit;
     der Schlussteil erfasst eingetragene Gesellschafter mit Ordination oder Tierklinik im Bereich. Wer Pflichtmitglied war, bleibt
-    es unter den Umständen des Abs 2 auch ohne Ausübung, Berufssitz oder Dienstort, solange er in der Liste steht (eine
-    Streichung beendet die Mitgliedschaft, Abs 2 Z 2).
+    es unter den Umständen des Abs 2 auch ohne Ausübung, Berufssitz oder Dienstort, solange er in der Liste steht und die Mitgliedschaft nicht
+    geendet hat: durch Erklärung (Abs 2 Z 1, `endeErklaert`) oder Streichung (Abs 2 Z 2).
 @key 20007942/p9/abs1
 @key 20007942/p9/abs3
 @nicht-modelliert 20007942/p9/abs5: Gliederung in zwei Abteilungen, Organisationsnorm.
@@ -106,7 +109,7 @@ def Person.bleibt (p : Person) : Bool := p.befristetEntzogen || p.arbeitssuchend
 @nicht-modelliert 20007942/p9/abs7: Zuordnung zur Abteilung der Angestellten.
 @nicht-modelliert 20007942/p9/abs8: Streitfälle über die Abteilung entscheidet der Vorstand; Verfahren. -/
 def ordentlich (p : Person) : Bool :=
-  p.eingetragen &&
+  p.eingetragen && !p.endeErklaert &&
     ((p.ausuebt && p.sitzImBereich && (!p.amtlich || p.weitereTaetigkeit)) || (p.warPflichtmitglied && p.bleibt)
       || p.gesellschafterMitOrdination)
 
@@ -118,9 +121,9 @@ def ordentlichAm (stichtag : Datum) (p : Person) : Option Bool :=
     verhindert ist, bleibt Mitglied, auch ohne Ausübung und ohne Berufssitz.
 @key 20007942/p9/abs2 -/
 theorem bleibt_trotz_untaetigkeit (p : Person) (h : p.eingetragen = true) (hw : p.warPflichtmitglied = true)
-    (hb : p.bleibt = true) : ordentlich p = true := by
+    (hb : p.bleibt = true) (he : p.endeErklaert = false) : ordentlich p = true := by
   unfold ordentlich
-  simp [h, hw, hb]
+  simp [h, hw, hb, he]
 
 /-- § 9 Abs 4: außerordentliches Mitglied durch Erklärung: nicht ordentlich, in der Liste, Wohnsitz im Bereich.
 @key 20007942/p9/abs4 -/
@@ -174,9 +177,10 @@ def umlagebefreit (stichtag : Datum) (p : Person) (antrag : Bool) : Option Bool 
 def musterPerson : Person :=
   { eingetragen := true, ausuebt := true, sitzImBereich := true, amtlich := false, weitereTaetigkeit := false,
     gesellschafterMitOrdination := false, befristetEntzogen := false, arbeitssuchend := false, durchAmtVerhindert := false,
-    warPflichtmitglied := true }
+    warPflichtmitglied := true, endeErklaert := false }
 
 example : ordentlich musterPerson = true := by decide
+example : ordentlich { musterPerson with ausuebt := false, arbeitssuchend := true, endeErklaert := true } = false := by decide
 example : ordentlich { musterPerson with amtlich := true } = false := by decide
 example : ordentlich { musterPerson with amtlich := true, weitereTaetigkeit := true } = true := by decide
 example : ordentlich { musterPerson with eingetragen := false } = false := by decide
@@ -190,7 +194,7 @@ example : ordentlich { musterPerson with ausuebt := false, arbeitssuchend := tru
 example : ordentlich { musterPerson with ausuebt := false, arbeitssuchend := true } = true := by decide
 /-- Beispiel zu `bleibt_trotz_untaetigkeit`: befristet entzogen, sie übt nicht aus und bleibt Mitglied. -/
 example : ordentlich { musterPerson with ausuebt := false, befristetEntzogen := true } = true :=
-  bleibt_trotz_untaetigkeit _ (by decide) (by decide) (by decide)
+  bleibt_trotz_untaetigkeit _ (by decide) (by decide) (by decide) (by decide)
 example : ordentlich { musterPerson with ausuebt := false, durchAmtVerhindert := true } = true := by decide
 example : ausserordentlichMoeglich { musterPerson with sitzImBereich := false, ausuebt := false } true true = true := by decide
 example : ausserordentlichMoeglich musterPerson true true = false := by decide

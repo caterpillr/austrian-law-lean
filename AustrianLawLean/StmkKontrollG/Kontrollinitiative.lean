@@ -13,7 +13,7 @@ Fassung: § 1 (`LST40008226`), § 2 (`LST40008227`), § 5 (`LST40008230`). Seit 
 
 Ergänzend gelesen: § 3 (`LST40008228`), § 4 (`LST40021352`, seit 1. September 2017).
 
-Zu § 1 Abs 3 gilt die Fassung bis 8. Februar 2012 (`LST40021584`) mit demselben Satz „mindestens 2 v.H.“ fort: die Schwelle
+§ 1 Abs 3 lautet in der Fassung bis 8. Februar 2012 (`LST40021584`) gleich („mindestens 2 v.H.“): die Schwelle
 gilt also seit 1990 unverändert (für Abs 3 im RIS nachgelesen, Abs 1 und 2 wurden 2012 geändert).
 
 **§ 1 Abs 3 und § 2 Abs 2:** Eine Kontrollinitiative liegt vor, wenn sie von „mindestens 2 v.H. der zum Landtag Wahlberechtigten“
@@ -45,8 +45,9 @@ Keine belegte Spannung.
 * Die Pflichtangaben des Antrags und die Listen (§ 2 Abs 1 und 3, § 3 Abs 2, § 4 Abs 1 und 3) sind Tatsachen, die der Aufrufer angibt.
 * Der Beginn der Entscheidungsfrist (§ 5 Abs 1) ist das Einlangen des Antrags. Der Text nennt keinen Anfang: Lesart.
 * Der Beginn der Nachreichungsfrist (§ 5 Abs 4) ist die Zustellung des Bescheids. Der Text nennt keinen Anfang: Lesart.
-* Ob ein Fristende auf einen freien Tag rückt, bleibt offen, solange nicht feststeht, ob § 33 Abs 2 AVG oder Art 5 EuFrÜb gilt
-  (`Fristende.endeAvgOderArt5`).
+* Ein Fristende an Samstag, Sonntag oder Feiertag rückt nach § 33 Abs 2 AVG wie nach Art 5 EuFrÜb gleich und steht fest; nur wo die beiden
+  Regeln auseinandergehen (Karfreitag, 24. Dezember), bleibt es offen (`Fristende.endeAvgOderArt5`).
+* `nachreichungRechtzeitig` setzt voraus, dass aus formalen Gründen nicht genügend Unterstützungserklärungen vorliegen (§ 5 Abs 4).
 
 ## Nicht modelliert
 
@@ -74,11 +75,26 @@ open AustrianLawLean.Grundlagen
     @key 20000516/p1/abs3
     @key 20000516/p2/abs2
     @key 20000516/p3/abs1
-    @key 20000516/p4/abs2
     @nicht-modelliert 20000516/p1/abs1: Begriff der Kontrollinitiative (Verfassungsbezug, Art 51 Abs 3 L-VG): keine Rechnung.
     @nicht-modelliert 20000516/p1/abs2: Kontrollobjekte (Art 50 Abs 1 L-VG, LRH-VG): Zuordnung, keine Frist. -/
 def erreichtZweiProzent (wahlberechtigte unterstuetzer : Nat) : Bool :=
   decide (2 * wahlberechtigte ≤ 100 * unterstuetzer)
+
+/-- Zahl der Unterstützer aus den Eintragungen (je Eintragung die Kennung der wahlberechtigten Person): „Mehrfacheintragungen gelten als
+    eine Eintragung“ (§ 4 Abs 2).
+    @key 20000516/p4/abs2 -/
+def unterstuetzerZahl (eintraege : List Nat) : Nat :=
+  eintraege.eraseDups.length
+
+/-- Eine weitere Eintragung einer schon eingetragenen Person ändert die Zahl nicht. -/
+theorem zweite_eintragung_zaehlt_nicht (l : List Nat) (x : Nat) (h : x ∈ l) :
+    unterstuetzerZahl (l ++ [x]) = unterstuetzerZahl l := by
+  have hr : [x].removeAll l = [] := by simp [List.removeAll, h]
+  simp [unterstuetzerZahl, List.eraseDups_append, hr]
+
+/-- Beispiel: Die Person 7 trägt sich zweimal ein und zählt einmal. -/
+example : unterstuetzerZahl [7, 8] = 2 ∧ unterstuetzerZahl ([7, 8] ++ [7]) = 2 :=
+  ⟨by decide, (zweite_eintragung_zaehlt_nicht [7, 8] 7 (by decide)).trans (by decide)⟩
 
 /-- Die Schwelle ist erreicht, wenn die Unterstützer mindestens ein Fünfzigstel der Wahlberechtigten sind. @key 20000516/p1/abs3 -/
 theorem erreicht_iff_fuenfzigstel (w s : Nat) :
@@ -162,7 +178,7 @@ def entscheidungsfrist (eingelangt : Datum) : Fristende.Ende :=
 def beruehrtFruehjahr2020 (beginn ende : Datum) : Bool :=
   Datum.le beginn ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende
 
-/-- Ob die Entscheidung am Tag `tag` noch rechtzeitig ist (§ 5 Abs 1). Vor 2000 rechnet das Modell nicht (`Datum.toTag` zählt ab 2000);
+/-- Ob die Entscheidung am Tag `tag` noch rechtzeitig ist (§ 5 Abs 1). Vor 2000 rechnet das Modell nicht;
     eine Frist im Zeitraum 22. März bis 30. April 2020 ist `offen`. -/
 def entscheidungRechtzeitig (eingelangt tag : Datum) : Wertung.Wertung :=
   if Datum.lt eingelangt ⟨2000, 1, 1⟩ || Datum.lt tag ⟨2000, 1, 1⟩ || beruehrtFruehjahr2020 eingelangt (Datum.plusTage eingelangt 28) then .offen
@@ -179,6 +195,7 @@ example : entscheidungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = .ja ∧
 def nachreichungsfrist (bescheid : Datum) : Fristende.Ende :=
   Fristende.endeAvgOderArt5 (Datum.plusTage bescheid 42)
 
+/-- Ob die nochmalige Einbringung am Tag `tag` rechtzeitig ist (§ 5 Abs 4), wenn aus formalen Gründen Unterstützungserklärungen fehlen. -/
 def nachreichungRechtzeitig (bescheid tag : Datum) : Wertung.Wertung :=
   if Datum.lt bescheid ⟨2000, 1, 1⟩ || Datum.lt tag ⟨2000, 1, 1⟩ || beruehrtFruehjahr2020 bescheid (Datum.plusTage bescheid 42) then .offen
   else (nachreichungsfrist bescheid).rechtzeitig tag.toTag

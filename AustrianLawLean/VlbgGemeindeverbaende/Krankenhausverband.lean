@@ -62,7 +62,7 @@ Keine belegte Spannung.
   Prozent der Einwohner, wäre ihr Anteil negativ; der Text sagt dazu nichts.
 * **Die Zu- und Abschläge heben sich auf (`vlbgZaehlerSumme`):** Au gewinnt vier Punkte, vier Gemeinden verlieren je einen; die Anteile
   ergeben zusammen wieder hundert Prozent, bei allen Einwohnerzahlen.
-* **Au hat nicht die Mehrheit der Sitze, aber drei Stimmen aus Au können genügen (`vlbgAuKeineSitzmehrheit`, `vlbgAuDreiVonFuenf`):** Au
+* **Au hat nicht die Mehrheit der Sitze, aber drei aus Au können den Ausschlag geben (`vlbgAuKeineSitzmehrheit`, `vlbgAuDreiVonFuenf`):** Au
   stellt fünf von zwölf Mitgliedern. Sind alle ordnungsgemäß einberufen und außer drei aus Au zwei aus zwei verschiedenen anderen
   Gemeinden anwesend, ist der Ausschuss beschlussfähig, und drei Ja-Stimmen sind die Mehrheit.
 * **Wertgrenze in Schilling (`vergabeVerwaltungsausschuss`):** Der Text nennt 500.000 S. Bezugnahmen auf Schilling sind seit der

@@ -13,14 +13,17 @@ namespace AustrianLawLean.Fragen.Tiergesundheitsfonds
 
 open AustrianLawLean.Grundlagen AustrianLawLean.TGFVO AustrianLawLean.TGFG
 
-/-- **Frage:** Ich habe in Vorarlberg ein Kalb, das am 1. Oktober 2026 geboren wurde. Zahle ich für den Stichtag 1. April 2027 einen Beitrag,
+/-- **Frage:** Ich habe in Vorarlberg ein Kalb, das am 1. Oktober 2026 geboren wurde. Wird für den Stichtag 1. April 2027 ein Beitrag angesetzt,
 und wie ist es bei einem Kalb, das einen Tag später geboren ist?
     **Antwort:** Ja, 1,80 Euro: Das Kalb ist am Stichtag sechs Monate alt (§ 3 lit a der Tiergesundheitsfonds-Verordnung 2023, TGF-VO;
-    Stichtag nach § 2 Abs 2). Ist es am 2. Oktober 2026 geboren, ist es am 1. April 2027 noch keine sechs Monate alt. Die Verordnung nennt
-    dafür keinen Betrag; deshalb ist die Antwort offen und nicht „nein“. -/
+    Stichtag nach § 2 Abs 2). Zahlen müssen Sie nur, wenn die Beiträge für alle Ihre Tiere zusammen im Beitragsjahr fünf Euro überschreiten
+    (§ 10 Abs 4 Tiergesundheitsfondsgesetz); ein Kalb allein kostet also nichts. Für ein Kalb, das am 2. Oktober 2026 geboren ist, nennt die
+    Verordnung am 1. April 2027 keinen Betrag. -/
 theorem frage_kalb_halbes_jahr :
     beitragFuer .rind ⟨2026, 10, 1⟩ (beitragsStichtag 2027) = some 180 ∧
-    beitragFuer .rind ⟨2026, 10, 2⟩ (beitragsStichtag 2027) = none := by
+    beitragFuer .rind ⟨2026, 10, 2⟩ (beitragsStichtag 2027) = none ∧
+    entfaelltBagatell ⟨2027, 4, 1⟩ (beitragssummeCent [(.rind, 1)]) = some true ∧
+    entfaelltBagatell ⟨2027, 4, 1⟩ (beitragssummeCent [(.rind, 3)]) = some false := by
   decide
 
 /-- **Frage:** Ich halte in Vorarlberg zehn Schafe, alle älter als ein Jahr. Zahle ich einen Beitrag, wenn die Summe nicht über fünf Euro liegt?
@@ -34,10 +37,10 @@ theorem frage_zehn_schafe :
 
 /-- **Frage:** Ein Tier aus meinem Bestand in Vorarlberg ist gestorben, und die Bezirkshauptmannschaft hat die Voraussetzungen geprüft.
 Bekomme ich eine Entschädigung, wenn die sechs Voraussetzungen des § 13 Abs 1 vorliegen?
-    **Antwort:** Offen. Die sechs Voraussetzungen sind notwendig, aber nicht allein ausreichend. Hinzu kommen das Mindestalter (TGF-VO § 4),
-    die Zustimmung zu Gesundheitsmaßnahmen (TGF-VO § 5) und die Mittel des Fonds. Die Höhe ist 75 % des Tierwertes abzüglich des
-    Fleischwertes (§ 13 Abs 4). Das Modell sagt `ja`, wenn die sechs Voraussetzungen feststehen, und `nein`, wenn eine fehlt; es
-    beurteilt den Anspruch nicht. -/
+    **Antwort:** Offen. Nötig sind außerdem das Mindestalter (TGF-VO § 4), dass Sie Maßnahmen eines Gesundheitsprogramms nicht verweigert
+    haben, wo es eines gibt (§ 5), und ausreichende Mittel des Fonds; dann besteht ein Rechtsanspruch (§ 13 Abs 5). Im Regelfall sind es 75 %
+    des Tierwertes abzüglich des Fleischwertes (§ 13 Abs 4), bei erhöhtem Risiko, Paratuberkulose (§ 6) oder anderen öffentlichen Mitteln
+    weniger oder nichts. -/
 theorem frage_alle_voraussetzungen :
     voraussetzungenAbs1 .ja .ja .ja .ja .ja .ja = .ja ∧
     voraussetzungenAbs1 .ja .ja .ja .nein .ja .ja = .nein ∧

@@ -26,6 +26,7 @@ vernachlässigt. Im Fall der Abberufung hat „für den Rest der Funktionsperiod
 diese nach dem 1. September 2002 anberaumt wird“.
 
 Rechtsprechung: Keine. Die RIS-Abfrage nach „Landesumweltanwaltschaft“ ergab am 2. Jänner 2027 keinen Treffer (Vwgh, Lvwg, Vfgh, Justiz; Justiz nur in den Rechtssätzen).
+Treffer zum Wort „Umweltanwalt“ aus anderen Zusammenhängen sind nicht vollständig gelesen.
 
 ## Spannungen
 
@@ -37,8 +38,8 @@ Keine belegte Spannung.
   14. Jänner 2031 im Amt; ob der Jahrestag selbst noch zählt, sagt der Text nicht, das Modell sagt dort `offen`.
 * Die Abberufung ist eine Befugnis der Landesregierung, keine Pflicht. Sie gibt es erst seit der Fassung vom 2. Februar 2023; davor
   sagt das Gesetz dazu nichts (`offen`).
-* Der Bericht ist nach § 9 Abs 1 an einem festen Tag fällig; fällt dieser auf einen Samstag, Sonntag oder freien Tag, hängt das Ende an der
-  offenen Frage des Fristenrechts (`offen` zwischen zwei Tagen).
+* Der Bericht ist nach § 9 Abs 1 „bis spätestens“ an einem festen Tag fällig. Fällt dieser auf einen Samstag, Sonntag oder Feiertag, sagt der
+  Text nicht, ob er sich verschiebt: bis zum 31. Oktober `ja`, bis zum nächsten Werktag `offen`, danach `nein`.
 
 ## Annahmen
 
@@ -112,12 +113,13 @@ example : abberufungMoeglich ⟨2026, 1, 1⟩ .nein .ja .nein = .ja ∧ abberufu
   decide
 
 /-- Spätester Tag des Tätigkeitsberichts (§ 9 Abs 1: „alle zwei Jahre“, „bis spätestens 31. Oktober des Folgejahres“), `letztesJahr` ist das
-    letzte Jahr des Berichtszeitraums (Zweijahrestakt als Lesart). Fällt der 31. Oktober auf einen freien Tag oder ein Wochenende, gilt das Fristende
-    nach `Fristende.endeAvgOderArt5` (offen zwischen zwei Tagen).
+    letzte Jahr des Berichtszeitraums (Zweijahrestakt als Lesart). Fällt der 31. Oktober auf einen freien Tag oder ein Wochenende, ist die Verschiebung eine
+    offene Lesart: das Ende liegt zwischen dem 31. Oktober und dem nächsten Werktag.
     @key 20000163/p9/abs1
     @nicht-modelliert 20000163/p9/abs2: Inhalt des Berichts (Ausgang der Verfahren, Ergebnis der Verfahren nach § 4): Angaben ohne Frist. -/
 def berichtFristEnde (letztesJahr : Nat) : Fristende.Ende :=
-  Fristende.endeAvgOderArt5 (Datum.mk (letztesJahr + 1) 10 31)
+  let rechnerisch := Datum.mk (letztesJahr + 1) 10 31
+  Fristende.Ende.aus rechnerisch.toTag (Fristende.endeAvgOderArt5 rechnerisch).spaet
 
 /-- Ob eine Frist von `beginn` bis `ende` den Zeitraum 22. März bis 30. April 2020 berührt (COVID-19-Gesetze). -/
 def beruehrtFruehjahr2020 (beginn ende : Datum) : Bool :=
@@ -125,7 +127,7 @@ def beruehrtFruehjahr2020 (beginn ende : Datum) : Bool :=
 
 /-- Ob der Bericht am Tag `tag` rechtzeitig ist (§ 9 Abs 1). Der Berichtszeitraum endet am 31. Dezember von `letztesJahr`; die Frist läuft
     von dort bis zum 31. Oktober des Folgejahres. Überschneidet sich diese Zeit mit dem 22. März bis 30. April 2020, ist das Ende `offen`;
-    vor 2000 rechnet das Modell nicht (`Datum.toTag` zählt ab 2000). -/
+    vor 2000 rechnet das Modell nicht. -/
 def berichtRechtzeitig (letztesJahr : Nat) (tag : Datum) : Wertung.Wertung :=
   if Datum.lt tag ⟨2000, 1, 1⟩ || beruehrtFruehjahr2020 (Datum.mk letztesJahr 12 31) (Datum.mk (letztesJahr + 1) 10 31) then .offen
   else (berichtFristEnde letztesJahr).rechtzeitig tag.toTag
@@ -133,6 +135,11 @@ def berichtRechtzeitig (letztesJahr : Nat) (tag : Datum) : Wertung.Wertung :=
 /-- Beispiel: Berichtszeitraum bis 2027, Frist 31. Oktober 2028 (ein Dienstag). Am 27. Oktober 2028 (Freitag) ist der Bericht rechtzeitig,
     am 3. November 2028 nicht mehr. -/
 example : berichtRechtzeitig 2027 ⟨2028, 10, 27⟩ = .ja ∧ berichtRechtzeitig 2027 ⟨2028, 11, 3⟩ = .nein := by
+  decide
+
+/-- Der 31. Oktober 2027 ist ein Sonntag, der 1. November ein Feiertag. -/
+example : berichtRechtzeitig 2026 ⟨2027, 10, 31⟩ = .ja ∧ berichtRechtzeitig 2026 ⟨2027, 11, 1⟩ = .offen ∧
+    berichtRechtzeitig 2026 ⟨2027, 11, 2⟩ = .offen ∧ berichtRechtzeitig 2026 ⟨2027, 11, 3⟩ = .nein := by
   decide
 
 /-- Ob § 3 auf ein anhängiges Verfahren anzuwenden ist (§ 11 Abs 3). Ja, wenn eine Verhandlung nach den Verwaltungsvorschriften

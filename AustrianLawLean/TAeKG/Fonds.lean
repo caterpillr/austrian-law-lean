@@ -63,7 +63,8 @@ Der OGH-Beschluss, den das LVwG zitiert, ist nicht gelesen.
   aufzurunden; er liegt nie unter dem rechnerischen Anteil und weniger als einen Euro darüber (`anteilig_aufgerundet`).
 * **Notstandsfonds ohne Anspruch:** Auch bei unverschuldeter Notlage gibt das Modell keinen Anspruch, sondern nur die
   Möglichkeit (`notstand_nie_anspruch`).
-* **Nachzahlung: die Lesarten gehen ab zwei Jahren auseinander** (`nachzahlung_lesarten`); ab zwei Jahren gibt das Modell `none`.
+* **Nachzahlung:** Bei zwei Jahren zu je 1 000 Euro geben die Lesarten verschiedene Beträge (`nachzahlung_lesarten`); ab zwei Jahren gibt
+  das Modell `none`.
 
 ## Annahmen (Lesarten)
 

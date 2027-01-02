@@ -18,8 +18,8 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.TAeKG.Mitgliedschaft in
 /-- **Frage:** Sie sind Tierärztin in Österreich, stehen in der Tierärzteliste, haben Ihre Anstellung verloren und sich als
     arbeitssuchend gemeldet. Bleiben Sie Mitglied der Tierärztekammer, und müssen Sie auf Antrag keine Kammerumlage zahlen?
-    **Antwort:** Ja. Waren Sie Pflichtmitglied und stehen Sie weiter in der Tierärzteliste, bleiben Sie Pflichtmitglied und sind auf
-    Antrag für diese Zeit von der Umlage zu befreien (§ 9 Abs 2 und § 35 Abs 2 TÄKG). -/
+    **Antwort:** Ja, wenn Sie Pflichtmitglied waren, weiter in der Tierärzteliste stehen und nicht erklärt haben, den Beruf einzustellen. Dann
+    bleiben Sie Pflichtmitglied und sind auf Antrag für diese Zeit von der Umlage zu befreien (§ 9 Abs 2 und § 35 Abs 2 TÄKG). -/
 theorem frage_tk_arbeitssuchend :
     ordentlich { musterPerson with ausuebt := false, arbeitssuchend := true } = true ∧
     umlagebefreit ⟨2027, 1, 4⟩ { musterPerson with ausuebt := false, arbeitssuchend := true } true = some true := by

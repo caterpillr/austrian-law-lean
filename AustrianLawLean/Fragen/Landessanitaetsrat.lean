@@ -16,8 +16,8 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- **Frage:** Sie wurden im Land Salzburg am 15. März 2026 in den Landessanitätsrat bestellt. Endet Ihre Funktion am 15. März 2031?
-    **Antwort:** Ja, bei der ersten Bestellung gilt sie für fünf Jahre (§ 3 des Landessanitätsrats-Gesetzes Salzburg). Sie können vorher abberufen
-    werden; eine Nachbestellung endet mit dem Vorgänger, das ist hier nicht gerechnet. -/
+    **Antwort:** Ja, außer Sie wurden für einen ausgeschiedenen Vorgänger nachbestellt: die Periode dauert jeweils fünf Jahre (§ 3 des
+    Landessanitätsrats-Gesetzes Salzburg). Ob der 15. März 2031 noch dazugehört, sagt das Gesetz nicht; er gilt hier als erster Tag ohne Amt. -/
 theorem frage_sbg_funktionsende :
     AustrianLawLean.SbgLSRG.Gesetz.funktionsendeAm ⟨2026, 3, 15⟩ = some ⟨2031, 3, 15⟩ := by
   decide +kernel
@@ -38,17 +38,19 @@ theorem frage_sbg_beschlussfaehig_sechs :
     AustrianLawLean.SbgLSRG.Gesetz.beschlussfaehig true true 6 = some false := by
   decide
 
-/-- **Frage:** Im Land Salzburg stimmen bei einer Abstimmung drei Mitglieder mit Ja und drei mit Nein, der Vorsitz stimmt mit Nein. Wie ist es
+/-- **Frage:** Im Land Salzburg stimmen bei einer Abstimmung samt Vorsitz vier Mitglieder mit Ja und vier mit Nein, der Vorsitz stimmt mit Nein. Wie ist es
     ausgegangen?
     **Antwort:** Nein, der Antrag ist abgelehnt: bei Stimmengleichheit entscheidet die Stimme des Vorsitzenden (§ 8 Abs 3 des Landessanitätsrats-Gesetzes
     Salzburg). Das setzt voraus, dass die Sitzung beschlussfähig war und niemand befangen war (§ 8 Abs 1 und 4). -/
 theorem frage_sbg_gleichstand :
-    AustrianLawLean.SbgLSRG.Gesetz.beschluss 3 3 false = some false := by
+    AustrianLawLean.SbgLSRG.Gesetz.beschluss 4 4 false = some false := by
   decide
 
 /-- **Frage:** Ist im Land Niederösterreich Ihre Amtszeit im Landessanitätsrat mit drei Jahren vorbei, wenn Sie am 31. Jänner 2025 bestellt
     wurden?
-    **Antwort:** Ja, nach drei Jahren, also am 31. Jänner 2028 (§ 2 Abs 5 des NÖ Landessanitätsratsgesetzes). Eine Wiederbestellung ist zulässig. -/
+    **Antwort:** Ja, die Amtsdauer beträgt drei Jahre und endet nach dieser Zählung am 31. Jänner 2028 (§ 2 Abs 5 des NÖ Landessanitätsratsgesetzes).
+    Bis sich der neue Rat konstituiert hat, fassen die bisherigen Mitglieder aber noch unaufschiebbare Beschlüsse (§ 3 Abs 4). Wer für ein
+    ausgeschiedenes Mitglied bestellt wurde, ist nur für den Rest der Funktionsdauer bestellt (§ 2 Abs 7). -/
 theorem frage_noe_amtsdauer :
     AustrianLawLean.NOeLSRG.Gesetz.amtsendeAm ⟨2025, 1, 31⟩ = some ⟨2028, 1, 31⟩ := by
   decide +kernel
@@ -70,7 +72,7 @@ theorem frage_noe_drei_zu_eins :
 
 /-- **Frage:** Ich habe mir im Land Niederösterreich keine Begründung vorbehalten. Darf ich meine Begründung trotzdem nachreichen?
     **Antwort:** Das ist offen. Nach § 5 Abs 5 kann sich das Mitglied die Begründung vorbehalten; der Text sagt nicht, wann und wie der Vorbehalt
-    zu erklären ist. Sicher ist nur: Wer sich vorbehalten hat, hat acht Tage Zeit. -/
+    zu erklären ist. Wer sich vorbehalten hat, hat acht Tage Zeit (hier ab der Abstimmung gezählt; der Text nennt keinen Beginn). -/
 theorem frage_noe_ohne_vorbehalt :
     AustrianLawLean.NOeLSRG.Gesetz.begruendungInFrist false ⟨2026, 5, 4⟩ ⟨2026, 5, 5⟩ = .offen := by
   decide +kernel

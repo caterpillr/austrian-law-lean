@@ -1571,6 +1571,7 @@ import AustrianLawLean.Betraege.StEG
 import AustrianLawLean.Betraege.StKAG
 import AustrianLawLean.Betraege.StmkGrvGDVO
 import AustrianLawLean.Betraege.StmkPflSchErhG
+import AustrianLawLean.Betraege.TGFVO
 import AustrianLawLean.Betraege.TirKAG
 import AustrianLawLean.Betraege.TirLWSchG
 import AustrianLawLean.Betraege.TirolRGV
@@ -5847,6 +5848,7 @@ import AustrianLawLean.Meldepflichten.SOHAG
 import AustrianLawLean.Meldepflichten.SprengmG
 import AustrianLawLean.Meldepflichten.StHebAG
 import AustrianLawLean.Meldepflichten.StmkBZG
+import AustrianLawLean.Meldepflichten.TAeKG
 import AustrianLawLean.Meldepflichten.TirBSFG
 import AustrianLawLean.Meldepflichten.TirGrStBG
 import AustrianLawLean.Meldepflichten.TirKJHEV

@@ -24,7 +24,7 @@ Modelliert sind:
 * § 13 Abs 4 lit a und b (75 v. H. des Tierwertes abzüglich Fleischwert, um 30 v. H. niedriger bei erhöhtem Risiko) und der
   Schlussteil „Bei Vorliegen der Voraussetzungen für die Gewährung von Entschädigungen aus Landes-, Bundes- oder EU-Mitteln
   verringert sich insofern …“;
-* § 13 Abs 2 mit den Verordnungen nach TGF-VO § 5 und § 6 (Vorbehalt als Eingabe `verordnungGreift`).
+* § 13 Abs 2 (TGF-VO § 5) und § 13 Abs 4 lit a zweiter Halbsatz (geringeres Ausmaß, TGF-VO § 6), beide als Eingabe `verordnungGreift`.
 
 ## Nicht modelliert
 
@@ -44,10 +44,10 @@ Mit Begründung:
 @nicht-modelliert 20000544/p10/abs1: Beitragspflicht der Tierhalter; die Beitragshöhe und die Zählung stehen in TGF-VO §§ 2 und 3 (`TGFVO.beitragFuer`).
 @nicht-modelliert 20000544/p10/abs2: Erhebung der Tierzahl durch die Landesregierung; Verfahren, Eingabe.
 @nicht-modelliert 20000544/p10/abs3: Verordnungsermächtigung für die Beitragshöhe; umgesetzt in TGF-VO § 3, nicht hier.
-@nicht-modelliert 20000544/p11: Vorschreibung der Beiträge, Bescheid, Rückstandsausweis und Aufrechnung (§ 1438 ABGB); Verfahrensrecht. Die Zwei-Wochen-Frist mit der Anerkenntnisfiktion (§ 11 Abs 1 letzter Satz) ist eine Frist, die das Modell nicht rechnet: offen.
-@nicht-modelliert 20000544/p12: Übernahme der Kosten von Maßnahmen für die Gesundheit der Tiere; Ermessen („kann“). Der Ausschluss wegen einer Tierschutzstrafe (§ 12 Abs 2 letzter Satz) ist eine Tatsache, die das Modell nicht als Eingabe hat.
+@nicht-modelliert 20000544/p11: Vorschreibung der Beiträge, Bescheid, Rückstandsausweis und Aufrechnung (§ 1438 ABGB); Verfahrensrecht. Die Zwei-Wochen-Frist mit der Anerkenntnisfiktion (§ 11 Abs 1 letzter Satz) ist eine Frist, noch nicht modelliert.
+@nicht-modelliert 20000544/p12: Übernahme der Kosten von Maßnahmen für die Gesundheit der Tiere; noch nicht modelliert, auch nicht die Grenzen des Abs 2 (Mittel, Tragung durch den Tierhalter, Ausschluss nach einer Tierschutzstrafe).
 @nicht-modelliert 20000544/p13/abs3: Verordnung über das Mindestalter und das Gewicht (TGF-VO § 4, `TGFVO.entschaedigungsAltGenug`).
-@nicht-modelliert 20000544/p13/abs5: Rechtsanspruch auf Entschädigungen im Ausmaß des Abs 4; eine Folgerung aus Abs 1 und 4, nicht eigene Rechtsfolge.
+@nicht-modelliert 20000544/p13/abs5: Rechtsanspruch auf Entschädigungen im Ausmaß des Abs 4; noch nicht als eigene Aussage modelliert.
 @nicht-modelliert 20000544/p14: Antrag bei der Bezirkshauptmannschaft und Bescheid; Voraussetzung lit f des § 13 Abs 1 ist Eingabe.
 @nicht-modelliert 20000544/p15: Tiergesundheitsdienst und Personal; Organisation, Kosten trägt das Land.
 @nicht-modelliert 20000544/p16: Gesundheitserhebung und -dokumentation; das erhöhte Risiko aus der Dokumentation (§ 16 Abs 4) ist Eingabe `erhoehtesRisiko` des § 13 Abs 4 lit b.
@@ -67,7 +67,7 @@ Mit Begründung:
   (Eingabe). Reichen sie nicht, ist die Höhe offen (`none`), nicht null.
 * **Schlussteil** (§ 13 Abs 4, ‚zu allen Punkten davor‘): Liegen Voraussetzungen für Landes-, Bundes- oder EU-Mittel vor, ist die
   Verringerung um einen Betrag, den das Modell nicht kennt. Dann `none`.
-* **Verordnungsvorbehalt** (§ 13 Abs 2): Nach TGF-VO § 5 und § 6 kann eine Entschädigung ausgeschlossen oder anders bemessen sein. Das Modell
+* **Verordnungsvorbehalt** (§ 13 Abs 2 und Abs 4 lit a): Nach TGF-VO § 5 und § 6 kann eine Entschädigung ausgeschlossen oder anders bemessen sein. Das Modell
   nimmt das als Eingabe `verordnungGreift` auf; ist sie `true`, ist die Höhe `none`.
 * **Keine Rundung:** Der Text rundet nicht. Die Höhe ist ein exakter Bruch (`Rat`), nie eine gerundete Cent-Zahl.
 
@@ -112,7 +112,7 @@ def entfaelltBagatell (beitragsjahr : Datum) (summeCent : Nat) : Option Bool :=
 
 /-- @key 20000544/p13/abs1
 § 13 Abs 1 lit a bis f: Eine Entschädigung setzt alle sechs Voraussetzungen voraus: a) Verlust aufgrund einer Tierkrankheit oder einer
-behördlichen Maßnahme, die in einem Gesundheitsprogramm festgelegt ist oder auf Gesetz beruht; b) zuletzt Haltung in einem Vorarlberger
+behördlich angeordneten oder in einem Gesundheitsprogramm festgelegten Maßnahme zur Bekämpfung einer Tierkrankheit; b) zuletzt Haltung in einem Vorarlberger
 landwirtschaftlichen Betrieb; c) unverzügliche Meldung an den Amtstierarzt; d) kein rechtswidriges Verhalten des Tierhalters
 (Glaubhaftmachung auf Verlangen); e) Gesundheitserhebung nicht verweigert; f) Antrag (§ 14). Jede ist eine Wertung: `ja` nur, wenn sie
 feststeht; `offen` bleibt offen. Die Verknüpfung ist „und“: eine `nein` macht alles `nein`, sonst ist es `offen`, solange eine
@@ -127,7 +127,7 @@ def voraussetzungenAbs1 (a b c d e f : Wertung.Wertung) : Wertung.Wertung :=
 * lit b: bei einem erhöhten Risiko aus der Gesundheitsdokumentation um 30 v. H. niedriger, also 7/10 von lit a.
 Eingaben: `tierwert`, `fleischwert` (Cent, als Bruch), `erhoehtesRisiko` (für die eingetretene Krankheit), `mittelReichen` (die
 vorhandenen Mittel des Fonds reichen aus), `andereMittel` (Voraussetzungen für Landes-, Bundes- oder EU-Mittel liegen vor, Schlussteil)
-und `verordnungGreift` (eine Regel der TGF-VO nach § 13 Abs 2, etwa § 5 oder § 6, greift). `none`: die Höhe ist offen. Die
+und `verordnungGreift` (eine Regel der TGF-VO greift, etwa § 5 nach § 13 Abs 2 oder § 6 nach Abs 4 lit a). `none`: die Höhe ist offen. Die
 Voraussetzungen des Abs 1 und das Mindestalter (§ 13 Abs 3) sind nicht in dieser Funktion; der Aufrufer prüft sie vorher. -/
 def entschaedigung (stichtag : Datum) (tierwert fleischwert : Rat) (erhoehtesRisiko mittelReichen andereMittel verordnungGreift : Bool) :
     Option Rat :=
@@ -153,8 +153,7 @@ example : entfaelltBagatell ⟨2014, 7, 15⟩ 100 = none ∧ entfaelltBagatell �
 
 /-- Satz zur Entschädigungshöhe: Ohne erhöhtes Risiko, mit ausreichenden Mitteln und ohne andere Mittel oder Verordnungsregel ist die
 Höhe 3/4 des Tierwertes abzüglich des Fleischwertes. Beispiel: Tierwert 1 000 Euro, Fleischwert 200 Euro ergibt 750 − 200 = 550 Euro.
-Der Satz gilt für den Stichtag 1. Jänner 2026 bewiesen (die Bruchrechnung wird nicht ausgewertet, `Rat` lässt sich mit `decide` nicht
-prüfen). -/
+Der Satz ist für den Stichtag 1. Jänner 2026 bewiesen. -/
 theorem entschaedigung_grund (tw fw : Rat) (h : fw ≤ (3 / 4) * tw) :
     entschaedigung ⟨2026, 1, 1⟩ tw fw false true false false = some ((3 / 4) * tw - fw) := by
   have hz : Datum.le gelesenAb ⟨2026, 1, 1⟩ = true := by decide
@@ -180,6 +179,20 @@ theorem risiko_verringert_um_drei_zehntel (tw fw : Rat) (h : fw ≤ (3 / 4) * tw
 theorem andere_mittel_offen (d : Datum) (tw fw : Rat) (r m v : Bool) : entschaedigung d tw fw r m true v = none := by
   unfold entschaedigung
   simp
+
+/-- Satz: Greift eine Verordnungsregel, gibt es ebenfalls keine Höhe. -/
+theorem verordnungsregel_offen (d : Datum) (tw fw : Rat) (r m a : Bool) : entschaedigung d tw fw r m a true = none := by
+  unfold entschaedigung
+  simp
+
+/-- Die gewählte Klammerung an Zahlen: 1 000 Euro Tierwert und 200 Euro Fleischwert ergeben 550 Euro (nicht 600 wie bei der Gegenlesart),
+mit erhöhtem Risiko 385 Euro. -/
+example : entschaedigung ⟨2026, 1, 1⟩ 1000 200 false true false false = some 550 ∧
+    entschaedigung ⟨2026, 1, 1⟩ 1000 200 true true false false = some 385 := by
+  have h : (200 : Rat) ≤ (3 / 4) * 1000 := by grind
+  refine ⟨?_, ?_⟩
+  · rw [entschaedigung_grund 1000 200 h]; congr 1; grind
+  · rw [risiko_verringert_um_drei_zehntel 1000 200 h, entschaedigung_grund 1000 200 h]; simp only [Option.map_some]; congr 1; grind
 
 /-- Beispiel: Greift eine Regel der TGF-VO, etwa eine Paratuberkulose-Regel oder die Verweigerung nach § 5, bleibt die Höhe offen. -/
 example : entschaedigung ⟨2026, 1, 1⟩ 1000 200 false true false true = none := by

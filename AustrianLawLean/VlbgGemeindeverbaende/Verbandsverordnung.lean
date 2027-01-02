@@ -55,13 +55,15 @@ Keine belegte Spannung.
 ## Geltungsbeginn
 
 Die Verordnung gilt seit 1986-12-31; die Zehnjahresgrenze des § 4 Abs 2 steht seither (`LVB40000717`, heute `LVB40037884`). Die Regel zur
-Finanzkraft in § 7 ist spätestens seit dem Voranschlag 2020 anzuwenden (§ 11 Abs 1); für frühere Jahre `none`. Die Abweichungen zum
+Finanzkraft in § 7 wird ab dem Haushaltsjahr 2021 gerechnet; für 2020 und früher `none` (schon der frühere § 8 hatte einen Satz zur
+Finanzkraft, mit den Gesamteinnahmen des Voranschlages als Maß; er ist nicht modelliert). Die Abweichungen zum
 Verlangen einer Sitzung in § 6 stehen in der Fassung `LVB40045366` (seit 2025-11-11) und werden nur für diese Fassung beantwortet.
 
 ## Nicht modelliert
 
 * @nicht-modelliert 20000049/p1@LVB40037883: Pflicht der Vereinbarungen, der Verordnung zu entsprechen, und Aufzählung des Inhalts.
 * @nicht-modelliert 20000049/p2@LVB40000715: Aufgaben, Name und Sitz in der Vereinbarung.
+* @nicht-modelliert 20000049/p11@LVB40042795/abs1: Finanzkraft 2020; der Satz nennt die Größe nicht.
 * @nicht-modelliert 20000049/p3@LVB40000716/abs1: Organe; der Vorstand kann entfallen.
 * @nicht-modelliert 20000049/p3@LVB40000716/abs2: Aufteilung der Aufgaben nach dem Gemeindegesetz.
 * @nicht-modelliert 20000049/p3@LVB40000716/abs4-5: Geschäftsstelle, Umlage, Überschuss und Haftung nach der Vereinbarung.
@@ -81,11 +83,12 @@ Von den mit `@key` genannten Bestimmungen ist nur ein Teil abgebildet:
 * § 6: nur das Verlangen durch die Mehrheit der Entsandten. Alle übrigen Verweise auf das Gemeindegesetz fehlen, auch die
   Mitunterfertigung von Urkunden durch ein Mitglied der Verbandsversammlung, wenn es keinen Vorstand gibt (§ 69).
 * § 7: nur die Finanzkraft.
+* § 11 Abs 1 (Finanzkraft 2020 nach dem Voranschlag 2019): der Satz nennt die Größe nicht, aus der sie 2020 zu bilden ist.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 4, 6, 7, 11 Gemeindeverbandsverordnung Vorarlberg (Austritt, Vertretung, Finanzkraft) | `austrittssperreDauerGewahrt`, `finanzkraftCent`, `abschlussRechtzeitig`
+-- Modultabelle: §§ 3, 4, 6, 7, 8, 11 Gemeindeverbandsverordnung Vorarlberg (Austritt, Vertretung, Finanzkraft) | `austrittssperreDauerGewahrt`, `finanzkraftCent`, `abschlussRechtzeitig`
 
 set_option autoImplicit false
 
@@ -142,15 +145,14 @@ def veroeffentlichungsort (stichtag : Datum) (verbandHatHomepage geschaefteImGem
   else if geschaefteImGemeindeamt then some .gemeindeDerGeschaeftsstelle
   else some .sitzgemeinde
 
-/-- Finanzkraft in Cent (§ 7, § 11 Abs 1): 50 v.H. der Einzahlungen der operativen Gebarung laut Finanzierungsvoranschlag, im ersten Jahr
-    des laufenden, danach des vorausgegangenen Haushaltsjahres; für 2020 nach dem Voranschlag 2019. `none` vor 2020 und wenn die Hälfte
-    keine ganzen Cent sind.
-    @key 20000049/p7@LVB40037887
-    @key 20000049/p11@LVB40042795/abs1 -/
+/-- Finanzkraft in Cent (§ 7): 50 v.H. der Einzahlungen der operativen Gebarung laut Finanzierungsvoranschlag, im ersten Jahr
+    des laufenden, danach des vorausgegangenen Haushaltsjahres. `none` bis 2020 (§ 11 Abs 1 nennt für 2020 nur den Voranschlag 2019,
+    nicht die Größe) und wenn die Hälfte keine ganzen Cent sind.
+    @key 20000049/p7@LVB40037887 -/
 def finanzkraftCent (haushaltsjahr : Nat) (erstesJahr : Bool) (laufendCent vorausgegangenCent : Nat) : Option Nat :=
-  if haushaltsjahr < 2020 then none
+  if haushaltsjahr ≤ 2020 then none
   else
-    let basis := if haushaltsjahr = 2020 then vorausgegangenCent else if erstesJahr then laufendCent else vorausgegangenCent
+    let basis := if erstesJahr then laufendCent else vorausgegangenCent
     if basis % 2 = 0 then some (basis / 2) else none
 
 /-- Schritt nach § 11 Abs 2. -/
@@ -222,7 +224,8 @@ example : verlangenDerGemeinde ⟨2027, 1, 1⟩ 2 3 = none := by decide
 example : verlangenDerGemeinde ⟨2025, 11, 10⟩ 4 3 = none := by decide
 example : finanzkraftCent 2027 false 100 200 = some 100 := by decide
 example : finanzkraftCent 2027 true 100 200 = some 50 := by decide
-example : finanzkraftCent 2020 true 100 200 = some 100 := by decide
+example : finanzkraftCent 2020 true 100 200 = none := by decide
+example : finanzkraftCent 2021 true 100 200 = some 50 := by decide
 example : finanzkraftCent 2019 false 100 200 = none := by decide
 example : finanzkraftCent 2027 false 100 201 = none := by decide
 example : abschlussRechtzeitig .vorlaeufigVorlegen 2021 ⟨2022, 4, 30⟩ = some .ja := by decide

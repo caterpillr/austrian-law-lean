@@ -51,7 +51,7 @@ betrifft § 20 Abs 5 (siehe `Beitraege`); zu den Fristen des § 22 sagt sie nich
 ## Nicht modelliert
 
 @nicht-modelliert 20000206/p22/t1: Überschrift des § 22, kein Normsatz.
-@nicht-modelliert 20000206/p22/abs5: Eintreibung im Verwaltungsweg; keine Frist und keine Rechenregel.
+@nicht-modelliert 20000206/p22/abs5: Eintreibung im Verwaltungsweg (Zahlungsaufforderung oder schriftliche Vereinbarung gilt als Rückstandsausweis); keine Frist und keine Rechenregel.
 
 * Abs 3: Die Entscheidung der Bildungsdirektion in der Sache; modelliert sind nur die Fristen.
 -/
@@ -103,7 +103,7 @@ def einwendungenRechtzeitig (zustellung tag : Datum) : Wertung :=
   if zustellung.jahr < 2019 || Datum.lt tag zustellung then .offen
   else match (endeOffen (Datum.plusMonate zustellung 1)).rechtzeitig (Datum.toTag tag) with
     | .nein =>
-      if Datum.le ⟨2020, 2, 22⟩ zustellung && Datum.le zustellung ⟨2020, 4, 30⟩ then .offen else .nein
+      if Datum.le ⟨2020, 2, 21⟩ zustellung && Datum.le zustellung ⟨2020, 4, 30⟩ then .offen else .nein
     | w => w
 
 /-- @key p22/abs3 — Kann am Tag `tag` der Antrag auf Entscheidung der Bildungsdirektion gestellt werden, wenn es bis dahin keine

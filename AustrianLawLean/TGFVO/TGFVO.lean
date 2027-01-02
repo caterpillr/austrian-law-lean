@@ -13,7 +13,7 @@ Gesamttext in der Fassung vom 2. Jänner 2027 sowie § 3 (`LVB40043176`), § 4 (
 
 Die Verordnung gilt seit dem 1. Jänner 2023 (§ 12 Abs 1). Die Verordnung von 2002 (ABl. Nr. 8/2002) ist nach § 12 Abs 2 außer Kraft
 und nicht modelliert. Die Funktionen `beitragFuer`, `entschaedigungsAltGenug` und `piRinderZusatzCent` antworten für Daten vor
-`geltungAb` nicht (`none` bzw. `false`); die Fassungen der §§ 3, 4 und 6 sind seit diesem Tag ohne frühere Fassung dieser Paragraphen
+`geltungAb` nicht (`none`); die Fassungen der §§ 3, 4 und 6 sind seit diesem Tag ohne frühere Fassung dieser Paragraphen
 im RIS.
 
 Modelliert sind die Sätze, die über einen Betrag, ein Alter oder einen Anteil entscheiden:
@@ -135,9 +135,9 @@ def beitragFuer (t : Tierart) (geb stichtag : Datum) : Option Nat :=
 
 /-- @key 20001721/p4
 § 4: Ist ein Tier, das am `geb` geboren ist, am Tag des Verlustes `verlust` alt genug für eine Entschädigung? Vor `geltungAb`
-ist das Ergebnis `false`, weil die Verordnung dann noch nicht gilt; danach prüft die Funktion das Alter. -/
-def entschaedigungsAltGenug (t : Tierart) (geb verlust : Datum) : Bool :=
-  Datum.le geltungAb verlust && mindestalterMonate geb verlust (entschaedigungsAlterMonate t)
+ist das Ergebnis `none` (die frühere Verordnung ist nicht modelliert); danach prüft die Funktion das Alter. -/
+def entschaedigungsAltGenug (t : Tierart) (geb verlust : Datum) : Option Bool :=
+  if Datum.le geltungAb verlust then some (mindestalterMonate geb verlust (entschaedigungsAlterMonate t)) else none
 
 /-- @key 20001721/p6/abs1
 § 6 Abs 1: Zusatzentschädigung von 100 Euro (10 000 Cent) für persistent infizierte Rinder (PI-Rinder) bis zu acht Monaten,
@@ -156,11 +156,11 @@ def piRinderZusatzCent (geb feststellung : Datum) (piFestgestellt ausgemerzt : B
 * Abs 4: Der Bestand wurde in diesen drei Jahren durch solche Zugänge ergänzt: `some (1/2)` (50 %). Abs 3 „bleiben davon
   unberührt“: Der Zugang des Tieres selbst geht vor.
 * Sonst sagt § 6 nichts: `none` (dann gilt die allgemeine Entschädigung des § 13 Abs 4 TGFG).
-Die Eingaben sind Tatsachen, die der Aufrufer bestimmt (Zeitraum von drei Jahren vor den Anzeichen). Die Funktion gilt nur für
-Rinder, Schafe und Ziegen; für Einhufer nennt die Verordnung keine Paratuberkulose-Regel, und der Aufrufer darf sie dort nicht
-verwenden. -/
-def paratuberkuloseAnteil (tierZugangInnerhalb bestandErgaenztInnerhalb : Bool) : Option Rat :=
-  if tierZugangInnerhalb then some 0
+Die Eingaben sind Tatsachen, die der Aufrufer bestimmt (Zeitraum von drei Jahren vor den Anzeichen). Für Einhufer nennt die
+Verordnung keine Paratuberkulose-Regel, und vor `geltungAb` gilt sie nicht: beides `none`. -/
+def paratuberkuloseAnteil (t : Tierart) (verlust : Datum) (tierZugangInnerhalb bestandErgaenztInnerhalb : Bool) : Option Rat :=
+  if t == .einhufer || !(Datum.le geltungAb verlust) then none
+  else if tierZugangInnerhalb then some 0
   else if bestandErgaenztInnerhalb then some (1 / 2)
   else none
 
@@ -181,12 +181,13 @@ example : beitragFuer .rind ⟨2010, 1, 1⟩ ⟨2020, 4, 1⟩ = none := by decid
 /-- Nicht-Leerheit der Sätze über die Entschädigung: Ein Schaflamm, das am 1. Jänner 2026 geboren ist, ist am 1. April 2026
 für eine Entschädigung alt genug (drei Monate); für den Beitrag (zwölf Monate) nennt die Verordnung am Stichtag keinen Betrag
 (`none`, nicht geregelt). -/
-example : entschaedigungsAltGenug .schaf ⟨2026, 1, 1⟩ ⟨2026, 4, 1⟩ = true ∧
+example : entschaedigungsAltGenug .schaf ⟨2026, 1, 1⟩ ⟨2026, 4, 1⟩ = some true ∧
     beitragFuer .schaf ⟨2026, 1, 1⟩ (beitragsStichtag 2026) = none := by decide
 
 /-- Einhufer: Entschädigung erst ab einem Jahr (§ 4 lit b); am 31. Mai 2026, einen Tag vor dem ersten Geburtstag, nicht, am 1. Juni 2026 ja. -/
-example : entschaedigungsAltGenug .einhufer ⟨2025, 6, 1⟩ ⟨2026, 5, 31⟩ = false ∧
-    entschaedigungsAltGenug .einhufer ⟨2025, 6, 1⟩ ⟨2026, 6, 1⟩ = true := by decide
+example : entschaedigungsAltGenug .einhufer ⟨2025, 6, 1⟩ ⟨2026, 5, 31⟩ = some false ∧
+    entschaedigungsAltGenug .einhufer ⟨2025, 6, 1⟩ ⟨2026, 6, 1⟩ = some true ∧
+    entschaedigungsAltGenug .rind ⟨2010, 1, 1⟩ ⟨2022, 12, 31⟩ = none := by decide
 
 /-- § 6 Abs 1: Ein PI-Rind, am 15. Jänner 2026 geboren, ist am 15. September 2026 (acht Monate) noch „bis zu acht Monaten“
 alt; am 16. September nicht mehr. -/
@@ -195,13 +196,16 @@ example : piRinderZusatzCent ⟨2026, 1, 15⟩ ⟨2026, 9, 15⟩ true true = som
 
 /-- Paratuberkulose: Der Zugang des Tieres selbst (Abs 3) ergibt null, auch wenn der Bestand ergänzt wurde; ohne beide
 Tatsachen sagt § 6 nichts. -/
-example : paratuberkuloseAnteil true true = some 0 ∧ paratuberkuloseAnteil false true = some (1 / 2) ∧
-    paratuberkuloseAnteil false false = none := by
-  refine ⟨rfl, rfl, rfl⟩
+example : paratuberkuloseAnteil .rind ⟨2026, 1, 1⟩ true true = some 0 ∧
+    paratuberkuloseAnteil .rind ⟨2026, 1, 1⟩ false true = some (1 / 2) ∧
+    paratuberkuloseAnteil .rind ⟨2026, 1, 1⟩ false false = none ∧
+    paratuberkuloseAnteil .einhufer ⟨2026, 1, 1⟩ true true = none ∧
+    paratuberkuloseAnteil .rind ⟨2022, 12, 31⟩ true true = none := by
+  refine ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 /-- Der Zugang des Tieres geht vor: Ist die Abs-3-Tatsache erfüllt, gibt das Ergebnis 0 unabhängig davon, ob der Bestand
 ergänzt wurde (Satz zur Vorrangregel des Abs 4: „bleiben davon unberührt“). -/
-theorem tierZugang_geht_vor (b : Bool) : paratuberkuloseAnteil true b = some 0 := by
+theorem tierZugang_geht_vor (b : Bool) : paratuberkuloseAnteil .rind ⟨2026, 1, 1⟩ true b = some 0 := by
   cases b <;> rfl
 
 end AustrianLawLean.TGFVO

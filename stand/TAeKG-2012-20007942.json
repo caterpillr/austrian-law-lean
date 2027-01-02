@@ -407,6 +407,26 @@
       "dateien": [
         "AustrianLawLean/TAeKG/Fonds.lean"
       ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40233151",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40141901",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Strafen.lean"
+      ]
     }
   ],
   "judikatur": [

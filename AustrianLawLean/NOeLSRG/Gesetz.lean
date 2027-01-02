@@ -52,8 +52,8 @@ Keine.
 * Bei sieben ordentlichen Mitgliedern sind vier Ja-Stimmen eine Mehrheit der Mitglieder (`beschlussNoe`). Drei Ja gegen eine Nein-Stimme sind
   dagegen nicht als Beschluss gesichert: der Wortlaut verlangt die Mehrheit der ordentlichen Mitglieder, nicht nur der abgegebenen Stimmen.
   Ob das die gewollte Lesart ist, entscheidet das Modell nicht; die Antwort ist `offen` (Beispiel).
-* Eine nachträgliche Begründung setzt einen Vorbehalt voraus (`begruendungInFrist`); ohne Vorbehalt ist die Antwort `offen`, weil der Text
-  nicht sagt, wann der Vorbehalt zu erklären ist.
+* Der Text gibt die Nachreichung nur mit Vorbehalt; was ohne ihn gilt, ist `offen` (`begruendungInFrist`), weil der Text nicht sagt, wann der
+  Vorbehalt zu erklären ist.
 
 ## Annahmen
 
@@ -67,7 +67,7 @@ Keine.
   mehr Stimmen als ordentlichen Mitgliedern ist die Eingabe unmöglich: `offen`. Gleichstand: Der Vorsitz entscheidet mit seiner Stimme (§ 5
   Abs 2 Satz 2). Ob dabei zusätzlich die Mehrheit der ordentlichen Mitglieder nötig ist, sagt der Text nicht; bei Gleichstand mit Ja des
   Vorsitzes daher `offen`.
-* Begründung (§ 5 Abs 5): Die Frist von acht Tagen zählt ab dem Tag der Abstimmung (`Datum.plusTage 8`). Verschiebung: Fällt der achte Tag auf
+* Begründung (§ 5 Abs 5): Die Frist von acht Tagen zählt nach dieser Lesart ab dem Tag der Abstimmung (`Datum.plusTage 8`; der Text nennt keinen Beginn). Verschiebung: Fällt der achte Tag auf
   einen Samstag, Sonntag oder Feiertag, kann die Frist nach § 33 Abs 2 AVG bis zum nächsten Werktag laufen; der Text sagt dazu nichts. Das Modell
   nimmt das nur als äußerste Grenze (`Fristende.fristendeAvg33`): bis zum achten Tag `ja`, nach der äußersten Grenze `nein`, dazwischen `offen`.
   Ein Vorbehalt in der Sitzung ist nach dem Text nicht ausdrücklich gefordert; ohne Vorbehalt ist die Antwort `offen`.
@@ -76,6 +76,8 @@ Keine.
 
 ## Nicht modelliert
 
+* § 3 Abs 4 (bis zur Konstituierung des neuen Landessanitätsrates fassen die bisherigen Mitglieder unaufschiebbare Beschlüsse): nicht
+  gerechnet; `amtsende` nennt nur das Ende der Amtsdauer nach § 2 Abs 5.
 * § 1 (Aufgaben, Sitz in St. Pölten; Abs 2 Z 1 bis 15 in der Fassung 2025 mit Z 13 Bewerbungen): Aufgabenkataloge ohne Rechtsfolge im Modell.
 * § 2 Abs 2 (Bestellung durch die Landesregierung, Abteilungsleiter der NÖ Landeskliniken), Abs 3 (außerordentliche Mitglieder, Entsendung),
   Abs 4 (Vorschlagsrecht, Nominierungsfrist von einem Monat), Abs 4a (sachkundige Personen): Personen- und Verfahrensfragen; die Frist des Abs 4
@@ -88,7 +90,7 @@ Keine.
   Protokoll), Abs 7 (Begutachtung im Umlauf): Verfahren; die Befangenheit geht nicht in die Zählung ein.
 * § 5 Abs 8 und Abs 9 (medizinisch-fachliche Kriterien, Gruppen der Bewerber; Abs 9 in der Fassung 2025): Bewertungsmaßstab, kein Rechenwert.
 * § 6 (Geschäftsführung durch das Amt der Landesregierung) und § 7 (Geschäftsordnung; Genehmigung gilt nach drei Monaten als erteilt): die
-  Dreimonatsfrist braucht eine Regel für den Tag der Anzeige und die Verschiebung; nicht gerechnet.
+  Dreimonatsfrist ist noch nicht modelliert.
 * § 8 Abs 1 (Inkrafttreten 1. Jänner 2020), Abs 2 (Außerkrafttreten der §§ 9 bis 13 des Reichssanitätsgesetzes 1870), Abs 4 (Inkrafttreten der
   Änderungen 2025 am Tag nach der Kundmachung): Schlussbestimmungen; Abs 3 siehe Geltungsbeginn.
 * @nicht-modelliert 20001269/p2/abs2: Bestellung der Mitglieder durch die Landesregierung (Personenfrage).
@@ -159,7 +161,8 @@ def mehrheitDerMitglieder (ja ordentlich : Nat) : Bool := decide (ordentlich < 2
 /-- Sitzungsbeschluss nach § 5 Abs 2 mit Stimmen `ja` und `nein` bei `ordentlich` Mitgliedern; `vorsitzJa` ist die Stimme des Vorsitzes.
 `ja` ist ein Beschluss, wenn die Mehrheit der ordentlichen Mitglieder erreicht ist; `nein`, wenn die Stimmen nicht reichen (auch nach jeder
 Lesart). Sonst ist es `offen`: mehr Ja-Stimmen als Nein-Stimmen, aber keine Mehrheit der Mitglieder (Wortlaut), oder Gleichstand mit Ja des
-Vorsitzes. Unmögliche Eingaben (mehr Stimmen als Mitglieder, Mitgliederzahl außerhalb von zwei bis sieben) sind `offen`.
+Vorsitzes. Unmögliche Eingaben (mehr Stimmen als Mitglieder, Mitgliederzahl außerhalb von zwei bis sieben) sind `offen`. Die
+Beschlussfähigkeit (§ 5 Abs 1) wird hier nicht geprüft; die Stimmen müssen aus einer beschlussfähigen Sitzung stammen (`beschlussfaehig`).
 @key 20001269/p5/abs2/satz1 @key 20001269/p5/abs2/satz2 -/
 def beschlussNoe (ja nein ordentlich : Nat) (vorsitzJa : Bool) : Wertung :=
   if ordentlich < 2 || 7 < ordentlich then .offen

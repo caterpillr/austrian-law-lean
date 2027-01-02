@@ -51,7 +51,8 @@ Keine.
 * Zählweise der Funktionsperiode (§ 3): Die Funktion beginnt mit dem Bestellungstag; der Tag, der dem Bestellungstag fünf Jahre später
   entspricht, ist der erste Tag ohne Funktion (`Datum.plusJahre`, am Monatsende das letzte Datum des Monats). Das Gesetz nennt weder Beginn
   noch Zählweise; das ist eine Lesart.
-* Nur die Ersteinsetzung: Eine Nachbestellung (§ 3 Satz 2) endet mit dem Vorgänger. `funktionsende` gilt deshalb nur für die erste Bestellung.
+* Keine Nachbestellung: Wer für einen ausgeschiedenen Vorgänger nachbestellt wird (§ 3 Satz 2), ist nur für den Rest von dessen Periode bestellt.
+  `funktionsende` gilt deshalb für jede Bestellung oder Wiederbestellung für eine volle Periode, nicht für eine Nachbestellung.
 * Zählweise der Zwei-Monats-Frist (§ 5 Abs 2): Der Antragstag ist der Beginn; gleicher Tag zwei Monate später, Monatsende gemäß
   `Datum.plusMonate`. Ob der Beginn das Einlangen des Antrags ist, sagt der Text nicht (Lesart).
 * Verschiebung: Fällt das rechnerische Ende auf einen Samstag, Sonntag oder Feiertag, kann die Frist nach § 33 Abs 2 AVG bis zum nächsten
@@ -78,8 +79,7 @@ Keine.
   Verlangen der Landesregierung) und Abs 4 (Tagesordnung): Verfahren ohne eigene Frist.
 * § 6 (Referenten und Erhebungen vor Ort) und § 7 (nicht öffentliche Sitzungen, Experten mit beratender Stimme): Verfahren.
 * § 8 Abs 2 (offene Abstimmung, geheim nur auf Beschluss oder Verlangen der Mehrheit der Mitglieder) und Abs 4 (Befangenheit): Siehe Annahmen.
-* § 9 (Geschäftsordnung mit zwei Dritteln der abgegebenen Stimmen, Genehmigung durch die Landesregierung): betrifft die Geschäftsordnung, nicht
-  einen Sachbeschluss; nicht gerechnet.
+* § 9 (Geschäftsordnung mit zwei Dritteln der abgegebenen Stimmen, Genehmigung durch die Landesregierung): noch nicht modelliert.
 * @nicht-modelliert 10000911/p3/t1/satz2: Nachbestellung auf die Restdauer des Vorgängers (Ende hängt am Vorgänger).
 * @nicht-modelliert 10000911/p3/t1/satz3: Ende der Stellvertretung mit der Neuwahl (Ende hängt an einer Wahl, kein Datum).
 * @nicht-modelliert 10000911/p5/t1/satz1: Überschrift ‚Einberufung der Sitzungen‘ (kein Rechtssatz).
@@ -107,7 +107,7 @@ def geltungsbeginnSbg : Datum := ⟨1995, 7, 1⟩
 @key 10000911/p3/t1/satz1 -/
 def funktionsende (bestellt : Datum) : Datum := bestellt.plusJahre 5
 
-/-- Ende der Funktionsperiode für Bestellungen ab dem Geltungsbeginn; davor `none`. Nur für die Ersteinsetzung (Annahmen). -/
+/-- Ende der Funktionsperiode für Bestellungen ab dem Geltungsbeginn; davor `none`. Nicht für eine Nachbestellung (Annahmen). -/
 def funktionsendeAm (bestellt : Datum) : Option Datum :=
   if bestellt.lt geltungsbeginnSbg then none else some (funktionsende bestellt)
 

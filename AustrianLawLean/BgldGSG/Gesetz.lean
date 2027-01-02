@@ -43,8 +43,8 @@ Suche nach dem Titel des Gesetzes (Vwgh, Lvwg, Vfgh): kein Rechtssatz und keine 
 * **Der Vertreter gilt wie die Gemeindeärztin (`vertreterVertragErfuellt`):** Über die Verweisnorm des § 2 Abs 6 gelten dieselben Anforderungen.
 * **Eine Geeignete ist Allgemeinmedizinerin oder Allgemeinmediziner mit Eintrag und Berechtigung (`geeigneterGemeindearzt`):** Fehlt auch nur eine
   der vier Voraussetzungen, scheidet die Person als Gemeindeärztin aus dem Gesetz aus.
-* **Übergang nur für Gemeinden ohne altes Amt (`paragraphen1bis3GeltenFuerGemeinde`):** Hat am 1. Jänner 2014 eine Gemeinde- oder Kreisärztin oder ein
-  Gemeinde- oder Kreisarzt des Gesetzes von 1971 im Aktivstand gewirkt, gelten §§ 1 bis 3 für diese Gemeinde nicht.
+* **Übergang nur für Gemeinden ohne altes Amt (`paragraphen1bis3GeltenFuerGemeinde`):** Solange die am 1. Jänner 2014 bestellte Gemeinde- oder Kreisärztin
+  oder der damals bestellte Gemeinde- oder Kreisarzt des Gesetzes von 1971 im Aktivstand tätig ist, gelten §§ 1 bis 3 für diese Gemeinde nicht.
 
 ## Nicht modelliert
 
@@ -52,6 +52,7 @@ Suche nach dem Titel des Gesetzes (Vwgh, Lvwg, Vfgh): kein Rechtssatz und keine 
 * **§ 2 Abs 2 (Gemeindeverbände, eigene Bedienstete):** Wahlrecht der Gemeinde, keine Frist.
 * **§ 2 Abs 4 (Angelobung, schriftliche Festhaltung, Verschwiegenheit über den Vertrag hinaus):** Pflicht ohne Frist; die Verschwiegenheit verweist auf Art 22a B-VG.
 * **§ 2 Abs 5 (öffentlicher Sanitätsdienst):** Stellung, keine Rechtsfolge in diesem Gesetz.
+* **§ 2 Abs 4 und 5 für Vertreterinnen und Vertreter (§ 2 Abs 6):** Auch Angelobung und Stellung gelten sinngemäß; nicht gerechnet.
 * **§ 4 Abs 2 bis 4 (Dienst-, Besoldungs- und Pensionsrecht, Vertretung, Sanitätskreise, Beitragspflicht):** Verweise auf das Gesetz von 1971, das nicht modelliert ist.
 * **§ 5 (Verweisung auf andere Landesgesetze):** Regel der Auslegung, keine Zahl.
 
@@ -108,12 +109,13 @@ def geeigneterGemeindearzt (allgemeinmedizin inListe selbstaendig annehmbar : Bo
 def vertreterVertragErfuellt (schriftlich bekanntgegeben inhalte : Bool) : Bool :=
   pflichtenAbs3Erfuellt schriftlich bekanntgegeben inhalte
 
-/-- Übergang nach § 4 Abs 1: §§ 1 bis 3 gelten für eine Gemeinde nur, wenn am Tag des Inkrafttretens keine Gemeinde- oder Kreisärztin und
-    kein Gemeinde- oder Kreisarzt nach dem Gemeindesanitätsgesetz 1971 im Aktivstand tätig war (`altarztImAktivstand`).
-    Offen: „insoweit“ lässt die Reichweite des Übergangs offen. Das Modell rechnet ihn als Schalter je Gemeinde, der Zeitpunkt ist der des Inkrafttretens (Lesart).
+/-- Übergang nach § 4 Abs 1: §§ 1 bis 3 gelten für eine Gemeinde nicht, solange die bei Inkrafttreten bestellte Gemeinde- oder Kreisärztin oder
+    der damals bestellte Gemeinde- oder Kreisarzt nach dem Gemeindesanitätsgesetz 1971 im Aktivstand tätig ist (`altarztNochImDienst`, beurteilt
+    am Tag der Frage; Lesart).
+    Offen: „insoweit“ lässt die Reichweite des Übergangs offen. Das Modell rechnet ihn als Schalter je Gemeinde.
     @key 20000950/p4/abs1 -/
-def paragraphen1bis3GeltenFuerGemeinde (altarztImAktivstand : Bool) : Bool :=
-  !altarztImAktivstand
+def paragraphen1bis3GeltenFuerGemeinde (altarztNochImDienst : Bool) : Bool :=
+  !altarztNochImDienst
 
 /-! ## Beispiele und Sätze -/
 

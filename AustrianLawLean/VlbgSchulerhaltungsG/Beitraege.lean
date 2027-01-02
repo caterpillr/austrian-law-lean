@@ -56,7 +56,7 @@ Investitionsaufwand die Fassung vom 31. Dezember 1997 an; `investitionsanteil` g
 * Nach dem Rechtssatz des LVwG ersetzt eine jahrelange Praxis der Behörde, nicht ausdrücklich zuzustimmen, die Zustimmung
   nicht (`konkludente_zustimmung_genuegt_nicht`); dass die Gemeinde früher einmal gezahlt hatte, änderte nach der Begründung
   nichts.
-* Gibt es eine rechtsgültige schriftliche Vereinbarung, rechnet §§ 21 und 22 nicht; eine mündliche ändert nichts (§ 20 Abs 6, 7).
+* Gibt es eine rechtsgültige schriftliche Vereinbarung, gelten die Rechenregeln der §§ 21 und 22 nicht; eine mündliche ändert nichts (§ 20 Abs 6, 7).
 
 ## Nicht modelliert
 
@@ -244,15 +244,15 @@ def investitionsanteil (investitionsaufwand entstehung : Nat) (a : Abrechnung) :
 
 /-! ## Sätze -/
 
-/-- Eine bloß konkludente Zustimmung trägt in keinem Jahr (Rechtssatz des LVwG, ECLI:AT:LVWGVO:2020:LVwG.339.1.2020.R9). -/
+/-- Eine bloß konkludente Zustimmung trägt in keinem Jahr (Rechtssatz des LVwG, ECLI:AT:LVWGVO:2020:LVwG.339.1.2020.R9). Ausgewiesen: folgt aus der Definition. -/
 theorem konkludente_zustimmung_genuegt_nicht (jahr : Nat) : zustimmungGenuegt jahr .konkludent = .nein := rfl
 
-/-- Ein Schulerhalter ist nie beitragspflichtig gegenüber seiner eigenen Schule. -/
+/-- Ein Schulerhalter ist nie beitragspflichtig gegenüber seiner eigenen Schule. Ausgewiesen: folgt aus der Definition. -/
 theorem schulerhalter_zahlt_keinen_beitrag (jahr : Nat) (s v : Bool) (f : Sprengelfremd) :
     beitragspflichtig jahr ⟨s, true, v, f⟩ = .nein := by
   simp [beitragspflichtig]
 
-/-- Eine mündliche Vereinbarung ändert nichts: Es bleibt bei §§ 21 und 22. -/
+/-- Eine mündliche Vereinbarung ändert nichts: Es bleibt bei §§ 21 und 22. Ausgewiesen: folgt aus der Definition. -/
 theorem muendliche_vereinbarung_ohne_wirkung : nachGesetz .muendlich = nachGesetz .keine := rfl
 
 /-- Nach dem fünfzehnten Jahr fällt keine Rate mehr an, für jedes Entstehungsjahr. -/

@@ -24,7 +24,8 @@ Zitate (wörtlich; Quelle: Rechtsinformationssystem des Bundes, RIS, CC BY 4.0):
 ## Geltungsbeginn
 
 Die Geschäftsordnung gilt seit 20. April 2018 (RIS). Sie ersetzt die Verordnung des Landeshauptmanns über eine Geschäftsordnung des
-Landessanitätsrates, LGBl. Nr. 12/1953 (§ 9 Abs 2), die nicht modelliert ist. Vor dem 21. Dezember 2024 gibt § 4 keine Antwort (`none`).
+Landessanitätsrates, LGBl. Nr. 12/1953 (§ 9 Abs 2), die nicht modelliert ist. Vor dem 21. Dezember 2024 geben `umlaufGueltig` und `einladungFristgerecht`
+keine Antwort (`none`); `pflichtSitzungenErfuellt` hat kein Datum und gilt nur für Kalenderjahre ab 2025.
 
 ## Rechtsprechung
 
@@ -37,11 +38,12 @@ stützt sich auf keine Entscheidung; die Lesarten stehen unten.
   sagt nicht, ob der Versandtag mitzählt.
 * **Beginn der Umlauffrist (§ 4 Abs 8) (Lesart):** Der Text nennt keinen Anfang der „7 Tage“. Die Eingabe `tageBisStimme` zählt ab der
   Übersendung der Unterlagen.
-* **Funktionsperiode (§ 2 Abs 1) (Lesart):** Die Periode beginnt mit dem Tag der Bestellung und endet vier Jahre später
+* **Funktionsperiode (§ 2 Abs 1 und 2, § 3 Abs 2) (Lesart):** Die Periode ist die des Landessanitätsrates, nicht die der einzelnen Person: wer
+  nachbestellt wird, ist für den Rest der Periode bestellt. Sie beginnt mit `periodenBeginn` (Eingabe) und endet vier Jahre später
   (`Datum.plusJahre`; ein 29. Februar, der im Ablaufjahr fehlt, rutscht auf den letzten Tag des Monats).
 * **Stimmenzahl bei Umlauf (Lesart):** Eine Stimme zählt, wenn sie schriftlich bei der Geschäftsstelle eingeht; „abgegeben“ sind die Stimmen, nicht die Zustimmungen.
-* **Umlauf: Ergebnis (Lesart):** Der Text bestimmt nur die Gültigkeit (Zahl der Stimmen, Vorsitz, Frist), nicht die Mehrheit der Zustimmungen.
-  `umlaufGueltig` sagt deshalb nur, ob der Umlauf zustande kommt.
+* **Umlauf: Ergebnis (Lesart):** `umlaufGueltig` prüft nur, ob der Umlauf zustande kommt (Zahl der Stimmen,
+  Vorsitz, Frist). Angenommen ist der Antrag erst mit Stimmenmehrheit (§ 5 Abs 2); das rechnet die Funktion nicht.
 * **Dringlichkeit (§ 4 Abs 8 Satz 1) nicht geprüft:** Der Umlauf setzt Dringlichkeit voraus; das Modell nimmt das als gegeben an und prüft es nicht.
 * **Unmögliche Eingaben** (mehr Anwesende als Mitglieder, eine Stimme fehlt, eine Stimmenthaltung) geben `.unmoeglich` bzw. `none`, nie eine Antwort.
 
@@ -53,7 +55,8 @@ stützt sich auf keine Entscheidung; die Lesarten stehen unten.
 * **Keine Enthaltung, Gleichstand beim Vorsitz (`beschluss`):** Jedes anwesende Mitglied stimmt ab (§ 5 Abs 2). Bei vier zu vier entscheidet der
   Vorsitz. Eine Stimme, die fehlt, ist kein Beschluss, sondern eine unmögliche Eingabe.
 * **Umlauf braucht mehr als die Hälfte und den Vorsitz (`umlaufGueltig`):** Acht von vierzehn Mitgliedern genügen, wenn der Vorsitz oder die
-  Stellvertretung darunter ist und die Stimmen binnen sieben Tagen eingehen. Sieben genügen nicht.
+  Stellvertretung darunter ist und die Stimmen binnen sieben Tagen eingehen. Sieben genügen nicht. Der Umlauf ist nur in dringenden Angelegenheiten vorgesehen, und gültig heißt
+  nicht angenommen: dafür braucht es die Stimmenmehrheit (§ 5 Abs 2).
 * **Einladung sieben Tage vorher (`einladungFristgerecht`):** Für die ordentliche Sitzung reicht eine Einladung mit sieben Tagen Vorlauf. Für
   außerordentliche Sitzungen (§ 4 Abs 2) nennt der Text keine Frist; das Modell rechnet sie nicht.
 * **Vier Sitzungen im Jahr sind die Mindestzahl (`pflichtSitzungenErfuellt`):** Die Pflicht gilt für das Kalenderjahr (Lesart).
@@ -150,13 +153,13 @@ def einladungFristgerecht (sitzungsDatum : Datum) (tageVorSitzung : Nat) : Optio
 /-- Mindestzahl der ordentlichen Sitzungen im Kalenderjahr (§ 4 Abs 1 Satz 1): zumindest viermal. @key 20000716/p4/abs1 -/
 def pflichtSitzungenErfuellt (sitzungenZahl : Nat) : Bool := decide (4 ≤ sitzungenZahl)
 
-/-- Funktionsperiode von vier Jahren (§ 2 Abs 1 Satz 1), beginnend mit der Bestellung (Lesart). @key 20000716/p2/abs1 -/
-def funktionsendeAm (bestelltAm : Datum) : Datum := bestelltAm.plusJahre 4
+/-- Ende der Funktionsperiode des Landessanitätsrates: vier Jahre (§ 2 Abs 1 Satz 1) ab ihrem Beginn (Lesart). @key 20000716/p2/abs1 -/
+def funktionsendeAm (periodenBeginn : Datum) : Datum := periodenBeginn.plusJahre 4
 
 /-- Im Amt am Tag `heute` (§ 2 Abs 1 Satz 2): innerhalb der Periode, danach bis zur Bestellung der neuen Mitglieder.
     @key 20000716/p2/abs1 -/
-def imAmt (bestelltAm heute : Datum) (neueBestellt : Bool) : Bool :=
-  heute.lt (funktionsendeAm bestelltAm) || !neueBestellt
+def imAmt (periodenBeginn heute : Datum) (neueBestellt : Bool) : Bool :=
+  heute.lt (funktionsendeAm periodenBeginn) || !neueBestellt
 
 /-! ## Beispiele und Sätze -/
 
@@ -182,6 +185,8 @@ example : funktionsendeAm ⟨2024, 2, 29⟩ = ⟨2028, 2, 29⟩ := by decide
 example : funktionsendeAm ⟨2025, 2, 28⟩ = ⟨2029, 2, 28⟩ := by decide
 example : imAmt ⟨2025, 3, 1⟩ ⟨2029, 2, 28⟩ false = true := by decide
 example : imAmt ⟨2025, 3, 1⟩ ⟨2029, 3, 2⟩ true = false := by decide
+-- Wer 2027 nachbestellt wurde, ist 2030 nicht mehr im Amt, wenn neu bestellt ist: es zählt der Beginn der Periode 2025.
+example : imAmt ⟨2025, 3, 1⟩ ⟨2030, 1, 1⟩ true = false := by decide
 
 example : beschluss 8 5 3 true false = .angenommen := by decide
 example : beschluss 8 3 5 true true = .abgelehnt := by decide

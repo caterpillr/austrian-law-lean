@@ -76,8 +76,8 @@ durch sie.
 * § 62 Abs 3 und 4: Ob die strafrechtliche Frist länger ist (StGB) und ob ein neues Vergehen gleichartig ist, sind Eingaben
   (`strafrecht`, `neuesVergehen` in `verfolgbar`); gerechnet werden sie nicht.
 * § 62 Abs 2 Z 2 (Erlöschen der Berufsberechtigung): als Teil der Hemmungstage je Frist (Annahme 3), nicht gesondert.
-* § 63 einstweilige Maßnahmen; § 64 Strafarten, Höchstbeträge (30-fache Kammerumlage), bedingte Nachsicht und Dauer der
-  befristeten Untersagung (höchstens drei Jahre, Abs 7).
+* § 63 einstweilige Maßnahmen; § 64 Strafarten, Höchstbeträge, bedingte Nachsicht und Dauer der befristeten Untersagung: nicht in
+  diesem Modul, sondern in `AustrianLawLean.TAeKG.Strafen`.
 * § 65 Abs 3 und 4: Eintragung ins Register und Verbot, getilgte Strafen zu berücksichtigen.
 * Bedingt nachgesehene Strafen (§ 64 Abs 5) in der Tilgung: offen.
 

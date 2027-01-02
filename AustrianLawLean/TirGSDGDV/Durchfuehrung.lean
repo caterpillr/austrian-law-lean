@@ -41,7 +41,7 @@ Suche nach dem Titel der Verordnung (Vwgh, Lvwg, Vfgh): keine Entscheidung gefun
   Beisetzung abgelaufen (§ 902 ABGB sinngemäß, Lesart: erst der Tag danach); gerechnet wird mit `Datum.plusJahre`. Fällt der Jahrestag auf einen 29. Februar, der im Zieljahr fehlt, gilt der letzte Tag
   des Monats (Lesart der Monatsrechnung).
 * **Kein Feiertags- oder Werktagsschutz:** Die Verordnung verschiebt keine Frist. Ob ein Feiertag das Ende verschiebt, sagt sie nicht.
-* **Sarglänge und Grabtiefe als Messwert:** Die Funktionen nehmen Zentimeter als Eingabe; Messung und Einhaltung kontrolliert das Modell nicht.
+* **Sargtiefe und Grabtiefe als Messwert:** Die Funktionen nehmen Zentimeter als Eingabe; Messung und Einhaltung kontrolliert das Modell nicht.
 * **Wiederbelegung vor Ablauf (Lesart):** Der Satz „kann … nur erfolgen, wenn“ nennt eine notwendige Bedingung. Ist sie erfüllt, bleibt die Antwort offen:
   Friedhofsordnung, Bewilligung und Einzelfall sind nicht geregelt. Ist sie nicht erfüllt, verlangt der Text vorher die Exhumierung und das Tieferlegen.
 
@@ -51,10 +51,10 @@ Suche nach dem Titel der Verordnung (Vwgh, Lvwg, Vfgh): keine Entscheidung gefun
   Der Abstand zwischen Grabstellen muss mindestens 0,30 m betragen (`abstandGenuegt`).
 * **Wiederbelegung vor Ablauf braucht einen tiefen Sarg, sonst Exhumierung (`wiederbelegung`):** Drei Fälle stehen nebeneinander: die Ruhefrist ist
   abgelaufen; vor Ablauf ist der frühere Sarg auf 2,20 m eingestellt (dann nicht ausgeschlossen); sonst ist vorher zu exhumieren und tiefer zu legen.
-* **Gruftfrist hängt vom Sarg ab (`gruftOeffnenErlaubt`):** Metallsarg 50 Jahre, Holzsarg 25 Jahre.
-* **Urne nur verschlossen und in Erdgrab mit 50 cm oder in Urnenstätte (`aschenBeisetzungZulaessig`):** Das Verschließen ist Pflicht, der Ort hat
-  zwei Möglichkeiten.
-* **Sarg nach Transportdauer (`sargRegel`):** Unter 24 Stunden mit einem Leichenwagen und ohne sanitäre Bedenken kann ein verschraubter Holzsarg
+* **Gruftfrist hängt vom Sarg ab (`gruftFristAbgelaufen`):** Metallsarg 50 Jahre, Holzsarg 25 Jahre.
+* **Urne nur verschlossen und in Erdgrab mit 50 cm oder in Urnenstätte (`aschenBeisetzungNachParagraph3`):** Das Verschließen ist Pflicht, der Ort hat
+  zwei Möglichkeiten. Weitere Voraussetzungen des Gesetzes (Gesetzesnummer 20000193) sind nicht geprüft.
+* **Sarg nach Transportdauer (`sargRegel`):** Nur für bewilligungspflichtige Überführungen: Unter 24 Stunden mit einem Leichenwagen und ohne sanitäre Bedenken kann ein verschraubter Holzsarg
   genügen (Befugnis, nicht Pflicht). In allen anderen Fällen ist ein Holzsarg mit verlöteter Blechauskleidung Pflicht.
 * **Exhumierung braucht Bewilligung und Konzession (`exhumierungNichtausgeschlossen`):** Ohne Bewilligung geht es nur bei gerichtlicher Anordnung;
   die Konzession des Leichenbestatters braucht es immer. Erfüllt ist das nicht, was die Exhumierung erlaubt, sondern nur, was sie nicht ausschließt.
@@ -65,7 +65,8 @@ Suche nach dem Titel der Verordnung (Vwgh, Lvwg, Vfgh): keine Entscheidung gefun
   Die Gruftdecke von 0,50 m unter der Erdhöhe steht im Modell als `gruftdeckeGenuegt`.
 * **§ 2 Abs 2 zweiter Satz (Zeitraum bei anderen Sargarten):** nur Metall und Holz sind im Text genannt.
 * **§ 4 Abs 2 (weitere Vorsichtsmaßregeln der Bezirksverwaltungsbehörde), Abs 3 (amtsärztliche Überwachung, Leichenpass):** Ermessen und Verfahren.
-* **§ 5 (Anatomisches Institut Innsbruck, Transport und Kosten):** Regelung für eine bestimmte Einrichtung ohne Frist.
+* **§ 5 (Anatomisches Institut Innsbruck, Transport und Kosten):** Regelung für eine bestimmte Einrichtung; `sargRegel` antwortet dafür nicht.
+* **§ 4 Abs 1 lit b Satz 2 (etwa 5 cm säureverzehrender Stoff am Sargboden):** nicht gerechnet.
 * **§ 6 Abs 2 (Anwesenheit des Amtsarztes, Tageszeit):** Der Satz „nur bei kühler Temperatur und während der warmen Jahreszeit ausschließlich nur in den Morgenstunden“ lässt zwei Lesarten zu; offen, nicht modelliert.
 * **§ 6 Abs 3 (Sprengelarzt statt Amtsarzt bei Tieferlegung im eigenen Grab):** Ermessen der Behörde.
 * **Anlage 1 (Leichenpass, Vordruck):** Vordruck mit Ausfüllfeldern, nicht modelliert.
@@ -117,29 +118,33 @@ def gruftFrist : Sargmaterial → Nat
   | .metall => 50
   | .holz => 25
 
-/-- Darf die Gruftnische am Tag `heute` eröffnet oder nachbelegt werden (§ 2 Abs 2)? Ja vom Tag nach dem Jahrestag an (die Frist endet mit dem Ablauf des Jahrestags). @key 10000014/p2/abs2 -/
-def gruftOeffnenErlaubt (beisetzung heute : Datum) (material : Sargmaterial) : Bool :=
+/-- Ist die Frist, vor deren Ablauf die Gruftnische nicht eröffnet oder nachbelegt werden darf (§ 2 Abs 2), am Tag `heute` abgelaufen? Weitere Voraussetzungen
+    sind nicht geprüft. Ja vom Tag nach dem Jahrestag an (die Frist endet mit dem Ablauf des Jahrestags). @key 10000014/p2/abs2 -/
+def gruftFristAbgelaufen (beisetzung heute : Datum) (material : Sargmaterial) : Bool :=
   (beisetzung.plusJahre (gruftFrist material)).lt heute
 
 /-- Aschenreste (§ 3): in verschlossenen Behältnissen, in einem Erdgrab von mindestens 50 cm oder in einer eigenen Urnenstätte.
     @key 10000014/p3 -/
-def aschenBeisetzungZulaessig (verschlossen urnenstaette : Bool) (erdgrabCm : Nat) : Bool :=
+def aschenBeisetzungNachParagraph3 (verschlossen urnenstaette : Bool) (erdgrabCm : Nat) : Bool :=
   verschlossen && (urnenstaette || decide (50 ≤ erdgrabCm))
 
 /-- Sargart nach § 4 Abs 1. -/
 inductive Sargart where
-  | holzOhneBlechGenuegt
+  | holzOhneBlechKannGenuegen
   | holzMitBlechPflicht
+  | hierNichtGeregelt
   deriving DecidableEq, Repr
 
-/-- Sarg bei Überführung (§ 4 Abs 1): unter 24 Stunden mit einem Leichenwagen und ohne sanitäre Bedenken genügt ein verschraubter Holzsarg
+/-- Sarg bei Überführung (§ 4 Abs 1): Die Regel gilt bei der Erteilung der Bewilligung, also nur für bewilligungspflichtige Überführungen
+    (`bewilligungspflichtig`); sonst und für Leichen für das Anatomische Institut (§ 5, `fuerAnatomie`) ist das Ergebnis `hierNichtGeregelt`. Sonst: unter 24 Stunden mit einem Leichenwagen und ohne sanitäre Bedenken kann ein verschraubter Holzsarg genügen
     (Befugnis, § 4 Abs 1 lit a); in allen anderen Fällen ist ein Holzsarg mit verlöteter Blechauskleidung Pflicht (lit b).
     `stunden` ist die Transportdauer. @key 10000014/p4/abs1
     @nicht-modelliert 10000014/p4/abs2: weitere Vorsichtsmaßregeln der Bezirksverwaltungsbehörde, Ermessen
     @nicht-modelliert 10000014/p4/abs3: amtsärztliche Überwachung und Leichenpass, Verfahren
 -/
-def sargRegel (stunden : Nat) (leichenwagen sanitaerUnbedenklich : Bool) : Sargart :=
-  if decide (stunden < 24) && leichenwagen && sanitaerUnbedenklich then .holzOhneBlechGenuegt
+def sargRegel (bewilligungspflichtig fuerAnatomie : Bool) (stunden : Nat) (leichenwagen sanitaerUnbedenklich : Bool) : Sargart :=
+  if !bewilligungspflichtig || fuerAnatomie then .hierNichtGeregelt
+  else if decide (stunden < 24) && leichenwagen && sanitaerUnbedenklich then .holzOhneBlechKannGenuegen
   else .holzMitBlechPflicht
 
 /-- Die Exhumierung ist nicht ausgeschlossen (§ 6 Abs 1 und 4): entweder die Bewilligung der Bezirksverwaltungsbehörde oder eine gerichtliche
@@ -164,19 +169,21 @@ example : wiederbelegung ⟨2010, 3, 15⟩ ⟨2020, 3, 15⟩ 100 = .nurMitExhumi
 example : wiederbelegung ⟨2010, 3, 15⟩ ⟨2020, 3, 16⟩ 100 = .ruhefristAbgelaufen := by decide
 
 example : gruftFrist .metall = 50 ∧ gruftFrist .holz = 25 := by decide
-example : gruftOeffnenErlaubt ⟨1990, 6, 1⟩ ⟨2039, 5, 31⟩ .metall = false := by decide
-example : gruftOeffnenErlaubt ⟨1990, 6, 1⟩ ⟨2040, 6, 1⟩ .metall = false := by decide
-example : gruftOeffnenErlaubt ⟨1990, 6, 1⟩ ⟨2040, 6, 2⟩ .metall = true := by decide
-example : gruftOeffnenErlaubt ⟨2000, 6, 1⟩ ⟨2025, 6, 2⟩ .holz = true := by decide
+example : gruftFristAbgelaufen ⟨1990, 6, 1⟩ ⟨2039, 5, 31⟩ .metall = false := by decide
+example : gruftFristAbgelaufen ⟨1990, 6, 1⟩ ⟨2040, 6, 1⟩ .metall = false := by decide
+example : gruftFristAbgelaufen ⟨1990, 6, 1⟩ ⟨2040, 6, 2⟩ .metall = true := by decide
+example : gruftFristAbgelaufen ⟨2000, 6, 1⟩ ⟨2025, 6, 2⟩ .holz = true := by decide
 
-example : aschenBeisetzungZulaessig true false 50 = true := by decide
-example : aschenBeisetzungZulaessig true false 49 = false := by decide
-example : aschenBeisetzungZulaessig true true 0 = true := by decide
-example : aschenBeisetzungZulaessig false true 100 = false := by decide
+example : aschenBeisetzungNachParagraph3 true false 50 = true := by decide
+example : aschenBeisetzungNachParagraph3 true false 49 = false := by decide
+example : aschenBeisetzungNachParagraph3 true true 0 = true := by decide
+example : aschenBeisetzungNachParagraph3 false true 100 = false := by decide
 
-example : sargRegel 23 true true = .holzOhneBlechGenuegt := by decide
-example : sargRegel 24 true true = .holzMitBlechPflicht := by decide
-example : sargRegel 10 false true = .holzMitBlechPflicht := by decide
+example : sargRegel true false 23 true true = .holzOhneBlechKannGenuegen := by decide
+example : sargRegel true false 24 true true = .holzMitBlechPflicht := by decide
+example : sargRegel true false 10 false true = .holzMitBlechPflicht := by decide
+example : sargRegel false false 30 true true = .hierNichtGeregelt := by decide
+example : sargRegel true true 30 true true = .hierNichtGeregelt := by decide
 
 example : exhumierungNichtausgeschlossen true false true = true := by decide
 example : exhumierungNichtausgeschlossen false true true = true := by decide
