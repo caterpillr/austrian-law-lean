@@ -17,7 +17,7 @@ Fassung: RIS, Landesrecht in der Fassung vom 2. Jänner 2027.
   ist das für die Volksbefragung abgeschlossene Wählerverzeichnis (Stimmverzeichnis) maßgebend.“
 
 Rechtsprechung: die Abfrage „Volksbefragung UND Bauschbetrag“ hat im RIS (Justiz) keinen Treffer; die VfGH-Rechtssätze zur Volksbefragung
-erwähnen den Bauschbetrag nicht. Die Lvwg- und Vfgh-Abfragen zum Bauschbetrag sind nicht gesondert gelaufen (siehe `PRUEFBLATT.md`).
+erwähnen den Bauschbetrag nicht. Die Lvwg- und Vfgh-Abfragen zum Bauschbetrag sind nicht gesondert gelaufen (Prüfblatt der Arbeitsmappe, Abschnitt 3).
 
 ## Geltungsbeginn
 
@@ -26,8 +26,8 @@ nicht geprüft. § 18 Abs 2 und 3 gelten in der Fassung seit 1975.
 
 ## Befunde
 
-* **Der Betrag ist 1,50 Euro je Person im abgeschlossenen Wählerverzeichnis, nicht im Stimmverzeichnis der Gemeinde (`bauschbetragCent`).**
-  Die Verordnung spricht vom Stimmverzeichnis, § 18 Abs 3 vom abgeschlossenen Wählerverzeichnis; beides ist in § 2 der Verordnung als dieselbe
+* **Der Betrag ist 1,50 Euro je Person im abgeschlossenen Wählerverzeichnis (`bauschbetragCent`).**
+  Die Verordnung nennt Wählerverzeichnis und Stimmverzeichnis in einem Atemzug (§ 1, § 2); § 18 Abs 3 nennt das abgeschlossene Wählerverzeichnis; beides ist in § 2 der Verordnung als dieselbe
   Zahl gemeint (Lesart, siehe unten).
 * **Lesart: Ist 1,50 Euro der ganze Kostenersatz oder das Drittel des Landes?** § 18 Abs 2 sagt, die Gemeindekosten würden „zu einem Drittel
   vom Land ersetzt“. Die Verordnung setzt „den Kostenersatz“ auf 1,50 Euro je Person fest, ohne zu sagen, ob das der Drittelanteil ist. Das
@@ -35,13 +35,13 @@ nicht geprüft. § 18 Abs 2 und 3 gelten in der Fassung seit 1975.
 * **Der Betrag hängt an der Zahl, nicht an den Kosten (`bauschbetragCent`).** Die Gemeinden bekommen dieselbe Summe, gleich wie viel sie
   tatsächlich ausgegeben haben; das Gesetz nennt keine Obergrenze und keine Abrechnung.
 * **Acht Wochen Zahlungsfrist sind nicht modelliert.** Es ist eine Frist nach der Durchführung, deren Ende auf einen Sonntag oder Feiertag
-  fallen kann; das Gesetz sagt nichts zur Verschiebung. Siehe `Nicht modelliert`.
+  fallen kann; Zählweise nicht modelliert (siehe `Nicht modelliert`).
 
 ## Nicht modelliert
 
 @nicht-modelliert 10000058/p18/abs1: die Kosten für Papier und Drucksorten trägt das Land; keine Rechnung
 @nicht-modelliert 10000058/p18/abs2: der Drittelanteil des Landes; die Lesart dazu steht im Kopf und wird nicht gerechnet
-@nicht-modelliert 10000058/p18/abs3/satz2: Zahlungsfrist von acht Wochen nach der Durchführung; Fristende mit ungeklärter Verschiebung
+@nicht-modelliert 10000058/p18/abs3/satz2: Zahlungsfrist von acht Wochen nach der Durchführung; Zählweise nicht modelliert (keine Verschiebung durch Sonntage nach § 18b, § 87 K-LTWO)
 -/
 
 -- Modultabelle: § 18 K-VbefrG und Bauschbetrag-Verordnung 20000964 (1,50 Euro je Person) | `bauschbetragCent`, `bauschbetragFuer`

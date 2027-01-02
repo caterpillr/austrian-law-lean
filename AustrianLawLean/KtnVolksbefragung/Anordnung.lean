@@ -40,9 +40,8 @@ Die Modelle rechnen mit der Fassung des § 1 seit dem 1. Jänner 2018. Für Volk
   ist hier eine Eingabe, nicht berechnet (siehe `Antrag.lean`).
 * **Feststehend schlägt offen (§ 1 Abs 3).** Gegenstände, die nur eine individuelle Entscheidung verlangen, scheiden aus, auch mit einem
   Landtagsbeschluss. Steht das aus den Tatsachen nicht fest, ist das Ergebnis `offen`, nicht `pflicht`.
-* **Sechs Wochen sind 42 Tage zurück (`kundmachungRechtzeitig`).** Eine zurückgerechnete Frist. Fällt die Grenze auf einen Sonntag oder
-  Feiertag, liegt das Ende zwischen dem vorangehenden Tag, der kein freier Tag ist, und der Grenze (`Fristfunktion.rueckwaertsBehoerde`,
-  Lesart nach § 33 Abs 2 AVG); nie später als die Grenze. Beispiele: Abstimmungstag Mittwoch 10. 3. 2027, Grenze Mittwoch 27. 1. 2027.
+* **Sechs Wochen sind 42 Tage zurück, ohne Verschiebung (`kundmachungRechtzeitig`).** Das Gesetz verbietet die Verschiebung durch Sonntage und
+  Feiertage (§ 18b, § 87 Abs 1 K-LTWO). Die Grenze ist ein fester Tag; Beispiele: Abstimmungstag Sonntag 7. 3. 2027, Grenze Sonntag 24. 1. 2027.
 * **Sonntag oder Feiertag, aber nicht am Wahltag (`abstimmungstagZulaessig`).** Der Wahltag ist eine Tatsache, die die Eingabe liefern muss.
 * **Zwei oder drei Entscheidungsmöglichkeiten (`antwortenZulaessig`).** Ja/Nein ist die Zahl 2, die Zahl 3 kommt nach § 11 Abs 3 lit d dazu.
 
@@ -132,7 +131,8 @@ def antwortenZulaessig (anzahl : Nat) : Bool :=
   anzahl == 2 || anzahl == 3
 
 /-- § 2 Abs 6 K-VbefrG: die Kundmachung ist spätestens sechs Wochen vor dem Abstimmungstag vorzunehmen, also 42 Tage vorher.
-    Zurückgerechnet mit `Fristfunktion.rueckwaertsBehoerde` (Lesart, Kopf); vor dem Jahr 2000 gibt es keine Tageszahl, dann `offen`.
+    Zurückgerechnet ohne Verschiebung: § 18b verweist auf § 87 Abs 1 K-LTWO („Der Beginn und Lauf einer … Frist wird durch Sonntage oder
+    andere gesetzliche Feiertage nicht behindert“). Vor dem Jahr 2000 gibt es keine Tageszahl, dann `offen`.
     Überschneidet die Frist den Zeitraum der COVID-19-Hemmung (22. 3. bis 30. 4. 2020), ist es `offen`: die Hemmung ist hier nicht gerechnet.
     @key 10000058/p2/abs6 -/
 def kundmachungRechtzeitig (kundmachung abstimmungstag : Datum) : Wertung.Wertung :=
@@ -140,7 +140,7 @@ def kundmachungRechtzeitig (kundmachung abstimmungstag : Datum) : Wertung.Wertun
   if Datum.lt abstimmungstag ⟨2000, 1, 1⟩ then .offen
   else if Datum.le ⟨2020, 3, 22⟩ abstimmungstag && Datum.le grenze ⟨2020, 4, 30⟩ then .offen
   else
-    (Fristende.Fristfunktion.rueckwaertsBehoerde.ende (Fristende.argKalender .offen)
+    (Fristende.Fristfunktion.zeitablauf.ende (Fristende.argKalender .offen)
       (Datum.toTag abstimmungstag - 42)).rechtzeitig (Datum.toTag kundmachung)
 
 /-- Die Verordnung nach § 2 Abs 1 und die Prüfung ihrer Voraussetzungen (Tatsachen sind Pflichtangaben, keine Voreinstellungen).
@@ -190,11 +190,12 @@ example : abstimmungstagZulaessig ⟨2027, 1, 3⟩ true = false := by decide
 example : kundmachungRechtzeitig ⟨2027, 1, 27⟩ ⟨2027, 3, 10⟩ = .ja := by decide
 example : kundmachungRechtzeitig ⟨2027, 1, 28⟩ ⟨2027, 3, 10⟩ = .nein := by decide
 
-/-- Grenze auf einem Sonntag: Abstimmung Sonntag 7. 3. 2027, die Grenze ist Sonntag 24. 1. 2027; der vorangehende Werktag ist Freitag
-    22. 1. 2027. Bis 22. 1. ist es rechtzeitig, am 24. 1. offen (das Ende liegt zwischen beiden), ab 25. 1. nicht mehr. -/
-example : kundmachungRechtzeitig ⟨2027, 1, 22⟩ ⟨2027, 3, 7⟩ = .ja := by decide
-example : kundmachungRechtzeitig ⟨2027, 1, 24⟩ ⟨2027, 3, 7⟩ = .offen := by decide
+/-- Grenze auf einem Sonntag ohne Verschiebung (§ 87 Abs 1 K-LTWO): Abstimmung Sonntag 7. 3. 2027, Grenze Sonntag 24. 1. 2027. Am 24. 1.
+    ist es rechtzeitig, am 25. 1. nicht. -/
+example : kundmachungRechtzeitig ⟨2027, 1, 24⟩ ⟨2027, 3, 7⟩ = .ja := by decide
 example : kundmachungRechtzeitig ⟨2027, 1, 25⟩ ⟨2027, 3, 7⟩ = .nein := by decide
+/-- Corona-Fenster (22. 3. bis 30. 4. 2020): Abstimmung 10. 5. 2020, Grenze 29. 3. 2020 liegt im Fenster; das Modell gibt `offen` aus. -/
+example : kundmachungRechtzeitig ⟨2020, 3, 29⟩ ⟨2020, 5, 10⟩ = .offen := by decide
 
 /-- Ein Landtagsbeschluss verpflichtet (§ 1 Abs 2 lit a), ohne Anlass besteht Ermessen (Abs 1). -/
 example : anordnung (some .landtagsbeschluss) .nein ⟨2027, 2, 1⟩ = .pflicht := by decide

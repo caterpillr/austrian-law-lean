@@ -3,7 +3,7 @@ import AustrianLawLean.WrPetitionen.Voraussetzungen
 /-!
 # Fragen: Petitionen in Wien
 
-Beispielfragen an das Modul `WrPetitionen.Voraussetzungen` (Wiener Petitionsgesetz, Art. I §§ 1, 3, 5 und Art. II). Die Antworten gelten
+Beispielfragen an das Modul `WrPetitionen.Voraussetzungen` (Wiener Petitionsgesetz, Art. I §§ 1, 3 und Art. II). Die Antworten gelten
 im Modell, mit den dort genannten Lesarten (Kopf des Moduls). Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -26,19 +26,20 @@ theorem frage_wrpet_hauptwohnsitz :
   decide
 
 /-- **Frage:** Wie viele Unterschriften braucht in Wien eine Petition, damit der Petitionsausschuss sie behandeln muss?
-    **Antwort:** Ja, ab 500 gültigen Unterschriften, und wenn die Angelegenheit eine Verwaltungsangelegenheit der Gemeinde ist
+    **Antwort:** Die Pflicht entsteht ab 500 gültigen Unterschriften, und wenn die Angelegenheit eine Verwaltungsangelegenheit der Gemeinde ist
     (Art. I § 1 Abs 1). Mit 499 gilt die Pflicht nicht; der Ausschuss darf aber auch vorher über die Zulässigkeit entscheiden (§ 3 Abs 1). -/
 theorem frage_wrpet_quorum :
     petitionAusschussPflicht 499 .ja = .nein ∧ petitionAusschussPflicht 500 .ja = .ja := by
   decide
 
 /-- **Frage:** Wie lange kann man in Wien eine Petition unterstützen?
-    **Antwort:** Ja, ein Jahr ab der Veröffentlichung im Internet (Art. I § 1 Abs 5). Veröffentlicht am 2. 1. 2027: bis 1. 1. 2028 ja;
-    am Jahrestag 2. 1. 2028 ist es offen, weil der Text nicht sagt, ob dieser Tag noch zählt; danach nein. -/
+    **Antwort:** Ein Jahr ab der Veröffentlichung im Internet (Art. I § 1 Abs 5); die Unterschrift muss in diesem Jahr abgegeben sein. Veröffentlicht am 2. 1. 2027: bis 1. 1. 2028 ja;
+    am Jahrestag 2. 1. 2028 ist es offen, weil der Text nicht sagt, ob dieser Tag noch zählt; am Montag 3. 1. 2028 ist es offen, weil
+    der Jahrestag ein Sonntag ist und eine Verschiebung möglich ist. -/
 theorem frage_wrpet_frist :
     unterstuetzungFrist ⟨2027, 1, 2⟩ ⟨2028, 1, 1⟩ = .ja ∧
     unterstuetzungFrist ⟨2027, 1, 2⟩ ⟨2028, 1, 2⟩ = .offen ∧
-    unterstuetzungFrist ⟨2027, 1, 2⟩ ⟨2028, 1, 3⟩ = .nein := by
+    unterstuetzungFrist ⟨2027, 1, 2⟩ ⟨2028, 1, 3⟩ = .offen := by
   decide
 
 end AustrianLawLean.Fragen.PetitionenWien

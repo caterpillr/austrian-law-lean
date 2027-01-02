@@ -25,7 +25,7 @@ Fassung: RIS, Landesrecht in der Fassung vom 2. Jänner 2027 (Gesetz Nr. 1000005
   bezieht und daß die Voraussetzungen nach § 1 Abs. 3, § 2 Abs. 2 und § 3 erfüllt sind, so hat die Landesregierung die Volksbefragung
   anzuordnen.“
 
-Rechtsprechung: siehe `PRUEFBLATT.md`.
+Rechtsprechung: siehe Abschnitt oben.
 
 ## Rechtsprechung
 
@@ -53,7 +53,7 @@ eingebracht werden, gibt `antragPruefung` `offen` aus (frühere Fassungen nicht 
 * **Feststehend schlägt offen.** Eine individuelle Entscheidung (§ 1 Abs 3) scheidet fest aus, auch mit ausreichenden Unterschriften. Ist das
   offen, ist das Ergebnis `offen`; ein festes Versagen der Zahl oder der Frage entscheidet `nein`.
 * **§ 5 Abs 1: drei Monate für die Entscheidung der Landeswahlbehörde sind nicht modelliert.** Es ist eine Frist nach Überreichung, die
-  Verschiebung bei einem Ende auf einen Sonntag oder Feiertag ist nicht geregelt. Siehe `Nicht modelliert`.
+  Zählweise nicht modelliert (siehe `Nicht modelliert`).
 
 **Annahmen (Lesarten):**
 (1) „Mindestens ein Drittel“ der Mitglieder: Bruch wird nicht gerundet, `3 · u ≥ m`.
@@ -66,7 +66,7 @@ eingebracht werden, gibt `antragPruefung` `offen` aus (frühere Fassungen nicht 
 @nicht-modelliert 10000058/p4/abs2: die Bestätigung der Gemeinde ist eine Eingabe (Zahl der gültigen Erklärungen); nur ihr Datum prüft `bestaetigungFruehestens`
 @nicht-modelliert 10000058/p4/abs3: Form der Erklärung (Angaben, Beglaubigung) ist nicht geprüft
 @nicht-modelliert 10000058/p4/abs4: die Gemeinde bestätigt eine Person nur einmal; Zählung ist Eingabe
-@nicht-modelliert 10000058/p5/abs1: drei Monate für die Entscheidung nach Überreichung; Fristende mit ungeklärter Verschiebung (Sonntag, Feiertag)
+@nicht-modelliert 10000058/p5/abs1: drei Monate für die Entscheidung nach Überreichung; Zählweise nicht modelliert (§ 18b verweist auf § 87 K-LTWO: keine Verschiebung durch Sonntage)
 @nicht-modelliert 10000058/p5/abs2: Feststellung des Gegenstandes und der Voraussetzungen ist Eingabe (`antragPruefung`), nicht geprüft
 @nicht-modelliert 10000058/p5/abs3: Anhörung der Landesregierung, Umformulierung der Frage ohne Änderung des Gehalts
 @nicht-modelliert 10000058/p5/abs4: Kundmachung der Entscheidung in der Kärntner Landeszeitung
@@ -93,7 +93,7 @@ def verlangenJeMitgliedZulaessig (anzahlVerlangen : Nat) : Bool :=
     Lesart (Kopf): `3 · Unterstützer ≥ Mitglieder`, ohne Rundung.
     @key 10000058/p1/abs2/litb -/
 def drittelErreicht (mitglieder unterstuetzer : Nat) : Bool :=
-  mitglieder ≤ 3 * unterstuetzer
+  0 < mitglieder && unterstuetzer ≤ mitglieder && mitglieder ≤ 3 * unterstuetzer
 
 /-- § 3 Abs 2 K-VbefrG: eine Bestätigung ist nur gültig, wenn sie nicht vor dem 1. Jänner des Vorjahres der Antragstellung
     erteilt wurde. Der Vorjahres-Jänner ist `⟨antragsjahr − 1, 1, 1⟩`.
