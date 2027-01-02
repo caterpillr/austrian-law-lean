@@ -153,12 +153,14 @@ def kommissionBeschluss (vergehenVorhanden ausgeschlossen : Wertung) (erhebungen
   else none
 
 /-- @key 10011138/p154/abs1/satz3
-    § 154 Abs 1 Satz 3: Nach der Untersuchung entscheidet die Kommission, ob Grund zur Verhandlung vorliegt. -/
-def nachUntersuchung (grundZurVerhandlung : Wertung) : Option Beschluss :=
-  match grundZurVerhandlung with
-  | .ja => some .einleitung
-  | .nein => some .einstellung
-  | .offen => none
+    § 154 Abs 1 Satz 3: Über einen solchen Antrag, also den des Anwalts auf Einstellung oder Einleitung (nicht auf weitere
+    Erhebungen), entscheidet die Kommission, ob Grund zur Verhandlung vorliegt. `none` ohne solchen Antrag oder solange offen. -/
+def nachUntersuchung (antragAufEinstellungOderEinleitung : Bool) (grundZurVerhandlung : Wertung) : Option Beschluss :=
+  if !antragAufEinstellungOderEinleitung then none
+  else match grundZurVerhandlung with
+    | .ja => some .einleitung
+    | .nein => some .einstellung
+    | .offen => none
 
 /-- @key 10011138/p154/abs2/satz1
     § 154 Abs 2 Satz 1: Ein Einleitungsbeschluss muss die Beschuldigungspunkte bestimmt bezeichnen; für andere Beschlüsse
@@ -316,8 +318,8 @@ example : schrittDesVorsitzenden true false = some .untersuchungsfuehrerBeauftra
 example : kommissionBeschluss .nein .nein false = some .ruecklegung ∧ kommissionBeschluss .ja .ja false = some .ruecklegung ∧
     kommissionBeschluss .ja .nein true = some .erhebungen ∧ kommissionBeschluss .ja .nein false = some .einleitung ∧
     kommissionBeschluss .offen .nein false = none ∧ kommissionBeschluss .ja .offen false = none := by decide
-example : nachUntersuchung .ja = some .einleitung ∧ nachUntersuchung .nein = some .einstellung ∧
-    nachUntersuchung .offen = none := by decide
+example : nachUntersuchung true .ja = some .einleitung ∧ nachUntersuchung true .nein = some .einstellung ∧
+    nachUntersuchung true .offen = none ∧ nachUntersuchung false .ja = none := by decide
 example : einleitungsbeschlussOrdentlich .einleitung .ja = .ja ∧ einleitungsbeschlussOrdentlich .einleitung .nein = .nein ∧
     einleitungsbeschlussOrdentlich .einstellung .nein = .offen := by decide
 example : untersuchungOrdnungsgemaess true false = .offen ∧ untersuchungOrdnungsgemaess false false = .nein ∧

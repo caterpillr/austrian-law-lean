@@ -77,11 +77,14 @@ inductive Meldung where
   deriving DecidableEq, Repr
 
 /-- @key 10011138/p186/t1/satz1, 10011138/p186/t1/satz2, 10011138/p186/t1/satz3
-    § 186: Jede rechtskräftige Disziplinarstrafe kommt ins Register, die Kammer im Land erhält eine Abschrift; bei
-    befristeter Untersagung und Streichung werden Bezirksverwaltungsbehörde und Amt der Landesregierung verständigt. -/
-def meldungen : Strafe → List Meldung
-  | .verweis | .geldstrafe _ => [.register, .praesidentLandeskammer]
-  | .untersagung _ | .streichung => [.register, .praesidentLandeskammer, .bezirksverwaltungsbehoerde, .landesregierung]
+    § 186: Jede rechtskräftige Disziplinarstrafe kommt ins Register, die Kammer im Land erhält eine Abschrift; von der
+    (rechtskräftigen) befristeten Untersagung und Streichung werden Bezirksverwaltungsbehörde und Amt der Landesregierung
+    verständigt. Ohne Rechtskraft löst § 186 nichts aus. -/
+def meldungen (rechtskraeftig : Bool) (s : Strafe) : List Meldung :=
+  if !rechtskraeftig then []
+  else match s with
+    | .verweis | .geldstrafe _ => [.register, .praesidentLandeskammer]
+    | .untersagung _ | .streichung => [.register, .praesidentLandeskammer, .bezirksverwaltungsbehoerde, .landesregierung]
 
 /-! ## Vollzug der Streichung (§ 188) -/
 
@@ -213,9 +216,10 @@ theorem aerzteg_streichung_vollzug_aufgeschoben :
     darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 4⟩, false, false⟩ = .ja := by decide +kernel
 
 example : rechtssatzZuVeroeffentlichen true = .ja ∧ rechtssatzZuVeroeffentlichen false = .offen := by decide
-example : meldungen .verweis = [.register, .praesidentLandeskammer] ∧ meldungen (.geldstrafe 1) = [.register, .praesidentLandeskammer] ∧
-    meldungen .streichung = [.register, .praesidentLandeskammer, .bezirksverwaltungsbehoerde, .landesregierung] ∧
-    meldungen (.untersagung 1) = meldungen .streichung := by decide
+example : meldungen true .verweis = [.register, .praesidentLandeskammer] ∧
+    meldungen true (.geldstrafe 1) = [.register, .praesidentLandeskammer] ∧
+    meldungen true .streichung = [.register, .praesidentLandeskammer, .bezirksverwaltungsbehoerde, .landesregierung] ∧
+    meldungen true (.untersagung 1) = meldungen true .streichung ∧ meldungen false .streichung = [] := by decide
 example : darfVollzogenWerden ⟨false, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 2⟩, true, false⟩ = .ja ∧
     darfVollzogenWerden ⟨true, false, ⟨2027, 3, 1⟩, some ⟨2027, 3, 2⟩, true, false⟩ = .ja ∧
     darfVollzogenWerden ⟨true, true, ⟨2027, 3, 1⟩, some ⟨2027, 3, 2⟩, true, true⟩ = .ja ∧

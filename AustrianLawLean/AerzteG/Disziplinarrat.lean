@@ -194,8 +194,9 @@ def zustaendigerSprengel (l : Lage) : Option Nat :=
     | [] => none
     | s :: rest =>
       if rest.all (fun t => t == s) then some s
-      else if (s :: rest).any (fun t => l.begehungsSprengel == some t) then l.begehungsSprengel
-      else l.ersteVerfolgung.filter (fun t => (s :: rest).any (fun u => u == t))
+      else match l.begehungsSprengel with
+        | some t => some t
+        | none => l.ersteVerfolgung
 
 /-- @key 10011138/p145/abs4
     § 145 Abs 4: Ein späterer Wechsel der Kammerzugehörigkeit ändert die Zuständigkeit nicht; maßgeblich sind die Bezüge im
@@ -396,7 +397,8 @@ example : zustaendigerSprengel ⟨[.berufssitz 1], none, none, false⟩ = some 1
     zustaendigerSprengel ⟨[.wohnsitz 4], none, none, false⟩ = some 4 ∧
     zustaendigerSprengel ⟨[.berufssitz 1, .dienstort 2], some 2, some 1, false⟩ = some 2 ∧
     zustaendigerSprengel ⟨[.berufssitz 1, .berufssitz 2], none, some 2, false⟩ = some 2 ∧
-    zustaendigerSprengel ⟨[.berufssitz 1, .berufssitz 2], some 3, some 3, false⟩ = none ∧
+    zustaendigerSprengel ⟨[.berufssitz 1, .berufssitz 2], some 3, some 1, false⟩ = some 3 ∧
+    zustaendigerSprengel ⟨[.berufssitz 1, .berufssitz 2], none, none, false⟩ = none ∧
     zustaendigerSprengel ⟨[.berufssitz 1], some 3, none, true⟩ = some 3 ∧
     zustaendigerSprengel ⟨[], some 3, none, false⟩ = none := by decide
 example : vonAmtsWegen true false = .ja ∧ vonAmtsWegen false true = .offen := by decide

@@ -176,7 +176,8 @@ inductive Rueckfall where
   deriving DecidableEq, Repr
 
 /-- @key 10011138/p139/abs8/satz1
-    § 139 Abs 8 Satz 1: Bei einem neuerlichen, innerhalb der Probezeit begangenen Vergehen ist die Nachsicht zu widerrufen oder,
+    § 139 Abs 8 Satz 1: Wird der Arzt nach bedingter Nachsicht wegen eines neuerlichen, innerhalb der Probezeit begangenen
+    Vergehens schuldig erkannt (`neuesVergehenInProbezeit`), ist die Nachsicht zu widerrufen oder,
     wenn das genügt, die Probezeit bis auf höchstens fünf Jahre zu verlängern. -/
 def rueckfallFolge (neuesVergehenInProbezeit : Bool) (bisherigeMonate : Nat) : Rueckfall :=
   if !neuesVergehenInProbezeit then .keine

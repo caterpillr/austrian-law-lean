@@ -289,9 +289,9 @@ structure Fall where
   anderweitigBestraft : Bool
   /-- Ob daneben ein disziplinärer Überhang besteht. -/
   ueberhang : Wertung
-  /-- Abs 6: von einem anderen Disziplinarträger schon bestraft. -/
+  /-- Abs 6: von einem anderen für ihn zuständigen Träger der Disziplinargewalt wegen derselben Tat schon bestraft. -/
   disziplinarBestraft : Bool
-  /-- Abs 6 Satz 2: dort anhängig, noch nicht erledigt. -/
+  /-- Abs 6 Satz 2: Bei einem solchen Träger ist wegen derselben Tat ein Verfahren anhängig und noch nicht erledigt. -/
   andereAnhaengig : Bool
   /-- Abs 8: Die Schuld ist gering. -/
   schuldGering : Wertung
