@@ -3527,6 +3527,7 @@ import AustrianLawLean.Fragen.KinderbildungInklusion
 import AustrianLawLean.Fragen.KinderbildungKaernten
 import AustrianLawLean.Fragen.KinderbildungKaerntenPersonal
 import AustrianLawLean.Fragen.Kindergarten
+import AustrianLawLean.Fragen.KinderJugendhilfeGremien
 import AustrianLawLean.Fragen.KinderJugendhilfeStmkHilfen
 import AustrianLawLean.Fragen.KinderJugendhilfeTirolEinrichtungen
 import AustrianLawLean.Fragen.Kinderschutz
@@ -8170,6 +8171,7 @@ import AustrianLawLean.TirKAG.Betrieb
 import AustrianLawLean.TirKAG.Gebuehren
 import AustrianLawLean.TirKAG.Kostenbeitrag
 import AustrianLawLean.TirKAG.Patient
+import AustrianLawLean.TirKJHBeirat.Verguetung
 import AustrianLawLean.TirKJHEV.Voraussetzungen
 import AustrianLawLean.TirKKMG.Kraefte
 import AustrianLawLean.TirKKMG.Lagebild
@@ -8882,6 +8884,8 @@ import AustrianLawLean.VbgKHG.Entschaedigung
 import AustrianLawLean.VbgKHG.Strafen
 import AustrianLawLean.VbgKJG.Querschnitt
 import AustrianLawLean.VbgKJG.Uebertretung
+import AustrianLawLean.VbgKJHRGO.Sitzungen
+import AustrianLawLean.VbgKJHUebertragung.Zustaendigkeit
 import AustrianLawLean.VbgLDBG.Berufsausweis
 import AustrianLawLean.VbgLDBG.Fristen
 import AustrianLawLean.VbgLSG.Draussen
@@ -8894,6 +8898,7 @@ import AustrianLawLean.VbgPFG.Foerderung
 import AustrianLawLean.VbgPFG.Sanktionen
 import AustrianLawLean.VbgPFG.Wahl
 import AustrianLawLean.VbgPflegeheimG.Anzeige
+import AustrianLawLean.VbgPflegekindergeldV.Pflegekindergeld
 import AustrianLawLean.VbgSFG.Fristen
 import AustrianLawLean.VbgSG.Pflichten
 import AustrianLawLean.VbgSG.Sammlung

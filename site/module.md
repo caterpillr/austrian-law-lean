@@ -6788,6 +6788,7 @@
 | [`TirKAG/Gebuehren.lean`](AustrianLawLean/TirKAG/Gebuehren.lean) | §§ 30, 40a, 41, 43 und 44 Tir KAG (Sonderklasse, Begleitgebühr, Honorare, Einbringung) | `pool_bei_mindestanteil`, `verzugszinsen_grenze_tir` |
 | [`TirKAG/Kostenbeitrag.lean`](AustrianLawLean/TirKAG/Kostenbeitrag.lean) | § 41a Tir KAG (Kostenbeitrag je Pflegetag) | `tirol_hoechstens_2026` |
 | [`TirKAG/Patient.lean`](AustrianLawLean/TirKAG/Patient.lean) | §§ 15, 33 bis 38 und 59 Tir KAG (Aufbewahrung, Aufnahme, Entlassung, Obduktion, Ambulanz) | `entlassung_faelle_tir`, `aufnahme_faelle_tir` |
+| [`TirKJHBeirat/Verguetung.lean`](AustrianLawLean/TirKJHBeirat/Verguetung.lean) | Sitzungsvergütung des Kinder- und Jugendhilfebeirates Tirol | `tirol_keine_verguetung_k`, `tirol_dauer_grenze` |
 | [`TirKKMG/Kraefte.lean`](AustrianLawLean/TirKKMG/Kraefte.lean) | §§ 4 bis 6, 17, 19 und 24 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `kommission_einrichten`, `polizei_einsatzleitung_nie_sicher` |
 | [`TirKKMG/Lagebild.lean`](AustrianLawLean/TirKKMG/Lagebild.lean) | §§ 25 und 30 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `lagebild_dauer_grenze`, `meldepflicht_vor_august` |
 | [`TirKKMG/Notfallplaene.lean`](AustrianLawLean/TirKKMG/Notfallplaene.lean) | §§ 12 bis 14 und 20 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `notfallplan_vorlauf_grenzen`, `verordnung_endet` |
@@ -7490,6 +7491,8 @@
 | [`VbgKHG/Entschaedigung.lean`](AustrianLawLean/VbgKHG/Entschaedigung.lean) | § 25 Vbg. Katastrophenhilfegesetz | `hoechstbetrag_stunde_grenze`, `geltendmachung_grenze` |
 | [`VbgKHG/Strafen.lean`](AustrianLawLean/VbgKHG/Strafen.lean) | § 36 Vbg. Katastrophenhilfegesetz | `uebertretung_ohne_verschulden_nein`, `vbg_hoechstbetrag_cent` |
 | [`VbgKJG/Uebertretung.lean`](AustrianLawLean/VbgKJG/Uebertretung.lean) | § 21 Abs 2 Vbg. KJG | `zu_hause_keine_uebertretung` |
+| [`VbgKJHRGO/Sitzungen.lean`](AustrianLawLean/VbgKJHRGO/Sitzungen.lean) | Geschäftsordnung des Kinder- und Jugendhilferates Vorarlberg: Einberufung, Beschlüsse, Entschädigung | `kjhr_quorum_15`, `kjhr_auf_tagesordnung` |
+| [`VbgKJHUebertragung/Zustaendigkeit.lean`](AustrianLawLean/VbgKJHUebertragung/Zustaendigkeit.lean) | Zuständigkeiten der Kinder- und Jugendhilfe, die in Vorarlberg an die Bezirkshauptmannschaften gehen | `ueb_pflegekindergeld_absatz2`, `ueb_tageseltern_bis_2026` |
 | [`VbgLDBG/Berufsausweis.lean`](AustrianLawLean/VbgLDBG/Berufsausweis.lean) | §§ 20 bis 22, 24, 25, 29 VbgLDBG | `ausweis_ja_bei_rahmen` |
 | [`VbgLDBG/Fristen.lean`](AustrianLawLean/VbgLDBG/Fristen.lean) | §§ 10, 22, 25 VbgLDBG | `fiktion_nur_nach_frist` |
 | [`VbgLSG/Draussen.lean`](AustrianLawLean/VbgLSG/Draussen.lean) | Lärm (§§ 1, 2), Betteln (§ 7) und Bewilligung (§ 8) im Vbg. LSG | `vbg_stilles_betteln`, `vbg_haus_zu_haus` |
@@ -7502,6 +7505,7 @@
 | [`VbgPFG/Sanktionen.lean`](AustrianLawLean/VbgPFG/Sanktionen.lean) | §§ 1a bis 1c, 10 bis 12, 14 PFG Vorarlberg: Berichtsfrist, Plakate, Standorte, Spendenschwellen, Rückzahlung | `vbgLitE_lvwg`, `vbgStandorte_grenzen` |
 | [`VbgPFG/Wahl.lean`](AustrianLawLean/VbgPFG/Wahl.lean) | §§ 2, 3, 5, 6, 7 PFG Vorarlberg: Zurechnung, Aufteilung ohne Antrag, Wahljahr, Fraktionenförderung | `vbgFraktion_monoton`, `vbgFraktion_sprung` |
 | [`VbgPflegeheimG/Anzeige.lean`](AustrianLawLean/VbgPflegeheimG/Anzeige.lean) | § 15 Abs 3 und 4, § 16 Abs 3 und 4, § 19 Abs 2 Vlbg. PHG (Landesrecht Vorarlberg) | `untersagung_wochenende_offen`, `baubeginn_erklaerung_ab_tag`, `baubeginn_vor_ablauf_nein`, `baubeginn_nach_ablauf_offen` |
+| [`VbgPflegekindergeldV/Pflegekindergeld.lean`](AustrianLawLean/VbgPflegekindergeldV/Pflegekindergeld.lean) | Pflegekindergeld Vorarlberg: Richtsätze, Alterssprung, Zuschlag und Abzug, erster Monat | `hoeherer_betrag_ganzer_monat`, `geboren_am_ersten` |
 | [`VbgSFG/Fristen.lean`](AustrianLawLean/VbgSFG/Fristen.lean) | Stiftungs- und Fondsgesetz Vorarlberg: Fristen des Kurators, Bekanntgabe der Organe, Abschlussunterlagen bis 30. Juni, Vermögensgrenze, Umwandlung in einen Fonds, Zweckänderung | `kurator_drei_monate_beispiel`, `abschluss_30_juni`, `vbg_vermoegen_grenze`, `umwandlung_zehn_jahre`, `zweckaenderung_alternativen` |
 | [`VbgSG/Pflichten.lean`](AustrianLawLean/VbgSG/Pflichten.lean) | §§ 3, 5, 7, 9 Vbg. Sammlungsgesetz (Ausnahmen, Zuständigkeit, Aufsicht, Verwalter, Verfall) | `vbg_eintrittsgeld_oder_keine_haussammlung`, `vbg_verwalter_nur_ultima_ratio` |
 | [`VbgSG/Sammlung.lean`](AustrianLawLean/VbgSG/Sammlung.lean) | §§ 1, 3, 4, 5, 9 VbgSG | `vbg_auslandsbezug_bewilligungspflichtig`, `vbg_mindestalter_vierzehn`, `vbg_erteilung_nur_bei_allen_ja` |
