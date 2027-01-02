@@ -85,7 +85,8 @@ inductive ErsteHilfe where
   | nichtDurchParagraph48Geregelt
   deriving DecidableEq, Repr
 
-/-- § 48 ÄrzteG: Bei drohender Lebensgefahr darf der Arzt die Erste Hilfe nicht verweigern. Ohne drohende
+/-- @key 10011138/p48/t1
+    § 48 ÄrzteG: Bei drohender Lebensgefahr darf der Arzt die Erste Hilfe nicht verweigern. Ohne drohende
     Lebensgefahr ist die Rechtsfolge hier nicht geregelt (nicht: „darf verweigern“). -/
 def ersteHilfe (drohendeLebensgefahr : Bool) : ErsteHilfe :=
   if drohendeLebensgefahr then .darfNichtVerweigern else .nichtDurchParagraph48Geregelt

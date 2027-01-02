@@ -108,8 +108,6 @@ nimmt den Klemmtag (Randfall der Lesart). (4) Die Fristen von drei Monaten in §
 
 Keine Rechtsauskunft. Siehe README.
 
-* `@nicht-modelliert 10011138/p27: Ärzteliste; die Stellenzuordnung folgt mit der Bearbeitung der §§ 23 bis 65, hier ist nur die Frist der Abs 4 und 5 gerechnet`
-* `@nicht-modelliert 10011138/p59: Erlöschen der Berechtigung; die Stellenzuordnung folgt mit der Bearbeitung der §§ 23 bis 65, hier ist nur Abs 1 Z 3 gerechnet`
 -/
 
 -- Modultabelle: §§ 3, 4, 27, 59 ÄrzteG (Berufsberechtigung, Eintragung, Erlöschen), OGH RS0111591 | `ohne_eintragung_keine_ausuebung`, `selbststaendig_braucht_allgemeine_erfordernisse`, `ohne_deutsch_nicht_berechtigt`, `nur_doktorat_nur_turnus`, `krankheit_loescht_nie`, `studium_bis_zwoelf_monate_nie_einstellung`, `studium_ueber_zwei_jahre_immer_einstellung`, `pause_sechs_monate_genau_noch_nicht`, `pause_sieben_monate_erloschen`
@@ -230,7 +228,8 @@ example :
 
 /-! ## Nachweise nicht älter als drei Monate (§ 27 Abs 4 und 5) -/
 
-/-- § 27 Abs 4 Satz 2, Abs 5 Satz 3: Zeugnis oder Bescheinigung sind zum Zeitpunkt der Anmeldung „nicht
+/-- @key 10011138/p27/abs4/satz2, 10011138/p27/abs5/s1/satz3
+    § 27 Abs 4 Satz 2, Abs 5 Satz 3: Zeugnis oder Bescheinigung sind zum Zeitpunkt der Anmeldung „nicht
     älter als drei Monate“: Die Anmeldung liegt höchstens am Tag drei Monate nach der Ausstellung. -/
 def nachweisFrisch (ausgestellt anmeldung : Datum) : Bool :=
   Datum.le anmeldung (Datum.plusMonate ausgestellt 3)
@@ -287,7 +286,8 @@ inductive Folge where
   | erloschen
   deriving DecidableEq, Repr
 
-/-- § 59 Abs 1 Z 3: Die Berechtigung erlischt, wenn die Einstellung länger als sechs Monate dauert und
+/-- @key 10011138/p59/abs1/z3/satz1, 10011138/p59/abs1/z3/lita, 10011138/p59/abs1/z3/litb, 10011138/p59/abs1/z3/litc, 10011138/p59/abs1/z3/litd, 10011138/p59/abs1/z3/lite, 10011138/p59/abs1/z3/litf, 10011138/p59/abs1/z3/s1
+    § 59 Abs 1 Z 3: Die Berechtigung erlischt, wenn die Einstellung länger als sechs Monate dauert und
     kein ausgenommener Grund vorliegt. `beginn` ist der erste Tag ohne Berufsausübung, `ende` der letzte
     Tag der Pause bis zum Stichtag (einschließlich); „länger als sechs Monate“ heißt: `ende` erreicht den
     Tag sechs Monate nach `beginn` (Lesart, siehe Annahmen). -/
