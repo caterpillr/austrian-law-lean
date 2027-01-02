@@ -350,6 +350,7 @@ import AustrianLawLean.AerzteG.Aerzteliste
 import AustrianLawLean.AerzteG.Anerkennung
 import AustrianLawLean.AerzteG.Anerkennungsverfahren
 import AustrianLawLean.AerzteG.Anrechnung
+import AustrianLawLean.AerzteG.Aufsicht
 import AustrianLawLean.AerzteG.Aufzeichnungen
 import AustrianLawLean.AerzteG.Ausbildungsqualitaet
 import AustrianLawLean.AerzteG.Ausbildungsstaetten
@@ -361,6 +362,9 @@ import AustrianLawLean.AerzteG.Berufsberechtigung
 import AustrianLawLean.AerzteG.Berufsbezeichnungen
 import AustrianLawLean.AerzteG.Berufspflichten
 import AustrianLawLean.AerzteG.Berufssitz
+import AustrianLawLean.AerzteG.Bundeshaushalt
+import AustrianLawLean.AerzteG.Bundeskammer
+import AustrianLawLean.AerzteG.Bundesorgane
 import AustrianLawLean.AerzteG.Dienstleistung
 import AustrianLawLean.AerzteG.Dokumentation
 import AustrianLawLean.AerzteG.Erloeschen
@@ -375,7 +379,10 @@ import AustrianLawLean.AerzteG.LaienUebertragung
 import AustrianLawLean.AerzteG.Lehrpraxen
 import AustrianLawLean.AerzteG.Notarzt
 import AustrianLawLean.AerzteG.Ordinationspflichten
+import AustrianLawLean.AerzteG.Solidarfonds
 import AustrianLawLean.AerzteG.Sonderberechtigungen
+import AustrianLawLean.AerzteG.SonstigeBestimmungen
+import AustrianLawLean.AerzteG.Strafbestimmungen
 import AustrianLawLean.AerzteG.Verjaehrungshemmung
 import AustrianLawLean.AerzteG.Verschwiegenheit
 import AustrianLawLean.AerzteG.WohlfahrtsfondsBeitraege
@@ -2948,6 +2955,7 @@ import AustrianLawLean.Fragen.Absetzbetraege
 import AustrianLawLean.Fragen.Adoption
 import AustrianLawLean.Fragen.AerzteAusbildung
 import AustrianLawLean.Fragen.AerzteBehandlung
+import AustrianLawLean.Fragen.AerzteKammerStrafen
 import AustrianLawLean.Fragen.AerzteKammerUndFonds
 import AustrianLawLean.Fragen.Aktivitaetsfreibetrag
 import AustrianLawLean.Fragen.Alkoholkontrolle
@@ -4068,6 +4076,7 @@ import AustrianLawLean.Fragen.VertragsbediensteteBundDienstvertrag
 import AustrianLawLean.Fragen.VertragsbediensteteBundEnde
 import AustrianLawLean.Fragen.VertragsbediensteteBundEntgelt
 import AustrianLawLean.Fragen.VertragsbediensteteOoeZeit
+import AustrianLawLean.Fragen.VertragsbediensteteUniversitaet
 import AustrianLawLean.Fragen.VertragslehrpersonenBund
 import AustrianLawLean.Fragen.Verwaltungsabgaben
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
@@ -8705,6 +8714,7 @@ import AustrianLawLean.VAG.Grossrisiken
 import AustrianLawLean.VAG.Mindestkapital
 import AustrianLawLean.VBefrG.Volksbefragung
 import AustrianLawLean.VBG.Abfertigung
+import AustrianLawLean.VBG.AssistentenEntgelt
 import AustrianLawLean.VBG.Aufloesung
 import AustrianLawLean.VBG.Aufnahme
 import AustrianLawLean.VBG.Ausbildungskosten
@@ -8727,6 +8737,10 @@ import AustrianLawLean.VBG.LehrpersonenPflichten
 import AustrianLawLean.VBG.Nebengebuehren
 import AustrianLawLean.VBG.PaedagogischerDienst
 import AustrianLawLean.VBG.Schulleitung
+import AustrianLawLean.VBG.StaffScientists
+import AustrianLawLean.VBG.Universitaetsassistenten
+import AustrianLawLean.VBG.Universitaetslehrer
+import AustrianLawLean.VBG.Universitaetsprofessoren
 import AustrianLawLean.VBG.Urlaub
 import AustrianLawLean.VBG.Verwaltungspraktikum
 import AustrianLawLean.VBG.Verwendung
