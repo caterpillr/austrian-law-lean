@@ -367,6 +367,10 @@ import AustrianLawLean.AerzteG.Erloeschen
 import AustrianLawLean.AerzteG.Facharztausbildung
 import AustrianLawLean.AerzteG.Haftpflicht
 import AustrianLawLean.AerzteG.Heilbehandlung
+import AustrianLawLean.AerzteG.Kammerorgane
+import AustrianLawLean.AerzteG.Kammerumlage
+import AustrianLawLean.AerzteG.Kammerwahl
+import AustrianLawLean.AerzteG.Kammerzugehoerigkeit
 import AustrianLawLean.AerzteG.LaienUebertragung
 import AustrianLawLean.AerzteG.Lehrpraxen
 import AustrianLawLean.AerzteG.Notarzt
@@ -374,6 +378,8 @@ import AustrianLawLean.AerzteG.Ordinationspflichten
 import AustrianLawLean.AerzteG.Sonderberechtigungen
 import AustrianLawLean.AerzteG.Verjaehrungshemmung
 import AustrianLawLean.AerzteG.Verschwiegenheit
+import AustrianLawLean.AerzteG.WohlfahrtsfondsBeitraege
+import AustrianLawLean.AerzteG.WohlfahrtsfondsLeistungen
 import AustrianLawLean.AerzteG.Zusammenarbeit
 import AustrianLawLean.AesthOpG.Altersgrenze
 import AustrianLawLean.AGesVG.Gesetzeskopf
@@ -660,6 +666,7 @@ import AustrianLawLean.Alltagsfristen.UrhG
 import AustrianLawLean.Alltagsfristen.UVG
 import AustrianLawLean.Alltagsfristen.VBG2
 import AustrianLawLean.Alltagsfristen.VBG3
+import AustrianLawLean.Alltagsfristen.VBG4
 import AustrianLawLean.Alltagsfristen.VBG5
 import AustrianLawLean.Alltagsfristen.VbgHSchG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
@@ -2915,6 +2922,7 @@ import AustrianLawLean.Fragen.Absetzbetraege
 import AustrianLawLean.Fragen.Adoption
 import AustrianLawLean.Fragen.AerzteAusbildung
 import AustrianLawLean.Fragen.AerzteBehandlung
+import AustrianLawLean.Fragen.AerzteKammerUndFonds
 import AustrianLawLean.Fragen.Aktivitaetsfreibetrag
 import AustrianLawLean.Fragen.Alkoholkontrolle
 import AustrianLawLean.Fragen.Alleinerziehende
@@ -4029,6 +4037,7 @@ import AustrianLawLean.Fragen.VertragsbediensteteBeendigung
 import AustrianLawLean.Fragen.VertragsbediensteteBezuege
 import AustrianLawLean.Fragen.VertragsbediensteteBundAbwesenheit
 import AustrianLawLean.Fragen.VertragsbediensteteBundDienstvertrag
+import AustrianLawLean.Fragen.VertragsbediensteteBundEnde
 import AustrianLawLean.Fragen.VertragsbediensteteBundEntgelt
 import AustrianLawLean.Fragen.VertragsbediensteteOoeZeit
 import AustrianLawLean.Fragen.VertragslehrpersonenBund
@@ -5878,6 +5887,7 @@ import AustrianLawLean.Meldepflichten.TirTZG
 import AustrianLawLean.Meldepflichten.TKZVO
 import AustrianLawLean.Meldepflichten.Uebersicht
 import AustrianLawLean.Meldepflichten.VBG2
+import AustrianLawLean.Meldepflichten.VBG4
 import AustrianLawLean.Meldepflichten.VbgPflegeheimG
 import AustrianLawLean.Meldepflichten.VbgSFG
 import AustrianLawLean.Meldepflichten.VlbgPflSchG
@@ -8665,7 +8675,10 @@ import AustrianLawLean.VAbstG.Volksabstimmung
 import AustrianLawLean.VAG.Grossrisiken
 import AustrianLawLean.VAG.Mindestkapital
 import AustrianLawLean.VBefrG.Volksbefragung
+import AustrianLawLean.VBG.Abfertigung
+import AustrianLawLean.VBG.Aufloesung
 import AustrianLawLean.VBG.Aufnahme
+import AustrianLawLean.VBG.Ausbildungskosten
 import AustrianLawLean.VBG.Beendigung
 import AustrianLawLean.VBG.Besoldungsdienstalter
 import AustrianLawLean.VBG.Bezuege
@@ -8686,6 +8699,7 @@ import AustrianLawLean.VBG.Nebengebuehren
 import AustrianLawLean.VBG.PaedagogischerDienst
 import AustrianLawLean.VBG.Schulleitung
 import AustrianLawLean.VBG.Urlaub
+import AustrianLawLean.VBG.Verwaltungspraktikum
 import AustrianLawLean.VBG.Verwendung
 import AustrianLawLean.VbgAbgG.Strafen
 import AustrianLawLean.VbgADG.Entschaedigung
