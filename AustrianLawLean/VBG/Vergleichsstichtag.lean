@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Vertragsbedienstetengesetz 1948 (VBG, Gesetzesnummer `10008115`):
 § 93 (`NOR12116859`), § 94 (`NOR12116860`), § 94a (`NOR40265692`), § 94b (`NOR40274570`), § 94c (`NOR40274621`), § 94d (`NOR40274451`),
-§ 94e (`NOR40230552`). Personenkreis: Vertragsbedienstete des Bundes (nicht Beamte, nicht Landes- und Gemeindebedienstete); §§ 93, 94 für das
+§ 94e (`NOR40230552`), § 100 Abs 100 Z 1 (`NOR40277177`). Personenkreis: Vertragsbedienstete des Bundes (nicht Beamte, nicht Landes- und Gemeindebedienstete); §§ 93, 94 für das
 Schema K.
 
 Das Gehaltsgesetz (§§ 169c bis 169e GehG) ist hier noch nicht formalisiert; Überleitungsbetrag, Besoldungsdienstalter und Einstufungen sind Eingaben.
@@ -171,6 +171,16 @@ def neuesBesoldungsdienstalter (alt : Nat) (vergleichVorVorrueckung : Bool) (dau
     nach dem letzten Vorrückungsstichtag ohne Zeiten vor dem 18. Lebensjahr. @key p94b/abs4a -/
 def ausgangsBda (unionsrechtlichNeuFestgesetzt : Bool) (bdaAktuell bdaNachLetztemStichtag : Nat) : Nat :=
   if unionsrechtlichNeuFestgesetzt then bdaNachLetztemStichtag else bdaAktuell
+
+/-- § 100 Abs 100 Z 1: Ausgangs-Besoldungsdienstalter (Tage) für die Neueinstufung derer, die nur deshalb nicht nach § 94b Abs 1 neu einzustufen waren, weil
+    die entfallene Z 4 auf sie zutraf: das Besoldungsdienstalter, das sich bei einer Überleitung mit dem letzten Vorrückungsstichtag ergibt, der ohne die
+    Zeiten vor dem 18. Lebensjahr festgesetzt wurde. Für andere sagt die Ziffer nichts (`none`). Die übrigen Voraussetzungen des § 94b Abs 1 bleiben zu prüfen
+    (`neufestsetzung`).
+    @key 10008115/p100/abs100/z1 -/
+def neueinstufungAusgangsBda (nurWegenZ4Ausgenommen : Bool) (bdaAktuell bdaNachLetztemStichtagOhneVor18 : Nat) : Option Nat :=
+  if nurWegenZ4Ausgenommen then some (ausgangsBda true bdaAktuell bdaNachLetztemStichtagOhneVor18) else none
+
+example : neueinstufungAusgangsBda true 900 700 = some 700 ∧ neueinstufungAusgangsBda false 900 700 = none := by decide
 
 /-- § 94b Abs 6 Schlussteil: Bei Vertragsbediensteten nach Abs 1 ohne anhängiges Verfahren erfolgt eine Nachzahlung abweichend von § 18a für
     Zeiten ab dem 1. Mai 2016. @key p94b/abs6/s1 -/

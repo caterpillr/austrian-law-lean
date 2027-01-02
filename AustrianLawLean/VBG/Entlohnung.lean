@@ -3,8 +3,8 @@ import AustrianLawLean.GehG.Gehaltsschema
 /-!
 # Vertragsbedienstete des Bundes: Monatsentgelt im Entlohnungsschema v, Vorrückung, Teilzeit, besonderer Vorbildungsausgleich (§§ 19, 21, 71, 77 VBG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0, am Text der Fassung vom 1. Jänner 2027 wieder gelesen (dieselben Dokumentnummern, die Beträge stimmen überein). Vertragsbedienstetengesetz 1948 (VBG, Gesetzesnummer 10008115)
-§ 19 (`NOR40172464`), § 21 (`NOR40133907`), § 71 (`NOR40274556`, Fassungsbeginn 1. Juli 2026), § 77 (`NOR40172501`). Eine Fassung dieser Paragraphen mit Wirkung
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0, am Text der Fassung vom 1. Jänner 2027 wieder gelesen (dieselben Dokumentnummern, die Beträge stimmen überein). Vertragsbedienstetengesetz 1948 (VBG, Gesetzesnummer `10008115`):
+§ 19 (`NOR40172464`), § 21 (`NOR40133907`), § 71 (`NOR40274556`, Fassungsbeginn 1. Juli 2026), § 77 (`NOR40172501`), § 84c (`NOR40274562`). Eine Fassung dieser Paragraphen mit Wirkung
 ab 1. Jänner 2027 oder später ist im RIS nicht kundgemacht (Abfrage mit Fassungsdatum 1. 6. 2027: dieselben Dokumentnummern); ein Abschluss für 2027 ist nicht
 bekannt und nicht modelliert. Personenkreis: Vertragsbedienstete des Bundes; die §§ 71 und 77 betreffen die Entlohnungsschemata v und h (§ 64). Beamtinnen und Beamte sowie Landes- und Gemeindebedienstete fallen nicht darunter.
 
@@ -111,6 +111,15 @@ def hoechsteEntlohnungsstufe (g : Entlohnungsgruppe) : Nat := (monatsentgeltTabe
 /-- § 71 Abs 1 VBG: Das Monatsentgelt in Cent in der Entlohnungsstufe `stufe` (ab 1); `none`, wenn kein Betrag angeführt ist. -/
 def monatsentgelt (g : Entlohnungsgruppe) (stufe : Nat) : Option Nat :=
   if stufe = 0 then none else (monatsentgeltTabelle g)[stufe - 1]?
+
+/-- § 71 Abs 1 mit § 84c Abs 2: Das Monatsentgelt in Cent. Abweichend von § 71 Abs 1 gebührt in v1 Stufe 1, wer die Ausbildungsphase bis zum Ablauf des
+    31. Dezember 2022 abgeschlossen hat, 3 814,00 Euro, bis die Stufe 2 erreicht ist.
+    @key 10008115/p84c/abs2 -/
+def monatsentgeltMit84c (g : Entlohnungsgruppe) (stufe : Nat) (ausbildungsphaseBis2022Abgeschlossen : Bool) : Option Nat :=
+  if g == .v1 && stufe == 1 && ausbildungsphaseBis2022Abgeschlossen then some 381400 else monatsentgelt g stufe
+
+example : monatsentgeltMit84c .v1 1 true = some 381400 ∧ monatsentgeltMit84c .v1 1 false = some 363520 ∧
+    monatsentgeltMit84c .v1 2 true = some 402910 ∧ monatsentgeltMit84c .v2 1 true = some 284580 ∧ monatsentgeltMit84c .v1 0 true = none := by decide
 
 /-- Befund: Die Spaltensummen stimmen mit einer getrennten Auslesung der Tabelle des § 71 Abs 1 im RIS überein. -/
 theorem vbg_schema_v_spaltensummen :

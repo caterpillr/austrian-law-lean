@@ -7,7 +7,10 @@ import AustrianLawLean.BDG.Karenzurlaub
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Vertragsbedienstetengesetz 1948 (VBG, Gesetzesnummer `10008115`):
 § 27 (`NOR12108367`), § 27a (`NOR40145411`), § 27b (`NOR40206092`), § 27c (`NOR40265663`), § 27e (`NOR40221640`), § 27f (`NOR12098101`),
-§ 27g (`NOR40103746`), § 27h (`NOR40220538`), § 28 (`NOR12113042`), § 28b (`NOR40246076`), § 29 (`NOR40249700`), § 29a (`NOR40031213`).
+§ 27g (`NOR40103746`), § 27h (`NOR40220538`), § 28 (`NOR12113042`), § 28b (`NOR40246076`), § 29 (`NOR40249700`), § 29a (`NOR40031213`), § 82b (`NOR40125785`).
+
+Fassung: RIS, CC BY 4.0. Vertragsbedienstetengesetz 1948, ergänzend gelesen, historisch (Wortlaut, auf den § 82b verweist):
+§ 27a (`NOR40089027`), § 27a (`NOR40103745`).
 Personenkreis: Vertragsbedienstete des Bundes (nicht Beamte, nicht Landes- und Gemeindebedienstete).
 
 Die Regeln stimmen weitgehend mit den §§ 64 bis 74 BDG überein; die Funktionen werden aus `BDG.Urlaub`, `BDG.UrlaubVerbrauch` und `BDG.Karenzurlaub`
@@ -35,6 +38,11 @@ Die Bezüge für den Zeitraum des gesamten Erholungsurlaubs sind Eingaben (das G
 
 ## Nicht modelliert
 
+@nicht-modelliert 10008115/p82b/abs1: § 27a Abs 7 (Fassung 2007, Zusammenrechnung vorangegangener Verhältnisse zum Bund) galt für danach begründete Dienstverhältnisse; er wirkte im Eintrittsjahr, heute gilt § 27a Abs 3
+@nicht-modelliert 10008115/p82b/abs2/satz1: Wahrung von 240 Stunden, erworben bis 31. Dezember 2010 nach Dienstalter 25 Jahre; wer dieses Dienstalter damals hatte, ist 2027 über 43 und hat 240 Stunden schon nach dem heutigen § 27a Abs 1
+@nicht-modelliert 10008115/p82b/abs2/satz2: Für das damalige Dienstalter bleibt die alte Vorrückung maßgebend; folgt Satz 1
+@nicht-modelliert 10008115/p82b/abs3/satz1: Wahrung von 240 Stunden, die 2011 bis 2013 erworben worden wären; aus demselben Grund ohne eigene Wirkung
+@nicht-modelliert 10008115/p82b/abs3/satz2: Für das damalige Dienstalter bleibt die alte Vorrückung maßgebend; folgt Satz 1
 * § 28b Abs 8 (Neubemessung vor der Kundmachung BGBl. I Nr. 64/2016 bemessener Ersatzleistungen).
 * Die Reisegebührenvorschriften (§ 28 Abs 2), das Unionsrecht zum Urlaub.
 

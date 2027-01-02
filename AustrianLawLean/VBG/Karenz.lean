@@ -5,7 +5,10 @@ import AustrianLawLean.BDG.Freistellung
 # Vertragsbedienstete des Bundes: Karenzurlaub, Pflegekarenz und Frühkarenzurlaub (§§ 29b bis 29e, 29o VBG)
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Vertragsbedienstetengesetz 1948 (VBG, Gesetzesnummer `10008115`):
-§ 29b (`NOR40206096`), § 29c (`NOR40145416`), § 29d (`NOR40197760`), § 29e (`NOR40160465`), § 29o (`NOR40230344`).
+§ 29b (`NOR40206096`), § 29c (`NOR40145416`), § 29d (`NOR40197760`), § 29e (`NOR40160465`), § 29o (`NOR40230344`), § 83b (`NOR40060302`).
+
+Fassung: RIS, CC BY 4.0. Vertragsbedienstetengesetz 1948, ergänzend gelesen, historisch (Wortlaut, auf den § 83b verweist):
+§ 29c (`NOR40060258`).
 Personenkreis: Vertragsbedienstete des Bundes (nicht Beamte, nicht Landes- und Gemeindebedienstete); § 29o gilt nach seinem Abs 8 für alle vertraglich
 Bediensteten des Bundes.
 
@@ -27,12 +30,17 @@ Abgefragt am 2. Jänner 2027 (Gericht Justiz, Rechtssätze): `ris.py judikatur "
 
 ## Annahmen
 
+* § 83b: Der Wortlaut („noch nicht beendete und nach dem 31. Dezember 2004 neu angetretene“) nennt zwei Gruppen von Karenzurlauben, die das Modell zusammen als
+  ‚am oder nach dem 1. Jänner 2005 noch laufend‘ liest. Die damalige lit e (Dienstverhältnis zu einer anderen Gebietskörperschaft) ist heute § 29c Abs 4 Z 2
+  lit b sublit cc. `beruecksichtigteMonate` setzt voraus, dass der Karenzurlaub diese Bedingung erfüllt.
 Zeiten in ganzen Monaten. Die Meldefrist nach § 29e Abs 4 ist eine Handlungsfrist mit der zivilrechtlichen Verschiebung (Samstag, Sonntag, Feiertag).
 **Lesart:** Die drei Ziffern des § 29e Abs 6 müssen gemeinsam vorliegen (Z 2 endet mit „und“).
 
 ## Nicht modelliert
 
 * Die Folgen der Karenz nach § 29b Abs 2 im Einzelnen (Gehaltsgesetz), das Kinderbetreuungsgeld und das Versicherungsrecht.
+
+Mutation zu § 83b: der überlebende Mutant (Anlassdauer 0 auf 1) ist gleichwertig, weil die Dauer des Anlasses für diesen Zweck nicht zählt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -126,6 +134,17 @@ def beruecksichtigteMonate (z : Zweck) (dauer anlassMonate : Nat) (frueher : Lis
 example : beruecksichtigteMonate .kraftGesetzes 30 24 [(200, false)] = 24 ∧ beruecksichtigteMonate .ausbildung 48 0 [] = 36 ∧
     beruecksichtigteMonate .ausbildung 48 0 [(12, false), (10, true)] = 24 ∧ beruecksichtigteMonate .entwicklungOderGebietskoerperschaft 72 0 [] = 60 ∧
     beruecksichtigteMonate .europaeischeEinrichtung 150 0 [] = 120 ∧ beruecksichtigteMonate .sonstiger 24 0 [] = 0 := by decide
+
+/-- § 83b: Die Zeit eines Karenzurlaubs zur Begründung eines Dienstverhältnisses zu einer anderen Gebietskörperschaft, einem Gemeindeverband oder einer
+    vergleichbaren EWR-Einrichtung (damals lit e) zählt nach dieser Regel nur, wenn der Karenzurlaub am 1. Jänner 2005 noch nicht beendet war oder danach
+    angetreten wurde. `letzterTag`: letzter Tag des Karenzurlaubs. Für frühere regelt die Bestimmung nichts (`none`, die damalige Rechtslage ist nicht
+    gerechnet). Höchstausmaß und Anrechnung früherer Zeiten wie nach `beruecksichtigteMonate`.
+    @key 10008115/p83b/t1 -/
+def gebietskoerperschaftMonate (letzterTag : Datum) (dauer : Nat) (frueher : List (Nat × Bool)) : Option Nat :=
+  if Datum.lt letzterTag ⟨2005, 1, 1⟩ then none else some (beruecksichtigteMonate .entwicklungOderGebietskoerperschaft dauer 0 frueher)
+
+example : gebietskoerperschaftMonate ⟨2004, 12, 31⟩ 24 [] = none ∧ gebietskoerperschaftMonate ⟨2005, 1, 1⟩ 24 [] = some 24 ∧
+    gebietskoerperschaftMonate ⟨2027, 1, 1⟩ 72 [] = some 60 := by decide
 
 /-! ## Arbeitsplatz (§ 29d) -/
 
