@@ -26,7 +26,9 @@ Nr. 131/2004 erstattet hat, darf Versicherungen auch ohne besondere Bewilligung 
 
 ## Rechtsprechung
 
-Zu diesen Bestimmungen ist keine Entscheidung übernommen.
+VwGH 96/16/0100 (22.5.1996), zu § 21 Abs 1 Z 2 in der Fassung BGBl. Nr. 532/1993: »Ein ohne die nach § 21 Abs 1 Z 2 BWG 1993
+erforderliche Bewilligung des BMF getätigtes Geschäft ist nicht nichtig, sondern aufschiebend bedingt wirksam.« Die Fassung und die
+zuständige Behörde haben sich geändert; zivilrechtliche Wirkungen sind nicht modelliert.
 
 ## Spannungen
 
@@ -88,7 +90,7 @@ nicht und wird nicht modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 21, 21a BWG: wann die FMA bewilligen muss, Regeln der Versicherungsvermittlung, Plan bei mangelhaften internen Ansätzen | `bwg_bewilligung_noetig`, `bwg_versicherungsvermittlung`
+-- Modultabelle: §§ 21, 21a BWG: wann die FMA bewilligen muss, Regeln der Versicherungsvermittlung, Plan bei mangelhaften internen Ansätzen | `bwg_bewilligung_noetig`, `bwg_versicherungsvermittlung`, `bwg_grenzen_genau`
 
 namespace AustrianLawLean.BWG.Bewilligungen
 
@@ -251,5 +253,12 @@ theorem bwg_versicherungsvermittlung :
     widerrufPflicht false .ja = .ja ∧ widerrufPflicht true .ja = .nein ∧ widerrufPflicht false .nein = .nein ∧
     widerrufPflicht false .offen = .offen := by
   decide
+
+/-- **Grenzen genau:** Wer genau auf einer Grenze bleibt, berührt sie nicht; bei österreichischen Instituten ist auch das
+    Überschreiten von 10 vH aus offen. -/
+theorem bwg_grenzen_genau :
+    grenzeBeruehrt 1000 1000 = false ∧ grenzeBeruehrt 2000 2000 = false ∧ grenzeBeruehrt 3300 3300 = false ∧
+    grenzeBeruehrt 5000 5000 = false ∧ bewilligung .keine (.beteiligungInland 1000 1500) none = .offen := by
+  decide +kernel
 
 end AustrianLawLean.BWG.Bewilligungen

@@ -48,7 +48,7 @@ nächsten Werktag `offen`. Ob das Institut bis dahin tätig werden darf, sagt §
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10, 10a BWG: Anzeige und Fristen bei Zweigstelle und Dienstleistung in anderen Mitgliedstaaten, grenzüberschreitende Spaltung | `bwg_ausland_zweigstelle`, `bwg_ausland_dienstleistung`
+-- Modultabelle: §§ 10, 10a BWG: Anzeige und Fristen bei Zweigstelle und Dienstleistung in anderen Mitgliedstaaten, grenzüberschreitende Spaltung | `bwg_ausland_zweigstelle`, `bwg_ausland_dienstleistung`, `bwg_ausland_fristtage`
 
 namespace AustrianLawLean.BWG.Auslandstaetigkeit
 
@@ -162,6 +162,12 @@ theorem bwg_ausland_dienstleistung :
     grenzueberschreitendeSpaltung .keine true true true = .ja ∧ grenzueberschreitendeSpaltung .keine false true true = .nein ∧
     grenzueberschreitendeSpaltung .keine true false true = .nein ∧ grenzueberschreitendeSpaltung .keine true true false = .nein ∧
     grenzueberschreitendeSpaltung .investmentgeschaeft true true true = .offen := by
+  decide +kernel
+
+/-- **Fristtage genau:** Der Tag des Einlangens zählt mit; endet die Frist an einem Freitag, ist der Samstag danach schon zu
+    spät. -/
+theorem bwg_ausland_fristtage :
+    binnenMonaten ⟨2027, 1, 9⟩ 3 ⟨2027, 1, 9⟩ = .ja ∧ binnenMonaten ⟨2027, 1, 9⟩ 3 ⟨2027, 4, 10⟩ = .nein := by
   decide +kernel
 
 end AustrianLawLean.BWG.Auslandstaetigkeit
