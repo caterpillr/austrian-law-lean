@@ -284,9 +284,9 @@ def antragNeueAnerkennungRechtzeitig (antrag : Datum) : Wertung :=
 /-- @key 10011138/p261/abs3
     § 261 Abs 3: Gilt die alte Einrichtung als anerkannt für Allgemeinmedizin und Familienmedizin? Bis 31. Mai 2029, sofern der
     Antrag bis 31. Mai 2027 gestellt wurde. Ein Antrag, der am gefragten Tag noch nicht gestellt ist, zählt nicht: Ob die
-    Einrichtung vorher schon als anerkannt gilt, sagt die Stelle nicht. `.offen` heißt: § 261 Abs 3 trägt nicht (eine neue Anerkennung selbst kann). -/
+    Einrichtung vorher schon als anerkannt gilt, sagt die Stelle nicht. Der 1. Juni 2026 folgt damit aus dem Antragstag. `.offen` heißt: § 261 Abs 3 trägt nicht (eine neue Anerkennung selbst kann). -/
 def alsNeueEinrichtungAnerkannt (anerkanntAllgemeinmedizin : Bool) (antrag : Option Datum) (tag : Datum) : Wertung :=
-  if anerkanntAllgemeinmedizin && Datum.lt ⟨2026, 5, 31⟩ tag && Datum.le tag ⟨2029, 5, 31⟩ &&
+  if anerkanntAllgemeinmedizin && Datum.le tag ⟨2029, 5, 31⟩ &&
       (match antrag with | some a => antragNeueAnerkennungRechtzeitig a == .ja && Datum.le a tag | none => false) then .ja
   else .offen
 

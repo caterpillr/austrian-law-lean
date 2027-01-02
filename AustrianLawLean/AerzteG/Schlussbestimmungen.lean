@@ -25,9 +25,13 @@ Zitate:
 
 ## Rechtsprechung
 
-RIS am 2. Jänner 2027 (Rechtssätze, Normsuche „ÄrzteG §N“ und „ÄrzteG 1998 §N“, erste Abfrage unter „ÄrzteG 1998 §N“ in der
-Justiz für jeden Paragraphen ab § 205): zu den hier genannten §§ kein Treffer in der Justiz. VwGH und VfGH wurden für §§ 213,
-214, 229, 238 zusätzlich abgefragt (kein Treffer), für die übrigen hier genannten nicht.
+RIS am 2. Jänner 2027 (Rechtssätze, Normsuche „ÄrzteG §N“ und „ÄrzteG 1998 §N“, die Justiz nur unter „ÄrzteG 1998 §N“): in der
+Justiz kein Treffer; VwGH und VfGH je ein Treffer, beide zu erledigtem Übergangsrecht:
+
+* **VfGH G159/08** (2009-12-09, `ECLI:AT:VFGH:2009:G159.2008`): § 221 Abs 2 Satz 1 ist nicht verfassungswidrig. Die
+  Vollversammlungen durften nach dem Ausscheiden der Zahnärzte für eine befristete Übergangszeit weiter bestehen.
+* **VwGH 2009/11/0212** (2012-04-24, `ECLI:AT:VWGH:2012:2009110212.X02`): § 228 ordnet die Geltung der §§ 4, 5 und 5a ab
+  20. Oktober 2007 rückwirkend und ohne Ausnahme an, auch für Anträge aus der Zeit vor der Kundmachung.
 
 ## Spannungen
 

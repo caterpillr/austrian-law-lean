@@ -29,7 +29,7 @@ Zitate:
 ## Rechtsprechung
 
 RIS am 2. Jänner 2027 (Rechtssätze, Normsuche „ÄrzteG §N“ und „ÄrzteG 1998 §N“): Justiz, VwGH und VfGH zu §§ 205, 209, 210,
-212, 220, 241 und 250 je kein Treffer. § 254b: Justiz kein Treffer; VwGH und VfGH nicht abgefragt.
+212, 220, 241 und 250 je kein Treffer, ebenso zu § 254b.
 
 ## Spannungen
 
