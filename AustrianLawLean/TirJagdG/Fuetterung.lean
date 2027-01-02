@@ -9,7 +9,8 @@ Fassung: RIS, Landesrecht Tirol, geltende Fassung am 2. Jänner 2027, Gesetzesnu
 `LTI40051042` (seit 20. August 2024), § 46a `LTI40050104` (seit 1. Jänner 2024).
 
 Der Altbestand an Fütterungsanlagen steht in § 69 Abs 5 des Gesetzes; Rotwild in Tuberkulose-Seuchengebieten regelt die
-Rotwild-Tbc-Bekämpfungsplan-Verordnung (Gesetzesnummer 20000476), § 6 (`LTI40035215`).
+Rotwild-Tbc-Bekämpfungsplan-Verordnung (Gesetzesnummer 20000476), § 6 (`LTI40035215`). Aus der Sechsten Durchführungsverordnung (Gesetzesnummer 20000621) sind
+§ 10 (`LTI40038046`) und § 11 (`LTI40038047`) herangezogen.
 
 Zitate (wörtlich, gekürzt mit „[…]“):
 * **§ 46 Abs 1:** „Der Jagdausübungsberechtigte hat dem Rotwild und dem Muffelwild frühestens ab dem 16. November bis längstens
