@@ -56,6 +56,8 @@ Keine Rechtssätze im RIS zur Verordnung (Abfragen vom 2. Jänner 2027, siehe `Z
 * Vorlage des Abschlusses durch den Obmann: nicht gebaut (`vorlageGemaess` gilt für die Jahresrechnung des Substanzverwalters).
 -/
 
+-- Modultabelle: §§ 1, 9 Abs 1 und 11 Tiroler Buchführungs- und Gebarungsverordnung (Gemeindegut) | `tir_umfang_nicht_iff`
+
 namespace AustrianLawLean.TirBGV.Jahresrechnung
 
 open AustrianLawLean.Grundlagen

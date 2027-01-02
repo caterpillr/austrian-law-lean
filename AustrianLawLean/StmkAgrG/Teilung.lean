@@ -33,8 +33,8 @@ deshalb `offen`.
 * **Drittel.** „Mindestens ein Drittel“ heißt: Zahl der Zustimmenden mal drei ist mindestens Zahl der Parteien (Kopfzahl, nicht nach
   Anteilen). Die Parteien werden gezählt; ob eine Partei beteiligt ist, ist Eingabe.
 * **Negativbedingungen (§ 11 Abs 3).** Nach VwGH 97/07/0075 (2001-04-26) sind die beiden Bedingungen kumulativ und Negativbedingungen.
-  Ein Teilungshindernis ist `nein`. Kommt keines hervor, ist nach dem Rechtssatz die Teilung zu bewilligen; das Modell gibt dort `offen`,
-  weil das Ergebnis des Verfahrens (welche Hindernisse hervorkommen) nicht im Modell liegt und die Bewilligung selbst nicht gebaut ist.
+  Ein Teilungshindernis ist `nein`. Der Wortlaut („nur zulässig, wenn“) nennt nur notwendige Bedingungen; nach dem Rechtssatz ist die Teilung
+  zu bewilligen, wenn keines der Hindernisse hervorkommt. Das Modell folgt ihm: Stehen beide Hindernisse als nicht gegeben fest, `ja`.
   Für die Singularteilung (Ausscheidung einzelner Mitglieder) begründet ein rein privates Interesse keine Zulässigkeit (LVwG Steiermark
   53.27-390/2025, 2025-10-22).
 * **Körperschaft (§ 2 Abs 3).** Die Pflicht gilt ab fünf Mitgliedern. Darunter sagt der Text nichts, daher `offen`. VwGH 2004/06/0119
@@ -46,20 +46,21 @@ deshalb `offen`.
 ## Befunde
 
 * Eine Spezialteilung mit einem Drittel der Parteien als Antrag ist über den Antrag einzuleiten (`drittelAntrag`, `ja`); die Teilung selbst
-  ist damit nicht zulässig, das entscheidet § 11 Abs 3 (`teilungZulaessig`).
-* Ein Teilungshindernis (Gefährdung der pfleglichen Behandlung oder abträgliche Aufhebung) macht die Teilung `nein`; ohne Hindernis
-  bleibt sie `offen`, nie `ja`.
+  ist damit noch nicht zulässig, das entscheidet § 11 Abs 3 (`teilungZulaessig`).
+* Ein Teilungshindernis (Gefährdung der pfleglichen Behandlung oder abträgliche Aufhebung) macht die Teilung `nein`. Steht fest,
+  dass keines der beiden vorliegt, ist sie nach der Rechtsprechung des VwGH zulässig (`stmk_teilung_zulaessig_gdw`).
 
 ## Rechtsprechung
 
 * VwGH Ra 2026/07/0039 (2026-06-23), ECLI:AT:VWGH:2026:RA2026070039.L03: Teilung, nicht schon die Einleitung, nur zulässig, wenn die
   Bedingungen des § 11 Abs 3 erfüllt sind; für die Einleitung kommt es nur auf die Antragslegitimation an (§ 11 Abs 1). Auslegung.
-* VwGH 2009/07/0036 (2011-12-22), RS: Bei einem Antrag auf Singularteilung ist das Verfahren einzuleiten, ohne dass vorab § 11 Abs 3
+* VwGH 2009/07/0036 (2011-12-22), ECLI:AT:VWGH:2011:2009070036.X02: Bei einem Antrag auf Singularteilung ist das Verfahren einzuleiten, ohne dass vorab § 11 Abs 3
   geprüft wird (Auslegung).
-* VwGH 97/07/0075 (2001-04-26), RS: die Bedingungen des § 11 Abs 3 sind kumulative Negativbedingungen.
-* LVwG Steiermark 53.27-390/2025 (2025-10-22), RS: ein rein privates Interesse begründet keine Zulässigkeit.
-* VwGH 98/07/0074 (2001-07-27), RS zu § 2 Abs 2 (auch drei walzende Anteilsberechtigte zählen).
-* VwGH 2004/06/0119 (2005-11-29), RS zur Körperschaft des öffentlichen Rechts.
+* VwGH 97/07/0075 (2001-04-26), ECLI:AT:VWGH:2001:1997070075.X03: Die Bedingungen des § 11 Abs 3 sind kumulative Negativbedingungen;
+  kommt kein Teilungshindernis hervor, ist die Teilung zu bewilligen (`stmk_teilung_zulaessig_gdw`).
+* LVwG Steiermark 53.27-390/2025 (2025-10-22), ECLI:AT:LVWGST:2025:LVwG.53.27.390.2025: ein rein privates Interesse begründet keine Zulässigkeit.
+* VwGH 98/07/0074 (2001-07-27), ECLI:AT:VWGH:2001:1998070074.X01, zu § 2 Abs 2 (auch drei walzende Anteilsberechtigte zählen).
+* VwGH 2004/06/0119 (2005-11-29), ECLI:AT:VWGH:2005:2004060119.X03, zur Körperschaft des öffentlichen Rechts.
 
 ## Nicht modelliert
 
@@ -68,6 +69,8 @@ deshalb `offen`.
 * @nicht-modelliert 20000882/p11/abs2: Amtswegige Einleitung (Allgemeinheit, Entwässerung); Ermessen, keine Zahl.
 * Die Wirkung einer Teilung auf Mitglieder und Nutzungsrechte (§§ 7 bis 10, 14 bis 18) ist nicht gebaut.
 -/
+
+-- Modultabelle: §§ 2 Abs 3, 11 Abs 1 und 3 Stmk. AgrGG 1985, VwGH zu den Teilungshindernissen | `stmk_teilung_hindernis_nein`, `stmk_teilung_zulaessig_gdw`
 
 namespace AustrianLawLean.StmkAgrG.Teilung
 
@@ -107,14 +110,12 @@ def drittelAntrag (parteien zustimmend : Nat) : Option Wertung :=
   else some .offen
 
 /-- § 11 Abs 3: Eine Teilung ist nur zulässig, wenn keine Gefährdung der pfleglichen Behandlung und keine abträgliche Aufhebung vorliegt.
-    Eingaben sind die Tatsachen als Wertungen (`.ja` heißt: das Hindernis liegt vor). Ein Hindernis ergibt `nein`; ohne Hindernis
-    bleibt die Teilung `offen` (notwendige Bedingungen sind kein `ja`). Die Bedingungen sind nach VwGH 97/07/0075 kumulativ.
+    Eingaben sind die Tatsachen als Wertungen (`.ja` heißt: das Hindernis liegt vor). Ein Hindernis ergibt `nein`; steht
+    fest, dass keines vorliegt, `ja` (VwGH 97/07/0075: dann ist die Teilung zu bewilligen); sonst `offen`.
     @key p11/abs3
     -/
 def teilungZulaessig (gefaehrdet abtraeglich : Wertung) : Wertung :=
-  match Wertung.oder gefaehrdet abtraeglich with
-  | .ja => .nein
-  | _ => .offen
+  Wertung.nicht (Wertung.oder gefaehrdet abtraeglich)
 
 /-! ## Sätze -/
 
@@ -136,14 +137,14 @@ example : drittelAntrag 2 3 = none ∧ drittelAntrag 0 0 = none := by decide
 /-- Jedes der beiden Teilungshindernisse allein macht die Teilung `nein`, egal was das andere Merkmal ergibt. -/
 theorem stmk_teilung_hindernis_nein (g a : Wertung) (h : g = .ja ∨ a = .ja) : teilungZulaessig g a = .nein := by
   unfold teilungZulaessig
-  cases g <;> cases a <;> simp_all [Wertung.oder]
+  cases g <;> cases a <;> simp_all [Wertung.oder, Wertung.nicht]
 
-/-- Ohne Hindernis ist die Teilung nie `ja`: die Bedingung ist notwendig, nicht hinreichend. -/
-theorem stmk_teilung_nie_ja (g a : Wertung) : teilungZulaessig g a ≠ .ja := by
-  unfold teilungZulaessig
-  split <;> simp
+/-- Rechtsprechungssatz (VwGH 97/07/0075, ECLI:AT:VWGH:2001:1997070075.X03): Die Teilung ist genau dann zulässig, wenn feststeht, dass
+    keines der beiden Hindernisse vorliegt. Der Wortlaut allein nennt nur notwendige Bedingungen. -/
+theorem stmk_teilung_zulaessig_gdw (g a : Wertung) : teilungZulaessig g a = .ja ↔ g = .nein ∧ a = .nein := by
+  cases g <;> cases a <;> decide
 
-/-- Beispiel: Ist eines der Hindernisse offen oder keines gegeben, bleibt die Teilung `offen`. -/
-example : teilungZulaessig .nein .offen = .offen ∧ teilungZulaessig .nein .nein = .offen := by decide
+/-- Beispiel: Ist eines der Hindernisse offen, bleibt die Teilung `offen`; liegt keines vor, ist sie zulässig. -/
+example : teilungZulaessig .nein .offen = .offen ∧ teilungZulaessig .nein .nein = .ja := by decide
 
 end AustrianLawLean.StmkAgrG.Teilung

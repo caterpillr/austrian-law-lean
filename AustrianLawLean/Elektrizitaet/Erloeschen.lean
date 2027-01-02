@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Elektrizitätsrecht der Länder: Erlöschen einer Genehmigung nach Fristen in Jahren
@@ -24,10 +25,14 @@ Genehmigung nach dem Fristende.
   Abweisung eines Antrags, der die Frist bis dahin gehemmt hat. Das neue Ende kennt das Modell nicht: `offen`. Ein noch
   anhängiger Antrag auf Verlängerung hemmt die Frist; der Aufrufer gibt ihn bei `erledigt` als `ja` ein. Kärnten (§ 15 Abs 2: „darf … erstrecken“) nennt keinen Antrag vor Fristablauf; Oberösterreich
   (§ 16 Abs 2) und Steiermark (§ 17 Abs 2) sagen „hat … zu verlängern“ bei einem Antrag vor Fristablauf.
+* **Frühjahr 2020.** Ob die Zeit vom 22. März bis 30. April 2020 auch hier nicht zählt (§ 2 Abs 1 COVID-19-VwBG nennt die Zeit für einen
+  verfahrenseinleitenden Antrag, etwa auf Verlängerung), ist nicht entschieden. Berührt die Frist diesen Zeitraum, ist das Erlöschen bis
+  zum entsprechend späteren Ende `offen`, danach `ja`.
 
 ## Geltungsbeginn
 
-Der Baustein hat keinen eigenen Zeitbezug; die Fassungen der Gesetze bestimmen die Bezugstage in den Modulen der Länder.
+Der Baustein hat keinen eigenen Zeitbezug; die Fassungen der Gesetze stehen in den Modulen der Länder. Wo eine ältere Fassung nicht
+gelesen oder anders ist, macht `jaErstAb` aus `ja` ein `offen`.
 
 ## Befunde
 
@@ -37,9 +42,6 @@ Der Baustein hat keinen eigenen Zeitbezug; die Fassungen der Gesetze bestimmen d
 
 ## Nicht modelliert
 
-* Die Hemmung durch die COVID-19-Gesetze (Frühjahr 2020) ist nicht geprüft und nicht angewendet: Der Erlöschensgrund ist eine
-  Frist des materiellen Rechts ohne Verfahren der Behörde; ob die Zeiträume 22. März bis 30. April 2020 sie trotzdem verlängern, sagt das
-  Modell nicht. Für ein Ende in diesem Zeitraum ist das Ergebnis deshalb nicht gesichert.
 * Die Unterbrechung nach § 17 Abs 1 Z 2 des Steiermärkischen Gesetzes und § 15 Abs 1 lit e des Kärntner Gesetzes ist als
   Bezugstag des Beginns der Unterbrechung eingegeben; ob eine Unterbrechung `sachlich gerechtfertigt` ist, entscheidet der
   Aufrufer (`Wertung`).
@@ -50,6 +52,7 @@ namespace AustrianLawLean.Elektrizitaet.Erloeschen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (beruehrt2020 spaetestesEnde verlaengertAntrag)
 
 /-- Erlöschen nach einer Frist in vollen Jahren ab `beginn`. `erledigt` heißt: die Handlung ist bis zum rechnerischen Ende
     erledigt (ja, nein, offen). Wurde erst zwischen dem rechnerischen und dem verschobenen Ende gehandelt oder der Antrag
@@ -70,7 +73,9 @@ def erloschenNachFrist (beginn : Datum) (jahre : Nat) (stichtag : Datum) (erledi
      | offen => offen
      | nein =>
        (match verlaengert with
-        | nein => ja
+        | nein =>
+          if beruehrt2020 beginn rechnerisch
+              && Datum.le stichtag (spaetestesEnde (verlaengertAntrag beginn rechnerisch)) then offen else ja
         | _ => offen))
 
 /-- Beispiel: Bezugstag Mittwoch 10. Jänner 2024, drei Jahre: das rechnerische Ende ist Sonntag 10. Jänner 2027, verschoben wird
@@ -95,5 +100,25 @@ example : erloschenNachFrist ⟨2020, 5, 20⟩ 5 ⟨2025, 5, 21⟩ nein ja = off
 
 /-- Beispiel: die Handlung ist erledigt; dann erlischt nichts, auch nicht nach dem Fristende. -/
 example : erloschenNachFrist ⟨2020, 5, 20⟩ 5 ⟨2025, 5, 21⟩ ja nein = nein := by decide
+
+/-- Beispiel Frühjahr 2020: Die Frist von fünf Jahren endet rechnerisch am Dienstag, 14. April 2020, mitten im ausgenommenen Zeitraum.
+    Am 4. Mai 2020 ist das Erlöschen `offen`, ein Jahr später steht es fest. -/
+example : erloschenNachFrist ⟨2015, 4, 14⟩ 5 ⟨2020, 5, 4⟩ nein nein = offen ∧
+    erloschenNachFrist ⟨2015, 4, 14⟩ 5 ⟨2021, 5, 4⟩ nein nein = ja := by decide +kernel
+
+/-- Bis zum rechnerischen Ende erlischt nach der Fristregel nichts, gleich was bis dahin geschehen ist. -/
+theorem erloschen_nicht_vor_fristende (beginn : Datum) (jahre : Nat) (stichtag : Datum) (erledigt verlaengert : Wertung)
+    (h : Datum.le stichtag (beginn.plusJahre jahre) = true) :
+    erloschenNachFrist beginn jahre stichtag erledigt verlaengert = nein := by
+  unfold erloschenNachFrist
+  simp [h]
+
+/-- Schranke für ältere Fassungen: Liegt der maßgebliche Tag (`tag`) vor dem Beginn der gelesenen Fassung (`ab`), steht ein Erlöschen
+    nicht fest, weil damals eine andere Regel gelten konnte. Aus `ja` wird dann `offen`. -/
+def jaErstAb (ab tag : Datum) (x : Wertung) : Wertung :=
+  if x = ja && Datum.lt tag ab then offen else x
+
+example : jaErstAb ⟨2018, 6, 23⟩ ⟨2018, 6, 22⟩ ja = offen ∧ jaErstAb ⟨2018, 6, 23⟩ ⟨2018, 6, 23⟩ ja = ja ∧
+    jaErstAb ⟨2018, 6, 23⟩ ⟨2018, 6, 22⟩ nein = nein := by decide
 
 end AustrianLawLean.Elektrizitaet.Erloeschen

@@ -11,7 +11,7 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, Landesrecht Steiermark, Steiermärkisches Elektrizitätswirtschafts- und -organisationsgesetz 2005 (StmkElWOG 2005),
 Gesetzesnummer 20000343, Gesamtfassung am 2. Jänner 2027. Dokumentnummern: § 5 `LST40031050` (in Fassung seit 15. Juli 2023; davor
 30. Juni 2022 bis 14. Juli 2023 und ältere), § 17 `LST40029492` (seit 30. Juni 2022; davor 21. März 2018 bis
-29. Juni 2022 und ältere). Vor dem jeweiligen Fassungsdatum gibt das Modell `offen` aus; die älteren Fassungen sind nicht gelesen.
+29. Juni 2022 und ältere). Vor dem jeweiligen Fassungsdatum gibt das Modell `offen` aus; von den älteren Fassungen ist nur die letzte des § 17 gelesen.
 
 Zitate (Wortlaut der Gesamtfassung):
 * **§ 5 Abs 1:** „Die Errichtung, wesentliche Änderung und der Betrieb einer Erzeugungsanlage mit einer installierten elektrischen
@@ -38,12 +38,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   (`anhaengig`) hemmt die Frist bis zur Entscheidung: `nein`. Über den Antrag ist entschieden (`entschieden`: Verlängerung bewilligt oder Antrag
   abgewiesen): `offen`, weil die Hemmung oder die Verlängerung das Ende verschiebt und das neue Ende nicht bekannt ist.
 * § 17 Abs 1 Z 2 zählt „durch mehr als fünf Jahre unterbrochen ist“ ab dem Beginn der Unterbrechung (`Elektrizitaet.Erloeschen`).
-* Ab dem 1. Januar 2027 gilt für erneuerbare Anlagen das EABG; `erneuerbar` nicht `nein` ergibt `offen` bei `genehmigungspflicht`. Erlöschen
+* Ab dem 1. Jänner 2027 gilt für erneuerbare Anlagen das EABG; `erneuerbar` nicht `nein` ergibt `offen` bei `genehmigungspflicht`. Erlöschen
   und Strafen sind für erneuerbare Anlagen nicht gesperrt (nicht geprüft).
 
 ## Geltungsbeginn
 
-Vor dem 15. Juli 2023 gibt `genehmigungspflicht` `offen` aus, vor dem 30. Juni 2022 ebenso `erloschen17`.
+Vor dem 15. Juli 2023 gibt `genehmigungspflicht` `offen` aus, vor dem 30. Juni 2022 ebenso `erloschen17`. In der Fassung davor
+(21. März 2018 bis 29. Juni 2022, im RIS gelesen) lauteten die heutigen Z 1 und Z 2 gleich (damals Z 1 und Z 3). War die Frist schon vor dem
+21. März 2018 um, steht ein Erlöschen nicht fest (`offen`), weil die Fassung von 2005 nicht gelesen ist.
 
 ## Befunde
 
@@ -58,6 +60,8 @@ Vor dem 15. Juli 2023 gibt `genehmigungspflicht` `offen` aus, vor dem 30. Juni 2
 * § 5 Abs 3 (wesentliche Änderungen, Repowering, Bestätigung nach § 6 Abs 2a) und Abs 4 (Änderung des Anlagencharakters).
 * §§ 6 bis 16 (Antrag, Parteien, Genehmigungsvoraussetzungen, Auflassung); § 11 Abs 8 (Anzeige der Fertigstellung): nur als Eingabe
   `angezeigt` im Erlöschen.
+* Die frühere Z 2 des § 17 Abs 1 (bis 29. Juni 2022): Erlöschen, wenn der Betrieb nicht innerhalb eines Jahres nach Rechtskraft der
+  Betriebsgenehmigung aufgenommen wurde. Eine ältere Genehmigung kann schon danach erloschen sein.
 * § 17 Abs 1 Z 3 (Verzicht) als Eingabe; § 17 Abs 4 (Vorkehrungen bei Betriebsunterbrechung, Anzeigepflicht nach einem Monat) und Abs 5.
 * § 19a (Enteignung) und § 20 bis 20a (Netzzugang, Regelzonen): nicht berührt.
 * Die Verordnung über die Einbeziehung weiterer Stadtteile in das Schutzgebiet nach dem Grazer Altstadterhaltungsgesetz 2008
@@ -86,6 +90,9 @@ def fassungAb5 : Datum := ⟨2023, 7, 15⟩
 /-- Beginn der Fassung von § 17 (30. Juni 2022). -/
 def fassungAb17 : Datum := ⟨2022, 6, 30⟩
 
+/-- Beginn der vorigen Fassung von § 17 (21. März 2018); ihre Z 1 und Z 3 lauten wie heute Z 1 und Z 2. -/
+def vorfassungAb17 : Datum := ⟨2018, 3, 21⟩
+
 /-- § 5 Abs 1 und 2: genehmigungspflichtig, wenn die Engpassleistung (ganze kW) mehr als 500 beträgt. Photovoltaik unter 1 000 kWp ist
     nach Abs 2 Z 5 befreit (`photovoltaik` = ja). `ausnahme`: Abs 2 Z 1 bis 4. -/
 def genehmigungspflichtLeistung (kw : Nat) (photovoltaik : Bool) (ausnahme : Wertung) : Wertung :=
@@ -93,11 +100,11 @@ def genehmigungspflichtLeistung (kw : Nat) (photovoltaik : Bool) (ausnahme : Wer
   else if photovoltaik && decide (kw < 1000) then nein
   else nicht ausnahme
 
-/-- Ab dem 1. Januar 2027 bestimmt das Erneuerbaren-Ausbau-Beschleunigungsgesetz den Geltungsbereich für Anlagen aus erneuerbarer
+/-- Ab dem 1. Jänner 2027 bestimmt das Erneuerbaren-Ausbau-Beschleunigungsgesetz den Geltungsbereich für Anlagen aus erneuerbarer
     Energie; das Modell prüft das nicht und gibt für erneuerbare Anlagen `offen` aus. -/
 def eabgAb : Datum := ⟨2027, 1, 1⟩
 
-/-- `genehmigungspflichtLeistung` für das Datum `stichtag`; vor dem 15. Juli 2023 `offen`; ab 1. Januar 2027 bei erneuerbaren Anlagen
+/-- `genehmigungspflichtLeistung` für das Datum `stichtag`; vor dem 15. Juli 2023 `offen`; ab 1. Jänner 2027 bei erneuerbaren Anlagen
     (`erneuerbar` nicht `nein`) `offen`. -/
 def genehmigungspflicht (stichtag : Datum) (kw : Nat) (photovoltaik : Bool) (erneuerbar ausnahme : Wertung) : Wertung :=
   if Datum.le fassungAb5 stichtag then
@@ -108,12 +115,16 @@ def genehmigungspflicht (stichtag : Datum) (kw : Nat) (photovoltaik : Bool) (ern
 /-- § 17 Abs 1 Z 1: Fertigstellung und Inbetriebnahme nicht innerhalb von fünf Jahren nach Rechtskraft angezeigt. `anhaengig`: ein
     vor Fristablauf gestellter Verlängerungsantrag ist noch nicht entschieden (hemmt die Frist, Abs 2). -/
 def erloeschenZ1 (rechtskraft stichtag : Datum) (angezeigt anhaengig entschieden : Wertung) : Wertung :=
-  if Datum.le fassungAb17 stichtag then erloschenNachFrist rechtskraft 5 stichtag (oder angezeigt anhaengig) entschieden else offen
+  if Datum.le fassungAb17 stichtag then
+    jaErstAb vorfassungAb17 (rechtskraft.plusJahre 5) (erloschenNachFrist rechtskraft 5 stichtag (oder angezeigt anhaengig) entschieden)
+  else offen
 
 /-- § 17 Abs 1 Z 2: der Betrieb der gesamten Anlage ist durch mehr als fünf Jahre unterbrochen (`seit`: Beginn der Unterbrechung;
     `wiederBetrieb`: bis zum Fristende wieder in Betrieb). -/
 def erloeschenZ2 (seit stichtag : Datum) (wiederBetrieb anhaengig entschieden : Wertung) : Wertung :=
-  if Datum.le fassungAb17 stichtag then erloschenNachFrist seit 5 stichtag (oder wiederBetrieb anhaengig) entschieden else offen
+  if Datum.le fassungAb17 stichtag then
+    jaErstAb vorfassungAb17 (seit.plusJahre 5) (erloschenNachFrist seit 5 stichtag (oder wiederBetrieb anhaengig) entschieden)
+  else offen
 
 /-- § 17 Abs 1 insgesamt: erloschen nach Z 1 oder Z 2, oder mit Verzichtserklärung (Z 3, `verzicht`). -/
 def erloschen17 (rechtskraft seit stichtag : Datum) (angezeigt wiederBetrieb verzicht anhaengig1 entschieden1 anhaengig2 entschieden2 : Wertung) : Wertung :=
@@ -144,6 +155,10 @@ example : genehmigungspflicht ⟨2023, 7, 15⟩ 10000 false nein nein = ja := by
 example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 10⟩ nein nein nein = nein := by decide
 example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 11⟩ nein nein nein = ja := by decide
 example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 11⟩ ja nein nein = nein := by decide
+/-- War die Frist vor dem 21. März 2018 um, steht ein Erlöschen nicht fest. -/
+example : erloeschenZ1 ⟨2013, 3, 20⟩ ⟨2026, 1, 2⟩ nein nein nein = offen ∧
+    erloeschenZ1 ⟨2013, 3, 21⟩ ⟨2026, 1, 2⟩ nein nein nein = ja := by decide +kernel
+
 /-- Ein anhängiger Verlängerungsantrag hemmt die Frist: nach dem Fristende noch nicht erloschen. -/
 example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 11⟩ nein ja nein = nein := by decide
 
@@ -167,7 +182,8 @@ theorem stmk_genehmigung_pv (kw : Nat) : genehmigungspflichtLeistung kw true nei
 theorem stmk_erloeschen_fristen (seit stichtag : Datum) (anhaengig entschieden : Wertung)
     (h : Datum.le stichtag (seit.plusJahre 5) = true) :
     erloeschenZ2 seit stichtag nein anhaengig entschieden ≠ ja := by
-  unfold erloeschenZ2 erloschenNachFrist
-  split <;> simp [h]
+  unfold erloeschenZ2 jaErstAb
+  rw [erloschen_nicht_vor_fristende _ _ _ _ _ h]
+  split <;> simp
 
 end AustrianLawLean.StmkElWOG

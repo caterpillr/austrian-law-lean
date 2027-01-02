@@ -12,7 +12,7 @@ Fassung: RIS, Landesrecht Oberösterreich, Oö. Elektrizitätswirtschafts- und -
 20000397, Gesamtfassung am 2. Jänner 2027. Dokumentnummern: § 6 `LOO40025542` (in Fassung seit 22. November 2024; davor
 21. Dezember 2022 bis 21. November 2024, 20. April 2022 bis 20. Dezember 2022, 23. Juni 2018
 bis 19. April 2022 und ältere), § 16 `LOO40018838` (seit 23. Juni 2018; davor 30. August 2008 bis 22. Juni 2018).
-Vor dem jeweiligen Fassungsdatum sind die Fassungen nicht gelesen; die Funktionen geben dort `offen`.
+Vor dem jeweiligen Fassungsdatum geben die Funktionen `offen`; von den früheren Fassungen ist nur die letzte des § 16 gelesen.
 
 Zitate (Wortlaut der Gesamtfassung):
 * **§ 6 Abs 1:** „Die Errichtung, wesentliche Änderung und der Betrieb von Stromerzeugungsanlagen bedürfen einer
@@ -43,7 +43,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * Z 3 bis 6 (Krankenanstalten, Bergrecht, Gewerberecht, Leitungsanlagen) sind als Eingabe `ausnahme` übernommen, nicht gelesen.
 * Die Frist des § 16 Abs 1 Z 2 beginnt mit der Fertigstellung (Z 1), die des Z 3 mit dem Beginn der Unterbrechung; das Modell rechnet
   die Fristen mit `Elektrizitaet.Erloeschen`.
-* Ab dem 1. Januar 2027 gilt für erneuerbare Anlagen das Erneuerbaren-Ausbau-Beschleunigungsgesetz (EABG); ob das Landesgesetz daneben
+* Ab dem 1. Jänner 2027 gilt für erneuerbare Anlagen das Erneuerbaren-Ausbau-Beschleunigungsgesetz (EABG); ob das Landesgesetz daneben
   gilt, hat das Modell nicht geprüft: `erneuerbar` nicht `nein` ergibt `offen`. Die Erlöschensregeln und Strafen sind nicht so gesperrt.
 * § 16 Abs 2 sagt „hat … zu verlängern“ bei einem Antrag vor Fristablauf. Ein anhängiger Antrag (`anhaengig`) hemmt die Frist bis zur
   Entscheidung: das Modell rechnet ihn als erledigt, also `nein`. Über den Antrag ist entschieden (`entschieden`: Verlängerung bewilligt oder Antrag
@@ -51,7 +51,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Vor dem 22. November 2024 gibt `bewilligungspflicht` `offen` aus, vor dem 23. Juni 2018 ebenso `erloschen` (§ 16).
+Vor dem 22. November 2024 gibt `bewilligungspflicht` `offen` aus, vor dem 23. Juni 2018 ebenso `erloschen` (§ 16). In der Fassung davor
+(30. August 2008 bis 22. Juni 2018, im RIS gelesen) kam es nach Z 1 auf die Fertigstellung selbst an, nicht auf ihre Anzeige; Z 2 und Z 3
+lauteten gleich. War die Frist der Z 1 schon vor dem 23. Juni 2018 um, steht ein Erlöschen deshalb nicht fest (`offen`), ebenso bei Z 2
+und Z 3, wenn sie vor dem 30. August 2008 um war.
 
 ## Befunde
 
@@ -89,6 +92,9 @@ def fassungAb6 : Datum := ⟨2024, 11, 22⟩
 /-- Beginn der Fassung von § 16 (23. Juni 2018). -/
 def fassungAb16 : Datum := ⟨2018, 6, 23⟩
 
+/-- Beginn der vorigen Fassung von § 16 (30. August 2008); ihre Z 2 und Z 3 lauten wie heute. -/
+def vorfassungAb16 : Datum := ⟨2008, 8, 30⟩
+
 /-- Die Arten von Stromerzeugungsanlagen, die § 6 Abs 2 nach Größe befreit. -/
 inductive Art where
   | wasserkraft
@@ -110,12 +116,12 @@ def schwelleKW : Art → Nat
 /-- Befreit nach Größe: höchstens die Grenze der Art (ganze kW). -/
 def befreitNachGroesse (art : Art) (kw : Nat) : Bool := decide (kw ≤ schwelleKW art)
 
-/-- Ab dem 1. Januar 2027 bestimmt das Erneuerbaren-Ausbau-Beschleunigungsgesetz den Geltungsbereich für Anlagen aus erneuerbarer
+/-- Ab dem 1. Jänner 2027 bestimmt das Erneuerbaren-Ausbau-Beschleunigungsgesetz den Geltungsbereich für Anlagen aus erneuerbarer
     Energie (vgl. `Elektrizitaet/Strafrahmen`); das Modell prüft das nicht und gibt für erneuerbare Anlagen `offen` aus. -/
 def eabgAb : Datum := ⟨2027, 1, 1⟩
 
 /-- § 6 Abs 1 und 2: Bewilligungspflicht für die Errichtung, wesentliche Änderung oder den Betrieb. `erneuerbar`: Anlage aus erneuerbarer
-    Energie (ab 1. Januar 2027 `offen`, wenn nicht `nein`); `aufStruktur`: Photovoltaik auf künstlichen Strukturen (Z 1a zweiter
+    Energie (ab 1. Jänner 2027 `offen`, wenn nicht `nein`); `aufStruktur`: Photovoltaik auf künstlichen Strukturen (Z 1a zweiter
     Halbsatz); `ausnahme`: Z 3 bis 6, nicht geprüft. Vor dem 22. November 2024 `offen`. -/
 def bewilligungspflicht (stichtag : Datum) (art : Art) (kw : Nat) (erneuerbar aufStruktur ausnahme : Wertung) : Wertung :=
   if Datum.le fassungAb6 stichtag then
@@ -126,18 +132,25 @@ def bewilligungspflicht (stichtag : Datum) (art : Art) (kw : Nat) (erneuerbar au
   else offen
 
 /-- § 16 Abs 1 Z 1: die Fertigstellung ist nicht innerhalb von fünf Jahren nach Rechtskraft angezeigt. `anhaengig`: ein vor Fristablauf
-    gestellter Verlängerungsantrag ist noch nicht entschieden (hemmt die Frist, Abs 2); `verlaengert`: bewilligte Verlängerung. -/
+    gestellter Verlängerungsantrag ist noch nicht entschieden (hemmt die Frist, Abs 2); `entschieden`: über
+    einen solchen Antrag ist entschieden (bewilligt oder abgewiesen). -/
 def erloeschenZ1 (rechtskraft stichtag : Datum) (fertigAngezeigt anhaengig entschieden : Wertung) : Wertung :=
-  if Datum.le fassungAb16 stichtag then erloschenNachFrist rechtskraft 5 stichtag (oder fertigAngezeigt anhaengig) entschieden else offen
+  if Datum.le fassungAb16 stichtag then
+    jaErstAb fassungAb16 (rechtskraft.plusJahre 5) (erloschenNachFrist rechtskraft 5 stichtag (oder fertigAngezeigt anhaengig) entschieden)
+  else offen
 
 /-- § 16 Abs 1 Z 2: der regelmäßige Betrieb wird nicht innerhalb eines Jahres nach der Fertigstellung aufgenommen. -/
 def erloeschenZ2 (fertig stichtag : Datum) (aufgenommen anhaengig entschieden : Wertung) : Wertung :=
-  if Datum.le fassungAb16 stichtag then erloschenNachFrist fertig 1 stichtag (oder aufgenommen anhaengig) entschieden else offen
+  if Datum.le fassungAb16 stichtag then
+    jaErstAb vorfassungAb16 (fertig.plusJahre 1) (erloschenNachFrist fertig 1 stichtag (oder aufgenommen anhaengig) entschieden)
+  else offen
 
 /-- § 16 Abs 1 Z 3: der Betrieb der gesamten Anlage ist durch mehr als fünf Jahre unterbrochen (Beginn der Unterbrechung `seit`,
     `wiederBetrieb`: bis zum Fristende wieder in Betrieb). -/
 def erloeschenZ3 (seit stichtag : Datum) (wiederBetrieb anhaengig entschieden : Wertung) : Wertung :=
-  if Datum.le fassungAb16 stichtag then erloschenNachFrist seit 5 stichtag (oder wiederBetrieb anhaengig) entschieden else offen
+  if Datum.le fassungAb16 stichtag then
+    jaErstAb vorfassungAb16 (seit.plusJahre 5) (erloschenNachFrist seit 5 stichtag (oder wiederBetrieb anhaengig) entschieden)
+  else offen
 
 /-- § 16 Abs 1 insgesamt: erloschen, wenn Z 1 bis Z 3 gelten oder Z 4 (`frist12`: Frist des § 12 Abs 5 abgelaufen) oder Z 5
     (`einstellung`: dauerhafte Einstellung angezeigt). -/
@@ -186,6 +199,10 @@ example : erloeschenZ1 ⟨2024, 1, 10⟩ ⟨2029, 1, 11⟩ nein nein ja = offen 
 example : erloeschenZ2 ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ nein nein nein = nein := by decide
 example : erloeschenZ2 ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ nein nein nein = ja := by decide
 
+/-- War die Frist der Z 1 vor dem 23. Juni 2018 um, steht ein Erlöschen nicht fest; endet sie an diesem Tag oder später, schon. -/
+example : erloeschenZ1 ⟨2013, 6, 21⟩ ⟨2026, 1, 2⟩ nein nein nein = offen ∧
+    erloeschenZ1 ⟨2013, 6, 24⟩ ⟨2026, 1, 2⟩ nein nein nein = ja := by decide +kernel
+
 /-- Ganzes Erlöschen: die Einstellung (Z 5) genügt allein. -/
 example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2026, 1, 1⟩
     ja ja ja nein nein nein nein nein nein nein nein = nein := by decide
@@ -203,7 +220,8 @@ theorem ooe_bewilligung_frei (art : Art) (kw : Nat) (h : kw ≤ schwelleKW art) 
 theorem ooe_erloeschen_frist (rechtskraft stichtag : Datum) (anhaengig entschieden : Wertung)
     (h : Datum.le stichtag (rechtskraft.plusJahre 5) = true) :
     erloeschenZ1 rechtskraft stichtag nein anhaengig entschieden ≠ ja := by
-  unfold erloeschenZ1 erloschenNachFrist
-  split <;> simp [h]
+  unfold erloeschenZ1 jaErstAb
+  rw [erloschen_nicht_vor_fristende _ _ _ _ _ h]
+  split <;> simp
 
 end AustrianLawLean.OoeElWOG

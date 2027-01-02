@@ -40,7 +40,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * § 6 Abs 2 (Ausnahmen lit a bis f: u. a. abfall-, gewerberechtliche Anlagen (lit a), mobile Notstromanlagen (lit b),
   Photovoltaik auf bestehenden baulichen Anlagen (lit c), Wasserkraft ohne unzumutbare Belästigung (lit f)) ist nicht modelliert;
   die Antwort darauf ist die Eingabe `ausnahme`. Andere Bewilligungen bleiben nach Abs 1 daneben erforderlich und sind hier nicht geprüft.
-* Ab dem 1. Januar 2027 gibt das Modell für erneuerbare Anlagen (`erneuerbar` nicht `nein`) `offen` aus: ob das K-ElWOG für sie gilt,
+* Ab dem 1. Jänner 2027 gibt das Modell für erneuerbare Anlagen (`erneuerbar` nicht `nein`) `offen` aus: ob das K-ElWOG für sie gilt,
   bestimmt nach § 1 Abs 2 das EABG, dessen Wortlaut hier nicht gelesen ist.
 * § 9 setzt voraus, dass die Anlage nach § 6 genehmigungspflichtig ist („nicht schon gemäß § 6 von der Bewilligungspflicht ausgenommen“). Das Modell verknüpft
   beides mit `und`.
@@ -50,7 +50,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Vor dem 15. August 2024 geben `genehmigungspflicht`, `vereinfacht` und `vereinfachtesVerfahren` `offen` aus; die Fassung
-davor ist nicht gelesen. Die Fristen des § 15 gelten seit dem 1. März 2012 (K-ElWOG 2011); für Tage davor geben die Funktionen `offen` aus.
+davor ist nicht gelesen. Die Fristen des § 15 gelten seit dem 1. März 2012 (K-ElWOG 2011); für Tage davor geben die Funktionen `offen` aus. Liegt
+schon der Beginn der Frist (etwa die Rechtskraft) vor dem 1. März 2012, steht ein Erlöschen nicht fest (`offen`): Das Gesetz von 2006 ist
+nicht gelesen, und § 74 enthält für ältere Genehmigungen keine eigene Regel.
 
 ## Befunde
 
@@ -68,7 +70,7 @@ davor ist nicht gelesen. Die Fristen des § 15 gelten seit dem 1. März 2012 (K-
   Die Ausnahme lit c ist für die Praxis der wichtigste Fall und braucht eine eigene Eingabe, bevor das Ergebnis verlässlich ist.
 * § 6 Abs 3 (Wesentlichkeit der Änderung), § 7 (Antrag), §§ 8, 10, 11 (Verfahren und Voraussetzungen: Nachbarn, Gefährdung),
   § 9a bis 9c (Anlaufstelle und Beschleunigung für erneuerbare Energie, Fristen von 30 und 45 Tagen; Fassung seit 21. Februar 2026),
-  die mit 1. Januar 2027 entfallen (LGBl. Nr. 96/2026, Artikel V Z 2).
+  die mit 1. Jänner 2027 entfallen (LGBl. Nr. 96/2026, Artikel V Z 2).
 * § 15 Abs 3 (Feststellung des Erlöschens, Beseitigung), § 15 Abs 2 (Erstreckung: nur als Eingaben `verlaengertA` bis `verlaengertE`, je Frist).
 * Die Kärntner Photovoltaikanlagen-Verordnung 2024 (K-PhV 2024, Gesetzesnummer 20000941) steht mit eigenen Bestimmungen neben dem
   Gesetz und ist nicht gelesen.
@@ -98,11 +100,11 @@ def fassungAb : Datum := ⟨2024, 8, 15⟩
 def genehmigungspflichtLeistung (kw : Nat) (ausnahme : Wertung) : Wertung :=
   if kw ≤ 500 then nein else nicht ausnahme
 
-/-- Ab dem 1. Januar 2027 bestimmt das Erneuerbaren-Ausbau-Beschleunigungsgesetz, ob und inwieweit das Landesgesetz für erneuerbare
+/-- Ab dem 1. Jänner 2027 bestimmt das Erneuerbaren-Ausbau-Beschleunigungsgesetz, ob und inwieweit das Landesgesetz für erneuerbare
     Anlagen gilt (§ 1 Abs 2 K-ElWOG in der Fassung LGBl. Nr. 96/2026). `erneuerbar` = ja/offen: das Modell sagt dort `offen`. -/
 def eabgAb : Datum := ⟨2027, 1, 1⟩
 
-/-- `genehmigungspflichtLeistung` für das Datum `stichtag`; vor dem 15. August 2024 `offen`; ab dem 1. Januar 2027 bei erneuerbaren
+/-- `genehmigungspflichtLeistung` für das Datum `stichtag`; vor dem 15. August 2024 `offen`; ab dem 1. Jänner 2027 bei erneuerbaren
     Anlagen (`erneuerbar` nicht `nein`) `offen`, außer die Anlage ist schon nach dem Landesgesetz frei: die Genehmigungsfreistellungen
     bleiben nach § 1 Abs 2 zweiter Satz unberührt. -/
 def genehmigungspflicht (stichtag : Datum) (kw : Nat) (erneuerbar ausnahme : Wertung) : Wertung :=
@@ -119,7 +121,7 @@ def genehmigungspflicht (stichtag : Datum) (kw : Nat) (erneuerbar ausnahme : Wer
 def vereinfachtLeistung (kw : Nat) (notstrom : Wertung) : Wertung :=
   if kw ≤ 1000 then ja else notstrom
 
-/-- `vereinfachtLeistung` für das Datum `stichtag`; vor dem 15. August 2024 `offen`; ab 1. Januar 2027 bei erneuerbaren Anlagen `offen`. -/
+/-- `vereinfachtLeistung` für das Datum `stichtag`; vor dem 15. August 2024 `offen`; ab 1. Jänner 2027 bei erneuerbaren Anlagen `offen`. -/
 def vereinfacht (stichtag : Datum) (kw : Nat) (erneuerbar notstrom : Wertung) : Wertung :=
   if Datum.le fassungAb stichtag then
     (if Datum.le eabgAb stichtag then
@@ -138,16 +140,22 @@ def fassungAb15 : Datum := ⟨2012, 3, 1⟩
 
 /-- § 15 Abs 1 lit a: Beginn der Errichtung binnen drei Jahren ab Rechtskraft (`begonnen` = bis zum Fristende begonnen). -/
 def erloeschenLitA (rechtskraft stichtag : Datum) (begonnen verlaengert : Wertung) : Wertung :=
-  if Datum.le fassungAb15 stichtag then erloschenNachFrist rechtskraft 3 stichtag begonnen verlaengert else offen
+  if Datum.le fassungAb15 stichtag then
+    jaErstAb fassungAb15 rechtskraft (erloschenNachFrist rechtskraft 3 stichtag begonnen verlaengert)
+  else offen
 
 /-- § 15 Abs 1 lit b: Voraussetzungen für den Betrieb binnen fünf Jahren ab Rechtskraft. -/
 def erloeschenLitB (rechtskraft stichtag : Datum) (voraussetzungen verlaengert : Wertung) : Wertung :=
-  if Datum.le fassungAb15 stichtag then erloschenNachFrist rechtskraft 5 stichtag voraussetzungen verlaengert else offen
+  if Datum.le fassungAb15 stichtag then
+    jaErstAb fassungAb15 rechtskraft (erloschenNachFrist rechtskraft 5 stichtag voraussetzungen verlaengert)
+  else offen
 
 /-- § 15 Abs 1 lit c: Betriebsaufnahme binnen eines Jahres ab dem Vorliegen der Voraussetzungen für die Inbetriebnahme
     (`vorliegend` ist dieses Datum). -/
 def erloeschenLitC (vorliegend stichtag : Datum) (aufgenommen verlaengert : Wertung) : Wertung :=
-  if Datum.le fassungAb15 stichtag then erloschenNachFrist vorliegend 1 stichtag aufgenommen verlaengert else offen
+  if Datum.le fassungAb15 stichtag then
+    jaErstAb fassungAb15 vorliegend (erloschenNachFrist vorliegend 1 stichtag aufgenommen verlaengert)
+  else offen
 
 /-- § 15 Abs 1 lit d: Anzeige der Stilllegung durch den Inhaber (`ja`: erloschen). -/
 def erloeschenLitD (angezeigt : Wertung) : Wertung := angezeigt
@@ -155,7 +163,9 @@ def erloeschenLitD (angezeigt : Wertung) : Wertung := angezeigt
 /-- § 15 Abs 1 lit e: Unterbrechung des Betriebs durch mehr als fünf Jahre ohne sachlich gerechtfertigten Grund. `erledigt` heißt:
     der Betrieb ist bis zum Fristende wieder aufgenommen oder die Unterbrechung ist sachlich gerechtfertigt. -/
 def erloeschenLitE (unterbrochenSeit stichtag : Datum) (erledigt verlaengert : Wertung) : Wertung :=
-  if Datum.le fassungAb15 stichtag then erloschenNachFrist unterbrochenSeit 5 stichtag erledigt verlaengert else offen
+  if Datum.le fassungAb15 stichtag then
+    jaErstAb fassungAb15 unterbrochenSeit (erloschenNachFrist unterbrochenSeit 5 stichtag erledigt verlaengert)
+  else offen
 
 /-- § 15 Abs 1 insgesamt: erloschen, wenn eine der Regeln lit a bis lit e erfüllt ist. Jede Frist hat ihre eigene Erstreckung
     (§ 15 Abs 2 gilt für lit a, b, c und e getrennt: `verlaengertA` bis `verlaengertE`). -/
@@ -184,7 +194,7 @@ example : genehmigungspflichtLeistung 800 offen = offen := by decide
 example : genehmigungspflicht ⟨2024, 8, 14⟩ 10000 nein nein = offen := by decide
 example : genehmigungspflicht ⟨2024, 8, 15⟩ 10000 nein nein = ja := by decide
 
-/-- Ab dem 1. Januar 2027: eine erneuerbare Anlage ist offen (EABG), eine andere wie bisher. -/
+/-- Ab dem 1. Jänner 2027: eine erneuerbare Anlage ist offen (EABG), eine andere wie bisher. -/
 example : genehmigungspflicht ⟨2027, 1, 1⟩ 10000 ja nein = offen := by decide
 example : genehmigungspflicht ⟨2027, 1, 1⟩ 10000 nein nein = ja := by decide
 
@@ -226,6 +236,10 @@ example : erloschen ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨2020, 5, 20⟩ ⟨202
 example : erloschen ⟨2010, 5, 20⟩ ⟨2010, 5, 20⟩ ⟨2010, 5, 20⟩ ⟨2011, 12, 31⟩
     nein nein nein nein nein nein nein nein nein = offen := by decide
 
+/-- Rechtskraft vor dem 1. März 2012: ein Erlöschen steht nicht fest. -/
+example : erloeschenLitA ⟨2012, 2, 29⟩ ⟨2016, 1, 4⟩ nein nein = offen ∧
+    erloeschenLitA ⟨2012, 3, 1⟩ ⟨2016, 1, 4⟩ nein nein = ja := by decide +kernel
+
 /-- Ohne Ausnahme ist eine Anlage genau dann nach der Leistung genehmigungspflichtig, wenn sie mehr als 500 kW hat. -/
 theorem krnt_genehmigungspflicht_schwelle (kw : Nat) : genehmigungspflichtLeistung kw nein = ja ↔ 500 < kw := by
   unfold genehmigungspflichtLeistung
@@ -240,7 +254,8 @@ theorem krnt_vereinfacht_schwelle (kw : Nat) : vereinfachtLeistung kw nein = ja 
 theorem krnt_erloeschen_litb (rechtskraft stichtag : Datum) (verlaengert : Wertung)
     (h : Datum.le stichtag (rechtskraft.plusJahre 5) = true) :
     erloeschenLitB rechtskraft stichtag nein verlaengert ≠ ja := by
-  unfold erloeschenLitB erloschenNachFrist
-  split <;> simp [h]
+  unfold erloeschenLitB jaErstAb
+  rw [erloschen_nicht_vor_fristende _ _ _ _ _ h]
+  split <;> simp
 
 end AustrianLawLean.KrntElWOG

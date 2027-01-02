@@ -43,6 +43,8 @@ Zu § 21 ergab die Abfrage im RIS keinen Rechtssatz (Vwgh 0 Treffer, Lvwg 0 Tref
 * @nicht-modelliert 20000882/p21/t1/satz3: Rechtlich nicht begründete Verminderungen bleiben außer Betracht; Beurteilung im Einzelfall.
 -/
 
+-- Modultabelle: § 21 Stmk. AgrGG 1985 (Gegenleistungen, zwanzigfacher Jahreswert) | `stmk_gegenleistung_monoton`
+
 namespace AustrianLawLean.StmkAgrG.Bewertung
 
 open AustrianLawLean.Grundlagen

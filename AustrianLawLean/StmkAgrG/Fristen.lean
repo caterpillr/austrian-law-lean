@@ -49,9 +49,9 @@ Wortlaut (Auszug):
 
 ## Rechtsprechung
 
-* Zu § 25 ergab die Abfrage im RIS nur Rechtssätze zu § 25 Abs 4 (Abstimmung nach Köpfen, VwGH Ra 2015/07/0076, 2015-07-29, und 2009/07/0015,
+* Zu § 25 ergab die Abfrage im RIS nur Rechtssätze zu § 25 Abs 4 (Abstimmung nach Köpfen, VwGH Ra 2015/07/0076, 2015-07-29, ECLI:AT:VWGH:2015:RA2015070076.L02, und 2009/07/0015, ECLI:AT:VWGH:2009:2009070015.X04,
   2009-01-29); zu Abs 1 (Frist) keinen Rechtssatz (Lvwg 0 Treffer).
-* Zu § 62 ergab die Abfrage im RIS nur einen Rechtssatz zur Einleitung und Zuständigkeit im Regulierungsverfahren (VwGH Ra 2019/07/0072,
+* Zu § 62 ergab die Abfrage im RIS nur einen Rechtssatz zur Einleitung und Zuständigkeit im Regulierungsverfahren (VwGH Ra 2019/07/0072, ECLI:AT:VWGH:2019:RA2019070072.L01,
   2019-07-30); zur Umlage und den Fristen des Abs 3 keinen (Lvwg 0 Treffer).
 
 ## Nicht modelliert
@@ -70,6 +70,8 @@ Wortlaut (Auszug):
 * @nicht-modelliert 20000882/p63/abs3: Beitragsschlüssel für die Vermessungskosten; Rechenregel ohne Zahl.
 
 -/
+
+-- Modultabelle: §§ 25 Abs 1 und 62 Abs 3 Stmk. AgrGG 1985 | `stmk_ausgleichung_vor_beginn_offen`
 
 namespace AustrianLawLean.StmkAgrG.Fristen
 
@@ -102,11 +104,12 @@ def ausgleichungsantrag (uebernahme : Option Datum) (rechtskraft antrag : Datum)
 /-- § 62 Abs 3: Der Ausschuss muss die Umlage innerhalb von sechs Monaten nach der Rechtskraft des Kostenvorschreibungsbescheids vornehmen;
     sonst entscheidet die Agrarbehörde. `erklaert`: der Ausschuss hat erklärt, außerstande zu sein; dann entscheidet die Agrarbehörde
     (`nein`). Sonst `ja`, solange die Frist am Tag `tag` läuft, `offen` im Verschiebungsfenster, `nein` danach. Vor dem 1. Jänner 2014
-    (ältere Fassung nicht gelesen): `offen`.
+    (ältere Fassung nicht gelesen) und für einen Tag vor der Rechtskraft: `offen`.
     @key p62/abs3
     -/
 def umlageRechtzeitigAm (rechtskraft tag : Datum) (erklaert : Bool) : Wertung :=
   if Datum.lt rechtskraft geltungsbeginn62 then .offen
+  else if Datum.lt tag rechtskraft then .offen
   else if erklaert then .nein
   else fristRechtzeitig rechtskraft (Datum.plusMonate rechtskraft 6) tag
 
@@ -134,7 +137,8 @@ example : umlageRechtzeitigAm ⟨2027, 1, 10⟩ ⟨2027, 6, 1⟩ false = .ja ∧
 
 /-- Beispiel: Vor dem 1. Jänner 2014 gibt die Umlagefrist `offen`. -/
 example : umlageRechtzeitigAm ⟨2013, 6, 1⟩ ⟨2013, 6, 2⟩ false = .offen ∧
-    umlageRechtzeitigAm ⟨2013, 6, 1⟩ ⟨2013, 6, 2⟩ true = .offen := by decide
+    umlageRechtzeitigAm ⟨2013, 6, 1⟩ ⟨2013, 6, 2⟩ true = .offen ∧
+    umlageRechtzeitigAm ⟨2027, 1, 10⟩ ⟨2027, 1, 9⟩ false = .offen := by decide
 
 /-- Vor dem Beginn der Frist ist der Ausgleichungsantrag nie `nein`: der Text verlangt nur, dass er spätestens in den zwei Monaten kommt. -/
 theorem stmk_ausgleichung_vor_beginn_offen (u : Option Datum) (r a : Datum) (h : Datum.lt a (u.getD r) = true) :

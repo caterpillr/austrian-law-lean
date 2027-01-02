@@ -35,14 +35,13 @@ theorem frage_agr_stmk_drittel_neun : drittelAntrag 9 2 = some .offen ∧ dritte
   decide
 
 /-- **Frage:** Die Teilung unserer steirischen Agrargemeinschaft würde die pflegliche Bewirtschaftung der Teile gefährden. Darf sie trotzdem stattfinden?
-    **Antwort:** Nein. Eine Teilung ist nur zulässig, wenn die pflegliche Behandlung und die zweckmäßige Bewirtschaftung nicht gefährdet werden (§ 11 Abs 3 Stmk. AgrGG 1985). Ohne Gefährdung und ohne abträgliche Aufhebung ist das offen, weil die Vorschrift nicht mehr sagt.
+    **Antwort:** Nein. Eine Teilung ist nur zulässig, wenn die pflegliche Behandlung und die zweckmäßige Bewirtschaftung nicht gefährdet werden (§ 11 Abs 3 Stmk. AgrGG 1985). Liegt weder eine Gefährdung vor noch ein Nachteil für die Volkswirtschaft oder die Landeskultur, ist die Teilung nach der Rechtsprechung zu bewilligen.
     Wollen nur einzelne Mitglieder ausscheiden, begründet ein rein privates Interesse allein die Teilung nicht. -/
-theorem frage_agr_stmk_teilung_gefaehrdet : teilungZulaessig .ja .offen = .nein ∧ teilungZulaessig .nein .nein = .offen := by
+theorem frage_agr_stmk_teilung_gefaehrdet : teilungZulaessig .ja .offen = .nein ∧ teilungZulaessig .nein .nein = .ja := by
   decide
 
-/-- **Frage:** Ich erhalte aus meinem Anteilsrecht an einer steirischen Agrargemeinschaft jährlich 150 Euro; dieser Betrag ist festgestellt. Ist die Gegenleistung dann 3 000 Euro wert?
-    **Antwort:** Ja, es ist das Zwanzigfache des Jahresbetrags (§ 21 Stmk. AgrGG 1985). Ist der Jahresbetrag nicht festgestellt, rechnet das Modell nichts: Das ist offen.
-    Die Abgabe ist hier in Cent gerechnet. -/
+/-- **Frage:** Bei der Teilung einer steirischen Agrargemeinschaft steht mir als Gegenleistung eine jährliche Abgabe zu, deren reiner Wert mit 150 Euro festgestellt ist. Wird mein Recht darauf mit 3 000 Euro bewertet?
+    **Antwort:** Ja, es ist das Zwanzigfache des Jahresbetrags (§ 21 Stmk. AgrGG 1985). Solange der Jahresbetrag nicht festgestellt ist, steht auch dieser Wert nicht fest. -/
 theorem frage_agr_stmk_gegenleistung : gegenleistungswert (some 15000) = some 300000 ∧ gegenleistungswert none = none := by
   decide
 
@@ -55,15 +54,13 @@ theorem frage_agr_stmk_ausgleichung : ausgleichungsantrag (some ⟨2027, 3, 15�
   decide
 
 /-- **Frage:** Ich bin Kassier einer Agrargemeinschaft auf Gemeindegut in Tirol. Darf ich eine Zahlung anweisen, die nur der Obmann unterschrieben hat?
-    **Antwort:** Nein. Eine Zahlungsanordnung braucht die zweite Bestätigung mit vollem Namenszug und Datum, bevor sie erteilt wird (§ 6 Abs 2, § 7 Abs 2 der Tiroler Buchführungs- und Gebarungsverordnung).
-    Ob die Zahlung selbst richtig ist, prüft das Modell nicht. -/
+    **Antwort:** Nein. Eine Zahlungsanordnung braucht die zweite Bestätigung mit vollem Namenszug und Datum, bevor sie erteilt wird (§ 6 Abs 2, § 7 Abs 2 der Tiroler Buchführungs- und Gebarungsverordnung). Ob die Zahlung selbst richtig ist, ist eine andere Frage. -/
 theorem frage_agr_tirol_zweite_bestaetigung : formGemaess musterNurEineUnterschrift = .nein := by
   decide
 
-/-- **Frage:** Die Agrargemeinschaft in Tirol will einem Mitglied Bargeld auszahlen. Es unterschreibt eine Quittung ohne Ort und Tag. Geht das?
+/-- **Frage:** Eine Agrargemeinschaft auf Gemeindegut in Tirol will einem Mitglied Bargeld auszahlen. Es unterschreibt eine Quittung ohne Ort und Tag. Geht das?
     **Antwort:** Nein. Barauszahlungen sind nur gegen eine vollständige Auszahlungsbestätigung zulässig; sie muss Name, Betrag, Zahlungsgrund, Ort und Tag sowie die Unterschrift des Empfängers enthalten (§ 8 Abs 5 der Tiroler Verordnung).
-    Vollständig vorliegend ist die Barauszahlung damit nur nicht ausgeschlossen (`offen`). Ein anderer Nachweis (§ 8 Abs 6, Vermerk „Betrag erhalten“
-    mit Ort, Tag und Unterschrift auf der Zahlungsanordnung oder der Originalrechnung) ist hier nicht geprüft. -/
+    Auch der Vermerk „Betrag erhalten“ auf der Zahlungsanordnung oder der Originalrechnung genügt nur mit Ort, Tag und Unterschrift (§ 8 Abs 6). -/
 theorem frage_agr_tirol_barauszahlung :
     barauszahlungNichtAusgeschlossen (.bestaetigung { name := true, betrag := true, zahlungsgrund := true, ortUndTag := false, unterschrift := true }) = .nein ∧
     barauszahlungNichtAusgeschlossen (.bestaetigung { name := true, betrag := true, zahlungsgrund := true, ortUndTag := true, unterschrift := true }) = .offen := by
@@ -74,7 +71,7 @@ theorem frage_agr_tirol_barauszahlung :
 theorem frage_agr_tirol_kein_gemeindegut : umfang false false false = .nicht ∧ umfang true false false = .vollstaendig := by
   decide
 
-/-- **Frage:** Muss die Agrarbehörde die Jahresrechnung unserer Tiroler Agrargemeinschaft im Internet veröffentlichen?
+/-- **Frage:** Muss die Agrarbehörde die Jahresrechnung unserer Agrargemeinschaft auf Gemeindegut in Tirol im Internet veröffentlichen?
     **Antwort:** Ja, wenn die Jahresrechnung vollständig und rechnerisch richtig ist (§ 11 der Verordnung). Ist sie das nicht, sagt die Verordnung nichts dazu: Das ist offen.
     Vorlage an die Agrarbehörde nur digital und mit den Sachkonten des Portals (§ 9 Abs 1). -/
 theorem frage_agr_tirol_veroeffentlichung : veroeffentlichung true true = .ja ∧ veroeffentlichung true false = .offen := by

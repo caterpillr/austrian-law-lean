@@ -63,6 +63,8 @@ Abfragen reichen.
 * § 7 Abs 4 Sammelanordnungen: Gleichartigkeit ist eine Eingabe, kein Begriff der Verordnung.
 -/
 
+-- Modultabelle: §§ 6 Abs 2, 7 und 8 Tiroler Buchführungs- und Gebarungsverordnung (Gemeindegut) | `tir_formGemaess_ja_nur_mit_allen`, `tir_barauszahlung_nie_ja`
+
 namespace AustrianLawLean.TirBGV.Zahlungen
 
 open AustrianLawLean.Grundlagen

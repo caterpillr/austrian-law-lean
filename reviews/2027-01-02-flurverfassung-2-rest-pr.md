@@ -51,3 +51,13 @@ Kein Build, keine Gates; Fassungsdaten und Dokumentnummern; TFLG 1996, StZLG 198
 | 3b (Streichung, Verrechnungsunterlage) | Unter Nicht modelliert genannt. |
 | 3c (Verminderungen) | Eingabe umbenannt, Lesart berichtigt, `@key` auf Satz 1 beschränkt, Sätze 2 und 3 als nicht modelliert. |
 | 4a bis 4c | Docstrings berichtigt, Fragen als Ja/Nein-Fragen, ungenutzte Definition entfernt, Befund ergänzt, Verordnung 20000574 genannt. |
+
+## Nachtrag aus der Schlussprüfung
+
+- Zu 3a: Stehen beide Teilungshindernisse als nicht gegeben fest, ist das Ergebnis jetzt `ja` statt `offen`. VwGH 97/07/0075
+  (ECLI:AT:VWGH:2001:1997070075.X03) sagt das ausdrücklich: »Kommt aber keines der in dieser Vorschrift genannten Teilungshindernisse im Verfahren hervor, dann ist die Teilung zu bewilligen.«
+  Satz `stmk_teilung_zulaessig_gdw` ersetzt `stmk_teilung_nie_ja`; Frage und Befund sind angepasst.
+- `umlageRechtzeitigAm`: Ein Tag vor der Rechtskraft ergibt `offen` statt `ja`.
+- Frage zur Gegenleistung: Bewertet wird das Recht auf die jährliche Abgabe, nicht ein Ertrag aus dem Anteilsrecht. Die Tiroler Fragen nennen
+  jetzt das Gemeindegut, für das allein die Verordnung gilt.
+- Modultabelle für die fünf Module ergänzt, ECLI der Rechtsprechung nachgetragen.

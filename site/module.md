@@ -6086,6 +6086,9 @@
 | [`StLSG/Tatbestaende.lean`](AustrianLawLean/StLSG/Tatbestaende.lean) | §§ 2, 3, 3a, 4, 4a StLSG mit § 56 VStG: Anstand, Ehrenkränkung, Bettelei samt Verordnung der Gemeinde, Höchststrafe nach Tattag, Jugendliche | `tiermitnahme_erst_seit_2025`, `stmk_bettelei_verordnung`, `jugend_offen_bei_nichterfuellung` |
 | [`StLSG/Tierhaltung.lean`](AustrianLawLean/StLSG/Tierhaltung.lean) | §§ 3b, 3c, 3e, 4 Abs 6, 5a StLSG: Hunde, gefährliche Tiere, Schipisten | `park_braucht_leine`, `alte_meldung_gilt` |
 | [`StLSG/Zelten.lean`](AustrianLawLean/StLSG/Zelten.lean) | Zelte, Wohnwagen und Wohnmobile: Verordnung der Gemeinde (§ 1 Abs 3 StLSG) | `stmk_zustimmung` |
+| [`StmkAgrG/Bewertung.lean`](AustrianLawLean/StmkAgrG/Bewertung.lean) | § 21 Stmk. AgrGG 1985 (Gegenleistungen, zwanzigfacher Jahreswert) | `stmk_gegenleistung_monoton` |
+| [`StmkAgrG/Fristen.lean`](AustrianLawLean/StmkAgrG/Fristen.lean) | §§ 25 Abs 1 und 62 Abs 3 Stmk. AgrGG 1985 | `stmk_ausgleichung_vor_beginn_offen` |
+| [`StmkAgrG/Teilung.lean`](AustrianLawLean/StmkAgrG/Teilung.lean) | §§ 2 Abs 3, 11 Abs 1 und 3 Stmk. AgrGG 1985, VwGH zu den Teilungshindernissen | `stmk_teilung_hindernis_nein`, `stmk_teilung_zulaessig_gdw` |
 | [`StmkAWG/Anschluss.lean`](AustrianLawLean/StmkAWG/Anschluss.lean) | §§ 6 Abs 3 und 5, 8 Abs 3 und 4 Steiermärkisches AWG 2004 | `anschlusspflichtBesteht`, `antragEnde`, `entbindung`, `missstandLetzterTag` |
 | [`StmkAWG/Gebuehr.lean`](AustrianLawLean/StmkAWG/Gebuehr.lean) | § 13 Abs 2, 5 und 6 Steiermärkisches AWG 2004 | `ertragZulaessig`, `gebuehrPflicht`, `einspruch` |
 | [`StmkAWG/Strafen.lean`](AustrianLawLean/StmkAWG/Strafen.lean) | § 18 Abs 1 Steiermärkisches AWG 2004 | `ergebnisAm`, `stmk_strafe_grenze` |
@@ -6679,6 +6682,8 @@
 | [`TirAWG/Tarif.lean`](AustrianLawLean/TirAWG/Tarif.lean) | § 17 Abs 1, 2 und 6 Tiroler AWG | `genehmigung`, `befristungZulaessig`, `berichtFaellig`, `aufforderungEnde` |
 | [`TirBergwachtG/Befugnisse.lean`](AustrianLawLean/TirBergwachtG/Befugnisse.lean) | §§ 5, 24, 28 Tir. Bergwachtgesetz 2003 | `vorlaeufigeSicherheitErmaechtigung`, `sicherheitFrei`, `barauslagenGeltendmachen`, `amtsAufhebungMoeglich` |
 | [`TirBergwachtG/Bestellung.lean`](AustrianLawLean/TirBergwachtG/Bestellung.lean) | §§ 2, 8 Tir. Bergwachtgesetz 2003 | `bergwaechterVoraussetzungen`, `verzichtWirksam`, `dienstpruefungRechtzeitig` |
+| [`TirBGV/Jahresrechnung.lean`](AustrianLawLean/TirBGV/Jahresrechnung.lean) | §§ 1, 9 Abs 1 und 11 Tiroler Buchführungs- und Gebarungsverordnung (Gemeindegut) | `tir_umfang_nicht_iff` |
+| [`TirBGV/Zahlungen.lean`](AustrianLawLean/TirBGV/Zahlungen.lean) | §§ 6 Abs 2, 7 und 8 Tiroler Buchführungs- und Gebarungsverordnung (Gemeindegut) | `tir_formGemaess_ja_nur_mit_allen`, `tir_barauszahlung_nie_ja` |
 | [`TirBKHGVG/Beitraege.lean`](AustrianLawLean/TirBKHGVG/Beitraege.lean) | §§ 11, 18 BKH-GVG (Verbandsbeiträge, Aufwandsentschädigung des Obmannes) | `beitragAnteil`, `hoechstbetrag_iff_doppelt` |
 | [`TirBKHGVG/Organe.lean`](AustrianLawLean/TirBKHGVG/Organe.lean) | §§ 3, 4, 5, 6, 7, 10, 12a BKH-GVG (Beschlüsse, Ausschuss, Wahlvorschläge, Anfechtung, Obmann, Überprüfung) | `beispiel_mehrheit_nicht_einstimmig`, `wahl_zaehlt_anders`, `einstimmig_ist_mehrheit`, `tirBkh_wahlfristen` |
 | [`TirBLV/Bauzeiten.lean`](AustrianLawLean/TirBLV/Bauzeiten.lean) | §§ 1 bis 3, 5, 6 Tiroler Baulärmverordnung 2016 (Bauzeiten nach Gebäudeart und Abstand, Samstag, Ruhetag, Ausnahme) | `grenze_50_offen`, `stichtag_2016` |

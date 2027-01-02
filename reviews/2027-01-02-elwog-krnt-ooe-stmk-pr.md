@@ -40,3 +40,11 @@ Schwellen (500/501, 1000/1001 kW; Oö 400, 1000, 1000, 400, 5; Stmk PV 999/1000)
 | 8 (Frage Stillstand) | Antwort nennt den Antrag und seinen letzten Tag. |
 | 9 (Lesart gegen Befund) | Lesart angeglichen. |
 | 10 (Fertigstellungstag) | Unverändert: die Funktionen werden erst mit einem Bezugstag aufgerufen. |
+
+## Nachtrag aus der Schlussprüfung
+
+- Ältere Genehmigungen: Ein `ja` beim Erlöschen setzte voraus, dass die heutige Regel schon damals galt. Die vorigen Fassungen von § 17
+  StmkElWOG 2005 (21. März 2018 bis 29. Juni 2022) und § 16 Oö. ElWOG 2006 (30. August 2008 bis 22. Juni 2018) sind jetzt gelesen; wo eine ältere
+  Fassung anders oder nicht gelesen ist, ist das Ergebnis `offen` (`jaErstAb`). In Kärnten gilt das, wenn die Frist vor dem 1. März 2012 begonnen hat.
+- Die frühere Z 2 des § 17 Abs 1 StmkElWOG (Betriebsaufnahme binnen eines Jahres) steht unter „Nicht modelliert“.
+- Frühjahr 2020: Der Kopf nannte das Ergebnis nicht gesichert, die Funktion gab `ja`. Jetzt `offen` bis zum spätesten möglichen Ende.
