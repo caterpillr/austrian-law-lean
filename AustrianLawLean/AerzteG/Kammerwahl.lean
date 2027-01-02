@@ -14,7 +14,7 @@ Zitate:
 
 ## Rechtsprechung
 
-RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze): zu §§ 74 bis 80c Justiz kein Treffer. VwGH: § 72 1 Treffer, § 77 12; VfGH: § 72 1, § 77 3 (nur Rechtssatz-Überschriften eingeordnet; keine Aussage zur heutigen Wahlfassung übernommen).
+RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze): zu §§ 74 bis 80c Justiz kein Treffer. VwGH: § 72 1 Treffer, § 75 81, § 77 12, § 79 32 (§§ 75 und 79 fast nur zum ÄrzteG 1984, dort Fondsbeiträge und Beschwerdeausschuss; die 20 neuesten gesehen); VfGH: § 72 1, § 75 7, § 77 3, § 79 2 (nur Rechtssatz-Überschriften eingeordnet; keine Aussage zur heutigen Wahlfassung übernommen).
 
 * VfGH WIV1/2022 (2022-06-23): Nichtwahlberechtigte haben keine Anfechtungslegitimation gegen eine Kammerwahl (`anfechtungZulaessig`).
 * VfGH WI-8/99 (2000-06-29): Die Wahl in die Vollversammlung ist nach Art 141 B-VG anfechtbar.

@@ -23,6 +23,7 @@ Zu §§ 91, 93 und 95 Justiz kein Treffer. VwGH: § 91 62 Treffer, § 95 8, § 9
 * VfGH B1083/06 (2007-12-05): Der Säumniszuschlag hat erst seit 1. Jänner 2005 eine Grundlage (§ 91 Abs 4 idF BGBl I 179/2004).
 * VfGH B1876/02 (2003-06-25): keine Bedenken gegen die Verordnungsermächtigung des § 91.
 * VwGH Ra 2023/11/0048 und Ra 2026/11/0012: Maßgeblich ist das Einkommen nach der Umlagenordnung; ausländische Einkünfte je nach deren Wortlaut und Steuerrecht.
+* VwGH 2001/11/0057 (2002-11-26): Schreibt das Kammeramt die Umlage formlos vor, ist über ihre Höhe auf Antrag mit Bescheid zu entscheiden.
 * Die VfGH-Treffer zu § 95 betreffen Disziplinarsachen nach der alten Nummerierung (§ 95 ÄrzteG 1984), nicht die Ordnungsstrafen.
 
 ## Spannungen

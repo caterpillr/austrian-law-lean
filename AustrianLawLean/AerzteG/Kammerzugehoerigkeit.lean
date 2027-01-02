@@ -15,7 +15,7 @@ Zitate:
 
 ## Rechtsprechung
 
-RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze): Justiz: zu § 71 RS0005988 (1 Ob 627/88, Todesfallbeihilfe nach § 70 ÄrzteG 1984, alte Fassung); sonst kein Treffer. VwGH: § 68 50 Treffer, § 71 3, § 72 1; VfGH: § 68 6, § 72 1 (Rechtssätze zu § 68 gelesen).
+RIS-Abfrage am 2. Jänner 2027 (`ris.py judikatur "ÄrzteG §N"`, Rechtssätze): Justiz: zu § 71 RS0005988 (1 Ob 627/88, Todesfallbeihilfe nach § 70 ÄrzteG 1984, alte Fassung); sonst kein Treffer. VwGH: § 68 50 Treffer, § 69 20, § 70 4, § 71 3, § 72 1; VfGH: § 68 6, § 69 0, § 70 2, § 72 1 (Rechtssätze zu § 68 gelesen).
 
 * VwGH Ra 2023/11/0048 (2024-02-14): Anknüpfung an Berufssitz, Dienstort und Wohnsitz, nicht an den Ort der Tätigkeit (`Person.uebtImBereich`).
 * VwGH Ra 2020/11/0189 (2021-10-12): Wer ausschließlich amtsärztlich tätig ist, auch kurativ als Polizeiarzt, ist nicht ordentlicher Angehöriger (`Person.nurAmtsaerztlich`); der Wortlaut des § 41 Abs 4 Satz 2 spricht für eine Anwendung des Gesetzes auf diese kurative Tätigkeit.
