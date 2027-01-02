@@ -2117,6 +2117,7 @@ FRAGEN_GRUPPE = {
     "Aussenwirtschaft": 3,  # AustrianLawLean/Fragen/Aussenwirtschaft.lean (InvKG, DevG)
     "KjhVerordnungenRest": 1,  # AustrianLawLean/Fragen/KjhVerordnungenRest.lean (Kinder- und Jugendhilfe, Kärnten und Salzburg)
     "LandwirtschaftsschulenSbgTir": 2,  # AustrianLawLean/Fragen/LandwirtschaftsschulenSbgTir.lean (Berufsschulpflicht)
+    "LandwirtschaftsschulenKrntOoe": 2,  # AustrianLawLean/Fragen/LandwirtschaftsschulenKrntOoe.lean (Berufs- und Fachschulen)
     "MilStGBesondererTeil": 2,  # AustrianLawLean/Fragen/MilStGBesondererTeil.lean (MilStG 1970 §§ 10 bis 38)
     "HeerDisziplin2": 2,  # AustrianLawLean/Fragen/HeerDisziplin2.lean (HDG 2014 §§ 5 bis 8, 38, 50 bis 52, 65, 66)
     "StadtrechteRest": 7,  # AustrianLawLean/Fragen/StadtrechteRest.lean (Innsbruck, Steiermark Heilpädagogik)

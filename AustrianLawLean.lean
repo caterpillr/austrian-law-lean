@@ -3668,6 +3668,7 @@ import AustrianLawLean.Fragen.LandtagswahlSalzburg
 import AustrianLawLean.Fragen.LandtagswahlVerfahren
 import AustrianLawLean.Fragen.LandtagUntersuchung
 import AustrianLawLean.Fragen.LandwirtschaftskammerwahlNOe
+import AustrianLawLean.Fragen.LandwirtschaftsschulenKrntOoe
 import AustrianLawLean.Fragen.LandwirtschaftsschulenSbgTir
 import AustrianLawLean.Fragen.Langzeitpension
 import AustrianLawLean.Fragen.Lebensalter
@@ -5491,6 +5492,8 @@ import AustrianLawLean.KrntLFG.Wildbach
 import AustrianLawLean.KrntLPMG.Ausbildung
 import AustrianLawLean.KrntLPMG.Strafen
 import AustrianLawLean.KrntLRH.Pruefung
+import AustrianLawLean.KrntLSchG.Berufsschulpflicht
+import AustrianLawLean.KrntLSchG.Fachschule
 import AustrianLawLean.KrntLSG.Landessymbole
 import AustrianLawLean.KrntLWG.Alm
 import AustrianLawLean.KrntPPAG.Anwaltschaft
@@ -6592,6 +6595,8 @@ import AustrianLawLean.OoeLBG.Strafen
 import AustrianLawLean.OoeLBG.Totenbeschau
 import AustrianLawLean.OoeLBG.Ueberfuehrung
 import AustrianLawLean.OoeLDHG.Kommissionen
+import AustrianLawLean.OoeLFSchG.Berufsschulpflicht
+import AustrianLawLean.OoeLFSchG.Fachschule
 import AustrianLawLean.OoeLinzStatut.Gemeinderat
 import AustrianLawLean.OoeLKFG.Landesbeitrag
 import AustrianLawLean.OoeLRH.Pruefung
