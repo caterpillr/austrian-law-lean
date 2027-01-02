@@ -411,7 +411,7 @@ example : nachParagraf224 false false = true ∧ nachParagraf224 true false = fa
 @nicht-modelliert p201/abs2/z2: Gegenstand der Festlegung nach Abs 2 (Anteil an der Universität)
 @nicht-modelliert p201/abs4/satz1: Verweis auf die Vorschriften des Tätigkeitsbereichs, in dem die Mehrleistung erbracht wird
 @nicht-modelliert p201/abs4/satz2: Bemessung der Mehrdienstleistung nach den Vorschriften des Tätigkeitsbereichs; hier nur die Maßgabe, vom Gesamtmaß beider Tätigkeiten auszugehen
-@nicht-modelliert p202/abs1: Verweis auf die Anlage 1 für die Berufspraxis; die Erfordernisse dort sind nicht Teil dieses Pakets
+@nicht-modelliert p202/abs1: Verweis auf die Anlage 1 für die Berufspraxis (`AustrianLawLean.BDG.Anlage1LehrDienst`); hier bleibt sie Eingabe
 @nicht-modelliert p202/abs3: Die kirchlich erklärte Befähigung richtet sich nach kirchlichen Vorschriften
 @nicht-modelliert p202/abs4: aufgehoben
 @nicht-modelliert p203/abs1: Grundsatz, dass vor der Besetzung auszuschreiben ist; die Ausnahmen rechnet `ausschreibungEntfaellt`

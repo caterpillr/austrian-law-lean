@@ -2053,6 +2053,7 @@ FRAGEN_GRUPPE = {
     "SlbgBauprodG": 6,  # AustrianLawLean/Fragen/SlbgBauprodG.lean (Bauprodukte Salzburg: Strafen, Zulassung)
     "FoerdertransparenzLaender": 2,  # AustrianLawLean/Fragen/FoerdertransparenzLaender.lean (Tirol, Steiermark: Fristen der Transparenzgesetze)
     "BeamtenLaufbahn": 2,  # AustrianLawLean/Fragen/BeamtenLaufbahn.lean (§§ 10, 11, 16, 20, 21 BDG)
+    "BeamtenErnennung": 2,  # AustrianLawLean/Fragen/BeamtenErnennung.lean (Anlage 1 BDG)
     "BeamtenOptionen": 2,  # AustrianLawLean/Fragen/BeamtenOptionen.lean (§§ 232 bis 286 BDG)
     "UrheberrechtDurchsetzung": 7,  # AustrianLawLean/Fragen/UrheberrechtDurchsetzung.lean
     "UrheberrechtVertraege": 7,  # AustrianLawLean/Fragen/UrheberrechtVertraege.lean

@@ -28,7 +28,8 @@ Nicht abgefragt.
 
 ## Nicht modelliert
 
-* Die Anlage 1 (Ernennungserfordernisse Z 28) und die Verordnungen nach § 225 Abs 5 und 7 (nicht gelesen).
+* Die Ernennungserfordernisse der Anlage 1 Z 28 (`AustrianLawLean.BDG.Anlage1LehrDienst`) und die Verordnungen nach
+  § 225 Abs 5 und 7 (nicht gelesen).
 * Das Ausschreibungsgesetz 1989, soweit es hier nur verwiesen wird.
 
 Mutationsprüfung (`tools/mutiere.py`): 47 gültige Mutanten, alle getötet.
