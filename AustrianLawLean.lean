@@ -3918,6 +3918,7 @@ import AustrianLawLean.Fragen.SpitalUndBundesgeld
 import AustrianLawLean.Fragen.SprengmittelFristen
 import AustrianLawLean.Fragen.Staatsbuergerschaft
 import AustrianLawLean.Fragen.Stadtrechte
+import AustrianLawLean.Fragen.StadtrechteKrntLinz
 import AustrianLawLean.Fragen.StadtrechteRest
 import AustrianLawLean.Fragen.Starkstromwege
 import AustrianLawLean.Fragen.StartUpBeteiligung
@@ -5402,6 +5403,8 @@ import AustrianLawLean.KrntIPPC.Geltung
 import AustrianLawLean.KrntIPPC.Strafen
 import AustrianLawLean.KrntKFSchG.Genehmigung
 import AustrianLawLean.KrntKJHKV.Kraefte
+import AustrianLawLean.KrntKStR.Gemeinderat
+import AustrianLawLean.KrntKStR.Sitzung
 import AustrianLawLean.KrntKWG2020.Weinbau
 import AustrianLawLean.KrntLFG.Teilung
 import AustrianLawLean.KrntLFG.Wildbach
@@ -6496,6 +6499,7 @@ import AustrianLawLean.OoeLBG.Strafen
 import AustrianLawLean.OoeLBG.Totenbeschau
 import AustrianLawLean.OoeLBG.Ueberfuehrung
 import AustrianLawLean.OoeLDHG.Kommissionen
+import AustrianLawLean.OoeLinzStatut.Gemeinderat
 import AustrianLawLean.OoeLKFG.Landesbeitrag
 import AustrianLawLean.OoeLRH.Pruefung
 import AustrianLawLean.OoeLSG.Landessymbole

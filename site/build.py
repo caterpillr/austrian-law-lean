@@ -2691,6 +2691,7 @@ FRAGEN_GRUPPE = {
     "KrntHeizVOGrenzwerte": 3,  # AustrianLawLean/Fragen/KrntHeizVOGrenzwerte.lean (K-HeizVO: Grenzwerte, Brennstoffe, Sanierung, Entgelt)
     "OoGemUnfallVO": 2,  # AustrianLawLean/Fragen/OoGemUnfallVO.lean (OÖ Abfindung Gemeinde-Unfallfürsorge)
     "Stadtrechte": 1,  # AustrianLawLean/Fragen/Stadtrechte.lean (Villacher Stadtrecht K-VStR 1998, Sportbeirat-Statut Vorarlberg)
+    "StadtrechteKrntLinz": 1,  # AustrianLawLean/Fragen/StadtrechteKrntLinz.lean (Klagenfurter Stadtrecht K-KStR 1998, Statut Linz 1992)
     "ElektrizitaetLaender": 2,  # AustrianLawLean/Fragen/ElektrizitaetLaender.lean (Strafen Salzburg und Vorarlberg)
     "StrassenInteressentschaft": 3,  # AustrianLawLean/Fragen/StrassenInteressentschaft.lean (Straßeninteressentschaft und Bewilligung in Tirol)
     "TheaterUndGutsdienst": 2,  # AustrianLawLean/Fragen/TheaterUndGutsdienst.lean (TAG §§ 8, 18, 21, 41; GutsAngG §§ 21 bis 34)
