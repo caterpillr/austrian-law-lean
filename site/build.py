@@ -2050,6 +2050,7 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "BankKonzession": 4,  # AustrianLawLean/Fragen/BankKonzession.lean (Bankgeschäft, Konzession, EU-Pass; §§ 1 bis 9 BWG)
+    "BankBeteiligung": 4,  # AustrianLawLean/Fragen/BankBeteiligung.lean (Bankanteile, Verschmelzung, Versicherung; §§ 20 bis 21 BWG)
     "TirolKrankenfuersorge": 2,  # AustrianLawLean/Fragen/TirolKrankenfuersorge.lean
     "FleischuntersuchungLaender": 3,  # AustrianLawLean/Fragen/FleischuntersuchungLaender.lean
     "AerzteAusbildung": 1,  # AustrianLawLean/Fragen/AerzteAusbildung.lean (Turnus, Facharztausbildung, Anerkennung; §§ 1 bis 15 ÄrzteG)

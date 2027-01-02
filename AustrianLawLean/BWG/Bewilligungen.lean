@@ -6,7 +6,7 @@ import AustrianLawLean.BWG.Geltungsausnahme
 # Besondere Bewilligungen der FMA und interne Ansätze (§§ 21 bis 21b BWG)
 
 Fassung: RIS, Bankwesengesetz (BWG), Gesetzesnummer `10004827`, geltende Fassung am 1. Jänner 2027, CC BY 4.0.
-§ 21 (`NOR40281350`), § 21a (`NOR40281351`), § 21b (`NOR40281352`).
+§ 21 (`NOR40281350`), § 21a (`NOR40281351`), § 21b (`NOR40281352`), § 103x (`NOR40234609`).
 
 Zitate:
 * **§ 21 Abs 1 Z 2:** „für jedes Erreichen, Überschreiten bzw. Unterschreiten der Grenzen von 10 vH (qualifizierte Beteiligung),
@@ -21,6 +21,8 @@ bis 50 und § 107 Abs 123.
 **Zeitliche Geltung:** seit 30. Oktober 2026 (BGBl. I Nr. 93/2026): Z 1, 6 und 7 des § 21 Abs 1 sind aufgehoben, Z 4 seit BGBl. I
 Nr. 124/2005. Auf Verfahren, bei denen der Antrag nach Z 1, 6 oder 7 in der früheren Fassung gestellt wurde, ist § 21 in der
 früheren Fassung weiter anzuwenden und die §§ 20c bis 20p sind nicht anzuwenden.
+§ 103x (Übergang zu BGBl. I Nr. 112/2018): Wer vor dessen Inkrafttreten die Anzeige nach § 21 Abs 5 in der Fassung BGBl. I
+Nr. 131/2004 erstattet hat, darf Versicherungen auch ohne besondere Bewilligung nach Z 8 vermitteln.
 
 ## Rechtsprechung
 
@@ -105,8 +107,9 @@ inductive Anlass where
   | rechtsformaenderung
   /-- Z 5: Zweigstelle in einem Drittland. -/
   | zweigstelleDrittland
-  /-- Z 8: Erweiterung um Versicherungsvermittlung. -/
-  | versicherungsvermittlung
+  /-- Z 8: Erweiterung um Versicherungsvermittlung. `altAnzeigeErstattet`: Das Kreditinstitut hat die Anzeige nach dem früheren
+      § 21 Abs 5 vor dem Inkrafttreten von BGBl. I Nr. 112/2018 erstattet (§ 103x). -/
+  | versicherungsvermittlung (altAnzeigeErstattet : Bool)
   /-- Z 9: Erweiterung um Gebote in Auktionen von Emissionszertifikaten für Kunden, `inOesterreichZugelassen`. -/
   | emissionsauktionen (inOesterreichZugelassenesCrrInstitut : Bool)
   deriving DecidableEq, Repr
@@ -135,6 +138,7 @@ inductive Erfordernis where
     * @key p21/abs1/z3
     * @key p21/abs1/z5
     * @key p21/abs1/z8
+    * @key p103x/satz1
     * @key p21/abs1/z9 -/
 def bewilligungRoh (a : Anlass) (antrag : Option Datum) : Erfordernis :=
   match a with
@@ -144,7 +148,7 @@ def bewilligungRoh (a : Anlass) (antrag : Option Datum) : Erfordernis :=
   | .beteiligungInland v n => if grenzeBeruehrt v n then .offen else .nichtNoetig
   | .rechtsformaenderung => .noetig
   | .zweigstelleDrittland => .noetig
-  | .versicherungsvermittlung => .noetig
+  | .versicherungsvermittlung alt => if alt then .nichtNoetig else .noetig
   | .emissionsauktionen zugelassen => if zugelassen then .noetig else .nichtNoetig
 
 /-- Dasselbe unter Berücksichtigung des § 3: Beim Förder-Kreditinstitut ist § 21 nicht anwendbar, beim Investmentgeschäft
@@ -223,7 +227,8 @@ theorem bwg_bewilligung_noetig :
     bewilligung .keine .alteZiffer1oder6oder7 (some ⟨2026, 10, 29⟩) = .altesRecht ∧
     bewilligung .keine .alteZiffer1oder6oder7 (some ⟨2026, 10, 30⟩) = .nichtNoetig ∧
     bewilligung .keine .alteZiffer1oder6oder7 none = .nichtNoetig ∧ bewilligung .keine .rechtsformaenderung none = .noetig ∧
-    bewilligung .keine .zweigstelleDrittland none = .noetig ∧ bewilligung .keine .versicherungsvermittlung none = .noetig ∧
+    bewilligung .keine .zweigstelleDrittland none = .noetig ∧ bewilligung .keine (.versicherungsvermittlung false) none = .noetig ∧
+    bewilligung .keine (.versicherungsvermittlung true) none = .nichtNoetig ∧
     bewilligung .keine (.emissionsauktionen true) none = .noetig ∧ bewilligung .keine (.emissionsauktionen false) none = .nichtNoetig ∧
     bewilligung .foerderKreditinstitut .rechtsformaenderung none = .nichtNoetig ∧
     bewilligung .investmentgeschaeft .rechtsformaenderung none = .offen ∧
