@@ -226,15 +226,15 @@ def praemienMittel (bezugssumme : Nat) : Nat × Nat := abUndAuf (bezugssumme * 2
 
 /-- § 54e Abs 1: Leistungsprämien können gezahlt werden und sind jederzeit widerrufbar: kein Anspruch nach diesem Absatz (offen, nie `ja`).
     @key p54e/abs1 -/
-def praemieNachAbs1 (hochschullehrperson : Bool) : Wertung := if hochschullehrperson then .offen else .nein
+def praemieNachAbs1 : Wertung := .offen
 
 /-- § 54e Abs 2: Prämie der Rektorin oder des Rektors: in engem zeitlichem Zusammenhang mit einer besonderen Leistung und im Rahmen der verfügbaren
     Mittel; ohne eines davon nicht auf diesem Weg, sonst offen (Ermessen unter Bedachtnahme auf die Leistungsbereitschaft). @key p54e/abs2 -/
 def rektorPraemie (engerZusammenhang besondereLeistung mittelVerfuegbar : Bool) : Wertung :=
   if engerZusammenhang && besondereLeistung && mittelVerfuegbar then .offen else .nein
 
-example : praemienMittel 100000000 = (2140000, 2140000) ∧ praemienMittel 100001 = (2140, 2141) ∧ praemieNachAbs1 true = .offen ∧
-    praemieNachAbs1 false = .nein ∧ rektorPraemie true true true = .offen ∧ rektorPraemie false true true = .nein ∧
+example : praemienMittel 100000000 = (2140000, 2140000) ∧ praemienMittel 100001 = (2140, 2141) ∧ praemieNachAbs1 = .offen ∧
+    rektorPraemie true true true = .offen ∧ rektorPraemie false true true = .nein ∧
     rektorPraemie true false true = .nein ∧ rektorPraemie true true false = .nein := by decide
 
 end AustrianLawLean.GehG.HochschulGehalt

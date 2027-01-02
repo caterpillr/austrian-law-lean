@@ -158,14 +158,18 @@ structure Hilfefall where
   heilungskostenErwachsen : Bool
   /-- Erwerbsfähigkeit voraussichtlich durch so viele Kalendertage gemindert. -/
   minderungTage : Nat
+  /-- Unfall im Zuge einer Ausbildung nach § 23c Abs 5 (siehe `ausbildungsunfallGleich`). -/
+  ausbildungNachAbs5 : Bool
   deriving DecidableEq, Repr
 
 /-- Beamtin mit Dienstunfall, Verletzung und Heilungskosten. -/
-def musterHilfe : Hilfefall := ⟨true, .dienstunfall, true, true, true, 0⟩
+def musterHilfe : Hilfefall := ⟨true, .dienstunfall, true, true, true, 0, false⟩
 
-/-- § 23a Z 1 (mit der Verweisung des § 23c Abs 1 Z 1): Dienst- oder Arbeitsunfall in unmittelbarer Ausübung der Pflichten.
+/-- § 23a Z 1 (mit der Verweisung des § 23c Abs 1 Z 1): Dienst- oder Arbeitsunfall in unmittelbarer Ausübung der Pflichten oder
+    in einer Ausbildung nach § 23c Abs 5.
     @key p23a/z1/satz1 @key p23a/z1/lita @key p23a/z1/litb @key p23a/z1/s1 -/
-def unfallNach23a (f : Hilfefall) : Bool := f.beamtin && f.unfall != .sonstiger && f.inUnmittelbarerPflichtausuebung
+def unfallNach23a (f : Hilfefall) : Bool :=
+  f.beamtin && f.unfall != .sonstiger && (f.inUnmittelbarerPflichtausuebung || f.ausbildungNachAbs5)
 
 /-- § 23a: Die Grundvoraussetzungen der besonderen Hilfeleistung. Sind sie erfüllt, ist das Ergebnis `offen`: die vorläufige Übernahme gibt es nur mit den weiteren
     Voraussetzungen des § 23b (VwGH Ro 2024/12/0016), siehe `vorschussGebuehrt`. Fehlt eine, ist sie ausgeschlossen. Für Nichtbeamte sagt § 23a nichts.
@@ -178,6 +182,8 @@ example : hilfeleistung23a musterHilfe = .offen ∧ hilfeleistung23a { musterHil
     hilfeleistung23a { musterHilfe with heilungskostenErwachsen := false, minderungTage := 9 } = .nein ∧
     hilfeleistung23a { musterHilfe with unfall := .arbeitsunfall } = .offen ∧ hilfeleistung23a { musterHilfe with unfall := .sonstiger } = .nein ∧
     hilfeleistung23a { musterHilfe with inUnmittelbarerPflichtausuebung := false } = .nein ∧
+    hilfeleistung23a { musterHilfe with inUnmittelbarerPflichtausuebung := false, ausbildungNachAbs5 := true } = .offen ∧
+    hilfeleistung23a { musterHilfe with unfall := .sonstiger, ausbildungNachAbs5 := true } = .nein ∧
     hilfeleistung23a { musterHilfe with koerperverletzungOderGesundheitsschaedigung := false } = .nein ∧
     hilfeleistung23a { musterHilfe with beamtin := false } = .offen := by decide
 
@@ -271,6 +277,8 @@ def anHinterbliebene (f : Hilfefall) (todAlsFolge : Bool) : Wertung :=
   if !f.beamtin then .offen else if unfallNach23a f && todAlsFolge then .ja else .nein
 
 example : anHinterbliebene musterHilfe true = .ja ∧ anHinterbliebene musterHilfe false = .nein ∧
+    anHinterbliebene { musterHilfe with inUnmittelbarerPflichtausuebung := false } true = .nein ∧
+    anHinterbliebene { musterHilfe with inUnmittelbarerPflichtausuebung := false, ausbildungNachAbs5 := true } true = .ja ∧
     anHinterbliebene { musterHilfe with unfall := .sonstiger } true = .nein ∧ anHinterbliebene { musterHilfe with beamtin := false } true = .offen := by decide
 
 /-- § 23c Abs 5: Der Dienst- oder Arbeitsunfall in einer Ausbildung, die wegen der Notwendigkeit erfolgt, im Dienst Gefahr aufzusuchen oder zu bleiben, steht
@@ -295,13 +303,15 @@ theorem gehg_hilfe_hinterbliebene_je_einmal (n r b : Nat) (h : 1 ≤ n) : hinter
 example : hinterbliebenenLeistung 1 352235 0 = 15850575 ∧ hinterbliebenenLeistung 3 352235 500000 = 15350575 ∧ hinterbliebenenLeistung 0 352235 0 = 0 := by decide
 
 /-- § 23d: Bestattungskosten Dritter in Cent: Dritte sind Personen, die für die Bestattung aufkommen und nicht Hinterbliebene sind; gegen saldierte Rechnung
-    bis zum zweifachen Referenzbetrag. Mehrere Dritte erhalten die Leistung zur ungeteilten Hand. `none`: nach § 23d nichts.
+    bis zum zweifachen Referenzbetrag. Ersetzt werden die Kosten eines einfachen und würdigen Grabmals (Eingabe `kosten`). `todNachUnfall23a`: Tod durch einen Unfall
+    nach § 23a Z 1. Mehrere Dritte erhalten die Leistung zur ungeteilten Hand. `none`: nach § 23d nichts.
     @key p23d/abs1 @key p23d/abs2 @key p23d/abs3 @key p23d/abs4 -/
-def bestattungskostenDritte (hinterbliebener saldierteRechnung : Bool) (kosten referenzbetrag : Nat) : Option Nat :=
-  if hinterbliebener || !saldierteRechnung then none else some (min kosten (2 * referenzbetrag))
+def bestattungskostenDritte (todNachUnfall23a hinterbliebener saldierteRechnung : Bool) (kosten referenzbetrag : Nat) : Option Nat :=
+  if !todNachUnfall23a || hinterbliebener || !saldierteRechnung then none else some (min kosten (2 * referenzbetrag))
 
-example : bestattungskostenDritte false true 900000 352235 = some 704470 ∧ bestattungskostenDritte false true 5000 352235 = some 5000 ∧
-    bestattungskostenDritte true true 5000 352235 = none ∧ bestattungskostenDritte false false 5000 352235 = none := by decide
+example : bestattungskostenDritte true false true 900000 352235 = some 704470 ∧ bestattungskostenDritte true false true 5000 352235 = some 5000 ∧
+    bestattungskostenDritte true true true 5000 352235 = none ∧ bestattungskostenDritte true false false 5000 352235 = none ∧
+    bestattungskostenDritte false false true 5000 352235 = none := by decide
 
 /-- § 23e: § 13a (Übergenuss) gilt sinngemäß für Hinterbliebene und Dritte.
     @key p23e/t1 -/

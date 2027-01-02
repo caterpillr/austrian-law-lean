@@ -25,7 +25,7 @@ Abgefragt (VwGH): § 36 (4 Treffer, nur Kopfdaten gesehen, Text nicht gelesen); 
 
 **Bloße Wortlautfragen:**
 * § 35 Abs 5 nennt eine vorsätzlich herbeigeführte Krankheit nicht unter den nicht zu vertretenden Gründen; das Modell folgt der Regel für § 141a BDG (`BDG.Verwaltungsdienst.vertretenNach141a`: zu vertreten).
-* § 36 Abs 1 spricht von „im ersten Jahr nach der Zuweisung“, Abs 5 von drei Jahren „nach der Abberufung“; gerechnet sind die Jahre ab der Zuweisung.
+* § 36 Abs 1 spricht von „im ersten Jahr nach der Zuweisung“, Abs 5 von drei Jahren „nach der Abberufung“; gerechnet sind die Prozentsätze ab der Zuweisung und das Erlöschen ab der Abberufung (`erlischt`).
 
 ## Annahmen
 
@@ -172,20 +172,23 @@ def prozent (monateSeitZuweisung : Nat) : Nat :=
 
 example : prozent 0 = 90 ∧ prozent 11 = 90 ∧ prozent 12 = 75 ∧ prozent 23 = 75 ∧ prozent 24 = 50 ∧ prozent 35 = 50 ∧ prozent 36 = 0 := by decide
 
-/-- § 36 Abs 5 und 6: Erlischt der Anspruch vor den drei Jahren? Bei Einstufung in dieselbe oder höhere Funktionsgruppe (in Fällen der Abberufung nach § 141 Abs 1a BDG
+/-- § 36 Abs 5 und 6: Ist der Anspruch erloschen? Spätestens drei Jahre nach der Abberufung (`monateSeitAbberufung`; die Prozentsätze zählen dagegen ab der
+    Zuweisung), vorher bei Einstufung in dieselbe oder höhere Funktionsgruppe (in Fällen der Abberufung nach § 141 Abs 1a BDG
     nur bei weiterer Betrauung als Generalsekretär oder Sprecher), oder wenn eine Aufforderung zur Bewerbung unter den Voraussetzungen des Abs 6 nicht befolgt wird (nicht
     in den Fällen des § 141 Abs 1a).
     @key p36/abs5/satz2 @key p36/abs5/z1 @key p36/abs5/z2 @key p36/abs5/s1 @key p36/abs6/satz1 @key p36/abs6/z1 @key p36/abs6/z2 @key p36/abs6/z3 -/
-def erlischt (abberufung141Abs1a weitereBetrauungGsOderSprecher eingestuftGleichOderHoeher aufforderungNichtBefolgt gleicheGruppe erfuelltBedingungen zumutbarOderSelbesOrt : Bool) : Bool :=
+def erlischt (monateSeitAbberufung : Nat) (abberufung141Abs1a weitereBetrauungGsOderSprecher eingestuftGleichOderHoeher aufforderungNichtBefolgt gleicheGruppe erfuelltBedingungen zumutbarOderSelbesOrt : Bool) : Bool :=
+  decide (36 ≤ monateSeitAbberufung) ||
   (eingestuftGleichOderHoeher && (!abberufung141Abs1a || weitereBetrauungGsOderSprecher)) ||
   (!abberufung141Abs1a && aufforderungNichtBefolgt && gleicheGruppe && erfuelltBedingungen && zumutbarOderSelbesOrt)
 
-example : erlischt false false true false false false false = true ∧ erlischt true false true false false false false = false ∧
-    erlischt true true true false false false false = true ∧ erlischt false false false true true true true = true ∧
-    erlischt false false false true false true true = false ∧ erlischt false false false true true false true = false ∧
-    erlischt false false false true true true false = false ∧ erlischt true false false true true true true = false ∧ erlischt false false false false true true true = false := by decide
+example : erlischt 0 false false true false false false false = true ∧ erlischt 0 true false true false false false false = false ∧
+    erlischt 0 true true true false false false false = true ∧ erlischt 0 false false false true true true true = true ∧
+    erlischt 0 false false false true false true true = false ∧ erlischt 0 false false false true true false true = false ∧
+    erlischt 0 false false false true true true false = false ∧ erlischt 0 true false false true true true true = false ∧ erlischt 0 false false false false true true true = false ∧
+    erlischt 35 false false false false false false false = false ∧ erlischt 36 false false false false false false false = true := by decide
 
-/-- § 36 Abs 7 und 8: Die Bemessungsbasis der bisherigen Zulage: Waren alle Mehrleistungen abgegolten und ist das neu nicht so, dann 69,11 % der Funktionszulage
+/-- § 36 Abs 7 und 8: Die Bemessungsbasis der bisherigen Zulage: Waren alle Mehrleistungen abgegolten und sind sie es neu nicht, dann 69,11 % der Funktionszulage
     oder 86,35 % des Fixgehalts.
     @key p36/abs7/satz1 @key p36/abs7/z1 @key p36/abs7/z2 @key p36/abs7/s1 @key p36/abs8/satz1 @key p36/abs8/z1 @key p36/abs8/z2 @key p36/abs8/s1 -/
 def bemessungsbasis (bisherigeFix bisherAllesAbgegolten neuAbgegolten : Bool) (bisher : Nat) : Nat :=
@@ -249,18 +252,27 @@ structure Voruebergehend where
   /-- Der Arbeitsplatzinhalt ist gleich geblieben (sonst oder bei neu eingerichtetem Arbeitsplatz nötig: Bewertungsverfahren nach § 137 BDG). -/
   inhaltGleich : Bool
   bewertungsverfahren : Bool
+  /-- Projektarbeitsplatz (Abs 1a Satz 3) und ob die Kriterien der Z 1 und 2 erfüllt sind (`projektKriterien`); `none`: kein Projektarbeitsplatz. -/
+  projekt : Option Bool
   deriving DecidableEq, Repr
 
-def musterVoruebergehend : Voruebergehend := ⟨true, ⟨2027, 1, 1⟩, ⟨2027, 7, 1⟩, true, false⟩
+def musterVoruebergehend : Voruebergehend := ⟨true, ⟨2027, 1, 1⟩, ⟨2027, 7, 1⟩, true, false, none⟩
 
-/-- § 36b Abs 1 und 1a: Die Voraussetzungen ohne die Höhe: mehr als sechs Monate, Inhalt gleich oder Bewertungsverfahren.
+/-- § 36b Abs 1 und 1a: Die Voraussetzungen ohne die Höhe: mehr als sechs Monate, Inhalt gleich oder Bewertungsverfahren;
+    ein Projektarbeitsplatz braucht das Bewertungsverfahren und zusätzlich die Kriterien der Z 1 und 2.
     @key p36b/abs1 @key p36b/abs1a/satz1 @key p36b/abs1a/satz2 -/
 def voraussetzungen36b (v : Voruebergehend) : Bool :=
-  v.nurVoruebergehend && lt (vortag (plusMonate v.von 6)) v.bis && (v.inhaltGleich || v.bewertungsverfahren)
+  v.nurVoruebergehend && lt (vortag (plusMonate v.von 6)) v.bis &&
+    match v.projekt with
+    | none => v.inhaltGleich || v.bewertungsverfahren
+    | some kriterien => v.bewertungsverfahren && kriterien
 
 example : voraussetzungen36b musterVoruebergehend = true ∧ voraussetzungen36b { musterVoruebergehend with bis := ⟨2027, 6, 30⟩ } = false ∧
     voraussetzungen36b { musterVoruebergehend with inhaltGleich := false } = false ∧
     voraussetzungen36b { musterVoruebergehend with inhaltGleich := false, bewertungsverfahren := true } = true ∧
+    voraussetzungen36b { musterVoruebergehend with projekt := some true } = false ∧
+    voraussetzungen36b { musterVoruebergehend with projekt := some true, bewertungsverfahren := true } = true ∧
+    voraussetzungen36b { musterVoruebergehend with projekt := some false, bewertungsverfahren := true } = false ∧
     voraussetzungen36b { musterVoruebergehend with nurVoruebergehend := false } = false := by decide +kernel
 
 /-- § 36b Abs 1a Z 1 und 2: Projektarbeitsplatz: Dauer sechs Monate bis zwei Jahre, in begründeten Ausnahmefällen bis sechs Monate länger; Deckung im Personalplan.
