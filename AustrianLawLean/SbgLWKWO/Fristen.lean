@@ -56,7 +56,7 @@ Im RIS kein Rechtssatz zur Wahlordnung (Titelsuche ohne Treffer, Vwgh, Vfgh, Lvw
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 15, 16, 18, 24, 25, 51, 52, 54 SbgLWKWO 2024 (Fristen, Einsprüche, Ergänzung, Konstituierung) | `sbg_auflage_grenze`, `sbg_ergaenzung_grenze`, `sbg_wahlvorschlag_abschluss`
+-- Modultabelle: §§ 15, 16, 18, 24, 25, 51, 52, 54 SbgLWKWO 2024 (Fristen, Einsprüche, Ergänzung, Konstituierung)
 
 namespace AustrianLawLean.SbgLWKWO.Fristen
 
@@ -100,7 +100,9 @@ def abschlussHauptRechtzeitig (wahltag abschluss : Datum) : Option Bool :=
 def einspruchErmittlungRechtzeitig (kundmachung einlangen : Datum) : Option Bool :=
   if !geltend kundmachung then none else some (Datum.le einlangen (kundmachung.plusTage 7))
 
-/-- § 52 Abs 1 Satz 1: die konstituierende Sitzung der Landeskammer spätestens vier Wochen (28 Tage) nach dem Wahltag. -/
+/-- § 52 Abs 1 Satz 1: die konstituierende Sitzung der Landeskammer spätestens vier Wochen (28 Tage) nach dem Wahltag.
+Lesart: das Datum `sitzung` ist der Tag der Sitzung. Der Text sagt „wird … einberufen“ und kann auch den Tag der Einberufung meinen;
+diese Lesart ist offen und nicht entschieden. -/
 def konstituierungRechtzeitig (wahltag sitzung : Datum) : Option Bool :=
   if !geltend wahltag then none else some (Datum.le sitzung (wahltag.plusTage 28))
 

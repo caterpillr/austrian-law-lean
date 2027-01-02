@@ -43,7 +43,7 @@ andere Fristen, nicht gerechnet), § 13 (Abschluss des Wählerverzeichnisses), �
 bis 3 (Reihung nach der letzten Wahl), § 19 Abs 2 bis 4 (Wahlkarte), § 23 und § 24 (Öffnung der Kuverts), § 26 Abs 2 (Ablauf der
 Wahl), § 27 (außergewöhnliche Ereignisse), § 28 Abs 6 (Anschlag eine Woche), § 32 (Kosten). Die Einlauffrist selbst ist nicht
 gerechnet: die Wahlausschreibung legt sie fest, das Modell nimmt das Ende als Eingabe.
-Der Frühjahr-2020-Vorbehalt: Anker vom 1. Februar bis 30. Juni 2020 antworten mit `none` (`KtnLAKWO.Wahlrecht.rechenbar`).
+Der Frühjahr-2020-Vorbehalt (`KtnLAKWO.Wahlrecht.rechenbar`) hat keine eigene Wirkung, weil die Rechnung erst ab 1. September 2025 beginnt.
 
 ## Rechtsprechung
 
@@ -52,14 +52,14 @@ Im RIS kein Rechtssatz zur Landarbeiterkammerwahlordnung (Titelsuche ohne Treffe
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 11, 12, 15, 17, 18, 19, 28 KtnLAKWO (Fristen nach Stichtag und Ende der Einlauffrist) | `ktn_lak_auflage_grenze`, `ktn_lak_wahlvorschlag_grenze`, `ktn_lak_mandatsverteilung_frist`
+-- Modultabelle: §§ 3, 11, 12, 15, 17, 18, 19, 28 KtnLAKWO (Fristen nach Stichtag und Ende der Einlauffrist)
 
 namespace AustrianLawLean.KtnLAKWO.Fristen
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.KtnLAKWO.Wahlrecht (geltend)
 
-/-- § 3 Abs 1 Satz 3: der Stichtag liegt nicht vor dem Tag der Wahlausschreibung. -/
+/-- § 3 Abs 1 Satz 3: der Stichtag liegt nicht vor dem Tag der Wahlausschreibung. Ohne Datumsfassung: vergleicht zwei Eingaben. -/
 def stichtagNichtVorAusschreibung (ausschreibung stichtag : Datum) : Bool :=
   Datum.le ausschreibung stichtag
 
@@ -67,7 +67,7 @@ def stichtagNichtVorAusschreibung (ausschreibung stichtag : Datum) : Bool :=
 def auflageRechtzeitig (stichtag auflage : Datum) : Option Bool :=
   if !geltend stichtag then none else some (Datum.le auflage (stichtag.plusTage 31))
 
-/-- § 12 Abs 2: Berichtigungsanträge müssen noch vor Ablauf der Einsichtsfrist einlangen (`einsichtsende` ist eine Eingabe). -/
+/-- § 12 Abs 2: Berichtigungsanträge müssen noch vor Ablauf der Einsichtsfrist einlangen (`einsichtsende` ist eine Eingabe). Ohne Datumsfassung: vergleicht zwei Eingaben. -/
 def berichtigungRechtzeitig (einsichtsende einlangen : Datum) : Bool :=
   Datum.le einlangen einsichtsende
 
@@ -106,8 +106,8 @@ Ende der Frist am 30. April 2027 (Eingabe aus der Wahlausschreibung). -/
 -- Stichtag am 1. März 2027: Auflage am 1. April ja; am 2. April nein (31. Tag).
 example : auflageRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = some true := by decide +kernel
 example : auflageRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = some false := by decide +kernel
--- Anker in der Frühjahrshemmung 2020: `none`, nicht `true`.
-example : auflageRechtzeitig ⟨2020, 3, 1⟩ ⟨2020, 4, 1⟩ = none := by decide +kernel
+-- Anker vor der Fassung (vor 1. September 2025): `none`, nicht `true`.
+example : auflageRechtzeitig ⟨2024, 3, 1⟩ ⟨2024, 4, 1⟩ = none := by decide +kernel
 
 -- Wahlvorschlag: 38. Tag vor dem 30. April 2027 ist der 23. März; 13:00 Uhr ja, 14:00 Uhr nein, der 24. März nein.
 example : wahlvorschlagRechtzeitig ⟨2027, 4, 30⟩ ⟨2027, 3, 23⟩ true = some true := by decide +kernel
