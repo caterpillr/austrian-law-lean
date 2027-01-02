@@ -11,12 +11,12 @@ Gelesene Vorfassungen: § 3 (`LSB40019248`, 1. März 2017 bis 17. Mai 2019), § 
 
 ## Geltungsbeginn
 
-* § 3 Abs 1 (Voraussetzung der Verleihung) und § 7 (Strafbestimmungen) gelten in der Fassung ab 1. März 2017; davor gibt das Modell `none` aus. Die ältere
+* § 3 Abs 1 (Voraussetzung der Verleihung; seit 18. Mai 2019 mit dem Satz über Auskünfte, der das Ergebnis nicht ändert) und § 7 (Strafbestimmungen) gelten in der Fassung ab 1. März 2017; davor gibt das Modell `none` aus. Die ältere
   Fassung von § 7 verweist auf das Landespolizeistrafgesetz, das nicht mehr gilt; die ältere Fassung von § 3 Abs 2 hat einen anderen Inhalt.
 * § 4 gilt seit 1. März 2017 ohne den Erlöschensgrund der Sitzverlegung; bis 28. Februar 2017 gilt er, und das Modell rechnet beide Fassungen nach dem Stichtag.
 * § 5 gilt in der Fassung ab 18. Mai 2019 (LGBl. Nr. 33/2019); davor gibt das Modell `none` aus, weil die ältere Fassung nicht gelesen ist.
-* § 2, § 4 Abs 2 und § 6 Abs 1 sind seit 1989 inhaltlich unverändert (soweit die gelesenen Vorfassungen zeigen).
-* Art. 5 Abs 4 (Drucksorten, Schilder und Ehrenzeichen mit alter Darstellung bis 31. Dezember 1991) ist abgelaufen und nicht modelliert.
+* § 2 und § 6 haben nach der RIS-Liste keine Vorfassung; § 4 Abs 2 ist gegenüber der Vorfassung bis 28. Februar 2017 unverändert.
+* Art. 5 Abs 4 (Drucksorten, Schilder und Ehrenzeichen mit alter Darstellung bis 31. Dezember 1991) ist abgelaufen. Art. 5 Abs 3 (Bewilligungen von 1954 gelten als Verleihung) gilt weiter und ist nicht modelliert: das Modell nimmt die Verleihung als Eingabe.
 
 ## Annahmen
 
@@ -31,10 +31,10 @@ Gelesene Vorfassungen: § 3 (`LSB40019248`, 1. März 2017 bis 17. Mai 2019), § 
 
 * § 1 (Aussehen des Landeswappens nach Art. 8 Abs 1 Landes-Verfassungsgesetz 1999 und der Anlage): Gestaltung.
 * § 2 Abs 1 und 2 (Kreis der Landesstellen, anderes Landesgesetz): Aufzählung. Das Modell nimmt die Berechtigung als Eingabe.
-* § 2 Abs 4 (Darstellung nach der Anlage, Vereinfachungen): Gestaltung. Ein Verstoß dagegen ist nur als Eingabe im Tatbild des § 7 Abs 2 lit a erfasst.
+* § 2 Abs 4 (Darstellung nach der Anlage, Vereinfachungen; Satz 3: verliehene Führung nicht herabsetzend): Gestaltung. Ein Verstoß gegen Satz 1 ist als Eingabe im Tatbild des § 7 Abs 2 lit a erfasst; Satz 3 ist über lit c erfasst.
 * § 3 Abs 2 bis 4 (Vorschläge, Rundsiegel, Urkunde): Verfahren und Form. Ein Rundsiegel ist unzulässig; ohne Rechnung.
 * § 5 lit a bis c (Abzeichen, Fahnen, Kennzeichentafeln): Beispiele zu § 5, ohne eigene Rechnung.
-* § 6 Abs 2 (Vorlage von Unterlagen) und Abs 3 (verwechselbar ähnliche Darstellungen): Verfahren; nicht gerechnet.
+* § 6 Abs 2 (Vorlage von Unterlagen): Verfahren; nicht gerechnet. § 6 Abs 3 macht Abs 1 auch für verwechselbar ähnliche Darstellungen anwendbar: die Funktion `untersagungPflicht` gilt dann, wenn der Aufrufer die Darstellung als Landeswappen behandelt.
 * § 7a (Verarbeitung personenbezogener Daten): Datenschutz, keine Rechtsfolge mit Zahl.
 * § 8 (Inkrafttreten): nur für die Stichtage oben.
 * Anl. 1 und Art. 5 Abs 1 bis 4 (Abbildungen, Übergang, Bildhauerwerke): nicht darstellbar beziehungsweise abgelaufen.
@@ -110,7 +110,7 @@ def erloschenBis2017 (b : Berechtigter) : Bool :=
       | .juristisch => b.sitzVerlegt
       | .natuerlich => false)
 
-/-- Erlöschen zum Stichtag: die Fassung, die an diesem Tag galt.
+/-- Erlöschen zum Stichtag: die Fassung, die an diesem Tag galt. `stichtag` ist der Tag des Ereignisses (etwa der Sitzverlegung), nicht der Tag der Prüfung.
 
     @key p4/abs1 -/
 def erloschen (stichtag : Datum) (b : Berechtigter) : Bool :=
@@ -140,8 +140,10 @@ def fuehrungVerstossFestgestellt (berechtigt abs3 : Bool) : Bool :=
   !berechtigt && !abs3
 
 /-- § 2 Abs 5 und § 5 (Fassung ab 18. Mai 2019): Führung ist eine Verwendung, die den Eindruck einer öffentlichen Berechtigung, Stellung oder Auszeichnung
-    erweckt (`eindruck`). Jede andere Verwendung ist gestattet, solange das Ansehen des Landeswappens nicht herabgesetzt wird (`herabgesetzt`).
-    Das Ergebnis ist `ja` oder `offen`, nie `nein`; vor dem 18. Mai 2019 gibt das Modell `none` aus.
+    erweckt (`eindruck`; die Beispiele „insbesondere … auf Schildern …“ sind Fälle dieses Eindrucks, keine eigene Regel). Jede andere Verwendung ist gestattet,
+    solange das Ansehen des Landeswappens nicht herabgesetzt wird (`herabgesetzt`). Ist das Ansehen herabgesetzt, gestattet § 5 nicht, und § 6 Abs 1 verlangt die
+    Untersagung; das Modell gibt dann `offen` aus, weil § 5 nur erlaubt und kein Verbot ausspricht. Das Ergebnis ist `ja` oder `offen`, nie `nein`;
+    vor dem 18. Mai 2019 gibt das Modell `none` aus.
 
     @key p5
     @key p2/abs5 -/
@@ -150,8 +152,8 @@ def verwendungGestattet (stichtag : Datum) (eindruck herabgesetzt : Wertung) : O
     some (befugnis (Wertung.und (Wertung.nicht eindruck) (Wertung.nicht herabgesetzt)))
   else none
 
-/-- § 4 Abs 2 (unverändert seit 1989): Die Landesregierung ist verpflichtet zu widerrufen, wenn a) die Voraussetzungen der Verleihung weggefallen sind
-    (`weggefallen`), b) mit Grund ein Missbrauch zu befürchten ist (`missbrauch`), oder c) die Führung nach einmaliger Untersagung entgegen der Berechtigung
+/-- § 4 Abs 2 (gegenüber der Vorfassung bis 28. Februar 2017 unverändert): Die Landesregierung ist verpflichtet zu widerrufen, wenn a) die Voraussetzungen der Verleihung
+    weggefallen sind (`weggefallen`; insbesondere, wenn dem Berechtigten die Befugnis zur Tätigkeit der Verleihung entzogen wurde), b) mit Grund ein Missbrauch zu befürchten ist (`missbrauch`), oder c) die Führung nach einmaliger Untersagung entgegen der Berechtigung
     oder herabsetzend weitergeht (`nachUntersagung` ist die Tatsache, `entgegen` und `herabgesetzt` sind Wertungen).
     Eine Pflicht: `ja`, sobald ein Grund feststeht; `offen`, solange kein Grund feststeht, aber einer offen ist.
 
@@ -161,7 +163,7 @@ def widerrufPflicht (weggefallen missbrauch : Wertung) (nachUntersagung : Bool) 
     (Wertung.oder missbrauch
       (Wertung.und (Wertung.ofBool nachUntersagung) (Wertung.oder entgegen herabgesetzt)))
 
-/-- § 6 Abs 1 (unverändert seit 1989): Die Landesregierung hat die Führung oder Verwendung unabhängig von einer Bestrafung zu untersagen, wenn das Ansehen
+/-- § 6 Abs 1 (keine Vorfassung nach der RIS-Liste): Die Landesregierung hat die Führung oder Verwendung unabhängig von einer Bestrafung zu untersagen, wenn das Ansehen
     des Landeswappens herabgesetzt wird (`herabgesetzt`) oder die Führung der verliehenen Berechtigung nicht entspricht (`abweichend`, Tatsache).
     Eine Pflicht: `ja`, sobald ein Grund feststeht.
 
@@ -171,13 +173,14 @@ def widerrufPflicht (weggefallen missbrauch : Wertung) (nachUntersagung : Bool) 
 def untersagungPflicht (herabgesetzt : Wertung) (abweichend : Bool) : Wertung :=
   Wertung.oder herabgesetzt (Wertung.ofBool abweichend)
 
-/-- § 7 Abs 1 (Fassung ab 1. März 2017): Die unbefugte Führung oder Verwendung wird nach § 32 Salzburger Landessicherheitsgesetz bestraft, außer im geschäftlichen
-    Verkehr, dessen verwaltungsbehördliche Strafbarkeit beim Bund liegt (`geschaeftlich`, Tatsache). `unbefugt` ist die Wertung dafür. Das Ergebnis sagt nur,
+/-- § 7 Abs 1 (Fassung ab 1. März 2017): Die unbefugte Führung oder Verwendung wird nach § 32 Salzburger Landessicherheitsgesetz bestraft, außer wenn die unbefugte
+    **Führung** im geschäftlichen Verkehr erfolgt ist, deren verwaltungsbehördliche Strafbarkeit beim Bund liegt (`geschaeftlicheFuehrung`, Tatsache; für eine bloße
+    Verwendung ist sie `false`). `unbefugt` ist die Wertung dafür. Das Ergebnis sagt nur,
     ob das Land nach § 7 Abs 1 bestraft; Tatbestand und Strafe nach § 32 LSG sind nicht gelesen. Vor dem 1. März 2017: `none`.
 
     @key p7/abs1 -/
-def landesstrafeAbs1 (stichtag : Datum) (unbefugt : Wertung) (geschaeftlich : Bool) : Option Wertung :=
-  if Datum.le ⟨2017, 3, 1⟩ stichtag then some (if geschaeftlich then Wertung.nein else unbefugt) else none
+def landesstrafeAbs1 (stichtag : Datum) (unbefugt : Wertung) (geschaeftlicheFuehrung : Bool) : Option Wertung :=
+  if Datum.le ⟨2017, 3, 1⟩ stichtag then some (if geschaeftlicheFuehrung then Wertung.nein else unbefugt) else none
 
 /-- Tatbilder des § 7 Abs 2 in der Fassung ab 1. März 2017: lit a (nicht in der nach § 2 Abs 4 vorgeschriebenen Weise), lit c (herabsetzend),
     lit d (trotz Untersagung nach § 6 Abs 1 weiter geführt oder verwendet). -/
@@ -242,15 +245,16 @@ theorem widerruf_offen_bleibt_sbg :
     widerrufPflicht .nein .nein true .nein .nein = .nein := by
   decide
 
-/-- Eine Verwendung, die nicht Führung ist, ist gestattet oder offen, nie verboten. -/
+/-- Die Gestattung nach § 5 ist nie ein Verbot: Ergebnis `ja` oder `offen` (ein herabgesetztes Ansehen macht sie nicht zu „nein“, sondern zu „nicht gestattet“). -/
 theorem verwendung_nie_nein_sbg (e h : Wertung) :
     befugnis (Wertung.und (Wertung.nicht e) (Wertung.nicht h)) ≠ .nein :=
   befugnis_nie_nein_sbg _
 
-/-- Eine Bestrafung durch das Land nach § 7 Abs 1 entfällt im geschäftlichen Verkehr; sonst bleibt es bei der unbefugten Führung. -/
+/-- Eine Bestrafung durch das Land nach § 7 Abs 1 entfällt bei der Führung im geschäftlichen Verkehr; sonst bleibt es bei der unbefugten Führung oder Verwendung. -/
 theorem geschaeftlich_keine_landesstrafe_sbg :
     landesstrafeAbs1 ⟨2027, 1, 2⟩ .ja true = some .nein ∧
-    landesstrafeAbs1 ⟨2027, 1, 2⟩ .ja false = some .ja := by
+    landesstrafeAbs1 ⟨2027, 1, 2⟩ .ja false = some .ja ∧
+    landesstrafeAbs1 ⟨2016, 12, 31⟩ .ja false = none := by
   decide
 
 -- Vor dem 1. März 2017 gibt es keine Aussage dieses Modells: das Ergebnis ist `none`.
