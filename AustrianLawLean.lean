@@ -461,6 +461,7 @@ import AustrianLawLean.AlkStG.Steuer
 import AustrianLawLean.AlkStG.Steuerschuld
 import AustrianLawLean.Alltagsfristen.ADBG
 import AustrianLawLean.Alltagsfristen.AerzteG
+import AustrianLawLean.Alltagsfristen.AMG
 import AustrianLawLean.Alltagsfristen.ARG
 import AustrianLawLean.Alltagsfristen.ASVG11
 import AustrianLawLean.Alltagsfristen.ASVG12
@@ -778,11 +779,20 @@ import AustrianLawLean.AMG.Anforderungen
 import AustrianLawLean.AMG.Antrag
 import AustrianLawLean.AMG.Begriff
 import AustrianLawLean.AMG.Begriffe
+import AustrianLawLean.AMG.Beiraete
+import AustrianLawLean.AMG.Bescheid
+import AustrianLawLean.AMG.Bestand
 import AustrianLawLean.AMG.Bevorratung
+import AustrianLawLean.AMG.Charge
 import AustrianLawLean.AMG.Fachinformation
+import AustrianLawLean.AMG.Gebrauchsinformation
 import AustrianLawLean.AMG.Generika
+import AustrianLawLean.AMG.Kennzeichnung
 import AustrianLawLean.AMG.Parallelimport
 import AustrianLawLean.AMG.Pflanzlich
+import AustrianLawLean.AMG.PruefungDurchfuehrung
+import AustrianLawLean.AMG.Pruefungsgenehmigung
+import AustrianLawLean.AMG.Pruefungsteilnehmer
 import AustrianLawLean.AMG.Registrierung
 import AustrianLawLean.AMG.Rezeptpflicht
 import AustrianLawLean.AMG.Strafen
@@ -3438,6 +3448,7 @@ import AustrianLawLean.Fragen.KleingartenAufkuendigung
 import AustrianLawLean.Fragen.KleingartenFristen
 import AustrianLawLean.Fragen.Kleingartengesetz
 import AustrianLawLean.Fragen.KleingartenRueckforderung
+import AustrianLawLean.Fragen.KlinischePruefung
 import AustrianLawLean.Fragen.Koerpermaterial
 import AustrianLawLean.Fragen.Koerperverletzung
 import AustrianLawLean.Fragen.Kohleabgabe

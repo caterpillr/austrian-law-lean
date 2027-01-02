@@ -1,10 +1,11 @@
 import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.BAO.Fristen
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Arzneimittel: Zulassung, Parallelimport, Entscheidungsfrist, Gültigkeit, Erlöschen (§§ 7, 10c, 18, 20, 22 AMG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Arzneimittelgesetz (AMG, Gesetzesnummer 10010441):
+Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Arzneimittelgesetz (AMG, Gesetzesnummer `10010441`):
 § 7 (`NOR40256794`), § 11 (`NOR40256803`), § 12 (`NOR40071219`), § 10c (`NOR40153261`), § 18 (`NOR40256809`), § 20 (`NOR40256813`), § 22 (`NOR40256815`). Eine Abfrage der
 Paragraphenliste mit Fassungsdatum 1. Juni 2028 liefert für diese fünf (§§ 7, 10c, 18, 20, 22; für §§ 11 und 12 ebenso) Paragraphen dieselben Dokumentnummern; eine kundgemachte
 künftige Fassung gibt es nicht (anders bei §§ 94k und 94l, siehe `AMG.Bevorratung`).
@@ -74,8 +75,18 @@ Fassung (damals Versagungsgründe, nicht das Erlöschen) und werden nicht verwen
   nationale Zulassung der Arzneispezialität.« Das Modell führt die zentrale Zulassung als eigenen Grund (`Grund.zentralZugelassen`).
 Zu den Fristen (§§ 20, 22) wurde keine Entscheidung gefunden, die die Fristrechnung betrifft. Zu § 18 gibt es nur eine Analogie: **VwGH Fr 2025/20/0024, 8. 1. 2026** (ECLI:AT:VWGH:2026:FR2025200024.F03, Rechtssatz): »Bei der Berechnung, ob die einem Verwaltungsgericht für die Entscheidung zur Verfügung stehende Frist abgelaufen ist, ist im Anwendungsbereich des VwGVG aufgrund des § 17 VwGVG, sofern gesetzlich nicht anderes bestimmt ist, auf § 32 und § 33 AVG abzustellen«. Das betrifft die Entscheidungsfrist eines Verwaltungsgerichts, nicht die des Bundesamts; die Übertragung auf § 18 AMG ist eine Analogie (Lesart).
 
+## Spannungen
+
+### § 22 Abs 3 nennt § 9a Abs 4
+
+* **Art:** Wortlaut.
+* **Wortlaut:** „Die Abs. 1 und 2 gelten nicht für Zulassungen für Zwecke gemäß § 9a Abs. 4.“ § 9a Abs 4 zählt Unterlagen auf, die ‚gegebenenfalls‘ beizufügen sind; die Erklärung, nur für die Ausfuhr zu produzieren, steht in § 9a Abs 5, auf den § 21 Abs 3 verweist.
+* **Rechtsprechung:** keine gefunden.
+* **Modell:** Die Eingabe folgt dem Wortlaut; ob damit die Ausfuhrzulassung gemeint ist, bleibt offen.
+
 ## Annahmen (Lesart)
 
+* **Fristenunterbrechung 2020 (COVID-19):** Ob sie das Antragsfenster des § 20 Abs 2 erfasst hat, ist hier nicht geprüft; bei Bescheiden, deren Fenster 2020 lief, ist die Rechnung mit Vorsicht zu lesen.
 * **Fristrechnung bei § 18 (Entscheidungsfrist):** § 18 AMG ordnet keine Fristenregel an. Das Modell wendet auf die Entscheidungsfrist des Bundesamts im
   Verfahren nach dem AVG die §§ 32 und 33 AVG an (Monatsfrist am gleichen Tag des Zielmonats, bei freiem Tag der nächste andere Tag;
   Beispielkalender `AVG.Fristen.kalender2026`). Die Hemmung nach Abs 2 verlängert den rechnerischen Endtag um die gehemmten Tage (Lesart; der
@@ -86,7 +97,7 @@ Zu den Fristen (§§ 20, 22) wurde keine Entscheidung gefunden, die die Fristrec
   ein; der Bescheid „stellt dies fest“ (deklarativ, wörtlich „festzustellen“).
 * **Verlängerungsantrag (§ 20 Abs 2):** „neun Monate vor Ablauf von fünf Jahren“ ist als Datum die Rückrechnung vom Ende der Fünfjahresfrist um neun
   Monate (`monateVor`, fehlt der Tag, der letzte Tag des Monats). Der späteste Antragstag zählt mit. Der Antrag gehört zu einem Verwaltungsverfahren; ob ein freier Tag (Samstag, Sonntag, Feiertag) als spätester Tag nach § 33 Abs 2 AVG zum nächsten Werktag verschiebt, ist
-  offen (eine Rückwärtsfrist; keine Rechtsprechung gefunden). Das Modell verschiebt nicht und ist hier strenger, als es das Gesetz vielleicht verlangt (Lesart); das widerspricht der Verschiebung bei § 18 nicht, weil dort eine Vorwärtsfrist des Bundesamts gerechnet wird.
+  offen (eine Rückwärtsfrist; keine Rechtsprechung gefunden). `antragImFenster` rechnet das Datumsfenster ohne Verschiebung, `verlaengerungsantragRechtzeitig` gibt am freien Ende `offen`.
 * **Registrierte Spezialitäten (§ 11 Abs 2, § 12 Abs 1):** Eine registrierte homöopathische oder traditionelle pflanzliche Arzneispezialität darf im Inland abgegeben werden, ohne zugelassen zu sein; das Modell führt das als eigenen Grund (`Grund.registrierung`, Feld `registriert`). Die Registrierung apothekeneigener Spezialitäten (§ 11a) hat keine eigene
   Abgabeklausel im Text und ist nicht gesondert modelliert; der Aufrufer setzt `registriert`, wenn die Voraussetzungen des § 11 oder § 12 erfüllt sind.
 * **§ 22 Abs 1:** Der Wortlaut „eine zugelassene oder registrierte traditionelle pflanzliche oder apothekeneigene Arzneispezialität“ wird so gelesen,
@@ -95,13 +106,13 @@ Zu den Fristen (§§ 20, 22) wurde keine Entscheidung gefunden, die die Fristrec
 
 ## Befunde
 
-* **Ohne Grund keine Abgabe (`ohne_grund_verboten`):** Fehlt jeder Grund des § 7, ist die Abgabe oder das Bereithalten im Inland verboten; jeder
+* **Ohne Grund des § 7 Abs 1 bis 3 (`ohne_grund_kein_grund`):** Dann greift keiner dieser Gründe; ob die Abgabe dennoch erlaubt ist, rechnet `AMG.Zulassungspflicht.abgabe`. Jeder
   einzelne Grund genügt (`zulassung_genuegt`, `zentrale_zulassung_genuegt`).
 * **Apothekenherstellung nie bei Rezeptpflicht (`apothekenherstellung_nie_bei_rezeptpflicht`):** Die Ausnahme des Abs 2 greift bei den fünf Gründen des
   Abs 12 nie, etwa nicht bei einer Injektion oder einer rezeptpflichtigen Arzneispezialität.
 * **Parallelimport nur mit Genehmigung oder Meldung (`parallelimport_stets_genehmigung_oder_meldung`):** Erfüllt ein Produkt die drei Voraussetzungen des
   § 10c Abs 1, braucht es immer eine Genehmigung; bei zentral zugelassenen Arzneispezialitäten tritt die Meldung nach Abs 4 an ihre Stelle.
-* **Sätze, die nur die Definition entfalten**, sind in den Docstrings als „ausgewiesen“ gekennzeichnet (`ohne_grund_verboten`, `zulassung_genuegt`, `zentrale_zulassung_genuegt`, `apothekenherstellung_nie_bei_rezeptpflicht`, `ohne_antrag_abgelaufen`, `erloeschen_nur_bei_nichtvermarktung`); mehr als die Definition zeigen `parallelimport_stets_genehmigung_oder_meldung`, `fristende_hemmung_mono` und die Beispiele.
+* **Sätze, die nur die Definition entfalten**, sind in den Docstrings als „ausgewiesen“ gekennzeichnet (`ohne_grund_kein_grund`, `zulassung_genuegt`, `zentrale_zulassung_genuegt`, `apothekenherstellung_nie_bei_rezeptpflicht`, `ohne_antrag_abgelaufen`, `erloeschen_nur_bei_nichtvermarktung`); mehr als die Definition zeigen `parallelimport_stets_genehmigung_oder_meldung`, `fristende_hemmung_mono` und die Beispiele.
 * **Hemmung kürzt nie (`fristende_hemmung_mono`):** Mehr gehemmte Tage führen nie zu einem früheren Ende der Entscheidungsfrist.
 * **Antragsfenster (`verlaengerung_fenster_beispiel`):** Bei Rechtskraft am 15. März 2025 läuft die Fünfjahresgültigkeit bis 15. März 2030; der Antrag
   auf Verlängerung ist vom 15. März 2029 bis 15. Juni 2029 möglich.
@@ -113,17 +124,22 @@ Zu den Fristen (§§ 20, 22) wurde keine Entscheidung gefunden, die die Fristrec
 * Der Arzneimittelbegriff (§ 1) und die Frage, ob eine Spezialität „Arzneispezialität“ ist (Parameter), die Zulassungsvoraussetzungen und Versagungsgründe, die
   Registrierung homöopathischer, pflanzlicher und apothekeneigener Spezialitäten im Einzelnen, die Zulassungsunterlagen (§ 9a), Auflagen (§ 18 Abs 3 bis 5), die
   Gebühren (§ 79), das Unionsrecht der zentralen Zulassung und des Parallelimports im Einzelnen, Abs 4 bis 11 des § 7 (Arzneimittel für neuartige Therapien, lebende Tiere, Blut, neuverblisterte Arzneimittel und radioaktive Arzneispezialitäten gelten nicht als zulassungspflichtige Arzneispezialitäten; das Modell setzt voraus, dass der
-  Aufrufer solche Fälle nicht mit „kein Grund“ zum Verbot einstuft), die Änderung des Verlängerungszeitraums (§ 20 Abs 3), die Ausnahmen vom Erlöschen aus Gründen des Gesundheitsschutzes (§ 22 Abs 2: das Bundesamt „kann“ sie vorsehen; `erloschen` kennt sie nicht, das Ergebnis `erloschen` gilt vorbehaltlich einer solchen Ausnahme).
+  Aufrufer solche Fälle nicht mit „kein Grund“ zum Verbot einstuft), der vereinbarte andere Verlängerungszeitraum (§ 20 Abs 3: Ergebnis `offen`). Die Auflagen (§ 18 Abs 3 bis 5) rechnet `AMG.Bescheid`.
+
+* @nicht-modelliert p20/abs2/satz2: Inhalt der konsolidierten Unterlagen; ob sie rechtzeitig und vollständig vorliegen, ist Eingabe.
+* @nicht-modelliert p20/abs2/satz3: Inhalt der Unterlagen.
+* @nicht-modelliert p22/abs1/satz2: Feststellung durch Bescheid des Bundesamts; ändert das Erlöschen nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7, 10c, 18, 20, 22 AMG (Zulassungspflicht und Gründe, Parallelimport, Entscheidungsfrist, Gültigkeit und Verlängerung, Erlöschen; Fristen als Lesart) | `ohne_grund_verboten`, `zulassung_genuegt`, `apothekenherstellung_nie_bei_rezeptpflicht`, `parallelimport_stets_genehmigung_oder_meldung`, `fristende_hemmung_mono`, `ohne_antrag_abgelaufen`, `erloeschen_nur_bei_nichtvermarktung`
+-- Modultabelle: §§ 7, 10c, 18, 20, 22 AMG (Zulassungspflicht und Gründe, Parallelimport, Entscheidungsfrist, Gültigkeit und Verlängerung, Erlöschen; Fristen als Lesart) | `ohne_grund_kein_grund`, `zulassung_genuegt`, `apothekenherstellung_nie_bei_rezeptpflicht`, `parallelimport_stets_genehmigung_oder_meldung`, `fristende_hemmung_mono`, `ohne_antrag_abgelaufen`, `erloeschen_nur_bei_nichtvermarktung`
 
 namespace AustrianLawLean.AMG.Zulassung
 
 open AustrianLawLean.AVG.Fristen (Tag Kalender verschiebe maxVerschiebung tagNr kalender2026)
 open AustrianLawLean.Grundlagen (Datum)
+open Grundlagen.Wertung (Wertung)
 
 /-! ## § 7: Zulassungspflicht -/
 
@@ -143,12 +159,12 @@ inductive Grund where
   | registrierung
   deriving DecidableEq, Repr
 
-/-- Ergebnis der Zulassungsprüfung: ein Grund oder das Verbot. Ein fehlender Grund ist ein eigenes Ergebnis, nie „erlaubt“. -/
+/-- Ergebnis der Prüfung der Gründe des § 7 Abs 1 bis 3 und 12: ein Grund, oder keiner dieser Gründe. Kein Verbot: Ob abgegeben werden darf, entscheidet `AMG.Zulassungspflicht.abgabe`. -/
 inductive Zulassungsergebnis where
   /-- Die Abgabe ist aus dem genannten Grund nicht an die Zulassung gebunden oder zugelassen. -/
   | erlaubt (grund : Grund)
-  /-- Kein Grund des § 7: Abgeben und Bereithalten im Inland ist verboten (Strafe nach `AMG.Strafen`, § 84 Abs 1 Z 5). -/
-  | verbotenOhneZulassung
+  /-- Keiner der hier geprüften Gründe. Das ist kein Verbot: §§ 7 Abs 4 und 6 bis 11, 8, 8a und 10c können die Abgabe erlauben; die Gesamtprüfung ist `AMG.Zulassungspflicht.abgabe`. -/
+  | keinGrundNachP7
   deriving DecidableEq, Repr
 
 /-- Sachverhalt zur Frage, ob eine Arzneispezialität im Inland abgegeben werden darf. Alle Felder sind Tatsachen oder rechtliche
@@ -158,7 +174,7 @@ structure Spezialitaet where
   zugelassen : Bool := false
   /-- Zentral zugelassen (§ 7 Abs 1 Z 1). -/
   zentralZugelassen : Bool := false
-  /-- Verbringen oder Einfuhr nach dem Arzneiwareneinfuhrgesetz 2010 (§ 7 Abs 1 Z 2). -/
+  /-- Verbringen oder Einfuhr erfolgt nach dem Arzneiwareneinfuhrgesetz 2010 (§ 7 Abs 1 Z 2): nach § 3 Abs 1 AWEG mit Einfuhrbescheinigung (Einfuhr) oder Meldung (Verbringen), die nur Apotheken und im EWR zum Vertrieb berechtigte Unternehmen beantragen bzw. erstatten dürfen (§ 4 AWEG), oder unter einer Ausnahme des § 11 AWEG. Die Rechtmäßigkeit prüft das Modell nicht (siehe `AWEG.Einfuhr`). -/
   einfuhrNachAWEG : Bool := false
   /-- Entspricht einer Monographie des Arzneibuches (§ 7 Abs 2). -/
   monographie : Bool := false
@@ -199,10 +215,10 @@ def pruefeZulassung (s : Spezialitaet) : Zulassungsergebnis :=
   else if apothekenherstellungGreift s then .erlaubt .apothekenherstellung
   else if s.arztRezeptur then .erlaubt .arztRezeptur
   else if s.registriert then .erlaubt .registrierung
-  else .verbotenOhneZulassung
+  else .keinGrundNachP7
 
-/-- Befund: Ohne jeden Grund ist die Abgabe verboten (der Normalfall einer Spezialität ohne Zulassung). (ausgewiesen: entfaltet die Definition) -/
-theorem ohne_grund_verboten : pruefeZulassung {} = .verbotenOhneZulassung := by
+/-- Ohne Angaben greift keiner der Gründe des § 7 Abs 1 bis 3 (ob die Abgabe dennoch erlaubt ist, prüft die Gesamtprüfung). (ausgewiesen: entfaltet die Definition) -/
+theorem ohne_grund_kein_grund : pruefeZulassung {} = .keinGrundNachP7 := by
   decide
 
 /-- Befund: Die Zulassung genügt, was immer sonst zutrifft. (ausgewiesen: entfaltet die Definition) -/
@@ -221,17 +237,17 @@ theorem apothekenherstellung_nie_bei_rezeptpflicht (s : Spezialitaet) (h : aussc
   simp [apothekenherstellungGreift, h]
 
 /-- Beispiele: Jeder Ausgang der Entscheidungsfunktion wird erreicht. Eine Salbe nach Monographie, in der Apotheke hergestellt und dort abgegeben, braucht keine
-    Zulassung; als Injektion greift Abs 2 nicht; ohne Grund ist die Abgabe verboten; zentral zugelassen, zugelassen, Einfuhr nach dem Arzneiwareneinfuhrgesetz, Hausrezeptur und Registrierung sind eigene Gründe. -/
+    Zulassung; als Injektion greift Abs 2 nicht; ohne Grund greift keiner der Gründe des § 7; zentral zugelassen, zugelassen, Einfuhr nach dem Arzneiwareneinfuhrgesetz, Hausrezeptur und Registrierung sind eigene Gründe. -/
 theorem zulassung_beispiele :
     pruefeZulassung { monographie := true, inApothekeHergestellt := true, direktAnVerbraucher := true } = .erlaubt .apothekenherstellung ∧
     pruefeZulassung { monographie := true, inApothekeHergestellt := true, direktAnVerbraucher := true, injektion := true } =
-      .verbotenOhneZulassung ∧
+      .keinGrundNachP7 ∧
     pruefeZulassung { zugelassen := true } = .erlaubt .zulassung ∧
     pruefeZulassung { zentralZugelassen := true } = .erlaubt .zentralZugelassen ∧
     pruefeZulassung { einfuhrNachAWEG := true } = .erlaubt .einfuhrNachAWEG ∧
     pruefeZulassung { arztRezeptur := true } = .erlaubt .arztRezeptur ∧
     pruefeZulassung { registriert := true } = .erlaubt .registrierung ∧
-    pruefeZulassung {} = .verbotenOhneZulassung := by
+    pruefeZulassung {} = .keinGrundNachP7 := by
   decide
 
 /-! ## § 10c: Parallelimport -/
@@ -291,13 +307,18 @@ inductive Antragsart where
   deriving DecidableEq, Repr
 
 /-- Der rechnerische Endtag der Entscheidungsfrist (§ 18 Abs 1) mit Hemmung (Abs 2): Einlangen plus sieben Monate (§ 32 Abs 2 AVG) bzw. plus 45 Tage (§ 32 Abs 1 AVG), dazu
-    die gehemmten Tage (Lesart, siehe Dateikopf). Ohne Verschiebung bei freien Tagen. -/
+    die gehemmten Tage (Lesart, siehe Dateikopf). Ohne Verschiebung bei freien Tagen.
+    * @key p18/abs1/z1
+    * @key p18/abs1/z2
+    * @key p18/abs2 -/
 def fristRohEnde (art : Antragsart) (einlangen : Datum) (gehemmteTage : Nat) : Tag :=
   match art with
   | .zulassungOderRegistrierung => (Datum.plusMonate einlangen 7).toTag + gehemmteTage
   | .parallelimport => einlangen.toTag + 45 + gehemmteTage
 
-/-- Das Ende der Entscheidungsfrist des § 18 Abs 1 AMG: der rechnerische Endtag, bei einem freien Tag der nächste andere Tag (§ 33 Abs 2 AVG, Parameter `k`). -/
+/-- Das Ende der Entscheidungsfrist des § 18 Abs 1 AMG: der rechnerische Endtag, bei einem freien Tag der nächste andere Tag (§ 33 Abs 2 AVG, Parameter `k`).
+    * @key p18/abs1/satz1
+    * @key p18/abs1/s1 -/
 def fristEnde (k : Kalender) (art : Antragsart) (einlangen : Datum) (gehemmteTage : Nat) : Tag :=
   verschiebe k maxVerschiebung (fristRohEnde art einlangen gehemmteTage)
 
@@ -331,7 +352,8 @@ def monateVor (d : Datum) (n : Nat) : Datum :=
   let m := gm % 12 + 1
   ⟨j, m, min d.tag (Datum.tageImMonat j m)⟩
 
-/-- Letzter Tag der Gültigkeit der Zulassung bzw. Registrierung: fünf Jahre nach Rechtskraft des Bescheides (§ 20 Abs 1; Jahrestag, Lesart). -/
+/-- Letzter Tag der Gültigkeit der Zulassung bzw. Registrierung: fünf Jahre nach Rechtskraft des Bescheides (§ 20 Abs 1; Jahrestag, Lesart).
+    * @key p20/abs1 -/
 def gueltigBis (rechtskraft : Datum) : Datum := Datum.plusJahre rechtskraft 5
 
 /-- Frühester Tag für den Verlängerungsantrag: vier Jahre nach Rechtskraft (§ 20 Abs 2). -/
@@ -340,9 +362,19 @@ def fruehesterAntrag (rechtskraft : Datum) : Datum := Datum.plusJahre rechtskraf
 /-- Spätester Tag für den Verlängerungsantrag: neun Monate vor Ablauf der fünf Jahre (§ 20 Abs 2). -/
 def spaetesterAntrag (rechtskraft : Datum) : Datum := monateVor (gueltigBis rechtskraft) 9
 
-/-- Liegt der Antragstag im Fenster des § 20 Abs 2 (frühestens vier Jahre nach Rechtskraft, spätestens neun Monate vor Ablauf der fünf Jahre)? -/
+/-- Liegt der Antragstag rechnerisch im Fenster des § 20 Abs 2 (frühestens vier Jahre nach Rechtskraft, spätestens neun Monate vor Ablauf der fünf Jahre)? Freie Tage am Ende siehe `verlaengerungsantragRechtzeitig`.
+    * @key p20/abs2/satz1 -/
 def antragImFenster (rechtskraft antrag : Datum) : Bool :=
   Datum.le (fruehesterAntrag rechtskraft) antrag && Datum.le antrag (spaetesterAntrag rechtskraft)
+
+/-- § 20 Abs 2 mit Abs 3: Ist der Verlängerungsantrag rechtzeitig? `zeitraumGeaendert`: Das Bundesamt hat auf Antrag einer Änderung des Zeitraums zugestimmt; dann gilt der vereinbarte Zeitraum, den das Modell nicht kennt (`offen`). Fällt der späteste Tag auf einen freien Tag, ist ein Antrag bis zum nächsten Werktag `offen` (ob die Rückwärtsfrist verschoben wird, sagt das Gesetz nicht). Für Zulassungen, die bis 21. April 2013 endeten, galt eine andere Fassung (§ 94h Abs 6: `offen`).
+    * @key p20/abs3 -/
+def verlaengerungsantragRechtzeitig (k : Kalender) (rechtskraft antrag : Datum) (zeitraumGeaendert : Bool) : Wertung :=
+  if zeitraumGeaendert || Datum.le (gueltigBis rechtskraft) ⟨2013, 4, 21⟩ then .offen
+  else if Datum.lt antrag (fruehesterAntrag rechtskraft) then .nein
+  else if Datum.le antrag (spaetesterAntrag rechtskraft) then .ja
+  else if antrag.toTag ≤ verschiebe k maxVerschiebung (spaetesterAntrag rechtskraft).toTag then .offen
+  else .nein
 
 /-- Gültigkeit einer Zulassung bzw. Registrierung an einem Tag. -/
 inductive Gueltigkeit where
@@ -354,15 +386,19 @@ inductive Gueltigkeit where
   | unbefristet
   /-- Abgelaufen. -/
   | abgelaufen
+  /-- Nicht bestimmbar: Ab wann die weitere Befristung von fünf Jahren (Abs 4) läuft, sagt das Gesetz nicht. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- Gültigkeit am Tag `heute`. `verlaengert`: Das Bundesamt hat nach Abs 2 verlängert; `weitereBefristung`: Befristung von fünf Jahren aus Gründen der Pharmakovigilanz (Abs 4)
-    ab dem Ende der ersten Frist; `antragRechtzeitigVollstaendig`: Der Antrag mit konsolidierter Fassung kam rechtzeitig und vollständig, die Entscheidung steht aus. -/
+    (mindestens bis fünf Jahre nach dem Ende der ersten Frist, ein späterer Beginn verlängert nur; danach `offen`); `antragRechtzeitigVollstaendig`: Der Antrag mit konsolidierter Fassung kam rechtzeitig und vollständig, die Entscheidung steht aus.
+    * @key p20/abs2/satz4
+    * @key p20/abs4 -/
 def gueltigkeit (rechtskraft heute : Datum) (verlaengert weitereBefristung antragRechtzeitigVollstaendig : Bool) : Gueltigkeit :=
   if Datum.le heute (gueltigBis rechtskraft) then .gueltig
   else if verlaengert then
     if weitereBefristung then
-      (if Datum.le heute (Datum.plusJahre (gueltigBis rechtskraft) 5) then .gueltig else .abgelaufen)
+      (if Datum.le heute (Datum.plusJahre (gueltigBis rechtskraft) 5) then .gueltig else .offen)
     else .unbefristet
   else if antragRechtzeitigVollstaendig then .gueltigBisEntscheidung
   else .abgelaufen
@@ -385,8 +421,21 @@ theorem verlaengerung_fenster_beispiel :
     gueltigkeit ⟨2025, 3, 15⟩ ⟨2030, 4, 1⟩ false false false = .abgelaufen ∧
     gueltigkeit ⟨2025, 3, 15⟩ ⟨2030, 4, 1⟩ false false true = .gueltigBisEntscheidung ∧
     gueltigkeit ⟨2025, 3, 15⟩ ⟨2030, 4, 1⟩ true false true = .unbefristet ∧
-    gueltigkeit ⟨2025, 3, 15⟩ ⟨2036, 1, 1⟩ true true true = .abgelaufen ∧
+    gueltigkeit ⟨2025, 3, 15⟩ ⟨2035, 3, 15⟩ true true true = .gueltig ∧
+    gueltigkeit ⟨2025, 3, 15⟩ ⟨2035, 3, 16⟩ true true true = .offen ∧
     gueltigkeit ⟨2025, 3, 15⟩ ⟨2034, 1, 1⟩ true true true = .gueltig := by
+  decide
+
+/-- Verlängerungsantrag mit freiem Ende: Rechtskraft am 6. Dezember 2022, der späteste Tag ist Samstag, der 6. März 2027; bis Montag, den 8. März, ist das Ergebnis offen. -/
+theorem amg_verlaengerungsantrag_freies_ende :
+    verlaengerungsantragRechtzeitig kalender2026 ⟨2022, 12, 6⟩ ⟨2027, 3, 6⟩ false = .ja ∧
+    verlaengerungsantragRechtzeitig kalender2026 ⟨2022, 12, 6⟩ ⟨2027, 3, 7⟩ false = .offen ∧
+    verlaengerungsantragRechtzeitig kalender2026 ⟨2022, 12, 6⟩ ⟨2027, 3, 8⟩ false = .offen ∧
+    verlaengerungsantragRechtzeitig kalender2026 ⟨2022, 12, 6⟩ ⟨2027, 3, 9⟩ false = .nein ∧
+    verlaengerungsantragRechtzeitig kalender2026 ⟨2022, 12, 6⟩ ⟨2026, 12, 6⟩ false = .ja ∧
+    verlaengerungsantragRechtzeitig kalender2026 ⟨2022, 12, 6⟩ ⟨2026, 12, 5⟩ false = .nein ∧
+    verlaengerungsantragRechtzeitig kalender2026 ⟨2022, 12, 6⟩ ⟨2027, 3, 4⟩ true = .offen ∧
+    verlaengerungsantragRechtzeitig kalender2026 ⟨2008, 4, 21⟩ ⟨2012, 5, 2⟩ false = .offen ∧ verlaengerungsantragRechtzeitig kalender2026 ⟨2008, 4, 22⟩ ⟨2012, 5, 2⟩ false = .ja := by
   decide
 
 /-- Beispiel: Fehlt der Tag im Zielmonat, gilt der letzte Tag des Monats: Rechtskraft am 29. Februar 2024; das Ende der Fünfjahresfrist ist der 28. Februar 2029, neun Monate davor der 28. Mai 2028. -/
@@ -422,27 +471,37 @@ inductive Erloeschen where
 /-- § 22 Abs 1, 3 und 4: Erlischt die Zulassung bzw. Registrierung am Tag `heute`?
     * `nieInVerkehr`: Die Arzneispezialität wurde nach Rechtskraft nie in Verkehr gebracht; dann zählt die Frist ab `fristbeginn` (Rechtskraft, nach Abs 4 erst mit Wegfall eines Patenthindernisses).
     * Sonst zählt die Zeit ab dem Tag, an dem sie zuletzt auf dem Markt war (`fristbeginn` = Tag des Marktaustritts).
-    * `zweckNachParagraph9a4`: Zulassung für Zwecke gemäß § 9a Abs 4 (Abs 3: Abs 1 und 2 gelten nicht). -/
-def erloschen (art : Art) (zweckNachParagraph9a4 : Bool) (fristbeginn heute : Datum) : Erloeschen :=
+    * `zweckNachParagraph9a4`: Zulassung für Zwecke gemäß § 9a Abs 4 (Abs 3: Abs 1 und 2 gelten nicht; zur Nummer siehe Spannung im Kopf).
+    * `ausnahme`: Das Bundesamt hat aus Gründen des Gesundheitsschutzes eine Ausnahme vorgesehen (Abs 2).
+    * @key p22/abs1/satz1
+    * @key p22/abs2
+    * @key p22/abs3
+    * @key p22/abs4/satz1
+    * @key p22/abs4/satz2 -/
+def erloschen (art : Art) (zweckNachParagraph9a4 ausnahme : Bool) (fristbeginn heute : Datum) : Erloeschen :=
   if art = .homoeopathisch then .nichtErfasst
-  else if zweckNachParagraph9a4 then .nichtErloschen
+  else if zweckNachParagraph9a4 || ausnahme then .nichtErloschen
   else if Datum.lt (Datum.plusJahre fristbeginn 3) heute then .erloschen
   else .nichtErloschen
 
 /-- Befund: Vor Ablauf von drei Jahren ab `fristbeginn` (Rechtskraft, Marktaustritt oder Wegfall eines Patenthindernisses nach Abs 4) erlischt die Zulassung nie; ob die Spezialität in der Zeit in Verkehr war, legt der Aufrufer mit `fristbeginn` fest. (ausgewiesen: entfaltet die Definition) -/
 theorem erloeschen_nur_bei_nichtvermarktung (art : Art) (fb heute : Datum) (h : Datum.lt (Datum.plusJahre fb 3) heute = false) :
-    erloschen art false fb heute ≠ .erloschen := by
+    erloschen art false false fb heute ≠ .erloschen := by
   simp [erloschen, h]
   split <;> simp
 
 /-- Beispiele: Rechtskraft am 1. Februar 2024, nie in Verkehr: Die drei Jahre enden mit Ablauf des 1. Februar 2027; am 1. Februar 2027 ist die Zulassung noch nicht erloschen, am 2. Februar 2027 erloschen.
     Eine registrierte homöopathische Spezialität nennt der Absatz nicht. Eine Zulassung für Zwecke nach § 9a Abs 4 erlischt nicht. -/
 theorem erloeschen_beispiele :
-    erloschen .zugelassen false ⟨2024, 2, 1⟩ ⟨2027, 2, 1⟩ = .nichtErloschen ∧
-    erloschen .zugelassen false ⟨2024, 2, 1⟩ ⟨2027, 2, 2⟩ = .erloschen ∧
-    erloschen .apothekeneigen false ⟨2024, 2, 1⟩ ⟨2028, 1, 1⟩ = .erloschen ∧
-    erloschen .homoeopathisch false ⟨2024, 2, 1⟩ ⟨2030, 1, 1⟩ = .nichtErfasst ∧
-    erloschen .zugelassen true ⟨2024, 2, 1⟩ ⟨2030, 1, 1⟩ = .nichtErloschen := by
+    erloschen .zugelassen false false ⟨2024, 2, 1⟩ ⟨2027, 2, 1⟩ = .nichtErloschen ∧
+    erloschen .zugelassen false false ⟨2024, 2, 1⟩ ⟨2027, 2, 2⟩ = .erloschen ∧
+    erloschen .apothekeneigen false false ⟨2024, 2, 1⟩ ⟨2028, 1, 1⟩ = .erloschen ∧
+    erloschen .homoeopathisch false false ⟨2024, 2, 1⟩ ⟨2030, 1, 1⟩ = .nichtErfasst ∧
+    erloschen .zugelassen true false ⟨2024, 2, 1⟩ ⟨2030, 1, 1⟩ = .nichtErloschen ∧
+    erloschen .zugelassen false true ⟨2024, 2, 1⟩ ⟨2030, 1, 1⟩ = .nichtErloschen := by
   decide
+
+/-- Das Antragsfenster beginnt am vierten Jahrestag selbst. -/
+theorem amg_antragsfenster_beginn : antragImFenster ⟨2025, 3, 15⟩ ⟨2029, 3, 15⟩ = true ∧ antragImFenster ⟨2025, 3, 15⟩ ⟨2029, 3, 14⟩ = false := by decide +kernel
 
 end AustrianLawLean.AMG.Zulassung
