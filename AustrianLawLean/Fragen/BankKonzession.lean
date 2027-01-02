@@ -18,8 +18,8 @@ open Grundlagen AustrianLawLean.BWG
 
 /-- **Frage:** Ich wohne als Privatperson in Österreich. Darf ich einem Freund 5 000 Euro leihen und dafür Zinsen verlangen?
     **Antwort:** Ja, bei einem einmaligen Darlehen ohne Wiederholungsabsicht: Das Kreditgeschäft ist nur gewerblich betrieben ein
-    Bankgeschäft (§ 1 Abs 1 Satz 2 und Z 3 BWG). Nein ohne Konzession, wenn ich das mit Einnahmen mehrmals in innerem Zusammenhang
-    oder auf Wiederholung angelegt tue (OGH RS0121134). Dann braucht es eine Konzession der FMA (§ 4 Abs 1 BWG). Verbraucherschutz-
+    Bankgeschäft (§ 1 Abs 1 Satz 2 und Z 3 BWG). Nein ohne Konzession, wenn Sie das mit Einnahmen mehrmals in innerem Zusammenhang
+    oder auf Wiederholung angelegt tun (OGH RS0121134). Dann braucht es eine Konzession der FMA (§ 4 Abs 1 BWG). Verbraucherschutz-
     und Zinsregeln bleiben daneben zu prüfen. -/
 theorem frage_privatdarlehen_zinsen :
     Kreditinstitut.istBankgeschaeft .stand2026 ⟨true, false, false, false⟩ .kredit = false ∧
@@ -40,7 +40,7 @@ theorem frage_firma_darlehen_von_privaten :
 
 /-- **Frage:** Ich will in Österreich Geld anlegen und prüfe einen Anbieter: Eine Firma steht mit dem Geschäftszweig „Kreditinstitut“ im Firmenbuch. Hat sie eine Konzession?
     **Antwort:** Offen. Eintragen darf das Gericht einen solchen Zweck nur mit den rechtskräftigen Bescheiden; ohne Bescheid ist die
-    Eintragung aber für Betriebe nach § 9, § 11, § 13 oder § 103 Z 5 BWG zulässig (§ 5 Abs 2 BWG). Nachsehen kann ich den Umfang der
+    Eintragung aber für Betriebe nach § 9, § 11, § 13 oder § 103 Z 5 BWG zulässig (§ 5 Abs 2 BWG). Nachsehen können Sie den Umfang der
     Konzession in der Datenbank der FMA im Internet (§ 4 Abs 8 BWG). -/
 theorem frage_bank_im_firmenbuch :
     Voraussetzungen.eintragungZulaessig true true false = true ∧ Voraussetzungen.eintragungZulaessig true false true = true ∧
@@ -49,7 +49,7 @@ theorem frage_bank_im_firmenbuch :
 
 /-- **Frage:** Ich bin Kreditnehmer einer Bank in Österreich. Meine Bank will ihre Konzession zurücklegen. Kann sie das, solange mein Kredit noch läuft?
     **Antwort:** Nein. Die Zurücklegung ist nur schriftlich und erst zulässig, wenn sämtliche Bankgeschäfte abgewickelt sind
-    (§ 7 Abs 3 BWG). Was mit meinem Vertrag geschieht, etwa die Übertragung auf eine andere Bank, regelt das Gesetz an dieser Stelle
+    (§ 7 Abs 3 BWG). Was mit Ihrem Vertrag geschieht, etwa die Übertragung auf eine andere Bank, regelt das Gesetz an dieser Stelle
     nicht. -/
 theorem frage_zuruecklegung_konto :
     Erloeschen.zuruecklegungZulaessig true false = false ∧ Erloeschen.zuruecklegungZulaessig true true = true := by

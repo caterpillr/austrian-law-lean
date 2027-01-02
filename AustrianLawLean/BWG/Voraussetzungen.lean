@@ -307,6 +307,16 @@ theorem bwg_konkurs_ausschluss :
     z6Erfuellt { musterGeschaeftsleiter with gewoAusschlussgrund := true } = false := by
   decide
 
+/-- Institute, für die § 3 Abs 1 einzelne Ziffern des § 5 Abs 1 ausnimmt. -/
+inductive Sonderform where
+  /-- Keine dieser Ausnahmen. -/
+  | keine
+  /-- Nur Betrieb des Wechselstubengeschäfts (§ 3 Abs 1 Z 9): Z 5, 12 und 13 gelten nicht. -/
+  | wechselstube
+  /-- Förder-Kreditinstitut (§ 3 Abs 1 Z 11 lit b): Es gelten nur Z 1 bis 4a und Z 6 bis 14, also weder Z 5 noch Z 15. -/
+  | foerderKreditinstitut
+  deriving DecidableEq, Repr
+
 /-- Der Antrag mit den Merkmalen des Abs 1. -/
 structure Antrag where
   /-- Z 1: Rechtsform. -/
@@ -346,12 +356,14 @@ structure Antrag where
   paragraph5a : Wertung
   /-- § 4 Abs 1 Satz 2: Keine unzulässige WAG-Abdeckung (`Konzession.bankkonzessionZulaessig`). -/
   nichtDurchWagGesperrt : Bool
+  /-- Ausnahmen des § 3 Abs 1 Z 9 und 11 von einzelnen Ziffern. -/
+  sonderform : Sonderform
   deriving Repr
 
 /-- Ein vollständiger Antrag mit zwei Geschäftsleitern und 5 Millionen Euro. -/
 def musterAntrag : Antrag :=
   ⟨.kapitalgesellschaft, .ja, .ja, .ja, false, false, .ja, .ja, 5000000, true, false, ⟨2027, 1, 4⟩,
-    [musterGeschaeftsleiter, musterGeschaeftsleiter], .ja, true, true, .ja, true⟩
+    [musterGeschaeftsleiter, musterGeschaeftsleiter], .ja, true, true, .ja, true, .keine⟩
 
 /-- Und über eine Liste von Wertungen. -/
 def alleWertungen (ws : List Wertung) : Wertung := ws.foldr (·.und) .ja
@@ -376,7 +388,16 @@ theorem bwg_zwei_geschaeftsleiter :
     leitungOrganisiert [g, { g with andererHauptberuf := true }] true = false ∧ leitungOrganisiert [g, g] false = false := by
   decide
 
-/-- § 5 Abs 1: Ist die Konzession zu erteilen? `ja`: alle Ziffern erfüllt; `nein`: eine nicht; `offen`: eine unbekannt.
+/-- § 5 Abs 1 Z 10 bis 13 je Sonderform: Für reine Wechselstuben gelten nur Z 10 und 11, mindestens ein Geschäftsleiter ist dafür nötig. -/
+def leitungErfuellt (s : Sonderform) (ls : List Geschaeftsleiter) (vierAugen : Bool) : Bool :=
+  if s == .wechselstube then ls.any (·.lebensmittelpunktOesterreich) && ls.any (·.deutsch) else leitungOrganisiert ls vierAugen
+
+/-- § 5 Abs 1 Z 5 je Sonderform: Für Wechselstuben und Förder-Kreditinstitute gilt das Mindestkapital nicht. -/
+def kapitalErfuellt (a : Antrag) : Bool :=
+  a.sonderform != .keine || (decide (mindestkapitalEuro a.vorsorgekasse a.antragstag ≤ a.anfangskapitalEuro) && a.kapitalFreiImInland)
+
+/-- § 5 Abs 1: Ist die Konzession zu erteilen? `ja`: alle anwendbaren Ziffern erfüllt; `nein`: eine nicht; `offen`: eine unbekannt.
+    Für Fondsverwalter gilt § 5 nur, soweit das InvFG 2011 es anordnet (§ 3 Abs 4); das ist hier nicht gerechnet.
     * @key p5/abs1/satz1
     * @key p5/abs1/z2
     * @key p5/abs1/z2a
@@ -395,15 +416,15 @@ def konzessionZuErteilen (a : Antrag) : Wertung :=
     zuverlaessig a.eigentuemerGenuegen a.eigentuemerZweifel a.eigentuemerBescheinigt,
     a.engeVerbindungenUnschaedlich,
     a.drittlandsrechtUnschaedlich,
-    ofBool (decide (mindestkapitalEuro a.vorsorgekasse a.antragstag ≤ a.anfangskapitalEuro) && a.kapitalFreiImInland),
+    ofBool (kapitalErfuellt a),
     ofBool (a.geschaeftsleiter.all z6Erfuellt),
     alleWertungen (a.geschaeftsleiter.map (fun g => zuverlaessig g.zuverlaessigkeit g.tatsachenZweifel g.bescheinigt)),
     alleWertungen (a.geschaeftsleiter.map (·.fachlich)),
     a.diversifiziert,
     alleWertungen (a.geschaeftsleiter.map (fun g => g.genugZeit.und g.mandate)),
-    ofBool (leitungOrganisiert a.geschaeftsleiter a.vierAugenInSatzung),
+    ofBool (leitungErfuellt a.sonderform a.geschaeftsleiter a.vierAugenInSatzung),
     ofBool a.sitzInland,
-    a.paragraph5a,
+    (if a.sonderform == .foerderKreditinstitut then .ja else a.paragraph5a),
     ofBool a.nichtDurchWagGesperrt]
 
 /-- **Alles oder nichts:** Der vollständige Antrag wird bewilligt; ein fehlender Euro Kapital, ein Einzelkämpfer oder eine
@@ -423,6 +444,21 @@ theorem bwg_konzession_erteilen :
       [{ musterGeschaeftsleiter with tatsachenZweifel := true }, musterGeschaeftsleiter] } = .nein ∧
     konzessionZuErteilen { musterAntrag with geschaeftsleiter :=
       [{ musterGeschaeftsleiter with genugZeit := .nein }, musterGeschaeftsleiter] } = .nein := by
+  decide
+
+/-- **Wechselstube und Förderinstitut:** Ohne Mindestkapital; die Wechselstube auch mit einem Geschäftsleiter, das Förderinstitut nicht,
+    dafür ohne § 5a. -/
+theorem bwg_konzession_sonderformen :
+    let w := { musterAntrag with sonderform := .wechselstube, anfangskapitalEuro := 0, kapitalFreiImInland := false }
+    let f := { w with sonderform := .foerderKreditinstitut }
+    konzessionZuErteilen w = .ja ∧
+    konzessionZuErteilen { w with geschaeftsleiter := [{ musterGeschaeftsleiter with andererHauptberuf := true }], vierAugenInSatzung := false } = .ja ∧
+    konzessionZuErteilen { w with geschaeftsleiter := [{ musterGeschaeftsleiter with deutsch := false }] } = .nein ∧
+    konzessionZuErteilen { w with geschaeftsleiter := [{ musterGeschaeftsleiter with lebensmittelpunktOesterreich := false }] } = .nein ∧
+    konzessionZuErteilen { w with geschaeftsleiter := [] } = .nein ∧ konzessionZuErteilen { w with paragraph5a := .nein } = .nein ∧
+    konzessionZuErteilen f = .ja ∧ konzessionZuErteilen { f with paragraph5a := .nein } = .ja ∧
+    konzessionZuErteilen { f with geschaeftsleiter := [musterGeschaeftsleiter] } = .nein ∧
+    konzessionZuErteilen { musterAntrag with paragraph5a := .nein } = .nein := by
   decide
 
 /-! ## Laufende Prüfung und Folgen (Abs 1a, 1b) -/
