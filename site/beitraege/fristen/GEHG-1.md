@@ -1,0 +1,6 @@
+## Arbeit
+| Beamtinnen und Beamte des Bundes bei der Aufnahme: Vordienstzeiten, die angerechnet werden sollen, mitteilen | 3 Monate | Belehrung | nächster Werktag, auch nach dem 24.12. | Ein späterer Antrag auf Anrechnung dieser Zeit ist unzulässig | [§ 12 GehG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40265630/NOR40265630.html) · [Modell](AustrianLawLean/GehG/Gehaltsschema.lean) |
+| Beamtinnen und Beamte des Bundes bei der Aufnahme: den Nachweis über die Vordienstzeit erbringen | 1 Jahr | Belehrung | nächster Werktag, auch nach dem 24.12. | Die Zeit wird nicht angerechnet | [§ 12 GehG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40265630/NOR40265630.html) · [Modell](AustrianLawLean/GehG/Gehaltsschema.lean) |
+
+## Schaden und Verjährung
+| Beamtinnen und Beamte des Bundes: Geld oder andere Leistungen aus dem Dienstverhältnis geltend machen (Hemmung und Unterbrechung nach bürgerlichem Recht können die Frist verlängern) | 3 Jahre | erbrachte Leistung oder entstandener Aufwand | nicht sicher, früher handeln | Der Anspruch ist verjährt | [§ 13b GehG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12096521/NOR12096521.html) · [Modell](AustrianLawLean/GehG/Grundsaetze.lean) |

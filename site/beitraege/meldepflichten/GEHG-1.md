@@ -1,0 +1,2 @@
+## Arbeit und Krankheit
+| Sie sind Beamtin oder Beamter des Bundes und etwas ändert sich, das für den Kinderzuschuss zählt (etwa Geburt eines Kindes oder Ende der Familienbeihilfe). | Dienstbehörde | Pflicht: binnen einem Monat (erfahren Sie nachweislich erst später davon: ab dann). Bei verspäteter Meldung gebührt der Zuschuss erst ab dem folgenden Monatsersten. | Beamtinnen und Beamte des Bundes | [§ 4 GehG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40213828/NOR40213828.html) · [Modell](AustrianLawLean/GehG/Bezuege.lean) |

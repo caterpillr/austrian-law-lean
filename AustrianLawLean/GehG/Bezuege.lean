@@ -1,9 +1,10 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Bundesbeamte: Monatsbezug, Sonderzahlung, Kinderzuschuss, Auszahlung, Teilbeschäftigung, Übergenuss (§§ 3, 4, 6, 7, 12e, 13a GehG 1956)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Gehaltsgesetz 1956 (GehG 1956, Gesetzesnummer 10008163)
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Gehaltsgesetz 1956 (GehG 1956, Gesetzesnummer `10008163`)
 § 3 (`NOR40172388`), § 4 (`NOR40213828`), § 6 (`NOR40145383`), § 7 (`NOR40266953`), § 12e (`NOR40274313`, in Kraft seit 1. Jänner 2026),
 § 13a (`NOR40103624`). Eine kundgemachte Fassung dieser Bestimmungen mit Wirkung ab 1. Jänner 2027 gibt es im RIS nicht (Abfrage
 mit Fassungsdatum 2. Jänner 2027: dieselben Dokumentnummern). Die Gehaltstabelle, die Vorrückung und die Anrechnung von Vordienstzeiten
@@ -97,18 +98,17 @@ genügt nicht, Feiertage sind nicht modelliert).
 
 ## Nicht modelliert
 
-* Die Höhe des Monatsbezuges selbst (Gehalt und Zulagen: `GehG.Gehaltsschema`, Zulagen im Einzelnen nicht), Nebengebühren und Zulagen.
-* Der Entfall der Bezüge (§ 12c), die Bezüge bei Suspendierung (§ 13), die Bezüge des Ruhestands und der Hinterbliebenen (`PG1965`).
-* Die Voraussetzungen des Kinderzuschusses im Einzelnen (Familienbeihilfe, Haushaltszugehörigkeit, Erwerbsunfähigkeit § 4 Abs 2 und 4), die
-  Auslandsverwendung (Abs 8).
-* § 13a Abs 3, 4 (Feststellungsbescheid, Vorrang der Forderung), die Höhe der Raten (nach wirtschaftlichen Verhältnissen, Parameter), die Hereinbringung
-  nach dem VVG, die Verjährung. Die Auszahlung an den Beamten selbst (Konto, § 7 Abs 4).
+* Die Höhe des Monatsbezuges selbst (Gehalt: `GehG.Gehaltsschema`), Nebengebühren und Zulagen im Einzelnen.
+* Der Entfall und die Kürzung der Bezüge (§§ 12c bis 12g, 12j, 13c): `GehG.Kuerzungen`; Suspendierung, Kinderzuschuss im Einzelnen, Hereinbringung und
+  Verjährung (§§ 4, 13, 13a, 13b): `GehG.Grundsaetze`; Beschäftigungsverbot und Urlaubsersatzleistung (§§ 13d, 13e): `GehG.Ausscheiden`.
+* Die Bezüge des Ruhestands und der Hinterbliebenen (`PG1965`); die Auslandsverwendung (§ 4 Abs 8).
+* Die Höhe der Raten (nach wirtschaftlichen Verhältnissen, Parameter) und die Hereinbringung nach dem VVG.
 * Die Sonderzahlung bei Ausscheiden und bei Entfall einzelner Monate im Einzelnen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 4, 6, 7, 12e, 13a GehG 1956 (Monatsbezug, Sonderzahlung, Kinderzuschuss, Auszahlung, Teilbeschäftigung, Übergenuss), VwGH Ra 2026/12/0034 | `rundeKaufm_vielfaches`, `sonderzahlung_halber_monatsbezug`, `sonderzahlung_nie_mehr_als_voll`, `wirksamAb_ist_monatserster`, `le_wirksamAb`, `teilbezug_nie_mehr_als_voll`, `teilbezug_voll`, `nachzahlung_drei_monate_ungekuerzt`, `nachzahlung_mindestens_drei_monate`, `ratenMonate_deckt`, `ratenMonate_knapp`, `rueckforderung_beispiele`
+-- Modultabelle: §§ 3, 4, 6, 7, 12e, 13a GehG 1956 (Monatsbezug, Sonderzahlung, Kinderzuschuss, Auszahlung, Teilbeschäftigung, Übergenuss), VwGH Ra 2026/12/0034 | `rundeKaufm_vielfaches`, `sonderzahlung_halber_monatsbezug`, `sonderzahlung_nie_mehr_als_voll`, `wirksamAb_ist_monatserster`, `le_wirksamAb`, `teilbezug_nie_mehr_als_voll`, `teilbezug_voll`, `nachzahlung_drei_monate_ungekuerzt`, `nachzahlung_mindestens_drei_monate`, `ratenMonate_deckt`, `ratenMonate_knapp`, `rueckforderung_beispiele`, `gehg_sonderzahlung_mit_letztem_bezug`
 
 namespace AustrianLawLean.GehG.Bezuege
 
@@ -117,7 +117,8 @@ open Grundlagen.Datum
 
 /-! ## Rundung (§ 7 Abs 3) -/
 
-/-- § 7 Abs 3 GehG: Kaufmännische Rundung des Bruchs `z / n` auf ganze Einheiten (ab 0,5 aufwärts); für `n = 0` ist das Ergebnis 0. -/
+/-- § 7 Abs 3 GehG: Kaufmännische Rundung des Bruchs `z / n` auf ganze Einheiten (ab 0,5 aufwärts); für `n = 0` ist das Ergebnis 0.
+    @key p7/abs3 -/
 def rundeKaufm (z n : Nat) : Nat := (2 * z + n) / (2 * n)
 
 /-- Befund: Ein Vielfaches des Nenners bleibt unverändert (die Rundung verändert ganze Zahlen nicht). -/
@@ -138,7 +139,8 @@ example : rundeKaufm 5 2 = 3 ∧ rundeKaufm 7 3 = 2 ∧ rundeKaufm 8 3 = 3 := by
 
 /-- § 3 Abs 3 GehG: Die Sonderzahlung eines Kalendervierteljahres in Cent: 50 vH des Monatsbezuges des Auszahlungsmonats (`monatsbezug`),
     bei nicht ununterbrochenem Genuss des vollen Monatsbezuges nur der entsprechende Teil (`tageVoll` von `tageQuartal` Tagen, **Lesart** nach Tagen);
-    kaufmännisch auf ganze Cent gerundet (§ 7 Abs 3). -/
+    kaufmännisch auf ganze Cent gerundet (§ 7 Abs 3).
+    @key p3/abs3/satz1 @key p3/abs3/satz2 -/
 def sonderzahlung (monatsbezug tageVoll tageQuartal : Nat) : Nat :=
   rundeKaufm (monatsbezug * tageVoll) (2 * tageQuartal)
 
@@ -158,6 +160,13 @@ theorem sonderzahlung_nie_mehr_als_voll (m v q : Nat) (h : v ≤ q) :
 /-- Beispiel: 61 von 92 Tagen im vollen Genuss bei 3 000 Euro Monatsbezug: 994,57 Euro statt 1 500 Euro. -/
 example : sonderzahlung 300000 61 92 = 99457 ∧ sonderzahlung 300000 0 92 = 0 := by decide
 
+/-- § 3 Abs 3 Satz 3 GehG: Als Monat der Auszahlung gilt beim Ausscheiden aus dem Dienststand der Monat des Ausscheidens, sonst der Monat, in dem die
+    Sonderzahlung auszuzahlen ist.
+    @key p3/abs3/satz3 -/
+def monatDerAuszahlung (ausscheidensmonat : Option Nat) (auszahlungsmonat : Nat) : Nat := ausscheidensmonat.getD auszahlungsmonat
+
+example : monatDerAuszahlung (some 5) 6 = 5 ∧ monatDerAuszahlung none 6 = 6 := by decide
+
 /-! ## Auszahlungstage (§ 7 Abs 1 und 2) -/
 
 /-- Der Wochentag von `d` ist ein Werktag von Montag bis Freitag (`Datum.wochentag`: 0 ist Montag). Feiertage sind hier nicht berücksichtigt;
@@ -169,12 +178,14 @@ def vorherArbeitstag (arbeitstag : Datum → Bool) : Nat → Datum → Datum
   | 0, d => d
   | n + 1, d => if arbeitstag d then d else vorherArbeitstag arbeitstag n (vortag d)
 
-/-- § 7 Abs 1 GehG: Auszahlungstag des Monatsbezuges im Monat `monat` des Jahres `jahr`: der Erste oder der vorhergehende Arbeitstag. -/
+/-- § 7 Abs 1 GehG: Auszahlungstag des Monatsbezuges im Monat `monat` des Jahres `jahr`: der Erste oder der vorhergehende Arbeitstag.
+    @key p7/abs1 -/
 def auszahlungMonatsbezug (arbeitstag : Datum → Bool) (jahr monat : Nat) : Datum :=
   vorherArbeitstag arbeitstag 10 ⟨jahr, monat, 1⟩
 
 /-- § 7 Abs 2 GehG: Auszahlungstag der Sonderzahlung für das Kalendervierteljahr `quartal` (1 bis 4) des Jahres `jahr`: 1. März, 1. Juni,
-    1. September, 1. Dezember, sonst der vorhergehende Arbeitstag. -/
+    1. September, 1. Dezember, sonst der vorhergehende Arbeitstag.
+    @key p7/abs2/satz1 @key p7/abs2/satz2 -/
 def auszahlungSonderzahlung (arbeitstag : Datum → Bool) (jahr quartal : Nat) : Datum :=
   vorherArbeitstag arbeitstag 10 ⟨jahr, 3 * quartal, 1⟩
 
@@ -194,6 +205,30 @@ theorem auszahlung_am_ersten (arbeitstag : Datum → Bool) (j m : Nat) (h : arbe
     auszahlungMonatsbezug arbeitstag j m = ⟨j, m, 1⟩ := by
   simp [auszahlungMonatsbezug, vorherArbeitstag, h]
 
+/-- § 7 Abs 2 Satz 3 GehG: Gebühren nicht für alle Monate des Kalendervierteljahres Bezüge, ist die Sonderzahlung gemeinsam mit dem letzten
+    gebührenden Monatsbezug des Vierteljahres auszuzahlen (`letzterMonat`, sonst der Tag nach § 7 Abs 2 Satz 1 und 2).
+    @key p7/abs2/satz3 -/
+def auszahlungSonderzahlungBeiLuecke (arbeitstag : Datum → Bool) (jahr quartal : Nat) (letzterMonat : Option Nat) : Datum :=
+  match letzterMonat with
+  | none => auszahlungSonderzahlung arbeitstag jahr quartal
+  | some m => auszahlungMonatsbezug arbeitstag jahr m
+
+/-- Beispiele: Wer im zweiten Vierteljahr 2027 nur bis Mai Bezüge hat, erhält die Sonderzahlung mit dem Mai-Bezug (30. 4. 2027, weil der 1. 5. ein
+    Samstag ist), sonst am 1. 6. -/
+theorem gehg_sonderzahlung_mit_letztem_bezug :
+    auszahlungSonderzahlungBeiLuecke werktag 2027 2 (some 5) = ⟨2027, 4, 30⟩ ∧
+    auszahlungSonderzahlungBeiLuecke werktag 2027 2 none = ⟨2027, 6, 1⟩ := by
+  decide
+
+/-- § 7 Abs 4 GehG: Die Bezüge stehen rechtzeitig zur Verfügung, wenn die Überweisung spätestens am Auszahlungstag einlangt; ohne ein Konto, für das der
+    Beamte selbst zu sorgen hat, ist offen, was gilt.
+    @key p7/abs4/satz1 @key p7/abs4/satz2 -/
+def ueberweisungRechtzeitig (konto : Bool) (auszahlungstag eingang : Datum) : Grundlagen.Wertung.Wertung :=
+  if konto then Grundlagen.Wertung.Wertung.ofBool (le eingang auszahlungstag) else .offen
+
+example : ueberweisungRechtzeitig true ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ = .ja ∧ ueberweisungRechtzeitig true ⟨2027, 6, 1⟩ ⟨2027, 6, 2⟩ = .nein ∧
+    ueberweisungRechtzeitig false ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ = .offen := by decide
+
 /-! ## Anfall und Wirksamkeit (§ 6 Abs 1 bis 3) -/
 
 /-- Der Monatserste des Monats von `d`. -/
@@ -204,7 +239,8 @@ def folgemonatserster (d : Datum) : Datum :=
   if d.monat < 12 then ⟨d.jahr, d.monat + 1, 1⟩ else ⟨d.jahr + 1, 1, 1⟩
 
 /-- § 6 Abs 1 Satz 1 und Abs 3 GehG: Wirksam wird die Änderung mit dem auf den maßgebenden Tag `d` folgenden Monatsersten oder, wenn `d` selbst ein
-    Monatserster ist, mit diesem Tag. -/
+    Monatserster ist, mit diesem Tag.
+    @key p6/abs1/satz1 @key p6/abs3/satz1 -/
 def wirksamAb (d : Datum) : Datum := if d.tag = 1 then d else folgemonatserster d
 
 /-- Befund: Wirksamkeit ist immer an einem Monatsersten. -/
@@ -222,11 +258,13 @@ theorem le_wirksamAb (d : Datum) : le d (wirksamAb d) = true := by
     · simp [ht, hm, le]
 
 /-- § 6 Abs 1 GehG: Beginn des Anspruchs auf den Monatsbezug bei Dienstantritt am `antritt`. `ersterArbeitstag` sagt, dass der Dienst am ersten
-    Arbeitstag des Monats angetreten wird (Satz 2). -/
+    Arbeitstag des Monats angetreten wird (Satz 2).
+    @key p6/abs1/satz2 -/
 def anspruchsbeginn (antritt : Datum) (ersterArbeitstag : Bool) : Datum :=
   if ersterArbeitstag then monatserster antritt else wirksamAb antritt
 
-/-- § 6 Abs 2 GehG: Der Anspruch endet mit Ablauf des Monats des Ausscheidens aus dem Dienststand: letzter Tag des Anspruchs. -/
+/-- § 6 Abs 2 GehG: Der Anspruch endet mit Ablauf des Monats des Ausscheidens aus dem Dienststand: letzter Tag des Anspruchs.
+    @key p6/abs2 -/
 def anspruchsende (ausscheiden : Datum) : Datum := ⟨ausscheiden.jahr, ausscheiden.monat, tageImMonat ausscheiden.jahr ausscheiden.monat⟩
 
 /-- Beispiele (alle Ausgänge): Antritt am 15. 9. 2026 ergibt Bezug ab 1. 10. 2026; am 1. 9. 2026 ab 1. 9.; am 4. 1. 2027 als erstem Arbeitstag ab 1. 1. 2027;
@@ -247,7 +285,8 @@ theorem anspruchsbeginn_beispiele :
 def kinderzuschussJeKind : Nat := 1560
 
 /-- § 4 Abs 1 und 7 GehG: Der Kinderzuschuss für `kinder` Kinder, für die Familienbeihilfe bezogen wird (oder nur wegen einer gleichartigen ausländischen Beihilfe
-    nicht), in Cent; Abs 7: Er entfällt bei gänzlichem Entfall des Monatsbezuges (`bezugEntfaellt`). -/
+    nicht), in Cent; Abs 7: Er entfällt bei gänzlichem Entfall des Monatsbezuges (`bezugEntfaellt`).
+    @key p4/abs7 -/
 def kinderzuschuss (kinder : Nat) (bezugEntfaellt : Bool) : Nat := if bezugEntfaellt then 0 else kinder * kinderzuschussJeKind
 
 /-- Beispiele: Drei Kinder ergeben 46,80 Euro, kein Kind nichts, und beim gänzlichen Entfall des Monatsbezuges entfällt auch der Zuschuss. -/
@@ -265,7 +304,8 @@ structure Anspruchswerber where
   deriving DecidableEq, Repr
 
 /-- § 4 Abs 3 GehG: `a` geht `b` vor: zuerst der Haushalt, dann der früher entstandene Anspruch, dann die ältere Person (bei gleicher Anspruchsentstehung und gleichem
-    Alter geht keiner vor, `geht_vor a a` ist wahr, die Entscheidung bleibt offen). -/
+    Alter geht keiner vor, `geht_vor a a` ist wahr, die Entscheidung bleibt offen).
+    @key p4/abs3/satz2 @key p4/abs3/satz3 @key p4/abs3/satz4 -/
 def gehtVor (a b : Anspruchswerber) : Bool :=
   if a.haushalt != b.haushalt then a.haushalt
   else if a.entstanden != b.entstanden then lt a.entstanden b.entstanden
@@ -283,7 +323,8 @@ theorem gehtVor_beispiele :
 
 /-- § 4 Abs 5 und 6 GehG: Beginn des Kinderzuschusses. `entstehung` ist der Tag, an dem die Voraussetzungen entstehen, `fristbeginn` der Tag der Tatsache
     (oder, bei Nachweis späterer Kenntnis, der Kenntnis), `meldung` der Tag der Meldung. Rechtzeitig ist die Meldung binnen einem Monat (Fristende nach
-    `plusMonate`); dann gebührt der Zuschuss ab dem Monat der Entstehung, sonst ab dem der Meldung nächstfolgenden Monatsersten (oder dem Monatsersten selbst). -/
+    `plusMonate`); dann gebührt der Zuschuss ab dem Monat der Entstehung, sonst ab dem der Meldung nächstfolgenden Monatsersten (oder dem Monatsersten selbst).
+    @key p4/abs6/satz1 @key p4/abs6/satz2 @key p4/abs5 -/
 def kinderzuschussBeginn (entstehung fristbeginn meldung : Datum) : Datum :=
   if le meldung (plusMonate fristbeginn 1) then monatserster entstehung else wirksamAb meldung
 
@@ -306,7 +347,8 @@ theorem kinderzuschussBeginn_beispiele :
 /-! ## Teilbeschäftigung (§ 12e Abs 1) -/
 
 /-- § 12e Abs 1 GehG: Der Monatsbezug bei herabgesetzter Wochendienstzeit: der Anteil `teil` der Wochendienstzeit an der Vollbeschäftigung `voll`
-    (beide in derselben Einheit, etwa Minuten), kaufmännisch auf ganze Cent gerundet (§ 7 Abs 3). -/
+    (beide in derselben Einheit, etwa Minuten), kaufmännisch auf ganze Cent gerundet (§ 7 Abs 3).
+    @key p12e/abs1/s1/satz1 -/
 def teilbezug (monatsbezug teil voll : Nat) : Nat := rundeKaufm (monatsbezug * teil) voll
 
 /-- Befund: Der Monatsbezug einer Teilbeschäftigten ist nie höher als der Vollbezug. -/
@@ -331,7 +373,8 @@ example : teilbezug 352235 20 40 = 176118 ∧ teilbezug 352235 30 40 = 264176 �
 
 /-- § 6 Abs 6 GehG: Nachzahlung nach Aufhebung einer Kündigung oder Entlassung in Cent: Monatsbezug für `monate` Monate des aufgelösten Dienstverhältnisses; für die ersten drei Monate
     unterbleibt die Anrechnung (sie gebühren voll), für jeden weiteren Monat wird abgezogen, was durch anderweitige Verwendung erworben wurde (`anderweitigJeMonat`). Ein Monat
-    nach dem dritten bringt nie einen negativen Betrag und mindert die ersten drei Monate nicht. -/
+    nach dem dritten bringt nie einen negativen Betrag und mindert die ersten drei Monate nicht.
+    @key p6/abs6/satz1 @key p6/abs6/satz2 -/
 def nachzahlungNachAufhebung (monatsbezug monate anderweitigJeMonat : Nat) : Nat :=
   monatsbezug * min monate 3 + (monatsbezug * (monate - 3) - anderweitigJeMonat * (monate - 3))
 
@@ -375,12 +418,14 @@ inductive Rueckforderung where
   deriving DecidableEq, Repr
 
 /-- § 13a Abs 1 und 5 GehG: Rückforderbar ist der Übergenuss, soweit er nicht im guten Glauben empfangen wurde; in den Fällen des Abs 5 immer. Guter Glaube fehlt nach dem VwGH
-    schon bei objektivem Zweifel. -/
+    schon bei objektivem Zweifel.
+    @key p13a/abs1 @key p13a/abs5 -/
 def rueckforderung (u : Uebergenuss) : Rueckforderung :=
   if u.ausWiderrufRueckwirkung || u.objektivZweifel then .rueckforderbar u.betrag else .nichtRueckforderbar
 
 /-- § 13a Abs 2 GehG: Zahl der Monate, über die ein rückforderbarer Betrag bei einer monatlichen Rate (Parameter, nach den wirtschaftlichen Verhältnissen) durch Abzug
-    hereingebracht wird (aufgerundet; bei Rate 0 gibt es keine Tilgung, Ergebnis 0). -/
+    hereingebracht wird (aufgerundet; bei Rate 0 gibt es keine Tilgung, Ergebnis 0).
+    @key p13a/abs2/satz1 -/
 def ratenMonate (betrag rate : Nat) : Nat := if rate = 0 then 0 else (betrag + rate - 1) / rate
 
 /-- Befund: Die Raten decken den Betrag: Zahl der Monate mal Rate ist mindestens der Betrag. -/
