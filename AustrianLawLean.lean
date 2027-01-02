@@ -4171,6 +4171,7 @@ import AustrianLawLean.Fragen.WohnPflegeheimeWien
 import AustrianLawLean.Fragen.Wohnungseigentum
 import AustrianLawLean.Fragen.Wohnungskauf
 import AustrianLawLean.Fragen.WohnungUndGeheimnis
+import AustrianLawLean.Fragen.WrEnergieeffizienz
 import AustrianLawLean.Fragen.WrLandarbeitsOrganisation
 import AustrianLawLean.Fragen.WrSBBG
 import AustrianLawLean.Fragen.WWFSGMietzins
@@ -9321,6 +9322,7 @@ import AustrianLawLean.WrBO.Querschnitt
 import AustrianLawLean.WrBuG.Ausschank
 import AustrianLawLean.WrBuG.Betrieb
 import AustrianLawLean.WrBuG.Standort
+import AustrianLawLean.WrEEffG.Oeffentliche
 import AustrianLawLean.WrFFG.Besuchspflicht
 import AustrianLawLean.WrFischG.Aufsicht
 import AustrianLawLean.WrFischG.Ausschuss
