@@ -8,7 +8,7 @@ import AustrianLawLean.BDG.Schulaufsicht
 Fassung: RIS, geltende Fassung am 1. Jänner 2027, CC BY 4.0. Beamten-Dienstrechtsgesetz 1979 (BDG 1979),
 Gesetzesnummer `10008470`: Anl 1 Z 19 (`NOR40047492`), Z 20 (`NOR40047493`), Z 21 und 21a (`NOR40060990`), Z 22a bis 22c
 (`NOR40246022`), Z 23 (`NOR40250430`), Z 24 (`NOR40250431`), Z 25 (`NOR40206418`), Z 26 (`NOR40265587`), Z 27 (`NOR40206420`),
-Z 28 (`NOR40212036`), Z 29 (`NOR40212037`).
+Z 28 (`NOR40212036`), Z 29 (`NOR40212037`); § 202 (`NOR40133743`).
 
 Personenkreis: Beamtinnen und Beamte des Bundes an Universitäten, Pädagogischen Hochschulen, Schulen, im
 Schulqualitätsmanagement und in der Fachinspektion. Landeslehrpersonen richten sich nach dem LDG 1984, Vertragslehrpersonen

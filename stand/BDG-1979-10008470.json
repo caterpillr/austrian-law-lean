@@ -3281,6 +3281,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-01",
       "dateien": [
+        "AustrianLawLean/BDG/Anlage1LehrDienst.lean",
         "AustrianLawLean/BDG/LehrerBewerbung.lean"
       ]
     },
