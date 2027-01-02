@@ -366,6 +366,12 @@ import AustrianLawLean.AerzteG.Bundeshaushalt
 import AustrianLawLean.AerzteG.Bundeskammer
 import AustrianLawLean.AerzteG.Bundesorgane
 import AustrianLawLean.AerzteG.Dienstleistung
+import AustrianLawLean.AerzteG.Disziplinarermittlung
+import AustrianLawLean.AerzteG.Disziplinarrat
+import AustrianLawLean.AerzteG.Disziplinarstrafen
+import AustrianLawLean.AerzteG.Disziplinarvergehen
+import AustrianLawLean.AerzteG.Disziplinarverhandlung
+import AustrianLawLean.AerzteG.Disziplinarvollzug
 import AustrianLawLean.AerzteG.Dokumentation
 import AustrianLawLean.AerzteG.Erloeschen
 import AustrianLawLean.AerzteG.Facharztausbildung
@@ -2958,6 +2964,7 @@ import AustrianLawLean.Fragen.Absetzbetraege
 import AustrianLawLean.Fragen.Adoption
 import AustrianLawLean.Fragen.AerzteAusbildung
 import AustrianLawLean.Fragen.AerzteBehandlung
+import AustrianLawLean.Fragen.AerzteDisziplinar
 import AustrianLawLean.Fragen.AerzteKammerStrafen
 import AustrianLawLean.Fragen.AerzteKammerUndFonds
 import AustrianLawLean.Fragen.Aktivitaetsfreibetrag
