@@ -1661,6 +1661,7 @@ import AustrianLawLean.BgldHKG.Strafen
 import AustrianLawLean.BgldHKG.Ueberpruefung
 import AustrianLawLean.BgldHKV.Laerm
 import AustrianLawLean.BgldHKV.Ueberpruefung
+import AustrianLawLean.BgldHStG.Haushaltsstabilitaet
 import AustrianLawLean.BgldIPPC.Aenderung
 import AustrianLawLean.BgldIPPC.Betreiberpflichten
 import AustrianLawLean.BgldIPPC.Geltung
@@ -3740,6 +3741,7 @@ import AustrianLawLean.Fragen.Rettungsdienst3
 import AustrianLawLean.Fragen.Rettungsdienst4
 import AustrianLawLean.Fragen.RettungsdienstBurgenland
 import AustrianLawLean.Fragen.RettungsdienstVertiefung
+import AustrianLawLean.Fragen.RisikoaverseFinanzgebarung
 import AustrianLawLean.Fragen.RueckforderungAllaussagen
 import AustrianLawLean.Fragen.RuecktrittFreieTage
 import AustrianLawLean.Fragen.RufbereitschaftUndStundenaufzeichnung
@@ -6077,6 +6079,7 @@ import AustrianLawLean.NOeCPG.Ausstattung
 import AustrianLawLean.NOeCPG.Errichtung
 import AustrianLawLean.NOeCPG.Strafen
 import AustrianLawLean.NOeCPG.Verfahren
+import AustrianLawLean.NOeFinMindest.Risikoaversion
 import AustrianLawLean.NOeFischG.Fischereirecht
 import AustrianLawLean.NOeFischG.Fischerkarte
 import AustrianLawLean.NOeFTG.Fristen
@@ -6720,6 +6723,7 @@ import AustrianLawLean.SbgCampG.Strafen
 import AustrianLawLean.SbgCampG.Uebergang
 import AustrianLawLean.SbgCampG.Verfahren
 import AustrianLawLean.SbgCampG.Wohnmobil
+import AustrianLawLean.SbgFinGebG.Finanzgeschaeft
 import AustrianLawLean.SbgFischG.Bewirtschaftung
 import AustrianLawLean.SbgFischG.Eignung
 import AustrianLawLean.SbgFischG.Fischkarte
