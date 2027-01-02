@@ -17,10 +17,12 @@ Gelesen: § 12 Abs 1 (Inkrafttreten 1. März 2003). Die Fassung von § 7 gilt ab
 Zählweise und Lesarten:
 * „innerhalb von zwei Monaten“ (Abs 1) und „innerhalb von drei Monaten“ (Abs 3) rechnen ab der Übersendung; das Ende ist der gleiche Tag im
   Monat, bei fehlendem Tag der letzte des Monats (`Datum.plusMonate`).
-* Der Text sagt nicht, ob ein Fristende auf Samstag, Sonntag oder Feiertag verschoben wird (§ 903 ABGB, § 33 AVG). Deshalb gibt ein Eingang nach dem
-  rechnerischen Ende `offen`, nie `nein`.
-* Frühjahr 2020: Fristen der Behörden können durch das COVID-19-Verwaltungsverfahrensgesetz-Begleitgesetz gehemmt gewesen sein. Das ist nicht gelesen.
-  Deshalb sagt das Modell nie `nein`, sondern nur `ja` bis zum rechnerischen Ende und sonst `offen` (`tirLRH_aeusserung_nie_sicher_verspaetet`).
+* Der Text sagt nicht, ob ein Fristende auf Samstag, Sonntag oder Feiertag verschoben wird (§ 903 ABGB, § 33 AVG). Deshalb bleibt ein Eingang bis sieben Tage
+  nach dem rechnerischen Ende `offen`; erst danach `nein`. Die sieben Tage sind eine Annahme, die eine Verschiebung über Wochenende und Feiertage deckt;
+  die Verschiebung selbst ist nicht gelesen.
+* Frühjahr 2020 bis Mitte 2021: Fristen können durch das COVID-19-Verwaltungsverfahrensgesetz-Begleitgesetz gehemmt gewesen sein. Das ist nicht gelesen.
+  Endet eine Frist in diesem Zeitraum, sagt das Modell nie `nein` (`covidFenster`; `tirLRH_aeusserung_nein_nach_fenster`).
+* Abs 3 Satz 2 setzt die drei Monate für die Stellungnahme und die Mitteilung der Maßnahmen; die Lesart verbindet beides mit derselben Frist.
 * „spätestens zwölf Monate nach der Behandlung“ (Abs 2) rechnet ab der Behandlung im Landtag.
 * Abs 2 verlangt den Maßnahmenbericht nur, wenn der Bericht „ausdrücklich als solche bezeichnete Empfehlungen“ enthält („so“: hinreichende Bedingung).
   Fehlen sie, sagt der Text nichts: dann `offen`, nie `nein`.
@@ -57,9 +59,16 @@ def fassungAb : Datum := ⟨2019, 1, 1⟩
 /-- Ein Vorgang gehört zur gelesenen Fassung, wenn er am 1. Jänner 2019 oder später liegt. -/
 def inFassung (d : Datum) : Bool := Datum.le fassungAb d
 
-/-- `ja`, wenn der Eingang bis zum rechnerischen Ende reicht. Danach `offen`, weil die Verschiebung des Fristendes nicht entschieden ist. -/
+/-- Fristen, die in die Zeit der COVID-19-Hemmung fallen (2020 bis Mitte 2021, nicht gelesen): kein `nein`. -/
+def covidFenster (ende : Datum) : Bool :=
+  Datum.le ⟨2020, 3, 22⟩ ende && Datum.le ende ⟨2021, 6, 30⟩
+
+/-- `ja`, wenn der Eingang bis zum rechnerischen Ende reicht. Bis sieben Tage danach, und in einem COVID-Fenster, `offen`
+(Verschiebung und Hemmung nicht entschieden); später `nein`. -/
 def rechtzeitigBis (ende eingang : Datum) : Wertung :=
-  if Datum.le eingang ende then .ja else .offen
+  if Datum.le eingang ende then .ja
+  else if covidFenster ende || Datum.le eingang (Datum.plusTage ende 7) then .offen
+  else .nein
 
 /-- § 7 Abs 1 Satz 2: Äußerung der Landesregierung zum vorläufigen Ergebnis innerhalb von zwei Monaten ab Übersendung.
 @key p7/abs1/satz2 -/
@@ -75,7 +84,7 @@ def buergermeisterRechtzeitig (uebersendung eingang : Datum) : Wertung :=
 inductive Massnahmenfrist where
   /-- Der Bericht ist spätestens an diesem Datum vorzulegen. -/
   | frist (spaetestens : Datum)
-  /-- Der Text legt für diesen Fall keine Frist fest. -/
+  /-- Der Text legt für diesen Fall keine Frist fest, oder die Fassung ist nicht gelesen. -/
   | offen
 
 /-- § 7 Abs 2 Satz 2: zwölf Monate nach der Behandlung im Landtag, wenn der Bericht ausdrücklich Empfehlungen an die Landesregierung enthält.
@@ -104,19 +113,19 @@ def taetigkeitsberichtRechtzeitig (kalenderjahr : Nat) (eingang : Datum) : Wertu
 Die Daten sind Rechenbeispiele. -/
 
 theorem tirLRH_aeusserung_zwei_monate :
-    aeusserungRechtzeitig ⟨2021, 3, 1⟩ ⟨2021, 5, 1⟩ = .ja ∧
-    aeusserungRechtzeitig ⟨2021, 3, 1⟩ ⟨2021, 5, 2⟩ = .offen := by
+    aeusserungRechtzeitig ⟨2022, 3, 1⟩ ⟨2022, 5, 1⟩ = .ja ∧
+    aeusserungRechtzeitig ⟨2022, 3, 1⟩ ⟨2022, 5, 2⟩ = .offen := by
   decide
 
 theorem tirLRH_aeusserung_vor_fassung :
     aeusserungRechtzeitig ⟨2018, 3, 1⟩ ⟨2018, 3, 2⟩ = .offen := by
   decide
 
-/-- Nach dem rechnerischen Ende ist eine Äußerung nie sicher verspätet: die Verschiebung ist offen. -/
-theorem tirLRH_aeusserung_nie_sicher_verspaetet (u e : Datum) :
-    aeusserungRechtzeitig u e ≠ .nein := by
-  unfold aeusserungRechtzeitig rechtzeitigBis
-  split <;> (try split) <;> simp
+/-- Erst nach dem Verschiebungsfenster von sieben Tagen ist die Äußerung verspätet; in der COVID-Zeit bleibt sie `offen`. -/
+theorem tirLRH_aeusserung_nein_nach_fenster :
+    aeusserungRechtzeitig ⟨2022, 3, 1⟩ ⟨2022, 5, 10⟩ = .nein ∧
+    aeusserungRechtzeitig ⟨2020, 3, 1⟩ ⟨2020, 7, 10⟩ = .offen := by
+  decide
 
 theorem tirLRH_massnahmen_ohne_empfehlung :
     massnahmenFrist ⟨2020, 6, 1⟩ false = .offen := rfl

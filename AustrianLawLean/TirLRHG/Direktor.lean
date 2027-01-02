@@ -19,10 +19,11 @@ der Text enthält keine Übergangsregel dafür. Die Funktion sagt deshalb für V
 
 Lesarten:
 * Der Tag der Vollendung des 65. Lebensjahres hängt an einer Lesart (`Grundlagen/Vollendung`: Tag vor dem Geburtstag oder Geburtstag).
-  Geht das Monat oder Jahr der Vollendung auseinander, ist das Ende `offen`.
+* Liegt das Ende zwischen zwei Monatsenden (die Lesarten ergeben verschiedene Monate), ist nur der Stichtag zwischen den beiden `offen`:
+  bis zum früheren Monatsende `nein`, nach dem späteren `ja`.
 * Die Funktion endet „mit dem Ablauf des Monats“: am letzten Tag des Monats ist der Direktor noch im Amt; am folgenden Tag nicht mehr.
 * Lit d des Abs 2 („in den letzten fünf Jahren war“): Lesart, dass die Frist vom Ende der Mitgliedschaft an rückwärts läuft;
-  die Grenze selbst (genau fünf Jahre) ist `offen`.
+  die Grenze selbst (genau fünf Jahre) ist `offen`. Vor dem 24. Mai 2013 (Beginn der gelesenen Fassung von lit d) sagt die Funktion `offen`.
 * `nein` in `ausAltersGrund` heißt nur ‚die Altersregel beendet die Funktion noch nicht‘; Verzicht, Abberufung und der Wegfall anderer
   Voraussetzungen sind nicht gerechnet.
 
@@ -32,7 +33,7 @@ Lesarten:
 @nicht-modelliert p9/abs2/lita: fachliche Vorbildung und Erfahrung; Tatsachen der Person (Eingabe), keine Rechenregel.
 @nicht-modelliert p9/abs2/litb: Wählbarkeit zum Tiroler Landtag; Tatsache (Eingabe).
 @nicht-modelliert p9/abs2/litc: keine Zugehörigkeit zu einem allgemeinen Vertretungskörper; Tatsache (Eingabe).
-@nicht-modelliert p9/abs2/lite: keine Leitung von Unternehmen, die der Kontrolle unterliegen; Tatsache (Eingabe).
+@nicht-modelliert p9/abs2/lite: keine Leitung und Verwaltung von Unternehmen, die der Kontrolle unterliegen, oder sonstiger auf Gewinn gerichteter Unternehmen; Tatsache (Eingabe).
 @nicht-modelliert p9/abs3: Gelöbnis vor dem Landtagspräsidenten; keine Frist.
 @nicht-modelliert p9/abs4: privatrechtliches Dienstverhältnis, das mit der Funktion endet; kein Rechenergebnis.
 @nicht-modelliert p9/abs5: Dienstklasse und Verwendungszulage nach Landesbeamten- oder Landesbedienstetengesetz; Gehaltstabellen, keine Rechnung im Modell.
@@ -53,33 +54,41 @@ open AustrianLawLean.Grundlagen.Wertung
 /-- Beginn der geltenden Fassung von § 9 Abs 7 lit d (LGBl. Nr. 25/2023). -/
 def fassungAb : Datum := ⟨2023, 3, 25⟩
 
-/-- Der letzte Tag des Monats, in dem das 65. Lebensjahr vollendet wird. `none`, wenn die zwei Lesarten verschiedene Monate ergeben. -/
-def monatsEnde (geburt : Datum) : Option Datum :=
-  (Vollendung.eindeutig (fun l =>
-      ((Vollendung.tag l geburt 65).jahr, (Vollendung.tag l geburt 65).monat))).map
-    (fun p => ⟨p.1, p.2, Datum.tageImMonat p.1 p.2⟩)
+/-- Der Monat, in dem das 65. Lebensjahr nach einer Lesart vollendet wird, mit dem letzten Tag dieses Monats als Ende. -/
+def vollendungsMonatsEnde (l : Vollendung.Lesart) (geburt : Datum) : Datum :=
+  let t := Vollendung.tag l geburt 65
+  ⟨t.jahr, t.monat, Datum.tageImMonat t.jahr t.monat⟩
 
-/-- § 9 Abs 7 lit d: `ja`, wenn der Stichtag nach dem Monatsende der Vollendung des 65. Lebensjahres liegt;
-`nein`, wenn nicht (nur für diesen Grund); `offen` bei Vollendung vor dem 25. März 2023 oder bei zwei Monaten.
+/-- § 9 Abs 7 lit d: `nein`, wenn der Stichtag bis zum frühesten möglichen Monatsende liegt; `ja`, wenn er nach dem spätesten liegt;
+sonst `offen`. Bei Vollendung vor dem 25. März 2023 `offen` (keine Übergangsregel im Text).
 @key p9/abs7/litd -/
 def ausAltersGrund (geburt stichtag : Datum) : Wertung :=
   if Datum.le fassungAb (Vollendung.tag .ablaufVortag geburt 65) then
-    match monatsEnde geburt with
-    | some e => if Datum.lt e stichtag then .ja else .nein
-    | none => .offen
+    let frueh := vollendungsMonatsEnde .ablaufVortag geburt
+    let spaet := vollendungsMonatsEnde .geburtstag geburt
+    if Datum.le stichtag frueh then .nein
+    else if Datum.lt spaet stichtag then .ja
+    else .offen
   else
     .offen
 
-/-- § 9 Abs 2 lit d: „ist oder in den letzten fünf Jahren war“ (Gegenstand: Regierungsmitglied). `ende` ist das Ende der letzten Mitgliedschaft,
-`none`, wenn die Person derzeit Mitglied ist. Ergebnis `ja`: kein Hindernis nach lit d; `nein`: Hindernis; `offen` genau fünf Jahre nach dem Ende.
+/-- Beginn der gelesenen Fassung von § 9 Abs 2 lit d (unverändert gegenüber 2013 bis heute). -/
+def fassungAbLitD : Datum := ⟨2013, 5, 24⟩
+
+/-- § 9 Abs 2 lit d: „ist oder in den letzten fünf Jahren war“ (Regierungsmitglied). `ende` ist das Ende der letzten Mitgliedschaft,
+`none`, wenn die Person derzeit Mitglied ist. Ergebnis `ja`: kein Hindernis nach lit d (im Sinne von „nicht wählbar“ nach diesem Grund
+gibt es dann kein Hindernis); `nein`: Hindernis; `offen` genau fünf Jahre nach dem Ende und vor dem 24. Mai 2013.
 @key p9/abs2/litd -/
 def vorigeMitgliedschaftFrist (ende : Option Datum) (wahl : Datum) : Wertung :=
-  match ende with
-  | none => .nein
-  | some e =>
-    if Datum.lt wahl (Datum.plusJahre e 5) then .nein
-    else if wahl = Datum.plusJahre e 5 then .offen
-    else .ja
+  if Datum.le fassungAbLitD wahl then
+    match ende with
+    | none => .nein
+    | some e =>
+      if Datum.lt wahl (Datum.plusJahre e 5) then .nein
+      else if wahl = Datum.plusJahre e 5 then .offen
+      else .ja
+  else
+    .offen
 
 /-! ## Beispiele -/
 
@@ -95,9 +104,12 @@ theorem tirLRH_direktor_zweiter_mai :
     ausAltersGrund ⟨1960, 5, 2⟩ ⟨2025, 6, 1⟩ = .ja := by
   decide
 
-/-- Geboren am 1. Mai 1960: die Lesarten ergeben April oder Mai 2025, also `offen`. -/
+/-- Geboren am 1. Mai 1960: die Lesarten ergeben April oder Mai 2025. Bis 30. April 2025 `nein`, ab 1. Juni 2025 `ja`,
+dazwischen `offen` (nur die Tage im Mai, an denen die Lesarten auseinandergehen). -/
 theorem tirLRH_direktor_lesarten_offen :
-    ausAltersGrund ⟨1960, 5, 1⟩ ⟨2025, 6, 1⟩ = .offen := by
+    ausAltersGrund ⟨1960, 5, 1⟩ ⟨2025, 4, 30⟩ = .nein ∧
+    ausAltersGrund ⟨1960, 5, 1⟩ ⟨2025, 5, 15⟩ = .offen ∧
+    ausAltersGrund ⟨1960, 5, 1⟩ ⟨2025, 6, 1⟩ = .ja := by
   decide
 
 /-- Vollendung am 14. oder 15. März 2023, vor dem 25. März 2023: `offen` (keine Übergangsregel im Text). -/
@@ -113,5 +125,8 @@ theorem tirLRH_mitgliedschaft_grenze :
 
 theorem tirLRH_mitgliedschaft_derzeit :
     vorigeMitgliedschaftFrist none ⟨2025, 1, 2⟩ = .nein := rfl
+
+theorem tirLRH_mitgliedschaft_vor_2013 :
+    vorigeMitgliedschaftFrist none ⟨2010, 1, 1⟩ = .offen := rfl
 
 end AustrianLawLean.TirLRHG.Direktor

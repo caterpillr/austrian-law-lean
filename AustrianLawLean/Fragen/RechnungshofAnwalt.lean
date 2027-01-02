@@ -31,16 +31,17 @@ theorem frage_tirLRH_viertel_dritte_mal : verlangenWirksam 36 (.viertel 9 2) = f
   decide
 
 open AustrianLawLean.TirLRHG.Berichte in
-/-- **Frage:** Ist der Bericht über die Prüfung einer Gemeinde mit 9.000 Einwohnern im Jahr 2025 rechtzeitig, wenn er am 31. Dezember 2025 dem Gemeinderat vorliegt?
-    **Antwort:** Ja, der Bericht ist spätestens bis 31. Dezember des Jahres der Prüfung vorzulegen (§ 7 Abs 4). Ein Eingang am 1. Jänner 2026 wäre
-    nach dem Wortlaut eine Frage der Verschiebung des Fristendes, die das Modell offen lässt. -/
+/-- **Frage:** Ist in Tirol der Bericht über die Prüfung einer Gemeinde mit 9.000 Einwohnern aus dem Jahr 2025 rechtzeitig, wenn er am 31. Dezember 2025
+    dem Gemeinderat und der Landesregierung vorliegt?
+    **Antwort:** Ja, der Bericht ist spätestens bis 31. Dezember des Jahres der Prüfung dem Gemeinderat und der Landesregierung vorzulegen
+    (§ 7 Abs 4 Landesrechnungshofgesetz). Ein Eingang am 1. Jänner 2026 wäre eine Frage der Verschiebung des Fristendes, die das Modell offen lässt. -/
 theorem frage_tirLRH_bericht_jahresende : gemeindeBerichtRechtzeitig 2025 ⟨2025, 12, 31⟩ = .ja := by
   decide
 
 open AustrianLawLean.TirLRHG.Direktor in
 /-- **Frage:** Ist der Direktor des Landesrechnungshofes Tirol am 1. Juni 2025 noch im Amt, wenn er am 10. Mai 1960 geboren ist?
-    **Antwort:** Nein, er ist nicht mehr im Amt: die Funktion endet mit dem Ablauf des Monats Mai 2025, in dem er 65 wird (§ 9 Abs 7 lit d, Fassung ab 25. März 2023).
-    Ist das Ende nur aus der Altersregel, ist das Modell auf diesen Grund beschränkt. -/
+    **Antwort:** Nein, er ist nicht mehr im Amt: die Funktion endete mit dem Ablauf des Monats Mai 2025, in dem er 65 Jahre alt wurde
+    (§ 9 Abs 7 lit d Landesrechnungshofgesetz Tirol, Fassung ab 25. März 2023). Das gilt nur für diesen Grund. -/
 theorem frage_tirLRH_direktor_alter : ausAltersGrund ⟨1960, 5, 10⟩ ⟨2025, 6, 1⟩ = .ja := by
   decide
 
@@ -49,8 +50,8 @@ theorem frage_tirLRH_direktor_alter : ausAltersGrund ⟨1960, 5, 10⟩ ⟨2025, 
 open AustrianLawLean.NOeVAZ in
 /-- **Frage:** Kann ich mich bei der Volksanwaltschaft über eine Entscheidung der Landesverwaltung in Niederösterreich beschweren,
     wenn gegen diese Entscheidung noch eine Berufung offen steht?
-    **Antwort:** Nein, soweit für diesen Mißstand noch ein Rechtsmittel zur Verfügung steht (§ 2 Abs 1). Nach Ablauf des Rechtsmittels ist die Beschwerde möglich,
-    wenn Sie betroffen sind. -/
+    **Antwort:** Nein, soweit für diesen Mißstand noch ein Rechtsmittel zur Verfügung steht (§ 2 Abs 1: „soweit ihm ein Rechtsmittel nicht oder nicht mehr
+    zur Verfügung steht“). Die Beschwerde ist zulässig, sobald das Rechtsmittel weggefallen ist und Sie betroffen sind. -/
 theorem frage_noeVAZ_rechtsmittel_offen : beschwerdeZulaessig true true true = .nein := by
   rfl
 
