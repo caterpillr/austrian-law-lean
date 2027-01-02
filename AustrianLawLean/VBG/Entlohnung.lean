@@ -3,10 +3,12 @@ import AustrianLawLean.GehG.Gehaltsschema
 /-!
 # Vertragsbedienstete des Bundes: Monatsentgelt im Entlohnungsschema v, Vorrückung, Teilzeit, besonderer Vorbildungsausgleich (§§ 19, 21, 71, 77 VBG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Vertragsbedienstetengesetz 1948 (VBG, Gesetzesnummer 10008115)
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0, am Text der Fassung vom 1. Jänner 2027 wieder gelesen (dieselben Dokumentnummern, die Beträge stimmen überein). Vertragsbedienstetengesetz 1948 (VBG, Gesetzesnummer 10008115)
 § 19 (`NOR40172464`), § 21 (`NOR40133907`), § 71 (`NOR40274556`, Fassungsbeginn 1. Juli 2026), § 77 (`NOR40172501`). Eine Fassung dieser Paragraphen mit Wirkung
 ab 1. Jänner 2027 oder später ist im RIS nicht kundgemacht (Abfrage mit Fassungsdatum 1. 6. 2027: dieselben Dokumentnummern); ein Abschluss für 2027 ist nicht
-bekannt und nicht modelliert. Die Beendigung des Dienstverhältnisses steht im Modul `VBG.Beendigung`, die Entlohnungsschemata I und II in `VBG.Entgeltschemata`, der Vorbildungsausgleich
+bekannt und nicht modelliert. Personenkreis: Vertragsbedienstete des Bundes; die §§ 71 und 77 betreffen die Entlohnungsschemata v und h (§ 64). Beamtinnen und Beamte sowie Landes- und Gemeindebedienstete fallen nicht darunter.
+
+Die Beendigung des Dienstverhältnisses steht im Modul `VBG.Beendigung`, die Entlohnungsschemata I und II in `VBG.Entgeltschemata`, der Vorbildungsausgleich
 und die Überstellung in `VBG.Einstufung`, Anfall, Auszahlung und Verjährung in `VBG.Bezuege`.
 
 Zitate:
@@ -28,6 +30,8 @@ Zitate:
   zusätzlich zu einem allfälligen Vorbildungsausgleich nach § 15 um zwei Jahre, solange sie oder er keine abgeschlossene Hochschulbildung gemäß Anlage 1 Z 1.12 oder Z 1.12a BDG 1979 aufweist (besonderer
   Vorbildungsausgleich). (2) Schließt eine Vertragsbedienstete oder ein Vertragsbediensteter nach Abs. 1 später eine Hochschulbildung gemäß Anlage 1 Z 1.12 oder Z 1.12a BDG 1979 ab oder wird sie oder er in
   eine andere Entlohnungsgruppe überstellt, ist ihr oder sein Besoldungsdienstalter um zwei Jahre zu verbessern.“
+
+* **§ 71 Abs 2 VBG (Auszug):** „Das Monatsentgelt des vollbeschäftigten Vertragsbediensteten des Entlohnungsschemas h wird durch die Entlohnungsgruppe und in ihr durch die Entlohnungsstufe bestimmt“ (alle 21 Stufen als `monatsentgeltTabelleH`).
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -59,9 +63,9 @@ Die Stufe im besonderen Vorbildungsausgleich wird nur für eine nicht gedeckelte
 ## Nicht modelliert
 
 @nicht-modelliert 10008115/p71/abs1a/satz2: Die Stufe in der höheren Gruppe nach §§ 15 und 77 ist Eingabe (höherer Betrag als Parameter)
-@nicht-modelliert 10008115/p71/abs2: Monatsentgelt des Entlohnungsschemas h (handwerkliche Verwendung), Tabelle in einem späteren Paket
 
-* Die Entlohnungsstufe in der höheren Gruppe bei vorübergehender Verwendung (§ 71 Abs 1a Satz 2 mit §§ 15, 77: Parameter), das Entlohnungsschema h (§ 71 Abs 2) und die fixen Monatsentgelte (§ 74), Funktionszulagen und andere Zulagen.
+* Die Entlohnungsstufe in der höheren Gruppe bei vorübergehender Verwendung (§ 71 Abs 1a Satz 2 mit §§ 15, 77: Parameter), und die Vorrückung im Entlohnungsschema h, die wie in Schema v über `stufeAm` läuft. Die fixen Monatsentgelte (§ 74), die Funktionszulage (§ 73) und andere Zulagen stehen in
+  `VBG.VerwaltungBezuege`.
 * Die Anrechnung von Vordienstzeiten (§ 26 VBG), die Einstufung in die Entlohnungsgruppe selbst.
 * Die Pensionsversicherung (ASVG, nicht PG 1965).
 * Die Anpassung der Entgelte nach 2026 (Gehaltsabschlüsse): im RIS nicht kundgemacht.
@@ -72,7 +76,7 @@ Beispieldaten.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 19, 21, 71, 77 VBG (Monatsentgelt Entlohnungsschema v, Vorrückung, Teilentgelt, besonderer Vorbildungsausgleich) | `vbg_teilzeit_vertretung_nur_ohne_eigene_abgeltung`, `vbg_stufe_ueber_letztem_betrag_offen`, `monatsentgeltTabelle_steigend`, `vbg_stufe_wie_beamte`, `teilentgelt_nie_mehr_als_voll`, `hoehereVerwendungEntgelt_beispiele`, `ohne_hochschulbildung_eine_stufe_weniger`, `v1_unter_zwei_jahren_stufe_eins`, `v1_stufe3_gegen_stufe2`
+-- Modultabelle: §§ 19, 21, 71, 77 VBG (Monatsentgelt der Entlohnungsschemata v und h, Vorrückung, Teilentgelt, besonderer Vorbildungsausgleich) | `vbg_teilzeit_vertretung_nur_ohne_eigene_abgeltung`, `vbg_stufe_ueber_letztem_betrag_offen`, `monatsentgeltTabelle_steigend`, `vbg_stufe_wie_beamte`, `teilentgelt_nie_mehr_als_voll`, `hoehereVerwendungEntgelt_beispiele`, `ohne_hochschulbildung_eine_stufe_weniger`, `v1_unter_zwei_jahren_stufe_eins`, `v1_stufe3_gegen_stufe2`, `vbg_schema_h_spaltensummen`
 
 namespace AustrianLawLean.VBG.Entlohnung
 
@@ -186,6 +190,49 @@ theorem v1_stufe3_gegen_stufe2 :
     monatsentgelt .v1 3 = some 427870 ∧ monatsentgelt .v1 2 = some 402910 ∧
     (427870 - 402910 : Nat) = 24960 := by
   decide
+
+/-- § 77 Abs 2 VBG: Um wie viele Monate ist das Besoldungsdienstalter zu verbessern? Nur wer unter dem Abzug nach Abs 1 steht (`unterAbzug`), bei einem
+    späteren Abschluss einer Hochschulbildung oder bei der Überstellung in eine andere Entlohnungsgruppe.
+    @key 10008115/p77/abs2 -/
+def besondererAusgleichVerbesserungMonate (unterAbzug hochschulabschlussNachtraeglich ueberstelltInAndereGruppe : Bool) : Nat :=
+  if unterAbzug && (hochschulabschlussNachtraeglich || ueberstelltInAndereGruppe) then 24 else 0
+
+/-- Beispiele (alle Ausgänge): Abschluss oder Überstellung verbessern um zwei Jahre, ohne Abzug nichts. -/
+example : besondererAusgleichVerbesserungMonate true true false = 24 ∧ besondererAusgleichVerbesserungMonate true false true = 24 ∧
+    besondererAusgleichVerbesserungMonate true false false = 0 ∧ besondererAusgleichVerbesserungMonate false true true = 0 := by decide
+
+/-! ## Entlohnungsschema h (§ 71 Abs 2) -/
+
+/-- Entlohnungsgruppen des Entlohnungsschemas h (handwerklicher Dienst, § 65 Abs 1). -/
+inductive EntlohnungsgruppeH where
+  | h1
+  | h2
+  | h3
+  | h4
+  | h5
+  deriving DecidableEq, Repr
+
+/-- § 71 Abs 2 VBG: Das Monatsentgelt des vollbeschäftigten Vertragsbediensteten des Entlohnungsschemas h in Cent je Entlohnungsstufe 1 bis 21.
+    Beträge aus dem RIS-Text vom 1. 1. 2027. @key 10008115/p71/abs2 -/
+def monatsentgeltTabelleH : EntlohnungsgruppeH → List Nat
+  | .h1 => [257500, 261800, 267200, 271500, 275810, 280280, 284580, 289160, 293600, 298130, 303140, 308010, 313030, 317930, 322800, 327800, 332670, 337710, 342730, 347560, 350150]
+  | .h2 => [247690, 251100, 254490, 258160, 261560, 265230, 268610, 272290, 275810, 279480, 283010, 286680, 290480, 294790, 299260, 304300, 309310, 314190, 319210, 324070, 326660]
+  | .h3 => [243060, 246170, 249720, 253190, 256710, 260230, 263770, 267320, 270840, 274380, 278040, 281580, 285230, 288760, 292310, 296090, 299840, 304160, 308310, 314740, 319050]
+  | .h4 => [238320, 241010, 243430, 246040, 248830, 251620, 254360, 257250, 259850, 262610, 265230, 267820, 270720, 273330, 275930, 278680, 281320, 284060, 287060, 290720, 293220]
+  | .h5 => [233590, 235660, 237530, 239500, 241560, 243430, 245420, 247330, 249080, 250850, 252530, 254360, 256330, 258020, 259720, 261560, 263510, 265230, 267040, 268750, 269660]
+
+/-- § 71 Abs 2 VBG: Das Monatsentgelt in Cent im Schema h in der Stufe `stufe` (ab 1); `none`, wenn kein Betrag angeführt ist. -/
+def monatsentgeltH (g : EntlohnungsgruppeH) (stufe : Nat) : Option Nat :=
+  if stufe = 0 then none else (monatsentgeltTabelleH g)[stufe - 1]?
+
+/-- Befund: Die Spaltensummen und Längen stimmen mit einer getrennten Auslesung der Tabelle des § 71 Abs 2 im RIS überein. -/
+theorem vbg_schema_h_spaltensummen :
+    (monatsentgeltTabelleH .h1).sum = 6383090 ∧ (monatsentgeltTabelleH .h2).sum = 5986380 ∧ (monatsentgeltTabelleH .h3).sum = 5853500 ∧
+    (monatsentgeltTabelleH .h4).sum = 5571410 ∧ (monatsentgeltTabelleH .h5).sum = 5300660 := by decide
+
+/-- Beispiele (alle Ausgänge): Stufe 0 und 22 haben keinen Betrag; erste und letzte Stufen. -/
+example : monatsentgeltH .h1 0 = none ∧ monatsentgeltH .h1 22 = none ∧ monatsentgeltH .h1 1 = some 257500 ∧ monatsentgeltH .h1 21 = some 350150 ∧
+    monatsentgeltH .h2 1 = some 247690 ∧ monatsentgeltH .h3 1 = some 243060 ∧ monatsentgeltH .h4 1 = some 238320 ∧ monatsentgeltH .h5 21 = some 269660 := by decide
 
 /-! ## Stufe ohne Betrag (§ 19 Abs 1) und Wirksamkeit (§ 19 Abs 2) -/
 

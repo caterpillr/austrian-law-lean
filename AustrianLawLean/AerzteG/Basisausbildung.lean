@@ -50,8 +50,6 @@ offen (`basisMonate`).
 
 Keine Rechtsauskunft. Siehe README.
 
-* `@nicht-modelliert 10011138/p254b/abs1: Meldepflicht über Hausapotheken-Bewilligungen, nicht Teil der Ausbildungsregeln; folgt bei den Schlussbestimmungen`
-* `@nicht-modelliert 10011138/p254b/abs4: Rückziehung alter Anrechnungsanträge; folgt bei den Schlussbestimmungen`
 * `@nicht-modelliert 10011138/p254b/abs7: Erlassung und Inkrafttreten von Verordnungen`
 * `@nicht-modelliert 10011138/p254c/abs1: Inkrafttreten der Novelle BGBl. I Nr. 65/2026`
 * `@nicht-modelliert 10011138/p254c/abs2: Inkrafttreten weiterer Bestimmungen nach der Kundmachung`
