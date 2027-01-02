@@ -53,6 +53,7 @@ ohne Unterrichtserteilung offen (`mehrdienstGrund`).
 * Die Erklärung (Abs 14) und der Antrag (Abs 16 Z 3) sind Anbringen an die Dienstbehörde: § 33 Abs 2 AVG (über § 1 DVG) verschiebt das Fristende auf
   den nächsten Werktag.
 * ‚50. Lebensjahr vollendet‘ ist mit Beginn des 50. Geburtstags erfüllt.
+* Die Fristenunterbrechung 2020 ist nicht gerechnet: Der 1. März 2020 lag vor ihrem Beginn am 22. März 2020.
 * Alle Mengen der Wochen-Werteinheiten sind in Hundertsteln eingegeben.
 
 ## Nicht modelliert
