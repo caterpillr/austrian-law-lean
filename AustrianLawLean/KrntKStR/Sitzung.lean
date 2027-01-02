@@ -41,6 +41,14 @@ Die früheren Fassungen von § 35 (bis 31. Dezember 2022, Wortlaut nicht gelesen
 antworten vor dem Geltungsbeginn mit `none`; die `…W`-Funktionen (Beschlussfähigkeit, `stadtsenatBeschluss`, `umlaufGueltigW`) prüfen kein
 Datum, die Aufrufer nennen die Geltungsbeginne `beginn35`, `beginn37`, `beginn38`, `beginn64`.
 
+## Novelle LGBl. Nr. 72/2026
+
+Art. III des Gesetzes LGBl. Nr. 72/2026 (kundgemacht am 19. November 2026, im RIS gelesen) fügt nach § 35 Abs 2 den Abs 2a ein
+(Abberaumung einer Sitzung) und nimmt ihn in § 64 Abs 4 in die Verweise auf. Die weiteren Ziffern ändern die §§ 9a, 27, 28, 34,
+49, 59, 77, 78, 81, 90, 91 und 95. Die übrigen hier und in `KrntKStR.Gemeinderat` modellierten Bestimmungen berührt er nicht.
+Art. XIV nennt für Art. III keinen Tag des Inkrafttretens. Die konsolidierte Fassung im RIS enthält die Änderung beim Abruf am
+2. Jänner 2027 noch nicht. *Abs 2a ist nicht modelliert.*
+
 ## Rechtsprechung
 
 Titel-Abfrage „Klagenfurter Stadtrecht“ und die Wörter „Gemeinderat Klagenfurt“ und „Stadtsenat Klagenfurt“ (Vwgh, Lvwg) ohne Treffer zu
