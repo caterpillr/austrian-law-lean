@@ -2157,6 +2157,7 @@ FRAGEN_GRUPPE = {
     "WeinStufen": 5,  # AustrianLawLean/Fragen/WeinStufen.lean (Qualitätsstufen, Prüfnummer, Lese, Strafen)
     "OoeEnergieeffizienz": 5,  # AustrianLawLean/Fragen/OoeEnergieeffizienz.lean (Oö. EEffG: öffentliche Einrichtungen)
     "WrEnergieeffizienz": 5,  # AustrianLawLean/Fragen/WrEnergieeffizienz.lean (Wr. EEffG: öffentliche Einrichtungen)
+    "WrFeuerpolG": 5,  # AustrianLawLean/Fragen/WrFeuerpolG.lean (WFPolG 2015: Kehr- und Überprüfungsfristen, Befund, Strafe)
     "Gesundheitsfonds": 1,  # AustrianLawLean/Fragen/Gesundheitsfonds.lean (Beschlussregeln Steiermark, Oberösterreich)
     "Bauprodukte": 7,  # AustrianLawLean/Fragen/Bauprodukte.lean (Strafen Wien und Vorarlberg)
     "MesswesenTechnikRest": 6,  # AustrianLawLean/Fragen/MesswesenTechnikRest.lean (Akkreditierung, Normung, Beschuß)

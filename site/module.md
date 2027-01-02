@@ -8057,6 +8057,7 @@
 | [`WrBuG/Betrieb.lean`](AustrianLawLean/WrBuG/Betrieb.lean) | §§ 2, 3, 5, 8, 10, 12 WrBuG | `preisregel_je_liter`, `zukauf_sperrt_zwei_jahre` |
 | [`WrBuG/Standort.lean`](AustrianLawLean/WrBuG/Standort.lean) | §§ 4, 5, 7 WrBuG | `fuenf_tage_mit_feiertag`, `standort_grenzen` |
 | [`WrEEffG/Oeffentliche.lean`](AustrianLawLean/WrEEffG/Oeffentliche.lean) | §§ 4, 5, 6, 7, 10, 19, 20 Wr. EEffG 2026 (Einsparziel, Renovierungsquote, Übertrag, alternativer Ansatz, Prüfpflicht, Strafe) | `wien_quote_monoton`, `wien_kumulativ_impliziert_je_jahr` |
+| [`WrFeuerpolG/Kehrpflicht.lean`](AustrianLawLean/WrFeuerpolG/Kehrpflicht.lean) | §§ 14, 16 und 23 Wiener Feuerpolizeigesetz 2015 | `kehr_befund_grenze`, `naechster_termin_vorgesehen`, `ankuendigung_grenze`, `positiver_befund_hebt_verbot`, `kehr_geldstrafe_hoechstens` |
 | [`WrFFG/Besuchspflicht.lean`](AustrianLawLean/WrFFG/Besuchspflicht.lean) | § 3 Abs 2 Wiener Frühförderungsgesetz: Besuchspflicht für Kinder, die vor dem 1. 9. fünf Jahre alt sind (Geburt am 1. 9. offen) | `wien_grenze_1_september` |
 | [`WrFischG/Aufsicht.lean`](AustrianLawLean/WrFischG/Aufsicht.lean) | §§ 29, 56, 57, 57c und 64 Wiener Fischereigesetz: Gastkarte, Fangstatistik, Fischereiaufseher, Strafrahmen | `dreimal_nicht_getilgt`, `zweimal_genuegt_nicht`, `strafrahmen_hoechstens_wrfisch` |
 | [`WrFischG/Ausschuss.lean`](AustrianLawLean/WrFischG/Ausschuss.lean) | §§ 26, 32 Wiener Fischereigesetz: Wirtschaftsbeitrag, Stimmen und Wählbarkeit im Fischereiausschuss | `unter_2500_keine_stimme`, `stimmen_monoton` |
